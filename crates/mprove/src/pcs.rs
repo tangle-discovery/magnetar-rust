@@ -493,3 +493,140 @@ mod tests {
         }
     }
 }
+
+/// Standalone opening of MLE claims on a committed BIT table (packing
+/// basis: 128 bits per K element, LSB-first — same as G). Used for the
+/// preprocess commitments (cm_ROM bit table): the claims batch through a
+/// single-component mosaic, ring-switch, and ONE Ligerito argument against
+/// the given commitment.
+pub struct BitTableOpening {
+    pub batch: BatchOutput,
+    pub rs: RingSwitchProof,
+    pub lig: LigeritoProof,
+}
+
+pub fn open_bit_table_claims(
+    bits: &[u8],
+    claims: &[(Vec<K>, K)], // (point over the BIT cube, value)
+    params_log_len: u32,
+    ts: &mut Transcript,
+) -> Result<(BitTableOpening, [u8; 32]), String> {
+    let log_len = bits.len().trailing_zeros() as usize;
+    if bits.len() != 1usize << log_len {
+        return Err("bit table not a power-of-two length".into());
+    }
+    if log_len < PACK_VARS + 1 {
+        return Err("bit table too small for the ring switch".into());
+    }
+    let layout = MosaicLayout::with_log_len(&[log_len], log_len)
+        .map_err(|e| format!("bit-table layout: {e}"))?;
+    let mclaims: Vec<(usize, Vec<K>, K)> = claims
+        .iter()
+        .map(|(p, v)| (0usize, p.clone(), *v))
+        .collect();
+    let packed = mpcs::ringswitch::pack_bits(bits);
+    let (cm, matrix) = mpcs::commit::commit(
+        &packed,
+        &params_for_log_len((log_len - PACK_VARS) as u32),
+    );
+    ts.absorb_bytes(dom::PCS, &cm);
+    for (_, p, v) in &mclaims {
+        ts.absorb_fields(dom::MOSAIC, p);
+        ts.absorb_field(dom::MOSAIC, *v);
+    }
+    let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);
+    let (rs, rho) = prove_ringswitch_with_rho(ts, bits, &batch.r_G, batch.v_G);
+    let mut prover = LigeritoProver::with_matrix(
+        params_for_log_len((log_len - PACK_VARS) as u32),
+        packed,
+        matrix,
+    );
+    let lig = prover.open(ts, &rho, rs.final_value);
+    Ok((
+        BitTableOpening { batch, rs, lig },
+        cm,
+    ))
+}
+
+pub fn verify_bit_table_claims(
+    claims: &[(Vec<K>, K)],
+    cm: &[u8; 32],
+    opening: &BitTableOpening,
+    params_log_len: u32,
+    ts: &mut Transcript,
+) -> Result<(), String> {
+    let n = claims.len();
+    if n == 0 {
+        return Err("no claims".into());
+    }
+    let log_len = claims[0].0.len();
+    let layout = MosaicLayout::with_log_len(&[log_len], log_len)
+        .map_err(|e| format!("bit-table layout: {e}"))?;
+    let mclaims: Vec<(usize, Vec<K>, K)> = claims
+        .iter()
+        .map(|(p, v)| (0usize, p.clone(), *v))
+        .collect();
+    ts.absorb_bytes(dom::PCS, cm);
+    for (_, p, v) in &mclaims {
+        ts.absorb_fields(dom::MOSAIC, p);
+        ts.absorb_field(dom::MOSAIC, *v);
+    }
+    mosaic_verify_batch(ts, &layout, &mclaims, &opening.batch.round_msgs, opening.batch.v_G)
+        .map_err(|e| format!("bit-table batch: {e}"))?;
+    let (rho, vstar) = check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
+        .map_err(|e| format!("bit-table ring switch: {e}"))?;
+    let ok = lig_verify(
+        &params_for_log_len(params_log_len),
+        cm,
+        &rho,
+        vstar,
+        &opening.lig,
+        ts,
+    );
+    if ok {
+        Ok(())
+    } else {
+        Err("bit-table Ligerito argument rejected".into())
+    }
+}
+
+#[cfg(test)]
+mod bit_table_tests {
+    use super::*;
+
+    #[test]
+    fn bit_table_opening_roundtrip_and_tamper() {
+        let mut s = 0x5EEDu64;
+        let mut nx = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
+        };
+        let log_len = 14usize;
+        let bits: Vec<u8> = (0..(1usize << log_len)).map(|_| (nx() & 1) as u8).collect();
+        let claims: Vec<(Vec<K>, K)> = (0..3)
+            .map(|_| {
+                let pt: Vec<K> = (0..log_len).map(|_| K(nx() as u128)).collect();
+                let tab: Vec<K> = bits.iter().map(|&b| K(b as u128)).collect();
+                let v = mpoly::mle_eval(&tab, &pt);
+                (pt, v)
+            })
+            .collect();
+        let mut ts = Transcript::new("btt");
+        let (op, cm) = open_bit_table_claims(&bits, &claims, (log_len - PACK_VARS) as u32, &mut ts)
+            .unwrap();
+        let mut tv = Transcript::new("btt");
+        verify_bit_table_claims(&claims, &cm, &op, (log_len - PACK_VARS) as u32, &mut tv).unwrap();
+        // tampered claim value rejected
+        let mut bad = claims.clone();
+        bad[0].1 = bad[0].1 + K::ONE;
+        let mut tv2 = Transcript::new("btt");
+        assert!(verify_bit_table_claims(&bad, &cm, &op, (log_len - PACK_VARS) as u32, &mut tv2).is_err());
+        // wrong cm rejected
+        let mut cm2 = cm;
+        cm2[0] ^= 1;
+        let mut tv3 = Transcript::new("btt");
+        assert!(verify_bit_table_claims(&claims, &cm2, &op, (log_len - PACK_VARS) as u32, &mut tv3).is_err());
+    }
+}
