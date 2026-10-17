@@ -93,30 +93,37 @@ pub(crate) fn divide_g_into(c: &[K], a: &mut [K], b: &mut [K]) {
     debug_assert_eq!(b.len(), h);
     let g = tower::g_sparse(d as u32 - 1);
     debug_assert_eq!(g.last().map(|&(j, _)| j + 1), Some(d as u32), "g must be monic");
-    // g*B[i] = sum_j gamma_j * B[i - 2^j] (B out of range is zero).
-    for t in (0..h).rev() {
-        // coefficient i = h + t of P: B[t] (gamma = 1, j = d-1) plus terms
-        // B[h + t - 2^j] with 2^j > t (indices > t: descending solve).
-        let mut acc = c[h + t];
-        for &(j, gamma) in g {
-            let shift = 1usize << j;
-            if shift <= t || j as usize + 1 == d {
-                continue;
-            }
-            acc = acc + gamma.mul(b[h + t - shift]);
-        }
-        b[t] = acc;
+    // Top block: P[h + t] = B[t] (gamma = 1, j = d-1) + sum_{2^j > t}
+    // gamma_j * B[h + t - 2^j] — a descending triangular solve. Split into
+    // per-j passes over contiguous ranges (branch-free inner loops).
+    for t in 0..h {
+        b[t] = c[h + t];
     }
-    for i in 0..h {
-        let mut acc = c[i];
-        for &(j, gamma) in g {
-            let shift = 1usize << j;
-            if shift > i {
-                break;
-            }
-            acc = acc + gamma.mul(b[i - shift]);
+    for &(j, gamma) in g {
+        let je = j as usize;
+        if je + 1 == d {
+            continue; // leading term, already accounted
         }
-        a[i] = acc;
+        let shift = 1usize << j;
+        // contributes to b[t] for t < shift (B index h + t - shift >= h).
+        let tmax = shift.min(h);
+        for t in (0..tmax).rev() {
+            b[t] = b[t] + gamma.mul(b[h + t - shift]);
+        }
+    }
+    // Low block: A[i] = P[i] + sum_{2^j <= i} gamma_j * B[i - 2^j]
+    // (j = d-1 never fits since 2^{d-1} = h > i).
+    for i in 0..h {
+        a[i] = c[i];
+    }
+    for &(j, gamma) in g {
+        let shift = 1usize << j;
+        if shift >= h {
+            continue;
+        }
+        for i in shift..h {
+            a[i] = a[i] + gamma.mul(b[i - shift]);
+        }
     }
 }
 
