@@ -2,11 +2,10 @@
 //! reduction with an outer sum-check over rows and an inner sum-check over
 //! columns.
 
-use crate::poly::{eq_points, mle_eval};
-use crate::sumcheck::{ScVerifier, SumcheckBuilder};
-use crate::{dom, ChallengeSource, SpartanError};
+use crate::{dom, ChallengeSource, ScBridge, SpartanError};
 use mfield::K;
-use mpoly::eq_table;
+use msumcheck::{SumcheckBuilder, SumcheckVerifier};
+use mpoly::{eq_points, eq_table, mle_eval};
 
 /// Which constraint matrix.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -20,39 +19,6 @@ pub const MATS: [Mat; 3] = [Mat::A, Mat::B, Mat::C];
 
 /// Sparse m x n matrix, entries sorted by (row, col) — mpoly's type.
 pub type SparseMat = mpoly::SparseMatrix;
-
-/// Build a SparseMat from unsorted entries; panics on out-of-range indices.
-pub fn mat_from_entries(rows: usize, cols: usize, entries: Vec<(u32, u32, K)>) -> SparseMat {
-    for &(r, c, _) in &entries {
-        assert!((r as usize) < rows, "row out of range");
-        assert!((c as usize) < cols, "col out of range");
-    }
-    let mut m = SparseMat::zero(rows, cols);
-    for (r, c, v) in entries {
-        m.add(r, c, v);
-    }
-    m
-}
-
-/// Dense multiply, as an extension trait so call sites read `m.matvec(&z)`.
-pub trait SparseMatVec {
-    fn matvec(&self, z: &[K]) -> Vec<K>;
-    fn nnz(&self) -> usize;
-}
-
-impl SparseMatVec for mpoly::SparseMatrix {
-    fn matvec(&self, z: &[K]) -> Vec<K> {
-        assert_eq!(z.len(), self.cols);
-        let mut out = vec![K::ZERO; self.rows];
-        for &(r, c, v) in &self.entries {
-            out[r as usize] = out[r as usize] + v * z[c as usize];
-        }
-        out
-    }
-    fn nnz(&self) -> usize {
-        self.entries.len()
-    }
-}
 
 /// R1CS structure with z = (w, 1, x), |w| = w_vars = m/2, |x| = x_vars = m/2-1
 /// (paper §4.1 padding: |w| = 1 + |x| = m/2), columns interleaved on the LSB:
@@ -280,12 +246,12 @@ impl R1cs {
         let tau: Vec<K> = (0..log_m)
             .map(|_| ts.challenge_field(dom::SPARTAN_TAU))
             .collect();
-        let mut sv = ScVerifier::new(K::ZERO);
+        let mut sv = SumcheckVerifier::new(K::ZERO, log_m);
         for p in &proof.outer {
-            sv.round(ts, dom::SPARTAN_OUTER, p, 3)?;
+            sv.round_with(&mut ScBridge { inner: ts }, dom::SPARTAN_OUTER, p, 3)?;
         }
         let rx = sv.challenges.clone();
-        let e = sv.claimed;
+        let e = sv.running_claim();
         // Step 3: e = eq(tau, rx) * (vA*vB - vC).
         let eq_tr = eq_points(&tau, &rx);
         if e != eq_tr * (proof.v[0] * proof.v[1] - proof.v[2]) {
@@ -293,12 +259,12 @@ impl R1cs {
         }
         let r = ts.challenge_field(dom::SPARTAN_R);
         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
-        let mut sv2 = ScVerifier::new(c);
+        let mut sv2 = SumcheckVerifier::new(c, log_m);
         for p in &proof.inner {
-            sv2.round(ts, dom::SPARTAN_INNER, p, 2)?;
+            sv2.round_with(&mut ScBridge { inner: ts }, dom::SPARTAN_INNER, p, 2)?;
         }
         let ry = sv2.challenges.clone();
-        let e2 = sv2.claimed;
+        let e2 = sv2.running_claim();
         // Step 6 identity: e' = (A + r*B + r^2*C)(rx,ry) * z(ry) with
         // z(ry) = (1-ry[0])*vw + ry[0]*(1,x)(ry[1..]).
         let matf = self.eval_m(Mat::A, &rx, &ry)
@@ -365,9 +331,9 @@ mod tests {
     ///   row 1: (w0+w1) * 1 = x0    (xor made public)
     ///   rows 2,3: 0 = 0
     fn toy() -> R1cs {
-        let a = mat_from_entries(4, 4, vec![(0, 0, F::ONE), (1, 0, F::ONE), (1, 2, F::ONE)]);
-        let b = mat_from_entries(4, 4, vec![(0, 0, F::ONE), (1, 1, F::ONE)]);
-        let c = mat_from_entries(4, 4, vec![(0, 0, F::ONE), (1, 3, F::ONE)]);
+        let a = SparseMat::from_entries(4, 4, vec![(0, 0, F::ONE), (1, 0, F::ONE), (1, 2, F::ONE)]);
+        let b = SparseMat::from_entries(4, 4, vec![(0, 0, F::ONE), (1, 1, F::ONE)]);
+        let c = SparseMat::from_entries(4, 4, vec![(0, 0, F::ONE), (1, 3, F::ONE)]);
         R1cs::new(a, b, c, 2, 1).unwrap()
     }
 
@@ -390,7 +356,7 @@ mod tests {
         for seed in 0..8u64 {
             let claim = prove_verify(&r, &w, &x, seed);
             assert_eq!(claim.point.len(), r.log_m - 1);
-            assert_eq!(claim.value, crate::poly::mle_eval(&w, &claim.point));
+            assert_eq!(claim.value, mle_eval(&w, &claim.point));
         }
     }
 
@@ -473,13 +439,13 @@ mod tests {
                 bent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
             }
         }
-        let a = mat_from_entries(m, m, aent);
-        let b = mat_from_entries(m, m, bent);
+        let a = SparseMat::from_entries(m, m, aent);
+        let b = SparseMat::from_entries(m, m, bent);
         let az = a.matvec(&z);
         let bz = b.matvec(&z);
         // Cz = Az ∘ Bz via the constant column z[1] = 1.
         let cent: Vec<(u32, u32, F)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
-        let c = mat_from_entries(m, m, cent);
+        let c = SparseMat::from_entries(m, m, cent);
         let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
         let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
         let x: Vec<F> = (1..m / 2).map(|j| z[2 * j + 1]).collect();
@@ -495,7 +461,7 @@ mod tests {
                 assert!(r.sat(&w, &x), "instance not satisfied");
                 let claim = prove_verify(&r, &w, &x, seed + 7);
                 assert_eq!(claim.point.len(), log_m - 1);
-                assert_eq!(claim.value, crate::poly::mle_eval(&w, &claim.point));
+                assert_eq!(claim.value, mle_eval(&w, &claim.point));
                 // Tamper a middle outer coefficient.
                 let mut ts = XorShift::new(seed + 7);
                 let mut pf = r.prove(&mut ts, &w, &x).unwrap();
@@ -561,9 +527,9 @@ mod tests {
         assert_eq!(total, F::ZERO);
 
         // Terminals equal direct MLE evaluations of Az, Bz, Cz at rx.
-        assert_eq!(pf.v[0], crate::poly::mle_eval(&az, rx));
-        assert_eq!(pf.v[1], crate::poly::mle_eval(&bz, rx));
-        assert_eq!(pf.v[2], crate::poly::mle_eval(&cz, rx));
+        assert_eq!(pf.v[0], mle_eval(&az, rx));
+        assert_eq!(pf.v[1], mle_eval(&bz, rx));
+        assert_eq!(pf.v[2], mle_eval(&cz, rx));
 
         // Inner round-1 message, degree 2, recomputed directly.
         let m_fold = r.batched_row_fold(rx, rbatch);
@@ -585,7 +551,7 @@ mod tests {
         let inner_total: F = (0..n).map(|i| m_fold[i] * z[i]).fold(F::ZERO, |s, v| s + v);
         assert_eq!(inner_total, c_expect);
         // Witness claim.
-        assert_eq!(pf.v_w, crate::poly::mle_eval(&w, &ry[1..]));
+        assert_eq!(pf.v_w, mle_eval(&w, &ry[1..]));
     }
 
     #[test]
@@ -608,7 +574,7 @@ mod tests {
                     flat[(row as usize) | ((col as usize) << log_m)] =
                         flat[(row as usize) | ((col as usize) << log_m)] + v;
                 }
-                assert_eq!(mat.eval(&rrow, &rcol), crate::poly::mle_eval(&flat, &point));
+                assert_eq!(mat.eval(&rrow, &rcol), mle_eval(&flat, &point));
                 let fold = mat.eval_row_fold(&rrow);
                 for c in 0..m {
                     let coltab: Vec<F> = (0..m)
@@ -620,7 +586,7 @@ mod tests {
                                 .fold(F::ZERO, |s, v| s + v)
                         })
                         .collect();
-                    assert_eq!(fold[c], crate::poly::mle_eval(&coltab, &rrow));
+                    assert_eq!(fold[c], mle_eval(&coltab, &rrow));
                 }
             }
         }
@@ -682,12 +648,12 @@ mod prop_tests {
                     bent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
                 }
             }
-            let a = mat_from_entries(m, m, aent);
-            let b = mat_from_entries(m, m, bent);
+            let a = SparseMat::from_entries(m, m, aent);
+            let b = SparseMat::from_entries(m, m, bent);
             let az = a.matvec(&z);
             let bz = b.matvec(&z);
             let cent: Vec<(u32, u32, F)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
-            let c = mat_from_entries(m, m, cent);
+            let c = SparseMat::from_entries(m, m, cent);
             let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
             let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
             let x: Vec<F> = (1..m / 2).map(|j| z[2 * j + 1]).collect();

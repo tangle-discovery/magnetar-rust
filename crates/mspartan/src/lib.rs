@@ -47,28 +47,10 @@ impl ChallengeSource for mhash::Transcript {
     }
 }
 
-/// Challenge domain separators (stable, wire-relevant).
-// TODO(spartan): move/re-export from the mhash::dom registry when it lands.
-pub mod dom {
-    // Construction 1 (base Spartan).
-    pub const SPARTAN_TAU: u32 = 0x0051_0001;
-    pub const SPARTAN_OUTER: u32 = 0x0051_0002;
-    pub const SPARTAN_R: u32 = 0x0051_0003;
-    pub const SPARTAN_INNER: u32 = 0x0051_0004;
-    // SIMD extension (§4.2).
-    pub const SIMD_TAU: u32 = 0x0052_0001;
-    pub const SIMD_OUTER: u32 = 0x0052_0002;
-    pub const SIMD_R: u32 = 0x0052_0003;
-    pub const SIMD_INNER: u32 = 0x0052_0004;
-    // Virtual Spartan (§5.3, Construction 2).
-    pub const VS_TAU_BIN: u32 = 0x0053_0001;
-    pub const VS_TAU_FLD: u32 = 0x0053_0002;
-    pub const VS_RINST: u32 = 0x0053_0003;
-    pub const VS_RROW_BIN: u32 = 0x0053_0004;
-    pub const VS_RROW_FLD: u32 = 0x0053_0005;
-    pub const VS_ALPHA: u32 = 0x0053_0006;
-    pub const VS_INNER: u32 = 0x0053_0007;
-}
+/// Challenge domain separators (stable, wire-relevant). Single registry per
+/// Amendment v2.2 ruling 4: the constants live in mhash::dom and are
+/// re-exported here so `mspartan::dom::*` keeps resolving.
+pub use mhash::dom;
 
 /// Errors produced by the reductions and their verifiers.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -180,90 +162,30 @@ impl SegmentLayout {
     }
 }
 
-pub(crate) mod poly {
-    use mfield::K;
+/// Adapter that drives msumcheck's verifier from a mspartan challenge
+/// source (the two crates deliberately keep identically-shaped
+/// `ChallengeSource` traits; ruling 6 makes msumcheck the verifier engine).
+pub(crate) struct ScBridge<'a, S: ?Sized> {
+    pub(crate) inner: &'a mut S,
+}
 
-    pub(crate) use mpoly::mle_eval;
-
-    #[inline]
-    pub(crate) fn eq_ab(a: K, b: K) -> K {
-        a * b + (K::ONE - a) * (K::ONE - b)
-    }
-
-    /// eq(a, b) for two field points of equal length.
-    // TODO(spartan): move to mpoly (eq_points/eq_ab are missing there).
-    pub(crate) fn eq_points(a: &[K], b: &[K]) -> K {
-        assert_eq!(a.len(), b.len());
-        let mut acc = K::ONE;
-        for i in 0..a.len() {
-            acc = acc * eq_ab(a[i], b[i]);
-        }
-        acc
+impl<S: ChallengeSource + ?Sized> msumcheck::ChallengeSource for ScBridge<'_, S> {
+    fn challenge_field(&mut self, dom: u32) -> K {
+        self.inner.challenge_field(dom)
     }
 }
 
-pub(crate) mod sumcheck {
-    use mfield::K;
-
-    pub(crate) use msumcheck::SumcheckBuilder;
-
-    /// Verifier state machine: running claim + sampled challenges.
-    pub(crate) struct ScVerifier {
-        pub claimed: K,
-        pub challenges: Vec<K>,
-    }
-
-    impl ScVerifier {
-        pub(crate) fn new(claimed: K) -> Self {
-            Self {
-                claimed,
-                challenges: Vec::new(),
+/// Sumcheck rejections map onto the Spartan error surface (the two
+/// reachable variants preserve the old ScVerifier behavior; the others are
+/// unreachable from the ported verify paths).
+impl From<msumcheck::SumcheckError> for SpartanError {
+    fn from(e: msumcheck::SumcheckError) -> Self {
+        match e {
+            msumcheck::SumcheckError::DegreeTooHigh => SpartanError::DegreeTooHigh,
+            msumcheck::SumcheckError::RoundSumMismatch => SpartanError::RoundSumMismatch,
+            msumcheck::SumcheckError::FinalMismatch | msumcheck::SumcheckError::BadShape => {
+                SpartanError::RoundSumMismatch
             }
-        }
-
-        /// Check `poly` has exactly deg+1 monomial coefficients and the
-        /// sum-check identity p(0) + p(1) == running claim. In char 2 with
-        /// p(X) = SUM c_j X^j this is SUM_{j>=1} c_j == claimed (c_0 cancels).
-        /// Mirrors msumcheck::SumcheckVerifier::round.
-        pub(crate) fn verify_sum(&self, poly: &[K], deg: usize) -> Result<(), crate::SpartanError> {
-            if poly.len() != deg + 1 {
-                return Err(crate::SpartanError::DegreeTooHigh);
-            }
-            let mut s = K::ZERO;
-            for &c in poly.iter().skip(1) {
-                s = s + c;
-            }
-            if s != self.claimed {
-                return Err(crate::SpartanError::RoundSumMismatch);
-            }
-            Ok(())
-        }
-
-        /// Fold the running claim with an externally supplied challenge:
-        /// claimed <- p(r) = SUM_j c_j r^j.
-        pub(crate) fn fold(&mut self, poly: &[K], r: K) {
-            let mut acc = K::ZERO;
-            let mut rp = K::ONE;
-            for &c in poly {
-                acc = acc + c * rp;
-                rp = rp * r;
-            }
-            self.claimed = acc;
-            self.challenges.push(r);
-        }
-
-        /// Check the round polynomial, then sample the challenge from `ts`.
-        pub(crate) fn round<S: crate::ChallengeSource>(
-            &mut self,
-            ts: &mut S,
-            dom: u32,
-            poly: &[K],
-            deg: usize,
-        ) -> Result<(), crate::SpartanError> {
-            self.verify_sum(poly, deg)?;
-            let r = ts.challenge_field(dom);
-            self.fold(poly, r);
-            Ok(())
         }
     }
 }
@@ -311,7 +233,7 @@ impl ChallengeSource for XorShift {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mpoly::{eq_eval, eq_table};
+    use mpoly::{eq_ab, eq_eval, eq_points, eq_table, mle_eval};
 
     #[test]
     fn layout_partition() {
@@ -441,7 +363,7 @@ mod tests {
         for x in 0..8u64 {
             let mut direct = F::ONE;
             for (i, &ri) in r.iter().enumerate() {
-                direct = direct * poly::eq_ab(ri, F::from_bool((x >> i) & 1 == 1));
+                direct = direct * eq_ab(ri, F::from_bool((x >> i) & 1 == 1));
             }
             assert_eq!(t[x as usize], direct);
             assert_eq!(eq_eval(&r, x), direct);
@@ -449,7 +371,7 @@ mod tests {
         // mle_eval of a table at a Boolean point is the table entry.
         let tab: Vec<F> = (0..8u128).map(F).collect();
         assert_eq!(
-            poly::mle_eval(
+            mle_eval(
                 &tab,
                 &[F::from_bool(true), F::from_bool(false), F::from_bool(true)]
             ),
@@ -459,6 +381,6 @@ mod tests {
         let a = vec![F(0x1111), F(0x2222)];
         let b = vec![F(0x3333), F(0x4444)];
         let ta = eq_table(&a);
-        assert_eq!(poly::eq_points(&a, &b), poly::mle_eval(&ta, &b));
+        assert_eq!(eq_points(&a, &b), mle_eval(&ta, &b));
     }
 }
