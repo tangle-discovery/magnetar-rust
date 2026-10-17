@@ -2,3 +2,22 @@
 name = "mprove"
 version.workspace = true
 edition.workspace = true
+
+[dependencies]
+mfield = { path = "../mfield" }
+mhash = { path = "../mhash" }
+mpoly = { path = "../mpoly" }
+msumcheck = { path = "../msumcheck" }
+mspartan = { path = "../mspartan" }
+
+[[bin]]
+name = "magnetar-preprocess"
+path = "src/bin/magnetar-preprocess.rs"
+
+[[bin]]
+name = "magnetar-prove"
+path = "src/bin/magnetar-prove.rs"
+
+[[bin]]
+name = "magnetar-verify"
+path = "src/bin/magnetar-verify.rs"
