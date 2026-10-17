@@ -1,0 +1,20 @@
+[package]
+name = "normalize"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "normalize"
+path = "src/lib.rs"
+
+[[bin]]
+name = "normalize"
+path = "src/main.rs"
+
+[[bin]]
+name = "rvrun"
+path = "src/bin/rvrun.rs"
+
+[features]
+trace = []
