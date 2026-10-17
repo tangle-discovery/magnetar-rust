@@ -934,7 +934,8 @@ fn wl_shifts() -> Workload {
     a.sllw(A6, T1, T3); // W register shift by 21
     a.srlw(A7, T1, T4); // W register shift by 0
     a.sraw(T6, T1, T5); // W register shift by 63
-    // sel_snap: rd == rs2 (incl. all-equal).
+    // D4 tmp path: rs2 == rd (incl. all-equal) — the AND prologue captures
+    // the block-entry shamt into tmp before the chain clobbers x[rd].
     a.ld(A0, A4, 16); // amount 5
     a.sll(A0, T0, A0);
     a.ld(A1, A4, 48); // amount 33 (64-bit kind, snap)
@@ -955,6 +956,97 @@ fn wl_shifts() -> Workload {
         data.extend_from_slice(&v.to_le_bytes());
     }
     Workload { name: "shifts", elf: make_elf(&code, &data), input: [0x55; 32] }
+}
+
+/// D4 register-file convention, directed: rd=x0 register shifts collapse to
+/// a single PASS row; the RSEL selector rides the tmp cell (rs2=32; the
+/// record's rs2v on RSEL cycles = masked shamt); rs2==rd chains stay
+/// correct; discarded writes store their value into tmp (observable via a
+/// following register shift's selector path only through the AND remask —
+/// architecturally invisible).
+#[test]
+fn gate_d4_tmp_cell_and_rd0_shifts() {
+    let mut a = asm::Asm::new(0x1000);
+    a.lui(A4, 2);
+    a.ld(T0, A4, 0); // 0xdead_beef_cafe_babe
+    a.ld(T1, A4, 8); // 5
+    a.ld(T2, A4, 16); // 33
+    // rd = x0 register shift: single PASS row, x0 stays 0.
+    a.sll(ZERO, T0, T1);
+    a.srl(ZERO, T0, T2);
+    // rs2 == rd chain (old sel_snap case): amount 5 via x[A0].
+    a.addi(A0, T1, 0);
+    a.sll(A0, T0, A0);
+    // 64-bit amount 33 (bit 5 live).
+    a.addi(A1, T2, 0);
+    a.srl(A1, T0, A1);
+    // discarded ALU write right before a shift: tmp is overwritten by the
+    // shift's own AND prologue, so the amount is still correct.
+    a.addi(ZERO, T1, 0); // tmp <- 5 (discarded)
+    a.sllw(S0, T0, T1); // AND 31 remasks tmp <- 5; steps j=0..4
+    // snapshot results into untouched regs (emit8 clobbers A0/A1/A7).
+    a.addi(S1, A0, 0);
+    a.addi(S2, A1, 0);
+    a.addi(S3, S0, 0);
+    for r in [S1, S2, S3] {
+        emit8(&mut a, r);
+    }
+    halt(&mut a);
+    let (_, code) = a.fini();
+    let mut data = Vec::new();
+    data.extend_from_slice(&0xdead_beef_cafe_babeu64.to_le_bytes());
+    data.extend_from_slice(&5u64.to_le_bytes());
+    data.extend_from_slice(&33u64.to_le_bytes());
+    let w = Workload { name: "d4-tmp", elf: make_elf(&code, &data), input: [0xd4; 32] };
+
+    let prog = load(&w.elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    // rd=x0 register shifts collapse to exactly two single PASS rows.
+    let pass_rows = exp
+        .vinsts
+        .iter()
+        .filter(|v| matches!(v, mvm::virt::VInst::Alu { op: mvm::rom::alu_op::PASS, rd: 0, imm: 0, imm_form: true, .. }))
+        .count();
+    assert_eq!(pass_rows, 2);
+    for (i, v) in exp.vinsts.iter().enumerate() {
+        if matches!(v, mvm::virt::VInst::Alu { op: mvm::rom::alu_op::PASS, rd: 0, imm: 0, imm_form: true, .. }) {
+            assert_eq!(exp.blocks.iter().filter(|b| b.start as usize <= i && (b.start + b.len) as usize > i).count(), 1);
+            assert!(exp.rows[i].retire);
+        }
+    }
+    // three-way + structural checks via the shared driver.
+    cross_check(&w, 100_000);
+
+    // record-level: on RSEL cycles rs2_idx = 32 and rs2v = masked shamt.
+    let mut rsels = 0;
+    run_micro_trace(&prog, &exp, w.input, 100_000, &mut |rec, _| {
+        if rec.row.class == mvm::rom::class_lane::RSEL {
+            rsels += 1;
+            assert_eq!(rec.rs2_idx, 32, "RSEL reads tmp via rs2 port");
+            assert_eq!(rec.rs1_idx, rec.row.rs1);
+            assert_eq!(rec.rd_idx, rec.row.rd);
+            assert!(rec.rs2v <= 63);
+        }
+        if rec.row.class == mvm::rom::class_lane::ALU
+            && rec.row.op == mvm::rom::alu_op::AND
+            && rec.row.rd == 0
+            && (rec.row.imm == 63 || rec.row.imm == 31)
+        {
+            // prologue: rdv = SHAMT witness, written to tmp (rd=x0).
+            assert_eq!(rec.rdv, rec.rs1v & rec.row.imm);
+        }
+    })
+    .unwrap();
+    assert!(rsels > 0);
+
+    // exact values through the reference engine.
+    let mut refv = RefVm::new(&prog, w.input);
+    refv.run_trace(100_000).unwrap();
+    assert_eq!(refv.x[0], 0);
+    assert_eq!(refv.x[S1 as usize], 0xdead_beef_cafe_babeu64 << 5);
+    assert_eq!(refv.x[S2 as usize], 0xdead_beef_cafe_babeu64 >> 33);
+    let lo = 0xdead_beef_cafe_babeu64 as u32;
+    assert_eq!(refv.x[S3 as usize], ((lo << 5) as i32) as i64 as u64);
 }
 
 /// W register shifts with rs2[5] set: RISC-V pins W forms to shamt =
@@ -1326,12 +1418,43 @@ fn gate_expansion_table_shape() {
     for v in &exp.vinsts {
         per_class[v.class() as usize] += 1;
     }
-    // The shifts workload must contain the 7-row register-shift blocks.
-    assert_eq!(per_class[mvm::rom::class_lane::RSEL as usize] % 6, 0);
+    // The shifts workload must contain the 7-row register-shift blocks:
+    // 64-bit forms = AND prologue + 6 RSEL; W forms (D4/D6) = AND 31
+    // prologue + 5 RSEL (tmp bit 5 is zero by the mask) + one sext32 row.
+    let mut expected_rsel = 0usize;
+    for b in &exp.blocks {
+        if b.len == 7 {
+            let is_w = matches!(
+                exp.vinsts[b.start as usize],
+                mvm::virt::VInst::Alu {
+                    op: mvm::rom::alu_op::AND, rd: 0, imm: 31, imm_form: true, ..
+                }
+            );
+            expected_rsel += if is_w { 5 } else { 6 };
+        }
+    }
+    assert!(expected_rsel > 0);
     assert_eq!(
-        per_class[mvm::rom::class_lane::RSEL as usize] / 6,
-        exp.blocks.iter().filter(|b| b.len == 7).count()
+        per_class[mvm::rom::class_lane::RSEL as usize],
+        expected_rsel,
+        "RSEL rows = 6 per 64-bit block + 5 per W block"
     );
+    // Every 7-row block opens with the D4 AND prologue (rd=x0, imm 63|31,
+    // imm_form) and retires on its last row; rd=x0 shifts are 1-row PASS
+    // blocks (len-1 blocks starting with PASS exist below).
+    for b in exp.blocks.iter().filter(|b| b.len == 7) {
+        assert!(
+            matches!(
+                exp.vinsts[b.start as usize],
+                mvm::virt::VInst::Alu {
+                    op: mvm::rom::alu_op::AND, rd: 0, imm_form: true, ..
+                } if exp.rows[b.start as usize].imm == 63 || exp.rows[b.start as usize].imm == 31
+            ),
+            "7-row block at pc {:08x} lacks the AND prologue",
+            b.pc
+        );
+        assert!(exp.rows[(b.start + b.len - 1) as usize].retire);
+    }
     println!(
         "shifts workload rows per class: ALU={} OPW={} LUI={} AUIPC={} LOAD={} STORE={} SHIFTI={} RSEL={} BR={} JAL={} JALR={} ECALL={}",
         per_class[0], per_class[1], per_class[2], per_class[3], per_class[4], per_class[5],

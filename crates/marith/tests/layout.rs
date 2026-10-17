@@ -53,7 +53,7 @@ fn assert_layout_invariants(l: &Layout) {
     assert_eq!(l.width(SegId::Pc), l.a_rom);
     assert_eq!(l.width(SegId::StoreCopy), 128);
     assert_eq!(l.width(SegId::LowBits), 5);
-    assert_eq!(l.aux_width(AuxId::OhRs1), 5);
+    assert_eq!(l.aux_width(AuxId::OhRs1), 6);
     assert_eq!(l.aux_width(AuxId::OhRamR), 30);
     assert_eq!(l.aux_width(AuxId::IncRam), 64);
 }
@@ -82,12 +82,12 @@ fn documented_total_for_reference_shape() {
     for s in &l.segs {
         end = end.max(s.base + s.alloc as u64);
     }
-    // Reference shape a_rom=12: fetch = 175+2a = 199, alu = 5997, flags = 48.
+    // Reference shape a_rom=12 (D4): fetch = 177+2a = 201, alu = 6257, flags = 48.
     // bases align UP to each subcube's width: pc 0, fetch 256, rs1v 512,
     // rs2v 576, rdv 640, ram_r 704, ram_wa 768, ram_wv 832, shift_out 896,
     // alu 8192 (alloc 8192), flags 16384, store_copy 16512, lowbits 16640,
     // tape 16768 → end 16896, total 32768.
-    assert_eq!(l.width(SegId::Fetch), 199);
+    assert_eq!(l.width(SegId::Fetch), 201);
     assert_eq!(l.col_base(SegId::Fetch), 256);
     assert_eq!(l.col_base(SegId::Rs1v), 512);
     assert_eq!(l.col_base(SegId::Alu), 8192);

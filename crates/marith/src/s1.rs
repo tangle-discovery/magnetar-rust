@@ -851,39 +851,40 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         vec![c.fl(flags_bits::STORE_EN), c.fclass(class::STORE)],
         vec![],
     );
+    // D4 WEFF: every value-producing row writes SOME cell (rd=x0 → tmp=32),
+    // so WEFF = the writing classes ⊕ ecall kinds 1/2.
     b.lin(
         "bind.weff",
-        "WEFF = 1⊕eq5(rd,0) ⊕ WEFFP[0..3]",
+        "WEFF = Σwriting-classes ⊕ WEFFP[0..2)",
         vec![
             c.fl(flags_bits::WEFF),
-            one,
-            c.a(ab::WEO, 3),
+            c.fclass(class::ALU),
+            c.fclass(class::OPW),
+            c.fclass(class::LUI),
+            c.fclass(class::AUIPC),
+            c.fclass(class::LOAD),
+            c.fclass(class::SHIFTI),
+            c.fclass(class::RSEL),
+            c.fclass(class::JAL),
+            c.fclass(class::JALR),
             c.a(ab::WEFFP, 0),
             c.a(ab::WEFFP, 1),
-            c.a(ab::WEFFP, 2),
         ],
         vec![],
     );
     b.prod(
         "bind.weffp0",
-        "WEFFP[0] = (1⊕eq5(rd,0))·class[ECALL]",
-        vec![one, c.a(ab::WEO, 3)],
+        "WEFFP[0] = class[ECALL]·EOH[GET_LEN]",
         vec![c.fclass(class::ECALL)],
+        vec![c.fl(flags_bits::ECALL_OH + ecall_kind::GET_LEN)],
         c.a(ab::WEFFP, 0),
     );
     b.prod(
         "bind.weffp1",
-        "WEFFP[1] = class[ECALL]·EOH[GET_LEN]",
-        vec![c.fclass(class::ECALL)],
-        vec![c.fl(flags_bits::ECALL_OH + ecall_kind::GET_LEN)],
-        c.a(ab::WEFFP, 1),
-    );
-    b.prod(
-        "bind.weffp2",
-        "WEFFP[2] = class[ECALL]·EOH[READ_INPUT]",
+        "WEFFP[1] = class[ECALL]·EOH[READ_INPUT]",
         vec![c.fclass(class::ECALL)],
         vec![c.fl(flags_bits::ECALL_OH + ecall_kind::READ_INPUT)],
-        c.a(ab::WEFFP, 2),
+        c.a(ab::WEFFP, 1),
     );
     for i in 0..3u32 {
         b.lin(

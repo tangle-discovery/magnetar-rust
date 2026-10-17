@@ -859,3 +859,179 @@ mod more_tests {
     }
 }
 
+
+#[cfg(test)]
+mod w3_schedule_tests {
+    use super::*;
+    use crate::commit::{commit, LigeritoParams as MyParams};
+    use crate::params;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    /// W3's soundness-modeled schedule must drive the full protocol unchanged.
+    #[test]
+    fn w3_params_schedule_roundtrip() {
+        for (n, seed) in [(8u32, 1u64), (10, 2), (12, 3), (14, 4), (16, 5)] {
+            let p = params::params_for_log_len(n);
+            let my = MyParams {
+                dims: p.dims.clone(),
+                queries: p.queries,
+                log_inv_rate: p.log_inv_rate,
+            };
+            let nvars = n as usize;
+            let mut s = seed.wrapping_mul(0x1DEA_0000_0000_0001);
+            let t: Vec<K> = (0..(1usize << nvars)).map(|_| rand_k(&mut s)).collect();
+            let r: Vec<K> = (0..nvars).map(|_| rand_k(&mut s)).collect();
+            let v = mle_eval(&t, &r);
+            let (cm, _) = commit(&t, &my);
+            let mut prover = LigeritoProver::new(my.clone(), t);
+            let mut tr = Transcript::new("mpcs-ligerito-w3sched");
+            tr.absorb_bytes(dom::PCS, &cm);
+            tr.absorb_fields(dom::PCS, &r);
+            tr.absorb_field(dom::PCS, v);
+            let proof = prover.open(&mut tr, &r, v);
+            let mut vtr = Transcript::new("mpcs-ligerito-w3sched");
+            vtr.absorb_bytes(dom::PCS, &cm);
+            vtr.absorb_fields(dom::PCS, &r);
+            vtr.absorb_field(dom::PCS, v);
+            assert!(
+                verify(&my, &cm, &r, v, &proof, &mut vtr),
+                "W3 schedule roundtrip failed at n={n} dims={:?}",
+                p.dims
+            );
+        }
+    }
+}
+
+#[cfg(test)]
+mod mosaic_end_to_end {
+    use super::*;
+    use crate::commit::{commit, LigeritoParams as MyParams};
+    use crate::mosaic::{build_g, lift_claim, prove_batch, verify_batch, MosaicLayout};
+    use crate::ringswitch::lift_bits;
+
+    fn mle_eval_bits(table: &[u8], point: &[K]) -> K {
+        let ktab: Vec<K> = table.iter().map(|&b| K::from_bool(b == 1)).collect();
+        mle_eval(&ktab, point)
+    }
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {
+        (0..n).map(|_| (splitmix(s) & 1) as u8).collect()
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    /// §7 end-to-end: mosaic batch (W3) collapses component claims to a single
+    /// (r_G, v_G) claim on the packed table P_G, which is then opened with ONE
+    /// Ligerito evaluation argument against cm_G over the same transcript.
+    #[test]
+    fn mosaic_batch_then_single_ligerito_open() {
+        let mut s = 0x5EEDu64;
+        let comp_lens = [7usize, 6, 5];
+        let layout = MosaicLayout::new(&comp_lens).expect("layout");
+        let comps: Vec<Vec<u8>> = comp_lens.iter().map(|&n| rand_bits(&mut s, 1 << n)).collect();
+        let g_bits = build_g(&layout, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
+        let packed = lift_bits(&g_bits); // P_G
+        let l_prime = packed.len().trailing_zeros();
+
+        // claims on each component
+        let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+        for (i, &n) in comp_lens.iter().enumerate() {
+            let r_i: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let v_i = mle_eval_bits(&comps[i], &r_i);
+            // free lift identity: Ghat(r_i || s_i) == phat_i(r_i)
+            let lifted = lift_claim(&layout, i, &r_i);
+            let ghat = mle_eval_bits(&g_bits, &lifted);
+            assert_eq!(ghat, v_i, "free lift identity for component {i}");
+            claims.push((i, r_i, v_i));
+        }
+
+        // commit P_G (single-level schedule sized from the packed table)
+        assert!(l_prime >= 2, "packed table too small for rate 1/4");
+        let params = MyParams::new(vec![(l_prime - 2, 2)], 8);
+        let (cm, _) = commit(&packed, &params);
+
+        let mut tr = Transcript::new("mpcs-mosaic-e2e");
+        tr.absorb_bytes(dom::PCS, &cm);
+        // absorb the statement claims
+        for (i, r_i, v_i) in &claims {
+            tr.absorb_u32(dom::MOSAIC, *i as u32);
+            tr.absorb_fields(dom::MOSAIC, r_i);
+            tr.absorb_field(dom::MOSAIC, *v_i);
+        }
+        let batch = prove_batch(&mut tr, &layout, &g_bits, &claims);
+        // Verifier replays on its own identically-seeded transcript.
+        let mut vt = Transcript::new("mpcs-mosaic-e2e");
+        vt.absorb_bytes(dom::PCS, &cm);
+        for (i, r_i, v_i) in &claims {
+            vt.absorb_u32(dom::MOSAIC, *i as u32);
+            vt.absorb_fields(dom::MOSAIC, r_i);
+            vt.absorb_field(dom::MOSAIC, *v_i);
+        }
+        verify_batch(
+            &mut vt,
+            &layout,
+            &claims,
+            &batch.round_msgs,
+            batch.v_G,
+        )
+        .expect("mosaic batch verifies");
+
+        // ONE Ligerito open for the packed table claim
+        let mut prover = LigeritoProver::new(params.clone(), packed);
+        let proof = prover.open(&mut tr, &batch.r_G, batch.v_G);
+        assert!(verify(
+            &params,
+            &cm,
+            &batch.r_G,
+            batch.v_G,
+            &proof,
+            &mut vt
+        ));
+
+        // wrong terminal claim rejected
+        let mut tr2 = Transcript::new("mpcs-mosaic-e2e");
+        tr2.absorb_bytes(dom::PCS, &cm);
+        for (i, r_i, v_i) in &claims {
+            tr2.absorb_u32(dom::MOSAIC, *i as u32);
+            tr2.absorb_fields(dom::MOSAIC, r_i);
+            tr2.absorb_field(dom::MOSAIC, *v_i);
+        }
+        let batch2 = prove_batch(&mut tr2, &layout, &g_bits, &claims);
+        let mut vt2 = Transcript::new("mpcs-mosaic-e2e");
+        vt2.absorb_bytes(dom::PCS, &cm);
+        for (i, r_i, v_i) in &claims {
+            vt2.absorb_u32(dom::MOSAIC, *i as u32);
+            vt2.absorb_fields(dom::MOSAIC, r_i);
+            vt2.absorb_field(dom::MOSAIC, *v_i);
+        }
+        verify_batch(&mut vt2, &layout, &claims, &batch2.round_msgs, batch2.v_G)
+            .expect("replay verifies");
+        assert!(!verify(
+            &params,
+            &cm,
+            &batch2.r_G,
+            batch2.v_G + K::ONE,
+            &proof,
+            &mut vt2
+        ));
+    }
+}
