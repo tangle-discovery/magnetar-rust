@@ -43,11 +43,15 @@ norm N(c) = c · conj(c) = c0^2 + c0·c1 + mu·c1^2 lies in K.
   c0^2 + c1^2 y^2 = c0^2 + c1^2 (y + mu) = (c0^2 + mu c1^2) + c1^2 y.
   Two K-squarings, one K-mul (mu·c1^2), one XOR.
 - mul (Karatsuba): (a0 + a1 y)(b0 + b1 y) =
-  (a0 b0 + mu·a1 b1) + ((a0 + a1)(b0 + b1) + a0 b0 + a1 b1)·y —
-  3 K-muls + 1 K-mul by the fixed constant mu (a shift-XOR fold over the 2
-  set bits of x^121 followed by reduction; or fold into a precomputed
-  16x256-byte LUT like squaring) + 4 XORs. GF(2)-linearity keeps everything
-  XOR-clean; no carries anywhere.
+  (a0 b0 + mu·a1 b1) + ((a0 + a1)(b0 + b1) + a0 b0)·y — the y^2 = y + mu
+  reduction contributes an a1 b1·y term, so the high coefficient is
+  a0 b1 + a1 b0 + a1 b1 = cross + a0 b0 (adding a1 b1 again, as in the
+  classic sketch cross + a0 b0 + a1 b1 + a1 b1, cancels; dropping the
+  reduction term as the earlier M1 sketch did is WRONG and was caught by
+  the naive cross-check) — 3 K-muls + 1 K-mul by the fixed constant mu
+  (a shift-XOR fold over the 2 set bits of x^121 followed by reduction;
+  or fold into a precomputed 16x256-byte LUT like squaring) + 3 XORs.
+  GF(2)-linearity keeps everything XOR-clean; no carries anywhere.
 - frobenius(k) in K' (k a multiple of the K-frobenius): c^(2^t) with t ≡ 0
   mod 128 acts on the coefficients and on y; since y^(2^t) = y + (something),
   the tower Frobenius is again coefficientwise K-frob plus an additive y-term
@@ -76,6 +80,9 @@ at most ~2x slower per factor, which the soundness ledger trade buys back.
 
 ## Door status
 
-M1: document only (this file). If activated: add `K256([u128;2])` ops in a
-new module following the same portable-first, CLMUL/LUT-accelerated,
-naive-cross-checked pattern used for K.
+IMPLEMENTED in `tower256.rs` (D6 escalation): `F256` over `K` with the mu
+above, cross-checked by the test-only naive `[u64; 4]` reference in
+`naive256.rs` (bit-by-bit GF(2^128) schoolbook + tower fold). Tr(mu) = 1 is
+asserted in tests (plus a GF(2)-linear-algebra no-root proof). Measured on
+the M1 fast path (clmul): F256 mul ~37 ns, square ~19 ns, inv ~260 ns —
+matching the estimate below.

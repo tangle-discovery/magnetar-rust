@@ -6,7 +6,7 @@
 //! generator. Prints ns/op per operation. The fold-into-sink pattern plus
 //! std::hint::black_box keeps the ops from being optimized away.
 
-use mfield::K;
+use mfield::{tower256::F256, K};
 use std::hint::black_box;
 use std::time::Instant;
 
@@ -35,6 +35,18 @@ fn main() {
     let mut rng = Xorshift128(0xC0FF_EE01_DEAD_BEEF_1234_5678_9ABC_DEF0);
     let a: Vec<K> = (0..n).map(|_| K(rng.next())).collect();
     let b: Vec<K> = (0..n).map(|_| K(rng.next())).collect();
+    let fa: Vec<F256> = (0..n)
+        .map(|_| F256 {
+            lo: K(rng.next()),
+            hi: K(rng.next()),
+        })
+        .collect();
+    let fb: Vec<F256> = (0..n)
+        .map(|_| F256 {
+            lo: K(rng.next()),
+            hi: K(rng.next()),
+        })
+        .collect();
 
     println!(
         "mfield bench: n={n} elements, clmul_available={}",
@@ -53,6 +65,29 @@ fn main() {
         |i| {
             let x = if a[i].is_zero() { K::ONE } else { a[i] };
             black_box(black_box(x).inv()).0
+        },
+        &mut sink,
+    );
+
+    let fold = |v: F256| v.lo.0 ^ v.hi.0;
+    bench(
+        "f256 mul",
+        n,
+        |i| fold(black_box(black_box(fa[i]).mul(black_box(fb[i])))),
+        &mut sink,
+    );
+    bench(
+        "f256 square",
+        n,
+        |i| fold(black_box(black_box(fa[i]).square())),
+        &mut sink,
+    );
+    bench(
+        "f256 inv",
+        n,
+        |i| {
+            let x = if fa[i].is_zero() { F256::ONE } else { fa[i] };
+            fold(black_box(black_box(x).inv()))
         },
         &mut sink,
     );
