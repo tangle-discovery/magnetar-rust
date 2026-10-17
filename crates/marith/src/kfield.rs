@@ -211,7 +211,6 @@ pub fn mul_naive(a: u128, b: u128) -> u128 {
     for i in 0..128 {
         if (a >> i) & 1 == 1 {
             // add b·x^i to the 255-bit accumulator
-            let b_lo = b;
             let b_hi = if i == 0 { 0 } else { b >> (128 - i) };
             lo ^= if i == 0 { b } else { b << i };
             hi ^= b_hi;

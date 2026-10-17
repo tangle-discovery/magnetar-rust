@@ -5,3 +5,4 @@
 //! Dependency DAG: `marith` depends ONLY on `mvm`.
 
 pub mod kfield;
+pub mod layout;
