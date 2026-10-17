@@ -107,8 +107,7 @@ mod tests {
     fn merkle_roundtrip_1_to_32_leaves_all_indices() {
         let mut rng = Rng::new(0xC0FFEE);
         for n in 1..=32usize {
-            let leaves: Vec<[u8; 32]> =
-                (0..n).map(|_| rng.bytes(32).try_into().unwrap()).collect();
+            let leaves: Vec<[u8; 32]> = (0..n).map(|_| rng.bytes(32).try_into().unwrap()).collect();
             let root = merkle_root(&leaves);
             for i in 0..n {
                 let path = merkle_open(&leaves, i);
@@ -124,15 +123,17 @@ mod tests {
         let v1: [u8; 32] = core::array::from_fn(|i| 200u8 + i as u8);
         let leaves = [v0, v1];
         let root = merkle_root(&leaves);
-        assert_eq!(root, merkle_node(&merkle_leaf(0, &v0), &merkle_leaf(1, &v1)));
+        assert_eq!(
+            root,
+            merkle_node(&merkle_leaf(0, &v0), &merkle_leaf(1, &v1))
+        );
     }
 
     #[test]
     fn merkle_rejects_tampering() {
         let mut rng = Rng::new(0xBADF00D);
         for n in [2usize, 3, 5, 8, 17, 32] {
-            let leaves: Vec<[u8; 32]> =
-                (0..n).map(|_| rng.bytes(32).try_into().unwrap()).collect();
+            let leaves: Vec<[u8; 32]> = (0..n).map(|_| rng.bytes(32).try_into().unwrap()).collect();
             let root = merkle_root(&leaves);
             for i in [0usize, n / 2, n - 1] {
                 let good_path = merkle_open(&leaves, i);
@@ -147,7 +148,10 @@ mod tests {
                 for d in 0..good_path.len() {
                     let mut bad_path = good_path.clone();
                     bad_path[d][0] ^= 1;
-                    assert!(!merkle_verify(&root, i, &leaves[i], &bad_path), "n={n} i={i} d={d}");
+                    assert!(
+                        !merkle_verify(&root, i, &leaves[i], &bad_path),
+                        "n={n} i={i} d={d}"
+                    );
                 }
 
                 // flipped value

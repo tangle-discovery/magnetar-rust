@@ -125,7 +125,12 @@ pub struct Shake256 {
 
 impl Shake256 {
     pub fn new() -> Self {
-        Shake256 { state: [0; 25], buf: [0; SHAKE256_RATE], pos: 0, squeezing: false }
+        Shake256 {
+            state: [0; 25],
+            buf: [0; SHAKE256_RATE],
+            pos: 0,
+            squeezing: false,
+        }
     }
 
     fn xor_buffer_into_state(&mut self) {
@@ -323,13 +328,21 @@ mod tests {
 
     #[test]
     fn shake256_more_independent_crosschecks() {
-        for msg in [&b""[..], b"abc", b"The quick brown fox jumps over the lazy dog"] {
+        for msg in [
+            &b""[..],
+            b"abc",
+            b"The quick brown fox jumps over the lazy dog",
+        ] {
             for out_len in [1usize, 32, 64, 200, 272, 273] {
                 let mut s = Shake256::new();
                 s.absorb(msg);
                 let mut out = vec![0u8; out_len];
                 s.squeeze(&mut out);
-                assert_eq!(hex(&out), hex(&shake256_indep(msg, out_len)), "msg={msg:?} n={out_len}");
+                assert_eq!(
+                    hex(&out),
+                    hex(&shake256_indep(msg, out_len)),
+                    "msg={msg:?} n={out_len}"
+                );
             }
         }
     }

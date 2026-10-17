@@ -38,7 +38,10 @@ impl Transcript {
         let mut buf = Vec::with_capacity(12 + domain.len());
         buf.extend_from_slice(b"MAGNETAR-TS");
         buf.extend_from_slice(domain.as_bytes());
-        Transcript { state: sha256(&buf), counter: 0 }
+        Transcript {
+            state: sha256(&buf),
+            counter: 0,
+        }
     }
 
     /// state = SHA-256(b"MAGNETAR-ABS" || dom_4be || u32_be(len) || data || old_state).
@@ -164,7 +167,8 @@ mod tests {
                         }
                         0 => t.absorb_field(dom::SHOUT, rng_k(&mut r)),
                         1 => {
-                            let vs: Vec<K> = (0..(r.next_u64() % 5)).map(|_| rng_k(&mut r)).collect();
+                            let vs: Vec<K> =
+                                (0..(r.next_u64() % 5)).map(|_| rng_k(&mut r)).collect();
                             t.absorb_fields(dom::MOSAIC, &vs);
                         }
                         v => t.absorb_u32(dom::ROUTER, v),

@@ -98,7 +98,12 @@ pub struct Sha256 {
 
 impl Sha256 {
     pub fn new() -> Self {
-        Sha256 { h: H0, buf: [0; 64], buf_len: 0, total_bytes: 0 }
+        Sha256 {
+            h: H0,
+            buf: [0; 64],
+            buf_len: 0,
+            total_bytes: 0,
+        }
     }
 
     pub fn update(&mut self, mut data: &[u8]) {
@@ -237,7 +242,10 @@ pub(crate) mod sha_ni {
     #[target_feature(enable = "sse4.1")]
     pub unsafe fn compress(state: &mut [u32; 8], block: &[u8; 64]) {
         // Byte-swap mask: lane i big-endian -> little-endian.
-        let mask = _mm_set_epi64x(0x0c0d_0e0f_0809_0a0b_u64 as i64, 0x0405_0607_0001_0203_u64 as i64);
+        let mask = _mm_set_epi64x(
+            0x0c0d_0e0f_0809_0a0b_u64 as i64,
+            0x0405_0607_0001_0203_u64 as i64,
+        );
 
         // Load state [a,b,c,d],[e,f,g,h]; rearrange to ABEF (state0) / CDGH (state1).
         let abcd = _mm_loadu_si128(state.as_ptr().cast());
@@ -360,7 +368,9 @@ pub(crate) mod tests {
     #[test]
     fn sha256_kat_two_block() {
         assert_eq!(
-            hex(&sha256(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq")),
+            hex(&sha256(
+                b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
+            )),
             "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
         );
     }
@@ -372,7 +382,9 @@ pub(crate) mod tests {
             let data = rng.bytes(len);
             let want = sha256(&data);
             for _case in 0..10 {
-                let mut splits: Vec<usize> = (0..len).map(|_| (rng.next_u64() as usize) % (len + 1)).collect();
+                let mut splits: Vec<usize> = (0..len)
+                    .map(|_| (rng.next_u64() as usize) % (len + 1))
+                    .collect();
                 splits.push(0);
                 splits.push(len);
                 splits.sort_unstable();
