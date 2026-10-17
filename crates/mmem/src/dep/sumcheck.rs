@@ -191,10 +191,23 @@ pub fn prove(
         let mut ys = vec![0u128; npts];
 
         for (pi, p) in inst.products.iter().enumerate() {
-            // Pre-collect folded factor views for this product.
-            let ftab: Vec<(&Vec<usize>, &Vec<K>)> = folded[pi]
+            // Pre-collect folded factor views for this product, with the
+            // gather plan for this round: (x_bit_pos or None, shifts, len).
+            // gathers[s] = the e-bit feeding the factor's remaining index bit s.
+            let ftab: Vec<(&Vec<K>, Option<usize>, Vec<usize>, usize)> = folded[pi]
                 .iter()
-                .map(|f| (&f.vars, &f.vals))
+                .map(|f| {
+                    let rem: Vec<usize> =
+                        f.vars.iter().copied().filter(|&u| u >= v).collect();
+                    let pos = rem.iter().position(|&u| u == v);
+                    let gathers: Vec<usize> = rem
+                        .iter()
+                        .enumerate()
+                        .filter(|(s, _)| Some(*s) != pos)
+                        .map(|(s, &u)| (u - v - 1) + (s << 16)) // pack shift+slot
+                        .collect();
+                    (&f.vals, pos, gathers, rem.len())
+                })
                 .collect();
             for j in 0..npts {
                 let x = sample_point(j);
@@ -206,34 +219,22 @@ pub fn prove(
                     for f in &p.factors {
                         let val = match f {
                             Factor::Table(_) | Factor::Eq { .. } => {
-                                let (fvars, vals) = ftab[ti];
-                                // Remaining vars of this factor at/above the
-                                // round variable (folding removed smaller ones).
-                                // Position p of v inside it, if present.
-                                let rem: Vec<usize> =
-                                    fvars.iter().copied().filter(|&u| u >= v).collect();
-                                match rem.iter().position(|&u| u == v) {
+                                let (vals, pos, gathers, rem_len) = (&ftab[ti].0, ftab[ti].1, &ftab[ti].2, ftab[ti].3);
+                                let mut idx: usize = 0;
+                                for g in gathers.iter().copied() {
+                                    if (e >> (g & 0xFFFF)) & 1 == 1 {
+                                        idx |= 1 << (g >> 16);
+                                    }
+                                }
+                                match pos {
                                     Some(p) => {
-                                        // children: X at bit p, bits > p from e
-                                        // (e bit t = var v+1+t).
-                                        let mut idx: usize = 1 << p;
-                                        for s in (p + 1)..rem.len() {
-                                            if (e >> (rem[s] - v - 1)) & 1 == 1 {
-                                                idx |= 1 << s;
-                                            }
-                                        }
-                                        let hi = vals[idx]; // X = 1 child
-                                        let lo = vals[idx ^ (1 << p)]; // X = 0 child
+                                        idx |= 1 << p;
+                                        let hi = vals[idx];
+                                        let lo = vals[idx ^ (1 << p)];
                                         add(lo, mul(x, add(hi, lo)))
                                     }
                                     None => {
-                                        // not containing v: gather all rem bits
-                                        let mut idx: usize = 0;
-                                        for (s, &u) in rem.iter().enumerate() {
-                                            if (e >> (u - v - 1)) & 1 == 1 {
-                                                idx |= 1 << s;
-                                            }
-                                        }
+                                        let _ = rem_len;
                                         vals[idx]
                                     }
                                 }

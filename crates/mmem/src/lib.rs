@@ -16,5 +16,7 @@ pub mod onehot;
 pub mod addr;
 pub mod twist;
 pub mod shout;
+pub mod router;
+pub mod tape;
 
 pub use claims::{PolyId, VirtualClaim};

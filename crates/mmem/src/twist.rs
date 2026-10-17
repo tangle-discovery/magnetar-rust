@@ -493,7 +493,7 @@ mod tests {
     use super::*;
     use crate::dep::transcript::RngSource;
 
-    fn synth_trace(a: usize, n: usize, p: usize, seed: u64) -> TwistTrace {
+    pub(crate) fn synth_trace(a: usize, n: usize, p: usize, seed: u64) -> TwistTrace {
         let mut s = seed;
         let mut nxt = || {
             s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
@@ -713,6 +713,106 @@ mod tests {
                 .expect("I1 verifies");
             check_twist_claims(&trace, &write_comps, &r_o, &r_j, true, &proof).expect("I1 claims ok");
             assert!(verify_val(d, a, n, &r_k, &r_j, add(value, 1), m0v, &proof, &mut RngSource::new(300)).is_err());
+        }
+    }
+}
+
+#[cfg(test)]
+mod m2_sweep_tests {
+    use super::tests::synth_trace;
+    use super::*;
+    use crate::dep::transcript::RngSource;
+
+    /// M2 sweep: full Twist identity round-trips at T = 2^8 .. 2^12 on random
+    /// consistent memories (a = 6, d = 2, p = 1), tamper-rejected at every size.
+    #[test]
+    fn twist_scale_sweep_2p8_to_2p12() {
+        for lg in 8..=12usize {
+            let (a, d, p) = (6usize, 2usize, 1usize);
+            let n = lg;
+            let trace = synth_trace(a, n, p, 1000 + lg as u64);
+            let read_comps: Vec<Vec<Component>> = (0..p)
+                .map(|s| trace.components(&trace.read_addrs[s], d))
+                .collect();
+            let write_comps = trace.components(&trace.write_addrs, d);
+            let mut prior = RngSource::new(0xD00D + lg as u64);
+            let r_o: Vec<K> = (0..ELL).map(|_| prior.challenge_field()).collect();
+            let r_j: Vec<K> = (0..n).map(|_| prior.challenge_field()).collect();
+            let r_k: Vec<K> = (0..a).map(|_| prior.challenge_field()).collect();
+            let wts = word_weights(&r_o);
+
+            // I2
+            let mut rv = vec![0u128; 1 << n];
+            for j in 0..(1usize << n) {
+                let v = trace.read_value(0, j);
+                let mut cw: K = 0;
+                for o in 0..ELL {
+                    if (v >> o) & 1 == 1 {
+                        cw = add(cw, wts[o]);
+                    }
+                }
+                rv[j] = cw;
+            }
+            let value = eval_mle(&rv, &r_j);
+            let proof = prove_read(&trace, &read_comps[0], &r_o, &r_j, value, &mut RngSource::new(1));
+            verify_read(d, a, n, &r_j, value, &proof, &mut RngSource::new(1))
+                .unwrap_or_else(|e| panic!("I2 n={} failed: {}", lg, e));
+            check_twist_claims(&trace, &read_comps[0], &r_o, &r_j, false, &proof)
+                .unwrap_or_else(|e| panic!("I2 claims n={} failed: {}", lg, e));
+            assert!(verify_read(d, a, n, &r_j, add(value, 1), &proof, &mut RngSource::new(1)).is_err());
+
+            // I3
+            let mut wv = vec![0u128; 1 << n];
+            for j in 0..(1usize << n) {
+                let v = trace.write_value(j);
+                let mut cw: K = 0;
+                for o in 0..ELL {
+                    if (v >> o) & 1 == 1 {
+                        cw = add(cw, wts[o]);
+                    }
+                }
+                wv[j] = cw;
+            }
+            let wvalue = eval_mle(&wv, &r_j);
+            let wproof = prove_write(&trace, &write_comps, &r_o, &r_j, wvalue, &mut RngSource::new(2));
+            verify_write(d, a, n, &r_j, wvalue, &wproof, &mut RngSource::new(2))
+                .unwrap_or_else(|e| panic!("I3 n={} failed: {}", lg, e));
+            check_twist_claims(&trace, &write_comps, &r_o, &r_j, false, &wproof)
+                .unwrap_or_else(|e| panic!("I3 claims n={} failed: {}", lg, e));
+
+            // I1
+            let vs_full = trace.compressed_history(&r_o);
+            let mut vv: K = 0;
+            for idx in 0..(1usize << (a + n)) {
+                let k = idx & ((1 << a) - 1);
+                let j = idx >> a;
+                let ek = eq(&r_k, &(0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect::<Vec<K>>());
+                let ej = eq(&r_j, &(0..n).map(|t| K::from(((j >> t) & 1) as u8)).collect::<Vec<K>>());
+                vv = add(vv, mul(mul(ek, ej), vs_full[idx]));
+            }
+            let mut m0v: K = 0;
+            for k in 0..(1usize << a) {
+                let sel: Vec<K> = (0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect();
+                let mut cw: K = 0;
+                for o in 0..ELL {
+                    if (trace.m0[k] >> o) & 1 == 1 {
+                        cw = add(cw, wts[o]);
+                    }
+                }
+                m0v = add(m0v, mul(eq(&r_k, &sel), cw));
+            }
+            let vproof = prove_val(&trace, &write_comps, &r_k, &r_o, &r_j, vv, m0v, &mut RngSource::new(3));
+            verify_val(d, a, n, &r_k, &r_j, vv, m0v, &vproof, &mut RngSource::new(3))
+                .unwrap_or_else(|e| panic!("I1 n={} failed: {}", lg, e));
+            check_twist_claims(&trace, &write_comps, &r_o, &r_j, true, &vproof)
+                .unwrap_or_else(|e| panic!("I1 claims n={} failed: {}", lg, e));
+            assert!(verify_val(d, a, n, &r_k, &r_j, add(vv, 1), m0v, &vproof, &mut RngSource::new(3)).is_err());
+
+            // aux tamper: flip one component bit → the component claim mismatches
+            let mut badcomp = write_comps.clone();
+            badcomp[0][5] = add(badcomp[0][5], 1);
+            assert!(check_twist_claims(&trace, &badcomp, &r_o, &r_j, true, &vproof).is_err()
+                || check_twist_claims(&trace, &badcomp, &r_o, &r_j, false, &wproof).is_err());
         }
     }
 }
