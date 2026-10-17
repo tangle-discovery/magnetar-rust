@@ -208,12 +208,12 @@ mod tests {
         let v1 = v22_violations(&s1w, &zc);
         let v2 = v22_violations(&dual.s2.mats, &zc);
         eprintln!("s1 violations (next_rows, bc_refs) = {v1:?}; s2 = {v2:?}");
-        assert!(convert_marith(&s1w, &zc).is_err(), "s1 still carries next_rows");
-        // s2 is gate-clean and CONVERTS today (the remap is live for it).
-        assert!(
-            convert_marith(&dual.s2.mats, &zc).is_ok(),
-            "s2 must convert (clean per the gate)"
-        );
+        // Since marith's v2.1 conversion landed, BOTH relations must be
+        // gate-clean and convert. This is the M3 wiring's standing invariant.
+        assert_eq!(v1, (0, 0), "s1 must be v2.1/v2.2 clean");
+        assert_eq!(v2, (0, 0), "s2 must be v2.1/v2.2 clean");
+        assert!(convert_marith(&s1w, &zc).is_ok());
+        assert!(convert_marith(&dual.s2.mats, &zc).is_ok());
     }
 
     #[test]
