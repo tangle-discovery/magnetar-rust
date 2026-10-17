@@ -335,8 +335,8 @@ pub use crate::simd::SimdProof;
 
 #[cfg(test)]
 mod tests {
-    use super::super::r1cs::{mat_from_entries, R1cs};
     use super::*;
+    use crate::r1cs::{mat_from_entries, R1cs};
     use crate::{PolyId, Segment};
     use crate::XorShift;
     use mfield::K as F;
@@ -355,7 +355,7 @@ mod tests {
     ///   first half of the rows, plus one XOR row (w0 + w1 = w2), rest zero;
     /// - fld: pack32 product row (w[0..32] * w[32..64] = w[64..128] packed) and
     ///   pack64 equality row (w[128..192] == w[192..256] packed), rest zero.
-    fn dual_system(log_q: usize, seed: u64) -> (DualRelations, Vec<Vec<F>>, Vec<Vec<F>>, SegmentLayout) {
+    pub(super) fn dual_system(log_q: usize, seed: u64) -> (DualRelations, Vec<Vec<F>>, Vec<Vec<F>>, SegmentLayout) {
         let w_vars = 512usize;
         let m = 2 * w_vars;
         let q = 1usize << log_q;
@@ -604,5 +604,122 @@ mod tests {
             SpartanError::BadLayout
         );
         let _ = rand_k(&mut XorShift::new(0));
+    }
+}
+
+#[cfg(test)]
+mod prop_tests {
+    use super::*;
+    use crate::{PolyId, Segment};
+    use crate::XorShift;
+    use mfield::K as F;
+
+    /// Property: random single-value tampering anywhere in a Virtual Spartan
+    /// proof (outer round of either relation, terminal, inner round, vW, any
+    /// segment value) always rejects, across dual-relation instances with
+    /// per-instance witnesses.
+    #[test]
+    fn random_virtual_tampering_always_rejects() {
+        for it in 0..6u64 {
+            let (dual, w_rows, x_rows, layout) = super::tests::dual_system(2, 500 + it);
+            assert!(dual.sat(&w_rows, &x_rows));
+            let seed = 91 + it;
+            let mut ts = XorShift::new(seed);
+            let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+            let mut rng = XorShift::new(7000 + it);
+            let delta = F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)) + F::ONE;
+            let mut bad = pf.clone();
+            let n_outer = bad.outer[0].len();
+            match rng.next_u64() % 6 {
+                0 => {
+                    let t = (rng.next_u64() & 1) as usize;
+                    let i = (rng.next_u64() as usize) % n_outer;
+                    let j = (rng.next_u64() as usize) % bad.outer[t][i].len();
+                    bad.outer[t][i][j] = bad.outer[t][i][j] + delta;
+                }
+                1 => {
+                    let t = (rng.next_u64() & 1) as usize;
+                    let mi = (rng.next_u64() as usize) % 3;
+                    bad.v[t][mi] = bad.v[t][mi] + delta;
+                }
+                2 => {
+                    let i = (rng.next_u64() as usize) % bad.inner.len();
+                    let j = (rng.next_u64() as usize) % bad.inner[i].len();
+                    bad.inner[i][j] = bad.inner[i][j] + delta;
+                }
+                3 => bad.v_w = bad.v_w + delta,
+                4 => {
+                    let i = (rng.next_u64() as usize) % bad.v_seg.len();
+                    bad.v_seg[i] = bad.v_seg[i] + delta;
+                }
+                _ => {
+                    // Sum-preserving outer tamper on the bin relation.
+                    bad.outer[0][0][0] = bad.outer[0][0][0] + delta;
+                    bad.outer[0][0][1] = bad.outer[0][0][1] + delta;
+                }
+            }
+            let mut ts = XorShift::new(seed);
+            assert!(
+                virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &bad).is_err(),
+                "virtual tamper accepted (iter {it})"
+            );
+        }
+    }
+
+    /// The eq-split identity holds for random rcol on random layouts: for a
+    /// bit-witness W, W_MLE(rinst, rcol) == sum_i eq(q_i, b_i) * Wi_MLE(rinst, r_i).
+    #[test]
+    fn segment_identity_random_points() {
+        use crate::poly::eq_points;
+        let mut rng = XorShift::new(31337);
+        let (s, log_cols, q, w_vars) = (2usize, 8usize, 4usize, 256usize);
+        let mut w_rows: Vec<Vec<F>> = Vec::new();
+        for _ in 0..q {
+            w_rows.push((0..w_vars).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect());
+        }
+        // 128 + 64 + 32 + 32 = 256 columns.
+        let layout = SegmentLayout::new(vec![
+            Segment { id: PolyId::Segment(0), log_len: 7, suffix: 0, padding: false },
+            Segment { id: PolyId::Segment(1), log_len: 6, suffix: 2, padding: false },
+            Segment { id: PolyId::Segment(2), log_len: 5, suffix: 6, padding: false },
+            Segment { id: PolyId::Segment(3), log_len: 5, suffix: 7, padding: false },
+        ])
+        .unwrap();
+        assert_eq!(layout.log_cols(), log_cols);
+        for _ in 0..8 {
+            let rinst: Vec<F> = (0..s)
+                .map(|_| F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)))
+                .collect();
+            let rcol: Vec<F> = (0..log_cols)
+                .map(|_| F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)))
+                .collect();
+            // Full W table, flat index u | (c << s).
+            let mut flat = vec![F::ZERO; q << log_cols];
+            for u in 0..q {
+                for c in 0..(1usize << log_cols) {
+                    flat[u | (c << s)] = w_rows[u][c];
+                }
+            }
+            let mut point = rinst.clone();
+            point.extend_from_slice(&rcol);
+            let v_full = crate::poly::mle_eval(&flat, &point);
+            let mut acc = F::ZERO;
+            for (i, seg) in layout.segments.iter().enumerate() {
+                let mut seg_flat = vec![F::ZERO; q << seg.log_len];
+                for u in 0..q {
+                    for l in 0..(1usize << seg.log_len) {
+                        seg_flat[u | (l << s)] = w_rows[u][layout.column(i, l)];
+                    }
+                }
+                let mut seg_point = rinst.clone();
+                seg_point.extend_from_slice(&rcol[..seg.log_len]);
+                let v_seg = crate::poly::mle_eval(&seg_flat, &seg_point);
+                let q_bits: Vec<F> = (0..(log_cols - seg.log_len))
+                    .map(|j| F::from_bool((seg.suffix >> j) & 1 == 1))
+                    .collect();
+                acc = acc + eq_points(&rcol[seg.log_len..], &q_bits) * v_seg;
+            }
+            assert_eq!(v_full, acc, "segment split identity failed");
+        }
     }
 }
