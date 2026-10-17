@@ -150,9 +150,12 @@ The register-shift expansion (§3) writes only x[rd] inside its block, so:
   forward, x0 shadow latch, or a one-row-earlier read). No ROM shape or
   semantics changes when it is decided: rows are identical either way.
 
-Register-shift block layouts (7 rows each, frozen shape 1 prologue + 6
-packed-select steps; the W forms substitute the sext32 row for the prologue
-or append it, per the §1.4 identities):
+Register-shift block layouts (frozen shape: 64-bit forms are 7 rows =
+1 prologue + 6 packed-select steps; the W forms are 6 rows = 1 sext32 row +
+5 packed-select steps, because W register shifts use the RISC-V spec's
+5-bit amount `SHAMT_W = rs2[4:0]` — "lower 5 bits of rs2", spike
+`RS2 & 0x1f` — mirroring the 5-bit W immediate encodings; rs2 bit 5 never
+participates in a W shift. Q3 resolution; consistent with §1.4's s <= 31):
 
 - SLL / SRL / SRA (kinds 0/1/2):
   1. `ALU{op=AND, imm_form=1, rd=x0, rs1=shift.rs2, imm=63}` — computes
