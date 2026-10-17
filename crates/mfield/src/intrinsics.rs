@@ -32,10 +32,10 @@ pub fn clmul_available() -> bool {
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "pclmulqdq")]
 unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
-    let xa = unsafe { _mm_set_epi64x(0, a as i64) };
-    let xb = unsafe { _mm_set_epi64x(0, b as i64) };
+    let xa = _mm_set_epi64x(0, a as i64);
+    let xb = _mm_set_epi64x(0, b as i64);
     // imm 0x00: multiply the low quadword of each register.
-    let p = unsafe { _mm_clmulepi64_si128(xa, xb, 0x00) };
+    let p = _mm_clmulepi64_si128(xa, xb, 0x00);
     let lo = unsafe { _mm_extract_epi64(p, 0) as u64 };
     let hi = unsafe { _mm_extract_epi64(p, 1) as u64 };
     (lo as u128) | ((hi as u128) << 64)

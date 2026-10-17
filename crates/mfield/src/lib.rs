@@ -68,7 +68,7 @@ impl K {
 
     #[inline]
     pub fn square(self) -> K {
-        self.mul(self)
+        K(frobenius::square(self.0))
     }
 
     /// XOR (addition in characteristic 2).
@@ -217,6 +217,8 @@ fn mul_small_87(a: u128) -> (u128, u128) {
 }
 
 pub mod intrinsics;
+
+mod frobenius;
 
 #[cfg(test)]
 mod tests {
