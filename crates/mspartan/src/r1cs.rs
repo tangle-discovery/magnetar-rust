@@ -2,11 +2,11 @@
 //! reduction with an outer sum-check over rows and an inner sum-check over
 //! columns.
 
-use crate::poly::{eq_points, eq_table, mle_eval};
-use crate::sumcheck::Products;
-use crate::sumcheck::ScVerifier;
+use crate::poly::{eq_points, mle_eval};
+use crate::sumcheck::{ScVerifier, SumcheckBuilder};
 use crate::{dom, ChallengeSource, SpartanError};
 use mfield::K;
+use mpoly::eq_table;
 
 /// Which constraint matrix.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -18,48 +18,30 @@ pub enum Mat {
 
 pub const MATS: [Mat; 3] = [Mat::A, Mat::B, Mat::C];
 
-// TODO(spartan): switch to mpoly::SparseMatrix when the mpoly branch merges
-// (same field shape; keep this local until then).
-/// Sparse m x n matrix, entries sorted by (row, col) with duplicates combined.
-#[derive(Clone, Debug)]
-pub struct SparseMat {
-    pub rows: usize,
-    pub cols: usize,
-    pub entries: Vec<(u32, u32, K)>,
+/// Sparse m x n matrix, entries sorted by (row, col) — mpoly's type.
+pub type SparseMat = mpoly::SparseMatrix;
+
+/// Build a SparseMat from unsorted entries; panics on out-of-range indices.
+pub fn mat_from_entries(rows: usize, cols: usize, entries: Vec<(u32, u32, K)>) -> SparseMat {
+    for &(r, c, _) in &entries {
+        assert!((r as usize) < rows, "row out of range");
+        assert!((c as usize) < cols, "col out of range");
+    }
+    let mut m = SparseMat::zero(rows, cols);
+    for (r, c, v) in entries {
+        m.add(r, c, v);
+    }
+    m
 }
 
-impl SparseMat {
-    pub fn zero(rows: usize, cols: usize) -> Self {
-        Self { rows, cols, entries: Vec::new() }
-    }
+/// Dense multiply, as an extension trait so call sites read `m.matvec(&z)`.
+pub trait SparseMatVec {
+    fn matvec(&self, z: &[K]) -> Vec<K>;
+    fn nnz(&self) -> usize;
+}
 
-    /// Build from unsorted entries; panics on out-of-range indices.
-    pub fn from_entries(rows: usize, cols: usize, entries: Vec<(u32, u32, K)>) -> Self {
-        for &(r, c, _) in &entries {
-            assert!((r as usize) < rows, "row out of range");
-            assert!((c as usize) < cols, "col out of range");
-        }
-        let mut entries = entries;
-        entries.sort_by_key(|&(r, c, _)| (r, c));
-        let mut out: Vec<(u32, u32, K)> = Vec::with_capacity(entries.len());
-        for (r, c, v) in entries {
-            if let Some(last) = out.last_mut() {
-                if last.0 == r && last.1 == c {
-                    last.2 = last.2 + v;
-                    continue;
-                }
-            }
-            out.push((r, c, v));
-        }
-        Self { rows, cols, entries: out }
-    }
-
-    pub fn nnz(&self) -> usize {
-        self.entries.len()
-    }
-
-    /// Dense multiply `M z`.
-    pub fn matvec(&self, z: &[K]) -> Vec<K> {
+impl SparseMatVec for mpoly::SparseMatrix {
+    fn matvec(&self, z: &[K]) -> Vec<K> {
         assert_eq!(z.len(), self.cols);
         let mut out = vec![K::ZERO; self.rows];
         for &(r, c, v) in &self.entries {
@@ -67,27 +49,8 @@ impl SparseMat {
         }
         out
     }
-
-    /// Multilinear extension evaluated at (rrow, rcol):
-    /// sum over nonzeros of v * eq(rrow,row) * eq(rcol,col).
-    pub fn eval(&self, rrow: &[K], rcol: &[K]) -> K {
-        assert_eq!(self.rows, 1 << rrow.len());
-        assert_eq!(self.cols, 1 << rcol.len());
-        let mut acc = K::ZERO;
-        for &(r, c, v) in &self.entries {
-            acc = acc + v * crate::poly::eq_eval(rrow, r as u64) * crate::poly::eq_eval(rcol, c as u64);
-        }
-        acc
-    }
-
-    /// Folded column vector: fold[c] = M(rrow, e_c), as a table over columns.
-    pub fn eval_row_fold(&self, rrow: &[K]) -> Vec<K> {
-        assert_eq!(self.rows, 1 << rrow.len());
-        let mut fold = vec![K::ZERO; self.cols];
-        for &(r, c, v) in &self.entries {
-            fold[c as usize] = fold[c as usize] + v * crate::poly::eq_eval(rrow, r as u64);
-        }
-        fold
+    fn nnz(&self) -> usize {
+        self.entries.len()
     }
 }
 
@@ -240,7 +203,7 @@ impl R1cs {
         // products [[Az,Bz,eq],[Cz,eq]], degree 3.
         // Note: for a cheating prover the outer claim 0 may be false; the
         // protocol runs mechanically and the verifier rejects.
-        let mut eng = Products::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
+        let mut eng = SumcheckBuilder::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
         let mut outer = Vec::with_capacity(log_m);
         let mut rx = Vec::with_capacity(log_m);
         for _ in 0..log_m {
@@ -258,7 +221,7 @@ impl R1cs {
         // Step 5: inner sum-check h(y) = (A + r*B + r^2*C)(rx,y) * z(y) = c,
         // degree 2.
         let m_fold = self.batched_row_fold(&rx, r);
-        let mut eng2 = Products::new(vec![vec![m_fold, z]]);
+        let mut eng2 = SumcheckBuilder::new(vec![vec![m_fold, z]]);
         debug_assert_eq!(eng2.total(), c);
         let mut inner = Vec::with_capacity(log_m);
         let mut ry = Vec::with_capacity(log_m);
@@ -344,14 +307,35 @@ mod tests {
         F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
     }
 
+    /// Evaluate a coefficient-form round polynomial at X = x.
+    fn eval_coeffs(coeffs: &[F], x: F) -> F {
+        let mut acc = F::ZERO;
+        let mut xp = F::ONE;
+        for &c in coeffs {
+            acc = acc + c * xp;
+            xp = xp * x;
+        }
+        acc
+    }
+
+    /// Assert a coefficient-form round message equals the independently
+    /// computed evaluations p(0..=deg) (a deg <= 3 poly is determined by them).
+    fn assert_round_msg(coeffs: &[F], evals: &[F], what: &str) {
+        assert_eq!(coeffs.len(), evals.len(), "{what} length");
+        for (j, &e) in evals.iter().enumerate() {
+            let xj = F::from_u64(j as u64);
+            assert_eq!(eval_coeffs(coeffs, xj), e, "{what} at X={j}");
+        }
+    }
+
     /// 4x4 toy system, z = [w0, 1, w1, x0]:
     ///   row 0: w0 * w0 = w0        (booleanity)
     ///   row 1: (w0+w1) * 1 = x0    (xor made public)
     ///   rows 2,3: 0 = 0
     fn toy() -> R1cs {
-        let a = SparseMat::from_entries(4, 4, vec![(0, 0, F::ONE), (1, 0, F::ONE), (1, 2, F::ONE)]);
-        let b = SparseMat::from_entries(4, 4, vec![(0, 0, F::ONE), (1, 1, F::ONE)]);
-        let c = SparseMat::from_entries(4, 4, vec![(0, 0, F::ONE), (1, 3, F::ONE)]);
+        let a = mat_from_entries(4, 4, vec![(0, 0, F::ONE), (1, 0, F::ONE), (1, 2, F::ONE)]);
+        let b = mat_from_entries(4, 4, vec![(0, 0, F::ONE), (1, 1, F::ONE)]);
+        let c = mat_from_entries(4, 4, vec![(0, 0, F::ONE), (1, 3, F::ONE)]);
         R1cs::new(a, b, c, 2, 1).unwrap()
     }
 
@@ -453,14 +437,14 @@ mod tests {
                 bent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
             }
         }
-        let a = SparseMat::from_entries(m, m, aent);
-        let b = SparseMat::from_entries(m, m, bent);
+        let a = mat_from_entries(m, m, aent);
+        let b = mat_from_entries(m, m, bent);
         let az = a.matvec(&z);
         let bz = b.matvec(&z);
         // Cz = Az ∘ Bz via the constant column z[1] = 1.
         let cent: Vec<(u32, u32, F)> =
             (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
-        let c = SparseMat::from_entries(m, m, cent);
+        let c = mat_from_entries(m, m, cent);
         let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
         let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
         let x: Vec<F> = (1..m / 2).map(|j| z[2 * j + 1]).collect();
@@ -512,11 +496,12 @@ mod tests {
         let az = r.a.matvec(&z);
         let bz = r.b.matvec(&z);
         let cz = r.c.matvec(&z);
-        let eqt = crate::poly::eq_table(tau);
+        let eqt = mpoly::eq_table(tau);
         let n = r.m();
 
-        // Outer round-1 polynomial, degree 3, recomputed directly:
-        // c_j = sum_{i<n/2} eq_j*(az_j*bz_j - cz_j) with tables bound at var0 = j.
+        // Outer round-1 message, degree 3, recomputed directly: p(j) = sum
+        // over the remaining cube with var0 bound to the field element j.
+        let mut outer_evals = Vec::new();
         for j in 0..=3u64 {
             let xj = F::from_u64(j);
             let om = F::ONE - xj;
@@ -528,8 +513,9 @@ mod tests {
                 let eqj = eqt[2 * i] * om + eqt[2 * i + 1] * xj;
                 acc = acc + eqj * (azj * bzj - czj);
             }
-            assert_eq!(acc, pf.outer[0][j as usize], "outer c_{j}");
+            outer_evals.push(acc);
         }
+        assert_round_msg(&pf.outer[0], &outer_evals, "outer round 1");
         // Outer total is 0 (satisfiable) by direct cube sum.
         let total: F = (0..n).map(|i| eqt[i] * (az[i] * bz[i] - cz[i])).fold(F::ZERO, |s, v| s + v);
         assert_eq!(total, F::ZERO);
@@ -539,8 +525,9 @@ mod tests {
         assert_eq!(pf.v[1], crate::poly::mle_eval(&bz, rx));
         assert_eq!(pf.v[2], crate::poly::mle_eval(&cz, rx));
 
-        // Inner round-1 polynomial, degree 2, recomputed directly.
+        // Inner round-1 message, degree 2, recomputed directly.
         let m_fold = r.batched_row_fold(rx, rbatch);
+        let mut inner_evals = Vec::new();
         for j in 0..=2u64 {
             let xj = F::from_u64(j);
             let om = F::ONE - xj;
@@ -550,8 +537,9 @@ mod tests {
                 let zj = z[2 * i] * om + z[2 * i + 1] * xj;
                 acc = acc + mj * zj;
             }
-            assert_eq!(acc, pf.inner[0][j as usize], "inner c_{j}");
+            inner_evals.push(acc);
         }
+        assert_round_msg(&pf.inner[0], &inner_evals, "inner round 1");
         // Inner total equals c = vA + r*vB + r^2*vC by direct cube sum.
         let c_expect = pf.v[0] + rbatch * pf.v[1] + rbatch.square() * pf.v[2];
         let inner_total: F = (0..n).map(|i| m_fold[i] * z[i]).fold(F::ZERO, |s, v| s + v);

@@ -48,6 +48,9 @@ name = "mspartan"
 version = "0.1.0"
 dependencies = [
  "mfield",
+ "mhash",
+ "mpoly",
+ "msumcheck",
 ]
 
 [[package]]

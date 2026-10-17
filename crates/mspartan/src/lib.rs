@@ -33,12 +33,16 @@ pub use simd::{SimdClaim, SimdProof, SimdR1cs};
 pub use virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify, DualRelations, Rel, VirtualProof};
 
 /// Fiat–Shamir challenge source. Deliberately the same shape as msumcheck's so
-/// a later unify is trivial. Tests use a deterministic xorshift source until
-/// mhash lands.
-// TODO(spartan): add `impl ChallengeSource for mhash::Transcript` + one
-// cross-test once the mhash branch merges.
+/// a later unify is trivial.
 pub trait ChallengeSource {
     fn challenge_field(&mut self, dom: u32) -> K;
+}
+
+/// mhash transcripts are challenge sources.
+impl ChallengeSource for mhash::Transcript {
+    fn challenge_field(&mut self, dom: u32) -> K {
+        mhash::Transcript::challenge_field(self, dom)
+    }
 }
 
 /// Challenge domain separators (stable, wire-relevant).
@@ -100,28 +104,7 @@ impl core::fmt::Display for SpartanError {
 
 impl std::error::Error for SpartanError {}
 
-// TODO(spartan): switch to mpoly::PolyId when the mpoly branch merges
-// (identical shape; this mirror exists so the swap is a one-line change).
-/// Identifier of a polynomial a virtual evaluation claim refers to.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum PolyId {
-    Segment(u32),
-    Aux(u32),
-    MosaicG(u32),
-    Rom(u32),
-    Ram0,
-    Packed(u32),
-}
-
-// TODO(spartan): switch to mpoly::VirtualClaim when the mpoly branch merges.
-/// A virtual evaluation claim (paper Definition 5): `value` is the claimed
-/// evaluation of the named polynomial's multilinear extension at `point`.
-#[derive(Clone, PartialEq, Eq, Debug)]
-pub struct VirtualClaim {
-    pub poly: PolyId,
-    pub point: Vec<K>,
-    pub value: K,
-}
+pub use mpoly::{PolyId, VirtualClaim};
 
 /// One segment of the witness column space: an aligned subcube consisting of
 /// the columns whose index has the fixed `suffix` in its high bits, with the
@@ -195,11 +178,10 @@ impl SegmentLayout {
     }
 }
 
-// TODO(spartan): switch to mpoly::{eq_table, eq_eval, eq_bind, mle_eval,
-// mle_bind, mle_bind_all, fold_table} when the mpoly branch merges; the
-// functions below mirror those signatures.
 pub(crate) mod poly {
     use mfield::K;
+
+    pub(crate) use mpoly::mle_eval;
 
     #[inline]
     pub(crate) fn eq_ab(a: K, b: K) -> K {
@@ -207,6 +189,7 @@ pub(crate) mod poly {
     }
 
     /// eq(a, b) for two field points of equal length.
+    // TODO(spartan): move to mpoly (eq_points/eq_ab are missing there).
     pub(crate) fn eq_points(a: &[K], b: &[K]) -> K {
         assert_eq!(a.len(), b.len());
         let mut acc = K::ONE;
@@ -215,165 +198,12 @@ pub(crate) mod poly {
         }
         acc
     }
-
-    /// eq(r, x) table over the Boolean cube, var j of the index <-> r[j] (var0 = LSB).
-    pub(crate) fn eq_table(r: &[K]) -> Vec<K> {
-        let mut t = vec![K::ONE];
-        for &ri in r {
-            let e0 = K::ONE - ri;
-            let half = t.len();
-            let mut next = vec![K::ZERO; half * 2];
-            for i in 0..half {
-                next[i] = t[i] * e0;
-                next[i + half] = t[i] * ri;
-            }
-            t = next;
-        }
-        t
-    }
-
-    /// eq(r, x) for a Boolean `x` packed in the low bits of a u64.
-    pub(crate) fn eq_eval(r: &[K], x: u64) -> K {
-        let mut acc = K::ONE;
-        for (i, &ri) in r.iter().enumerate() {
-            if (x >> i) & 1 == 1 {
-                acc = acc * ri;
-            } else {
-                acc = acc * (K::ONE - ri);
-            }
-        }
-        acc
-    }
-
-    /// In-place fold of variable 0 (LSB): t'[i] = t[2i]*(1-r) + t[2i+1]*r.
-    pub(crate) fn mle_bind(table: &mut Vec<K>, r: K) {
-        let half = table.len() / 2;
-        for i in 0..half {
-            let a = table[2 * i];
-            let b = table[2 * i + 1];
-            table[i] = a * (K::ONE - r) + b * r;
-        }
-        table.truncate(half);
-    }
-
-    pub(crate) fn mle_bind_all(table: &mut Vec<K>, point: &[K]) {
-        for &r in point {
-            mle_bind(table, r);
-        }
-    }
-
-    /// Evaluate the multilinear extension of `table` at `point` (LSB-first).
-    pub(crate) fn mle_eval(table: &[K], point: &[K]) -> K {
-        assert_eq!(table.len(), 1usize << point.len());
-        let mut t = table.to_vec();
-        mle_bind_all(&mut t, point);
-        t[0]
-    }
 }
 
-// TODO(spartan): switch to msumcheck::{SumcheckBuilder, SumcheckVerifier} when
-// the msumcheck branch merges; the types below mirror those APIs.
 pub(crate) mod sumcheck {
     use mfield::K;
 
-    /// Proves sum_{b in {0,1}^v} SUM_j PROD_i f_{j,i}(b) = c for products of
-    /// factor tables, all of length 2^v. Spartan outer is products
-    /// [[Az,Bz,eq],[Cz,eq]] (degree 3); Spartan inner is [[m_fold,z_fold]]
-    /// (degree 2).
-    pub(crate) struct Products {
-        products: Vec<Vec<Vec<K>>>,
-    }
-
-    impl Products {
-        pub(crate) fn new(products: Vec<Vec<Vec<K>>>) -> Self {
-            assert!(!products.is_empty());
-            let n = products[0][0].len();
-            assert!(n >= 2 && n.is_power_of_two());
-            for p in &products {
-                assert!(!p.is_empty());
-                for f in p {
-                    assert_eq!(f.len(), n);
-                }
-            }
-            Self { products }
-        }
-
-        fn len(&self) -> usize {
-            self.products[0][0].len()
-        }
-
-        pub(crate) fn max_degree(&self) -> usize {
-            self.products.iter().map(|p| p.len()).max().unwrap()
-        }
-
-        /// The claimed (and true, for an honest prover) total sum.
-        pub(crate) fn total(&self) -> K {
-            let n = self.len();
-            let mut acc = K::ZERO;
-            for i in 0..n {
-                for p in &self.products {
-                    let mut m = K::ONE;
-                    for f in p {
-                        m = m * f[i];
-                    }
-                    acc = acc + m;
-                }
-            }
-            acc
-        }
-
-        /// Round message: evaluations [p(0)..p(deg)] of the round polynomial
-        /// in variable 0 at the integer points 0..=deg (the verifier folds by
-        /// Lagrange interpolation).
-        pub(crate) fn round_polynomial(&mut self) -> Vec<K> {
-            let n = self.len();
-            assert!(n >= 2);
-            let deg = self.max_degree();
-            let mut coeffs = vec![K::ZERO; deg + 1];
-            for (j, c) in coeffs.iter_mut().enumerate() {
-                let x = K::from_u64(j as u64);
-                let one_minus = K::ONE - x;
-                let mut acc = K::ZERO;
-                for i in 0..n / 2 {
-                    let mut psum = K::ZERO;
-                    for p in &self.products {
-                        let mut m = K::ONE;
-                        for f in p {
-                            m = m * (f[2 * i] * one_minus + f[2 * i + 1] * x);
-                        }
-                        psum = psum + m;
-                    }
-                    acc = acc + psum;
-                }
-                *c = acc;
-            }
-            coeffs
-        }
-
-        /// Bind variable 0 to `r`.
-        pub(crate) fn bind(&mut self, r: K) {
-            for p in self.products.iter_mut() {
-                for f in p.iter_mut() {
-                    let half = f.len() / 2;
-                    for i in 0..half {
-                        let a = f[2 * i];
-                        let b = f[2 * i + 1];
-                        f[i] = a * (K::ONE - r) + b * r;
-                    }
-                    f.truncate(half);
-                }
-            }
-        }
-
-        /// Per product, the remaining scalar of every factor.
-        pub(crate) fn finish(self) -> Vec<Vec<K>> {
-            assert_eq!(self.len(), 1);
-            self.products
-                .into_iter()
-                .map(|p| p.into_iter().map(|mut f| f.pop().unwrap()).collect())
-                .collect()
-        }
-    }
+    pub(crate) use msumcheck::SumcheckBuilder;
 
     /// Verifier state machine: running claim + sampled challenges.
     pub(crate) struct ScVerifier {
@@ -386,37 +216,32 @@ pub(crate) mod sumcheck {
             Self { claimed, challenges: Vec::new() }
         }
 
-        /// Check `poly` has exactly deg+1 evaluations and that the sum-check
-        /// identity p(0) + p(1) == running claim holds.
+        /// Check `poly` has exactly deg+1 monomial coefficients and the
+        /// sum-check identity p(0) + p(1) == running claim. In char 2 with
+        /// p(X) = SUM c_j X^j this is SUM_{j>=1} c_j == claimed (c_0 cancels).
+        /// Mirrors msumcheck::SumcheckVerifier::round.
         pub(crate) fn verify_sum(&self, poly: &[K], deg: usize) -> Result<(), crate::SpartanError> {
             if poly.len() != deg + 1 {
                 return Err(crate::SpartanError::DegreeTooHigh);
             }
-            if poly[0] + poly[1] != self.claimed {
+            let mut s = K::ZERO;
+            for &c in poly.iter().skip(1) {
+                s = s + c;
+            }
+            if s != self.claimed {
                 return Err(crate::SpartanError::RoundSumMismatch);
             }
             Ok(())
         }
 
         /// Fold the running claim with an externally supplied challenge:
-        /// claimed <- p(r) by Lagrange interpolation over the evaluations
-        /// p(0)..p(deg) at the integer points 0..=deg.
+        /// claimed <- p(r) = SUM_j c_j r^j.
         pub(crate) fn fold(&mut self, poly: &[K], r: K) {
-            let n = poly.len();
             let mut acc = K::ZERO;
-            for j in 0..n {
-                let xj = K::from_u64(j as u64);
-                let mut num = K::ONE;
-                let mut den = K::ONE;
-                for k in 0..n {
-                    if k == j {
-                        continue;
-                    }
-                    let xk = K::from_u64(k as u64);
-                    num = num * (r + xk);
-                    den = den * (xj + xk);
-                }
-                acc = acc + poly[j] * num * den.inv();
+            let mut rp = K::ONE;
+            for &c in poly {
+                acc = acc + c * rp;
+                rp = rp * r;
             }
             self.claimed = acc;
             self.challenges.push(r);
@@ -481,6 +306,7 @@ impl ChallengeSource for XorShift {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use mpoly::{eq_eval, eq_table};
 
     #[test]
     fn layout_partition() {
@@ -534,14 +360,14 @@ mod tests {
         use mfield::K as F;
         // eq table over r, evaluated at Boolean points, equals eq_eval.
         let r = vec![F(0x1234), F(0x5678), F(0x9abc)];
-        let t = poly::eq_table(&r);
+        let t = eq_table(&r);
         for x in 0..8u64 {
             let mut direct = F::ONE;
             for (i, &ri) in r.iter().enumerate() {
                 direct = direct * poly::eq_ab(ri, F::from_bool((x >> i) & 1 == 1));
             }
             assert_eq!(t[x as usize], direct);
-            assert_eq!(poly::eq_eval(&r, x), direct);
+            assert_eq!(eq_eval(&r, x), direct);
         }
         // mle_eval of a table at a Boolean point is the table entry.
         let tab: Vec<F> = (0..8u128).map(F).collect();
@@ -549,7 +375,7 @@ mod tests {
         // eq_points(a, b) == fold of eq_table(a) at b.
         let a = vec![F(0x1111), F(0x2222)];
         let b = vec![F(0x3333), F(0x4444)];
-        let ta = poly::eq_table(&a);
+        let ta = eq_table(&a);
         assert_eq!(poly::eq_points(&a, &b), poly::mle_eval(&ta, &b));
     }
 }

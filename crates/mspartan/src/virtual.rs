@@ -2,12 +2,13 @@
 //! relations (bin over F2 coefficients, fld over K) sharing one bit-valued
 //! witness W to per-segment virtual evaluation claims.
 
-use crate::poly::{eq_points, eq_table, mle_eval};
+use crate::poly::{eq_points, mle_eval};
 use crate::r1cs::MATS;
 use crate::simd::{fold_instances, SimdR1cs};
-use crate::sumcheck::{Products, ScVerifier};
+use crate::sumcheck::{ScVerifier, SumcheckBuilder};
 use crate::{dom, ChallengeSource, SegmentLayout, SpartanError, VirtualClaim};
 use mfield::K;
+use mpoly::eq_table;
 
 /// The two relations. Bin = F2-coefficient relation over witness bits;
 /// fld = K-coefficient relation (packing rows).
@@ -101,7 +102,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         let rel = dual.rel(t);
         let [az, bz, cz] = rel.block_tables(&z);
         let eqt = eq_table(if t == Rel::Bin { &tau_bin } else { &tau_fld });
-        let eng = Products::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
+        let eng = SumcheckBuilder::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
         engines.push(eng);
     }
     let mut outer: [Vec<Vec<K>>; 2] = [Vec::with_capacity(n), Vec::with_capacity(n)];
@@ -167,7 +168,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             }
         }
     }
-    let mut eng = Products::new(vec![vec![m_batch, z_fold]]);
+    let mut eng = SumcheckBuilder::new(vec![vec![m_batch, z_fold]]);
     debug_assert_eq!(eng.total(), vstar);
     let mut inner = Vec::with_capacity(log_m);
     let mut ry: Vec<K> = Vec::with_capacity(log_m);
@@ -334,7 +335,7 @@ pub use crate::simd::SimdProof;
 
 #[cfg(test)]
 mod tests {
-    use super::super::r1cs::{R1cs, SparseMat};
+    use super::super::r1cs::{mat_from_entries, R1cs};
     use super::*;
     use crate::{PolyId, Segment};
     use crate::XorShift;
@@ -372,9 +373,9 @@ mod tests {
         bb.push((w_vars as u32, 1, F::ONE));
         bc.push((w_vars as u32, 4, F::ONE));
         let bin_mat = R1cs::new(
-            SparseMat::from_entries(m, m, ba),
-            SparseMat::from_entries(m, m, bb),
-            SparseMat::from_entries(m, m, bc),
+            mat_from_entries(m, m, ba),
+            mat_from_entries(m, m, bb),
+            mat_from_entries(m, m, bc),
             w_vars,
             w_vars - 1,
         )
@@ -396,9 +397,9 @@ mod tests {
         }
         fb.push((1, 1, F::ONE)); // constant column
         let fld_mat = R1cs::new(
-            SparseMat::from_entries(m, m, fa),
-            SparseMat::from_entries(m, m, fb),
-            SparseMat::from_entries(m, m, fc),
+            mat_from_entries(m, m, fa),
+            mat_from_entries(m, m, fb),
+            mat_from_entries(m, m, fc),
             w_vars,
             w_vars - 1,
         )

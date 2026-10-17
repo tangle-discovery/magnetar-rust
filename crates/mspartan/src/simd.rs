@@ -4,12 +4,12 @@
 //! base columns only, using the block-diagonal identity
 //! (I_q ⊗ M)((rinst,rrow),(u,y)) = eq(rinst,u) · M(rrow,y).
 
-use crate::poly::{eq_points, eq_table, mle_eval};
-use crate::r1cs::R1cs;
-use crate::sumcheck::Products;
-use crate::sumcheck::ScVerifier;
+use crate::poly::{eq_points, mle_eval};
+use crate::r1cs::{R1cs, SparseMatVec as _};
+use crate::sumcheck::{ScVerifier, SumcheckBuilder};
 use crate::{dom, ChallengeSource, SpartanError};
 use mfield::K;
+use mpoly::eq_table;
 
 /// SIMD R1CS: `base` applied to q = 2^log_q instance-witness pairs.
 #[derive(Clone, Debug)]
@@ -129,7 +129,7 @@ impl SimdR1cs {
         // Outer sum-check over the block-diagonal rows: products [[Az,Bz,eq],[Cz,eq]].
         // Note: for a cheating prover the outer claim 0 may be false; the
         // protocol runs mechanically and the verifier rejects.
-        let mut eng = Products::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
+        let mut eng = SumcheckBuilder::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
         let mut outer = Vec::with_capacity(n);
         let mut rx = Vec::with_capacity(n);
         for _ in 0..n {
@@ -149,7 +149,7 @@ impl SimdR1cs {
         // the base columns only, against the folded z vector.
         let z_fold = fold_instances(&z, rinst);
         let m_fold = self.base.batched_row_fold(rrow, r);
-        let mut eng2 = Products::new(vec![vec![m_fold, z_fold]]);
+        let mut eng2 = SumcheckBuilder::new(vec![vec![m_fold, z_fold]]);
         debug_assert_eq!(eng2.total(), c);
         let mut inner = Vec::with_capacity(self.base.log_m);
         let mut ry = Vec::with_capacity(self.base.log_m);
@@ -219,7 +219,7 @@ impl SimdR1cs {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::r1cs::{Mat, SparseMat};
+    use crate::r1cs::{mat_from_entries, Mat};
     use crate::XorShift;
     use mfield::K as F;
 
@@ -237,6 +237,24 @@ mod tests {
 
     fn rand_k(rng: &mut XorShift) -> F {
         F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
+    }
+
+    fn eval_coeffs(coeffs: &[F], x: F) -> F {
+        let mut acc = F::ZERO;
+        let mut xp = F::ONE;
+        for &c in coeffs {
+            acc = acc + c * xp;
+            xp = xp * x;
+        }
+        acc
+    }
+
+    fn assert_round_msg(coeffs: &[F], evals: &[F], what: &str) {
+        assert_eq!(coeffs.len(), evals.len(), "{what} length");
+        for (j, &e) in evals.iter().enumerate() {
+            let xj = F::from_u64(j as u64);
+            assert_eq!(eval_coeffs(coeffs, xj), e, "{what} at X={j}");
+        }
     }
 
     /// Shared structure satisfiable by many DIFFERENT bit witnesses:
@@ -270,9 +288,9 @@ mod tests {
             bent.push((row, 1, F::ONE)); // constant column z[1] = 1
             cent.push((row, k as u32, F::ONE));
         }
-        let a = SparseMat::from_entries(m, m, aent);
-        let b = SparseMat::from_entries(m, m, bent);
-        let c = SparseMat::from_entries(m, m, cent);
+        let a = mat_from_entries(m, m, aent);
+        let b = mat_from_entries(m, m, bent);
+        let c = mat_from_entries(m, m, cent);
         R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap()
     }
 
@@ -348,13 +366,13 @@ mod tests {
                 bent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
             }
         }
-        let a = SparseMat::from_entries(m, m, aent);
-        let b = SparseMat::from_entries(m, m, bent);
+        let a = mat_from_entries(m, m, aent);
+        let b = mat_from_entries(m, m, bent);
         let az = a.matvec(&z);
         let bz = b.matvec(&z);
         let cent: Vec<(u32, u32, F)> =
             (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
-        let c = SparseMat::from_entries(m, m, cent);
+        let c = mat_from_entries(m, m, cent);
         let base = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
         let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
         let x: Vec<F> = (1..m / 2).map(|j| z[2 * j + 1]).collect();
@@ -434,7 +452,8 @@ mod tests {
         let eqt = eq_table(tau);
         let bn = simd.q() * m;
 
-        // Outer round-1 message.
+        // Outer round-1 message, recomputed directly.
+        let mut outer_evals = Vec::new();
         for j in 0..=3u64 {
             let xj = F::from_u64(j);
             let om = F::ONE - xj;
@@ -446,8 +465,9 @@ mod tests {
                 let eqj = eqt[2 * i] * om + eqt[2 * i + 1] * xj;
                 acc = acc + eqj * (azj * bzj - czj);
             }
-            assert_eq!(acc, pf.outer[0][j as usize], "outer c_{j}");
+            outer_evals.push(acc);
         }
+        assert_round_msg(&pf.outer[0], &outer_evals, "outer round 1");
         // Outer total is zero by direct cube sum (all instances satisfied).
         let total: F = (0..bn)
             .map(|i| eqt[i] * (az[i] * bz[i] - cz[i]))
@@ -457,6 +477,7 @@ mod tests {
         // Inner round-1 message: z folded at rinst, matrices folded at rrow.
         let z_fold = fold_instances(&z, rinst);
         let m_fold = base.batched_row_fold(rrow, rbatch);
+        let mut inner_evals = Vec::new();
         for j in 0..=2u64 {
             let xj = F::from_u64(j);
             let om = F::ONE - xj;
@@ -466,8 +487,9 @@ mod tests {
                 let zj = z_fold[2 * i] * om + z_fold[2 * i + 1] * xj;
                 acc = acc + mj * zj;
             }
-            assert_eq!(acc, pf.inner[0][j as usize], "inner c_{j}");
+            inner_evals.push(acc);
         }
+        assert_round_msg(&pf.inner[0], &inner_evals, "inner round 1");
         let c_expect = pf.v[0] + rbatch * pf.v[1] + rbatch.square() * pf.v[2];
         let inner_total: F = (0..m).map(|i| m_fold[i] * z_fold[i]).fold(F::ZERO, |s, v| s + v);
         assert_eq!(inner_total, c_expect);
