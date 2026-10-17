@@ -58,4 +58,9 @@ done
 echo "== workload tests (reference interpreter vs independent spec) =="
 cargo test -p normalize --release --test interp_workloads
 
+if [[ -f "crates/mvm/tests/workloads.rs" ]] && grep -q 'pub fn run' crates/mvm/src/interp.rs 2>/dev/null; then
+  echo "== workload tests (mvm loader+interpreter) =="
+  cargo test -p mvm --release --test workloads
+fi
+
 echo "== all guests built and verified =="

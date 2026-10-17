@@ -117,7 +117,8 @@ pub const OP_LOAD: u32 = 0x03;
 pub const OP_STORE: u32 = 0x23;
 pub const OP_IMM: u32 = 0x13;
 pub const OP: u32 = 0x33;
-pub const OP32: u32 = 0x1b;
+pub const OP32: u32 = 0x3b;
+pub const OP_IMM32: u32 = 0x1b;
 pub const OP_FENCE: u32 = 0x0f;
 pub const OP_SYSTEM: u32 = 0x73;
 
@@ -191,6 +192,15 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
                 }
             }
         }
+        OP_IMM32 => {
+            // ADDIW, SLLIW, SRLIW, SRAIW
+            match f3 {
+                0 => Ok(()),
+                1 if f7 == 0 => Ok(()),
+                5 if f7 == 0 || f7 == 0x20 => Ok(()),
+                _ => Err(format!("OP-IMM-32 funct3={f3} funct7={f7:#x} is illegal")),
+            }
+        }
         OP32 => {
             if f7 == 1 {
                 let name = match f3 {
@@ -248,6 +258,9 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
     let c = ch as u32;
     let q = c & 3;
     let f3 = (c >> 13) & 7;
+    if q == 3 {
+        return Err("quadrant 3 is reserved (32-bit instruction space)".into());
+    }
     match (q, f3) {
         // ---------------- quadrant 0 ----------------
         (0, 0) => {
@@ -368,7 +381,7 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
                     if ((c >> 12) & 1) == 0 {
                         match (c >> 5) & 3 {
                             0 => Ok(enc_r(0x33, rd, 0, rd, rs2, 0x20)), // C.SUB
-                            1 => Ok(enc_r(0x33, rd, 1, rd, rs2, 0)),     // C.XOR
+                            1 => Ok(enc_r(0x33, rd, 4, rd, rs2, 0)),     // C.XOR
                             2 => Ok(enc_r(0x33, rd, 6, rd, rs2, 0)),     // C.OR
                             3 => Ok(enc_r(0x33, rd, 7, rd, rs2, 0)),     // C.AND
                             _ => unreachable!(),

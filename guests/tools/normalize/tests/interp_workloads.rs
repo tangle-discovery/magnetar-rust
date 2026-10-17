@@ -11,9 +11,11 @@ impl workloads::Engine for RefInterp {
         "normalize::interp"
     }
     fn run(&self, elf: &[u8], seed: &[u8; 32], max_cycles: u64) -> Result<Vec<u8>, String> {
-        normalize::interp::run(elf, seed, max_cycles)
-            .map(|o| o.output)
-            .map_err(|e| e.to_string())
+        match normalize::interp::run(elf, seed, max_cycles) {
+            Ok(o) if o.halted => Ok(o.output),
+            Ok(_) => Err("did not halt within budget".into()),
+            Err(e) => Err(e.to_string()),
+        }
     }
 }
 

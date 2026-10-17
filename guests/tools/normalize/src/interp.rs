@@ -23,6 +23,8 @@ impl std::fmt::Display for Fault {
 pub struct RunOutcome {
     pub output: Vec<u8>,
     pub cycles: u64,
+    /// false = ran to the cycle budget without halting (mvm's NotHalted).
+    pub halted: bool,
 }
 
 struct Mem {
@@ -132,25 +134,28 @@ impl Machine {
     }
 
     fn load(&self, addr: u64, n: u64, signed: bool, cycle: u64) -> Result<u64, Fault> {
+        // effective address is taken modulo 2^32 (the machine's address space)
+        let addr = addr & 0xffff_ffff;
         if addr % n != 0 {
             return Err(self.fault(cycle, format!("misaligned {n}-byte load at {addr:#x}")));
         }
-        if addr >= 1 << 32 || addr + n > 1 << 32 {
-            return Err(self.fault(cycle, format!("load at {addr:#x} not below 2^32")));
+        if addr + n > 1 << 32 {
+            return Err(self.fault(cycle, format!("load at {addr:#x} out of range")));
         }
         let v = self.mem.read(addr, n as usize);
         Ok(if signed { sext(v, 8 * n as u32) } else { v })
     }
 
     fn store(&mut self, addr: u64, n: u64, v: u64, cycle: u64) -> Result<(), Fault> {
+        let addr = addr & 0xffff_ffff;
         if addr % n != 0 {
             return Err(self.fault(cycle, format!("misaligned {n}-byte store at {addr:#x}")));
         }
         if self.is_x(addr) {
             return Err(self.fault(cycle, format!("store into IMEM at {addr:#x}")));
         }
-        if addr >= 1 << 32 || addr + n > 1 << 32 {
-            return Err(self.fault(cycle, format!("store at {addr:#x} not below 2^32")));
+        if addr + n > 1 << 32 {
+            return Err(self.fault(cycle, format!("store at {addr:#x} out of range")));
         }
         self.mem.write(addr, n as usize, v);
         Ok(())
@@ -161,7 +166,11 @@ impl Machine {
         let mut cycle: u64 = 0;
         loop {
             if cycle >= max_cycles {
-                return Err(self.fault(cycle, format!("cycle budget {max_cycles} exhausted")));
+                return Ok(RunOutcome {
+                    output: std::mem::take(&mut self.output),
+                    cycles: cycle,
+                    halted: false,
+                });
             }
             let w = self.fetch().map_err(|f| Fault { cycle, ..f })?;
             if cfg!(feature = "trace") {
@@ -195,18 +204,18 @@ impl Machine {
                     self.wreg(rd_i, self.pc.wrapping_add(imm));
                 }
                 0x6f => {
-                    // JAL
+                    // JAL (pc arithmetic mod 2^32, matching mvm/the machine)
                     let imm = imm_j(w) as i64;
-                    self.wreg(rd_i, self.pc.wrapping_add(4));
-                    next_pc = self.pc.wrapping_add(imm as u64);
+                    self.wreg(rd_i, (self.pc as u32).wrapping_add(4) as u64);
+                    next_pc = (self.pc as u32).wrapping_add(imm as u32) as u64;
                 }
                 0x67 => {
-                    // JALR
+                    // JALR: target = (rs1 + imm) & !1, address space mod 2^32
                     if f3 != 0 {
                         return Err(self.fault(cycle, format!("JALR funct3={f3}")));
                     }
-                    let t = a.wrapping_add(imm_i(w) as u64) & !1u64;
-                    self.wreg(rd_i, self.pc.wrapping_add(4));
+                    let t = ((a.wrapping_add(imm_i(w) as u64) & !1u64) & 0xffff_ffff) as u64;
+                    self.wreg(rd_i, (self.pc as u32).wrapping_add(4) as u64);
                     next_pc = t;
                 }
                 0x63 => {
@@ -220,7 +229,7 @@ impl Machine {
                         _ => return Err(self.fault(cycle, format!("branch funct3={f3}"))),
                     };
                     if taken {
-                        next_pc = self.pc.wrapping_add(imm_b(w) as u64);
+                        next_pc = (self.pc as u32).wrapping_add(imm_b(w) as u32) as u64;
                     }
                 }
                 0x03 => {
@@ -370,6 +379,7 @@ impl Machine {
                                 return Ok(RunOutcome {
                                     output: std::mem::take(&mut self.output),
                                     cycles: cycle,
+                                    halted: true,
                                 });
                             }
                             return Err(self.fault(cycle, format!("exit with a0={a0}")));

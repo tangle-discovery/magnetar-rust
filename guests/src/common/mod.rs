@@ -203,6 +203,136 @@ pub unsafe extern "C" fn memcmp(a: *const u8, b: *const u8, n: usize) -> i32 {
     0
 }
 
+// ---------------------------------------------------------------------------
+// SHA-256 (FIPS 180-4), no_std, shifts/xors/rotates only (no M extension).
+// ---------------------------------------------------------------------------
+
+const SHA256_K: [u32; 64] = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+];
+
+#[inline(always)]
+fn rotr32(x: u32, n: u32) -> u32 {
+    (x >> n) | (x << (32 - n))
+}
+
+/// One-shot SHA-256 of `msg` (len must be <= 55 for a single block or the
+/// guest calls it twice; supported up to two blocks worth of 119 bytes).
+pub fn sha256(msg: &[u8], out: &mut [u8; 32]) {
+    let mut block = [0u8; 64];
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
+    ];
+
+    // build the padded stream in up to two 64-byte blocks
+    let mut stream = [0u8; 128];
+    let nblocks = if msg.len() < 56 { 1 } else { 2 };
+    let total = nblocks * 64;
+    let mut i = 0usize;
+    while i < msg.len() {
+        stream[i] = msg[i];
+        i += 1;
+    }
+    stream[msg.len()] = 0x80;
+    let bitlen = (msg.len() as u64) << 3;
+    stream[total - 8] = (bitlen >> 56) as u8;
+    stream[total - 7] = (bitlen >> 48) as u8;
+    stream[total - 6] = (bitlen >> 40) as u8;
+    stream[total - 5] = (bitlen >> 32) as u8;
+    stream[total - 4] = (bitlen >> 24) as u8;
+    stream[total - 3] = (bitlen >> 16) as u8;
+    stream[total - 2] = (bitlen >> 8) as u8;
+    stream[total - 1] = bitlen as u8;
+
+    let mut b = 0usize;
+    while b < nblocks {
+        let mut k = 0usize;
+        while k < 64 {
+            block[k] = stream[b * 64 + k];
+            k += 1;
+        }
+        sha256_block(&mut h, &block);
+        b += 1;
+    }
+
+    let mut j = 0usize;
+    while j < 8 {
+        let v = h[j];
+        out[j * 4] = (v >> 24) as u8;
+        out[j * 4 + 1] = (v >> 16) as u8;
+        out[j * 4 + 2] = (v >> 8) as u8;
+        out[j * 4 + 3] = v as u8;
+        j += 1;
+    }
+}
+
+fn sha256_block(h: &mut [u32; 8], block: &[u8; 64]) {
+    let mut w = [0u32; 64];
+    let mut t = 0usize;
+    while t < 16 {
+        let b = &block[t * 4..t * 4 + 4];
+        w[t] = ((b[0] as u32) << 24) | ((b[1] as u32) << 16) | ((b[2] as u32) << 8) | (b[3] as u32);
+        t += 1;
+    }
+    while t < 64 {
+        let x = w[t - 15];
+        let y = w[t - 2];
+        let s0 = rotr32(x, 7) ^ rotr32(x, 18) ^ (x >> 3);
+        let s1 = rotr32(y, 17) ^ rotr32(y, 19) ^ (y >> 10);
+        w[t] = w[t - 16]
+            .wrapping_add(s0)
+            .wrapping_add(w[t - 7])
+            .wrapping_add(s1);
+        t += 1;
+    }
+    let mut a = h[0];
+    let mut b2 = h[1];
+    let mut c = h[2];
+    let mut d = h[3];
+    let mut e = h[4];
+    let mut f = h[5];
+    let mut g = h[6];
+    let mut hh = h[7];
+    let mut r = 0usize;
+    while r < 64 {
+        let s1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25);
+        let ch = (e & f) ^ ((!e) & g);
+        let t1 = hh
+            .wrapping_add(s1)
+            .wrapping_add(ch)
+            .wrapping_add(SHA256_K[r])
+            .wrapping_add(w[r]);
+        let s0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22);
+        let maj = (a & b2) ^ (a & c) ^ (b2 & c);
+        let t2 = s0.wrapping_add(maj);
+        hh = g;
+        g = f;
+        f = e;
+        e = d.wrapping_add(t1);
+        d = c;
+        c = b2;
+        b2 = a;
+        a = t1.wrapping_add(t2);
+        r += 1;
+    }
+    h[0] = h[0].wrapping_add(a);
+    h[1] = h[1].wrapping_add(b2);
+    h[2] = h[2].wrapping_add(c);
+    h[3] = h[3].wrapping_add(d);
+    h[4] = h[4].wrapping_add(e);
+    h[5] = h[5].wrapping_add(f);
+    h[6] = h[6].wrapping_add(g);
+    h[7] = h[7].wrapping_add(hh);
+}
+
 #[panic_handler]
 fn panic(_info: &core::panic::PanicInfo) -> ! {
     loop {}
