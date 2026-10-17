@@ -381,12 +381,46 @@ impl RingSwitchProof {
     }
 }
 
+/// Bind variable j of a {0,1}-valued table given as bits, using the mask
+/// trick (no field multiplications, no lift): out[o] =
+/// bit(a) + (bit(a)^bit(b)) * r with the delta in {0,1}. Same values as
+/// binding the lifted table.
+pub(crate) fn bind_var_bits0(bits: &[u8], j: usize, r: K) -> Vec<K> {
+    let n = bits.len();
+    assert!(n.is_power_of_two() && n >= (1usize << (j + 1)) && j < 63);
+    let low_mask = (1usize << j) - 1;
+    let rr = r.0;
+    let mut out = vec![K::ZERO; n / 2];
+    crate::commit::for_each_chunk_mut_parallel(&mut out, |start, end, dst| {
+        for (o, slot) in (start..end).zip(dst.iter_mut()) {
+            let low = o & low_mask;
+            let hi = o >> j;
+            let a = low | (hi << (j + 1));
+            let b = a | (1 << j);
+            let va = (bits[a] & 1) as u128;
+            let da = va ^ (bits[b] & 1) as u128;
+            slot.0 = va ^ (0u128.wrapping_sub(da) & rr);
+        }
+    });
+    out
+}
+
 /// s_v = Ghat(v || r_high) for all 128 v, by folding the high variables of the
-/// lifted bit table at r_high (variables 7..l bound in order).
+/// bit table at r_high (variables 7..l bound in order). The first (largest)
+/// fold runs mask-based straight off the bits; the rest bind the K-valued
+/// table. Values are identical to folding the lifted table.
 fn s_vector(g_bits: &[u8], r: &[K]) -> [K; PACK_SIZE] {
     let l = r.len();
-    let mut tbl = lift_bits(g_bits);
-    for k in PACK_VARS..l {
+    assert!(l >= PACK_VARS, "nothing to fold below the packing variables");
+    if l == PACK_VARS {
+        let mut out = [K::ZERO; PACK_SIZE];
+        for (o, &b) in out.iter_mut().zip(g_bits.iter()) {
+            o.0 = (b & 1) as u128;
+        }
+        return out;
+    }
+    let mut tbl = bind_var_bits0(g_bits, PACK_VARS, r[PACK_VARS]);
+    for k in PACK_VARS + 1..l {
         tbl = bind_var_buf(&tbl, PACK_VARS, r[k]);
     }
     let mut out = [K::ZERO; PACK_SIZE];
