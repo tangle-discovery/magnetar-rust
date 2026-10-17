@@ -73,8 +73,8 @@ pub fn to_virtual_claim(
 ) -> mpoly::VirtualClaim {
     mpoly::VirtualClaim {
         poly: shape.to_poly_id(),
-        point: point.iter().map(|&x| mfield::K(x)).collect(),
-        value: mfield::K(value),
+        point: point.iter().map(|&x| mfield::tower256::F256::from_k(mfield::K(x))).collect(),
+        value: mfield::tower256::F256::from_k(mfield::K(value)),
     }
 }
 
@@ -138,7 +138,7 @@ mod integration_tests {
         let value = ch.challenge_field();
         let vc = to_virtual_claim(PolyIdShape::OhComponent { aux: 7 }, &point, value);
         assert_eq!(vc.poly, mpoly::PolyId::Aux(7));
-        assert_eq!(vc.value.0, value);
+        assert_eq!(vc.value, mfield::tower256::F256::from_k(mfield::K(value)));
         assert_eq!(vc.point.len(), 6);
         let vc2 = to_virtual_claim(PolyIdShape::IncPacked { packed: 2 }, &point, value);
         assert_eq!(vc2.poly, mpoly::PolyId::Packed(2));

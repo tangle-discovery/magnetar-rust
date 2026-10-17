@@ -23,6 +23,7 @@
 //! halted padding which repeats; the output is bound by the tape stage).
 
 use crate::wire::{put_u32, SectionReader};
+use mfield::tower256::F256;
 use mfield::K;
 use mhash::dom;
 use mhash::transcript::Transcript;
@@ -168,11 +169,11 @@ pub fn prove_regs(
     rd_code: u32,
     fetch_code: u32,
     ts: &mut Transcript,
-) -> Result<(RegsStageProof, Vec<(u32, Vec<K>, K)>), String> {
+) -> Result<(RegsStageProof, Vec<(u32, Vec<F256>, F256)>), String> {
     let lt = st.lt;
     let t = 1usize << lt;
     let mut scs = Vec::new();
-    let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
+    let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
     let cube_ujb = lt + 12;
     let cube_uj = lt + 6;
     let cube_ub = lt + 6;

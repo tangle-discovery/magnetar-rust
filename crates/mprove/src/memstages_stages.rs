@@ -22,6 +22,7 @@
 //! index/selector claims → Shout; Î/ROM claims → Mosaic openings.
 
 use crate::ledger::{ClaimLedger, Stage};
+use mfield::tower256::F256;
 use mfield::K as FK;
 use mhash::{dom, Transcript};
 use mmem::addr::expand_component;
@@ -448,8 +449,8 @@ impl StageCtx {
         self.ledger.record(
             VirtualClaim {
                 poly,
-                point: point.iter().map(|&x| FK(x)).collect(),
-                value: FK(value),
+                point: point.iter().map(|&x| F256::from_k(FK(x))).collect(),
+                value: F256::from_k(FK(value)),
             },
             producer,
             consumer,
@@ -465,7 +466,7 @@ impl StageCtx {
             .ledger
             .entries()
             .iter()
-            .rposition(|e| e.claim.poly == poly && e.claim.value == FK(value))
+            .rposition(|e| e.claim.poly == poly && e.claim.value == F256::from_k(FK(value)))
             .expect("just recorded");
         self.ledger.discharge(idx);
     }
@@ -477,7 +478,7 @@ impl StageCtx {
             !e.discharged
                 && e.consumer == consumer
                 && e.claim.poly == poly
-                && e.claim.value == FK(value)
+                && e.claim.value == F256::from_k(FK(value))
         });
         match found {
             Some(i) => {
@@ -495,7 +496,17 @@ impl StageCtx {
             .entries()
             .iter()
             .filter(|e| e.consumer == stage)
-            .map(|e| (e.claim.poly, e.claim.point.iter().map(|&x| x.0).collect(), e.claim.value.0))
+            .map(|e| {
+                (
+                    e.claim.poly,
+                    e.claim
+                        .point
+                        .iter()
+                        .map(|&x| x.to_k().expect("stage claim point in K image").0)
+                        .collect(),
+                    e.claim.value.to_k().expect("stage claim value in K image").0,
+                )
+            })
             .collect()
     }
 
@@ -505,7 +516,17 @@ impl StageCtx {
             .entries()
             .iter()
             .filter(|e| !e.discharged && e.consumer == stage)
-            .map(|e| (e.claim.poly, e.claim.point.iter().map(|&x| x.0).collect(), e.claim.value.0))
+            .map(|e| {
+                (
+                    e.claim.poly,
+                    e.claim
+                        .point
+                        .iter()
+                        .map(|&x| x.to_k().expect("stage claim point in K image").0)
+                        .collect(),
+                    e.claim.value.to_k().expect("stage claim value in K image").0,
+                )
+            })
             .collect()
     }
 
@@ -1375,7 +1396,7 @@ pub fn twist_mem_verify(
         let pending = ctx.ledger.entries().iter().any(|e| {
             !e.discharged
                 && e.consumer == Stage::RouterStore
-                && e.claim.value == FK(compressed)
+                && e.claim.value == F256::from_k(FK(compressed))
                 && matches!(e.claim.poly, PolyId::Packed(_))
         });
         if !pending {
@@ -2071,7 +2092,7 @@ pub fn router_store_verify(
     let found = ctx.ledger.entries().iter().position(|e| {
         !e.discharged
             && e.consumer == Stage::RouterStore
-            && e.claim.value == FK(fresh_claim)
+            && e.claim.value == F256::from_k(FK(fresh_claim))
             && matches!(e.claim.poly, PolyId::Packed(_))
     });
     match found {

@@ -31,11 +31,18 @@
 //! segment (whose per-cycle semantics s1 enforces: LEN=a1 on WRITE_OUTPUT,
 //! bytes = low bytes of a0).
 
-use crate::wire::{put_field, put_fields, put_u32, SectionReader};
+use crate::wire::{put_field, put_fields256, put_u32, SectionReader};
+use mfield::tower256::F256;
 use mfield::K;
 use mhash::dom;
 use mhash::transcript::Transcript;
-use mpoly::{eq_table, mle_eval, PolyId};
+use mpoly::{eq_table, mle_eval, mle_eval256, PolyId};
+
+/// Embed a K challenge point into F256 (claim-point lifting at stage
+/// boundaries; D6: points/values are F256).
+pub(crate) fn embed_point(pt: &[K]) -> Vec<F256> {
+    pt.iter().map(|&x| F256::from_k(x)).collect()
+}
 
 pub const AUX_OFF: u32 = 101;
 pub const AUX_OFFS: u32 = 102;
@@ -277,8 +284,8 @@ pub struct ScSpec {
 
 #[derive(Clone)]
 pub struct ScProof {
-    pub rounds: Vec<Vec<K>>,
-    pub finals: Vec<K>,
+    pub rounds: Vec<Vec<F256>>,
+    pub finals: Vec<F256>,
 }
 
 pub struct TsBridge<'a>(pub &'a mut Transcript);
@@ -286,13 +293,17 @@ impl msumcheck::ChallengeSource for TsBridge<'_> {
     fn challenge_field(&mut self, domv: u32) -> K {
         self.0.challenge_field(domv)
     }
+
+    fn challenge_field256(&mut self, domv: u32) -> F256 {
+        self.0.challenge_field256(domv)
+    }
 }
 
 pub fn sc_prove(
     spec: &ScSpec,
     tape_map: Option<(u32, usize, usize, usize)>,
     ts: &mut Transcript,
-) -> (ScProof, Vec<(u32, Vec<K>, K)>) {
+) -> (ScProof, Vec<(u32, Vec<F256>, F256)>) {
     let products: Vec<Vec<Vec<K>>> = spec
         .products
         .iter()
@@ -312,7 +323,7 @@ pub fn sc_prove(
                 .collect();
             panic!("sumcheck prove ({} vars): {e:?} factor lens {lens:?}", spec.num_vars)
         });
-    let flat: Vec<K> = finals.iter().flatten().copied().collect();
+    let flat: Vec<F256> = finals.iter().flatten().copied().collect();
     let rho = rec.chal.clone();
     let mut claims = Vec::new();
     let mut fi = 0usize;
@@ -320,7 +331,7 @@ pub fn sc_prove(
         for f in prod {
             match &f.kind {
                 FacKind::Base(code, pos) => {
-                    let pt: Vec<K> = pos.iter().map(|&p| rho[p]).collect();
+                    let pt: Vec<F256> = pos.iter().map(|&p| rho[p]).collect();
                     claims.push((*code, pt, flat[fi]));
                 }
                 FacKind::Rom => {
@@ -335,14 +346,20 @@ pub fn sc_prove(
 }
 
 /// Bridge that records the challenges it draws (prover-side claim points).
+/// The engine draws F256 (D6); the recording stores the full F256 draw (the
+/// legacy K view would lose the hi half and corrupt the claim points).
 pub struct RecordingBridge<'a> {
     pub ts: &'a mut Transcript,
-    pub chal: Vec<K>,
+    pub chal: Vec<F256>,
     pub dom: u32,
 }
 impl msumcheck::ChallengeSource for RecordingBridge<'_> {
     fn challenge_field(&mut self, domv: u32) -> K {
-        let v = self.ts.challenge_field(domv);
+        self.ts.challenge_field(domv)
+    }
+
+    fn challenge_field256(&mut self, domv: u32) -> F256 {
+        let v = self.ts.challenge_field256(domv);
         if domv == self.dom {
             self.chal.push(v);
         }
@@ -357,14 +374,14 @@ pub fn sc_verify(
     spec_kinds: &[Vec<FacKind>],
     num_vars: usize,
     rom_cube_vars: usize,
-    claim: K,
+    claim: F256,
     max_deg: usize,
     domv: u32,
     public_tabs: &[Vec<K>],
     proof: &ScProof,
     ts: &mut Transcript,
     tape_map: Option<(u32, usize, usize, usize)>, // (seg code, lt, lq, alloc)
-) -> Result<(Vec<K>, Vec<(u32, Vec<K>, K)>), String> {
+) -> Result<(Vec<F256>, Vec<(u32, Vec<F256>, F256)>), String> {
     let total_factors: usize = spec_kinds.iter().map(|p| p.len()).sum();
     if proof.finals.len() != total_factors {
         return Err(format!(
@@ -372,11 +389,11 @@ pub fn sc_verify(
             proof.finals.len()
         ));
     }
-    let mut rebuilt = K::ZERO;
+    let mut rebuilt = F256::ZERO;
     let mut fi = 0usize;
     let mut base_occ: Vec<(u32, Vec<usize>, usize)> = Vec::new(); // (code, pos, flat idx)
     for prod in spec_kinds {
-        let mut acc = K::ONE;
+        let mut acc = F256::ONE;
         for k in prod {
             let v = proof.finals[fi];
             if let FacKind::Base(code, pos) = k {
@@ -409,7 +426,7 @@ pub fn sc_verify(
             if matches!(k, FacKind::Public) {
                 let tab = &public_tabs[pi];
                 pi += 1;
-                if mle_eval(tab, &rho) != v {
+                if mle_eval256(tab, &rho) != v {
                     return Err(format!(
                         "public factor final mismatch (public #{pi}, tab len {}, rho {})",
                         tab.len(),
@@ -419,10 +436,10 @@ pub fn sc_verify(
             }
         }
     }
-    let mut claims: Vec<(u32, Vec<K>, K)> = base_occ
+    let mut claims: Vec<(u32, Vec<F256>, F256)> = base_occ
         .into_iter()
         .map(|(code, pos, idx)| {
-            let pt: Vec<K> = pos.iter().map(|&p| rho[p]).collect();
+            let pt: Vec<F256> = pos.iter().map(|&p| rho[p]).collect();
             (code, pt, proof.finals[idx])
         })
         .collect();
@@ -547,10 +564,10 @@ pub fn prove_tape(
     tape_alloc_vars: usize, // 7 for the 128-wide tape alloc
     tape_bits: &[u8],
     ts: &mut Transcript,
-) -> Result<(TapeStageProof, Vec<(u32, Vec<K>, K)>), String> {
+) -> Result<(TapeStageProof, Vec<(u32, Vec<F256>, F256)>), String> {
     let st = TapeStage::new(tt.log_t, tt.log_l2, tt.out_len);
     let mut scs = Vec::new();
-    let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
+    let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
     let mut d4_value = K::ZERO;
 
     // ---- S1: recurrence OFF(u) + LF(u) + OFFS(u) = 0 ----
@@ -897,14 +914,14 @@ pub fn prove_tape(
             q8_public_mle(&tt.output, tt.log_l2, &pt),
             "D1: Q8 table must equal the public output"
         );
-        claims.push((AUX_Q8, pt, v));
+        claims.push((AUX_Q8, embed_point(&pt), F256::from_k(v)));
     }
     // ---- D2: OFF row 0 = 0 (u-vars boolean-zero, i-vars random) ----
     {
         let r5 = fresh_point(5, ts);
         let mut pt = vec![K::ZERO; st.lt];
         pt.extend_from_slice(&r5);
-        claims.push((AUX_OFF, pt, K::ZERO));
+        claims.push((AUX_OFF, embed_point(&pt), F256::ZERO));
     }
     // ---- D3: OFFS last row = encoding of |output| ----
     {
@@ -915,7 +932,7 @@ pub fn prove_tape(
         }
         let mut pt = vec![K::ONE; st.lt];
         pt.extend_from_slice(&r5);
-        claims.push((AUX_OFFS, pt, v));
+        claims.push((AUX_OFFS, embed_point(&pt), F256::from_k(v)));
     }
     // ---- D4: PB8 == W tape bytes (paired claims) ----
     {
@@ -930,8 +947,8 @@ pub fn prove_tape(
         pt_tape.extend_from_slice(&p[..st.lt]); // u vars (high)
         let v2 = mle_eval(&as_k(tape_bits), &pt_tape);
         assert_eq!(v, v2, "D4: PB8 copy must equal the tape segment bytes");
-        claims.push((AUX_PB8, p, v));
-        claims.push((tape_code, pt_tape, v));
+        claims.push((AUX_PB8, embed_point(&p), F256::from_k(v)));
+        claims.push((tape_code, embed_point(&pt_tape), F256::from_k(v)));
         d4_value = v;
     }
     Ok((TapeStageProof { scs, d4: d4_value }, claims))
@@ -1013,7 +1030,7 @@ pub fn verify_tape(
     output: &[u8],
     proof: &TapeStageProof,
     ts: &mut Transcript,
-) -> Result<Vec<(u32, Vec<K>, K)>, String> {
+) -> Result<Vec<(u32, Vec<F256>, F256)>, String> {
     let st = TapeStage::new(log_t, log_l2, out_len);
     let lt = st.lt;
     let lq = st.lq;
@@ -1021,7 +1038,7 @@ pub fn verify_tape(
         return Err(format!("tape stage: {} sumchecks, want 11", proof.scs.len()));
     }
     let kinds = tape_sc_kinds(&st);
-    let mut claims = Vec::new();
+    let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
     for (i, sc) in proof.scs.iter().enumerate() {
         // Draw the same points the prover drew, build the public tables.
         let pts: Vec<Vec<K>> = match i {
@@ -1139,7 +1156,7 @@ pub fn verify_tape(
             &ki,
             num_vars,
             num_vars,
-            K::ZERO,
+            F256::ZERO,
             tape_sc_degs()[i],
             dom::TWIST,
             &tabs,
@@ -1155,14 +1172,14 @@ pub fn verify_tape(
     {
         let pt = fresh_point(lq + 3, ts);
         let q8_mle = q8_public_mle(output, log_l2, &pt);
-        claims.push((AUX_Q8, pt, q8_mle));
+        claims.push((AUX_Q8, embed_point(&pt), F256::from_k(q8_mle)));
     }
     // D2: OFF row 0 = 0.
     {
         let r5 = fresh_point(5, ts);
         let mut full = vec![K::ZERO; lt];
         full.extend_from_slice(&r5);
-        claims.push((AUX_OFF, full, K::ZERO));
+        claims.push((AUX_OFF, embed_point(&full), F256::ZERO));
     }
     // D3: OFFS last row = encoding of out_len.
     {
@@ -1173,7 +1190,7 @@ pub fn verify_tape(
         }
         let mut full = vec![K::ONE; lt];
         full.extend_from_slice(&r5);
-        claims.push((AUX_OFFS, full, val));
+        claims.push((AUX_OFFS, embed_point(&full), F256::from_k(val)));
     }
     // D4: PB8 == W tape bytes (paired claims, value from the proof).
     {
@@ -1184,8 +1201,8 @@ pub fn verify_tape(
             pt_tape.push(K::ZERO);
         }
         pt_tape.extend_from_slice(&p[..lt]);
-        claims.push((AUX_PB8, p, proof.d4));
-        claims.push((tape_code, pt_tape, proof.d4));
+        claims.push((AUX_PB8, embed_point(&p), F256::from_k(proof.d4)));
+        claims.push((tape_code, embed_point(&pt_tape), F256::from_k(proof.d4)));
     }
     Ok(claims)
 }
@@ -1209,10 +1226,10 @@ pub fn sc_to_bytes(sc: &ScProof) -> Vec<u8> {
     put_u32(&mut b, sc.rounds.len() as u32);
     for r in &sc.rounds {
         put_u32(&mut b, r.len() as u32);
-        put_fields(&mut b, r);
+        put_fields256(&mut b, r);
     }
     put_u32(&mut b, sc.finals.len() as u32);
-    put_fields(&mut b, &sc.finals);
+    put_fields256(&mut b, &sc.finals);
     b
 }
 
@@ -1222,10 +1239,10 @@ pub fn sc_from_bytes(bytes: &[u8]) -> Result<ScProof, String> {
     let mut rounds = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
-        rounds.push(sr.fields(m).map_err(|e| e.to_string())?);
+        rounds.push(sr.fields256(m).map_err(|e| e.to_string())?);
     }
     let m = sr.u32().map_err(|e| e.to_string())? as usize;
-    let finals = sr.fields(m).map_err(|e| e.to_string())?;
+    let finals = sr.fields256(m).map_err(|e| e.to_string())?;
     if !sr.done() {
         return Err("trailing bytes in sumcheck".into());
     }
@@ -1334,8 +1351,8 @@ mod tape_tests {
             .expect("verify");
         let fp2 = tv.challenge_field(0x9999_0001);
         assert_eq!(fp1, fp2, "transcript states must match after the stage");
-        let norm = |c: Vec<(u32, Vec<K>, K)>| {
-            let mut v: Vec<(u32, Vec<K>, K)> = c;
+        let norm = |c: Vec<(u32, Vec<F256>, F256)>| {
+            let mut v = c;
             v.sort_by(|a, b| (a.0, format!("{:?}", a.1)).cmp(&(b.0, format!("{:?}", b.1))));
             v
         };
@@ -1412,7 +1429,7 @@ mod embed_tests {
         let (code, cpt, cv) = &claims[0];
         assert_eq!(*code, 999);
         // the mapped point: cpt[k] = rho[positions[k]]
-        let want = mpoly::mle_eval(&src, cpt);
+        let want = mpoly::mle_eval256(&src, cpt);
         assert_eq!(*cv, want, "final must equal source MLE at mapped point");
         let _ = proof;
     }
@@ -1541,13 +1558,13 @@ pub fn prove_shout(
     pc_code: u32,      // SegId::Pc
     pc_alloc_vars: usize,
     ts: &mut Transcript,
-) -> Result<(ShoutStageProof, Vec<(u32, Vec<K>, K)>, Vec<(Vec<K>, K)>), String> {
+) -> Result<(ShoutStageProof, Vec<(u32, Vec<F256>, F256)>, Vec<(Vec<F256>, F256)>), String> {
     let lt = st.lt;
     let la = st.la;
     let lw = st.lw;
     let mut scs = Vec::new();
-    let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
-    let mut rom_claims: Vec<(Vec<K>, K)> = Vec::new();
+    let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
+    let mut rom_claims: Vec<(Vec<F256>, F256)> = Vec::new();
     let t = 1usize << lt;
 
     // derived tables
@@ -1780,7 +1797,7 @@ pub fn prove_shout(
             } else {
                 continue;
             };
-            let eval_pt: Vec<K> = if alloc == 0 {
+            let eval_pt: Vec<F256> = if alloc == 0 {
                 pt.clone()
             } else {
                 let a = alloc.trailing_zeros() as usize;
@@ -1788,7 +1805,7 @@ pub fn prove_shout(
                 q.extend_from_slice(&pt[..a]);
                 q
             };
-            let got = mle_eval(&tab, &eval_pt);
+            let got = mle_eval256(&tab, &eval_pt);
             assert_eq!(got, *v, "shout self-check: false claim code {code}");
         }
     }
@@ -1803,9 +1820,9 @@ fn fresh_point_shout(n: usize, ts: &mut Transcript) -> Vec<K> {
 /// (point, value) pairs for the dedicated cm_ROM opening.
 fn sc_prove_rom(
     spec: &ScSpec,
-    out: &mut Vec<(Vec<K>, K)>,
+    out: &mut Vec<(Vec<F256>, F256)>,
     ts: &mut Transcript,
-) -> (ScProof, Vec<(u32, Vec<K>, K)>) {
+) -> (ScProof, Vec<(u32, Vec<F256>, F256)>) {
     let (proof, cls) = sc_prove(spec, None, ts);
     for (code, pt, v) in cls {
         if code == 999 {
@@ -1843,7 +1860,7 @@ pub fn verify_shout(
     rom_log_len: usize, // rom_bit_table trailing zeros (>= 13)
     proof: &ShoutStageProof,
     ts: &mut Transcript,
-) -> Result<(Vec<(u32, Vec<K>, K)>, Vec<(Vec<K>, K)>), String> {
+) -> Result<(Vec<(u32, Vec<F256>, F256)>, Vec<(Vec<F256>, F256)>), String> {
     let lt = st.lt;
     let la = st.la;
     let lw = st.lw;
@@ -1853,8 +1870,8 @@ pub fn verify_shout(
     let _ = rom_log_len;
     // The gamma vector is drawn FIRST (H5/H6 depend on it).
     let gam: Vec<K> = (0..(1usize << lw)).map(|_| ts.challenge_field(dom::SHOUT)).collect();
-    let mut claims = Vec::new();
-    let mut rom_claims = Vec::new();
+    let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
+    let mut rom_claims: Vec<(Vec<F256>, F256)> = Vec::new();
     // (num_vars, kinds, tabs) per sumcheck, built with the same draws the
     // prover made.
     for i in 0..6 {
@@ -1967,7 +1984,7 @@ pub fn verify_shout(
             &kinds,
             num_vars,
             num_vars,
-            K::ZERO,
+            F256::ZERO,
             tape_sc_degs_shout(i, pc_alloc_vars),
             dom::SHOUT,
             &tabs,
@@ -2098,7 +2115,7 @@ mod shout_tests {
             &st, pc_alloc, fetch_alloc, pc_code, fetch_code, rom_bits.len().trailing_zeros() as usize, &proof, &mut tv,
         )
         .expect("verify_shout");
-        let norm = |c: Vec<(u32, Vec<K>, K)>| {
+        let norm = |c: Vec<(u32, Vec<F256>, F256)>| {
             let mut v = c;
             v.sort_by(|a, b| (a.0, format!("{:?}", a.1)).cmp(&(b.0, format!("{:?}", b.1))));
             v
@@ -2128,7 +2145,7 @@ mod shout_tests {
         // Tamper: flip a byte in sc0 rounds.
         let mut bad = proof.clone();
         if let Some(r) = bad.scs[0].rounds.first_mut() {
-            r[0] = r[0] + K::ONE;
+            r[0] = r[0] + F256::ONE;
         }
         let mut tv2 = Transcript::new("magnetar-m3-shout");
         assert!(

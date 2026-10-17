@@ -22,6 +22,7 @@ pub const VK_VERSION: u32 = 1;
 pub const PROOF_VERSION: u32 = 1;
 pub const VK_SERIALIZED_LEN: usize = 155;
 
+use mfield::tower256::F256;
 use mfield::K;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -176,6 +177,16 @@ pub fn put_fields(b: &mut Vec<u8>, vs: &[K]) {
         put_field(b, *v);
     }
 }
+/// F256 codec (D6): 32 canonical bytes, lo||hi (same layout as
+/// mhash Transcript::absorb_field256).
+pub fn put_field256(b: &mut Vec<u8>, v: F256) {
+    b.extend_from_slice(&v.canonical_bytes());
+}
+pub fn put_fields256(b: &mut Vec<u8>, vs: &[F256]) {
+    for v in vs {
+        put_field256(b, *v);
+    }
+}
 pub fn put_bytes(b: &mut Vec<u8>, vs: &[u8]) {
     put_u32(b, vs.len() as u32);
     b.extend_from_slice(vs);
@@ -254,6 +265,12 @@ impl<'a> SectionReader<'a> {
     }
     pub fn fields(&mut self, n: usize) -> Result<Vec<K>, WireError> {
         (0..n).map(|_| self.field()).collect()
+    }
+    pub fn field256(&mut self) -> Result<F256, WireError> {
+        Ok(F256::from_canonical_bytes(self.take(32)?.try_into().unwrap()))
+    }
+    pub fn fields256(&mut self, n: usize) -> Result<Vec<F256>, WireError> {
+        (0..n).map(|_| self.field256()).collect()
     }
     pub fn byte_blob(&mut self) -> Result<&'a [u8], WireError> {
         let len = self.u32()? as usize;

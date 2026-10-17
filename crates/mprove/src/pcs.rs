@@ -15,6 +15,7 @@
 //!   then mosaic::prove_batch -> ringswitch -> ONE evalarg open.
 
 use crate::wire::{put_field, put_fields, put_u32, SectionReader};
+use mfield::tower256::F256;
 use mfield::K;
 use mhash::dom;
 use mhash::transcript::Transcript;
@@ -108,12 +109,27 @@ pub fn g_components(
     Ok((comps, codes))
 }
 
+/// [D6-boundary] The mosaic / ringswitch / Ligerito stack (mpcs) still runs
+/// over K points and values; VS and stage claims are F256 per D6. Claims
+/// that live in the canonical K image pass through; anything else is a LOUD
+/// error until the pcs F256 sweep lands (pages/magnetar-rust/core/m3-f256-sweep.md).
+pub fn claim_to_k(i: usize, r: &[F256], v: F256) -> Result<(usize, Vec<K>, K), String> {
+    let rk: Vec<K> = r
+        .iter()
+        .map(|&x| x.to_k().ok_or_else(|| "claim point outside the K image (pcs F256 sweep pending)".to_string()))
+        .collect::<Result<_, _>>()?;
+    let vk = v
+        .to_k()
+        .ok_or_else(|| "claim value outside the K image (pcs F256 sweep pending)".to_string())?;
+    Ok((i, rk, vk))
+}
+
 /// Canonical claim order (deterministic across prover/verifier): sort by
 /// component, then point/value bytes.
-fn canonicalize(claims: &mut Vec<(usize, Vec<K>, K)>) {
+fn canonicalize(claims: &mut Vec<(usize, Vec<F256>, F256)>) {
     claims.sort_by(|a, b| {
-        let ka = (a.0, a.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), a.2 .0);
-        let kb = (b.0, b.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), b.2 .0);
+        let ka = (a.0, a.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(), a.2.canonical_bytes());
+        let kb = (b.0, b.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(), b.2.canonical_bytes());
         ka.cmp(&kb)
     });
 }
@@ -148,7 +164,7 @@ pub fn vs_claim_to_component(
     codes: &[u32],
     log_t: u32,
     claim: &mpoly::VirtualClaim,
-) -> Result<(usize, Vec<K>, K), String> {
+) -> Result<(usize, Vec<F256>, F256), String> {
     let code = match claim.poly {
         PolyId::Segment(c) => c,
         other => return Err(format!("not a segment claim: {other:?}")),
@@ -182,14 +198,14 @@ pub fn prove_pcs(
     log_t: u32,
     extra: &[(u32, Vec<u8>)],
     vs_claims: &[mpoly::VirtualClaim],
-    stage_claims: &[(u32, Vec<K>, K)],
+    stage_claims: &[(u32, Vec<F256>, F256)],
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
     let (comps, codes) = g_components(w_bits, a_rom, log_t, extra)?;
     let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.len().trailing_zeros() as usize)).collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
     debug_assert_eq!(codes, codes2);
-    let mut claims: Vec<(usize, Vec<K>, K)> = vs_claims
+    let mut claims: Vec<(usize, Vec<F256>, F256)> = vs_claims
         .iter()
         .map(|c| vs_claim_to_component(&codes, log_t, c))
         .collect::<Result<_, _>>()?;
@@ -207,23 +223,27 @@ pub fn prove_pcs(
         for c in vs_claims {
             let (i, pt, v) = vs_claim_to_component(&codes, log_t, c)?;
             let tab: Vec<K> = comps[i].iter().map(|&b| K((b & 1) as u128)).collect();
-            let got = mpoly::mle_eval(&tab, &pt);
+            let got = mpoly::mle_eval256(&tab, &pt);
             assert_eq!(got, v, "FALSE VS claim on comp {i}");
         }
         let _ = s;
         for (i, pt, v) in &claims {
             let tab: Vec<K> = comps[*i].iter().map(|&b| K((b & 1) as u128)).collect();
-            let got = mpoly::mle_eval(&tab, pt);
+            let got = mpoly::mle_eval256(&tab, pt);
             assert_eq!(
                 got, *v,
                 "FALSE claim: comp {i} (code {}) pt_len {} pt {:?} comp16 {:?}",
                 codes[*i],
                 pt.len(),
-                pt.iter().map(|k| k.0).collect::<Vec<_>>(),
+                pt.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(),
                 &comps[*i][..16.min(comps[*i].len())]
             );
         }
     }
+    let kclaims: Vec<(usize, Vec<K>, K)> = claims
+        .iter()
+        .map(|(i, r, v)| claim_to_k(*i, r, *v))
+        .collect::<Result<_, _>>()?;
     let g_bits = build_g(&ml, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
     let p_g = pack_bits(&g_bits);
     if l < PACK_VARS {
@@ -231,14 +251,16 @@ pub fn prove_pcs(
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
     let (cm_g, matrix) = mpcs::commit::commit(&p_g, &params);
-    // Statement absorb.
+    // Statement absorb (F256 framing: 32-byte lo||hi per field, D6).
     ts.absorb_bytes(dom::PCS, &cm_g);
     for (i, r_i, v_i) in &claims {
         ts.absorb_u32(dom::MOSAIC, *i as u32);
-        ts.absorb_fields(dom::MOSAIC, r_i);
-        ts.absorb_field(dom::MOSAIC, *v_i);
+        for &r in r_i.iter() {
+            ts.absorb_field256(dom::MOSAIC, r);
+        }
+        ts.absorb_field256(dom::MOSAIC, *v_i);
     }
-    let batch = mosaic_prove_batch(ts, &ml, &g_bits, &claims);
+    let batch = mosaic_prove_batch(ts, &ml, &g_bits, &kclaims);
     let (rs, rho) = prove_ringswitch_with_rho(ts, &g_bits, &batch.r_G, batch.v_G);
     let mut prover = LigeritoProver::with_matrix(params, p_g, matrix);
     let lig = prover.open(ts, &rho, rs.final_value);
@@ -257,12 +279,12 @@ pub fn verify_pcs(
     log_t: u32,
     extra: &[(u32, usize)],
     vs_claims: &[mpoly::VirtualClaim],
-    stage_claims: &[(u32, Vec<K>, K)],
+    stage_claims: &[(u32, Vec<F256>, F256)],
     proof: &PcsProof,
     ts: &mut Transcript,
 ) -> Result<(), String> {
     let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
-    let mut claims: Vec<(usize, Vec<K>, K)> = vs_claims
+    let mut claims: Vec<(usize, Vec<F256>, F256)> = vs_claims
         .iter()
         .map(|c| vs_claim_to_component(&codes, log_t, c))
         .collect::<Result<_, _>>()?;
@@ -276,10 +298,16 @@ pub fn verify_pcs(
     canonicalize(&mut claims);
     #[cfg(test)]
     {
-        let lens: Vec<(usize, usize, u128)> =
-            claims.iter().map(|(i, p, v)| (*i, p.len(), v.0)).collect();
+        let lens: Vec<(usize, usize, [u8; 32])> = claims
+            .iter()
+            .map(|(i, p, v)| (*i, p.len(), v.canonical_bytes()))
+            .collect();
         eprintln!("VCLAIMS {lens:?}");
     }
+    let kclaims: Vec<(usize, Vec<K>, K)> = claims
+        .iter()
+        .map(|(i, r, v)| claim_to_k(*i, r, *v))
+        .collect::<Result<_, _>>()?;
     if claims.len() < ml.n_components() {
         return Err(format!(
             "{} claims for {} components",
@@ -291,10 +319,12 @@ pub fn verify_pcs(
     ts.absorb_bytes(dom::PCS, &proof.cm_g);
     for (i, r_i, v_i) in &claims {
         ts.absorb_u32(dom::MOSAIC, *i as u32);
-        ts.absorb_fields(dom::MOSAIC, r_i);
-        ts.absorb_field(dom::MOSAIC, *v_i);
+        for &r in r_i.iter() {
+            ts.absorb_field256(dom::MOSAIC, r);
+        }
+        ts.absorb_field256(dom::MOSAIC, *v_i);
     }
-    mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
+    mosaic_verify_batch(ts, &ml, &kclaims, &proof.batch.round_msgs, proof.batch.v_G)
         .map_err(|e| format!("mosaic batch: {e}"))?;
     let (rho, vstar) = check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
         .map_err(|e| format!("ring switch: {e}"))?;
@@ -421,7 +451,7 @@ mod tests {
             let (i, r, v) = vs_claim_to_component(&codes, sys.log_t, claim).unwrap();
             let bits_k: Vec<K> = comps[i].iter().map(|&b| K((b & 1) as u128)).collect();
             assert_eq!(
-                mpoly::mle_eval(&bits_k, &r),
+                mpoly::mle_eval256(&bits_k, &r),
                 v,
                 "component {i} (seg {:?}) MLE != VS claim",
                 marith::layout::SegId::from_code(codes[i])
@@ -524,7 +554,7 @@ pub struct BitTableOpening {
 
 pub fn open_bit_table_claims(
     bits: &[u8],
-    claims: &[(Vec<K>, K)], // (point over the BIT cube, value)
+    claims: &[(Vec<F256>, F256)], // (point over the BIT cube, value)
     params_log_len: u32,
     ts: &mut Transcript,
 ) -> Result<(BitTableOpening, [u8; 32]), String> {
@@ -539,17 +569,19 @@ pub fn open_bit_table_claims(
         .map_err(|e| format!("bit-table layout: {e}"))?;
     let mclaims: Vec<(usize, Vec<K>, K)> = claims
         .iter()
-        .map(|(p, v)| (0usize, p.clone(), *v))
-        .collect();
+        .map(|(p, v)| claim_to_k(0, p, *v))
+        .collect::<Result<_, _>>()?;
     let packed = mpcs::ringswitch::pack_bits(bits);
     let (cm, matrix) = mpcs::commit::commit(
         &packed,
         &params_for_log_len((log_len - PACK_VARS) as u32),
     );
     ts.absorb_bytes(dom::PCS, &cm);
-    for (_, p, v) in &mclaims {
-        ts.absorb_fields(dom::MOSAIC, p);
-        ts.absorb_field(dom::MOSAIC, *v);
+    for (p, v) in claims {
+        for &r in p.iter() {
+            ts.absorb_field256(dom::MOSAIC, r);
+        }
+        ts.absorb_field256(dom::MOSAIC, *v);
     }
     let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);
     let (rs, rho) = prove_ringswitch_with_rho(ts, bits, &batch.r_G, batch.v_G);
@@ -566,7 +598,7 @@ pub fn open_bit_table_claims(
 }
 
 pub fn verify_bit_table_claims(
-    claims: &[(Vec<K>, K)],
+    claims: &[(Vec<F256>, F256)],
     cm: &[u8; 32],
     opening: &BitTableOpening,
     params_log_len: u32,
@@ -581,12 +613,14 @@ pub fn verify_bit_table_claims(
         .map_err(|e| format!("bit-table layout: {e}"))?;
     let mclaims: Vec<(usize, Vec<K>, K)> = claims
         .iter()
-        .map(|(p, v)| (0usize, p.clone(), *v))
-        .collect();
+        .map(|(p, v)| claim_to_k(0, p, *v))
+        .collect::<Result<_, _>>()?;
     ts.absorb_bytes(dom::PCS, cm);
-    for (_, p, v) in &mclaims {
-        ts.absorb_fields(dom::MOSAIC, p);
-        ts.absorb_field(dom::MOSAIC, *v);
+    for (p, v) in claims {
+        for &r in p.iter() {
+            ts.absorb_field256(dom::MOSAIC, r);
+        }
+        ts.absorb_field256(dom::MOSAIC, *v);
     }
     mosaic_verify_batch(ts, &layout, &mclaims, &opening.batch.round_msgs, opening.batch.v_G)
         .map_err(|e| format!("bit-table batch: {e}"))?;
@@ -622,12 +656,15 @@ mod bit_table_tests {
         };
         let log_len = 14usize;
         let bits: Vec<u8> = (0..(1usize << log_len)).map(|_| (nx() & 1) as u8).collect();
-        let claims: Vec<(Vec<K>, K)> = (0..3)
+        let claims: Vec<(Vec<F256>, F256)> = (0..3)
             .map(|_| {
                 let pt: Vec<K> = (0..log_len).map(|_| K(nx() as u128)).collect();
                 let tab: Vec<K> = bits.iter().map(|&b| K(b as u128)).collect();
                 let v = mpoly::mle_eval(&tab, &pt);
-                (pt, v)
+                (
+                    pt.iter().map(|&x| F256::from_k(x)).collect(),
+                    F256::from_k(v),
+                )
             })
             .collect();
         let mut ts = Transcript::new("btt");
@@ -637,7 +674,7 @@ mod bit_table_tests {
         verify_bit_table_claims(&claims, &cm, &op, (log_len - PACK_VARS) as u32, &mut tv).unwrap();
         // tampered claim value rejected
         let mut bad = claims.clone();
-        bad[0].1 = bad[0].1 + K::ONE;
+        bad[0].1 = bad[0].1 + F256::ONE;
         let mut tv2 = Transcript::new("btt");
         assert!(verify_bit_table_claims(&bad, &cm, &op, (log_len - PACK_VARS) as u32, &mut tv2).is_err());
         // wrong cm rejected

@@ -10,6 +10,7 @@
 //! `convert_marith` REJECTS such relations rather than silently dropping
 //! constraints — that rejection is the soundness gate for the whole engine.
 
+use mfield::tower256::F256;
 use mfield::K;
 use marith::layout::Layout;
 
@@ -284,7 +285,7 @@ mod tests {
 // ===========================================================================
 
 use crate::ledger::{ClaimLedger, Stage};
-use crate::wire::{put_field, put_fields, put_u32, SectionReader};
+use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mhash::dom;
 use mhash::transcript::Transcript;
 use mspartan::virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify};
@@ -540,38 +541,38 @@ pub fn vs_proof_to_bytes(p: &VirtualProof) -> Vec<u8> {
         put_u32(&mut b, p.outer[rel].len() as u32);
         for round in &p.outer[rel] {
             put_u32(&mut b, round.len() as u32);
-            put_fields(&mut b, round);
+            put_fields256(&mut b, round);
         }
     }
     for rel in 0..2 {
-        put_fields(&mut b, &p.v[rel]);
+        put_fields256(&mut b, &p.v[rel]);
     }
     put_u32(&mut b, p.inner.len() as u32);
     for round in &p.inner {
         put_u32(&mut b, round.len() as u32);
-        put_fields(&mut b, round);
+        put_fields256(&mut b, round);
     }
-    put_field(&mut b, p.v_w);
+    put_field256(&mut b, p.v_w);
     put_u32(&mut b, p.v_seg.len() as u32);
-    put_fields(&mut b, &p.v_seg);
+    put_fields256(&mut b, &p.v_seg);
     b
 }
 
 pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {
     let mut sr = SectionReader::new(bytes);
-    let mut outer: [Vec<Vec<K>>; 2] = [Vec::new(), Vec::new()];
+    let mut outer: [Vec<Vec<F256>>; 2] = [Vec::new(), Vec::new()];
     for rel in 0..2 {
         let n = sr.u32().map_err(|e| e.to_string())? as usize;
         outer[rel] = Vec::with_capacity(n);
         for _ in 0..n {
             let m = sr.u32().map_err(|e| e.to_string())? as usize;
-            outer[rel].push(sr.fields(m).map_err(|e| e.to_string())?);
+            outer[rel].push(sr.fields256(m).map_err(|e| e.to_string())?);
         }
     }
-    let mut v = [[K::ZERO; 3]; 2];
+    let mut v = [[F256::ZERO; 3]; 2];
     for rel in 0..2 {
         v[rel] = sr
-            .fields(3)
+            .fields256(3)
             .map_err(|e| e.to_string())?
             .try_into()
             .unwrap();
@@ -580,11 +581,11 @@ pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {
     let mut inner = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
-        inner.push(sr.fields(m).map_err(|e| e.to_string())?);
+        inner.push(sr.fields256(m).map_err(|e| e.to_string())?);
     }
-    let v_w = sr.field().map_err(|e| e.to_string())?;
+    let v_w = sr.field256().map_err(|e| e.to_string())?;
     let nseg = sr.u32().map_err(|e| e.to_string())? as usize;
-    let v_seg = sr.fields(nseg).map_err(|e| e.to_string())?;
+    let v_seg = sr.fields256(nseg).map_err(|e| e.to_string())?;
     if !sr.done() {
         return Err("trailing bytes in VS section".into());
     }
@@ -696,7 +697,7 @@ mod vs_tests {
         // Tamper: wrong claimed segment value.
         let mut proof3 = proof.clone();
         let last = proof3.v_seg.len() - 1;
-        proof3.v_seg[last] = proof3.v_seg[last] + K::ONE;
+        proof3.v_seg[last] = proof3.v_seg[last] + F256::ONE;
         let mut ts_v3 = Transcript::new("magnetar-m3-vs");
         assert!(
             verify_vs(sys.a_rom, sys.log_t, &input, &proof3, &mut ts_v3).is_err(),

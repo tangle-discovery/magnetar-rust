@@ -468,7 +468,7 @@ mod claim_audit {
             crate::memstages::build_ohf(&pcb, sys.a_rom, sys.log_t),
         ));
         let (comps, codes) = crate::pcs::g_components(&w_bits, sys.a_rom, sys.log_t, &extra).unwrap();
-        let mut claims: Vec<(usize, Vec<mfield::K>, mfield::K)> = Vec::new();
+        let mut claims: Vec<(usize, Vec<mfield::tower256::F256>, mfield::tower256::F256)> = Vec::new();
         {
             let mut tv = Transcript::new(C3_TRANSCRIPT);
             let vc = crate::protocol3::verify_vs(
@@ -498,7 +498,7 @@ mod claim_audit {
         let mut bad = 0;
         for &(i, ref pt, v) in &claims {
             let tab: Vec<mfield::K> = comps[i].iter().map(|&b| mfield::K((b & 1) as u128)).collect();
-            let got = mpoly::mle_eval(&tab, pt);
+            let got = mpoly::mle_eval256(&tab, pt);
             assert_eq!(
                 got, v,
                 "claim on comp {} (code {}) does not match its table",
@@ -515,7 +515,15 @@ mod claim_audit {
             &ml,
             &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
         );
-        let mut canon: Vec<(usize, Vec<mfield::K>, mfield::K)> = claims.clone();
+        // [D6-boundary] mosaic batch still runs over K claims; VS claims are
+        // F256 — outside the K image until the pcs F256 sweep lands.
+        let mut canon: Vec<(usize, Vec<mfield::K>, mfield::K)> = claims
+            .iter()
+            .map(|(i, r, v)| {
+                crate::pcs::claim_to_k(*i, r, *v)
+                    .expect("claim outside K image: pcs F256 sweep pending")
+            })
+            .collect();
         canon.sort_by(|a, b| {
             let ka = (a.0, a.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), a.2 .0);
             let kb = (b.0, b.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), b.2 .0);
