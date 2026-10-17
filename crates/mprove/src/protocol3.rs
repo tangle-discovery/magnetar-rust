@@ -255,3 +255,136 @@ mod tests {
         assert!(!r1cs.sat(&w_bad, &x_full));
     }
 }
+
+// ---------------------------------------------------------------------------
+// STEP B: real-engine Virtual Spartan (Construction 2) on a marith dual system.
+// ---------------------------------------------------------------------------
+
+
+use mspartan::{DualRelations, Segment, SegmentLayout, SimdR1cs};
+
+/// Build the mspartan SegmentLayout from the marith registry: each SegSpec is
+/// an aligned pow2 block (base aligned to alloc); a final padding segment
+/// covers any zero tail up to total_cols.
+pub fn segment_layout_from_marith(
+    layout: &marith::layout::Layout,
+) -> Result<SegmentLayout, String> {
+    let mut segments = Vec::new();
+    let emit_aligned_padding = |segments: &mut Vec<Segment>, from: u64, to: u64| {
+        let mut p = from;
+        while p < to {
+            let size_log = p.trailing_zeros().min((to - p).ilog2());
+            segments.push(Segment {
+                id: mpoly::PolyId::Segment(u32::MAX),
+                log_len: size_log as usize,
+                suffix: p >> size_log,
+                padding: true,
+            });
+            p += 1u64 << size_log;
+        }
+    };
+    let mut cursor: u64 = 0;
+    for spec in &layout.segs {
+        let log_len = spec.alloc.trailing_zeros() as usize;
+        let suffix = spec.base >> log_len;
+        segments.push(Segment {
+            id: mpoly::PolyId::Segment(spec.id.code()),
+            log_len,
+            suffix,
+            padding: false,
+        });
+        let seg_end = spec.base + spec.alloc as u64;
+        // Cover any alignment gap before the next segment with padding blocks.
+        emit_aligned_padding(&mut segments, cursor, spec.base);
+        cursor = seg_end;
+    }
+    emit_aligned_padding(&mut segments, cursor, layout.total);
+    SegmentLayout::new(segments).map_err(|e| format!("segment layout: {e:?}"))
+}
+
+/// Assemble the dual SIMD relations (bin = s1 widened, fld = s2) for T cycles.
+pub fn dual_relations(
+    system: &DualSystem,
+) -> Result<DualRelations, String> {
+    let zc = marith::r1cs::ZCols::new(system.layout.a_rom, system.layout.total);
+    let s1w = widen_s1(&system.s1.mats);
+    let base_bin = convert_marith(&s1w, &zc)?;
+    let base_fld = convert_marith(&system.s2.mats, &zc)?;
+    let bin = SimdR1cs::new(base_bin, system.log_t as usize).map_err(|e| format!("simd s1: {e:?}"))?;
+    let fld = SimdR1cs::new(base_fld, system.log_t as usize).map_err(|e| format!("simd s2: {e:?}"))?;
+    DualRelations::new(bin, fld).map_err(|e| format!("dual: {e:?}"))
+}
+
+/// Witness rows (bits -> K) and public-input rows for VS.
+pub fn witness_rows(system: &DualSystem, input: &[u8; 32]) -> (Vec<Vec<K>>, Vec<Vec<K>>) {
+    let q = 1usize << system.log_t;
+    let w_vars = system.layout.total as usize;
+    let w_rows: Vec<Vec<K>> = system
+        .w_bits
+        .iter()
+        .map(|r| {
+            let mut v: Vec<K> = r.iter().map(|&b| K((b & 1) as u128)).collect();
+            v.resize(w_vars, K::ZERO);
+            v
+        })
+        .collect();
+    let x_bits = marith::layout::Layout::public_input_poly(input);
+    let mut x_row: Vec<K> = x_bits.iter().map(|&b| K((b & 1) as u128)).collect();
+    x_row.resize(w_vars - 1, K::ZERO);
+    (w_rows, vec![x_row; q])
+}
+
+/// Run Virtual Spartan prove + verify on the real guest (round-trip check).
+pub fn prove_virtual_spartan(
+    system: &DualSystem,
+    input: &[u8; 32],
+) -> Result<Vec<mpoly::VirtualClaim>, String> {
+    use mhash::Transcript;
+    use mspartan::virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify};
+
+    let dr = dual_relations(system)?;
+    let seg_layout = segment_layout_from_marith(&system.layout)?;
+    let (w_rows, x_rows) = witness_rows(system, input);
+    if !dr.sat(&w_rows, &x_rows) {
+        return Err("dual relation NOT satisfied by the trace witness".into());
+    }
+    let mut ts = Transcript::new("magnetar-c3-vs");
+    let proof = virtual_spartan_prove(&dr, &seg_layout, &mut ts, &w_rows, &x_rows)
+        .map_err(|e| format!("vs prove: {e:?}"))?;
+    let mut ts2 = Transcript::new("magnetar-c3-vs");
+    let claims = virtual_spartan_verify(&dr, &seg_layout, &mut ts2, &x_rows, &proof)
+        .map_err(|e| format!("vs verify: {e:?}"))?;
+    Ok(claims)
+}
+
+#[cfg(test)]
+mod vs_tests {
+    use super::*;
+
+    #[test]
+    fn tiny_program_virtual_spartan_roundtrip() {
+        // Tiny REAL program: li a7,93 ; ecall -> halts in 2 cycles, then
+        // halted-state padding. Full marith layout (m = 2*32768), small T so
+        // the VS prover tables stay in memory. Full-scale V=2^14 guests need
+        // the M4 streaming prover (outer cube 2^27 tables today).
+        let addi_a7_93: u32 = (93u32 << 20) | (0 << 15) | (0 << 12) | (17 << 7) | 0x13;
+        let ecall: u32 = 0x0000_0073;
+        let mut code = Vec::new();
+        for w in [addi_a7_93, ecall] {
+            code.extend_from_slice(&w.to_le_bytes());
+        }
+        let bytes = mvm::elf::testutil::build_test_elf(0x1000, &[(0x1000, 1 | 4, code)]);
+        let prog = mvm::elf::load(&bytes).expect("tiny elf loads");
+        let system = build_dual(&prog, [0u8; 32], 16, 30)
+            .unwrap_or_else(|e| panic!("dual system: {e}"));
+        let claims = prove_virtual_spartan(&system, &[0u8; 32])
+            .expect("virtual spartan round trip on a real (tiny) program");
+        assert!(!claims.is_empty());
+        eprintln!(
+            "tiny VS: {} segment claims, log_t = {}, log_m = {}",
+            claims.len(),
+            system.log_t,
+            system.layout.total.trailing_zeros() + 1
+        );
+    }
+}
