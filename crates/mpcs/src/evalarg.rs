@@ -649,6 +649,15 @@ mod tests {
                 );
             }
         }
+        // extra confidence at larger sizes (tail-optimized FFT makes this cheap)
+        for n in [12u32, 14] {
+            for i in 0..25u64 {
+                assert!(
+                    run_instance(i * 0x51ED + n as u64, dims_for(n), 24),
+                    "instance {i} failed at N={n}"
+                );
+            }
+        }
     }
 
     #[test]
