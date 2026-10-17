@@ -53,15 +53,22 @@ impl K {
         K(v)
     }
 
-    /// Polynomial multiply mod the pentanomial (portable reference path).
+    /// Polynomial multiply mod the pentanomial. Dispatches the runtime-detected
+    /// CLMUL fast path (see `intrinsics`) or the portable reference path; the
+    /// two agree bit-for-bit.
     #[inline]
     pub fn mul(self, o: K) -> K {
-        K(mul_portable(self.0, o.0))
+        if crate::intrinsics::clmul_available() {
+            let (hi, lo) = crate::intrinsics::clmul_wide(self.0, o.0);
+            K(reduce_wide(hi, lo))
+        } else {
+            K(mul_portable(self.0, o.0))
+        }
     }
 
     #[inline]
     pub fn square(self) -> K {
-        self.mul(self)
+        K(frobenius::square(self.0))
     }
 
     /// XOR (addition in characteristic 2).
@@ -85,9 +92,32 @@ impl K {
         if self.0 == 0 {
             None
         } else {
-            // x^-1 = x^(2^128 - 2) in GF(2^128)*.
-            Some(self.pow_bits(!0u128 - 1))
+            Some(self.itoh_tsujii_inv())
         }
+    }
+
+    /// Itoh–Tsujii inversion: a^-1 = a^(2^128 - 2) = (a^(2^127 - 1))^2.
+    /// With beta_k := a^(2^k - 1): beta_{2k} = beta_k^(2^k) * beta_k and
+    /// beta_{k+1} = beta_k^2 * a. Chain 1,2,3,6,7,14,15,30,31,62,63,126,127
+    /// reaches beta_127 in 13 single-pass Frobenius LUT jumps + 12 multiplies
+    /// (see frobenius::chain_frob); one final squaring gives the inverse
+    /// (verified against pow_bits in tests).
+    fn itoh_tsujii_inv(self) -> K {
+        let a = self;
+        let f = frobenius::chain_frob;
+        let b2 = K(f(a.0, 1)).mul(a); // a^(2^2-1)
+        let b3 = K(f(b2.0, 1)).mul(a); // a^(2^3-1)
+        let b6 = K(f(b3.0, 3)).mul(b3); // a^(2^6-1)
+        let b7 = K(f(b6.0, 1)).mul(a); // a^(2^7-1)
+        let b14 = K(f(b7.0, 7)).mul(b7); // a^(2^14-1)
+        let b15 = K(f(b14.0, 1)).mul(a); // a^(2^15-1)
+        let b30 = K(f(b15.0, 15)).mul(b15); // a^(2^30-1)
+        let b31 = K(f(b30.0, 1)).mul(a); // a^(2^31-1)
+        let b62 = K(f(b31.0, 31)).mul(b31); // a^(2^62-1)
+        let b63 = K(f(b62.0, 1)).mul(a); // a^(2^63-1)
+        let b126 = K(f(b63.0, 63)).mul(b63); // a^(2^126-1)
+        let b127 = K(f(b126.0, 1)).mul(a); // a^(2^127-1)
+        K(f(b127.0, 1)) // a^(2^128-2) = a^-1
     }
 
     /// Frobenius x -> x^(2^k). Repeated squaring for now; replaced by
@@ -188,17 +218,14 @@ pub fn mul_portable(a: u128, b: u128) -> u128 {
 }
 
 /// Reduce hi*x^128 + lo with x^128 ≡ x^7+x^2+x+1: fold the high half until empty.
-/// First fold carries at most 7 bits; the second always terminates.
+/// The first fold's carry is (hi>>121 bits), at most 7 bits, so its own fold
+/// carries nothing — exactly two unconditional folds terminate. Branch-free
+/// and bit-identical to looping `mul_small_87` until the carry is empty.
 #[inline]
 fn reduce_wide(hi: u128, lo: u128) -> u128 {
-    let mut acc = lo;
-    let mut carry = hi;
-    while carry != 0 {
-        let (c, add) = mul_small_87(carry);
-        acc ^= add;
-        carry = c;
-    }
-    acc
+    let (c1, a1) = mul_small_87(hi);
+    let (_c2, a2) = mul_small_87(c1); // c2 is always 0: c1 < 2^7
+    lo ^ a1 ^ a2
 }
 
 /// Carry-less multiply by 0x87 (1 + x + x^2 + x^7): (high < 2^8, low).
@@ -209,12 +236,12 @@ fn mul_small_87(a: u128) -> (u128, u128) {
     (hi, lo)
 }
 
-pub mod intrinsics {
-    /// Runtime CLMUL detection. False until the fast path module lands.
-    pub fn clmul_available() -> bool {
-        false
-    }
-}
+pub mod intrinsics;
+
+mod frobenius;
+
+#[cfg(test)]
+mod naive;
 
 #[cfg(test)]
 mod tests {
@@ -273,6 +300,27 @@ mod tests {
     }
 
     #[test]
+    fn itoh_tsujii_matches_pow() {
+        let mut next = rng();
+        for _ in 0..200 {
+            let a = K(next());
+            if a.is_zero() {
+                continue;
+            }
+            // a^(2^128-2) via plain square-and-multiply is the reference.
+            let want = a.pow_bits(!0u128 - 1);
+            assert_eq!(a.try_inv(), Some(want), "a={:?}", a);
+            assert_eq!(a.mul(want), K::ONE);
+        }
+        // Edges: small and boundary elements.
+        for v in [1u128, 2, 3, 0x87, 1 << 63, 1 << 127, !0u128] {
+            let a = K(v);
+            assert_eq!(a.try_inv(), Some(a.pow_bits(!0u128 - 1)), "v={v:#x}");
+        }
+        assert_eq!(K::ZERO.try_inv(), None);
+    }
+
+    #[test]
     fn frobenius_is_field_hom() {
         let mut next = rng();
         for _ in 0..30 {
@@ -298,5 +346,36 @@ mod tests {
         assert_eq!(clmul64(0b11, 0b11), 0b101);
         // x^63 * x^63 = x^126
         assert_eq!(clmul64(1u64 << 63, 1u64 << 63), 1u128 << 126);
+    }
+
+    #[test]
+    fn clmul_dispatch_matches_portable() {
+        // Edge cases: all pairs over small, boundary and patterned values.
+        let edges = [
+            0u128,
+            1,
+            2,
+            3,
+            0x87,
+            1 << 63,
+            (1u128 << 63) + 1,
+            1 << 64,
+            (1u128 << 64) - 1,
+            1 << 127,
+            !0u128,
+            !0u128 ^ 1,
+            0xdead_beef_cafe_f00d << 64,
+        ];
+        for &a in &edges {
+            for &b in &edges {
+                assert_eq!(K(a).mul(K(b)), K(mul_portable(a, b)), "a={a:#x} b={b:#x}");
+            }
+        }
+        // 2000 random pairs.
+        let mut next = rng();
+        for _ in 0..2000 {
+            let (a, b) = (next(), next());
+            assert_eq!(K(a).mul(K(b)), K(mul_portable(a, b)), "a={a:#x} b={b:#x}");
+        }
     }
 }
