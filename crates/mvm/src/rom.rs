@@ -292,7 +292,7 @@ impl Rom {
         let mut rows = exp.rows.clone();
         debug_assert_eq!(rows.len(), exp.row_count as usize);
         rows.resize(n, {
-            let mut r = RomRow::zeroed(class_lane::PAD);
+            let r = RomRow::zeroed(class_lane::PAD);
             // PAD rows self-loop (in-table, never HALT), retire=0.
             // npc fixed below once the row's own index is known.
             r
@@ -316,24 +316,23 @@ impl Rom {
 
     /// One bit per row for a column.
     pub fn column_bits(&self, col: RomCol) -> Vec<u8> {
-        let rows = &self.rows;
         let bit = |r: &RomRow| -> u8 {
             use RomCol::*;
             match col {
-                ClassLane(k) => ((r.class == k) as u8),
-                Rd(i) => ((r.rd >> i) & 1),
-                Rs1(i) => ((r.rs1 >> i) & 1),
-                Rs2(i) => ((r.rs2 >> i) & 1),
+                ClassLane(k) => (r.class == k) as u8,
+                Rd(i) => (r.rd >> i) & 1,
+                Rs1(i) => (r.rs1 >> i) & 1,
+                Rs2(i) => (r.rs2 >> i) & 1,
                 Imm(i) => ((r.imm >> i) & 1) as u8,
                 NpcNotTaken(i) => ((r.npc_nt >> i) & 1) as u8,
                 NpcTaken(i) => ((r.npc_t >> i) & 1) as u8,
                 Hlo(k) => ((r.hlo >> k) & 1) as u8,
                 Hhi(k) => ((r.hhi >> k) & 1) as u8,
-                Width(i) => ((r.width >> i) & 1),
-                AluOp(i) => ((r.op >> i) & 1),
-                Cond(i) => ((r.cond >> i) & 1),
-                Ldk(i) => ((r.ldk >> i) & 1),
-                JalrSub(i) => ((r.jalr_sub >> i) & 1),
+                Width(i) => (r.width >> i) & 1,
+                AluOp(i) => (r.op >> i) & 1,
+                Cond(i) => (r.cond >> i) & 1,
+                Ldk(i) => (r.ldk >> i) & 1,
+                JalrSub(i) => (r.jalr_sub >> i) & 1,
                 SelSnap => r.sel_snap as u8,
                 Retire => r.retire as u8,
                 IsHalt => (r.class == class_lane::HALT) as u8,
@@ -358,14 +357,19 @@ impl Rom {
                 return Err(RomError::NpcOutOfRange { row: i as usize, npc: r.npc_nt.max(r.npc_t) });
             }
             let is_halt = r.class == class_lane::HALT;
+            let is_ecall = r.class == class_lane::ECALL;
             if is_halt {
                 if r.npc_nt != i || r.npc_t != i {
                     return Err(RomError::HaltNotSelfLoop { row: i as usize, npc: r.npc_nt });
                 }
-            } else {
-                if r.npc_nt == n || r.npc_t == n {
+            } else if is_ecall {
+                // ECALL rows: only the taken slot may name HALT (the 93/a0==0
+                // path); the not-taken slot must stay inside the blocks.
+                if r.npc_nt == n {
                     return Err(RomError::HaltNamedBy { row: i });
                 }
+            } else if r.npc_nt == n || r.npc_t == n {
+                return Err(RomError::HaltNamedBy { row: i });
             }
             let shift_row = r.class == class_lane::SHIFTI || r.class == class_lane::RSEL;
             if shift_row {

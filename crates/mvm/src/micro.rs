@@ -118,30 +118,33 @@ fn sext32(v: u64) -> u64 {
 }
 
 /// The routing of docs §1.4: every output bit is one source bit (or zero).
+/// Only the three 64-bit kinds exist; W shifts decompose into a routing plus
+/// an explicit sext32 ALU row at expansion time.
 fn route(kind: u8, amount: u8, x: u64) -> u64 {
     let s = amount as u32;
     match kind {
-        crate::virt::shift_kind::SLL | crate::virt::shift_kind::SLLW_STEP => {
+        crate::virt::shift_kind::SLL => {
             if s >= 64 {
                 0
             } else {
-                sext32(x.wrapping_shl(s)) // SLLW-step == SLLIW semantics
+                x << s
             }
         }
-        crate::virt::shift_kind::SRL => x >> s,
-        crate::virt::shift_kind::SRA | crate::virt::shift_kind::SRAW_STEP => {
+        crate::virt::shift_kind::SRL => {
+            if s >= 64 {
+                0
+            } else {
+                x >> s
+            }
+        }
+        crate::virt::shift_kind::SRA => {
             if s >= 64 {
                 ((x as i64) >> 63) as u64
             } else {
-                (((x as u32) as i32) as i64 >> s) as u64 // SRAW-step == SRAIW semantics
+                ((x as i64) >> s) as u64
             }
         }
-        crate::virt::shift_kind::SRLIW | crate::virt::shift_kind::SRLW_STEP => {
-            sext32((x & 0xffff_ffff) >> s)
-        }
-        // SLLIW (static) shares the SLLW-step formula; SRAIW shares SRAW:
-        crate::virt::shift_kind::SLLIW => sext32(x.wrapping_shl(s)),
-        crate::virt::shift_kind::SRAIW => (((x as u32) as i32) as i64 >> s) as u64,
+        crate::virt::shift_kind::SRLW => sext32((x & 0xffff_ffff) >> s),
         _ => 0,
     }
 }
@@ -202,7 +205,10 @@ impl<'a> Cpu<'a> {
         let mut rec = StepRecord::zero(mpc, row.clone());
         rec.rs1v = self.read(row.rs1);
         rec.rs2v = self.read(row.rs2);
-        let mut next = row.npc_nt;
+        // Next micro-pc: control classes set `next_opt`; everyone else takes
+        // the ARCHITECTURAL fallthrough, recomputed (never the stored
+        // placeholder; a pc+4 outside IMEM faults, docs §4.4).
+        let mut next_opt: Option<u32> = None;
 
         match vi {
             VInst::Alu { op, rd, rs1, rs2, imm, imm_form } => {
@@ -322,18 +328,30 @@ impl<'a> Cpu<'a> {
                 };
                 rec.taken = t;
                 let target = pc.wrapping_add(imm as u32);
-                next = if t { self.fetch_target(target)? } else { row.npc_nt };
-                debug_assert!(t || next == row.npc_nt);
+                if t {
+                    let m = self.fetch_target(target)?;
+                    debug_assert_eq!(m, row.npc_t);
+                    next_opt = Some(m);
+                } else {
+                    // Lazy: an always-taken branch may legally sit at the
+                    // end of IMEM with an invalid fallthrough.
+                    let nt = self.fetch_target(pc.wrapping_add(4))?;
+                    debug_assert_eq!(nt, row.npc_nt);
+                    next_opt = Some(nt);
+                }
             }
             VInst::Jal { rd, imm, pc } => {
                 let link = pc as u64 + 4;
                 rec.rdv = link;
                 self.write(rd, link);
                 rec.taken = true;
-                next = self.fetch_target(pc.wrapping_add(imm as u32))?;
+                let m = self.fetch_target(pc.wrapping_add(imm as u32))?;
+                debug_assert_eq!(m, row.npc_t);
+                next_opt = Some(m);
             }
             VInst::Jalr { sub, rd, rs1, imm } => match sub {
                 jalr_sub::COMPUTE => {
+                    next_opt = Some(mpc + 1); // the COMMIT row (contiguous pair)
                     let t = self.read(rs1).wrapping_add(imm as u64) & !1u64;
                     rec.rdv = t;
                     self.write(rd, t);
@@ -345,17 +363,17 @@ impl<'a> Cpu<'a> {
                     rec.rdv = link;
                     self.write(rd, link);
                     rec.taken = true;
-                    next = self.fetch_target(target)?;
+                    next_opt = Some(self.fetch_target(target)?);
                 }
                 _ => {
                     // COMMIT_ADD (rd = x0): recompute from the original base.
                     let target =
                         (self.read(rs1).wrapping_add(imm as u64) & !1u64) as u32;
                     rec.taken = true;
-                    next = self.fetch_target(target)?;
+                    next_opt = Some(self.fetch_target(target)?);
                 }
             },
-            VInst::Ecall { pc } => {
+            VInst::Ecall { .. } => {
                 let a7 = self.read(17);
                 let a0 = self.read(10);
                 let a1 = self.read(11);
@@ -401,10 +419,20 @@ impl<'a> Cpu<'a> {
                         }
                         rec.taken = true;
                         self.halted = true;
-                        next = row.npc_t; // the HALT row
-                        let _ = pc;
+                        next_opt = Some(row.npc_t); // the HALT row
+                        debug_assert_eq!(row.npc_t, self.exp.halt_micro_pc());
                     }
                     _ => return Err(Fault::EcallInvalidA7 { a7 }),
+                }
+                if !self.halted {
+                    debug_assert_eq!(row.npc_nt, {
+                        // The stored fallthrough equals the recomputed one
+                        // whenever pc+4 decodes; skip when it does not.
+                        match self.fetch_target(row.pc.wrapping_add(4)) {
+                            Ok(m) => m,
+                            Err(_) => row.npc_nt,
+                        }
+                    });
                 }
             }
             VInst::Fault { pc } => return Err(Fault::Ebreak { pc }),
@@ -415,12 +443,25 @@ impl<'a> Cpu<'a> {
             }
         }
 
+        let next = match next_opt {
+            Some(n) => n,
+            None if !row.retire => mpc + 1, // intra-block chaining
+            None => self.fetch_target(row.pc.wrapping_add(4))?,
+        };
         if row.retire {
             self.retired += 1;
         }
         rec.retired = self.retired;
         Ok((rec, next))
     }
+}
+
+/// Architectural state view handed to the tracing callback (read-only).
+pub struct MicroState<'a> {
+    pub x: &'a [u64; 32],
+    pub output: &'a [u8],
+    pub retired: u32,
+    pub halted: bool,
 }
 
 /// Run the micro-executor without recording.
@@ -430,18 +471,30 @@ pub fn run_micro(
     input: [u8; 32],
     max_virtual_cycles: u64,
 ) -> Result<MicroEnd, Fault> {
-    run_micro_with(prog, exp, input, max_virtual_cycles, &mut |_| {})
+    run_micro_trace(prog, exp, input, max_virtual_cycles, &mut |_, _| {})
 }
 
-/// Run the micro-executor, emitting a [`StepRecord`] for EVERY virtual cycle
-/// (halted padding included). `cycles` in the end state counts all emitted
-/// records.
+/// Run the micro-executor, emitting a [`StepRecord`] plus an architectural
+/// state view for EVERY virtual cycle (halted padding included). `cycles` in
+/// the end state counts all emitted records.
 pub fn run_micro_with(
     prog: &Program,
     exp: &Expansion,
     input: [u8; 32],
     max_virtual_cycles: u64,
     on_step: &mut dyn FnMut(&StepRecord),
+) -> Result<MicroEnd, Fault> {
+    run_micro_trace(prog, exp, input, max_virtual_cycles, &mut |r, _| on_step(r))
+}
+
+/// Full-trace variant: the callback receives the record and the state AFTER
+/// the cycle (regs, output, retired, halted).
+pub fn run_micro_trace(
+    prog: &Program,
+    exp: &Expansion,
+    input: [u8; 32],
+    max_virtual_cycles: u64,
+    on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
 ) -> Result<MicroEnd, Fault> {
     let halt = exp.halt_micro_pc();
     let mut cpu = Cpu {
@@ -469,7 +522,13 @@ pub fn run_micro_with(
                 // Defensive: only the ECALL taken path transitions here.
                 cpu.halted = true;
             }
-            on_step(&halted_record(halt, cpu.retired));
+            let rec = halted_record(halt, cpu.retired);
+            on_step(&rec, MicroState {
+                x: &cpu.x,
+                output: &cpu.output,
+                retired: cpu.retired,
+                halted: true,
+            });
             cycles += 1;
             if cycles == max_virtual_cycles {
                 return Ok(MicroEnd::Halted {
@@ -482,7 +541,14 @@ pub fn run_micro_with(
         }
         let (rec, next) = cpu.step()?;
         cpu.micro_pc = next;
-        on_step(&rec);
+        let halted = cpu.halted;
+        let retired = cpu.retired;
+        on_step(&rec, MicroState {
+            x: &cpu.x,
+            output: &cpu.output,
+            retired,
+            halted,
+        });
         cycles += 1;
         if cycles == max_virtual_cycles {
             return Ok(if cpu.halted {

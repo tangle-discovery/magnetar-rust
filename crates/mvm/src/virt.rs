@@ -13,17 +13,20 @@ use crate::elf::Program;
 use crate::rom::{alu_op, class_lane, cond, jalr_sub, ldk, RomRow};
 use std::collections::BTreeMap;
 
-/// Shift kind space (docs §1.4), shared by SHIFTI and RSEL.
+/// Shift kind space (docs §1.4) — EXACTLY FOUR kinds, matching the frozen
+/// selector encoding (hlo = kind*4 + amount>>4 is one-hot only for kind ≤ 3).
+/// W-shift decompositions (docs §1.4 identities): SLLIW = sext32∘SLL and
+/// SRAIW = SRA∘sext32 (sext FIRST: 64-bit SRA fills with bit 63, W fills
+/// with bit 31) decompose into a routing plus an `ADDIW rd,·,0` sext32 row;
+/// SRLW(sext32(low32(x)>>s)) composes with NEITHER order, so it is a fourth
+/// kind used by SRLIW immediates and the SRLW register steps (the step
+/// routing sext32(low32(x)>>2^j) composes: sext32∘low32 is idempotent under
+/// further logical right shifts of the low window).
 pub mod shift_kind {
     pub const SLL: u8 = 0;
     pub const SRL: u8 = 1;
     pub const SRA: u8 = 2;
-    pub const SLLIW: u8 = 3;
-    pub const SRLIW: u8 = 4;
-    pub const SRAIW: u8 = 5;
-    pub const SLLW_STEP: u8 = 6;
-    pub const SRLW_STEP: u8 = 7;
-    pub const SRAW_STEP: u8 = 8;
+    pub const SRLW: u8 = 3;
 }
 
 /// A virtual instruction: the semantic view of one ROM row. Mirrors the class
@@ -153,50 +156,18 @@ impl Expansion {
     }
 }
 
-// ---- RV64I decoder (private; frozen Inst semantics) ----
+// ---- Decoding: vm-core's frozen decoder is the single source of truth ----
 
-fn i_imm(w: u32) -> i64 {
-    ((w as i32) >> 20) as i64
-}
-fn s_imm(w: u32) -> i64 {
-    ((((w as i32) >> 25) << 5) | ((w >> 7) & 0x1f) as i32) as i64
-}
-fn b_imm(w: u32) -> i64 {
-    let v = ((w >> 31) << 12)
-        | (((w >> 7) & 1) << 11)
-        | (((w >> 25) & 0x3f) << 5)
-        | (((w >> 8) & 0xf) << 1);
-    ((v << 19) as i32 >> 19) as i64
-}
-fn j_imm(w: u32) -> i64 {
-    let v = ((w >> 31) << 20)
-        | (((w >> 12) & 0xff) << 12)
-        | (((w >> 20) & 1) << 11)
-        | (((w >> 21) & 0x3ff) << 1);
-    ((v << 11) as i32 >> 11) as i64
-}
-fn u_imm(w: u32) -> i64 {
-    ((w & 0xffff_f000) as i32) as i64
-}
+use crate::decode::{decode, Inst};
 
 /// Decode one word into its block (docs §3). Appends 1..=7 VInsts.
 fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionError> {
-    let rd = ((w >> 7) & 31) as u8;
-    let f3 = (w >> 12) & 7;
-    let rs1 = ((w >> 15) & 31) as u8;
-    let rs2 = ((w >> 20) & 31) as u8;
-    let f7 = w >> 25;
     let bad = || ExpansionError::DecodeInvalid { pc, word: w };
-    let op = w & 0x7f;
-    match op {
-        0x37 => out.push(VInst::Lui { rd, imm: u_imm(w) as u64 }),
-        0x17 => out.push(VInst::Auipc { rd, imm: u_imm(w), pc }),
-        0x6f => out.push(VInst::Jal { rd, imm: j_imm(w), pc }),
-        0x67 => {
-            if f3 != 0 {
-                return Err(bad());
-            }
-            let imm = i_imm(w);
+    match decode(w).map_err(|_| bad())? {
+        Inst::Lui { rd, imm } => out.push(VInst::Lui { rd, imm: imm as u64 }),
+        Inst::AuiPc { rd, imm } => out.push(VInst::Auipc { rd, imm, pc }),
+        Inst::Jal { rd, imm } => out.push(VInst::Jal { rd, imm, pc }),
+        Inst::Jalr { rd, rs1, imm } => {
             if rd != 0 {
                 out.push(VInst::Jalr { sub: jalr_sub::COMPUTE, rd, rs1, imm });
                 out.push(VInst::Jalr { sub: jalr_sub::COMMIT_SEL, rd, rs1: rd, imm: 0 });
@@ -205,187 +176,68 @@ fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionErr
                 out.push(VInst::Jalr { sub: jalr_sub::COMMIT_ADD, rd: 0, rs1, imm });
             }
         }
-        0x63 => {
-            let c = match f3 {
-                0 => cond::BEQ,
-                1 => cond::BNE,
-                4 => cond::BLT,
-                5 => cond::BGE,
-                6 => cond::BLTU,
-                7 => cond::BGEU,
-                _ => return Err(bad()),
-            };
-            out.push(VInst::Branch { cond: c, rs1, rs2, imm: b_imm(w), pc });
+        Inst::Beq { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BEQ, rs1, rs2, imm, pc }),
+        Inst::Bne { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BNE, rs1, rs2, imm, pc }),
+        Inst::Blt { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BLT, rs1, rs2, imm, pc }),
+        Inst::Bge { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BGE, rs1, rs2, imm, pc }),
+        Inst::Bltu { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BLTU, rs1, rs2, imm, pc }),
+        Inst::Bgeu { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BGEU, rs1, rs2, imm, pc }),
+        Inst::Lb { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LB, rd, rs1, imm }),
+        Inst::Lh { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LH, rd, rs1, imm }),
+        Inst::Lw { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LW, rd, rs1, imm }),
+        Inst::Ld { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LD, rd, rs1, imm }),
+        Inst::Lbu { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LBU, rd, rs1, imm }),
+        Inst::Lhu { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LHU, rd, rs1, imm }),
+        Inst::Lwu { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LWU, rd, rs1, imm }),
+        Inst::Sb { rs1, rs2, imm } => out.push(VInst::Store { width: 0, rs1, rs2, imm }),
+        Inst::Sh { rs1, rs2, imm } => out.push(VInst::Store { width: 1, rs1, rs2, imm }),
+        Inst::Sw { rs1, rs2, imm } => out.push(VInst::Store { width: 2, rs1, rs2, imm }),
+        Inst::Sd { rs1, rs2, imm } => out.push(VInst::Store { width: 3, rs1, rs2, imm }),
+        Inst::Addi { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::ADD, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
+        Inst::Slti { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::SLT, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
+        Inst::Sltiu { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::SLTU, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
+        Inst::Xori { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::XOR, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
+        Inst::Ori { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::OR, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
+        Inst::Andi { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::AND, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
+        Inst::Slli { rd, rs1, shamt } => out.push(VInst::ShiftI { kind: shift_kind::SLL, amount: shamt, rd, rs1 }),
+        Inst::Srli { rd, rs1, shamt } => out.push(VInst::ShiftI { kind: shift_kind::SRL, amount: shamt, rd, rs1 }),
+        Inst::Srai { rd, rs1, shamt } => out.push(VInst::ShiftI { kind: shift_kind::SRA, amount: shamt, rd, rs1 }),
+        Inst::Add { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::ADD, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Sub { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::SUB, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Xor { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::XOR, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Or { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::OR, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::And { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::AND, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Slt { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::SLT, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Sltu { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::SLTU, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Sll { rd, rs1, rs2 } => push_reg_shift(shift_kind::SLL, rd, rs1, rs2, out),
+        Inst::Srl { rd, rs1, rs2 } => push_reg_shift(shift_kind::SRL, rd, rs1, rs2, out),
+        Inst::Sra { rd, rs1, rs2 } => push_reg_shift(shift_kind::SRA, rd, rs1, rs2, out),
+        Inst::Addiw { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
+        Inst::Slliw { rd, rs1, imm } => {
+            // SLLIW: 64-bit left shift, then sext32 (2 rows).
+            let amount = (imm as u32 & 0x1f) as u8;
+            out.push(VInst::ShiftI { kind: shift_kind::SLL, amount, rd, rs1 });
+            out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1: rd, rs2: 0, imm: 0, imm_form: true });
         }
-        0x03 => {
-            let k = match f3 {
-                0 => ldk::LB,
-                1 => ldk::LH,
-                2 => ldk::LW,
-                3 => ldk::LD,
-                4 => ldk::LBU,
-                5 => ldk::LHU,
-                6 => ldk::LWU,
-                _ => return Err(bad()),
-            };
-            out.push(VInst::Load { kind: k, rd, rs1, imm: i_imm(w) });
+        Inst::Srliw { rd, rs1, imm } => {
+            // SRLIW: its own routing (kind SRLW), 1 row.
+            let amount = (imm as u32 & 0x1f) as u8;
+            out.push(VInst::ShiftI { kind: shift_kind::SRLW, amount, rd, rs1 });
         }
-        0x23 => {
-            let width = match f3 {
-                0 => 0u8,
-                1 => 1,
-                2 => 2,
-                3 => 3,
-                _ => return Err(bad()),
-            };
-            out.push(VInst::Store { width, rs1, rs2, imm: s_imm(w) });
+        Inst::Sraiw { rd, rs1, imm } => {
+            // SRAIW: sext32 FIRST, then 64-bit arithmetic shift (2 rows).
+            let amount = (imm as u32 & 0x1f) as u8;
+            out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: 0, imm_form: true });
+            out.push(VInst::ShiftI { kind: shift_kind::SRA, amount, rd, rs1: rd });
         }
-        0x13 => match f3 {
-            0 => out.push(VInst::Alu { op: alu_op::ADD, rd, rs1, rs2: 0, imm: i_imm(w), imm_form: true }),
-            2 => out.push(VInst::Alu { op: alu_op::SLT, rd, rs1, rs2: 0, imm: i_imm(w), imm_form: true }),
-            3 => out.push(VInst::Alu { op: alu_op::SLTU, rd, rs1, rs2: 0, imm: i_imm(w), imm_form: true }),
-            4 => out.push(VInst::Alu { op: alu_op::XOR, rd, rs1, rs2: 0, imm: i_imm(w), imm_form: true }),
-            6 => out.push(VInst::Alu { op: alu_op::OR, rd, rs1, rs2: 0, imm: i_imm(w), imm_form: true }),
-            7 => out.push(VInst::Alu { op: alu_op::AND, rd, rs1, rs2: 0, imm: i_imm(w), imm_form: true }),
-            1 => {
-                if w >> 26 != 0 {
-                    return Err(bad());
-                }
-                let amount = ((w >> 20) & 0x3f) as u8;
-                out.push(VInst::ShiftI { kind: shift_kind::SLL, amount, rd, rs1 });
-            }
-            5 => {
-                let kind = match w >> 26 {
-                    0 => shift_kind::SRL,
-                    0b010000 => shift_kind::SRA,
-                    _ => return Err(bad()),
-                };
-                let amount = ((w >> 20) & 0x3f) as u8;
-                out.push(VInst::ShiftI { kind, amount, rd, rs1 });
-            }
-            _ => return Err(bad()),
-        },
-        0x1b => match f3 {
-            0 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: i_imm(w), imm_form: true })
-            }
-            1 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                let amount = ((w >> 20) & 0x1f) as u8;
-                out.push(VInst::ShiftI { kind: shift_kind::SLLIW, amount, rd, rs1 });
-            }
-            5 => {
-                let kind = match f7 {
-                    0 => shift_kind::SRLIW,
-                    0b010000 => shift_kind::SRAIW,
-                    _ => return Err(bad()),
-                };
-                let amount = ((w >> 20) & 0x1f) as u8;
-                out.push(VInst::ShiftI { kind, amount, rd, rs1 });
-            }
-            _ => return Err(bad()),
-        },
-        0x33 => match f3 {
-            0 => {
-                let o = match f7 {
-                    0 => alu_op::ADD,
-                    0b0100000 => alu_op::SUB,
-                    _ => return Err(bad()),
-                };
-                out.push(VInst::Alu { op: o, rd, rs1, rs2, imm: 0, imm_form: false })
-            }
-            1 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                push_reg_shift(shift_kind::SLL, rd, rs1, rs2, out)
-            }
-            2 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                out.push(VInst::Alu { op: alu_op::SLT, rd, rs1, rs2, imm: 0, imm_form: false })
-            }
-            3 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                out.push(VInst::Alu { op: alu_op::SLTU, rd, rs1, rs2, imm: 0, imm_form: false })
-            }
-            4 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                out.push(VInst::Alu { op: alu_op::XOR, rd, rs1, rs2, imm: 0, imm_form: false })
-            }
-            5 => {
-                let k = match f7 {
-                    0 => shift_kind::SRL,
-                    0b0100000 => shift_kind::SRA,
-                    _ => return Err(bad()),
-                };
-                push_reg_shift(k, rd, rs1, rs2, out)
-            }
-            6 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                out.push(VInst::Alu { op: alu_op::OR, rd, rs1, rs2, imm: 0, imm_form: false })
-            }
-            7 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                out.push(VInst::Alu { op: alu_op::AND, rd, rs1, rs2, imm: 0, imm_form: false })
-            }
-            _ => return Err(bad()),
-        },
-        0x3b => match f3 {
-            0 => {
-                let o = match f7 {
-                    0 => alu_op::ADDW,
-                    0b0100000 => alu_op::SUBW,
-                    _ => return Err(bad()),
-                };
-                out.push(VInst::Alu { op: o, rd, rs1, rs2, imm: 0, imm_form: false })
-            }
-            1 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
-                push_reg_shift(shift_kind::SLLW_STEP, rd, rs1, rs2, out)
-            }
-            5 => {
-                let k = match f7 {
-                    0 => shift_kind::SRLW_STEP,
-                    0b0100000 => shift_kind::SRAW_STEP,
-                    _ => return Err(bad()),
-                };
-                push_reg_shift(k, rd, rs1, rs2, out)
-            }
-            _ => return Err(bad()),
-        },
-        0x0f => {
-            if f3 != 0 {
-                return Err(bad());
-            }
-            // FENCE: architectural no-op.
-            out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
-        }
-        0x73 => {
-            let imm12 = w >> 20;
-            match (f3, imm12) {
-                (0, 0) => out.push(VInst::Ecall { pc }),
-                (0, 1) => out.push(VInst::Fault { pc }),
-                _ => return Err(bad()),
-            }
-        }
-        _ => return Err(bad()),
+        Inst::Addw { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Subw { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::SUBW, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Sllw { rd, rs1, rs2 } => push_reg_shift_w(shift_kind::SLL, rd, rs1, rs2, out),
+        Inst::Srlw { rd, rs1, rs2 } => push_reg_shift_w(shift_kind::SRLW, rd, rs1, rs2, out),
+        Inst::Sraw { rd, rs1, rs2 } => push_reg_shift_w(shift_kind::SRA, rd, rs1, rs2, out),
+        Inst::Fence => out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true }),
+        Inst::Ecall => out.push(VInst::Ecall { pc }),
+        Inst::Ebreak => out.push(VInst::Fault { pc }),
     }
     Ok(())
 }
@@ -403,6 +255,31 @@ fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
             rs2,
             sel_snap,
         });
+    }
+}
+
+/// W register-shift block (docs §1.5): six 64-bit RSEL steps composed with
+/// an explicit sext32 row (`ADDIW rd, rs1, 0`). SLLW/SRLW take the sext32
+/// AFTER the chain (sext32∘shift64 == the W semantics); SRAW takes it FIRST.
+/// 7 rows total.
+fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    let sext_first = kind == shift_kind::SRA;
+    if sext_first {
+        out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: 0, imm_form: true });
+    }
+    let sel_snap = rs2 == rd && rd != 0;
+    for j in 0u8..6 {
+        out.push(VInst::Rsel {
+            kind,
+            j,
+            rd,
+            rs1: if j == 0 && !sext_first { rs1 } else { rd },
+            rs2,
+            sel_snap,
+        });
+    }
+    if !sext_first {
+        out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1: rd, rs2: 0, imm: 0, imm_form: true });
     }
 }
 
