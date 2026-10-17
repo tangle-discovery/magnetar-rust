@@ -1,0 +1,438 @@
+//! mpcs::commit — Ligerito matrix commitment (design §3).
+//!
+//! chop(T, (mu, nu)) is the row-major split with the COLUMN part on the LOW
+//! bits: entry (row, col) = T[row * 2^nu + col]. encode_matrix rs_extends each
+//! column (rate 1/4 => rows over D_{mu+2}) in parallel over columns in fixed
+//! chunk order (deterministic regardless of thread count); leaves are the
+//! 4*2^mu codeword rows serialized 16B LE per element; the commitment is the
+//! mhash merkle root.
+
+use mfield::K;
+use mhash::{merkle_leaf, merkle_node, merkle_verify};
+
+/// Root over leaf DIGESTS (leaf i = merkle_leaf(i, row_i)); odd levels
+/// duplicate their last node. Matches mhash::merkle_verify's framing for
+/// arbitrary-length row values.
+fn digest_tree_root(digests: &[[u8; 32]]) -> [u8; 32] {
+    assert!(!digests.is_empty(), "merkle tree needs at least one leaf");
+    let mut cur = digests.to_vec();
+    while cur.len() > 1 {
+        let mut next = Vec::with_capacity((cur.len() + 1) / 2);
+        let mut i = 0;
+        while i < cur.len() {
+            let l = cur[i];
+            let r = if i + 1 < cur.len() { cur[i + 1] } else { cur[i] };
+            next.push(merkle_node(&l, &r));
+            i += 2;
+        }
+        cur = next;
+    }
+    cur[0]
+}
+
+/// Sibling path (bottom-up) for `index` over leaf digests.
+fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
+    assert!(index < digests.len(), "index out of range");
+    let mut path = Vec::new();
+    let mut cur = digests.to_vec();
+    let mut idx = index;
+    while cur.len() > 1 {
+        let sib = if idx % 2 == 0 {
+            if idx + 1 < cur.len() { cur[idx + 1] } else { cur[idx] }
+        } else {
+            cur[idx - 1]
+        };
+        path.push(sib);
+        let mut next = Vec::with_capacity((cur.len() + 1) / 2);
+        let mut i = 0;
+        while i < cur.len() {
+            let l = cur[i];
+            let r = if i + 1 < cur.len() { cur[i + 1] } else { cur[i] };
+            next.push(merkle_node(&l, &r));
+            i += 2;
+        }
+        cur = next;
+        idx /= 2;
+    }
+    path
+}
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use crate::rs::rs_extend;
+
+/// 0 = auto (available_parallelism).
+static ENCODE_THREADS: AtomicUsize = AtomicUsize::new(0);
+
+/// Override the encode/hashing thread count (tests set 1 vs N to check
+/// determinism). 0 restores automatic selection.
+pub fn set_encode_threads(n: usize) {
+    ENCODE_THREADS.store(n, Ordering::SeqCst);
+}
+
+fn worker_count(items: usize) -> usize {
+    let cfg = ENCODE_THREADS.load(Ordering::SeqCst);
+    let t = if cfg == 0 {
+        std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(1)
+    } else {
+        cfg
+    };
+    t.min(items).max(1)
+}
+
+/// Run `f(start, end)` over fixed chunks covering 0..items, in order, on up to
+/// `threads` scoped threads. Output is byte-identical for any thread count
+/// because chunks are disjoint and written in fixed positions.
+#[allow(dead_code)]
+pub(crate) fn for_each_chunk_parallel<F>(items: usize, f: F)
+where
+    F: Fn(usize, usize) + Send + Sync,
+{
+    if items == 0 {
+        return;
+    }
+    let threads = worker_count(items);
+    if threads <= 1 {
+        f(0, items);
+        return;
+    }
+    let chunk = (items + threads - 1) / threads;
+    let f = &f;
+    std::thread::scope(|scope| {
+        let mut handles = Vec::new();
+        for t in 0..threads {
+            let start = t * chunk;
+            let end = ((t + 1) * chunk).min(items);
+            if start >= end {
+                continue;
+            }
+            handles.push(scope.spawn(move || f(start, end)));
+        }
+        for h in handles {
+            h.join().expect("encode worker panicked");
+        }
+    });
+}
+
+/// Ligerito parameters. dims[0] = (mu0, nu0) with mu0 + nu0 = N = log2 table
+/// length; mu_{i+1} + nu_{i+1} = mu_i; inv_rate fixed at 4 (log_inv_rate = 2).
+#[derive(Clone, Debug)]
+pub struct LigeritoParams {
+    pub dims: Vec<(u32, u32)>,
+    pub queries: usize,
+    pub log_inv_rate: u32,
+}
+
+impl LigeritoParams {
+    pub fn new(dims: Vec<(u32, u32)>, queries: usize) -> Self {
+        LigeritoParams {
+            dims,
+            queries,
+            log_inv_rate: 2,
+        }
+    }
+
+    pub fn validate(&self) -> Result<(), String> {
+        if self.dims.is_empty() {
+            return Err("dims must be non-empty".into());
+        }
+        if self.queries == 0 {
+            return Err("queries must be positive".into());
+        }
+        if self.log_inv_rate != 2 {
+            return Err("log_inv_rate must be 2 (inv_rate 4)".into());
+        }
+        for i in 1..self.dims.len() {
+            if self.dims[i].0 + self.dims[i].1 != self.dims[i - 1].0 {
+                return Err(format!(
+                    "dims[{i}] must sum to dims[{}].0 (got {}+{} != {})",
+                    i - 1, self.dims[i].0, self.dims[i].1, self.dims[i - 1].0
+                ));
+            }
+            if self.dims[i].1 == 0 {
+                return Err(format!("dims[{i}].1 (nu) must be positive"));
+            }
+        }
+        Ok(())
+    }
+
+    /// Number of recursive levels beyond the top commitment.
+    pub fn r_levels(&self) -> usize {
+        self.dims.len() - 1
+    }
+}
+
+/// Chop into the 2^nu column vectors of the (mu, nu) matrix:
+/// column c = (T[c], T[2^nu + c], ..., T[(2^mu - 1)*2^nu + c]).
+#[allow(non_snake_case)]
+pub fn chop(T: &[K], mu: u32, nu: u32) -> Vec<Vec<K>> {
+    let n2 = 1usize << nu;
+    let rows = 1usize << mu;
+    assert_eq!(T.len(), rows * n2, "table length must be 2^(mu+nu)");
+    (0..n2)
+        .map(|c| (0..rows).map(|r| T[r * n2 + c]).collect())
+        .collect()
+}
+
+/// Encoded (committed) matrix: codeword storage plus the Merkle tree leaves.
+pub struct EncodedMatrix {
+    #[allow(dead_code)]
+    mu: u32,
+    nu: u32,
+    /// col-major: cols[c * rows_total + q] = E[c][q]
+    cols: Vec<K>,
+    rows_total: usize, // = 4 << mu
+    leaves: Vec<[u8; 32]>,
+    root: [u8; 32],
+}
+
+impl EncodedMatrix {
+    pub fn rows_total(&self) -> usize {
+        self.rows_total
+    }
+
+    pub fn row_width(&self) -> usize {
+        1usize << self.nu
+    }
+
+    /// Row q: (E[0][q], ..., E[2^nu - 1][q]).
+    pub fn row(&self, q: usize) -> Vec<K> {
+        assert!(q < self.rows_total);
+        (0..(1usize << self.nu))
+            .map(|c| self.cols[c * self.rows_total + q])
+            .collect()
+    }
+
+    /// Serialized row bytes: 16B little-endian per element.
+    pub fn row_bytes(&self, q: usize) -> Vec<u8> {
+        let mut out = Vec::with_capacity(self.row_width() * 16);
+        for c in 0..(1usize << self.nu) {
+            out.extend_from_slice(&self.cols[c * self.rows_total + q].canonical_bytes());
+        }
+        out
+    }
+
+    pub fn root(&self) -> [u8; 32] {
+        self.root
+    }
+
+    /// Merkle leaf hashes (for tests).
+    pub fn leaves(&self) -> &[[u8; 32]] {
+        &self.leaves
+    }
+
+    /// Batched row opening: (row bytes, sibling path) per query index.
+    pub fn open_rows(&self, queries: &[usize]) -> Vec<(Vec<u8>, Vec<[u8; 32]>)> {
+        queries
+            .iter()
+            .map(|&q| {
+                let rb = self.row_bytes(q);
+                let path = digest_tree_open(&self.leaves, q);
+                (rb, path)
+            })
+            .collect()
+    }
+}
+
+/// Verify one opened row against a root.
+pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]) -> bool {
+    merkle_verify(root, q, row_bytes, path)
+}
+
+/// Encode the (mu, nu) chop of T: rs_extend every column (rate 1/4), parallel
+/// over columns in fixed chunk order, then hash all leaves (parallel) and take
+/// the mhash merkle root.
+#[allow(non_snake_case)]
+pub fn encode_matrix(T: &[K], mu: u32, nu: u32) -> EncodedMatrix {
+    let columns = chop(T, mu, nu);
+    let rows_total = 4usize << mu;
+    let n_cols = columns.len();
+    let mut cols = vec![K::ZERO; n_cols * rows_total];
+    {
+        // Column chunks: each scoped thread owns disjoint output slices.
+        let threads = worker_count(n_cols);
+        let chunk_cols = (n_cols + threads - 1) / threads;
+        std::thread::scope(|scope| {
+            let mut handles = Vec::new();
+            for (t, slot) in cols.chunks_mut(chunk_cols * rows_total).enumerate() {
+                let base = t * chunk_cols;
+                let columns = &columns;
+                handles.push(scope.spawn(move || {
+                    for (i, out) in slot.chunks_mut(rows_total).enumerate() {
+                        let ext = rs_extend(&columns[base + i]);
+                        debug_assert_eq!(ext.len(), rows_total);
+                        out.copy_from_slice(&ext);
+                    }
+                }));
+            }
+            for h in handles {
+                h.join().expect("column encode worker panicked");
+            }
+        });
+    }
+    let mut leaves = vec![[0u8; 32]; rows_total];
+    {
+        let threads = worker_count(rows_total);
+        let chunk_rows = (rows_total + threads - 1) / threads;
+        std::thread::scope(|scope| {
+            let mut handles = Vec::new();
+            for (t, slot) in leaves.chunks_mut(chunk_rows).enumerate() {
+                let base = t * chunk_rows;
+                let cols = &cols;
+                handles.push(scope.spawn(move || {
+                    let mut buf = Vec::with_capacity(n_cols * 16);
+                    for (i, leaf) in slot.iter_mut().enumerate() {
+                        let q = base + i;
+                        buf.clear();
+                        for c in 0..n_cols {
+                            buf.extend_from_slice(&cols[c * rows_total + q].canonical_bytes());
+                        }
+                        *leaf = merkle_leaf(q as u64, &buf);
+                    }
+                }));
+            }
+            for h in handles {
+                h.join().expect("leaf hashing worker panicked");
+            }
+        });
+    }
+    let root = digest_tree_root(&leaves);
+    EncodedMatrix {
+        mu,
+        nu,
+        cols,
+        rows_total,
+        leaves,
+        root,
+    }
+}
+
+/// Top-level commitment: encode T at dims[0] and return (root, matrix).
+#[allow(non_snake_case)]
+pub fn commit(T: &[K], params: &LigeritoParams) -> ([u8; 32], EncodedMatrix) {
+    params.validate().expect("invalid LigeritoParams");
+    let (mu0, nu0) = params.dims[0];
+    assert_eq!(T.len(), 1usize << (mu0 + nu0), "table length mismatch");
+    let m = encode_matrix(T, mu0, nu0);
+    (m.root(), m)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    #[test]
+    fn chop_layout() {
+        // entry (row, col) = T[row * 2^nu + col]
+        let mut s = 1u64;
+        let (mu, nu) = (3u32, 2u32);
+        let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+        let cols = chop(&T, mu, nu);
+        assert_eq!(cols.len(), 1 << nu);
+        for c in 0..(1usize << nu) {
+            assert_eq!(cols[c].len(), 1 << mu);
+            for r in 0..(1usize << mu) {
+                assert_eq!(cols[c][r], T[r * (1 << nu) + c]);
+            }
+        }
+    }
+
+    #[test]
+    fn encode_rows_are_rs_codewords() {
+        use crate::rs::rs_extend;
+        let mut s = 2u64;
+        let (mu, nu) = (3u32, 2u32);
+        let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+        let m = encode_matrix(&T, mu, nu);
+        for c in 0..(1usize << nu) {
+            let col: Vec<K> = (0..(1usize << mu)).map(|r| T[r * (1 << nu) + c]).collect();
+            let ext = rs_extend(&col);
+            for q in 0..(4usize << mu) {
+                assert_eq!(m.row(q)[c], ext[q]);
+            }
+        }
+        // row bytes are 16B LE per element
+        let rb = m.row_bytes(5);
+        assert_eq!(rb.len(), (1usize << nu) * 16);
+        assert_eq!(rb[..16], m.row(5)[0].canonical_bytes());
+    }
+
+    #[test]
+    fn commit_deterministic_same_input() {
+        let mut s = 3u64;
+        let (mu, nu) = (4u32, 3u32);
+        let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+        let (r1, _) = commit(&T, &LigeritoParams::new(vec![(mu, nu)], 4));
+        let (r2, _) = commit(&T, &LigeritoParams::new(vec![(mu, nu)], 4));
+        assert_eq!(r1, r2);
+    }
+
+    #[test]
+    fn commit_deterministic_across_thread_counts() {
+        let mut s = 4u64;
+        let (mu, nu) = (4u32, 4u32);
+        let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+        set_encode_threads(1);
+        let (r1, m1) = commit(&T, &LigeritoParams::new(vec![(mu, nu)], 4));
+        set_encode_threads(3);
+        let (r3, m3) = commit(&T, &LigeritoParams::new(vec![(mu, nu)], 4));
+        set_encode_threads(8);
+        let (r8, m8) = commit(&T, &LigeritoParams::new(vec![(mu, nu)], 4));
+        set_encode_threads(0);
+        assert_eq!(r1, r3);
+        assert_eq!(r1, r8);
+        assert_eq!(m1.row_bytes(7), m3.row_bytes(7));
+        assert_eq!(m1.row_bytes(7), m8.row_bytes(7));
+        for q in [0usize, 1, 17, 63] {
+            assert_eq!(m1.row_bytes(q), m8.row_bytes(q));
+        }
+    }
+
+    #[test]
+    fn row_opening_and_verification() {
+        let mut s = 5u64;
+        let (mu, nu) = (3u32, 3u32);
+        let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+        let (root, m) = commit(&T, &LigeritoParams::new(vec![(mu, nu)], 4));
+        let queries = [0usize, 5, 17, 31];
+        let opened = m.open_rows(&queries);
+        for (t, &q) in queries.iter().enumerate() {
+            assert!(verify_row(&root, q, &opened[t].0, &opened[t].1));
+            // tampered row fails
+            let mut bad = opened[t].0.clone();
+            bad[3] ^= 0x40;
+            assert!(!verify_row(&root, q, &bad, &opened[t].1));
+            // wrong index fails
+            assert!(!verify_row(&root, q ^ 1, &opened[t].0, &opened[t].1));
+            // tampered path fails
+            if !opened[t].1.is_empty() {
+                let mut p = opened[t].1.clone();
+                p[0][0] ^= 1;
+                assert!(!verify_row(&root, q, &opened[t].0, &p));
+            }
+        }
+    }
+
+    #[test]
+    fn params_validation() {
+        assert!(LigeritoParams::new(vec![(4, 3), (2, 2)], 4).validate().is_ok());
+        assert!(LigeritoParams::new(vec![(4, 3), (3, 2)], 4).validate().is_err());
+        assert!(LigeritoParams::new(vec![], 4).validate().is_err());
+        assert!(LigeritoParams::new(vec![(4, 3)], 0).validate().is_err());
+        let mut p = LigeritoParams::new(vec![(4, 3)], 4);
+        p.log_inv_rate = 3;
+        assert!(p.validate().is_err());
+    }
+}
