@@ -268,13 +268,13 @@ fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
 }
 
 /// W register-shift block (docs §1.5, D4+D6): the RISC-V spec pins W
-/// register shifts to `shamt = rs2[4:0]`, so the prologue masks with imm=31
-/// and only FIVE RSEL steps (j=0..4) are live — tmp bit 5 is zero by the
-/// mask, so no dead j=5 step is emitted. The block keeps the frozen 7-row
-/// shape: 1 AND + 5 RSEL + 1 explicit sext32 row (`ADDIW rd, ·, 0`).
-/// SLLW/SRLW take the sext32 AFTER the chain; SRAW takes it FIRST (its
-/// 64-bit SRA chain then fills with bit 31 via the leading sext). rd=x0
-/// collapses to a single PASS row.
+/// register shifts to `shamt = rs2[4:0]` (spike: `RS2 & 0x1f`), so the
+/// prologue masks with imm=31 and only FIVE RSEL steps (j=0..4) are live —
+/// tmp bit 5 is zero by the mask, so no dead j=5 step is emitted. The
+/// block keeps the frozen 7-row shape: 1 AND + 5 RSEL + 1 explicit sext32
+/// row (`ADDIW rd, ·, 0`). SLLW/SRLW take the sext32 AFTER the chain;
+/// SRAW takes it FIRST (its 64-bit SRA chain then fills with bit 31 via
+/// the leading sext). rd=x0 collapses to a single PASS row.
 fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
     if rd == 0 {
         out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
