@@ -98,9 +98,14 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
     } else if !rtable.len().is_power_of_two() {
         rtable.resize(rtable.len().next_power_of_two(), K::ZERO);
     }
+    // cm_ROM commits the ROM BIT table (row layout (m low, b high) — the
+    // Shout stage's claim geometry); the packed packing basis matches
+    // mprove::pcs::open_bit_table_claims.
+    let rom_bits = crate::memstages::rom_bit_table(&rom);
+    let rom_log = rom_bits.len().trailing_zeros() as u32;
     let (cm_rom, _mat) = mpcs::commit::commit(
-        &rtable,
-        &mpcs::params::params_for_log_len(rtable.len().trailing_zeros() as u32),
+        &mpcs::ringswitch::pack_bits(&rom_bits),
+        &mpcs::params::params_for_log_len(rom_log - 7),
     );
     let (cm_ram0, _mat) = mpcs::commit::commit(
         &atable,
