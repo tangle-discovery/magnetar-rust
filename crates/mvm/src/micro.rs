@@ -19,6 +19,12 @@ pub struct StepRecord {
     pub micro_pc: u32,
     /// The ROM row executed this cycle.
     pub row: RomRow,
+    /// The 6-bit cell indices the row actually uses (0..63; D4: 0..31
+    /// architectural, 32 = tmp), mirroring the row's rd/rs1/rs2 fields —
+    /// marith's 6-bit one-hots bind to these.
+    pub rs1_idx: u8,
+    pub rs2_idx: u8,
+    pub rd_idx: u8,
     pub rs1v: u64,
     pub rs2v: u64,
     pub rdv: u64,
@@ -46,9 +52,13 @@ pub struct StepRecord {
 
 impl StepRecord {
     fn zero(micro_pc: u32, row: RomRow) -> Self {
+        let (rs1_idx, rs2_idx, rd_idx) = (row.rs1, row.rs2, row.rd);
         StepRecord {
             micro_pc,
             row,
+            rs1_idx,
+            rs2_idx,
+            rd_idx,
             rs1v: 0,
             rs2v: 0,
             rdv: 0,
@@ -153,10 +163,11 @@ struct Cpu<'a> {
     prog: &'a Program,
     exp: &'a Expansion,
     input: [u8; 32],
-    x: [u64; 32],
-    /// Block-entry register snapshot (selector source for `sel_snap` rows).
-    snap_x: [u64; 32],
-    snap_pc: u32,
+    /// The 64-cell register file (D4): cells 0..31 = architectural x0..x31
+    /// (cell 0 reads 0 and is never written), cell 32 = tmp (the most
+    /// recent discarded-write value: ANY architectural write with rd = x0
+    /// stores its value there), cells 33..63 permanently zero.
+    cells: [u64; 64],
     micro_pc: u32,
     retired: u32,
     halted: bool,
@@ -169,12 +180,15 @@ impl<'a> Cpu<'a> {
         if r == 0 {
             0
         } else {
-            self.x[r as usize]
+            self.cells[r as usize]
         }
     }
     fn write(&mut self, r: u8, v: u64) {
         if r != 0 {
-            self.x[r as usize] = v;
+            self.cells[r as usize] = v;
+        } else {
+            // Discarded architectural writes land in tmp (cell 32).
+            self.cells[32] = v;
         }
     }
 
@@ -197,11 +211,6 @@ impl<'a> Cpu<'a> {
         let mpc = self.micro_pc;
         let row = self.exp.rows[mpc as usize].clone();
         let vi = self.exp.vinsts[mpc as usize].clone();
-        // Block-entry snapshot.
-        if row.pc != self.snap_pc {
-            self.snap_pc = row.pc;
-            self.snap_x = self.x;
-        }
         let mut rec = StepRecord::zero(mpc, row.clone());
         rec.rs1v = self.read(row.rs1);
         rec.rs2v = self.read(row.rs2);
@@ -304,9 +313,12 @@ impl<'a> Cpu<'a> {
                 rec.rdv = v;
                 self.write(rd, v);
             }
-            VInst::Rsel { kind, j, rd, rs1, rs2, sel_snap } => {
+            VInst::Rsel { kind, j, rd, rs1, rs2 } => {
                 let cur = self.read(rs1);
-                let shamt_src = if sel_snap { self.snap_x[rs2 as usize] } else { self.read(rs2) };
+                // Selector source (D4): rs2 = 32 reads the tmp cell, which
+                // the block's AND prologue loaded with the masked shamt
+                // (block-entry x[rs2] & 63|31) — stable through the block.
+                let shamt_src = self.read(rs2);
                 let b = (shamt_src >> j) & 1;
                 let d = route(kind, 1u8 << j, cur);
                 let v = if b == 1 { d } else { cur };
@@ -501,16 +513,14 @@ pub fn run_micro_trace(
         prog,
         exp,
         input,
-        x: [0; 32],
-        snap_x: [0; 32],
-        snap_pc: u32::MAX,
+        cells: [0; 64],
         micro_pc: exp.entry_micro_pc,
         retired: 0,
         halted: false,
         output: Vec::new(),
         mem: Mem { prog, dirty: BTreeMap::new() },
     };
-    cpu.x[2] = SP_INIT as u64;
+    cpu.cells[2] = SP_INIT as u64;
 
     let mut cycles = 0u64;
     if max_virtual_cycles == 0 {
@@ -523,8 +533,9 @@ pub fn run_micro_trace(
                 cpu.halted = true;
             }
             let rec = halted_record(halt, cpu.retired);
+            let x32: &[u64; 32] = (&cpu.cells[0..32]).try_into().unwrap();
             on_step(&rec, MicroState {
-                x: &cpu.x,
+                x: x32,
                 output: &cpu.output,
                 retired: cpu.retired,
                 halted: true,
@@ -543,8 +554,9 @@ pub fn run_micro_trace(
         cpu.micro_pc = next;
         let halted = cpu.halted;
         let retired = cpu.retired;
+        let x32: &[u64; 32] = (&cpu.cells[0..32]).try_into().unwrap();
         on_step(&rec, MicroState {
-            x: &cpu.x,
+            x: x32,
             output: &cpu.output,
             retired,
             halted,
