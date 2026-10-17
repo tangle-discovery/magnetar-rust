@@ -400,3 +400,23 @@ fn gate_long_loop() {
     let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, prog)]);
     gate("long-loop", elf);
 }
+
+/// Input-read gate: ecall-2 at offsets 5 (< 32: full mux with nonzero input
+/// bytes) and 40 (≥ 32: zero word), checking ECIN/OFFLO/OH32/OFFP under real
+/// data.
+#[test]
+fn gate_input_read() {
+    let prog = code(&[
+        addi(A7, X0, 2),
+        addi(A0, X0, 5),   // off = 5 < 32 → real input bytes
+        ECALL,             // a0 = input word at 5
+        addi(A7, X0, 2),
+        addi(A0, A0, 35),  // off = word+35 ≥ 32 → 0
+        ECALL,
+        addi(A7, X0, 93),
+        addi(A0, X0, 0),
+        ECALL,
+    ]);
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, prog)]);
+    gate("input-read", elf);
+}
