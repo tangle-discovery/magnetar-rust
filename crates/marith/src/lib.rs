@@ -4,5 +4,7 @@
 //!
 //! Dependency DAG: `marith` depends ONLY on `mvm`.
 
+pub mod constraints;
 pub mod kfield;
 pub mod layout;
+pub mod r1cs;
