@@ -50,6 +50,7 @@ version = "0.1.0"
 dependencies = [
  "mfield",
  "mhash",
+ "mpcs",
  "mpoly",
  "mspartan",
  "msumcheck",
