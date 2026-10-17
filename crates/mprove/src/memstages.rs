@@ -64,17 +64,17 @@ pub fn tape_component_lens(log_t: u32, log_l2: u32) -> Vec<(u32, usize)> {
     ]
 }
 
-fn kb(b: u8) -> K {
+pub fn kb(b: u8) -> K {
     K((b & 1) as u128)
 }
 
-fn as_k(bits: &[u8]) -> Vec<K> {
+pub fn as_k(bits: &[u8]) -> Vec<K> {
     bits.iter().map(|&b| kb(b)).collect()
 }
 
 /// Replicate a table whose own vars are the LOW prefix of a bigger cube
 /// (concatenated copies: out[high << low_vars | low] = tab[low]).
-fn replicate(tab: &[K], low_vars: usize, total_vars: usize) -> Vec<K> {
+pub fn replicate(tab: &[K], low_vars: usize, total_vars: usize) -> Vec<K> {
     assert!(low_vars <= total_vars);
     if low_vars == total_vars {
         return tab.to_vec();
@@ -89,7 +89,7 @@ fn replicate(tab: &[K], low_vars: usize, total_vars: usize) -> Vec<K> {
 /// General embedding: `src` has `layout.len()` Boolean variables (in order,
 /// src index bit k = variable k); variable k of src sits at cube variable
 /// `positions[k]` of the target cube. Builds the full 2^total_vars table.
-fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {
+pub fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {
     assert_eq!(src.len(), 1 << positions.len());
     let mut out = Vec::with_capacity(1usize << total_vars);
     for idx in 0..(1usize << total_vars) {
@@ -114,7 +114,7 @@ fn eq_high(total: usize, n: usize, point: &[K]) -> Vec<K> {
 }
 
 /// Full-cube all-ones table.
-fn ones(cube: usize) -> Vec<K> {
+pub fn ones(cube: usize) -> Vec<K> {
     vec![K::ONE; 1 << cube]
 }
 
@@ -258,11 +258,11 @@ pub struct Factor {
 }
 
 /// Prefix positions 0..n (factor's own vars are the cube's low vars).
-fn pref(n: usize) -> Vec<usize> {
+pub fn pref(n: usize) -> Vec<usize> {
     (0..n).collect()
 }
 
-fn fac(kind: FacKind, tab: Vec<K>) -> Factor {
+pub fn fac(kind: FacKind, tab: Vec<K>) -> Factor {
     Factor { kind, tab }
 }
 
@@ -440,17 +440,17 @@ pub struct TapeStageProof {
 }
 
 /// Draw a fresh point of n challenges.
-fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {
+pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {
     (0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()
 }
 
 /// Field-value table over the (u) cube replicated into `cube`.
-fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {
+pub fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {
     replicate(tab, lt, cube)
 }
 
 /// pow2 public table for an encoding cube (u: lt, i: per): value 2^i.
-fn pow2_u_i(cube: usize, lt: usize, per: usize) -> Vec<K> {
+pub fn pow2_u_i(cube: usize, lt: usize, per: usize) -> Vec<K> {
     let mut v = Vec::with_capacity(1 << cube);
     for idx in 0..(1usize << cube) {
         let i = idx >> lt;
@@ -1818,6 +1818,10 @@ fn sc_prove_rom(
 /// FacKind::Rom claims: position-aware points over the (m, b) cube.
 /// Segment-component claim positions: col vars first (low), then u vars —
 /// the mosaic segment layout is (col low, u high).
+pub fn seg_positions_public(lt: usize, alloc_vars: usize) -> Vec<usize> {
+    seg_positions(lt, alloc_vars)
+}
+
 fn seg_positions(lt: usize, alloc_vars: usize) -> Vec<usize> {
     let col: Vec<usize> = (lt..lt + alloc_vars).collect();
     let u: Vec<usize> = (0..lt).collect();
