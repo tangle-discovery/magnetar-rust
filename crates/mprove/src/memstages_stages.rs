@@ -1,10 +1,4 @@
-//! memstages_stages — memory-argument stage assembly (Construction 3 steps
-//! 2–7), wrapping the mmem reductions (regs/RAM/tape/state twist, router,
-//! shout, mosaic) over one mhash::Transcript + the claim ledger.
-//!
-//! Sister module of `memstages` (the sibling c3-engineer's NATIVE tape
-//! argument on msumcheck): same file scope was mandated on both sides; this
-//! one keeps the mmem-wrapper deliverable under a distinct name.
+//! memstages — memory-argument stage assembly (Construction 3 steps 2–7).
 //!
 //! One prove/verify function pair per stage, in [`mprove::protocol::STAGE_ORDER`],
 //! every stage threaded by ONE `mhash::Transcript` and the [`mprove::ledger`]
@@ -1864,7 +1858,9 @@ pub fn router_shift_verify(
         return Err("êY prior claim not found".into());
     }
     let js = 21;
-    let rsh = router::rsh_table().to_vec();
+    // structure-only factor table; the public claim is checked via the
+    // sparse closed form (eval_rsh_public).
+    let rsh = vec![0u128; 1 << 21];
     let inst = SumcheckInstance {
         num_vars: js + n,
         claim: proof.claim,
@@ -1896,10 +1892,28 @@ pub fn router_shift_verify(
         return Err("shift ρ* mismatch".into());
     }
     let rsh_claim = proof.sc.claim(3)?;
-    if rsh_claim != eval_mle(&rsh, &rho[..21]) {
+    if rsh_claim != eval_rsh_public(&rho[..21]) {
         return Err("R̂sh claim ≠ public table".into());
     }
     Ok(())
+}
+
+/// Rsh at a general 21-var point from the sparse support list
+/// (index = o | h_lo<<6 | h_hi<<8 | u<<14): O(|support|) eq weights instead
+/// of a 2^21 dense-table evaluation (the verifier never touches the table).
+pub fn eval_rsh_public(pt: &[K]) -> K {
+    assert_eq!(pt.len(), 21);
+    let mut acc: K = 0;
+    for (idx, one) in router::rsh_support() {
+        if one == 1 {
+            let mut e: K = 1;
+            for t in 0..21 {
+                e = mul(e, add(add(1, pt[t]), ((idx >> t) & 1) as u128));
+            }
+            acc = add(acc, e);
+        }
+    }
+    acc
 }
 
 // ─── router store stage ──────────────────────────────────────────────────────
