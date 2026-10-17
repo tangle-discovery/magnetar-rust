@@ -52,17 +52,67 @@ impl RomShape {
 /// length 2^a_rom. Missing/padded columns (c >= width_bits) are zero. Returns the
 /// packed table of length 2^log_len: element `col * 2^(a_rom-7) + r/128` carries
 /// column bits [128*(r/128) .. +128) at coordinates 0..128.
+///
+/// Columns pack independently into disjoint output blocks (parallel over
+/// fixed chunks; byte-identical for any thread count).
 pub fn pack_rom(shape: &RomShape, columns: &[Vec<u8>]) -> Vec<K> {
     assert_eq!(columns.len() as u32, shape.width_bits, "column count");
     let col_elems = 1usize << shape.log_col_len();
-    let mut out = vec![K::ZERO; (1usize << shape.log_col_len()) * shape.cols_padded as usize];
-    for (c, col) in columns.iter().enumerate() {
-        assert_eq!(col.len(), 1usize << shape.a_rom, "column length");
-        let base = c * col_elems;
-        for (r, &bit) in col.iter().enumerate() {
-            if bit & 1 == 1 {
-                out[base + (r >> 7)].0 |= 1u128 << (r & 127);
+    let mut out = vec![K::ZERO; col_elems * shape.cols_padded as usize];
+    {
+        // One output block per column: disjoint chunks, deterministic. Small
+        // ROMs (tests) pack sequentially.
+        let ncol = columns.len();
+        let threads = if ncol < 64 {
+            1
+        } else {
+            std::thread::available_parallelism()
+                .map(|n| n.get())
+                .unwrap_or(1)
+                .min(ncol)
+                .max(1)
+        };
+        if threads <= 1 {
+            for (c, col) in columns.iter().enumerate() {
+                assert_eq!(col.len(), 1usize << shape.a_rom, "column length");
+                for (e, word) in col.chunks(128).enumerate() {
+                    let mut w = 0u128;
+                    for (i, &bit) in word.iter().enumerate() {
+                        w |= ((bit & 1) as u128) << i;
+                    }
+                    out[c * col_elems + e] = K(w);
+                }
             }
+        } else {
+            let per = (ncol + threads - 1) / threads;
+            std::thread::scope(|scope| {
+                let mut handles = Vec::new();
+                for (t, block) in out.chunks_mut(per * col_elems).enumerate() {
+                    let base_col = t * per;
+                    if base_col >= ncol {
+                        break;
+                    }
+                    handles.push(scope.spawn(move || {
+                        for (c, slot) in block.chunks_mut(col_elems).enumerate() {
+                            if base_col + c >= ncol {
+                                break;
+                            }
+                            let col = &columns[base_col + c];
+                            assert_eq!(col.len(), 1usize << shape.a_rom, "column length");
+                            for (e, word) in col.chunks(128).enumerate() {
+                                let mut w = 0u128;
+                                for (i, &bit) in word.iter().enumerate() {
+                                    w |= ((bit & 1) as u128) << i;
+                                }
+                                slot[e] = K(w);
+                            }
+                        }
+                    }));
+                }
+                for h in handles {
+                    h.join().expect("pack_rom worker panicked");
+                }
+            });
         }
     }
     out
