@@ -4,8 +4,8 @@
 //! base columns only, using the block-diagonal identity
 //! (I_q ⊗ M)((rinst,rrow),(u,y)) = eq(rinst,u) · M(rrow,y).
 
-use crate::poly::{eq_points, mle_eval};
-use crate::r1cs::{R1cs, SparseMatVec as _};
+use mpoly::{eq_points, mle_eval};
+use crate::r1cs::R1cs;
 use crate::sumcheck::{ScVerifier, SumcheckBuilder};
 use crate::{dom, ChallengeSource, SpartanError};
 use mfield::K;
@@ -242,7 +242,7 @@ impl SimdR1cs {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::r1cs::{mat_from_entries, Mat};
+    use crate::r1cs::{Mat, SparseMat};
     use crate::XorShift;
     use mfield::K as F;
 
@@ -313,9 +313,9 @@ mod tests {
             bent.push((row, 1, F::ONE)); // constant column z[1] = 1
             cent.push((row, k as u32, F::ONE));
         }
-        let a = mat_from_entries(m, m, aent);
-        let b = mat_from_entries(m, m, bent);
-        let c = mat_from_entries(m, m, cent);
+        let a = SparseMat::from_entries(m, m, aent);
+        let b = SparseMat::from_entries(m, m, bent);
+        let c = SparseMat::from_entries(m, m, cent);
         R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap()
     }
 
@@ -372,7 +372,7 @@ mod tests {
             }
             let mut point = claim.rinst.clone();
             point.extend_from_slice(&claim.rcol);
-            assert_eq!(claim.value, crate::poly::mle_eval(&flat, &point));
+            assert_eq!(claim.value, mle_eval(&flat, &point));
         }
     }
 
@@ -395,12 +395,12 @@ mod tests {
                 bent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
             }
         }
-        let a = mat_from_entries(m, m, aent);
-        let b = mat_from_entries(m, m, bent);
+        let a = SparseMat::from_entries(m, m, aent);
+        let b = SparseMat::from_entries(m, m, bent);
         let az = a.matvec(&z);
         let bz = b.matvec(&z);
         let cent: Vec<(u32, u32, F)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
-        let c = mat_from_entries(m, m, cent);
+        let c = SparseMat::from_entries(m, m, cent);
         let base = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
         let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
         let x: Vec<F> = (1..m / 2).map(|j| z[2 * j + 1]).collect();
@@ -530,9 +530,9 @@ mod tests {
         assert_eq!(inner_total, c_expect);
 
         // Terminals equal direct MLEs of the block tables at rx.
-        assert_eq!(pf.v[0], crate::poly::mle_eval(&az, rx));
-        assert_eq!(pf.v[1], crate::poly::mle_eval(&bz, rx));
-        assert_eq!(pf.v[2], crate::poly::mle_eval(&cz, rx));
+        assert_eq!(pf.v[0], mle_eval(&az, rx));
+        assert_eq!(pf.v[1], mle_eval(&bz, rx));
+        assert_eq!(pf.v[2], mle_eval(&cz, rx));
     }
 
     #[test]
@@ -601,9 +601,9 @@ mod tests {
                 .map(|(i, &b)| if b == F::ONE { 1u64 << i } else { 0 })
                 .sum();
             let inst_az = base.a.matvec(&z[uv as usize]);
-            let m_at = crate::poly::mle_eval(&inst_az, &rrow); // A(rrow, ·) applied to z_u... use matrix eval instead:
+            let m_at = mle_eval(&inst_az, &rrow); // A(rrow, ·) applied to z_u... use matrix eval instead:
             let _ = m_at;
-            let direct = crate::poly::eq_points(&rinst, &u) * base.eval_m(Mat::A, &rrow, &y);
+            let direct = eq_points(&rinst, &u) * base.eval_m(Mat::A, &rrow, &y);
             // LHS: full-table MLE at (rinst, rrow, u, y).
             let mut point = Vec::new();
             point.extend_from_slice(&rinst);
@@ -611,7 +611,7 @@ mod tests {
             point.extend_from_slice(&u);
             point.extend_from_slice(&y);
             assert_eq!(
-                crate::poly::mle_eval(&flat, &point),
+                mle_eval(&flat, &point),
                 direct,
                 "block-diagonal identity failed"
             );

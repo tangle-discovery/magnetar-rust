@@ -2,7 +2,7 @@
 //! relations (bin over F2 coefficients, fld over K) sharing one bit-valued
 //! witness W to per-segment virtual evaluation claims.
 
-use crate::poly::{eq_points, mle_eval};
+use mpoly::{eq_points, mle_eval};
 use crate::r1cs::MATS;
 use crate::simd::{fold_instances, SimdR1cs};
 use crate::sumcheck::{ScVerifier, SumcheckBuilder};
@@ -355,7 +355,7 @@ pub use crate::simd::SimdProof;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::r1cs::{mat_from_entries, R1cs};
+    use crate::r1cs::{R1cs, SparseMat};
     use crate::XorShift;
     use crate::{PolyId, Segment};
     use mfield::K as F;
@@ -395,9 +395,9 @@ mod tests {
         bb.push((w_vars as u32, 1, F::ONE));
         bc.push((w_vars as u32, 4, F::ONE));
         let bin_mat = R1cs::new(
-            mat_from_entries(m, m, ba),
-            mat_from_entries(m, m, bb),
-            mat_from_entries(m, m, bc),
+            SparseMat::from_entries(m, m, ba),
+            SparseMat::from_entries(m, m, bb),
+            SparseMat::from_entries(m, m, bc),
             w_vars,
             w_vars - 1,
         )
@@ -419,9 +419,9 @@ mod tests {
         }
         fb.push((1, 1, F::ONE)); // constant column
         let fld_mat = R1cs::new(
-            mat_from_entries(m, m, fa),
-            mat_from_entries(m, m, fb),
-            mat_from_entries(m, m, fc),
+            SparseMat::from_entries(m, m, fa),
+            SparseMat::from_entries(m, m, fb),
+            SparseMat::from_entries(m, m, fc),
             w_vars,
             w_vars - 1,
         )
@@ -550,7 +550,7 @@ mod tests {
         }
         let mut point_w = rinst.clone();
         point_w.extend_from_slice(rcol);
-        assert_eq!(pf.v_w, crate::poly::mle_eval(&flat_w, &point_w));
+        assert_eq!(pf.v_w, mle_eval(&flat_w, &point_w));
         for (i, claim) in claims.iter().enumerate() {
             let seg = &layout.segments[i];
             let log_len = seg.log_len;
@@ -563,7 +563,7 @@ mod tests {
             assert_eq!(claim.point.len(), s + log_len);
             assert_eq!(
                 claim.value,
-                crate::poly::mle_eval(&flat, &claim.point),
+                mle_eval(&flat, &claim.point),
                 "segment {i} claim mismatch"
             );
             assert_eq!(&claim.point[..s], &rinst[..]);
@@ -728,7 +728,7 @@ mod prop_tests {
     /// bit-witness W, W_MLE(rinst, rcol) == sum_i eq(q_i, b_i) * Wi_MLE(rinst, r_i).
     #[test]
     fn segment_identity_random_points() {
-        use crate::poly::eq_points;
+        use mpoly::eq_points;
         let mut rng = XorShift::new(31337);
         let (s, log_cols, q, w_vars) = (2usize, 8usize, 4usize, 256usize);
         let mut w_rows: Vec<Vec<F>> = Vec::new();
@@ -784,7 +784,7 @@ mod prop_tests {
             }
             let mut point = rinst.clone();
             point.extend_from_slice(&rcol);
-            let v_full = crate::poly::mle_eval(&flat, &point);
+            let v_full = mle_eval(&flat, &point);
             let mut acc = F::ZERO;
             for (i, seg) in layout.segments.iter().enumerate() {
                 let mut seg_flat = vec![F::ZERO; q << seg.log_len];
@@ -795,7 +795,7 @@ mod prop_tests {
                 }
                 let mut seg_point = rinst.clone();
                 seg_point.extend_from_slice(&rcol[..seg.log_len]);
-                let v_seg = crate::poly::mle_eval(&seg_flat, &seg_point);
+                let v_seg = mle_eval(&seg_flat, &seg_point);
                 let q_bits: Vec<F> = (0..(log_cols - seg.log_len))
                     .map(|j| F::from_bool((seg.suffix >> j) & 1 == 1))
                     .collect();

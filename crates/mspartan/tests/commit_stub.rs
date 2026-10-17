@@ -5,7 +5,7 @@
 
 use mfield::K;
 use mhash::sha256;
-use mspartan::r1cs::mat_from_entries;
+use mspartan::r1cs::SparseMat;
 use mspartan::simd::SimdR1cs;
 use mspartan::virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify, DualRelations};
 use mspartan::{ChallengeSource, PolyId, R1cs, Segment, SegmentLayout};
@@ -98,9 +98,9 @@ fn build_dual() -> DualRelations {
     bb.push((W_VARS as u32, 1, K::ONE));
     bc.push((W_VARS as u32, 4, K::ONE));
     let bin = R1cs::new(
-        mat_from_entries(m, m, ba),
-        mat_from_entries(m, m, bb),
-        mat_from_entries(m, m, bc),
+        SparseMat::from_entries(m, m, ba),
+        SparseMat::from_entries(m, m, bb),
+        SparseMat::from_entries(m, m, bc),
         W_VARS,
         W_VARS - 1,
     )
@@ -122,9 +122,9 @@ fn build_dual() -> DualRelations {
     }
     fb.push((1, 1, K::ONE));
     let fld = R1cs::new(
-        mat_from_entries(m, m, fa),
-        mat_from_entries(m, m, fb),
-        mat_from_entries(m, m, fc),
+        SparseMat::from_entries(m, m, fa),
+        SparseMat::from_entries(m, m, fb),
+        SparseMat::from_entries(m, m, fc),
         W_VARS,
         W_VARS - 1,
     )

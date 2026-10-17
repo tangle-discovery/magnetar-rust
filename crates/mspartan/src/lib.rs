@@ -162,28 +162,6 @@ impl SegmentLayout {
     }
 }
 
-pub(crate) mod poly {
-    use mfield::K;
-
-    pub(crate) use mpoly::mle_eval;
-
-    #[inline]
-    pub(crate) fn eq_ab(a: K, b: K) -> K {
-        a * b + (K::ONE - a) * (K::ONE - b)
-    }
-
-    /// eq(a, b) for two field points of equal length.
-    // TODO(spartan): move to mpoly (eq_points/eq_ab are missing there).
-    pub(crate) fn eq_points(a: &[K], b: &[K]) -> K {
-        assert_eq!(a.len(), b.len());
-        let mut acc = K::ONE;
-        for i in 0..a.len() {
-            acc = acc * eq_ab(a[i], b[i]);
-        }
-        acc
-    }
-}
-
 pub(crate) mod sumcheck {
     use mfield::K;
 
@@ -293,7 +271,7 @@ impl ChallengeSource for XorShift {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mpoly::{eq_eval, eq_table};
+    use mpoly::{eq_ab, eq_eval, eq_points, eq_table, mle_eval};
 
     #[test]
     fn layout_partition() {
@@ -423,7 +401,7 @@ mod tests {
         for x in 0..8u64 {
             let mut direct = F::ONE;
             for (i, &ri) in r.iter().enumerate() {
-                direct = direct * poly::eq_ab(ri, F::from_bool((x >> i) & 1 == 1));
+                direct = direct * eq_ab(ri, F::from_bool((x >> i) & 1 == 1));
             }
             assert_eq!(t[x as usize], direct);
             assert_eq!(eq_eval(&r, x), direct);
@@ -431,7 +409,7 @@ mod tests {
         // mle_eval of a table at a Boolean point is the table entry.
         let tab: Vec<F> = (0..8u128).map(F).collect();
         assert_eq!(
-            poly::mle_eval(
+            mle_eval(
                 &tab,
                 &[F::from_bool(true), F::from_bool(false), F::from_bool(true)]
             ),
@@ -441,6 +419,6 @@ mod tests {
         let a = vec![F(0x1111), F(0x2222)];
         let b = vec![F(0x3333), F(0x4444)];
         let ta = eq_table(&a);
-        assert_eq!(poly::eq_points(&a, &b), poly::mle_eval(&ta, &b));
+        assert_eq!(eq_points(&a, &b), mle_eval(&ta, &b));
     }
 }
