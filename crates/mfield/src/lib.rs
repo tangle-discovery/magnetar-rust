@@ -53,10 +53,17 @@ impl K {
         K(v)
     }
 
-    /// Polynomial multiply mod the pentanomial (portable reference path).
+    /// Polynomial multiply mod the pentanomial. Dispatches the runtime-detected
+    /// CLMUL fast path (see `intrinsics`) or the portable reference path; the
+    /// two agree bit-for-bit.
     #[inline]
     pub fn mul(self, o: K) -> K {
-        K(mul_portable(self.0, o.0))
+        if crate::intrinsics::clmul_available() {
+            let (hi, lo) = crate::intrinsics::clmul_wide(self.0, o.0);
+            K(reduce_wide(hi, lo))
+        } else {
+            K(mul_portable(self.0, o.0))
+        }
     }
 
     #[inline]
@@ -209,12 +216,7 @@ fn mul_small_87(a: u128) -> (u128, u128) {
     (hi, lo)
 }
 
-pub mod intrinsics {
-    /// Runtime CLMUL detection. False until the fast path module lands.
-    pub fn clmul_available() -> bool {
-        false
-    }
-}
+pub mod intrinsics;
 
 #[cfg(test)]
 mod tests {
@@ -298,5 +300,36 @@ mod tests {
         assert_eq!(clmul64(0b11, 0b11), 0b101);
         // x^63 * x^63 = x^126
         assert_eq!(clmul64(1u64 << 63, 1u64 << 63), 1u128 << 126);
+    }
+
+    #[test]
+    fn clmul_dispatch_matches_portable() {
+        // Edge cases: all pairs over small, boundary and patterned values.
+        let edges = [
+            0u128,
+            1,
+            2,
+            3,
+            0x87,
+            1 << 63,
+            (1u128 << 63) + 1,
+            1 << 64,
+            (1u128 << 64) - 1,
+            1 << 127,
+            !0u128,
+            !0u128 ^ 1,
+            0xdead_beef_cafe_f00d << 64,
+        ];
+        for &a in &edges {
+            for &b in &edges {
+                assert_eq!(K(a).mul(K(b)), K(mul_portable(a, b)), "a={a:#x} b={b:#x}");
+            }
+        }
+        // 2000 random pairs.
+        let mut next = rng();
+        for _ in 0..2000 {
+            let (a, b) = (next(), next());
+            assert_eq!(K(a).mul(K(b)), K(mul_portable(a, b)), "a={a:#x} b={b:#x}");
+        }
     }
 }
