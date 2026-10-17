@@ -24,7 +24,7 @@
 //! | segment  | width | justification |
 //! |----------|-------|---------------|
 //! | pc       | a_rom | "micro-PC bits (width = a_rom)" — ARCHITECTURE registry |
-//! | fetch    | 168   | decoded ROM row width per docs/VIRTUAL-ISA.md; PLACEHOLDER 168 until vm-rom merges (task item 2) |
+//! | fetch    | 128+2·a_rom | decoded ROM row: class oh(16)+op(8)+valid+we+bsel(3)+imm(64)+rs1/rs2/rd(5×3)+route lo/hi(8×2)+pcsrc(2)+mem(2)+npc pair(2·a_rom); per visa.rs (proposal pending docs/VIRTUAL-ISA.md) |
 //! | rs1v     | 64    | "register read values (64b each)" |
 //! | rs2v     | 64    | "register read values (64b each)" |
 //! | rdv      | 64    | "register write value" |
@@ -32,8 +32,8 @@
 //! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
 //! | ram_wv   | 64    | "RAM write value" |
 //! | shift_out| 64    | "shift router output word" |
-//! | alu      | 320   | bit-level temporaries; PROVISIONAL until s1.rs is written (task: fix when writing s1) |
-//! | flags    | 48    | halted/valid/ecall one-hot/eq/lt/ltu + retired u32; PROVISIONAL until s1.rs |
+//! | alu      | 707   | bit-level temporaries per visa.rs alu_bits: B(64)+cin+carries(64)+sum(64)+and-tree(64)+out(64)+ldsel(8)+ldext(64)+eq trees(2×63)+wdel(32)+sgn/lt1/lt2(3)+kind trees(80)+opoh(8)+rsel sel+t(64); finalized with s1/s2 |
+//! | flags    | 48    | halted+valid+ecall oh(8)+eq+lt+ltu+taken+store_en (15 used) + retired u32 @16; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
 //! | tape     | 69    | ≤8 emitted bytes (64) + len in 0..=8 (4 bits) + emission-valid (1) |
@@ -43,17 +43,18 @@
 //! | oh.rs1/2/rd | 5  | RV64I has 32 regs ⇒ 5-bit register index one-hot |
 //! | oh.ramr/ramw | a_ram | address one-hot components (per ARCHITECTURE: "a_ram-bit one-hot") |
 //! | inc.regs / inc.ram | 64 | "64b each" increments |
-//! | oh.tape | 16     | tape write-port one-hot over the per-cycle emission slots (≤8 bytes ⇒ 8 positions × 2 = 16 with mode bit; tuned in M2) |
+//! | oh.tape | 16     | tape write-port one-hot (8 byte slots + 8 unused, pow2; tuned with mmem) |
 //! | inc.tape | 64    | "output tape" increment word |
 
 use std::fmt;
 
-/// Placeholder fetch row width until docs/VIRTUAL-ISA.md lands via vm-rom.
-pub const FETCH_WIDTH_PLACEHOLDER: u32 = 168;
-/// Provisional alu width; finalized in the same commit as s1.rs.
-pub const ALU_WIDTH_PROVISIONAL: u32 = 320;
-/// Provisional flags width; finalized in the same commit as s1.rs.
-pub const FLAGS_WIDTH_PROVISIONAL: u32 = 48;
+/// Fetch row width = 128 + 2·a_rom (see visa.rs; proposal pending
+/// docs/VIRTUAL-ISA.md from vm-rom).
+pub const FETCH_FIXED_W: u32 = 128;
+/// Alu width, finalized with s1/s2 (visa.rs alu_bits).
+pub const ALU_WIDTH: u32 = 707;
+/// Flags width, finalized with s1/s2 (15 used bits + retired @16..48).
+pub const FLAGS_WIDTH: u32 = 48;
 
 /// Segment identity + registry order (virtual first, then direct).
 /// Names/quotes from ARCHITECTURE.md "Witness layout registry (marith)".
@@ -327,12 +328,12 @@ impl Layout {
     pub fn exact_width(s: SegId, a_rom: u32, a_ram: u32) -> u32 {
         match s {
             SegId::Pc => a_rom,
-            SegId::Fetch => FETCH_WIDTH_PLACEHOLDER,
+            SegId::Fetch => FETCH_FIXED_W + 2 * a_rom,
             SegId::Rs1v | SegId::Rs2v | SegId::Rdv | SegId::RamR | SegId::RamWv
             | SegId::ShiftOut => 64,
             SegId::RamWa => a_ram,
-            SegId::Alu => ALU_WIDTH_PROVISIONAL,
-            SegId::Flags => FLAGS_WIDTH_PROVISIONAL,
+            SegId::Alu => ALU_WIDTH,
+            SegId::Flags => FLAGS_WIDTH,
             SegId::StoreCopy => 128,
             SegId::LowBits => 5,
             SegId::Tape => 69,

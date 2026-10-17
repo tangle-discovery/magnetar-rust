@@ -6,5 +6,6 @@
 
 pub mod constraints;
 pub mod kfield;
+pub mod visa;
 pub mod layout;
 pub mod r1cs;
