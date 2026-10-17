@@ -321,11 +321,21 @@ fn gate_coverage_extra() {
         i_type(0x13, 1, 3, T2, T2),    // slli t2, t2, 3
         i_type(0x13, 5, 2, T2, T2),    // srli t2, t2, 2
         i_type(0x13, 5, 0x400, T2, T2),// srai t2, t2, 0 (imm[11:5]=0x20<<5)
+        i_type(0x13, 1, 20, T2, T2),   // slli by 20 (hlo = 0*4+1, j-range)
+        i_type(0x1b, 1, 5, T2, T2),    // slliw t2, t2, 5 (kind 0 + sext32 row)
+        i_type(0x1b, 5, 17, T2, T2),   // srliw t2, t2, 17 (kind 3)
+        i_type(0x1b, 5, 0x400, T2, T2),// sraiw t2, t2, 0 (kind 2 + sext32)
+        r_type(0x33, 1, 0, T2, T2, A1),  // sll t2, t2, a1 (register, rs2≠rd)
+        r_type(0x33, 5, 0, T2, T2, A1),  // srl
+        r_type(0x33, 5, 0x20, T2, T2, A1), // sra
+        r_type(0x33, 1, 0, T2, T2, A2),   // sllw (register W, kinds 0 + sext32)
+        r_type(0x33, 5, 0, T2, T2, A2),   // srlw (kind 3 + trailing sext32)
+        r_type(0x33, 5, 0x20, T2, T2, A2),// sraw (kind 2 + sext32)
         j_type(8, T3),                 // jal t3, +2 instrs (skip one; keep ra for the jalr)
         addi(T1, X0, 99),              // (skipped)
         addi(T1, X0, 55),              // landed
         addi(T3, X0, 0),               // ret-ish: jalr x0 via commit-add
-        i_type(0x67, 0, 60, X0, RA),   // jalr x0, ra, 60 → 0x1030+60 = 0x106C (ecall block)
+        i_type(0x67, 0, 100, X0, RA),  // jalr x0, ra, 100 → 0x1030+100 = 0x1094 (ecall block)
         addi(A0, X0, 0),
         ECALL,
     ]);

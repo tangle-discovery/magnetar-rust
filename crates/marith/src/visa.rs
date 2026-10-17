@@ -256,7 +256,10 @@ pub mod alu_bits {
     pub const JPCM: u32 = 6157; // 32 ((JSEL∨JSELA)·DTGT2)
     pub const PCINC: u32 = 6189; // 32 (pc+1 carries)
     pub const JCOMP: u32 = 6221; // 1 (class[JALR]·SUBOH[COMPUTE])
-    pub const WIDTH: u32 = 6222;
+    pub const INC: u32 = 6222; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
+    pub const RETNE: u32 = 6254; // 1 ((1⊕class[JALR])·RETIRE)
+    pub const INCG: u32 = 6255; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
+    pub const WIDTH: u32 = 6256;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -424,6 +427,9 @@ mod tests {
             (JPCM, 32),
             (PCINC, 32),
             (JCOMP, 1),
+            (INC, 32),
+            (RETNE, 1),
+            (INCG, 1),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();
