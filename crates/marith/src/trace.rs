@@ -167,6 +167,23 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
     assert!(a >= 1);
 
     let mut w = Vec::with_capacity(t);
+    // v2.1 state tape: state_out(j) = state(j+1); the final row self-loops
+    // (it is either the halting ECALL's HALT-row successor or halted padding).
+    // state_out(j) = the state ENTERED after row j:
+    //   pc = next row's micro-pc (self on the final padding row),
+    //   halted = next row's halted flag (self on the final row),
+    //   retired = THIS row's post-cycle count (== next row's pre count).
+    let state_out_word: Vec<u64> = records
+        .iter()
+        .enumerate()
+        .map(|(j, rec)| {
+            let (pc_o, hal_o) = match records.get(j + 1) {
+                Some(next) => (next.micro_pc as u64, next.halted as u64),
+                None => (rec.micro_pc as u64, 1u64),
+            };
+            (pc_o & ((1u64 << a) - 1)) | (hal_o << a) | ((rec.retired as u64) << (a + 1))
+        })
+        .collect();
     let mut aux = AuxVectors::new(t);
 
     let mut x = [0u64; 64]; // D4: 64-cell file; cell 32 = tmp (x0 writes)
@@ -771,6 +788,26 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.tape_valid() as usize] = emit3 as u8;
 
         debug_assert_eq!(rdv_seg, if weff != 0 { out } else { 0 });
+        // v2.1 state segments: state_in = this row's (pc, halted, retired);
+        // state_out from the precomputed tape; inc = XOR.
+        // st_in.retired is the PRE-cycle counter (== flags.retired), so the
+        // increment chain retired_{j+1} = retired_j + retire_j holds on the
+        // segments; `retired` (line above) is exactly the pre value.
+        let st_in = (rec.micro_pc as u64 & ((1u64 << a) - 1))
+            | ((rec.halted as u64) << a)
+            | (retired << (a + 1));
+        let st_out = state_out_word[cycle];
+        put(&mut r, cols.state_in as u64, st_in, a + 33);
+        put(&mut r, cols.state_out as u64, st_out, a + 33);
+        put(&mut r, cols.inc_state as u64, st_in ^ st_out, a + 33);
+        debug_assert_eq!(st_in ^ st_out, {
+            let mut x = 0u64;
+            for k in 0..(a as u64 + 33) {
+                x |= (((r[cols.state_in as usize + k as usize] ^ r[cols.state_out as usize + k as usize]) as u64) << k);
+            }
+            x
+        });
+
         w.push(r);
 
         // ---------------- aux ----------------

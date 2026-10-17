@@ -128,16 +128,14 @@ fn gate_budget(name: &str, elf: Vec<u8>, budget: u64) {
     assert_eq!(trace.w_bits.len(), records.len());
 
     let x_bits = Layout::public_input_poly(&input32());
-    let entry = exp.entry_micro_pc;
     let zs: Vec<Vec<u8>> = trace
         .w_bits
         .iter()
-        .map(|w| build_z(w, &x_bits, a_rom, entry, cycles as u32))
+        .map(|w| build_z(w, &x_bits))
         .collect();
 
     let mut failures = 0usize;
     for (j, z) in zs.iter().enumerate() {
-        let znext = zs.get(j + 1).unwrap_or(z);
         for row in &s1.mats.rows {
             if let Err((az, bz, cz)) = check_row::<u8>(row, z, z) {
                 failures += 1;
@@ -151,19 +149,45 @@ fn gate_budget(name: &str, elf: Vec<u8>, budget: u64) {
                 }
             }
         }
-        if j + 1 < zs.len() {
-            for row in &s1.mats.next_rows {
-                if let Err((az, bz, cz)) = check_row::<u8>(row, z, znext) {
+        // v2.1: no R1CS next-rows; the gate verifies the state-tape
+        // invariants the memory lead's Twist instance will prove:
+        // chain out[j] == in[j+1], inc = in⊕out, and the all-cycles
+        // prefix-XOR folds M0 ⊕ (⊕ inc) to the public final state.
+        {
+            let c2 = &cols;
+            let a2 = a_rom;
+            let st_in = (0..(a2 + 33) as u64)
+                .map(|k| (z[(c2.state_in + k as u32) as usize] as u64) << k)
+                .sum::<u64>();
+            let st_out = (0..(a2 + 33) as u64)
+                .map(|k| (z[(c2.state_out + k as u32) as usize] as u64) << k)
+                .sum::<u64>();
+            let inc = (0..(a2 + 33) as u64)
+                .map(|k| (z[(c2.inc_state + k as u32) as usize] as u64) << k)
+                .sum::<u64>();
+            if st_in ^ st_out != inc {
+                failures += 1;
+                if failures <= 12 {
+                    eprintln!("{name}: cycle {j} state inc mismatch");
+                }
+            }
+            if let Some(zn) = zs.get(j + 1) {
+                let st_in_next = (0..(a2 + 33) as u64)
+                    .map(|k| (zn[(c2.state_in + k as u32) as usize] as u64) << k)
+                    .sum::<u64>();
+                if st_out != st_in_next {
                     failures += 1;
                     if failures <= 12 {
-                        eprintln!(
-                            "{name}: cycle {j}→{} micro_pc {:#x} S1next id {} [{}] az={az} bz={bz} cz={cz}",
-                            j + 1,
-                            records[j].micro_pc,
-                            row.id,
-                            s1.reg.info(row.id).map(|i| i.name).unwrap_or("?")
-                        );
+                        eprintln!("{name}: cycle {j}→{} state chain break", j + 1);
                     }
+                }
+            } else {
+                // final row: halted=1, self-loop (state_out == state_in with
+                // halted set — padding) OR the halting transition itself.
+                let halted = (st_out >> a2) & 1;
+                if halted != 1 {
+                    failures += 1;
+                    eprintln!("{name}: final state not halted");
                 }
             }
         }
@@ -465,18 +489,12 @@ fn gate_detects_tampering() {
     let count_failures = |w_bits: Vec<Vec<u8>>| -> usize {
         let zs: Vec<Vec<u8>> = w_bits
             .iter()
-            .map(|w| build_z(w, &x_bits, a_rom, exp.entry_micro_pc, 8))
+            .map(|w| build_z(w, &x_bits))
             .collect();
         let mut f = 0;
         for (j, z) in zs.iter().enumerate() {
-            let znext = zs.get(j + 1).unwrap_or(z);
-            for row in &s1.mats.rows {
+                for row in &s1.mats.rows {
                 if check_row::<u8>(row, z, z).is_err() {
-                    f += 1;
-                }
-            }
-            for row in &s1.mats.next_rows {
-                if j + 1 < zs.len() && check_row::<u8>(row, z, znext).is_err() {
                     f += 1;
                 }
             }

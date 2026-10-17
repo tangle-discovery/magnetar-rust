@@ -31,12 +31,15 @@
 //! | ram_r    | 64    | "RAM word read this cycle" |
 //! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
 //! | ram_wv   | 64    | "RAM write value" |
-//! | shift_out| 64    | "shift router output word" |
+//! | shift_out | 64 | routed shift result (BinaryRouter output) |
+//! | state_in | a_rom+33 | CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32] (v2.1 state tape) |
+//! | state_out | a_rom+33 | CPU state written this cycle (Twist-state chains in[j+1]=out[j]) |
 //! | alu      | 6257  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
 //! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
-//! | tape     | 69    | ≤8 emitted bytes (64) + len in 0..=8 (4 bits) + emission-valid (1) |
+//! | tape | 69 | ≤8 emitted bytes (64) + len in 0..=8 (4 bits) + emission-valid (1) |
+//! | inc.state | a_rom+33 | state_in XOR state_out (s1 linear; prefix-XOR tape for the state Twist) |
 //!
 //! | aux      | width | justification |
 //! |----------|-------|---------------|
@@ -78,6 +81,10 @@ pub enum SegId {
     RamWv,
     /// "shift router output word" — virtual.
     ShiftOut,
+    /// "CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32]" — virtual (v2.1 state tape).
+    StateIn,
+    /// "CPU state written this cycle; the state Twist chains in[j+1] = out[j]" — virtual (v2.1).
+    StateOut,
     /// "bit-level temporaries (adders, xor/and trees, one-hot decodes)" — direct, committed inside G.
     Alu,
     /// "condition/halt/ecall-kind/valid bits, retired-instruction counter" — direct.
@@ -88,6 +95,10 @@ pub enum SegId {
     LowBits,
     /// "bytes emitted this cycle + emission valid/len bits" — direct.
     Tape,
+    /// "CPU state increment = state_in XOR state_out per bit; the prefix-XOR
+    /// tape the memory lead's state Twist folds" — DIRECT (committed, read
+    /// by s1; ARCHITECTURE v2.1).
+    IncState,
 }
 
 /// Auxiliary vector identity + registry order (committed inside G, produced by
@@ -126,7 +137,7 @@ impl SegId {
         Self::ORDER.get(c as usize).copied()
     }
     /// Registry order (ARCHITECTURE lists virtual first, then direct).
-    pub const ORDER: [SegId; 14] = [
+    pub const ORDER: [SegId; 17] = [
         SegId::Pc,
         SegId::Fetch,
         SegId::Rs1v,
@@ -136,11 +147,14 @@ impl SegId {
         SegId::RamWa,
         SegId::RamWv,
         SegId::ShiftOut,
+        SegId::StateIn,
+        SegId::StateOut,
         SegId::Alu,
         SegId::Flags,
         SegId::StoreCopy,
         SegId::LowBits,
         SegId::Tape,
+        SegId::IncState,
     ];
     pub const fn name(self) -> &'static str {
         match self {
@@ -153,11 +167,14 @@ impl SegId {
             SegId::RamWa => "ram_wa",
             SegId::RamWv => "ram_wv",
             SegId::ShiftOut => "shift_out",
+            SegId::StateIn => "state_in",
+            SegId::StateOut => "state_out",
             SegId::Alu => "alu",
             SegId::Flags => "flags",
             SegId::StoreCopy => "store_copy",
             SegId::LowBits => "lowbits",
             SegId::Tape => "tape",
+            SegId::IncState => "inc.state",
         }
     }
 }
@@ -352,6 +369,7 @@ impl Layout {
             SegId::Rs1v | SegId::Rs2v | SegId::Rdv | SegId::RamR | SegId::RamWv
             | SegId::ShiftOut => 64,
             SegId::RamWa => a_ram,
+            SegId::StateIn | SegId::StateOut | SegId::IncState => a_rom + 33,
             SegId::Alu => ALU_WIDTH,
             SegId::Flags => FLAGS_WIDTH,
             SegId::StoreCopy => 128,

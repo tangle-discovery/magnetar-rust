@@ -19,11 +19,14 @@ pub struct Cols {
     pub ram_wa: u32,
     pub ram_wv: u32,
     pub shift_out: u32,
+    pub state_in: u32,
+    pub state_out: u32,
     pub alu: u32,
     pub flags: u32,
     pub store_copy: u32,
     pub lowbits: u32,
     pub tape: u32,
+    pub inc_state: u32,
     pub a_rom: u32,
 }
 
@@ -40,11 +43,14 @@ impl Cols {
             ram_wa: layout.col_base(SegId::RamWa) as u32,
             ram_wv: layout.col_base(SegId::RamWv) as u32,
             shift_out: layout.col_base(SegId::ShiftOut) as u32,
+            state_in: layout.col_base(SegId::StateIn) as u32,
+            state_out: layout.col_base(SegId::StateOut) as u32,
             alu: layout.col_base(SegId::Alu) as u32,
             flags: layout.col_base(SegId::Flags) as u32,
             store_copy: layout.col_base(SegId::StoreCopy) as u32,
             lowbits: layout.col_base(SegId::LowBits) as u32,
             tape: layout.col_base(SegId::Tape) as u32,
+            inc_state: layout.col_base(SegId::IncState) as u32,
             a_rom: layout.a_rom,
             f,
             layout,
@@ -120,6 +126,29 @@ impl Cols {
     }
     pub fn fl_retired(&self, i: u32) -> u32 {
         self.flags as u32 + flags_bits::RETIRED + i
+    }
+
+    // ---- state segments (v2.1): pc[a_rom] | halted | retired[32] ----
+    pub fn st_in_pc(&self, i: u32) -> u32 {
+        self.state_in + i
+    }
+    pub fn st_in_halted(&self) -> u32 {
+        self.state_in + self.a_rom
+    }
+    pub fn st_in_retired(&self, i: u32) -> u32 {
+        self.state_in + self.a_rom + 1 + i
+    }
+    pub fn st_out_pc(&self, i: u32) -> u32 {
+        self.state_out + i
+    }
+    pub fn st_out_halted(&self) -> u32 {
+        self.state_out + self.a_rom
+    }
+    pub fn st_out_retired(&self, i: u32) -> u32 {
+        self.state_out + self.a_rom + 1 + i
+    }
+    pub fn st_inc(&self, k: u32) -> u32 {
+        self.inc_state + k
     }
 
     // ---- other segments ----
