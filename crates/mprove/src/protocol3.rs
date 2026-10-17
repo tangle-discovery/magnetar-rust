@@ -687,3 +687,74 @@ mod vs_tests {
         );
     }
 }
+
+/// Deterministic serialization of a sparse relation (row-major, id + sorted
+/// entries, LE u128 coefficients). Used for the machine-config hash: the
+/// jailed verifier rebuilds the same bytes from (a_rom, log_t).
+pub fn serialize_sparse<T: Copy + Into<u128>>(
+    mats: &marith::r1cs::SparseR1cs<T>,
+) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, mats.rows.len() as u32);
+    put_u32(&mut b, mats.next_rows.len() as u32);
+    let mut entry = |c: u32, v: T, b: &mut Vec<u8>| {
+        put_u32(b, c);
+        b.extend_from_slice(&Into::<u128>::into(v).to_le_bytes());
+    };
+    for row in mats.rows.iter().chain(mats.next_rows.iter()) {
+        put_u32(&mut b, row.id);
+        for entries in [&row.a, &row.b, &row.c] {
+            let mut e: Vec<(u32, T)> = entries.to_vec();
+            e.sort_unstable_by_key(|&(c, _)| c);
+            put_u32(&mut b, e.len() as u32);
+            for &(c, v) in &e {
+                entry(c, v, &mut b);
+            }
+        }
+    }
+    b
+}
+
+/// Hash of the machine constraint system actually proven: SHA-256 over
+/// ("magnetar-m3-constraints" || a_rom || ser(s1) || ser(s2)), built at the
+/// canonical log_t = 0 (row sets are log_t-independent — pinned by test).
+/// Both preprocess (vk) and the jailed verifier (rebuild) call this.
+pub fn machine_constraint_hash(a_rom: u32) -> [u8; 32] {
+    let layout = Layout::new(a_rom, 30, 0);
+    let cols = marith::cols::Cols::new(layout.clone());
+    let zc = marith::r1cs::ZCols::new(a_rom, layout.total_cols());
+    let cfg = marith::visa::MachineConfig::FULL;
+    let s1 = marith::s1::build_s1(&cols, &cfg, &zc);
+    let s2 = marith::s2::build_s2(&cols, &cfg, &zc);
+    let mut buf = Vec::new();
+    buf.extend_from_slice(b"magnetar-m3-constraints");
+    buf.extend_from_slice(&a_rom.to_le_bytes());
+    buf.extend_from_slice(&serialize_sparse(&s1.mats));
+    buf.extend_from_slice(&serialize_sparse(&s2.mats));
+    mhash::sha2::sha256(&buf)
+}
+
+#[cfg(test)]
+mod hash_tests {
+    use super::*;
+
+    #[test]
+    fn machine_constraint_hash_is_log_t_independent_and_a_rom_sensitive() {
+        // The verifier rebuilds at any log_t; the hash must not see log_t.
+        let h0 = machine_constraint_hash(6);
+        let layout = Layout::new(6, 30, 9);
+        let cols = marith::cols::Cols::new(layout.clone());
+        let zc = marith::r1cs::ZCols::new(6, layout.total_cols());
+        let cfg = marith::visa::MachineConfig::FULL;
+        let s1_9 = marith::s1::build_s1(&cols, &cfg, &zc);
+        let s2_9 = marith::s2::build_s2(&cols, &cfg, &zc);
+        let mut buf = Vec::new();
+        buf.extend_from_slice(b"magnetar-m3-constraints");
+        buf.extend_from_slice(&6u32.to_le_bytes());
+        buf.extend_from_slice(&serialize_sparse(&s1_9.mats));
+        buf.extend_from_slice(&serialize_sparse(&s2_9.mats));
+        assert_eq!(h0, mhash::sha2::sha256(&buf), "s1/s2 rows must not depend on log_t");
+        // Different machine (a_rom) hashes differently.
+        assert_ne!(h0, machine_constraint_hash(8));
+    }
+}

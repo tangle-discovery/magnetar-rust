@@ -6,6 +6,7 @@
 //! binding stage order, ledger.rs for the claim graph.
 
 pub mod audit;
+pub mod engine;
 pub mod preprocess;
 pub mod protocol3;
 pub mod ledger;

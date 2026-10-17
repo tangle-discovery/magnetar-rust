@@ -98,8 +98,14 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
     } else if !rtable.len().is_power_of_two() {
         rtable.resize(rtable.len().next_power_of_two(), K::ZERO);
     }
-    let (cm_rom, _mat) = mpcs::commit::commit(&rtable, &commit_params(rtable.len()));
-    let (cm_ram0, _mat) = mpcs::commit::commit(&atable, &commit_params(atable.len()));
+    let (cm_rom, _mat) = mpcs::commit::commit(
+        &rtable,
+        &mpcs::params::params_for_log_len(rtable.len().trailing_zeros() as u32),
+    );
+    let (cm_ram0, _mat) = mpcs::commit::commit(
+        &atable,
+        &mpcs::params::params_for_log_len(atable.len().trailing_zeros() as u32),
+    );
     let width_bits = mvm::rom::RomRow::width_bits(rom.a_rom);
     Ok(Preprocessed {
         vk: Vk {
@@ -112,40 +118,11 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
             cm_ram0,
             log_words_ram: atable.len().trailing_zeros(),
             entry_micro_pc,
-            machine_config_hash: mvm_machine_config_hash(),
+            machine_config_hash: crate::protocol3::machine_constraint_hash(rom.a_rom),
         },
         rom_table: rtable,
         ram_table: atable,
     })
-}
-
-/// Simple sound dims schedule for a 2^n-element table: halve the carried size
-/// each level (nu = cur/2 > 0), stop once the carried size is <= 6.
-/// Entry i is (mu_i, nu_i) with mu_0+nu_0 = n and mu_i+nu_i = mu_{i-1}.
-fn commit_params(len: usize) -> mpcs::commit::LigeritoParams {
-    assert!(len.is_power_of_two() && len >= 64);
-    let mut dims: Vec<(u32, u32)> = Vec::new();
-    let mut cur = len.trailing_zeros();
-    while cur > 6 {
-        let nu = cur / 2;
-        let mu = cur - nu;
-        dims.push((mu, nu));
-        cur = mu;
-    }
-    if dims.is_empty() {
-        let nu = cur / 2;
-        let mu = cur - nu;
-        dims.push((mu, nu));
-    }
-    mpcs::commit::LigeritoParams::new(dims, 16)
-}
-
-fn mvm_machine_config_hash() -> [u8; 32] {
-    // Hash of the machine-config documentation string; the full s1/s2/Rsh/Rst
-    // serialization hash lands with the marith wiring (step B).
-    use mhash::sha256;
-    const DOC: &str = "magnetar-machine-v2.1:state-tape;z-interleaved;v2.2";
-    sha256(DOC.as_bytes())
 }
 
 #[cfg(test)]
