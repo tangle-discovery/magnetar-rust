@@ -32,6 +32,7 @@ pub struct C3Proof {
     pub log_l2: u32,
     pub vs_section: Vec<u8>,
     pub tape_section: Vec<u8>,
+    pub shout_section: Vec<u8>,
     pub mosaic_section: Vec<u8>,
     pub output: Vec<u8>,
 }
@@ -43,48 +44,39 @@ pub fn prove_c3(
     budget: u64,
 ) -> Result<C3Proof, String> {
     let sys = build_vs(prog, input, budget)?;
-    let retired = sys
-        .w_rows
-        .len()
-        .checked_sub(1)
-        .map(|_| ())
-        .ok_or("empty trace")?;
-    let _ = retired;
-    // Output bytes from the micro run (recomputed cheaply; the halted record
-    // set is what build_vs already ran).
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     let end = mvm::micro::run_micro(prog, &exp, *input, budget)
         .map_err(|f| format!("guest fault: {f:?}"))?;
     let (out, retired) = match end {
-        mvm::micro::MicroEnd::Halted {
-            output, retired, ..
-        } => (output, retired as u64),
+        mvm::micro::MicroEnd::Halted { output, retired, .. } => (output, retired),
         mvm::micro::MicroEnd::NotHalted { .. } => {
             return Err("guest did not halt within budget".into())
         }
     };
-    debug_assert_eq!(retired as usize, sys.w_rows.len() - 1);
     let mut ts = Transcript::new(C3_TRANSCRIPT);
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
-    // Bind the public output before the memory stages (statement component).
     ts.absorb_bytes(dom::VSO, &out);
     let w_bits: Vec<Vec<u8>> = sys
         .w_rows
         .iter()
         .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
         .collect();
-    // Claims as the verifier reconstructs them (points included).
     let vs_claims = {
         let mut tv = Transcript::new(C3_TRANSCRIPT);
         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
     };
-    // ---- TwistTape stage: output binding ----
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
-    let tape_spec = layout
-        .segs
-        .iter()
-        .find(|s| s.id == marith::layout::SegId::Tape)
-        .ok_or("layout without a Tape segment")?;
+    let spec_of = |id: marith::layout::SegId| {
+        layout
+            .segs
+            .iter()
+            .find(|s| s.id == id)
+            .ok_or_else(|| format!("layout without {id:?}"))
+            .cloned()
+            .unwrap()
+    };
+    // ---- TwistTape stage ----
+    let tape_spec = spec_of(marith::layout::SegId::Tape);
     let tape_base = tape_spec.base as usize;
     let tape_code = marith::layout::SegId::Tape.code();
     let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
@@ -92,31 +84,74 @@ pub fn prove_c3(
     let log_l2 = tt.log_l2;
     let t = 1usize << sys.log_t;
     let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
-        .map(|i| {
-            w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))]
-        })
+        .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
         .collect();
     let (tape_proof, tape_claims) =
         prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
-    let _ = &tape_proof;
-    let mut ts_pcs = Transcript::new("magnetar-m3-c3-pcs");
-    let pcs = prove_pcs(
+    // ---- Shout stage ----
+    let rom = mvm::rom::Rom::build(&exp);
+    let pc_spec = spec_of(marith::layout::SegId::Pc);
+    let fetch_spec = spec_of(marith::layout::SegId::Fetch);
+    let width = mvm::rom::RomRow::width_bits(sys.a_rom) as u32;
+    let shout_st = crate::memstages::ShoutStage::new(sys.log_t, sys.a_rom, width);
+    let (fetch_bits, pc_bits) = crate::memstages::shout_witness_bits(
         &w_bits,
         sys.a_rom,
         sys.log_t,
-        Some(log_l2),
-        Some(&tt.bits),
-        &vs_claims,
-        &tape_claims,
-        &mut ts_pcs,
+        pc_spec.base as usize,
+        fetch_spec.base as usize,
+    );
+    let ohf = crate::memstages::build_ohf(&pc_bits, sys.a_rom, sys.log_t);
+    let rom_bits = crate::memstages::rom_bit_table(&rom);
+    let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(
+        &shout_st,
+        &fetch_bits,
+        &pc_bits,
+        &ohf,
+        &rom_bits,
+        marith::layout::SegId::Fetch.code(),
+        fetch_spec.alloc.trailing_zeros() as usize,
+        marith::layout::SegId::Pc.code(),
+        pc_spec.alloc.trailing_zeros() as usize,
+        &mut ts,
     )?;
+    // ---- PCS: witness mosaic (segments + tape aux + OHF) ----
+    let lens = crate::memstages::tape_component_lens(sys.log_t, log_l2);
+    let mut extra: Vec<(u32, Vec<u8>)> = tt
+        .bits
+        .iter()
+        .cloned()
+        .zip(lens.iter())
+        .map(|(b, (c, _))| (*c, b))
+        .collect();
+    extra.push((crate::memstages::AUX_OHF, ohf));
+    let mut stage_claims = tape_claims.clone();
+    stage_claims.extend(shout_claims.clone());
+    let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, &extra, &vs_claims, &stage_claims, &mut ts)?;
+    // ---- ROM opening (against the preprocess cm_ROM) ----
+    let rom_log = rom_bits.len().trailing_zeros() as u32;
+    let (rom_open, _cm) = crate::pcs::open_bit_table_claims(
+        &rom_bits,
+        &rom_claims,
+        rom_log - 7,
+        &mut ts,
+    )?;
+    let extra_lens: Vec<(u32, usize)> = extra
+        .iter()
+        .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
+        .collect();
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,
         log_l2,
         vs_section: vs_proof_to_bytes(&vs_proof),
         tape_section: tape_stage_to_bytes(&tape_proof),
-        mosaic_section: pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, Some(log_l2)),
+        shout_section: crate::memstages::shout_stage_to_bytes(&shout_proof),
+        mosaic_section: [
+            pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &extra_lens),
+            crate::pcs::bit_table_opening_to_bytes(&rom_open, rom_log - 7),
+        ]
+        .concat(),
         output: out,
     })
 }
@@ -126,6 +161,7 @@ pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
     let mut w = ProofWriter::new(p.log2_t, p.retired);
     w.section(|b| b.extend_from_slice(&p.vs_section));
     w.section(|b| b.extend_from_slice(&p.tape_section));
+    w.section(|b| b.extend_from_slice(&p.shout_section));
     w.section(|b| b.extend_from_slice(&p.mosaic_section));
     w.finish()
 }
@@ -142,6 +178,11 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
         .transpose()
         .map_err(|e| e.to_string())?
         .ok_or("missing TwistTape section")?;
+    let shout = r
+        .next_section()
+        .transpose()
+        .map_err(|e| e.to_string())?
+        .ok_or("missing Shout section")?;
     let mos = r
         .next_section()
         .transpose()
@@ -156,6 +197,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
         log_l2: 0,
         vs_section: vs.to_vec(),
         tape_section: tape.to_vec(),
+        shout_section: shout.to_vec(),
         mosaic_section: mos.to_vec(),
         output: Vec::new(),
     })
@@ -176,7 +218,6 @@ pub fn verify_c3(
         return Err("retired out of range".into());
     }
     let log_t = p.log2_t;
-    // Statement checks against the vk.
     if log_t > 24 {
         return Err("trace length out of supported range".into());
     }
@@ -185,19 +226,23 @@ pub fn verify_c3(
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     ts.absorb_bytes(dom::VSO, output);
-    // TwistTape: log_l2 derives from the public output length.
+    // TwistTape.
     let l2 = output.len().max(1).next_power_of_two();
     let log_l2 = l2.trailing_zeros();
-    let tape_code = marith::layout::SegId::Tape.code();
-    let tape_proof = tape_stage_from_bytes(&p.tape_section)?;
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
-    let tape_alloc = layout
-        .segs
-        .iter()
-        .find(|s| s.id == marith::layout::SegId::Tape)
-        .unwrap()
-        .alloc
-        .trailing_zeros() as usize;
+    let spec_of = |id: marith::layout::SegId| {
+        layout
+            .segs
+            .iter()
+            .find(|s| s.id == id)
+            .ok_or_else(|| format!("layout without {id:?}"))
+            .cloned()
+            .unwrap()
+    };
+    let tape_spec = spec_of(marith::layout::SegId::Tape);
+    let tape_code = marith::layout::SegId::Tape.code();
+    let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
+    let tape_proof = tape_stage_from_bytes(&p.tape_section)?;
     let tape_claims = verify_tape(
         log_t,
         log_l2,
@@ -208,9 +253,61 @@ pub fn verify_c3(
         &tape_proof,
         &mut ts,
     )?;
-    let pcs = pcs_proof_from_bytes(&p.mosaic_section, log_t, a_rom, Some(log_l2))?;
-    let mut ts_pcs = Transcript::new("magnetar-m3-c3-pcs");
-    verify_pcs(a_rom, log_t, Some(log_l2), &claims, &tape_claims, &pcs, &mut ts_pcs)
+    // Shout.
+    let pc_spec = spec_of(marith::layout::SegId::Pc);
+    let fetch_spec = spec_of(marith::layout::SegId::Fetch);
+    let width = mvm::rom::RomRow::width_bits(a_rom) as u32;
+    let shout_st = crate::memstages::ShoutStage::new(log_t, a_rom, width);
+    let shout_proof = crate::memstages::shout_stage_from_bytes(&p.shout_section)?;
+    let (shout_claims, rom_claims) = crate::memstages::verify_shout(
+        &shout_st,
+        pc_spec.alloc.trailing_zeros() as usize,
+        fetch_spec.alloc.trailing_zeros() as usize,
+        marith::layout::SegId::Pc.code(),
+        marith::layout::SegId::Fetch.code(),
+        0,
+        &shout_proof,
+        &mut ts,
+    )?;
+    // PCS over segments + tape aux + OHF.
+    let mut extra: Vec<(u32, usize)> = crate::memstages::tape_component_lens(log_t, log_l2);
+    extra.push((crate::memstages::AUX_OHF, log_t as usize + a_rom as usize));
+    let mut stage_claims = tape_claims;
+    stage_claims.extend(shout_claims);
+    // Mosaic section = [pcs bytes][rom opening bytes].
+    let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())
+        .max(1 << 13)
+        .trailing_zeros() as u32;
+    let rom_params_log = rom_log - 7;
+    // The pcs proof is a prefix; the ROM opening follows. Find the split via
+    // the pcs codec's own length (round_msgs count from the layout).
+    let (lens_codes, l) = {
+        let (ml, codes, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+        let _ = ml;
+        (codes, l)
+    };
+    let _ = lens_codes;
+    // pcs bytes length: parse incrementally is complex; instead re-derive
+    // from the writer: pcs_to_bytes length is deterministic given the proof
+    // — we instead DELIMIT: the c3 writer concatenated [pcs][rom]; decode
+    // pcs by trying the codec from the front with the layout's round count.
+    let n_rounds = l;
+    let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
+        .map_err(|e| {
+            format!(
+                "pcs split (section {}, n_rounds {n_rounds}, rom_log {rom_log}): {e}",
+                p.mosaic_section.len()
+            )
+        })?;
+    let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
+    verify_pcs(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
+    // ROM opening against vk.cm_rom.
+    let rom_open = crate::pcs::bit_table_opening_from_bytes(
+        &p.mosaic_section[pcs_len..],
+        rom_params_log,
+        rom_log as usize,
+    )?;
+    crate::pcs::verify_bit_table_claims(&rom_claims, &vk.cm_rom, &rom_open, rom_params_log, &mut ts)
 }
 
 #[cfg(test)]
@@ -232,20 +329,9 @@ mod tests {
         let input = [7u8; 32];
         let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
         let bytes = c3_to_bytes(&p);
-        let vk = Vk {
-            security_bits: 120,
-            flags: 1,
-            program_sha256: prog.sha256,
-            cm_rom: [0; 32],
-            log_rows_rom: {
-                let exp = mvm::virt::expand(&prog).unwrap();
-                exp.a_rom
-            },
-            cols_rom: 0,
-            cm_ram0: [0; 32],
-            log_words_ram: 0,
-            entry_micro_pc: 0,
-            machine_config_hash: [0; 32],
+        let vk = {
+            let pp = crate::preprocess::preprocess(&prog).unwrap();
+            pp.vk
         };
         verify_c3(&vk, &input, &p.output, &bytes).expect("verify_c3");
         // Tamper: flip a byte inside the VS section.
@@ -299,17 +385,9 @@ mod more_tests {
         let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
         let bytes = c3_to_bytes(&p);
         let a_rom = mvm::virt::expand(&prog).unwrap().a_rom;
-        let vk = Vk {
-            security_bits: 120,
-            flags: 1,
-            program_sha256: prog.sha256,
-            cm_rom: [0; 32],
-            log_rows_rom: a_rom,
-            cols_rom: 0,
-            cm_ram0: [0; 32],
-            log_words_ram: 0,
-            entry_micro_pc: 0,
-            machine_config_hash: [0; 32],
+        let vk = {
+            let pp = crate::preprocess::preprocess(&prog).unwrap();
+            pp.vk
         };
         verify_c3(&vk, &input, &p.output, &bytes).expect("verify_c3");
         let mut bad = bytes.clone();
@@ -358,14 +436,38 @@ mod claim_audit {
         let (tape_proof, tape_claims) =
             prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts).unwrap();
         let _ = tape_proof;
-        let (comps, codes) = crate::pcs::g_components(
+        let lens = crate::memstages::tape_component_lens(sys.log_t, tt.log_l2);
+        let mut extra: Vec<(u32, Vec<u8>)> = tt
+            .bits
+            .iter()
+            .cloned()
+            .zip(lens.iter())
+            .map(|(b, (c, _))| (*c, b))
+            .collect();
+        let pc_spec = layout
+            .segs
+            .iter()
+            .find(|s| s.id == marith::layout::SegId::Pc)
+            .cloned()
+            .unwrap();
+        let fetch_spec = layout
+            .segs
+            .iter()
+            .find(|s| s.id == marith::layout::SegId::Fetch)
+            .cloned()
+            .unwrap();
+        let (_fb, pcb) = crate::memstages::shout_witness_bits(
             &w_bits,
             sys.a_rom,
             sys.log_t,
-            Some(tt.log_l2),
-            Some(&tt.bits),
-        )
-        .unwrap();
+            pc_spec.base as usize,
+            fetch_spec.base as usize,
+        );
+        extra.push((
+            crate::memstages::AUX_OHF,
+            crate::memstages::build_ohf(&pcb, sys.a_rom, sys.log_t),
+        ));
+        let (comps, codes) = crate::pcs::g_components(&w_bits, sys.a_rom, sys.log_t, &extra).unwrap();
         let mut claims: Vec<(usize, Vec<mfield::K>, mfield::K)> = Vec::new();
         {
             let mut tv = Transcript::new(C3_TRANSCRIPT);
@@ -406,8 +508,9 @@ mod claim_audit {
         let _ = bad;
         // Isolated batch round-trip on fresh transcripts.
         use mpcs::mosaic::{prove_batch, verify_batch};
-        let (ml, _, l) = crate::pcs::mosaic_layout_for(sys.a_rom, sys.log_t, Some(tt.log_l2))
-            .unwrap();
+        let lens2: Vec<(u32, usize)> =
+            extra.iter().map(|(c, b)| (*c, b.len().trailing_zeros() as usize)).collect();
+        let (ml, _, l) = crate::pcs::mosaic_layout_for(sys.a_rom, sys.log_t, &lens2).unwrap();
         let g_bits = mpcs::mosaic::build_g(
             &ml,
             &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
