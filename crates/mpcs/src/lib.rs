@@ -15,5 +15,6 @@ pub mod evalarg;
 pub mod mosaic;
 pub mod params;
 pub mod ringswitch;
+pub mod preprocess;
 pub mod rs;
 pub mod tower;

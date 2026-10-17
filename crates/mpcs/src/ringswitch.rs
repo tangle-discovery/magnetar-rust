@@ -374,13 +374,34 @@ pub fn prove_ringswitch(
 
     let mut pg = pack_bits(g_bits); // P_G over w (len 2^lp)
     let mut gtab = g_table(&alpha, &r[PACK_VARS..]);
-    let (rounds, _rho) = sumcheck2_prove(transcript, dom::PCS, &mut pg, &mut gtab);
+    let (rounds, rho) = sumcheck2_prove(transcript, dom::PCS, &mut pg, &mut gtab);
     debug_assert_eq!(rounds.len(), lp);
 
     let final_value = pg[0]; // P_G(rho)
     transcript.absorb_field(dom::PCS, final_value);
 
+    LAST_RHO.with(|c| *c.borrow_mut() = Some(rho));
     RingSwitchProof { s, rounds, final_value }
+}
+
+thread_local! {
+    /// Ring-switch challenges of the most recent prover run on this thread.
+    /// Protocol assembly should prefer [`prove_ringswitch_with_rho`].
+    static LAST_RHO: std::cell::RefCell<Option<Vec<K>>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Prover side that also returns rho (the sum-check challenges), so the caller
+/// can continue the pipeline (the PCS evaluation argument opens P_G at rho).
+/// Transcript-identical to [`prove_ringswitch`].
+pub fn prove_ringswitch_with_rho(
+    transcript: &mut Transcript,
+    g_bits: &[u8],
+    r: &[K],
+    v: K,
+) -> (RingSwitchProof, Vec<K>) {
+    let proof = prove_ringswitch(transcript, g_bits, r, v);
+    let rho = LAST_RHO.with(|c| c.borrow().clone()).expect("rho recorded");
+    (proof, rho)
 }
 
 /// Verifier side. Returns (rho, v*): the output claim P_G(rho) = v* for the
