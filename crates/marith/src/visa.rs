@@ -191,40 +191,65 @@ pub mod alu_bits {
     pub const T2: u32 = 256; // 64
     pub const D1: u32 = 320; // 64
     pub const CIN: u32 = 384; // 1
-    pub const CARRY: u32 = 385; // 64
+    pub const CARRY: u32 = 385; // 64: c_1..c_64, COUT = CARRY[63]
     pub const SUM: u32 = 449; // 64
     pub const M1: u32 = 513; // 64
     pub const MACT: u32 = 577; // 64
     pub const ANDT: u32 = 641; // 64
-    pub const OPOH: u32 = 705; // 16
-    pub const CONDOH: u32 = 721; // 8
-    pub const SUBOH: u32 = 729; // 4
-    pub const WEO: u32 = 733; // 4
-    pub const LDKOH: u32 = 737; // 8
-    pub const LDSEL: u32 = 745; // 8
-    pub const LSELB: u32 = 753; // 64
-    pub const LDEXT: u32 = 817; // 64
-    pub const EQ12: u32 = 881; // 63
-    pub const EQ2Z: u32 = 944; // 63
-    pub const SGN: u32 = 1007;
-    pub const LT1: u32 = 1008;
-    pub const LT2: u32 = 1009;
-    pub const SELS: u32 = 1010; // 16
-    pub const TAKP: u32 = 1026; // 8
-    pub const EXIT93: u32 = 1034; // 1
-    pub const HLATCH: u32 = 1035; // 1
-    pub const RSELB: u32 = 1036; // 1
-    pub const RSELT: u32 = 1037; // 64
-    pub const JPC: u32 = 1101; // 32
-    pub const JPCA: u32 = 1133; // 32
-    pub const RCARRY: u32 = 1165; // 32
-    pub const WDEL: u32 = 1197; // 32
-    pub const KINDZ: u32 = 1229; // 56
-    pub const KINDEQ: u32 = 1285; // 28
-    pub const OFFZ: u32 = 1313; // 63
-    pub const OFFOH: u32 = 1376; // 64
-    pub const ECIN: u32 = 1440; // 64
-    pub const WIDTH: u32 = 1504;
+    pub const OPOH_TREE: u32 = 705; // 48
+    pub const OPOH: u32 = 753; // 16
+    pub const CONDOH_TREE: u32 = 769; // 16
+    pub const CONDOH: u32 = 785; // 8
+    pub const SUBOH_TREE: u32 = 793; // 4
+    pub const SUBOH: u32 = 797; // 4
+    pub const WEO: u32 = 801; // 4 (rd≠0 or-tree; WE = WEO[3])
+    pub const RS2Z: u32 = 805; // 4 (rs2==0 tree; root = RS2Z[3])
+    pub const RS2ZG: u32 = 809; // 1 (RS2Z ∧ (ALU∨OPW))
+    pub const LDKOH_TREE: u32 = 810; // 16
+    pub const LDKOH: u32 = 826; // 8
+    pub const LDSEL_TREE: u32 = 834; // 16
+    pub const LDSEL: u32 = 850; // 8
+    pub const LSELB: u32 = 858; // 64
+    pub const LDEXT: u32 = 922; // 64
+    pub const EQ12: u32 = 986; // 63 (root = EQ12[62])
+    pub const EQ2Z: u32 = 1049; // 63 (root = EQ2Z[62])
+    pub const SGN: u32 = 1112; // 1
+    pub const LT1: u32 = 1113; // 1
+    pub const LT2: u32 = 1114; // 1
+    pub const SELS: u32 = 1115; // 16
+    pub const TAKP: u32 = 1131; // 8 (6 used)
+    pub const TAKJ: u32 = 1139; // 1
+    pub const TAKB: u32 = 1140; // 1
+    pub const EXIT93: u32 = 1141; // 1
+    pub const HLATCH: u32 = 1142; // 1
+    pub const RSELB: u32 = 1143; // 1
+    pub const RSELBT: u32 = 1144; // 6
+    pub const RSELT: u32 = 1150; // 64
+    pub const JSEL: u32 = 1214; // 1
+    pub const JSELA: u32 = 1215; // 1
+    pub const JPC: u32 = 1216; // 32
+    pub const JPCA: u32 = 1248; // 32
+    pub const RCARRY: u32 = 1280; // 32
+    pub const WDEL: u32 = 1312; // 32
+    pub const KINDZ: u32 = 1344; // 56
+    pub const KINDEQ: u32 = 1400; // 24 (4 kinds × 6; root_k = KINDEQ[6k+5])
+    pub const OFFZ: u32 = 1424; // 57
+    pub const OFFLO: u32 = 1481; // 1
+    pub const OH32_TREE: u32 = 1482; // 128
+    pub const OH32: u32 = 1610; // 32
+    pub const OHR: u32 = 1642; // 32
+    pub const OFFP: u32 = 1674; // 2048 (64 output bits × 32 products)
+    pub const ECIN: u32 = 3722; // 64
+    pub const EC_A1: u32 = 3786; // 64 (ecall a1 third port, pending rs3v)
+    pub const TAPEOH_TREE: u32 = 3850; // 24
+    pub const TAPEOH: u32 = 3874; // 8 (one-hot of LEN value 1..=8)
+    pub const TAPEP: u32 = 3882; // 64 (tape byte products)
+    pub const WEFFP: u32 = 3946; // 3
+    pub const LDSELPT: u32 = 3949; // 512 (64 bits × 8 byte-position products)
+    pub const LDWD: u32 = 4461; // 64 (the selected 8-byte window)
+    pub const LDPT: u32 = 4525; // 448 (64 bits × 7 kind products)
+    pub const SELT: u32 = 4973; // 1024 (16 out-mux packed select temps)
+    pub const WIDTH: u32 = 5997;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -332,11 +357,18 @@ mod tests {
             (M1, 64),
             (MACT, 64),
             (ANDT, 64),
+            (OPOH_TREE, 48),
             (OPOH, 16),
+            (CONDOH_TREE, 16),
             (CONDOH, 8),
+            (SUBOH_TREE, 4),
             (SUBOH, 4),
             (WEO, 4),
+            (RS2Z, 4),
+            (RS2ZG, 1),
+            (LDKOH_TREE, 16),
             (LDKOH, 8),
+            (LDSEL_TREE, 16),
             (LDSEL, 8),
             (LSELB, 64),
             (LDEXT, 64),
@@ -347,19 +379,37 @@ mod tests {
             (LT2, 1),
             (SELS, 16),
             (TAKP, 8),
+            (TAKJ, 1),
+            (TAKB, 1),
             (EXIT93, 1),
             (HLATCH, 1),
             (RSELB, 1),
+            (RSELBT, 6),
             (RSELT, 64),
+            (JSEL, 1),
+            (JSELA, 1),
             (JPC, 32),
             (JPCA, 32),
             (RCARRY, 32),
             (WDEL, 32),
             (KINDZ, 56),
-            (KINDEQ, 28),
-            (OFFZ, 63),
-            (OFFOH, 64),
+            (KINDEQ, 24),
+            (OFFZ, 57),
+            (OFFLO, 1),
+            (OH32_TREE, 128),
+            (OH32, 32),
+            (OHR, 32),
+            (OFFP, 2048),
             (ECIN, 64),
+            (EC_A1, 64),
+            (TAPEOH_TREE, 24),
+            (TAPEOH, 8),
+            (TAPEP, 64),
+            (WEFFP, 3),
+            (LDSELPT, 512),
+            (LDWD, 64),
+            (LDPT, 448),
+            (SELT, 1024),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();
