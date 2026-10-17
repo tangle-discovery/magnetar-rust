@@ -80,8 +80,10 @@ pub fn ram0_table(prog: &Program) -> Vec<K> {
 
 /// Full preprocess: expand, build ROM, commit both tables, emit the Vk.
 pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
-    let rom = build_rom(prog)?;
+    let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
+    let rom = Rom::build(&exp);
     rom.selfcheck().map_err(|e| format!("rom selfcheck: {e}"))?;
+    let entry_micro_pc = exp.entry_micro_pc;
     let rtable = rom_table(&rom);
     let atable = ram0_table(prog);
     // Pad both committed tables to the mpcs minimum (2^6 K-elements) with
@@ -109,7 +111,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
             cols_rom: width_bits as u32,
             cm_ram0,
             log_words_ram: atable.len().trailing_zeros(),
-            entry_micro_pc: 0, // entry micro-pc from the ROM's halt/entry mapping lands with marith wiring
+            entry_micro_pc,
             machine_config_hash: mvm_machine_config_hash(),
         },
         rom_table: rtable,
