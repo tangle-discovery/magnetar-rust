@@ -450,6 +450,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(debug_assertions, ignore = "memory cap: full-size tables; release only")]
     fn fibonacci_vs_pcs_roundtrip_and_tamper() {
         let prog = load_fib();
         let input = [0u8; 32];

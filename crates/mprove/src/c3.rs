@@ -334,6 +334,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(debug_assertions, ignore = "memory cap: full-size tables; release only")]
     fn c3_roundtrip_wire_and_tamper() {
         let prog = load_fib();
         let input = [7u8; 32];
@@ -386,6 +387,7 @@ mod more_tests {
     }
 
     #[test]
+    #[cfg_attr(debug_assertions, ignore = "memory cap: full-size tables; release only")]
     fn c3_second_guest_roundtrip() {
         let Some(prog) = load_guest("hot-cell-increment") else {
             eprintln!("hot-cell-increment.elf not committed; skipping");
@@ -412,6 +414,7 @@ mod claim_audit {
     use super::*;
 
     #[test]
+    #[cfg_attr(debug_assertions, ignore = "memory cap: full-size tables; release only")]
     fn every_c3_claim_matches_its_table() {
         let prog = {
             let bytes = std::fs::read(

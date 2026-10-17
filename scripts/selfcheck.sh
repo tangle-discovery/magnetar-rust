@@ -5,6 +5,9 @@
 # It is SUPPOSED to fail until M3 lands; its first job is to measure.
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Operator host caps: bound build/test parallelism.
+export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-4}"
+export RUST_TEST_THREADS="${RUST_TEST_THREADS:-2}"
 BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
 PASS=0; FAIL=0; SKIP=0
 stage() { printf '=== %s\n' "$1"; }
