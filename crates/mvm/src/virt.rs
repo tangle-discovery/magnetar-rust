@@ -13,17 +13,20 @@ use crate::elf::Program;
 use crate::rom::{alu_op, class_lane, cond, jalr_sub, ldk, RomRow};
 use std::collections::BTreeMap;
 
-/// Shift kind space (docs §1.4), shared by SHIFTI and RSEL.
+/// Shift kind space (docs §1.4) — EXACTLY FOUR kinds, matching the frozen
+/// selector encoding (hlo = kind*4 + amount>>4 is one-hot only for kind ≤ 3).
+/// W-shift decompositions (docs §1.4 identities): SLLIW = sext32∘SLL and
+/// SRAIW = SRA∘sext32 (sext FIRST: 64-bit SRA fills with bit 63, W fills
+/// with bit 31) decompose into a routing plus an `ADDIW rd,·,0` sext32 row;
+/// SRLW(sext32(low32(x)>>s)) composes with NEITHER order, so it is a fourth
+/// kind used by SRLIW immediates and the SRLW register steps (the step
+/// routing sext32(low32(x)>>2^j) composes: sext32∘low32 is idempotent under
+/// further logical right shifts of the low window).
 pub mod shift_kind {
     pub const SLL: u8 = 0;
     pub const SRL: u8 = 1;
     pub const SRA: u8 = 2;
-    pub const SLLIW: u8 = 3;
-    pub const SRLIW: u8 = 4;
-    pub const SRAIW: u8 = 5;
-    pub const SLLW_STEP: u8 = 6;
-    pub const SRLW_STEP: u8 = 7;
-    pub const SRAW_STEP: u8 = 8;
+    pub const SRLW: u8 = 3;
 }
 
 /// A virtual instruction: the semantic view of one ROM row. Mirrors the class
@@ -255,6 +258,8 @@ fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionErr
                 out.push(VInst::ShiftI { kind: shift_kind::SLL, amount, rd, rs1 });
             }
             5 => {
+                // RV64 immediate right shifts are keyed by the 6-bit
+                // funct6 (bits 31:26); the low 6 imm bits are the shamt.
                 let kind = match w >> 26 {
                     0 => shift_kind::SRL,
                     0b010000 => shift_kind::SRA,
@@ -267,26 +272,32 @@ fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionErr
         },
         0x1b => match f3 {
             0 => {
-                if f7 != 0 {
-                    return Err(bad());
-                }
+                // ADDIW: imm[11:5] is immediate data, not funct7.
                 out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: i_imm(w), imm_form: true })
             }
             1 => {
+                // SLLIW: 64-bit left shift, then sext32 (2 rows).
                 if f7 != 0 {
                     return Err(bad());
                 }
                 let amount = ((w >> 20) & 0x1f) as u8;
-                out.push(VInst::ShiftI { kind: shift_kind::SLLIW, amount, rd, rs1 });
+                out.push(VInst::ShiftI { kind: shift_kind::SLL, amount, rd, rs1 });
+                out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1: rd, rs2: 0, imm: 0, imm_form: true });
             }
             5 => {
-                let kind = match f7 {
-                    0 => shift_kind::SRLIW,
-                    0b010000 => shift_kind::SRAIW,
-                    _ => return Err(bad()),
-                };
                 let amount = ((w >> 20) & 0x1f) as u8;
-                out.push(VInst::ShiftI { kind, amount, rd, rs1 });
+                match f7 {
+                    0 => {
+                        // SRLIW: its own routing (kind SRLW), 1 row.
+                        out.push(VInst::ShiftI { kind: shift_kind::SRLW, amount, rd, rs1 });
+                    }
+                    0b0100000 => {
+                        // SRAIW: sext32 FIRST, then 64-bit arithmetic shift.
+                        out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: 0, imm_form: true });
+                        out.push(VInst::ShiftI { kind: shift_kind::SRA, amount, rd, rs1: rd });
+                    }
+                    _ => return Err(bad()),
+                }
             }
             _ => return Err(bad()),
         },
@@ -358,15 +369,17 @@ fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionErr
                 if f7 != 0 {
                     return Err(bad());
                 }
-                push_reg_shift(shift_kind::SLLW_STEP, rd, rs1, rs2, out)
+                push_reg_shift_w(shift_kind::SLL, rd, rs1, rs2, out)
             }
             5 => {
-                let k = match f7 {
-                    0 => shift_kind::SRLW_STEP,
-                    0b0100000 => shift_kind::SRAW_STEP,
+                match f7 {
+                    // SRLW register: 6 kind-3 steps + trailing sext32 (the
+                    // trailing sext is idempotent for shamt>=1 and supplies
+                    // the truncation at shamt==0, where no step fires).
+                    0 => push_reg_shift_w(shift_kind::SRLW, rd, rs1, rs2, out),
+                    0b0100000 => push_reg_shift_w(shift_kind::SRA, rd, rs1, rs2, out),
                     _ => return Err(bad()),
-                };
-                push_reg_shift(k, rd, rs1, rs2, out)
+                }
             }
             _ => return Err(bad()),
         },
@@ -403,6 +416,31 @@ fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
             rs2,
             sel_snap,
         });
+    }
+}
+
+/// W register-shift block (docs §1.5): six 64-bit RSEL steps composed with
+/// an explicit sext32 row (`ADDIW rd, rs1, 0`). SLLW/SRLW take the sext32
+/// AFTER the chain (sext32∘shift64 == the W semantics); SRAW takes it FIRST.
+/// 7 rows total.
+fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    let sext_first = kind == shift_kind::SRA;
+    if sext_first {
+        out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: 0, imm_form: true });
+    }
+    let sel_snap = rs2 == rd && rd != 0;
+    for j in 0u8..6 {
+        out.push(VInst::Rsel {
+            kind,
+            j,
+            rd,
+            rs1: if j == 0 && !sext_first { rs1 } else { rd },
+            rs2,
+            sel_snap,
+        });
+    }
+    if !sext_first {
+        out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1: rd, rs2: 0, imm: 0, imm_form: true });
     }
 }
 

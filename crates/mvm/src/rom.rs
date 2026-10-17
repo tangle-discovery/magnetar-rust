@@ -357,14 +357,19 @@ impl Rom {
                 return Err(RomError::NpcOutOfRange { row: i as usize, npc: r.npc_nt.max(r.npc_t) });
             }
             let is_halt = r.class == class_lane::HALT;
+            let is_ecall = r.class == class_lane::ECALL;
             if is_halt {
                 if r.npc_nt != i || r.npc_t != i {
                     return Err(RomError::HaltNotSelfLoop { row: i as usize, npc: r.npc_nt });
                 }
-            } else {
-                if r.npc_nt == n || r.npc_t == n {
+            } else if is_ecall {
+                // ECALL rows: only the taken slot may name HALT (the 93/a0==0
+                // path); the not-taken slot must stay inside the blocks.
+                if r.npc_nt == n {
                     return Err(RomError::HaltNamedBy { row: i });
                 }
+            } else if r.npc_nt == n || r.npc_t == n {
+                return Err(RomError::HaltNamedBy { row: i });
             }
             let shift_row = r.class == class_lane::SHIFTI || r.class == class_lane::RSEL;
             if shift_row {

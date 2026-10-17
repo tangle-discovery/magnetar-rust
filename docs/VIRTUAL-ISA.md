@@ -92,29 +92,36 @@ any X range. Witness: `ram_wa = addr & !7`; `ram_wv` = new 64-bit word;
 originals, read by BinaryRouter-stores); `lowbits = addr[0..3) | width<<3`;
 `inc = old XOR new` routed per (width, lowbits) by Rst (paper §5.4).
 
-### 1.4 Shift kinds (4-bit kind space, shared by SHIFTI and RSEL)
+### 1.4 Shift kinds (EXACTLY FOUR; frozen selector math)
 
 A routing maps every output bit to exactly one source bit (or the constant-0
-source); the (hlo,hhi) selector pair (below) names it. Kind space:
+source); the (hlo,hhi) selector pair (below) names it. The frozen encoding
+`hlo = kind*4 + (amount>>4)` stays one-hot-16 only for kind ≤ 3, so the kind
+space is exactly four:
 
-| kind | name      | routing of source x, shift amount s |
-|-----:|-----------|--------------------------------------|
-| 0    | SLL       | `x << s` (64-bit) |
-| 1    | SRL       | `x >>l s` |
-| 2    | SRA       | `x >>a s` |
-| 3    | SLLIW     | `sext32(low32(x) << s)`, s ≤ 31 |
-| 4    | SRLIW     | `sext32(low32(x) >>l s)`, s ≤ 31 |
-| 5    | SRAIW     | `sra64(sext32(x), s)` = bit o: x[o+s] if o+s<32 else x[31]; s ≤ 31 |
-| 6    | SLLWstep  | `sext32(low32(x) << 2^j)` — RSEL step for SLLW |
-| 7    | SRLWstep  | `sext32(low32(x) >>l 2^j)` — RSEL step for SRLW |
-| 8    | SRAWstep  | `sra64(sext32(x), 2^j)` — RSEL step for SRAW |
-| 9–15 | reserved  | must not appear |
+| kind | name | routing of source x, amount s |
+|-----:|------|-------------------------------|
+| 0    | SLL  | `x << s` (64-bit) |
+| 1    | SRL  | `x >>l s` (64-bit) |
+| 2    | SRA  | `x >>a s` (64-bit; fills with bit 63) |
+| 3    | SRLW | `sext32(low32(x) >>l s)`, s ≤ 31 |
 
-Composition identities (why the W-steps compose): sext32∘low32 is
-idempotent-commuting with these shifts; e.g. SRAWstep∘SRAWstep(x) =
-sra64(sext32(x), 2^i + 2^j), and SLLWstep∘SLLWstep(x) =
-sext32(low32(x) << (2^i+2^j)) — truncation to 32 bits commutes with further
-left shifts. So six steps by 1,2,4,8,16,32 compose to every amount 0..63.
+The W shifts decompose over these four kinds plus an explicit sext32 ALU row
+`ADDIW rd, ·, 0` (op ADDW, imm 0 — `sext32(v + 0)`), via the identities:
+- `SLLIW(s) = sext32 ∘ SLL(s)` and `SLLW(s) = sext32 ∘ SLL(s)` — truncation
+  to 32 bits commutes with left shifts (low bits fill with zero).
+- `SRAIW(s) = SRA(s) ∘ sext32` and `SRAW(s) = SRA(s) ∘ sext32` — the 64-bit
+  SRA fills with bit 63 while the W fill is bit 31, so the sext32 must come
+  FIRST (afterwards bits 63..32 replicate bit 31 and the two agree).
+- `SRLW(s)` composes with NEITHER order (low32(x>>s) keeps x[32..], and
+  (sext32(x))>>l s drags the sign replica down), so it is kind 3.
+
+Step composition (register shifts): the six RSEL steps apply conditionally
+by 2^j; kinds 0/1/2 compose as plain 64-bit shifts; kind-3 steps compose
+(sext32∘low32 is idempotent under further logical right shifts of the low
+window), and the SRLW block appends one trailing sext32 row so the shamt=0
+case (no step fires) still truncates — the trailing sext32 is idempotent
+for shamt ≥ 1.
 
 Selector-pair encoding (frozen): routing index = kind(4) x amount(64) = 256
 routings; `hlo = kind*4 + (amount>>4)` (16 one-hot values), `hhi = amount &
@@ -143,20 +150,32 @@ The register-shift expansion (§3) writes only x[rd] inside its block, so:
   forward, x0 shadow latch, or a one-row-earlier read). No ROM shape or
   semantics changes when it is decided: rows are identical either way.
 
-Register-shift block layout (7 rows, frozen):
-1. `ALU{op=AND, imm_form=1, rd=x0, rs1=shift.rs2, imm=63}` — computes
-   `rdv = SHAMT` as a witness row (write to x0 discarded; architecturally
-   invisible; exists so the shamt word is a per-block witness value).
-2–7. six `RSEL{kind, j=0..5, rd=shift.rd, rs1 = shift.rs1 (step 0) then
-   shift.rd (steps 1..5), rs2=shift.rs2}` — step 0 reads the original value
-   from x[shift.rs1] (nothing has written it: row 1 wrote x0); steps 1..5
-   chain through x[shift.rd] (read-before-write within each row). Only
-   x[shift.rd] is ever written, and the last step's output is the final
-   result: the architectural write of the RV64I shift IS step 5's write, so
-   boundary state is exact. `retire` is set only on step 5.
+Register-shift block layouts (7 rows each, frozen shape 1 prologue + 6
+packed-select steps; the W forms substitute the sext32 row for the prologue
+or append it, per the §1.4 identities):
 
-Register-shift kinds: SLL/SRL/SRA use kinds 0/1/2; SLLW/SRLW/SRAW use kinds
-6/7/8 (the W-step routings of §1.4 compose to the W semantics).
+- SLL / SRL / SRA (kinds 0/1/2):
+  1. `ALU{op=AND, imm_form=1, rd=x0, rs1=shift.rs2, imm=63}` — computes
+     `rdv = SHAMT` as a witness row (write to x0 discarded; architecturally
+     invisible; exists so the shamt word is a per-block witness value).
+  2–7. six `RSEL{kind, j=0..5, rd=shift.rd, rs1 = shift.rs1 (step 0) then
+     shift.rd (steps 1..5), rs2=shift.rs2}`.
+- SLLW (kind 0, sext AFTER): rows 1–6 = six `RSEL{SLL}` as above (no
+  prologue), row 7 = `ALU{ADDW, imm_form=1, rd, rs1=rd, imm=0}` (sext32 of
+  the chain result; also fixes nothing else — idempotent when unneeded).
+- SRAW (kind 2, sext FIRST): row 1 = `ALU{ADDW, rd, rs1=shift.rs1, imm=0}`
+  (rd = sext32 of the source), rows 2–7 = six `RSEL{SRA}` whose step 0
+  reads rs1-field = rd (the sexted value).
+- SRLW (kind 3): rows 1–6 = six `RSEL{SRLW}` as above (no prologue), row 7 =
+  the trailing sext32 `ALU{ADDW, rd, rs1=rd, imm=0}` (supplies the
+  truncation when shamt = 0 and no step fires; idempotent otherwise).
+
+In every form: step 0 reads the original operand from x[shift.rs1] (or the
+sexted value in x[rd] for SRAW) — nothing has written it yet; steps 1..5
+chain through x[shift.rd] (read-before-write within each row). Only
+x[shift.rd] is ever written, and the last row's write is the architectural
+write of the RV64I shift, so boundary state is exact. `retire` is set only
+on the last row.
 
 ### 1.6 BRANCH (1 row)
 
@@ -210,8 +229,9 @@ Decodes a7 = x17 in-circuit (one-hot kind bits; `ecall_kind` witness field):
   retires, `taken=1`, next micro-pc = npc_taken = HALT row.
 - other a7: `Fault::EcallInvalidA7`.
 
-npc_notTaken = fallthrough block (for the non-halting kinds a7∈{1,2,3} the
-taken slot is unused and equals the fallthrough).
+npc_notTaken = fallthrough block (taken on a7∈{1,2,3}); npc_taken = HALT row
+index for every ECALL row (the taken slot is selected by the runtime flag
+a7==93 ∧ a0==0, so a non-halting ECALL never follows it).
 
 ### 1.10 HALT row
 
@@ -271,12 +291,14 @@ next block start. `retire` on the LAST row of each block only.
 | AUIPC rd, imm20 | `AUIPC{rd, imm=sext64(imm20<<12), pc}` |
 | ADDI/SLTI/SLTIU/XORI/ORI/ANDI rd, rs1, imm | `ALU{op, imm_form=1, rd, rs1, imm=sext(imm)}` |
 | SLLI/SRLI/SRAI rd, rs1, sh6 | `SHIFTI{kind∈{0,1,2}, amount=sh6, rd, rs1}` |
-| ADDIW rd, rs1, imm | `ALU{op=ADDW, imm_form=1, rd, rs1, imm=sext(imm)}` |
-| SLLIW/SRLIW/SRAIW rd, rs1, sh5 | `SHIFTI{kind∈{3,4,5}, amount=sh5, rd, rs1}` |
+| ADDIW rd, rs1, imm | `ALU{op=ADDW, imm_form=1, rd, rs1, imm=sext(imm)}` (1 row) |
+| SLLIW rd, rs1, sh5 | `SHIFTI{kind=0, amount=sh5, rd, rs1}` then `ALU{ADDW, rd, rs1=rd, imm=0}` (sext AFTER; 2 rows) |
+| SRLIW rd, rs1, sh5 | `SHIFTI{kind=3, amount=sh5, rd, rs1}` (1 row) |
+| SRAIW rd, rs1, sh5 | `ALU{ADDW, rd, rs1, imm=0}` then `SHIFTI{kind=2, amount=sh5, rd, rs1=rd}` (sext FIRST; 2 rows) |
 | ADD/SUB/AND/OR/XOR/SLT/SLTU rd, rs1, rs2 | `ALU{op, imm_form=0, rd, rs1, rs2}` |
 | ADDW/SUBW rd, rs1, rs2 | `ALU{op=ADDW/SUBW, imm_form=0, rd, rs1, rs2}` |
 | SLL/SRL/SRA rd, rs1, rs2 | 7 rows per §1.5, kind∈{0,1,2} |
-| SLLW/SRLW/SRAW rd, rs1, rs2 | 7 rows per §1.5, kind∈{6,7,8} |
+| SLLW/SRLW/SRAW rd, rs1, rs2 | 7 rows per §1.5 (kinds 0/3/2 + one sext32 row) |
 | LB..LWU rd, rs1, imm | `LOAD{ldk, rd, rs1, imm=sext(imm)}` |
 | SB/SH/SW/SD rs2, rs1, imm | `STORE{width, rs1, rs2, imm=sext(imm)}` |
 | BEQ..BGEU rs1, rs2, imm | `BRANCH{cond, rs1, rs2, imm=sext(imm), pc}` |
@@ -286,8 +308,8 @@ next block start. `retire` on the LAST row of each block only.
 | ECALL | `ECALL{pc}` |
 | EBREAK | `FAULT{pc}` |
 
-Expansion length bounds: 1 row for everything except register shifts (7) and
-JALR (2). Max = 7 (frozen).
+Expansion length bounds: 1 row for everything except immediate W-shifts
+SLLIW/SRAIW (2), register shifts (7), and JALR (2). Max = 7 (frozen).
 
 Field values: unused operand registers are 0; npc pairs per §1; selector
 pairs per §1.4; `sel_snap=1` exactly on RSEL rows of register-shift blocks
@@ -354,20 +376,25 @@ start at micro-pc 0):
 Row 3's npc_notTaken = 4 (the ECALL block), npc_taken = map[0x1010] = 0. The
 ECALL block's row: npc_notTaken = its fallthrough, npc_taken = HALT index.
 
-A register shift in the same program, `sllw a4, a4, a6` (rs2 ≠ rd), expands:
+A register shift in the same program, `sllw a4, a4, a6` (rs2 ≠ rd), expands
+(six kind-0 steps + trailing sext32; the chain rides x[rd] from step 0, so
+rs1=a4 in every step here — step 0 reads the original x[a4], nothing wrote
+it):
 
 | micro-pc | row | retire |
 |---------:|-----|--------|
-| m+0 | ALU AND imm_form rd=x0 rs1=a6 imm=63 (rdv = SHAMT witness) | 0 |
-| m+1 | RSEL kind=SLLWstep j=0 rd=a4 rs1=a4 rs2=a6 | 0 |
-| m+2 | RSEL kind=SLLWstep j=1 rd=a4 rs1=a4 rs2=a6 | 0 |
-| m+3 | RSEL kind=SLLWstep j=2 rd=a4 rs1=a4 rs2=a6 | 0 |
-| m+4 | RSEL kind=SLLWstep j=3 rd=a4 rs1=a4 rs2=a6 | 0 |
-| m+5 | RSEL kind=SLLWstep j=4 rd=a4 rs1=a4 rs2=a6 | 0 |
-| m+6 | RSEL kind=SLLWstep j=5 rd=a4 rs1=a4 rs2=a6 | 1 |
+| m+0 | RSEL kind=SLL j=0 rd=a4 rs1=a4 rs2=a6 | 0 |
+| m+1 | RSEL kind=SLL j=1 rd=a4 rs1=a4 rs2=a6 | 0 |
+| m+2 | RSEL kind=SLL j=2 rd=a4 rs1=a4 rs2=a6 | 0 |
+| m+3 | RSEL kind=SLL j=3 rd=a4 rs1=a4 rs2=a6 | 0 |
+| m+4 | RSEL kind=SLL j=4 rd=a4 rs1=a4 rs2=a6 | 0 |
+| m+5 | RSEL kind=SLL j=5 rd=a4 rs1=a4 rs2=a6 | 0 |
+| m+6 | ALU ADDW imm_form rd=a4 rs1=a4 imm=0 (sext32 of the chain) | 1 |
 
-(SLLW's rs1 chain rides x[rd] from step 0, so rs1=a4 in every step here;
-step 0 reads the original x[a4] — nothing wrote it.)
+For contrast, a 64-bit `sll a4, a5, a6` would carry the ANDI prologue
+(`ALU{AND, rd=x0, rs1=a6, imm=63}`, rdv = SHAMT witness) in front of its six
+RSEL{SLL} rows, and `sraw a4, a5, a6` would open with the sext32 row
+(`ALU{ADDW, rd=a4, rs1=a5, imm=0}`) before its six RSEL{SRA} rows.
 
 Virtual-cycle accounting: fibonacci retires I RV64I instructions; V = Σ
 block lengths of executed instructions (+ halt padding), ≤ 7·I + pad.

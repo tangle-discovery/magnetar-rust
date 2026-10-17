@@ -118,30 +118,33 @@ fn sext32(v: u64) -> u64 {
 }
 
 /// The routing of docs §1.4: every output bit is one source bit (or zero).
+/// Only the three 64-bit kinds exist; W shifts decompose into a routing plus
+/// an explicit sext32 ALU row at expansion time.
 fn route(kind: u8, amount: u8, x: u64) -> u64 {
     let s = amount as u32;
     match kind {
-        crate::virt::shift_kind::SLL | crate::virt::shift_kind::SLLW_STEP => {
+        crate::virt::shift_kind::SLL => {
             if s >= 64 {
                 0
             } else {
-                sext32(x.wrapping_shl(s)) // SLLW-step == SLLIW semantics
+                x << s
             }
         }
-        crate::virt::shift_kind::SRL => x >> s,
-        crate::virt::shift_kind::SRA | crate::virt::shift_kind::SRAW_STEP => {
+        crate::virt::shift_kind::SRL => {
+            if s >= 64 {
+                0
+            } else {
+                x >> s
+            }
+        }
+        crate::virt::shift_kind::SRA => {
             if s >= 64 {
                 ((x as i64) >> 63) as u64
             } else {
-                (((x as u32) as i32) as i64 >> s) as u64 // SRAW-step == SRAIW semantics
+                ((x as i64) >> s) as u64
             }
         }
-        crate::virt::shift_kind::SRLIW | crate::virt::shift_kind::SRLW_STEP => {
-            sext32((x & 0xffff_ffff) >> s)
-        }
-        // SLLIW (static) shares the SLLW-step formula; SRAIW shares SRAW:
-        crate::virt::shift_kind::SLLIW => sext32(x.wrapping_shl(s)),
-        crate::virt::shift_kind::SRAIW => (((x as u32) as i32) as i64 >> s) as u64,
+        crate::virt::shift_kind::SRLW => sext32((x & 0xffff_ffff) >> s),
         _ => 0,
     }
 }
@@ -325,14 +328,15 @@ impl<'a> Cpu<'a> {
                 };
                 rec.taken = t;
                 let target = pc.wrapping_add(imm as u32);
-                next_opt = Some(if t {
+                let nt = self.fetch_target(pc.wrapping_add(4))?;
+                if t {
                     let m = self.fetch_target(target)?;
                     debug_assert_eq!(m, row.npc_t);
-                    m
+                    next_opt = Some(m);
                 } else {
-                    self.fetch_target(pc.wrapping_add(4))?
-                });
-                debug_assert_eq!(next_opt, Some(row.npc_nt).filter(|_| !t));
+                    debug_assert_eq!(nt, row.npc_nt);
+                    next_opt = Some(nt);
+                }
             }
             VInst::Jal { rd, imm, pc } => {
                 let link = pc as u64 + 4;
@@ -439,6 +443,7 @@ impl<'a> Cpu<'a> {
 
         let next = match next_opt {
             Some(n) => n,
+            None if !row.retire => mpc + 1, // intra-block chaining
             None => self.fetch_target(row.pc.wrapping_add(4))?,
         };
         if row.retire {
