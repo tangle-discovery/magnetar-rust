@@ -48,8 +48,10 @@ dependencies = [
 name = "mprove"
 version = "0.1.0"
 dependencies = [
+ "marith",
  "mfield",
  "mhash",
+ "mpcs",
  "mpoly",
  "mspartan",
  "msumcheck",
