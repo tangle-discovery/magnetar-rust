@@ -94,9 +94,6 @@ impl Cols {
     pub fn fjalr_sub(&self, i: u32) -> u32 {
         self.fetch as u32 + self.f.jalr_sub + i
     }
-    pub fn fsel_snap(&self) -> u32 {
-        self.fetch as u32 + self.f.sel_snap
-    }
     pub fn fretire(&self) -> u32 {
         self.fetch as u32 + self.f.retire
     }
