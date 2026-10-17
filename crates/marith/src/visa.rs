@@ -249,7 +249,8 @@ pub mod alu_bits {
     pub const LDWD: u32 = 4461; // 64 (the selected 8-byte window)
     pub const LDPT: u32 = 4525; // 448 (64 bits × 7 kind products)
     pub const SELT: u32 = 4973; // 1024 (16 out-mux packed select temps)
-    pub const WIDTH: u32 = 5997;
+    pub const OUT: u32 = 5997; // 64 (final out-mux output word)
+    pub const WIDTH: u32 = 6061;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -410,6 +411,7 @@ mod tests {
             (LDWD, 64),
             (LDPT, 448),
             (SELT, 1024),
+            (OUT, 64),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();

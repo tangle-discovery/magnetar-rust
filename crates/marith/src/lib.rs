@@ -10,4 +10,6 @@ pub mod kfield;
 pub mod visa;
 pub mod layout;
 pub mod r1cs;
+pub mod s1;
+pub mod s2;
 pub mod trace;

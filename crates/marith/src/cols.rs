@@ -10,20 +10,20 @@ pub struct Cols {
     pub layout: Layout,
     pub f: FetchOfs,
     // segment bases
-    pub pc: u64,
-    pub fetch: u64,
-    pub rs1v: u64,
-    pub rs2v: u64,
-    pub rdv: u64,
-    pub ram_r: u64,
-    pub ram_wa: u64,
-    pub ram_wv: u64,
-    pub shift_out: u64,
-    pub alu: u64,
-    pub flags: u64,
-    pub store_copy: u64,
-    pub lowbits: u64,
-    pub tape: u64,
+    pub pc: u32,
+    pub fetch: u32,
+    pub rs1v: u32,
+    pub rs2v: u32,
+    pub rdv: u32,
+    pub ram_r: u32,
+    pub ram_wa: u32,
+    pub ram_wv: u32,
+    pub shift_out: u32,
+    pub alu: u32,
+    pub flags: u32,
+    pub store_copy: u32,
+    pub lowbits: u32,
+    pub tape: u32,
     pub a_rom: u32,
 }
 
@@ -31,20 +31,20 @@ impl Cols {
     pub fn new(layout: Layout) -> Cols {
         let f = FetchOfs::new(layout.a_rom);
         Cols {
-            pc: layout.col_base(SegId::Pc),
-            fetch: layout.col_base(SegId::Fetch),
-            rs1v: layout.col_base(SegId::Rs1v),
-            rs2v: layout.col_base(SegId::Rs2v),
-            rdv: layout.col_base(SegId::Rdv),
-            ram_r: layout.col_base(SegId::RamR),
-            ram_wa: layout.col_base(SegId::RamWa),
-            ram_wv: layout.col_base(SegId::RamWv),
-            shift_out: layout.col_base(SegId::ShiftOut),
-            alu: layout.col_base(SegId::Alu),
-            flags: layout.col_base(SegId::Flags),
-            store_copy: layout.col_base(SegId::StoreCopy),
-            lowbits: layout.col_base(SegId::LowBits),
-            tape: layout.col_base(SegId::Tape),
+            pc: layout.col_base(SegId::Pc) as u32,
+            fetch: layout.col_base(SegId::Fetch) as u32,
+            rs1v: layout.col_base(SegId::Rs1v) as u32,
+            rs2v: layout.col_base(SegId::Rs2v) as u32,
+            rdv: layout.col_base(SegId::Rdv) as u32,
+            ram_r: layout.col_base(SegId::RamR) as u32,
+            ram_wa: layout.col_base(SegId::RamWa) as u32,
+            ram_wv: layout.col_base(SegId::RamWv) as u32,
+            shift_out: layout.col_base(SegId::ShiftOut) as u32,
+            alu: layout.col_base(SegId::Alu) as u32,
+            flags: layout.col_base(SegId::Flags) as u32,
+            store_copy: layout.col_base(SegId::StoreCopy) as u32,
+            lowbits: layout.col_base(SegId::LowBits) as u32,
+            tape: layout.col_base(SegId::Tape) as u32,
             a_rom: layout.a_rom,
             f,
             layout,
@@ -52,63 +52,63 @@ impl Cols {
     }
 
     // ---- fetch (ROM row) fields, absolute ----
-    pub fn fclass(&self, k: u32) -> u64 {
-        self.fetch + self.f.class as u64 + k as u64
+    pub fn fclass(&self, k: u32) -> u32 {
+        self.fetch as u32 + self.f.class + k
     }
-    pub fn frd(&self, i: u32) -> u64 {
-        self.fetch + self.f.rd as u64 + i as u64
+    pub fn frd(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.rd + i
     }
-    pub fn frs1(&self, i: u32) -> u64 {
-        self.fetch + self.f.rs1 as u64 + i as u64
+    pub fn frs1(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.rs1 + i
     }
-    pub fn frs2(&self, i: u32) -> u64 {
-        self.fetch + self.f.rs2 as u64 + i as u64
+    pub fn frs2(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.rs2 + i
     }
-    pub fn fimm(&self, i: u32) -> u64 {
-        self.fetch + self.f.imm as u64 + i as u64
+    pub fn fimm(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.imm + i
     }
-    pub fn fnpc_nt(&self, i: u32) -> u64 {
-        self.fetch + self.f.npc_nt as u64 + i as u64
+    pub fn fnpc_nt(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.npc_nt + i
     }
-    pub fn fnpc_t(&self, i: u32) -> u64 {
-        self.fetch + self.f.npc_t as u64 + i as u64
+    pub fn fnpc_t(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.npc_t + i
     }
-    pub fn fhlo(&self, k: u32) -> u64 {
-        self.fetch + self.f.hlo as u64 + k as u64
+    pub fn fhlo(&self, k: u32) -> u32 {
+        self.fetch as u32 + self.f.hlo + k
     }
-    pub fn fhhi(&self, k: u32) -> u64 {
-        self.fetch + self.f.hhi as u64 + k as u64
+    pub fn fhhi(&self, k: u32) -> u32 {
+        self.fetch as u32 + self.f.hhi + k
     }
-    pub fn fwidth(&self, i: u32) -> u64 {
-        self.fetch + self.f.width as u64 + i as u64
+    pub fn fwidth(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.width + i
     }
-    pub fn fop(&self, i: u32) -> u64 {
-        self.fetch + self.f.op as u64 + i as u64
+    pub fn fop(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.op + i
     }
-    pub fn fcond(&self, i: u32) -> u64 {
-        self.fetch + self.f.cond as u64 + i as u64
+    pub fn fcond(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.cond + i
     }
-    pub fn fldk(&self, i: u32) -> u64 {
-        self.fetch + self.f.ldk as u64 + i as u64
+    pub fn fldk(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.ldk + i
     }
-    pub fn fjalr_sub(&self, i: u32) -> u64 {
-        self.fetch + self.f.jalr_sub as u64 + i as u64
+    pub fn fjalr_sub(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.jalr_sub + i
     }
-    pub fn fsel_snap(&self) -> u64 {
-        self.fetch + self.f.sel_snap as u64
+    pub fn fsel_snap(&self) -> u32 {
+        self.fetch as u32 + self.f.sel_snap
     }
-    pub fn fretire(&self) -> u64 {
-        self.fetch + self.f.retire as u64
+    pub fn fretire(&self) -> u32 {
+        self.fetch as u32 + self.f.retire
     }
-    pub fn fpc(&self, i: u32) -> u64 {
-        self.fetch + self.f.pc as u64 + i as u64
+    pub fn fpc(&self, i: u32) -> u32 {
+        self.fetch as u32 + self.f.pc + i
     }
 
     // ---- alu fields ----
-    pub fn a(&self, blk: u32, i: u32) -> u64 {
-        self.alu + blk as u64 + i as u64
+    pub fn a(&self, blk: u32, i: u32) -> u32 {
+        self.alu as u32 + blk + i
     }
-    pub fn carry_in(&self, i: u32) -> u64 {
+    pub fn carry_in(&self, i: u32) -> u32 {
         // carry into bit i: c_0 = CIN, c_i = CARRY[i-1]
         if i == 0 {
             self.a(alu_bits::CIN, 0)
@@ -118,33 +118,33 @@ impl Cols {
     }
 
     // ---- flags bits ----
-    pub fn fl(&self, bit: u32) -> u64 {
-        self.flags + bit as u64
+    pub fn fl(&self, bit: u32) -> u32 {
+        self.flags as u32 + bit
     }
-    pub fn fl_retired(&self, i: u32) -> u64 {
-        self.flags + flags_bits::RETIRED as u64 + i as u64
+    pub fn fl_retired(&self, i: u32) -> u32 {
+        self.flags as u32 + flags_bits::RETIRED + i
     }
 
     // ---- other segments ----
-    pub fn store_old(&self, i: u32) -> u64 {
-        self.store_copy + i as u64
+    pub fn store_old(&self, i: u32) -> u32 {
+        self.store_copy as u32 + i
     }
-    pub fn store_src(&self, i: u32) -> u64 {
-        self.store_copy + 64 + i as u64
+    pub fn store_src(&self, i: u32) -> u32 {
+        self.store_copy as u32 + 64 + i
     }
-    pub fn low_addr(&self, i: u32) -> u64 {
-        self.lowbits + i as u64
+    pub fn low_addr(&self, i: u32) -> u32 {
+        self.lowbits as u32 + i
     }
-    pub fn width_mode(&self, i: u32) -> u64 {
-        self.lowbits + 3 + i as u64
+    pub fn width_mode(&self, i: u32) -> u32 {
+        self.lowbits as u32 + 3 + i
     }
-    pub fn tape_byte(&self, j: u32, i: u32) -> u64 {
-        self.tape + (8 * j + i) as u64
+    pub fn tape_byte(&self, j: u32, i: u32) -> u32 {
+        self.tape as u32 + 8 * j + i
     }
-    pub fn tape_len(&self, i: u32) -> u64 {
-        self.tape + 64 + i as u64
+    pub fn tape_len(&self, i: u32) -> u32 {
+        self.tape as u32 + 64 + i
     }
-    pub fn tape_valid(&self) -> u64 {
-        self.tape + 68
+    pub fn tape_valid(&self) -> u32 {
+        self.tape as u32 + 68
     }
 }
