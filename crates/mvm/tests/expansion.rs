@@ -549,13 +549,8 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (1, 0) => {
-<<<<<<< HEAD
                         // RV64I: 64-bit forms use rs2[5:0]; W forms rs2[4:0].
                         let sh = b & if isw { 31 } else { 63 };
-=======
-                        // W register shifts: rs2[4:0] (spec; spike `RS2 & 0x1f`).
-                        let sh = if isw { b & 31 } else { b & 63 };
->>>>>>> runs/magnetar-rust-20261017c/vm-marith
                         if isw {
                             Self::sext32(a << sh & 0xffff_ffff)
                         } else {
@@ -563,11 +558,7 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (5, 0) => {
-<<<<<<< HEAD
                         let sh = b & if isw { 31 } else { 63 };
-=======
-                        let sh = if isw { b & 31 } else { b & 63 };
->>>>>>> runs/magnetar-rust-20261017c/vm-marith
                         if isw {
                             Self::sext32((a & 0xffff_ffff) >> sh)
                         } else {
@@ -575,11 +566,7 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (5, 0b0100000) => {
-<<<<<<< HEAD
                         let sh = b & if isw { 31 } else { 63 };
-=======
-                        let sh = if isw { b & 31 } else { b & 63 };
->>>>>>> runs/magnetar-rust-20261017c/vm-marith
                         if isw {
                             ((((a as u32) as i32) as i64) >> sh) as u64
                         } else {
@@ -1136,18 +1123,10 @@ fn gate_d5_block_head_and_eff_pc() {
     assert!(commits >= 3, "wl_jalr has >= 3 JALR commits");
 }
 
-<<<<<<< HEAD
 /// W register shifts with rs2[5] set: RISC-V pins W forms to shamt =
 /// rs2[4:0] (vm-core's directed vectors; questions.md Q3 retracted — interp
 /// was right). So sllw/srlw/sraw by "33" shift by 1, by "32" by 0, by "63"
 /// by 31. Cross-checked micro == reference == interp.
-=======
-/// W REGISTER shifts with rs2 in [32, 63]: the RISC-V spec takes rs2[4:0]
-/// ("lower 5 bits of rs2"; spike `RS2 & 0x1f`), so rs2=32 shifts by 0,
-/// rs2=33 by 1, rs2=63 by 31. Runs the FULL 3-way cross-validation (micro
-/// leg vs RefVm leg vs mvm::interp leg) plus directed final-register pins
-/// on hand-computed spec values.
->>>>>>> runs/magnetar-rust-20261017c/vm-marith
 #[test]
 fn gate_w_shifts_big_amounts() {
     let mut a = asm::Asm::new(0x1000);
@@ -1197,7 +1176,6 @@ fn gate_w_shifts_big_amounts() {
         assert_eq!(b.2, r.out);
         assert_eq!(b.3, r.retired);
     }
-<<<<<<< HEAD
     // RISC-V semantics: shamt >= 32 empties the 32-bit window.
     let t0 = 0xdead_beef_cafe_babeu64;
     let lo = t0 as u32;
@@ -1213,8 +1191,6 @@ fn gate_w_shifts_big_amounts() {
     assert_eq!(refv.x[S5 as usize], w(((lo as i32) >> 31) as u32), "sraw by 63 == >>a31");
     assert_eq!(refv.x[S6 as usize], w(lo << 31), "sllw by 63 == <<31");
     assert_eq!(refv.x[S7 as usize], w(lo >> 31), "srlw by 63 == >>31");
-=======
->>>>>>> runs/magnetar-rust-20261017c/vm-marith
 }
 
 fn wl_jalr() -> Workload {
@@ -1695,15 +1671,9 @@ fn gate_fuzz_random_datapath() {
             input: seed_bytes(seed as u8),
         };
         assert!(loads > 0);
-<<<<<<< HEAD
         // Three-way leg restored: interp's W-form rs2[4:0] semantics were
         // right all along (Q3 retracted); my expansion now matches.
         cross_check(&w, 500_000);
-=======
-        // Interp leg INCLUDED: with the Q3 resolution (W register shifts
-        // rs2[4:0], matching interp) all three legs agree on any amount.
-        cross_check_impl(&w, 500_000, true);
->>>>>>> runs/magnetar-rust-20261017c/vm-marith
         made += 1;
     }
     println!("fuzz programs cross-validated: {made}");
