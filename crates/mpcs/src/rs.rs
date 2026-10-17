@@ -1,0 +1,473 @@
+//! mpcs::rs — additive FFT / Reed–Solomon over the tower domains (design §2).
+//!
+//! Forward transform (`fft_eval`): Gao–Mateer-style descent over the stable tower
+//! basis. P(X) = Q(X^2) + X R(X^2) (Taylor split by monomial parity); since
+//! squaring preserves cosets of V_k, the halves are recovered by evaluating the
+//! split polys on offset/squared cosets and reindexing with the Frobenius
+//! permutation tables `tower::pi`. Correctness is pinned by tests against naive
+//! polynomial evaluation.
+//!
+//! Interpolation (`fft_interp`): DIVIDE & CONQUER fallback, O(2^k k^2) — the
+//! spec-sanctioned fallback (design §2): P = A + g_{k-1} D with the coset
+//! difference handled through `poly_shift` (an involution) and the linearized
+//! vanishing polynomial. TODO(transposed): the transposed linear-circuit
+//! interpolation resisted a focused attempt; this ships the D&C form.
+
+use mfield::K;
+use std::sync::OnceLock;
+
+use crate::tower;
+
+// ---------------- coefficient shift ----------------
+
+/// In-place coefficients of P(X + s) from coefficients of P (len = 2^ell).
+/// Taylor-shift: P = Q(X^2) + X R(X^2) =>
+/// P(X+s) = [Q_s + s R_s](X^2) + X [R_s](X^2) with _s = shift by s^2.
+/// Shifting twice by s returns the original (involution).
+pub(crate) fn poly_shift(c: &mut [K], s: K) {
+    let n = c.len();
+    if n <= 1 {
+        return;
+    }
+    let s2 = s.mul(s);
+    // Strided halves: even positions = Q, odd positions = R.
+    {
+        let mut even: Vec<K> = (0..n / 2).map(|j| c[2 * j]).collect();
+        let mut odd: Vec<K> = (0..n / 2).map(|j| c[2 * j + 1]).collect();
+        poly_shift(&mut even, s2);
+        poly_shift(&mut odd, s2);
+        for j in 0..n / 2 {
+            c[2 * j] = even[j];
+            c[2 * j + 1] = odd[j];
+        }
+    }
+    for j in 0..n / 2 {
+        // even' = Q_s + s * R_s ; odd' = R_s
+        c[2 * j] = c[2 * j] + c[2 * j + 1].mul(s);
+    }
+}
+
+// ---------------- forward transform ----------------
+
+fn pi_cached(k: u32) -> &'static [u32] {
+    static PI: OnceLock<Vec<Vec<u32>>> = OnceLock::new();
+    let all = PI.get_or_init(|| (0..=17u32).map(tower::pi).collect());
+    &all[k as usize]
+}
+
+/// Values of P (coefficients `c`, deg < 2^ell where ell = log2(c.len())) on the
+/// coset a + V_ell, in V-index order: out[j] = P(a + point(ell, j)).
+pub(crate) fn eval_coset(c: &[K], a: K) -> Vec<K> {
+    let n = c.len();
+    assert!(n.is_power_of_two(), "coefficient count must be a power of two");
+    let ell = n.trailing_zeros();
+    if ell == 0 {
+        return vec![c[0]];
+    }
+    let h = n / 2;
+    let w = tower::tau(ell - 1);
+    // Taylor split: P(X) = Q(X^2) + X R(X^2).
+    let e: Vec<K> = (0..h).map(|j| c[2 * j]).collect();
+    let o: Vec<K> = (0..h).map(|j| c[2 * j + 1]).collect();
+    let a2 = a.mul(a);
+    let aw = a + w;
+    let aw2 = aw.mul(aw);
+    let q = eval_coset(&e, a2); // Q at a^2 + V_{ell-1}
+    let r = eval_coset(&o, a2); // R at a^2 + V_{ell-1}
+    let q2 = eval_coset(&e, aw2); // Q at (a+w)^2 + V_{ell-1}
+    let r2 = eval_coset(&o, aw2); // R at (a+w)^2 + V_{ell-1}
+    let pi = pi_cached(ell - 1);
+    let pts = tower::points(ell - 1);
+    let mut out = vec![K::ZERO; n];
+    for i in 0..h {
+        let p = pi[i] as usize;
+        let u = pts[i];
+        // value at a + u: (a+u)^2 = a^2 + u^2, u^2 = point(ell-1, pi[i])
+        out[i] = q[p] + (a + u).mul(r[p]);
+        // value at (a + w) + u: ((a+w)+u)^2 = (a+w)^2 + u^2
+        out[h + i] = q2[p] + (aw + u).mul(r2[p]);
+    }
+    out
+}
+
+/// Evaluations of P over D_out = V_{out_k}, out[j] = P(point(out_k, j)).
+/// `coeffs` holds the low coefficients (padded with zeros as needed); the
+/// meaningful contract is deg P < 2^{out_k} (higher terms, if present in the
+/// slice, are truncated — callers must not rely on them).
+pub fn fft_eval(coeffs: &[K], in_deg_bound: u32, out_k: u32) -> Vec<K> {
+    assert!(out_k <= 17, "fft_eval supports out_k <= 17");
+    assert!(
+        (coeffs.len() as u64) <= 1u64 << in_deg_bound,
+        "coeffs exceed in_deg_bound"
+    );
+    let n = 1usize << out_k;
+    let mut c = vec![K::ZERO; n];
+    let take = coeffs.len().min(n);
+    c[..take].copy_from_slice(&coeffs[..take]);
+    eval_coset(&c, K::ZERO)
+}
+
+// ---------------- interpolation (D&C fallback) ----------------
+
+/// Coefficients of the unique poly of deg < 2^k taking values `vals` over D_k.
+pub fn fft_interp(vals: &[K]) -> Vec<K> {
+    let n = vals.len();
+    assert!(n.is_power_of_two(), "value count must be a power of two");
+    let k = n.trailing_zeros();
+    if k == 0 {
+        return vec![vals[0]];
+    }
+    let h = n / 2;
+    let w = tower::tau(k - 1);
+    let a = fft_interp(&vals[..h]); // A: values on V_{k-1} = low half
+    let a_cos = eval_coset(&a, w); // A on the coset w + V_{k-1}
+    let g = tower::g_eval(k - 1, w); // = W_k / W_{k-1}, nonzero
+    let ginv = g.inv();
+    let dvals: Vec<K> = (0..h)
+        .map(|i| (vals[h + i] + a_cos[i]).mul(ginv))
+        .collect();
+    let d_hat = fft_interp(&dvals); // coeffs of D(X + w)
+    let mut d = d_hat;
+    poly_shift(&mut d, w); // coeffs of D (involution)
+    // P = A + g_{k-1} * D with g_{k-1} linearized (sparse).
+    let mut out = vec![K::ZERO; n];
+    out[..h].copy_from_slice(&a);
+    for &(j, gamma) in tower::g_sparse(k - 1) {
+        let base = 1usize << j;
+        for t in 0..h {
+            out[base + t] = out[base + t] + gamma.mul(d[t]);
+        }
+    }
+    out
+}
+
+// ---------------- RS extension and Lagrange ----------------
+
+/// Rate-1/4 RS extension: message as values over D_mu, codeword over D_{mu+2}.
+pub fn rs_extend(vals: &[K]) -> Vec<K> {
+    let mu = vals.len().trailing_zeros();
+    let coeffs = fft_interp(vals);
+    fft_eval(&coeffs, mu, mu + 2)
+}
+
+/// (L_b(x))_b for b in D_mu: L_b(x) = g_mu(x) / ((x + b) W_mu) for x outside
+/// D_mu, and the Kronecker delta row for x in D_mu. Batch inversion, one call.
+pub fn lagrange_row(x: K, mu: u32) -> Vec<K> {
+    let m = 1usize << mu;
+    let pts = tower::points(mu);
+    if let Some(b0) = tower::index_of(mu, x) {
+        let mut row = vec![K::ZERO; m];
+        row[b0 as usize] = K::ONE;
+        return row;
+    }
+    let g = tower::g_eval(mu, x);
+    let w = tower::w_const(mu);
+    let winv = w.inv();
+    // Batch inversion of the (x + p_b).
+    let mut prods = vec![K::ONE; m];
+    let mut acc = K::ONE;
+    for b in 0..m {
+        acc = acc.mul(x + pts[b]);
+        prods[b] = acc;
+    }
+    let total_inv = acc.inv();
+    let mut invs = vec![K::ZERO; m];
+    let mut run = total_inv;
+    for b in (0..m).rev() {
+        let denom = x + pts[b];
+        invs[b] = if b == 0 { run } else { prods[b - 1].mul(run) };
+        run = run.mul(denom);
+    }
+    invs.iter()
+        .map(|&iv| g.mul(iv).mul(winv))
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::tower::frob1_pub as frob1;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    fn naive_eval_poly(c: &[K], x: K) -> K {
+        // Horner
+        let mut acc = K::ZERO;
+        for &ci in c.iter().rev() {
+            acc = acc.mul(x) + ci;
+        }
+        acc
+    }
+
+    fn naive_interp(vals: &[K]) -> Vec<K> {
+        // Naive Lagrange interpolation over D_k by solving for coefficients via
+        // evaluation matrix inversion (Gaussian elimination over K).
+        let n = vals.len();
+        // Build the Vandermonde matrix M[i][j] = point(k, i)^j and solve M c = vals.
+        let k = n.trailing_zeros();
+        let pts = tower::points(k);
+        let pow = |b: K, e: usize| {
+            let mut r = K::ONE;
+            for _ in 0..e {
+                r = r.mul(b);
+            }
+            r
+        };
+        let mut mat: Vec<Vec<K>> = Vec::with_capacity(n);
+        for &p in pts.iter() {
+            mat.push((0..n).map(|j| pow(p, j)).collect());
+        }
+        let mut rhs = vals.to_vec();
+        for col in 0..n {
+            // find pivot with nonzero mat[row][col]
+            let mut pr = None;
+            for r in col..n {
+                if !mat[r][col].is_zero() {
+                    pr = Some(r);
+                    break;
+                }
+            }
+            let pr = pr.expect("Vandermonde singular");
+            mat.swap(col, pr);
+            rhs.swap(col, pr);
+            let inv = mat[col][col].inv();
+            for j in 0..n {
+                mat[col][j] = mat[col][j].mul(inv);
+            }
+            rhs[col] = rhs[col].mul(inv);
+            for r in 0..n {
+                if r != col && !mat[r][col].is_zero() {
+                    let f = mat[r][col];
+                    for j in 0..n {
+                        mat[r][j] = mat[r][j] + f.mul(mat[col][j]);
+                    }
+                    rhs[r] = rhs[r] + f.mul(rhs[col]);
+                }
+            }
+        }
+        rhs
+    }
+
+    #[test]
+    fn fft_eval_matches_naive() {
+        let mut s = 1u64;
+        for k in 0..=10u32 {
+            let n = 1usize << k;
+            let c: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let vals = fft_eval(&c, k, k);
+            let pts = tower::points(k);
+            for j in 0..n {
+                let want = naive_eval_poly(&c, pts[j]);
+                assert_eq!(vals[j], want, "k={k} j={j}");
+            }
+        }
+    }
+
+    #[test]
+    fn fft_eval_padding_and_bound() {
+        let mut s = 2u64;
+        // deg < 2^m with out_k > m: zero padding gives the same result as manual pad.
+        let m = 4u32;
+        let c: Vec<K> = (0..(1usize << m)).map(|_| rand_k(&mut s)).collect();
+        let direct = fft_eval(&c, m, m);
+        let padded = fft_eval(&c, m, m + 3);
+        for j in 0..(1usize << m) {
+            // position j of D_{m+3}: first 2^m points are D_m
+            assert_eq!(padded[j], direct[j]);
+        }
+    }
+
+    #[test]
+    fn fft_interp_matches_naive_lagrange() {
+        let mut s = 3u64;
+        // naive reference is O(n^3); full range cross-checked at small k plus
+        // interp/eval roundtrip at large k below.
+        for k in 0..=8u32 {
+            let n = 1usize << k;
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let c = fft_interp(&vals);
+            let naive = naive_interp(&vals);
+            assert_eq!(c, naive, "k={k}");
+        }
+    }
+
+    #[test]
+    fn interp_eval_roundtrip() {
+        let mut s = 4u64;
+        for k in 0..=10u32 {
+            let n = 1usize << k;
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let back = fft_eval(&fft_interp(&vals), k, k);
+            assert_eq!(back, vals, "k={k}");
+        }
+    }
+
+    #[test]
+    fn rs_extend_matches_naive_lagrange_eval() {
+        let mut s = 5u64;
+        for mu in [2u32, 3, 5, 6] {
+            let n = 1usize << mu;
+            let msg: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let ext = rs_extend(&msg);
+            assert_eq!(ext.len(), n * 4);
+            let pts = tower::points(mu + 2);
+            for j in 0..ext.len() {
+                // naive Lagrange evaluation of the message polynomial at pts[j]
+                let mut acc = K::ZERO;
+                for b in 0..n {
+                    let mut num = K::ONE;
+                    let mut den = K::ONE;
+                    let pb = tower::point(mu, b as u64);
+                    for b2 in 0..n {
+                        if b2 == b {
+                            continue;
+                        }
+                        num = num.mul(pts[j] + tower::point(mu, b2 as u64));
+                        den = den.mul(pb + tower::point(mu, b2 as u64));
+                    }
+                    acc = acc + msg[b].mul(num.mul(den.inv()));
+                }
+                assert_eq!(ext[j], acc, "mu={mu} j={j}");
+            }
+            // message positions preserved
+            for b in 0..n {
+                assert_eq!(ext[b], msg[b]);
+            }
+        }
+    }
+
+    #[test]
+    fn rs_extend_is_linear() {
+        let mut s = 6u64;
+        let mu = 4u32;
+        let n = 1usize << mu;
+        let a: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let b: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let ca = rand_k(&mut s);
+        let cb = rand_k(&mut s);
+        let lhs = rs_extend(
+            &(0..n)
+                .map(|i| a[i].mul(ca) + b[i].mul(cb))
+                .collect::<Vec<_>>(),
+        );
+        let ea = rs_extend(&a);
+        let eb = rs_extend(&b);
+        for j in 0..(4 * n) {
+            assert_eq!(lhs[j], ea[j].mul(ca) + eb[j].mul(cb));
+        }
+    }
+
+    #[test]
+    fn lagrange_row_matches_naive() {
+        let mut s = 7u64;
+        for mu in [2u32, 3, 6, 9] {
+            let m = 1usize << mu;
+            let pts = tower::points(mu);
+            for trial in 0..6 {
+                let x = if trial % 2 == 0 {
+                    rand_k(&mut s)
+                } else {
+                    // random point of D_{mu+2} \ D_mu and of D_mu alternately
+                    let j = (splitmix(&mut s) as u64) % (1u64 << (mu + 2));
+                    tower::point(mu + 2, j)
+                };
+                let row = lagrange_row(x, mu);
+                assert_eq!(row.len(), m);
+                for b in 0..m {
+                    // naive L_b(x) = prod_{b2 != b} (x + p_{b2}) / (p_b + p_{b2})
+                    let mut num = K::ONE;
+                    let mut den = K::ONE;
+                    for b2 in 0..m {
+                        if b2 == b {
+                            continue;
+                        }
+                        num = num.mul(x + pts[b2]);
+                        den = den.mul(pts[b] + pts[b2]);
+                    }
+                    let want = num.mul(den.inv());
+                    assert_eq!(row[b], want, "mu={mu} x={:032x} b={b}", x.0);
+                }
+                // row sums to one (interpolates the constant poly 1)
+                let mut sum = K::ZERO;
+                for &l in &row {
+                    sum = sum + l;
+                }
+                assert_eq!(sum, K::ONE);
+            }
+        }
+    }
+
+    #[test]
+    fn lagrange_row_codeword_property() {
+        let mut s = 8u64;
+        for mu in [2u32, 4, 6] {
+            let m = 1usize << mu;
+            let msg: Vec<K> = (0..m).map(|_| rand_k(&mut s)).collect();
+            let ext = rs_extend(&msg);
+            // random x in D_{mu+2} (covers both inside and outside D_mu)
+            for _ in 0..8 {
+                let j = (splitmix(&mut s) as u64) % (1u64 << (mu + 2));
+                let x = tower::point(mu + 2, j);
+                let row = lagrange_row(x, mu);
+                let mut acc = K::ZERO;
+                for b in 0..m {
+                    acc = acc + msg[b].mul(row[b]);
+                }
+                assert_eq!(acc, ext[j as usize], "mu={mu} j={j}");
+            }
+            // and a few points inside D_mu explicitly
+            for b in 0..m.min(6) {
+                let row = lagrange_row(tower::point(mu, b as u64), mu);
+                let mut acc = K::ZERO;
+                for bb in 0..m {
+                    acc = acc + msg[bb].mul(row[bb]);
+                }
+                assert_eq!(acc, msg[b]);
+            }
+        }
+    }
+
+    #[test]
+    fn poly_shift_is_involution_and_correct() {
+        let mut s = 9u64;
+        for ell in [1u32, 2, 3, 5, 8] {
+            let n = 1usize << ell;
+            let c: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let sft = rand_k(&mut s);
+            let mut shifted = c.clone();
+            poly_shift(&mut shifted, sft);
+            // correctness: shifted poly agrees with P(X + sft) at random points
+            for _ in 0..4 {
+                let x = rand_k(&mut s);
+                assert_eq!(
+                    naive_eval_poly(&shifted, x),
+                    naive_eval_poly(&c, x + sft),
+                    "ell={ell}"
+                );
+            }
+            // involution
+            let mut back = shifted.clone();
+            poly_shift(&mut back, sft);
+            assert_eq!(back, c, "ell={ell}");
+        }
+    }
+
+    #[test]
+    fn frobenius_permutation_agrees_with_values() {
+        for k in [2u32, 6, 10] {
+            let pts = tower::points(k);
+            for (j, &p) in pts.iter().enumerate() {
+                assert_eq!(pts[tower::pi(k)[j] as usize], K(frob1(p.0)));
+            }
+        }
+    }
+}
