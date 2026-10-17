@@ -109,7 +109,9 @@ fn mhash_transcript_roundtrip() {
 fn random_system(log_m: usize, seed: u64) -> (R1cs, Vec<K>, Vec<K>) {
     let m = 1usize << log_m;
     let mut rng = TsXor::new(seed);
-    let mut z: Vec<K> = (0..m).map(|_| K::from_bool(rng.next_u64() & 1 == 1)).collect();
+    let mut z: Vec<K> = (0..m)
+        .map(|_| K::from_bool(rng.next_u64() & 1 == 1))
+        .collect();
     z[1] = K::ONE;
     let mut aent = Vec::new();
     let mut bent = Vec::new();
@@ -239,17 +241,51 @@ fn virtual_public_roundtrip() {
             bits[j] = false; // padding columns
         }
         w_rows.push(bits.iter().map(|&b| K::from_bool(b)).collect());
-        x_rows.push((0..w_vars - 1).map(|_| K::from_bool(rng.next_u64() & 1 == 1)).collect());
+        x_rows.push(
+            (0..w_vars - 1)
+                .map(|_| K::from_bool(rng.next_u64() & 1 == 1))
+                .collect(),
+        );
     }
     assert!(dual.sat(&w_rows, &x_rows));
     // Layout over the 64 columns: 16 + 16 + 8 + 8 + 8 + padding 8.
     let layout = SegmentLayout::new(vec![
-        Segment { id: PolyId::Segment(0), log_len: 4, suffix: 0, padding: false },
-        Segment { id: PolyId::Segment(1), log_len: 4, suffix: 1, padding: false },
-        Segment { id: PolyId::Segment(2), log_len: 3, suffix: 4, padding: false },
-        Segment { id: PolyId::Segment(3), log_len: 3, suffix: 5, padding: false },
-        Segment { id: PolyId::Segment(4), log_len: 3, suffix: 6, padding: false },
-        Segment { id: PolyId::Segment(5), log_len: 3, suffix: 7, padding: true },
+        Segment {
+            id: PolyId::Segment(0),
+            log_len: 4,
+            suffix: 0,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(1),
+            log_len: 4,
+            suffix: 1,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(2),
+            log_len: 3,
+            suffix: 4,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(3),
+            log_len: 3,
+            suffix: 5,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(4),
+            log_len: 3,
+            suffix: 6,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(5),
+            log_len: 3,
+            suffix: 7,
+            padding: true,
+        },
     ])
     .unwrap();
     let mut ts = TsXor::new(3);

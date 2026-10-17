@@ -30,7 +30,9 @@ pub mod virtual_spartan;
 
 pub use r1cs::{Mat, R1cs, SparseMat, SpartanClaim, SpartanProof};
 pub use simd::{SimdClaim, SimdProof, SimdR1cs};
-pub use virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify, DualRelations, Rel, VirtualProof};
+pub use virtual_spartan::{
+    virtual_spartan_prove, virtual_spartan_verify, DualRelations, Rel, VirtualProof,
+};
 
 /// Fiat–Shamir challenge source. Deliberately the same shape as msumcheck's so
 /// a later unify is trivial.
@@ -213,7 +215,10 @@ pub(crate) mod sumcheck {
 
     impl ScVerifier {
         pub(crate) fn new(claimed: K) -> Self {
-            Self { claimed, challenges: Vec::new() }
+            Self {
+                claimed,
+                challenges: Vec::new(),
+            }
         }
 
         /// Check `poly` has exactly deg+1 monomial coefficients and the
@@ -312,9 +317,24 @@ mod tests {
     fn layout_partition() {
         // 16 + 8 + 8 = 32 = 2^5 columns.
         let segs = vec![
-            Segment { id: PolyId::Segment(0), log_len: 4, suffix: 0, padding: false },
-            Segment { id: PolyId::Segment(1), log_len: 3, suffix: 2, padding: false },
-            Segment { id: PolyId::Segment(2), log_len: 3, suffix: 3, padding: false },
+            Segment {
+                id: PolyId::Segment(0),
+                log_len: 4,
+                suffix: 0,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(1),
+                log_len: 3,
+                suffix: 2,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(2),
+                log_len: 3,
+                suffix: 3,
+                padding: false,
+            },
         ];
         let l = SegmentLayout::new(segs).unwrap();
         assert_eq!(l.log_cols(), 5);
@@ -332,27 +352,84 @@ mod tests {
     fn layout_rejects_bad() {
         // Overlap: seg0 (cols 0..15) vs seg1 with suffix 0 log_len 3 (cols 0..7).
         let overlap = vec![
-            Segment { id: PolyId::Segment(0), log_len: 4, suffix: 0, padding: false },
-            Segment { id: PolyId::Segment(1), log_len: 3, suffix: 0, padding: false },
+            Segment {
+                id: PolyId::Segment(0),
+                log_len: 4,
+                suffix: 0,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(1),
+                log_len: 3,
+                suffix: 0,
+                padding: false,
+            },
         ];
-        assert_eq!(SegmentLayout::new(overlap).unwrap_err(), SpartanError::BadLayout);
+        assert_eq!(
+            SegmentLayout::new(overlap).unwrap_err(),
+            SpartanError::BadLayout
+        );
         // Sum not a power of two (12).
         let short = vec![
-            Segment { id: PolyId::Segment(0), log_len: 3, suffix: 0, padding: false },
-            Segment { id: PolyId::Segment(1), log_len: 2, suffix: 0, padding: false },
+            Segment {
+                id: PolyId::Segment(0),
+                log_len: 3,
+                suffix: 0,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(1),
+                log_len: 2,
+                suffix: 0,
+                padding: false,
+            },
         ];
-        assert_eq!(SegmentLayout::new(short).unwrap_err(), SpartanError::BadLayout);
+        assert_eq!(
+            SegmentLayout::new(short).unwrap_err(),
+            SpartanError::BadLayout
+        );
         // Suffix out of range for its width.
-        let wide = vec![Segment { id: PolyId::Segment(0), log_len: 3, suffix: 9, padding: false }];
-        assert_eq!(SegmentLayout::new(wide).unwrap_err(), SpartanError::BadLayout);
+        let wide = vec![Segment {
+            id: PolyId::Segment(0),
+            log_len: 3,
+            suffix: 9,
+            padding: false,
+        }];
+        assert_eq!(
+            SegmentLayout::new(wide).unwrap_err(),
+            SpartanError::BadLayout
+        );
         // Nested: suffix 4 log_len 2 is inside suffix 0 log_len 3 (cols 0..7).
         let nested = vec![
-            Segment { id: PolyId::Segment(0), log_len: 3, suffix: 0, padding: false },
-            Segment { id: PolyId::Segment(1), log_len: 2, suffix: 1, padding: false },
-            Segment { id: PolyId::Segment(2), log_len: 2, suffix: 2, padding: false },
-            Segment { id: PolyId::Segment(3), log_len: 3, suffix: 1, padding: false },
+            Segment {
+                id: PolyId::Segment(0),
+                log_len: 3,
+                suffix: 0,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(1),
+                log_len: 2,
+                suffix: 1,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(2),
+                log_len: 2,
+                suffix: 2,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(3),
+                log_len: 3,
+                suffix: 1,
+                padding: false,
+            },
         ];
-        assert_eq!(SegmentLayout::new(nested).unwrap_err(), SpartanError::BadLayout);
+        assert_eq!(
+            SegmentLayout::new(nested).unwrap_err(),
+            SpartanError::BadLayout
+        );
     }
 
     #[test]
@@ -371,7 +448,13 @@ mod tests {
         }
         // mle_eval of a table at a Boolean point is the table entry.
         let tab: Vec<F> = (0..8u128).map(F).collect();
-        assert_eq!(poly::mle_eval(&tab, &[F::from_bool(true), F::from_bool(false), F::from_bool(true)]), F(5));
+        assert_eq!(
+            poly::mle_eval(
+                &tab,
+                &[F::from_bool(true), F::from_bool(false), F::from_bool(true)]
+            ),
+            F(5)
+        );
         // eq_points(a, b) == fold of eq_table(a) at b.
         let a = vec![F(0x1111), F(0x2222)];
         let b = vec![F(0x3333), F(0x4444)];

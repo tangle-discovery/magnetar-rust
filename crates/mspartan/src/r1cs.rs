@@ -111,7 +111,14 @@ impl R1cs {
                 return Err(SpartanError::BadShape);
             }
         }
-        Ok(Self { a, b, c, log_m, w_vars, x_vars })
+        Ok(Self {
+            a,
+            b,
+            c,
+            log_m,
+            w_vars,
+            x_vars,
+        })
     }
 
     pub fn m(&self) -> usize {
@@ -177,7 +184,9 @@ impl R1cs {
         let bf = self.eval_row_fold(Mat::B, rrow);
         let cf = self.eval_row_fold(Mat::C, rrow);
         let r2 = r.square();
-        (0..af.len()).map(|i| af[i] + r * bf[i] + r2 * cf[i]).collect()
+        (0..af.len())
+            .map(|i| af[i] + r * bf[i] + r2 * cf[i])
+            .collect()
     }
 
     /// Construction 1 prover. Challenge-draw order (mirrored by `verify`):
@@ -193,7 +202,9 @@ impl R1cs {
         }
         let log_m = self.log_m;
         // Step 1: tau.
-        let tau: Vec<K> = (0..log_m).map(|_| ts.challenge_field(dom::SPARTAN_TAU)).collect();
+        let tau: Vec<K> = (0..log_m)
+            .map(|_| ts.challenge_field(dom::SPARTAN_TAU))
+            .collect();
         let z = self.z_table(w, x);
         let az = self.a.matvec(&z);
         let bz = self.b.matvec(&z);
@@ -244,7 +255,12 @@ impl R1cs {
         }
         // Step 6: vw = w_MLE(ry[1..]).
         let v_w = mle_eval(w, &ry[1..]);
-        Ok(SpartanProof { outer, v, inner, v_w })
+        Ok(SpartanProof {
+            outer,
+            v,
+            inner,
+            v_w,
+        })
     }
 
     /// Construction 1 verifier; outputs the virtual claim (ry[1..], vw).
@@ -261,7 +277,9 @@ impl R1cs {
         if proof.outer.len() != log_m || proof.inner.len() != log_m {
             return Err(SpartanError::BadShape);
         }
-        let tau: Vec<K> = (0..log_m).map(|_| ts.challenge_field(dom::SPARTAN_TAU)).collect();
+        let tau: Vec<K> = (0..log_m)
+            .map(|_| ts.challenge_field(dom::SPARTAN_TAU))
+            .collect();
         let mut sv = ScVerifier::new(K::ZERO);
         for p in &proof.outer {
             sv.round(ts, dom::SPARTAN_OUTER, p, 3)?;
@@ -291,7 +309,10 @@ impl R1cs {
         if e2 != matf * vz {
             return Err(SpartanError::InnerTerminalMismatch);
         }
-        Ok(SpartanClaim { point: ry[1..].to_vec(), value: proof.v_w })
+        Ok(SpartanClaim {
+            point: ry[1..].to_vec(),
+            value: proof.v_w,
+        })
     }
 }
 
@@ -398,7 +419,8 @@ mod tests {
         for i in 0..pf.outer.len() {
             for j in 0..pf.outer[i].len() {
                 assert!(
-                    check(pf.clone(), &|p: &mut SpartanProof| p.outer[i][j] = p.outer[i][j] + d),
+                    check(pf.clone(), &|p: &mut SpartanProof| p.outer[i][j] =
+                        p.outer[i][j] + d),
                     "outer[{i}][{j}] tamper accepted"
                 );
             }
@@ -416,7 +438,8 @@ mod tests {
         for i in 0..pf.inner.len() {
             for j in 0..pf.inner[i].len() {
                 assert!(
-                    check(pf.clone(), &|p: &mut SpartanProof| p.inner[i][j] = p.inner[i][j] + d),
+                    check(pf.clone(), &|p: &mut SpartanProof| p.inner[i][j] =
+                        p.inner[i][j] + d),
                     "inner[{i}][{j}] tamper accepted"
                 );
             }
@@ -438,7 +461,9 @@ mod tests {
     fn random_system(log_m: usize, seed: u64) -> (R1cs, Vec<F>, Vec<F>) {
         let m = 1usize << log_m;
         let mut rng = XorShift::new(seed);
-        let mut z: Vec<F> = (0..m).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect();
+        let mut z: Vec<F> = (0..m)
+            .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+            .collect();
         z[1] = F::ONE;
         let mut aent = Vec::new();
         let mut bent = Vec::new();
@@ -453,8 +478,7 @@ mod tests {
         let az = a.matvec(&z);
         let bz = b.matvec(&z);
         // Cz = Az ∘ Bz via the constant column z[1] = 1.
-        let cent: Vec<(u32, u32, F)> =
-            (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
+        let cent: Vec<(u32, u32, F)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
         let c = mat_from_entries(m, m, cent);
         let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
         let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
@@ -493,7 +517,10 @@ mod tests {
     #[test]
     fn brute_force_round_one_and_terminals() {
         let (r, w, x) = random_system(4, 99);
-        let mut rec = Rec { inner: XorShift::new(5), log: Vec::new() };
+        let mut rec = Rec {
+            inner: XorShift::new(5),
+            log: Vec::new(),
+        };
         let pf = r.prove(&mut rec, &w, &x).unwrap();
         let lm = r.log_m;
         let draws = &rec.log;
@@ -528,7 +555,9 @@ mod tests {
         }
         assert_round_msg(&pf.outer[0], &outer_evals, "outer round 1");
         // Outer total is 0 (satisfiable) by direct cube sum.
-        let total: F = (0..n).map(|i| eqt[i] * (az[i] * bz[i] - cz[i])).fold(F::ZERO, |s, v| s + v);
+        let total: F = (0..n)
+            .map(|i| eqt[i] * (az[i] * bz[i] - cz[i]))
+            .fold(F::ZERO, |s, v| s + v);
         assert_eq!(total, F::ZERO);
 
         // Terminals equal direct MLE evaluations of Az, Bz, Cz at rx.
@@ -622,8 +651,6 @@ mod tests {
     }
 }
 
-
-
 #[cfg(test)]
 mod prop_tests {
     use super::*;
@@ -643,7 +670,9 @@ mod prop_tests {
         for it in 0..24u64 {
             let log_m = 3 + (it % 3) as usize; // 8..32
             let m = 1usize << log_m;
-            let mut z: Vec<F> = (0..m).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect();
+            let mut z: Vec<F> = (0..m)
+                .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+                .collect();
             z[1] = F::ONE;
             let mut aent = Vec::new();
             let mut bent = Vec::new();
@@ -657,8 +686,7 @@ mod prop_tests {
             let b = mat_from_entries(m, m, bent);
             let az = a.matvec(&z);
             let bz = b.matvec(&z);
-            let cent: Vec<(u32, u32, F)> =
-                (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
+            let cent: Vec<(u32, u32, F)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
             let c = mat_from_entries(m, m, cent);
             let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
             let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();

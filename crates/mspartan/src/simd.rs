@@ -83,7 +83,9 @@ impl SimdR1cs {
         if w_rows.len() != self.q() || x_rows.len() != self.q() {
             return Err(SpartanError::BadShape);
         }
-        Ok((0..self.q()).map(|u| self.base.z_table(&w_rows[u], &x_rows[u])).collect())
+        Ok((0..self.q())
+            .map(|u| self.base.z_table(&w_rows[u], &x_rows[u]))
+            .collect())
     }
 
     /// All q instances satisfy the base structure.
@@ -99,7 +101,11 @@ impl SimdR1cs {
     /// fix the instance coordinates.
     pub(crate) fn block_tables(&self, z: &[Vec<K>]) -> [Vec<K>; 3] {
         let (q, m) = (self.q(), self.base.m());
-        let mut tabs = [vec![K::ZERO; q * m], vec![K::ZERO; q * m], vec![K::ZERO; q * m]];
+        let mut tabs = [
+            vec![K::ZERO; q * m],
+            vec![K::ZERO; q * m],
+            vec![K::ZERO; q * m],
+        ];
         for u in 0..q {
             let az = self.base.a.matvec(&z[u]);
             let bz = self.base.b.matvec(&z[u]);
@@ -169,7 +175,12 @@ impl SimdR1cs {
         // vW = W_MLE(rinst, rcol), rcol = ry[1..].
         let w_fold = fold_instances(w_rows, rinst);
         let v_w = mle_eval(&w_fold, &ry[1..]);
-        Ok(SimdProof { outer, v, inner, v_w })
+        Ok(SimdProof {
+            outer,
+            v,
+            inner,
+            v_w,
+        })
     }
 
     /// SIMD reduction verifier; outputs the claim on W at (rinst, rcol).
@@ -211,15 +222,20 @@ impl SimdR1cs {
             + r * self.base.eval_m(crate::r1cs::Mat::B, rrow, &ry)
             + r.square() * self.base.eval_m(crate::r1cs::Mat::C, rrow, &ry);
         // Folded public half (1, x)_fold at rinst, evaluated at ry[1..].
-        let one_x_rows: Vec<Vec<K>> =
-            (0..self.q()).map(|u| self.base.one_x_table(&x_rows[u])).collect();
+        let one_x_rows: Vec<Vec<K>> = (0..self.q())
+            .map(|u| self.base.one_x_table(&x_rows[u]))
+            .collect();
         let one_x_fold = fold_instances(&one_x_rows, rinst);
         let vx = mle_eval(&one_x_fold, &ry[1..]);
         let vz = (K::ONE - ry[0]) * proof.v_w + ry[0] * vx;
         if e2 != matf * vz {
             return Err(SpartanError::InnerTerminalMismatch);
         }
-        Ok(SimdClaim { rinst: rinst.to_vec(), rcol: ry[1..].to_vec(), value: proof.v_w })
+        Ok(SimdClaim {
+            rinst: rinst.to_vec(),
+            rcol: ry[1..].to_vec(),
+            value: proof.v_w,
+        })
     }
 }
 
@@ -270,16 +286,18 @@ mod tests {
     ///   instance;
     /// - remaining rows zero.
     /// xor_rows: (i, j, k) even column indices.
-    fn bit_structure(
-        m: usize,
-        xor_rows: &[(usize, usize, usize)],
-        k_coeffs: bool,
-    ) -> R1cs {
+    fn bit_structure(m: usize, xor_rows: &[(usize, usize, usize)], k_coeffs: bool) -> R1cs {
         let mut aent = Vec::new();
         let mut bent = Vec::new();
         let mut cent = Vec::new();
         let half = m / 2;
-        let one = || if k_coeffs { rand_k(&mut XorShift::new(777)) } else { F::ONE };
+        let one = || {
+            if k_coeffs {
+                rand_k(&mut XorShift::new(777))
+            } else {
+                F::ONE
+            }
+        };
         for c in 0..half {
             let v = one();
             if v != F::ZERO {
@@ -313,7 +331,9 @@ mod tests {
         let mut w_rows = Vec::new();
         let mut x_rows = Vec::new();
         for _ in 0..q {
-            let mut z: Vec<F> = (0..m).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect();
+            let mut z: Vec<F> = (0..m)
+                .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+                .collect();
             z[1] = F::ONE;
             for &(i, j, k) in xor_rows {
                 z[k] = z[i] + z[j];
@@ -363,7 +383,9 @@ mod tests {
         // with random K matrices are not simultaneously satisfiable).
         let m = 8;
         let mut rng = XorShift::new(55);
-        let mut z: Vec<F> = (0..m).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect();
+        let mut z: Vec<F> = (0..m)
+            .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+            .collect();
         z[1] = F::ONE;
         let mut aent = Vec::new();
         let mut bent = Vec::new();
@@ -377,8 +399,7 @@ mod tests {
         let b = mat_from_entries(m, m, bent);
         let az = a.matvec(&z);
         let bz = b.matvec(&z);
-        let cent: Vec<(u32, u32, F)> =
-            (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
+        let cent: Vec<(u32, u32, F)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
         let c = mat_from_entries(m, m, cent);
         let base = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
         let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
@@ -414,7 +435,8 @@ mod tests {
         for i in 0..pf.outer.len() {
             for j in 0..pf.outer[i].len() {
                 assert!(
-                    check(pf.clone(), &|p: &mut SimdProof| p.outer[i][j] = p.outer[i][j] + d),
+                    check(pf.clone(), &|p: &mut SimdProof| p.outer[i][j] =
+                        p.outer[i][j] + d),
                     "outer[{i}][{j}] tamper accepted"
                 );
             }
@@ -425,7 +447,8 @@ mod tests {
         for i in 0..pf.inner.len() {
             for j in 0..pf.inner[i].len() {
                 assert!(
-                    check(pf.clone(), &|p: &mut SimdProof| p.inner[i][j] = p.inner[i][j] + d),
+                    check(pf.clone(), &|p: &mut SimdProof| p.inner[i][j] =
+                        p.inner[i][j] + d),
                     "inner[{i}][{j}] tamper accepted"
                 );
             }
@@ -443,7 +466,10 @@ mod tests {
         let log_q = 2;
         let simd = SimdR1cs::new(base.clone(), log_q).unwrap();
         let (w_rows, x_rows) = bit_witnesses(&base, simd.q(), &xor_rows, 4242);
-        let mut rec = Rec { inner: XorShift::new(88), log: Vec::new() };
+        let mut rec = Rec {
+            inner: XorShift::new(88),
+            log: Vec::new(),
+        };
         let pf = simd.prove(&mut rec, &w_rows, &x_rows).unwrap();
 
         let n = simd.rounds();
@@ -498,7 +524,9 @@ mod tests {
         }
         assert_round_msg(&pf.inner[0], &inner_evals, "inner round 1");
         let c_expect = pf.v[0] + rbatch * pf.v[1] + rbatch.square() * pf.v[2];
-        let inner_total: F = (0..m).map(|i| m_fold[i] * z_fold[i]).fold(F::ZERO, |s, v| s + v);
+        let inner_total: F = (0..m)
+            .map(|i| m_fold[i] * z_fold[i])
+            .fold(F::ZERO, |s, v| s + v);
         assert_eq!(inner_total, c_expect);
 
         // Terminals equal direct MLEs of the block tables at rx.
@@ -562,15 +590,20 @@ mod tests {
         for _ in 0..3 {
             let rinst: Vec<F> = (0..log_q).map(|_| rand_k(&mut rng)).collect();
             let rrow: Vec<F> = (0..base.log_m).map(|_| rand_k(&mut rng)).collect();
-            let u: Vec<F> = (0..log_q).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect();
+            let u: Vec<F> = (0..log_q)
+                .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+                .collect();
             let y: Vec<F> = (0..base.log_m).map(|_| rand_k(&mut rng)).collect();
             // RHS: eq(rinst,u) * A(rrow,y) via the az table of instance u.
-            let uv: u64 = u.iter().enumerate().map(|(i, &b)| if b == F::ONE { 1u64 << i } else { 0 }).sum();
+            let uv: u64 = u
+                .iter()
+                .enumerate()
+                .map(|(i, &b)| if b == F::ONE { 1u64 << i } else { 0 })
+                .sum();
             let inst_az = base.a.matvec(&z[uv as usize]);
             let m_at = crate::poly::mle_eval(&inst_az, &rrow); // A(rrow, ·) applied to z_u... use matrix eval instead:
             let _ = m_at;
-            let direct = crate::poly::eq_points(&rinst, &u)
-                * base.eval_m(Mat::A, &rrow, &y);
+            let direct = crate::poly::eq_points(&rinst, &u) * base.eval_m(Mat::A, &rrow, &y);
             // LHS: full-table MLE at (rinst, rrow, u, y).
             let mut point = Vec::new();
             point.extend_from_slice(&rinst);
