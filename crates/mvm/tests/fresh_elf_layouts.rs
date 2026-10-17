@@ -309,3 +309,68 @@ fn fresh_elf_directed_layout_edges() {
         assert_eq!((out_i.clone(), ret_i), (out_m, ret_m));
     }
 }
+
+/// Hand-crafted ELF edges the testutil builder cannot express.
+#[test]
+fn fresh_elf_raw_header_edges() {
+    fn ehdr(phnum: u16, entry: u32) -> Vec<u8> {
+        let mut e = vec![0u8; 64];
+        e[0] = 0x7f;
+        e[1] = b'E';
+        e[2] = b'L';
+        e[3] = b'F';
+        e[4] = 2; // ELFCLASS64
+        e[5] = 1; // little-endian
+        e[6] = 1; // EI_VERSION
+        e[16..18].copy_from_slice(&2u16.to_le_bytes()); // e_type = ET_EXEC
+        e[18..20].copy_from_slice(&243u16.to_le_bytes());
+        e[24..32].copy_from_slice(&(entry as u64).to_le_bytes());
+        e[20..24].copy_from_slice(&1u32.to_le_bytes()); // e_version
+        e[32..40].copy_from_slice(&64u64.to_le_bytes()); // phoff
+        e[48..52].copy_from_slice(&0u32.to_le_bytes()); // flags
+        e[52..54].copy_from_slice(&64u16.to_le_bytes());
+        e[54..56].copy_from_slice(&56u16.to_le_bytes());
+        e[56..58].copy_from_slice(&phnum.to_le_bytes());
+        e
+    }
+    fn phdr(out: &mut Vec<u8>, i: usize, p_type: u32, flags: u32, off: u64, vaddr: u64, filesz: u64, memsz: u64, align: u64) {
+        let p = 64 + 56 * i;
+        out[p..p + 4].copy_from_slice(&p_type.to_le_bytes());
+        out[p + 4..p + 8].copy_from_slice(&flags.to_le_bytes());
+        out[p + 8..p + 16].copy_from_slice(&off.to_le_bytes());
+        out[p + 16..p + 24].copy_from_slice(&vaddr.to_le_bytes());
+        out[p + 32..p + 40].copy_from_slice(&filesz.to_le_bytes());
+        out[p + 40..p + 48].copy_from_slice(&memsz.to_le_bytes());
+        out[p + 48..p + 56].copy_from_slice(&align.to_le_bytes());
+    }
+    // a tiny terminating program
+    let words: Vec<u32> = vec![
+        ADDI(A7, 0, 93),
+        ADDI(A0, 0, 0),
+        ECALL,
+    ];
+    let code: Vec<u8> = words.iter().flat_map(|w| w.to_le_bytes()).collect();
+    // Layout: PT_NULL first, X at 0x1000 (file offset NOT congruent to
+    // vaddr mod page: off 0x201), PT_NULL in the middle, data at 0x2000
+    // with p_align 8 (not page-aligned).
+    let mut elf = ehdr(4, 0x1000);
+    elf.resize(64 + 56 * 4, 0);
+    elf.extend_from_slice(&[0u8; 0x100]); // gap
+    let code_off = 0x201u64;
+    elf.resize(elf.len() + 0x100, 0); // ensure room, then place code at 0x201
+    elf[code_off as usize..code_off as usize + code.len()].copy_from_slice(&code);
+    let data_off = 0x400u64;
+    elf.resize(elf.len(), 0);
+    if elf.len() < 0x410 {
+        elf.resize(0x410, 0);
+    }
+    elf[0x400..0x408].copy_from_slice(&0xABCD_u64.to_le_bytes());
+    phdr(&mut elf, 0, 0 /*PT_NULL*/, 0, 0, 0, 0, 0, 0);
+    phdr(&mut elf, 1, 1 /*PT_LOAD*/, PF_X | PF_R, code_off, 0x1000, code.len() as u64, code.len() as u64, 4);
+    phdr(&mut elf, 2, 0 /*PT_NULL*/, 0, 0, 0x3000, 0x10, 0x10, 1);
+    phdr(&mut elf, 3, 1 /*PT_LOAD*/, PF_R | PF_W, data_off, 0x2000, 8, 8, 8);
+    let (out_i, ret_i, out_m, ret_m) = run_both(&elf, 13);
+    assert_eq!((out_i.clone(), ret_i), (out_m, ret_m));
+    assert!(out_i.is_empty());
+    assert_eq!(ret_i, 3);
+}
