@@ -66,11 +66,7 @@ pub fn pack_rom(shape: &RomShape, columns: &[Vec<u8>]) -> Vec<K> {
         let threads = if ncol < 64 {
             1
         } else {
-            std::thread::available_parallelism()
-                .map(|n| n.get())
-                .unwrap_or(1)
-                .min(ncol)
-                .max(1)
+            crate::commit::auto_threads().min(ncol)
         };
         if threads <= 1 {
             for (c, col) in columns.iter().enumerate() {
