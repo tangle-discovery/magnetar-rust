@@ -250,6 +250,9 @@ mod tests {
         log: Vec<F>,
     }
     impl<S: ChallengeSource> ChallengeSource for Rec<S> {
+    fn absorb_fields(&mut self, dom: u32, vals: &[K]) {
+        self.inner.absorb_fields(dom, vals)
+    }
         fn challenge_field(&mut self, dom: u32) -> F {
             let k = self.inner.challenge_field(dom);
             self.log.push(k);

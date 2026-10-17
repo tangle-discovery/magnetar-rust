@@ -114,6 +114,10 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     for i in 0..n {
         let p0 = engines[0].round_polynomial();
         let p1 = engines[1].round_polynomial();
+        // R3-M3: absorb the prover's round messages before any challenge
+        // that depends on them.
+        ts.absorb_fields(dom::VS_OUTER_POLY, &p0);
+        ts.absorb_fields(dom::VS_OUTER_POLY, &p1);
         outer[0].push(p0.clone());
         outer[1].push(p1.clone());
         if i < s {
@@ -145,6 +149,9 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         [fin1[0][0], fin1[0][1], fin1[1][0]],
     ];
     // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
+    // R3-M3: the six terminals are a prover message — absorb before alpha.
+    ts.absorb_fields(dom::VS_TERMINALS, &v[0]);
+    ts.absorb_fields(dom::VS_TERMINALS, &v[1]);
     let mut alpha = [[K::ZERO; 3]; 2];
     for t in 0..2 {
         for mi in 0..3 {
@@ -176,7 +183,9 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let mut inner = Vec::with_capacity(log_m);
     let mut ry: Vec<K> = Vec::with_capacity(log_m);
     for _ in 0..log_m {
-        inner.push(eng.round_polynomial());
+        let p = eng.round_polynomial();
+        ts.absorb_fields(dom::VS_INNER_POLY, &p);
+        inner.push(p);
         let r = ts.challenge_field(dom::VS_INNER);
         eng.bind(r);
         ry.push(r);
@@ -185,6 +194,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     // vW = W_MLE(rinst, rcol).
     let w_fold = fold_instances(w_rows, &rinst);
     let v_w = mle_eval(&w_fold, rcol);
+    ts.absorb_fields(dom::VS_VW, &[v_w]);
     // Step 6: per-segment values v_i = W_i_MLE(rinst, r_i).
     let q = 1usize << s;
     let mut v_seg = Vec::with_capacity(layout.segments.len());
@@ -203,6 +213,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         let seg_fold = fold_instances(&local_rows, &rinst);
         v_seg.push(mle_eval(&seg_fold, &rcol[..seg.log_len]));
     }
+    ts.absorb_fields(dom::VS_VSEG, &v_seg);
     Ok(VirtualProof {
         outer,
         v,
@@ -253,6 +264,9 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     for i in 0..n {
         sv[0].verify_sum(&proof.outer[0][i], 3)?;
         sv[1].verify_sum(&proof.outer[1][i], 3)?;
+        // R3-M3: absorb the messages exactly as the prover did.
+        ts.absorb_fields(dom::VS_OUTER_POLY, &proof.outer[0][i]);
+        ts.absorb_fields(dom::VS_OUTER_POLY, &proof.outer[1][i]);
         if i < s {
             let r = ts.challenge_field(dom::VS_RINST);
             sv[0].fold(&proof.outer[0][i], r);
@@ -278,6 +292,8 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
         }
     }
     // Step 3: alpha coefficients and v*.
+    ts.absorb_fields(dom::VS_TERMINALS, &proof.v[0]);
+    ts.absorb_fields(dom::VS_TERMINALS, &proof.v[1]);
     let mut alpha = [[K::ZERO; 3]; 2];
     for t in 0..2 {
         for mi in 0..3 {
@@ -290,9 +306,10 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
             vstar = vstar + alpha[t][mi] * proof.v[t][mi];
         }
     }
-    // Step 4: inner sum-check.
+    // Step 4: inner sum-check. R3-M3: absorb each message before the draw.
     let mut sv2 = SumcheckVerifier::new(vstar, log_m);
     for p in &proof.inner {
+        ts.absorb_fields(dom::VS_INNER_POLY, p);
         sv2.round_with(&mut ScBridge { inner: ts }, dom::VS_INNER, p, 2)?;
     }
     let ry = sv2.challenges.clone();
@@ -316,6 +333,10 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     if e2 != matf * vz {
         return Err(SpartanError::InnerTerminalMismatch);
     }
+    // R3-M3: v_w and v_seg are prover messages; absorb both (same order as
+    // the prover) so downstream stages see a bound transcript.
+    ts.absorb_fields(dom::VS_VW, &[proof.v_w]);
+    ts.absorb_fields(dom::VS_VSEG, &proof.v_seg);
     // Step 7: vW = sum_i eq(q_i, b_i) * v_i.
     let log_cols = layout.log_cols();
     let mut acc = K::ZERO;
@@ -508,6 +529,9 @@ mod tests {
             log: Vec<F>,
         }
         impl<S: ChallengeSource> ChallengeSource for Rec<S> {
+    fn absorb_fields(&mut self, dom: u32, vals: &[K]) {
+        self.inner.absorb_fields(dom, vals)
+    }
             fn challenge_field(&mut self, dom: u32) -> F {
                 let k = self.inner.challenge_field(dom);
                 self.log.push(k);

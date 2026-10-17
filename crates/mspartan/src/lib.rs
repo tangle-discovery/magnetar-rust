@@ -34,16 +34,23 @@ pub use virtual_spartan::{
     virtual_spartan_prove, virtual_spartan_verify, DualRelations, Rel, VirtualProof,
 };
 
-/// Fiat–Shamir challenge source. Deliberately the same shape as msumcheck's so
-/// a later unify is trivial.
+/// Fiat–Shamir challenge source. Same shape as msumcheck's, plus the R3-M3
+/// message-absorb duty: every prover message MUST be absorbed (with its dom
+/// tag) before any challenge that depends on it. No silent default — test
+/// sources mix the values into their state.
 pub trait ChallengeSource {
     fn challenge_field(&mut self, dom: u32) -> K;
+    /// Absorb prover message values (field elements) under `dom`.
+    fn absorb_fields(&mut self, dom: u32, vals: &[K]);
 }
 
-/// mhash transcripts are challenge sources.
+/// mhash transcripts are challenge sources with real absorbs.
 impl ChallengeSource for mhash::Transcript {
     fn challenge_field(&mut self, dom: u32) -> K {
         mhash::Transcript::challenge_field(self, dom)
+    }
+    fn absorb_fields(&mut self, dom: u32, vals: &[K]) {
+        mhash::Transcript::absorb_fields(self, dom, vals);
     }
 }
 
@@ -227,6 +234,12 @@ impl ChallengeSource for XorShift {
         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
         let b = self.next_u64().rotate_left(17);
         K((a as u128) | ((b as u128) << 64))
+    }
+    fn absorb_fields(&mut self, _dom: u32, vals: &[K]) {
+        for v in vals {
+            self.s = self.s ^ (v.0 as u64) ^ ((v.0 >> 64) as u64);
+            let _ = self.next_u64();
+        }
     }
 }
 

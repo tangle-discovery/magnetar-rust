@@ -40,6 +40,13 @@ fn rand_k(rng: &mut TsXor) -> K {
 }
 
 impl ChallengeSource for TsXor {
+    fn absorb_fields(&mut self, _dom: u32, vals: &[K]) {
+        for v in vals {
+            self.s = (self.s ^ (v.0 as u64) ^ ((v.0 >> 64) as u64))
+                .wrapping_mul(0x9E3779B97F4A7C15)
+                .wrapping_add(0x1234_5678_9ABC_DEF);
+        }
+    }
     fn challenge_field(&mut self, dom: u32) -> K {
         self.ctr = self.ctr.wrapping_add(1);
         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
