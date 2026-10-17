@@ -5,4 +5,5 @@
 //! - [`sha256`]: local SHA-256 for the program digest (see module docs).
 
 pub mod abi;
+pub mod elf;
 mod sha256;
