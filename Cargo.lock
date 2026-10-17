@@ -5,6 +5,9 @@ version = 4
 [[package]]
 name = "marith"
 version = "0.1.0"
+dependencies = [
+ "mvm",
+]
 
 [[package]]
 name = "mfield"
@@ -40,15 +43,40 @@ dependencies = [
 [[package]]
 name = "mprove"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+ "mhash",
+ "mpoly",
+ "mspartan",
+ "msumcheck",
+ "mvm",
+]
 
 [[package]]
 name = "mspartan"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+ "mhash",
+ "mpoly",
+ "msumcheck",
+]
 
 [[package]]
 name = "msumcheck"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+ "mpoly",
+]
 
 [[package]]
 name = "mvm"
 version = "0.1.0"
+
+[[package]]
+name = "normalize"
+version = "0.1.0"
+dependencies = [
+ "mvm",
+]

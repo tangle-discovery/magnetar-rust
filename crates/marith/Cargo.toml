@@ -2,3 +2,6 @@
 name = "marith"
 version.workspace = true
 edition.workspace = true
+
+[dependencies]
+mvm = { path = "../mvm" }

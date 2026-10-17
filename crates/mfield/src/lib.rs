@@ -1,21 +1,24 @@
-//! mfield — GF(2^128) tower arithmetic [STUB — pcs-lead temporary local implementation].
+//! mfield — GF(2), GF(2^128) tower arithmetic in the GCM-pentanomial packing basis.
 //!
-//! Portable-only stand-in matching the API contract in `docs/core-contracts.md` v1.
-//! The core lead owns this crate; at the next director sync this stub is REPLACED by
-//! core's implementation (CLMUL fast path, Frobenius tables). Public signatures are
-//! frozen to the contract so the swap is a no-op for dependents.
-//!
-//! Representation (per ARCHITECTURE.md): `K(u128)` in the public packing basis where
-//! bit j of the u128 is coordinate beta_j = x^j of the polynomial basis of
-//! x^128 + x^7 + x^2 + x + 1. Multiplication is carry-less multiply + fold by the
-//! pentanomial. Subfield embedding is canonical (coordinates zero above k).
+//! K = GF(2^128). Elements are u128 in the PUBLIC PACKING BASIS: bit j of the u128
+//! is coordinate beta_j, where beta_j = x^j in GF(2)[x]/(x^128+x^7+x^2+x+1).
+//! Packing 128 witness bits into one element is then a reinterpret cast.
+//! CLMUL fast path lands with runtime detection; the portable path below is the
+//! semantic reference.
 
 #![deny(unsafe_op_in_unsafe_fn)]
 
-pub const POLY: u128 = 0x87; // x^128 + x^7 + x^2 + x + 1 reduction constant
+/// Reduction polynomial x^128 + x^7 + x^2 + x + 1; the low 128 coefficients.
+pub const POLY: u128 = 0x87;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub struct K(pub u128);
+
+impl core::fmt::Debug for K {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        write!(f, "K({:#034x})", self.0)
+    }
+}
 
 impl K {
     pub const ZERO: K = K(0);
@@ -26,19 +29,22 @@ impl K {
         K(b as u128)
     }
 
+    /// Canonical subfield embedding: coordinates above 64 are zero.
     #[inline]
     pub fn from_u64(x: u64) -> K {
         K(x as u128)
     }
 
+    #[inline]
     pub fn to_bits(self) -> [u8; 128] {
-        let mut bits = [0u8; 128];
-        for (j, b) in bits.iter_mut().enumerate() {
-            *b = ((self.0 >> j) & 1) as u8;
+        let mut b = [0u8; 128];
+        for j in 0..128 {
+            b[j] = ((self.0 >> j) & 1) as u8;
         }
-        bits
+        b
     }
 
+    #[inline]
     pub fn from_bits(bits: &[u8; 128]) -> K {
         let mut v = 0u128;
         for j in 0..128 {
@@ -47,62 +53,96 @@ impl K {
         K(v)
     }
 
+    /// Polynomial multiply mod the pentanomial. Dispatches the runtime-detected
+    /// CLMUL fast path (see `intrinsics`) or the portable reference path; the
+    /// two agree bit-for-bit.
     #[inline]
     pub fn mul(self, o: K) -> K {
-        mul_clmul(self.0, o.0)
+        if crate::intrinsics::clmul_available() {
+            let (hi, lo) = crate::intrinsics::clmul_wide(self.0, o.0);
+            K(reduce_wide(hi, lo))
+        } else {
+            K(mul_portable(self.0, o.0))
+        }
     }
 
     #[inline]
     pub fn square(self) -> K {
-        self.mul(self)
+        K(frobenius::square(self.0))
     }
 
+    /// XOR (addition in characteristic 2).
     #[inline]
     pub fn add(self, o: K) -> K {
         K(self.0 ^ o.0)
     }
 
     #[inline]
-    pub fn sub(self, o: K) -> K {
-        self.add(o)
+    pub fn is_zero(self) -> bool {
+        self.0 == 0
     }
 
+    /// Multiplicative inverse. Panics on zero: protocol code only inverts
+    /// verifier-sampled challenges, which are zero with probability 2^-128.
     pub fn inv(self) -> K {
-        match self.try_inv() {
-            Some(k) => k,
-            None => panic!("mfield: inverse of zero"),
-        }
+        self.try_inv().expect("K::inv of zero")
     }
 
     pub fn try_inv(self) -> Option<K> {
         if self.0 == 0 {
-            return None;
+            None
+        } else {
+            Some(self.itoh_tsujii_inv())
         }
-        // x^(2^128 - 2) = (x^(2^127 - 1))^2; chain y <- x * y^2 builds x^(2^i - 1).
-        let mut y = K::ONE;
-        for _ in 0..127 {
-            y = self.mul(y.square());
-        }
-        Some(y.square())
     }
 
+    /// Itoh–Tsujii inversion: a^-1 = a^(2^128 - 2) = (a^(2^127 - 1))^2.
+    /// With beta_k := a^(2^k - 1): beta_{2k} = beta_k^(2^k) * beta_k and
+    /// beta_{k+1} = beta_k^2 * a. Chain 1,2,3,6,7,14,15,30,31,62,63,126,127
+    /// reaches beta_127 in 13 single-pass Frobenius LUT jumps + 12 multiplies
+    /// (see frobenius::chain_frob); one final squaring gives the inverse
+    /// (verified against pow_bits in tests).
+    fn itoh_tsujii_inv(self) -> K {
+        let a = self;
+        let f = frobenius::chain_frob;
+        let b2 = K(f(a.0, 1)).mul(a); // a^(2^2-1)
+        let b3 = K(f(b2.0, 1)).mul(a); // a^(2^3-1)
+        let b6 = K(f(b3.0, 3)).mul(b3); // a^(2^6-1)
+        let b7 = K(f(b6.0, 1)).mul(a); // a^(2^7-1)
+        let b14 = K(f(b7.0, 7)).mul(b7); // a^(2^14-1)
+        let b15 = K(f(b14.0, 1)).mul(a); // a^(2^15-1)
+        let b30 = K(f(b15.0, 15)).mul(b15); // a^(2^30-1)
+        let b31 = K(f(b30.0, 1)).mul(a); // a^(2^31-1)
+        let b62 = K(f(b31.0, 31)).mul(b31); // a^(2^62-1)
+        let b63 = K(f(b62.0, 1)).mul(a); // a^(2^63-1)
+        let b126 = K(f(b63.0, 63)).mul(b63); // a^(2^126-1)
+        let b127 = K(f(b126.0, 1)).mul(a); // a^(2^127-1)
+        K(f(b127.0, 1)) // a^(2^128-2) = a^-1
+    }
+
+    /// Frobenius x -> x^(2^k). Repeated squaring for now; replaced by
+    /// precomputed GF(2)-linear maps in the fast path (same result).
     pub fn frob(self, k: u32) -> K {
-        assert!(k < 128, "frob exponent must be < 128");
-        K(frobenius(self.0, k))
+        let mut a = self;
+        for _ in 0..(k % 128) {
+            a = a.square();
+        }
+        a
     }
 
+    /// Square-and-multiply with exponent bits (LSB first).
     pub fn pow_bits(self, e: u128) -> K {
-        let mut r = K::ONE;
-        let mut b = self;
+        let mut acc = K::ONE;
+        let mut base = self;
         let mut e = e;
         while e != 0 {
             if e & 1 == 1 {
-                r = r.mul(b);
+                acc = acc.mul(base);
             }
-            b = b.square();
+            base = base.square();
             e >>= 1;
         }
-        r
+        acc
     }
 
     #[inline]
@@ -114,261 +154,228 @@ impl K {
     pub fn from_canonical_bytes(b: [u8; 16]) -> K {
         K(u128::from_le_bytes(b))
     }
-
-    #[inline]
-    pub fn is_zero(self) -> bool {
-        self.0 == 0
-    }
 }
 
-impl std::fmt::Debug for K {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "K({:032x})", self.0)
-    }
-}
-
-impl std::fmt::Display for K {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:032x}", self.0)
-    }
-}
-
-impl std::ops::Add for K {
+impl core::ops::Add for K {
     type Output = K;
     #[inline]
-    fn add(self, rhs: K) -> K {
-        K(self.0 ^ rhs.0)
+    fn add(self, o: K) -> K {
+        K(self.0 ^ o.0)
     }
 }
-
-impl std::ops::Sub for K {
+impl core::ops::Sub for K {
     type Output = K;
     #[inline]
-    fn sub(self, rhs: K) -> K {
-        K(self.0 ^ rhs.0)
+    fn sub(self, o: K) -> K {
+        K(self.0 ^ o.0)
     }
 }
-
-impl std::ops::Mul for K {
+impl core::ops::Mul for K {
     type Output = K;
     #[inline]
-    fn mul(self, rhs: K) -> K {
-        mul_clmul(self.0, rhs.0)
+    fn mul(self, o: K) -> K {
+        K::mul(self, o)
     }
 }
-
-impl std::ops::BitXor for K {
+impl core::ops::BitXor for K {
     type Output = K;
     #[inline]
-    fn bitxor(self, rhs: K) -> K {
-        K(self.0 ^ rhs.0)
+    fn bitxor(self, o: K) -> K {
+        K(self.0 ^ o.0)
     }
 }
 
 pub fn clmul_available() -> bool {
-    false // stub: portable only; core's implementation reports runtime CPU state
+    crate::intrinsics::clmul_available()
 }
 
-// ---------------- portable core ----------------
-
-/// Carry-less multiply of two u64 values (result up to 127 bits, as u128).
+/// Carry-less multiply of two 64-bit operands: full 128-bit result.
+/// Iterate over set bits of `a`; each contributes b * x^j, which fits in 128 bits.
 #[inline]
-fn clmul64(x: u128, y: u128) -> u128 {
-    debug_assert!(x < (1u128 << 64) && y < (1u128 << 64));
-    let mut acc = 0u128;
-    let mut x = x;
-    let mut y = y;
-    while x != 0 {
-        if x & 1 == 1 {
-            acc ^= y;
-        }
-        x >>= 1;
-        y <<= 1;
+pub fn clmul64(a: u64, b: u64) -> u128 {
+    let mut acc: u128 = 0;
+    let mut a = a;
+    let b128 = b as u128;
+    while a != 0 {
+        let j = a.trailing_zeros();
+        acc ^= b128 << j;
+        a &= a - 1;
     }
     acc
 }
 
-/// Carry-less multiplication of two u128 values (unreduced 255-bit result as (hi, lo)).
+/// Portable 128x128 -> 256 carry-less product, then reduce mod x^128+x^7+x^2+x+1.
+pub fn mul_portable(a: u128, b: u128) -> u128 {
+    let (a1, a0) = ((a >> 64) as u64, a as u64);
+    let (b1, b0) = ((b >> 64) as u64, b as u64);
+    let p0 = clmul64(a0, b0);
+    let m = clmul64(a0, b1) ^ clmul64(a1, b0);
+    let ph = clmul64(a1, b1);
+    // product = ph*x^128 ^ m*x^64 ^ p0
+    let lo = p0 ^ (m << 64);
+    let hi = ph ^ (m >> 64);
+    reduce_wide(hi, lo)
+}
+
+/// Reduce hi*x^128 + lo with x^128 ≡ x^7+x^2+x+1: fold the high half until empty.
+/// The first fold's carry is (hi>>121 bits), at most 7 bits, so its own fold
+/// carries nothing — exactly two unconditional folds terminate. Branch-free
+/// and bit-identical to looping `mul_small_87` until the carry is empty.
 #[inline]
-fn clmul128(a: u128, b: u128) -> (u128, u128) {
-    let al = a as u64 as u128;
-    let ah = a >> 64;
-    let bl = b as u64 as u128;
-    let bh = b >> 64;
-    let ll = clmul64(al, bl);
-    let hh = clmul64(ah, bh);
-    let mid = clmul64(al ^ ah, bl ^ bh) ^ ll ^ hh;
-    let lo = ll ^ (mid << 64);
-    let hi = hh ^ (mid >> 64);
+fn reduce_wide(hi: u128, lo: u128) -> u128 {
+    let (c1, a1) = mul_small_87(hi);
+    let (_c2, a2) = mul_small_87(c1); // c2 is always 0: c1 < 2^7
+    lo ^ a1 ^ a2
+}
+
+/// Carry-less multiply by 0x87 (1 + x + x^2 + x^7): (high < 2^8, low).
+#[inline]
+fn mul_small_87(a: u128) -> (u128, u128) {
+    let lo = a ^ (a << 1) ^ (a << 2) ^ (a << 7);
+    let hi = (a >> 127) ^ (a >> 126) ^ (a >> 121);
     (hi, lo)
 }
 
-/// Full multiplication in GF(2^128), reducing by x^128 = x^7+x^2+x+1.
-#[inline]
-pub fn mul_clmul(a: u128, b: u128) -> K {
-    let (mut hh, mut ll) = clmul128(a, b);
-    // hh bit b = coefficient of x^(128+b). Fold: x^(128+b) = x^b * POLY, so the whole
-    // hh reduces to hh*POLY (degrees 0..134); the part below 2^128 joins ll, the rest
-    // (bits 128..134) becomes the new hh. hh shrinks 127 -> 7 -> 0 bits.
-    while hh != 0 {
-        let (newhh, newll) = fold_step(hh);
-        ll ^= newll;
-        hh = newhh;
-    }
-    K(ll)
-}
+pub mod intrinsics;
 
-#[inline]
-fn fold_step(hh: u128) -> (u128, u128) {
-    // returns (bits >= 128 of hh*POLY, bits < 128 of hh*POLY)
-    // hh*POLY = hh ^ hh<<1 ^ hh<<2 ^ hh<<7 over the integers (polynomial ring).
-    // Compute with explicit split to catch carries beyond 128 bits.
-    let mut lo = hh;
-    let mut hi = 0u128;
-    for shift in [1usize, 2, 7] {
-        let v = hh;
-        let vlo = v << shift; // may drop high bits
-        let vhi = v >> (128 - shift);
-        lo ^= vlo;
-        hi ^= vhi;
-    }
-    (hi, lo)
-}
+mod frobenius;
 
-// ---------------- Frobenius (precomputed GF(2)-linear map) ----------------
-
-use std::sync::OnceLock;
-
-/// squaring row images: sq_image[j] = (x^j)^2 in GF(2^128); frob1(v) = XOR of sq_image[j] over set bits j of v.
-fn sq_images() -> &'static [u128; 128] {
-    static IMAGES: OnceLock<[u128; 128]> = OnceLock::new();
-    IMAGES.get_or_init(|| {
-        let mut images = [0u128; 128];
-        for j in 0..128usize {
-            let xj = 1u128 << j;
-            images[j] = mul_clmul(xj, xj).0;
-        }
-        images
-    })
-}
-
-/// Apply the GF(2)-linear squaring map x -> x^2.
-#[inline]
-pub fn frob1(v: u128) -> u128 {
-    let images = sq_images();
-    let mut acc = 0u128;
-    let mut m = v;
-    while m != 0 {
-        let j = m.trailing_zeros() as usize;
-        acc ^= images[j];
-        m &= m - 1;
-    }
-    acc
-}
-
-/// Apply x -> x^(2^k).
-pub fn frobenius(v: u128, k: u32) -> u128 {
-    let mut x = v;
-    for _ in 0..k {
-        x = frob1(x);
-    }
-    x
-}
+#[cfg(test)]
+mod naive;
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// Fully naive bit-by-bit schoolbook multiply + reduction (independent reference).
-    fn naive_gf_mul(a: u128, b: u128) -> u128 {
-        let mut lo = 0u128;
-        let mut hi = 0u128;
-        for i in 0..128 {
-            if (a >> i) & 1 == 1 {
-                for j in 0..128 {
-                    if (b >> j) & 1 == 1 {
-                        if i + j < 128 {
-                            lo ^= 1u128 << (i + j);
-                        } else {
-                            hi ^= 1u128 << (i + j - 128);
-                        }
-                    }
-                }
-            }
-        }
-        for bit in (0..127).rev() {
-            if (hi >> bit) & 1 == 1 {
-                hi ^= 1u128 << bit;
-                for p in 0..8 {
-                    if (POLY >> p) & 1 == 1 {
-                        let t = bit + p;
-                        if t < 128 {
-                            lo ^= 1u128 << t;
-                        } else {
-                            hi ^= 1u128 << (t - 128);
-                        }
-                    }
-                }
-            }
-        }
-        assert_eq!(hi, 0);
-        lo
-    }
-
-    #[test]
-    fn mul_matches_naive() {
-        let mut x = 0xdeadbeefu64 as u128;
-        let mut y = 0xcafef00du64 as u128;
-        for i in 0..96 {
-            let got = K(x).mul(K(y)).0;
-            let want = naive_gf_mul(x, y);
-            assert_eq!(got, want, "case {i}: {x:032x} * {y:032x}");
-            x = x.wrapping_mul(0x9E3779B97F4A7C15).wrapping_add(0x1234_0000_0000_0001);
-            y = y.wrapping_mul(0xBF58476D1CE4E5B9).wrapping_add(0x5678_0000_0000_0001);
-            x |= (i as u128) << 100;
-            y |= (i as u128) << 90;
+    fn rng() -> impl FnMut() -> u128 {
+        let mut s = 0x9E3779B97F4A7C15u128;
+        move || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
         }
     }
 
     #[test]
-    fn top_bit_mul() {
-        let a = 1u128 << 127;
-        assert_eq!(K(a).mul(K(a)).0, naive_gf_mul(a, a));
+    fn basics() {
+        assert_eq!(K::ONE.mul(K::ONE), K::ONE);
+        assert_eq!(K::from_u64(3).mul(K::from_u64(5)), K::from_u64(0xf));
+        assert_eq!(K(2).square(), K(4));
+        // x^127 * x = x^128 ≡ 0x87 (reduction path)
+        assert_eq!(K(1u128 << 127).mul(K(2)), K(0x87));
+        // x^64 * x^64 = x^128 ≡ 0x87
+        assert_eq!(K(1u128 << 64).square(), K(0x87));
+        // x^127 alone is untouched by the reduction
+        assert_eq!(K(1u128 << 127).mul(K(1)), K(1u128 << 127));
+        // 1 + x is invertible; (1+x)^2 = 1 + x^2
+        let px = K(3);
+        assert_eq!(px.square(), K(5));
+    }
+
+    #[test]
+    fn field_axioms_random() {
+        let mut next = rng();
+        for _ in 0..300 {
+            let (a, b, c) = (K(next()), K(next()), K(next()));
+            assert_eq!(a.mul(b), b.mul(a));
+            assert_eq!(a.mul(b.mul(c)), a.mul(b).mul(c));
+            assert_eq!(a.mul(b.add(c)), a.mul(b).add(a.mul(c)));
+            assert_eq!(a.add(b), b.add(a));
+            assert_eq!(a.mul(K::ONE), a);
+        }
     }
 
     #[test]
     fn inv_roundtrip() {
-        let mut s = 0x1234_5678_9abc_def0u128;
-        for _ in 0..6 {
-            if s != 0 {
-                let k = K(s);
-                assert_eq!(k.mul(k.inv()), K::ONE, "inv failed for {s:032x}");
+        let mut next = rng();
+        for _ in 0..80 {
+            let a = K(next());
+            if a.is_zero() {
+                continue;
             }
-            s = s.rotate_left(17) ^ 0x51ed_270b_dead_beef;
+            assert_eq!(a.mul(a.inv()), K::ONE);
+        }
+        assert_eq!(K::ZERO.try_inv(), None);
+    }
+
+    #[test]
+    fn itoh_tsujii_matches_pow() {
+        let mut next = rng();
+        for _ in 0..200 {
+            let a = K(next());
+            if a.is_zero() {
+                continue;
+            }
+            // a^(2^128-2) via plain square-and-multiply is the reference.
+            let want = a.pow_bits(!0u128 - 1);
+            assert_eq!(a.try_inv(), Some(want), "a={:?}", a);
+            assert_eq!(a.mul(want), K::ONE);
+        }
+        // Edges: small and boundary elements.
+        for v in [1u128, 2, 3, 0x87, 1 << 63, 1 << 127, !0u128] {
+            let a = K(v);
+            assert_eq!(a.try_inv(), Some(a.pow_bits(!0u128 - 1)), "v={v:#x}");
+        }
+        assert_eq!(K::ZERO.try_inv(), None);
+    }
+
+    #[test]
+    fn frobenius_is_field_hom() {
+        let mut next = rng();
+        for _ in 0..30 {
+            let (a, b) = (K(next()), K(next()));
+            assert_eq!(a.add(b).frob(1), a.frob(1).add(b.frob(1)));
+            assert_eq!(a.mul(b).frob(1), a.frob(1).mul(b.frob(1)));
+            assert_eq!(a.frob(3).frob(5), a.frob(8));
+            assert_eq!(a.frob(128), a);
         }
     }
 
     #[test]
-    fn frobenius_is_field_auto() {
-        let a = K(0x0f0f_0f0f_0f0f_0f0f_1234_5678_9abc_def0);
-        let b = K(0xf00f_f00f_f00f_f00f_0fed_cba9_8765_4321);
-        for k in [1u32, 2, 3, 7, 64, 127] {
-            let fa = a.frob(k);
-            let fb = b.frob(k);
-            assert_eq!(fa.mul(fb), a.mul(b).frob(k), "frob {k} mult-hom");
-            assert_eq!(fa.add(fb), a.add(b).frob(k), "frob {k} add-hom");
-            assert_eq!(a.frob(127).frob(1), a, "frob^128 = id");
-        }
-        // squaring consistency with mul
-        assert_eq!(K(frob1(a.0)), a.square());
+    fn serialization_roundtrip() {
+        let a = K(0x0123_4567_89AB_CDEF_FEED_CAFE_9876_5432);
+        assert_eq!(K::from_canonical_bytes(a.canonical_bytes()), a);
+        assert_eq!(a.canonical_bytes()[0], 0x32);
+        assert_eq!(a.canonical_bytes().len(), 16);
     }
 
     #[test]
-    fn bits_roundtrip() {
-        let k = K(0x8000_0000_0000_0000_0000_0000_0000_00ff);
-        assert_eq!(K::from_bits(&k.to_bits()), k);
-        assert_eq!(K::from_bits(&[0u8; 128]), K::ZERO);
-        assert_eq!(K::from_bool(true), K::ONE);
-        assert_eq!(K::from_u64(u64::MAX).0, 0xffff_ffff_ffff_ffff);
+    fn clmul64_reference() {
+        // (1 + x) * (1 + x) = 1 + x^2 carry-lessly
+        assert_eq!(clmul64(0b11, 0b11), 0b101);
+        // x^63 * x^63 = x^126
+        assert_eq!(clmul64(1u64 << 63, 1u64 << 63), 1u128 << 126);
+    }
+
+    #[test]
+    fn clmul_dispatch_matches_portable() {
+        // Edge cases: all pairs over small, boundary and patterned values.
+        let edges = [
+            0u128,
+            1,
+            2,
+            3,
+            0x87,
+            1 << 63,
+            (1u128 << 63) + 1,
+            1 << 64,
+            (1u128 << 64) - 1,
+            1 << 127,
+            !0u128,
+            !0u128 ^ 1,
+            0xdead_beef_cafe_f00d << 64,
+        ];
+        for &a in &edges {
+            for &b in &edges {
+                assert_eq!(K(a).mul(K(b)), K(mul_portable(a, b)), "a={a:#x} b={b:#x}");
+            }
+        }
+        // 2000 random pairs.
+        let mut next = rng();
+        for _ in 0..2000 {
+            let (a, b) = (next(), next());
+            assert_eq!(K(a).mul(K(b)), K(mul_portable(a, b)), "a={a:#x} b={b:#x}");
+        }
     }
 }
