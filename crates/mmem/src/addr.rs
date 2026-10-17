@@ -27,7 +27,7 @@
 // address-bit claims.
 
 use crate::dep::field::{add, mul, K};
-use crate::dep::mle::eval_mle;
+use crate::dep::mle::{eq, eq_table, eval_mle};
 use crate::dep::sumcheck::{
     prove, verify, Factor, Product, SumcheckInstance, SumcheckProof, TableFactor,
 };
