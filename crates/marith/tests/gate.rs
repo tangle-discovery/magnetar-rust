@@ -347,3 +347,25 @@ fn gate_coverage_extra() {
     let elf = build_test_elf(0x1000, &segs);
     gate("coverage-extra", elf);
 }
+
+#[test]
+fn trace_deterministic() {
+    let prog = code(&[
+        addi(A7, X0, 93),
+        addi(A1, X0, 7),
+        addi(A1, A1, 1),
+        addi(A0, X0, 0),
+        ECALL,
+    ]);
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, prog)]);
+    let prog = load(&elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    let mut recs = Vec::new();
+    run_micro_with(&prog, &exp, input32(), 16, &mut |r| recs.push(r.clone())).unwrap();
+    let l1 = marith::layout::Layout::new(4, 30, 4);
+    let t1 = build_trace(&recs, &input32(), l1.clone());
+    let t2 = build_trace(&recs, &input32(), l1);
+    assert_eq!(t1.w_bits, t2.w_bits);
+    assert_eq!(t1.aux.oh_rs1, t2.aux.oh_rs1);
+    assert_eq!(t1.aux.inc_ram, t2.aux.inc_ram);
+}
