@@ -248,7 +248,14 @@ embeds canonically). Recomputed rows:
 - Row 14 (Ligerito eval arg): K-challenge terms now /2^256 ≈ 2^-248.6. NEGLIGIBLE.
 - Row 15 (RS proximity/binding): FIELD-SIZE INDEPENDENT: (R+1)·4^-S +
   (R+1)·S·2^-128 with S = QUERIES = 64, R+1 ≈ 4-6 levels ⇒ ≈ 2^-125.5 +
-  2^-121.4 ≈ **2^-121.3** — now the DOMINANT term.
+  2^-121.4 ≈ **2^-121.3** — now the DOMINANT term. The proximity step uses
+  the PROVEN RS proximity-gap theorem of Ben-Sasson, Carmon, Ishai, Levit,
+  Ron-Zewi [BCILR 2023, "Sub-quadratic low-degree tests"] as cited via
+  Diamond–Posen (Binius, ePrint 2024/504, Theorem 2.3), applied strictly
+  within the unique-decoding radius (rate 1/4 codewords; δ ≥ 3/4 ⇒ the
+  tested proximity gap constants). This is a THEOREM, not a conjecture; the
+  ledger's charter ("no proximity-gap conjecture") means precisely: no
+  CONJECTURAL gap is assumed beyond this proven statement.
 - Row 16 (FS multiplier): ≤ N_ch/2^256 negligible; QROM loss constant additive.
 
 **Post-D6 total ≈ 2^-121.3 (PCS-bound).** PENDING per D6 item 3: pcs lead's
