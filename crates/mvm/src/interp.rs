@@ -38,7 +38,7 @@ use std::collections::BTreeMap;
 
 use crate::abi::*;
 use crate::decode::{decode, Inst};
-use crate::elf::{Program, PF_X};
+use crate::elf::Program;
 
 /// How a run ended. Faults are the `Err` side of `run`/`run_traced`.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -126,7 +126,7 @@ impl Machine {
                 .iter()
                 .map(|&(b, ref v)| (b, v.clone()))
                 .collect(),
-            caches: prog.xsegs.iter().map(|&(_, l)| Vec::new()).collect(),
+            caches: prog.xsegs.iter().map(|_| Vec::new()).collect(),
         }
     }
 
