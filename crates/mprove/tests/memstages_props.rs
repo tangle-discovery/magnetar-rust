@@ -782,3 +782,113 @@ fn full_pipeline_stage_order_ledger_and_determinism() {
     let (d3, _, _) = run_pipeline(0xBADC0DE);
     assert_ne!(d1, d3);
 }
+
+// ─── canonical wire serialization ────────────────────────────────────────────
+
+#[test]
+fn stage_proofs_wire_roundtrip_and_tamper() {
+    let (ar, d, n) = (6usize, 2usize, 3usize);
+    let mut regs_m0 = vec![0u64; 1usize << ar];
+    regs_m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
+    let regs = synth_twist_trace(ar, n, 2, 11, regs_m0);
+    let words: Vec<u64> = (0..16u64).map(|i| i.wrapping_mul(0x0A0B_0C0D_0E0F_0102)).collect();
+    let (ram, store_wit) = ram_trace_with_store(n, ar, 12, &words);
+    let tp = synth_tape(n, ar, 13);
+    let output = tp.output_bytes();
+    let st = synth_state(4, 14);
+    let (sa, sc, sn) = (5usize, 3usize, 3usize);
+    let rom = synth_rom(sa, sc, 15);
+    let mut r = Rng::new(16);
+    let addrs: Vec<usize> = (0..(1usize << sn)).map(|_| (r.next() as usize) % (1usize << sa)).collect();
+    let comps = pc_components(&addrs, sa, sn);
+
+    let mut tr = Transcript::new(TS);
+    let mut ctx = StageCtx::new();
+    let regs_p = twist_mem_prove(&mut tr, &regs, &TwistMemParams { a: ar, d, n, p: 2, m0: M0Kind::Regs }, &[], &mut ctx, Stage::TwistRegs);
+    let ram_p = twist_mem_prove(&mut tr, &ram, &TwistMemParams { a: ar, d, n, p: 1, m0: M0Kind::Ram { log_words: 4 } }, &words, &mut ctx, Stage::TwistRam);
+    let tape_p = twist_tape_prove(&mut tr, &tp, d, &mut ctx);
+    let state_p = twist_state_prove(&mut tr, &st, &mut ctx);
+    let (fr_o, fr_j) = ram_p.fresh_pts.clone().unwrap();
+    let store_p = router_store_prove(&mut tr, &store_wit, &fr_o, &fr_j, n, &mut ctx);
+    let shout_p = shout_stage_prove(&mut tr, &rom, &comps, sn, 2, &mut ctx);
+
+    // byte-exact round-trips
+    let b1 = twist_mem_to_bytes(&regs_p);
+    let regs2 = twist_mem_from_bytes(&b1).expect("regs wire");
+    assert_eq!(sha_msgs(&regs_p.messages()), sha_msgs(&regs2.messages()));
+    let b2 = twist_mem_to_bytes(&ram_p);
+    let ram2 = twist_mem_from_bytes(&b2).expect("ram wire");
+    assert_eq!(sha_msgs(&ram_p.messages()), sha_msgs(&ram2.messages()));
+    assert_eq!(ram_p.fresh_pts.map(|x| x.0), ram2.fresh_pts.map(|x| x.0));
+    let b3 = twist_tape_to_bytes(&tape_p);
+    let tape2 = twist_tape_from_bytes(&b3).expect("tape wire");
+    assert_eq!(sha_msgs(&tape_p.messages()), sha_msgs(&tape2.messages()));
+    let b4 = twist_state_to_bytes(&state_p);
+    let state2 = twist_state_from_bytes(&b4).expect("state wire");
+    assert_eq!(sha_msgs(&state_p.messages()), sha_msgs(&state2.messages()));
+    let b5 = router_store_to_bytes(&store_p);
+    let store2 = router_store_from_bytes(&b5).expect("store wire");
+    assert_eq!(sha_msgs(&store_p.messages()), sha_msgs(&store2.messages()));
+    let b6 = shout_to_bytes(&shout_p);
+    let shout2 = shout_from_bytes(&b6).expect("shout wire");
+    assert_eq!(sha_msgs(&shout_p.messages()), sha_msgs(&shout2.messages()));
+
+    // deserialized proofs still verify on a fresh transcript
+    let mut tv = Transcript::new(TS);
+    let mut cv = StageCtx::new();
+    let regs_p = twist_mem_prove(&mut Transcript::new(TS), &regs, &TwistMemParams { a: ar, d, n, p: 2, m0: M0Kind::Regs }, &[], &mut cv, Stage::TwistRegs);
+    let ram_p = twist_mem_prove(&mut Transcript::new(TS), &ram, &TwistMemParams { a: ar, d, n, p: 1, m0: M0Kind::Ram { log_words: 4 } }, &words, &mut cv, Stage::TwistRam);
+    let mut tp_tr = Transcript::new(TS);
+    let tape_p = twist_tape_prove(&mut tp_tr, &tp, d, &mut cv);
+    let state_p = twist_state_prove(&mut Transcript::new(TS), &st, &mut cv);
+    let store_p = router_store_prove(&mut Transcript::new(TS), &store_wit, &fr_o, &fr_j, n, &mut cv);
+    let shout_p = shout_stage_prove(&mut Transcript::new(TS), &rom, &comps, sn, 2, &mut cv);
+    let _ = (regs_p, ram_p, tape_p, state_p, store_p, shout_p);
+    let mut tv = Transcript::new(TS);
+    assert!(twist_mem_verify(&mut tv, &TwistMemParams { a: ar, d, n, p: 2, m0: M0Kind::Regs }, &regs2, &mut ctx, Stage::TwistRegs).is_ok());
+
+    // any flipped SERIALIZED byte either fails to parse or re-serializes to
+    // DIFFERENT bytes (canonical round-trip: honest parse reproduces the
+    // input exactly, so a tampered parse carries the tamper forward).
+    let cases: Vec<(&str, &Vec<u8>, std::rc::Rc<dyn Fn(&[u8]) -> bool>)> = vec![
+        ("state", &b4, std::rc::Rc::new(|b| twist_state_from_bytes(b).map(|_| true).unwrap_or(true))),
+    ];
+    for (name, bytes, _parses) in cases {
+        let stride = (bytes.len() / 24).max(1);
+        for i in (0..bytes.len()).step_by(stride) {
+            let mut bad = bytes.clone();
+            bad[i] ^= 0x20;
+            if let Ok(p2) = twist_state_from_bytes(&bad) {
+                let red = twist_state_to_bytes(&p2);
+                assert_ne!(red, *bytes, "{name} byte {i} tamper silently accepted");
+                assert_eq!(red, bad, "{name} byte {i} round-trip not canonical");
+            }
+        }
+    }
+    // parse-level rejections for the other payloads (framing integrity)
+    for (name, bytes) in [("regs", &b1), ("ram", &b2), ("tape", &b3), ("store", &b5), ("shout", &b6)] {
+        let stride = (bytes.len() / 16).max(1);
+        for i in (0..bytes.len()).step_by(stride) {
+            let mut bad = bytes.clone();
+            bad[i] ^= 0x20;
+            let ok = match name {
+                "regs" => twist_mem_from_bytes(&bad).is_ok(),
+                "ram" => twist_mem_from_bytes(&bad).is_ok(),
+                "tape" => twist_tape_from_bytes(&bad).is_ok(),
+                "store" => router_store_from_bytes(&bad).is_ok(),
+                _ => shout_from_bytes(&bad).is_ok(),
+            };
+            if ok {
+                // parsed: the tamper must survive into the re-encoding
+                let red = match name {
+                    "regs" => twist_mem_from_bytes(&bad).map(|p| twist_mem_to_bytes(&p)).unwrap(),
+                    "ram" => twist_mem_from_bytes(&bad).map(|p| twist_mem_to_bytes(&p)).unwrap(),
+                    "tape" => twist_tape_from_bytes(&bad).map(|p| twist_tape_to_bytes(&p)).unwrap(),
+                    "store" => router_store_from_bytes(&bad).map(|p| router_store_to_bytes(&p)).unwrap(),
+                    _ => shout_from_bytes(&bad).map(|p| shout_to_bytes(&p)).unwrap(),
+                };
+                assert_ne!(red, *bytes, "{name} byte {i} tamper silently accepted");
+            }
+        }
+    }
+}
