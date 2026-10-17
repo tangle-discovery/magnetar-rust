@@ -858,3 +858,4 @@ mod more_tests {
         assert!(!verify(&params, &cm, &r2, v2, &proof, &mut vtr));
     }
 }
+
