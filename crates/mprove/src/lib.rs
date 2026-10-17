@@ -12,6 +12,7 @@ pub mod pcs;
 pub mod preprocess;
 pub mod protocol3;
 pub mod ledger;
+pub mod memstages;
 pub mod protocol;
 pub mod wire;
 
