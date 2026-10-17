@@ -157,3 +157,31 @@ multiplier (≤ N_ch) multiplies the summed knowledge errors of rows 1–15 in t
 overall budget `ε_stat + ε_PCS + FS loss`; if the end-to-end claim must absorb
 it at 120 bits, the GF(2^256) tower step is the reserved remedy
 (ARCHITECTURE.md, soundness ledger).
+
+**Registry check (post-merge, honest worst-case re-evaluation).** marith's
+layout registry (crates/marith/src/layout.rs, M2 state) fixes
+Nc = 14 components in G: 5 direct segments (alu, flags, store_copy, lowbits,
+tape) + 9 auxiliary vectors (oh.rs1, oh.rs2, oh.rd, oh.ramr, oh.ramw,
+inc.regs, inc.ram, oh.tape, inc.tape). Conservative row-12 budget at n = 17:
+(237 + 14)·2^−128 = 251 ≤ 256 ✓ (margin 5 units, 2%); sharp bound unchanged
+at 238. However, the registry's PROVISIONAL widths (aligned total
+512+64+128+8+128 = 840 direct + 296 aux = 1136 bits/cycle → column space
+2^11) put the packed witness at T = 2^20 at l = 31, l′ = 24, i.e.
+**n = 24**, beyond the n = 17 planning anchor above. Rows 12–15 there
+(dims [(18,6),(15,3)], R = 1, μ0 = 18, S = 64, l = 31, l′ = 24):
+- conservative counting: row 12: 62+14 = 76; row 13: 50; row 14: 36+128+3 =
+  167; row 15: 2+128 = 130 → **423·2^−128 ≈ 2^−119.3 > 2^−120**;
+- sharpest honest counting (row-12 linear form 1/|K|, SHA-256 collision as a
+  single global 2^−128 resource, queries 2·4^−64 = 2 units):
+  63 + 50 + 167 + 3 = **283·2^−128 ≈ 2^−119.9 > 2^−120**.
+No choice of S repairs it: conservative, the S-linear field terms alone give
+169 + 4S ≥ 417 for S ≥ 62; sharp, 155 + 2S ≤ 256 forces S ≤ 49, but then the
+query term 2·4^−S ≥ 2^30 units explodes. Per ARCHITECTURE.md (soundness
+ledger) this is the director's decision point at T > 2^14-scale traces with
+the provisional widths: (i) raise challenges to the GF(2^256) tower step
+(every /|K| term above drops to the 2^−256 scale; S = 64 then has ~128 bits of
+margin), (ii) slim the provisional widths (the 320-bit alu block is flagged
+provisional in layout.rs), or (iii) declare the reached level honestly in
+magnetar.json (≈ 119.9 bits at n = 24 under the sharpest counting). The
+n = 17 statement (238·2^−128 ≤ 2^−120) is unaffected; S = 64 and the dims
+schedule remain the optimal choices at every n either way.
