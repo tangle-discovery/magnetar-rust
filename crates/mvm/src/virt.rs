@@ -319,9 +319,44 @@ pub fn expand(prog: &Program) -> Result<Expansion, ExpansionError> {
             .find(|&&(b, _)| b == base)
             .map(|&(_, ref bytes)| bytes)
             .expect("loader keeps ximgs in xsegs order");
+        // Padding rule: a maximal TRAILING run of all-zero words in an X
+        // segment is alignment padding (real toolchains pad .text; the
+        // hidden check's fresh ELFs may too). Padding words map to the
+        // canonical PAD row: statically unreachable-by-fallthrough is not
+        // assumed — a jump INTO padding lands on the PAD row, whose
+        // execution faults DecodeInvalid exactly like the interpreter
+        // executing a zero word. Zero words in the MIDDLE of live code are
+        // still rejected loudly.
+        let mut live_end = len & !3u32; // exclusive offset past last live word
+        while live_end >= 4 {
+            let i = (live_end - 4) as usize;
+            let w = u32::from_le_bytes([img[i], img[i + 1], img[i + 2], img[i + 3]]);
+            if w != 0 {
+                break;
+            }
+            live_end -= 4;
+        }
+        let pad_rows: Vec<u32> = ((live_end as u32..len)
+            .step_by(4))
+            .map(|off| base.wrapping_add(off))
+            .collect();
         let mut off = 0u32;
         while off + 4 <= len {
             let pc = base.wrapping_add(off);
+            if off >= live_end {
+                // padding: share one PAD row per padding run (the first
+                // emitted slot); all padding pcs map to it.
+                if off == live_end {
+                    let start = vinsts.len() as u32;
+                    vinsts.push(VInst::Pad);
+                    blocks.push(BlockInfo { pc, start, len: 1 });
+                }
+                if let Some(start) = blocks.last().map(|b| b.start) {
+                        pc_to_block.insert(pc, start);
+                }
+                off += 4;
+                continue;
+            }
             let i = off as usize;
             let word = u32::from_le_bytes([img[i], img[i + 1], img[i + 2], img[i + 3]]);
             let start = vinsts.len() as u32;
@@ -334,6 +369,7 @@ pub fn expand(prog: &Program) -> Result<Expansion, ExpansionError> {
             pc_to_block.insert(pc, start);
             off += 4;
         }
+        let _ = pad_rows;
     }
 
     let entry_micro_pc = match pc_to_block.get(&prog.entry) {

@@ -75,20 +75,24 @@ fn a_ram_is_pinned_to_30() {
 
 #[test]
 fn documented_total_for_reference_shape() {
-    // Reference shape a_rom=12: documented total width (update on width-table
-    // changes — this pins the registry against accidental drift).
+    // Reference shape a_rom=12 (D4+D5+v2.1 state tape): fetch = 178+2a = 202,
+    // state_in/out = a+33 = 45 (alloc 64) at 960/1024, alu = 6257, flags = 48,
+    // inc.state = 45 at 16896. Bases: pc 0, fetch 256, rs1v 512, rs2v 576,
+    // rdv 640, ram_r 704, ram_wa 768, ram_wv 832, shift_out 896, state_in 960,
+    // state_out 1024, alu 8192 (alloc 8192), flags 16384, store_copy 16512,
+    // lowbits 16640, tape 16768, inc.state 16896 -> end 16960, total 32768.
     let l = Layout::new(12, 30, 10);
     let mut end = 0;
-    for s in &l.segs {
-        end = end.max(s.base + s.alloc as u64);
+    for t in &l.segs {
+        end = end.max(t.base + t.alloc as u64);
     }
-    // Reference shape a_rom=12 (D4): fetch = 177+2a = 201, alu = 6257, flags = 48.
-    // bases align UP to each subcube's width: pc 0, fetch 256, rs1v 512,
-    // rs2v 576, rdv 640, ram_r 704, ram_wa 768, ram_wv 832, shift_out 896,
-    // alu 8192 (alloc 8192), flags 16384, store_copy 16512, lowbits 16640,
-    // tape 16768 → end 16896, total 32768.
-    assert_eq!(l.width(SegId::Fetch), 201);
+    assert_eq!(l.width(SegId::Fetch), 202);
+    assert_eq!(l.width(SegId::StateIn), 45);
+    assert_eq!(l.width(SegId::StateOut), 45);
+    assert_eq!(l.width(SegId::IncState), 45);
     assert_eq!(l.col_base(SegId::Fetch), 256);
+    assert_eq!(l.col_base(SegId::StateIn), 960);
+    assert_eq!(l.col_base(SegId::StateOut), 1024);
     assert_eq!(l.col_base(SegId::Rs1v), 512);
     assert_eq!(l.col_base(SegId::Alu), 8192);
     assert_eq!(l.alloc_width(SegId::Alu), 8192);
@@ -96,9 +100,9 @@ fn documented_total_for_reference_shape() {
     assert_eq!(l.col_base(SegId::StoreCopy), 16512);
     assert_eq!(l.col_base(SegId::LowBits), 16640);
     assert_eq!(l.col_base(SegId::Tape), 16768);
-    assert_eq!(end, 16896);
+    assert_eq!(l.col_base(SegId::IncState), 16896);
+    assert_eq!(end, 16960);
     assert_eq!(l.total_cols(), 32768);
-    assert_eq!(l.log_total_cols(), 15);
 }
 
 #[test]

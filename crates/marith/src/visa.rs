@@ -91,10 +91,11 @@ pub mod ecall_kind {
 }
 
 /// Relative offsets inside the fetch segment = the ROM row serialization of
-/// docs §2 (D4): class[16] rd[6] rs1[6] rs2[6] imm[64] npc_nt[a] npc_t[a]
+/// docs §2 (D4+D5): class[16] rd[6] rs1[6] rs2[6] imm[64] npc_nt[a] npc_t[a]
 /// hlo[16] hhi[16] width[2] op[4] cond[3] ldk[3] jalr_sub[2] retire[1]
-/// pc[32]; total width 177 + 2·a (sel_snap dropped in D4; the RSEL selector
-/// reads the tmp cell through the rs2 port).
+/// pc[32] is_block_head[1]; total width 178 + 2·a (sel_snap dropped in D4;
+/// the RSEL selector reads the tmp cell through the rs2 port; D5 adds the
+/// is_block_head MSB consumed by the memory lead's gated by-pc instance).
 #[derive(Clone, Copy, Debug)]
 pub struct FetchOfs {
     pub class: u32,
@@ -113,6 +114,7 @@ pub struct FetchOfs {
     pub jalr_sub: u32,
     pub retire: u32,
     pub pc: u32,
+    pub is_block_head: u32,
     pub width_total: u32,
 }
 
@@ -136,7 +138,8 @@ impl FetchOfs {
             jalr_sub: 142 + 2 * a,
             retire: 144 + 2 * a,
             pc: 145 + 2 * a,
-            width_total: 177 + 2 * a,
+            is_block_head: 177 + 2 * a,
+            width_total: 178 + 2 * a,
         }
     }
 }
@@ -344,8 +347,9 @@ mod tests {
             assert_eq!(f.ldk + 3, f.jalr_sub);
             assert_eq!(f.jalr_sub + 2, f.retire);
             assert_eq!(f.retire + 1, f.pc);
-            assert_eq!(f.pc + 32, f.width_total);
-            assert_eq!(f.width_total, 177 + 2 * a);
+            assert_eq!(f.pc + 32, f.is_block_head);
+            assert_eq!(f.is_block_head + 1, f.width_total);
+            assert_eq!(f.width_total, 178 + 2 * a);
         }
     }
 
