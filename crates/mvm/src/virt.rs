@@ -376,6 +376,9 @@ fn build_rows(vinsts: &[VInst], blocks: &[BlockInfo], a_rom: u32) -> Vec<RomRow>
             let mut r = RomRow::zeroed(v.class());
             r.pc = blk.pc;
             r.retire = last;
+            // D5: every block head (first row of an RV64I instruction's
+            // block) carries the block-head flag.
+            r.is_block_head = k == 0;
             let (nt, t) = match v {
                 VInst::Branch { imm, pc, .. } | VInst::Jal { imm, pc, .. } => {
                     let target = pc.wrapping_add(*imm as u32);
