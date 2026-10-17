@@ -74,15 +74,23 @@ pub fn compress_word(r_o: &[K], v: u64) -> K {
     acc
 }
 
+/// Registers instance (director D2, v2.1): 64 cells — architectural x0..x31 =
+/// cells 0..31, tmp = cell 32 (every architectural write with rd=x0 stores into
+/// tmp; the circuit forces architectural x0 reads to 0), cells 33..63 unused.
+/// One-hot components span 6 address bits (K=64, a=6, p=2 reads + 1 write).
+pub const REG_CELLS: usize = 64;
+pub const REG_ADDR_BITS: usize = 6;
+pub const REG_TMP_INDEX: usize = 32;
+
 /// Registers M0 (verifier-evaluable): all zero except sp (x2) = 0xfffff000.
 pub const REG_SP_WORD: u64 = 0xffff_f000;
 pub const REG_SP_INDEX: usize = 2;
 
-/// M̂0 for the register file at (r_k ∈ K^5, r_o ∈ K^64):
-/// eq(r_k, e_2)·⟨r_o, 0xfffff000⟩.
+/// M̂0 for the register file at (r_k ∈ K^6, r_o ∈ K^64):
+/// eq(r_k, e_2)·⟨r_o, 0xfffff000⟩ (tmp and unused cells start zero).
 pub fn m0_regs(r_k: &[K], r_o: &[K]) -> K {
-    debug_assert_eq!(r_k.len(), 5);
-    let sel: Vec<K> = (0..5)
+    debug_assert_eq!(r_k.len(), REG_ADDR_BITS);
+    let sel: Vec<K> = (0..REG_ADDR_BITS)
         .map(|i| K::from(((REG_SP_INDEX >> i) & 1) as u8))
         .collect();
     mul(eq(r_k, &sel), compress_word(r_o, REG_SP_WORD))
@@ -511,13 +519,13 @@ mod tests {
     #[test]
     fn m0_regs_closed_form_matches_table() {
         let mut ch = RngSource::new(1);
-        let r_k: Vec<K> = (0..5).map(|_| ch.challenge_field()).collect();
+        let r_k: Vec<K> = (0..REG_ADDR_BITS).map(|_| ch.challenge_field()).collect();
         let r_o: Vec<K> = (0..ELL).map(|_| ch.challenge_field()).collect();
         // brute force: Σ_{k,o} eq(r_k,k)eq(r_o,o) M0(k,o)
         let wts = word_weights(&r_o);
         let mut want: K = 0;
-        for k in 0..32usize {
-            let sel: Vec<K> = (0..5).map(|i| K::from(((k >> i) & 1) as u8)).collect();
+        for k in 0..REG_CELLS {
+            let sel: Vec<K> = (0..REG_ADDR_BITS).map(|i| K::from(((k >> i) & 1) as u8)).collect();
             let e = eq(&r_k, &sel);
             let word = if k == REG_SP_INDEX { REG_SP_WORD } else { 0 };
             let mut cw: K = 0;
