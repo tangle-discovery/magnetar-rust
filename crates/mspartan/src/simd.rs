@@ -6,9 +6,10 @@
 
 use crate::r1cs::R1cs;
 use crate::{dom, ChallengeSource, ScBridge, SpartanError};
+use mfield::tower256::F256;
 use mfield::K;
 use msumcheck::{SumcheckBuilder, SumcheckVerifier};
-use mpoly::{eq_points, eq_table, mle_eval};
+use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
 
 /// SIMD R1CS: `base` applied to q = 2^log_q instance-witness pairs.
 #[derive(Clone, Debug)]
@@ -20,37 +21,40 @@ pub struct SimdR1cs {
 #[derive(Clone, Debug)]
 pub struct SimdProof {
     /// Outer round polys (4 coeffs each), log_q + log_m of them.
-    pub outer: Vec<Vec<K>>,
+    pub outer: Vec<Vec<F256>>,
     /// Terminal values vA, vB, vC.
-    pub v: [K; 3],
+    pub v: [F256; 3],
     /// Inner round polys (3 coeffs each), log_m of them.
-    pub inner: Vec<Vec<K>>,
+    pub inner: Vec<Vec<F256>>,
     /// vW = W_MLE(rinst, rcol).
-    pub v_w: K,
+    pub v_w: F256,
 }
 
-/// Output claim on the joint witness polynomial W at (rinst, rcol).
+/// Output claim on the joint witness polynomial W at (rinst, rcol); points
+/// and value are F256 (D6).
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct SimdClaim {
-    pub rinst: Vec<K>,
-    pub rcol: Vec<K>,
-    pub value: K,
+    pub rinst: Vec<F256>,
+    pub rcol: Vec<F256>,
+    pub value: F256,
 }
 
-/// eq(rinst, ·)-fold of q equal-length rows: out[j] = Σ_u eq(rinst,u)·rows[u][j].
-pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[K]) -> Vec<K> {
+/// eq(rinst, ·)-fold of q equal-length K rows at the F256 point rinst:
+/// out[j] = Σ_u eq(rinst,u)·rows[u][j] — genuinely F256 (the eq weights are
+/// F256), computed in F256 throughout.
+pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
     let q = rows.len();
     assert_eq!(q, 1usize << rinst.len());
-    let eqt = eq_table(rinst);
+    let eqt = eq_table256(rinst);
     let len = rows[0].len();
     for r in rows {
         assert_eq!(r.len(), len);
     }
-    let mut out = vec![K::ZERO; len];
+    let mut out = vec![F256::ZERO; len];
     for (u, row) in rows.iter().enumerate() {
         let wgt = eqt[u];
         for j in 0..len {
-            out[j] = out[j] + wgt * row[j];
+            out[j] = out[j] + wgt * F256::from_k(row[j]);
         }
     }
     out
@@ -128,18 +132,22 @@ impl SimdR1cs {
     ) -> Result<SimdProof, SpartanError> {
         let n = self.rounds();
         let z = self.z_tables(w_rows, x_rows)?;
-        let tau: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::SIMD_TAU)).collect();
+        let tau: Vec<F256> = (0..n).map(|_| ts.challenge_field256(dom::SIMD_TAU)).collect();
         let [az, bz, cz] = self.block_tables(&z);
-        let eqt = eq_table(&tau);
-        // Outer sum-check over the block-diagonal rows: products [[Az,Bz,eq],[Cz,eq]].
+        let eqt = eq_table256(&tau);
+        // Outer sum-check over the block-diagonal rows: products [[Az,Bz,eq],[Cz,eq]]
+        // over F256 (K tables embedded; eq native F256 per D6).
         // Note: for a cheating prover the outer claim 0 may be false; the
         // protocol runs mechanically and the verifier rejects.
-        let mut eng = SumcheckBuilder::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
+        let mut eng = SumcheckBuilder::new256(vec![
+            vec![embed_table(&az), embed_table(&bz), eqt.clone()],
+            vec![embed_table(&cz), eqt],
+        ]);
         let mut outer = Vec::with_capacity(n);
         let mut rx = Vec::with_capacity(n);
         for _ in 0..n {
             outer.push(eng.round_polynomial());
-            let r = ts.challenge_field(dom::SIMD_OUTER);
+            let r = ts.challenge_field256(dom::SIMD_OUTER);
             eng.bind(r);
             rx.push(r);
         }
@@ -149,31 +157,31 @@ impl SimdR1cs {
         #[cfg(debug_assertions)]
         {
             let [az2, bz2, cz2] = self.block_tables(&z);
-            debug_assert_eq!(v[0], mle_eval(&az2, &rx));
-            debug_assert_eq!(v[1], mle_eval(&bz2, &rx));
-            debug_assert_eq!(v[2], mle_eval(&cz2, &rx));
+            debug_assert_eq!(v[0], mle_eval256(&az2, &rx));
+            debug_assert_eq!(v[1], mle_eval256(&bz2, &rx));
+            debug_assert_eq!(v[2], mle_eval256(&cz2, &rx));
         }
         let (rinst, rrow) = rx.split_at(self.log_q);
         // Step 4 of Construction 1 with the SIMD terminal values.
-        let r = ts.challenge_field(dom::SIMD_R);
+        let r = ts.challenge_field256(dom::SIMD_R);
         let c = v[0] + r * v[1] + r.square() * v[2];
         // eq(rinst,u) folding of the q instances: the inner sum-check runs over
         // the base columns only, against the folded z vector.
         let z_fold = fold_instances(&z, rinst);
         let m_fold = self.base.batched_row_fold(rrow, r);
-        let mut eng2 = SumcheckBuilder::new(vec![vec![m_fold, z_fold]]);
+        let mut eng2 = SumcheckBuilder::new256(vec![vec![m_fold, z_fold]]);
         debug_assert_eq!(eng2.total(), c);
         let mut inner = Vec::with_capacity(self.base.log_m);
         let mut ry = Vec::with_capacity(self.base.log_m);
         for _ in 0..self.base.log_m {
             inner.push(eng2.round_polynomial());
-            let rc = ts.challenge_field(dom::SIMD_INNER);
+            let rc = ts.challenge_field256(dom::SIMD_INNER);
             eng2.bind(rc);
             ry.push(rc);
         }
         // vW = W_MLE(rinst, rcol), rcol = ry[1..].
         let w_fold = fold_instances(w_rows, rinst);
-        let v_w = mle_eval(&w_fold, &ry[1..]);
+        let v_w = fold_table256(&w_fold, &ry[1..]);
         Ok(SimdProof {
             outer,
             v,
@@ -196,19 +204,19 @@ impl SimdR1cs {
         if proof.outer.len() != n || proof.inner.len() != self.base.log_m {
             return Err(SpartanError::BadShape);
         }
-        let tau: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::SIMD_TAU)).collect();
-        let mut sv = SumcheckVerifier::new(K::ZERO, n);
+        let tau: Vec<F256> = (0..n).map(|_| ts.challenge_field256(dom::SIMD_TAU)).collect();
+        let mut sv = SumcheckVerifier::new(F256::ZERO, n);
         for p in &proof.outer {
             sv.round_with(&mut ScBridge { inner: ts }, dom::SIMD_OUTER, p, 3)?;
         }
         let rx = sv.challenges.clone();
         let e = sv.running_claim();
-        let eq_tr = eq_points(&tau, &rx);
+        let eq_tr = eq_points256(&tau, &rx);
         if e != eq_tr * (proof.v[0] * proof.v[1] - proof.v[2]) {
             return Err(SpartanError::OuterTerminalMismatch);
         }
         let (rinst, rrow) = rx.split_at(self.log_q);
-        let r = ts.challenge_field(dom::SIMD_R);
+        let r = ts.challenge_field256(dom::SIMD_R);
         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
         let mut sv2 = SumcheckVerifier::new(c, self.base.log_m);
         for p in &proof.inner {
@@ -225,8 +233,8 @@ impl SimdR1cs {
             .map(|u| self.base.one_x_table(&x_rows[u]))
             .collect();
         let one_x_fold = fold_instances(&one_x_rows, rinst);
-        let vx = mle_eval(&one_x_fold, &ry[1..]);
-        let vz = (K::ONE - ry[0]) * proof.v_w + ry[0] * vx;
+        let vx = fold_table256(&one_x_fold, &ry[1..]);
+        let vz = (F256::ONE - ry[0]) * proof.v_w + ry[0] * vx;
         if e2 != matf * vz {
             return Err(SpartanError::InnerTerminalMismatch);
         }
@@ -244,14 +252,19 @@ mod tests {
     use crate::r1cs::{Mat, SparseMat};
     use crate::XorShift;
     use mfield::K as F;
+    use mfield::tower256::F256;
 
     struct Rec<S> {
         inner: S,
-        log: Vec<F>,
+        log: Vec<F256>,
     }
     impl<S: ChallengeSource> ChallengeSource for Rec<S> {
         fn challenge_field(&mut self, dom: u32) -> F {
-            let k = self.inner.challenge_field(dom);
+            self.inner.challenge_field(dom)
+        }
+
+        fn challenge_field256(&mut self, dom: u32) -> F256 {
+            let k = self.inner.challenge_field256(dom);
             self.log.push(k);
             k
         }
@@ -261,9 +274,16 @@ mod tests {
         F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
     }
 
-    fn eval_coeffs(coeffs: &[F], x: F) -> F {
-        let mut acc = F::ZERO;
-        let mut xp = F::ONE;
+    fn rand_f256(rng: &mut XorShift) -> F256 {
+        F256 {
+            lo: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+            hi: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+        }
+    }
+
+    fn eval_coeffs(coeffs: &[F256], x: F256) -> F256 {
+        let mut acc = F256::ZERO;
+        let mut xp = F256::ONE;
         for &c in coeffs {
             acc = acc + c * xp;
             xp = xp * x;
@@ -271,10 +291,10 @@ mod tests {
         acc
     }
 
-    fn assert_round_msg(coeffs: &[F], evals: &[F], what: &str) {
+    fn assert_round_msg(coeffs: &[F256], evals: &[F256], what: &str) {
         assert_eq!(coeffs.len(), evals.len(), "{what} length");
         for (j, &e) in evals.iter().enumerate() {
-            let xj = F::from_u64(j as u64);
+            let xj = F256::from_k(F::from_u64(j as u64));
             assert_eq!(eval_coeffs(coeffs, xj), e, "{what} at X={j}");
         }
     }
@@ -371,7 +391,7 @@ mod tests {
             }
             let mut point = claim.rinst.clone();
             point.extend_from_slice(&claim.rcol);
-            assert_eq!(claim.value, mle_eval(&flat, &point));
+            assert_eq!(claim.value, mle_eval256(&flat, &point));
         }
     }
 
@@ -424,7 +444,10 @@ mod tests {
         let (w_rows, x_rows) = bit_witnesses(&base, simd.q(), &xor_rows, 9);
         let mut ts = XorShift::new(3);
         let pf = simd.prove(&mut ts, &w_rows, &x_rows).unwrap();
-        let d = F(0x9999_8888_7777_6666_5555_4444_3333_2222);
+        let d = F256 {
+            lo: F(0x9999_8888_7777_6666_5555_4444_3333_2222),
+            hi: F(0x1234_5678_9abc_def0_0fed_cba9_8765_4321),
+        };
 
         let check = |mut p: SimdProof, tweak: &dyn Fn(&mut SimdProof)| {
             tweak(&mut p);
@@ -481,15 +504,18 @@ mod tests {
 
         let z = simd.z_tables(&w_rows, &x_rows).unwrap();
         let [az, bz, cz] = simd.block_tables(&z);
-        let eqt = eq_table(tau);
+        let az = embed_table(&az);
+        let bz = embed_table(&bz);
+        let cz = embed_table(&cz);
+        let eqt = eq_table256(tau);
         let bn = simd.q() * m;
 
         // Outer round-1 message, recomputed directly.
         let mut outer_evals = Vec::new();
         for j in 0..=3u64 {
-            let xj = F::from_u64(j);
-            let om = F::ONE - xj;
-            let mut acc = F::ZERO;
+            let xj = F256::from_k(F::from_u64(j));
+            let om = F256::ONE - xj;
+            let mut acc = F256::ZERO;
             for i in 0..bn / 2 {
                 let azj = az[2 * i] * om + az[2 * i + 1] * xj;
                 let bzj = bz[2 * i] * om + bz[2 * i + 1] * xj;
@@ -501,19 +527,19 @@ mod tests {
         }
         assert_round_msg(&pf.outer[0], &outer_evals, "outer round 1");
         // Outer total is zero by direct cube sum (all instances satisfied).
-        let total: F = (0..bn)
+        let total: F256 = (0..bn)
             .map(|i| eqt[i] * (az[i] * bz[i] - cz[i]))
-            .fold(F::ZERO, |s, v| s + v);
-        assert_eq!(total, F::ZERO);
+            .fold(F256::ZERO, |s, v| s + v);
+        assert_eq!(total, F256::ZERO);
 
         // Inner round-1 message: z folded at rinst, matrices folded at rrow.
         let z_fold = fold_instances(&z, rinst);
         let m_fold = base.batched_row_fold(rrow, rbatch);
         let mut inner_evals = Vec::new();
         for j in 0..=2u64 {
-            let xj = F::from_u64(j);
-            let om = F::ONE - xj;
-            let mut acc = F::ZERO;
+            let xj = F256::from_k(F::from_u64(j));
+            let om = F256::ONE - xj;
+            let mut acc = F256::ZERO;
             for i in 0..m / 2 {
                 let mj = m_fold[2 * i] * om + m_fold[2 * i + 1] * xj;
                 let zj = z_fold[2 * i] * om + z_fold[2 * i + 1] * xj;
@@ -523,15 +549,15 @@ mod tests {
         }
         assert_round_msg(&pf.inner[0], &inner_evals, "inner round 1");
         let c_expect = pf.v[0] + rbatch * pf.v[1] + rbatch.square() * pf.v[2];
-        let inner_total: F = (0..m)
+        let inner_total: F256 = (0..m)
             .map(|i| m_fold[i] * z_fold[i])
-            .fold(F::ZERO, |s, v| s + v);
+            .fold(F256::ZERO, |s, v| s + v);
         assert_eq!(inner_total, c_expect);
 
         // Terminals equal direct MLEs of the block tables at rx.
-        assert_eq!(pf.v[0], mle_eval(&az, rx));
-        assert_eq!(pf.v[1], mle_eval(&bz, rx));
-        assert_eq!(pf.v[2], mle_eval(&cz, rx));
+        assert_eq!(pf.v[0], fold_table256(&az, rx));
+        assert_eq!(pf.v[1], fold_table256(&bz, rx));
+        assert_eq!(pf.v[2], fold_table256(&cz, rx));
     }
 
     #[test]
@@ -587,22 +613,22 @@ mod tests {
         }
         let mut rng = XorShift::new(62);
         for _ in 0..3 {
-            let rinst: Vec<F> = (0..log_q).map(|_| rand_k(&mut rng)).collect();
-            let rrow: Vec<F> = (0..base.log_m).map(|_| rand_k(&mut rng)).collect();
-            let u: Vec<F> = (0..log_q)
-                .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+            let rinst: Vec<F256> = (0..log_q).map(|_| rand_f256(&mut rng)).collect();
+            let rrow: Vec<F256> = (0..base.log_m).map(|_| rand_f256(&mut rng)).collect();
+            let u: Vec<F256> = (0..log_q)
+                .map(|_| F256::from_k(F::from_bool(rng.next_u64() & 1 == 1)))
                 .collect();
-            let y: Vec<F> = (0..base.log_m).map(|_| rand_k(&mut rng)).collect();
+            let y: Vec<F256> = (0..base.log_m).map(|_| rand_f256(&mut rng)).collect();
             // RHS: eq(rinst,u) * A(rrow,y) via the az table of instance u.
             let uv: u64 = u
                 .iter()
                 .enumerate()
-                .map(|(i, &b)| if b == F::ONE { 1u64 << i } else { 0 })
+                .map(|(i, &b)| if b == F256::ONE { 1u64 << i } else { 0 })
                 .sum();
             let inst_az = base.a.matvec(&z[uv as usize]);
-            let m_at = mle_eval(&inst_az, &rrow); // A(rrow, ·) applied to z_u... use matrix eval instead:
+            let m_at = mle_eval256(&inst_az, &rrow); // A z_u evaluated at rrow
             let _ = m_at;
-            let direct = eq_points(&rinst, &u) * base.eval_m(Mat::A, &rrow, &y);
+            let direct = eq_points256(&rinst, &u) * base.eval_m(Mat::A, &rrow, &y);
             // LHS: full-table MLE at (rinst, rrow, u, y).
             let mut point = Vec::new();
             point.extend_from_slice(&rinst);
@@ -610,7 +636,7 @@ mod tests {
             point.extend_from_slice(&u);
             point.extend_from_slice(&y);
             assert_eq!(
-                mle_eval(&flat, &point),
+                mle_eval256(&flat, &point),
                 direct,
                 "block-diagonal identity failed"
             );

@@ -1,25 +1,45 @@
-//! msumcheck — products-of-factors sum-check protocol over GF(2^128).
+//! msumcheck — products-of-factors sum-check protocol over GF(2^256).
 //!
 //! Proves `sum_{b in {0,1}^v} SUM_j PROD_i f_{j,i}(b) = c` for factor tables
-//! `f_{j,i}: Vec<K>` all of length `2^v` (variable 0 = LSB of the index;
-//! rounds proceed variable 0 first; binding `t'[i] = t[2i]*(1-r) + t[2i+1]*r`).
+//! `f_{j,i}` all of length `2^v` (variable 0 = LSB of the index; rounds
+//! proceed variable 0 first; binding `t'[i] = t[2i]*(1-r) + t[2i+1]*r`).
+//!
+//! Per D6 the canonical challenge field is F256 = `mfield::tower256::F256`:
+//! every round polynomial, bind value, total and final claim below is an
+//! F256. Factor tables arrive either as K (witness/table values, embedded at
+//! construction via the canonical `F256::from_k`) or natively as F256 (for
+//! products with genuinely F256 factors, e.g. eq tables over F256
+//! challenges); ALL internal arithmetic is F256.
+//!
 //! The Spartan outer sum-check is products `[[Az,Bz,eq],[Cz,eq]]`, the inner
 //! is `[[m_fold,z_fold]]`, and eq-batching is `[[eq_combined,G]]`.
-//!
-//! [DIV-note] mhash has not landed, so per the contingency the challenge
-//! source is the local `ChallengeSource` trait and the verifier takes
-//! `&mut impl ChallengeSource` instead of `&mut mhash::Transcript`
-//! (question logged in Knowledge).
 
+use mfield::tower256::F256;
 use mfield::K;
 
 pub mod parallel;
 use parallel::{par_bind_chunks, par_fill};
 
-/// Fiat-Shamir challenge source (stand-in for `mhash::Transcript` until it
-/// lands; an adapter impl can be added to this crate afterwards).
+/// Fiat-Shamir challenge source. `challenge_field256` is the D6-canonical
+/// draw used by every prover/verifier here; `challenge_field` is the legacy
+/// K view kept for old callers (for transcript-backed sources it is the low
+/// half of the SAME digest).
 pub trait ChallengeSource {
     fn challenge_field(&mut self, dom: u32) -> K;
+    fn challenge_field256(&mut self, dom: u32) -> F256;
+}
+
+/// mhash transcripts are challenge sources: both views read the same
+/// MAGNETAR-CHAL digest (lo = legacy K), so `challenge_field256(dom).lo ==
+/// challenge_field(dom)` per draw.
+impl ChallengeSource for mhash::Transcript {
+    fn challenge_field(&mut self, dom: u32) -> K {
+        mhash::Transcript::challenge_field(self, dom)
+    }
+
+    fn challenge_field256(&mut self, dom: u32) -> F256 {
+        mhash::Transcript::challenge_field256(self, dom)
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -43,14 +63,15 @@ impl core::fmt::Display for SumcheckError {
 
 impl std::error::Error for SumcheckError {}
 
-/// Prover state: products of factor tables, bound round by round.
+/// Prover state: products of factor tables (embedded to F256), bound round
+/// by round.
 #[derive(Debug)]
 pub struct SumcheckBuilder {
-    products: Vec<Vec<Vec<K>>>,
+    products: Vec<Vec<Vec<F256>>>,
     threads: usize,
 }
 
-fn validate(products: &[Vec<Vec<K>>]) -> Result<(), SumcheckError> {
+fn validate_shape<T>(products: &[Vec<Vec<T>>]) -> Result<(), SumcheckError> {
     let Some(first) = products.first() else {
         return Err(SumcheckError::BadShape);
     };
@@ -75,9 +96,22 @@ fn validate(products: &[Vec<Vec<K>>]) -> Result<(), SumcheckError> {
     Ok(())
 }
 
+fn embed_products(products: Vec<Vec<Vec<K>>>) -> Vec<Vec<Vec<F256>>> {
+    products
+        .into_iter()
+        .map(|prod| {
+            prod.into_iter()
+                .map(|t| t.iter().map(|&k| F256::from_k(k)).collect())
+                .collect()
+        })
+        .collect()
+}
+
 impl SumcheckBuilder {
-    /// Shape-checked constructor; panics with `BadShape` context on invalid
-    /// input. Use [`SumcheckBuilder::try_new`] for a fallible check.
+    /// Shape-checked constructor over K factor tables (witness values); the
+    /// tables are embedded to F256 at construction. Panics with `BadShape`
+    /// context on invalid input. Use [`SumcheckBuilder::try_new`] for a
+    /// fallible check.
     pub fn new(products: Vec<Vec<Vec<K>>>) -> Self {
         match Self::try_new(products) {
             Ok(b) => b,
@@ -85,9 +119,28 @@ impl SumcheckBuilder {
         }
     }
 
-    /// Fallible shape-checked constructor (`BadShape` on violation).
+    /// Fallible shape-checked constructor over K tables (`BadShape` on
+    /// violation); embeds to F256 internally.
     pub fn try_new(products: Vec<Vec<Vec<K>>>) -> Result<Self, SumcheckError> {
-        validate(&products)?;
+        validate_shape(&products)?;
+        Ok(SumcheckBuilder {
+            products: embed_products(products),
+            threads: 1,
+        })
+    }
+
+    /// Native-F256 panicking constructor (for products that already contain
+    /// genuinely F256 factors, e.g. eq tables over F256 challenges).
+    pub fn new256(products: Vec<Vec<Vec<F256>>>) -> Self {
+        match Self::try_new256(products) {
+            Ok(b) => b,
+            Err(_) => panic!("SumcheckBuilder::new256: BadShape (products non-empty; 1..=5 factors each; all factor tables equal non-zero power-of-two length)"),
+        }
+    }
+
+    /// Native-F256 fallible constructor.
+    pub fn try_new256(products: Vec<Vec<Vec<F256>>>) -> Result<Self, SumcheckError> {
+        validate_shape(&products)?;
         Ok(SumcheckBuilder { products, threads: 1 })
     }
 
@@ -107,12 +160,12 @@ impl SumcheckBuilder {
     }
 
     /// Claimed sum c over the CURRENT (possibly partially bound) cube.
-    pub fn total(&self) -> K {
+    pub fn total(&self) -> F256 {
         let n = self.cur_len();
-        let mut acc = K::ZERO;
+        let mut acc = F256::ZERO;
         for i in 0..n {
             for prod in &self.products {
-                let mut prd = K::ONE;
+                let mut prd = F256::ONE;
                 for f in prod {
                     prd = prd.mul(f[i]);
                 }
@@ -134,17 +187,19 @@ impl SumcheckBuilder {
     /// `p(X) = SUM_{b'} SUM_j PROD_i f_{j,i}(b', X)` over the remaining cube
     /// with variable 0 replaced by X. Each factor is multilinear, so
     /// `f(X) = f(0-side)*(1-X) + f(1-side)*X` is exact; p is evaluated at
-    /// integer points t = 0..deg and the coefficients are recovered by solving
-    /// the small Vandermonde system on those nodes.
-    pub fn round_polynomial(&mut self) -> Vec<K> {
+    /// integer points t = 0..deg (embedded in F256) and the coefficients are
+    /// recovered by solving the small Vandermonde system on those nodes.
+    pub fn round_polynomial(&mut self) -> Vec<F256> {
         let deg = self.max_degree();
-        let tt: Vec<K> = (0..=deg).map(|t| K::from_u64(t as u64)).collect();
+        let tt: Vec<F256> = (0..=deg)
+            .map(|t| F256::from_k(K::from_u64(t as u64)))
+            .collect();
         let half = self.cur_len() / 2;
         if half == 0 {
             // No variables left: p(X) is the constant current total.
             return vec![self.total()];
         }
-        let mut evals = vec![K::ZERO; deg + 1];
+        let mut evals = vec![F256::ZERO; deg + 1];
         if self.threads <= 1 {
             for i in 0..half {
                 accumulate_round_contribs(&self.products, i, &tt, &mut evals);
@@ -155,7 +210,7 @@ impl SumcheckBuilder {
             let tcount = self.threads;
             let stride = deg + 1;
             let hc = half.div_ceil(tcount);
-            let mut partials = vec![K::ZERO; stride * tcount];
+            let mut partials = vec![F256::ZERO; stride * tcount];
             let products = &self.products;
             par_fill(&mut partials, tcount, |base, ch| {
                 let c = base / stride; // exact: block size is exactly `stride`
@@ -176,7 +231,7 @@ impl SumcheckBuilder {
     }
 
     /// Bind variable 0 of every factor table at `r` (length halves).
-    pub fn bind(&mut self, r: K) {
+    pub fn bind(&mut self, r: F256) {
         if self.threads <= 1 {
             for prod in &mut self.products {
                 for t in prod.iter_mut() {
@@ -184,7 +239,7 @@ impl SumcheckBuilder {
                 }
             }
         } else {
-            let mut refs: Vec<&mut [K]> = Vec::new();
+            let mut refs: Vec<&mut [F256]> = Vec::new();
             for prod in &mut self.products {
                 for t in prod.iter_mut() {
                     refs.push(&mut t[..]);
@@ -201,7 +256,7 @@ impl SumcheckBuilder {
 
     /// Consume the builder; per product, the single remaining value of each
     /// factor (the factor claims at the fully bound point).
-    pub fn finish(self) -> Vec<Vec<K>> {
+    pub fn finish(self) -> Vec<Vec<F256>> {
         self.products
             .into_iter()
             .map(|prod| prod.into_iter().map(|t| t[0]).collect())
@@ -210,7 +265,7 @@ impl SumcheckBuilder {
 }
 
 /// In-place fold of variable 0 with truncation (Vec owner).
-fn bind_vec(t: &mut Vec<K>, r: K) {
+fn bind_vec(t: &mut Vec<F256>, r: F256) {
     let half = t.len() / 2;
     for i in 0..half {
         let a = t[2 * i];
@@ -226,24 +281,24 @@ fn bind_vec(t: &mut Vec<K>, r: K) {
 /// t*f(1-side)` in characteristic 2, including t = 0 and t = 1.
 #[inline]
 fn accumulate_round_contribs(
-    products: &[Vec<Vec<K>>],
+    products: &[Vec<Vec<F256>>],
     i: usize,
-    tt: &[K],
-    acc: &mut [K],
+    tt: &[F256],
+    acc: &mut [F256],
 ) {
     let e = 2 * i;
     for prod in products {
         let d = prod.len();
         debug_assert!(d <= 5);
-        let mut a = [K::ZERO; 5];
-        let mut b = [K::ZERO; 5];
+        let mut a = [F256::ZERO; 5];
+        let mut b = [F256::ZERO; 5];
         for k in 0..d {
             a[k] = prod[k][e];
             b[k] = prod[k][e + 1];
         }
         // t = 0 and t = 1 need no bound multiplications (0*x = 0, 1*x = x).
-        let mut p0 = K::ONE;
-        let mut p1 = K::ONE;
+        let mut p0 = F256::ONE;
+        let mut p1 = F256::ONE;
         for k in 0..d {
             p0 = p0.mul(a[k]);
             p1 = p1.mul(b[k]);
@@ -251,7 +306,7 @@ fn accumulate_round_contribs(
         acc[0] = acc[0].add(p0);
         acc[1] = acc[1].add(p1);
         for (t, &big_t) in tt.iter().enumerate().skip(2) {
-            let mut prd = K::ONE;
+            let mut prd = F256::ONE;
             for k in 0..d {
                 prd = prd.mul(a[k].add(big_t.mul(a[k].add(b[k]))));
             }
@@ -261,18 +316,18 @@ fn accumulate_round_contribs(
 }
 
 /// Solve `V c = e` for the Vandermonde system `V[t][j] = t^j` on nodes
-/// t = 0..n-1 (embedded via `K::from_u64`; distinct nodes -> invertible over
-/// any field). Gaussian elimination; n <= 6 in protocol use.
-fn vandermonde_solve(evals: &[K]) -> Vec<K> {
+/// t = 0..n-1 (embedded in F256; distinct nodes -> invertible over any
+/// field). Gaussian elimination; n <= 6 in protocol use.
+fn vandermonde_solve(evals: &[F256]) -> Vec<F256> {
     let n = evals.len();
     if n <= 1 {
         return evals.to_vec();
     }
-    let mut m: Vec<Vec<K>> = (0..n)
+    let mut m: Vec<Vec<F256>> = (0..n)
         .map(|t| {
-            let node = K::from_u64(t as u64);
+            let node = F256::from_k(K::from_u64(t as u64));
             (0..n)
-                .map(|j| node.pow_bits(j as u128)) // FIELD powers, not integer
+                .map(|j| node.pow_bits((j as u128, 0))) // FIELD powers, not integer
                 .chain(core::iter::once(evals[t]))
                 .collect()
         })
@@ -299,14 +354,14 @@ fn vandermonde_solve(evals: &[K]) -> Vec<K> {
 
 /// Verifier state machine driven round-by-round from the transcript.
 pub struct SumcheckVerifier {
-    pub claimed_sum: K,
+    pub claimed_sum: F256,
     rounds_left: usize,
-    pub challenges: Vec<K>,
-    running: K,
+    pub challenges: Vec<F256>,
+    running: F256,
 }
 
 impl SumcheckVerifier {
-    pub fn new(claimed_sum: K, num_rounds: usize) -> Self {
+    pub fn new(claimed_sum: F256, num_rounds: usize) -> Self {
         SumcheckVerifier {
             claimed_sum,
             rounds_left: num_rounds,
@@ -318,7 +373,7 @@ impl SumcheckVerifier {
     /// Check one round: the round polynomial must have exactly `max_deg + 1`
     /// monomial coefficients, the sum of the round polynomial over this
     /// variable's boolean points must equal the running value; then sample
-    /// the challenge and update. Returns the sampled challenge.
+    /// the challenge (F256, D6) and update. Returns the sampled challenge.
     ///
     /// [DIV-note, char 2] The sum over the boolean points is `p(0) + p(1)`,
     /// which in coefficients is `SUM_{j >= 1} c_j` (c_0 cancels). The
@@ -329,24 +384,24 @@ impl SumcheckVerifier {
         &mut self,
         ts: &mut impl ChallengeSource,
         dom: u32,
-        round_poly: &[K],
+        round_poly: &[F256],
         max_deg: usize,
-    ) -> Result<K, SumcheckError> {
+    ) -> Result<F256, SumcheckError> {
         self.round_with(ts, dom, round_poly, max_deg)
     }
 
-    /// Generic-challenge variant of [`SumcheckVerifier::round`] (Amendment
-    /// v2.2 ruling 6): check the round polynomial, sample `r` from `ts`
-    /// under `dom`, fold the running claim with `r`, return `r`.
+    /// Generic-challenges variant of [`SumcheckVerifier::round`] (Amendment
+    /// v2.2 ruling 6): check the round polynomial, sample `r` (F256) from
+    /// `ts` under `dom`, fold the running claim with `r`, return `r`.
     pub fn round_with<S: ChallengeSource>(
         &mut self,
         ts: &mut S,
         dom: u32,
-        round_poly: &[K],
+        round_poly: &[F256],
         max_deg: usize,
-    ) -> Result<K, SumcheckError> {
+    ) -> Result<F256, SumcheckError> {
         self.verify_sum(round_poly, max_deg)?;
-        let r = ts.challenge_field(dom);
+        let r = ts.challenge_field256(dom);
         self.fold(round_poly, r);
         Ok(r)
     }
@@ -357,11 +412,11 @@ impl SumcheckVerifier {
     /// `SUM_{j >= 1} c_j == claimed`; c_0 cancels in characteristic 2).
     /// Split out for lockstep verifiers that sample one challenge for
     /// several relations (ruling 6).
-    pub fn verify_sum(&self, round_poly: &[K], max_deg: usize) -> Result<(), SumcheckError> {
+    pub fn verify_sum(&self, round_poly: &[F256], max_deg: usize) -> Result<(), SumcheckError> {
         if round_poly.len() != max_deg + 1 {
             return Err(SumcheckError::DegreeTooHigh);
         }
-        let mut s = K::ZERO;
+        let mut s = F256::ZERO;
         for &c in round_poly.iter().skip(1) {
             s = s.add(c);
         }
@@ -374,9 +429,9 @@ impl SumcheckVerifier {
     /// Fold the running claim with an externally supplied challenge:
     /// `running <- p(r) = SUM_j c_j r^j`; `r` is recorded in
     /// [`SumcheckVerifier::challenges`]. Companion of [`Self::verify_sum`].
-    pub fn fold(&mut self, round_poly: &[K], r: K) {
-        let mut acc = K::ZERO;
-        let mut xp = K::ONE;
+    pub fn fold(&mut self, round_poly: &[F256], r: F256) {
+        let mut acc = F256::ZERO;
+        let mut xp = F256::ONE;
         for &c in round_poly {
             acc = acc.add(xp.mul(c));
             xp = xp.mul(r);
@@ -388,14 +443,14 @@ impl SumcheckVerifier {
 
     /// The current running claim (the value the next round polynomial must
     /// sum to); starts at `claimed_sum` and becomes `p(r)` after each round.
-    pub fn running_claim(&self) -> K {
+    pub fn running_claim(&self) -> F256 {
         self.running
     }
 
     /// Closing check: the final claim rebuilt from the terminal factor
     /// evaluations must equal the last round polynomial evaluated at the last
     /// challenge.
-    pub fn final_check(&self, rebuilt_final: K) -> Result<(), SumcheckError> {
+    pub fn final_check(&self, rebuilt_final: F256) -> Result<(), SumcheckError> {
         if rebuilt_final == self.running {
             Ok(())
         } else {
@@ -404,36 +459,38 @@ impl SumcheckVerifier {
     }
 }
 
-/// Prove driver: runs the full round loop against any challenge source and
-/// returns (round polynomials, per-product per-factor final claims).
+/// Prove driver over K factor tables (embedded to F256 internally): runs the
+/// full round loop against any challenge source (F256 challenges) and
+/// returns (round polynomials, per-product per-factor final claims), all
+/// F256.
 pub fn prove(
     products: Vec<Vec<Vec<K>>>,
     ts: &mut impl ChallengeSource,
     dom: u32,
-) -> Result<(Vec<Vec<K>>, Vec<Vec<K>>), SumcheckError> {
+) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
     let mut b = SumcheckBuilder::try_new(products)?;
     let rounds = b.num_rounds();
     let mut rps = Vec::with_capacity(rounds);
     for _ in 0..rounds {
         let rp = b.round_polynomial();
         rps.push(rp);
-        let r = ts.challenge_field(dom);
+        let r = ts.challenge_field256(dom);
         b.bind(r);
     }
     Ok((rps, b.finish()))
 }
 
 /// Verify driver for tests and protocol composition: replays round
-/// polynomials, checks the closing identity, returns the challenges
+/// polynomials (F256), checks the closing identity, returns the challenges
 /// (var0-first, i.e. LSB-first — the multilinear evaluation point).
 pub fn verify(
-    claimed_sum: K,
-    round_polys: &[Vec<K>],
+    claimed_sum: F256,
+    round_polys: &[Vec<F256>],
     max_deg: usize,
-    rebuilt_final: K,
+    rebuilt_final: F256,
     ts: &mut impl ChallengeSource,
     dom: u32,
-) -> Result<Vec<K>, SumcheckError> {
+) -> Result<Vec<F256>, SumcheckError> {
     let mut v = SumcheckVerifier::new(claimed_sum, round_polys.len());
     for rp in round_polys {
         v.round(ts, dom, rp, max_deg)?;
@@ -445,9 +502,10 @@ pub fn verify(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mpoly::{eq_eval, eq_table, mle_eval};
+    use mpoly::{eq_eval, eq_table, mle_eval256};
 
-    /// Private fixed-seed xorshift challenge source (mhash not landed).
+    /// Private fixed-seed xorshift challenge source: the F256 draw mixes two
+    /// stream steps (lo then hi); the legacy K draw is one step.
     struct XorShift(u128);
     impl ChallengeSource for XorShift {
         fn challenge_field(&mut self, _dom: u32) -> K {
@@ -455,6 +513,12 @@ mod tests {
             self.0 ^= self.0 >> 7;
             self.0 ^= self.0 << 17;
             K(self.0)
+        }
+
+        fn challenge_field256(&mut self, _dom: u32) -> F256 {
+            let lo = self.challenge_field(_dom);
+            let hi = self.challenge_field(_dom);
+            F256 { lo, hi }
         }
     }
 
@@ -471,16 +535,23 @@ mod tests {
         (0..len).map(|_| K(next())).collect()
     }
 
-    /// Independent brute-force claimed sum: XOR over the cube of the
-    /// per-index sum of factor products.
-    fn brute_total(products: &[Vec<Vec<K>>]) -> K {
+    fn rand_f256(next: &mut impl FnMut() -> u128) -> F256 {
+        F256 {
+            lo: K(next()),
+            hi: K(next()),
+        }
+    }
+
+    /// Independent brute-force claimed sum over F256: XOR over the cube of
+    /// the per-index sum of factor products (tables embedded on the fly).
+    fn brute_total(products: &[Vec<Vec<K>>]) -> F256 {
         let n = products[0][0].len();
-        let mut acc = K::ZERO;
+        let mut acc = F256::ZERO;
         for i in 0..n {
             for prod in products {
-                let mut prd = K::ONE;
+                let mut prd = F256::ONE;
                 for f in prod {
-                    prd = prd.mul(f[i]);
+                    prd = prd.mul(F256::from_k(f[i]));
                 }
                 acc = acc.add(prd);
             }
@@ -490,10 +561,10 @@ mod tests {
 
     const DOM: u32 = 0x100;
 
-    fn rebuilt_final(finals: &[Vec<K>]) -> K {
-        let mut acc = K::ZERO;
+    fn rebuilt_final(finals: &[Vec<F256>]) -> F256 {
+        let mut acc = F256::ZERO;
         for prod in finals {
-            let mut prd = K::ONE;
+            let mut prd = F256::ONE;
             for &v in prod {
                 prd = prd.mul(v);
             }
@@ -534,14 +605,59 @@ mod tests {
             assert_eq!(challenges.len(), vars);
 
             // Closing identity: each final claim is the multilinear
-            // evaluation of the ORIGINAL table at the challenge point
-            // (challenges are var0-first = LSB-first).
+            // evaluation of the ORIGINAL (K) table, embedded, at the F256
+            // challenge point (challenges are var0-first = LSB-first).
             for (j, prod) in originals.iter().enumerate() {
                 for (i, f) in prod.iter().enumerate() {
                     assert_eq!(
-                        mle_eval(f, &challenges),
+                        mle_eval256(f, &challenges),
                         finals[j][i],
                         "final claim j={} i={}",
+                        j,
+                        i
+                    );
+                }
+            }
+        }
+    }
+
+    /// Native-F256 construction path: products with genuinely F256 factors
+    /// prove and verify identically (mirrors test 1 on `new256`).
+    #[test]
+    fn round_trip_native_f256_products() {
+        let mut next = rng(0xA11CE_F256);
+        for _case in 0..6 {
+            let vars = 2 + (next() % 7) as usize; // 2..=8
+            let products: Vec<Vec<Vec<F256>>> = vec![
+                vec![
+                    (0..(1usize << vars)).map(|_| rand_f256(&mut next)).collect(),
+                    (0..(1usize << vars)).map(|_| rand_f256(&mut next)).collect(),
+                    (0..(1usize << vars)).map(|_| rand_f256(&mut next)).collect(),
+                ],
+                vec![(0..(1usize << vars)).map(|_| rand_f256(&mut next)).collect()],
+            ];
+            let originals = products.clone();
+            let mut b = SumcheckBuilder::new256(products);
+            let claimed = b.total();
+            let rounds = b.num_rounds();
+            let mut rps = Vec::with_capacity(rounds);
+            let mut ts = XorShift(0xF256_0001);
+            for _ in 0..rounds {
+                rps.push(b.round_polynomial());
+                b.bind(ts.challenge_field256(DOM));
+            }
+            let finals = b.finish();
+            let challenges =
+                verify(claimed, &rps, 3, rebuilt_final(&finals), &mut XorShift(0xF256_0001), DOM)
+                    .unwrap();
+            // Closing identity: each final claim equals the F256 factor
+            // table folded at the challenge point.
+            for (j, prod) in originals.iter().enumerate() {
+                for (i, f) in prod.iter().enumerate() {
+                    assert_eq!(
+                        mpoly::fold_table256(f, &challenges),
+                        finals[j][i],
+                        "f256 final claim j={} i={}",
                         j,
                         i
                     );
@@ -571,7 +687,7 @@ mod tests {
         for ri in 0..rps.len() {
             for ci in 0..rps[ri].len() {
                 let mut bad = rps.clone();
-                bad[ri][ci] = bad[ri][ci].add(K(1));
+                bad[ri][ci] = bad[ri][ci].add(F256::ONE);
                 let err = verify(claimed, &bad, max_deg, fin, &mut XorShift(0x51EE_0002), DOM)
                     .unwrap_err();
                 assert_ne!(err, SumcheckError::BadShape);
@@ -579,12 +695,12 @@ mod tests {
         }
 
         // Wrong claimed sum.
-        assert!(verify(claimed.add(K(1)), &rps, max_deg, fin, &mut XorShift(0x51EE_0002), DOM).is_err());
+        assert!(verify(claimed.add(F256::ONE), &rps, max_deg, fin, &mut XorShift(0x51EE_0002), DOM).is_err());
 
         // Over-long round polynomial.
         let mut long = rps.clone();
         let last = long.last_mut().unwrap();
-        last.push(K(42));
+        last.push(F256::from_k(K(42)));
         assert_eq!(
             verify(claimed, &long, max_deg, fin, &mut XorShift(0x51EE_0002), DOM).unwrap_err(),
             SumcheckError::DegreeTooHigh
@@ -592,7 +708,7 @@ mod tests {
 
         // Wrong rebuilt final.
         assert_eq!(
-            verify(claimed, &rps, max_deg, fin.add(K(1)), &mut XorShift(0x51EE_0002), DOM).unwrap_err(),
+            verify(claimed, &rps, max_deg, fin.add(F256::ONE), &mut XorShift(0x51EE_0002), DOM).unwrap_err(),
             SumcheckError::FinalMismatch
         );
     }
@@ -611,12 +727,12 @@ mod tests {
             verify(claimed, &rps, 5, rebuilt_final(&finals), &mut XorShift(0x0F1E_0003), DOM)
                 .unwrap();
         for (i, f) in products[0].iter().enumerate() {
-            assert_eq!(mle_eval(f, &challenges), finals[0][i]);
+            assert_eq!(mle_eval256(f, &challenges), finals[0][i]);
         }
     }
 
     /// Test 4: eq form [[eq_table(tau), f1, f2, f3]]; claimed sum equals the
-    /// direct brute-force sum over the cube.
+    /// direct brute-force sum over the cube (all in F256).
     #[test]
     fn eq_weighted_form_matches_brute_force() {
         let mut next = rng(0xE0E0_0004);
@@ -627,13 +743,13 @@ mod tests {
         let f3 = rand_table(1 << vars, &mut next);
         let products = vec![vec![eq_table(&tau), f1.clone(), f2.clone(), f3.clone()]];
 
-        let mut brute = K::ZERO;
+        let mut brute = F256::ZERO;
         for x in 0..(1u64 << vars) {
             brute = brute.add(
-                eq_eval(&tau, x)
-                    .mul(f1[x as usize])
-                    .mul(f2[x as usize])
-                    .mul(f3[x as usize]),
+                F256::from_k(eq_eval(&tau, x))
+                    .mul(F256::from_k(f1[x as usize]))
+                    .mul(F256::from_k(f2[x as usize]))
+                    .mul(F256::from_k(f3[x as usize])),
             );
         }
         let b = SumcheckBuilder::new(products.clone());
@@ -652,44 +768,50 @@ mod tests {
         let mut next = rng(0x0DD_0005);
         let tables: Vec<Vec<K>> = (0..3).map(|_| rand_table(64, &mut next)).collect();
         let mut b = SumcheckBuilder::new(vec![tables.clone()]);
-        b.bind(K::ZERO);
+        b.bind(F256::ZERO);
         for (k, t) in b.products.iter().enumerate() {
             let f = &t[0];
             assert_eq!(f.len(), 32);
-            assert_eq!(*f, (0..32).map(|i| tables[k][2 * i]).collect::<Vec<_>>());
+            assert_eq!(
+                *f,
+                (0..32).map(|i| F256::from_k(tables[k][2 * i])).collect::<Vec<_>>()
+            );
         }
         let mut b = SumcheckBuilder::new(vec![tables.clone()]);
-        b.bind(K::ONE);
+        b.bind(F256::ONE);
         for (k, t) in b.products.iter().enumerate() {
             let f = &t[0];
-            assert_eq!(*f, (0..32).map(|i| tables[k][2 * i + 1]).collect::<Vec<_>>());
+            assert_eq!(
+                *f,
+                (0..32).map(|i| F256::from_k(tables[k][2 * i + 1])).collect::<Vec<_>>()
+            );
         }
 
         // par_bind_chunks: first half of each slice gets the fold.
-        let mut t0 = tables[0].clone();
-        let mut t1 = tables[1].clone();
+        let mut t0: Vec<F256> = tables[0].iter().map(|&k| F256::from_k(k)).collect();
+        let mut t1: Vec<F256> = tables[1].iter().map(|&k| F256::from_k(k)).collect();
         {
-            let mut refs: Vec<&mut [K]> = vec![&mut t0, &mut t1];
-            par_bind_chunks(&mut refs, K::ZERO, 4);
+            let mut refs: Vec<&mut [F256]> = vec![&mut t0, &mut t1];
+            par_bind_chunks(&mut refs, F256::ZERO, 4);
         }
         for i in 0..32 {
-            assert_eq!(t0[i], tables[0][2 * i]);
-            assert_eq!(t1[i], tables[1][2 * i]);
+            assert_eq!(t0[i], F256::from_k(tables[0][2 * i]));
+            assert_eq!(t1[i], F256::from_k(tables[1][2 * i]));
         }
-        let mut t0 = tables[0].clone();
-        let mut t1 = tables[1].clone();
+        let mut t0: Vec<F256> = tables[0].iter().map(|&k| F256::from_k(k)).collect();
+        let mut t1: Vec<F256> = tables[1].iter().map(|&k| F256::from_k(k)).collect();
         {
-            let mut refs: Vec<&mut [K]> = vec![&mut t0, &mut t1];
-            par_bind_chunks(&mut refs, K::ONE, 4);
+            let mut refs: Vec<&mut [F256]> = vec![&mut t0, &mut t1];
+            par_bind_chunks(&mut refs, F256::ONE, 4);
         }
         for i in 0..32 {
-            assert_eq!(t0[i], tables[0][2 * i + 1]);
-            assert_eq!(t1[i], tables[1][2 * i + 1]);
+            assert_eq!(t0[i], F256::from_k(tables[0][2 * i + 1]));
+            assert_eq!(t1[i], F256::from_k(tables[1][2 * i + 1]));
         }
     }
 
     /// Determinism: 8-thread prove is byte-identical to single-threaded prove
-    /// (round polynomials and final claims).
+    /// (round polynomials and final claims) over F256.
     #[test]
     fn multithreaded_prove_bit_identical() {
         let mut next = rng(0x7EED_0006);
@@ -707,12 +829,12 @@ mod tests {
         let mut ts = XorShift(0x9001_0006);
         for _ in 0..b.num_rounds() {
             rps_mt.push(b.round_polynomial());
-            let r = ts.challenge_field(DOM);
+            let r = ts.challenge_field256(DOM);
             b.bind(r);
         }
         let finals_mt = b.finish();
 
-        fn ser(v: &[Vec<K>]) -> Vec<Vec<u8>> {
+        fn ser(v: &[Vec<F256>]) -> Vec<Vec<u8>> {
             v.iter()
                 .map(|p| p.iter().flat_map(|k| k.canonical_bytes()).collect())
                 .collect()
@@ -750,11 +872,21 @@ mod tests {
             SumcheckBuilder::try_new(vec![vec![vec![K::ONE; 3]]]).unwrap_err(),
             SumcheckError::BadShape
         );
+        // Native-F256 constructor enforces the same shape.
+        let t256 = || vec![F256::ONE, F256::ZERO];
+        assert_eq!(
+            SumcheckBuilder::try_new256(vec![vec![t256(); 6]]).unwrap_err(),
+            SumcheckError::BadShape
+        );
+        assert_eq!(
+            SumcheckBuilder::try_new256(vec![vec![vec![F256::ONE; 3]]]).unwrap_err(),
+            SumcheckError::BadShape
+        );
         // Zero-var instance (length 1) is well-formed: 0 rounds.
         let b = SumcheckBuilder::try_new(vec![vec![vec![K(7)]]]).unwrap();
         assert_eq!(b.num_rounds(), 0);
-        assert_eq!(b.total(), K(7));
-        assert_eq!(b.finish(), vec![vec![K(7)]]);
+        assert_eq!(b.total(), F256::from_k(K(7)));
+        assert_eq!(b.finish(), vec![vec![F256::from_k(K(7))]]);
     }
 
     #[test]
@@ -762,12 +894,12 @@ mod tests {
         // p(X) = e0 + e1 X + ... with known coefficients; evaluate at 0..deg.
         let mut next = rng(0x1234_0007);
         for deg in 1..=5usize {
-            let coeffs: Vec<K> = (0..=deg).map(|_| K(next())).collect();
-            let evals: Vec<K> = (0..=deg)
+            let coeffs: Vec<F256> = (0..=deg).map(|_| rand_f256(&mut next)).collect();
+            let evals: Vec<F256> = (0..=deg)
                 .map(|t| {
-                    let x = K::from_u64(t as u64);
-                    let mut acc = K::ZERO;
-                    let mut xp = K::ONE;
+                    let x = F256::from_k(K::from_u64(t as u64));
+                    let mut acc = F256::ZERO;
+                    let mut xp = F256::ONE;
                     for &c in &coeffs {
                         acc = acc.add(xp.mul(c));
                         xp = xp.mul(x);
@@ -783,8 +915,8 @@ mod tests {
     #[test]
     fn zero_rounds_instance() {
         let products = vec![vec![vec![K(3)], vec![K(5)]], vec![vec![K(9)]]];
-        // GF product 3*5 = 0xf, then XOR 9.
-        let claimed = K(3).mul(K(5)).add(K(9));
+        // GF product 3*5 = 0xf, then XOR 9 — embedded in F256.
+        let claimed = F256::from_k(K(3).mul(K(5)).add(K(9)));
         let (rps, finals) = prove(products, &mut XorShift(1), DOM).unwrap();
         assert!(rps.is_empty());
         let v = SumcheckVerifier::new(claimed, 0);
@@ -814,12 +946,12 @@ mod tests {
 
         // Lockstep replay: check first, then fold with the SAME challenge
         // the direct path sampled (drawn here from a recording-free clone
-        // of the stream by re-running round_by round).
+        // of the stream by re-running round by round).
         let mut ts_b = XorShift(0x5417_0008);
         let mut lock = SumcheckVerifier::new(claimed, vars);
         for rp in &rps {
             lock.verify_sum(rp, 2).unwrap();
-            let r = ts_b.challenge_field(DOM);
+            let r = ts_b.challenge_field256(DOM);
             lock.fold(rp, r);
         }
         assert_eq!(lock.challenges, direct.challenges);
@@ -827,7 +959,7 @@ mod tests {
         lock.final_check(rebuilt_final(&finals)).unwrap();
 
         // Exact-length enforcement in both directions.
-        let mut v = SumcheckVerifier::new(claimed, vars);
+        let v = SumcheckVerifier::new(claimed, vars);
         let mut short = rps[0].clone();
         short.pop();
         assert_eq!(
@@ -835,18 +967,17 @@ mod tests {
             SumcheckError::DegreeTooHigh
         );
         let mut long = rps[0].clone();
-        long.push(K(7));
+        long.push(F256::from_k(K(7)));
         assert_eq!(
             v.verify_sum(&long, 2).unwrap_err(),
             SumcheckError::DegreeTooHigh
         );
         // Wrong sum still caught by the split path.
         let mut bad = rps[0].clone();
-        bad[1] = bad[1].add(K(1));
+        bad[1] = bad[1].add(F256::ONE);
         assert_eq!(
             v.verify_sum(&bad, 2).unwrap_err(),
             SumcheckError::RoundSumMismatch
         );
     }
-
 }

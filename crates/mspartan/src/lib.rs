@@ -19,6 +19,7 @@
 //! bits in the LOW bits), so the first log_q binding rounds fix the instance
 //! coordinates; both relations in Virtual Spartan then share `rinst`.
 
+use mfield::tower256::F256;
 use mfield::K;
 
 pub mod r1cs;
@@ -35,15 +36,22 @@ pub use virtual_spartan::{
 };
 
 /// Fiat–Shamir challenge source. Deliberately the same shape as msumcheck's so
-/// a later unify is trivial.
+/// a later unify is trivial. `challenge_field256` is the D6-canonical draw
+/// used by all reductions here; `challenge_field` is the legacy K view (for
+/// transcript-backed sources: the low half of the SAME digest).
 pub trait ChallengeSource {
     fn challenge_field(&mut self, dom: u32) -> K;
+    fn challenge_field256(&mut self, dom: u32) -> F256;
 }
 
 /// mhash transcripts are challenge sources.
 impl ChallengeSource for mhash::Transcript {
     fn challenge_field(&mut self, dom: u32) -> K {
         mhash::Transcript::challenge_field(self, dom)
+    }
+
+    fn challenge_field256(&mut self, dom: u32) -> F256 {
+        mhash::Transcript::challenge_field256(self, dom)
     }
 }
 
@@ -173,6 +181,10 @@ impl<S: ChallengeSource + ?Sized> msumcheck::ChallengeSource for ScBridge<'_, S>
     fn challenge_field(&mut self, dom: u32) -> K {
         self.inner.challenge_field(dom)
     }
+
+    fn challenge_field256(&mut self, dom: u32) -> F256 {
+        self.inner.challenge_field256(dom)
+    }
 }
 
 /// Sumcheck rejections map onto the Spartan error surface (the two
@@ -227,6 +239,18 @@ impl ChallengeSource for XorShift {
         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
         let b = self.next_u64().rotate_left(17);
         K((a as u128) | ((b as u128) << 64))
+    }
+
+    fn challenge_field256(&mut self, dom: u32) -> F256 {
+        self.ctr = self.ctr.wrapping_add(1);
+        let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
+        let b = self.next_u64().rotate_left(17);
+        let c = self.next_u64() ^ (dom as u64).rotate_left(16);
+        let d = self.next_u64().rotate_left(23);
+        F256 {
+            lo: K((a as u128) | ((b as u128) << 64)),
+            hi: K((c as u128) | ((d as u128) << 64)),
+        }
     }
 }
 

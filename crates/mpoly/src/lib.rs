@@ -1,4 +1,7 @@
-//! mpoly — multilinear extension utilities over `mfield::K` (GF(2^128)).
+//! mpoly — multilinear extension utilities over `mfield::K` (GF(2^128)) with
+//! an F256 (GF(2^256), `mfield::tower256`) point/value family per D6: K stays
+//! the WITNESS/table value type; every challenge point and claim value is an
+//! F256 (K embeds canonically via `F256::from_k`).
 //!
 //! Table layout (binding, per docs/core-contracts.md):
 //! - an evaluation table `t: Vec<K>` of length `2^v` represents a multilinear
@@ -13,6 +16,7 @@
 //! bits because these routines are single-threaded (see msumcheck::parallel
 //! for deterministic parallel folding).
 
+use mfield::tower256::F256;
 use mfield::K;
 
 /// `eq` table over the boolean cube: `table[x] = PROD_j (x_j ? r_j : 1 - r_j)`
@@ -108,6 +112,99 @@ pub fn fold_table(table: &[K], r: &[K]) -> K {
     t[0]
 }
 
+// ---------------------------------------------------------------------------
+// F256 family (D6 challenge field). Points and values are F256; K tables are
+// embedded on the fly via the canonical `F256::from_k`.
+// ---------------------------------------------------------------------------
+
+/// Embed a K evaluation table into F256 entrywise (`hi = 0`).
+pub fn embed_table(table: &[K]) -> Vec<F256> {
+    table.iter().map(|&k| F256::from_k(k)).collect()
+}
+
+/// [`eq_table`] over F256 points.
+pub fn eq_table256(r: &[F256]) -> Vec<F256> {
+    let mut t = vec![F256::ONE];
+    for &rj in r {
+        let len = t.len();
+        t.resize(len * 2, F256::ZERO);
+        let one_minus = F256::ONE.add(rj); // 1 - rj in characteristic 2
+        for i in (0..len).rev() {
+            let a = t[i];
+            t[i] = a.mul(one_minus);
+            t[i + len] = a.mul(rj);
+        }
+    }
+    t
+}
+
+/// [`eq_eval`] over F256 points (boolean `x` packed LSB-first).
+pub fn eq_eval256(r: &[F256], x: u64) -> F256 {
+    let mut acc = F256::ONE;
+    for (j, &rj) in r.iter().enumerate() {
+        if (x >> j) & 1 == 1 {
+            acc = acc.mul(rj);
+        } else {
+            acc = acc.mul(F256::ONE.add(rj));
+        }
+    }
+    acc
+}
+
+/// Per-coordinate `eq` factor over F256 (see [`eq_ab`]).
+#[inline]
+pub fn eq_ab256(a: F256, b: F256) -> F256 {
+    a.mul(b).add(F256::ONE.add(a).mul(F256::ONE.add(b)))
+}
+
+/// [`eq_points`] over F256 points.
+pub fn eq_points256(a: &[F256], b: &[F256]) -> F256 {
+    assert_eq!(a.len(), b.len());
+    let mut acc = F256::ONE;
+    for i in 0..a.len() {
+        acc = acc.mul(eq_ab256(a[i], b[i]));
+    }
+    acc
+}
+
+/// Fold the F256 `eq` table on variable 0 (same as [`mle_bind256`]).
+pub fn eq_bind256(table: &mut Vec<F256>, r: F256) {
+    mle_bind256(table, r);
+}
+
+/// [`mle_bind`] over an F256 table.
+pub fn mle_bind256(table: &mut Vec<F256>, r: F256) {
+    let half = table.len() / 2;
+    for i in 0..half {
+        let a = table[2 * i];
+        let b = table[2 * i + 1];
+        table[i] = a.add(r.mul(a.add(b)));
+    }
+    table.truncate(half);
+}
+
+/// [`mle_bind_all`] over an F256 table.
+pub fn mle_bind_all256(table: &mut Vec<F256>, point: &[F256]) {
+    for &r in point {
+        mle_bind256(table, r);
+    }
+}
+
+/// Evaluate the multilinear polynomial given by the K `table` at the F256
+/// `point` (LSB-first): the table is embedded on the fly, all arithmetic is
+/// F256. Independent test path: naive Lagrange over F256.
+pub fn mle_eval256(table: &[K], point: &[F256]) -> F256 {
+    debug_assert_eq!(table.len(), 1usize << point.len());
+    fold_table256(&embed_table(table), point)
+}
+
+/// Fold an F256 `table` down to a single value at `r`.
+pub fn fold_table256(table: &[F256], r: &[F256]) -> F256 {
+    let mut t = table.to_vec();
+    mle_bind_all256(&mut t, r);
+    t[0]
+}
+
 /// Sparse matrix as a linear-map tensor: entries sorted by `(row, col)`.
 #[derive(Clone, Debug, Default)]
 pub struct SparseMatrix {
@@ -173,6 +270,30 @@ impl SparseMatrix {
         out
     }
 
+    /// [`Self::eval`] at F256 points: entries are embedded via `from_k` and
+    /// the eq tables are computed over F256.
+    pub fn eval256(&self, rrow: &[F256], rcol: &[F256]) -> F256 {
+        debug_assert_eq!(rrow.len(), self.rows.max(1).next_power_of_two().trailing_zeros() as usize);
+        debug_assert_eq!(rcol.len(), self.cols.max(1).next_power_of_two().trailing_zeros() as usize);
+        let er = eq_table256(rrow);
+        let ec = eq_table256(rcol);
+        let mut acc = F256::ZERO;
+        for &(r, c, v) in &self.entries {
+            acc = acc.add(F256::from_k(v).mul(er[r as usize]).mul(ec[c as usize]));
+        }
+        acc
+    }
+
+    /// [`Self::eval_row_fold`] at an F256 `rrow`.
+    pub fn eval_row_fold256(&self, rrow: &[F256]) -> Vec<F256> {
+        let er = eq_table256(rrow);
+        let mut out = vec![F256::ZERO; self.cols];
+        for &(r, c, v) in &self.entries {
+            out[c as usize] = out[c as usize].add(F256::from_k(v).mul(er[r as usize]));
+        }
+        out
+    }
+
     /// Dense multiply: `M*z` for `z` of length `cols`.
     pub fn matvec(&self, z: &[K]) -> Vec<K> {
         assert_eq!(z.len(), self.cols);
@@ -190,11 +311,12 @@ impl SparseMatrix {
 }
 
 /// A claim that polynomial `poly` evaluates to `value` at `point`.
+/// Points and values are F256 (D6 canonical challenge field).
 #[derive(Clone, Debug)]
 pub struct VirtualClaim {
     pub poly: PolyId,
-    pub point: Vec<K>,
-    pub value: K,
+    pub point: Vec<F256>,
+    pub value: F256,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -223,6 +345,13 @@ mod tests {
 
     fn rand_k(next: &mut impl FnMut() -> u128) -> K {
         K(next())
+    }
+
+    fn rand_f256(next: &mut impl FnMut() -> u128) -> F256 {
+        F256 {
+            lo: K(next()),
+            hi: K(next()),
+        }
     }
 
     #[test]
@@ -458,6 +587,183 @@ mod tests {
             let mut sorted = sm.entries.clone();
             sorted.sort_by_key(|e| (e.0, e.1));
             assert_eq!(sm.entries, sorted);
+        }
+    }
+
+    #[test]
+    fn eq_table256_matches_eq_eval256_up_to_16_vars() {
+        let mut next = xorshift(0xC0FFEE_1001);
+        for k in 0..=14usize {
+            let r: Vec<F256> = (0..k).map(|_| rand_f256(&mut next)).collect();
+            let t = eq_table256(&r);
+            assert_eq!(t.len(), 1 << k);
+            for x in 0..(1u64 << k) {
+                assert_eq!(t[x as usize], eq_eval256(&r, x), "k={} x={}", k, x);
+            }
+        }
+    }
+
+    #[test]
+    fn eq_table256_edge_points_and_embedding() {
+        // r = all zeros: delta at index 0.
+        let t = eq_table256(&[F256::ZERO, F256::ZERO, F256::ZERO]);
+        assert_eq!(t[0], F256::ONE);
+        assert!(t[1..].iter().all(|&v| v == F256::ZERO));
+        // r = all ones: delta at the all-ones index.
+        let t = eq_table256(&[F256::ONE, F256::ONE]);
+        assert_eq!(t[0b11], F256::ONE);
+        assert!(t[..3].iter().all(|&v| v == F256::ZERO));
+        // Empty point: [1].
+        assert_eq!(eq_table256(&[]), vec![F256::ONE]);
+        // Embedded K point: eq_table256(from_k coords) embeds eq_table.
+        let mut next = xorshift(0xED_1002);
+        let rk: Vec<K> = (0..5).map(|_| rand_k(&mut next)).collect();
+        let r256: Vec<F256> = rk.iter().map(|&k| F256::from_k(k)).collect();
+        assert_eq!(
+            embed_table(&eq_table(&rk)),
+            eq_table256(&r256),
+            "K point embedding must agree with the K table embedded"
+        );
+    }
+
+    /// Independent reference: multilinear Lagrange expansion over F256.
+    fn naive_mle_eval256(table: &[F256], point: &[F256]) -> F256 {
+        let mut acc = F256::ZERO;
+        for (x, &v) in table.iter().enumerate() {
+            acc = acc.add(v.mul(eq_eval256(point, x as u64)));
+        }
+        acc
+    }
+
+    #[test]
+    fn mle_eval256_matches_naive_lagrange_and_embedding() {
+        let mut next = xorshift(0xDEAD_BEEF_1003);
+        for k in 0..=8usize {
+            let table: Vec<K> = (0..(1usize << k)).map(|_| rand_k(&mut next)).collect();
+            for _ in 0..3 {
+                let point: Vec<F256> = (0..k)
+                    .map(|_| F256 {
+                        lo: K(next()),
+                        hi: K(next()),
+                    })
+                    .collect();
+                let embedded = embed_table(&table);
+                assert_eq!(
+                    mle_eval256(&table, &point),
+                    naive_mle_eval256(&embedded, &point),
+                    "k={}",
+                    k
+                );
+                // F256-table fold path agrees.
+                assert_eq!(mle_eval256(&table, &point), fold_table256(&embedded, &point));
+            }
+        }
+        // F128-embedding spot check: a from_k point on a K table equals the
+        // K-result embedded.
+        let table: Vec<K> = (0..64).map(|_| rand_k(&mut next)).collect();
+        let pk: Vec<K> = (0..6).map(|_| rand_k(&mut next)).collect();
+        let p256: Vec<F256> = pk.iter().map(|&k| F256::from_k(k)).collect();
+        assert_eq!(
+            mle_eval256(&table, &p256),
+            F256::from_k(mle_eval(&table, &pk)),
+            "embedded-point eval must equal embedded K eval"
+        );
+        // The embedded value must genuinely live in K.
+        assert_eq!(mle_eval256(&table, &p256).to_k(), Some(mle_eval(&table, &pk)));
+    }
+
+    #[test]
+    fn eq_bind256_and_eq_points256_consistency() {
+        let mut next = xorshift(0x1010_1004);
+        for k in 2..=8usize {
+            let r: Vec<F256> = (0..k).map(|_| rand_f256(&mut next)).collect();
+            let r0 = rand_f256(&mut next);
+            let mut t = eq_table256(&r);
+            eq_bind256(&mut t, r0);
+            let factor = r0.mul(r[0]).add(F256::ONE.add(r0).mul(F256::ONE.add(r[0])));
+            let expected: Vec<F256> = eq_table256(&r[1..]).iter().map(|&v| v.mul(factor)).collect();
+            assert_eq!(t, expected);
+            // eq_points256(a, b) == MLE of eq_table256(a) at b (naive).
+            let a: Vec<F256> = (0..k).map(|_| rand_f256(&mut next)).collect();
+            let b: Vec<F256> = (0..k).map(|_| rand_f256(&mut next)).collect();
+            let ta = eq_table256(&a);
+            assert_eq!(eq_points256(&a, &b), naive_mle_eval256(&ta, &b));
+            // Boolean b selects eq_eval256.
+            for x in 0..(1u64 << k) {
+                let xb: Vec<F256> = (0..k)
+                    .map(|j| F256::from_k(K::from_bool((x >> j) & 1 == 1)))
+                    .collect();
+                assert_eq!(eq_points256(&a, &xb), eq_eval256(&a, x), "k={k} x={x}");
+            }
+        }
+    }
+
+    #[test]
+    fn sparse_matrix256_matches_dense_and_embedding() {
+        let mut next = xorshift(0xACE_1005);
+        for _ in 0..20 {
+            let log_rows = 1 + (next() % 3) as usize;
+            let log_cols = 1 + (next() % 3) as usize;
+            let (rows, cols) = (1usize << log_rows, 1usize << log_cols);
+            let mut sm = SparseMatrix::zero(rows, cols);
+            let mut dense = vec![vec![K::ZERO; cols]; rows];
+            let nnz = (next() % 40) as usize;
+            for _ in 0..nnz {
+                let r = (next() % rows as u128) as u32;
+                let c = (next() % cols as u128) as u32;
+                let v = rand_k(&mut next);
+                sm.add(r, c, v);
+                dense[r as usize][c as usize] = dense[r as usize][c as usize].add(v);
+            }
+            let rrow: Vec<F256> = (0..log_rows).map(|_| rand_f256(&mut next)).collect();
+            let rcol: Vec<F256> = (0..log_cols).map(|_| rand_f256(&mut next)).collect();
+
+            // eval256 vs dense double sum over F256.
+            let mut direct = F256::ZERO;
+            for (r, row) in dense.iter().enumerate() {
+                for (c, &v) in row.iter().enumerate() {
+                    if !v.is_zero() {
+                        direct = direct.add(
+                            F256::from_k(v)
+                                .mul(eq_eval256(&rrow, r as u64))
+                                .mul(eq_eval256(&rcol, c as u64)),
+                        );
+                    }
+                }
+            }
+            assert_eq!(sm.eval256(&rrow, &rcol), direct);
+
+            // eval_row_fold256 vs dense column fold, and eval256 == inner product.
+            let folded = sm.eval_row_fold256(&rrow);
+            assert_eq!(folded.len(), cols);
+            for c in 0..cols {
+                let mut want = F256::ZERO;
+                for r in 0..rows {
+                    want = want.add(F256::from_k(dense[r][c]).mul(eq_eval256(&rrow, r as u64)));
+                }
+                assert_eq!(folded[c], want, "col {}", c);
+            }
+            let mut inner = F256::ZERO;
+            for (c, &v) in folded.iter().enumerate() {
+                inner = inner.add(v.mul(eq_eval256(&rcol, c as u64)));
+            }
+            assert_eq!(inner, direct);
+
+            // Embedding spot check: from_k points give the embedded K eval.
+            let rrow_k: Vec<K> = (0..log_rows).map(|_| rand_k(&mut next)).collect();
+            let rcol_k: Vec<K> = (0..log_cols).map(|_| rand_k(&mut next)).collect();
+            let rrow_e: Vec<F256> = rrow_k.iter().map(|&k| F256::from_k(k)).collect();
+            let rcol_e: Vec<F256> = rcol_k.iter().map(|&k| F256::from_k(k)).collect();
+            assert_eq!(
+                sm.eval256(&rrow_e, &rcol_e),
+                F256::from_k(sm.eval(&rrow_k, &rcol_k)),
+                "embedded-point matrix eval must equal embedded K eval"
+            );
+            assert_eq!(
+                sm.eval_row_fold256(&rrow_e),
+                embed_table(&sm.eval_row_fold(&rrow_k)),
+                "embedded-point row fold must equal embedded K row fold"
+            );
         }
     }
 }
