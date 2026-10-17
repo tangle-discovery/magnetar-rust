@@ -420,3 +420,91 @@ fn gate_input_read() {
     let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, prog)]);
     gate("input-read", elf);
 }
+
+/// Tamper test: flip one witness bit in one row and verify the gate DETECTS
+/// constraint failures (the gate is not vacuous). Flips: a SUM bit (adder
+/// family), the halted flag (latch), a tape byte (tape bind), and rdv (weff
+/// select) must each produce at least one failing row id.
+#[test]
+fn gate_detects_tampering() {
+    use marith::cols::Cols;
+    use marith::layout::Layout;
+    use marith::r1cs::{build_z, check_row, ZCols};
+    use marith::s1::build_s1;
+    use marith::s2::build_s2;
+    use marith::visa::{alu_bits, MachineConfig};
+
+    let prog = code(&[
+        addi(A7, X0, 3),
+        addi(A1, X0, 3),
+        addi(A0, X0, 5),
+        ECALL,
+        addi(A7, X0, 93),
+        addi(A0, X0, 0),
+        ECALL,
+    ]);
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, prog)]);
+    let p = load(&elf).unwrap();
+    let exp = expand(&p).unwrap();
+    let a_rom = 3u32;
+    let mut recs = Vec::new();
+    run_micro_with(&p, &exp, input32(), 8, &mut |r| recs.push(r.clone())).unwrap();
+    let layout = Layout::new(a_rom, 30, 3);
+    let cols = Cols::new(layout.clone());
+    let zc = ZCols::new(a_rom, layout.total_cols());
+    let s1 = build_s1(&cols, &MachineConfig::FULL, &zc);
+    let s2 = build_s2(&cols, &MachineConfig::FULL, &zc);
+    let t = build_trace(&recs, &input32(), layout);
+    let x_bits = Layout::public_input_poly(&input32());
+
+    let count_failures = |w_bits: Vec<Vec<u8>>| -> usize {
+        let zs: Vec<Vec<u8>> = w_bits
+            .iter()
+            .map(|w| build_z(w, &x_bits, a_rom, exp.entry_micro_pc, 8))
+            .collect();
+        let mut f = 0;
+        for (j, z) in zs.iter().enumerate() {
+            let znext = zs.get(j + 1).unwrap_or(z);
+            for row in &s1.mats.rows {
+                if check_row::<u8>(row, z, z).is_err() {
+                    f += 1;
+                }
+            }
+            for row in &s1.mats.next_rows {
+                if j + 1 < zs.len() && check_row::<u8>(row, z, znext).is_err() {
+                    f += 1;
+                }
+            }
+            for row in &s2.mats.rows {
+                if check_row::<u128>(row, z, z).is_err() {
+                    f += 1;
+                }
+            }
+        }
+        f
+    };
+
+    let base = count_failures(t.w_bits.clone());
+    assert_eq!(base, 0, "untampered trace must pass");
+
+    let mut w = t.w_bits.clone();
+    // flip SUM bit 0 on the a0=5 addi row (cycle 2)
+    w[2][(cols.a(alu_bits::SUM, 0) + 0) as usize] ^= 1;
+    assert!(count_failures(w) > 0, "SUM tamper must be detected");
+
+    let mut w = t.w_bits.clone();
+    // flip halted on a padding row
+    let pad = w.len() - 1;
+    w[pad][cols.fl(marith::layout::flags_bits::HALTED) as usize] ^= 1;
+    assert!(count_failures(w) > 0, "halted tamper must be detected");
+
+    let mut w = t.w_bits.clone();
+    // flip a tape byte bit on the emit row (cycle 3)
+    w[3][cols.tape_byte(0, 0) as usize] ^= 1;
+    assert!(count_failures(w) > 0, "tape tamper must be detected");
+
+    let mut w = t.w_bits.clone();
+    // flip rdv bit on the write row (cycle 2)
+    w[2][cols.rdv as usize + 1] ^= 1;
+    assert!(count_failures(w) > 0, "rdv tamper must be detected");
+}
