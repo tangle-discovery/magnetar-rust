@@ -340,10 +340,78 @@ pub fn load(bytes: &[u8]) -> Result<Program, ElfError> {
     Ok(prog)
 }
 
-/// Test-only ELF builder. Public unconditionally (other workers synthesize
-/// guest programs with it); not used by production paths.
+/// Test-only ELF builder and raw instruction encoders. Public
+/// unconditionally (other workers synthesize guest programs with them);
+/// not used by production paths.
 #[doc(hidden)]
 pub mod testutil {
+    /// Raw RV64I instruction word encoders (no checks beyond range asserts;
+    /// callers build valid programs). Opcode constants included.
+    pub mod enc {
+        pub const LUI: u32 = 0x37;
+        pub const AUIPC: u32 = 0x17;
+        pub const JAL: u32 = 0x6f;
+        pub const JALR: u32 = 0x67;
+        pub const BRANCH: u32 = 0x63;
+        pub const LOAD: u32 = 0x03;
+        pub const STORE: u32 = 0x23;
+        pub const OP_IMM: u32 = 0x13;
+        pub const OP: u32 = 0x33;
+        pub const OP_IMM_32: u32 = 0x1b;
+        pub const OP_32: u32 = 0x3b;
+        pub const FENCE: u32 = 0x0f;
+        pub const SYSTEM: u32 = 0x73;
+        pub const ECALL: u32 = 0x0000_0073;
+        pub const EBREAK: u32 = 0x0010_0073;
+
+        #[inline]
+        fn reg(n: u8) -> u32 {
+            debug_assert!(n < 32);
+            n as u32
+        }
+
+        pub fn r_type(f7: u32, rs2: u8, rs1: u8, f3: u32, rd: u8, op: u32) -> u32 {
+            (f7 << 25) | (reg(rs2) << 20) | (reg(rs1) << 15) | (f3 << 12) | (reg(rd) << 7) | op
+        }
+        pub fn i_type(imm: i32, rs1: u8, f3: u32, rd: u8, op: u32) -> u32 {
+            debug_assert!((-2048..=2047).contains(&imm));
+            (((imm as u32) & 0xfff) << 20) | (reg(rs1) << 15) | (f3 << 12) | (reg(rd) << 7) | op
+        }
+        pub fn s_type(imm: i32, rs2: u8, rs1: u8, f3: u32, op: u32) -> u32 {
+            debug_assert!((-2048..=2047).contains(&imm));
+            let i = imm as u32;
+            ((i >> 5) << 25) | (reg(rs2) << 20) | (reg(rs1) << 15) | (f3 << 12)
+                | ((i & 0x1f) << 7) | op
+        }
+        pub fn b_type(imm: i32, rs2: u8, rs1: u8, f3: u32, op: u32) -> u32 {
+            debug_assert!((-4096..=4094).contains(&imm) && imm % 2 == 0);
+            let i = imm as u32;
+            (((i >> 12) & 1) << 31)
+                | (((i >> 5) & 0x3f) << 25)
+                | (reg(rs2) << 20)
+                | (reg(rs1) << 15)
+                | (f3 << 12)
+                | (((i >> 1) & 0xf) << 8)
+                | (((i >> 11) & 1) << 7)
+                | op
+        }
+        /// imm20 is the raw 20-bit U-type immediate field (0..=0xfffff).
+        pub fn u_type(imm20: u32, rd: u8, op: u32) -> u32 {
+            debug_assert!(imm20 <= 0xfffff);
+            (imm20 << 12) | (reg(rd) << 7) | op
+        }
+        pub fn j_type(imm: i32, rd: u8, op: u32) -> u32 {
+            debug_assert!((-0x100000..=0xffffe).contains(&imm) && imm % 2 == 0);
+            let i = imm as u32;
+            (((i >> 20) & 1) << 31)
+                | (((i >> 1) & 0x3ff) << 21)
+                | (((i >> 11) & 1) << 20)
+                | (((i >> 12) & 0xff) << 12)
+                | (reg(rd) << 7)
+                | op
+        }
+    }
+
     use super::*;
 
     /// One segment spec for [`build_test_elf`]: `(vaddr, flags, bytes)`.
