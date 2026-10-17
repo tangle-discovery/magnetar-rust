@@ -272,3 +272,18 @@ decides: reduce rounds, or raise the challenge field to the GF(2^256) tower step
 - M4 (h+48 and beyond, until deadline): performance hillclimb toward Table 2/3
   (parallelism, small-field sumcheck tricks, proof-size cuts); every rc keeps
   selfcheck green; handoff metrics vs the paper.
+
+## Amendment v2.2 (director rulings, h+4.6): z-layout + contract consolidation
+
+1. z-dimension: paper convention — |w| = 1 + |x| = m/2, i.e. m = 2 * w_vars;
+   marith pads x accordingly.
+2. z interleaved-halves layout (FROZEN): z[2j] = w[j], z[2j+1] = (1, x)[j].
+   marith's matrix builder and every claim consumer must match this exactly.
+3. Segment.padding (identically-zero padding segments) is part of the
+   mspartan SegmentLayout contract (paper Construction 2 step 6).
+4. mhash::dom is the single domain-tag registry; mspartan's local dom
+   constants (VS_* range) lift into it before the wire freeze.
+5. eq_points/eq_ab and SparseMatrix::from_entries/matvec live in mpoly;
+   mspartan drops its local mirror traits.
+6. msumcheck exposes verify-side fold/round_with; mspartan deletes its
+   ScVerifier mirror and consumes msumcheck directly.
