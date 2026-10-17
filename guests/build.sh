@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# magnetar guests: build all 15 workloads.
+#   rustc (riscv64imac, opt-level=z) -> staged ELF -> normalize -> guests/bin/<name>.elf
+#   then run the host-side workload tests (reference interpreter vs the
+#   independent expected-output spec in guests/tests/workloads.rs).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}"
+STAGE="$TARGET_DIR/guests-stage"
+NORM="$TARGET_DIR/release/normalize"
+RVRUN="$TARGET_DIR/release/rvrun"
+
+GUESTS=(
+  fibonacci
+  hot-cell-increment
+  stream-copy
+  pointer-chase
+  binary-search
+  radix-sort-u64
+  lz4-decode
+  varint-decode
+  sha256
+  keccak-f1600
+  sha256-merkle-path
+  erc20-transfer
+  erc20-transfer-from
+  erc20-mixed-block
+  evm-erc20-transfer
+)
+
+mkdir -p "$STAGE" guests/bin
+
+echo "== building normalize =="
+cargo build -p normalize --release
+
+for name in "${GUESTS[@]}"; do
+  src="guests/src/$name/main.rs"
+  if [[ ! -f "$src" ]]; then
+    echo "guests: MISSING source $src" >&2
+    exit 1
+  fi
+  echo "== guest $name =="
+  rustc --edition 2021 \
+    -C opt-level=z \
+    -C panic=abort \
+    -C code-model=small \
+    --target riscv64imac-unknown-none-elf \
+    -C link-arg=-T"$ROOT/guests/link.ld" \
+    -C link-arg=--build-id=none \
+    "$src" \
+    -o "$STAGE/$name.raw.elf"
+  "$NORM" "$STAGE/$name.raw.elf" "guests/bin/$name.elf"
+  # also publish at guests/<name>.elf: the commission's magnetar.json
+  # manifest example uses that path, so both spellings resolve
+  cp -f "guests/bin/$name.elf" "guests/$name.elf"
+done
+
+echo "== workload tests (reference interpreter vs independent spec) =="
+cargo test -p normalize --release --test interp_workloads
+
+if [[ -f "crates/mvm/tests/workloads.rs" ]] && grep -q 'pub fn run' crates/mvm/src/interp.rs 2>/dev/null; then
+  echo "== workload tests (mvm loader+interpreter) =="
+  cargo test -p mvm --release --test workloads
+fi
+
+echo "== all guests built and verified =="

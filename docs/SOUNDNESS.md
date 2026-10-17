@@ -21,11 +21,12 @@ equals the achieved total; if < 120, say so there and here.
 | 9 | BinaryRouter shifts | K | 21 + n = 41 | 4 | (17·2 + 4n)/\|K\| = 114/\|K\| | §5.4, Lemma 4; Rsh sparse support verified |
 | 10 | BinaryRouter sub-word stores | K | 12 + n = 32 | 6 | (9·2 + 3·4 + 6n)/\|K\| = 150/\|K\| | §5.4; explicit-a eq-binding form (docs/MMEM.md §4.2) |
 | 11 | BinaryShout bytecode | K | (d+1)=5 point-instances × (a+n)=36 | 5 | 5·36·5/\|K\| = 900/\|K\| | §4.4, Lemma 2.1; α0 forces exact-one with ∆⋆ |
-| 12 | MosaicPCS batch | K | ℓ (G width) | 2 | | §5.2 |
-| 13 | Ring switching | K→packed | ~7 | 2 | | [2024/504] |
-| 14 | Ligerito evaluation argument | K | see pcs | — | | [2025/1187] |
-| 15 | Ligerito proximity/binding (queries) | — | — | — | | [2025/1187] |
-| 16 | Fiat–Shamir (QROM) multiplier | — | — | — | | standard |
+| 12 | MosaicPCS batch | K | ℓ (G width) | 2 | 2ℓ/2^128 + Nc/2^128 (S-Z total degree); sharp: (2ℓ+1)/2^128 | §5.2 + pcs-design §7 |
+| 13 | Ring switching | K→packed | ℓ′ = ℓ−7 | 2 | (2ℓ′+2)/2^128 | [2024/504] §1.3; pcs-design §6 |
+| 14 | Ligerito evaluation argument | K | μ0 rounds (deg 2) | 2 | (2μ0 + S(R+1) + R + 2)/2^128 | pcs-design §5; [2025/1187] via Ligerito.jl |
+| 15 | Ligerito proximity/binding (queries) | RS over K, rate 1/4 | S per level, R+1 levels | — | (R+1)·4^−S + (R+1)·S·2^−128 | RS d = N−k+1 (classical, PROVEN); SHA-256 CR |
+| 16 | Fiat–Shamir (QROM) multiplier | — | ≤ N_ch draws | — | multiplier ≤ N_ch ≤ 3μ0+128+S(R+1) = 225 at n=17 | pcs-design §4 (count below) |
+
 
 Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
 - Rows 4–6 counts are exact for the wired instances (regs a=5/d=1/p=2; RAM
@@ -69,3 +70,142 @@ Total ε_stat = Σ rows 1–13. Overall = ε_stat + ε_PCS (rows 14–15) + FS l
 - Output tape binding (BinaryTwist p=0, time-forward writes, final memory = public
   output bytes folded by the verifier): knowledge error same form as row 5 with
   p=0; final-memory binding is exact (verifier evaluates M̂_final itself).
+
+## Rows 12–16 derivations (PCS stack; W3. Field K = GF(2^128), |K| = 2^128;
+## code: crates/mpcs/src/params.rs; page: pages/magnetar-rust/pcs/params.md)
+
+Standing parameters (params.rs): rate 1/4 (`log_inv_rate` = 2), S = 64 queries
+per committed level, dims schedule chosen per n; worst deployed size is
+n = 17 packed K-elements (witness G at T = 2^20: ℓ = 24, ℓ′ = ℓ−7 = 17;
+ROM/RAM0 at 2^24 words pack to 2^17 K-elements, pcs-design §8), where the
+schedule is the single level dims = [(11, 6)], R = 0, μ0 = 11.
+
+**Row 12 — MosaicPCS batch (paper §5.2, pcs-design §7).** Summand
+(Σ_i α_i eq(r_i‖s_i, x))·G(x): G is multilinear and each eq is multilinear in
+x, so the summand has degree 2 per variable over ℓ rounds. A cheating round
+survives only if the prover's degree-2 univariate matches the true partial sum
+at the uniform round challenge: a nonzero degree-2 univariate over K has ≤ 2
+roots, so per-round error ≤ 2/|K| and ε_sc ≤ 2ℓ/|K| (union over rounds).
+Batching: acceptance with some claim Ĝ(r_i‖s_i) ≠ v_i forces
+D(α) = Σ_i α_i·(Ĝ(r_i‖s_i) − v_i) to vanish at the uniform Nc-tuple (α_i).
+Schwartz–Zippel on total degree Nc gives ε_bat ≤ Nc/|K|; sharp (linear-form
+lemma, PROVEN): D is a nonzero linear form, and for a ≠ 0 fixed and x uniform
+in K^m, Pr[Σ a_j x_j = 0] = |K|^{m−1}/|K|^m = 1/|K| exactly — independent of
+Nc. Both are stated; totals below use the sharp 1/|K| and quote the
+conservative budget in parallel. ε12 = 2ℓ/2^128 + 1/2^128 (sharp), with
+conservative alternative (2ℓ + Nc)/2^128.
+
+**Row 13 — Ring switching (binius-pcs-2024-504 §1.3 — Construction's concrete
+soundness follows from its Thms 3.5/4.17 in the same (2ℓ′ + const)/|L| shape;
+pcs-design §6).** ℓ′ = ℓ − 7 rounds of degree-2 sum-check (g(w)·P_G(w)):
+ε_sc = 2ℓ′/|K| as in row 12. Step-2/eq-coefficient binding: if any
+s_u ≠ Σ_w A_{w,u} P_G(w), acceptance forces the linear form
+Σ_u α_u (s_u − Σ_w A_{w,u} P_G(w)) in the 128 challenges α_u to vanish:
+1/|K| by the linear-form lemma (S-Z over the 128 eq coefficients). Final
+check: a false v* survives only if g(ρ) = 0, and g(ρ) is itself a linear form
+in the same 128 α_u: 1/|K|. ε13 = (2ℓ′ + 2)/2^128 = 36/2^128 at ℓ′ = 17.
+
+**Row 14 — Ligerito evaluation argument (pcs-design §5).** One continuous
+degree-2 sum-check over μ0 rounds (deeper levels re-slice the remaining
+variables; Σ_{i≥1} ν_i + μ_R = μ0): ε_sc = 2μ0/|K|. Isolation: each level's
+enforced sum is Σ_{t<S} α_i^t ⟨row_{Q_i[t]}, eq⟩ (degree S−1 in α_i), the
+claim chain adds λ (degree 1) and one β_i per deeper level; acceptance with a
+false terminal claim forces a nonzero polynomial of total degree
+≤ S(R+1) + R + 2 in the challenges to vanish at the uniform point:
+ε_iso ≤ (S(R+1) + R + 2)/|K| (S-Z). ε14 = (2μ0 + S(R+1) + R + 2)/2^128;
+at n = 17 (μ0 = 11, R = 0, S = 64): (22 + 66)/2^128 = 88/2^128.
+
+**Row 15 — proximity/binding via queries (PROVEN bounds only; NO proximity-gap
+conjecture).** Level i commits column-wise RS: N = 4·2^{μ_i} distinct tower-
+subspace points D_{μ_i+2}, k = 2^{μ_i} message symbols, so the code is exactly
+a Reed–Solomon code and its minimum distance is the classical PROVEN bound
+d = N − k + 1 = 3·2^{μ_i} + 1 (two distinct polys of degree < k agree on
+< k points). Two distinct codewords therefore agree on ≤ N − d = k − 1 =
+2^{μ_i} − 1 < N/4 positions. The S query positions are drawn uniformly
+(distinct, rejection-sampled) after the level root is absorbed; a binding
+failure needs all S draws inside that agreement set of measure < 1/4:
+Pr = Π_{j<S} (A−j)/(N−j) ≤ (A/N)^S < 4^−S, each factor ≤ A/N since A < N.
+Union over the R+1 levels: ε_q < (R+1)·4^−S. Merkle binding: every opened row
+authenticates by a SHA-256 path to the absorbed root; a row differing from the
+committed leaf implies a SHA-256 collision on some path node — 2^−128 per
+opening under the standard collision-resistance model, (R+1)·S openings.
+ε15 = (R+1)·4^−S + (R+1)·S·2^−128; at n = 17: 4^−64 + 64·2^−128 = 65/2^128.
+
+**Minimum S (rows 12–15 total ≤ 2^−120 at the worst size n = 17, ℓ = 24).**
+In units of 2^−128, with ℓ = 24, ℓ′ = 17, μ0 = 11, R = 0:
+
+  ε12 + ε13 + ε14 + ε15 = (2ℓ+1) + (2ℓ′+2) + (2μ0 + S + 2) + (2^{128−2S} + S)
+                        = 109 + 2S + 2^{128−2S}  ≤  256
+  ⟺ 2S + 2^{128−2S} ≤ 147.
+
+S = 61: 122 + 64 = 186 (fails); S = 62: 124 + 16 = 140 (first success — the
+exact minimum); S = 63: 130; S = 64: 129 (unique minimizer of the total);
+S = 73: 146.0000…1 (last success); S = 74: 148 (fails). Feasible window
+S ∈ [62, 73]. Chosen S = 64: it is the unique minimizer (f(64) = 238), it is
+the point where 4^−S = 2^−128 meets the field unit, and under the CONSERVATIVE
+row-12 form (2ℓ + Nc) with Nc = 19 components S = 64 is the unique feasible
+value (2S + 2^{128−2S} ≤ 129 holds only at S = 64). Margin at S = 64:
+256 − 238 = 18 units (7.0%) under the sharp row-12 bound.
+
+**Totals (all terms enumerated, units of 2^−128):**
+- n = 17 (ℓ = 24, ℓ′ = 17, dims [(11,6)], R = 0, μ0 = 11, S = 64):
+  row 12: 48 + 1 = 49; row 13: 34 + 2 = 36; row 14: 22 + 64 + 2 = 88;
+  row 15: 1 (queries) + 64 (Merkle) = 65. **Total 238·2^−128 ≈ 2^−120.11 ≤
+  2^−120.** Conservative row-12 form: (237 + Nc)·2^−128 ≤ 2^−120 ⟺ Nc ≤ 19.
+- n = 14 (ℓ = 21, ℓ′ = 14, dims [(8,6)], R = 0, μ0 = 8, S = 64):
+  row 12: 42 + 1 = 43; row 13: 28 + 2 = 30; row 14: 16 + 64 + 2 = 82;
+  row 15: 1 + 64 = 65. **Total 220·2^−128 ≈ 0.86·2^−120.** Conservative form
+  requires Nc ≤ 37.
+
+**Bytes per opening vs n** (S = 64; model: Σ_i S·2^{ν_i}·16 +
+S·Σ_i (μ_i+2)·32 + 3·16·μ0 + 32·R + 16; from params.rs):
+
+| n | dims | bytes/opening |
+|---|------|---------------|
+| 12 | [(6,6)] | 82 224 |
+| 14 | [(8,6)] | 86 416 |
+| 16 | [(10,6)] | 90 608 |
+| 17 | [(11,6)] | 92 704 |
+| 18 | [(12,6)] | 94 800 |
+| 20 | [(14,6),(11,3)] | 133 840 |
+| 24 | [(18,6),(15,3)] | 150 416 |
+
+**Row 16 note — FS multiplier.** The Fiat–Shamir multiplier is bounded by the
+number of challenge draws in one PCS proof. Counted from pcs-design §4's
+transcript order: round machinery ≤ 3·μ0 round-message absorbs + challenges,
+128 ring-switch s values, S·(R+1) query draws → N_ch ≤ 3·11 + 128 + 64·1 =
+225 at n = 17. A fuller count adds 2(R+1) α/β draws, ℓ + ℓ′ batch/switch
+round challenges and Nc batch draws: N_ch ≤ 225 + 2 + 41 + Nc = 268 + Nc —
+still < 2^9 for any registry with Nc < 244. Ledger convention: the FS
+multiplier (≤ N_ch) multiplies the summed knowledge errors of rows 1–15 in the
+overall budget `ε_stat + ε_PCS + FS loss`; if the end-to-end claim must absorb
+it at 120 bits, the GF(2^256) tower step is the reserved remedy
+(ARCHITECTURE.md, soundness ledger).
+
+**Registry check (post-merge, honest worst-case re-evaluation).** marith's
+layout registry (crates/marith/src/layout.rs, M2 state) fixes
+Nc = 14 components in G: 5 direct segments (alu, flags, store_copy, lowbits,
+tape) + 9 auxiliary vectors (oh.rs1, oh.rs2, oh.rd, oh.ramr, oh.ramw,
+inc.regs, inc.ram, oh.tape, inc.tape). Conservative row-12 budget at n = 17:
+(237 + 14)·2^−128 = 251 ≤ 256 ✓ (margin 5 units, 2%); sharp bound unchanged
+at 238. However, the registry's PROVISIONAL widths (aligned total
+512+64+128+8+128 = 840 direct + 296 aux = 1136 bits/cycle → column space
+2^11) put the packed witness at T = 2^20 at l = 31, l′ = 24, i.e.
+**n = 24**, beyond the n = 17 planning anchor above. Rows 12–15 there
+(dims [(18,6),(15,3)], R = 1, μ0 = 18, S = 64, l = 31, l′ = 24):
+- conservative counting: row 12: 62+14 = 76; row 13: 50; row 14: 36+128+3 =
+  167; row 15: 2+128 = 130 → **423·2^−128 ≈ 2^−119.3 > 2^−120**;
+- sharpest honest counting (row-12 linear form 1/|K|, SHA-256 collision as a
+  single global 2^−128 resource, queries 2·4^−64 = 2 units):
+  63 + 50 + 167 + 3 = **283·2^−128 ≈ 2^−119.9 > 2^−120**.
+No choice of S repairs it: conservative, the S-linear field terms alone give
+169 + 4S ≥ 417 for S ≥ 62; sharp, 155 + 2S ≤ 256 forces S ≤ 49, but then the
+query term 2·4^−S ≥ 2^30 units explodes. Per ARCHITECTURE.md (soundness
+ledger) this is the director's decision point at T > 2^14-scale traces with
+the provisional widths: (i) raise challenges to the GF(2^256) tower step
+(every /|K| term above drops to the 2^−256 scale; S = 64 then has ~128 bits of
+margin), (ii) slim the provisional widths (the 320-bit alu block is flagged
+provisional in layout.rs), or (iii) declare the reached level honestly in
+magnetar.json (≈ 119.9 bits at n = 24 under the sharpest counting). The
+n = 17 statement (238·2^−128 ≤ 2^−120) is unaffected; S = 64 and the dims
+schedule remain the optimal choices at every n either way.

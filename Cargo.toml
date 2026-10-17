@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/mfield", "crates/mhash", "crates/mpoly", "crates/msumcheck", "crates/mpcs", "crates/mspartan", "crates/mmem", "crates/mvm", "crates/marith", "crates/mprove"]
+members = ["crates/mfield", "crates/mhash", "crates/mpoly", "crates/msumcheck", "crates/mpcs", "crates/mspartan", "crates/mmem", "crates/mvm", "crates/marith", "crates/mprove", "guests/tools/normalize"]
 
 [workspace.package]
 version = "0.1.0"
