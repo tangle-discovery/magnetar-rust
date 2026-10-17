@@ -630,11 +630,14 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
 
     // ---------- rsel ----------
     {
+        // Steps j=0..3 carry amount 2^j, which the D2rev encoding places on
+        // hhi LANE 2^j (lane = amount & 15): the selector is shamt bit j,
+        // read from the tmp cell through the rs2 port (D4).
         for j in 0..4u32 {
             b.prod(
                 "rsel.hhi",
-                "RSELBT[j] = HHI[j]·rs2v[j]",
-                vec![c.fhhi(j)],
+                "RSELBT[j] = HHI[2^j]·rs2v[j]",
+                vec![c.fhhi(1 << j)],
                 vec![c.rs2v as u32 + j],
                 c.a(ab::RSELBT, j),
             );

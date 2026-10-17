@@ -104,13 +104,15 @@ pub fn load_ext(ram: u64, low: u32, ldk: u32) -> u64 {
     }
 }
 
-/// Recover the RSEL step index j from the routing one-hot pair (amount=2^j):
-/// j<4 ⟺ hhi = 1<<j; j≥4 ⟺ hlo position ≡ 2^(j-4) (mod 4). NOTE (Q-rom-2):
-/// kinds ≥ 4 with amount ≥ 16 overflow the 16-bit one-hot; the gate avoids
-/// such programs until the encoding is fixed.
+/// Recover the RSEL step index j from the routing one-hot pair (amount=2^j,
+/// D2rev encoding: hlo lane = kind*4+(amount>>4), hhi lane = amount&15).
 fn rsel_j(hlo: u16, hhi: u16) -> u32 {
-    if hhi != 0 {
-        hhi.trailing_zeros()
+    // hhi lane = amount & 15 (D2rev encoding). Step j<4: amount 2^j -> lane
+    // 2^j (pattern bit 2^j). Steps j>=4: amount 16/32 -> lane 0 (pattern bit
+    // 0) with the high amount bit in the hlo position.
+    if hhi & !1 != 0 {
+        let lane = hhi.trailing_zeros(); // lane = amount & 15 = 2^j for j<4
+        lane.trailing_zeros()            // j = log2(amount)
     } else {
         let pos = hlo.trailing_zeros() as u32;
         4 + (pos % 4).trailing_zeros()
@@ -612,6 +614,13 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.a(alu_bits::EXIT93, 0) as usize] = exit93 as u8;
         r[cols.a(alu_bits::HLATCH, 0) as usize] = ((1 ^ rec.halted as u64) & exit93) as u8;
         r[cols.a(alu_bits::RSELB, 0) as usize] = rselb as u8;
+        if c == class::RSEL {
+            let j = rsel_j(row.hlo, row.hhi) as usize;
+            for k in 0..6usize {
+                r[cols.a(alu_bits::RSELBT, k as u32) as usize] =
+                    if k == j { rselb as u8 } else { 0 };
+            }
+        }
         put(&mut r, cols.a(alu_bits::RSELT, 0) as u64, rselt, 64);
         r[cols.a(alu_bits::JSEL, 0) as usize] = jsel as u8;
         r[cols.a(alu_bits::JSELA, 0) as usize] = jsela as u8;
@@ -765,11 +774,19 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         w.push(r);
 
         // ---------------- aux ----------------
-        let oh6 = |v: &mut Vec<u8>, base: usize, idx: u8| {
-            v[base + idx as usize] = 1;
+        // CONVENTION (binding for the memory arguments, degenerate d=width
+        // decomposition): each oh_* row stores the INDEX/ADDRESS BITS —
+        // component k is the one-hot of bit k over {0,1}, whose 1-slot is
+        // the bit itself (the 0-slot is its complement). oh_rs1/2/rd: 6
+        // bits of the 64-cell index; oh_ramr/ramw: 30 bits of the word
+        // address. inc_*: bitwise XOR increments (64 bits).
+        let putbits = |v: &mut Vec<u8>, base: usize, width: usize, val: u64| {
+            for k in 0..width {
+                v[base + k] = ((val >> k) & 1) as u8;
+            }
         };
-        oh6(&mut aux.oh_rs1, cycle * 6, rec.rs1_idx);
-        oh6(&mut aux.oh_rs2, cycle * 6, rec.rs2_idx);
+        putbits(&mut aux.oh_rs1, cycle * 6, 6, rec.rs1_idx as u64);
+        putbits(&mut aux.oh_rs2, cycle * 6, 6, rec.rs2_idx as u64);
         let (wr_cell, wr_val) = if is_ecall && weff != 0 {
             (10usize, out)
         } else if weff != 0 {
@@ -778,7 +795,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             (usize::MAX, 0)
         };
         if wr_cell != usize::MAX {
-            oh6(&mut aux.oh_rd, cycle * 6, wr_cell as u8);
+            putbits(&mut aux.oh_rd, cycle * 6, 6, wr_cell as u64);
             for i in 0..64 {
                 aux.inc_regs[cycle * 64 + i] =
                     (((x[wr_cell] ^ wr_val) >> i) as u8) & 1;
@@ -786,12 +803,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         }
         if c == class::LOAD || c == class::STORE {
             let wa = if c == class::LOAD { (sum as u32) & !7 } else { rec.ram_wa };
-            let wa = (wa as usize) & ((1 << 30) - 1);
-            aux.oh_ramr[cycle * 30 + wa] = 1;
+            let wa = (wa as u64) & ((1u64 << 30) - 1);
+            putbits(&mut aux.oh_ramr, cycle * 30, 30, wa);
         }
         if rec.store_en {
-            let wa = (rec.ram_wa as usize) & ((1 << 30) - 1);
-            aux.oh_ramw[cycle * 30 + wa] = 1;
+            let wa = (rec.ram_wa as u64) & ((1u64 << 30) - 1);
+            putbits(&mut aux.oh_ramw, cycle * 30, 30, wa);
             let inc = rec.store_copy.0 ^ rec.ram_wv;
             for i in 0..64 {
                 aux.inc_ram[cycle * 64 + i] = ((inc >> i) & 1) as u8;

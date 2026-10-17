@@ -537,3 +537,56 @@ fn gate_scale_16k() {
     let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, words)]);
     gate_budget("scale-16k", elf, 16384);
 }
+
+// ---- M3: the all-15 workload gate ----
+// Every Table-1 guest ELF (normalized, committed) through the FULL dual
+// relation check on every virtual cycle; prints per-workload V (virtual
+// cycles incl. halted padding) and the retired count.
+
+/// Per-workload budgets: >= 2x the worst measured interpreter cycle count
+/// (guests/tests/workloads.rs prints them; keccak worst at ~99k retired).
+fn workload_budget(name: &str) -> u64 {
+    match name {
+        "keccak-f1600" => 262144,
+        "sha256-merkle-path" => 131072,
+        "sha256" | "radix-sort-u64" => 65536,
+        _ => 16384,
+    }
+}
+
+#[test]
+fn gate_all_15_workloads() {
+    let bin = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../guests/bin");
+    let entries = std::fs::read_dir(&bin)
+        .unwrap_or_else(|e| panic!("guests/bin not found at {bin:?}: {e}"));
+    let mut elves: Vec<String> = entries
+        .filter_map(|e| e.ok())
+        .filter(|e| e.path().extension().map(|x| x == "elf").unwrap_or(false))
+        .filter_map(|e| e.path().file_stem().and_then(|s| s.to_str()).map(String::from))
+        .collect();
+    elves.sort();
+    assert_eq!(elves.len(), 15, "expected all 15 workload ELFs, found {elves:?}");
+    for name in &elves {
+        let elf = std::fs::read(bin.join(format!("{name}.elf"))).expect("read elf");
+        // quiet per-cycle prints for the big ones: reuse gate_budget, which
+        // panics with details on any failing cycle.
+        gate_budget(name, elf, workload_budget(name));
+        // The gate passed; surface V/retired for the M3 record.
+        let prog = load(&std::fs::read(bin.join(format!("{name}.elf"))).unwrap()).unwrap();
+        let exp = expand(&prog).unwrap();
+        let mut records = Vec::new();
+        let end = run_micro_with(&prog, &exp, input32(), workload_budget(name), &mut |r| {
+            records.push(r.clone())
+        })
+        .unwrap();
+        let retired = match &end {
+            mvm::micro::MicroEnd::Halted { output, .. } => {
+                assert!(!output.is_empty() || name == "lz4-decode", "{name}: expected output");
+                records.last().map(|r| r.retired).unwrap_or(0)
+            }
+            mvm::micro::MicroEnd::NotHalted { .. } => panic!("{name}: not halted"),
+        };
+        println!("gate15 {name}: V={} retired={}", records.len(), retired);
+    }
+}
