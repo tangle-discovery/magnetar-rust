@@ -337,6 +337,7 @@ fn gate_coverage_extra() {
         r_type(0x33, 1, 0, T2, T2, A2),   // sllw (register W, kinds 0 + sext32)
         r_type(0x33, 5, 0, T2, T2, A2),   // srlw (kind 3 + trailing sext32)
         r_type(0x33, 5, 0x20, T2, T2, A2),// sraw (kind 2 + sext32)
+        r_type(0x33, 1, 0, T2, T2, T2),   // sll t2,t2,t2 (rs2==rd: D4 tmp-port selector)
         b_type(4, 8, T1, T2),         // blt t1, t2 (taken: -7 < 9) → skip 1
         addi(T1, X0, 1),              // dead
         b_type(6, 8, T2, T1),         // bltu t2, t1 (taken: 9 < -7 unsigned) → skip 1
@@ -345,7 +346,7 @@ fn gate_coverage_extra() {
         addi(T1, X0, 99),              // (skipped)
         addi(T1, X0, 55),              // landed
         addi(T3, X0, 0),               // ret-ish: jalr x0 via commit-add
-        i_type(0x67, 0, 116, X0, RA),  // jalr x0, ra, 116 → 0x1030+116 = 0x10A4 (ecall block)
+        i_type(0x67, 0, 120, X0, RA),  // jalr x0, ra, 120 → 0x1030+120 = 0x10A8 (ecall block)
         addi(A0, X0, 0),
         ECALL,
     ]);
