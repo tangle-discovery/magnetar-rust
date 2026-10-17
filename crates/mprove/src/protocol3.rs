@@ -98,10 +98,25 @@ pub fn widen_s1(mats: &marith::r1cs::SparseR1cs<u8>) -> marith::r1cs::SparseR1cs
     }
 }
 
-/// Convert a clean marith relation to the mspartan shape. The column remap
-/// (w|1|x contiguous → interleaved halves z[2j]=w[j], z[2j+1]=(1,x)[j])
-/// activates when marith lands the v2.2 z shape; until then this returns an
-/// error naming the blocking violations.
+/// Column remap: marith contiguous z = w | 1 | x(256) → mspartan interleaved
+/// z with x zero-padded to |w|-1 entries:
+///   marith col c in [0, w)       -> mspartan 2c            (w[j])
+///   marith col w (the one)       -> mspartan 1             ((1,x)[0])
+///   marith col c in [x0, x0+256) -> mspartan 2((c-x0)+1)+1 ((1,x)[k], k>=1)
+fn remap_col(c: u32, w_cols: u32, one: u32, x0: u32) -> u32 {
+    if c < w_cols {
+        2 * c
+    } else if c == one {
+        1
+    } else {
+        2 * ((c - x0) + 1) + 1
+    }
+}
+
+/// Convert a clean marith relation to the mspartan shape. Requires zero
+/// v2.1/v2.2 violations (see [`v22_violations`]); the remap is exact because
+/// marith's x occupies columns [x0, x0+256) and every other (1,x) slot is
+/// zero padding in the mspartan convention.
 pub fn convert_marith(
     mats: &marith::r1cs::SparseR1cs<u128>,
     zc: &marith::r1cs::ZCols,
@@ -117,7 +132,37 @@ pub fn convert_marith(
             "{bc} boundary-constant column references (v2.2: bc columns must vanish; Q3)"
         ));
     }
-    Err("marith z-shape pre-v2.2: interleave remap pending Q3".into())
+    let w_cols = zc.w;
+    let rows = mats.rows.len();
+    // mspartan paper shape: w_vars = |w| = w_cols, x_vars = w_cols-1,
+    // m = 2*w_vars. Constraint rows are PADDED to m with empty (0=0·0)
+    // rows — trivially satisfied, soundness-neutral.
+    let w_vars = w_cols as usize;
+    let m = 2 * w_vars;
+    if !m.is_power_of_two() {
+        return Err(format!("m = {m} not a power of two (layout total_cols not pow2)"));
+    }
+    // The 256 public-input bits must fit the (1,x) half: |x| <= w_vars-1.
+    if (marith::layout::Layout::PUBLIC_INPUT_BITS as usize) > w_vars - 1 {
+        return Err(format!("256 input bits exceed (1,x) half of width {w_vars}"));
+    }
+    if rows > m {
+        return Err(format!("row count {rows} exceeds m = {m}"));
+    }
+    let mut conv = |pick: fn(&marith::r1cs::R1csRow<u128>) -> &Vec<(u32, u128)>| {
+        let mut mat = mspartan::r1cs::SparseMat::zero(m, m);
+        for (r, row) in mats.rows.iter().enumerate() {
+            for &(c, v) in pick(row) {
+                mat.add(r as u32, remap_col(c, w_cols, zc.one, zc.x0), K(v));
+            }
+        }
+        mat
+    };
+    let a = conv(|r| &r.a);
+    let b = conv(|r| &r.b);
+    let c = conv(|r| &r.c);
+    mspartan::r1cs::R1cs::new(a, b, c, w_vars, w_vars - 1)
+        .map_err(|e| format!("mspartan shape: {e:?}"))
 }
 
 // K is used by the stage functions that land with memstages.rs.
@@ -163,7 +208,50 @@ mod tests {
         let v1 = v22_violations(&s1w, &zc);
         let v2 = v22_violations(&dual.s2.mats, &zc);
         eprintln!("s1 violations (next_rows, bc_refs) = {v1:?}; s2 = {v2:?}");
-        assert!(convert_marith(&s1w, &zc).is_err());
-        assert!(convert_marith(&dual.s2.mats, &zc).is_err());
+        assert!(convert_marith(&s1w, &zc).is_err(), "s1 still carries next_rows");
+        // s2 is gate-clean and CONVERTS today (the remap is live for it).
+        assert!(
+            convert_marith(&dual.s2.mats, &zc).is_ok(),
+            "s2 must convert (clean per the gate)"
+        );
+    }
+
+    #[test]
+    fn converter_remap_preserves_satisfaction() {
+        // Synthetic CLEAN relation in marith's contiguous convention:
+        // w = 512 cols (so the 256 x bits fit the (1,x) half), x = 256 bits.
+        // Row: (w0 + 1 + x0bit) * (w1) = w2  (arbitrary but satisfiable).
+        use marith::r1cs::{R1csRow, SparseR1cs, ZCols};
+        let w_cols = 512u32;
+        let zc = ZCols::new(6, w_cols as u64); // a_rom irrelevant, no bc refs
+        let row = R1csRow {
+            id: 1,
+            a: vec![(0, 1u128), (zc.one, 1), (zc.x0, 1)],
+            b: vec![(1, 1)],
+            c: vec![(2, 1)],
+        };
+        let mats = SparseR1cs { rows: vec![row], next_rows: vec![] };
+        let r1cs = convert_marith(&mats, &zc).expect("clean relation converts");
+        // Witness: w = [1, 1, 2? no — bits only in real life, but K-valued
+        // works for the dense check] pick w0=1, w1=x0bit+2, w2=w0*w1.
+        let xbit = K(3);
+        let w0 = K(5);
+        let w1 = w0 + xbit + K(1); // a-side = w0 + 1 + xbit (XOR addition)
+        let w2 = (w0 + K::ONE + xbit) * w1; // constraint: az*bz = cz
+        let mut w = vec![K::ZERO; w_cols as usize];
+        w[0] = w0;
+        w[1] = w1;
+        w[2] = w2;
+        let x_full = {
+            let mut v = vec![K::ZERO; w_cols as usize - 1];
+            v[0] = xbit; // marith x bit 0
+            v
+        };
+        let _ = &x_full;
+        assert!(r1cs.sat(&w, &x_full), "remapped relation satisfied");
+        // And the un-satisfied twin rejects.
+        let mut w_bad = w.clone();
+        w_bad[2] = w_bad[2] + K::ONE;
+        assert!(!r1cs.sat(&w_bad, &x_full));
     }
 }
