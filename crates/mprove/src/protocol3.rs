@@ -13,7 +13,10 @@
 use mfield::K;
 use marith::layout::Layout;
 
-/// Run the guest's VIRTUAL (micro) execution, collecting per-cycle records.
+/// Run the guest's VIRTUAL (micro) execution, collecting per-cycle records
+/// up to and including the halting cycle (padding to T happens in the trace
+/// builder; we must not feed post-halt padding as real instances beyond the
+/// halting one).
 pub fn run_guest(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -21,10 +24,25 @@ pub fn run_guest(
     budget: u64,
 ) -> Result<Vec<mvm::micro::StepRecord>, String> {
     let mut records = Vec::new();
-    mvm::micro::run_micro_with(prog, exp, input, budget, &mut |r| {
-        records.push(r.clone());
+    let end = mvm::micro::run_micro_with(prog, exp, input, budget, &mut |r| {
+        records.push(r.clone())
     })
     .map_err(|f| format!("guest fault: {f:?}"))?;
+    if !matches!(end, mvm::micro::MicroEnd::Halted { .. }) {
+        return Err("guest did not halt within the cycle budget".into());
+    }
+    let first_halt = records
+        .iter()
+        .position(|r| r.halted)
+        .ok_or("halted end without a halted record")?;
+    let v_real = first_halt + 1;
+    let t = v_real.next_power_of_two();
+    if records.len() < t {
+        return Err(format!(
+            "cycle budget {budget} below the padded trace length {t}"
+        ));
+    }
+    records.truncate(t);
     Ok(records)
 }
 
@@ -149,7 +167,7 @@ pub fn convert_marith(
     if rows > m {
         return Err(format!("row count {rows} exceeds m = {m}"));
     }
-    let mut conv = |pick: fn(&marith::r1cs::R1csRow<u128>) -> &Vec<(u32, u128)>| {
+    let conv = |pick: fn(&marith::r1cs::R1csRow<u128>) -> &Vec<(u32, u128)>| {
         let mut mat = mspartan::r1cs::SparseMat::zero(m, m);
         for (r, row) in mats.rows.iter().enumerate() {
             for &(c, v) in pick(row) {
@@ -253,5 +271,419 @@ mod tests {
         let mut w_bad = w.clone();
         w_bad[2] = w_bad[2] + K::ONE;
         assert!(!r1cs.sat(&w_bad, &x_full));
+    }
+}
+
+
+// ===========================================================================
+// STEP B: Virtual Spartan assembly over the real dual system (largest sound
+// subset). Today: bin relation = the empty 0=0 relation (s1 blocked by Q2/Q3,
+// see v22_violations), fld relation = converted s2 (gate-clean, satisfied by
+// the real witness — see tests). When the vm team lands the v2.1/v2.2 marith
+// revision, build_dual_relation() is the single switch to widen the subset.
+// ===========================================================================
+
+use crate::ledger::{ClaimLedger, Stage};
+use crate::wire::{put_field, put_fields, put_u32, SectionReader};
+use mhash::dom;
+use mhash::transcript::Transcript;
+use mspartan::virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify};
+use mspartan::{DualRelations, Segment, SegmentLayout, VirtualClaim, VirtualProof};
+
+/// SegId code -> the stage that consumes the claim on that witness segment
+/// (protocol.rs stage map). Direct segments with no reduction consumer pay
+/// into Mosaic directly.
+pub fn consumer_for_seg(id: &marith::layout::SegId) -> Stage {
+    use marith::layout::SegId::*;
+    match id {
+        Rs1v | Rs2v | Rdv => Stage::TwistRegs,
+        RamR | RamWa | RamWv => Stage::TwistRam,
+        Tape => Stage::TwistTape,
+        ShiftOut => Stage::RouterShift,
+        Pc | Fetch => Stage::Shout,
+        Alu | Flags | StoreCopy | LowBits => Stage::Mosaic,
+        _ => Stage::Mosaic,
+    }
+}
+
+/// marith Layout -> mspartan SegmentLayout. Real segments become subcube
+/// entries (log_len = alloc, suffix = base >> alloc); the free column ranges
+/// (interior alignment gaps + the zero tail) decompose greedily into disjoint
+/// padding subcubes so the partition is exact.
+pub fn segment_layout_from(layout: &Layout) -> Result<SegmentLayout, String> {
+    let total = layout.total_cols() as usize;
+    let mut free = vec![true; total];
+    let mut segs: Vec<Segment> = Vec::new();
+    for spec in &layout.segs {
+        let log_len = spec.alloc.trailing_zeros() as usize;
+        let start = spec.base as usize;
+        for c in start..start + (1usize << log_len) {
+            free[c] = false;
+        }
+        segs.push(Segment {
+            id: mpoly::PolyId::Segment(spec.id.code()),
+            log_len,
+            suffix: spec.base >> log_len as u64,
+            padding: false,
+        });
+    }
+    let mut c = 0usize;
+    while c < total {
+        if !free[c] {
+            c += 1;
+            continue;
+        }
+        // Largest aligned subcube [c, c+2^k) entirely free.
+        let mut k = 0usize;
+        loop {
+            let k1 = k + 1;
+            if c % (1usize << k1) != 0 || c + (1usize << k1) > total {
+                break;
+            }
+            if (c + (1usize << k)..c + (1usize << k1)).any(|d| !free[d]) {
+                break;
+            }
+            k = k1;
+        }
+        segs.push(Segment {
+            id: mpoly::PolyId::Segment(u32::MAX),
+            log_len: k,
+            suffix: (c >> k) as u64,
+            padding: true,
+        });
+        c += 1usize << k;
+    }
+    SegmentLayout::new(segs).map_err(|e| format!("segment layout: {e:?}"))
+}
+
+/// Trace bits -> K-valued witness rows (one per instance, padded to w_vars).
+fn witness_rows(w_bits: &[Vec<u8>], w_vars: usize) -> Vec<Vec<K>> {
+    w_bits
+        .iter()
+        .map(|r| {
+            let mut w = vec![K::ZERO; w_vars];
+            for (j, &b) in r.iter().enumerate() {
+                w[j] = K((b & 1) as u128);
+            }
+            w
+        })
+        .collect()
+}
+
+/// The public x row: 256 input bits, zero-padded to x_vars (= w_vars - 1).
+fn x_row(input32: &[u8; 32], x_vars: usize) -> Vec<K> {
+    let mut x = vec![K::ZERO; x_vars];
+    let bits = Layout::public_input_poly(input32);
+    for (j, &b) in bits.iter().enumerate().take(x_vars.min(256)) {
+        x[j] = K((b & 1) as u128);
+    }
+    x
+}
+
+/// The zero 0=0 relation with the same shape as `shape_of` (all matrices
+/// empty at m×m). Soundness-neutral padding relation.
+fn empty_relation_like(shape_of: &mspartan::r1cs::R1cs) -> mspartan::r1cs::R1cs {
+    let m = 1usize << shape_of.log_m;
+    let z = mspartan::r1cs::SparseMat::zero(m, m);
+    mspartan::r1cs::R1cs::new(z.clone(), z.clone(), z, shape_of.w_vars, shape_of.x_vars)
+        .expect("zero relation is well-formed")
+}
+
+/// Build the dual relation (bin, fld) from public parameters ONLY — used by
+/// both the prover and the jailed verifier (matrices are a pure function of
+/// (a_rom, log_t); vk.machine_config_hash pins the marith revision).
+pub fn build_dual_relation(a_rom: u32, log_t: u32) -> Result<(DualRelations, SegmentLayout, u32), String> {
+    let layout = Layout::new(a_rom, 30, log_t);
+    let cols = marith::cols::Cols::new(layout.clone());
+    let zc = marith::r1cs::ZCols::new(a_rom, layout.total_cols());
+    let cfg = marith::visa::MachineConfig::FULL;
+    let s2 = marith::s2::build_s2(&cols, &cfg, &zc);
+    let fld = convert_marith(&s2.mats, &zc)?;
+    let bin = empty_relation_like(&fld);
+    let w_vars = fld.w_vars as u32;
+    let dual = DualRelations::new(
+        mspartan::SimdR1cs::new(bin, log_t as usize).map_err(|e| format!("simd bin: {e:?}"))?,
+        mspartan::SimdR1cs::new(fld, log_t as usize).map_err(|e| format!("simd fld: {e:?}"))?,
+    )
+    .map_err(|e| format!("dual: {e:?}"))?;
+    let seg = segment_layout_from(&layout)?;
+    Ok((dual, seg, w_vars))
+}
+
+/// Everything the prover needs for the VS stage over a real execution.
+pub struct VsSystem {
+    pub dual: DualRelations,
+    pub seg: SegmentLayout,
+    pub w_rows: Vec<Vec<K>>,
+    pub x_rows: Vec<Vec<K>>,
+    pub log_t: u32,
+    pub a_rom: u32,
+    /// Honest stub markers carried into the ledger page: what this subset
+    /// does NOT yet prove.
+    pub stubs: Vec<&'static str>,
+}
+
+pub const VS_STUBS: &[&str] = &[
+    "bin relation EMPTY: s1 bit gates excluded (Q2: 39 Remark-4 next_rows, Q3: bc-column refs) — instruction-decode/register-bit constraints unproven",
+    "segment claims not yet bound to a commitment (Step D mosaic+PCS pending)",
+];
+
+pub fn build_vs(
+    prog: &mvm::elf::Program,
+    input: &[u8; 32],
+    cycles: u64,
+) -> Result<VsSystem, String> {
+    let dual_sys = build_dual(prog, *input, cycles, 30)?;
+    let log_t = dual_sys.log_t;
+    let a_rom = dual_sys.layout.a_rom;
+    let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;
+    let w_rows = witness_rows(&dual_sys.w_bits, w_vars as usize);
+    let x = x_row(input, w_vars as usize - 1);
+    let x_rows = vec![x; 1usize << log_t];
+    Ok(VsSystem {
+        dual,
+        seg,
+        w_rows,
+        x_rows,
+        log_t,
+        a_rom,
+        stubs: VS_STUBS.iter().copied().collect(),
+    })
+}
+
+/// Absorb the VS statement into the transcript before any challenge draw
+/// (both sides do this identically).
+fn absorb_vs_statement(ts: &mut Transcript, a_rom: u32, log_t: u32, input32: &[u8; 32]) {
+    ts.absorb_u32(dom::VSO, a_rom);
+    ts.absorb_u32(dom::VSO, log_t);
+    ts.absorb_bytes(dom::VSO, input32);
+}
+
+/// Prover: run Virtual Spartan, return the proof + per-segment claims.
+pub fn prove_vs(
+    sys: &VsSystem,
+    input32: &[u8; 32],
+    ts: &mut Transcript,
+) -> Result<(VirtualProof, Vec<VirtualClaim>), String> {
+    absorb_vs_statement(ts, sys.a_rom, sys.log_t, input32);
+    let proof = virtual_spartan_prove(&sys.dual, &sys.seg, ts, &sys.w_rows, &sys.x_rows)
+        .map_err(|e| format!("vs prove: {e:?}"))?;
+    let claims = sys_claims(&sys.seg, &proof);
+    Ok((proof, claims))
+}
+
+/// Recompute the per-segment claims from a proof (layout order, padding
+/// segments skipped — mirrors virtual_spartan_verify's output).
+fn sys_claims(seg: &SegmentLayout, proof: &VirtualProof) -> Vec<VirtualClaim> {
+    seg.segments
+        .iter()
+        .zip(proof.v_seg.iter())
+        .filter(|(s, _)| !s.padding)
+        .map(|(s, &v)| VirtualClaim {
+            poly: s.id,
+            point: Vec::new(), // filled by verify (rinst||r_i); prover-side ledger rows use the verify output
+            value: v,
+        })
+        .collect()
+}
+
+/// Jailed verifier: rebuild the dual from public params, replay the
+/// transcript, check every round message; returns the per-segment claims.
+pub fn verify_vs(
+    a_rom: u32,
+    log_t: u32,
+    input32: &[u8; 32],
+    proof: &VirtualProof,
+    ts: &mut Transcript,
+) -> Result<Vec<VirtualClaim>, String> {
+    let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;
+    let x = x_row(input32, w_vars as usize - 1);
+    let x_rows = vec![x; 1usize << log_t];
+    absorb_vs_statement(ts, a_rom, log_t, input32);
+    virtual_spartan_verify(&dual, &seg, ts, &x_rows, proof)
+        .map_err(|e| format!("vs verify: {e:?}"))
+}
+
+/// Record the VS claims in the ledger with their consuming stages.
+pub fn ledger_vs_claims(ledger: &mut ClaimLedger, claims: &[VirtualClaim]) {
+    for c in claims {
+        let consumer = match c.poly {
+            mpoly::PolyId::Segment(code) => marith::layout::SegId::from_code(code)
+                .map(|id| consumer_for_seg(&id))
+                .unwrap_or(Stage::Mosaic),
+            _ => Stage::Mosaic,
+        };
+        ledger.record(c.clone(), Stage::VirtualSpartan, consumer);
+    }
+}
+
+// ---- wire codec for the SECTION_VS payload ----
+
+pub fn vs_proof_to_bytes(p: &VirtualProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    for rel in 0..2 {
+        put_u32(&mut b, p.outer[rel].len() as u32);
+        for round in &p.outer[rel] {
+            put_u32(&mut b, round.len() as u32);
+            put_fields(&mut b, round);
+        }
+    }
+    for rel in 0..2 {
+        put_fields(&mut b, &p.v[rel]);
+    }
+    put_u32(&mut b, p.inner.len() as u32);
+    for round in &p.inner {
+        put_u32(&mut b, round.len() as u32);
+        put_fields(&mut b, round);
+    }
+    put_field(&mut b, p.v_w);
+    put_u32(&mut b, p.v_seg.len() as u32);
+    put_fields(&mut b, &p.v_seg);
+    b
+}
+
+pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {
+    let mut sr = SectionReader::new(bytes);
+    let mut outer: [Vec<Vec<K>>; 2] = [Vec::new(), Vec::new()];
+    for rel in 0..2 {
+        let n = sr.u32().map_err(|e| e.to_string())? as usize;
+        outer[rel] = Vec::with_capacity(n);
+        for _ in 0..n {
+            let m = sr.u32().map_err(|e| e.to_string())? as usize;
+            outer[rel].push(sr.fields(m).map_err(|e| e.to_string())?);
+        }
+    }
+    let mut v = [[K::ZERO; 3]; 2];
+    for rel in 0..2 {
+        v[rel] = sr
+            .fields(3)
+            .map_err(|e| e.to_string())?
+            .try_into()
+            .unwrap();
+    }
+    let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    let mut inner = Vec::with_capacity(n);
+    for _ in 0..n {
+        let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        inner.push(sr.fields(m).map_err(|e| e.to_string())?);
+    }
+    let v_w = sr.field().map_err(|e| e.to_string())?;
+    let nseg = sr.u32().map_err(|e| e.to_string())? as usize;
+    let v_seg = sr.fields(nseg).map_err(|e| e.to_string())?;
+    if !sr.done() {
+        return Err("trailing bytes in VS section".into());
+    }
+    Ok(VirtualProof {
+        outer,
+        v,
+        inner,
+        v_w,
+        v_seg,
+    })
+}
+
+#[cfg(test)]
+mod vs_tests {
+    use super::*;
+
+    fn load_fib() -> mvm::elf::Program {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/committed/fibonacci.elf"),
+        )
+        .expect("committed fibonacci.elf");
+        mvm::elf::load(&bytes).expect("load")
+    }
+
+    #[test]
+    fn s2_sats_over_real_witness() {
+        let prog = load_fib();
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
+        let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
+        let w_vars = zc.w as usize;
+        let t = dual.w_bits.len();
+        let x = x_row(&[0u8; 32], w_vars - 1);
+        for row in 0..t {
+            let mut w = vec![K::ZERO; w_vars];
+            for (j, &b) in dual.w_bits[row].iter().enumerate() {
+                w[j] = K((b & 1) as u128);
+            }
+            assert!(r1cs.sat(&w, &x), "s2 violated at trace row {row}");
+        }
+    }
+
+    #[test]
+    fn dual_relation_is_log_t_independent() {
+        // The jailed verifier rebuilds the relation from (a_rom, log_t); the
+        // row set itself must not depend on log_t (vk binding is by a_rom).
+        let (_, seg9, w9) = build_dual_relation(8, 9).expect("log_t=9");
+        let (_, seg13, w13) = build_dual_relation(8, 13).expect("log_t=13");
+        assert_eq!(w9, w13, "w_vars must not depend on log_t");
+        assert_eq!(
+            seg9.segments.iter().map(|s| (s.id, s.log_len, s.suffix, s.padding)).collect::<Vec<_>>(),
+            seg13.segments.iter().map(|s| (s.id, s.log_len, s.suffix, s.padding)).collect::<Vec<_>>(),
+        );
+    }
+
+    #[test]
+    fn fibonacci_vs_roundtrip_and_tamper() {
+        let prog = load_fib();
+        let input = [0u8; 32];
+        let t0 = std::time::Instant::now();
+        let sys = build_vs(&prog, &input, 1 << 13).expect("build_vs");
+        let t_build = t0.elapsed();
+        let mut ts_p = Transcript::new("magnetar-m3-vs");
+        let t1 = std::time::Instant::now();
+        let (proof, _claims_p) = prove_vs(&sys, &input, &mut ts_p).expect("prove_vs");
+        let t_prove = t1.elapsed();
+        let bytes = vs_proof_to_bytes(&proof);
+        let proof2 = vs_proof_from_bytes(&bytes).expect("codec roundtrip");
+        assert_eq!(vs_proof_to_bytes(&proof2), bytes);
+        let mut ts_v = Transcript::new("magnetar-m3-vs");
+        let t2 = std::time::Instant::now();
+        let claims = verify_vs(sys.a_rom, sys.log_t, &input, &proof2, &mut ts_v)
+            .expect("verify_vs");
+        let t_verify = t2.elapsed();
+        assert_eq!(
+            claims.iter().map(|c| (c.poly, c.value)).collect::<Vec<_>>(),
+            _claims_p.iter().map(|c| (c.poly, c.value)).collect::<Vec<_>>(),
+            "prover/verifier claim values must agree"
+        );
+        // Ledger wiring: every claim recorded and discharged at its consumer.
+        let mut ledger = ClaimLedger::new();
+        ledger_vs_claims(&mut ledger, &claims);
+        for i in 0..ledger.entries().len() {
+            ledger.discharge(i);
+        }
+        assert!(ledger.replay_check().is_empty());
+        eprintln!(
+            "fibonacci VS: log_t={}, segs={}, vs_bytes={}B, build={:?}, prove={:?}, verify={:?}",
+            sys.log_t,
+            claims.len(),
+            bytes.len(),
+            t_build,
+            t_prove,
+            t_verify
+        );
+        // Tamper: any single field flip in the outer rounds must reject.
+        let mut bad = bytes.clone();
+        let off = 4 + 4; // inside first outer round's field bytes
+        bad[off] ^= 1;
+        let bad_proof = vs_proof_from_bytes(&bad).expect("codec");
+        let mut ts_v2 = Transcript::new("magnetar-m3-vs");
+        assert!(
+            verify_vs(sys.a_rom, sys.log_t, &input, &bad_proof, &mut ts_v2).is_err(),
+            "tampered outer round accepted"
+        );
+        // Tamper: wrong claimed segment value.
+        let mut proof3 = proof.clone();
+        let last = proof3.v_seg.len() - 1;
+        proof3.v_seg[last] = proof3.v_seg[last] + K::ONE;
+        let mut ts_v3 = Transcript::new("magnetar-m3-vs");
+        assert!(
+            verify_vs(sys.a_rom, sys.log_t, &input, &proof3, &mut ts_v3).is_err(),
+            "tampered segment value accepted"
+        );
     }
 }
