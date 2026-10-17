@@ -428,17 +428,39 @@ pub fn fft_interp(vals: &[K]) -> Vec<K> {
 // ---------------- RS extension and Lagrange ----------------
 
 /// Rate-1/4 RS extension: message as values over D_mu, codeword over D_{mu+2}.
+/// The message block of the codeword IS the message (positions preserved), so
+/// only the 3 nontrivial cosets are evaluated.
 pub fn rs_extend(vals: &[K]) -> Vec<K> {
     let mu = vals.len().trailing_zeros();
+    let n = vals.len();
     let coeffs = fft_interp(vals);
-    fft_eval(&coeffs, mu, mu + 2)
+    let mut out = Vec::with_capacity(4 * n);
+    out.extend_from_slice(vals);
+    for mask in 1..4u64 {
+        // coset offset = sum of tau_{mu+i} for the set bits i of mask; shifts
+        // compose, so apply them one bit at a time (cheap at this size).
+        let mut shifted = coeffs.clone();
+        for i in 0..2u32 {
+            if (mask >> i) & 1 == 1 {
+                poly_shift(&mut shifted, tower::tau(mu + i));
+            }
+        }
+        out.extend(eval_subspace(&shifted, mu).iter());
+    }
+    out
+}
+
+/// Cached V_k point tables as static slices (tower::points returns a clone).
+fn pts_cached(k: u32) -> &'static [K] {
+    static PTS: OnceLock<Vec<Vec<K>>> = OnceLock::new();
+    &PTS.get_or_init(|| (0..=17u32).map(tower::points).collect())[k as usize]
 }
 
 /// (L_b(x))_b for b in D_mu: L_b(x) = g_mu(x) / ((x + b) W_mu) for x outside
 /// D_mu, and the Kronecker delta row for x in D_mu. Batch inversion, one call.
 pub fn lagrange_row(x: K, mu: u32) -> Vec<K> {
     let m = 1usize << mu;
-    let pts = tower::points(mu);
+    let pts = pts_cached(mu);
     if let Some(b0) = tower::index_of(mu, x) {
         let mut row = vec![K::ZERO; m];
         row[b0 as usize] = K::ONE;
@@ -447,6 +469,7 @@ pub fn lagrange_row(x: K, mu: u32) -> Vec<K> {
     let g = tower::g_eval(mu, x);
     let w = tower::w_const(mu);
     let winv = w.inv();
+    let gw = g.mul(winv);
     // Batch inversion of the (x + p_b).
     let mut prods = vec![K::ONE; m];
     let mut acc = K::ONE;
@@ -463,7 +486,7 @@ pub fn lagrange_row(x: K, mu: u32) -> Vec<K> {
         run = run.mul(denom);
     }
     invs.iter()
-        .map(|&iv| g.mul(iv).mul(winv))
+        .map(|&iv| gw.mul(iv))
         .collect()
 }
 

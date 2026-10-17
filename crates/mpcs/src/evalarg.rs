@@ -92,15 +92,37 @@ fn enforced_from_rows(rows: &[Vec<K>], eqf: &[K], alpha: K) -> K {
 }
 
 /// g += weight * sum_t alpha^t * L_{x_t}(.), rows over D_{mu} (g.len() = 2^mu).
+/// Rows are computed in parallel over the queries into per-query partials,
+/// then folded in fixed order — field addition is XOR, so the result is
+/// identical for any thread count.
 fn add_lagrange_terms(g: &mut [K], xs: &[K], alpha: K, weight: K) {
     let mu = g.len().trailing_zeros();
+    // apow[t] = alpha^t, sequential (cheap).
     let mut apow = K::ONE;
-    for &x in xs {
-        let row = lagrange_row(x, mu);
-        for (gb, lb) in g.iter_mut().zip(row.iter()) {
-            *gb = *gb + weight.mul(apow).mul(*lb);
+    let apows: Vec<K> = xs
+        .iter()
+        .map(|_| {
+            let cur = apow;
+            apow = apow.mul(alpha);
+            cur
+        })
+        .collect();
+    let mut parts: Vec<Vec<K>> = vec![Vec::new(); xs.len()];
+    {
+        let parts_slice = &mut parts[..];
+        let apows = &apows[..];
+        crate::commit::for_each_chunk_mut_parallel_min(parts_slice, 2, |start, end, slot| {
+            for (t, part) in (start..end).zip(slot.iter_mut()) {
+                let row = lagrange_row(xs[t], mu);
+                let w = weight.mul(apows[t]);
+                *part = row.iter().map(|&l| w.mul(l)).collect();
+            }
+        });
+    }
+    for part in &parts {
+        for (gb, lb) in g.iter_mut().zip(part.iter()) {
+            *gb = *gb + *lb;
         }
-        apow = apow.mul(alpha);
     }
 }
 
