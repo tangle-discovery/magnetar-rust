@@ -88,12 +88,14 @@ fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
         for f in &p.factors {
             match f {
                 Factor::Table(t) => {
-                    if t.first_var <= v {
+                    let hi = t.first_var + t.vals.len().trailing_zeros() as usize;
+                    if t.first_var <= v && v < hi {
                         deg += 1;
                     }
                 }
-                Factor::Eq { first_var, .. } => {
-                    if *first_var <= v {
+                Factor::Eq { tau, first_var } => {
+                    let hi = first_var + tau.len();
+                    if *first_var <= v && v < hi {
                         deg += 1;
                     }
                 }
@@ -110,40 +112,24 @@ fn materialize(f: &Factor, num_vars: usize) -> Option<(usize, Vec<K>)> {
     match f {
         Factor::Table(t) => Some((t.first_var, t.vals.clone())),
         Factor::Eq { tau, first_var } => {
-            debug_assert_eq!(tau.len(), num_vars - first_var);
+            debug_assert!(first_var + tau.len() <= num_vars);
             Some((*first_var, eq_table(tau)))
         }
         Factor::Const(_) => None,
     }
 }
 
-/// Value contribution of a factor at round var X for a fold-state entry.
-#[inline]
-fn factor_round_value(f: &Factor, v: usize, x: K, sub: usize, consts: &[K], ci: &mut usize) -> K {
-    match f {
-        Factor::Table(t) => {
-            if t.first_var <= v {
-                let lo = t.vals[2 * sub];
-                let hi = t.vals[2 * sub + 1];
-                add(lo, mul(x, add(hi, lo)))
-            } else {
-                t.vals[sub]
-            }
-        }
-        Factor::Eq { .. } => unreachable!("eq handled as folded table"),
-        Factor::Const(_) => {
-            let c = consts[*ci];
-            *ci += 1;
-            c
-        }
-    }
-}
-
-/// Prover: produce round messages and final table claims.
-pub fn prove(inst: &SumcheckInstance, challenges: &mut dyn ChallengeSource) -> SumcheckProof {
-    // Per product: folded (first_var, vals) for Table and Eq factors, in order.
+/// Prover: produce round messages, final table claims, and the challenge point ρ.
+pub fn prove(
+    inst: &SumcheckInstance,
+    challenges: &mut dyn ChallengeSource,
+) -> (SumcheckProof, Vec<K>) {
+    // Per product: folded (lo, hi, vals) for Table and Eq factors, in order.
+    // The window [lo, hi) is the factor's ORIGINAL variable span; `vals` shrinks
+    // by folding but the span never changes.
     struct Folded {
-        first_var: usize,
+        lo: usize,
+        hi: usize,
         vals: Vec<K>,
         claim: Option<usize>,
     }
@@ -154,14 +140,18 @@ pub fn prove(inst: &SumcheckInstance, challenges: &mut dyn ChallengeSource) -> S
             p.factors
                 .iter()
                 .filter_map(|f| match materialize(f, inst.num_vars) {
-                    Some((first_var, vals)) => Some(Folded {
-                        first_var,
-                        vals,
-                        claim: match f {
-                            Factor::Table(t) => Some(t.id),
-                            _ => None,
-                        },
-                    }),
+                    Some((lo, vals)) => {
+                        let hi = lo + vals.len().trailing_zeros() as usize;
+                        Some(Folded {
+                            lo,
+                            hi,
+                            vals,
+                            claim: match f {
+                                Factor::Table(t) => Some(t.id),
+                                _ => None,
+                            },
+                        })
+                    }
                     None => None,
                 })
                 .collect()
@@ -194,9 +184,9 @@ pub fn prove(inst: &SumcheckInstance, challenges: &mut dyn ChallengeSource) -> S
 
         for (pi, p) in inst.products.iter().enumerate() {
             // Pre-collect folded factor views for this product.
-            let ftab: Vec<(usize, &Vec<K>)> = folded[pi]
+            let ftab: Vec<(usize, usize, &Vec<K>)> = folded[pi]
                 .iter()
-                .map(|f| (f.first_var, &f.vals))
+                .map(|f| (f.lo, f.hi, &f.vals))
                 .collect();
             for j in 0..npts {
                 let x = sample_point(j);
@@ -208,19 +198,24 @@ pub fn prove(inst: &SumcheckInstance, challenges: &mut dyn ChallengeSource) -> S
                     for f in &p.factors {
                         let val = match f {
                             Factor::Table(_) | Factor::Eq { .. } => {
-                                let (first_var, vals) = ftab[ti];
-                                if first_var <= v {
-                                    // factor contains the round variable; the pair
-                                    // attaches it at the factor's own LSB.
-                                    let lo = vals[2 * e];
-                                    let hi = vals[2 * e + 1];
+                                let (lo_v, hi_v, vals) = ftab[ti];
+                                if v < lo_v {
+                                    // strictly below the window: constant in the
+                                    // round variable; e bit t = var v+1+t, and
+                                    // variables at/above hi_v are masked away.
+                                    let sub = (e >> (lo_v - v - 1)) & (vals.len() - 1);
+                                    vals[sub]
+                                } else if v < hi_v {
+                                    // inside: pair up the factor's bit 0 = var v,
+                                    // higher factor bits = low e bits.
+                                    let mask = (1usize << (hi_v - v - 1)) - 1;
+                                    let base = (e & mask) << 1;
+                                    let lo = vals[base];
+                                    let hi = vals[base | 1];
                                     add(lo, mul(x, add(hi, lo)))
                                 } else {
-                                    // factor excludes the round variable; e's bit t
-                                    // is variable v+1+t, so drop F-v-1 low bits.
-                                    let sub = e >> (first_var - v - 1);
-                                    debug_assert!(sub < vals.len());
-                                    vals[sub]
+                                    // fully bound: a single constant
+                                    vals[0]
                                 }
                             }
                             Factor::Const(_) => consts[pi][ci],
@@ -246,7 +241,7 @@ pub fn prove(inst: &SumcheckInstance, challenges: &mut dyn ChallengeSource) -> S
         rho.push(r);
         for prod in folded.iter_mut() {
             for t in prod.iter_mut() {
-                if t.first_var <= v {
+                if t.lo <= v && v < t.hi {
                     bind_leading(&mut t.vals, r);
                 }
             }
@@ -267,7 +262,7 @@ pub fn prove(inst: &SumcheckInstance, challenges: &mut dyn ChallengeSource) -> S
             }
         }
     }
-    SumcheckProof { rounds, claims }
+    (SumcheckProof { rounds, claims }, rho)
 }
 
 /// Lagrange interpolation on sample points 0..n-1 -> coefficients (ascending).
@@ -350,8 +345,8 @@ pub fn verify(
                     .get(&t.id)
                     .ok_or("missing table claim for factor id")?,
                 Factor::Eq { tau, first_var } => {
-                    debug_assert_eq!(tau.len(), inst.num_vars - first_var);
-                    eq(tau, &rho[*first_var..])
+                    debug_assert!(first_var + tau.len() <= inst.num_vars);
+                    eq(tau, &rho[*first_var..*first_var + tau.len()])
                 }
                 Factor::Const(c) => *c,
             };
@@ -418,7 +413,7 @@ mod tests {
             ],
         };
         let mut ch = RngSource::new(0x1234);
-        let proof = prove(&inst, &mut ch);
+        let (proof, _) = prove(&inst, &mut ch);
         let mut ch2 = RngSource::new(0x1234);
         let rho = verify(&inst, &proof, &mut ch2).expect("honest proof verifies");
         assert_eq!(rho.len(), m);
@@ -470,7 +465,7 @@ mod tests {
             }],
         };
         let mut ch = RngSource::new(5);
-        let proof = prove(&inst, &mut ch);
+        let (proof, _) = prove(&inst, &mut ch);
         let mut ch2 = RngSource::new(5);
         let rho = verify(&inst, &proof, &mut ch2).expect("verifies");
         let gclaim = proof.claims.iter().find(|c| c.id == 5).unwrap();
@@ -505,7 +500,7 @@ mod tests {
             }],
         };
         let mut ch = RngSource::new(9);
-        let proof = prove(&inst, &mut ch);
+        let (proof, _) = prove(&inst, &mut ch);
         let mut ch2 = RngSource::new(9);
         let rho = verify(&inst, &proof, &mut ch2).expect("verifies");
         let xclaim = proof.claims.iter().find(|c| c.id == 9).unwrap();
@@ -538,10 +533,53 @@ mod tests {
             }],
         };
         let mut ch = RngSource::new(3);
-        let proof = prove(&inst, &mut ch);
+        let (proof, _) = prove(&inst, &mut ch);
         let mut ch2 = RngSource::new(3);
         let rho = verify(&inst, &proof, &mut ch2).expect("verifies");
         let claim = proof.claims.iter().find(|c| c.id == 3).unwrap();
         assert_eq!(claim.value, eval_mle(&a, &rho));
     }
+}
+
+#[cfg(test)]
+mod two_eq_tests {
+    use super::*;
+    use super::super::mle::{eq_table, eval_mle};
+    use super::super::transcript::RngSource;
+
+#[test]
+fn two_eq_blocks_suffix() {
+    let (a, n) = (4usize, 3usize);
+    let m = a + n;
+    let mut src = RngSource::new(0x4242);
+    let rk: Vec<K> = (0..a).map(|_| src.challenge_field()).collect();
+    let rj: Vec<K> = (0..n).map(|_| src.challenge_field()).collect();
+    let t1: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
+    let t2: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
+    let ek = eq_table(&rk);
+    let ej = eq_table(&rj);
+    let mut want: K = 0;
+    for idx in 0..(1usize << m) {
+        let e = mul(ek[idx & ((1 << a) - 1)], ej[idx >> a]);
+        want = add(want, mul(e, mul(t1[idx], t2[idx])));
+    }
+    let inst = SumcheckInstance {
+        num_vars: m,
+        claim: want,
+        products: vec![Product {
+            factors: vec![
+                Factor::Eq { tau: rk.clone(), first_var: 0 },
+                Factor::Eq { tau: rj.clone(), first_var: a },
+                Factor::Table(TableFactor { id: 0, first_var: 0, vals: t1.clone() }),
+                Factor::Table(TableFactor { id: 1, first_var: 0, vals: t2.clone() }),
+            ],
+        }],
+    };
+    let mut ch = RngSource::new(77);
+    let (proof, _) = prove(&inst, &mut ch);
+    let mut ch2 = RngSource::new(77);
+    let rho = verify(&inst, &proof, &mut ch2).expect("two-eq instance verifies");
+    let c0 = proof.claims.iter().find(|c| c.id == 0).unwrap();
+    assert_eq!(c0.value, eval_mle(&t1, &rho));
+}
 }
