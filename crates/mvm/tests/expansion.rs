@@ -412,12 +412,12 @@ impl<'a> RefVm<'a> {
         match op {
             0x37 => self.wr(rd, (((w & 0xffff_f000) as i32) as i64) as u64),
             0x17 => {
-                let v = pc as u64 + (((w & 0xffff_f000) as i32) as i64 as u64);
+                let v = (pc as u64).wrapping_add(((w & 0xffff_f000) as i32) as i64 as u64);
                 self.wr(rd, v);
             }
             0x6f => {
                 self.wr(rd, pc as u64 + 4);
-                self.commit_target(pc as u64 + jimm as u64)?;
+                self.commit_target((pc as u64).wrapping_add(jimm as u64))?;
                 self.retired += 1;
                 return Ok(());
             }
@@ -440,7 +440,7 @@ impl<'a> RefVm<'a> {
                     _ => unreachable!(),
                 };
                 if t {
-                    npc = pc as u64 + bimm as u64;
+                    npc = (pc as u64).wrapping_add(bimm as u64);
                 }
             }
             0x03 => {

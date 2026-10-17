@@ -368,8 +368,11 @@ impl<'a> Cpu<'a> {
                 };
                 rec.taken = t;
                 if t {
-                    // 64-bit target (pc64 ruling): no u32 wrap.
-                    let t64 = pc as u64 + imm as u64;
+                    // 64-bit target (pc64 ruling): no u32 wrap. imm is a
+                    // sign-extended i64; as u64 it is huge for negative
+                    // offsets, so the add must wrap (mod 2^64) — a plain +
+                    // panics under debug overflow checks.
+                    let t64 = (pc as u64).wrapping_add(imm as u64);
                     let m = self.commit_target(t64)?;
                     debug_assert_eq!(m, row.npc_t);
                     next_opt = Some(m);
@@ -386,7 +389,7 @@ impl<'a> Cpu<'a> {
                 rec.rdv = link;
                 self.write(rd, link);
                 rec.taken = true;
-                let m = self.commit_target(pc as u64 + imm as u64)?;
+                let m = self.commit_target((pc as u64).wrapping_add(imm as u64))?;
                 debug_assert_eq!(m, row.npc_t);
                 next_opt = Some(m);
             }
