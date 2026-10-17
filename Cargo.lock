@@ -28,10 +28,20 @@ version = "0.1.0"
 [[package]]
 name = "mpoly"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+]
 
 [[package]]
 name = "mprove"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+ "mhash",
+ "mpoly",
+ "mspartan",
+ "msumcheck",
+]
 
 [[package]]
 name = "mspartan"
@@ -40,6 +50,10 @@ version = "0.1.0"
 [[package]]
 name = "msumcheck"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+ "mpoly",
+]
 
 [[package]]
 name = "mvm"
