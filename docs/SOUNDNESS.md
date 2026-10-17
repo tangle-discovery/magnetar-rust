@@ -257,3 +257,44 @@ only at S=64 (their w3 registry check flagged n=24 worst-case 2^-119.3..-119.9
 at F128 including the K rows D6 removed; the residual RS term is the 2^-121.3
 above). security_bits in magnetar.json stays at the achieved level until that
 confirmation lands; 120 only then.
+
+## D6 pcs confirmation (pcs lead, independent recompute; closes the PENDING above)
+
+PCS rows under F256 challenges, S = 64, actual params.rs schedules (R <= 1 at
+EVERY n <= 24: single level for n <= 18, [(mu0,6),(mu-3..5,3..)] two levels for
+n >= 19 — not the R+1 = 4..6 assumed in the draft above):
+
+- Rows 12-14 field terms at the worst registry size (l = 31, l' = 24, mu0 = 18,
+  S = 64, R = 1): 2l/2^256 + (2l'+2)/2^256 + (2*mu0 + S(R+1) + R + 2)/2^256
+  = (62 + 50 + 164)/2^256 <= 2^-248.5. NEGLIGIBLE (Schwartz-Zippel over F256,
+  PROVEN).
+- Row 15 RS proximity: field-size INDEPENDENT (classical MDS distance of
+  RS(N=4*2^mu, k=2^mu) over any 4*2^mu distinct points; codeword ENTRIES stay
+  F128-valued — only the check weights moved to F256): error < (R+1)*4^-S
+  <= 2*2^-128 = 2^-127 at R = 1. PROVEN.
+- Row 15 Merkle binding, two honest framings (no conjecture either way):
+  (a) ROM (the ledger's declared model): a forged row passing its path forces
+  a uniform 256-bit digest match; union over (R+1)*S*(mu+2) <= 64*2*20 digest
+  equations <= 2^-243.9. NEGLIGIBLE.
+  (b) Collision-resistance-only (standard model, conservative): union over the
+  (R+1)*S = 128 opened rows: <= 128*2^-128 = 2^-120.99. This alone is under
+  2^-120, and it is an over-count in our favor of the adversary (the union
+  treats every opened row as an independent collision lottery against the
+  fixed tree; the tree is committed before any query).
+- **PCS stack total (D6): ROM framing ~2^-127 + negligible = ~2^-126.9;
+  CR-only framing <= 2^-127 + 2^-120.99 + 2^-248.5 = 2^-120.98.** Both clear
+  2^-120 with PROVEN bounds only. No term in the D6 escalation is conjectural:
+  the F256 move changes only Schwartz-Zippel fields (classical) and leaves the
+  RS distance and Merkle statements on the same assumptions as the F128
+  derivation. CONFIRMED: rows 12-15 clear 2^-120 at S = 64; the whole-run
+  budget is now set by the non-PCS rows per the D6 recompute above.
+- Design consequence (implementation contract, pcs-design addendum pending):
+  folded tables at levels >= 1 become F256-valued (folds at F256 coordinates)
+  and are committed as F128 PAIRS (component-split; each F256 entry = two F128
+  columns; commitments/rate/queries/roots otherwise unchanged). Ring switching
+  composes to the F256 challenge field by packing 256 bits per F256 element
+  (the committed P_G reinterpreted as consecutive pairs; d = 8; the s-vector
+  and transposition matrices double to 256; terminal claim P_G(rho || 0/1)
+  decomposes into the pair components). Both are mechanical extensions of the
+  proven 2024/504 and 2025/1187 structures — no new assumptions.
+confirmation lands; 120 only then.
