@@ -69,6 +69,5 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     if 1u64 << log2_t != cycles as u64 {
         return Err(format!("proof is for 2^{log2_t} cycles, flag says {cycles}"));
     }
-    let _ = (vk, public);
-    Err("verify not implemented before M3 (protocol assembly pending)".into())
+    mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)
 }
