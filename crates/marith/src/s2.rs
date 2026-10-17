@@ -309,6 +309,7 @@ pub fn eval_row_bits(row: &R1csRow<u128>, z: &[u8]) -> (u128, u128, u128) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::kfield;
 
     #[test]
     fn beta_helpers() {
