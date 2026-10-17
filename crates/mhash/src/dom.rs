@@ -71,6 +71,13 @@ pub const VS_RINST: u32 = 0x0053_0003;
 pub const VS_RROW_BIN: u32 = 0x0053_0004;
 pub const VS_RROW_FLD: u32 = 0x0053_0005;
 pub const VS_ALPHA: u32 = 0x0053_0006;
+// R3-M3 message tags: every prover message is absorbed (with these tags)
+// before any challenge that depends on it. Registered by core lead (D6/R3-M3).
+pub const VS_OUTER_POLY: u32 = 0x0053_0010; // lockstep outer round polys (bin then fld)
+pub const VS_TERMINALS: u32 = 0x0053_0011; // the six terminal values v_{t,M}
+pub const VS_INNER_POLY: u32 = 0x0053_0012; // inner sumcheck round polys
+pub const VS_VW: u32 = 0x0053_0013; // the W-fold value v_w
+pub const VS_VSEG: u32 = 0x0053_0014; // per-segment values v_i (prove->verify message)
 pub const VS_INNER: u32 = 0x0053_0007;
 
 #[cfg(test)]

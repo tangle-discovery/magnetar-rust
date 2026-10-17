@@ -54,6 +54,12 @@ pub fn prove_c3(
         }
     };
     let mut ts = Transcript::new(C3_TRANSCRIPT);
+    // R3-M4: bind the full vk identity FIRST (proof must verify only against
+    // the vk exactly as derived from this program).
+    let vk = crate::preprocess::preprocess(prog)
+        .map_err(|e| format!("vk derivation for statement binding: {e}"))?
+        .vk;
+    ts.absorb_bytes(dom::VSO, &vk.to_bytes());
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
     ts.absorb_bytes(dom::VSO, &out);
     let w_bits: Vec<Vec<u8>> = sys
@@ -62,7 +68,9 @@ pub fn prove_c3(
         .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
         .collect();
     let vs_claims = {
+        // R3-M4: replay seeded exactly like the real transcript.
         let mut tv = Transcript::new(C3_TRANSCRIPT);
+        tv.absorb_bytes(dom::VSO, &vk.to_bytes());
         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
     };
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
@@ -223,6 +231,8 @@ pub fn verify_c3(
     }
     let a_rom = vk.log_rows_rom;
     let mut ts = Transcript::new(C3_TRANSCRIPT);
+    // R3-M4: mirror the prover's vk binding (same bytes, same position).
+    ts.absorb_bytes(dom::VSO, &vk.to_bytes());
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     ts.absorb_bytes(dom::VSO, output);
@@ -471,6 +481,9 @@ mod claim_audit {
         let mut claims: Vec<(usize, Vec<mfield::K>, mfield::K)> = Vec::new();
         {
             let mut tv = Transcript::new(C3_TRANSCRIPT);
+            // R3-M4: seed the audit replay exactly like prove_c3.
+            let vk = crate::preprocess::preprocess(&prog).unwrap().vk;
+            tv.absorb_bytes(dom::VSO, &vk.to_bytes());
             let vc = crate::protocol3::verify_vs(
                 sys.a_rom,
                 sys.log_t,

@@ -468,6 +468,22 @@ pub fn build_vs(
 
 /// Absorb the VS statement into the transcript before any challenge draw
 /// (both sides do this identically).
+/// R3-M4: the statement absorption binds the FULL vk identity (program
+/// hash, commitments, dimensions, entry, machine-config hash) — a proof for
+/// one program must not verify against another program's vk.
+pub fn absorb_vs_statement_vk(
+    ts: &mut Transcript,
+    vk: &crate::wire::Vk,
+    a_rom: u32,
+    log_t: u32,
+    input32: &[u8; 32],
+) {
+    ts.absorb_bytes(dom::VSO, &vk.to_bytes());
+    ts.absorb_u32(dom::VSO, a_rom);
+    ts.absorb_u32(dom::VSO, log_t);
+    ts.absorb_bytes(dom::VSO, input32);
+}
+
 fn absorb_vs_statement(ts: &mut Transcript, a_rom: u32, log_t: u32, input32: &[u8; 32]) {
     ts.absorb_u32(dom::VSO, a_rom);
     ts.absorb_u32(dom::VSO, log_t);
@@ -600,6 +616,24 @@ pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {
 #[cfg(test)]
 mod vs_tests {
     use super::*;
+
+    #[test]
+    fn tiny_program_virtual_spartan_roundtrip() {
+        // Boundary dim: full layout, tiny T. li a7,93 ; ecall -> halts in 2.
+        let addi_a7_93: u32 = (93u32 << 20) | (0 << 15) | (0 << 12) | (17 << 7) | 0x13;
+        let ecall: u32 = 0x0000_0073;
+        let mut code = Vec::new();
+        for w in [addi_a7_93, ecall] {
+            code.extend_from_slice(&w.to_le_bytes());
+        }
+        let bytes = mvm::elf::testutil::build_test_elf(0x1000, &[(0x1000, 1 | 4, code)]);
+        let prog = mvm::elf::load(&bytes).expect("tiny elf loads");
+        let sys = build_vs(&prog, &[0u8; 32], 16).expect("vs system");
+        let mut ts = mhash::Transcript::new("magnetar-c3-vs");
+        let (_, claims) = prove_vs(&sys, &[0u8; 32], &mut ts)
+            .expect("vs round trip on a real (tiny) program");
+        assert!(!claims.is_empty());
+    }
 
     fn load_fib() -> mvm::elf::Program {
         let bytes = std::fs::read(

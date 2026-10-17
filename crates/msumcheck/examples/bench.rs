@@ -4,10 +4,8 @@
 //! between (a) and (b), then prints prove wall ms, per-round average ms and
 //! M table-ops/s for both (ops = field multiplications; per half-index of a
 //! round: (deg-1) bound muls for t>=2 plus (deg+1) product muls; per bind:
-//! one mul per surviving entry per table). F256 engine (D6): all internal
-//! arithmetic is tower-256.
+//! one mul per surviving entry per table).
 
-use mfield::tower256::F256;
 use mfield::K;
 use msumcheck::{ChallengeSource, SumcheckBuilder};
 use std::time::Instant;
@@ -18,8 +16,7 @@ const DEG: u64 = 3; // max factors per product
 const THREADS: usize = 8;
 const DOM: u32 = 0x100;
 
-/// Deterministic xorshift challenge source (test-only): the F256 draw mixes
-/// two stream steps (lo then hi).
+/// Deterministic xorshift challenge source (mhash has not landed).
 struct Ts(u128);
 impl ChallengeSource for Ts {
     fn challenge_field(&mut self, _dom: u32) -> K {
@@ -27,12 +24,6 @@ impl ChallengeSource for Ts {
         self.0 ^= self.0 >> 7;
         self.0 ^= self.0 << 17;
         K(self.0)
-    }
-
-    fn challenge_field256(&mut self, _dom: u32) -> F256 {
-        let lo = self.challenge_field(_dom);
-        let hi = self.challenge_field(_dom);
-        F256 { lo, hi }
     }
 }
 
@@ -49,11 +40,7 @@ fn random_tables(seed: u128) -> Vec<Vec<K>> {
         .collect()
 }
 
-fn prove_once(
-    products: Vec<Vec<Vec<K>>>,
-    threads: usize,
-    seed: u128,
-) -> (Vec<Vec<F256>>, Vec<Vec<F256>>, std::time::Duration) {
+fn prove_once(products: Vec<Vec<Vec<K>>>, threads: usize, seed: u128) -> (Vec<Vec<K>>, Vec<Vec<K>>, std::time::Duration) {
     let mut b = SumcheckBuilder::new(products);
     if threads > 1 {
         b = b.with_threads(threads);
@@ -64,14 +51,14 @@ fn prove_once(
     let t0 = Instant::now();
     for _ in 0..rounds {
         rps.push(b.round_polynomial());
-        let r = ts.challenge_field256(DOM);
+        let r = ts.challenge_field(DOM);
         b.bind(r);
     }
     let finals = b.finish();
     (rps, finals, t0.elapsed())
 }
 
-fn ser(v: &[Vec<F256>]) -> Vec<Vec<u8>> {
+fn ser(v: &[Vec<K>]) -> Vec<Vec<u8>> {
     v.iter()
         .map(|p| p.iter().flat_map(|k| k.canonical_bytes()).collect())
         .collect()

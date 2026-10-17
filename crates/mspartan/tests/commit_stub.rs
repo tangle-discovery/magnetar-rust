@@ -3,7 +3,6 @@
 //! Spartan, and verify each per-segment claim against DIRECT evaluation of
 //! the committed tables.
 
-use mfield::tower256::F256;
 use mfield::K;
 use mhash::sha256;
 use mspartan::r1cs::SparseMat;
@@ -36,23 +35,18 @@ impl TsXor {
 }
 
 impl ChallengeSource for TsXor {
+    fn absorb_fields(&mut self, _dom: u32, vals: &[K]) {
+        for v in vals {
+            self.s = (self.s ^ (v.0 as u64) ^ ((v.0 >> 64) as u64))
+                .wrapping_mul(0x9E3779B97F4A7C15)
+                .wrapping_add(0x1234_5678_9ABC_DEF);
+        }
+    }
     fn challenge_field(&mut self, dom: u32) -> K {
         self.ctr = self.ctr.wrapping_add(1);
         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
         let b = self.next_u64().rotate_left(17);
         K((a as u128) | ((b as u128) << 64))
-    }
-
-    fn challenge_field256(&mut self, dom: u32) -> F256 {
-        self.ctr = self.ctr.wrapping_add(1);
-        let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
-        let b = self.next_u64().rotate_left(17);
-        let c = self.next_u64() ^ (dom as u64).rotate_left(16);
-        let d = self.next_u64().rotate_left(23);
-        F256 {
-            lo: K((a as u128) | ((b as u128) << 64)),
-            hi: K((c as u128) | ((d as u128) << 64)),
-        }
     }
 }
 
@@ -274,7 +268,7 @@ fn stub_commitment_end_to_end() {
         }
         assert_eq!(
             claim.value,
-            mpoly::mle_eval256(&table, &claim.point),
+            mpoly::mle_eval(&table, &claim.point),
             "segment {i} claim mismatch against committed table"
         );
         assert_eq!(claim.poly, PolyId::Segment(i as u32));

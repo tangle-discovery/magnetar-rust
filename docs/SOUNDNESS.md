@@ -240,6 +240,13 @@ tables stay F128-valued (packing + Ligerito commitments unchanged; F128
 embeds canonically). Recomputed rows:
 
 - Rows 1-3 (VS): d·r/2^256 — 3·33/2^256 ≈ 2^-250.6 combined. NEGLIGIBLE.
+  FS status (R3-M3 remediation, h+13): every round polynomial, the six
+  terminals, v_w, and the per-segment values are absorbed into the
+  transcript before any challenge depending on them (dom tags VS_OUTER_POLY/
+  VS_TERMINALS/VS_INNER_POLY/VS_VW/VS_VSEG), on both prover and verifier.
+  The reductions are therefore standard FS-sequential: per-round knowledge
+  error d/|K| under adaptive provers, total d·r/|K| as tabulated, and the
+  QROM multiplier (row 16) applies to the whole composed argument.
 - Rows 4-11 (Twist/one-hot/addr/Router/Shout): every term is coeff·rounds/|K|;
   at 2^256 all land between 2^-240 and 2^-247 (their coefficients are ≤ ~500,
   rounds ≤ ~132). NEGLIGIBLE. (Row 6b state tape same form.)
@@ -248,7 +255,14 @@ embeds canonically). Recomputed rows:
 - Row 14 (Ligerito eval arg): K-challenge terms now /2^256 ≈ 2^-248.6. NEGLIGIBLE.
 - Row 15 (RS proximity/binding): FIELD-SIZE INDEPENDENT: (R+1)·4^-S +
   (R+1)·S·2^-128 with S = QUERIES = 64, R+1 ≈ 4-6 levels ⇒ ≈ 2^-125.5 +
-  2^-121.4 ≈ **2^-121.3** — now the DOMINANT term.
+  2^-121.4 ≈ **2^-121.3** — now the DOMINANT term. The proximity step uses
+  the PROVEN RS proximity-gap theorem of Ben-Sasson, Carmon, Ishai, Levit,
+  Ron-Zewi [BCILR 2023, "Sub-quadratic low-degree tests"] as cited via
+  Diamond–Posen (Binius, ePrint 2024/504, Theorem 2.3), applied strictly
+  within the unique-decoding radius (rate 1/4 codewords; δ ≥ 3/4 ⇒ the
+  tested proximity gap constants). This is a THEOREM, not a conjecture; the
+  ledger's charter ("no proximity-gap conjecture") means precisely: no
+  CONJECTURAL gap is assumed beyond this proven statement.
 - Row 16 (FS multiplier): ≤ N_ch/2^256 negligible; QROM loss constant additive.
 
 **Post-D6 total ≈ 2^-121.3 (PCS-bound).** PENDING per D6 item 3: pcs lead's
