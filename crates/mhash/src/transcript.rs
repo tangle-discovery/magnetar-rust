@@ -46,6 +46,9 @@ impl Transcript {
 
     /// state = SHA-256(b"MAGNETAR-ABS" || dom_4be || u32_be(len) || data || old_state).
     fn absorb_raw(&mut self, dom: u32, data: &[u8]) {
+        // The framing's length field is u32; a longer absorb would silently
+        // alias distinct inputs, which is a soundness hazard.
+        assert!(data.len() <= u32::MAX as usize, "absorb length exceeds u32 framing");
         let mut buf = Vec::with_capacity(12 + 4 + 4 + data.len() + 32);
         buf.extend_from_slice(b"MAGNETAR-ABS");
         buf.extend_from_slice(&dom.to_be_bytes());
