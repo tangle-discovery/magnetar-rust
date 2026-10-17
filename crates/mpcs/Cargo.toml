@@ -2,3 +2,8 @@
 name = "mpcs"
 version.workspace = true
 edition.workspace = true
+
+[dependencies]
+mfield = { path = "../mfield" }
+mhash = { path = "../mhash" }
+mpoly = { path = "../mpoly" }
