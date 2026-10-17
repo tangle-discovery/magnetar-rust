@@ -151,6 +151,14 @@ fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
         out.fill(c[0]);
         return;
     }
+    if c.len() == 2 {
+        // P = c0 + c1*X over V_dom: one pass over the point table.
+        let pts = pts_cached(dom);
+        for (o, &p) in out.iter_mut().zip(pts.iter()) {
+            *o = c[0] + c[1].mul(p);
+        }
+        return;
+    }
     if d < dom {
         // Pure domain split: V_dom = V_{dom-1} ++ (tau_{dom-1} + V_{dom-1});
         // the coset half is the shifted polynomial on V_{dom-1}.
@@ -209,6 +217,12 @@ fn interp_into(vals: &[K], out: &mut [K], scratch: &mut [K]) {
     debug_assert_eq!(out.len(), n);
     if n == 1 {
         out[0] = vals[0];
+        return;
+    }
+    if n == 2 {
+        // P(X) = v0 + (v0+v1) X over V_1 = {0, 1}.
+        out[0] = vals[0];
+        out[1] = vals[0] + vals[1];
         return;
     }
     let d = n.trailing_zeros();
