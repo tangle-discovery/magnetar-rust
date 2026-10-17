@@ -136,57 +136,31 @@ pub struct ZCols {
     pub one: u32,
     /// first column of x (256 bits).
     pub x0: u32,
-    /// first column of boundary constants (a_rom + 32 bits).
-    pub bc0: u32,
     /// total z length.
     pub len: u32,
 }
 
 impl ZCols {
-    pub fn new(a_rom: u32, total_cols: u64) -> ZCols {
+    /// v2.1: NO boundary-constant columns — the entry micro-pc and the cycle
+    /// bound N bind through the state-tape BinaryTwist (M0 constants and the
+    /// final-state check), never through z. z = (w, ONE, x) exactly.
+    pub fn new(_a_rom: u32, total_cols: u64) -> ZCols {
         let w = total_cols as u32;
         let one = w;
         let x0 = w + 1;
-        let bc0 = x0 + crate::layout::Layout::PUBLIC_INPUT_BITS;
-        let len = bc0 + a_rom + 32;
-        ZCols { w, one, x0, bc0, len }
-    }
-
-    /// entry micro-pc bit i column (boundary constants).
-    pub fn entry_pc(&self, i: u32) -> u32 {
-        self.bc0 + i
-    }
-    /// cycle bound N bit i column.
-    pub fn cycles_n(&self, i: u32) -> u32 {
-        self.bc0 + self.bc_entry_pc_len() + i
-    }
-    fn bc_entry_pc_len(&self) -> u32 {
-        (self.len - self.bc0) - 32
+        let len = x0 + crate::layout::Layout::PUBLIC_INPUT_BITS;
+        ZCols { w, one, x0, len }
     }
 }
 
-/// Build z (bits) from a W row, the public input bits and boundary constants.
-/// `a_rom` fixes the boundary-constant width (entry micro-pc bits).
-pub fn build_z(
-    w_bits: &[u8],
-    x_bits: &[u8],
-    a_rom: u32,
-    entry_micro_pc: u32,
-    cycles_n: u32,
-) -> Vec<u8> {
-    let zc = ZCols::new(a_rom, w_bits.len() as u64);
-    let zc_len = zc.len;
-    let mut z = vec![0u8; zc_len as usize];
+/// Build z (bits) from a W row and the public input bits: z = (w, ONE, x).
+pub fn build_z(w_bits: &[u8], x_bits: &[u8]) -> Vec<u8> {
+    let zc = ZCols::new(0, w_bits.len() as u64);
+    let mut z = vec![0u8; zc.len as usize];
     z[..w_bits.len()].copy_from_slice(w_bits);
     z[zc.w as usize] = 1;
     let x_end = (zc.x0 as usize) + x_bits.len().min(256);
     z[zc.x0 as usize..x_end].copy_from_slice(&x_bits[..x_bits.len().min(256)]);
-    for i in 0..a_rom {
-        z[zc.entry_pc(i) as usize] = ((entry_micro_pc >> i) & 1) as u8;
-    }
-    for i in 0..32 {
-        z[zc.cycles_n(i) as usize] = ((cycles_n >> i) & 1) as u8;
-    }
     z
 }
 
@@ -280,14 +254,12 @@ mod tests {
 
     #[test]
     fn zcols_layout() {
+        // v2.1: z = (w, ONE, x) — no boundary constants.
         let zc = ZCols::new(12, 2048);
         assert_eq!(zc.w, 2048);
         assert_eq!(zc.one, 2048);
         assert_eq!(zc.x0, 2049);
-        assert_eq!(zc.bc0, 2049 + 256);
-        assert_eq!(zc.len, zc.bc0 + 12 + 32);
-        assert_eq!(zc.entry_pc(0), zc.bc0);
-        assert_eq!(zc.cycles_n(0), zc.bc0 + 12);
+        assert_eq!(zc.len, 2049 + 256);
     }
 
     #[test]
@@ -295,15 +267,9 @@ mod tests {
         let w = vec![0u8; 100];
         let mut x = vec![0u8; 256];
         x[3] = 1;
-        let z = build_z(&w, &x, 5, 0b101, 7);
-        assert_eq!(z.len(), 100 + 1 + 256 + 5 + 32);
+        let z = build_z(&w, &x);
+        assert_eq!(z.len(), 100 + 1 + 256);
         assert_eq!(z[100], 1);
         assert_eq!(z[101 + 3], 1);
-        assert_eq!(z[101 + 256], 1); // entry_pc bit 0 of 0b101
-        assert_eq!(z[101 + 256 + 1], 0);
-        assert_eq!(z[101 + 256 + 2], 1);
-        assert_eq!(z[101 + 256 + 5], 1); // N bit 0 of 7
-        assert_eq!(z[101 + 256 + 5 + 1], 1);
-        assert_eq!(z[101 + 256 + 5 + 2], 1);
     }
 }

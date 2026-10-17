@@ -630,11 +630,14 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
 
     // ---------- rsel ----------
     {
+        // Steps j=0..3 carry amount 2^j, which the D2rev encoding places on
+        // hhi LANE 2^j (lane = amount & 15): the selector is shamt bit j,
+        // read from the tmp cell through the rs2 port (D4).
         for j in 0..4u32 {
             b.prod(
                 "rsel.hhi",
-                "RSELBT[j] = HHI[j]·rs2v[j]",
-                vec![c.fhhi(j)],
+                "RSELBT[j] = HHI[2^j]·rs2v[j]",
+                vec![c.fhhi(1 << j)],
                 vec![c.rs2v as u32 + j],
                 c.a(ab::RSELBT, j),
             );
@@ -903,34 +906,84 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         );
     }
 
-    // ---------- next rows (Remark 4) ----------
+    // ---------- v2.1 state tape (replaces Remark-4 next rows) ----------
+    // The circuit references ONLY its own row: state_out = transition(row),
+    // state_in binds to the row's own pc/halted/retired segments, and
+    // inc.state = state_in XOR state_out. The CHAIN in[j+1] = out[j] is the
+    // memory lead's BinaryTwist-state instance (prefix-XOR over inc.state);
+    // the R1CS never spans instances.
     for i in 0..a_rom {
-        b.next_lin(
-            "next.pc",
-            "pc'_i = JSEQ_i ⊕ WDEL_i ⊕ INC_i ⊕ JPC_i ⊕ JPCA_i",
+        b.lin(
+            "state.out_pc",
+            "state_out.pc_i = JSEQ_i ⊕ WDEL_i ⊕ INC_i ⊕ JPC_i ⊕ JPCA_i",
             vec![
                 c.a(ab::JSEQ, i),
                 c.a(ab::WDEL, i),
                 c.a(ab::INC, i),
                 c.a(ab::JPC, i),
                 c.a(ab::JPCA, i),
+                c.st_out_pc(i),
             ],
-            vec![c.pc as u32 + i],
+            vec![],
+        );
+        b.lin(
+            "state.bind_pc",
+            "state_in.pc_i = pc_i",
+            vec![c.st_in_pc(i), c.pc as u32 + i],
+            vec![],
         );
     }
-    b.next_lin(
-        "next.halted",
-        "halted' = halted ⊕ HLATCH",
-        vec![c.fl(flags_bits::HALTED), c.a(ab::HLATCH, 0)],
-        vec![c.fl(flags_bits::HALTED)],
+    b.lin(
+        "state.out_halted",
+        "state_out.halted = halted ⊕ HLATCH",
+        vec![c.fl(flags_bits::HALTED), c.a(ab::HLATCH, 0), c.st_out_halted()],
+        vec![],
+    );
+    b.lin(
+        "state.bind_halted",
+        "state_in.halted = flags.halted",
+        vec![c.st_in_halted(), c.fl(flags_bits::HALTED)],
+        vec![],
     );
     for i in 0..32u32 {
         let cin_i = if i == 0 { c.fretire() } else { c.a(ab::RCARRY, i - 1) };
-        b.next_lin(
-            "next.retired",
-            "retired'_i = retired_i ⊕ c_i",
-            vec![c.fl_retired(i), cin_i],
-            vec![c.fl_retired(i)],
+        b.lin(
+            "state.out_retired",
+            "state_out.retired_i = retired_i ⊕ c_i",
+            vec![c.fl_retired(i), cin_i, c.st_out_retired(i)],
+            vec![],
+        );
+        b.lin(
+            "state.bind_retired",
+            "state_in.retired_i = flags.retired_i",
+            vec![c.st_in_retired(i), c.fl_retired(i)],
+            vec![],
+        );
+    }
+    let st_in_bit = |k: u32| {
+        if k < a_rom {
+            c.st_in_pc(k)
+        } else if k == a_rom {
+            c.st_in_halted()
+        } else {
+            c.st_in_retired(k - a_rom - 1)
+        }
+    };
+    let st_out_bit = |k: u32| {
+        if k < a_rom {
+            c.st_out_pc(k)
+        } else if k == a_rom {
+            c.st_out_halted()
+        } else {
+            c.st_out_retired(k - a_rom - 1)
+        }
+    };
+    for k in 0..(a_rom + 33) {
+        b.lin(
+            "state.inc",
+            "inc.state_k = state_in_k ⊕ state_out_k",
+            vec![st_in_bit(k), st_out_bit(k), c.st_inc(k)],
+            vec![],
         );
     }
 
