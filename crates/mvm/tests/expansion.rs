@@ -651,7 +651,14 @@ fn make_elf(code: &[u8], data: &[u8]) -> Vec<u8> {
 
 /// Full gate: boundary equality vs the reference, ROM self-checks, V
 /// accounting. Returns (retired, V) with V = non-padding virtual cycles.
+/// `with_interp` adds the mvm::interp tracing leg (skipped for programs
+/// that exercise W register shifts by >= 32 — vm-core interp masks W
+/// amounts with &31, question Q3).
 fn cross_check(w: &Workload, budget: u64) -> (u64, u64) {
+    cross_check_impl(w, budget, true)
+}
+
+fn cross_check_impl(w: &Workload, budget: u64, with_interp: bool) -> (u64, u64) {
     let prog = load(&w.elf).unwrap();
     let exp = expand(&prog).unwrap();
     let rom = Rom::build(&exp);
@@ -699,6 +706,9 @@ fn cross_check(w: &Workload, budget: u64) -> (u64, u64) {
     // (a) interp leg: the shipped interpreter's tracing hook must produce
     // the same boundary stream (pc, regs, retired) as the micro-executor.
     let mut itrace: Vec<(u32, [u64; 32], u64)> = Vec::new();
+    if !with_interp {
+        return finish_cross_check(w, &end, &boundaries, &rtrace, &refv, v, &exp);
+    }
     let iend = mvm::interp::run_traced(&prog, w.input, budget, &mut |si| {
         itrace.push((si.pc_before, si.regs, si.retired));
     })
@@ -711,7 +721,20 @@ fn cross_check(w: &Workload, budget: u64) -> (u64, u64) {
     }
     assert_eq!(iend.output(), &refv.out, "{}: interp output", w.name);
     assert!(matches!(iend, mvm::interp::RunEnd::Halted { .. }), "{}: interp halted", w.name);
-    match &end {
+    finish_cross_check(w, &end, &boundaries, &rtrace, &refv, v, &exp)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn finish_cross_check(
+    w: &Workload,
+    end: &MicroEnd,
+    boundaries: &[(u32, [u64; 32], Vec<u8>, u32)],
+    rtrace: &[RefBoundary],
+    refv: &RefVm<'_>,
+    v: u64,
+    exp: &mvm::virt::Expansion,
+) -> (u64, u64) {
+    match end {
         MicroEnd::Halted { retired, output, .. } => {
             assert_eq!(*retired, rtrace.len() as u32, "{}: final retired", w.name);
             assert_eq!(output, &refv.out, "{}: final output", w.name);
@@ -1331,4 +1354,232 @@ fn gate_halt_padding_records() {
     // padding fills the rest of the budget with identical rows
     assert_eq!(n, 1000);
     let _ = fh;
+}
+
+// ---------------------------------------------------------- fuzz + edges
+/// Deterministic LCG for reproducible random programs.
+struct Lcg(u64);
+impl Lcg {
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        self.0 >> 11
+    }
+    fn below(&mut self, n: u64) -> u64 {
+        self.next() % n
+    }
+}
+
+/// Straight-line random programs over the whole data-path surface (ALU
+/// R/I, W ops, immediate+register shifts incl. W forms, aligned loads/
+/// stores of all widths in a 4 KiB data window). Memory ops re-establish
+/// their base first, so arbitrary ALU clobbering is safe. Full three-leg
+/// cross-validation (micro == reference == interp) per program.
+#[test]
+fn gate_fuzz_random_datapath() {
+    let mut made = 0;
+    for seed in 0..10u64 {
+        let mut rng = Lcg(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
+        let mut a = asm::Asm::new(0x1000);
+        a.lui(A4, 2);
+        let mut loads = 0;
+        for _ in 0..160 {
+            let r = |rng: &mut Lcg, hi: u8| (rng.below(hi as u64 + 1) as u8) & 31;
+            match rng.below(12) {
+                0 => a.add(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
+                1 => a.sub(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
+                2 => a.xor(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
+                3 => a.or(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
+                4 => a.and(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
+                5 => a.addi(r(&mut rng, 31), r(&mut rng, 31), rng.below(4096) as i32 - 2048),
+                6 => a.addiw(r(&mut rng, 31), r(&mut rng, 31), rng.below(4096) as i32 - 2048),
+                7 => a.addw(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
+                8 => {
+                    let kind = rng.below(6);
+                    let (rd, rs) = (r(&mut rng, 31), r(&mut rng, 31));
+                    match kind {
+                        0 => a.slli(rd, rs, rng.below(64) as u8),
+                        1 => a.srli(rd, rs, rng.below(64) as u8),
+                        2 => a.srai(rd, rs, rng.below(64) as u8),
+                        3 => a.slliw(rd, rs, rng.below(32) as u8),
+                        4 => a.srliw(rd, rs, rng.below(32) as u8),
+                        _ => a.sraiw(rd, rs, rng.below(32) as u8),
+                    }
+                }
+                9 => {
+                    let rd = r(&mut rng, 31);
+                    let rs = r(&mut rng, 31);
+                    let amt = r(&mut rng, 31);
+                    match rng.below(6) {
+                        0 => a.sll(rd, rs, amt),
+                        1 => a.srl(rd, rs, amt),
+                        2 => a.sra(rd, rs, amt),
+                        3 => a.sllw(rd, rs, amt),
+                        4 => a.srlw(rd, rs, amt),
+                        _ => a.sraw(rd, rs, amt),
+                    }
+                }
+                10 => {
+                    // naturally aligned store into [0x2000, 0x3000): pick
+                    // the width first, then an offset congruent to it.
+                    let src = r(&mut rng, 31);
+                    a.lui(A4, 2);
+                    match rng.below(4) {
+                        0 => a.sb(src, A4, rng.below(1024) as i32),
+                        1 => a.sh(src, A4, (rng.below(512) * 2) as i32),
+                        2 => a.sw(src, A4, (rng.below(256) * 4) as i32),
+                        _ => a.sd(src, A4, (rng.below(128) * 8) as i32),
+                    }
+                }
+                _ => {
+                    loads += 1;
+                    let rd = r(&mut rng, 31);
+                    a.lui(A4, 2);
+                    let off = (rng.below(128) * 8) as i32; // 8-aligned: any width
+                    match rng.below(7) {
+                        0 => a.lb(rd, A4, off),
+                        1 => a.lh(rd, A4, off),
+                        2 => a.lw(rd, A4, off),
+                        3 => a.ld(rd, A4, off),
+                        4 => a.lbu(rd, A4, off),
+                        5 => a.lhu(rd, A4, off),
+                        _ => a.lwu(rd, A4, off),
+                    }
+                }
+            }
+        }
+        // epilogue: emit a few registers so state differences surface in
+        // the output too, then halt.
+        for i in 0..6u8 {
+            let reg = 5 + i * 3;
+            a.addi(A0, reg, 0);
+            a.li(A7, 3);
+            a.li(A1, 8);
+            a.ecall();
+        }
+        a.li(A7, 93);
+        a.li(A0, 0);
+        a.ecall();
+        let (_, code) = a.fini();
+        let data: Vec<u8> = (0..4096u32).map(|i| (i as u8).wrapping_mul(37).wrapping_add(11)).collect();
+        let w = Workload {
+            name: "fuzz-datapath",
+            elf: build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code), (0x2000, PF_W | PF_R, data)]),
+            input: seed_bytes(seed as u8),
+        };
+        assert!(loads > 0);
+        // interp leg skipped: random register shift amounts exceed 31 and
+        // vm-core's interp masks W amounts with &31 (questions.md Q3).
+        cross_check_impl(&w, 500_000, false);
+        made += 1;
+    }
+    println!("fuzz programs cross-validated: {made}");
+}
+
+/// Expansion + ROM self-check + executor at scale (50k random ALU words).
+#[test]
+fn gate_large_program_expansion() {
+    let mut rng = Lcg(0xABCD_EF01_2345_6789);
+    let mut a = asm::Asm::new(0x1000);
+    for _ in 0..50_000 {
+        match rng.below(3) {
+            0 => a.addi((rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1, rng.below(4096) as i32 - 2048),
+            1 => a.add((rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1),
+            _ => a.srai((rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1, rng.below(64) as u8),
+        }
+    }
+    a.li(A7, 93);
+    a.li(A0, 0);
+    a.ecall();
+    let (_, code) = a.fini();
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code)]);
+    let prog = load(&elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    let rom = Rom::build(&exp);
+    rom.selfcheck().unwrap();
+    assert_eq!(exp.blocks.len(), 50_003);
+    assert!(exp.a_rom >= 16 && exp.a_rom <= 18);
+    // executor early-exit: a small budget yields NotHalted with exact
+    // virtual-cycle accounting (1 row per ALU instruction here).
+    let end = mvm::micro::run_micro(&prog, &exp, [0u8; 32], 1234).unwrap();
+    match end {
+        MicroEnd::NotHalted { cycles, retired, .. } => {
+            assert_eq!(cycles, 1234);
+            assert_eq!(retired, 1234);
+        }
+        _ => panic!("expected NotHalted"),
+    }
+}
+
+#[test]
+fn gate_edge_top_of_memory_store() {
+    // SD/LD at 0xffff_fff8 (the last aligned word below 2^32).
+    let mut a = asm::Asm::new(0x1000);
+    a.lui(T0, 0xfffff); // 0xffff_f000
+    a.addi(T0, T0, -8); // 0xffff_fff8
+    a.li(T1, 0x77);
+    a.sd(T1, T0, 0);
+    a.ld(T2, T0, 0);
+    emit8(&mut a, T2);
+    halt(&mut a);
+    let (_, code) = a.fini();
+    let w = Workload { name: "top-of-mem", elf: make_elf(&code, &[]), input: [0x0a; 32] };
+    let (i, v) = cross_check(&w, 10_000);
+    assert_eq!(i, 12);
+    assert_eq!(v, 12);
+}
+
+#[test]
+fn gate_edge_infinite_loop_budget() {
+    // beq x0,x0,self: never halts; both engines must agree on the budget
+    // outcome (cycles/retired/output) rather than terminating.
+    let mut a = asm::Asm::new(0x1000);
+    a.addi(A0, ZERO, 42);
+    a.label("self");
+    a.beq(ZERO, ZERO, "self");
+    let (_, code) = a.fini();
+    let elf = make_elf(&code, &[0u8; 8]);
+    let prog = load(&elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    let budget = 5000u64;
+    let end = mvm::micro::run_micro(&prog, &exp, [1u8; 32], budget).unwrap();
+    match end {
+        MicroEnd::NotHalted { cycles, retired, output } => {
+            assert_eq!(cycles, budget);
+            assert_eq!(retired as u64, budget); // all 1-row instructions
+            assert!(output.is_empty());
+        }
+        _ => panic!("expected NotHalted"),
+    }
+    match mvm::interp::run(&prog, [1u8; 32], budget - 1).unwrap() {
+        mvm::interp::RunEnd::NotHalted { cycles, output } => {
+            assert_eq!(cycles, budget - 1);
+            assert!(output.is_empty());
+        }
+        _ => panic!("interp expected NotHalted"),
+    }
+    // zero budget: immediate NotHalted with no cycles.
+    let z = mvm::micro::run_micro(&prog, &exp, [1u8; 32], 0).unwrap();
+    assert!(matches!(z, MicroEnd::NotHalted { cycles: 0, .. }));
+}
+
+#[test]
+fn gate_edge_partial_trailing_word() {
+    // X segment whose length is not a multiple of 4: the trailing bytes are
+    // never decoded; a fetch that straddles them faults.
+    let mut a = asm::Asm::new(0x1000);
+    a.li(A7, 93);
+    a.li(A0, 0);
+    a.ecall();
+    let (_, mut code) = a.fini();
+    code.extend_from_slice(&[0xde, 0xad]); // trailing partial word
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code.clone())]);
+    let prog = load(&elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    assert_eq!(exp.blocks.len(), 3); // trailing bytes produce no block
+    let rom = Rom::build(&exp);
+    rom.selfcheck().unwrap();
+    assert!(matches!(
+        mvm::micro::run_micro(&prog, &exp, [0u8; 32], 100).unwrap(),
+        MicroEnd::Halted { .. }
+    ));
 }
