@@ -224,3 +224,16 @@ fn s1_s2_matrices_deterministic() {
         }
     }
 }
+
+#[test]
+fn segid_auxid_codes_round_trip() {
+    for (i, s) in marith::layout::SegId::ORDER.iter().enumerate() {
+        assert_eq!(s.code(), i as u32);
+        assert_eq!(marith::layout::SegId::from_code(i as u32), Some(*s));
+    }
+    for (i, a) in marith::layout::AuxId::ORDER.iter().enumerate() {
+        assert_eq!(a.code(), i as u32);
+        assert_eq!(marith::layout::AuxId::from_code(i as u32), Some(*a));
+    }
+    assert_eq!(marith::layout::SegId::from_code(99), None);
+}
