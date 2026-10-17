@@ -12,19 +12,39 @@ use mhash::{merkle_leaf, merkle_node, merkle_verify};
 
 /// All node levels of the digest tree, bottom-up: levels[0] = leaf digests,
 /// levels[i+1][j] = node(levels[i][2j], levels[i][2j+1]); odd levels duplicate
-/// their last node. levels.last() = [root].
+/// their last node. levels.last() = [root]. Levels with many nodes are hashed
+/// in parallel over fixed chunks (disjoint writes, deterministic).
 fn digest_tree_levels(digests: &[[u8; 32]]) -> Vec<Vec<[u8; 32]>> {
     assert!(!digests.is_empty(), "merkle tree needs at least one leaf");
     let mut levels = Vec::new();
     let mut cur = digests.to_vec();
     while cur.len() > 1 {
-        let mut next = Vec::with_capacity((cur.len() + 1) / 2);
-        let mut i = 0;
-        while i < cur.len() {
-            let l = cur[i];
-            let r = if i + 1 < cur.len() { cur[i + 1] } else { cur[i] };
-            next.push(merkle_node(&l, &r));
-            i += 2;
+        let pairs = (cur.len() + 1) / 2;
+        let mut next = vec![[0u8; 32]; pairs];
+        {
+            let threads = worker_count(pairs);
+            let chunk = (pairs + threads - 1) / threads;
+            let src = &cur[..];
+            std::thread::scope(|scope| {
+                let mut handles = Vec::new();
+                for (t, slot) in next.chunks_mut(chunk).enumerate() {
+                    let base = t * chunk;
+                    handles.push(scope.spawn(move || {
+                        for (j, out) in slot.iter_mut().enumerate() {
+                            let i = base + j;
+                            let (l, r) = if 2 * i + 1 < src.len() {
+                                (src[2 * i], src[2 * i + 1])
+                            } else {
+                                (src[2 * i], src[2 * i])
+                            };
+                            *out = merkle_node(&l, &r);
+                        }
+                    }));
+                }
+                for h in handles {
+                    h.join().expect("merkle level worker panicked");
+                }
+            });
         }
         levels.push(std::mem::replace(&mut cur, next));
     }
@@ -84,13 +104,17 @@ fn worker_count(items: usize) -> usize {
 
 /// Run `f(start, end)` over fixed chunks covering 0..items, in order, on up to
 /// `threads` scoped threads. Output is byte-identical for any thread count
-/// because chunks are disjoint and written in fixed positions.
-#[allow(dead_code)]
+/// because chunks are disjoint and written in fixed positions. Small ranges
+/// run inline (thread spawn would dominate).
 pub(crate) fn for_each_chunk_parallel<F>(items: usize, f: F)
 where
     F: Fn(usize, usize) + Send + Sync,
 {
     if items == 0 {
+        return;
+    }
+    if items < 4096 {
+        f(0, items);
         return;
     }
     let threads = worker_count(items);
@@ -109,6 +133,41 @@ where
                 continue;
             }
             handles.push(scope.spawn(move || f(start, end)));
+        }
+        for h in handles {
+            h.join().expect("encode worker panicked");
+        }
+    });
+}
+
+/// Elementwise parallel fill: f(start, end, &mut buf[start..end]) over fixed
+/// chunks; disjoint writes, byte-identical for any thread count.
+pub(crate) fn for_each_chunk_mut_parallel<T, F>(buf: &mut [T], f: F)
+where
+    T: Send + Sync,
+    F: Fn(usize, usize, &mut [T]) + Send + Sync,
+{
+    let n = buf.len();
+    if n == 0 {
+        return;
+    }
+    if n < 4096 {
+        f(0, n, buf);
+        return;
+    }
+    let threads = worker_count(n);
+    if threads <= 1 {
+        f(0, n, buf);
+        return;
+    }
+    let chunk = (n + threads - 1) / threads;
+    std::thread::scope(|scope| {
+        let mut handles = Vec::new();
+        for (t, slot) in buf.chunks_mut(chunk).enumerate() {
+            let start = t * chunk;
+            let end = (start + chunk).min(n);
+            let f = &f;
+            handles.push(scope.spawn(move || f(start, end, slot)));
         }
         for h in handles {
             h.join().expect("encode worker panicked");

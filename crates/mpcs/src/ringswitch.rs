@@ -95,9 +95,17 @@ pub fn unpack_bits(packed: &[K]) -> Vec<u8> {
     out
 }
 
-/// Lift a bit table to K (each bit as a K element).
+/// Lift a bit table to K (each bit as a K element). Parallel over fixed
+/// chunks (disjoint writes, elementwise — deterministic).
 pub(crate) fn lift_bits(bits: &[u8]) -> Vec<K> {
-    bits.iter().map(|&b| K((b & 1) as u128)).collect()
+    let mut out = vec![K::ZERO; bits.len()];
+    let src = bits;
+    crate::commit::for_each_chunk_mut_parallel(&mut out, |start, end, dst| {
+        for (o, &b) in dst.iter_mut().zip(src[start..end].iter()) {
+            *o = K((b & 1) as u128);
+        }
+    });
+    out
 }
 
 /// Remove variable `j` of an LSB-first table by binding it at `r` (general form
@@ -118,28 +126,60 @@ pub(crate) fn bind_var(table: &mut Vec<K>, j: usize, r: K) {
     table.truncate(n / 2);
 }
 
+/// Parallel bind of variable j into a fresh half-size vector (buffer version
+/// of `bind_var`; disjoint writes — deterministic).
+pub(crate) fn bind_var_buf(table: &[K], j: usize, r: K) -> Vec<K> {
+    let n = table.len();
+    assert!(n.is_power_of_two() && n >= (1usize << (j + 1)) && j < 63);
+    let low_mask = (1usize << j) - 1;
+    let mut out = vec![K::ZERO; n / 2];
+    crate::commit::for_each_chunk_mut_parallel(&mut out, |start, end, dst| {
+        for (o, slot) in (start..end).zip(dst.iter_mut()) {
+            let low = o & low_mask;
+            let hi = o >> j;
+            let a = low | (hi << (j + 1));
+            let b = a | (1 << j);
+            let va = table[a];
+            let vb = table[b];
+            *slot = va + (vb + va).mul(r);
+        }
+    });
+    out
+}
+
 // ---------------- shared degree-2 sum-check helpers ----------------
 
 /// Round polynomial of sum_x a(x)*b(x) over the current first variable:
 /// coefficients (c0, c1, c2) of the univariate in X (values at X = 0, 1, 2).
+/// Chunks run in parallel; partial sums combine by field addition, which is
+/// XOR (order-free), so the result is identical for any thread count.
 pub(crate) fn round_poly2(a: &[K], b: &[K]) -> [K; 3] {
+    use std::sync::Mutex;
     assert_eq!(a.len(), b.len());
     assert!(a.len() % 2 == 0 && !a.is_empty());
-    let mut c = [K::ZERO, K::ZERO, K::ZERO];
-    let mut i = 0;
-    while i < a.len() {
-        let a0 = a[i];
-        let a1 = a[i + 1];
-        let b0 = b[i];
-        let b1 = b[i + 1];
-        let da = a1 + a0;
-        let db = b1 + b0;
-        c[0] = c[0] + a0.mul(b0);
-        c[1] = c[1] + a0.mul(db) + da.mul(b0);
-        c[2] = c[2] + da.mul(db);
-        i += 2;
-    }
-    c
+    let acc = Mutex::new([K::ZERO, K::ZERO, K::ZERO]);
+    crate::commit::for_each_chunk_parallel(a.len() / 2, |start, end| {
+        let mut c = [K::ZERO, K::ZERO, K::ZERO];
+        let mut i = 2 * start;
+        while i < 2 * end {
+            let a0 = a[i];
+            let a1 = a[i + 1];
+            let b0 = b[i];
+            let b1 = b[i + 1];
+            // 3 products per pair: c0 = sum a0b0, c2 = sum (a0+a1)(b0+b1),
+            // and c1 = c0 + c2 + sum a1b1 (expand both sides in char 2).
+            c[0] = c[0] + a0.mul(b0);
+            c[2] = c[2] + (a1 + a0).mul(b1 + b0);
+            c[1] = c[1] + a1.mul(b1);
+            i += 2;
+        }
+        c[1] = c[1] + c[0] + c[2];
+        let mut g = acc.lock().expect("round_poly2 lock");
+        g[0] = g[0] + c[0];
+        g[1] = g[1] + c[1];
+        g[2] = g[2] + c[2];
+    });
+    acc.into_inner().expect("round_poly2 lock")
 }
 
 /// Evaluate the degree-2 round polynomial at `x`.
@@ -147,9 +187,24 @@ pub(crate) fn poly2_eval(c: &[K; 3], x: K) -> K {
     c[0] + c[1].mul(x) + c[2].mul(x).mul(x)
 }
 
+/// Parallel bind of variable 0 (out[j] = a + (b - a)*r over pair (2j, 2j+1))
+/// into `dst` (len src/2). Disjoint writes; identical for any thread count.
+pub(crate) fn mle_bind_into(src: &[K], dst: &mut [K], r: K) {
+    assert_eq!(src.len() % 2, 0);
+    assert_eq!(dst.len(), src.len() / 2);
+    crate::commit::for_each_chunk_mut_parallel(dst, |start, end, out| {
+        for (j, slot) in (start..end).zip(out.iter_mut()) {
+            let va = src[2 * j];
+            let vb = src[2 * j + 1];
+            *slot = va + (vb + va).mul(r);
+        }
+    });
+}
+
 /// Run the full degree-2 sum-check of sum a(x)*b(x) = (implicit claim) binding
 /// both tables variable 0 first; returns (round messages, challenges).
-/// Absorbs each message before drawing its challenge.
+/// Absorbs each message before drawing its challenge. Round polynomials and
+/// binds run over parallel fixed chunks (XOR-order-free, deterministic).
 pub(crate) fn sumcheck2_prove(
     t: &mut Transcript,
     dom_tag: u32,
@@ -165,8 +220,12 @@ pub(crate) fn sumcheck2_prove(
         let c = round_poly2(a, b);
         t.absorb_fields(dom_tag, &c);
         let r = t.challenge_field(dom_tag);
-        mle_bind(a, r);
-        mle_bind(b, r);
+        let mut na = vec![K::ZERO; a.len() / 2];
+        let mut nb = vec![K::ZERO; b.len() / 2];
+        mle_bind_into(a, &mut na, r);
+        mle_bind_into(b, &mut nb, r);
+        *a = na;
+        *b = nb;
         msgs.push(c);
         chals.push(r);
     }
@@ -237,7 +296,7 @@ fn s_vector(g_bits: &[u8], r: &[K]) -> [K; PACK_SIZE] {
     let l = r.len();
     let mut tbl = lift_bits(g_bits);
     for k in PACK_VARS..l {
-        bind_var(&mut tbl, PACK_VARS, r[k]);
+        tbl = bind_var_buf(&tbl, PACK_VARS, r[k]);
     }
     let mut out = [K::ZERO; PACK_SIZE];
     out.copy_from_slice(&tbl);
