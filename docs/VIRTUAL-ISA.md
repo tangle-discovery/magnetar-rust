@@ -174,7 +174,9 @@ snapshot machinery: the block writes only x[rd] after the prologue, so tmp
 is stable, and the prologue reads x[rs2] before any chain write — correct
 even when rs2 == rd).
 
-Register-shift block layouts (frozen shapes; D4):
+Register-shift block layouts (frozen shapes; D4; W amounts are
+`rs2[4:0]` — "lower 5 bits of rs2", spike `RS2 & 0x1f` — per the Q3
+resolution, consistent with §1.4's s ≤ 31):
 
 - rd = x0 (the result is discarded): a SINGLE PASS row
   `ALU{op=PASS, rd=x0, imm=0}`, retire=1 (lead addendum to D4).

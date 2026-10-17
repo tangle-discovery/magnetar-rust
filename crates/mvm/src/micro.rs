@@ -209,6 +209,28 @@ impl<'a> Cpu<'a> {
         }
     }
 
+    /// Architectural fallthrough pc+4 (interp's `next4`): at pc =
+    /// 0xffff_fffc the successor 2^32 is outside the address space — fault
+    /// here with the payload that fetch would use.
+    fn next4(&self, pc: u32) -> Result<u32, Fault> {
+        if pc == 0xffff_fffc {
+            return Err(Fault::FetchOutsideImem { pc: 0 });
+        }
+        self.fetch_target(pc.wrapping_add(4))
+    }
+
+    /// Validate a 64-bit control target (director pc64 ruling; interp's
+    /// `commit_target`): a target >= 2^32 faults `FetchOutsideImem` with
+    /// the low 32 bits as payload (BEFORE truncation — a wrap could alias
+    /// a valid in-image pc); an in-range non-4-aligned target faults
+    /// `FetchMisaligned`; otherwise resolve map[target].
+    fn commit_target(&self, t64: u64) -> Result<u32, Fault> {
+        if t64 >= 1u64 << 32 {
+            return Err(Fault::FetchOutsideImem { pc: t64 as u32 });
+        }
+        self.fetch_target(t64 as u32)
+    }
+
     /// Execute one non-halted virtual cycle at `self.micro_pc`.
     /// Returns the record and the next micro-pc (halt handled by caller via
     /// `self.halted`).
@@ -345,15 +367,19 @@ impl<'a> Cpu<'a> {
                     _ => false,
                 };
                 rec.taken = t;
-                let target = pc.wrapping_add(imm as u32);
                 if t {
-                    let m = self.fetch_target(target)?;
+                    // 64-bit target (pc64 ruling): no u32 wrap. imm is a
+                    // sign-extended i64; as u64 it is huge for negative
+                    // offsets, so the add must wrap (mod 2^64) — a plain +
+                    // panics under debug overflow checks.
+                    let t64 = (pc as u64).wrapping_add(imm as u64);
+                    let m = self.commit_target(t64)?;
                     debug_assert_eq!(m, row.npc_t);
                     next_opt = Some(m);
                 } else {
                     // Lazy: an always-taken branch may legally sit at the
                     // end of IMEM with an invalid fallthrough.
-                    let nt = self.fetch_target(pc.wrapping_add(4))?;
+                    let nt = self.next4(pc)?;
                     debug_assert_eq!(nt, row.npc_nt);
                     next_opt = Some(nt);
                 }
@@ -363,7 +389,7 @@ impl<'a> Cpu<'a> {
                 rec.rdv = link;
                 self.write(rd, link);
                 rec.taken = true;
-                let m = self.fetch_target(pc.wrapping_add(imm as u32))?;
+                let m = self.commit_target((pc as u64).wrapping_add(imm as u64))?;
                 debug_assert_eq!(m, row.npc_t);
                 next_opt = Some(m);
             }
@@ -377,9 +403,6 @@ impl<'a> Cpu<'a> {
                 jalr_sub::COMMIT_SEL => {
                     let t = self.read(rs1); // rs1-field = the t register (rd)
                     let tgt64 = t & !1u64;
-                    // 64-bit-safe dynamic target (D5, AUIPC ruling): fault
-                    // instead of truncating — a target at or above 2^32 is
-                    // outside the addressable image.
                     if tgt64 >= 1u64 << 32 {
                         return Err(Fault::FetchOutsideImem { pc: tgt64 as u32 });
                     }
@@ -389,7 +412,7 @@ impl<'a> Cpu<'a> {
                     rec.rdv = link;
                     self.write(rd, link);
                     rec.taken = true;
-                    next_opt = Some(self.fetch_target(target)?);
+                    next_opt = Some(self.commit_target(tgt64)?);
                 }
                 _ => {
                     // COMMIT_ADD (rd = x0): recompute from the original base.
@@ -398,10 +421,9 @@ impl<'a> Cpu<'a> {
                     if tgt64 >= 1u64 << 32 {
                         return Err(Fault::FetchOutsideImem { pc: tgt64 as u32 });
                     }
-                    let target = tgt64 as u32;
-                    rec.eff_pc = target;
+                    rec.eff_pc = tgt64 as u32;
                     rec.taken = true;
-                    next_opt = Some(self.fetch_target(target)?);
+                    next_opt = Some(self.commit_target(tgt64)?);
                 }
             },
             VInst::Ecall { .. } => {
@@ -477,7 +499,7 @@ impl<'a> Cpu<'a> {
         let next = match next_opt {
             Some(n) => n,
             None if !row.retire => mpc + 1, // intra-block chaining
-            None => self.fetch_target(row.pc.wrapping_add(4))?,
+            None => self.next4(row.pc)?,
         };
         if row.retire {
             self.retired += 1;

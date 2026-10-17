@@ -53,7 +53,7 @@ fn assert_layout_invariants(l: &Layout) {
     assert_eq!(l.width(SegId::Pc), l.a_rom);
     assert_eq!(l.width(SegId::StoreCopy), 128);
     assert_eq!(l.width(SegId::LowBits), 5);
-    assert_eq!(l.aux_width(AuxId::OhRs1), 5);
+    assert_eq!(l.aux_width(AuxId::OhRs1), 6);
     assert_eq!(l.aux_width(AuxId::OhRamR), 30);
     assert_eq!(l.aux_width(AuxId::IncRam), 64);
 }
@@ -82,12 +82,12 @@ fn documented_total_for_reference_shape() {
     for s in &l.segs {
         end = end.max(s.base + s.alloc as u64);
     }
-    // Reference shape a_rom=12: fetch = 175+2a = 199, alu = 5997, flags = 48.
+    // Reference shape a_rom=12 (D4): fetch = 177+2a = 201, alu = 6257, flags = 48.
     // bases align UP to each subcube's width: pc 0, fetch 256, rs1v 512,
     // rs2v 576, rdv 640, ram_r 704, ram_wa 768, ram_wv 832, shift_out 896,
     // alu 8192 (alloc 8192), flags 16384, store_copy 16512, lowbits 16640,
     // tape 16768 → end 16896, total 32768.
-    assert_eq!(l.width(SegId::Fetch), 199);
+    assert_eq!(l.width(SegId::Fetch), 201);
     assert_eq!(l.col_base(SegId::Fetch), 256);
     assert_eq!(l.col_base(SegId::Rs1v), 512);
     assert_eq!(l.col_base(SegId::Alu), 8192);
@@ -160,4 +160,80 @@ fn boundary_forms() {
     assert!(fin.iter().all(|b| b.which == BoundaryRow::Last));
     // sp constant re-export matches the guest ABI.
     assert_eq!(Layout::SP_INIT, 0xffff_f000);
+}
+
+#[test]
+fn s1_s2_registries_dense_and_documented() {
+    use marith::cols::Cols;
+    use marith::r1cs::ZCols;
+    use marith::s1::build_s1;
+    use marith::s2::build_s2;
+    use marith::visa::MachineConfig;
+    let l = Layout::new(12, 30, 10);
+    let cols = Cols::new(l);
+    let zc = ZCols::new(12, cols.layout.total_cols());
+    let cfg = MachineConfig::FULL;
+    let s1 = build_s1(&cols, &cfg, &zc);
+    let s2 = build_s2(&cols, &cfg, &zc);
+    // every row id resolves to info with the right base and a nonempty identity
+    let check = |ids: std::vec::Vec<u32>, reg: &marith::constraints::ConstraintRegistry, base: u32| {
+        let mut seen = std::collections::HashSet::new();
+        for id in ids {
+            assert!(id >= base);
+            assert!(seen.insert(id), "duplicate constraint id {id}");
+            let info = reg.info(id).expect("registry entry");
+            assert_eq!(info.id, id);
+            assert!(!info.name.is_empty());
+            assert!(!info.identity.is_empty());
+        }
+    };
+    check(s1.mats.rows.iter().map(|r| r.id).collect(), &s1.reg, 1_000_000);
+    check(s1.mats.next_rows.iter().map(|r| r.id).collect(), &s1.reg, 1_000_000);
+    check(s2.mats.rows.iter().map(|r| r.id).collect(), &s2.reg, 2_000_000);
+    assert!(!s1.reg.table().is_empty());
+    assert!(s1.reg.table().lines().count() >= s1.mats.num_rows());
+}
+
+#[test]
+fn s1_s2_matrices_deterministic() {
+    use marith::cols::Cols;
+    use marith::r1cs::ZCols;
+    use marith::s1::build_s1;
+    use marith::s2::build_s2;
+    use marith::visa::MachineConfig;
+    for a_rom in [6u32, 12] {
+        let build = || {
+            let l = Layout::new(a_rom, 30, 10);
+            let cols = Cols::new(l);
+            let zc = ZCols::new(a_rom, cols.layout.total_cols());
+            (build_s1(&cols, &MachineConfig::FULL, &zc), build_s2(&cols, &MachineConfig::FULL, &zc))
+        };
+        let (m1a, m2a) = build();
+        let (m1b, m2b) = build();
+        assert_eq!(m1a.mats.rows.len(), m1b.mats.rows.len());
+        assert_eq!(m1a.mats.next_rows.len(), m1b.mats.next_rows.len());
+        assert_eq!(m2a.mats.rows.len(), m2b.mats.rows.len());
+        for (x, y) in m1a.mats.rows.iter().zip(&m1b.mats.rows) {
+            assert_eq!(x.id, y.id);
+            assert_eq!(x.a, y.a);
+            assert_eq!(x.b, y.b);
+            assert_eq!(x.c, y.c);
+        }
+        for (x, y) in m2a.mats.rows.iter().zip(&m2b.mats.rows) {
+            assert_eq!(x, y);
+        }
+    }
+}
+
+#[test]
+fn segid_auxid_codes_round_trip() {
+    for (i, s) in marith::layout::SegId::ORDER.iter().enumerate() {
+        assert_eq!(s.code(), i as u32);
+        assert_eq!(marith::layout::SegId::from_code(i as u32), Some(*s));
+    }
+    for (i, a) in marith::layout::AuxId::ORDER.iter().enumerate() {
+        assert_eq!(a.code(), i as u32);
+        assert_eq!(marith::layout::AuxId::from_code(i as u32), Some(*a));
+    }
+    assert_eq!(marith::layout::SegId::from_code(99), None);
 }

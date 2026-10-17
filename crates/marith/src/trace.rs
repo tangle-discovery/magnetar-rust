@@ -40,9 +40,9 @@ pub struct AuxVectors {
 impl AuxVectors {
     fn new(t: usize) -> AuxVectors {
         AuxVectors {
-            oh_rs1: vec![0; t * 5],
-            oh_rs2: vec![0; t * 5],
-            oh_rd: vec![0; t * 5],
+            oh_rs1: vec![0; t * 6],
+            oh_rs2: vec![0; t * 6],
+            oh_rd: vec![0; t * 6],
             oh_ramr: vec![0; t * 30],
             oh_ramw: vec![0; t * 30],
             inc_regs: vec![0; t * 64],
@@ -117,10 +117,10 @@ fn rsel_j(hlo: u16, hhi: u16) -> u32 {
     }
 }
 
-/// prefix-AND eq-tree over the complement of a 5-bit value: node k = AND of
-/// leaves (1⊕b_i), i=0..k+1 — root (bit 3) = eq5(v, 0). (WE = 1⊕root, etc.)
-fn eq0_tree5(v: u64) -> Vec<u8> {
-    let leaves: Vec<u8> = (0..5).map(|i| (1 ^ ((v >> i) & 1)) as u8).collect();
+/// prefix-AND eq-tree over the complement of a 6-bit value: node k = AND of
+/// leaves (1⊕b_i), i=0..k+1 — root (bit 4) = eq6(v, 0).
+fn eq0_tree6(v: u64) -> Vec<u8> {
+    let leaves: Vec<u8> = (0..6).map(|i| (1 ^ ((v >> i) & 1)) as u8).collect();
     and_tree(&leaves)
 }
 
@@ -167,9 +167,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
     let mut w = Vec::with_capacity(t);
     let mut aux = AuxVectors::new(t);
 
-    let mut x = [0u64; 32];
+    let mut x = [0u64; 64]; // D4: 64-cell file; cell 32 = tmp (x0 writes)
     x[2] = Layout::SP_INIT;
-    let mut snap = x;
     let mut snap_pc = u32::MAX;
     let mut out_len = 0usize;
 
@@ -179,11 +178,11 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let is_ecall = c == class::ECALL;
         if row.pc != snap_pc {
             snap_pc = row.pc;
-            snap = x;
         }
         let a7 = x[17];
         let a0 = x[10];
         let a1 = x[11];
+        let rd_cell: usize = if row.rd == 0 { 32 } else { row.rd as usize };
         let rs1v = if is_ecall { a7 } else { rec.rs1v };
         let rs2v = if is_ecall { a0 } else { rec.rs2v };
 
@@ -249,7 +248,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // RSEL
         let (rselb, rselt) = if c == class::RSEL {
             let j = rsel_j(row.hlo, row.hhi);
-            let shamt_src = if row.sel_snap { snap[row.rs2 as usize] } else { rs2v };
+            let shamt_src = rs2v; // D4: selector reads the tmp cell via the rs2 port
             let bsel = (shamt_src >> j) & 1;
             (bsel, if bsel == 1 { rs1v ^ rec.shift_out } else { 0 })
         } else {
@@ -314,7 +313,20 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         } else {
             0
         };
-        let weff = if is_ecall { eoh[1] | eoh[2] } else { (row.rd != 0) as u64 };
+        // D4: every value-producing row writes some cell (rd=0 → tmp=32).
+        let weff = matches!(
+            c,
+            class::ALU
+                | class::OPW
+                | class::LUI
+                | class::AUIPC
+                | class::LOAD
+                | class::SHIFTI
+                | class::RSEL
+                | class::JAL
+                | class::JALR
+        ) as u64
+            | (is_ecall as u64 & (eoh[1] | eoh[2]));
         let rdv_seg = if weff != 0 { out } else { 0 };
 
         // SELT: packed select temps SELT[s] = SELS[s] · W_s.
@@ -323,8 +335,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             rs1v ^ raw,
             rs1v | raw,
             rs1v & raw,
-            u64::MAX * lt,
-            u64::MAX * ltu,
+            lt,
+            ltu,
             sext32(sum),
             imm,
             sum,
@@ -336,7 +348,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             32,
             ecin,
         ];
-        let selt: Vec<u64> = sels.iter().zip(src_words).map(|(s, w)| s & w).collect();
+        let selt: Vec<u64> = sels.iter().zip(src_words).map(|(s, w)| s.wrapping_mul(w)).collect();
 
         // taken
         let cond_flags = [eq12, 1 ^ eq12, lt, 1 ^ lt, ltu, 1 ^ ltu];
@@ -353,12 +365,21 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
 
         let takb = taken & (cb(class::BRANCH) | cb(class::JAL) | cb(class::ECALL));
         let wdel = if takb != 0 { (row.npc_t ^ row.npc_nt) as u64 } else { 0 };
-        let jpc = if jsel != 0 { rs1v & !1 } else { 0 };
-        let jpca = if jsela != 0 { sum & !1 } else { 0 };
+        let jcomp = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMPUTE) as u64);
+        let dtgt1 = ((rec.micro_pc as u64) + 1) & ((1u64 << a) - 1);
+        let dtgt2 = if c == class::JALR && row.jalr_sub != 0 as u8 {
+            records.get(cycle + 1).map(|nx| nx.micro_pc as u64).unwrap_or(0)
+        } else {
+            0
+        };
+        let jpc = cb(class::HALT) * (rec.micro_pc as u64);
+        let jpca = (jsel | jsela) * dtgt2;
 
-        // retired increment chain: c_1 = r_0·retire; c_{i+1} = r_i·c_i
+        // retired increment chain over the PRE-cycle counter value
+        // (rec.retired is POST-cycle; the chain needs pre so that
+        // retired_{j+1} = retired_j + retire_j):
         let retire = row.retire as u64;
-        let retired = rec.retired as u64;
+        let retired = (rec.retired as u64).wrapping_sub(retire);
         let mut rcarry = [0u64; 32];
         {
             let mut cry = retire;
@@ -380,34 +401,34 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 r[(col + i as u64) as usize] = ((v >> i) & 1) as u8;
             }
         };
-        put(&mut r, cols.pc, rec.micro_pc as u64, a);
+        put(&mut r, cols.pc as u64, rec.micro_pc as u64, a);
         let fb = row.to_bits(a);
         r[cols.fetch as usize..cols.fetch as usize + fb.len()].copy_from_slice(&fb);
-        put(&mut r, cols.rs1v, rs1v, 64);
-        put(&mut r, cols.rs2v, rs2v, 64);
-        put(&mut r, cols.rdv, rdv_seg, 64);
+        put(&mut r, cols.rs1v as u64, rs1v, 64);
+        put(&mut r, cols.rs2v as u64, rs2v, 64);
+        put(&mut r, cols.rdv as u64, rdv_seg, 64);
         let ram_r_seg = if c == class::STORE { rec.store_copy.0 } else { rec.ram_r };
-        put(&mut r, cols.ram_r, ram_r_seg, 64);
-        put(&mut r, cols.ram_wa, rec.ram_wa as u64, 30);
-        put(&mut r, cols.ram_wv, rec.ram_wv, 64);
-        put(&mut r, cols.shift_out, rec.shift_out, 64);
+        put(&mut r, cols.ram_r as u64, ram_r_seg, 64);
+        put(&mut r, cols.ram_wa as u64, rec.ram_wa as u64, 30);
+        put(&mut r, cols.ram_wv as u64, rec.ram_wv, 64);
+        put(&mut r, cols.shift_out as u64, rec.shift_out, 64);
 
-        put(&mut r, cols.a(alu_bits::A, 0), a_op, 64);
-        put(&mut r, cols.a(alu_bits::B, 0), b_op, 64);
-        put(&mut r, cols.a(alu_bits::RAW, 0), raw, 64);
-        put(&mut r, cols.a(alu_bits::T1, 0), s_imm & imm, 64);
-        put(&mut r, cols.a(alu_bits::T2, 0), s_imm & rs2v, 64);
-        put(&mut r, cols.a(alu_bits::D1, 0), cb(class::AUIPC) & (rs1v ^ row.pc as u64), 64);
+        put(&mut r, cols.a(alu_bits::A, 0) as u64, a_op, 64);
+        put(&mut r, cols.a(alu_bits::B, 0) as u64, b_op, 64);
+        put(&mut r, cols.a(alu_bits::RAW, 0) as u64, raw, 64);
+        put(&mut r, cols.a(alu_bits::T1, 0) as u64, s_imm.wrapping_mul(imm), 64);
+        put(&mut r, cols.a(alu_bits::T2, 0) as u64, s_imm.wrapping_mul(rs2v), 64);
+        put(&mut r, cols.a(alu_bits::D1, 0) as u64, cb(class::AUIPC).wrapping_mul(rs1v ^ row.pc as u64), 64);
         r[cols.a(alu_bits::CIN, 0) as usize] = cin as u8;
         {
             let mut cv = 0u64;
             for i in 0..64 {
                 cv |= carries[i] << i;
             }
-            put(&mut r, cols.a(alu_bits::CARRY, 0), cv, 64);
+            put(&mut r, cols.a(alu_bits::CARRY, 0) as u64, cv, 64);
         }
-        put(&mut r, cols.a(alu_bits::SUM, 0), sum, 64);
-        put(&mut r, cols.a(alu_bits::M1, 0), a_op & b_op, 64);
+        put(&mut r, cols.a(alu_bits::SUM, 0) as u64, sum, 64);
+        put(&mut r, cols.a(alu_bits::M1, 0) as u64, a_op & b_op, 64);
         {
             let mut m = 0u64;
             for i in 0..64 {
@@ -416,9 +437,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 let ci = if i == 0 { cin } else { carries[i - 1] };
                 m |= (ci & (ai ^ bi)) << i;
             }
-            put(&mut r, cols.a(alu_bits::MACT, 0), m, 64);
+            put(&mut r, cols.a(alu_bits::MACT, 0) as u64, m, 64);
         }
-        put(&mut r, cols.a(alu_bits::ANDT, 0), andt, 64);
+        put(&mut r, cols.a(alu_bits::ANDT, 0) as u64, andt, 64);
 
         // decodes (internals + roots)
         {
@@ -449,11 +470,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 r[cols.a(alu_bits::SUBOH, 0) as usize + k] = v & (c == class::JALR) as u8;
             }
         }
-        put(&mut r, cols.a(alu_bits::WEO, 0), 0, 0);
-        for (k, v) in eq0_tree5(row.rd as u64).iter().enumerate() {
+        for (k, v) in eq0_tree6(row.rd as u64).iter().enumerate() {
             r[cols.a(alu_bits::WEO, 0) as usize + k] = *v;
         }
-        for (k, v) in eq0_tree5(row.rs2 as u64).iter().enumerate() {
+        for (k, v) in eq0_tree6(row.rs2 as u64).iter().enumerate() {
             r[cols.a(alu_bits::RS2Z, 0) as usize + k] = *v;
         }
         r[cols.a(alu_bits::RS2ZG, 0) as usize] = rs2zg as u8;
@@ -483,14 +503,16 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             let mut v = 0u64;
             if c == class::LOAD {
                 for j in 0..8u32 {
-                    let pos = ((low + j) & 7) as usize;
-                    v |= ((ram_r_seg >> (8 * pos)) & 0xff) << (8 * j);
+                    if low + j < 8 {
+                        let pos = (low + j) as usize;
+                        v |= ((ram_r_seg >> (8 * pos)) & 0xff) << (8 * j);
+                    }
                 }
             }
-            put(&mut r, cols.a(alu_bits::LSELB, 0), v, 64);
+            put(&mut r, cols.a(alu_bits::LSELB, 0) as u64, v, 64);
         }
         let ldext_col = if c == class::LOAD { ldext } else { 0 };
-        put(&mut r, cols.a(alu_bits::LDEXT, 0), ldext_col, 64);
+        put(&mut r, cols.a(alu_bits::LDEXT, 0) as u64, ldext_col, 64);
         {
             // LDSELPT[b][k] = LDSEL[k] · ram_r bit (b = byte j, bit i; source
             // byte k+j).
@@ -499,8 +521,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 for i in 0..8usize {
                     let b = 8 * j + i;
                     for k in 0..8usize {
-                        let v = if c == class::LOAD && low as usize == k {
-                            ((ram_r_seg >> (8 * (k + j) + i)) & 1) as u8
+                        let shift = 8 * (k + j) + i;
+                        let v = if c == class::LOAD && low as usize == k && shift < 64 {
+                            ((ram_r_seg >> shift) & 1) as u8
                         } else {
                             0
                         };
@@ -568,17 +591,20 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for (k, s) in sels.iter().enumerate() {
                 v |= s << k;
             }
-            put(&mut r, cols.a(alu_bits::SELS, 0), v, 16);
+            put(&mut r, cols.a(alu_bits::SELS, 0) as u64, v, 16);
         }
         for (k, sv) in selt.iter().enumerate() {
-            put(&mut r, cols.a(alu_bits::SELT, 0) + (64 * k) as u64, *sv, 64);
+            put(&mut r, cols.a(alu_bits::SELT, 0) as u64 + (64 * k) as u64, *sv, 64);
         }
+        put(&mut r, cols.a(alu_bits::OUT, 0) as u64, out, 64);
         {
             let mut v = 0u64;
             for k in 0..6 {
-                v |= (cb(class::BRANCH) * cond_flags[k]) << k;
+                let condoh_k = (c == class::BRANCH && row.cond as usize == k) as u64;
+                v |= (condoh_k * cond_flags[k]) << k;
             }
-            put(&mut r, cols.a(alu_bits::TAKP, 0), v, 8);
+            v |= cb(class::JAL) << 7;
+            put(&mut r, cols.a(alu_bits::TAKP, 0) as u64, v, 8);
         }
         r[cols.a(alu_bits::TAKJ, 0) as usize] =
             (cb(class::JALR) * (((row.jalr_sub as u64) >= 1) as u64)) as u8;
@@ -586,19 +612,40 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.a(alu_bits::EXIT93, 0) as usize] = exit93 as u8;
         r[cols.a(alu_bits::HLATCH, 0) as usize] = ((1 ^ rec.halted as u64) & exit93) as u8;
         r[cols.a(alu_bits::RSELB, 0) as usize] = rselb as u8;
-        put(&mut r, cols.a(alu_bits::RSELT, 0), rselt, 64);
+        put(&mut r, cols.a(alu_bits::RSELT, 0) as u64, rselt, 64);
         r[cols.a(alu_bits::JSEL, 0) as usize] = jsel as u8;
         r[cols.a(alu_bits::JSELA, 0) as usize] = jsela as u8;
-        put(&mut r, cols.a(alu_bits::JPC, 0), jpc, 32);
-        put(&mut r, cols.a(alu_bits::JPCA, 0), jpca, 32);
+        put(&mut r, cols.a(alu_bits::JPC, 0) as u64, jpc, 32);
+        put(&mut r, cols.a(alu_bits::JPCA, 0) as u64, jpca, 32);
+        let jseq = if c != class::JALR && row.retire { row.npc_nt as u64 } else { 0 };
+        put(&mut r, cols.a(alu_bits::JSEQ, 0) as u64, jseq, 32);
+        let inc = if !row.retire && c != class::HALT { dtgt1 } else { 0 };
+        put(&mut r, cols.a(alu_bits::INC, 0) as u64, inc, 32);
+        r[cols.a(alu_bits::RETNE, 0) as usize] =
+            ((c != class::JALR) as u64 * (row.retire as u64)) as u8;
+        r[cols.a(alu_bits::INCG, 0) as usize] =
+            ((!row.retire as u64) * ((c != class::HALT) as u64)) as u8;
+        put(&mut r, cols.a(alu_bits::DTGT1, 0) as u64, dtgt1, 32);
+        put(&mut r, cols.a(alu_bits::DTGT2, 0) as u64, dtgt2, 32);
+        {
+            // PCINC[i] = pc_{i+1}-carry chain: pc & ((1<<i+1)-1) == all-ones
+            let mut v = 0u64;
+            let mut cry = 1u64;
+            for i in 0..a as usize {
+                cry &= ((rec.micro_pc >> i) & 1) as u64;
+                v |= cry << i;
+            }
+            put(&mut r, cols.a(alu_bits::PCINC, 0) as u64, v, 32);
+        }
+        r[cols.a(alu_bits::JCOMP, 0) as usize] = jcomp as u8;
         {
             let mut v = 0u64;
             for i in 0..32 {
                 v |= rcarry[i] << i;
             }
-            put(&mut r, cols.a(alu_bits::RCARRY, 0), v, 32);
+            put(&mut r, cols.a(alu_bits::RCARRY, 0) as u64, v, 32);
         }
-        put(&mut r, cols.a(alu_bits::WDEL, 0), wdel, 32);
+        put(&mut r, cols.a(alu_bits::WDEL, 0) as u64, wdel, 32);
         {
             // KINDZ: 57 leaves ¬rs1v_{7+i}, i=0..56; root = node 55.
             let leaves: Vec<u8> = (7..64).map(|i| (1 ^ ((rs1v >> i) & 1)) as u8).collect();
@@ -620,7 +667,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 }
                 debug_assert_eq!(*nodes.last().unwrap() as u64, ((rs1v & 0x7f) == *val) as u64);
             }
-            put(&mut r, cols.a(alu_bits::KINDEQ, 0), v, 24);
+            put(&mut r, cols.a(alu_bits::KINDEQ, 0) as u64, v, 24);
         }
         {
             // OFFZ: 58 leaves ¬rs2v_{6+i}, i=0..57 → 57 internals.
@@ -643,7 +690,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         }
         {
             let ohr = if offlo != 0 { 1u64 << (off & 31) } else { 0 };
-            put(&mut r, cols.a(alu_bits::OHR, 0), ohr, 32);
+            put(&mut r, cols.a(alu_bits::OHR, 0) as u64, ohr, 32);
         }
         {
             // OFFP[b][k] = OHR[k] · x-byte(k + b/8)[bit b%8]
@@ -658,8 +705,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 }
             }
         }
-        put(&mut r, cols.a(alu_bits::ECIN, 0), ecin, 64);
-        put(&mut r, cols.a(alu_bits::EC_A1, 0), a1, 64);
+        put(&mut r, cols.a(alu_bits::ECIN, 0) as u64, ecin, 64);
+        put(&mut r, cols.a(alu_bits::EC_A1, 0) as u64, a1, 64);
         {
             let (i4, r4) = decode_tree(tape_len, 4);
             // slots 0..7 ↔ LEN values 1..=8 (k = j+1); roots gated by emit3.
@@ -678,14 +725,13 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 let hb = ((tape_len as u32) > j) as u64;
                 v |= (hb * ((rs2v >> (8 * j)) & 0xff)) << (8 * j);
             }
-            put(&mut r, cols.a(alu_bits::TAPEP, 0), v, 64);
+            put(&mut r, cols.a(alu_bits::TAPEP, 0) as u64, v, 64);
         }
         {
-            let we = (row.rd != 0) as u64;
             let cec = cb(class::ECALL);
-            r[cols.a(alu_bits::WEFFP, 0) as usize] = (we & cec) as u8;
-            r[cols.a(alu_bits::WEFFP, 0) as usize + 1] = (cec & eoh[1]) as u8;
-            r[cols.a(alu_bits::WEFFP, 0) as usize + 2] = (cec & eoh[2]) as u8;
+            r[cols.a(alu_bits::WEFFP, 0) as usize] = (cec & eoh[1]) as u8;
+            r[cols.a(alu_bits::WEFFP, 0) as usize + 1] = (cec & eoh[2]) as u8;
+            r[cols.a(alu_bits::WEFFP, 0) as usize + 2] = 0;
         }
 
         // flags
@@ -696,7 +742,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for (k, e) in eoh.iter().enumerate() {
                 v |= e << k;
             }
-            put(&mut r, cols.fl(flags_bits::ECALL_OH), v, 8);
+            put(&mut r, cols.fl(flags_bits::ECALL_OH) as u64, v, 8);
         }
         r[cols.fl(flags_bits::EQ) as usize] = eq12 as u8;
         r[cols.fl(flags_bits::LT) as usize] = lt as u8;
@@ -704,39 +750,38 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.fl(flags_bits::TAKEN) as usize] = taken as u8;
         r[cols.fl(flags_bits::STORE_EN) as usize] = (c == class::STORE) as u8;
         r[cols.fl(flags_bits::WEFF) as usize] = weff as u8;
-        put(&mut r, cols.fl_retired(0), rec.retired as u64, 32);
+        put(&mut r, cols.fl_retired(0) as u64, retired, 32);
 
         // store_copy / lowbits / tape
-        put(&mut r, cols.store_old(0), rec.store_copy.0, 64);
-        put(&mut r, cols.store_src(0), rec.store_copy.1, 64);
-        put(&mut r, cols.low_addr(0), (rec.lowbits & 7) as u64, 3);
-        put(&mut r, cols.width_mode(0), (rec.lowbits >> 3) as u64, 2);
-        put(&mut r, cols.tape_byte(0, 0), tape_val, 64);
-        put(&mut r, cols.tape_len(0), tape_len, 4);
+        put(&mut r, cols.store_old(0) as u64, rec.store_copy.0, 64);
+        put(&mut r, cols.store_src(0) as u64, rec.store_copy.1, 64);
+        put(&mut r, cols.low_addr(0) as u64, sum & 7, 3);
+        put(&mut r, cols.width_mode(0) as u64, (row.width & 3) as u64, 2);
+        put(&mut r, cols.tape_byte(0, 0) as u64, tape_val, 64);
+        put(&mut r, cols.tape_len(0) as u64, tape_len, 4);
         r[cols.tape_valid() as usize] = emit3 as u8;
 
         debug_assert_eq!(rdv_seg, if weff != 0 { out } else { 0 });
         w.push(r);
 
         // ---------------- aux ----------------
-        let oh5 = |v: &mut Vec<u8>, base: usize, idx: u8| {
-            if (idx as usize) < 32 {
-                v[base + idx as usize] = 1;
-            }
+        let oh6 = |v: &mut Vec<u8>, base: usize, idx: u8| {
+            v[base + idx as usize] = 1;
         };
-        oh5(&mut aux.oh_rs1, cycle * 5, row.rs1);
-        oh5(&mut aux.oh_rs2, cycle * 5, row.rs2);
-        let (wr_idx, wr_val) = if is_ecall && weff != 0 {
-            (10u8, out)
-        } else if !is_ecall && row.rd != 0 {
-            (row.rd, rdv_seg)
+        oh6(&mut aux.oh_rs1, cycle * 6, rec.rs1_idx);
+        oh6(&mut aux.oh_rs2, cycle * 6, rec.rs2_idx);
+        let (wr_cell, wr_val) = if is_ecall && weff != 0 {
+            (10usize, out)
+        } else if weff != 0 {
+            (rd_cell, rdv_seg)
         } else {
-            (0, 0)
+            (usize::MAX, 0)
         };
-        if wr_idx != 0 {
-            oh5(&mut aux.oh_rd, cycle * 5, wr_idx);
+        if wr_cell != usize::MAX {
+            oh6(&mut aux.oh_rd, cycle * 6, wr_cell as u8);
             for i in 0..64 {
-                aux.inc_regs[cycle * 64 + i] = ((x[wr_idx as usize] ^ wr_val) >> i) as u8 & 1;
+                aux.inc_regs[cycle * 64 + i] =
+                    (((x[wr_cell] ^ wr_val) >> i) as u8) & 1;
             }
         }
         if c == class::LOAD || c == class::STORE {
@@ -768,8 +813,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             } else if eoh[2] != 0 {
                 x[10] = out;
             }
-        } else if row.rd != 0 {
-            x[row.rd as usize] = rdv_seg;
+        } else if weff != 0 {
+            x[rd_cell] = rdv_seg;
         }
     }
 

@@ -24,7 +24,7 @@
 //! | segment  | width | justification |
 //! |----------|-------|---------------|
 //! | pc       | a_rom | "micro-PC bits (width = a_rom)" — ARCHITECTURE registry |
-//! | fetch    | 175+2·a_rom | the decoded ROM row itself (docs/VIRTUAL-ISA.md §2 bit layout: class oh 16, rd/rs1/rs2 5×3, imm 64, npc pair 2·a, hlo/hhi 16×2, width 2, op 4, cond 3, ldk 3, jalr_sub 2, sel_snap, retire, pc 32) |
+//! | fetch    | 177+2·a_rom | the decoded ROM row itself (docs §2 D4: class oh 16, rd/rs1/rs2 6×3 cell indices, imm 64, npc pair 2·a, hlo/hhi 16×2, width 2, op 4, cond 3, ldk 3, jalr_sub 2, retire, pc 32) |
 //! | rs1v     | 64    | "register read values (64b each)" |
 //! | rs2v     | 64    | "register read values (64b each)" |
 //! | rdv      | 64    | "register write value" |
@@ -32,7 +32,7 @@
 //! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
 //! | ram_wv   | 64    | "RAM write value" |
 //! | shift_out| 64    | "shift router output word" |
-//! | alu      | 5997  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
+//! | alu      | 6257  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
 //! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
@@ -40,7 +40,7 @@
 //!
 //! | aux      | width | justification |
 //! |----------|-------|---------------|
-//! | oh.rs1/2/rd | 5  | RV64I has 32 regs ⇒ 5-bit register index one-hot |
+//! | oh.rs1/2/rd | 6  | D4 64-cell register file ⇒ 6-bit cell-index one-hot |
 //! | oh.ramr/ramw | a_ram | address one-hot components (per ARCHITECTURE: "a_ram-bit one-hot") |
 //! | inc.regs / inc.ram | 64 | "64b each" increments |
 //! | oh.tape | 16     | tape write-port one-hot (8 byte slots + 8 unused, pow2; tuned with mmem) |
@@ -49,9 +49,9 @@
 use std::fmt;
 
 /// Fetch row width = the ROM row width of docs/VIRTUAL-ISA.md §2.
-pub const FETCH_FIXED_W: u32 = 175;
+pub const FETCH_FIXED_W: u32 = 177;
 /// Alu width (visa.rs alu_blocks; finalized with s1/s2).
-pub const ALU_WIDTH: u32 = 5997;
+pub const ALU_WIDTH: u32 = 6257;
 /// Flags width (15 used bits + retired u32 @16..48).
 pub const FLAGS_WIDTH: u32 = 48;
 
@@ -116,6 +116,15 @@ pub enum AuxId {
 }
 
 impl SegId {
+    /// Stable numeric code (registry order index) — the mapping core's
+    /// `mpoly::PolyId::Segment(u32)` consumes ([DIV-note] in mpoly).
+    pub fn code(self) -> u32 {
+        Self::ORDER.iter().position(|&s| s == self).unwrap_or(usize::MAX) as u32
+    }
+    /// Inverse of `code`.
+    pub fn from_code(c: u32) -> Option<SegId> {
+        Self::ORDER.get(c as usize).copied()
+    }
     /// Registry order (ARCHITECTURE lists virtual first, then direct).
     pub const ORDER: [SegId; 14] = [
         SegId::Pc,
@@ -154,6 +163,13 @@ impl SegId {
 }
 
 impl AuxId {
+    /// Stable numeric code (registry order index) for claim plumbing.
+    pub fn code(self) -> u32 {
+        Self::ORDER.iter().position(|&a| a == self).unwrap_or(usize::MAX) as u32
+    }
+    pub fn from_code(c: u32) -> Option<AuxId> {
+        Self::ORDER.get(c as usize).copied()
+    }
     /// Registry order.
     pub const ORDER: [AuxId; 9] = [
         AuxId::OhRs1,
@@ -347,7 +363,7 @@ impl Layout {
     /// Exact bit width per aux vector.
     pub fn aux_exact_width(a: AuxId, a_ram: u32) -> u32 {
         match a {
-            AuxId::OhRs1 | AuxId::OhRs2 | AuxId::OhRd => 5,
+            AuxId::OhRs1 | AuxId::OhRs2 | AuxId::OhRd => 6,
             AuxId::OhRamR | AuxId::OhRamW => a_ram,
             AuxId::IncRegs | AuxId::IncRam | AuxId::IncTape => 64,
             AuxId::OhTape => 16,
