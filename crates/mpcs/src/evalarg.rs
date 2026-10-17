@@ -1126,3 +1126,50 @@ mod size_and_ser_tests {
         assert!(verify(&params, &cm, &r, v, &p, &mut tr));
     }
 }
+
+#[cfg(test)]
+mod multilevel_tamper {
+    use super::*;
+    use crate::commit::{commit, LigeritoParams as MyParams};
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    /// Full byte-flip sweep on a recursive (R=1) schedule: roots, both levels'
+    /// rows/paths, round polys and w are all covered by the serialization.
+    #[test]
+    fn flip_any_byte_rejected_multilevel() {
+        let dims = vec![(4u32, 6u32), (0, 4)]; // N=10, R=1, clamp at level 1
+        let params = MyParams::new(dims, 24);
+        let n = 10usize;
+        let mut s = 0xC0FFEEu64;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let v = mle_eval(&t, &r);
+        let (cm, _) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+        let mut tr = Transcript::new("mpcs-ml-tamper");
+        tr.absorb_bytes(dom::PCS, &cm);
+        let proof = prover.open(&mut tr, &r, v);
+        let bytes = proof.to_bytes(&params);
+        for i in 0..bytes.len() {
+            let mut bad = bytes.clone();
+            bad[i] ^= 0x80;
+            let p = LigeritoProof::from_bytes(&bad, &params).unwrap();
+            let mut vtr = Transcript::new("mpcs-ml-tamper");
+            vtr.absorb_bytes(dom::PCS, &cm);
+            assert!(
+                !verify(&params, &cm, &r, v, &p, &mut vtr),
+                "multilevel: flipped byte {i} accepted"
+            );
+        }
+    }
+}
