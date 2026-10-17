@@ -115,16 +115,16 @@ pub fn prove_onehot(
             Product {
                 factors: vec![
                     Factor::Eq { tau: rho.clone(), first_var: 0 },
-                    Factor::Table(TableFactor { id: 0, first_var: 0, vals: a_r.clone() }),
-                    Factor::Table(TableFactor { id: 0, first_var: 0, vals: a_r.clone() }),
-                    Factor::Table(TableFactor { id: 0, first_var: 0, vals: a_r.clone() }),
+                    Factor::Table(TableFactor::span(0, 0, a_r.clone().len().trailing_zeros() as usize, a_r.clone())),
+                    Factor::Table(TableFactor::span(0, 0, a_r.clone().len().trailing_zeros() as usize, a_r.clone())),
+                    Factor::Table(TableFactor::span(0, 0, a_r.clone().len().trailing_zeros() as usize, a_r.clone())),
                 ],
             },
             Product {
                 factors: vec![
                     Factor::Eq { tau: rho.clone(), first_var: 0 },
                     Factor::Const(params.big_c),
-                    Factor::Table(TableFactor { id: 1, first_var: 0, vals: a_rp.clone() }),
+                    Factor::Table(TableFactor::span(1, 0, a_rp.clone().len().trailing_zeros() as usize, a_rp.clone())),
                 ],
             },
         ],
@@ -156,16 +156,16 @@ pub fn verify_onehot(
             Product {
                 factors: vec![
                     Factor::Eq { tau: proof.rho.clone(), first_var: 0 },
-                    Factor::Table(TableFactor { id: 0, first_var: 0, vals: a_r }),
-                    Factor::Table(TableFactor { id: 0, first_var: 0, vals: vec![0u128; 1 << n] }),
-                    Factor::Table(TableFactor { id: 0, first_var: 0, vals: vec![0u128; 1 << n] }),
+                    Factor::Table(TableFactor::span(0, 0, a_r.len().trailing_zeros() as usize, a_r)),
+                    Factor::Table(TableFactor::span(0, 0, vec![0u128; 1 << n].len().trailing_zeros() as usize, vec![0u128; 1 << n])),
+                    Factor::Table(TableFactor::span(0, 0, vec![0u128; 1 << n].len().trailing_zeros() as usize, vec![0u128; 1 << n])),
                 ],
             },
             Product {
                 factors: vec![
                     Factor::Eq { tau: proof.rho.clone(), first_var: 0 },
                     Factor::Const(params.big_c),
-                    Factor::Table(TableFactor { id: 1, first_var: 0, vals: a_rp }),
+                    Factor::Table(TableFactor::span(1, 0, a_rp.len().trailing_zeros() as usize, a_rp)),
                 ],
             },
         ],
@@ -222,7 +222,7 @@ pub fn prove_nonempty(
             factors: vec![
                 // eq spans only the cycle block [w, w+n)
                 Factor::Eq { tau: rho.clone(), first_var: w },
-                Factor::Table(TableFactor { id: 0, first_var: 0, vals: comp.clone() }),
+                Factor::Table(TableFactor::span(0, 0, comp.clone().len().trailing_zeros() as usize, comp.clone())),
             ],
         }],
     };
@@ -246,7 +246,7 @@ pub fn verify_nonempty(
         products: vec![Product {
             factors: vec![
                 Factor::Eq { tau: proof.rho.clone(), first_var: w },
-                Factor::Table(TableFactor { id: 0, first_var: 0, vals: vec![0u128; 1 << (w + n)] }),
+                Factor::Table(TableFactor::span(0, 0, vec![0u128; 1 << (w + n)].len().trailing_zeros() as usize, vec![0u128; 1 << (w + n)])),
             ],
         }],
     };

@@ -28,9 +28,19 @@ pub struct TableFactor {
     /// Claim tag; two Table factors may share an id (same underlying polynomial,
     /// e.g. Â appearing cubed) — the engine deduplicates output claims.
     pub id: usize,
-    /// This factor's table covers Boolean variables [first_var, num_vars).
-    pub first_var: usize,
+    /// The instance variables this factor's table covers: index bit s ↔
+    /// variable vars[s] (ascending). Windows may be disjoint unions of blocks
+    /// (e.g. a (u, j)-shaped source table inside a (o, u, h, j) sum-check).
+    pub vars: Vec<usize>,
     pub vals: Vec<K>,
+}
+
+impl TableFactor {
+    /// Contiguous span [lo, lo + len_log).
+    pub fn span(id: usize, lo: usize, len_log: usize, vals: Vec<K>) -> Self {
+        debug_assert_eq!(vals.len(), 1 << len_log);
+        TableFactor { id, vars: (lo..lo + len_log).collect(), vals }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -80,6 +90,11 @@ fn sample_point(j: usize) -> K {
     }
 }
 
+/// The variables an Eq factor spans: [first_var, first_var + tau.len()).
+fn eq_vars(first_var: usize, tau_len: usize) -> Vec<usize> {
+    (first_var..first_var + tau_len).collect()
+}
+
 /// Degree of the summand in the round variable at round v (structure only).
 fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
     let mut d = 0;
@@ -88,14 +103,12 @@ fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
         for f in &p.factors {
             match f {
                 Factor::Table(t) => {
-                    let hi = t.first_var + t.vals.len().trailing_zeros() as usize;
-                    if t.first_var <= v && v < hi {
+                    if t.vars.contains(&v) {
                         deg += 1;
                     }
                 }
                 Factor::Eq { tau, first_var } => {
-                    let hi = first_var + tau.len();
-                    if *first_var <= v && v < hi {
+                    if eq_vars(*first_var, tau.len()).contains(&v) {
                         deg += 1;
                     }
                 }
@@ -107,13 +120,13 @@ fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
     d
 }
 
-/// Materialize a factor as (first_var, table) for folding.
-fn materialize(f: &Factor, num_vars: usize) -> Option<(usize, Vec<K>)> {
+/// Materialize a factor as (vars, table) for folding.
+fn materialize(f: &Factor, num_vars: usize) -> Option<(Vec<usize>, Vec<K>)> {
     match f {
-        Factor::Table(t) => Some((t.first_var, t.vals.clone())),
+        Factor::Table(t) => Some((t.vars.clone(), t.vals.clone())),
         Factor::Eq { tau, first_var } => {
             debug_assert!(first_var + tau.len() <= num_vars);
-            Some((*first_var, eq_table(tau)))
+            Some((eq_vars(*first_var, tau.len()), eq_table(tau)))
         }
         Factor::Const(_) => None,
     }
@@ -124,12 +137,11 @@ pub fn prove(
     inst: &SumcheckInstance,
     challenges: &mut dyn ChallengeSource,
 ) -> (SumcheckProof, Vec<K>) {
-    // Per product: folded (lo, hi, vals) for Table and Eq factors, in order.
-    // The window [lo, hi) is the factor's ORIGINAL variable span; `vals` shrinks
-    // by folding but the span never changes.
+    // Per product: folded (vars, vals) for Table and Eq factors, in order.
+    // `vars` is the factor's ORIGINAL variable list; folding removes bound
+    // variables from the front of `vals` (and from `vars`).
     struct Folded {
-        lo: usize,
-        hi: usize,
+        vars: Vec<usize>,
         vals: Vec<K>,
         claim: Option<usize>,
     }
@@ -140,18 +152,14 @@ pub fn prove(
             p.factors
                 .iter()
                 .filter_map(|f| match materialize(f, inst.num_vars) {
-                    Some((lo, vals)) => {
-                        let hi = lo + vals.len().trailing_zeros() as usize;
-                        Some(Folded {
-                            lo,
-                            hi,
-                            vals,
-                            claim: match f {
-                                Factor::Table(t) => Some(t.id),
-                                _ => None,
-                            },
-                        })
-                    }
+                    Some((vars, vals)) => Some(Folded {
+                        vars,
+                        vals,
+                        claim: match f {
+                            Factor::Table(t) => Some(t.id),
+                            _ => None,
+                        },
+                    }),
                     None => None,
                 })
                 .collect()
@@ -184,9 +192,9 @@ pub fn prove(
 
         for (pi, p) in inst.products.iter().enumerate() {
             // Pre-collect folded factor views for this product.
-            let ftab: Vec<(usize, usize, &Vec<K>)> = folded[pi]
+            let ftab: Vec<(&Vec<usize>, &Vec<K>)> = folded[pi]
                 .iter()
-                .map(|f| (f.lo, f.hi, &f.vals))
+                .map(|f| (&f.vars, &f.vals))
                 .collect();
             for j in 0..npts {
                 let x = sample_point(j);
@@ -198,24 +206,36 @@ pub fn prove(
                     for f in &p.factors {
                         let val = match f {
                             Factor::Table(_) | Factor::Eq { .. } => {
-                                let (lo_v, hi_v, vals) = ftab[ti];
-                                if v < lo_v {
-                                    // strictly below the window: constant in the
-                                    // round variable; e bit t = var v+1+t, and
-                                    // variables at/above hi_v are masked away.
-                                    let sub = (e >> (lo_v - v - 1)) & (vals.len() - 1);
-                                    vals[sub]
-                                } else if v < hi_v {
-                                    // inside: pair up the factor's bit 0 = var v,
-                                    // higher factor bits = low e bits.
-                                    let mask = (1usize << (hi_v - v - 1)) - 1;
-                                    let base = (e & mask) << 1;
-                                    let lo = vals[base];
-                                    let hi = vals[base | 1];
-                                    add(lo, mul(x, add(hi, lo)))
-                                } else {
-                                    // fully bound: a single constant
-                                    vals[0]
+                                let (fvars, vals) = ftab[ti];
+                                // Remaining vars of this factor at/above the
+                                // round variable (folding removed smaller ones).
+                                // Position p of v inside it, if present.
+                                let rem: Vec<usize> =
+                                    fvars.iter().copied().filter(|&u| u >= v).collect();
+                                match rem.iter().position(|&u| u == v) {
+                                    Some(p) => {
+                                        // children: X at bit p, bits > p from e
+                                        // (e bit t = var v+1+t).
+                                        let mut idx: usize = 1 << p;
+                                        for s in (p + 1)..rem.len() {
+                                            if (e >> (rem[s] - v - 1)) & 1 == 1 {
+                                                idx |= 1 << s;
+                                            }
+                                        }
+                                        let hi = vals[idx]; // X = 1 child
+                                        let lo = vals[idx ^ (1 << p)]; // X = 0 child
+                                        add(lo, mul(x, add(hi, lo)))
+                                    }
+                                    None => {
+                                        // not containing v: gather all rem bits
+                                        let mut idx: usize = 0;
+                                        for (s, &u) in rem.iter().enumerate() {
+                                            if (e >> (u - v - 1)) & 1 == 1 {
+                                                idx |= 1 << s;
+                                            }
+                                        }
+                                        vals[idx]
+                                    }
                                 }
                             }
                             Factor::Const(_) => consts[pi][ci],
@@ -241,8 +261,9 @@ pub fn prove(
         rho.push(r);
         for prod in folded.iter_mut() {
             for t in prod.iter_mut() {
-                if t.lo <= v && v < t.hi {
+                if t.vars.first() == Some(&v) {
                     bind_leading(&mut t.vals, r);
+                    t.vars.remove(0);
                 }
             }
         }
@@ -400,14 +421,14 @@ mod tests {
                 Product {
                     factors: vec![
                         Factor::Eq { tau: tau.clone(), first_var: 0 },
-                        Factor::Table(TableFactor { id: 0, first_var: 0, vals: a.clone() }),
-                        Factor::Table(TableFactor { id: 1, first_var: 0, vals: b.clone() }),
+                        Factor::Table(TableFactor::span(0, 0, a.clone().len().trailing_zeros() as usize, a.clone())),
+                        Factor::Table(TableFactor::span(1, 0, b.clone().len().trailing_zeros() as usize, b.clone())),
                     ],
                 },
                 Product {
                     factors: vec![
                         Factor::Eq { tau: tau.clone(), first_var: 0 },
-                        Factor::Table(TableFactor { id: 2, first_var: 0, vals: c.clone() }),
+                        Factor::Table(TableFactor::span(2, 0, c.clone().len().trailing_zeros() as usize, c.clone())),
                     ],
                 },
             ],
@@ -459,8 +480,8 @@ mod tests {
             products: vec![Product {
                 factors: vec![
                     Factor::Eq { tau: tau.clone(), first_var: 0 },
-                    Factor::Table(TableFactor { id: 5, first_var: 2, vals: g_small.clone() }),
-                    Factor::Table(TableFactor { id: 6, first_var: 0, vals: x.clone() }),
+                    Factor::Table(TableFactor::span(5, 2, g_small.clone().len().trailing_zeros() as usize, g_small.clone())),
+                    Factor::Table(TableFactor::span(6, 0, x.clone().len().trailing_zeros() as usize, x.clone())),
                 ],
             }],
         };
@@ -495,7 +516,7 @@ mod tests {
             products: vec![Product {
                 factors: vec![
                     Factor::Eq { tau: tau.clone(), first_var: 2 },
-                    Factor::Table(TableFactor { id: 9, first_var: 0, vals: x.clone() }),
+                    Factor::Table(TableFactor::span(9, 0, x.clone().len().trailing_zeros() as usize, x.clone())),
                 ],
             }],
         };
@@ -526,9 +547,9 @@ mod tests {
             products: vec![Product {
                 factors: vec![
                     Factor::Eq { tau: tau.clone(), first_var: 0 },
-                    Factor::Table(TableFactor { id: 3, first_var: 0, vals: a.clone() }),
-                    Factor::Table(TableFactor { id: 3, first_var: 0, vals: a.clone() }),
-                    Factor::Table(TableFactor { id: 3, first_var: 0, vals: a.clone() }),
+                    Factor::Table(TableFactor::span(3, 0, a.clone().len().trailing_zeros() as usize, a.clone())),
+                    Factor::Table(TableFactor::span(3, 0, a.clone().len().trailing_zeros() as usize, a.clone())),
+                    Factor::Table(TableFactor::span(3, 0, a.clone().len().trailing_zeros() as usize, a.clone())),
                 ],
             }],
         };
@@ -570,8 +591,8 @@ fn two_eq_blocks_suffix() {
             factors: vec![
                 Factor::Eq { tau: rk.clone(), first_var: 0 },
                 Factor::Eq { tau: rj.clone(), first_var: a },
-                Factor::Table(TableFactor { id: 0, first_var: 0, vals: t1.clone() }),
-                Factor::Table(TableFactor { id: 1, first_var: 0, vals: t2.clone() }),
+                Factor::Table(TableFactor::span(0, 0, t1.clone().len().trailing_zeros() as usize, t1.clone())),
+                Factor::Table(TableFactor::span(1, 0, t2.clone().len().trailing_zeros() as usize, t2.clone())),
             ],
         }],
     };

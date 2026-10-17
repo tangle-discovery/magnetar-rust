@@ -104,11 +104,7 @@ fn factors_for(
     fs.push(Factor::Eq { tau: r_k.to_vec(), first_var: 0 });
     fs.push(Factor::Eq { tau: r_j.to_vec(), first_var: a });
     for (i, c) in comps.iter().enumerate() {
-        fs.push(Factor::Table(TableFactor {
-            id: i,
-            first_var: 0,
-            vals: expand_component(c, i, w, a, n),
-        }));
+        fs.push(Factor::Table(TableFactor::span(i, 0, expand_component(c, i, w, a, n).len().trailing_zeros() as usize, expand_component(c, i, w, a, n))));
     }
     fs
 }
@@ -212,13 +208,9 @@ pub fn prove_bitbind(
     let claim: K = bits.iter().zip(gamma.iter()).fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
     let mut fs = Vec::with_capacity(d + 2);
     fs.push(Factor::Eq { tau: rho.to_vec(), first_var: a });
-    fs.push(Factor::Table(TableFactor { id: d, first_var: 0, vals: wtab }));
+    fs.push(Factor::Table(TableFactor::span(d, 0, wtab.len().trailing_zeros() as usize, wtab)));
     for (i, c) in comps.iter().enumerate() {
-        fs.push(Factor::Table(TableFactor {
-            id: i,
-            first_var: 0,
-            vals: expand_component(c, i, w, a, n),
-        }));
+        fs.push(Factor::Table(TableFactor::span(i, 0, expand_component(c, i, w, a, n).len().trailing_zeros() as usize, expand_component(c, i, w, a, n))));
     }
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -257,13 +249,9 @@ pub fn verify_bitbind(
     }
     let mut fs = Vec::with_capacity(d + 2);
     fs.push(Factor::Eq { tau: proof.rho.clone(), first_var: a });
-    fs.push(Factor::Table(TableFactor { id: d, first_var: 0, vals: wtab.clone() }));
+    fs.push(Factor::Table(TableFactor::span(d, 0, wtab.clone().len().trailing_zeros() as usize, wtab.clone())));
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor {
-            id: i,
-            first_var: 0,
-            vals: vec![0u128; 1 << (a + n)],
-        }));
+        fs.push(Factor::Table(TableFactor::span(i, 0, vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize, vec![0u128; 1 << (a + n)])));
     }
     let claim: K = proof
         .bits

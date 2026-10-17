@@ -238,11 +238,12 @@ fn comp_factors(comps: &[Component], a: usize, n: usize, base_id: usize) -> Vec<
         .iter()
         .enumerate()
         .map(|(i, c)| {
-            Factor::Table(TableFactor {
-                id: base_id + i,
-                first_var: 0,
-                vals: crate::addr::expand_component(c, i, w, a, n),
-            })
+            Factor::Table(TableFactor::span(
+                base_id + i,
+                0,
+                (a + n),
+                crate::addr::expand_component(c, i, w, a, n),
+            ))
         })
         .collect()
 }
@@ -267,7 +268,7 @@ pub fn prove_read(
     let vs = trace.compressed_history(r_o);
     let mut fs = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
     fs.extend(comp_factors(comps, a, n, 0));
-    fs.push(Factor::Table(TableFactor { id: comps.len(), first_var: 0, vals: vs }));
+    fs.push(Factor::Table(TableFactor::span(comps.len(), 0, vs.len().trailing_zeros() as usize, vs)));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: value,
@@ -289,17 +290,9 @@ pub fn verify_read(
 ) -> Result<(), &'static str> {
     let mut fs = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor {
-            id: i,
-            first_var: 0,
-            vals: vec![0u128; 1 << (a + n)],
-        }));
+        fs.push(Factor::Table(TableFactor::span(i, 0, vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize, vec![0u128; 1 << (a + n)])));
     }
-    fs.push(Factor::Table(TableFactor {
-        id: d,
-        first_var: 0,
-        vals: vec![0u128; 1 << (a + n)],
-    }));
+    fs.push(Factor::Table(TableFactor::span(d, 0, vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize, vec![0u128; 1 << (a + n)])));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: value,
@@ -328,14 +321,10 @@ pub fn prove_write(
     let mut cf = comp_factors(comps, a, n, 0);
     let mut fs1: Vec<Factor> = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
     fs1.append(&mut cf.clone());
-    fs1.push(Factor::Table(TableFactor { id: comps.len(), first_var: 0, vals: vw.clone() }));
+    fs1.push(Factor::Table(TableFactor::span(comps.len(), 0, vw.clone().len().trailing_zeros() as usize, vw.clone())));
     let mut fs2: Vec<Factor> = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
     fs2.append(&mut cf);
-    fs2.push(Factor::Table(TableFactor {
-        id: comps.len() + 1,
-        first_var: a,
-        vals: incw,
-    }));
+    fs2.push(Factor::Table(TableFactor::span(comps.len() + 1, a, incw.len().trailing_zeros() as usize, incw)));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: value,
@@ -357,14 +346,14 @@ pub fn verify_write(
     let ph = vec![0u128; 1 << (a + n)];
     let mut fs1: Vec<Factor> = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
     for i in 0..d {
-        fs1.push(Factor::Table(TableFactor { id: i, first_var: 0, vals: ph.clone() }));
+        fs1.push(Factor::Table(TableFactor::span(i, 0, ph.clone().len().trailing_zeros() as usize, ph.clone())));
     }
-    fs1.push(Factor::Table(TableFactor { id: d, first_var: 0, vals: ph.clone() }));
+    fs1.push(Factor::Table(TableFactor::span(d, 0, ph.clone().len().trailing_zeros() as usize, ph.clone())));
     let mut fs2: Vec<Factor> = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
     for i in 0..d {
-        fs2.push(Factor::Table(TableFactor { id: i, first_var: 0, vals: ph.clone() }));
+        fs2.push(Factor::Table(TableFactor::span(i, 0, ph.clone().len().trailing_zeros() as usize, ph.clone())));
     }
-    fs2.push(Factor::Table(TableFactor { id: d + 1, first_var: a, vals: vec![0u128; 1 << n] }));
+    fs2.push(Factor::Table(TableFactor::span(d + 1, a, vec![0u128; 1 << n].len().trailing_zeros() as usize, vec![0u128; 1 << n])));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: value,
@@ -402,12 +391,8 @@ pub fn prove_val(
     let incw = trace.compressed_incs(r_o);
     let mut fs = vec![Factor::Eq { tau: r_k.to_vec(), first_var: 0 }];
     fs.extend(comp_factors(comps, a, n, 0));
-    fs.push(Factor::Table(TableFactor { id: comps.len(), first_var: a, vals: g }));
-    fs.push(Factor::Table(TableFactor {
-        id: comps.len() + 1,
-        first_var: a,
-        vals: incw,
-    }));
+    fs.push(Factor::Table(TableFactor::span(comps.len(), a, g.len().trailing_zeros() as usize, g)));
+    fs.push(Factor::Table(TableFactor::span(comps.len() + 1, a, incw.len().trailing_zeros() as usize, incw)));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: add(value, m0_eval),
@@ -431,10 +416,10 @@ pub fn verify_val(
     let ph = vec![0u128; 1 << (a + n)];
     let mut fs = vec![Factor::Eq { tau: r_k.to_vec(), first_var: 0 }];
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor { id: i, first_var: 0, vals: ph.clone() }));
+        fs.push(Factor::Table(TableFactor::span(i, 0, ph.clone().len().trailing_zeros() as usize, ph.clone())));
     }
-    fs.push(Factor::Table(TableFactor { id: d, first_var: a, vals: vec![0u128; 1 << n] }));
-    fs.push(Factor::Table(TableFactor { id: d + 1, first_var: a, vals: vec![0u128; 1 << n] }));
+    fs.push(Factor::Table(TableFactor::span(d, a, vec![0u128; 1 << n].len().trailing_zeros() as usize, vec![0u128; 1 << n])));
+    fs.push(Factor::Table(TableFactor::span(d + 1, a, vec![0u128; 1 << n].len().trailing_zeros() as usize, vec![0u128; 1 << n])));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: add(value, m0_eval),
