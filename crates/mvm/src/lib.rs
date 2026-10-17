@@ -12,6 +12,7 @@
 pub mod abi;
 pub mod decode;
 pub mod elf;
+pub mod interp;
 pub mod micro;
 pub mod rom;
 pub mod virt;
