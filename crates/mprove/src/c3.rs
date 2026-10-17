@@ -56,8 +56,17 @@ pub fn prove_c3(
             return Err("guest did not halt within budget".into())
         }
     };
-    debug_assert_eq!(retired as usize, sys.w_rows.len() - 1);
+    // w_rows are the halted-state-padded table: exactly 2^log_t rows with
+    // retired instructions strictly inside it (halt-then-pad semantics).
+    debug_assert!(sys.w_rows.len() == 1usize << sys.log_t);
+    debug_assert!((retired as usize) < sys.w_rows.len());
     let mut ts = Transcript::new(C3_TRANSCRIPT);
+    // R3-M4: bind the full vk identity FIRST — the verifier checks the proof
+    // against ITS vk bytes; a proof for a different program must not verify.
+    let vk = crate::preprocess::preprocess(prog)
+        .map_err(|e| format!("vk derivation for statement binding: {e}"))?
+        .vk;
+    ts.absorb_bytes(dom::VSO, &vk.to_bytes());
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
     // Bind the public output before the PCS stage (statement component).
     ts.absorb_bytes(dom::VSO, &out);
@@ -66,16 +75,14 @@ pub fn prove_c3(
         .iter()
         .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
         .collect();
-    // Claims as the verifier reconstructs them (points included).
+    // Claims as the verifier reconstructs them (points included). The
+    // replay transcript must be seeded EXACTLY like the real one: vk bytes
+    // first (R3-M4), then the VS statement — otherwise the reconstructed
+    // claim points desync from the verifier's actual challenges.
     let claims = {
         let mut tv = Transcript::new(C3_TRANSCRIPT);
-        // replay the same absorbs/draws up to the VS end
-        let _ = tv;
-        // The VS stage's draws depend only on the statement absorbs made
-        // inside prove_vs; re-run verify on a fresh transcript seeded
-        // identically.
-        let mut tv2 = Transcript::new(C3_TRANSCRIPT);
-        verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv2)?
+        tv.absorb_bytes(dom::VSO, &vk.to_bytes());
+        verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
     };
     let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, &claims, &mut ts)?;
     Ok(C3Proof {
@@ -140,6 +147,8 @@ pub fn verify_c3(
     }
     let a_rom = vk.log_rows_rom;
     let mut ts = Transcript::new(C3_TRANSCRIPT);
+    // R3-M4: mirror the prover's vk binding (exact same bytes, same position).
+    ts.absorb_bytes(dom::VSO, &vk.to_bytes());
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     ts.absorb_bytes(dom::VSO, output);

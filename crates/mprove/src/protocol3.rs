@@ -468,6 +468,22 @@ pub fn build_vs(
 
 /// Absorb the VS statement into the transcript before any challenge draw
 /// (both sides do this identically).
+/// R3-M4: the statement absorption binds the FULL vk identity (program
+/// hash, commitments, dimensions, entry, machine-config hash) — a proof for
+/// one program must not verify against another program's vk.
+pub fn absorb_vs_statement_vk(
+    ts: &mut Transcript,
+    vk: &crate::wire::Vk,
+    a_rom: u32,
+    log_t: u32,
+    input32: &[u8; 32],
+) {
+    ts.absorb_bytes(dom::VSO, &vk.to_bytes());
+    ts.absorb_u32(dom::VSO, a_rom);
+    ts.absorb_u32(dom::VSO, log_t);
+    ts.absorb_bytes(dom::VSO, input32);
+}
+
 fn absorb_vs_statement(ts: &mut Transcript, a_rom: u32, log_t: u32, input32: &[u8; 32]) {
     ts.absorb_u32(dom::VSO, a_rom);
     ts.absorb_u32(dom::VSO, log_t);
