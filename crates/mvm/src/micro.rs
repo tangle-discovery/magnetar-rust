@@ -328,12 +328,14 @@ impl<'a> Cpu<'a> {
                 };
                 rec.taken = t;
                 let target = pc.wrapping_add(imm as u32);
-                let nt = self.fetch_target(pc.wrapping_add(4))?;
                 if t {
                     let m = self.fetch_target(target)?;
                     debug_assert_eq!(m, row.npc_t);
                     next_opt = Some(m);
                 } else {
+                    // Lazy: an always-taken branch may legally sit at the
+                    // end of IMEM with an invalid fallthrough.
+                    let nt = self.fetch_target(pc.wrapping_add(4))?;
                     debug_assert_eq!(nt, row.npc_nt);
                     next_opt = Some(nt);
                 }
