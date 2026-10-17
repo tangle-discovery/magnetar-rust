@@ -580,6 +580,76 @@ fn sp_is_initialized() {
     }
 }
 
+/// Director-ruled 64-bit pc semantics: JAL/JALR link = (pc as u64)+4 (FULL
+/// 64-bit; at pc = 0xfffffffc the link is exactly 2^32), and jump/branch
+/// targets are computed in u64 space — a target >= 2^32 faults
+/// FetchOutsideImem, an in-range misaligned target faults FetchMisaligned.
+#[test]
+fn directed_pc64_links_and_targets() {
+    // --- High-PC ELF: X segment [0xfffff000, 2^32), entry 0xfffffffc. ---
+    let high_elf = |entry: u32, mut w: Vec<u32>| -> Program {
+        w.resize(1024, 0x0000_0013); // nop-fill to the last word (idx 1023)
+        let code = words_bytes(&w);
+        let elf = build_test_elf(entry, &[(0xffff_f000, PF_X | PF_R, code)]);
+        load(&elf).unwrap()
+    };
+    // idx 1004 = 0xffffffd0. jal a0 at idx 1023 (pc 0xfffffffc) jumps back
+    // to the emit+halt sequence; its link = 0xfffffffc + 4 = 2^32 exactly.
+    let mut w = Vec::new();
+    w.resize(1004, 0x0000_0013);
+    w.push(e::i_type(8, ZERO, 0, A1, e::OP_IMM)); // a1 = 8
+    w.push(e::i_type(3, ZERO, 0, A7, e::OP_IMM)); // a7 = 3
+    w.push(e::ECALL); // emit LE64(a0) = LE64(2^32)
+    w.push(e::i_type(0, ZERO, 0, A0, e::OP_IMM));
+    w.push(e::i_type(93, ZERO, 0, A7, e::OP_IMM));
+    w.push(e::ECALL);
+    w.resize(1023, 0x0000_0013);
+    w.push(e::j_type(-76, A0, e::JAL)); // idx 1023, pc 0xfffffffc -> idx 1004
+    let prog = high_elf(0xffff_fffc, w);
+    match run(&prog, [0; 32], u64::MAX).unwrap() {
+        RunEnd::Halted { output, .. } => {
+            assert_eq!(output, 0x1_0000_0000u64.to_le_bytes(), "jal link must be 2^32");
+        }
+        other => panic!("{other:?}"),
+    }
+
+    // Branch target = pc + 8 from 0xfffffff8 -> 0x1_0000_0000: fault.
+    let prog = high_elf(0xffff_fff8, vec![e::b_type(8, ZERO, ZERO, 0, e::BRANCH)]);
+    assert_eq!(
+        run(&prog, [0; 32], 10).unwrap_err(),
+        Fault::FetchOutsideImem { pc: 0 }
+    );
+    // JAL target = pc + 4 from 0xfffffffc -> 2^32: fault.
+    let prog = high_elf(0xffff_fffc, vec![e::j_type(4, ZERO, e::JAL)]);
+    assert_eq!(
+        run(&prog, [0; 32], 10).unwrap_err(),
+        Fault::FetchOutsideImem { pc: 0 }
+    );
+
+    // --- Low-PC JALR faults (rs1 carries the 64-bit target). ---
+    expect_fault(
+        "jalr/target>=2^32",
+        &[(T1, 0x1_0000_0000)],
+        &[e::i_type(0, T1, 0, ZERO, e::JALR)],
+        Fault::FetchOutsideImem { pc: 0 },
+    );
+    expect_fault(
+        "jalr/misaligned-target",
+        &[(T1, 0x1006)],
+        &[e::i_type(0, T1, 0, ZERO, e::JALR)],
+        Fault::FetchMisaligned { pc: 0x1006 },
+    );
+    // JAL misaligned target (+2 from pc 0x1000): faults AT the jump.
+    expect_fault(
+        "jal/misaligned-target",
+        &[],
+        &[e::j_type(2, ZERO, e::JAL)],
+        Fault::FetchMisaligned { pc: 0x1002 },
+    );
+}
+
+
+
 // ---------------------------------------------------------------------------
 // 2. Fault vectors
 // ---------------------------------------------------------------------------

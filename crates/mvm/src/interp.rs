@@ -262,11 +262,37 @@ impl Machine {
         Err(Fault::FetchOutsideImem { pc })
     }
 
+    /// Validate and commit a 64-bit jump target (director ruling): a
+    /// target >= 2^32 faults `FetchOutsideImem`; an
+    /// in-range non-4-aligned target faults `FetchMisaligned`; payload pc
+    /// is the low 32 bits. Mirrors what the next fetch would raise.
+    #[inline]
+    fn commit_target(&mut self, t64: u64) -> Result<(), Fault> {
+        if t64 >= ADDR_LIMIT {
+            return Err(Fault::FetchOutsideImem { pc: t64 as u32 });
+        }
+        if t64 & 3 != 0 {
+            return Err(Fault::FetchMisaligned { pc: t64 as u32 });
+        }
+        self.pc = t64 as u32;
+        Ok(())
+    }
+
     /// Retire one instruction. Returns Ok(()) — check `self.halted` after.
     /// `ximg_xcheck` is the precomputed X-intersection predicate.
     fn step(&mut self) -> Result<(), Fault> {
         let inst = self.fetch()?;
         let pc = self.pc;
+        // Fallthrough pc+4 computed in u64 space: at pc = 0xfffffffc the
+        // successor (2^32) is outside the address space -> the next fetch
+        // would fault; fault here with the payload that fetch would use.
+        let next4 = |pc: u32| -> Result<u32, Fault> {
+            if pc == 0xffff_fffc {
+                Err(Fault::FetchOutsideImem { pc: 0 })
+            } else {
+                Ok(pc.wrapping_add(4))
+            }
+        };
         macro_rules! wr {
             ($rd:expr, $v:expr) => {{
                 let v: u64 = $v;
@@ -276,11 +302,10 @@ impl Machine {
                 }
             }};
         }
-        let next4 = || pc.wrapping_add(4);
         match inst {
             Inst::Lui { rd, imm } => {
                 wr!(rd, imm as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::AuiPc { rd, imm } => {
                 // Director ruling: AUIPC is the FULL 64-bit sum
@@ -288,69 +313,75 @@ impl Machine {
                 // 32-bit truncation (e.g. imm 0x80000 at pc 0x1000 yields
                 // 0xffffffff_80001000).
                 wr!(rd, (pc as u64).wrapping_add(imm as u64));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Jal { rd, imm } => {
-                let t = pc.wrapping_add(imm as u32);
-                wr!(rd, next4() as u64);
-                self.pc = t;
+                // Director ruling: link = (pc as u64) + 4 (full 64-bit, no
+                // truncation); target validated in u64 space.
+                wr!(rd, (pc as u64) + 4);
+                let t64 = (pc as u64).wrapping_add(imm as u64);
+                self.commit_target(t64)?;
                 self.retired += 1;
                 return Ok(());
             }
             Inst::Jalr { rd, rs1, imm } => {
-                let t = ((self.x[rs1 as usize].wrapping_add(imm as u64)) & !1) & 0xffff_ffff;
-                wr!(rd, next4() as u64);
-                self.pc = t as u32;
+                // Read rs1 BEFORE writing rd (rd may equal rs1); target is
+                // the 64-bit (rs1v + imm) & !1 with NO 2^32 mask (director
+                // ruling); link = (pc as u64) + 4.
+                let v1 = self.x[rs1 as usize];
+                let t64 = v1.wrapping_add(imm as u64) & !1;
+                wr!(rd, (pc as u64) + 4);
+                self.commit_target(t64)?;
                 self.retired += 1;
                 return Ok(());
             }
             Inst::Beq { rs1, rs2, imm } => {
                 if self.x[rs1 as usize] == self.x[rs2 as usize] {
-                    self.pc = pc.wrapping_add(imm as u32);
+                    self.commit_target((pc as u64).wrapping_add(imm as u64))?;
                 } else {
-                    self.pc = next4();
+                    self.pc = next4(pc)?;
                 }
             }
             Inst::Bne { rs1, rs2, imm } => {
                 if self.x[rs1 as usize] != self.x[rs2 as usize] {
-                    self.pc = pc.wrapping_add(imm as u32);
+                    self.commit_target((pc as u64).wrapping_add(imm as u64))?;
                 } else {
-                    self.pc = next4();
+                    self.pc = next4(pc)?;
                 }
             }
             Inst::Blt { rs1, rs2, imm } => {
                 if (self.x[rs1 as usize] as i64) < (self.x[rs2 as usize] as i64) {
-                    self.pc = pc.wrapping_add(imm as u32);
+                    self.commit_target((pc as u64).wrapping_add(imm as u64))?;
                 } else {
-                    self.pc = next4();
+                    self.pc = next4(pc)?;
                 }
             }
             Inst::Bge { rs1, rs2, imm } => {
                 if (self.x[rs1 as usize] as i64) >= (self.x[rs2 as usize] as i64) {
-                    self.pc = pc.wrapping_add(imm as u32);
+                    self.commit_target((pc as u64).wrapping_add(imm as u64))?;
                 } else {
-                    self.pc = next4();
+                    self.pc = next4(pc)?;
                 }
             }
             Inst::Bltu { rs1, rs2, imm } => {
                 if self.x[rs1 as usize] < self.x[rs2 as usize] {
-                    self.pc = pc.wrapping_add(imm as u32);
+                    self.commit_target((pc as u64).wrapping_add(imm as u64))?;
                 } else {
-                    self.pc = next4();
+                    self.pc = next4(pc)?;
                 }
             }
             Inst::Bgeu { rs1, rs2, imm } => {
                 if self.x[rs1 as usize] >= self.x[rs2 as usize] {
-                    self.pc = pc.wrapping_add(imm as u32);
+                    self.commit_target((pc as u64).wrapping_add(imm as u64))?;
                 } else {
-                    self.pc = next4();
+                    self.pc = next4(pc)?;
                 }
             }
             Inst::Lb { rd, rs1, imm } => {
                 let addr = ea(self.x[rs1 as usize], imm);
                 let v = self.load_raw(addr, 1);
                 wr!(rd, (v as u8 as i8) as i64 as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Lh { rd, rs1, imm } => {
                 let addr = ea(self.x[rs1 as usize], imm);
@@ -359,7 +390,7 @@ impl Machine {
                 }
                 let v = self.load_raw(addr, 2);
                 wr!(rd, (v as u16 as i16) as i64 as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Lw { rd, rs1, imm } => {
                 let addr = ea(self.x[rs1 as usize], imm);
@@ -368,7 +399,7 @@ impl Machine {
                 }
                 let v = self.load_raw(addr, 4);
                 wr!(rd, (v as u32 as i32) as i64 as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Ld { rd, rs1, imm } => {
                 let addr = ea(self.x[rs1 as usize], imm);
@@ -377,13 +408,13 @@ impl Machine {
                 }
                 let v = self.load_raw(addr, 8);
                 wr!(rd, v);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Lbu { rd, rs1, imm } => {
                 let addr = ea(self.x[rs1 as usize], imm);
                 let v = self.load_raw(addr, 1);
                 wr!(rd, v & 0xff);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Lhu { rd, rs1, imm } => {
                 let addr = ea(self.x[rs1 as usize], imm);
@@ -392,7 +423,7 @@ impl Machine {
                 }
                 let v = self.load_raw(addr, 2);
                 wr!(rd, v & 0xffff);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Lwu { rd, rs1, imm } => {
                 let addr = ea(self.x[rs1 as usize], imm);
@@ -401,12 +432,12 @@ impl Machine {
                 }
                 let v = self.load_raw(addr, 4);
                 wr!(rd, v & 0xffff_ffff);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sb { rs1, rs2, imm } => {
                 let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
                 self.store(addr, 1, val)?;
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sh { rs1, rs2, imm } => {
                 let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
@@ -414,7 +445,7 @@ impl Machine {
                     return Err(Fault::StoreMisaligned { addr, width: 2 });
                 }
                 self.store(addr, 2, val)?;
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sw { rs1, rs2, imm } => {
                 let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
@@ -422,7 +453,7 @@ impl Machine {
                     return Err(Fault::StoreMisaligned { addr, width: 4 });
                 }
                 self.store(addr, 4, val)?;
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sd { rs1, rs2, imm } => {
                 let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
@@ -430,131 +461,131 @@ impl Machine {
                     return Err(Fault::StoreMisaligned { addr, width: 8 });
                 }
                 self.store(addr, 8, val)?;
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Addi { rd, rs1, imm } => {
                 wr!(rd, self.x[rs1 as usize].wrapping_add(imm as i64 as u64));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Slti { rd, rs1, imm } => {
                 wr!(rd, ((self.x[rs1 as usize] as i64) < imm as i64) as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sltiu { rd, rs1, imm } => {
                 wr!(rd, (self.x[rs1 as usize] < imm as i64 as u64) as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Xori { rd, rs1, imm } => {
                 wr!(rd, self.x[rs1 as usize] ^ imm as i64 as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Ori { rd, rs1, imm } => {
                 wr!(rd, self.x[rs1 as usize] | imm as i64 as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Andi { rd, rs1, imm } => {
                 wr!(rd, self.x[rs1 as usize] & imm as i64 as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Slli { rd, rs1, shamt } => {
                 wr!(rd, self.x[rs1 as usize] << shamt);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Srli { rd, rs1, shamt } => {
                 wr!(rd, self.x[rs1 as usize] >> shamt);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Srai { rd, rs1, shamt } => {
                 wr!(rd, ((self.x[rs1 as usize] as i64) >> shamt) as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Add { rd, rs1, rs2 } => {
                 wr!(rd, self.x[rs1 as usize].wrapping_add(self.x[rs2 as usize]));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sub { rd, rs1, rs2 } => {
                 wr!(rd, self.x[rs1 as usize].wrapping_sub(self.x[rs2 as usize]));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sll { rd, rs1, rs2 } => {
                 wr!(rd, self.x[rs1 as usize] << (self.x[rs2 as usize] & 63));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Slt { rd, rs1, rs2 } => {
                 wr!(rd, ((self.x[rs1 as usize] as i64) < (self.x[rs2 as usize] as i64)) as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sltu { rd, rs1, rs2 } => {
                 wr!(rd, (self.x[rs1 as usize] < self.x[rs2 as usize]) as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Xor { rd, rs1, rs2 } => {
                 wr!(rd, self.x[rs1 as usize] ^ self.x[rs2 as usize]);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Srl { rd, rs1, rs2 } => {
                 wr!(rd, self.x[rs1 as usize] >> (self.x[rs2 as usize] & 63));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sra { rd, rs1, rs2 } => {
                 wr!(rd, ((self.x[rs1 as usize] as i64) >> (self.x[rs2 as usize] & 63)) as u64);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Or { rd, rs1, rs2 } => {
                 wr!(rd, self.x[rs1 as usize] | self.x[rs2 as usize]);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::And { rd, rs1, rs2 } => {
                 wr!(rd, self.x[rs1 as usize] & self.x[rs2 as usize]);
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Addiw { rd, rs1, imm } => {
                 let v = (self.x[rs1 as usize] as u32).wrapping_add(imm as u32);
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Slliw { rd, rs1, imm } => {
                 let v = (self.x[rs1 as usize] as u32) << (imm & 31);
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Srliw { rd, rs1, imm } => {
                 let v = (self.x[rs1 as usize] as u32) >> (imm & 31);
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sraiw { rd, rs1, imm } => {
                 let v = ((self.x[rs1 as usize] as i32) >> (imm & 31)) as u32;
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Addw { rd, rs1, rs2 } => {
                 let v = (self.x[rs1 as usize] as u32).wrapping_add(self.x[rs2 as usize] as u32);
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Subw { rd, rs1, rs2 } => {
                 let v = (self.x[rs1 as usize] as u32).wrapping_sub(self.x[rs2 as usize] as u32);
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sllw { rd, rs1, rs2 } => {
                 let v = (self.x[rs1 as usize] as u32) << (self.x[rs2 as usize] as u32 & 31);
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Srlw { rd, rs1, rs2 } => {
                 let v = (self.x[rs1 as usize] as u32) >> (self.x[rs2 as usize] as u32 & 31);
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Sraw { rd, rs1, rs2 } => {
                 let v = ((self.x[rs1 as usize] as i32) >> (self.x[rs2 as usize] as u32 & 31)) as u32;
                 wr!(rd, sext32(v));
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Fence => {
-                self.pc = next4();
+                self.pc = next4(pc)?;
             }
             Inst::Ebreak => return Err(Fault::Ebreak { pc }),
             Inst::Ecall => {
@@ -564,11 +595,11 @@ impl Machine {
                 match a7 {
                     ECALL_INPUT_LEN => {
                         self.x[10] = INPUT_LEN as u64;
-                        self.pc = next4();
+                        self.pc = next4(pc)?;
                     }
                     ECALL_READ_INPUT => {
                         self.x[10] = read_input(self.input, a0);
-                        self.pc = next4();
+                        self.pc = next4(pc)?;
                     }
                     ECALL_WRITE_OUTPUT => {
                         if a1 < 1 || a1 > 8 {
@@ -579,14 +610,14 @@ impl Machine {
                         }
                         let bytes = a0.to_le_bytes();
                         self.output.extend_from_slice(&bytes[..a1 as usize]);
-                        self.pc = next4();
+                        self.pc = next4(pc)?;
                     }
                     ECALL_EXIT => {
                         if a0 != 0 {
                             return Err(Fault::ExitNonzero { a0 });
                         }
                         self.halted = true;
-                        self.pc = next4();
+                        self.pc = next4(pc)?;
                     }
                     _ => return Err(Fault::EcallInvalidA7 { a7 }),
                 }
