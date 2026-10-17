@@ -5,7 +5,7 @@
 # It is SUPPOSED to fail until M3 lands; its first job is to measure.
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN="$ROOT/target/release"
+BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
 PASS=0; FAIL=0; SKIP=0
 stage() { printf '=== %s\n' "$1"; }
 ok()   { PASS=$((PASS+1)); printf 'PASS %s\n' "$1"; }
