@@ -730,10 +730,14 @@ mod tests {
         let mut tr1 = stmt_transcript(&cm, &r, v);
         let b1 = p1.open(&mut tr1, &r, v).to_bytes(&params);
 
-        set_encode_threads(4);
-        let mut p4 = LigeritoProver::new(params.clone(), t.clone());
-        let mut tr4 = stmt_transcript(&cm, &r, v);
-        let b4 = p4.open(&mut tr4, &r, v).to_bytes(&params);
+        // every thread count in 2..=16 must produce byte-identical proofs
+        for nthreads in 2..=16usize {
+            set_encode_threads(nthreads);
+            let mut pn = LigeritoProver::new(params.clone(), t.clone());
+            let mut trn = stmt_transcript(&cm, &r, v);
+            let bn = pn.open(&mut trn, &r, v).to_bytes(&params);
+            assert_eq!(b1, bn, "thread count {nthreads} must not change the proof");
+        }
 
         set_encode_threads(0);
         let mut p2 = LigeritoProver::new(params.clone(), t);
@@ -741,8 +745,7 @@ mod tests {
         let b2 = p2.open(&mut tr2, &r, v).to_bytes(&params);
 
         assert_eq!(b1, b2, "same input must give byte-identical proof");
-        assert_eq!(b1, b4, "thread count must not change the proof");
-        // and both verify
+        // and the proof verifies
         let mut vtr = stmt_transcript(&cm, &r, v);
         assert!(verify(&params, &cm, &r, v, &p1_last(&b1, &params), &mut vtr));
     }
