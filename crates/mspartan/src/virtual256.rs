@@ -906,6 +906,74 @@ mod tests {
         let cv = tv.challenge_field256(dom::VS_ALPHA);
         assert_eq!(cp, cv);
     }
+
+    /// ScProdBuilder256 is algorithm-identical to the real
+    /// msumcheck::f256::SumcheckBuilder256 on K-valued factor tables: with
+    /// the same tables (embedded) and the same arbitrary F256 bind
+    /// challenges, every round polynomial and every finished factor must
+    /// coincide. This is the de-dup safety net for the local twin.
+    #[test]
+    fn scproc_builder_matches_msumcheck_engine() {
+        use msumcheck::f256::SumcheckBuilder256;
+
+        let mut rng = XorShift::new(0xDEAD_BEEF);
+        fn rand_k(rng: &mut XorShift) -> F {
+            F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
+        }
+        fn rand_f256(rng: &mut XorShift) -> F256 {
+            F256 {
+                lo: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+                hi: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+            }
+        }
+        for (vars, prods) in [
+            (
+                4usize,
+                vec![
+                    vec![
+                        (0..16).map(|_| rand_k(&mut rng)).collect::<Vec<F>>(),
+                        (0..16).map(|_| rand_k(&mut rng)).collect::<Vec<F>>(),
+                        (0..16).map(|_| rand_k(&mut rng)).collect::<Vec<F>>(),
+                    ],
+                    vec![
+                        (0..16).map(|_| rand_k(&mut rng)).collect::<Vec<F>>(),
+                        (0..16).map(|_| rand_k(&mut rng)).collect::<Vec<F>>(),
+                    ],
+                ],
+            ),
+            (
+                3usize,
+                vec![vec![
+                    (0..8).map(|_| rand_k(&mut rng)).collect::<Vec<F>>(),
+                    (0..8).map(|_| rand_k(&mut rng)).collect::<Vec<F>>(),
+                ]],
+            ),
+        ] {
+            let mut real = SumcheckBuilder256::new(prods.clone());
+            let mut twin = ScProdBuilder256::new(
+                prods
+                    .iter()
+                    .map(|p| {
+                        p.iter()
+                            .map(|t| t.iter().map(|&k| F256::from_k(k)).collect())
+                            .collect()
+                    })
+                    .collect(),
+            );
+            assert_eq!(real.total(), twin.total());
+            for _ in 0..vars {
+                let pr = real.round_polynomial();
+                let pt = twin.round_polynomial();
+                assert_eq!(pr, pt);
+                let r = rand_f256(&mut rng);
+                real.bind(r);
+                twin.bind(r);
+            }
+            let fr = real.finish();
+            let ft = twin.finish();
+            assert_eq!(fr, ft);
+        }
+    }
 }
 
 #[cfg(test)]
