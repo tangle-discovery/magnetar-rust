@@ -141,6 +141,13 @@ impl SimdR1cs {
         let fin = eng.finish();
         debug_assert_eq!(fin[0][2], fin[1][1]);
         let v = [fin[0][0], fin[0][1], fin[1][0]];
+        #[cfg(debug_assertions)]
+        {
+            let [az2, bz2, cz2] = self.block_tables(&z);
+            debug_assert_eq!(v[0], mle_eval(&az2, &rx));
+            debug_assert_eq!(v[1], mle_eval(&bz2, &rx));
+            debug_assert_eq!(v[2], mle_eval(&cz2, &rx));
+        }
         let (rinst, rrow) = rx.split_at(self.log_q);
         // Step 4 of Construction 1 with the SIMD terminal values.
         let r = ts.challenge_field(dom::SIMD_R);

@@ -215,6 +215,17 @@ impl R1cs {
         let fin = eng.finish();
         debug_assert_eq!(fin[0][2], fin[1][1]); // eq terminal consistent
         let v = [fin[0][0], fin[0][1], fin[1][0]];
+        // Terminal values must equal the MLEs of the freshly built Az/Bz/Cz
+        // tables at rx (guards the bind/final path against regressions).
+        #[cfg(debug_assertions)]
+        {
+            let az2 = self.a.matvec(&z);
+            let bz2 = self.b.matvec(&z);
+            let cz2 = self.c.matvec(&z);
+            debug_assert_eq!(v[0], mle_eval(&az2, &rx));
+            debug_assert_eq!(v[1], mle_eval(&bz2, &rx));
+            debug_assert_eq!(v[2], mle_eval(&cz2, &rx));
+        }
         // Step 4: r; c = vA + r*vB + r^2*vC.
         let r = ts.challenge_field(dom::SPARTAN_R);
         let c = v[0] + r * v[1] + r.square() * v[2];
