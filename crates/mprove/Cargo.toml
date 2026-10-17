@@ -9,6 +9,8 @@ mhash = { path = "../mhash" }
 mpoly = { path = "../mpoly" }
 msumcheck = { path = "../msumcheck" }
 mvm = { path = "../mvm" }
+marith = { path = "../marith" }
+mpcs = { path = "../mpcs" }
 mspartan = { path = "../mspartan" }
 
 [[bin]]
