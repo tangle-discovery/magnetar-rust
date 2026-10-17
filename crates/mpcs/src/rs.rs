@@ -167,13 +167,15 @@ fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
     let (buf_cc, rest) = rest.split_at_mut(m / 2);
     let (stmp, rest) = rest.split_at_mut(m / 2);
     divide_g_into(c, buf_a, buf_b);
-    // C = A(X+tau) + g_{dom-1}(tau) * B(X+tau), deg < 2^{dom-1}.
-    buf_cc[..m / 2].copy_from_slice(buf_a);
-    shift_inplace(buf_cc, tau, stmp);
-    shift_inplace(buf_b, tau, stmp);
+    // C = A(X+tau) + g_{dom-1}(tau) * B(X+tau) = (A + g*B)(X+tau) by
+    // linearity — combine first, then ONE Taylor shift.
     for (cc, bb) in buf_cc.iter_mut().zip(buf_b.iter()) {
-        *cc = *cc + gtv.mul(*bb);
+        *cc = gtv.mul(*bb);
     }
+    for (cc, aa) in buf_cc.iter_mut().zip(buf_a.iter()) {
+        *cc = *cc + *aa;
+    }
+    shift_inplace(buf_cc, tau, stmp);
     let half = out.len() / 2;
     let (lo, hi) = out.split_at_mut(half);
     eval_into(buf_a, dom - 1, lo, rest);
@@ -209,15 +211,13 @@ fn interp_into(vals: &[K], out: &mut [K], scratch: &mut [K]) {
     let (out_lo, out_hi) = out.split_at_mut(h);
     interp_into(&vals[..h], out_lo, scratch);
     interp_into(&vals[h..], out_hi, scratch);
-    // B(X+tau) = (C + A(X+tau)) / g_{d-1}(tau); B = shift(B_tau, tau).
-    let (at, rest) = scratch.split_at_mut(h);
-    let (tmp, _) = rest.split_at_mut(h);
-    at.copy_from_slice(out_lo);
-    shift_inplace(at, tau, tmp);
-    for i in 0..h {
-        out_hi[i] = (out_hi[i] + at[i]).mul(ginv);
-    }
+    // B(X) = S((C + S(A)) * ginv) = (A + S(C)) * ginv, using S(S(.)) = id
+    // (shift involution): ONE shift per node, of the right child.
+    let (tmp, _) = scratch.split_at_mut(h);
     shift_inplace(out_hi, tau, tmp);
+    for (b, a) in out_hi.iter_mut().zip(out_lo.iter()) {
+        *b = (*b + *a).mul(ginv);
+    }
     // P = A + g_{d-1} * B: scatter the shifted copies of B. B lives in
     // out_hi and the scatter writes into that range, so take a copy first
     // and zero the top half (the scatter accumulates onto zeros).
