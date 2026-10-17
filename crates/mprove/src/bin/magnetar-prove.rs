@@ -1,0 +1,73 @@
+//! magnetar-prove — produce proof.bin + public.json for (program, input, cycles).
+//! Flag surface is binding (ARCHITECTURE.md §1):
+//!   magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json
+
+use std::process::ExitCode;
+
+fn main() -> ExitCode {
+    let mut program: Option<String> = None;
+    let mut input: Option<String> = None;
+    let mut cycles: Option<u32> = None;
+    let mut proof: Option<String> = None;
+    let mut public: Option<String> = None;
+    let mut args = std::env::args().skip(1);
+    while let Some(a) = args.next() {
+        match a.as_str() {
+            "--program" => program = args.next(),
+            "--input" => input = args.next(),
+            "--cycles" => match args.next().and_then(|s| s.parse::<u32>().ok()) {
+                Some(n) => cycles = Some(n),
+                None => {
+                    eprintln!("magnetar-prove: --cycles needs an integer");
+                    return ExitCode::from(2);
+                }
+            },
+            "--proof" => proof = args.next(),
+            "--public" => public = args.next(),
+            other => {
+                eprintln!("magnetar-prove: unknown flag {other}");
+                eprintln!(
+                    "usage: magnetar-prove --program P.elf --input seed.bin --cycles N \
+                     --proof out.bin --public out.json"
+                );
+                return ExitCode::from(2);
+            }
+        }
+    }
+    let (program, input, cycles, proof, public) =
+        match (program, input, cycles, proof, public) {
+            (Some(a), Some(b), Some(c), Some(d), Some(e))
+                if !a.is_empty() && !b.is_empty() && !d.is_empty() && !e.is_empty() =>
+            {
+                (a, b, c, d, e)
+            }
+            _ => {
+                eprintln!(
+                    "usage: magnetar-prove --program P.elf --input seed.bin --cycles N \
+                     --proof out.bin --public out.json"
+                );
+                return ExitCode::from(2);
+            }
+        };
+    match run(&program, &input, cycles, &proof, &public) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("magnetar-prove: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Result<(), String> {
+    let prog = std::fs::read(program).map_err(|e| format!("read {program}: {e}"))?;
+    let inp = std::fs::read(input).map_err(|e| format!("read {input}: {e}"))?;
+    if inp.len() > 32 {
+        return Err("input longer than 32 bytes".into());
+    }
+    if cycles == 0 || !cycles.is_power_of_two() {
+        return Err("--cycles must be a positive power of two".into());
+    }
+    let _ = (prog, inp);
+    let _ = (proof, public);
+    Err("prove not implemented before M3 (protocol assembly pending)".into())
+}
