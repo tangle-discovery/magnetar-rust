@@ -53,6 +53,9 @@ for name in "${GUESTS[@]}"; do
     "$src" \
     -o "$STAGE/$name.raw.elf"
   "$NORM" "$STAGE/$name.raw.elf" "guests/bin/$name.elf"
+  # also publish at guests/<name>.elf: the commission's magnetar.json
+  # manifest example uses that path, so both spellings resolve
+  cp -f "guests/bin/$name.elf" "guests/$name.elf"
 done
 
 echo "== workload tests (reference interpreter vs independent spec) =="
