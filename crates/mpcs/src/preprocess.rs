@@ -131,34 +131,35 @@ impl PreprocessVk {
     }
 }
 
-use crate::commit::{commit, LigeritoParams};
+use crate::commit::{commit, EncodedMatrix, LigeritoParams};
 use crate::mosaic::{build_g, prove_batch, verify_batch, MosaicLayout};
 use crate::ringswitch::{check_ringswitch, prove_ringswitch_with_rho};
 use crate::evalarg::{verify, LigeritoProver};
 use mhash::{dom, Transcript};
 
 /// Prover-side preprocess commitment of the packed ROM table. Returns the vk
-/// fields (root + dims) and keeps the packed table for openings.
+/// fields (root + dims), the packed table, and the encoded matrix (hand it to
+/// the opening flow to skip the re-encode).
 pub fn commit_rom(
     shape: &RomShape,
     columns: &[Vec<u8>],
     params: &LigeritoParams,
-) -> (PreprocessVk, Vec<K>) {
+) -> (PreprocessVk, Vec<K>, EncodedMatrix) {
     let table = pack_rom(shape, columns);
-    let (root, _) = commit(&table, params);
+    let (root, matrix) = commit(&table, params);
     let mut vk = PreprocessVk::dims_only(shape, 0);
     vk.cm_rom = root;
-    (vk, table)
+    (vk, table, matrix)
 }
 
 /// Prover-side preprocess commitment of the packed initial-RAM image
 /// (zero-padded to a pow2 word count first if needed).
-pub fn commit_ram0(words: &[u64], params: &LigeritoParams) -> (PreprocessVk, Vec<K>) {
+pub fn commit_ram0(words: &[u64], params: &LigeritoParams) -> (PreprocessVk, Vec<K>, EncodedMatrix) {
     let table = pack_ram0(words);
-    let (root, _) = commit(&table, params);
+    let (root, matrix) = commit(&table, params);
     let mut vk = PreprocessVk::dims_only(&RomShape::new(7, 1), words.len().trailing_zeros());
     vk.cm_ram0 = root;
-    (vk, table)
+    (vk, table, matrix)
 }
 
 /// Mosaic layout of the ROM columns: W' equal-size components (bit-width a_rom
@@ -189,6 +190,20 @@ pub fn open_rom_columns(
     params: &LigeritoParams,
     claims: &[(usize, Vec<K>, K)],
 ) -> RomOpening {
+    open_rom_columns_with_matrix(tr, shape, columns, table, params, claims, None)
+}
+
+/// Same as `open_rom_columns`, optionally reusing the encoded matrix from
+/// `commit_rom` (skips the top-matrix re-encode; identical proof bytes).
+pub fn open_rom_columns_with_matrix(
+    tr: &mut Transcript,
+    shape: &RomShape,
+    columns: &[Vec<u8>],
+    table: &[K],
+    params: &LigeritoParams,
+    claims: &[(usize, Vec<K>, K)],
+    matrix: Option<EncodedMatrix>,
+) -> RomOpening {
     let layout = rom_layout(shape);
     // pad to W' components with zero columns (padded vk columns are zero)
     let zero = vec![0u8; 1usize << shape.a_rom];
@@ -199,7 +214,10 @@ pub fn open_rom_columns(
     let g_bits = build_g(&layout, &comps);
     let batch = prove_batch(tr, &layout, &g_bits, claims);
     let (ring, rho) = prove_ringswitch_with_rho(tr, &g_bits, &batch.r_G, batch.v_G);
-    let mut prover = LigeritoProver::new(params.clone(), table.to_vec());
+    let mut prover = match matrix {
+        Some(m) => LigeritoProver::with_matrix(params.clone(), table.to_vec(), m),
+        None => LigeritoProver::new(params.clone(), table.to_vec()),
+    };
     let lig = prover.open(tr, &rho, ring.final_value);
     RomOpening {
         batch_r: batch.r_G,
@@ -306,7 +324,7 @@ mod tests {
             .collect();
         let table_len = 1usize << shape.log_len();
         let params = LigeritoParams::new(vec![(shape.log_len() - 2, 2)], 12);
-        let (vk, table) = commit_rom(&shape, &columns, &params);
+        let (vk, table, matrix) = commit_rom(&shape, &columns, &params);
         assert_eq!(table.len(), table_len);
 
         // claims on a few columns (including a padded one: v = 0)
@@ -327,7 +345,8 @@ mod tests {
             tr.absorb_fields(dom::ROM, r);
             tr.absorb_field(dom::ROM, *v);
         }
-        let opening = open_rom_columns(&mut tr, &shape, &columns, &table, &params, &claims);
+        let opening =
+            open_rom_columns_with_matrix(&mut tr, &shape, &columns, &table, &params, &claims, Some(matrix));
 
         let mut vt = Transcript::new("rom-opening-test");
         vt.absorb_bytes(dom::ROM, &vk.cm_rom);
@@ -355,6 +374,23 @@ mod tests {
             !verify_rom_opening(&mut vt2, &shape, &params, &vk.cm_rom, &bad, &opening),
             "tampered ROM claim rejected"
         );
+
+        // matrix handoff is byte-identical to a fresh prover
+        let (vk2, table2, m2) = commit_rom(&shape, &columns, &params);
+        assert_eq!(vk2.cm_rom, vk.cm_rom);
+        assert_eq!(table2, table);
+        let mut tr3 = Transcript::new("rom-opening-test");
+        tr3.absorb_bytes(dom::ROM, &vk.cm_rom);
+        for (i, r, v) in &claims {
+            tr3.absorb_u32(dom::ROM, *i as u32);
+            tr3.absorb_fields(dom::ROM, r);
+            tr3.absorb_field(dom::ROM, *v);
+        }
+        let fresh = open_rom_columns_with_matrix(&mut tr3, &shape, &columns, &table, &params, &claims, None);
+        assert_eq!(fresh.lig.to_bytes(&params), opening.lig.to_bytes(&params));
+        assert_eq!(fresh.ring.to_bytes(), opening.ring.to_bytes());
+        assert_eq!(fresh.batch_rounds, opening.batch_rounds);
+        drop(m2);
     }
 
     fn rand(s: &mut u64) -> u64 {
@@ -372,7 +408,7 @@ mod tests {
 
         let words: Vec<u64> = (0..512).map(|i| (i as u64).wrapping_mul(0xDEADBEEF)).collect();
         let params = LigeritoParams::new(vec![(6, 2)], 12);
-        let (vk, table) = commit_ram0(&words, &params);
+        let (vk, table, _m) = commit_ram0(&words, &params);
         assert_eq!(table.len(), 256);
 
         // K-valued claim directly on the packed table (no ring switch needed)

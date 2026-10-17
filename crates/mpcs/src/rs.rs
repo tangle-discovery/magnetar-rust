@@ -387,6 +387,7 @@ pub fn fft_eval(coeffs: &[K], in_deg_bound: u32, out_k: u32) -> Vec<K> {
 
 /// Reference divide & conquer interpolation (design §2 fallback), O(2^k k^2).
 /// Kept for cross-checking `fft_interp` (now the g-split inverse).
+#[cfg(test)]
 pub(crate) fn fft_interp_dc(vals: &[K]) -> Vec<K> {
     let n = vals.len();
     assert!(n.is_power_of_two(), "value count must be a power of two");

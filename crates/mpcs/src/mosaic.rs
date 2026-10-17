@@ -37,9 +37,11 @@
 
 use mfield::K;
 use mhash::{dom, Transcript};
-use mpoly::{eq_table, mle_bind_all, mle_eval};
+use mpoly::{eq_table, mle_bind_all};
+#[cfg(test)]
+use mpoly::mle_eval;
 
-use crate::ringswitch::{lift_bits, poly2_eval, sumcheck2_prove};
+use crate::ringswitch::poly2_eval;
 
 /// Suffix-registry layout over one l-variable cube.
 #[derive(Clone, Debug)]
@@ -280,10 +282,10 @@ pub fn prove_batch(
         .collect();
 
     let mut b = h_table(layout, claims, &alphas);
-    let mut a = lift_bits(g_bits);
-    let (round_msgs, r_G) = sumcheck2_prove(transcript, dom::MOSAIC, &mut a, &mut b);
-    let v_G = a[0]; // Gh(r_G)
-    BatchOutput { r_G, v_G, round_msgs }
+    // a starts as the {0,1} table g_bits: the bit0 round runs mask-based.
+    let (round_msgs, _chals, v_G) =
+        crate::ringswitch::sumcheck2_prove_bits_a(transcript, dom::MOSAIC, g_bits, &mut b);
+    BatchOutput { r_G: _chals, v_G, round_msgs }
 }
 
 /// Batching verifier: checks the rounds and the terminal identity

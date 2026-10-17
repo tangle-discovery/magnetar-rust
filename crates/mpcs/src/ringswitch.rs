@@ -50,7 +50,7 @@
 
 use mfield::K;
 use mhash::{dom, Transcript};
-use mpoly::{eq_table, mle_bind, mle_eval};
+use mpoly::eq_table;
 
 pub const PACK_VARS: usize = 7;
 pub const PACK_SIZE: usize = 1 << PACK_VARS; // 128
@@ -232,6 +232,97 @@ pub(crate) fn sumcheck2_prove(
     (msgs, chals)
 }
 
+/// Round polynomial of sum a(x)*b(x) when a is {0,1}-valued, given as bits:
+/// multiplication by 0/1 is a masked XOR (branchless), so round 0 needs no
+/// field multiplications at all. Same values as `round_poly2` on the lifted
+/// table (products with 0/1 are exact).
+pub(crate) fn round_poly2_bit0(bits: &[u8], b: &[K]) -> [K; 3] {
+    use std::sync::Mutex;
+    assert_eq!(bits.len(), b.len());
+    assert!(b.len() % 2 == 0 && b.len() >= 2);
+    let acc = Mutex::new([K::ZERO, K::ZERO, K::ZERO]);
+    crate::commit::for_each_chunk_parallel(bits.len() / 2, |start, end| {
+        let mut c = [K::ZERO, K::ZERO, K::ZERO];
+        let mut i = 2 * start;
+        while i < 2 * end {
+            let a0 = (bits[i] & 1) as u128;
+            let a1 = (bits[i + 1] & 1) as u128;
+            let b0 = b[i].0;
+            let b1 = b[i + 1].0;
+            let m0 = 0u128.wrapping_sub(a0);
+            let m1 = 0u128.wrapping_sub(a1);
+            let md = 0u128.wrapping_sub(a0 ^ a1);
+            // c0 += a0*b0; c2 += (a0+a1)*(b0+b1); c1 += a1*b1 (see round_poly2)
+            c[0].0 ^= m0 & b0;
+            c[2].0 ^= md & (b0 ^ b1);
+            c[1].0 ^= m1 & b1;
+            i += 2;
+        }
+        c[1] = c[1] + c[0] + c[2];
+        let mut g = acc.lock().expect("round_poly2_bit0 lock");
+        g[0] = g[0] + c[0];
+        g[1] = g[1] + c[1];
+        g[2] = g[2] + c[2];
+    });
+    acc.into_inner().expect("round_poly2_bit0 lock")
+}
+
+/// Bind variable 0 of a {0,1}-valued table given as bits: out[j] =
+/// a0 + (a1+a0)*r with (a1+a0) in {0,1} — masked XOR, no field multiplication.
+/// Identical values to binding the lifted table.
+pub(crate) fn bind_bits0(bits: &[u8], r: K) -> Vec<K> {
+    assert!(bits.len() % 2 == 0 && !bits.is_empty());
+    let mut out = vec![K::ZERO; bits.len() / 2];
+    let rr = r.0;
+    crate::commit::for_each_chunk_mut_parallel(&mut out, |start, end, dst| {
+        for (j, slot) in (start..end).zip(dst.iter_mut()) {
+            let a0 = (bits[2 * j] & 1) as u128;
+            let da = a0 ^ (bits[2 * j + 1] & 1) as u128;
+            slot.0 = a0 ^ (0u128.wrapping_sub(da) & rr);
+        }
+    });
+    out
+}
+
+/// Degree-2 sum-check of sum a(x)*b(x) where a starts as the {0,1} table
+/// `a_bits` (no lift needed): round 0 runs mask-based, later rounds the
+/// K-valued path. Returns (round messages, challenges, a[0] at the end).
+pub(crate) fn sumcheck2_prove_bits_a(
+    t: &mut Transcript,
+    dom_tag: u32,
+    a_bits: &[u8],
+    b: &mut Vec<K>,
+) -> (Vec<[K; 3]>, Vec<K>, K) {
+    assert_eq!(a_bits.len(), b.len());
+    assert!(b.len().is_power_of_two() && b.len() >= 2);
+    let mut msgs = Vec::with_capacity(b.len().trailing_zeros() as usize);
+    let mut chals = Vec::with_capacity(b.len().trailing_zeros() as usize);
+    let c = round_poly2_bit0(a_bits, b);
+    t.absorb_fields(dom_tag, &c);
+    let r = t.challenge_field(dom_tag);
+    msgs.push(c);
+    chals.push(r);
+    let mut a = bind_bits0(a_bits, r);
+    let mut nb = vec![K::ZERO; b.len() / 2];
+    mle_bind_into(b, &mut nb, r);
+    *b = nb;
+    while a.len() > 1 {
+        let c = round_poly2(&a, b);
+        t.absorb_fields(dom_tag, &c);
+        let r = t.challenge_field(dom_tag);
+        let mut na = vec![K::ZERO; a.len() / 2];
+        let mut nb = vec![K::ZERO; b.len() / 2];
+        mle_bind_into(&a, &mut na, r);
+        mle_bind_into(b, &mut nb, r);
+        a = na;
+        *b = nb;
+        msgs.push(c);
+        chals.push(r);
+    }
+    debug_assert_eq!(a.len(), 1);
+    (msgs, chals, a[0])
+}
+
 // ---------------- proof ----------------
 
 /// Ring-switch proof: the 128 s_v values, the l' sum-check round messages
@@ -290,12 +381,46 @@ impl RingSwitchProof {
     }
 }
 
+/// Bind variable j of a {0,1}-valued table given as bits, using the mask
+/// trick (no field multiplications, no lift): out[o] =
+/// bit(a) + (bit(a)^bit(b)) * r with the delta in {0,1}. Same values as
+/// binding the lifted table.
+pub(crate) fn bind_var_bits0(bits: &[u8], j: usize, r: K) -> Vec<K> {
+    let n = bits.len();
+    assert!(n.is_power_of_two() && n >= (1usize << (j + 1)) && j < 63);
+    let low_mask = (1usize << j) - 1;
+    let rr = r.0;
+    let mut out = vec![K::ZERO; n / 2];
+    crate::commit::for_each_chunk_mut_parallel(&mut out, |start, end, dst| {
+        for (o, slot) in (start..end).zip(dst.iter_mut()) {
+            let low = o & low_mask;
+            let hi = o >> j;
+            let a = low | (hi << (j + 1));
+            let b = a | (1 << j);
+            let va = (bits[a] & 1) as u128;
+            let da = va ^ (bits[b] & 1) as u128;
+            slot.0 = va ^ (0u128.wrapping_sub(da) & rr);
+        }
+    });
+    out
+}
+
 /// s_v = Ghat(v || r_high) for all 128 v, by folding the high variables of the
-/// lifted bit table at r_high (variables 7..l bound in order).
+/// bit table at r_high (variables 7..l bound in order). The first (largest)
+/// fold runs mask-based straight off the bits; the rest bind the K-valued
+/// table. Values are identical to folding the lifted table.
 fn s_vector(g_bits: &[u8], r: &[K]) -> [K; PACK_SIZE] {
     let l = r.len();
-    let mut tbl = lift_bits(g_bits);
-    for k in PACK_VARS..l {
+    assert!(l >= PACK_VARS, "nothing to fold below the packing variables");
+    if l == PACK_VARS {
+        let mut out = [K::ZERO; PACK_SIZE];
+        for (o, &b) in out.iter_mut().zip(g_bits.iter()) {
+            o.0 = (b & 1) as u128;
+        }
+        return out;
+    }
+    let mut tbl = bind_var_bits0(g_bits, PACK_VARS, r[PACK_VARS]);
+    for k in PACK_VARS + 1..l {
         tbl = bind_var_buf(&tbl, PACK_VARS, r[k]);
     }
     let mut out = [K::ZERO; PACK_SIZE];
@@ -545,6 +670,7 @@ pub fn check_ringswitch(
 
 #[cfg(test)]
 mod tests {
+    use mpoly::mle_eval;
     use super::*;
 
     fn splitmix(s: &mut u64) -> u64 {
