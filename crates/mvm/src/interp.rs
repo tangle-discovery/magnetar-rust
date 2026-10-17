@@ -17,9 +17,9 @@
 //!   zero-initialized shadow (the whole space is RAM, "zero-init").
 //! - W-suffix ops compute in u32 and SIGN-extend to 64. SRA/SLTI/BLT signed.
 //!   Register-form shifts use `shamt & 63` (W-forms `& 31`).
-//! - `JALR` target = `(rs1 + imm) & !1`. `JAL`/branch targets wrap mod 2^32
-//!   (fetch re-validates). AUIPC = `(pc + imm) mod 2^32`, zero-extended —
-//!   pc-relative arithmetic is 32-bit like pc itself.
+//! - `JALR` target = `(rs1 + imm) & !1` (64-bit). AUIPC is the FULL 64-bit
+//!   sum `(pc as u64) + sext64(imm20<<12)` mod 2^64 — no 32-bit truncation
+//!   (director ruling).
 //! - FENCE is a no-op. EBREAK faults. ECALL table (a7): 1 -> a0 = 32;
 //!   2 -> a0 = LE u64 of `input[a0 .. a0+min(8,32-a0)]`, zero-padded right
 //!   (a0 >= 32 gives 0); 3 -> append low a1 (1..=8) bytes of a0 LE to the
@@ -283,7 +283,11 @@ impl Machine {
                 self.pc = next4();
             }
             Inst::AuiPc { rd, imm } => {
-                wr!(rd, (pc.wrapping_add(imm as u32)) as u64);
+                // Director ruling: AUIPC is the FULL 64-bit sum
+                // rd = (pc as u64) + sext64(imm20 << 12), mod 2^64 — no
+                // 32-bit truncation (e.g. imm 0x80000 at pc 0x1000 yields
+                // 0xffffffff_80001000).
+                wr!(rd, (pc as u64).wrapping_add(imm as u64));
                 self.pc = next4();
             }
             Inst::Jal { rd, imm } => {

@@ -80,7 +80,7 @@ impl RefVM {
         let npc = pc.wrapping_add(4);
         match (op, f3, f7) {
             (0x37, _, _) => w64!(imm_u(w) as u64),
-            (0x17, _, _) => w64!(pc.wrapping_add(imm_u(w) as u32) as u64),
+            (0x17, _, _) => w64!((pc as u64).wrapping_add(imm_u(w) as u64)),
             (0x6f, _, _) => {
                 let t = pc.wrapping_add(imm_j(w) as u32);
                 w64!(npc as u64);

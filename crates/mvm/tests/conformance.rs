@@ -126,6 +126,15 @@ fn directed_auipc() {
     expect_value("auipc/wrap", &[], &[e::u_type(0xfffff, T0, e::AUIPC)], T0, 0);
     // One single-instruction setup (lui t1,2): auipc runs at pc = 0x1004.
     expect_value("auipc/pc1004", &[(T1, 0x2000)], &[e::u_type(0xfffff, T0, e::AUIPC)], T0, 4);
+    // Director ruling: FULL 64-bit sum, no 32-bit truncation — the high
+    // bits differ from the old wrap semantics exactly here.
+    expect_value(
+        "auipc64/high",
+        &[],
+        &[e::u_type(0x80000, T0, e::AUIPC)],
+        T0,
+        0xffff_ffff_8000_1000, // 0x1000 + sext64(0x80000 << 12)
+    );
 }
 
 #[test]
