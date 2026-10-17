@@ -84,13 +84,18 @@ impl ClaimLedger {
 
     /// Replayer hook for debug builds: recompute each claim's value from the
     /// recorded point against a value oracle supplied per polynomial id.
-    pub fn replay_values(&self, oracle: impl Fn(&VirtualClaim) -> Option<K>) -> Vec<String> {
+    pub fn replay_values(
+        &self,
+        oracle: impl Fn(&VirtualClaim) -> Option<K>,
+    ) -> Vec<String> {
         let mut bad = Vec::new();
         for (i, e) in self.entries.iter().enumerate() {
-            match oracle(&e.claim) {
-                Some(v) if v == e.claim.value => {}
-                Some(_) => bad.push(format!("entry {i}: value mismatch")),
-                None => bad.push(format!("entry {i}: no oracle for {:?}", e.claim.poly)),
+            let want = e.claim.value.to_k();
+            match (oracle(&e.claim), want) {
+                (Some(v), Some(c)) if v == c => {}
+                (Some(_), Some(_)) => bad.push(format!("entry {i}: value mismatch")),
+                (Some(_), None) => bad.push(format!("entry {i}: claim value outside F128")),
+                (None, _) => bad.push(format!("entry {i}: no oracle for {:?}", e.claim.poly)),
             }
         }
         bad
@@ -107,8 +112,8 @@ mod tests {
         let mut l = ClaimLedger::new();
         let c = VirtualClaim {
             poly: PolyId::Segment(0),
-            point: vec![K::ONE],
-            value: K(7),
+            point: vec![mfield::tower256::F256::from_k(K::ONE)],
+            value: mfield::tower256::F256::from_k(K(7)),
         };
         l.record(c.clone(), Stage::VirtualSpartan, Stage::Mosaic);
         assert_eq!(l.replay_check().len(), 1);

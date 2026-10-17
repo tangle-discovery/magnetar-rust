@@ -501,7 +501,9 @@ mod claim_audit {
                 let s = sys.log_t as usize;
                 let mut pt = c.point[s..].to_vec();
                 pt.extend_from_slice(&c.point[..s]);
-                claims.push((i, pt, c.value));
+                let pt_k: Vec<mfield::K> = pt.iter().map(|&x| x.to_k().expect("claim point outside F128")).collect();
+                let v_k = c.value.to_k().expect("claim value outside F128");
+                claims.push((i, pt_k, v_k));
             }
         }
         for &(code, ref pt, v) in &tape_claims {

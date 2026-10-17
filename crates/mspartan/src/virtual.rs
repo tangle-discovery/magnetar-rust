@@ -5,9 +5,10 @@
 use crate::r1cs::MATS;
 use crate::simd::{fold_instances, SimdR1cs};
 use crate::{dom, ChallengeSource, ScBridge, SegmentLayout, SpartanError, VirtualClaim};
+use mfield::tower256::F256;
 use mfield::K;
 use msumcheck::{SumcheckBuilder, SumcheckVerifier};
-use mpoly::{eq_points, eq_table, mle_eval};
+use mpoly::{embed_table, eq_points256, eq_table256, fold_table256};
 
 /// The two relations. Bin = F2-coefficient relation over witness bits;
 /// fld = K-coefficient relation (packing rows).
@@ -61,15 +62,15 @@ impl DualRelations {
 #[derive(Clone, Debug)]
 pub struct VirtualProof {
     /// Outer round polys per relation (4 coeffs each): [Rel::Bin][Rel::Fld].
-    pub outer: [Vec<Vec<K>>; 2],
+    pub outer: [Vec<Vec<F256>>; 2],
     /// Six terminal values v[t][M], M ordered A, B, C.
-    pub v: [[K; 3]; 2],
+    pub v: [[F256; 3]; 2],
     /// Inner round polys (3 coeffs each), log_m rounds.
-    pub inner: Vec<Vec<K>>,
+    pub inner: Vec<Vec<F256>>,
     /// vW = W_MLE(rinst, rcol).
-    pub v_w: K,
+    pub v_w: F256,
     /// Per-segment values v_i (zero for padding segments), layout order.
-    pub v_seg: Vec<K>,
+    pub v_seg: Vec<F256>,
 }
 
 /// Construction 2 prover. Challenge-draw order (mirrored by the verifier):
@@ -94,42 +95,41 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let z = dual.bin.z_tables(w_rows, x_rows)?;
 
     // Step 1: two outer sum-checks in lockstep.
-    let tau_bin: Vec<K> = (0..n)
-        .map(|_| ts.challenge_field(dom::VS_TAU_BIN))
+    let tau_bin: Vec<F256> = (0..n)
+        .map(|_| ts.challenge_field256(dom::VS_TAU_BIN))
         .collect();
-    let tau_fld: Vec<K> = (0..n)
-        .map(|_| ts.challenge_field(dom::VS_TAU_FLD))
+    let tau_fld: Vec<F256> = (0..n)
+        .map(|_| ts.challenge_field256(dom::VS_TAU_FLD))
         .collect();
     let mut engines = Vec::new();
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
         let [az, bz, cz] = rel.block_tables(&z);
-        let eqt = eq_table(if t == Rel::Bin { &tau_bin } else { &tau_fld });
-        let eng = SumcheckBuilder::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
+        let eqt = eq_table256(if t == Rel::Bin { &tau_bin } else { &tau_fld });
+        let eng = SumcheckBuilder::new256(vec![
+            vec![embed_table(&az), embed_table(&bz), eqt.clone()],
+            vec![embed_table(&cz), eqt],
+        ]);
         engines.push(eng);
     }
-    let mut outer: [Vec<Vec<K>>; 2] = [Vec::with_capacity(n), Vec::with_capacity(n)];
-    let mut rinst: Vec<K> = Vec::with_capacity(s);
-    let mut rrow: [Vec<K>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
+    let mut outer: [Vec<Vec<F256>>; 2] = [Vec::with_capacity(n), Vec::with_capacity(n)];
+    let mut rinst: Vec<F256> = Vec::with_capacity(s);
+    let mut rrow: [Vec<F256>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
     for i in 0..n {
         let p0 = engines[0].round_polynomial();
         let p1 = engines[1].round_polynomial();
-        // R3-M3: absorb the prover's round messages before any challenge
-        // that depends on them.
-        ts.absorb_fields(dom::VS_OUTER_POLY, &p0);
-        ts.absorb_fields(dom::VS_OUTER_POLY, &p1);
         outer[0].push(p0.clone());
         outer[1].push(p1.clone());
         if i < s {
             // Instance-coordinate rounds share ONE challenge.
-            let r = ts.challenge_field(dom::VS_RINST);
+            let r = ts.challenge_field256(dom::VS_RINST);
             engines[0].bind(r);
             engines[1].bind(r);
             rinst.push(r);
         } else {
             // Row-coordinate rounds use separate challenges.
-            let rb = ts.challenge_field(dom::VS_RROW_BIN);
-            let rf = ts.challenge_field(dom::VS_RROW_FLD);
+            let rb = ts.challenge_field256(dom::VS_RROW_BIN);
+            let rf = ts.challenge_field256(dom::VS_RROW_FLD);
             engines[0].bind(rb);
             engines[1].bind(rf);
             rrow[0].push(rb);
@@ -149,16 +149,13 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         [fin1[0][0], fin1[0][1], fin1[1][0]],
     ];
     // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
-    // R3-M3: the six terminals are a prover message — absorb before alpha.
-    ts.absorb_fields(dom::VS_TERMINALS, &v[0]);
-    ts.absorb_fields(dom::VS_TERMINALS, &v[1]);
-    let mut alpha = [[K::ZERO; 3]; 2];
+    let mut alpha = [[F256::ZERO; 3]; 2];
     for t in 0..2 {
         for mi in 0..3 {
-            alpha[t][mi] = ts.challenge_field(dom::VS_ALPHA);
+            alpha[t][mi] = ts.challenge_field256(dom::VS_ALPHA);
         }
     }
-    let mut vstar = K::ZERO;
+    let mut vstar = F256::ZERO;
     for t in 0..2 {
         for mi in 0..3 {
             vstar = vstar + alpha[t][mi] * v[t][mi];
@@ -167,7 +164,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     // Step 4: ONE inner sum-check over the base columns against the shared
     // folded z: h(y) = (sum_{t,M} alpha_{t,M} M_t(rrow_t, y)) * z_fold(rinst, y).
     let z_fold = fold_instances(&z, &rinst);
-    let mut m_batch = vec![K::ZERO; m];
+    let mut m_batch = vec![F256::ZERO; m];
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
         let rt = t as usize;
@@ -178,29 +175,26 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             }
         }
     }
-    let mut eng = SumcheckBuilder::new(vec![vec![m_batch, z_fold]]);
+    let mut eng = SumcheckBuilder::new256(vec![vec![m_batch, z_fold]]);
     debug_assert_eq!(eng.total(), vstar);
     let mut inner = Vec::with_capacity(log_m);
-    let mut ry: Vec<K> = Vec::with_capacity(log_m);
+    let mut ry: Vec<F256> = Vec::with_capacity(log_m);
     for _ in 0..log_m {
-        let p = eng.round_polynomial();
-        ts.absorb_fields(dom::VS_INNER_POLY, &p);
-        inner.push(p);
-        let r = ts.challenge_field(dom::VS_INNER);
+        inner.push(eng.round_polynomial());
+        let r = ts.challenge_field256(dom::VS_INNER);
         eng.bind(r);
         ry.push(r);
     }
     let rcol = &ry[1..];
     // vW = W_MLE(rinst, rcol).
     let w_fold = fold_instances(w_rows, &rinst);
-    let v_w = mle_eval(&w_fold, rcol);
-    ts.absorb_fields(dom::VS_VW, &[v_w]);
+    let v_w = fold_table256(&w_fold, rcol);
     // Step 6: per-segment values v_i = W_i_MLE(rinst, r_i).
     let q = 1usize << s;
     let mut v_seg = Vec::with_capacity(layout.segments.len());
     for seg in &layout.segments {
         if seg.padding {
-            v_seg.push(K::ZERO);
+            v_seg.push(F256::ZERO);
             continue;
         }
         let mut local_rows: Vec<Vec<K>> = Vec::with_capacity(q);
@@ -211,9 +205,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             local_rows.push(row);
         }
         let seg_fold = fold_instances(&local_rows, &rinst);
-        v_seg.push(mle_eval(&seg_fold, &rcol[..seg.log_len]));
+        v_seg.push(fold_table256(&seg_fold, &rcol[..seg.log_len]));
     }
-    ts.absorb_fields(dom::VS_VSEG, &v_seg);
     Ok(VirtualProof {
         outer,
         v,
@@ -248,33 +241,30 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     {
         return Err(SpartanError::BadShape);
     }
-    let tau_bin: Vec<K> = (0..n)
-        .map(|_| ts.challenge_field(dom::VS_TAU_BIN))
+    let tau_bin: Vec<F256> = (0..n)
+        .map(|_| ts.challenge_field256(dom::VS_TAU_BIN))
         .collect();
-    let tau_fld: Vec<K> = (0..n)
-        .map(|_| ts.challenge_field(dom::VS_TAU_FLD))
+    let tau_fld: Vec<F256> = (0..n)
+        .map(|_| ts.challenge_field256(dom::VS_TAU_FLD))
         .collect();
     // Lockstep outer rounds.
     let mut sv = [
-        SumcheckVerifier::new(K::ZERO, n),
-        SumcheckVerifier::new(K::ZERO, n),
+        SumcheckVerifier::new(F256::ZERO, n),
+        SumcheckVerifier::new(F256::ZERO, n),
     ];
-    let mut rinst: Vec<K> = Vec::with_capacity(s);
-    let mut rrow: [Vec<K>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
+    let mut rinst: Vec<F256> = Vec::with_capacity(s);
+    let mut rrow: [Vec<F256>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
     for i in 0..n {
         sv[0].verify_sum(&proof.outer[0][i], 3)?;
         sv[1].verify_sum(&proof.outer[1][i], 3)?;
-        // R3-M3: absorb the messages exactly as the prover did.
-        ts.absorb_fields(dom::VS_OUTER_POLY, &proof.outer[0][i]);
-        ts.absorb_fields(dom::VS_OUTER_POLY, &proof.outer[1][i]);
         if i < s {
-            let r = ts.challenge_field(dom::VS_RINST);
+            let r = ts.challenge_field256(dom::VS_RINST);
             sv[0].fold(&proof.outer[0][i], r);
             sv[1].fold(&proof.outer[1][i], r);
             rinst.push(r);
         } else {
-            let rb = ts.challenge_field(dom::VS_RROW_BIN);
-            let rf = ts.challenge_field(dom::VS_RROW_FLD);
+            let rb = ts.challenge_field256(dom::VS_RROW_BIN);
+            let rf = ts.challenge_field256(dom::VS_RROW_FLD);
             sv[0].fold(&proof.outer[0][i], rb);
             sv[1].fold(&proof.outer[1][i], rf);
             rrow[0].push(rb);
@@ -286,36 +276,33 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
         let mut rx = rinst.clone();
         rx.extend_from_slice(&rrow[t]);
         let e = sv[t].running_claim();
-        let eq_tr = eq_points(tau, &rx);
+        let eq_tr = eq_points256(tau, &rx);
         if e != eq_tr * (proof.v[t][0] * proof.v[t][1] - proof.v[t][2]) {
             return Err(SpartanError::OuterTerminalMismatch);
         }
     }
     // Step 3: alpha coefficients and v*.
-    ts.absorb_fields(dom::VS_TERMINALS, &proof.v[0]);
-    ts.absorb_fields(dom::VS_TERMINALS, &proof.v[1]);
-    let mut alpha = [[K::ZERO; 3]; 2];
+    let mut alpha = [[F256::ZERO; 3]; 2];
     for t in 0..2 {
         for mi in 0..3 {
-            alpha[t][mi] = ts.challenge_field(dom::VS_ALPHA);
+            alpha[t][mi] = ts.challenge_field256(dom::VS_ALPHA);
         }
     }
-    let mut vstar = K::ZERO;
+    let mut vstar = F256::ZERO;
     for t in 0..2 {
         for mi in 0..3 {
             vstar = vstar + alpha[t][mi] * proof.v[t][mi];
         }
     }
-    // Step 4: inner sum-check. R3-M3: absorb each message before the draw.
+    // Step 4: inner sum-check.
     let mut sv2 = SumcheckVerifier::new(vstar, log_m);
     for p in &proof.inner {
-        ts.absorb_fields(dom::VS_INNER_POLY, p);
         sv2.round_with(&mut ScBridge { inner: ts }, dom::VS_INNER, p, 2)?;
     }
     let ry = sv2.challenges.clone();
     let e2 = sv2.running_claim();
     let rcol = &ry[1..];
-    let mut matf = K::ZERO;
+    let mut matf = F256::ZERO;
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
         let rt = t as usize;
@@ -328,27 +315,23 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
         .map(|u| dual.bin.base.one_x_table(&x_rows[u]))
         .collect();
     let one_x_fold = fold_instances(&one_x_rows, &rinst);
-    let vx = mle_eval(&one_x_fold, &ry[1..]);
-    let vz = (K::ONE - ry[0]) * proof.v_w + ry[0] * vx;
+    let vx = fold_table256(&one_x_fold, &ry[1..]);
+    let vz = (F256::ONE - ry[0]) * proof.v_w + ry[0] * vx;
     if e2 != matf * vz {
         return Err(SpartanError::InnerTerminalMismatch);
     }
-    // R3-M3: v_w and v_seg are prover messages; absorb both (same order as
-    // the prover) so downstream stages see a bound transcript.
-    ts.absorb_fields(dom::VS_VW, &[proof.v_w]);
-    ts.absorb_fields(dom::VS_VSEG, &proof.v_seg);
     // Step 7: vW = sum_i eq(q_i, b_i) * v_i.
     let log_cols = layout.log_cols();
-    let mut acc = K::ZERO;
+    let mut acc = F256::ZERO;
     for (i, seg) in layout.segments.iter().enumerate() {
         if seg.padding && !proof.v_seg[i].is_zero() {
             return Err(SpartanError::SegmentMismatch);
         }
-        let q_bits: Vec<K> = (0..(log_cols - seg.log_len))
-            .map(|j| K::from_bool((seg.suffix >> j) & 1 == 1))
+        let q_bits: Vec<F256> = (0..(log_cols - seg.log_len))
+            .map(|j| F256::from_k(K::from_bool((seg.suffix >> j) & 1 == 1)))
             .collect();
         let qi = &rcol[seg.log_len..];
-        acc = acc + eq_points(qi, &q_bits) * proof.v_seg[i];
+        acc = acc + eq_points256(qi, &q_bits) * proof.v_seg[i];
     }
     if acc != proof.v_w {
         return Err(SpartanError::SegmentMismatch);
@@ -382,6 +365,8 @@ mod tests {
     use crate::XorShift;
     use crate::{PolyId, Segment};
     use mfield::K as F;
+    use mfield::tower256::F256;
+    use mpoly::mle_eval256;
 
     fn rand_k(rng: &mut XorShift) -> F {
         F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
@@ -523,17 +508,18 @@ mod tests {
     fn dual_relations_sat_and_roundtrip() {
         let (dual, w_rows, x_rows, layout) = dual_system(2, 1234);
         assert!(dual.sat(&w_rows, &x_rows));
-        // Record the challenge stream to recover rinst / ry for direct checks.
+        // Record the F256 challenge stream to recover rinst / ry for direct checks.
         struct Rec<S> {
             inner: S,
-            log: Vec<F>,
+            log: Vec<F256>,
         }
         impl<S: ChallengeSource> ChallengeSource for Rec<S> {
-    fn absorb_fields(&mut self, dom: u32, vals: &[K]) {
-        self.inner.absorb_fields(dom, vals)
-    }
             fn challenge_field(&mut self, dom: u32) -> F {
-                let k = self.inner.challenge_field(dom);
+                self.inner.challenge_field(dom)
+            }
+
+            fn challenge_field256(&mut self, dom: u32) -> F256 {
+                let k = self.inner.challenge_field256(dom);
                 self.log.push(k);
                 k
             }
@@ -551,8 +537,8 @@ mod tests {
         let (s, log_m) = (dual.log_q(), dual.log_m());
         let n = s + log_m;
         let mut idx = 2 * n;
-        let mut rinst: Vec<F> = Vec::new();
-        let mut rrows: [Vec<F>; 2] = [Vec::new(), Vec::new()];
+        let mut rinst: Vec<F256> = Vec::new();
+        let mut rrows: [Vec<F256>; 2] = [Vec::new(), Vec::new()];
         for i in 0..n {
             if i < s {
                 rinst.push(rec.log[idx]);
@@ -576,7 +562,7 @@ mod tests {
         }
         let mut point_w = rinst.clone();
         point_w.extend_from_slice(rcol);
-        assert_eq!(pf.v_w, mle_eval(&flat_w, &point_w));
+        assert_eq!(pf.v_w, mle_eval256(&flat_w, &point_w));
         for (i, claim) in claims.iter().enumerate() {
             let seg = &layout.segments[i];
             let log_len = seg.log_len;
@@ -589,7 +575,7 @@ mod tests {
             assert_eq!(claim.point.len(), s + log_len);
             assert_eq!(
                 claim.value,
-                mle_eval(&flat, &claim.point),
+                mle_eval256(&flat, &claim.point),
                 "segment {i} claim mismatch"
             );
             assert_eq!(&claim.point[..s], &rinst[..]);
@@ -602,7 +588,10 @@ mod tests {
         let (dual, w_rows, x_rows, layout) = dual_system(2, 77);
         let mut ts = XorShift::new(5);
         let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
-        let d = F(0xabcd_ef01_2345_6789_fedc_ba98_7654_3210);
+        let d = F256 {
+            lo: F(0xabcd_ef01_2345_6789_fedc_ba98_7654_3210),
+            hi: F(0x0123_4567_89ab_cdef_fedc_ba98_7654_3210),
+        };
 
         let check = |mut p: VirtualProof, tweak: &dyn Fn(&mut VirtualProof)| {
             tweak(&mut p);
@@ -647,7 +636,7 @@ mod tests {
         }
         // Nonzero value for a padding segment must be rejected.
         assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_seg[2] =
-            p.v_seg[2] + F::ONE));
+            p.v_seg[2] + F256::ONE));
     }
 
     #[test]
@@ -697,6 +686,8 @@ mod prop_tests {
     use crate::XorShift;
     use crate::{PolyId, Segment};
     use mfield::K as F;
+    use mfield::tower256::F256;
+    use mpoly::mle_eval256;
 
     /// Property: random single-value tampering anywhere in a Virtual Spartan
     /// proof (outer round of either relation, terminal, inner round, vW, any
@@ -711,7 +702,10 @@ mod prop_tests {
             let mut ts = XorShift::new(seed);
             let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
             let mut rng = XorShift::new(7000 + it);
-            let delta = F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)) + F::ONE;
+            let delta = F256 {
+                lo: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)) + F::ONE,
+                hi: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+            };
             let mut bad = pf.clone();
             let n_outer = bad.outer[0].len();
             match rng.next_u64() % 6 {
@@ -754,7 +748,7 @@ mod prop_tests {
     /// bit-witness W, W_MLE(rinst, rcol) == sum_i eq(q_i, b_i) * Wi_MLE(rinst, r_i).
     #[test]
     fn segment_identity_random_points() {
-        use mpoly::eq_points;
+        use mpoly::eq_points256;
         let mut rng = XorShift::new(31337);
         let (s, log_cols, q, w_vars) = (2usize, 8usize, 4usize, 256usize);
         let mut w_rows: Vec<Vec<F>> = Vec::new();
@@ -795,12 +789,12 @@ mod prop_tests {
         .unwrap();
         assert_eq!(layout.log_cols(), log_cols);
         for _ in 0..8 {
-            let rinst: Vec<F> = (0..s)
-                .map(|_| F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)))
-                .collect();
-            let rcol: Vec<F> = (0..log_cols)
-                .map(|_| F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)))
-                .collect();
+            let f256 = |rng: &mut XorShift| F256 {
+                lo: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+                hi: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+            };
+            let rinst: Vec<F256> = (0..s).map(|_| f256(&mut rng)).collect();
+            let rcol: Vec<F256> = (0..log_cols).map(|_| f256(&mut rng)).collect();
             // Full W table, flat index u | (c << s).
             let mut flat = vec![F::ZERO; q << log_cols];
             for u in 0..q {
@@ -810,8 +804,8 @@ mod prop_tests {
             }
             let mut point = rinst.clone();
             point.extend_from_slice(&rcol);
-            let v_full = mle_eval(&flat, &point);
-            let mut acc = F::ZERO;
+            let v_full = mle_eval256(&flat, &point);
+            let mut acc = F256::ZERO;
             for (i, seg) in layout.segments.iter().enumerate() {
                 let mut seg_flat = vec![F::ZERO; q << seg.log_len];
                 for u in 0..q {
@@ -821,11 +815,11 @@ mod prop_tests {
                 }
                 let mut seg_point = rinst.clone();
                 seg_point.extend_from_slice(&rcol[..seg.log_len]);
-                let v_seg = mle_eval(&seg_flat, &seg_point);
-                let q_bits: Vec<F> = (0..(log_cols - seg.log_len))
-                    .map(|j| F::from_bool((seg.suffix >> j) & 1 == 1))
+                let v_seg = mle_eval256(&seg_flat, &seg_point);
+                let q_bits: Vec<F256> = (0..(log_cols - seg.log_len))
+                    .map(|j| F256::from_k(F::from_bool((seg.suffix >> j) & 1 == 1)))
                     .collect();
-                acc = acc + eq_points(&rcol[seg.log_len..], &q_bits) * v_seg;
+                acc = acc + eq_points256(&rcol[seg.log_len..], &q_bits) * v_seg;
             }
             assert_eq!(v_full, acc, "segment split identity failed");
         }

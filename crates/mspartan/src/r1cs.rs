@@ -3,9 +3,10 @@
 //! columns.
 
 use crate::{dom, ChallengeSource, ScBridge, SpartanError};
+use mfield::tower256::F256;
 use mfield::K;
 use msumcheck::{SumcheckBuilder, SumcheckVerifier};
-use mpoly::{eq_points, eq_table, mle_eval};
+use mpoly::{embed_table, eq_points256, eq_table256, mle_eval256};
 
 /// Which constraint matrix.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -40,20 +41,21 @@ pub struct R1cs {
 }
 
 /// Proof of Construction 1: outer round polys (4 coeffs), terminal values,
-/// inner round polys (3 coeffs), witness claim.
+/// inner round polys (3 coeffs), witness claim. All field values are F256
+/// (D6 canonical challenge field).
 #[derive(Clone, Debug)]
 pub struct SpartanProof {
-    pub outer: Vec<Vec<K>>,
-    pub v: [K; 3],
-    pub inner: Vec<Vec<K>>,
-    pub v_w: K,
+    pub outer: Vec<Vec<F256>>,
+    pub v: [F256; 3],
+    pub inner: Vec<Vec<F256>>,
+    pub v_w: F256,
 }
 
-/// Output virtual evaluation claim on w at point ry[1..].
+/// Output virtual evaluation claim on w at point ry[1..] (F256).
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct SpartanClaim {
-    pub point: Vec<K>,
-    pub value: K,
+    pub point: Vec<F256>,
+    pub value: F256,
 }
 
 impl R1cs {
@@ -134,18 +136,18 @@ impl R1cs {
         (0..self.m()).all(|i| az[i] * bz[i] == cz[i])
     }
 
-    /// MLE of matrix `which` at (rrow, rcol).
-    pub fn eval_m(&self, which: Mat, rrow: &[K], rcol: &[K]) -> K {
-        self.mat(which).eval(rrow, rcol)
+    /// MLE of matrix `which` at the F256 point (rrow, rcol).
+    pub fn eval_m(&self, which: Mat, rrow: &[F256], rcol: &[F256]) -> F256 {
+        self.mat(which).eval256(rrow, rcol)
     }
 
-    /// Folded column table of matrix `which` at rrow.
-    pub fn eval_row_fold(&self, which: Mat, rrow: &[K]) -> Vec<K> {
-        self.mat(which).eval_row_fold(rrow)
+    /// Folded column table of matrix `which` at the F256 point rrow.
+    pub fn eval_row_fold(&self, which: Mat, rrow: &[F256]) -> Vec<F256> {
+        self.mat(which).eval_row_fold256(rrow)
     }
 
-    /// (A + r*B + r^2*C)(rrow, y) as a table over columns.
-    pub fn batched_row_fold(&self, rrow: &[K], r: K) -> Vec<K> {
+    /// (A + r*B + r^2*C)(rrow, y) as a table over columns (F256).
+    pub fn batched_row_fold(&self, rrow: &[F256], r: F256) -> Vec<F256> {
         let af = self.eval_row_fold(Mat::A, rrow);
         let bf = self.eval_row_fold(Mat::B, rrow);
         let cf = self.eval_row_fold(Mat::C, rrow);
@@ -168,24 +170,28 @@ impl R1cs {
         }
         let log_m = self.log_m;
         // Step 1: tau.
-        let tau: Vec<K> = (0..log_m)
-            .map(|_| ts.challenge_field(dom::SPARTAN_TAU))
+        let tau: Vec<F256> = (0..log_m)
+            .map(|_| ts.challenge_field256(dom::SPARTAN_TAU))
             .collect();
         let z = self.z_table(w, x);
         let az = self.a.matvec(&z);
         let bz = self.b.matvec(&z);
         let cz = self.c.matvec(&z);
-        let eqt = eq_table(&tau);
+        let eqt = eq_table256(&tau);
         // Step 2: outer sum-check for sum_x eq(tau,x)*(Az*Bz - Cz) = 0,
-        // products [[Az,Bz,eq],[Cz,eq]], degree 3.
+        // products [[Az,Bz,eq],[Cz,eq]], degree 3. Tables embed to F256; eq
+        // is native F256 (challenges are F256 by D6).
         // Note: for a cheating prover the outer claim 0 may be false; the
         // protocol runs mechanically and the verifier rejects.
-        let mut eng = SumcheckBuilder::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
+        let mut eng = SumcheckBuilder::new256(vec![
+            vec![embed_table(&az), embed_table(&bz), eqt.clone()],
+            vec![embed_table(&cz), eqt],
+        ]);
         let mut outer = Vec::with_capacity(log_m);
         let mut rx = Vec::with_capacity(log_m);
         for _ in 0..log_m {
             outer.push(eng.round_polynomial());
-            let r = ts.challenge_field(dom::SPARTAN_OUTER);
+            let r = ts.challenge_field256(dom::SPARTAN_OUTER);
             eng.bind(r);
             rx.push(r);
         }
@@ -199,28 +205,28 @@ impl R1cs {
             let az2 = self.a.matvec(&z);
             let bz2 = self.b.matvec(&z);
             let cz2 = self.c.matvec(&z);
-            debug_assert_eq!(v[0], mle_eval(&az2, &rx));
-            debug_assert_eq!(v[1], mle_eval(&bz2, &rx));
-            debug_assert_eq!(v[2], mle_eval(&cz2, &rx));
+            debug_assert_eq!(v[0], mle_eval256(&az2, &rx));
+            debug_assert_eq!(v[1], mle_eval256(&bz2, &rx));
+            debug_assert_eq!(v[2], mle_eval256(&cz2, &rx));
         }
         // Step 4: r; c = vA + r*vB + r^2*vC.
-        let r = ts.challenge_field(dom::SPARTAN_R);
+        let r = ts.challenge_field256(dom::SPARTAN_R);
         let c = v[0] + r * v[1] + r.square() * v[2];
         // Step 5: inner sum-check h(y) = (A + r*B + r^2*C)(rx,y) * z(y) = c,
         // degree 2.
         let m_fold = self.batched_row_fold(&rx, r);
-        let mut eng2 = SumcheckBuilder::new(vec![vec![m_fold, z]]);
+        let mut eng2 = SumcheckBuilder::new256(vec![vec![m_fold, embed_table(&z)]]);
         debug_assert_eq!(eng2.total(), c);
         let mut inner = Vec::with_capacity(log_m);
         let mut ry = Vec::with_capacity(log_m);
         for _ in 0..log_m {
             inner.push(eng2.round_polynomial());
-            let rc = ts.challenge_field(dom::SPARTAN_INNER);
+            let rc = ts.challenge_field256(dom::SPARTAN_INNER);
             eng2.bind(rc);
             ry.push(rc);
         }
         // Step 6: vw = w_MLE(ry[1..]).
-        let v_w = mle_eval(w, &ry[1..]);
+        let v_w = mle_eval256(w, &ry[1..]);
         Ok(SpartanProof {
             outer,
             v,
@@ -243,21 +249,21 @@ impl R1cs {
         if proof.outer.len() != log_m || proof.inner.len() != log_m {
             return Err(SpartanError::BadShape);
         }
-        let tau: Vec<K> = (0..log_m)
-            .map(|_| ts.challenge_field(dom::SPARTAN_TAU))
+        let tau: Vec<F256> = (0..log_m)
+            .map(|_| ts.challenge_field256(dom::SPARTAN_TAU))
             .collect();
-        let mut sv = SumcheckVerifier::new(K::ZERO, log_m);
+        let mut sv = SumcheckVerifier::new(F256::ZERO, log_m);
         for p in &proof.outer {
             sv.round_with(&mut ScBridge { inner: ts }, dom::SPARTAN_OUTER, p, 3)?;
         }
         let rx = sv.challenges.clone();
         let e = sv.running_claim();
         // Step 3: e = eq(tau, rx) * (vA*vB - vC).
-        let eq_tr = eq_points(&tau, &rx);
+        let eq_tr = eq_points256(&tau, &rx);
         if e != eq_tr * (proof.v[0] * proof.v[1] - proof.v[2]) {
             return Err(SpartanError::OuterTerminalMismatch);
         }
-        let r = ts.challenge_field(dom::SPARTAN_R);
+        let r = ts.challenge_field256(dom::SPARTAN_R);
         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
         let mut sv2 = SumcheckVerifier::new(c, log_m);
         for p in &proof.inner {
@@ -270,8 +276,8 @@ impl R1cs {
         let matf = self.eval_m(Mat::A, &rx, &ry)
             + r * self.eval_m(Mat::B, &rx, &ry)
             + r.square() * self.eval_m(Mat::C, &rx, &ry);
-        let vx = mle_eval(&self.one_x_table(x), &ry[1..]);
-        let vz = (K::ONE - ry[0]) * proof.v_w + ry[0] * vx;
+        let vx = mle_eval256(&self.one_x_table(x), &ry[1..]);
+        let vz = (F256::ONE - ry[0]) * proof.v_w + ry[0] * vx;
         if e2 != matf * vz {
             return Err(SpartanError::InnerTerminalMismatch);
         }
@@ -287,18 +293,23 @@ mod tests {
     use super::*;
     use crate::XorShift;
     use mfield::K as F;
+    use mfield::tower256::F256;
 
-    /// Recording wrapper so tests can inspect the challenge stream.
+    /// Recording wrapper so tests can inspect the F256 challenge stream.
     struct Rec<S> {
         inner: S,
-        log: Vec<F>,
+        log: Vec<F256>,
     }
     impl<S: ChallengeSource> ChallengeSource for Rec<S> {
     fn absorb_fields(&mut self, dom: u32, vals: &[K]) {
         self.inner.absorb_fields(dom, vals)
     }
         fn challenge_field(&mut self, dom: u32) -> F {
-            let k = self.inner.challenge_field(dom);
+            self.inner.challenge_field(dom)
+        }
+
+        fn challenge_field256(&mut self, dom: u32) -> F256 {
+            let k = self.inner.challenge_field256(dom);
             self.log.push(k);
             k
         }
@@ -308,10 +319,17 @@ mod tests {
         F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
     }
 
-    /// Evaluate a coefficient-form round polynomial at X = x.
-    fn eval_coeffs(coeffs: &[F], x: F) -> F {
-        let mut acc = F::ZERO;
-        let mut xp = F::ONE;
+    fn rand_f256(rng: &mut XorShift) -> F256 {
+        F256 {
+            lo: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+            hi: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+        }
+    }
+
+    /// Evaluate an F256 coefficient-form round polynomial at X = x.
+    fn eval_coeffs(coeffs: &[F256], x: F256) -> F256 {
+        let mut acc = F256::ZERO;
+        let mut xp = F256::ONE;
         for &c in coeffs {
             acc = acc + c * xp;
             xp = xp * x;
@@ -319,12 +337,13 @@ mod tests {
         acc
     }
 
-    /// Assert a coefficient-form round message equals the independently
-    /// computed evaluations p(0..=deg) (a deg <= 3 poly is determined by them).
-    fn assert_round_msg(coeffs: &[F], evals: &[F], what: &str) {
+    /// Assert an F256 coefficient-form round message equals the
+    /// independently computed evaluations p(0..=deg) (a deg <= 3 poly is
+    /// determined by them).
+    fn assert_round_msg(coeffs: &[F256], evals: &[F256], what: &str) {
         assert_eq!(coeffs.len(), evals.len(), "{what} length");
         for (j, &e) in evals.iter().enumerate() {
-            let xj = F::from_u64(j as u64);
+            let xj = F256::from_k(F::from_u64(j as u64));
             assert_eq!(eval_coeffs(coeffs, xj), e, "{what} at X={j}");
         }
     }
@@ -359,7 +378,7 @@ mod tests {
         for seed in 0..8u64 {
             let claim = prove_verify(&r, &w, &x, seed);
             assert_eq!(claim.point.len(), r.log_m - 1);
-            assert_eq!(claim.value, mle_eval(&w, &claim.point));
+            assert_eq!(claim.value, mle_eval256(&w, &claim.point));
         }
     }
 
@@ -383,7 +402,10 @@ mod tests {
             let mut ts = XorShift::new(11);
             r.verify(&mut ts, &x, &p).is_err()
         };
-        let d = F(0x1234_5678_9abc_def0_1111_2222_3333_4444);
+        let d = F256 {
+            lo: F(0x1234_5678_9abc_def0_1111_2222_3333_4444),
+            hi: F(0x9999_8888_7777_6666_5555_4444_3333_2222),
+        };
         // Tamper each outer round message coefficient.
         for i in 0..pf.outer.len() {
             for j in 0..pf.outer[i].len() {
@@ -464,16 +486,16 @@ mod tests {
                 assert!(r.sat(&w, &x), "instance not satisfied");
                 let claim = prove_verify(&r, &w, &x, seed + 7);
                 assert_eq!(claim.point.len(), log_m - 1);
-                assert_eq!(claim.value, mle_eval(&w, &claim.point));
+                assert_eq!(claim.value, mle_eval256(&w, &claim.point));
                 // Tamper a middle outer coefficient.
                 let mut ts = XorShift::new(seed + 7);
                 let mut pf = r.prove(&mut ts, &w, &x).unwrap();
                 let mid = pf.outer.len() / 2;
-                pf.outer[mid][2] = pf.outer[mid][2] + F(0xdead_beef);
+                pf.outer[mid][2] = pf.outer[mid][2] + F256::from_k(F(0xdead_beef));
                 let mut ts = XorShift::new(seed + 7);
                 assert!(r.verify(&mut ts, &x, &pf).is_err());
                 // Tamper the witness claim.
-                pf.v_w = pf.v_w + F(1);
+                pf.v_w = pf.v_w + F256::ONE;
                 let mut ts = XorShift::new(seed + 7);
                 assert!(r.verify(&mut ts, &x, &pf).is_err());
             }
@@ -500,19 +522,19 @@ mod tests {
         let ry = &draws[2 * lm + 1..];
 
         let z = r.z_table(&w, &x);
-        let az = r.a.matvec(&z);
-        let bz = r.b.matvec(&z);
-        let cz = r.c.matvec(&z);
-        let eqt = mpoly::eq_table(tau);
+        let az = embed_table(&r.a.matvec(&z));
+        let bz = embed_table(&r.b.matvec(&z));
+        let cz = embed_table(&r.c.matvec(&z));
+        let eqt = eq_table256(tau);
         let n = r.m();
 
         // Outer round-1 message, degree 3, recomputed directly: p(j) = sum
         // over the remaining cube with var0 bound to the field element j.
         let mut outer_evals = Vec::new();
         for j in 0..=3u64 {
-            let xj = F::from_u64(j);
-            let om = F::ONE - xj;
-            let mut acc = F::ZERO;
+            let xj = F256::from_k(F::from_u64(j));
+            let om = F256::ONE - xj;
+            let mut acc = F256::ZERO;
             for i in 0..n / 2 {
                 let azj = az[2 * i] * om + az[2 * i + 1] * xj;
                 let bzj = bz[2 * i] * om + bz[2 * i + 1] * xj;
@@ -524,26 +546,27 @@ mod tests {
         }
         assert_round_msg(&pf.outer[0], &outer_evals, "outer round 1");
         // Outer total is 0 (satisfiable) by direct cube sum.
-        let total: F = (0..n)
+        let total: F256 = (0..n)
             .map(|i| eqt[i] * (az[i] * bz[i] - cz[i]))
-            .fold(F::ZERO, |s, v| s + v);
-        assert_eq!(total, F::ZERO);
+            .fold(F256::ZERO, |s, v| s + v);
+        assert_eq!(total, F256::ZERO);
 
         // Terminals equal direct MLE evaluations of Az, Bz, Cz at rx.
-        assert_eq!(pf.v[0], mle_eval(&az, rx));
-        assert_eq!(pf.v[1], mle_eval(&bz, rx));
-        assert_eq!(pf.v[2], mle_eval(&cz, rx));
+        assert_eq!(pf.v[0], mle_eval256(&r.a.matvec(&z), rx));
+        assert_eq!(pf.v[1], mle_eval256(&r.b.matvec(&z), rx));
+        assert_eq!(pf.v[2], mle_eval256(&r.c.matvec(&z), rx));
 
         // Inner round-1 message, degree 2, recomputed directly.
         let m_fold = r.batched_row_fold(rx, rbatch);
+        let z_e = embed_table(&z);
         let mut inner_evals = Vec::new();
         for j in 0..=2u64 {
-            let xj = F::from_u64(j);
-            let om = F::ONE - xj;
-            let mut acc = F::ZERO;
+            let xj = F256::from_k(F::from_u64(j));
+            let om = F256::ONE - xj;
+            let mut acc = F256::ZERO;
             for i in 0..n / 2 {
                 let mj = m_fold[2 * i] * om + m_fold[2 * i + 1] * xj;
-                let zj = z[2 * i] * om + z[2 * i + 1] * xj;
+                let zj = z_e[2 * i] * om + z_e[2 * i + 1] * xj;
                 acc = acc + mj * zj;
             }
             inner_evals.push(acc);
@@ -551,10 +574,10 @@ mod tests {
         assert_round_msg(&pf.inner[0], &inner_evals, "inner round 1");
         // Inner total equals c = vA + r*vB + r^2*vC by direct cube sum.
         let c_expect = pf.v[0] + rbatch * pf.v[1] + rbatch.square() * pf.v[2];
-        let inner_total: F = (0..n).map(|i| m_fold[i] * z[i]).fold(F::ZERO, |s, v| s + v);
+        let inner_total: F256 = (0..n).map(|i| m_fold[i] * z_e[i]).fold(F256::ZERO, |s, v| s + v);
         assert_eq!(inner_total, c_expect);
         // Witness claim.
-        assert_eq!(pf.v_w, mle_eval(&w, &ry[1..]));
+        assert_eq!(pf.v_w, mle_eval256(&w, &ry[1..]));
     }
 
     #[test]
@@ -566,8 +589,8 @@ mod tests {
         let m = r.m();
         let mut rng = XorShift::new(33);
         for _ in 0..4 {
-            let rrow: Vec<F> = (0..log_m).map(|_| rand_k(&mut rng)).collect();
-            let rcol: Vec<F> = (0..log_m).map(|_| rand_k(&mut rng)).collect();
+            let rrow: Vec<F256> = (0..log_m).map(|_| rand_f256(&mut rng)).collect();
+            let rcol: Vec<F256> = (0..log_m).map(|_| rand_f256(&mut rng)).collect();
             let mut point = rrow.clone();
             point.extend_from_slice(&rcol);
             for which in MATS {
@@ -577,8 +600,8 @@ mod tests {
                     flat[(row as usize) | ((col as usize) << log_m)] =
                         flat[(row as usize) | ((col as usize) << log_m)] + v;
                 }
-                assert_eq!(mat.eval(&rrow, &rcol), mle_eval(&flat, &point));
-                let fold = mat.eval_row_fold(&rrow);
+                assert_eq!(mat.eval256(&rrow, &rcol), mle_eval256(&flat, &point));
+                let fold = mat.eval_row_fold256(&rrow);
                 for c in 0..m {
                     let coltab: Vec<F> = (0..m)
                         .map(|row| {
@@ -589,7 +612,7 @@ mod tests {
                                 .fold(F::ZERO, |s, v| s + v)
                         })
                         .collect();
-                    assert_eq!(fold[c], mle_eval(&coltab, &rrow));
+                    assert_eq!(fold[c], mle_eval256(&coltab, &rrow));
                 }
             }
         }
@@ -625,9 +648,17 @@ mod prop_tests {
     use super::*;
     use crate::XorShift;
     use mfield::K as F;
+    use mfield::tower256::F256;
 
     fn rand_k(rng: &mut XorShift) -> F {
         F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
+    }
+
+    fn rand_f256(rng: &mut XorShift) -> F256 {
+        F256 {
+            lo: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+            hi: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)),
+        }
     }
 
     /// Property: for many random instances and random single-element tamperings
@@ -666,7 +697,7 @@ mod prop_tests {
             let mut ts = XorShift::new(seed);
             let pf = r.prove(&mut ts, &w, &x).unwrap();
             // Random single-field tamper at a random proof position.
-            let delta = rand_k(&mut rng);
+            let delta = rand_f256(&mut rng);
             let mut bad = pf.clone();
             let choice = rng.next_u64() % 5;
             match choice {
@@ -691,7 +722,7 @@ mod prop_tests {
                     bad.outer[0][1] = bad.outer[0][1] + delta;
                 }
             }
-            assert!(delta != F::ZERO || choice == 4);
+            assert!(delta != F256::ZERO || choice == 4);
             let mut ts = XorShift::new(seed);
             assert!(
                 r.verify(&mut ts, &x, &bad).is_err(),
@@ -703,7 +734,7 @@ mod prop_tests {
             let mut ts = XorShift::new(seed);
             assert_eq!(r.verify(&mut ts, &x, &short), Err(SpartanError::BadShape));
             let mut long = pf.clone();
-            long.inner.push(vec![F::ZERO; 3]);
+            long.inner.push(vec![F256::ZERO; 3]);
             let mut ts = XorShift::new(seed);
             assert_eq!(r.verify(&mut ts, &x, &long), Err(SpartanError::BadShape));
         }

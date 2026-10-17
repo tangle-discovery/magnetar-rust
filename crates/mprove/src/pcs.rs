@@ -148,7 +148,7 @@ pub fn vs_claim_to_component(
     codes: &[u32],
     log_t: u32,
     claim: &mpoly::VirtualClaim,
-) -> Result<(usize, Vec<K>, K), String> {
+ ) -> Result<(usize, Vec<K>, K), String> {
     let code = match claim.poly {
         PolyId::Segment(c) => c,
         other => return Err(format!("not a segment claim: {other:?}")),
@@ -160,10 +160,20 @@ pub fn vs_claim_to_component(
     let s = log_t as usize;
     let rinst = &claim.point[..s];
     let rcol = &claim.point[s..];
+    // Claims are F256-valued post-D6; the mosaic/PCS stack consumes K tables,
+    // so project: the point low-halves (all real challenge points here have
+    // K-valued coordinates by construction of the K-stage draws) and the
+    // value via to_k (an honest F128 value only when hi == 0; the stages'
+    // claim values are K-table evaluations, so this holds; if not, error).
     let mut r = Vec::with_capacity(claim.point.len());
-    r.extend_from_slice(rcol);
-    r.extend_from_slice(rinst);
-    Ok((i, r, claim.value))
+    for c in rcol.iter().chain(rinst.iter()) {
+        r.push(c.to_k().ok_or("claim point coordinate outside F128")?);
+    }
+    let v = claim
+        .value
+        .to_k()
+        .ok_or("claim value outside F128 (unexpected for K-table evaluations)")?;
+    Ok((i, r, v))
 }
 
 /// The full PCS argument payload (SECTION_MOSAIC body).

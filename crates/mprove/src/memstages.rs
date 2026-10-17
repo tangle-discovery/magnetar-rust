@@ -286,6 +286,9 @@ impl msumcheck::ChallengeSource for TsBridge<'_> {
     fn challenge_field(&mut self, domv: u32) -> K {
         self.0.challenge_field(domv)
     }
+    fn challenge_field256(&mut self, domv: u32) -> mfield::tower256::F256 {
+        self.0.challenge_field256(domv)
+    }
 }
 
 pub fn sc_prove(
@@ -312,7 +315,15 @@ pub fn sc_prove(
                 .collect();
             panic!("sumcheck prove ({} vars): {e:?} factor lens {lens:?}", spec.num_vars)
         });
-    let flat: Vec<K> = finals.iter().flatten().copied().collect();
+    // STAGED(F256): msumcheck now returns F256 rounds/finals. Until the
+    // mpcs boundary accepts F256 points (pcs lead; see core questions Q4),
+    // the stage layer projects to K when the value/point is F128-valued and
+    // ERRORS otherwise — never silently truncates.
+    let flat: Vec<K> = finals
+        .iter()
+        .flatten()
+        .map(|&v| v.to_k().expect("STAGED(F256): stage final outside F128"))
+        .collect();
     let rho = rec.chal.clone();
     let mut claims = Vec::new();
     let mut fi = 0usize;
@@ -331,7 +342,15 @@ pub fn sc_prove(
             fi += 1;
         }
     }
-    (ScProof { rounds, finals: flat }, claims)
+    let rounds_k: Vec<Vec<K>> = rounds
+        .iter()
+        .map(|rp| {
+            rp.iter()
+                .map(|&v| v.to_k().expect("STAGED(F256): round coeff outside F128"))
+                .collect()
+        })
+        .collect();
+    (ScProof { rounds: rounds_k, finals: flat }, claims)
 }
 
 /// Bridge that records the challenges it draws (prover-side claim points).
@@ -345,6 +364,16 @@ impl msumcheck::ChallengeSource for RecordingBridge<'_> {
         let v = self.ts.challenge_field(domv);
         if domv == self.dom {
             self.chal.push(v);
+        }
+        v
+    }
+    fn challenge_field256(&mut self, domv: u32) -> mfield::tower256::F256 {
+        // The recorder tracks K-challenge streams; an F256 draw on this
+        // bridge records the low half (memstages stages still consume K
+        // challenges; this satisfies the trait for compile compatibility).
+        let v = self.ts.challenge_field256(domv);
+        if domv == self.dom {
+            self.chal.push(v.to_k().unwrap_or(K::ZERO));
         }
         v
     }
@@ -390,11 +419,21 @@ pub fn sc_verify(
         }
         rebuilt = rebuilt + acc;
     }
+    // STAGED(F256): reconstruct the F256 round polys from the K wire form
+    // (they are F128-valued by the staged projection above) and drive the
+    // F256-native verifier; challenges are drawn as F256 by the bridge.
+    let rounds_f: Vec<Vec<mfield::tower256::F256>> = proof
+        .rounds
+        .iter()
+        .map(|rp| rp.iter().map(|&v| mfield::tower256::F256::from_k(v)).collect())
+        .collect();
+    let rebuilt_f = mfield::tower256::F256::from_k(rebuilt);
+    let claim_f = mfield::tower256::F256::from_k(claim);
     let rho = msumcheck::verify(
-        claim,
-        &proof.rounds,
+        claim_f,
+        &rounds_f,
         max_deg,
-        rebuilt,
+        rebuilt_f,
         &mut TsBridge(ts),
         domv,
     )
@@ -409,7 +448,8 @@ pub fn sc_verify(
             if matches!(k, FacKind::Public) {
                 let tab = &public_tabs[pi];
                 pi += 1;
-                if mle_eval(tab, &rho) != v {
+                let rho_k: Vec<K> = rho.iter().map(|&x| x.to_k().expect("STAGED(F256): rho outside F128")).collect();
+                if mle_eval(tab, &rho_k) != v {
                     return Err(format!(
                         "public factor final mismatch (public #{pi}, tab len {}, rho {})",
                         tab.len(),
@@ -422,11 +462,18 @@ pub fn sc_verify(
     let mut claims: Vec<(u32, Vec<K>, K)> = base_occ
         .into_iter()
         .map(|(code, pos, idx)| {
-            let pt: Vec<K> = pos.iter().map(|&p| rho[p]).collect();
+            let pt: Vec<K> = pos.iter().map(|&p| rho[p].to_k().expect("STAGED(F256): rho outside F128")).collect();
             (code, pt, proof.finals[idx])
         })
         .collect();
-    Ok((rho, claims))
+    // STAGED(F256): callers still want K-shaped rho; the projection FAILS
+    // LOUDLY when a true F256 challenge falls outside F128 (expected ~always
+    // for random F256 draws) — the sound fix is the mpcs F256 boundary (Q4).
+    let rho_k: Vec<K> = rho
+        .iter()
+        .map(|&x| x.to_k().expect("STAGED(F256): rho outside F128 (mpcs F256 boundary pending, Q4)"))
+        .collect();
+    Ok((rho_k, claims))
 }
 
 // ---------------- the tape stage ----------------

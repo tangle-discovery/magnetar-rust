@@ -1,6 +1,7 @@
 //! Black-box integration tests for the public mspartan API, including the
 //! mhash::Transcript cross-test (ChallengeSource impl).
 
+use mfield::tower256::F256;
 use mfield::K;
 use mpoly;
 use mspartan::r1cs::SparseMat;
@@ -53,6 +54,18 @@ impl ChallengeSource for TsXor {
         let b = self.next_u64().rotate_left(17);
         K((a as u128) | ((b as u128) << 64))
     }
+
+    fn challenge_field256(&mut self, dom: u32) -> F256 {
+        self.ctr = self.ctr.wrapping_add(1);
+        let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
+        let b = self.next_u64().rotate_left(17);
+        let c = self.next_u64() ^ (dom as u64).rotate_left(16);
+        let d = self.next_u64().rotate_left(23);
+        F256 {
+            lo: K((a as u128) | ((b as u128) << 64)),
+            hi: K((c as u128) | ((d as u128) << 64)),
+        }
+    }
 }
 
 /// 4x4 toy system: row 0 booleanity w0*w0 = w0, row 1 (w0+w1)*1 = x0.
@@ -76,19 +89,19 @@ fn public_api_r1cs_roundtrip_and_tamper() {
     assert_eq!(claim.value, pf.v_w);
     // Tamper: every category of round message rejects.
     let mut bad = pf.clone();
-    bad.outer[0][1] = bad.outer[0][1] + K(7);
+    bad.outer[0][1] = bad.outer[0][1] + F256::from_k(K(7));
     let mut ts = TsXor::new(1);
     assert!(r.verify(&mut ts, &x, &bad).is_err());
     let mut bad = pf.clone();
-    bad.v[2] = bad.v[2] + K(7);
+    bad.v[2] = bad.v[2] + F256::from_k(K(7));
     let mut ts = TsXor::new(1);
     assert!(r.verify(&mut ts, &x, &bad).is_err());
     let mut bad = pf.clone();
-    bad.inner[1][0] = bad.inner[1][0] + K(7);
+    bad.inner[1][0] = bad.inner[1][0] + F256::from_k(K(7));
     let mut ts = TsXor::new(1);
     assert!(r.verify(&mut ts, &x, &bad).is_err());
     let mut bad = pf;
-    bad.v_w = bad.v_w + K(7);
+    bad.v_w = bad.v_w + F256::from_k(K(7));
     let mut ts = TsXor::new(1);
     assert!(r.verify(&mut ts, &x, &bad).is_err());
 }
@@ -153,7 +166,7 @@ fn simd_public_roundtrip_with_random_structure() {
     let claim = simd.verify(&mut ts, &x_rows, &pf).unwrap();
     assert_eq!(claim.value, pf.v_w);
     let mut bad = pf.clone();
-    bad.outer[2][3] = bad.outer[2][3] + K(9);
+    bad.outer[2][3] = bad.outer[2][3] + F256::from_k(K(9));
     let mut ts = TsXor::new(2);
     assert!(simd.verify(&mut ts, &x_rows, &bad).is_err());
 }
@@ -309,11 +322,11 @@ fn virtual_public_roundtrip() {
                 flat[u | (l << log_q)] = w_rows[u][layout.column(i, l)];
             }
         }
-        assert_eq!(claim.value, mpoly::mle_eval(&flat, &claim.point));
+        assert_eq!(claim.value, mpoly::mle_eval256(&flat, &claim.point));
     }
     // Tamper one segment value.
     let mut bad = pf.clone();
-    bad.v_seg[0] = bad.v_seg[0] + K(11);
+    bad.v_seg[0] = bad.v_seg[0] + F256::from_k(K(11));
     let mut ts = TsXor::new(3);
     assert!(virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &bad).is_err());
 }
