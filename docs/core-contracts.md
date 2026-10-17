@@ -117,33 +117,37 @@ pub enum PolyId {
 ```rust
 use mfield::K; use mhash::Transcript;
 
-/// Proves sum_{b in {0,1}^v} PROD_i f_i(b) = c (optionally * eq(tau,b), optionally * g(b)).
-/// Factors are moved in; tables shrink as variables bind.
-pub struct SumcheckBuilder { /* holds factors + eq + optional g */ }
+/// Proves sum_{b in {0,1}^v} SUM_j PROD_i f_{j,i}(b) = c.
+/// Spartan outer is products [[Az,Bz,eq],[Cz,eq]]; inner is [[m_fold,z_fold]];
+/// eq-batching is [[eq_combined, G]]. Every protocol sumcheck is this shape.
+pub struct SumcheckBuilder { /* products of factor tables, all length 2^v */ }
 impl SumcheckBuilder {
-    /// factors: each length 2^v; eq: optional eq table length 2^v; g: optional table length 2^v
-    pub fn new(factors: Vec<Vec<K>>, eq: Option<Vec<K>>, g: Option<Vec<K>>) -> Self;
+    pub fn new(products: Vec<Vec<Vec<K>>>) -> Self;
     pub fn total(&self) -> K;                    // claimed sum c
-    pub fn num_rounds(&self) -> usize;
-    pub fn max_degree(&self) -> usize;           // factors.len() + eq.is_some() + g.is_some() (capped 3)
-    /// round polynomial coeffs [p(0), p(1)] evaluated over var0, or [p(0), p(1), p(2)] pattern:
-    /// returns coefficients c_j of the univariate poly in K[X] at X=0..deg (deg <= 5 supported).
+    pub fn num_rounds(&self) -> usize;           // log2(table len)
+    pub fn max_degree(&self) -> usize;           // max factors in any product (<= 5 supported)
+    /// Round polynomial coefficients [c_0..c_deg] of p(X) = SUM_b' SUM_j PROD_i f(...,X,...).
+    /// deg <= max_degree; verifier needs c_0..c_deg (evaluable at 0..deg).
     pub fn round_polynomial(&mut self) -> Vec<K>;
     pub fn bind(&mut self, r: K);
-    pub fn finish(self) -> Vec<Vec<K>>;          // final folded single-entry factors (final claims)
+    pub fn finish(self) -> Vec<Vec<K>>;          // per product, the single remaining factor claim
 }
 
 /// Verifier state machine driven round-by-round from the transcript.
-pub struct SumcheckVerifier { pub claimed_sum: K, rounds_left: usize, pub challenges: Vec<K>, prev_round: Vec<K> }
+pub struct SumcheckVerifier { pub claimed_sum: K, rounds_left: usize, pub challenges: Vec<K> }
 impl SumcheckVerifier {
     pub fn new(claimed_sum: K, num_rounds: usize) -> Self;
-    pub fn round(&mut self, ts: &mut Transcript, dom: u32, round_poly: &[K]) -> Result<K, SumcheckError>; // returns r_i; checks degree + running sum
-    pub fn final_check(&self, final_claims: &[K], claim_values: ...) -> Result<(), SumcheckError>;
+    /// Checks degree <= max_deg and SUM_j c_j == running sum, samples r_i, updates.
+    pub fn round(&mut self, ts: &mut Transcript, dom: u32, round_poly: &[K], max_deg: usize)
+        -> Result<K, SumcheckError>;
+    pub fn final_check(&self, rebuilt_final: K) -> Result<(), SumcheckError>;
 }
-pub enum SumcheckError { DegreeTooHigh, RoundSumMismatch, FinalMismatch, NotEnoughRounds }
+pub enum SumcheckError { DegreeTooHigh, RoundSumMismatch, FinalMismatch, BadShape }
 
-/// Deterministic parallel fold helper (fixed chunk order; identical output single/multi thread).
-pub fn par_map_tables(tables: &mut [&mut [K]], f: impl Fn(K) -> K + Sync);
+/// Deterministic parallel fold helpers (fixed chunk order; identical output
+/// single-thread vs multi-thread by construction).
+pub fn par_for(len: usize, threads: usize, f: impl Fn(usize) + Sync);
+pub fn par_bind_chunks(tables: &mut [&mut [K]], r: K, threads: usize);
 ```
 
 Prove/verify drivers used by mspartan/mprove compose these primitives directly against
