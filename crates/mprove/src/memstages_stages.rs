@@ -2932,3 +2932,545 @@ impl MosaicStageProof {
         false
     }
 }
+
+// ─── canonical wire serialization (stage-proof payloads) ─────────────────────
+//
+// Little-endian, length-prefixed, matching wire.rs field-element framing
+// (16-byte canonical K). The section headers themselves belong to wire.rs;
+// these methods give the CLIs the payload bytes per stage section.
+
+use crate::wire::{put_u32, SectionReader, WireError};
+
+fn put_k(b: &mut Vec<u8>, v: K) {
+    b.extend_from_slice(&FK(v).canonical_bytes());
+}
+
+fn put_ks(b: &mut Vec<u8>, vs: &[K]) {
+    for &v in vs {
+        put_k(b, v);
+    }
+}
+
+fn get_ks(r: &mut SectionReader, n: usize) -> Result<Vec<K>, WireError> {
+    // wire-input hygiene: every element is 16 bytes; refuse counts that
+    // cannot fit in the remaining section (prevents allocation DoS).
+    if n > (r.buf.len() - r.pos) / 16 {
+        return Err(WireError::BadLength);
+    }
+    Ok(r.fields(n)?.iter().map(|&x| x.0).collect())
+}
+
+fn put_sc(b: &mut Vec<u8>, sc: &SumcheckProof) {
+    put_u32(b, sc.rounds.len() as u32);
+    for r in &sc.rounds {
+        put_u32(b, r.0.len() as u32);
+        put_ks(b, &r.0);
+    }
+    put_u32(b, sc.claims.len() as u32);
+    for c in &sc.claims {
+        put_u32(b, c.id as u32);
+        put_k(b, c.value);
+    }
+}
+
+fn get_sc(rd: &mut SectionReader) -> Result<SumcheckProof, WireError> {
+    let nr = rd.u32()? as usize;
+    let mut rounds = Vec::new();
+    for _ in 0..nr {
+        let nc = rd.u32()? as usize;
+        rounds.push(RoundMsg(get_ks(rd, nc)?));
+    }
+    let ncl = rd.u32()? as usize;
+    let mut claims = Vec::new();
+    for _ in 0..ncl {
+        let id = rd.u32()? as usize;
+        let value = rd.field()?.0;
+        claims.push(TableClaim { id, value });
+    }
+    Ok(SumcheckProof { rounds, claims })
+}
+
+fn put_bound(b: &mut Vec<u8>, x: &BoundSc) {
+    put_sc(b, &x.sc);
+    put_u32(b, x.rho.len() as u32);
+    put_ks(b, &x.rho);
+}
+
+fn get_bound(rd: &mut SectionReader) -> Result<BoundSc, WireError> {
+    let sc = get_sc(rd)?;
+    let n = rd.u32()? as usize;
+    let rho = get_ks(rd, n)?;
+    Ok(BoundSc { sc, rho })
+}
+
+fn put_onehot(b: &mut Vec<u8>, x: &OnehotSc) {
+    put_bound(b, &x.sc);
+    put_u32(b, x.r.len() as u32);
+    put_ks(b, &x.r);
+    put_u32(b, x.r_prime.len() as u32);
+    put_ks(b, &x.r_prime);
+    put_k(b, x.big_c);
+}
+
+fn get_onehot(rd: &mut SectionReader) -> Result<OnehotSc, WireError> {
+    let sc = get_bound(rd)?;
+    let n1 = rd.u32()? as usize;
+    let rr = get_ks(rd, n1)?;
+    let n2 = rd.u32()? as usize;
+    let rp = get_ks(rd, n2)?;
+    let big_c = rd.field()?.0;
+    Ok(OnehotSc { sc, r: rr, r_prime: rp, big_c })
+}
+
+fn put_bitbind(b: &mut Vec<u8>, x: &BitBindSc) {
+    put_bound(b, &x.sc);
+    put_u32(b, x.gamma.len() as u32);
+    put_ks(b, &x.gamma);
+    put_u32(b, x.bits.len() as u32);
+    put_ks(b, &x.bits);
+}
+
+fn get_bitbind(rd: &mut SectionReader) -> Result<BitBindSc, WireError> {
+    let sc = get_bound(rd)?;
+    let n1 = rd.u32()? as usize;
+    let gamma = get_ks(rd, n1)?;
+    let n2 = rd.u32()? as usize;
+    let bits = get_ks(rd, n2)?;
+    Ok(BitBindSc { sc, gamma, bits })
+}
+
+/// Serialized payload = section body for the twist-regs/ram sections.
+pub fn twist_mem_to_bytes(p: &TwistMemProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, p.prior.len() as u32);
+    put_ks(&mut b, &p.prior);
+    put_u32(&mut b, p.i2.len() as u32);
+    for x in &p.i2 {
+        put_bound(&mut b, x);
+    }
+    put_bound(&mut b, &p.i3);
+    put_u32(&mut b, p.i1.len() as u32);
+    for x in &p.i1 {
+        put_bound(&mut b, x);
+    }
+    put_u32(&mut b, p.ram0_iota.len() as u32);
+    put_ks(&mut b, &p.ram0_iota);
+    if let Some(root) = p.ram0_cm {
+        put_u32(&mut b, 1);
+        b.extend_from_slice(&root);
+    } else {
+        put_u32(&mut b, 0);
+    }
+    put_u32(&mut b, p.r_o.len() as u32);
+    put_ks(&mut b, &p.r_o);
+    put_u32(&mut b, p.r_j.len() as u32);
+    put_ks(&mut b, &p.r_j);
+    put_u32(&mut b, p.incw_bits.len() as u32);
+    for bits in &p.incw_bits {
+        put_u32(&mut b, bits.len() as u32);
+        put_ks(&mut b, bits);
+    }
+    match &p.fresh {
+        Some((v, bits)) => {
+            put_u32(&mut b, 1);
+            put_k(&mut b, *v);
+            put_u32(&mut b, bits.len() as u32);
+            put_ks(&mut b, bits);
+        }
+        None => put_u32(&mut b, 0),
+    }
+    match &p.fresh_pts {
+        Some((a, c)) => {
+            put_u32(&mut b, 1);
+            put_u32(&mut b, a.len() as u32);
+            put_ks(&mut b, a);
+            put_u32(&mut b, c.len() as u32);
+            put_ks(&mut b, c);
+        }
+        None => put_u32(&mut b, 0),
+    }
+    put_u32(&mut b, p.onehot.len() as u32);
+    for ohs in &p.onehot {
+        put_u32(&mut b, ohs.len() as u32);
+        for oh in ohs {
+            put_onehot(&mut b, oh);
+        }
+    }
+    put_u32(&mut b, p.nonempty.len() as u32);
+    for nes in &p.nonempty {
+        put_u32(&mut b, nes.len() as u32);
+        for ne in nes {
+            put_bound(&mut b, ne);
+        }
+    }
+    put_u32(&mut b, p.bitbind.len() as u32);
+    for bb in &p.bitbind {
+        put_bitbind(&mut b, bb);
+    }
+    b
+}
+
+pub fn twist_mem_from_bytes(bytes: &[u8]) -> Result<TwistMemProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let np = r.u32()? as usize;
+    let prior = get_ks(&mut r, np)?;
+    let ni = r.u32()? as usize;
+    let mut i2 = Vec::new();
+    for _ in 0..ni {
+        i2.push(get_bound(&mut r)?);
+    }
+    let i3 = get_bound(&mut r)?;
+    let n1 = r.u32()? as usize;
+    let mut i1 = Vec::new();
+    for _ in 0..n1 {
+        i1.push(get_bound(&mut r)?);
+    }
+    let niota = r.u32()? as usize;
+    let ram0_iota = get_ks(&mut r, niota)?;
+    let has_cm = r.u32()?;
+    let ram0_cm = if has_cm == 1 {
+        Some(r.take(32)?.try_into().unwrap())
+    } else {
+        None
+    };
+    let no = r.u32()? as usize;
+    let r_o = get_ks(&mut r, no)?;
+    let nj = r.u32()? as usize;
+    let r_j = get_ks(&mut r, nj)?;
+    let nb = r.u32()? as usize;
+    let mut incw_bits = Vec::new();
+    for _ in 0..nb {
+        let n = r.u32()? as usize;
+        incw_bits.push(get_ks(&mut r, n)?);
+    }
+    let hf = r.u32()?;
+    let fresh = if hf == 1 {
+        let v = r.field()?.0;
+        let n = r.u32()? as usize;
+        Some((v, get_ks(&mut r, n)?))
+    } else {
+        None
+    };
+    let hfp = r.u32()?;
+    let fresh_pts = if hfp == 1 {
+        let na = r.u32()? as usize;
+        let a = get_ks(&mut r, na)?;
+        let nc = r.u32()? as usize;
+        let c = get_ks(&mut r, nc)?;
+        Some((a, c))
+    } else {
+        None
+    };
+    let noh = r.u32()? as usize;
+    let mut onehot = Vec::new();
+    for _ in 0..noh {
+        let n = r.u32()? as usize;
+        let mut ohs = Vec::with_capacity(n);
+        for _ in 0..n {
+            ohs.push(get_onehot(&mut r)?);
+        }
+        onehot.push(ohs);
+    }
+    let nne = r.u32()? as usize;
+    let mut nonempty = Vec::new();
+    for _ in 0..nne {
+        let n = r.u32()? as usize;
+        let mut nes = Vec::with_capacity(n);
+        for _ in 0..n {
+            nes.push(get_bound(&mut r)?);
+        }
+        nonempty.push(nes);
+    }
+    let nbb = r.u32()? as usize;
+    let mut bitbind = Vec::new();
+    for _ in 0..nbb {
+        bitbind.push(get_bitbind(&mut r)?);
+    }
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(TwistMemProof {
+        prior,
+        fresh_pts,
+        i2,
+        i3,
+        i1,
+        ram0_iota,
+        ram0_cm,
+        ram0_table: None,
+        r_o,
+        r_j,
+        incw_bits,
+        fresh,
+        onehot,
+        nonempty,
+        bitbind,
+    })
+}
+
+pub fn twist_tape_to_bytes(p: &TwistTapeProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_bound(&mut b, &p.final_sc);
+    put_u32(&mut b, p.inc_bits.len() as u32);
+    put_ks(&mut b, &p.inc_bits);
+    put_u32(&mut b, p.onehot.len() as u32);
+    for oh in &p.onehot {
+        put_onehot(&mut b, oh);
+    }
+    put_u32(&mut b, p.nonempty.len() as u32);
+    for ne in &p.nonempty {
+        put_bound(&mut b, ne);
+    }
+    put_bound(&mut b, &p.placing);
+    put_u32(&mut b, p.seg_bits.len() as u32);
+    put_ks(&mut b, &p.seg_bits);
+    put_u32(&mut b, p.tau.len() as u32);
+    put_ks(&mut b, &p.tau);
+    b
+}
+
+pub fn twist_tape_from_bytes(bytes: &[u8]) -> Result<TwistTapeProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let final_sc = get_bound(&mut r)?;
+    let n = r.u32()? as usize;
+    let inc_bits = get_ks(&mut r, n)?;
+    let noh = r.u32()? as usize;
+    let mut onehot = Vec::new();
+    for _ in 0..noh {
+        onehot.push(get_onehot(&mut r)?);
+    }
+    let nne = r.u32()? as usize;
+    let mut nonempty = Vec::new();
+    for _ in 0..nne {
+        nonempty.push(get_bound(&mut r)?);
+    }
+    let placing = get_bound(&mut r)?;
+    let nsb = r.u32()? as usize;
+    let seg_bits = get_ks(&mut r, nsb)?;
+    let nt = r.u32()? as usize;
+    let tau = get_ks(&mut r, nt)?;
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(TwistTapeProof { final_sc, inc_bits, onehot, nonempty, placing, seg_bits, tau })
+}
+
+pub fn twist_state_to_bytes(p: &TwistStateProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    b.extend_from_slice(&p.final_state.to_le_bytes());
+    put_u32(&mut b, p.inc_bits.len() as u32);
+    put_ks(&mut b, &p.inc_bits);
+    put_bound(&mut b, &p.sc);
+    b
+}
+
+pub fn twist_state_from_bytes(bytes: &[u8]) -> Result<TwistStateProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let final_state = u64::from_le_bytes(r.take(8)?.try_into().unwrap());
+    let n = r.u32()? as usize;
+    let inc_bits = get_ks(&mut r, n)?;
+    let sc = get_bound(&mut r)?;
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(TwistStateProof { final_state, inc_bits, sc })
+}
+
+pub fn router_shift_to_bytes(p: &RouterShiftProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_k(&mut b, p.claim);
+    put_bound(&mut b, &p.sc);
+    b
+}
+
+pub fn router_shift_from_bytes(bytes: &[u8]) -> Result<RouterShiftProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let claim = r.field()?.0;
+    let sc = get_bound(&mut r)?;
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(RouterShiftProof { claim, sc })
+}
+
+pub fn router_store_to_bytes(p: &RouterStoreProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_bound(&mut b, &p.sc);
+    put_ks(&mut b, &p.lb);
+    b
+}
+
+pub fn router_store_from_bytes(bytes: &[u8]) -> Result<RouterStoreProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let sc = get_bound(&mut r)?;
+    let lb = [r.field()?.0, r.field()?.0, r.field()?.0];
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(RouterStoreProof { sc, lb })
+}
+
+pub fn shout_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, p.claims.bits.len() as u32);
+    put_ks(&mut b, &p.claims.bits);
+    put_u32(&mut b, p.claims.values.len() as u32);
+    put_ks(&mut b, &p.claims.values);
+    put_k(&mut b, p.alpha0);
+    put_u32(&mut b, p.alpha.len() as u32);
+    put_ks(&mut b, &p.alpha);
+    put_u32(&mut b, p.gamma.len() as u32);
+    put_ks(&mut b, &p.gamma);
+    put_bound(&mut b, &p.sc);
+    put_u32(&mut b, p.rom_cols.len() as u32);
+    put_ks(&mut b, &p.rom_cols);
+    b
+}
+
+pub fn shout_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let n1 = r.u32()? as usize;
+    let bits = get_ks(&mut r, n1)?;
+    let n2 = r.u32()? as usize;
+    let values = get_ks(&mut r, n2)?;
+    let alpha0 = r.field()?.0;
+    let n3 = r.u32()? as usize;
+    let alpha = get_ks(&mut r, n3)?;
+    let n4 = r.u32()? as usize;
+    let gamma = get_ks(&mut r, n4)?;
+    let sc = get_bound(&mut r)?;
+    let n5 = r.u32()? as usize;
+    let rom_cols = get_ks(&mut r, n5)?;
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(ShoutStageProof {
+        claims: shout::ShoutClaims { bits, values },
+        alpha0,
+        alpha,
+        gamma,
+        sc,
+        rom_cols,
+    })
+}
+
+/// Mosaic payload: needs the LigeritoParams of the commitments (carried in
+/// the vk/proof header by the CLI) for eval-arg (de)serialization.
+pub fn mosaic_to_bytes(
+    p: &MosaicStageProof,
+    g_params: &LigeritoParams,
+    rom_params: &LigeritoParams,
+    ram0_params: &LigeritoParams,
+) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, p.comp_points.len() as u32);
+    for pt in &p.comp_points {
+        put_u32(&mut b, pt.len() as u32);
+        put_ks(&mut b, pt);
+    }
+    put_ks(&mut b, &p.comp_values);
+    put_u32(&mut b, p.batch.round_msgs.len() as u32);
+    for m in &p.batch.round_msgs {
+        for x in m {
+            put_k(&mut b, x.0);
+        }
+    }
+    put_k(&mut b, p.batch.v_G.0);
+    put_u32(&mut b, p.batch.r_G.len() as u32);
+    for x in &p.batch.r_G {
+        put_k(&mut b, x.0);
+    }
+    let rs_b = p.rs.to_bytes();
+    put_u32(&mut b, rs_b.len() as u32);
+    b.extend_from_slice(&rs_b);
+    let eg_b = p.eval_g.to_bytes(g_params);
+    put_u32(&mut b, eg_b.len() as u32);
+    b.extend_from_slice(&eg_b);
+    put_u32(&mut b, p.eval_rom.len() as u32);
+    for (pt, v, pf) in &p.eval_rom {
+        put_u32(&mut b, pt.len() as u32);
+        put_ks(&mut b, pt);
+        put_k(&mut b, *v);
+        let pb = pf.to_bytes(rom_params);
+        put_u32(&mut b, pb.len() as u32);
+        b.extend_from_slice(&pb);
+    }
+    put_u32(&mut b, p.eval_ram0.len() as u32);
+    for (pt, v, pf) in &p.eval_ram0 {
+        put_u32(&mut b, pt.len() as u32);
+        put_ks(&mut b, pt);
+        put_k(&mut b, *v);
+        let pb = pf.to_bytes(ram0_params);
+        put_u32(&mut b, pb.len() as u32);
+        b.extend_from_slice(&pb);
+    }
+    b
+}
+
+pub fn mosaic_from_bytes(
+    bytes: &[u8],
+    g_params: &LigeritoParams,
+    rom_params: &LigeritoParams,
+    ram0_params: &LigeritoParams,
+) -> Result<MosaicStageProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let npc = r.u32()? as usize;
+    let mut comp_points = Vec::new();
+    for _ in 0..npc {
+        let n = r.u32()? as usize;
+        comp_points.push(get_ks(&mut r, n)?);
+    }
+    let comp_values = get_ks(&mut r, npc)?;
+    let nrm = r.u32()? as usize;
+    let mut round_msgs = Vec::new();
+    for _ in 0..nrm {
+        round_msgs.push([
+            r.field()?,
+            r.field()?,
+            r.field()?,
+        ]);
+    }
+    let v_G = r.field()?;
+    let nrg = r.u32()? as usize;
+    let r_G = r.fields(nrg)?;
+    let rs_len = r.u32()? as usize;
+    let rs_bytes = r.take(rs_len)?;
+    let rs = RingSwitchProof::from_bytes(rs_bytes).ok_or(WireError::BadLength)?;
+    let eg_len = r.u32()? as usize;
+    let eg_bytes = r.take(eg_len)?;
+    let eval_g = LigeritoProof::from_bytes(eg_bytes, g_params).ok_or(WireError::BadLength)?;
+    let ner = r.u32()? as usize;
+    let mut eval_rom = Vec::new();
+    for _ in 0..ner {
+        let n = r.u32()? as usize;
+        let pt = get_ks(&mut r, n)?;
+        let v = r.field()?.0;
+        let pl = r.u32()? as usize;
+        let pb = r.take(pl)?;
+        let pf = LigeritoProof::from_bytes(pb, rom_params).ok_or(WireError::BadLength)?;
+        eval_rom.push((pt, v, pf));
+    }
+    let nea = r.u32()? as usize;
+    let mut eval_ram0 = Vec::new();
+    for _ in 0..nea {
+        let n = r.u32()? as usize;
+        let pt = get_ks(&mut r, n)?;
+        let v = r.field()?.0;
+        let pl = r.u32()? as usize;
+        let pb = r.take(pl)?;
+        let pf = LigeritoProof::from_bytes(pb, ram0_params).ok_or(WireError::BadLength)?;
+        eval_ram0.push((pt, v, pf));
+    }
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(MosaicStageProof {
+        comp_points,
+        comp_values,
+        batch: mosaic::BatchOutput { r_G, v_G, round_msgs },
+        rs,
+        eval_g,
+        eval_rom,
+        eval_ram0,
+    })
+}
