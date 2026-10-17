@@ -10,9 +10,9 @@ equals the achieved total; if < 120, say so there and here.
 
 | # | Reduction | Field | Rounds (at T=2^20 virt) | Max deg | Error | Paper ref |
 |---|-----------|-------|--------------------------|---------|-------|-----------|
-| 1 | Virtual Spartan: outer sum-check (bin) | K=GF(2^128) | log q + log m | 3 | | §5.3, Constr. 2 |
-| 2 | Virtual Spartan: outer sum-check (fld) | K | log q + log m | 3 | | §5.3 |
-| 3 | Virtual Spartan: batched inner sum-check | K | log m | 2 | | §5.3 |
+| 1 | Virtual Spartan: outer sum-check (bin) | K=GF(2^128) | log q + log m = 33 (q=2^20, m=2·2^12) | 3 | 3·33/2^128 = 2^-121.4 | §5.3, Constr. 2 |
+| 2 | Virtual Spartan: outer sum-check (fld) | K | 33 | 3 | 2^-121.4 | §5.3 |
+| 3 | Virtual Spartan: batched inner sum-check | K | log m = 13 | 2 | 2·13/2^128 = 2^-123.3 | §5.3 |
 | 4 | BinaryTwist registers (p=2) identities | K=GF(2^128) | (p+2)·(a+n) = 78 (a=6,d=1; 64 cells incl. tmp=32, D2) | 3 | (470 + 3·(4n+3w+2(w+n)))/\|K\| ≈ 2^-102.9 (see notes) | §4.4, Lemma 2.2; docs/MMEM.md §2 |
 | 5 | BinaryTwist RAM (p=1) identities | K | (p+2)·(a+n) = 132 (a=24,d=4) | 6 | ≈ 1.6·2^10/\|K\| + rows 7–8 | §4.4; docs/MMEM.md §2.2 |
 | 6 | BinaryTwist output tape (p=0) | K | a_t+n+3 + (a_t+n) ≈ 60 (a_t=17,d=2) | 3 | ≈ 2^6·6/\|K\|; final-memory binding exact (verifier folds M̂_final; append-only disjoint lanes ⇒ XOR = concatenation) | §4.4 (adaptation); docs/MMEM.md §2.3 |
@@ -61,6 +61,18 @@ Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
   bit-flip tamper rejection on every aux vector.
 
 Total ε_stat = Σ rows 1–13. Overall = ε_stat + ε_PCS (rows 14–15) + FS loss.
+
+## Honest total as of h+7 (core lead, from the table above)
+
+Rows 1-3 (landed engine, computed): 2^-120.7 combined. Rows 4-13 as filled by
+mmem/pcs: row 4 alone is ≈ 2^-102.9 at the stated parameters — the TOTAL today
+is dominated by it and is ~2^-102.4, NOT ≤ 2^-120. Options per this document's
+charter: fewer rounds/batching in row 4, the GF(2^256) tower escalation
+(mfield door documented), or declaring the reached level honestly in
+magnetar.json. This is the director's call; nothing in the current tree
+claims 120 achieved — the staged magnetar.json says "M1 staged execution
+audit" and must not change until this ledger says 120 (or the director
+declares the real number).
 
 ## Notes
 
@@ -218,3 +230,30 @@ provisional in layout.rs), or (iii) declare the reached level honestly in
 magnetar.json (≈ 119.9 bits at n = 24 under the sharpest counting). The
 n = 17 statement (238·2^−128 ≤ 2^−120) is unaffected; S = 64 and the dims
 schedule remain the optimal choices at every n either way.
+
+## D6 recompute (director decree, h+9.2): challenge field escalated to GF(2^256)
+
+Per D6 all Fiat-Shamir challenges and all sum-check arithmetic run over F256 =
+GF(2^256) (mfield tower step y^2+y+mu over GF(2^128), half-trace-checked
+irreducible; 32B LE serialization; SHA-256 full-digest challenges). Witness
+tables stay F128-valued (packing + Ligerito commitments unchanged; F128
+embeds canonically). Recomputed rows:
+
+- Rows 1-3 (VS): d·r/2^256 — 3·33/2^256 ≈ 2^-250.6 combined. NEGLIGIBLE.
+- Rows 4-11 (Twist/one-hot/addr/Router/Shout): every term is coeff·rounds/|K|;
+  at 2^256 all land between 2^-240 and 2^-247 (their coefficients are ≤ ~500,
+  rounds ≤ ~132). NEGLIGIBLE. (Row 6b state tape same form.)
+- Row 12 (Mosaic batch): 2ℓ/2^256 ≈ 2^-243. NEGLIGIBLE.
+- Row 13 (ring switch): (2ℓ'+2)/2^256 ≈ 2^-243. NEGLIGIBLE.
+- Row 14 (Ligerito eval arg): K-challenge terms now /2^256 ≈ 2^-248.6. NEGLIGIBLE.
+- Row 15 (RS proximity/binding): FIELD-SIZE INDEPENDENT: (R+1)·4^-S +
+  (R+1)·S·2^-128 with S = QUERIES = 64, R+1 ≈ 4-6 levels ⇒ ≈ 2^-125.5 +
+  2^-121.4 ≈ **2^-121.3** — now the DOMINANT term.
+- Row 16 (FS multiplier): ≤ N_ch/2^256 negligible; QROM loss constant additive.
+
+**Post-D6 total ≈ 2^-121.3 (PCS-bound).** PENDING per D6 item 3: pcs lead's
+independent confirmation that Ligerito rows clear 2^-120 with PROVEN bounds
+only at S=64 (their w3 registry check flagged n=24 worst-case 2^-119.3..-119.9
+at F128 including the K rows D6 removed; the residual RS term is the 2^-121.3
+above). security_bits in magnetar.json stays at the achieved level until that
+confirmation lands; 120 only then.
