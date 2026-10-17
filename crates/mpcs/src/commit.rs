@@ -92,14 +92,22 @@ pub fn set_encode_threads(n: usize) {
 
 fn worker_count(items: usize) -> usize {
     let cfg = ENCODE_THREADS.load(Ordering::SeqCst);
-    let t = if cfg == 0 {
-        std::thread::available_parallelism()
-            .map(|n| n.get())
-            .unwrap_or(1)
-    } else {
-        cfg
-    };
+    let t = if cfg == 0 { auto_threads() } else { cfg };
     t.min(items).max(1)
+}
+
+/// Automatic thread count: the available-parallelism quota capped at 12.
+/// Measured on the release box (16-logical-CPU cgroup quota, SMT): the encode
+/// stage is ~10% faster at 11-12 threads than at the full 16 because two
+/// workers per physical core contend; 12 is the sweet spot. Determinism is
+/// unaffected (fixed chunk order per element, disjoint writes).
+pub(crate) fn auto_threads() -> usize {
+    const CAP: usize = 12;
+    std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(1)
+        .min(CAP)
+        .max(1)
 }
 
 /// Run `f(start, end)` over fixed chunks covering 0..items, in order, on up to
