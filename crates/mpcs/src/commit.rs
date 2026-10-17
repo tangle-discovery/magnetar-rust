@@ -10,11 +10,12 @@
 use mfield::K;
 use mhash::{merkle_leaf, merkle_node, merkle_verify};
 
-/// Root over leaf DIGESTS (leaf i = merkle_leaf(i, row_i)); odd levels
-/// duplicate their last node. Matches mhash::merkle_verify's framing for
-/// arbitrary-length row values.
-fn digest_tree_root(digests: &[[u8; 32]]) -> [u8; 32] {
+/// All node levels of the digest tree, bottom-up: levels[0] = leaf digests,
+/// levels[i+1][j] = node(levels[i][2j], levels[i][2j+1]); odd levels duplicate
+/// their last node. levels.last() = [root].
+fn digest_tree_levels(digests: &[[u8; 32]]) -> Vec<Vec<[u8; 32]>> {
     assert!(!digests.is_empty(), "merkle tree needs at least one leaf");
+    let mut levels = Vec::new();
     let mut cur = digests.to_vec();
     while cur.len() > 1 {
         let mut next = Vec::with_capacity((cur.len() + 1) / 2);
@@ -25,33 +26,33 @@ fn digest_tree_root(digests: &[[u8; 32]]) -> [u8; 32] {
             next.push(merkle_node(&l, &r));
             i += 2;
         }
-        cur = next;
+        levels.push(std::mem::replace(&mut cur, next));
     }
-    cur[0]
+    levels.push(cur);
+    levels
+}
+
+/// Root over leaf DIGESTS (leaf i = merkle_leaf(i, row_i)); odd levels
+/// duplicate their last node. Matches mhash::merkle_verify's framing for
+/// arbitrary-length row values.
+fn digest_tree_root(digests: &[[u8; 32]]) -> [u8; 32] {
+    let levels = digest_tree_levels(digests);
+    levels.last().expect("nonempty")[0]
 }
 
 /// Sibling path (bottom-up) for `index` over leaf digests.
 fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
     assert!(index < digests.len(), "index out of range");
-    let mut path = Vec::new();
-    let mut cur = digests.to_vec();
+    let levels = digest_tree_levels(digests);
+    let mut path = Vec::with_capacity(levels.len());
     let mut idx = index;
-    while cur.len() > 1 {
+    for level in &levels[..levels.len() - 1] {
         let sib = if idx % 2 == 0 {
-            if idx + 1 < cur.len() { cur[idx + 1] } else { cur[idx] }
+            if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
         } else {
-            cur[idx - 1]
+            level[idx - 1]
         };
         path.push(sib);
-        let mut next = Vec::with_capacity((cur.len() + 1) / 2);
-        let mut i = 0;
-        while i < cur.len() {
-            let l = cur[i];
-            let r = if i + 1 < cur.len() { cur[i + 1] } else { cur[i] };
-            next.push(merkle_node(&l, &r));
-            i += 2;
-        }
-        cur = next;
         idx /= 2;
     }
     path
@@ -224,11 +225,22 @@ impl EncodedMatrix {
 
     /// Batched row opening: (row bytes, sibling path) per query index.
     pub fn open_rows(&self, queries: &[usize]) -> Vec<(Vec<u8>, Vec<[u8; 32]>)> {
+        let levels = digest_tree_levels(&self.leaves);
         queries
             .iter()
             .map(|&q| {
                 let rb = self.row_bytes(q);
-                let path = digest_tree_open(&self.leaves, q);
+                let mut path = Vec::with_capacity(levels.len() - 1);
+                let mut idx = q;
+                for level in &levels[..levels.len() - 1] {
+                    let sib = if idx % 2 == 0 {
+                        if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
+                    } else {
+                        level[idx - 1]
+                    };
+                    path.push(sib);
+                    idx /= 2;
+                }
                 (rb, path)
             })
             .collect()

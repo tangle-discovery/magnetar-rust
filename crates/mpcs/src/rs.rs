@@ -25,26 +25,38 @@ use crate::tower;
 /// Taylor-shift: P = Q(X^2) + X R(X^2) =>
 /// P(X+s) = [Q_s + s R_s](X^2) + X [R_s](X^2) with _s = shift by s^2.
 /// Shifting twice by s returns the original (involution).
+/// `scratch` must be at least as long as `c`; no allocations.
 pub(crate) fn poly_shift(c: &mut [K], s: K) {
+    if c.len() > 1 {
+        let mut tmp = vec![K::ZERO; c.len()];
+        shift_inplace(c, s, &mut tmp);
+    }
+}
+
+/// Allocation-free core of `poly_shift`: evens/odds are unshuffled into
+/// `tmp`, both halves are shifted recursively (using `c` as their scratch,
+/// which is dead after the unshuffle), then recombined into `c`.
+fn shift_inplace(c: &mut [K], s: K, tmp: &mut [K]) {
     let n = c.len();
+    debug_assert!(tmp.len() >= n);
     if n <= 1 {
         return;
     }
+    let h = n / 2;
     let s2 = s.mul(s);
-    // Strided halves: even positions = Q, odd positions = R.
-    {
-        let mut even: Vec<K> = (0..n / 2).map(|j| c[2 * j]).collect();
-        let mut odd: Vec<K> = (0..n / 2).map(|j| c[2 * j + 1]).collect();
-        poly_shift(&mut even, s2);
-        poly_shift(&mut odd, s2);
-        for j in 0..n / 2 {
-            c[2 * j] = even[j];
-            c[2 * j + 1] = odd[j];
-        }
+    for j in 0..h {
+        tmp[j] = c[2 * j];
+        tmp[h + j] = c[2 * j + 1];
     }
-    for j in 0..n / 2 {
-        // even' = Q_s + s * R_s ; odd' = R_s
-        c[2 * j] = c[2 * j] + c[2 * j + 1].mul(s);
+    let (lo, hi) = tmp.split_at_mut(h);
+    let (slo, shi) = c.split_at_mut(h);
+    shift_inplace(lo, s2, slo);
+    shift_inplace(hi, s2, shi);
+    for j in 0..h {
+        // P(X+s) = (Q_s + s*R_s)(X^2) + X * R_s(X^2).
+        let rs = tmp[h + j];
+        c[2 * j] = tmp[j] + s.mul(rs);
+        c[2 * j + 1] = rs;
     }
 }
 
@@ -63,23 +75,25 @@ fn gtau_tables() -> &'static Vec<(K, K)> {
     })
 }
 
-/// Split P (coefficients, len 2^d, d >= 1) into (A, B) with
-/// P = A + g_{d-1} * B and deg A, deg B < 2^{d-1}.
+/// Split P (coefficients `c`, len 2^d, d >= 1) into (A, B) with
+/// P = A + g_{d-1} * B and deg A, deg B < 2^{d-1}, writing into `a` and `b`
+/// (each half as long as `c`).
 ///
 /// g_{d-1} = sum_j gamma_j X^{2^j} is monic with leading term X^{2^{d-1}},
 /// so matching the top coefficient block of P solves B by descending
 /// substitution (each unknown appears once with coefficient 1), and A then
 /// follows from the low block. O(2^d · d) additions/multiplications, no
-/// inversions.
-pub(crate) fn divide_g(c: &[K]) -> (Vec<K>, Vec<K>) {
+/// inversions, no allocations.
+pub(crate) fn divide_g_into(c: &[K], a: &mut [K], b: &mut [K]) {
     let n = c.len();
     assert!(n.is_power_of_two() && n >= 2, "divide_g needs a power-of-two length");
     let d = n.trailing_zeros() as usize;
     let h = n / 2;
+    debug_assert_eq!(a.len(), h);
+    debug_assert_eq!(b.len(), h);
     let g = tower::g_sparse(d as u32 - 1);
     debug_assert_eq!(g.last().map(|&(j, _)| j + 1), Some(d as u32), "g must be monic");
     // g*B[i] = sum_j gamma_j * B[i - 2^j] (B out of range is zero).
-    let mut b = vec![K::ZERO; h];
     for t in (0..h).rev() {
         // coefficient i = h + t of P: B[t] (gamma = 1, j = d-1) plus terms
         // B[h + t - 2^j] with 2^j > t (indices > t: descending solve).
@@ -93,8 +107,7 @@ pub(crate) fn divide_g(c: &[K]) -> (Vec<K>, Vec<K>) {
         }
         b[t] = acc;
     }
-    let mut a = vec![K::ZERO; h];
-    for (i, ai) in a.iter_mut().enumerate() {
+    for i in 0..h {
         let mut acc = c[i];
         for &(j, gamma) in g {
             let shift = 1usize << j;
@@ -103,9 +116,8 @@ pub(crate) fn divide_g(c: &[K]) -> (Vec<K>, Vec<K>) {
             }
             acc = acc + gamma.mul(b[i - shift]);
         }
-        *ai = acc;
+        a[i] = acc;
     }
-    (a, b)
 }
 
 /// Values of P (coefficients c, deg < 2^d with d = log2(c.len()), d <= dom)
@@ -114,67 +126,112 @@ pub(crate) fn eval_subspace(c: &[K], dom: u32) -> Vec<K> {
     assert!(c.len().is_power_of_two());
     let d = c.len().trailing_zeros();
     assert!(d <= dom, "degree bound exceeds domain");
+    let mut out = vec![K::ZERO; 1usize << dom];
+    // scratch: per g-split level 2x the poly size (a|b|cc + shift tmp),
+    // plus 2x per pure domain-split level; 2*(dom-d) + 4 poly sizes bound it.
+    let mut scratch = vec![K::ZERO; (2 * (dom - d) as usize + 4) * c.len()];
+    eval_into(c, dom, &mut out, &mut scratch);
+    out
+}
+
+/// Buffer-carrying core of `eval_subspace`; writes the 2^dom values into
+/// `out`, carving node-local storage from `scratch`.
+fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
+    let d = c.len().trailing_zeros();
+    debug_assert_eq!(out.len(), 1usize << dom);
+    debug_assert_eq!(scratch.len() >= (2 * (dom - d) as usize + 4) * c.len(), true);
     if c.len() == 1 {
-        return vec![c[0]; 1usize << dom];
+        out.fill(c[0]);
+        return;
     }
     if d < dom {
         // Pure domain split: V_dom = V_{dom-1} ++ (tau_{dom-1} + V_{dom-1});
         // the coset half is the shifted polynomial on V_{dom-1}.
-        let mut shifted = c.to_vec();
-        poly_shift(&mut shifted, tower::tau(dom - 1));
-        let mut out = eval_subspace(c, dom - 1);
-        out.extend_from_slice(&eval_subspace(&shifted, dom - 1));
-        return out;
+        let half = out.len() / 2;
+        let (lo, hi) = out.split_at_mut(half);
+        let m = c.len();
+        let (shifted, rest) = scratch.split_at_mut(m);
+        let (stmp, rest) = rest.split_at_mut(m);
+        shifted[..m].copy_from_slice(c);
+        shift_inplace(shifted, tower::tau(dom - 1), stmp);
+        eval_into(c, dom - 1, lo, rest);
+        eval_into(shifted, dom - 1, hi, rest);
+        return;
     }
     // d == dom: g-split descent.
-    let (a, b) = divide_g(c);
     let tau = tower::tau(dom - 1);
     let (gtv, _) = gtau_tables()[dom as usize - 1];
-    let mut bt = b;
-    poly_shift(&mut bt, tau);
-    let mut cshift = a.clone();
-    poly_shift(&mut cshift, tau);
+    let m = c.len();
+    let (buf_a, rest) = scratch.split_at_mut(m / 2);
+    let (buf_b, rest) = rest.split_at_mut(m / 2);
+    let (buf_cc, rest) = rest.split_at_mut(m / 2);
+    let (stmp, rest) = rest.split_at_mut(m / 2);
+    divide_g_into(c, buf_a, buf_b);
     // C = A(X+tau) + g_{dom-1}(tau) * B(X+tau), deg < 2^{dom-1}.
-    for (cc, bb) in cshift.iter_mut().zip(bt.iter()) {
+    buf_cc[..m / 2].copy_from_slice(buf_a);
+    shift_inplace(buf_cc, tau, stmp);
+    shift_inplace(buf_b, tau, stmp);
+    for (cc, bb) in buf_cc.iter_mut().zip(buf_b.iter()) {
         *cc = *cc + gtv.mul(*bb);
     }
-    let mut out = eval_subspace(&a, dom - 1);
-    out.extend_from_slice(&eval_subspace(&cshift, dom - 1));
-    out
+    let half = out.len() / 2;
+    let (lo, hi) = out.split_at_mut(half);
+    eval_into(buf_a, dom - 1, lo, rest);
+    eval_into(buf_cc, dom - 1, hi, rest);
 }
 
 /// Coefficients of the unique poly of deg < 2^k taking values `vals` over
 /// V_k — the inverse of `eval_subspace(vals.len() bits, k)`.
 pub(crate) fn interp_subspace(vals: &[K]) -> Vec<K> {
+    assert!(vals.len().is_power_of_two(), "value count must be a power of two");
+    let mut out = vals.to_vec();
+    if out.len() > 1 {
+        // scratch: at + shift tmp at the widest level, halving down: 2n bound.
+        let mut scratch = vec![K::ZERO; 2 * out.len()];
+        interp_into(vals, &mut out, &mut scratch);
+    }
+    out
+}
+
+/// Buffer-carrying core of `interp_subspace`: coeffs into `out` (same length
+/// as `vals`).
+fn interp_into(vals: &[K], out: &mut [K], scratch: &mut [K]) {
     let n = vals.len();
-    assert!(n.is_power_of_two(), "value count must be a power of two");
+    debug_assert_eq!(out.len(), n);
     if n == 1 {
-        return vec![vals[0]];
+        out[0] = vals[0];
+        return;
     }
     let d = n.trailing_zeros();
     let h = n / 2;
     let tau = tower::tau(d - 1);
-    let (gtv, ginv) = gtau_tables()[d as usize - 1];
-    let a = interp_subspace(&vals[..h]);
-    let cc = interp_subspace(&vals[h..]);
-    // B(X+tau) = (C + A(X+tau)) / g_{d-1}(tau); B = poly_shift(B_tau, tau).
-    let mut at = a.clone();
-    poly_shift(&mut at, tau);
-    let mut bt = cc;
-    for (bb, aa) in bt.iter_mut().zip(at.iter()) {
-        *bb = (*bb + *aa).mul(ginv);
+    let (_, ginv) = gtau_tables()[d as usize - 1];
+    let (out_lo, out_hi) = out.split_at_mut(h);
+    interp_into(&vals[..h], out_lo, scratch);
+    interp_into(&vals[h..], out_hi, scratch);
+    // B(X+tau) = (C + A(X+tau)) / g_{d-1}(tau); B = shift(B_tau, tau).
+    let (at, rest) = scratch.split_at_mut(h);
+    let (tmp, _) = rest.split_at_mut(h);
+    at.copy_from_slice(out_lo);
+    shift_inplace(at, tau, tmp);
+    for i in 0..h {
+        out_hi[i] = (out_hi[i] + at[i]).mul(ginv);
     }
-    poly_shift(&mut bt, tau);
-    // P = A + g_{d-1} * B: scatter the shifted copies of B.
-    let mut out = vec![K::ZERO; n];
-    out[..h].copy_from_slice(&a);
+    shift_inplace(out_hi, tau, tmp);
+    // P = A + g_{d-1} * B: scatter the shifted copies of B. B lives in
+    // out_hi and the scatter writes into that range, so take a copy first
+    // and zero the top half (the scatter accumulates onto zeros).
+    let (bt, _) = scratch.split_at_mut(h);
+    bt.copy_from_slice(out_hi);
+    for x in out_hi.iter_mut() {
+        *x = K::ZERO;
+    }
     for &(j, gamma) in tower::g_sparse(d - 1) {
         let base = 1usize << j;
         for t in 0..h {
             out[base + t] = out[base + t] + gamma.mul(bt[t]);
         }
     }
-    out
 }
 
 // ---------------- forward transform ----------------
