@@ -1,0 +1,4 @@
+[package]
+name = "marith"
+version.workspace = true
+edition.workspace = true

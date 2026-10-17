@@ -1,0 +1,4 @@
+[package]
+name = "mpcs"
+version.workspace = true
+edition.workspace = true

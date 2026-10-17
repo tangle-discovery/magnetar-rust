@@ -1,0 +1,4 @@
+[package]
+name = "mpoly"
+version.workspace = true
+edition.workspace = true

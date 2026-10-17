@@ -1,0 +1,4 @@
+[package]
+name = "mvm"
+version.workspace = true
+edition.workspace = true

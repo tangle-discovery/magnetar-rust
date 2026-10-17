@@ -1,0 +1,4 @@
+[package]
+name = "mspartan"
+version.workspace = true
+edition.workspace = true

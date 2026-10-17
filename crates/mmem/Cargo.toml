@@ -1,0 +1,4 @@
+[package]
+name = "mmem"
+version.workspace = true
+edition.workspace = true

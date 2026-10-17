@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/mfield", "crates/mhash", "crates/mpoly", "crates/msumcheck", "crates/mpcs", "crates/mspartan", "crates/mmem", "crates/mvm", "crates/marith", "crates/mprove"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"
