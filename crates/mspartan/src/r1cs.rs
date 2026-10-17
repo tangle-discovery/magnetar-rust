@@ -612,3 +612,92 @@ mod tests {
 }
 
 
+
+#[cfg(test)]
+mod prop_tests {
+    use super::*;
+    use crate::XorShift;
+    use mfield::K as F;
+
+    fn rand_k(rng: &mut XorShift) -> F {
+        F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
+    }
+
+    /// Property: for many random instances and random single-element tamperings
+    /// of the proof (any round message, terminal value, or witness claim),
+    /// verification always rejects.
+    #[test]
+    fn random_tampering_always_rejects() {
+        let mut rng = XorShift::new(0x5EED);
+        for it in 0..24u64 {
+            let log_m = 3 + (it % 3) as usize; // 8..32
+            let m = 1usize << log_m;
+            let mut z: Vec<F> = (0..m).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect();
+            z[1] = F::ONE;
+            let mut aent = Vec::new();
+            let mut bent = Vec::new();
+            for row in 0..m as u32 {
+                for _ in 0..2 {
+                    aent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
+                    bent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
+                }
+            }
+            let a = mat_from_entries(m, m, aent);
+            let b = mat_from_entries(m, m, bent);
+            let az = a.matvec(&z);
+            let bz = b.matvec(&z);
+            let cent: Vec<(u32, u32, F)> =
+                (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
+            let c = mat_from_entries(m, m, cent);
+            let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
+            let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
+            let x: Vec<F> = (1..m / 2).map(|j| z[2 * j + 1]).collect();
+            assert!(r.sat(&w, &x));
+
+            let seed = rng.next_u64();
+            let mut ts = XorShift::new(seed);
+            let pf = r.prove(&mut ts, &w, &x).unwrap();
+            // Random single-field tamper at a random proof position.
+            let delta = rand_k(&mut rng);
+            let mut bad = pf.clone();
+            let choice = rng.next_u64() % 5;
+            match choice {
+                0 => {
+                    let i = (rng.next_u64() as usize) % bad.outer.len();
+                    let j = (rng.next_u64() as usize) % bad.outer[i].len();
+                    bad.outer[i][j] = bad.outer[i][j] + delta;
+                }
+                1 => {
+                    let i = (rng.next_u64() as usize) % 3;
+                    bad.v[i] = bad.v[i] + delta;
+                }
+                2 => {
+                    let i = (rng.next_u64() as usize) % bad.inner.len();
+                    let j = (rng.next_u64() as usize) % bad.inner[i].len();
+                    bad.inner[i][j] = bad.inner[i][j] + delta;
+                }
+                3 => bad.v_w = bad.v_w + delta,
+                _ => {
+                    // Sum-preserving outer tamper: shift delta across c_0/c_1.
+                    bad.outer[0][0] = bad.outer[0][0] + delta;
+                    bad.outer[0][1] = bad.outer[0][1] + delta;
+                }
+            }
+            assert!(delta != F::ZERO || choice == 4);
+            let mut ts = XorShift::new(seed);
+            assert!(
+                r.verify(&mut ts, &x, &bad).is_err(),
+                "tampered proof accepted (iter {it}, choice {choice})"
+            );
+            // Shape attacks: truncated or extended round lists.
+            let mut short = pf.clone();
+            short.outer.pop();
+            let mut ts = XorShift::new(seed);
+            assert_eq!(r.verify(&mut ts, &x, &short), Err(SpartanError::BadShape));
+            let mut long = pf.clone();
+            long.inner.push(vec![F::ZERO; 3]);
+            let mut ts = XorShift::new(seed);
+            assert_eq!(r.verify(&mut ts, &x, &long), Err(SpartanError::BadShape));
+        }
+    }
+}
