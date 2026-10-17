@@ -161,3 +161,35 @@ fn boundary_forms() {
     // sp constant re-export matches the guest ABI.
     assert_eq!(Layout::SP_INIT, 0xffff_f000);
 }
+
+#[test]
+fn s1_s2_registries_dense_and_documented() {
+    use marith::cols::Cols;
+    use marith::r1cs::ZCols;
+    use marith::s1::build_s1;
+    use marith::s2::build_s2;
+    use marith::visa::MachineConfig;
+    let l = Layout::new(12, 30, 10);
+    let cols = Cols::new(l);
+    let zc = ZCols::new(12, cols.layout.total_cols());
+    let cfg = MachineConfig::FULL;
+    let s1 = build_s1(&cols, &cfg, &zc);
+    let s2 = build_s2(&cols, &cfg, &zc);
+    // every row id resolves to info with the right base and a nonempty identity
+    let check = |ids: std::vec::Vec<u32>, reg: &marith::constraints::ConstraintRegistry, base: u32| {
+        let mut seen = std::collections::HashSet::new();
+        for id in ids {
+            assert!(id >= base);
+            assert!(seen.insert(id), "duplicate constraint id {id}");
+            let info = reg.info(id).expect("registry entry");
+            assert_eq!(info.id, id);
+            assert!(!info.name.is_empty());
+            assert!(!info.identity.is_empty());
+        }
+    };
+    check(s1.mats.rows.iter().map(|r| r.id).collect(), &s1.reg, 1_000_000);
+    check(s1.mats.next_rows.iter().map(|r| r.id).collect(), &s1.reg, 1_000_000);
+    check(s2.mats.rows.iter().map(|r| r.id).collect(), &s2.reg, 2_000_000);
+    assert!(!s1.reg.table().is_empty());
+    assert!(s1.reg.table().lines().count() >= s1.mats.num_rows());
+}
