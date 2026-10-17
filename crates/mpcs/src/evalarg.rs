@@ -1035,3 +1035,82 @@ mod mosaic_end_to_end {
         ));
     }
 }
+
+#[cfg(test)]
+mod size_and_ser_tests {
+    use super::*;
+    use crate::commit::{commit, LigeritoParams as MyParams};
+    use crate::params as w3;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    #[allow(clippy::type_complexity)]
+    fn make_proof(seed: u64, dims: Vec<(u32, u32)>, queries: usize) -> (MyParams, [u8; 32], Vec<K>, K, LigeritoProof) {
+        let params = MyParams::new(dims, queries);
+        let n = (params.dims[0].0 + params.dims[0].1) as usize;
+        let mut s = seed;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let v = mle_eval(&t, &r);
+        let (cm, _) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+        let mut tr = Transcript::new("mpcs-size-test");
+        tr.absorb_bytes(dom::PCS, &cm);
+        let proof = prover.open(&mut tr, &r, v);
+        (params, cm, r, v, proof)
+    }
+
+    /// Serialized proof length must equal the §4 size model:
+    /// sum_i S_i*2^{nu_i}*16 + S_i*(mu_i+2)*32 per level + 3*16*mu0 + R*32 + 16.
+    #[test]
+    fn proof_size_matches_design_model() {
+        let dims = vec![(6u32, 4u32), (2, 4)]; // N=10, R=1, every level has rows >= S
+        let queries = 16usize;
+        let (params, _cm, _r, _v, proof) = make_proof(0xA1, dims.clone(), queries);
+        let bytes = proof.to_bytes(&params);
+        let mut model = 0usize;
+        for (i, &(mu, nu)) in dims.iter().enumerate() {
+            let s = queries.min(4usize << mu);
+            model += s * (1usize << nu) * 16; // rows
+            model += s * (mu as usize + 2) * 32; // merkle paths
+        }
+        model += 3 * 16 * dims[0].0 as usize; // round messages
+        model += (dims.len() - 1) * 32; // roots
+        model += 16; // w
+        assert_eq!(bytes.len(), model, "proof size vs §4 model");
+        // and W3's modeled_bytes_per_opening agrees (it clamps S per level too)
+        let w3p = w3::LigeritoParams {
+            dims: dims.clone(),
+            queries,
+            log_inv_rate: 2,
+        };
+        assert_eq!(bytes.len() as u64, w3::modeled_bytes_per_opening(&w3p));
+    }
+
+    #[test]
+    fn truncated_and_extended_serializations_rejected() {
+        let (params, cm, r, v, proof) = make_proof(0xB2, vec![(3, 5)], 8);
+        let bytes = proof.to_bytes(&params);
+        assert!(LigeritoProof::from_bytes(&bytes[..bytes.len() - 1], &params).is_none());
+        assert!(LigeritoProof::from_bytes(&bytes[..bytes.len() - 16], &params).is_none());
+        let mut long = bytes.clone();
+        long.extend_from_slice(&[0u8; 4]);
+        assert!(LigeritoProof::from_bytes(&long, &params).is_none());
+        // empty
+        assert!(LigeritoProof::from_bytes(&[], &params).is_none());
+        // and the honest one still verifies
+        let p = LigeritoProof::from_bytes(&bytes, &params).unwrap();
+        let mut tr = Transcript::new("mpcs-size-test");
+        tr.absorb_bytes(dom::PCS, &cm);
+        assert!(verify(&params, &cm, &r, v, &p, &mut tr));
+    }
+}
