@@ -11,10 +11,15 @@
 //! pages/magnetar-rust/core/m3-engine.md. The shipped CLI keeps the audit
 //! argument until those land (engine::Scheme flip rule).
 
+use crate::memstages::{
+    build_tape_tables, prove_tape, tape_stage_from_bytes, tape_stage_to_bytes, verify_tape,
+    TapeStageProof,
+};
 use crate::pcs::{pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs, verify_pcs, PcsProof};
 use crate::protocol3::{build_vs, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
 use crate::wire::{
-    ProofReader, ProofWriter, PublicJson, SectionReader, Vk, SECTION_MOSAIC, SECTION_VS,
+    ProofReader, ProofWriter, PublicJson, SectionReader, Vk, SECTION_MOSAIC,
+    SECTION_TWIST_TAPE, SECTION_VS,
 };
 use mhash::dom;
 use mhash::transcript::Transcript;
@@ -24,7 +29,9 @@ pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3";
 pub struct C3Proof {
     pub log2_t: u32,
     pub retired: u32,
+    pub log_l2: u32,
     pub vs_section: Vec<u8>,
+    pub tape_section: Vec<u8>,
     pub mosaic_section: Vec<u8>,
     pub output: Vec<u8>,
 }
@@ -68,7 +75,7 @@ pub fn prove_c3(
         .vk;
     ts.absorb_bytes(dom::VSO, &vk.to_bytes());
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
-    // Bind the public output before the PCS stage (statement component).
+    // Bind the public output before the memory stages (statement component).
     ts.absorb_bytes(dom::VSO, &out);
     let w_bits: Vec<Vec<u8>> = sys
         .w_rows
@@ -79,17 +86,50 @@ pub fn prove_c3(
     // replay transcript must be seeded EXACTLY like the real one: vk bytes
     // first (R3-M4), then the VS statement — otherwise the reconstructed
     // claim points desync from the verifier's actual challenges.
-    let claims = {
+    let vs_claims = {
         let mut tv = Transcript::new(C3_TRANSCRIPT);
         tv.absorb_bytes(dom::VSO, &vk.to_bytes());
         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
     };
-    let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, &claims, &mut ts)?;
+    // ---- TwistTape stage: output binding ----
+    let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+    let tape_spec = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Tape)
+        .ok_or("layout without a Tape segment")?;
+    let tape_base = tape_spec.base as usize;
+    let tape_code = marith::layout::SegId::Tape.code();
+    let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
+    let tt = build_tape_tables(&w_bits, tape_base, &out, sys.log_t)?;
+    let log_l2 = tt.log_l2;
+    let t = 1usize << sys.log_t;
+    let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
+        .map(|i| {
+            w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))]
+        })
+        .collect();
+    let (tape_proof, tape_claims) =
+        prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
+    let _ = &tape_proof;
+    let mut ts_pcs = Transcript::new("magnetar-m3-c3-pcs");
+    let pcs = prove_pcs(
+        &w_bits,
+        sys.a_rom,
+        sys.log_t,
+        Some(log_l2),
+        Some(&tt.bits),
+        &vs_claims,
+        &tape_claims,
+        &mut ts_pcs,
+    )?;
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,
+        log_l2,
         vs_section: vs_proof_to_bytes(&vs_proof),
-        mosaic_section: pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom),
+        tape_section: tape_stage_to_bytes(&tape_proof),
+        mosaic_section: pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, Some(log_l2)),
         output: out,
     })
 }
@@ -98,6 +138,7 @@ pub fn prove_c3(
 pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
     let mut w = ProofWriter::new(p.log2_t, p.retired);
     w.section(|b| b.extend_from_slice(&p.vs_section));
+    w.section(|b| b.extend_from_slice(&p.tape_section));
     w.section(|b| b.extend_from_slice(&p.mosaic_section));
     w.finish()
 }
@@ -109,6 +150,11 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
         .transpose()
         .map_err(|e| e.to_string())?
         .ok_or("missing VS section")?;
+    let tape = r
+        .next_section()
+        .transpose()
+        .map_err(|e| e.to_string())?
+        .ok_or("missing TwistTape section")?;
     let mos = r
         .next_section()
         .transpose()
@@ -120,7 +166,9 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
     Ok(C3Proof {
         log2_t,
         retired,
+        log_l2: 0,
         vs_section: vs.to_vec(),
+        tape_section: tape.to_vec(),
         mosaic_section: mos.to_vec(),
         output: Vec::new(),
     })
@@ -152,8 +200,32 @@ pub fn verify_c3(
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     ts.absorb_bytes(dom::VSO, output);
-    let pcs = pcs_proof_from_bytes(&p.mosaic_section, log_t, a_rom)?;
-    verify_pcs(a_rom, log_t, &claims, &pcs, &mut ts)
+    // TwistTape: log_l2 derives from the public output length.
+    let l2 = output.len().max(1).next_power_of_two();
+    let log_l2 = l2.trailing_zeros();
+    let tape_code = marith::layout::SegId::Tape.code();
+    let tape_proof = tape_stage_from_bytes(&p.tape_section)?;
+    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let tape_alloc = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Tape)
+        .unwrap()
+        .alloc
+        .trailing_zeros() as usize;
+    let tape_claims = verify_tape(
+        log_t,
+        log_l2,
+        output.len(),
+        tape_code,
+        tape_alloc,
+        output,
+        &tape_proof,
+        &mut ts,
+    )?;
+    let pcs = pcs_proof_from_bytes(&p.mosaic_section, log_t, a_rom, Some(log_l2))?;
+    let mut ts_pcs = Transcript::new("magnetar-m3-c3-pcs");
+    verify_pcs(a_rom, log_t, Some(log_l2), &claims, &tape_claims, &pcs, &mut ts_pcs)
 }
 
 #[cfg(test)]
@@ -259,5 +331,124 @@ mod more_tests {
         let last = bad.len() - 3;
         bad[last] ^= 1;
         assert!(verify_c3(&vk, &input, &p.output, &bad).is_err());
+    }
+}
+
+#[cfg(test)]
+mod claim_audit {
+    use super::*;
+
+    #[test]
+    fn every_c3_claim_matches_its_table() {
+        let prog = {
+            let bytes = std::fs::read(
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("../../guests/committed/fibonacci.elf"),
+            )
+            .expect("elf");
+            mvm::elf::load(&bytes).unwrap()
+        };
+        let input = [7u8; 32];
+        let p = prove_c3(&prog, &input, 1 << 13).unwrap();
+        // Rebuild everything the prover built.
+        let sys = crate::protocol3::build_vs(&prog, &input, 1 << 13).unwrap();
+        let w_bits: Vec<Vec<u8>> = sys
+            .w_rows
+            .iter()
+            .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
+            .collect();
+        let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+        let tape_spec = layout.segs.iter().find(|s| s.id == marith::layout::SegId::Tape).unwrap();
+        let tape_base = tape_spec.base as usize;
+        let tape_code = marith::layout::SegId::Tape.code();
+        let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
+        let tt = build_tape_tables(&w_bits, tape_base, &p.output, sys.log_t).unwrap();
+        let t = 1usize << sys.log_t;
+        let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
+            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+            .collect();
+        let mut ts = Transcript::new(C3_TRANSCRIPT);
+        let (vs_proof, _) = crate::protocol3::prove_vs(&sys, &input, &mut ts).unwrap();
+        ts.absorb_bytes(dom::VSO, &p.output);
+        let (tape_proof, tape_claims) =
+            prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts).unwrap();
+        let _ = tape_proof;
+        let (comps, codes) = crate::pcs::g_components(
+            &w_bits,
+            sys.a_rom,
+            sys.log_t,
+            Some(tt.log_l2),
+            Some(&tt.bits),
+        )
+        .unwrap();
+        let mut claims: Vec<(usize, Vec<mfield::K>, mfield::K)> = Vec::new();
+        {
+            let mut tv = Transcript::new(C3_TRANSCRIPT);
+            let vc = crate::protocol3::verify_vs(
+                sys.a_rom,
+                sys.log_t,
+                &input,
+                &vs_proof_from_bytes(&p.vs_section).unwrap(),
+                &mut tv,
+            )
+            .unwrap();
+            for c in vc {
+                let i = codes.iter().position(|&x| x == match c.poly {
+                    mpoly::PolyId::Segment(cc) => cc,
+                    _ => unreachable!(),
+                }).unwrap();
+                // convert [rinst, rcol] -> LSB-first [rcol, rinst]
+                let s = sys.log_t as usize;
+                let mut pt = c.point[s..].to_vec();
+                pt.extend_from_slice(&c.point[..s]);
+                claims.push((i, pt, c.value));
+            }
+        }
+        for &(code, ref pt, v) in &tape_claims {
+            let i = codes.iter().position(|&x| x == code).unwrap();
+            claims.push((i, pt.clone(), v));
+        }
+        let mut bad = 0;
+        for &(i, ref pt, v) in &claims {
+            let tab: Vec<mfield::K> = comps[i].iter().map(|&b| mfield::K((b & 1) as u128)).collect();
+            let got = mpoly::mle_eval(&tab, pt);
+            assert_eq!(
+                got, v,
+                "claim on comp {} (code {}) does not match its table",
+                i, codes[i]
+            );
+        }
+        let _ = bad;
+        // Isolated batch round-trip on fresh transcripts.
+        use mpcs::mosaic::{prove_batch, verify_batch};
+        let (ml, _, l) = crate::pcs::mosaic_layout_for(sys.a_rom, sys.log_t, Some(tt.log_l2))
+            .unwrap();
+        let g_bits = mpcs::mosaic::build_g(
+            &ml,
+            &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
+        );
+        let mut canon: Vec<(usize, Vec<mfield::K>, mfield::K)> = claims.clone();
+        canon.sort_by(|a, b| {
+            let ka = (a.0, a.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), a.2 .0);
+            let kb = (b.0, b.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), b.2 .0);
+            ka.cmp(&kb)
+        });
+        let mut tp = Transcript::new("iso-batch");
+        tp.absorb_bytes(dom::PCS, &[1u8; 32]);
+        for (i, r, v) in &canon {
+            tp.absorb_u32(dom::MOSAIC, *i as u32);
+            tp.absorb_fields(dom::MOSAIC, r);
+            tp.absorb_field(dom::MOSAIC, *v);
+        }
+        let bo = prove_batch(&mut tp, &ml, &g_bits, &canon);
+        let mut tv = Transcript::new("iso-batch");
+        tv.absorb_bytes(dom::PCS, &[1u8; 32]);
+        for (i, r, v) in &canon {
+            tv.absorb_u32(dom::MOSAIC, *i as u32);
+            tv.absorb_fields(dom::MOSAIC, r);
+            tv.absorb_field(dom::MOSAIC, *v);
+        }
+        verify_batch(&mut tv, &ml, &canon, &bo.round_msgs, bo.v_G).expect("iso batch verifies");
+        eprintln!("iso batch OK at l={l}");
     }
 }

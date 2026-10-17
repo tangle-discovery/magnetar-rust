@@ -51,6 +51,7 @@ dependencies = [
  "marith",
  "mfield",
  "mhash",
+ "mmem",
  "mpcs",
  "mpoly",
  "mspartan",

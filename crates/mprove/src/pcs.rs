@@ -30,22 +30,30 @@ use mpcs::ringswitch::{
 };
 use mpoly::PolyId;
 
-/// The deterministic mosaic layout for (a_rom, log_t): one component per
-/// REAL marith segment (log_len = log_q + seg alloc), l = the smallest
+/// The deterministic mosaic layout for (a_rom, log_t, log_l2?): one
+/// component per REAL marith segment (log_len = log_q + seg alloc), plus
+/// the tape aux components when `log_l2` is given. l = the smallest
 /// l >= log_q + log_cols at which the greedy suffix assignment fits.
-/// Returns (layout, component -> SegId code, l).
+/// Returns (layout, component codes (SegId codes then AUX codes >= 100), l).
 pub fn mosaic_layout_for(
     a_rom: u32,
     log_t: u32,
+    log_l2: Option<u32>,
 ) -> Result<(MosaicLayout, Vec<u32>, usize), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let base_l = log_t as usize + layout.log_total_cols() as usize;
-    let comp_lens: Vec<usize> = layout
+    let mut comp_lens: Vec<usize> = layout
         .segs
         .iter()
         .map(|s| log_t as usize + s.alloc.trailing_zeros() as usize)
         .collect();
-    let codes: Vec<u32> = layout.segs.iter().map(|s| s.id.code()).collect();
+    let mut codes: Vec<u32> = layout.segs.iter().map(|s| s.id.code()).collect();
+    if let Some(l2) = log_l2 {
+        for (code, len) in crate::memstages::tape_component_lens(log_t, l2) {
+            comp_lens.push(len);
+            codes.push(code);
+        }
+    }
     let mut l = base_l;
     loop {
         if let Ok(ml) = MosaicLayout::with_log_len(&comp_lens, l) {
@@ -60,13 +68,15 @@ pub fn mosaic_layout_for(
     }
 }
 
-/// Pack the per-segment witness bit tables from the marith trace.
-/// `w_bits[u]` = trace row u's w columns; segment i's component covers
-/// columns [base, base+2^alloc) (alloc-wide subcube, intra-seg padding zero).
+/// Pack the per-segment witness bit tables from the marith trace, plus the
+/// tape aux bit tables when given. Segment i's component covers columns
+/// [base, base+2^alloc) (alloc-wide subcube, intra-seg padding zero).
 pub fn g_components(
     w_bits: &[Vec<u8>],
     a_rom: u32,
     log_t: u32,
+    log_l2: Option<u32>,
+    aux_bits: Option<&[Vec<u8>]>,
 ) -> Result<(Vec<Vec<u8>>, Vec<u32>), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let q = 1usize << log_t;
@@ -90,8 +100,34 @@ pub fn g_components(
         }
         comps.push(bits);
     }
-    let codes = layout.segs.iter().map(|s| s.id.code()).collect();
+    let mut codes: Vec<u32> = layout.segs.iter().map(|s| s.id.code()).collect();
+    if let (Some(l2), Some(aux)) = (log_l2, aux_bits) {
+        let lens = crate::memstages::tape_component_lens(log_t, l2);
+        if aux.len() != lens.len() {
+            return Err(format!("{} aux tables, want {}", aux.len(), lens.len()));
+        }
+        for (b, (code, len)) in aux.iter().zip(lens) {
+            if b.len() != 1usize << len {
+                return Err(format!(
+                    "aux table {code} len {} != 2^{len}",
+                    b.len()
+                ));
+            }
+            comps.push(b.clone());
+            codes.push(code);
+        }
+    }
     Ok((comps, codes))
+}
+
+/// Canonical claim order (deterministic across prover/verifier): sort by
+/// component, then point/value bytes.
+fn canonicalize(claims: &mut Vec<(usize, Vec<K>, K)>) {
+    claims.sort_by(|a, b| {
+        let ka = (a.0, a.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), a.2 .0);
+        let kb = (b.0, b.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), b.2 .0);
+        ka.cmp(&kb)
+    });
 }
 
 /// 128 bits per K element, LSB-first (matches mpcs::ringswitch::pack_bits).
@@ -156,16 +192,27 @@ pub fn prove_pcs(
     w_bits: &[Vec<u8>],
     a_rom: u32,
     log_t: u32,
+    log_l2: Option<u32>,
+    aux_bits: Option<&[Vec<u8>]>,
     vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<K>, K)], // (code, point, value) from the stages
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
-    let (comps, codes) = g_components(w_bits, a_rom, log_t)?;
-    let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t)?;
+    let (comps, codes) = g_components(w_bits, a_rom, log_t, log_l2, aux_bits)?;
+    let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, log_l2)?;
     debug_assert_eq!(codes, codes2);
-    let claims: Vec<(usize, Vec<K>, K)> = vs_claims
+    let mut claims: Vec<(usize, Vec<K>, K)> = vs_claims
         .iter()
         .map(|c| vs_claim_to_component(&codes, log_t, c))
         .collect::<Result<_, _>>()?;
+    for &(code, ref pt, v) in stage_claims {
+        let i = codes
+            .iter()
+            .position(|&c| c == code)
+            .ok_or_else(|| format!("stage claim on unknown component {code}"))?;
+        claims.push((i, pt.clone(), v));
+    }
+    canonicalize(&mut claims);
     let g_bits = build_g(&ml, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
     let p_g = pack_bits(&g_bits);
     if l < PACK_VARS {
@@ -197,16 +244,26 @@ pub fn prove_pcs(
 pub fn verify_pcs(
     a_rom: u32,
     log_t: u32,
+    log_l2: Option<u32>,
     vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<K>, K)],
     proof: &PcsProof,
     ts: &mut Transcript,
 ) -> Result<(), String> {
-    let (ml, codes, l) = mosaic_layout_for(a_rom, log_t)?;
-    let claims: Vec<(usize, Vec<K>, K)> = vs_claims
+    let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, log_l2)?;
+    let mut claims: Vec<(usize, Vec<K>, K)> = vs_claims
         .iter()
         .map(|c| vs_claim_to_component(&codes, log_t, c))
         .collect::<Result<_, _>>()?;
-    if claims.len() != ml.n_components() {
+    for &(code, ref pt, v) in stage_claims {
+        let i = codes
+            .iter()
+            .position(|&c| c == code)
+            .ok_or_else(|| format!("stage claim on unknown component {code}"))?;
+        claims.push((i, pt.clone(), v));
+    }
+    canonicalize(&mut claims);
+    if claims.len() < ml.n_components() {
         return Err(format!(
             "{} claims for {} components",
             claims.len(),
@@ -232,8 +289,8 @@ pub fn verify_pcs(
 
 // ---- SECTION_MOSAIC codec ----
 
-pub fn pcs_proof_to_bytes(p: &PcsProof, log_t: u32, a_rom: u32) -> Vec<u8> {
-    let (_, _, l) = mosaic_layout_for(a_rom, log_t).expect("layout known at encode time");
+pub fn pcs_proof_to_bytes(p: &PcsProof, log_t: u32, a_rom: u32, log_l2: Option<u32>) -> Vec<u8> {
+    let (_, _, l) = mosaic_layout_for(a_rom, log_t, log_l2).expect("layout known at encode time");
     let params = params_for_log_len((l - PACK_VARS) as u32);
     let mut b = Vec::new();
     b.extend_from_slice(&p.cm_g);
@@ -252,15 +309,20 @@ pub fn pcs_proof_to_bytes(p: &PcsProof, log_t: u32, a_rom: u32) -> Vec<u8> {
     b
 }
 
-pub fn pcs_proof_from_bytes(bytes: &[u8], log_t: u32, a_rom: u32) -> Result<PcsProof, String> {
-    let (_, _, l) = mosaic_layout_for(a_rom, log_t)?;
+pub fn pcs_proof_from_bytes(
+    bytes: &[u8],
+    log_t: u32,
+    a_rom: u32,
+    log_l2: Option<u32>,
+) -> Result<PcsProof, String> {
+    let (_, _, l) = mosaic_layout_for(a_rom, log_t, log_l2)?;
     let params = params_for_log_len((l - PACK_VARS) as u32);
     let mut sr = SectionReader::new(bytes);
     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
         sr.take(n).map(<[u8]>::to_vec).map_err(|e| e.to_string())
     };
     let cm_g: [u8; 32] = take(&mut sr, 32)?.try_into().unwrap();
-    let ml = mosaic_layout_for(a_rom, log_t)?.0;
+    let ml = mosaic_layout_for(a_rom, log_t, log_l2)?.0;
     let nr = ml.l();
     let r_g = sr.fields(nr).map_err(|e| e.to_string())?;
     let v_g = sr.field().map_err(|e| e.to_string())?;
@@ -298,8 +360,8 @@ pub fn pcs_proof_from_bytes(bytes: &[u8], log_t: u32, a_rom: u32) -> Result<PcsP
 /// Rebuild the packed table bits from a witness (debug oracle: used by tests
 /// and the ledger value replayer).
 pub fn packed_witness(w_bits: &[Vec<u8>], a_rom: u32, log_t: u32) -> Result<Vec<K>, String> {
-    let (comps, _) = g_components(w_bits, a_rom, log_t)?;
-    let (ml, _, l) = mosaic_layout_for(a_rom, log_t)?;
+    let (comps, _) = g_components(w_bits, a_rom, log_t, None, None)?;
+    let (ml, _, l) = mosaic_layout_for(a_rom, log_t, None)?;
     let g_bits = build_g(&ml, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
     debug_assert_eq!(g_bits.len(), 1usize << l);
     Ok(pack_bits(&g_bits))
@@ -336,7 +398,8 @@ mod tests {
             let mut ts_v = Transcript::new("magnetar-m3");
             verify_vs(sys.a_rom, sys.log_t, &input, &proof, &mut ts_v).expect("verify_vs")
         };
-        let (comps, codes) = g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t).unwrap();
+        let (comps, codes) =
+        g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t, None, None).unwrap();
         for claim in &claims {
             let (i, r, v) = vs_claim_to_component(&codes, sys.log_t, claim).unwrap();
             let bits_k: Vec<K> = comps[i].iter().map(|&b| K((b & 1) as u128)).collect();
@@ -372,16 +435,18 @@ mod tests {
             verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("verify_vs")
         };
         let t0 = std::time::Instant::now();
-        let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, &claims, &mut ts_p).expect("prove_pcs");
+        let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, None, None, &claims, &[], &mut ts_p)
+            .expect("prove_pcs");
         let t_pcs = t0.elapsed();
-        let section = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom);
-        let pcs2 = pcs_proof_from_bytes(&section, sys.log_t, sys.a_rom).expect("codec");
+        let section = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, None);
+        let pcs2 = pcs_proof_from_bytes(&section, sys.log_t, sys.a_rom, None).expect("codec");
         assert_eq!(pcs2.cm_g, pcs.cm_g);
         let t1 = std::time::Instant::now();
         // Verifier: full replay — VS first, then PCS on the same transcript.
         let mut ts_v = Transcript::new("magnetar-m3");
         let claims2 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("vs");
-        verify_pcs(sys.a_rom, sys.log_t, &claims2, &pcs2, &mut ts_v).expect("pcs verify");
+        verify_pcs(sys.a_rom, sys.log_t, None, &claims2, &[], &pcs2, &mut ts_v)
+            .expect("pcs verify");
         let t_verify = t1.elapsed();
         eprintln!(
             "fibonacci VS+PCS: mosaic section={}B, pcs_prove={:?}, full_verify={:?}",
@@ -391,14 +456,16 @@ mod tests {
         );
         // Tamper: wrong cm_G root must fail evalarg (root bound by transcript).
         let params = {
-            let (_, _, l) = mosaic_layout_for(sys.a_rom, sys.log_t).unwrap();
+            let (_, _, l) = mosaic_layout_for(sys.a_rom, sys.log_t, None).unwrap();
             params_for_log_len((l - PACK_VARS) as u32)
         };
         let mut bad = pcs2.clone_cm(&params);
         bad.cm_g[0] ^= 1;
         let mut ts_v2 = Transcript::new("magnetar-m3");
         let claims3 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v2).unwrap();
-        assert!(verify_pcs(sys.a_rom, sys.log_t, &claims3, &bad, &mut ts_v2).is_err());
+        assert!(
+            verify_pcs(sys.a_rom, sys.log_t, None, &claims3, &[], &bad, &mut ts_v2).is_err()
+        );
         // Tamper: one mosaic round message flipped.
         let mut bad2 = pcs2.clone_cm(&params);
         if let Some(m) = bad2.batch.round_msgs.first_mut() {
@@ -406,7 +473,9 @@ mod tests {
         }
         let mut ts_v3 = Transcript::new("magnetar-m3");
         let claims4 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v3).unwrap();
-        assert!(verify_pcs(sys.a_rom, sys.log_t, &claims4, &bad2, &mut ts_v3).is_err());
+        assert!(
+            verify_pcs(sys.a_rom, sys.log_t, None, &claims4, &[], &bad2, &mut ts_v3).is_err()
+        );
     }
 
     impl PcsProof {

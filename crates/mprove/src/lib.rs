@@ -11,6 +11,8 @@ pub mod engine;
 pub mod pcs;
 pub mod preprocess;
 pub mod protocol3;
+pub mod memstages;
+pub mod memstages_stages;
 pub mod ledger;
 pub mod protocol;
 pub mod wire;
