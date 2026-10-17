@@ -170,6 +170,11 @@ or append it, per the §1.4 identities):
   the trailing sext32 `ALU{ADDW, rd, rs1=rd, imm=0}` (supplies the
   truncation when shamt = 0 and no step fires; idempotent otherwise).
 
+W register shifts use `shamt = rs2[4:0]` (RISC-V spec; 5 bits), so in every
+W block the j=5 RSEL step is DEAD: its selector reads x[0], forcing the
+identity, and only steps j=0..4 compose the amount. The dead step keeps the
+frozen 7-row shape and makes rs2[5] irrelevant, exactly as the ISA demands.
+
 In every form: step 0 reads the original operand from x[shift.rs1] (or the
 sexted value in x[rd] for SRAW) — nothing has written it yet; steps 1..5
 chain through x[shift.rd] (read-before-write within each row). Only
