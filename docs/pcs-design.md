@@ -246,3 +246,44 @@ vk per ARCHITECTURE wire format: cm_ROM[32] + u32 log_rows (= a_rom) + u32 cols
 (= W'), cm_RAM0[32] + u32 log_words. Openings ride in proofs; each carries its own
 S-query budget; bytes per opening from the params table (W3); sizes accounted in
 the handoff at T=2^12/2^20.
+
+## 9. D6 addendum: F256 challenge field (implementation contract, awaiting mfield F256)
+
+D6 escalates all FS challenges and sum-check arithmetic to F256 = GF(2^256)
+(mfield tower step y^2 + y + x^121 over F128). Commitments stay over F128-valued
+packed tables — RS encode, rate, queries, cm_G/cm_ROM/cm_RAM0 roots UNCHANGED.
+
+(1) Eval argument at F256 points (D6 item 2). The claim is MLE(T)(r) = v with
+r in F256^N, T an F128-valued committed table. All eq/Lagrange weights,
+alpha/lambda/beta, round messages, and the verifier g-table move to F256
+(F128 values embed canonically). Level >= 1 folded tables are F256-VALUED
+(folding F128 values at F256 coordinates leaves F128) and are committed by
+COMPONENT SPLIT: each F256 entry a + tau*b commits as the F128 pair (a, b) —
+i.e. the level's matrix doubles its column count in F128 elements, each column
+RS-encoded as usual; row bytes double at levels >= 1 (proof-size impact
++ S * 2^{nu_i} * 16 per deeper level, <= ~2 KiB). Soundness reduces to the SAME
+codeword-proximity/binding statements (codeword entries stay F128; the
+commit-before-query ordering per level — which defeats the interpolate-after-
+queries attack — is unchanged); all field terms become Schwartz-Zippel over
+F256. See docs/SOUNDNESS.md "D6 pcs confirmation".
+
+(2) Ring switch at F256 points (D6 item 3). Run the same §6 protocol with the
+challenge field L = F256 and the packing K-basis extended one step: an F256
+element is the PAIR (a, tau*b) of committed F128 elements, so the packed view
+P~_G(w) = P_G(2w) + tau * P_G(2w+1) packs 256 BITS per F256 element
+(d = 8, PACK_SIZE = 256). The s-vector has 256 F256 values; the bit-decompose +
+transpose and the verifier transposition matrices become 256x256; the
+recurrence M <- M + colscale(M, r_{8+i}) + rowscale(M, rho_i) is unchanged with
+F256 scalars. Terminal claim P~_G(rho) = v* decomposes into the pair of F128
+table claims v*0 = MLE_{P_G}(rho || 0), v*1 = MLE_{P_G}(rho || 1) (the extra
+variable is the pair's low bit; eq(0/1, b) selects the component), then ONE
+Ligerito eval argument at the F256 point (rho || fold) — or equivalently a
+single batched claim; the eval argument of (1) handles F256 points of the F128
+table directly.
+
+(3) Mosaic batch: alpha_i, h-table weights, and the degree-2 sum-check move to
+F256; G bits embed as GF(2) in F256. Transcript orders unchanged.
+
+(4) Transcript: challenge_field draws become 32-byte F256 digest slices (core's
+transcript exposes the canonical challenge type); absorb_fields widens
+accordingly. Domain tags unchanged.
