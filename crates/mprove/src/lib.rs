@@ -4,6 +4,7 @@
 //! Wire formats are binding per docs/ARCHITECTURE.md §Wire formats: little-endian,
 //! canonical, versioned. See wire.rs for byte layouts.
 
+pub mod audit;
 pub mod wire;
 
 pub use wire::{

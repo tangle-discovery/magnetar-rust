@@ -63,12 +63,38 @@ pub fn clmul_wide(a: u128, b: u128) -> (u128, u128) {
         #[cfg(target_arch = "x86_64")]
         {
             // Safety: guarded by clmul_available(), i.e. runtime detection of
-            // the pclmulqdq feature for this CPU.
+            // the pclmulqdq feature for this CPU. All four 64x64 products and
+            // the shift/xor combination stay in the xmm domain; only the two
+            // final words are extracted. A 64x64 carry-less product has degree
+            // <= 126, so mid = a0*b1 ^ a1*b0 fits in 127 bits and the <<64 /
+            // >>64 byte-shift split is exact.
+            #[target_feature(enable = "pclmulqdq")]
             unsafe fn clmul_128x128(a0: u64, a1: u64, b0: u64, b1: u64) -> (u128, u128) {
-                let p0 = unsafe { clmul64_instr(a0, b0) };
-                let mid = unsafe { clmul64_instr(a0, b1) } ^ unsafe { clmul64_instr(a1, b0) };
-                let ph = unsafe { clmul64_instr(a1, b1) };
-                (ph ^ (mid >> 64), p0 ^ (mid << 64))
+                use std::arch::x86_64::{
+                    _mm_clmulepi64_si128, _mm_extract_epi64, _mm_set_epi64x, _mm_slli_si128,
+                    _mm_srli_si128, _mm_xor_si128,
+                };
+                let za = _mm_set_epi64x(a1 as i64, a0 as i64);
+                let zb = _mm_set_epi64x(b1 as i64, b0 as i64);
+                let p0 = _mm_clmulepi64_si128(za, zb, 0x00);
+                let ph = _mm_clmulepi64_si128(za, zb, 0x11);
+                let mid = _mm_xor_si128(
+                    _mm_clmulepi64_si128(za, zb, 0x01),
+                    _mm_clmulepi64_si128(za, zb, 0x10),
+                );
+                let lo128 = _mm_xor_si128(p0, _mm_slli_si128(mid, 8));
+                let hi128 = _mm_xor_si128(ph, _mm_srli_si128(mid, 8));
+                let lo = {
+                    let l = unsafe { _mm_extract_epi64(lo128, 0) } as u64 as u128;
+                    let h = unsafe { _mm_extract_epi64(lo128, 1) } as u64 as u128;
+                    l | (h << 64)
+                };
+                let hi = {
+                    let l = unsafe { _mm_extract_epi64(hi128, 0) } as u64 as u128;
+                    let h = unsafe { _mm_extract_epi64(hi128, 1) } as u64 as u128;
+                    l | (h << 64)
+                };
+                (hi, lo)
             }
             // Safety: pclmulqdq detected at runtime (cached in the OnceLock).
             let (hi, lo) = unsafe { clmul_128x128(a0, a1, b0, b1) };
