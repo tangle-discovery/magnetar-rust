@@ -1,0 +1,26 @@
+{
+  "name": "magnetar",
+  "version": "0.1.0-m1",
+  "profile": "release",
+  "build": "cargo build --release --offline --locked",
+  "check": "bash scripts/selfcheck.sh",
+  "clis": [
+    "magnetar-preprocess --program P.elf --vk vk.bin",
+    "magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json",
+    "magnetar-verify --vk vk.bin --cycles N --proof proof.bin --public public.json"
+  ],
+  "guests": ["guests/committed/fibonacci.elf", "guests/committed/hot-cell-increment.elf"],
+  "crates": [
+    "mfield", "mhash", "mpoly", "msumcheck", "mpcs", "mspartan", "mmem",
+    "mvm", "marith", "mprove"
+  ],
+  "security_bits_target": 120,
+  "proof_system_stage": "M1 staged execution audit (see handoff.md)",
+  "constraints": {
+    "offline": true,
+    "external_crates": false,
+    "vk_max_bytes": 4096,
+    "guest_abi": "docs/ARCHITECTURE.md items 1-2",
+    "workloads": "docs/WORKLOADS.md"
+  }
+}
