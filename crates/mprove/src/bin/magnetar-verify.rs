@@ -69,5 +69,14 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     if 1u64 << log2_t != cycles as u64 {
         return Err(format!("proof is for 2^{log2_t} cycles, flag says {cycles}"));
     }
-    mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)
+    match mprove::engine::Scheme::for_vk(&vk) {
+        mprove::engine::Scheme::Audit => {
+            mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)
+        }
+        mprove::engine::Scheme::Construction3 => Err(
+            "Construction 3 verify path pending step D (vs claims -> cm_G binding); \
+             vk carries flags=1"
+                .into(),
+        ),
+    }
 }

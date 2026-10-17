@@ -38,7 +38,13 @@ fn main() -> ExitCode {
 fn run(program: &str, vk_path: &str) -> Result<(), String> {
     let bytes = std::fs::read(program).map_err(|e| format!("read {program}: {e}"))?;
     let prog = mvm::elf::load(&bytes).map_err(|e| format!("program: {e}"))?;
-    let vk = mprove::audit::preprocess_vk(&prog);
+    // Internal engine gate (mprove::engine): Construction 3 preprocess
+    // commits ROM/RAM0 via Ligerito into the same 155-byte Vk; the audit
+    // scheme emits the M1 Merkle vk. Flag surface unchanged either way.
+    let vk = match mprove::engine::Scheme::active() {
+        mprove::engine::Scheme::Construction3 => mprove::preprocess::preprocess(&prog)?.vk,
+        mprove::engine::Scheme::Audit => mprove::audit::preprocess_vk(&prog),
+    };
     if vk.to_bytes().len() >= 4096 {
         return Err("vk exceeds 4096 bytes".into());
     }
