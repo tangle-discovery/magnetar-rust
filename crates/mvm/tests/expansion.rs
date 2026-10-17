@@ -358,6 +358,20 @@ impl<'a> RefVm<'a> {
     fn sext32(v: u64) -> u64 {
         ((v as u32) as i32) as i64 as u64
     }
+    /// Validate and commit a 64-bit control target (interp's pc64 ruling):
+    /// >= 2^32 faults FetchOutsideImem (payload = low 32 bits); an in-range
+    /// non-4-aligned target faults FetchMisaligned; an in-range aligned
+    /// target is stored and faults at the next fetch if outside IMEM.
+    fn commit_target(&mut self, t64: u64) -> Result<(), Fault> {
+        if t64 >= 1u64 << 32 {
+            return Err(Fault::FetchOutsideImem { pc: t64 as u32 });
+        }
+        if t64 & 3 != 0 {
+            return Err(Fault::FetchMisaligned { pc: t64 as u32 });
+        }
+        self.pc = t64 as u32;
+        Ok(())
+    }
     fn step(&mut self) -> Result<(), Fault> {
         let pc = self.pc;
         let w = match self.prog.instruction_word(pc) {
@@ -392,7 +406,9 @@ impl<'a> RefVm<'a> {
                 | (((w >> 21) & 0x3ff) << 1);
             ((v << 11) as i32 >> 11) as i64
         };
-        let mut npc = pc.wrapping_add(4);
+        // Architectural successor, computed in u64 space (pc64 ruling): at
+        // pc = 0xffff_fffc the successor 2^32 faults FetchOutsideImem{0}.
+        let mut npc: u64 = pc as u64 + 4;
         match op {
             0x37 => self.wr(rd, (((w & 0xffff_f000) as i32) as i64) as u64),
             0x17 => {
@@ -401,12 +417,16 @@ impl<'a> RefVm<'a> {
             }
             0x6f => {
                 self.wr(rd, pc as u64 + 4);
-                npc = pc.wrapping_add(jimm as u32);
+                self.commit_target(pc as u64 + jimm as u64)?;
+                self.retired += 1;
+                return Ok(());
             }
             0x67 => {
                 let t = (self.rd(rs1).wrapping_add(iimm as u64)) & !1u64;
                 self.wr(rd, pc as u64 + 4);
-                npc = t as u32;
+                self.commit_target(t)?;
+                self.retired += 1;
+                return Ok(());
             }
             0x63 => {
                 let (a, b) = (self.rd(rs1), self.rd(rs2));
@@ -420,7 +440,7 @@ impl<'a> RefVm<'a> {
                     _ => unreachable!(),
                 };
                 if t {
-                    npc = pc.wrapping_add(bimm as u32);
+                    npc = pc as u64 + bimm as u64;
                 }
             }
             0x03 => {
@@ -607,14 +627,12 @@ impl<'a> RefVm<'a> {
             }
             _ => unreachable!("word {w:08x} at {pc:08x}"),
         }
-        self.pc = npc;
         if !self.halted {
-            if self.pc & 3 != 0 {
-                return Err(Fault::FetchMisaligned { pc: self.pc });
-            }
-            if self.prog.instruction_word(self.pc).is_none() {
-                return Err(Fault::FetchOutsideImem { pc: self.pc });
-            }
+            // Validate the successor (pc64 ruling) — sequential and taken
+            // branch targets alike.
+            self.commit_target(npc)?;
+        } else {
+            self.pc = npc as u32;
         }
         self.retired += 1;
         Ok(())
@@ -770,6 +788,11 @@ fn cross_fault(name: &str, elf: &[u8], input: [u8; 32]) -> Fault {
         .step_until_fault(1000)
         .unwrap_or_else(|| panic!("{name}: reference did not fault"));
     assert_eq!(mf, rf, "{name}: fault mismatch");
+    // three-way: interp must raise the identical fault.
+    let iff = mvm::interp::run(&prog, input, 1000)
+        .err()
+        .unwrap_or_else(|| panic!("{name}: interp did not fault"));
+    assert_eq!(mf, iff, "{name}: interp fault mismatch");
     mf
 }
 
@@ -1934,17 +1957,121 @@ fn gate_lui_auipc_sign() {
     halt(&mut a);
     let (_, code) = a.fini();
     let w = Workload { name: "lui-auipc-sign", elf: make_elf(&code, &[0u8; 8]), input: [0x31; 32] };
-    // interp leg off for THIS program only: vm-core's interp computes AUIPC
-    // as (pc+imm) mod 2^32 zero-extended (documented in interp.rs), while
-    // RV64I defines the 64-bit sum — micro/expansion/ref pin the ISA value
-    // (questions.md Q6).
-    cross_check_impl(&w, 10_000, false);
+    // Interp leg RE-ENABLED: vm-core's mvm:auipc64 made AUIPC the full
+    // 64-bit sum (pc as u64) + sext64(imm20<<12) — Q6 resolved; all three
+    // legs now agree on the ISA value.
+    cross_check(&w, 10_000);
     // also pin exact values through the reference engine
     let prog = load(&w.elf).unwrap();
     let mut refv = RefVm::new(&prog, w.input);
     refv.run_trace(100).unwrap();
     assert_eq!(refv.x[T0 as usize], 0xffff_ffff_8000_0000);
+    // auipc imm 0x80000 at small pc -> 0xffffffff_8xxxxxxx (64-bit sum):
+    // auipc@0x1004 + sext64(0x80000000) = 0xffffffff_80001004.
+    assert_eq!(refv.x[T1 as usize], 0xffff_ffff_8000_1004);
     assert_eq!(refv.x[T2 as usize], 8); // auipc@0x1008 + sext(0xfffff000) = 8
+}
+
+/// pc64 directed cases (post mvm:pc64-targets): JAL link at the top of
+/// memory is the full 64-bit (pc+4) = 2^32 (no truncation), with the JAL
+/// itself sitting at the very last IMEM word 0xffff_fffc; branch / JALR
+/// targets at or above 2^32 fault FetchOutsideImem (payload = low 32
+/// bits) in ALL THREE engines — a truncating wrap could alias a valid
+/// in-image pc, so the fault must fire before truncation.
+#[test]
+fn gate_pc64_targets_and_links() {
+    // ---- JAL link = 2^32 at the top of memory (three-way + value pins).
+    // X segment [0xffff_f000, 2^32); entry = the LAST word: jal ra, work.
+    {
+        let mut a = asm::Asm::new(0xffff_f000);
+        for _ in 0..4 {
+            a.raw(0x0000_0013); // nop
+        }
+        a.label("work");
+        a.addi(A0, RA, 0); // a0 = ra = 2^32 after the link
+        a.li(A7, 3);
+        a.li(A1, 8);
+        a.ecall(); // emit LE64(ra)
+        a.li(A7, 93);
+        a.li(A0, 0);
+        a.ecall(); // halt
+        while a.words.len() < 1023 {
+            a.raw(0x0000_0013);
+        }
+        a.jal(RA, "work"); // at 0xffff_fffc: link = 2^32, target 0xffff_f010
+        let (_, code) = a.fini();
+        assert_eq!(code.len(), 0x1000);
+        let elf = build_test_elf(0xffff_fffc, &[(0xffff_f000, PF_X | PF_R, code)]);
+        let prog = load(&elf).unwrap();
+        let exp = expand(&prog).unwrap();
+        assert_eq!(exp.entry_micro_pc, exp.micro_pc_of(0xffff_fffc).unwrap());
+        let end = mvm::micro::run_micro(&prog, &exp, [0x5c; 32], 1000).unwrap();
+        let want = (1u64 << 32).to_le_bytes();
+        match end {
+            MicroEnd::Halted { output, .. } => assert_eq!(output, want, "JAL link = 2^32 via output"),
+            _ => panic!("top-of-mem JAL did not halt"),
+        }
+        // three-way boundary equality
+        let w = Workload { name: "jal-link-2^32", elf, input: [0x5c; 32] };
+        cross_check(&w, 1000);
+        let mut refv = RefVm::new(&prog, w.input);
+        refv.run_trace(1000).unwrap();
+        assert_eq!(refv.x[RA as usize], 1u64 << 32);
+    }
+
+    // ---- branch target >= 2^32 -> FetchOutsideImem (low-32 payload).
+    // A B-type immediate spans only ±4 KiB, so the branch sits high in the
+    // segment (0xffff_f800) and carries the raw encoding of +0x800: the
+    // target is exactly 2^32 (label-free — no word may decode there).
+    {
+        let mut a = asm::Asm::new(0xffff_f000);
+        while a.words.len() < 0x200 {
+            a.raw(0x0000_0013); // nops up to 0xffff_f800
+        }
+        a.raw(0x0000_00e3); // beq x0, x0, +0x800 -> target 0x1_0000_0000
+        a.li(A7, 93);
+        a.li(A0, 0);
+        a.ecall();
+        let (_, code) = a.fini();
+        let elf = build_test_elf(0xffff_f000, &[(0xffff_f000, PF_X | PF_R, code)]);
+        let f = cross_fault("branch-target-2^32", &elf, [0x5d; 32]);
+        assert_eq!(f, Fault::FetchOutsideImem { pc: 0 });
+    }
+
+    // ---- JAL target >= 2^32 -> FetchOutsideImem: raw jal x0, +0x1000
+    // (target exactly 2^32).
+    {
+        let mut a = asm::Asm::new(0xffff_f000);
+        a.raw(0x0000_106f); // jal x0, +4096 -> 0x1_0000_0000 (imm[19:12]=1)
+        a.li(A7, 93);
+        a.li(A0, 0);
+        a.ecall();
+        let (_, code) = a.fini();
+        let elf = build_test_elf(0xffff_f000, &[(0xffff_f000, PF_X | PF_R, code)]);
+        let f = cross_fault("jal-target-2^32", &elf, [0x5e; 32]);
+        assert_eq!(f, Fault::FetchOutsideImem { pc: 0 });
+    }
+
+    // ---- JALR target >= 2^32 (built in a register) -> FetchOutsideImem.
+    {
+        let mut a = asm::Asm::new(0x1000);
+        a.li(T0, 1);
+        a.slli(T0, T0, 33); // t0 = 0x2_0000_0000
+        a.jalr(ZERO, T0, 0); // dynamic target >= 2^32 (COMMIT_ADD)
+        let (_, code) = a.fini();
+        let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code), (0x2000, PF_W | PF_R, vec![0u8; 8])]);
+        let f = cross_fault("jalr-target-2^32", &elf, [0x5f; 32]);
+        assert_eq!(f, Fault::FetchOutsideImem { pc: 0 });
+        // rd != x0 variant (COMMIT_SEL): t stored in a register first.
+        let mut a = asm::Asm::new(0x1000);
+        a.li(T0, 1);
+        a.slli(T0, T0, 33);
+        a.jalr(T1, T0, 0);
+        let (_, code) = a.fini();
+        let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code), (0x2000, PF_W | PF_R, vec![0u8; 8])]);
+        let f = cross_fault("jalr-sel-target-2^32", &elf, [0x60; 32]);
+        assert_eq!(f, Fault::FetchOutsideImem { pc: 0 });
+    }
 }
 
 /// Seed-driven WORKLOADS.md conformance for the two loop workloads:
