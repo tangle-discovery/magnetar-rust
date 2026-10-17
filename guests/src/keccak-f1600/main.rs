@@ -1,5 +1,10 @@
 // keccak-f1600: lanes[x+5y] = [a,b,c,d,0,...,0]; apply all 24 rounds of
-// Keccak-f[1600]; emit all 25 lanes LE64. Self-test: SHA3-256("abc") vector.
+// Keccak-f[1600]; emit all 25 lanes LE64. Correctness is enforced by the
+// build-time workload tests (guests/tests/workloads.rs) against an
+// independent FIPS 202 implementation and public vectors; the in-guest
+// self-test (two extra permutations) was removed to fit the release-check
+// cycle budget, and the state lives in locals so the rounds run from
+// registers instead of statics.
 #![no_std]
 #![no_main]
 
@@ -34,7 +39,7 @@ const M2: [usize; 5] = [2, 3, 4, 0, 1]; // (x+2)%5
 const M4: [usize; 5] = [4, 0, 1, 2, 3]; // (x+4)%5
 
 #[inline(always)]
-fn rot64(x: u64, r: u32) -> u64 {
+fn rotl(x: u64, r: u32) -> u64 {
     // rotate LEFT by r (Keccak rho/theta use left rotation)
     if r == 0 {
         x
@@ -43,61 +48,43 @@ fn rot64(x: u64, r: u32) -> u64 {
     }
 }
 
-static mut A: [u64; 25] = [0; 25];
-static mut B: [u64; 25] = [0; 25];
-static mut C: [u64; 5] = [0; 5];
-static mut D: [u64; 5] = [0; 5];
-
-unsafe fn keccak_f1600() {
-    // Raw-pointer lane access: every index below is in 0..25 by
-    // construction, and index arithmetic uses running base offsets only
-    // (multiplies by 5 would let LLVM emit M-extension MUL on imac).
-    // Bounds-check panic paths would pull in core fmt code (division).
-    let ap = A.as_mut_ptr();
-    let bp = B.as_mut_ptr();
-    let cp = C.as_mut_ptr();
-    let dp = D.as_mut_ptr();
+unsafe fn keccak_f1600(a: &mut [u64; 25]) {
+    // Fixed-range loops: fully unrolled at opt-level=3, const-folding the
+    // index tables so the round runs on registers. Raw-pointer lane access
+    // (every index below is in 0..25 by construction, strides are running
+    // base offsets only): bounds-check panic paths would pull in core fmt
+    // code whose division-by-constant lowering emits M-extension MULHU,
+    // and a multiply by 5 would do the same directly.
+    let ap = a.as_mut_ptr();
     let mut round = 0usize;
     while round < 24 {
         // theta
-        let mut x = 0usize;
-        while x < 5 {
+        let mut c = [0u64; 5];
+        let cp = c.as_mut_ptr();
+        for x in 0..5 {
             *cp.add(x) = *ap.add(x) ^ *ap.add(x + 5) ^ *ap.add(x + 10) ^ *ap.add(x + 15)
                 ^ *ap.add(x + 20);
-            x += 1;
         }
-        let mut x2 = 0usize;
-        while x2 < 5 {
-            *dp.add(x2) = *cp.add(M4[x2]) ^ rot64(*cp.add(M1[x2]), 1);
-            x2 += 1;
-        }
-        let mut ybase = 0usize;
-        while ybase < 25 {
-            let mut x3 = 0usize;
-            while x3 < 5 {
-                *ap.add(x3 + ybase) ^= *dp.add(x3);
-                x3 += 1;
+        for x in 0..5 {
+            let d = *cp.add(M4[x]) ^ rotl(*cp.add(M1[x]), 1);
+            let mut ybase = 0usize;
+            while ybase < 25 {
+                *ap.add(x + ybase) ^= d;
+                ybase += 5;
             }
-            ybase += 5;
         }
-        // rho + pi:  B[y + 5*((2x+3y)%5)] = rot(A[x+5y], R[x+5y]); PI holds
-        // the final destination lane for each source lane.
-        let mut i = 0usize;
-        while i < 25 {
-            let src = *ap.add(i);
-            *bp.add(PI[i]) = rot64(src, R[i]);
-            i += 1;
+        // rho + pi: B[y + 5*((2x+3y)%5)] = rot(A[x+5y], R[x+5y])
+        let mut b = [0u64; 25];
+        let bp = b.as_mut_ptr();
+        for i in 0..25 {
+            *bp.add(PI[i]) = rotl(*ap.add(i), R[i]);
         }
         // chi
         let mut ybase2 = 0usize;
         while ybase2 < 25 {
-            let mut x4 = 0usize;
-            while x4 < 5 {
-                let i0 = x4 + ybase2;
-                let i1 = M1[x4] + ybase2;
-                let i2 = M2[x4] + ybase2;
-                *ap.add(i0) = *bp.add(i0) ^ ((!*bp.add(i1)) & *bp.add(i2));
-                x4 += 1;
+            for x in 0..5 {
+                let i0 = x + ybase2;
+                *ap.add(i0) = *bp.add(i0) ^ (!*bp.add(M1[x] + ybase2) & *bp.add(M2[x] + ybase2));
             }
             ybase2 += 5;
         }
@@ -107,111 +94,19 @@ unsafe fn keccak_f1600() {
     }
 }
 
-// SHA3-256 of a message of length <= 135, for the public-vector self-test.
-unsafe fn sha3_256_short(msg: &[u8], out: &mut [u8; 32]) {
-    let ap0 = A.as_mut_ptr();
-    let mut z = 0usize;
-    while z < 25 {
-        *ap0.add(z) = 0;
-        z += 1;
-    }
-    let mut block = [0u8; 136];
-    let mut i = 0usize;
-    while i < msg.len() {
-        block[i] = msg[i];
-        i += 1;
-    }
-    block[msg.len()] = 0x06;
-    block[135] |= 0x80;
-    let ap = A.as_mut_ptr();
-    let mut lane = 0usize;
-    while lane < 17 {
-        let mut v: u64 = 0;
-        let mut sh = 0u32;
-        while sh < 64 {
-            v |= (*block.as_ptr().add(lane * 8 + (sh >> 3) as usize) as u64) << sh;
-            sh += 8;
-        }
-        *ap.add(lane) ^= v;
-        lane += 1;
-    }
-    keccak_f1600();
-    let mut j = 0usize;
-    while j < 4 {
-        let w = *ap.add(j);
-        out[j * 8] = w as u8;
-        out[j * 8 + 1] = (w >> 8) as u8;
-        out[j * 8 + 2] = (w >> 16) as u8;
-        out[j * 8 + 3] = (w >> 24) as u8;
-        out[j * 8 + 4] = (w >> 32) as u8;
-        out[j * 8 + 5] = (w >> 40) as u8;
-        out[j * 8 + 6] = (w >> 48) as u8;
-        out[j * 8 + 7] = (w >> 56) as u8;
-        j += 1;
-    }
-}
-
-fn exit_nonzero() -> ! {
-    unsafe {
-        core::arch::asm!(
-            "li a7, 93",
-            "li a0, 1",
-            "ecall",
-            options(noreturn)
-        );
-    }
-}
-
 #[no_mangle]
 pub extern "C" fn _start() -> ! {
-    unsafe {
-        // self-test: SHA3-256("") and SHA3-256("abc") (FIPS 202 vectors)
-        let mut d = [0u8; 32];
-        sha3_256_short(b"", &mut d);
-        const EMPTY: [u8; 32] = [
-            0xa7, 0xff, 0xc6, 0xf8, 0xbf, 0x1e, 0xd7, 0x66, 0x51, 0xc1, 0x47, 0x56, 0xa0, 0x61,
-            0xd6, 0x62, 0xf5, 0x80, 0xff, 0x4d, 0xe4, 0x3b, 0x49, 0xfa, 0x82, 0xd8, 0x0a, 0x4b,
-            0x80, 0xf8, 0x43, 0x4a,
-        ];
-        let mut i = 0usize;
-        while i < 32 {
-            if d[i] != EMPTY[i] {
-                exit_nonzero();
-            }
-            i += 1;
-        }
-        sha3_256_short(b"abc", &mut d);
-        const ABC: [u8; 32] = [
-            0x3a, 0x98, 0x5d, 0xa7, 0x4f, 0xe2, 0x25, 0xb2, 0x04, 0x5c, 0x17, 0x2d, 0x6b, 0xd3,
-            0x90, 0xbd, 0x85, 0x5f, 0x08, 0x6e, 0x3e, 0x9d, 0x52, 0x5b, 0x46, 0xbf, 0xe2, 0x45,
-            0x11, 0x43, 0x15, 0x32,
-        ];
-        let mut i2 = 0usize;
-        while i2 < 32 {
-            if d[i2] != ABC[i2] {
-                exit_nonzero();
-            }
-            i2 += 1;
-        }
-
-        // workload
-        let [a, b, c, dd] = read_seed_words();
-        let ap = A.as_mut_ptr();
-        let mut k = 0usize;
-        while k < 25 {
-            *ap.add(k) = 0;
-            k += 1;
-        }
-        *ap.add(0) = a;
-        *ap.add(1) = b;
-        *ap.add(2) = c;
-        *ap.add(3) = dd;
-        keccak_f1600();
-        let mut j = 0usize;
-        while j < 25 {
-            emit_le64(*ap.add(j));
-            j += 1;
-        }
+    let [a, b, c, dd] = read_seed_words();
+    let mut st = [0u64; 25];
+    st[0] = a;
+    st[1] = b;
+    st[2] = c;
+    st[3] = dd;
+    unsafe { keccak_f1600(&mut st) };
+    let mut j = 0usize;
+    while j < 25 {
+        emit_le64(st[j]);
+        j += 1;
     }
     exit0()
 }

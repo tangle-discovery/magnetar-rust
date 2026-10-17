@@ -5,7 +5,7 @@
 # It is SUPPOSED to fail until M3 lands; its first job is to measure.
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN="$ROOT/target/release"
+BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
 PASS=0; FAIL=0; SKIP=0
 stage() { printf '=== %s\n' "$1"; }
 ok()   { PASS=$((PASS+1)); printf 'PASS %s\n' "$1"; }
@@ -87,7 +87,7 @@ EOF
   # cross-key: preprocess a second, different guest if available, verify proof against its vk
   GUEST2="${GUEST_ELF2:-}"
   if [ -z "$GUEST2" ]; then
-    for c in "$ROOT"/guests/*.elf "$ROOT"/guests/committed/*.elf; do [ -f "$c" ] && [ "$c" != "$GUEST" ] && GUEST2="$c" && break; done
+    for c in "$ROOT"/guests/*.elf "$ROOT"/guests/committed/*.elf; do [ -f "$c" ] && [ "$(readlink -f "$c")" != "$(readlink -f "$GUEST")" ] && GUEST2="$c" && break; done
   fi
   if [ -n "$GUEST2" ] && [ -f "$WORK/proof.bin" ]; then
     "$BIN/magnetar-preprocess" --program "$GUEST2" --vk "$WORK/vk2.bin" >/dev/null 2>&1

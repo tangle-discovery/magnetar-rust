@@ -50,6 +50,25 @@ pub fn eq_eval(r: &[K], x: u64) -> K {
     acc
 }
 
+/// Per-coordinate `eq` factor: `a*b + (1-a)*(1-b)` (characteristic 2, so
+/// `1 - a == 1 + a` and the body is exact field arithmetic).
+#[inline]
+pub fn eq_ab(a: K, b: K) -> K {
+    a.mul(b).add(K::ONE.add(a).mul(K::ONE.add(b)))
+}
+
+/// `eq(a, b)` for two field points of equal length: the product of
+/// per-coordinate [`eq_ab`] factors. At a Boolean `b` this is `eq_eval(a, x)`
+/// for the packed index `x` (bit j = variable j, LSB first).
+pub fn eq_points(a: &[K], b: &[K]) -> K {
+    assert_eq!(a.len(), b.len());
+    let mut acc = K::ONE;
+    for i in 0..a.len() {
+        acc = acc.mul(eq_ab(a[i], b[i]));
+    }
+    acc
+}
+
 /// Fold the `eq` table on variable 0 (same operation as [`mle_bind`]).
 pub fn eq_bind(table: &mut Vec<K>, r: K) {
     mle_bind(table, r);
@@ -102,6 +121,22 @@ impl SparseMatrix {
         SparseMatrix { rows, cols, entries: Vec::new() }
     }
 
+    /// Build from unsorted entries `(row, col, value)`; panics on
+    /// out-of-range indices. Duplicate coordinates accumulate; the result
+    /// keeps entries sorted by `(row, col)` (same as [`SparseMatrix::zero`]
+    /// plus [`SparseMatrix::add`] in order).
+    pub fn from_entries(rows: usize, cols: usize, entries: Vec<(u32, u32, K)>) -> Self {
+        for &(r, c, _) in &entries {
+            assert!((r as usize) < rows, "row out of range");
+            assert!((c as usize) < cols, "col out of range");
+        }
+        let mut m = SparseMatrix::zero(rows, cols);
+        for (r, c, v) in entries {
+            m.add(r, c, v);
+        }
+        m
+    }
+
     /// Add `v` at `(r, c)`; duplicate coordinates accumulate. Keeps entries
     /// sorted by `(row, col)` via binary search.
     pub fn add(&mut self, r: u32, c: u32, v: K) {
@@ -113,23 +148,44 @@ impl SparseMatrix {
     }
 
     /// `M(rrow, rcol) = sum over nnz of v * eq(rrow, row) * eq(rcol, col)`.
+    /// The eq tables are computed once and indexed per entry (bit-identical
+    /// to per-entry `eq_eval`, which they equal at Boolean points).
     pub fn eval(&self, rrow: &[K], rcol: &[K]) -> K {
         debug_assert_eq!(rrow.len(), self.rows.max(1).next_power_of_two().trailing_zeros() as usize);
         debug_assert_eq!(rcol.len(), self.cols.max(1).next_power_of_two().trailing_zeros() as usize);
+        let er = eq_table(rrow);
+        let ec = eq_table(rcol);
         let mut acc = K::ZERO;
         for &(r, c, v) in &self.entries {
-            acc = acc.add(v.mul(eq_eval(rrow, r as u64)).mul(eq_eval(rcol, c as u64)));
+            acc = acc.add(v.mul(er[r as usize]).mul(ec[c as usize]));
         }
         acc
     }
 
     /// Folded column vector `vcol[c] = M(rrow, e_c)`: length `cols`.
+    /// Same eq-table lookup trick as [`Self::eval`].
     pub fn eval_row_fold(&self, rrow: &[K]) -> Vec<K> {
+        let er = eq_table(rrow);
         let mut out = vec![K::ZERO; self.cols];
         for &(r, c, v) in &self.entries {
-            out[c as usize] = out[c as usize].add(v.mul(eq_eval(rrow, r as u64)));
+            out[c as usize] = out[c as usize].add(v.mul(er[r as usize]));
         }
         out
+    }
+
+    /// Dense multiply: `M*z` for `z` of length `cols`.
+    pub fn matvec(&self, z: &[K]) -> Vec<K> {
+        assert_eq!(z.len(), self.cols);
+        let mut out = vec![K::ZERO; self.rows];
+        for &(r, c, v) in &self.entries {
+            out[r as usize] = out[r as usize].add(v.mul(z[c as usize]));
+        }
+        out
+    }
+
+    /// Number of stored (accumulated) entries.
+    pub fn nnz(&self) -> usize {
+        self.entries.len()
     }
 }
 
@@ -208,6 +264,74 @@ mod tests {
             acc = acc.add(v.mul(eq_eval(point, x as u64)));
         }
         acc
+    }
+
+    #[test]
+    fn eq_ab_and_eq_points_match_eq_table_and_eq_eval() {
+        let mut next = xorshift(0x0BE5_0007);
+        for k in 0..=6usize {
+            let a: Vec<K> = (0..k).map(|_| rand_k(&mut next)).collect();
+            let b: Vec<K> = (0..k).map(|_| rand_k(&mut next)).collect();
+            // eq_points(a, b) == MLE of eq_table(a) at b (naive Lagrange).
+            let ta = eq_table(&a);
+            assert_eq!(eq_points(&a, &b), naive_mle_eval(&ta, &b), "k={k}");
+            // Per-coordinate factor at Boolean b_j selects (1-a_j) / a_j.
+            if k > 0 {
+                assert_eq!(eq_ab(a[0], K::from_bool(false)), K::ONE.add(a[0]));
+                assert_eq!(eq_ab(a[0], K::from_bool(true)), a[0]);
+            }
+            // Boolean points: eq_points(a, x) == eq_eval(a, x) packed LSB-first.
+            for x in 0..(1u64 << k) {
+                let xb: Vec<K> = (0..k)
+                    .map(|j| K::from_bool((x >> j) & 1 == 1))
+                    .collect();
+                assert_eq!(eq_points(&a, &xb), eq_eval(&a, x), "k={k} x={x}");
+            }
+        }
+    }
+
+    #[test]
+    fn from_entries_matches_add_sequence_and_matvec_dense() {
+        let mut next = xorshift(0xFACE_0008);
+        for _ in 0..20 {
+            let rows = 1usize << (1 + (next() % 3) as usize);
+            let cols = 1usize << (1 + (next() % 3) as usize);
+            let nnz = (next() % 30) as usize;
+            let mut entries = Vec::with_capacity(nnz);
+            for _ in 0..nnz {
+                let r = (next() % rows as u128) as u32;
+                let c = (next() % cols as u128) as u32;
+                entries.push((r, c, rand_k(&mut next)));
+            }
+            // from_entries == zero + add in the same order.
+            let mut want = SparseMatrix::zero(rows, cols);
+            for &(r, c, v) in &entries {
+                want.add(r, c, v);
+            }
+            let m = SparseMatrix::from_entries(rows, cols, entries);
+            assert_eq!(m.rows, rows);
+            assert_eq!(m.cols, cols);
+            assert_eq!(m.entries, want.entries);
+            // Entries stay sorted; nnz counts stored entries.
+            let mut sorted = m.entries.clone();
+            sorted.sort_by_key(|e| (e.0, e.1));
+            assert_eq!(m.entries, sorted);
+            assert_eq!(m.nnz(), m.entries.len());
+            // matvec vs dense multiply.
+            let z: Vec<K> = (0..cols).map(|_| rand_k(&mut next)).collect();
+            let mut dense = vec![vec![K::ZERO; cols]; rows];
+            for &(r, c, v) in &m.entries {
+                dense[r as usize][c as usize] = dense[r as usize][c as usize].add(v);
+            }
+            let mz = m.matvec(&z);
+            for r in 0..rows {
+                let mut row = K::ZERO;
+                for c in 0..cols {
+                    row = row.add(dense[r][c].mul(z[c]));
+                }
+                assert_eq!(mz[r], row, "row {r}");
+            }
+        }
     }
 
     #[test]

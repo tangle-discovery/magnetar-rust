@@ -44,7 +44,8 @@ for name in "${GUESTS[@]}"; do
   fi
   echo "== guest $name =="
   rustc --edition 2021 \
-    -C opt-level=z \
+    -C opt-level=3 \
+    -C target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca \
     -C panic=abort \
     -C code-model=small \
     --target riscv64imac-unknown-none-elf \

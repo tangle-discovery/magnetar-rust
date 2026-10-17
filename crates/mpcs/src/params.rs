@@ -89,12 +89,7 @@ pub const LOG_INV_RATE: u32 = 2;
 ///
 /// `dims[i] = (mu_i, nu_i)`; `R = dims.len() - 1` deeper commitments beyond
 /// the top level; `queries` = S positions opened per level; `log_inv_rate` = 2.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct LigeritoParams {
-    pub dims: Vec<(u32, u32)>,
-    pub queries: usize,
-    pub log_inv_rate: u32,
-}
+pub use crate::commit::LigeritoParams;
 
 impl LigeritoParams {
     /// Number of levels minus one (deeper commitments after the top level).

@@ -126,15 +126,17 @@ pub struct ProofWriter {
     buf: Vec<u8>,
 }
 
-/// Section identifiers in protocol order (Construction 3 transcript order).
+/// Section identifiers in protocol order (Construction 3 transcript order,
+/// with the v2.1 state-tape Twist inserted after the tape Twist).
 pub const SECTION_VS: u32 = 1;
 pub const SECTION_TWIST_REGS: u32 = 2;
 pub const SECTION_TWIST_RAM: u32 = 3;
 pub const SECTION_TWIST_TAPE: u32 = 4;
-pub const SECTION_ROUTER_SHIFT: u32 = 5;
-pub const SECTION_ROUTER_STORE: u32 = 6;
-pub const SECTION_SHOUT: u32 = 7;
-pub const SECTION_MOSAIC: u32 = 8;
+pub const SECTION_TWIST_STATE: u32 = 5;
+pub const SECTION_ROUTER_SHIFT: u32 = 6;
+pub const SECTION_ROUTER_STORE: u32 = 7;
+pub const SECTION_SHOUT: u32 = 8;
+pub const SECTION_MOSAIC: u32 = 9;
 
 impl ProofWriter {
     pub fn new(log2_t: u32, retired: u32) -> ProofWriter {

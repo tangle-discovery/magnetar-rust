@@ -5,7 +5,8 @@
 
 use crate::elf::{self, Elf, PF_X, Segment};
 use crate::rvc::{
-    enc_b, enc_i, enc_j, enc_u, expand_c, funct3, imm_b, imm_i, imm_j, opcode, rd, rs1, rs2,
+    enc_b, enc_i, enc_j, enc_u, expand_c, funct3, imm_b, imm_i, imm_j, imm_u20, opcode, rd, rs1,
+    rs2,
     validate_rv64i, OP_AUIPC, OP_BRANCH, OP_IMM, OP_JAL, OP_JALR, OP_LUI,
 };
 
@@ -95,7 +96,7 @@ pub fn expand_text(seg: &Segment) -> Result<TextResult, String> {
         let b = slots[i + 1].old_word;
         if opcode(a) == OP_AUIPC {
             let xd = rd(a);
-            let page = (slots[i].old_pc as i64) + ((imm_i(a) as i64) << 12);
+            let page = (slots[i].old_pc as i64) + (imm_u20(a) as i64);
             if opcode(b) == OP_JALR && funct3(b) == 0 && rs1(b) == xd {
                 let y = rd(b);
                 if y == xd || y == 0 {
@@ -174,12 +175,12 @@ pub fn expand_text(seg: &Segment) -> Result<TextResult, String> {
                 enc_j(OP_JAL, rd(w), ni as i32)
             }
             OP_AUIPC => {
-                let old_t = old_pc as i64 + ((imm_i(w) as i64) << 12);
+                let old_t = old_pc as i64 + imm_u20(w) as i64;
                 let delta = old_t - new_pc as i64;
                 if delta % 4096 != 0 {
                     return Err(format!(
                         "AUIPC at pc {old_pc:#x} (imm {:#x}) cannot be re-expressed after expansion (delta {delta:#x} not a multiple of 4096); rustc should not emit AUIPC under the small/medlow static code model",
-                        imm_i(w)
+                        imm_u20(w)
                     ));
                 }
                 let q = delta >> 12;

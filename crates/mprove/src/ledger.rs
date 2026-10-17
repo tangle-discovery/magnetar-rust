@@ -14,6 +14,9 @@ pub enum Stage {
     TwistRam,
     /// BinaryTwist over the output tape (p=0).
     TwistTape,
+    /// BinaryTwist over CPU state (degenerate single-cell instance, p=1) —
+    /// amendment v2.1: replaces next-MLE/Remark-4 cross-instance chaining.
+    TwistState,
     /// BinaryRouter over shift outputs.
     RouterShift,
     /// BinaryRouter over sub-word stores.
