@@ -22,7 +22,7 @@
 //! verifier just appends the public suffix to the point.
 //!
 //! Batching: claims Ghat(r_i || s_i) = v_i; alpha_i challenges (dom
-//! MOSAIC_BATCH); degree-2 sum-check over l rounds of
+//! MOSAIC); degree-2 sum-check over l rounds of
 //!     sum_x h(x) * Ghat(x) = sum_i alpha_i * v_i,
 //! h(x) = sum_i alpha_i * eq(r_i || s_i, x), built in O(Nc * 2^l) by both sides
 //! (verifier-evaluable); terminal claim Ghat(r_G) = v_G at the round challenges
@@ -266,12 +266,12 @@ pub fn prove_batch(
 
     let alphas: Vec<K> = claims
         .iter()
-        .map(|_| transcript.challenge_field(dom::MOSAIC_BATCH))
+        .map(|_| transcript.challenge_field(dom::MOSAIC))
         .collect();
 
     let mut b = h_table(layout, claims, &alphas);
     let mut a = lift_bits(g_bits);
-    let (round_msgs, r_G) = sumcheck2_prove(transcript, dom::MOSAIC_BATCH, &mut a, &mut b);
+    let (round_msgs, r_G) = sumcheck2_prove(transcript, dom::MOSAIC, &mut a, &mut b);
     let v_G = a[0]; // Gh(r_G)
     BatchOutput { r_G, v_G, round_msgs }
 }
@@ -297,7 +297,7 @@ pub fn verify_batch(
 
     let alphas: Vec<K> = claims
         .iter()
-        .map(|_| transcript.challenge_field(dom::MOSAIC_BATCH))
+        .map(|_| transcript.challenge_field(dom::MOSAIC))
         .collect();
 
     let mut claim = K::ZERO;
@@ -307,11 +307,11 @@ pub fn verify_batch(
 
     let mut r_G = Vec::with_capacity(layout.l());
     for (ri, cmsg) in round_msgs.iter().enumerate() {
-        transcript.absorb_fields(dom::MOSAIC_BATCH, cmsg);
+        transcript.absorb_fields(dom::MOSAIC, cmsg);
         if cmsg[1] + cmsg[2] != claim {
             return Err(format!("mosaic batch: round {ri} sum check failed"));
         }
-        let rho = transcript.challenge_field(dom::MOSAIC_BATCH);
+        let rho = transcript.challenge_field(dom::MOSAIC);
         r_G.push(rho);
         claim = poly2_eval(cmsg, rho);
     }
@@ -349,9 +349,9 @@ mod tests {
 
     fn absorb_statement(t: &mut Transcript, claims: &[(usize, Vec<K>, K)]) {
         for (i, r, v) in claims {
-            t.absorb_u32(dom::MOSAIC_BATCH, *i as u32);
-            t.absorb_fields(dom::MOSAIC_BATCH, r);
-            t.absorb_field(dom::MOSAIC_BATCH, *v);
+            t.absorb_u32(dom::MOSAIC, *i as u32);
+            t.absorb_fields(dom::MOSAIC, r);
+            t.absorb_field(dom::MOSAIC, *v);
         }
     }
 

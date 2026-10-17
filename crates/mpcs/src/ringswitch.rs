@@ -17,7 +17,7 @@
 //! Claim reduced: Ghat(r) = v for r in K^l  ==>  P_G(rho) = v* proven by the
 //! large-field eval argument (§4, owned elsewhere).
 //!
-//! Protocol (dom RING_SW throughout; transcript is threaded in by the caller,
+//! Protocol (dom PCS throughout; transcript is threaded in by the caller,
 //! who is responsible for absorbing the statement (cm, r, v) first):
 //!  1. P sends s_v = Ghat(v || r_high) for the 128 points v in {0,1}^7
 //!     (r_high = r[7..l)); absorb. Computed by eq-folding the high variables of
@@ -365,20 +365,20 @@ pub fn prove_ringswitch(
         debug_assert_eq!(acc, v, "prover: claim v inconsistent with Ghat(r)");
     }
 
-    transcript.absorb_fields(dom::RING_SW, &s);
+    transcript.absorb_fields(dom::PCS, &s);
 
     let mut alpha = [K::ZERO; PACK_SIZE];
     for u in 0..PACK_SIZE {
-        alpha[u] = transcript.challenge_field(dom::RING_SW);
+        alpha[u] = transcript.challenge_field(dom::PCS);
     }
 
     let mut pg = pack_bits(g_bits); // P_G over w (len 2^lp)
     let mut gtab = g_table(&alpha, &r[PACK_VARS..]);
-    let (rounds, _rho) = sumcheck2_prove(transcript, dom::RING_SW, &mut pg, &mut gtab);
+    let (rounds, _rho) = sumcheck2_prove(transcript, dom::PCS, &mut pg, &mut gtab);
     debug_assert_eq!(rounds.len(), lp);
 
     let final_value = pg[0]; // P_G(rho)
-    transcript.absorb_field(dom::RING_SW, final_value);
+    transcript.absorb_field(dom::PCS, final_value);
 
     RingSwitchProof { s, rounds, final_value }
 }
@@ -413,10 +413,10 @@ pub fn check_ringswitch(
         return Err("ringswitch: eq check failed (s inconsistent with claimed v)".into());
     }
 
-    transcript.absorb_fields(dom::RING_SW, &proof.s);
+    transcript.absorb_fields(dom::PCS, &proof.s);
     let mut alpha = [K::ZERO; PACK_SIZE];
     for u in 0..PACK_SIZE {
-        alpha[u] = transcript.challenge_field(dom::RING_SW);
+        alpha[u] = transcript.challenge_field(dom::PCS);
     }
 
     // step 3: bit-decompose + transpose -> s_u (row u of the transposed bit
@@ -439,17 +439,17 @@ pub fn check_ringswitch(
 
     let mut rho = Vec::with_capacity(lp);
     for (i, cmsg) in proof.rounds.iter().enumerate() {
-        transcript.absorb_fields(dom::RING_SW, cmsg);
+        transcript.absorb_fields(dom::PCS, cmsg);
         // p(0) + p(1) == running claim (char 2: c1 + c2)
         if cmsg[1] + cmsg[2] != claim {
             return Err(format!("ringswitch: round {i} sum check failed"));
         }
-        let ri = transcript.challenge_field(dom::RING_SW);
+        let ri = transcript.challenge_field(dom::PCS);
         rho.push(ri);
         claim = poly2_eval(cmsg, ri);
     }
 
-    transcript.absorb_field(dom::RING_SW, proof.final_value);
+    transcript.absorb_field(dom::PCS, proof.final_value);
 
     // step 5: g(rho) via the transposition algorithm; terminal check
     let a = a_rows_transposition(&rho, &r[PACK_VARS..]);
