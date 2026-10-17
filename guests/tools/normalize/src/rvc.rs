@@ -258,6 +258,9 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
     let c = ch as u32;
     let q = c & 3;
     let f3 = (c >> 13) & 7;
+    if q == 3 {
+        return Err("quadrant 3 is reserved (32-bit instruction space)".into());
+    }
     match (q, f3) {
         // ---------------- quadrant 0 ----------------
         (0, 0) => {
