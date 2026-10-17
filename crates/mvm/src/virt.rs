@@ -10,7 +10,7 @@
 //! ROM layer has no dependency on the interpreter's decoding surface).
 
 use crate::elf::Program;
-use crate::rom::{alu_op, class_lane, cond, jalr_sub, ldk, RomRow};
+use crate::rom::{alu_op, class_lane, cond, jalr_sub, ldk, RomRow, TMP_CELL};
 use std::collections::BTreeMap;
 
 /// Shift kind space (docs §1.4) — EXACTLY FOUR kinds, matching the frozen
@@ -37,7 +37,8 @@ pub enum VInst {
     /// ALU/OPW row. `imm_form` selects the immediate operand (I-forms,
     /// incl. ADDIW) over `rs2`; `imm` is sign-extended; op is a
     /// [`crate::rom::alu_op`] code. The register-shift prologue row is
-    /// `AND, imm_form, rd=x0, rs1=shift.rs2, imm=63`.
+    /// `AND, imm_form, rd=x0, rs1=shift.rs2, imm=63|31` (writes SHAMT into
+    /// the tmp cell).
     Alu { op: u8, rd: u8, rs1: u8, rs2: u8, imm: i64, imm_form: bool },
     Lui { rd: u8, imm: u64 },
     Auipc { rd: u8, imm: i64, pc: u32 },
@@ -46,8 +47,10 @@ pub enum VInst {
     /// Static-routing shift (SLLI/SRLI/SRAI/SLLIW/SRLIW/SRAIW).
     ShiftI { kind: u8, amount: u8, rd: u8, rs1: u8 },
     /// Packed-select micro-step of a register shift: `rdv = bit j of SHAMT ?
-    /// routing(kind, 2^j)(rs1v) : rs1v`.
-    Rsel { kind: u8, j: u8, rd: u8, rs1: u8, rs2: u8, sel_snap: bool },
+    /// routing(kind, 2^j)(rs1v) : rs1v`. The selector source is the tmp
+    /// cell: `rs2 = 32` reads tmp, which the block's AND prologue loaded
+    /// with the masked block-entry shamt (docs §1.5, D4).
+    Rsel { kind: u8, j: u8, rd: u8, rs1: u8, rs2: u8 },
     Branch { cond: u8, rs1: u8, rs2: u8, imm: i64, pc: u32 },
     Jal { rd: u8, imm: i64, pc: u32 },
     /// JALR pair member: `sub` is a [`crate::rom::jalr_sub`] code. For
@@ -242,46 +245,53 @@ fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionErr
     Ok(())
 }
 
-/// Register-shift block (docs §1.5): 1 ALU prologue + 6 RSEL steps.
+/// Register-shift block (docs §1.5, D4): row 1 = `AND rd=x0, rs1=rs2,
+/// imm=63` — the discarded rd=x0 write stores SHAMT = x[rs2] & 63 into the
+/// tmp cell — then six RSEL steps reading their selector from tmp
+/// (`rs2 = 32`, a normal read through the rs2 port). rd=x0 shifts (the
+/// result is discarded) collapse to a SINGLE PASS row (lead addendum).
 fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    if rd == 0 {
+        out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
+        return;
+    }
     out.push(VInst::Alu { op: alu_op::AND, rd: 0, rs1: rs2, rs2: 0, imm: 63, imm_form: true });
-    let sel_snap = rs2 == rd && rd != 0;
     for j in 0u8..6 {
         out.push(VInst::Rsel {
             kind,
             j,
             rd,
             rs1: if j == 0 { rs1 } else { rd },
-            rs2,
-            sel_snap,
+            rs2: TMP_CELL,
         });
     }
 }
 
-/// W register-shift block (docs §1.5): the RISC-V spec pins W register
-/// shifts to `shamt = rs2[4:0]` (5 bits — vm-core's directed vectors, Q3).
-/// The block keeps the frozen 7-row shape: one explicit sext32 row
-/// (`ADDIW rd, ·, 0`) plus six RSEL steps, of which the j=5 step is DEAD —
-/// its selector reads x0, so it is always the identity — leaving steps
-/// j=0..4 to compose every 5-bit amount. SLLW/SRLW take the sext32 AFTER
-/// the chain (sext32∘shift64 == the W semantics for amounts <= 31); SRAW
-/// takes it FIRST (its 64-bit SRA chain then fills with bit 31 via the
-/// leading sext).
+/// W register-shift block (docs §1.5, D4+D6): the RISC-V spec pins W
+/// register shifts to `shamt = rs2[4:0]`, so the prologue masks with imm=31
+/// and only FIVE RSEL steps (j=0..4) are live — tmp bit 5 is zero by the
+/// mask, so no dead j=5 step is emitted. The block keeps the frozen 7-row
+/// shape: 1 AND + 5 RSEL + 1 explicit sext32 row (`ADDIW rd, ·, 0`).
+/// SLLW/SRLW take the sext32 AFTER the chain; SRAW takes it FIRST (its
+/// 64-bit SRA chain then fills with bit 31 via the leading sext). rd=x0
+/// collapses to a single PASS row.
 fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    if rd == 0 {
+        out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
+        return;
+    }
     let sext_first = kind == shift_kind::SRA;
+    out.push(VInst::Alu { op: alu_op::AND, rd: 0, rs1: rs2, rs2: 0, imm: 31, imm_form: true });
     if sext_first {
         out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: 0, imm_form: true });
     }
-    let sel_snap = rs2 == rd && rd != 0;
-    for j in 0u8..6 {
+    for j in 0u8..5 {
         out.push(VInst::Rsel {
             kind,
             j,
             rd,
             rs1: if j == 0 && !sext_first { rs1 } else { rd },
-            // j=5 is the dead step: W amounts live in rs2[4:0] only.
-            rs2: if j == 5 { 0 } else { rs2 },
-            sel_snap: sel_snap && j < 5,
+            rs2: TMP_CELL,
         });
     }
     if !sext_first {
@@ -408,11 +418,10 @@ fn build_rows(vinsts: &[VInst], blocks: &[BlockInfo], a_rom: u32) -> Vec<RomRow>
                     r.rs1 = *rs1;
                     r.set_routing(*kind, *amount);
                 }
-                VInst::Rsel { kind, j, rd, rs1, rs2, sel_snap } => {
+                VInst::Rsel { kind, j, rd, rs1, rs2 } => {
                     r.rd = *rd;
                     r.rs1 = *rs1;
                     r.rs2 = *rs2;
-                    r.sel_snap = *sel_snap;
                     r.set_routing(*kind, 1u8 << *j);
                 }
                 VInst::Branch { cond: c, rs1, rs2, .. } => {
@@ -498,24 +507,59 @@ mod tests {
                 assert_eq!(e.rows[(blk.start + k) as usize].retire, k + 1 == blk.len);
             }
         }
-        // register-shift shape: ALU prologue (rd=x0, rs1=rs2, imm=63) + 6 RSEL
+        // register-shift shape (D4): AND prologue (rd=x0, rs1=rs2, imm=63 —
+        // the discarded write stores SHAMT into tmp) + 6 RSEL with rs2=32.
         assert!(matches!(
             e.vinsts[1],
             VInst::Alu { op: crate::rom::alu_op::AND, imm_form: true, rd: 0, rs1: 11, imm: 63, .. }
         ));
         for j in 0..6u8 {
             match e.vinsts[2 + j as usize] {
-                VInst::Rsel { kind, j: jj, rd, rs1, rs2, sel_snap } => {
+                VInst::Rsel { kind, j: jj, rd, rs1, rs2 } => {
                     assert_eq!(kind, shift_kind::SLL);
                     assert_eq!(jj, j);
                     assert_eq!(rd, 10);
-                    assert_eq!(rs2, 11);
-                    assert!(!sel_snap);
+                    assert_eq!(rs2, 32); // tmp cell via the rs2 port
                     assert_eq!(rs1, if j == 0 { 5 } else { 10 });
                 }
                 ref other => panic!("expected RSEL, got {other:?}"),
             }
         }
+        // rd = x0 register shift collapses to a single PASS row (D4 lead
+        // addendum): sll x0, x5, x11 -> PASS imm=0, rd=x0, retire=1.
+        let sll0 = (0b0000000u32 << 25) | (11u32 << 20) | (5u32 << 15) | (1u32 << 12) | (0u32 << 7) | 0x33;
+        let p0 = one_seg(&[sll0, 0x00000073], 0x1000);
+        let e0 = expand(&p0).unwrap();
+        assert_eq!(e0.blocks[0].len, 1);
+        assert!(matches!(
+            e0.vinsts[0],
+            VInst::Alu { op: crate::rom::alu_op::PASS, rd: 0, imm: 0, imm_form: true, .. }
+        ));
+        assert!(e0.rows[0].retire);
+        // W register shift (D4+D6): AND 31 prologue + 5 RSEL (rs2=32) + sext.
+        let srlw = (0u32 << 25) | (11u32 << 20) | (5u32 << 15) | (5u32 << 12) | (10u32 << 7) | 0x3b;
+        let pw = one_seg(&[srlw, 0x00000073], 0x1000);
+        let ew = expand(&pw).unwrap();
+        assert_eq!(ew.blocks[0].len, 7);
+        assert!(matches!(
+            ew.vinsts[0],
+            VInst::Alu { op: crate::rom::alu_op::AND, imm_form: true, rd: 0, rs1: 11, imm: 31, .. }
+        ));
+        for j in 0..5u8 {
+            match ew.vinsts[1 + j as usize] {
+                VInst::Rsel { kind, j: jj, rs2, rs1, .. } => {
+                    assert_eq!(kind, shift_kind::SRLW);
+                    assert_eq!(jj, j);
+                    assert_eq!(rs2, 32);
+                    assert_eq!(rs1, if j == 0 { 5 } else { 10 });
+                }
+                ref other => panic!("expected RSEL, got {other:?}"),
+            }
+        }
+        assert!(matches!(
+            ew.vinsts[6],
+            VInst::Alu { op: crate::rom::alu_op::ADDW, imm_form: true, rd: 10, rs1: 10, imm: 0, .. }
+        ));
     }
 
     #[test]
