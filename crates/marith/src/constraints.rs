@@ -1,9 +1,36 @@
 //! Constraint id registry: every constraint row in s1/s2 carries a stable u32
-//! id; this table maps id -> human name -> the identity it enforces. The gate
-//! prints (id, name) on failure; core's Virtual Spartan consumes the same ids
-//! for debug replay. Ids are DENSE per relation (s1: 1_000_000+, s2:
-//! 2_000_000+ id space base) and must never be reused within a machine
-//! version (the machine-config hash covers the serialized matrices).
+//! id; `ConstraintRegistry::table()` renders the full id -> human name ->
+//! identity listing (the machine-config hash covers the serialized matrices,
+//! so ids never shift within a machine version). The gate prints (id, name)
+//! on failure; core's Virtual Spartan consumes the same ids for debug replay.
+//! Ids are DENSE per relation (s1: 1_000_000+, s2: 2_000_000+ base).
+//!
+//! # Family overview (s1, F2)
+//!
+//! | family | rows | identity |
+//! |--------|------|----------|
+//! | cin.bind | 1 | CIN = neg (sub-family/branch wiring) |
+//! | adder.* | 4×64 | M1=A·B; MACT=c·(A⊕B); c'=M1⊕MACT; SUM=A⊕B⊕c |
+//! | logic.and | 64 | ANDT = rs1v·RAW |
+//! | opoh/condoh/suboh/ldkoh/ldsel/oh32/tapeoh/weo/rs2z | ~340 | eq-decode trees + gated roots |
+//! | eq12/eq2z | 2×63 | eq(rs1v,rs2v), eq(rs2v,0) AND-trees |
+//! | cmp.* | 4 | SGN; LT1; LT2; LT/LTU from COUT |
+//! | load.selpt/window | 8×64+64 | byte-position mux into LSELB |
+//! | load.kindpt/ldext | 7×64+64 | kind extension into LDEXT |
+//! | sel.* | ~16 | out-mux selects |
+//! | takp/takj/takb/taken.bind | ~10 | taken select + gates |
+//! | ecall.* (kindz/kindeq/eoh/exit93/hlatch/offz/offlo/oh32/ohr/offp/ecin) | ~2300 | a7 decode + full input-read mux |
+//! | rsel.* | 8 | selector b = rs2v[j] via hhi/hlo one-hots |
+//! | jalr.* (jsel/jsela/jcomp/pcinc/dtgt1/jseq/inc/jpc/jpca) | ~130 | pc+1 chain, seq/dynamic/latch selects |
+//! | ret.* | 32 | retired increment carries |
+//! | tape.* | ~140 | LEN bind + len decode + byte mask |
+//! | bind.* | ~12 | VALID/STORE_EN/WEFF/lowbits |
+//! | next.pc / next.halted / next.retired | 2a+33 | pc', halted', retired' (Remark 4) |
+//!
+//! # Family overview (s2, K packed)
+//!
+//! bmux.t1/t2/raw/neg, amux.d1/a, pc.wdel, rd.weff, rsel.select,
+//! store.old/src/wa/wa0, tape.bytes, outmux.selt×16, outmux.out.
 
 /// Base of the s1 (F2 relation) id space.
 pub const S1_ID_BASE: u32 = 1_000_000;
