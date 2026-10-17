@@ -955,6 +955,26 @@ mod mosaic_end_to_end {
     /// (r_G, v_G) claim on the packed table P_G, which is then opened with ONE
     /// Ligerito evaluation argument against cm_G over the same transcript.
     #[test]
+    fn measured_proof_bytes_match_model() {
+        use crate::params::params_for_log_len;
+        for n in [12u32, 14, 16] {
+            let params = params_for_log_len(n);
+            let mut s = 0xC0FFEEu64;
+            let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+            let r: Vec<K> = (0..n as usize).map(|_| rand_k(&mut s)).collect();
+            let v = mle_eval(&t, &r);
+            let mut tr = Transcript::new("size-check");
+            tr.absorb_bytes(dom::PCS, &[0u8; 32]);
+            let mut prover = LigeritoProver::new(params.clone(), t);
+            let proof = prover.open(&mut tr, &r, v);
+            let bytes = proof.to_bytes(&params).len();
+            let modeled = crate::params::modeled_bytes_per_opening(&params) as usize;
+            println!("n={n}: measured {bytes} modeled {modeled}");
+            assert_eq!(bytes, modeled, "n={n} size model mismatch");
+        }
+    }
+
+#[test]
     fn mosaic_batch_then_single_ligerito_open() {
         let mut s = 0x5EEDu64;
         let comp_lens = [7usize, 6, 5];
