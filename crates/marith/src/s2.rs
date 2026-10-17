@@ -8,7 +8,7 @@
 
 use crate::cols::Cols;
 use crate::constraints::{ConstraintRegistry, S2_ID_BASE};
-use crate::kfield;
+
 use crate::r1cs::{R1csRow, SparseR1cs, ZCols};
 use crate::visa::{alu_bits as ab, class, MachineConfig};
 
