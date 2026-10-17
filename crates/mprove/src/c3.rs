@@ -247,21 +247,9 @@ mod tests {
         let input = [7u8; 32];
         let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
         let bytes = c3_to_bytes(&p);
-        let vk = Vk {
-            security_bits: 120,
-            flags: 1,
-            program_sha256: prog.sha256,
-            cm_rom: [0; 32],
-            log_rows_rom: {
-                let exp = mvm::virt::expand(&prog).unwrap();
-                exp.a_rom
-            },
-            cols_rom: 0,
-            cm_ram0: [0; 32],
-            log_words_ram: 0,
-            entry_micro_pc: 0,
-            machine_config_hash: [0; 32],
-        };
+        // R3-M4 binds the full vk bytes into the transcript: the verifier
+        // must use the vk exactly as preprocess derives it (deterministic).
+        let vk = crate::preprocess::preprocess(&prog).expect("preprocess").vk;
         verify_c3(&vk, &input, &p.output, &bytes).expect("verify_c3");
         // Tamper: flip a byte inside the VS section.
         let mut bad = bytes.clone();
@@ -313,19 +301,7 @@ mod more_tests {
         let input = [0x11u8; 32];
         let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
         let bytes = c3_to_bytes(&p);
-        let a_rom = mvm::virt::expand(&prog).unwrap().a_rom;
-        let vk = Vk {
-            security_bits: 120,
-            flags: 1,
-            program_sha256: prog.sha256,
-            cm_rom: [0; 32],
-            log_rows_rom: a_rom,
-            cols_rom: 0,
-            cm_ram0: [0; 32],
-            log_words_ram: 0,
-            entry_micro_pc: 0,
-            machine_config_hash: [0; 32],
-        };
+        let vk = crate::preprocess::preprocess(&prog).expect("preprocess").vk;
         verify_c3(&vk, &input, &p.output, &bytes).expect("verify_c3");
         let mut bad = bytes.clone();
         let last = bad.len() - 3;
@@ -384,6 +360,9 @@ mod claim_audit {
         let mut claims: Vec<(usize, Vec<mfield::K>, mfield::K)> = Vec::new();
         {
             let mut tv = Transcript::new(C3_TRANSCRIPT);
+            // R3-M4: seed the replay exactly like prove_c3 (vk bytes first).
+            let vk = crate::preprocess::preprocess(&prog).unwrap().vk;
+            tv.absorb_bytes(dom::VSO, &vk.to_bytes());
             let vc = crate::protocol3::verify_vs(
                 sys.a_rom,
                 sys.log_t,
