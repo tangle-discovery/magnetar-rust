@@ -8,7 +8,7 @@
 
 use crate::cols::Cols;
 use crate::constraints::{ConstraintRegistry, S2_ID_BASE};
-use crate::kfield;
+
 use crate::r1cs::{R1csRow, SparseR1cs, ZCols};
 use crate::visa::{alu_bits as ab, class, MachineConfig};
 
@@ -309,6 +309,7 @@ pub fn eval_row_bits(row: &R1csRow<u128>, z: &[u8]) -> (u128, u128, u128) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::kfield;
 
     #[test]
     fn beta_helpers() {
