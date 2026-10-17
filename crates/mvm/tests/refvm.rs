@@ -80,18 +80,31 @@ impl RefVM {
         let npc = pc.wrapping_add(4);
         match (op, f3, f7) {
             (0x37, _, _) => w64!(imm_u(w) as u64),
-            (0x17, _, _) => w64!(pc.wrapping_add(imm_u(w) as u32) as u64),
+            (0x17, _, _) => w64!((pc as u64).wrapping_add(imm_u(w) as u64)),
             (0x6f, _, _) => {
-                let t = pc.wrapping_add(imm_j(w) as u32);
-                w64!(npc as u64);
-                self.pc = t;
+                // Full 64-bit link + validated target (director ruling).
+                w64!((pc as u64) + 4);
+                let t64 = (pc as u64).wrapping_add(imm_j(w) as u64);
+                if t64 >= 1 << 32 {
+                    return Err(Fault::FetchOutsideImem { pc: t64 as u32 });
+                }
+                if t64 & 3 != 0 {
+                    return Err(Fault::FetchMisaligned { pc: t64 as u32 });
+                }
+                self.pc = t64 as u32;
                 self.retired += 1;
                 return Ok(());
             }
             (0x67, 0, _) => {
-                let t = ((v1.wrapping_add(imm_i(w) as u64)) & !1) & 0xffff_ffff;
-                w64!(npc as u64);
-                self.pc = t as u32;
+                let t64 = v1.wrapping_add(imm_i(w) as u64) & !1;
+                w64!((pc as u64) + 4);
+                if t64 >= 1 << 32 {
+                    return Err(Fault::FetchOutsideImem { pc: t64 as u32 });
+                }
+                if t64 & 3 != 0 {
+                    return Err(Fault::FetchMisaligned { pc: t64 as u32 });
+                }
+                self.pc = t64 as u32;
                 self.retired += 1;
                 return Ok(());
             }
@@ -105,11 +118,20 @@ impl RefVM {
                     7 => v1 >= v2,
                     _ => return Err(Fault::DecodeInvalid { pc, word: w }),
                 };
-                self.pc = if taken {
-                    pc.wrapping_add(imm_b(w) as u32)
+                if taken {
+                    let t64 = (pc as u64).wrapping_add(imm_b(w) as u64);
+                    if t64 >= 1 << 32 {
+                        return Err(Fault::FetchOutsideImem { pc: t64 as u32 });
+                    }
+                    if t64 & 3 != 0 {
+                        return Err(Fault::FetchMisaligned { pc: t64 as u32 });
+                    }
+                    self.pc = t64 as u32;
+                } else if pc == 0xffff_fffc {
+                    return Err(Fault::FetchOutsideImem { pc: 0 });
                 } else {
-                    npc
-                };
+                    self.pc = npc;
+                }
                 self.retired += 1;
                 return Ok(());
             }
@@ -228,6 +250,9 @@ impl RefVM {
             }
             (0x73, 0, 0) if w == 0x0010_0073 => return Err(Fault::Ebreak { pc }),
             _ => return Err(Fault::DecodeInvalid { pc, word: w }),
+        }
+        if pc == 0xffff_fffc {
+            return Err(Fault::FetchOutsideImem { pc: 0 });
         }
         self.pc = npc;
         self.retired += 1;

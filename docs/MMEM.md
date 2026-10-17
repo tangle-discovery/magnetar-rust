@@ -108,13 +108,21 @@ are `PolyId::IncPacked` (the same coefficients w_o serve the PCS).
 Per-instance knowledge error (p reads): p·I2 + I3 + I1 + (p+1)·(B + N + ∆⋆) + V
 ≈ ((p+2)(a+n)·(d+2) + (p+1)(n(4) + 2(w+n)))/|K| — see SOUNDNESS rows 4–8.
 
-### 2.1 Registers instance
-a = 5 (K=32), d = 1 (no virtualization), p = 2, L = 64. M0 verifier-evaluable:
-`M̂0(r_k,r_o) = eq(r_k, e_2)·⟨r_o, 0xfffff000⟩` (sp = x2; `twist::m0_regs`,
-closed form tested against the table fold). Three sequences (rs1/rs2/rd);
-register-index claims from B feed Shout as ROM-column value claims. Segment
-contract: `rs1v/rs2v/rdv` hold the true selected values every cycle (R1CS binds
-them to the datapath on executing cycles; non-write cycles write x0 ⇒ Inc = 0).
+### 2.1 Registers instance (director D2, v2.1)
+K = 64 cells (a = 6), d = 1 (no virtualization), p = 2 reads + 1 write, L = 64.
+Cell map: architectural x0..x31 = cells 0..31; tmp = cell 32 (microarchitectural
+latch: every architectural write with rd = x0 stores into tmp; the circuit
+forces architectural x0 reads to 0); cells 33..63 unused (stay 0 — enforced by
+the R1CS never addressing them; reads/writes there would break the one-hot
+binding to the datapath's 6-bit index). Register-shift blocks read tmp via
+rs2 = 32 (sel_snap dropped — D2). M0 verifier-evaluable:
+`M̂0(r_k,r_o) = eq(r_k, e_2)·⟨r_o, 0xfffff000⟩` (sp = x2; tmp and unused cells
+start zero; `twist::m0_regs` over 6 address coordinates, closed form tested
+against the table fold). Three sequences (rs1/rs2/rd); register-index claims
+from B feed Shout as ROM-column value claims. Segment contract: `rs1v/rs2v/rdv`
+hold the true selected values every cycle (R1CS binds them to the datapath on
+executing cycles; non-write cycles write x0 ⇒ the write hits tmp ⇒ Inc = tmp's
+XOR, which the s1 constraints own).
 
 ### 2.2 RAM instance
 Word-addressed, a = a_ram (≤ 24 committed words; layout parameter, d divides a;
@@ -147,6 +155,20 @@ Soundness: append-only disjointness makes XOR = concatenation exactly, so
 final-memory binding is exact (verifier evaluates M̂_final itself); knowledge
 error has the same form as row 5 with p = 0 (SOUNDNESS row 6).
 
+### 2.4 State tape (director D1, ARCHITECTURE v2.1) — `tape.rs`
+Replaces Remark-4 cross-instance chaining. CPU state (micro-PC, halted,
+retired) is a SINGLE-CELL memory: inc.state is a committed aux segment (packed)
+bound to the per-cycle transitions by s1 linear constraints (vm lead); the
+memory argument contributes the ALL-CYCLES PREFIX-XOR FINAL BINDING:
+`Σ_{j} ÎncState(j) = pack(final) + pack(M0)` with M0 public (entry micro-pc,
+halted=0, retired=0) and the final state public (halted=1, retired=R ≤ N).
+ONE sum-check over the cycle variables: n rounds, degree 1, a single packed
+factor; output: the ÎncState claim at ρ* (PolyId::Packed). No address
+components, no eq weighting. Per-cycle increment correctness is owned by the
+s1 constraints; the binding owns the telescope (intermediate state flips
+legitimately still telescope — tested and documented). Uniform SIMD instances;
+x = input bytes only.
+
 ## 3. BinaryShout (§4.4) — `shout.rs`
 
 Public read-only table Val : {0,1}^a → K^c (the ROM: decoded fields as columns;
@@ -165,6 +187,29 @@ separate non-emptiness check. Error ((d+1)(a+n))/|K| per point-instance.
 Wired instances: (i) fetch at rinst (pc bits + fetch fields); (ii) register
 indices at the Twist-regs B points; (iii) shift selectors at the router point;
 (iv) store-width selector at the store-router point.
+
+### 3.1 Gated by-pc fetch resolution (director D3) — `shout.rs`
+Same Shout shape, for JALR dynamic targets. Committed aux: one-hot components
+over the ROM-row domain (a_rom bits), nonzero only on gated cycles. A GATE
+factor (the ROM/circuit JALR-COMMIT class bit) multiplies the summand,
+raising per-cycle-round degree by 1. Public ROM columns (K-valued packed):
+pc_col (the row's pc value), idx (identity over the micro-pc index), and the
+NEW is_block_head bit. The verifier samples α0 ≠ 0 and γ ∈ K³:
+  Φ_g(k) = α0 + γ_pc·PcCol(k) + γ_idx·IdxCol(k) + γ_h·(1 + Head(k)).
+One sum-check at cycle point rc proves
+  Σ_{k,j} eq(rc,j)·G(j)·Π_i oh_i(k^(i),j)·Φ̂_g(k)
+    = α0·Ĝ(rc) + γ_pc·Êffpc(rc) + γ_idx·Ñpc(rc),
+with Ĝ the gate column MLE at rc (ROM/circuit claim) and Êffpc / Ñpc the
+Virtual-Spartan claims on the circuit's computed target bits (eff-pc') and
+state_out npc — both computed gated (zero off JALR-COMMIT by construction), so
+G·pc_col(selected) = eff-pc' as columns and the identity is exact. On gated
+cycles this enforces: selected weight exactly 1 (α0), pc_col(sel) = eff-pc',
+idx(sel) = npc', and sel is a block head (the γ_h term's RHS is 0). Rounds
+a_rom + n; degrees d+1 (address rounds) and d+2 (cycle rounds: eq + gate + d
+components). Knowledge error: the Shout form with the gate's +1 degree:
+((d+1)·a + (d+2)·n)/|K|. Outputs: d component claims, the Φ̂_g claim (α-part
+verifier-evaluable; PcCol/IdxCol/Head → PCS claims against cm_ROM), and the
+gate claim.
 
 ## 4. BinaryRouter (§5.4) — `router.rs`
 
@@ -211,8 +256,8 @@ Error (9·2 + 3·4 + 6n)/|K|.
 ## 5. Round-count / error ledger (fills SOUNDNESS rows 4–11)
 
 At T = 2^20 (n = 20), regs a=5/d=1/p=2, RAM a=24/d=4/p=1, ROM a=16/d=4:
-- Row 4 regs: (p+2)·(a+n) rounds ≈ 3·25 = 75; max degree 3 (d=1 ⇒ d+2);
-  error ≈ 75·3/|K| + one-hot/N/B terms ≈ 470/|K|.
+- Row 4 regs (a=6/d=1/p=2, D2): (p+2)·(a+n) = 3·26 = 78 rounds; max degree 3;
+  error ≈ 78·3/|K| + one-hot/N/B terms ≈ 470/|K| (same order).
 - Row 5 RAM: 3·(a+n) = 132 rounds; degree 6 (d=4 ⇒ d+2); error ≈ 800/|K|.
 - Row 6 tape: final binding (a_t+n, deg d+1) + placing (3+n, deg 2) + B;
   error ≈ (d+1)(a_t+n) + small ≈ 200/|K| at a_t = 17, d = 2.

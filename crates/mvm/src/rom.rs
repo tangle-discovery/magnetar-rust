@@ -1,9 +1,9 @@
 //! ROM — the public bytecode table of the virtual-instruction layer.
 //!
 //! Implements the row bit layout of docs/VIRTUAL-ISA.md §2: fixed-width rows
-//! `{ class one-hot, rd/rs1/rs2, imm, npc pair, selector pair, width,
-//! alu_op/cond/ldk/jalr_sub/sel_snap/retire, pc }`, pow2-padded, HALT last
-//! and self-looping, reachable only from an ECALL row's taken path.
+//! `{ class one-hot, rd/rs1/rs2 (6-bit cell indices), imm, npc pair, selector
+//! pair, width, alu_op/cond/ldk/jalr_sub/retire, pc }`, pow2-padded, HALT
+//! last and self-looping, reachable only from an ECALL row's taken path.
 //!
 //! The ROM is a pure function of the program: build it only through
 //! [`Rom::build`] from an [`crate::virt::Expansion`].
@@ -12,6 +12,14 @@ use crate::virt::Expansion;
 
 /// Number of class one-hot lanes (docs/VIRTUAL-ISA.md §1).
 pub const CLASS_LANES: usize = 16;
+
+/// Register-file cell indices (D4): the rd/rs1/rs2 row fields are 6-bit cell
+/// indices into the 64-cell register file. Cells 0..31 are the architectural
+/// x0..x31 (reads of cell 0 forced 0; ANY architectural write with rd = x0
+/// stores its value into cell 32), cell 32 is `tmp` (the most recent
+/// discarded-write value; read normally through any port), and cells 33..63
+/// are reserved and permanently zero.
+pub const TMP_CELL: u8 = 32;
 
 /// Class lanes (bit index in the class one-hot field).
 pub mod class_lane {
@@ -81,8 +89,12 @@ pub mod jalr_sub {
 pub struct RomRow {
     /// Class lane (0..16). One lane per class; see [`class_lane`].
     pub class: u8,
+    /// 6-bit destination cell index (0..32 in practice; 32 = tmp is never a
+    /// legal rd because rd = x0 writes route to cell 32 by convention).
     pub rd: u8,
+    /// 6-bit source cell index (0..31 architectural, 32 tmp).
     pub rs1: u8,
+    /// 6-bit source cell index (0..31 architectural, 32 tmp).
     pub rs2: u8,
     /// Two's-complement 64-bit immediate (sign-extended; canonical placement
     /// = the value as u64).
@@ -99,10 +111,12 @@ pub struct RomRow {
     pub cond: u8,
     pub ldk: u8,
     pub jalr_sub: u8,
-    pub sel_snap: bool,
     pub retire: bool,
     /// RV64I byte address of the source instruction (0 for PAD/HALT).
     pub pc: u32,
+    /// D5: set on EVERY block head — the FIRST row of each RV64I
+    /// instruction's block. PAD/HALT rows are never block heads.
+    pub is_block_head: bool,
 }
 
 impl RomRow {
@@ -123,9 +137,9 @@ impl RomRow {
             cond: 0,
             ldk: 0,
             jalr_sub: 0,
-            sel_snap: false,
             retire: false,
             pc: 0,
+            is_block_head: false,
         }
     }
 
@@ -138,9 +152,10 @@ impl RomRow {
         self.hhi = 1 << hhi;
     }
 
-    /// Row width in bits: 175 + 2*a (docs §2).
+    /// Row width in bits: 178 + 2*a (docs §2; D4 widened registers to 6-bit
+    /// cell indices and dropped sel_snap; D5 adds the is_block_head MSB).
     pub fn width_bits(a_rom: u32) -> usize {
-        175 + 2 * a_rom as usize
+        178 + 2 * a_rom as usize
     }
 
     /// Bit `i` of the fixed-width row serialization (LSB-first layout of
@@ -155,22 +170,22 @@ impl RomRow {
             }
         };
         let mut b = get(1u64 << self.class, 0, 16)
-            | get(self.rd as u64, 16, 5)
-            | get(self.rs1 as u64, 21, 5)
-            | get(self.rs2 as u64, 26, 5)
-            | get(self.imm, 31, 64)
-            | get(self.npc_nt as u64, 95, a)
-            | get(self.npc_t as u64, 95 + a, a)
-            | get(self.hlo as u64, 95 + 2 * a, 16)
-            | get(self.hhi as u64, 111 + 2 * a, 16)
-            | get(self.width as u64, 127 + 2 * a, 2)
-            | get(self.op as u64, 129 + 2 * a, 4)
-            | get(self.cond as u64, 133 + 2 * a, 3)
-            | get(self.ldk as u64, 136 + 2 * a, 3)
-            | get(self.jalr_sub as u64, 139 + 2 * a, 2)
-            | get(self.sel_snap as u64, 141 + 2 * a, 1)
-            | get(self.retire as u64, 142 + 2 * a, 1)
-            | get(self.pc as u64, 143 + 2 * a, 32);
+            | get(self.rd as u64, 16, 6)
+            | get(self.rs1 as u64, 22, 6)
+            | get(self.rs2 as u64, 28, 6)
+            | get(self.imm, 34, 64)
+            | get(self.npc_nt as u64, 98, a)
+            | get(self.npc_t as u64, 98 + a, a)
+            | get(self.hlo as u64, 98 + 2 * a, 16)
+            | get(self.hhi as u64, 114 + 2 * a, 16)
+            | get(self.width as u64, 130 + 2 * a, 2)
+            | get(self.op as u64, 132 + 2 * a, 4)
+            | get(self.cond as u64, 136 + 2 * a, 3)
+            | get(self.ldk as u64, 139 + 2 * a, 3)
+            | get(self.jalr_sub as u64, 142 + 2 * a, 2)
+            | get(self.retire as u64, 144 + 2 * a, 1)
+            | get(self.pc as u64, 145 + 2 * a, 32)
+            | get(self.is_block_head as u64, 177 + 2 * a, 1);
         b &= 1;
         b
     }
@@ -187,11 +202,11 @@ impl RomRow {
 pub enum RomCol {
     /// Class one-hot lane k (0..16).
     ClassLane(u8),
-    /// rd bit i (0..5).
+    /// rd cell-index bit i (0..6).
     Rd(u8),
-    /// rs1 bit i (0..5).
+    /// rs1 cell-index bit i (0..6).
     Rs1(u8),
-    /// rs2 bit i (0..5).
+    /// rs2 cell-index bit i (0..6).
     Rs2(u8),
     /// imm bit i (0..64).
     Imm(u8),
@@ -213,8 +228,9 @@ pub enum RomCol {
     Ldk(u8),
     /// jalr_sub bit i (0..2).
     JalrSub(u8),
-    SelSnap,
     Retire,
+    /// D5: block-head flag (set on the first row of every RV64I block).
+    IsBlockHead,
     /// The HALT class lane (class one-hot bit 12), exposed by name.
     IsHalt,
     /// pc bit i (0..32).
@@ -253,6 +269,10 @@ pub enum RomError {
     BadLdk { row: usize, ldk: u8 },
     /// A JALR row carries jalr_sub > 2.
     BadJalrSub { row: usize, sub: u8 },
+    /// A register field names a reserved cell (> 32) or rd names the tmp
+    /// cell itself (rd = x0 writes route to cell 32 by convention, so 32 is
+    /// never a legal explicit rd).
+    ReservedCell { row: usize, field: u8 },
 }
 
 impl core::fmt::Display for RomError {
@@ -276,6 +296,9 @@ impl core::fmt::Display for RomError {
             BadCond { row, cond } => write!(f, "ROM self-check: row {row} cond {cond} > 5"),
             BadLdk { row, ldk } => write!(f, "ROM self-check: row {row} ldk {ldk} > 6"),
             BadJalrSub { row, sub } => write!(f, "ROM self-check: row {row} jalr_sub {sub} > 2"),
+            ReservedCell { row, field } => {
+                write!(f, "ROM self-check: row {row} register field {field} names a reserved cell")
+            }
         }
     }
 }
@@ -333,8 +356,8 @@ impl Rom {
                 Cond(i) => (r.cond >> i) & 1,
                 Ldk(i) => (r.ldk >> i) & 1,
                 JalrSub(i) => (r.jalr_sub >> i) & 1,
-                SelSnap => r.sel_snap as u8,
                 Retire => r.retire as u8,
+                IsBlockHead => r.is_block_head as u8,
                 IsHalt => (r.class == class_lane::HALT) as u8,
                 Pc(i) => ((r.pc >> i) & 1) as u8,
             }
@@ -352,6 +375,15 @@ impl Rom {
             let i = i as u32;
             if r.class >= 16 {
                 return Err(RomError::BadClass { row: i as usize, class: r.class });
+            }
+            // D4 cell convention: 0..31 architectural, 32 tmp (rs2/rs1 port
+            // only), 33..63 reserved-zero — no row may name a reserved cell,
+            // and rd never names tmp explicitly.
+            if r.rd > TMP_CELL {
+                return Err(RomError::ReservedCell { row: i as usize, field: r.rd });
+            }
+            if r.rs1 > TMP_CELL || r.rs2 > TMP_CELL || r.rd == TMP_CELL {
+                return Err(RomError::ReservedCell { row: i as usize, field: r.rd.max(r.rs1).max(r.rs2) });
             }
             if r.npc_nt > n || r.npc_t > n {
                 return Err(RomError::NpcOutOfRange { row: i as usize, npc: r.npc_nt.max(r.npc_t) });
@@ -413,20 +445,29 @@ mod tests {
 
     #[test]
     fn row_bit_layout_matches_spec_ranges() {
-        // docs §2: a_rom = 4 ⇒ width 175 + 8 = 183 bits; spot-check fields.
+        // docs §2 (D4+D5): a_rom = 4 ⇒ width 178 + 8 = 186 bits; spot-check
+        // fields at their shifted positions.
         let a = 4u32;
-        assert_eq!(RomRow::width_bits(a), 183);
+        assert_eq!(RomRow::width_bits(a), 186);
         let mut r = RomRow::zeroed(class_lane::STORE);
         r.width = 3; // SD
         r.rs2 = 5;
+        r.rs1 = 32; // tmp via the rs1 port (6-bit field)
         r.imm = u64::MAX; // -1
         r.pc = 0x1234_5678;
+        r.is_block_head = true; // D5 MSB
         assert_eq!(r.bits_at(5, a), 1); // class lane STORE
-        assert_eq!(r.bits_at(26 + 0, a), 1); // rs2 bit 0 = 1
-        assert_eq!(r.bits_at(26 + 2, a), 1); // rs2 bit 2 = 1
-        assert_eq!(r.bits_at(31 + 63, a), 1); // imm sign bit
-        assert_eq!(r.bits_at(127 + 2 * a as usize + 1, a), 1); // width bit 1
+        assert_eq!(r.bits_at(28 + 0, a), 1); // rs2 cell bit 0 = 1
+        assert_eq!(r.bits_at(28 + 2, a), 1); // rs2 cell bit 2 = 1
+        assert_eq!(r.bits_at(22 + 5, a), 1); // rs1 = cell 32: bit 5 set
+        assert_eq!(r.bits_at(34 + 63, a), 1); // imm sign bit
+        assert_eq!(r.bits_at(130 + 2 * a as usize + 1, a), 1); // width bit 1
         assert_eq!(r.bits_at(0, a), 0); // not ALU lane
+        assert_eq!(r.bits_at(177 + 2 * a as usize, a), 1); // is_block_head MSB
+        // full serialization width and a round-trip spot check
+        let bits = r.to_bits(a);
+        assert_eq!(bits.len(), 186);
+        assert_eq!(bits[145 + 2 * a as usize + 20], 1); // pc bit 20
     }
 
     #[test]

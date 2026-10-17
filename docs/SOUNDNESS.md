@@ -13,7 +13,7 @@ equals the achieved total; if < 120, say so there and here.
 | 1 | Virtual Spartan: outer sum-check (bin) | K=GF(2^128) | log q + log m | 3 | | §5.3, Constr. 2 |
 | 2 | Virtual Spartan: outer sum-check (fld) | K | log q + log m | 3 | | §5.3 |
 | 3 | Virtual Spartan: batched inner sum-check | K | log m | 2 | | §5.3 |
-| 4 | BinaryTwist registers (p=2) identities | K=GF(2^128) | (p+2)·(a+n) = 75 (a=5,d=1) | 3 | (470 + 3·(4n+3w+2(w+n)))/\|K\| ≈ 2^-102.9 (see notes) | §4.4, Lemma 2.2; docs/MMEM.md §2 |
+| 4 | BinaryTwist registers (p=2) identities | K=GF(2^128) | (p+2)·(a+n) = 78 (a=6,d=1; 64 cells incl. tmp=32, D2) | 3 | (470 + 3·(4n+3w+2(w+n)))/\|K\| ≈ 2^-102.9 (see notes) | §4.4, Lemma 2.2; docs/MMEM.md §2 |
 | 5 | BinaryTwist RAM (p=1) identities | K | (p+2)·(a+n) = 132 (a=24,d=4) | 6 | ≈ 1.6·2^10/\|K\| + rows 7–8 | §4.4; docs/MMEM.md §2.2 |
 | 6 | BinaryTwist output tape (p=0) | K | a_t+n+3 + (a_t+n) ≈ 60 (a_t=17,d=2) | 3 | ≈ 2^6·6/\|K\|; final-memory binding exact (verifier folds M̂_final; append-only disjoint lanes ⇒ XOR = concatenation) | §4.4 (adaptation); docs/MMEM.md §2.3 |
 | 7 | One-hotness refined ∆⋆ (×instances) | K | n = 20 per component | 4 | (4n + 3w)/\|K\| per component | §4.4, ∆⋆; Frobenius + eq³=C·eq(r′,·) identities tested |
@@ -46,7 +46,16 @@ Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
   explicit-a eq-binding; block rounds 2–4). Rsh/Rst are public sparse supports
   the verifier evaluates in O(small) (≈2^14 and 2^12 muls at current widths).
 - Row 11 counts 4 wired Φ point-instances (fetch, register indices, shift
-  selectors, store-width selector).
+  selectors, store-width selector) PLUS the GATED by-pc fetch-resolution
+  instance (director D3): same Shout shape with the JALR-COMMIT gate factor
+  raising per-cycle-round degree by 1 — a_rom + n rounds, degrees d+1/d+2,
+  error ((d+1)a + (d+2)n)/|K|; enforces exact-one + pc_col = eff-pc' + idx =
+  npc' + is_block_head on gated cycles (MMEM.md §3.1).
+- State tape (director D1, v2.1): all-cycles prefix-XOR final binding, n
+  rounds degree 1, error n/|K|; final-state binding exact (public halted=1,
+  retired=R<=N; per-cycle increments owned by s1 constraints — MMEM.md §2.4).
+- Registers (row 4) use K=64 cells per D2 (x0..x31 + tmp=32 + unused 33..63);
+  a=6, d=1.
 - Rows 4–11 are implemented and property-tested in crates/mmem on stub field /
   sum-check engines (swap at sync); M2 sweep: T = 2^8..2^12 round-trips with
   bit-flip tamper rejection on every aux vector.

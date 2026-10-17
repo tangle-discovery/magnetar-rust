@@ -184,9 +184,13 @@ Protocol (public-coin, transcript continued; dom RING_SW):
  5. Final: prover sends v* := P_G(rho) (single K element). Verifier computes
     g(rho) = sum_u alpha_u * A^u(rho) by the transposition algorithm:
     maintain a 128x128 bit matrix M = E_{0,0}; for each i in 0..l'-1:
-      M <- M + colscale(M, rho_i) + rowscale(M, r_{7+i}),
+      M <- M + colscale(M, r_{7+i}) + rowscale(M, rho_i),
     where colscale multiplies each COLUMN (read as a K element by basis combination)
-    by rho_i and rowscale each ROW by r_{7+i}; then A^u(rho) = row_u(M) as K element.
+    by the ring point coordinate r_{7+i} and rowscale multiplies each ROW by the
+    sum-check challenge rho_i; then A^u(rho) = row_u(M) as K element.
+    [Corrected per W2-N1: the doc's original scalar labels were swapped; the pinned
+    identity A^u(rho) = sum_w eq(rho,w)*bit_u(eq(r_high,w)) is the spec and the
+    assignment above satisfies it (three-way derivation in questions-w2.md).]
     (Cost 2*128*l' K-multiplications — matches the paper's count; note colscale needs
     a transpose, a componentwise multiply, and a transpose back.)
     Check g(rho) * v* == final round value; output claim (rho, v*) on P_G.
@@ -224,10 +228,21 @@ End-to-end: Commit(P_G) once; open all component claims through the single argum
 tamper any component bit => either the lift/batch identities or the final argument
 fails (test).
 
-## 8. Preprocess commitments (mpcs::preprocess) — M3
+## 8. Preprocess commitments (mpcs::preprocess) — M3 (shapes fixed from mvm::rom)
 
-commit_packed_rom(rom_columns) and commit_ram0(image_packed) with Ligerito params for
-sizes up to 2^24 words (packed to 2^17 K-elements per byte-column layout TBD with vm);
-vk fields cm_ROM (32B root) + log_rows + cols, cm_RAM0 + log_words per the wire
-format; openings ride in proofs with their own query budget (S rows each); sizes
-accounted in the handoff table.
+ROM: the bytecode table is 2^a_rom rows x W bits with W(a) = 175 + 2*a_rom
+(mvm::rom::RomRow::width_bits). Zero-pad the column count to W' = next_pow2(W).
+The committed table P_ROM: W' bit-columns, each of 2^a_rom bits, packed into
+2^(a_rom-7) K-elements each (a_rom >= 7; the packing position is the row index's
+low 7 bits, same convention as ringswitch §6); single Ligerito commitment of the
+W' * 2^(a_rom-7) element table (n_rom = a_rom - 7 + log2 W'). Every ROM column is
+an ALIGNED subcube of P_ROM, so openings reuse the mosaic machinery: lift the
+column claim (a claim on a bit-multilinear over a_rom vars) to P_ROM's cube, batch
+with alpha, ring-switch, ONE Ligerito eval argument against cm_ROM.
+RAM0: initial RAM image = zero-padded pow2 word table, 2^log_words 64-bit words ->
+packed table P_RAM0 of 2^(log_words-1) K-elements (two 64-bit words per element,
+low word on low coordinates); n_ram0 = log_words - 1; same opening flow.
+vk per ARCHITECTURE wire format: cm_ROM[32] + u32 log_rows (= a_rom) + u32 cols
+(= W'), cm_RAM0[32] + u32 log_words. Openings ride in proofs; each carries its own
+S-query budget; bytes per opening from the params table (W3); sizes accounted in
+the handoff at T=2^12/2^20.

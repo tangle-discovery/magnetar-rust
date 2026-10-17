@@ -3,7 +3,7 @@
 
 use mfield::K;
 use mpoly;
-use mspartan::r1cs::{mat_from_entries, SparseMatVec as _};
+use mspartan::r1cs::SparseMat;
 use mspartan::simd::SimdR1cs;
 use mspartan::virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify, DualRelations};
 use mspartan::{ChallengeSource, R1cs, Segment, SegmentLayout, SimdProof};
@@ -50,9 +50,9 @@ impl ChallengeSource for TsXor {
 
 /// 4x4 toy system: row 0 booleanity w0*w0 = w0, row 1 (w0+w1)*1 = x0.
 fn toy() -> R1cs {
-    let a = mat_from_entries(4, 4, vec![(0, 0, K::ONE), (1, 0, K::ONE), (1, 2, K::ONE)]);
-    let b = mat_from_entries(4, 4, vec![(0, 0, K::ONE), (1, 1, K::ONE)]);
-    let c = mat_from_entries(4, 4, vec![(0, 0, K::ONE), (1, 3, K::ONE)]);
+    let a = SparseMat::from_entries(4, 4, vec![(0, 0, K::ONE), (1, 0, K::ONE), (1, 2, K::ONE)]);
+    let b = SparseMat::from_entries(4, 4, vec![(0, 0, K::ONE), (1, 1, K::ONE)]);
+    let c = SparseMat::from_entries(4, 4, vec![(0, 0, K::ONE), (1, 3, K::ONE)]);
     R1cs::new(a, b, c, 2, 1).unwrap()
 }
 
@@ -121,12 +121,12 @@ fn random_system(log_m: usize, seed: u64) -> (R1cs, Vec<K>, Vec<K>) {
             bent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
         }
     }
-    let a = mat_from_entries(m, m, aent);
-    let b = mat_from_entries(m, m, bent);
+    let a = SparseMat::from_entries(m, m, aent);
+    let b = SparseMat::from_entries(m, m, bent);
     let az = a.matvec(&z);
     let bz = b.matvec(&z);
     let cent: Vec<(u32, u32, K)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
-    let c = mat_from_entries(m, m, cent);
+    let c = SparseMat::from_entries(m, m, cent);
     let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
     let w: Vec<K> = (0..m / 2).map(|j| z[2 * j]).collect();
     let x: Vec<K> = (1..m / 2).map(|j| z[2 * j + 1]).collect();
@@ -172,9 +172,9 @@ fn virtual_public_roundtrip() {
     bb.push((w_vars as u32, 1, K::ONE));
     bc.push((w_vars as u32, 4, K::ONE));
     let bin = R1cs::new(
-        mat_from_entries(m, m, ba),
-        mat_from_entries(m, m, bb),
-        mat_from_entries(m, m, bc),
+        SparseMat::from_entries(m, m, ba),
+        SparseMat::from_entries(m, m, bb),
+        SparseMat::from_entries(m, m, bc),
         w_vars,
         w_vars - 1,
     )
@@ -195,9 +195,9 @@ fn virtual_public_roundtrip() {
     }
     fb.push((1, 1, K::ONE));
     let fld = R1cs::new(
-        mat_from_entries(m, m, fa),
-        mat_from_entries(m, m, fb),
-        mat_from_entries(m, m, fc),
+        SparseMat::from_entries(m, m, fa),
+        SparseMat::from_entries(m, m, fb),
+        SparseMat::from_entries(m, m, fc),
         w_vars,
         w_vars - 1,
     )

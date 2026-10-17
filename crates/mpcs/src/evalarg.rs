@@ -649,6 +649,15 @@ mod tests {
                 );
             }
         }
+        // extra confidence at larger sizes (tail-optimized FFT makes this cheap)
+        for n in [12u32, 14] {
+            for i in 0..25u64 {
+                assert!(
+                    run_instance(i * 0x51ED + n as u64, dims_for(n), 24),
+                    "instance {i} failed at N={n}"
+                );
+            }
+        }
     }
 
     #[test]
@@ -721,10 +730,14 @@ mod tests {
         let mut tr1 = stmt_transcript(&cm, &r, v);
         let b1 = p1.open(&mut tr1, &r, v).to_bytes(&params);
 
-        set_encode_threads(4);
-        let mut p4 = LigeritoProver::new(params.clone(), t.clone());
-        let mut tr4 = stmt_transcript(&cm, &r, v);
-        let b4 = p4.open(&mut tr4, &r, v).to_bytes(&params);
+        // every thread count in 2..=16 must produce byte-identical proofs
+        for nthreads in 2..=16usize {
+            set_encode_threads(nthreads);
+            let mut pn = LigeritoProver::new(params.clone(), t.clone());
+            let mut trn = stmt_transcript(&cm, &r, v);
+            let bn = pn.open(&mut trn, &r, v).to_bytes(&params);
+            assert_eq!(b1, bn, "thread count {nthreads} must not change the proof");
+        }
 
         set_encode_threads(0);
         let mut p2 = LigeritoProver::new(params.clone(), t);
@@ -732,8 +745,7 @@ mod tests {
         let b2 = p2.open(&mut tr2, &r, v).to_bytes(&params);
 
         assert_eq!(b1, b2, "same input must give byte-identical proof");
-        assert_eq!(b1, b4, "thread count must not change the proof");
-        // and both verify
+        // and the proof verifies
         let mut vtr = stmt_transcript(&cm, &r, v);
         assert!(verify(&params, &cm, &r, v, &p1_last(&b1, &params), &mut vtr));
     }
@@ -907,6 +919,276 @@ mod w3_schedule_tests {
                 verify(&my, &cm, &r, v, &proof, &mut vtr),
                 "W3 schedule roundtrip failed at n={n} dims={:?}",
                 p.dims
+            );
+        }
+    }
+}
+
+#[cfg(test)]
+mod mosaic_end_to_end {
+    use super::*;
+    use crate::commit::{commit, LigeritoParams as MyParams};
+    use crate::mosaic::{build_g, lift_claim, prove_batch, verify_batch, MosaicLayout};
+    use crate::ringswitch::lift_bits;
+
+    fn mle_eval_bits(table: &[u8], point: &[K]) -> K {
+        let ktab: Vec<K> = table.iter().map(|&b| K::from_bool(b == 1)).collect();
+        mle_eval(&ktab, point)
+    }
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {
+        (0..n).map(|_| (splitmix(s) & 1) as u8).collect()
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    /// §7 end-to-end: mosaic batch (W3) collapses component claims to a single
+    /// (r_G, v_G) claim on the packed table P_G, which is then opened with ONE
+    /// Ligerito evaluation argument against cm_G over the same transcript.
+    #[test]
+    fn measured_proof_bytes_match_model() {
+        use crate::params::params_for_log_len;
+        for n in [12u32, 14, 16] {
+            let params = params_for_log_len(n);
+            let mut s = 0xC0FFEEu64;
+            let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+            let r: Vec<K> = (0..n as usize).map(|_| rand_k(&mut s)).collect();
+            let v = mle_eval(&t, &r);
+            let mut tr = Transcript::new("size-check");
+            tr.absorb_bytes(dom::PCS, &[0u8; 32]);
+            let mut prover = LigeritoProver::new(params.clone(), t);
+            let proof = prover.open(&mut tr, &r, v);
+            let bytes = proof.to_bytes(&params).len();
+            let modeled = crate::params::modeled_bytes_per_opening(&params) as usize;
+            println!("n={n}: measured {bytes} modeled {modeled}");
+            assert_eq!(bytes, modeled, "n={n} size model mismatch");
+        }
+    }
+
+#[test]
+    fn mosaic_batch_then_single_ligerito_open() {
+        let mut s = 0x5EEDu64;
+        let comp_lens = [7usize, 6, 5];
+        let layout = MosaicLayout::new(&comp_lens).expect("layout");
+        let comps: Vec<Vec<u8>> = comp_lens.iter().map(|&n| rand_bits(&mut s, 1 << n)).collect();
+        let g_bits = build_g(&layout, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
+        let packed = lift_bits(&g_bits); // P_G
+        let l_prime = packed.len().trailing_zeros();
+
+        // claims on each component
+        let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+        for (i, &n) in comp_lens.iter().enumerate() {
+            let r_i: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let v_i = mle_eval_bits(&comps[i], &r_i);
+            // free lift identity: Ghat(r_i || s_i) == phat_i(r_i)
+            let lifted = lift_claim(&layout, i, &r_i);
+            let ghat = mle_eval_bits(&g_bits, &lifted);
+            assert_eq!(ghat, v_i, "free lift identity for component {i}");
+            claims.push((i, r_i, v_i));
+        }
+
+        // commit P_G (single-level schedule sized from the packed table)
+        assert!(l_prime >= 2, "packed table too small for rate 1/4");
+        let params = MyParams::new(vec![(l_prime - 2, 2)], 8);
+        let (cm, _) = commit(&packed, &params);
+
+        let mut tr = Transcript::new("mpcs-mosaic-e2e");
+        tr.absorb_bytes(dom::PCS, &cm);
+        // absorb the statement claims
+        for (i, r_i, v_i) in &claims {
+            tr.absorb_u32(dom::MOSAIC, *i as u32);
+            tr.absorb_fields(dom::MOSAIC, r_i);
+            tr.absorb_field(dom::MOSAIC, *v_i);
+        }
+        let batch = prove_batch(&mut tr, &layout, &g_bits, &claims);
+        // Verifier replays on its own identically-seeded transcript.
+        let mut vt = Transcript::new("mpcs-mosaic-e2e");
+        vt.absorb_bytes(dom::PCS, &cm);
+        for (i, r_i, v_i) in &claims {
+            vt.absorb_u32(dom::MOSAIC, *i as u32);
+            vt.absorb_fields(dom::MOSAIC, r_i);
+            vt.absorb_field(dom::MOSAIC, *v_i);
+        }
+        verify_batch(
+            &mut vt,
+            &layout,
+            &claims,
+            &batch.round_msgs,
+            batch.v_G,
+        )
+        .expect("mosaic batch verifies");
+
+        // ONE Ligerito open for the packed table claim
+        let mut prover = LigeritoProver::new(params.clone(), packed);
+        let proof = prover.open(&mut tr, &batch.r_G, batch.v_G);
+        assert!(verify(
+            &params,
+            &cm,
+            &batch.r_G,
+            batch.v_G,
+            &proof,
+            &mut vt
+        ));
+
+        // wrong terminal claim rejected
+        let mut tr2 = Transcript::new("mpcs-mosaic-e2e");
+        tr2.absorb_bytes(dom::PCS, &cm);
+        for (i, r_i, v_i) in &claims {
+            tr2.absorb_u32(dom::MOSAIC, *i as u32);
+            tr2.absorb_fields(dom::MOSAIC, r_i);
+            tr2.absorb_field(dom::MOSAIC, *v_i);
+        }
+        let batch2 = prove_batch(&mut tr2, &layout, &g_bits, &claims);
+        let mut vt2 = Transcript::new("mpcs-mosaic-e2e");
+        vt2.absorb_bytes(dom::PCS, &cm);
+        for (i, r_i, v_i) in &claims {
+            vt2.absorb_u32(dom::MOSAIC, *i as u32);
+            vt2.absorb_fields(dom::MOSAIC, r_i);
+            vt2.absorb_field(dom::MOSAIC, *v_i);
+        }
+        verify_batch(&mut vt2, &layout, &claims, &batch2.round_msgs, batch2.v_G)
+            .expect("replay verifies");
+        assert!(!verify(
+            &params,
+            &cm,
+            &batch2.r_G,
+            batch2.v_G + K::ONE,
+            &proof,
+            &mut vt2
+        ));
+    }
+}
+
+#[cfg(test)]
+mod size_and_ser_tests {
+    use super::*;
+    use crate::commit::{commit, LigeritoParams as MyParams};
+    use crate::params as w3;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    #[allow(clippy::type_complexity)]
+    fn make_proof(seed: u64, dims: Vec<(u32, u32)>, queries: usize) -> (MyParams, [u8; 32], Vec<K>, K, LigeritoProof) {
+        let params = MyParams::new(dims, queries);
+        let n = (params.dims[0].0 + params.dims[0].1) as usize;
+        let mut s = seed;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let v = mle_eval(&t, &r);
+        let (cm, _) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+        let mut tr = Transcript::new("mpcs-size-test");
+        tr.absorb_bytes(dom::PCS, &cm);
+        let proof = prover.open(&mut tr, &r, v);
+        (params, cm, r, v, proof)
+    }
+
+    /// Serialized proof length must equal the §4 size model:
+    /// sum_i S_i*2^{nu_i}*16 + S_i*(mu_i+2)*32 per level + 3*16*mu0 + R*32 + 16.
+    #[test]
+    fn proof_size_matches_design_model() {
+        let dims = vec![(6u32, 4u32), (2, 4)]; // N=10, R=1, every level has rows >= S
+        let queries = 16usize;
+        let (params, _cm, _r, _v, proof) = make_proof(0xA1, dims.clone(), queries);
+        let bytes = proof.to_bytes(&params);
+        let mut model = 0usize;
+        for (i, &(mu, nu)) in dims.iter().enumerate() {
+            let s = queries.min(4usize << mu);
+            model += s * (1usize << nu) * 16; // rows
+            model += s * (mu as usize + 2) * 32; // merkle paths
+        }
+        model += 3 * 16 * dims[0].0 as usize; // round messages
+        model += (dims.len() - 1) * 32; // roots
+        model += 16; // w
+        assert_eq!(bytes.len(), model, "proof size vs §4 model");
+        // and W3's modeled_bytes_per_opening agrees (it clamps S per level too)
+        let w3p = w3::LigeritoParams {
+            dims: dims.clone(),
+            queries,
+            log_inv_rate: 2,
+        };
+        assert_eq!(bytes.len() as u64, w3::modeled_bytes_per_opening(&w3p));
+    }
+
+    #[test]
+    fn truncated_and_extended_serializations_rejected() {
+        let (params, cm, r, v, proof) = make_proof(0xB2, vec![(3, 5)], 8);
+        let bytes = proof.to_bytes(&params);
+        assert!(LigeritoProof::from_bytes(&bytes[..bytes.len() - 1], &params).is_none());
+        assert!(LigeritoProof::from_bytes(&bytes[..bytes.len() - 16], &params).is_none());
+        let mut long = bytes.clone();
+        long.extend_from_slice(&[0u8; 4]);
+        assert!(LigeritoProof::from_bytes(&long, &params).is_none());
+        // empty
+        assert!(LigeritoProof::from_bytes(&[], &params).is_none());
+        // and the honest one still verifies
+        let p = LigeritoProof::from_bytes(&bytes, &params).unwrap();
+        let mut tr = Transcript::new("mpcs-size-test");
+        tr.absorb_bytes(dom::PCS, &cm);
+        assert!(verify(&params, &cm, &r, v, &p, &mut tr));
+    }
+}
+
+#[cfg(test)]
+mod multilevel_tamper {
+    use super::*;
+    use crate::commit::{commit, LigeritoParams as MyParams};
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    /// Full byte-flip sweep on a recursive (R=1) schedule: roots, both levels'
+    /// rows/paths, round polys and w are all covered by the serialization.
+    #[test]
+    fn flip_any_byte_rejected_multilevel() {
+        let dims = vec![(4u32, 6u32), (0, 4)]; // N=10, R=1, clamp at level 1
+        let params = MyParams::new(dims, 24);
+        let n = 10usize;
+        let mut s = 0xC0FFEEu64;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let v = mle_eval(&t, &r);
+        let (cm, _) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+        let mut tr = Transcript::new("mpcs-ml-tamper");
+        tr.absorb_bytes(dom::PCS, &cm);
+        let proof = prover.open(&mut tr, &r, v);
+        let bytes = proof.to_bytes(&params);
+        for i in 0..bytes.len() {
+            let mut bad = bytes.clone();
+            bad[i] ^= 0x80;
+            let p = LigeritoProof::from_bytes(&bad, &params).unwrap();
+            let mut vtr = Transcript::new("mpcs-ml-tamper");
+            vtr.absorb_bytes(dom::PCS, &cm);
+            assert!(
+                !verify(&params, &cm, &r, v, &p, &mut vtr),
+                "multilevel: flipped byte {i} accepted"
             );
         }
     }

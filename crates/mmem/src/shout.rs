@@ -309,3 +309,346 @@ mod tests {
         assert!(!sc_ok || !cl_ok, "weight-2 row must be caught (α0 / claims)");
     }
 }
+
+// ─── Gated by-pc fetch resolution (director D3, v2.1) ────────────────────────
+//
+// Same Shout shape as the bytecode fetch, with a GATE factor that zeroes the
+// summand on non-JALR-COMMIT cycles (gate = the ROM/circuit class bit; it
+// multiplies the sum-check summand, raising per-cycle-round degree by 1).
+//
+// Committed aux: one-hot components oh_i over the ROM-row domain (a_rom bits),
+// nonzero only on gated cycles. Public ROM columns (K-valued packed):
+//   pc_col(k)  — the row's pc value                 (PcCol)
+//   idx(k)     — the row index (identity)           (IdxCol)
+//   is_block_head(k) — new ROM bit                  (Head)
+// The verifier samples α0 ≠ 0 and γ ∈ K³ and forms
+//   Φ_g(k) = α0 + γ_pc·PcCol(k) + γ_idx·IdxCol(k) + γ_h·(1 + Head(k)).
+// ONE sum-check proves, at cycle point rc,
+//   Σ_{k,j} eq(rc,j)·G(j)·Π_i oh_i(k^(i),j)·Φ̂_g(k)
+//     = α0·Ĝ(rc) + γ_pc·Êffpc(rc) + γ_idx·Ñpc(rc),
+// where Ĝ is the gate column's MLE at rc (ROM/circuit claim) and Êffpc, Ñpc are
+// Virtual-Spartan claims on the circuit's computed target bits (eff-pc') and
+// state_out npc (both computed gated — zero off JALR-COMMIT by construction).
+// On gated cycles this enforces: selected weight exactly 1 (α0), the selected
+// row's pc_col equals eff-pc', its index equals npc', and it is a block head
+// (the γ_h term's RHS is 0). Rounds a_rom + n; degrees d+1 (address rounds)
+// and d+2 (cycle rounds: eq + gate + d components). Outputs: d component
+// claims, the Φ̂ claim (α-part verifier-evaluable; PcCol/IdxCol/Head → PCS
+// claims against cm_ROM), and the gate claim.
+
+pub struct GatedShoutClaims {
+    /// gate column MLE at rc (Ĝ).
+    pub gate: K,
+    /// circuit eff-pc' target (packed) MLE at rc (Êffpc).
+    pub eff_pc: K,
+    /// state_out npc (packed) MLE at rc (Ñpc).
+    pub npc: K,
+}
+
+pub struct GatedShoutProof {
+    pub sc: SumcheckProof,
+    pub rho: Vec<K>,
+    pub rho_star: Vec<K>,
+    pub alpha0: K,
+    pub gamma: [K; 3],
+}
+
+pub struct RomColumns {
+    /// packed pc value per ROM row
+    pub pc_col: Vec<K>,
+    /// packed row index per ROM row
+    pub idx: Vec<K>,
+    /// is_block_head bit per row
+    pub head: Vec<K>,
+}
+
+pub fn prove_gated_shout(
+    rom: &RomColumns,
+    comps: &[Component],
+    gate: &[K],
+    a: usize,
+    n: usize,
+    rc: &[K],
+    claims: &GatedShoutClaims,
+    challenges: &mut dyn ChallengeSource,
+) -> GatedShoutProof {
+    let d = comps.len();
+    assert_eq!(a % d, 0);
+    let w = a / d;
+    let alpha0 = nonzero_challenge(challenges);
+    let gamma: [K; 3] = [
+        challenges.challenge_field(),
+        challenges.challenge_field(),
+        challenges.challenge_field(),
+    ];
+    // Φ̂_g over the address block.
+    let mut phi = vec![0u128; 1 << a];
+    for k in 0..(1usize << a) {
+        phi[k] = add(
+            add(
+                add(alpha0, mul(gamma[0], rom.pc_col[k])),
+                mul(gamma[1], rom.idx[k]),
+            ),
+            mul(gamma[2], add(1, rom.head[k])),
+        );
+    }
+    let claim = add(
+        add(mul(alpha0, claims.gate), mul(gamma[0], claims.eff_pc)),
+        mul(gamma[1], claims.npc),
+    );
+    let mut fs: Vec<Factor> = vec![Factor::Eq { tau: rc.to_vec(), first_var: a }];
+    fs.push(Factor::Table(TableFactor::span(d + 1, a, n, gate.to_vec())));
+    for (i, comp) in comps.iter().enumerate() {
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            a + n,
+            crate::addr::expand_component(comp, i, w, a, n),
+        )));
+    }
+    fs.push(Factor::Table(TableFactor::span(d, 0, a, phi)));
+    let inst = SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
+    let (sc, rho_star) = prove(&inst, challenges);
+    GatedShoutProof { sc, rho: rc.to_vec(), rho_star, alpha0, gamma }
+}
+
+fn nonzero_challenge(challenges: &mut dyn ChallengeSource) -> K {
+    loop {
+        let x = challenges.challenge_field();
+        if x != 0 {
+            return x;
+        }
+    }
+}
+
+pub fn verify_gated_shout(
+    d: usize,
+    a: usize,
+    n: usize,
+    claims: &GatedShoutClaims,
+    proof: &GatedShoutProof,
+    challenges: &mut dyn ChallengeSource,
+) -> Result<(), &'static str> {
+    let alpha0 = nonzero_challenge(challenges);
+    let gamma: [K; 3] = [
+        challenges.challenge_field(),
+        challenges.challenge_field(),
+        challenges.challenge_field(),
+    ];
+    if alpha0 != proof.alpha0 || gamma != proof.gamma {
+        return Err("challenge mismatch");
+    }
+    let claim = add(
+        add(mul(alpha0, claims.gate), mul(gamma[0], claims.eff_pc)),
+        mul(gamma[1], claims.npc),
+    );
+    let mut fs: Vec<Factor> = vec![Factor::Eq { tau: proof.rho.clone(), first_var: a }];
+    fs.push(Factor::Table(TableFactor::span(d + 1, a, n, vec![0u128; 1 << n])));
+    for i in 0..d {
+        fs.push(Factor::Table(TableFactor::span(i, 0, a + n, vec![0u128; 1 << (a + n)])));
+    }
+    fs.push(Factor::Table(TableFactor::span(d, 0, a, vec![0u128; 1 << a])));
+    let inst = SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
+    let rho = verify(&inst, &proof.sc, challenges)?;
+    if rho != proof.rho_star {
+        return Err("rho* mismatch");
+    }
+    Ok(())
+}
+
+/// Check the gated claims against ground truth (synthetic; production sends the
+/// ROM column claims to the PCS and checks the α-part closed form).
+pub fn check_gated_shout_claims(
+    rom: &RomColumns,
+    comps: &[Component],
+    gate: &[K],
+    a: usize,
+    n: usize,
+    proof: &GatedShoutProof,
+) -> Result<(), &'static str> {
+    let d = comps.len();
+    let w = a / d;
+    for i in 0..d {
+        let cl = proof.sc.claims.iter().find(|c| c.id == i).unwrap();
+        let mut pt: Vec<K> = proof.rho_star[i * w..(i + 1) * w].to_vec();
+        pt.extend(proof.rho_star[a..].iter().copied());
+        if eval_mle(&comps[i], &pt) != cl.value {
+            return Err("component claim wrong");
+        }
+    }
+    let cl = proof.sc.claims.iter().find(|c| c.id == d).unwrap();
+    let addr_pt = &proof.rho_star[0..a];
+    let want = add(
+        add(
+            add(proof.alpha0, mul(proof.gamma[0], eval_mle(&rom.pc_col, addr_pt))),
+            mul(proof.gamma[1], eval_mle(&rom.idx, addr_pt)),
+        ),
+        mul(proof.gamma[2], add(1, eval_mle(&rom.head, addr_pt))),
+    );
+    if cl.value != want {
+        return Err("Φ̂_g claim wrong");
+    }
+    let cg = proof.sc.claims.iter().find(|c| c.id == d + 1).unwrap();
+    if eval_mle(gate, &proof.rho_star[a..]) != cg.value {
+        return Err("gate claim wrong");
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod gated_tests {
+    use super::*;
+    use crate::dep::transcript::RngSource;
+
+    struct GatedCase {
+        rom: RomColumns,
+        comps: Vec<Component>,
+        gate: Vec<K>,
+        addrs: Vec<usize>,
+        a: usize,
+        n: usize,
+    }
+
+    /// Build a consistent gated case: on gated cycles the one-hot selects the
+    /// ROM row whose pc_col equals the target; off gated cycles the one-hot is
+    /// all-zero (allowed: G=0 zeroes the summand).
+    fn synth(a: usize, n: usize, seed: u64) -> GatedCase {
+        let mut s = seed;
+        let mut nxt = || {
+            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            (s >> 33) as usize
+        };
+        let mut pc_col = Vec::new();
+        let mut idx = Vec::new();
+        let mut head = Vec::new();
+        for k in 0..(1usize << a) {
+            pc_col.push((nxt() % (1 << a)) as u128);
+            idx.push(k as u128);
+            head.push(((k % 4 == 0) as u128) * 1);
+        }
+        // heads exist
+        let gate: Vec<K> = (0..(1usize << n)).map(|_| (nxt() % 4 == 0) as u128).collect();
+        // per cycle: on gated cycles pick a row that is a head (pc_col = target)
+        let mut addrs = Vec::new();
+        let mut comp = vec![0u128; 1 << (a + n)];
+        for j in 0..(1usize << n) {
+            if gate[j] != 0 {
+                // select a head row
+                let k = ((1usize << a) - 1) & (nxt() * 4); // multiple of 4 => head in this synth
+                addrs.push(k);
+                comp[(j << a) | k] = 1;
+            } else {
+                addrs.push(0); // unused
+            }
+        }
+        GatedCase { rom: RomColumns { pc_col, idx, head }, comps: vec![comp], gate, addrs, a, n }
+    }
+
+    fn true_claims(c: &GatedCase, rc: &[K]) -> GatedShoutClaims {
+        // Ĝ, Êffpc (= Σ_j eq·gate·pc_col(sel)), Ñpc (= Σ_j eq·gate·idx(sel))
+        let n = c.n;
+        let mut g = vec![0u128; 1 << n];
+        let mut eff = vec![0u128; 1 << n];
+        let mut npc = vec![0u128; 1 << n];
+        for j in 0..(1usize << n) {
+            g[j] = c.gate[j];
+            if c.gate[j] != 0 {
+                let k = c.addrs[j];
+                eff[j] = c.rom.pc_col[k];
+                npc[j] = c.rom.idx[k];
+            }
+        }
+        GatedShoutClaims {
+            gate: eval_mle(&g, rc),
+            eff_pc: eval_mle(&eff, rc),
+            npc: eval_mle(&npc, rc),
+        }
+    }
+
+    #[test]
+    fn gated_roundtrip_and_tamper() {
+        let (a, d, n) = (4usize, 1usize, 4usize);
+        let case = synth(a, n, 51);
+        let mut prior = RngSource::new(7);
+        let rc: Vec<K> = (0..n).map(|_| prior.challenge_field()).collect();
+        let claims = true_claims(&case, &rc);
+        let proof = prove_gated_shout(
+            &case.rom,
+            &case.comps,
+            &case.gate,
+            a,
+            n,
+            &rc,
+            &claims,
+            &mut RngSource::new(61),
+        );
+        verify_gated_shout(d, a, n, &claims, &proof, &mut RngSource::new(61))
+            .expect("gated shout verifies");
+        check_gated_shout_claims(&case.rom, &case.comps, &case.gate, a, n, &proof)
+            .expect("gated claims ok");
+
+        // wrong eff-pc claim: reject
+        let mut liar = GatedShoutClaims {
+            gate: claims.gate,
+            eff_pc: add(claims.eff_pc, 1),
+            npc: claims.npc,
+        };
+        liar.eff_pc = add(claims.eff_pc, 1);
+        assert!(verify_gated_shout(d, a, n, &liar, &proof, &mut RngSource::new(61)).is_err());
+
+        // weight-2 on a gated cycle: the α0 term breaks (sum = 0 ≠ gate)
+        let mut dup = case.comps[0].clone();
+        let jg = (0..(1usize << n)).find(|&j| case.gate[j] != 0).unwrap();
+        let second = (case.addrs[jg] + 4) % (1 << a); // another head row
+        dup[(jg << a) | second] = 1;
+        let proof_bad = prove_gated_shout(
+            &case.rom,
+            &[dup],
+            &case.gate,
+            a,
+            n,
+            &rc,
+            &claims,
+            &mut RngSource::new(62),
+        );
+        let mut chv = RngSource::new(62);
+        let v = verify_gated_shout(d, a, n, &claims, &proof_bad, &mut chv);
+        // self-consistent proofs of a FALSE gate/eff combination fail:
+        assert!(v.is_err() || check_gated_shout_claims(&case.rom, &case.comps, &case.gate, a, n, &proof_bad).is_err());
+
+        // a NON-head selection: the γ_h term is nonzero on gated cycles
+        let mut bad_sel = case.comps[0].clone();
+        // find a non-head row
+        let mut kbad = 0usize;
+        for k in 0..(1usize << a) {
+            if case.rom.head[k] == 0 {
+                kbad = k;
+                break;
+            }
+        }
+        bad_sel[(jg << a) | kbad] = 1;
+        bad_sel[(jg << a) | case.addrs[jg]] = 0;
+        // claims for the BAD selection: npc' changes (idx of kbad) — the honest
+        // claims no longer hold
+        let proof_bad2 = prove_gated_shout(
+            &case.rom,
+            &[bad_sel],
+            &case.gate,
+            a,
+            n,
+            &rc,
+            &claims,
+            &mut RngSource::new(63),
+        );
+        let mut chv2 = RngSource::new(63);
+        assert!(verify_gated_shout(d, a, n, &claims, &proof_bad2, &mut chv2).is_err());
+    }
+}

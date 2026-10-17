@@ -510,3 +510,149 @@ mod tests {
         assert!(verify_placing(n, add(claim, 1), &r_j, &proof, &mut RngSource::new(43)).is_err());
     }
 }
+
+// ─── State tape (director D1, ARCHITECTURE v2.1) ─────────────────────────────
+//
+// CPU state (micro-PC, halted, retired) is a SINGLE-CELL memory. The committed
+// aux segment inc.state (packed state increments) is bound to the per-cycle
+// transitions by s1 linear constraints (vm lead's circuit); the memory argument
+// contributes the ALL-CYCLES PREFIX-XOR FINAL BINDING: with M0 public (entry
+// micro-pc, halted=0, retired=0) and the final state public (halted=1,
+// retired=R ≤ N),
+//   Σ_{j∈{0,1}^n} ÎncState(j) = pack(final_state) + pack(M0)     (char 2),
+// ONE sum-check over the cycle variables only: n rounds, degree 1, a single
+// packed factor. Output: the ÎncState claim at ρ* (PolyId::Packed — the
+// inc.state aux). No address components, no eq weighting, no per-bit rounds.
+
+pub struct StateTapeWitness {
+    pub n: usize,
+    /// packed state per cycle START; increments derived (state_j ⊕ state_{j+1})
+    pub states: Vec<u64>,
+    /// public initial state (entry micro-pc in the packed layout, halted=0, retired=0)
+    pub m0: u64,
+}
+
+impl StateTapeWitness {
+    pub fn incs(&self) -> Vec<u64> {
+        // inc(j) advances state from cycle j to j+1; the final cycle pads.
+        let cycles = 1usize << self.n;
+        let mut inc = Vec::with_capacity(cycles);
+        for j in 0..cycles {
+            let next = if j + 1 < cycles { self.states[j + 1] } else { self.states[j] };
+            inc.push(self.states[j] ^ next);
+        }
+        inc
+    }
+
+    pub fn final_state(&self) -> u64 {
+        let cycles = 1usize << self.n;
+        self.states[cycles - 1]
+    }
+}
+
+pub struct StateTapeProof {
+    pub sc: SumcheckProof,
+    pub rho_star: Vec<K>,
+}
+
+/// Prove the all-cycles prefix-XOR final binding. Claim id 0 = ÎncState.
+pub fn prove_state_tape(
+    wit: &StateTapeWitness,
+    challenges: &mut dyn ChallengeSource,
+) -> StateTapeProof {
+    let n = wit.n;
+    let incs: Vec<K> = wit.incs().iter().map(|&v| v as K).collect();
+    let claim: K = (wit.final_state() as K) ^ (wit.m0 as K); // add = xor on u128 reps
+    let inst = SumcheckInstance {
+        num_vars: n,
+        claim,
+        products: vec![Product {
+            factors: vec![Factor::Table(TableFactor::span(0, 0, n, incs))],
+        }],
+    };
+    let (sc, rho_star) = prove(&inst, challenges);
+    StateTapeProof { sc, rho_star }
+}
+
+/// Verifier: recomputes the public RHS (final ⊕ M0) itself.
+pub fn verify_state_tape(
+    n: usize,
+    final_state: u64,
+    m0: u64,
+    proof: &StateTapeProof,
+    challenges: &mut dyn ChallengeSource,
+) -> Result<(), &'static str> {
+    let claim: K = (final_state as K) ^ (m0 as K);
+    let inst = SumcheckInstance {
+        num_vars: n,
+        claim,
+        products: vec![Product {
+            factors: vec![Factor::Table(TableFactor::span(0, 0, n, vec![0u128; 1 << n]))],
+        }],
+    };
+    let rho = verify(&inst, &proof.sc, challenges)?;
+    if rho != proof.rho_star {
+        return Err("rho* mismatch");
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod state_tape_tests {
+    use super::*;
+
+    #[test]
+    fn state_tape_roundtrip_and_tamper() {
+        let n = 6;
+        let mut s = 0x51u64;
+        let mut states = Vec::new();
+        let mut cur = 0x1234u64; // entry micro-pc packed, halted=0, retired=0
+        let m0 = cur;
+        for i in 0..(1usize << n) {
+            states.push(cur); // cycle i starts at the current state
+            if i + 1 < (1usize << n) {
+                s = s.wrapping_mul(6364136223846793005).wrapping_add(7);
+                let halted = ((s >> 40) & 1) != 0;
+                let retired = ((s >> 33) & 0x7F) as u64;
+                cur = (cur & !((1u64 << 32) | (0x7Fu64 << 33)))
+                    | ((halted as u64) << 32)
+                    | (retired << 33);
+            }
+        }
+        let wit = StateTapeWitness { n, states, m0 };
+        let proof = prove_state_tape(&wit, &mut crate::dep::transcript::RngSource::new(71));
+        verify_state_tape(n, wit.final_state(), m0, &proof, &mut crate::dep::transcript::RngSource::new(71))
+            .expect("state tape verifies");
+        // claim matches the increment column at ρ*
+        let incs: Vec<K> = wit.incs().iter().map(|&v| v as K).collect();
+        let c0 = proof.sc.claims.iter().find(|c| c.id == 0).unwrap();
+        assert_eq!(c0.value, eval_mle(&incs, &proof.rho_star));
+        // tamper: a wrong final state fails
+        assert!(verify_state_tape(
+            n,
+            wit.final_state() ^ 1,
+            m0,
+            &proof,
+            &mut crate::dep::transcript::RngSource::new(71)
+        )
+        .is_err());
+        // tamper: flipping the FINAL state changes the telescope — the binding
+        // must reject the honest public final state.
+        let mut bad = StateTapeWitness { n, states: wit.states.clone(), m0 };
+        let last = (1usize << n) - 1;
+        bad.states[last] ^= 1;
+        let proof_bad = prove_state_tape(&bad, &mut crate::dep::transcript::RngSource::new(72));
+        assert!(verify_state_tape(
+            n,
+            wit.final_state(),
+            m0,
+            &proof_bad,
+            &mut crate::dep::transcript::RngSource::new(72)
+        )
+        .is_err());
+        // NOTE: flipping an INTERMEDIATE state legitimately still telescopes
+        // (Σ inc unchanged): per-cycle increment correctness is owned by the
+        // s1 linear constraints on inc.state, not by this binding — by design
+        // (director D1).
+    }
+}
