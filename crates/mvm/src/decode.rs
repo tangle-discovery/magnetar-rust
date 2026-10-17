@@ -377,8 +377,9 @@ mod tests {
         // addi x1, x0, 2047 / -2048
         assert_eq!(decode(enc_i(2047, 0, 0, 1, 0x13)).unwrap(), Inst::Addi { rd: 1, rs1: 0, imm: 2047 });
         assert_eq!(decode(enc_i(-2048, 0, 0, 1, 0x13)).unwrap(), Inst::Addi { rd: 1, rs1: 0, imm: -2048 });
-        // jal x0, -4 (built by hand below)
-        let jal_m4: u32 = (0b1 << 31) | (0b1111111111 << 21) | (1 << 20) | (0xff << 12) | (0 << 7) | 0x6f;
+        // jal x0, -4: 21-bit imm 0x1ffffc => imm[20]=1, imm[19:12]=0xff,
+        // imm[11]=1, imm[10:1]=0x3fe
+        let jal_m4: u32 = (0b1 << 31) | (0x3fe << 21) | (1 << 20) | (0xff << 12) | (0 << 7) | 0x6f;
         match decode(jal_m4).unwrap() {
             Inst::Jal { rd: 0, imm } => assert_eq!(imm, -4),
             other => panic!("{other:?}"),
