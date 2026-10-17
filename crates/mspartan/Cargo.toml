@@ -2,3 +2,9 @@
 name = "mspartan"
 version.workspace = true
 edition.workspace = true
+
+[dependencies]
+mfield = { path = "../mfield" }
+mpoly = { path = "../mpoly" }
+msumcheck = { path = "../msumcheck" }
+mhash = { path = "../mhash" }

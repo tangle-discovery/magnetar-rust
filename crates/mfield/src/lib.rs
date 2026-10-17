@@ -99,23 +99,25 @@ impl K {
     /// Itoh–Tsujii inversion: a^-1 = a^(2^128 - 2) = (a^(2^127 - 1))^2.
     /// With beta_k := a^(2^k - 1): beta_{2k} = beta_k^(2^k) * beta_k and
     /// beta_{k+1} = beta_k^2 * a. Chain 1,2,3,6,7,14,15,30,31,62,63,126,127
-    /// reaches beta_127 in 127 Frobenius squarings + 12 multiplies; one final
-    /// squaring gives the inverse (verified against pow_bits in tests).
+    /// reaches beta_127 in 13 single-pass Frobenius LUT jumps + 12 multiplies
+    /// (see frobenius::chain_frob); one final squaring gives the inverse
+    /// (verified against pow_bits in tests).
     fn itoh_tsujii_inv(self) -> K {
         let a = self;
-        let b2 = a.frob(1).mul(a); // a^(2^2-1)
-        let b3 = b2.frob(1).mul(a); // a^(2^3-1)
-        let b6 = b3.frob(3).mul(b3); // a^(2^6-1)
-        let b7 = b6.frob(1).mul(a); // a^(2^7-1)
-        let b14 = b7.frob(7).mul(b7); // a^(2^14-1)
-        let b15 = b14.frob(1).mul(a); // a^(2^15-1)
-        let b30 = b15.frob(15).mul(b15); // a^(2^30-1)
-        let b31 = b30.frob(1).mul(a); // a^(2^31-1)
-        let b62 = b31.frob(31).mul(b31); // a^(2^62-1)
-        let b63 = b62.frob(1).mul(a); // a^(2^63-1)
-        let b126 = b63.frob(63).mul(b63); // a^(2^126-1)
-        let b127 = b126.frob(1).mul(a); // a^(2^127-1)
-        b127.frob(1) // a^(2^128-2) = a^-1
+        let f = frobenius::chain_frob;
+        let b2 = K(f(a.0, 1)).mul(a); // a^(2^2-1)
+        let b3 = K(f(b2.0, 1)).mul(a); // a^(2^3-1)
+        let b6 = K(f(b3.0, 3)).mul(b3); // a^(2^6-1)
+        let b7 = K(f(b6.0, 1)).mul(a); // a^(2^7-1)
+        let b14 = K(f(b7.0, 7)).mul(b7); // a^(2^14-1)
+        let b15 = K(f(b14.0, 1)).mul(a); // a^(2^15-1)
+        let b30 = K(f(b15.0, 15)).mul(b15); // a^(2^30-1)
+        let b31 = K(f(b30.0, 1)).mul(a); // a^(2^31-1)
+        let b62 = K(f(b31.0, 31)).mul(b31); // a^(2^62-1)
+        let b63 = K(f(b62.0, 1)).mul(a); // a^(2^63-1)
+        let b126 = K(f(b63.0, 63)).mul(b63); // a^(2^126-1)
+        let b127 = K(f(b126.0, 1)).mul(a); // a^(2^127-1)
+        K(f(b127.0, 1)) // a^(2^128-2) = a^-1
     }
 
     /// Frobenius x -> x^(2^k). Repeated squaring for now; replaced by
@@ -216,17 +218,14 @@ pub fn mul_portable(a: u128, b: u128) -> u128 {
 }
 
 /// Reduce hi*x^128 + lo with x^128 ≡ x^7+x^2+x+1: fold the high half until empty.
-/// First fold carries at most 7 bits; the second always terminates.
+/// The first fold's carry is (hi>>121 bits), at most 7 bits, so its own fold
+/// carries nothing — exactly two unconditional folds terminate. Branch-free
+/// and bit-identical to looping `mul_small_87` until the carry is empty.
 #[inline]
 fn reduce_wide(hi: u128, lo: u128) -> u128 {
-    let mut acc = lo;
-    let mut carry = hi;
-    while carry != 0 {
-        let (c, add) = mul_small_87(carry);
-        acc ^= add;
-        carry = c;
-    }
-    acc
+    let (c1, a1) = mul_small_87(hi);
+    let (_c2, a2) = mul_small_87(c1); // c2 is always 0: c1 < 2^7
+    lo ^ a1 ^ a2
 }
 
 /// Carry-less multiply by 0x87 (1 + x + x^2 + x^7): (high < 2^8, low).

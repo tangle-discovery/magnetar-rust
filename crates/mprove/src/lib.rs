@@ -5,6 +5,7 @@
 //! canonical, versioned. See wire.rs for byte layouts, protocol.rs for the
 //! binding stage order, ledger.rs for the claim graph.
 
+pub mod audit;
 pub mod ledger;
 pub mod protocol;
 pub mod wire;

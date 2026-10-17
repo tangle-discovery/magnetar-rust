@@ -24,6 +24,11 @@ version = "0.1.0"
 [[package]]
 name = "mpcs"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+ "mhash",
+ "mpoly",
+]
 
 [[package]]
 name = "mpoly"
@@ -41,11 +46,18 @@ dependencies = [
  "mpoly",
  "mspartan",
  "msumcheck",
+ "mvm",
 ]
 
 [[package]]
 name = "mspartan"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+ "mhash",
+ "mpoly",
+ "msumcheck",
+]
 
 [[package]]
 name = "msumcheck"

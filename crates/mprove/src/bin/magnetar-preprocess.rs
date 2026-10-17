@@ -37,23 +37,10 @@ fn main() -> ExitCode {
 
 fn run(program: &str, vk_path: &str) -> Result<(), String> {
     let bytes = std::fs::read(program).map_err(|e| format!("read {program}: {e}"))?;
-    if bytes.len() < 64 {
-        return Err("not an ELF file".into());
+    let prog = mvm::elf::load(&bytes).map_err(|e| format!("program: {e}"))?;
+    let vk = mprove::audit::preprocess_vk(&prog);
+    if vk.to_bytes().len() >= 4096 {
+        return Err("vk exceeds 4096 bytes".into());
     }
-    // Full ELF64 validation + ROM/RAM0 commitments arrive with mvm/mpcs (M3).
-    let _ = bytes;
-    std::fs::write(vk_path, mprove::wire::Vk {
-        security_bits: 120,
-        flags: 0,
-        program_sha256: [0; 32],
-        cm_rom: [0; 32],
-        log_rows_rom: 0,
-        cols_rom: 0,
-        cm_ram0: [0; 32],
-        log_words_ram: 0,
-        entry_micro_pc: 0,
-        machine_config_hash: [0; 32],
-    }.to_bytes())
-    .map_err(|e| format!("write {vk_path}: {e}"))?;
-    Err("preprocess not implemented before M3 (mvm/mpcs pending)".into())
+    std::fs::write(vk_path, vk.to_bytes()).map_err(|e| format!("write {vk_path}: {e}"))
 }
