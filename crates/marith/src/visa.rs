@@ -250,7 +250,13 @@ pub mod alu_bits {
     pub const LDPT: u32 = 4525; // 448 (64 bits × 7 kind products)
     pub const SELT: u32 = 4973; // 1024 (16 out-mux packed select temps)
     pub const OUT: u32 = 5997; // 64 (final out-mux output word)
-    pub const WIDTH: u32 = 6061;
+    pub const JSEQ: u32 = 6061; // 32 (sequential npc gated by ¬class[JALR])
+    pub const DTGT1: u32 = 6093; // 32 (pc+1 increment result, a_rom bits used)
+    pub const DTGT2: u32 = 6125; // 32 (dynamic JALR target micro-pc; Shout Q2 binds it)
+    pub const JPCM: u32 = 6157; // 32 ((JSEL∨JSELA)·DTGT2)
+    pub const PCINC: u32 = 6189; // 32 (pc+1 carries)
+    pub const JCOMP: u32 = 6221; // 1 (class[JALR]·SUBOH[COMPUTE])
+    pub const WIDTH: u32 = 6222;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -412,6 +418,12 @@ mod tests {
             (LDPT, 448),
             (SELT, 1024),
             (OUT, 64),
+            (JSEQ, 32),
+            (DTGT1, 32),
+            (DTGT2, 32),
+            (JPCM, 32),
+            (PCINC, 32),
+            (JCOMP, 1),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();

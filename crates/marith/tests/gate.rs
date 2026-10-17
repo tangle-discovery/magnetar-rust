@@ -312,7 +312,7 @@ fn gate_coverage_extra() {
         r_type(0x33, 3, 0, 31, T1, T2),     // sltu
         r_type(0x33, 0, 0, 30, 30, T2),     // addw (opw)
         r_type(0x33, 0, 0x20, 29, 29, T1),  // subw
-        u_type(0x17, 1, RA),           // auipc ra, 0x1000 → 0x2000-ish? ra = pc+0x100000... fine any
+        u_type(0x17, 0, RA),           // auipc ra, 0 → ra = pc(0x1020)
         i_type(0x03, 0, 1, T1, T0),    // lb t1, 1(t0)
         i_type(0x03, 4, 3, T2, T0),    // lbu t2, 3(t0)
         i_type(0x03, 1, 2, T3, T0),    // lh t3, 2(t0)
@@ -321,11 +321,11 @@ fn gate_coverage_extra() {
         i_type(0x13, 1, 3, T2, T2),    // slli t2, t2, 3
         i_type(0x13, 5, 2, T2, T2),    // srli t2, t2, 2
         i_type(0x13, 5, 0x400, T2, T2),// srai t2, t2, 0 (imm[11:5]=0x20<<5)
-        j_type(8, RA),                 // jal ra, +2 instrs (skip one)
+        j_type(8, T3),                 // jal t3, +2 instrs (skip one; keep ra for the jalr)
         addi(T1, X0, 99),              // (skipped)
         addi(T1, X0, 55),              // landed
         addi(T3, X0, 0),               // ret-ish: jalr x0 via commit-add
-        i_type(0x67, 0, 4, X0, RA),    // jalr x0, ra, 4 → commit_add path
+        i_type(0x67, 0, 60, X0, RA),   // jalr x0, ra, 60 → 0x1030+60 = 0x106C (ecall block)
         addi(A0, X0, 0),
         ECALL,
     ]);

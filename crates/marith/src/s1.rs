@@ -671,21 +671,60 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         vec![c.a(ab::SUBOH, jsubc::COMMIT_ADD)],
         c.a(ab::JSELA, 0),
     );
-    b.lin("jalr.jpc0", "JPC_0 = 0", vec![c.a(ab::JPC, 0)], vec![]);
-    b.lin("jalr.jpca0", "JPCA_0 = 0", vec![c.a(ab::JPCA, 0)], vec![]);
-    for i in 1..a_rom.max(1) {
+    // JALR next-pc plumbing: COMPUTE goes to pc+1 (increment chain); COMMIT
+    // rows carry the DYNAMIC target micro-pc (witness DTGT2; bound by the
+    // Shout dynamic-lookup, spec Q2 — TODO(question), not in s1/s2).
+    b.prod(
+        "jalr.jcomp",
+        "JCOMP = class[JALR]·SUBOH[COMPUTE]",
+        vec![c.fclass(class::JALR)],
+        vec![c.a(ab::SUBOH, jsubc::COMPUTE)],
+        c.a(ab::JCOMP, 0),
+    );
+    // PCINC chain: c_{i+1} = pc_i·c_i with c_0 = 1 (pc+1 carries).
+    b.prod(
+        "jalr.pcinc0",
+        "PCINC[0] = pc_0 (cin = 1)",
+        vec![c.pc as u32],
+        vec![one],
+        c.a(ab::PCINC, 0),
+    );
+    for i in 1..a_rom {
+        b.prod(
+            "jalr.pcinc",
+            "PCINC[i] = pc_i·PCINC[i-1]",
+            vec![c.pc as u32 + i],
+            vec![c.a(ab::PCINC, i - 1)],
+            c.a(ab::PCINC, i),
+        );
+    }
+    for i in 0..a_rom {
+        let cin = if i == 0 { one } else { c.a(ab::PCINC, i - 1) };
+        b.lin(
+            "jalr.dtgt1",
+            "DTGT1_i = pc_i ⊕ c_i  (pc+1)",
+            vec![c.a(ab::DTGT1, i), c.pc as u32 + i, cin],
+            vec![],
+        );
+        b.prod(
+            "jalr.jseq",
+            "JSEQ_i = (1⊕class[JALR])·npc_nt_i",
+            vec![one, c.fclass(class::JALR)],
+            vec![c.fnpc_nt(i)],
+            c.a(ab::JSEQ, i),
+        );
         b.prod(
             "jalr.jpc",
-            "JPC_i = JSEL·rs1v_i",
-            vec![c.a(ab::JSEL, 0)],
-            vec![c.rs1v as u32 + i],
+            "JPC_i = JCOMP·DTGT1_i (COMPUTE → pc+1)",
+            vec![c.a(ab::JCOMP, 0)],
+            vec![c.a(ab::DTGT1, i)],
             c.a(ab::JPC, i),
         );
         b.prod(
             "jalr.jpca",
-            "JPCA_i = JSELA·SUM_i",
-            vec![c.a(ab::JSELA, 0)],
-            vec![c.a(ab::SUM, i)],
+            "JPCA_i = (JSEL∨JSELA)·DTGT2_i (dynamic)",
+            vec![c.a(ab::JSEL, 0), c.a(ab::JSELA, 0)],
+            vec![c.a(ab::DTGT2, i)],
             c.a(ab::JPCA, i),
         );
     }
@@ -833,9 +872,9 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     for i in 0..a_rom {
         b.next_lin(
             "next.pc",
-            "pc'_i = npc_nt_i ⊕ WDEL_i ⊕ JPC_i ⊕ JPCA_i",
+            "pc'_i = JSEQ_i ⊕ WDEL_i ⊕ JPC_i ⊕ JPCA_i",
             vec![
-                c.fnpc_nt(i),
+                c.a(ab::JSEQ, i),
                 c.a(ab::WDEL, i),
                 c.a(ab::JPC, i),
                 c.a(ab::JPCA, i),

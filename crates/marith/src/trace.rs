@@ -353,8 +353,15 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
 
         let takb = taken & (cb(class::BRANCH) | cb(class::JAL) | cb(class::ECALL));
         let wdel = if takb != 0 { (row.npc_t ^ row.npc_nt) as u64 } else { 0 };
-        let jpc = if jsel != 0 { rs1v & !1 } else { 0 };
-        let jpca = if jsela != 0 { sum & !1 } else { 0 };
+        let jcomp = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMPUTE) as u64);
+        let dtgt1 = ((rec.micro_pc as u64) + 1) & ((1u64 << a) - 1);
+        let dtgt2 = if c == class::JALR && row.jalr_sub != 0 as u8 {
+            records.get(cycle + 1).map(|nx| nx.micro_pc as u64).unwrap_or(0)
+        } else {
+            0
+        };
+        let jpc = jcomp * dtgt1;
+        let jpca = (jsel | jsela) * dtgt2;
 
         // retired increment chain over the PRE-cycle counter value
         // (rec.retired is POST-cycle; the chain needs pre so that
@@ -599,6 +606,21 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.a(alu_bits::JSELA, 0) as usize] = jsela as u8;
         put(&mut r, cols.a(alu_bits::JPC, 0) as u64, jpc, 32);
         put(&mut r, cols.a(alu_bits::JPCA, 0) as u64, jpca, 32);
+        let jseq = if c != class::JALR { row.npc_nt as u64 } else { 0 };
+        put(&mut r, cols.a(alu_bits::JSEQ, 0) as u64, jseq, 32);
+        put(&mut r, cols.a(alu_bits::DTGT1, 0) as u64, dtgt1, 32);
+        put(&mut r, cols.a(alu_bits::DTGT2, 0) as u64, dtgt2, 32);
+        {
+            // PCINC[i] = pc_{i+1}-carry chain: pc & ((1<<i+1)-1) == all-ones
+            let mut v = 0u64;
+            let mut cry = 1u64;
+            for i in 0..a as usize {
+                cry &= ((rec.micro_pc >> i) & 1) as u64;
+                v |= cry << i;
+            }
+            put(&mut r, cols.a(alu_bits::PCINC, 0) as u64, v, 32);
+        }
+        r[cols.a(alu_bits::JCOMP, 0) as usize] = jcomp as u8;
         {
             let mut v = 0u64;
             for i in 0..32 {
