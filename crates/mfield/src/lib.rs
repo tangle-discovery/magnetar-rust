@@ -237,11 +237,15 @@ fn mul_small_87(a: u128) -> (u128, u128) {
 }
 
 pub mod intrinsics;
+pub mod tower256;
 
 mod frobenius;
 
 #[cfg(test)]
 mod naive;
+
+#[cfg(test)]
+mod naive256;
 
 #[cfg(test)]
 mod tests {
