@@ -40,6 +40,9 @@ dependencies = [
 [[package]]
 name = "mspartan"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+]
 
 [[package]]
 name = "msumcheck"
