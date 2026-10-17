@@ -218,17 +218,14 @@ pub fn mul_portable(a: u128, b: u128) -> u128 {
 }
 
 /// Reduce hi*x^128 + lo with x^128 ≡ x^7+x^2+x+1: fold the high half until empty.
-/// First fold carries at most 7 bits; the second always terminates.
+/// The first fold's carry is (hi>>121 bits), at most 7 bits, so its own fold
+/// carries nothing — exactly two unconditional folds terminate. Branch-free
+/// and bit-identical to looping `mul_small_87` until the carry is empty.
 #[inline]
 fn reduce_wide(hi: u128, lo: u128) -> u128 {
-    let mut acc = lo;
-    let mut carry = hi;
-    while carry != 0 {
-        let (c, add) = mul_small_87(carry);
-        acc ^= add;
-        carry = c;
-    }
-    acc
+    let (c1, a1) = mul_small_87(hi);
+    let (_c2, a2) = mul_small_87(c1); // c2 is always 0: c1 < 2^7
+    lo ^ a1 ^ a2
 }
 
 /// Carry-less multiply by 0x87 (1 + x + x^2 + x^7): (high < 2^8, low).
