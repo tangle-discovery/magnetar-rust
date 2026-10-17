@@ -529,7 +529,8 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (1, 0) => {
-                        let sh = b & 63;
+                        // RV64I: 64-bit forms use rs2[5:0]; W forms rs2[4:0].
+                        let sh = b & if isw { 31 } else { 63 };
                         if isw {
                             Self::sext32(a << sh & 0xffff_ffff)
                         } else {
@@ -537,7 +538,7 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (5, 0) => {
-                        let sh = b & 63;
+                        let sh = b & if isw { 31 } else { 63 };
                         if isw {
                             Self::sext32((a & 0xffff_ffff) >> sh)
                         } else {
@@ -545,7 +546,7 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (5, 0b0100000) => {
-                        let sh = b & 63;
+                        let sh = b & if isw { 31 } else { 63 };
                         if isw {
                             ((((a as u32) as i32) as i64) >> sh) as u64
                         } else {
@@ -956,10 +957,10 @@ fn wl_shifts() -> Workload {
     Workload { name: "shifts", elf: make_elf(&code, &data), input: [0x55; 32] }
 }
 
-/// W register shifts with shamt in [32, 63]: RISC-V says the 32-bit window
-/// empties (SLLW/SRLW yield 0; SRAW fills with the sign). vm-core's interp
-/// currently masks W shift amounts with `& 31` (question Q3), so this case
-/// is validated micro-vs-independent-reference only.
+/// W register shifts with rs2[5] set: RISC-V pins W forms to shamt =
+/// rs2[4:0] (vm-core's directed vectors; questions.md Q3 retracted — interp
+/// was right). So sllw/srlw/sraw by "33" shift by 1, by "32" by 0, by "63"
+/// by 31. Cross-checked micro == reference == interp.
 #[test]
 fn gate_w_shifts_big_amounts() {
     let mut a = asm::Asm::new(0x1000);
@@ -1010,14 +1011,20 @@ fn gate_w_shifts_big_amounts() {
         assert_eq!(b.3, r.retired);
     }
     // RISC-V semantics: shamt >= 32 empties the 32-bit window.
-    assert_eq!(refv.x[S0 as usize], 0, "sllw by 33 must be 0");
-    assert_eq!(refv.x[S1 as usize], 0, "srlw by 33 must be 0");
-    assert_eq!(refv.x[S3 as usize], 0, "sllw by 32 must be 0");
-    assert_eq!(refv.x[S4 as usize], 0, "srlw by 32 must be 0");
-    assert_eq!(refv.x[S6 as usize], 0, "sllw by 63 must be 0");
-    assert_eq!(refv.x[S7 as usize], 0, "srlw by 63 must be 0");
-    // sraw(t0, 63): t0 = 0xdeadbeefcafebabe, low bit 31 = 1 -> all ones.
-    assert_eq!(refv.x[S5 as usize], u64::MAX);
+    let t0 = 0xdead_beef_cafe_babeu64;
+    let lo = t0 as u32;
+    let w = |v: u32| ((v as i32) as i64) as u64; // sext32
+    // by 33 == by 1 (rs2[4:0] == 1)
+    assert_eq!(refv.x[S0 as usize], w(lo << 1), "sllw by 33 == <<1");
+    assert_eq!(refv.x[S1 as usize], w(lo >> 1), "srlw by 33 == >>1");
+    assert_eq!(refv.x[S2 as usize], w(((lo as i32) >> 1) as u32), "sraw by 33 == >>a1");
+    // by 32 == by 0 == sext32(low32(x))
+    assert_eq!(refv.x[S3 as usize], w(lo), "sllw by 32 == sext32(low32)");
+    assert_eq!(refv.x[S4 as usize], w(lo), "srlw by 32 == sext32(low32)");
+    // by 63 == by 31
+    assert_eq!(refv.x[S5 as usize], w(((lo as i32) >> 31) as u32), "sraw by 63 == >>a31");
+    assert_eq!(refv.x[S6 as usize], w(lo << 31), "sllw by 63 == <<31");
+    assert_eq!(refv.x[S7 as usize], w(lo >> 31), "srlw by 63 == >>31");
 }
 
 fn wl_jalr() -> Workload {
@@ -1467,9 +1474,9 @@ fn gate_fuzz_random_datapath() {
             input: seed_bytes(seed as u8),
         };
         assert!(loads > 0);
-        // interp leg skipped: random register shift amounts exceed 31 and
-        // vm-core's interp masks W amounts with &31 (questions.md Q3).
-        cross_check_impl(&w, 500_000, false);
+        // Three-way leg restored: interp's W-form rs2[4:0] semantics were
+        // right all along (Q3 retracted); my expansion now matches.
+        cross_check(&w, 500_000);
         made += 1;
     }
     println!("fuzz programs cross-validated: {made}");
