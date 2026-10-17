@@ -177,9 +177,9 @@ mod tests {
                         v => t.absorb_u32(dom::ROUTER, v),
                     }
                     if r.next_u64() & 1 == 0 {
-                        cf.push(t.challenge_field(dom::VS_OUTER));
+                        cf.push(t.challenge_field(dom::VSO));
                     } else {
-                        cu.push(t.challenge_u32(dom::VS_INNER, 7));
+                        cu.push(t.challenge_u32(dom::VSI, 7));
                     }
                 }
                 (cf, cu)
@@ -193,8 +193,8 @@ mod tests {
         // different challenge domain => different challenge
         let mut t0 = Transcript::new("ds");
         let mut t1 = Transcript::new("ds");
-        let a = t0.challenge_field(dom::VS_OUTER);
-        let b = t1.challenge_field(dom::VS_INNER);
+        let a = t0.challenge_field(dom::VSO);
+        let b = t1.challenge_field(dom::VSI);
         assert_ne!(a, b);
 
         // permuted absorb order => different challenges
@@ -215,9 +215,9 @@ mod tests {
         let mut seen: Vec<K> = Vec::with_capacity(1024);
         for i in 0..1024 {
             let c = if i % 2 == 0 {
-                t.challenge_field(dom::VS_OUTER)
+                t.challenge_field(dom::VSO)
             } else {
-                let v = t.challenge_u32(dom::VS_INNER, u32::MAX / 3 + 7);
+                let v = t.challenge_u32(dom::VSI, u32::MAX / 3 + 7);
                 let mut b = [0u8; 16];
                 b[..4].copy_from_slice(&v.to_be_bytes());
                 K::from_canonical_bytes(b)
@@ -270,14 +270,14 @@ mod tests {
         let _ = t1.challenge_field(dom::PCS);
         let _ = t1.challenge_field(dom::PCS);
         t1.absorb_u32(dom::SHOUT, 9);
-        let a = t1.challenge_field(dom::VS_OUTER);
+        let a = t1.challenge_field(dom::VSO);
 
         let mut t2 = Transcript::new("pure");
         let _ = t2.challenge_field(dom::PCS);
         t2.absorb_u32(dom::TWIST, 7);
         t2.absorb_u32(dom::SHOUT, 9);
         let _ = t2.challenge_field(dom::PCS);
-        let b = t2.challenge_field(dom::VS_OUTER);
+        let b = t2.challenge_field(dom::VSO);
 
         assert_eq!(a, b);
     }

@@ -47,28 +47,10 @@ impl ChallengeSource for mhash::Transcript {
     }
 }
 
-/// Challenge domain separators (stable, wire-relevant).
-// TODO(spartan): move/re-export from the mhash::dom registry when it lands.
-pub mod dom {
-    // Construction 1 (base Spartan).
-    pub const SPARTAN_TAU: u32 = 0x0051_0001;
-    pub const SPARTAN_OUTER: u32 = 0x0051_0002;
-    pub const SPARTAN_R: u32 = 0x0051_0003;
-    pub const SPARTAN_INNER: u32 = 0x0051_0004;
-    // SIMD extension (§4.2).
-    pub const SIMD_TAU: u32 = 0x0052_0001;
-    pub const SIMD_OUTER: u32 = 0x0052_0002;
-    pub const SIMD_R: u32 = 0x0052_0003;
-    pub const SIMD_INNER: u32 = 0x0052_0004;
-    // Virtual Spartan (§5.3, Construction 2).
-    pub const VS_TAU_BIN: u32 = 0x0053_0001;
-    pub const VS_TAU_FLD: u32 = 0x0053_0002;
-    pub const VS_RINST: u32 = 0x0053_0003;
-    pub const VS_RROW_BIN: u32 = 0x0053_0004;
-    pub const VS_RROW_FLD: u32 = 0x0053_0005;
-    pub const VS_ALPHA: u32 = 0x0053_0006;
-    pub const VS_INNER: u32 = 0x0053_0007;
-}
+/// Challenge domain separators (stable, wire-relevant). Single registry per
+/// Amendment v2.2 ruling 4: the constants live in mhash::dom and are
+/// re-exported here so `mspartan::dom::*` keeps resolving.
+pub use mhash::dom;
 
 /// Errors produced by the reductions and their verifiers.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

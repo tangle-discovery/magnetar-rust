@@ -107,7 +107,7 @@ fn main() {
     let t = Instant::now();
     for i in 0..100_000u32 {
         ts.absorb_u32(mhash::dom::TWIST, i);
-        vs.push(ts.challenge_field(mhash::dom::VS_OUTER));
+        vs.push(ts.challenge_field(mhash::dom::VSO));
     }
     let d = t.elapsed().as_secs_f64();
     println!(
