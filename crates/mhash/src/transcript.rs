@@ -11,10 +11,17 @@
 //!                                   || u32_be(data.len()) || data || old_state)
 //!     absorb_field    data = 16 LE bytes of K
 //!     absorb_fields   data = 16*n LE bytes
+//!     absorb_field256 data = 32 LE bytes of F256 (lo||hi, per D6)
 //!     absorb_u32      data = 4 BE bytes
 //! challenge_field(dom)
 //!     = u128 LE of first 16 bytes of
 //!       SHA-256(b"MAGNETAR-CHAL" || dom_4be || state || u32_be(chal_counter))
+//! challenge_field256(dom)
+//!     = F256 of the FULL 32 bytes of the SAME digest for the same
+//!       (dom, state, counter): one challenge draw, two views. The F256 view
+//!       is lo = first 16 LE bytes, hi = last 16 LE bytes; the legacy K view
+//!       reads exactly the lo half, so both APIs stay in lockstep on the
+//!       identical hash output (documented + tested below).
 //! challenge_u32(dom, n) try:
 //!       SHA-256(b"MAGNETAR-U32" || dom_4be || state || u32_be(chal_counter))
 //!     (counter++ per try) val = u32 BE of first 4 bytes; accept when
@@ -23,6 +30,7 @@
 //! counter tick so challenge streams never collide.
 //! ```
 
+use mfield::tower256::F256;
 use mfield::K;
 
 use crate::sha2::sha256;
@@ -78,6 +86,12 @@ impl Transcript {
         self.absorb_raw(dom, &data);
     }
 
+    /// Absorb one F256 element: data = its 32 canonical LE bytes
+    /// (lo||hi), same MAGNETAR-ABS framing as every other absorb.
+    pub fn absorb_field256(&mut self, dom: u32, v: F256) {
+        self.absorb_raw(dom, &v.canonical_bytes());
+    }
+
     /// SHA-256(tag || dom_4be || state || u32_be(counter)); burns one counter
     /// tick. Does not touch `state`.
     fn challenge_hash(&mut self, tag: &[u8], dom: u32) -> [u8; 32] {
@@ -92,11 +106,24 @@ impl Transcript {
 
     /// Field challenge: u128 LE from first 16 bytes of
     /// SHA-256(b"MAGNETAR-CHAL" || dom_4be || state || u32_be(counter)).
+    /// UNCHANGED for legacy callers: reads exactly the low half of the same
+    /// digest that `challenge_field256` returns in full.
     pub fn challenge_field(&mut self, dom: u32) -> K {
         let h = self.challenge_hash(b"MAGNETAR-CHAL", dom);
         let mut b = [0u8; 16];
         b.copy_from_slice(&h[..16]);
         K::from_canonical_bytes(b)
+    }
+
+    /// 256-bit field challenge (D6 canonical challenge field): the FULL
+    /// 32-byte digest of the same MAGNETAR-CHAL construction, interpreted
+    /// as an F256 via its canonical serialization. For the same
+    /// (dom, state, counter), `challenge_field256(dom).lo` equals
+    /// `challenge_field(dom)` — one hash draw, two views; each call burns
+    /// one counter tick.
+    pub fn challenge_field256(&mut self, dom: u32) -> F256 {
+        let h = self.challenge_hash(b"MAGNETAR-CHAL", dom);
+        F256::from_canonical_bytes(h)
     }
 
     /// u32 challenge in [0, n) via rejection sampling on SHA-256 bytes:
@@ -362,5 +389,145 @@ mod tests {
             assert!(v < n);
         }
         assert_eq!(t.challenge_u32(dom::ROUTER, 1), 0);
+    }
+
+    // ---- F256 challenges and absorbs (D6 canonical challenge field) ----
+
+    fn rng_f256(rng: &mut Rng) -> F256 {
+        let mut b = [0u8; 32];
+        b.copy_from_slice(&rng.bytes(32));
+        F256::from_canonical_bytes(b)
+    }
+
+    #[test]
+    fn field256_corresponds_to_field_challenge_same_digest() {
+        // One challenge draw, two views: for the same (dom, state, counter)
+        // both APIs hash the SAME bytes; challenge_field reads the first 16
+        // LE bytes, challenge_field256 the full 32. Verified against a bare
+        // sha256 recomputation of the pinned framing.
+        let mut t128 = Transcript::new("corr");
+        let mut t256 = Transcript::new("corr");
+        let dom = dom::VSO;
+
+        let c128 = t128.challenge_field(dom);
+        let c256 = t256.challenge_field256(dom);
+        assert_eq!(c256.lo, c128, "F256 low half == legacy K challenge");
+
+        // Manual framing recomputation pins both halves.
+        let mut buf = b"MAGNETAR-TS".to_vec();
+        buf.extend_from_slice(b"corr");
+        let state = sha256(&buf);
+        let mut b2 = b"MAGNETAR-CHAL".to_vec();
+        b2.extend_from_slice(&dom.to_be_bytes());
+        b2.extend_from_slice(&state);
+        b2.extend_from_slice(&0u32.to_be_bytes());
+        let h = sha256(&b2);
+        let mut lo = [0u8; 16];
+        let mut hi = [0u8; 16];
+        lo.copy_from_slice(&h[..16]);
+        hi.copy_from_slice(&h[16..]);
+        assert_eq!(c128, K::from_canonical_bytes(lo));
+        assert_eq!(c256, F256::from_canonical_bytes(h));
+        assert_eq!(c256.hi, K::from_canonical_bytes(hi));
+
+        // Both views burn exactly one counter tick: streams stay aligned.
+        let c128b = t128.challenge_field(dom);
+        let c256b = t256.challenge_field256(dom);
+        assert_eq!(c256b.lo, c128b, "second draw still corresponds");
+        assert_ne!(c256b, c256);
+    }
+
+    #[test]
+    fn field256_determinism_and_domain_separation() {
+        // Determinism: identical transcripts draw identical F256 streams.
+        let mut r = Rng::new(0x0F0E_0D0C);
+        let mut steps: Vec<F256> = Vec::new();
+        for _ in 0..16 {
+            steps.push(rng_f256(&mut r));
+        }
+        let run = |absorb: bool| -> Vec<F256> {
+            let mut t = Transcript::new("f256det");
+            let mut out = Vec::new();
+            for s in &steps {
+                if absorb {
+                    t.absorb_field256(dom::SHOUT, *s);
+                }
+                out.push(t.challenge_field256(dom::VSO));
+            }
+            out
+        };
+        assert_eq!(run(true), run(true));
+        assert_ne!(run(true), run(false), "absorbs must matter");
+
+        // Domain separation on the challenge dom.
+        let mut t0 = Transcript::new("f256ds");
+        let mut t1 = Transcript::new("f256ds");
+        assert_ne!(t0.challenge_field256(dom::VSO), t1.challenge_field256(dom::VSI));
+    }
+
+    #[test]
+    fn field256_1024_challenges_pairwise_distinct() {
+        let mut t = Transcript::new("f256distinct");
+        let mut seen: Vec<F256> = Vec::with_capacity(1024);
+        for _ in 0..1024 {
+            let c = t.challenge_field256(dom::VSO);
+            for p in &seen {
+                assert_ne!(*p, c, "F256 challenge collision");
+            }
+            seen.push(c);
+        }
+    }
+
+    #[test]
+    fn absorb_field256_participates_and_framing_golden_vector() {
+        // Each absorb_field256 must move the state, observed via challenges.
+        let mut base = Transcript::new("f256part");
+        let c0 = base.challenge_field256(dom::PCS);
+        let mut t = Transcript::new("f256part");
+        t.absorb_field256(dom::PCS, F256::ZERO);
+        assert_ne!(t.challenge_field256(dom::PCS), c0);
+        let mut t = Transcript::new("f256part");
+        t.absorb_field256(dom::PCS, F256::ONE);
+        assert_ne!(t.challenge_field256(dom::PCS), c0);
+        let mut t = Transcript::new("f256part");
+        let fy = F256 {
+            lo: K::ZERO,
+            hi: K::ONE,
+        };
+        t.absorb_field256(dom::PCS, fy);
+        assert_ne!(t.challenge_field256(dom::PCS), c0);
+
+        // Golden vector: data = the 32 canonical LE bytes inside the pinned
+        // MAGNETAR-ABS framing.
+        let v = F256::from_canonical_bytes([0x7A; 32]);
+        let mut buf = b"MAGNETAR-TS".to_vec();
+        buf.extend_from_slice(b"f256part");
+        let state = sha256(&buf);
+        let mut b2 = b"MAGNETAR-ABS".to_vec();
+        b2.extend_from_slice(&dom::PCS.to_be_bytes());
+        b2.extend_from_slice(&32u32.to_be_bytes());
+        b2.extend_from_slice(&v.canonical_bytes());
+        b2.extend_from_slice(&state);
+        let want_state = sha256(&b2);
+        let mut t1 = Transcript::new("f256part");
+        t1.absorb_field256(dom::PCS, v);
+        // Observe want_state through the next challenge (state is private).
+        let mut t2 = Transcript::new("f256part");
+        t2.absorb_field256(dom::PCS, v);
+        let mut b3 = b"MAGNETAR-CHAL".to_vec();
+        b3.extend_from_slice(&dom::VSO.to_be_bytes());
+        b3.extend_from_slice(&want_state);
+        b3.extend_from_slice(&0u32.to_be_bytes());
+        let want_c = F256::from_canonical_bytes(sha256(&b3));
+        assert_eq!(t1.challenge_field256(dom::VSO), want_c);
+        assert_eq!(t2.challenge_field256(dom::VSO), want_c);
+
+        // absorb_field256 is different from absorbing the two halves as K
+        // words with the same dom: the length field (32 vs 16) and framing
+        // differ, so states diverge.
+        let mut t3 = Transcript::new("f256part");
+        t3.absorb_field(dom::PCS, v.lo);
+        t3.absorb_field(dom::PCS, v.hi);
+        assert_ne!(t3.challenge_field256(dom::VSO), want_c);
     }
 }
