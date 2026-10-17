@@ -5,6 +5,7 @@
 //! Dependency DAG: `marith` depends ONLY on `mvm`.
 
 pub mod cols;
+pub mod boundary;
 pub mod constraints;
 pub mod kfield;
 pub mod visa;
