@@ -122,7 +122,8 @@ pub fn solve_as(e: K) -> Option<K> {
         let (coeffs, rhs) = rows[ri];
         // sum over already-fixed vars + free vars (0).
         let mut acc = rhs;
-        let mut m = coeffs & !((1u128 << (col + 1)) - 1); // only higher cols can be set in x
+        let higher = if col == 127 { 0u128 } else { !((1u128 << (col + 1)) - 1) };
+        let mut m = coeffs & higher; // only higher cols can be set in x
         m &= x;
         acc ^= m.count_ones() as u8 & 1;
         if acc == 1 {

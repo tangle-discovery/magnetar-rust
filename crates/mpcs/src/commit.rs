@@ -37,6 +37,7 @@ fn worker_count(items: usize) -> usize {
 /// Run `f(start, end)` over fixed chunks covering 0..items, in order, on up to
 /// `threads` scoped threads. Output is byte-identical for any thread count
 /// because chunks are disjoint and written in fixed positions.
+#[allow(dead_code)]
 pub(crate) fn for_each_chunk_parallel<F>(items: usize, f: F)
 where
     F: Fn(usize, usize) + Send + Sync,
@@ -117,6 +118,7 @@ impl LigeritoParams {
 
 /// Chop into the 2^nu column vectors of the (mu, nu) matrix:
 /// column c = (T[c], T[2^nu + c], ..., T[(2^mu - 1)*2^nu + c]).
+#[allow(non_snake_case)]
 pub fn chop(T: &[K], mu: u32, nu: u32) -> Vec<Vec<K>> {
     let n2 = 1usize << nu;
     let rows = 1usize << mu;
@@ -128,6 +130,7 @@ pub fn chop(T: &[K], mu: u32, nu: u32) -> Vec<Vec<K>> {
 
 /// Encoded (committed) matrix: codeword storage plus the Merkle tree leaves.
 pub struct EncodedMatrix {
+    #[allow(dead_code)]
     mu: u32,
     nu: u32,
     /// col-major: cols[c * rows_total + q] = E[c][q]
@@ -193,6 +196,7 @@ pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]
 /// Encode the (mu, nu) chop of T: rs_extend every column (rate 1/4), parallel
 /// over columns in fixed chunk order, then hash all leaves (parallel) and take
 /// the mhash merkle root.
+#[allow(non_snake_case)]
 pub fn encode_matrix(T: &[K], mu: u32, nu: u32) -> EncodedMatrix {
     let columns = chop(T, mu, nu);
     let rows_total = 4usize << mu;
@@ -258,6 +262,7 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32) -> EncodedMatrix {
 }
 
 /// Top-level commitment: encode T at dims[0] and return (root, matrix).
+#[allow(non_snake_case)]
 pub fn commit(T: &[K], params: &LigeritoParams) -> ([u8; 32], EncodedMatrix) {
     params.validate().expect("invalid LigeritoParams");
     let (mu0, nu0) = params.dims[0];
