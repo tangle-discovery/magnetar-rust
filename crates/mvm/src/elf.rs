@@ -460,6 +460,19 @@ pub mod testutil {
         }
         out
     }
+
+    /// Same as [`build_test_elf`] but each segment may carry `p_memsz > len`
+    /// (a BSS tail): pass `(vaddr, flags, bytes, memsz)`.
+    pub fn build_test_elf_bss(entry: u32, segs: &[(u32, u32, Vec<u8>, u64)]) -> Vec<u8> {
+        let simple: Vec<(u32, u32, Vec<u8>)> =
+            segs.iter().map(|(v, f, b, _)| (*v, *f, b.clone())).collect();
+        let mut out = build_test_elf(entry, &simple);
+        for (i, (_, _, _, memsz)) in segs.iter().enumerate() {
+            let p = 64 + 56 * i + 40;
+            out[p..p + 8].copy_from_slice(&memsz.to_le_bytes());
+        }
+        out
+    }
 }
 
 #[cfg(test)]
