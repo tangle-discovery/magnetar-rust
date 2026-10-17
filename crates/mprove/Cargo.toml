@@ -12,6 +12,7 @@ mvm = { path = "../mvm" }
 marith = { path = "../marith" }
 mpcs = { path = "../mpcs" }
 mspartan = { path = "../mspartan" }
+mmem = { path = "../mmem" }
 
 [[bin]]
 name = "magnetar-preprocess"
