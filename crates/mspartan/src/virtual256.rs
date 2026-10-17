@@ -907,6 +907,79 @@ mod tests {
         assert_eq!(cp, cv);
     }
 
+    #[test]
+    fn roundtrip_q8_256() {
+        // Larger instance fold (q = 8, rinst has 3 coords).
+        let (dual, w_rows, x_rows, layout) = dual_system(3, 4242);
+        assert!(dual.sat(&w_rows, &x_rows));
+        let mut ts = Transcript::new(TS_DOMAIN);
+        let pf = virtual_spartan_prove_256(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+        let mut ts = Transcript::new(TS_DOMAIN);
+        let claims = virtual_spartan_verify_256(&dual, &layout, &mut ts, &x_rows, &pf).unwrap();
+        assert_eq!(claims.len(), 2);
+        // Direct segment-claim check against the flat joint tables.
+        let (q, w_vars) = (8usize, dual.bin.base.w_vars);
+        assert_eq!(q * w_vars, w_rows.len() * w_rows[0].len());
+        for (i, claim) in claims.iter().enumerate() {
+            let seg = &layout.segments[i];
+            let mut flat = vec![F::ZERO; q << seg.log_len];
+            for u in 0..q {
+                for l in 0..(1usize << seg.log_len) {
+                    flat[u | (l << 3)] = w_rows[u][layout.column(i, l)];
+                }
+            }
+            assert_eq!(claim.point.len(), 3 + seg.log_len);
+            assert_eq!(claim.value, mle_eval256(&flat, &claim.point));
+        }
+    }
+
+    #[test]
+    fn rejects_bad_shapes_and_desync_256() {
+        let (dual, w_rows, x_rows, layout) = dual_system(1, 11);
+        let mut ts = Transcript::new(TS_DOMAIN);
+        let pf = virtual_spartan_prove_256(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+        // x_rows of the wrong length.
+        let mut ts = Transcript::new(TS_DOMAIN);
+        let short_x: Vec<Vec<K>> = x_rows[..x_rows.len() - 1].to_vec();
+        assert_eq!(
+            virtual_spartan_verify_256(&dual, &layout, &mut ts, &short_x, &pf).unwrap_err(),
+            SpartanError::BadShape
+        );
+        // Truncated outer / inner / v_seg all reject with BadShape.
+        let mut ts = Transcript::new(TS_DOMAIN);
+        let mut bad = pf.clone();
+        bad.outer[1].pop();
+        assert_eq!(
+            virtual_spartan_verify_256(&dual, &layout, &mut ts, &x_rows, &bad).unwrap_err(),
+            SpartanError::BadShape
+        );
+        let mut ts = Transcript::new(TS_DOMAIN);
+        let mut bad = pf.clone();
+        bad.inner.pop();
+        assert_eq!(
+            virtual_spartan_verify_256(&dual, &layout, &mut ts, &x_rows, &bad).unwrap_err(),
+            SpartanError::BadShape
+        );
+        let mut ts = Transcript::new(TS_DOMAIN);
+        let mut bad = pf.clone();
+        bad.v_seg.pop();
+        assert_eq!(
+            virtual_spartan_verify_256(&dual, &layout, &mut ts, &x_rows, &bad).unwrap_err(),
+            SpartanError::BadShape
+        );
+        // Transcript desync: a different genesis transcript rejects.
+        let mut ts = Transcript::new("mspartan/other-genesis");
+        assert!(virtual_spartan_verify_256(&dual, &layout, &mut ts, &x_rows, &pf).is_err());
+        // A too-long outer round poly rejects with DegreeTooHigh.
+        let mut ts = Transcript::new(TS_DOMAIN);
+        let mut bad = pf.clone();
+        bad.outer[0][0].push(F256::ONE);
+        assert_eq!(
+            virtual_spartan_verify_256(&dual, &layout, &mut ts, &x_rows, &bad).unwrap_err(),
+            SpartanError::DegreeTooHigh
+        );
+    }
+
     /// ScProdBuilder256 is algorithm-identical to the real
     /// msumcheck::f256::SumcheckBuilder256 on K-valued factor tables: with
     /// the same tables (embedded) and the same arbitrary F256 bind
