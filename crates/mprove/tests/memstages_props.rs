@@ -456,13 +456,9 @@ fn router_shift_roundtrip_and_tamper() {
     let proof = router_shift_prove(&mut tr, &wit, n, &mut ctx);
     let mut tv = Transcript::new(TS);
     router_shift_verify(&mut tv, n, &proof, &mut ctx).expect("shift round-trip");
-    // tamper sweep (bounded: the verifier folds the 2^21 public table only on
-    // telescoping-consistent proofs, so most flips exit early)
-    let total = proof.n_messages();
-    let stride = (total / 24).max(1);
-    let mut idxs: Vec<usize> = (0..total).step_by(stride).collect();
-    idxs.push(total - 1);
-    for i in idxs {
+    // FULL tamper sweep: every message index (the Rsh closed form keeps
+    // telescoping-consistent verifies cheap).
+    for i in 0..proof.n_messages() {
         let mut bad = proof.clone();
         assert!(bad.flip_message(i));
         let mut tv = Transcript::new(TS);
@@ -608,10 +604,8 @@ fn mosaic_standalone_roundtrip_and_tamper() {
     mosaic_stage_verify(&mut tv, &proof, cm_g, &public, &mut ctx).expect("mosaic round-trip");
     assert!(ctx.ledger.replay_check().is_empty());
 
-    // tamper sweep over field messages (bounded stride; reject expected)
-    let total = proof.n_messages();
-    let stride = (total / 40).max(1);
-    for i in (0..total).step_by(stride) {
+    // FULL tamper sweep over field messages.
+    for i in 0..proof.n_messages() {
         let mut bad = proof.clone();
         assert!(bad.flip_message(i), "flip {i}");
         let mut tv = Transcript::new(TS);
