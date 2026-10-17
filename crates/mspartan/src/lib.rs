@@ -27,9 +27,13 @@ pub mod simd;
 // the module is imported under a legal name.
 #[path = "virtual.rs"]
 pub mod virtual_spartan;
+pub mod virtual256;
 
 pub use r1cs::{Mat, R1cs, SparseMat, SpartanClaim, SpartanProof};
 pub use simd::{SimdClaim, SimdProof, SimdR1cs};
+pub use virtual256::{
+    virtual_spartan_prove_256, virtual_spartan_verify_256, VirtualClaim256, VirtualProof256,
+};
 pub use virtual_spartan::{
     virtual_spartan_prove, virtual_spartan_verify, DualRelations, Rel, VirtualProof,
 };
