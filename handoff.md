@@ -120,8 +120,8 @@ verified at build time by `guests/tests/workloads.rs` against an
 independent workload-spec implementation (interpreter output vs expected
 bytes, fresh seeds). Cycle counts (reference interpreter): fibonacci 108,
 hot-cell-increment 106, stream-copy 208, pointer-chase 148, binary-search
-230, radix-sort-u64 67, lz4-decode 3.4k, varint-decode 1.2k, sha256 5.3k,
-keccak-f1600 32k, sha256-merkle-path 41k, erc20-* 300-900,
+230, radix-sort-u64 67, lz4-decode 3.4k, varint-decode 1.2k, sha256 3.8k,
+keccak-f1600 7.1k, sha256-merkle-path 32.7k, erc20-* 300-900,
 evm-erc20-transfer 1.1k — every workload halts within 2^16 cycles.
 
 Per-workload input expansion (seed words a,b,c,d little-endian; LE64/LE256
