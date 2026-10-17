@@ -210,3 +210,45 @@ mod tests {
         let _ = SectionReader::new(&p.vs_section);
     }
 }
+
+#[cfg(test)]
+mod more_tests {
+    use super::*;
+
+    fn load_guest(name: &str) -> Option<mvm::elf::Program> {
+        let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../guests/committed")
+            .join(format!("{name}.elf"));
+        let bytes = std::fs::read(p).ok()?;
+        mvm::elf::load(&bytes).ok()
+    }
+
+    #[test]
+    fn c3_second_guest_roundtrip() {
+        let Some(prog) = load_guest("hot-cell-increment") else {
+            eprintln!("hot-cell-increment.elf not committed; skipping");
+            return;
+        };
+        let input = [0x11u8; 32];
+        let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
+        let bytes = c3_to_bytes(&p);
+        let a_rom = mvm::virt::expand(&prog).unwrap().a_rom;
+        let vk = Vk {
+            security_bits: 120,
+            flags: 1,
+            program_sha256: prog.sha256,
+            cm_rom: [0; 32],
+            log_rows_rom: a_rom,
+            cols_rom: 0,
+            cm_ram0: [0; 32],
+            log_words_ram: 0,
+            entry_micro_pc: 0,
+            machine_config_hash: [0; 32],
+        };
+        verify_c3(&vk, &input, &p.output, &bytes).expect("verify_c3");
+        let mut bad = bytes.clone();
+        let last = bad.len() - 3;
+        bad[last] ^= 1;
+        assert!(verify_c3(&vk, &input, &p.output, &bad).is_err());
+    }
+}

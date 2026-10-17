@@ -216,22 +216,22 @@ mod tests {
 
     #[test]
     fn v22_gate_reports_current_marith_state() {
-        // Documents TODAY'S state: building the real dual system and running
-        // the gate. This test is informational until the vm team lands the
-        // revision; when it does, flip this to demand (0, 0).
+        // ENFORCING since the vm team landed the v2.1/v2.2 revision:
+        // both s1 and s2 must be gate-clean AND convert; build_dual_relation
+        // must succeed with the FULL dual (bin = s1, fld = s2).
         let prog = load_fibonacci();
         let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
         let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
         let s1w = widen_s1(&dual.s1.mats);
         let v1 = v22_violations(&s1w, &zc);
         let v2 = v22_violations(&dual.s2.mats, &zc);
-        eprintln!("s1 violations (next_rows, bc_refs) = {v1:?}; s2 = {v2:?}");
-        assert!(convert_marith(&s1w, &zc).is_err(), "s1 still carries next_rows");
-        // s2 is gate-clean and CONVERTS today (the remap is live for it).
-        assert!(
-            convert_marith(&dual.s2.mats, &zc).is_ok(),
-            "s2 must convert (clean per the gate)"
-        );
+        assert_eq!(v1, (0, 0), "s1 must be v2.1/v2.2-clean");
+        assert_eq!(v2, (0, 0), "s2 must be v2.1/v2.2-clean");
+        assert!(convert_marith(&s1w, &zc).is_ok(), "s1 must convert");
+        assert!(convert_marith(&dual.s2.mats, &zc).is_ok(), "s2 must convert");
+        let (_, seg, w) = build_dual_relation(dual.layout.a_rom, dual.log_t).expect("full dual");
+        assert!(w > 0);
+        assert!(seg.log_cols() > 0);
     }
 
     #[test]
@@ -397,9 +397,24 @@ pub fn build_dual_relation(a_rom: u32, log_t: u32) -> Result<(DualRelations, Seg
     let cols = marith::cols::Cols::new(layout.clone());
     let zc = marith::r1cs::ZCols::new(a_rom, layout.total_cols());
     let cfg = marith::visa::MachineConfig::FULL;
+    let s1 = marith::s1::build_s1(&cols, &cfg, &zc);
     let s2 = marith::s2::build_s2(&cols, &cfg, &zc);
+    // v2.1/v2.2 gate: both relations must be clean (no Remark-4 next_rows,
+    // no bc-column refs). The gate ERRS rather than dropping constraints.
+    let (n1, b1) = v22_violations(&widen_s1(&s1.mats), &zc);
+    if n1 + b1 > 0 {
+        return Err(format!(
+            "s1 not v2.1/v2.2-clean: {n1} next_rows, {b1} bc refs"
+        ));
+    }
+    let (n2, b2) = v22_violations(&s2.mats, &zc);
+    if n2 + b2 > 0 {
+        return Err(format!(
+            "s2 not v2.1/v2.2-clean: {n2} next_rows, {b2} bc refs"
+        ));
+    }
+    let bin = convert_marith(&widen_s1(&s1.mats), &zc)?;
     let fld = convert_marith(&s2.mats, &zc)?;
-    let bin = empty_relation_like(&fld);
     let w_vars = fld.w_vars as u32;
     let dual = DualRelations::new(
         mspartan::SimdR1cs::new(bin, log_t as usize).map_err(|e| format!("simd bin: {e:?}"))?,
@@ -424,8 +439,8 @@ pub struct VsSystem {
 }
 
 pub const VS_STUBS: &[&str] = &[
-    "bin relation EMPTY: s1 bit gates excluded (Q2: 39 Remark-4 next_rows, Q3: bc-column refs) — instruction-decode/register-bit constraints unproven",
-    "segment claims not yet bound to a commitment (Step D mosaic+PCS pending)",
+    "memory arguments (Twists/Routers/Shout over aux tables) not wired: mmem FS absorb hooks pending (Q1) — load/store values and fetch one-hot binding unproven",
+    "segment claims are bound to cm_G (step D landed); ROM/RAM0 openings ride preprocess commitments once Shout lands",
 ];
 
 pub fn build_vs(
@@ -596,10 +611,11 @@ mod vs_tests {
     }
 
     #[test]
-    fn s2_sats_over_real_witness() {
+    fn dual_sats_over_real_witness() {
         let prog = load_fib();
         let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
         let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
+        let r1 = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
         let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
         let w_vars = zc.w as usize;
         let t = dual.w_bits.len();
@@ -610,6 +626,7 @@ mod vs_tests {
                 w[j] = K((b & 1) as u128);
             }
             assert!(r1cs.sat(&w, &x), "s2 violated at trace row {row}");
+            assert!(r1.sat(&w, &x), "s1 violated at trace row {row}");
         }
     }
 
