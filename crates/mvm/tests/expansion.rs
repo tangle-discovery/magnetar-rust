@@ -1583,3 +1583,113 @@ fn gate_edge_partial_trailing_word() {
         MicroEnd::Halted { .. }
     ));
 }
+
+#[test]
+fn bench_micro_throughput() {
+    // 2^20-cycle straight-line ALU program (LI-condensed): measure the
+    // executor's per-cycle overhead with records collected.
+    let mut rng = Lcg(0x5EED_5EED_5EED_5EED);
+    let mut a = asm::Asm::new(0x1000);
+    for _ in 0..0x20000 {
+        a.addi((rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1, 1);
+    }
+    a.li(A7, 93);
+    a.li(A0, 0);
+    a.ecall();
+    let (_, code) = a.fini();
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code)]);
+    let prog = load(&elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    let budget = 1 << 20;
+    let t0 = std::time::Instant::now();
+    let mut n = 0u64;
+    let end = run_micro_trace(&prog, &exp, [0u8; 32], budget, &mut |_rec, _st| {
+        n += 1;
+    })
+    .unwrap();
+    let dt = t0.elapsed();
+    assert!(matches!(end, MicroEnd::Halted { .. }));
+    println!("micro: {n} virtual cycles in {:?} ({:.0} cycles/ms)", dt, n as f64 / dt.as_micros() as f64 * 1000.0);
+}
+
+#[test]
+fn bench_micro_mem_throughput() {
+    // Mixed ALU + LD/SD program: exercises the DMEM overlay path.
+    let mut rng = Lcg(0x1234_5678_9abc_def0);
+    let mut a = asm::Asm::new(0x1000);
+    for _ in 0..0x8000 {
+        a.lui(A4, 0x200); // 0x200000
+        let off = (rng.below(128) * 8) as i32;
+        a.ld(T0, A4, off);
+        a.addi(T0, T0, 1);
+        a.sd(T0, A4, off);
+        a.addi(A3, A3, 1);
+    }
+    a.li(A7, 93);
+    a.li(A0, 0);
+    a.ecall();
+    let (_, code) = a.fini();
+    let data = vec![0u8; 4096];
+    // data at 0x200000: clear of the ~640 KiB code image at 0x1000.
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code), (0x200000, PF_W | PF_R, data)]);
+    let prog = load(&elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    let t0 = std::time::Instant::now();
+    let mut n = 0u64;
+    let end = run_micro_trace(&prog, &exp, [0u8; 32], 1 << 20, &mut |_rec, _st| {
+        n += 1;
+    })
+    .unwrap();
+    let dt = t0.elapsed();
+    assert!(matches!(end, MicroEnd::Halted { .. }));
+    println!("micro-mem: {n} virtual cycles in {:?} ({:.0} cycles/ms)", dt, n as f64 / dt.as_micros() as f64 * 1000.0);
+}
+
+#[test]
+fn gate_rom_layout_invariants() {
+    // (1) Same X image presented with phdrs in reverse order: the expander
+    // sorts by base, so the ROM is identical.
+    let words: Vec<u32> = [0x00000013u32, (5u32 << 15) | (11u32 << 20) | (1u32 << 12) | (10u32 << 7) | 0x33, 0x00000073].to_vec();
+    let code: Vec<u8> = words.iter().flat_map(|w| w.to_le_bytes()).collect();
+    let e1 = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code.clone()), (0x5000, PF_W | PF_R, vec![0u8; 16])]);
+    let e2 = build_test_elf(0x1000, &[(0x5000, PF_W | PF_R, vec![0u8; 16]), (0x1000, PF_X | PF_R, code)]);
+    let (p1, p2) = (load(&e1).unwrap(), load(&e2).unwrap());
+    assert_eq!(expand(&p1).unwrap().rows, expand(&p2).unwrap().rows);
+
+    // (2) Two ADJACENT X segments: fallthrough chains across the boundary
+    // through the pc->micro-pc map (micro-pcs stay dense/contiguous).
+    let li93 = (93u32 << 20) | (17u32 << 7) | 0x13; // li a7,93
+    let li0 = 10u32 << 7 | 0x13; // li a0,0
+    let c1 = 0x00000013u32.to_le_bytes().to_vec(); // nop at 0x1000
+    let c2: Vec<u8> = [0x00000013u32, li93, li0, 0x00000073u32] // nop; li; li; ecall at 0x1004
+        .iter().flat_map(|w| w.to_le_bytes()).collect();
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, c1), (0x1004, PF_X | PF_R, c2)]);
+    let prog = load(&elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    assert_eq!(exp.blocks.len(), 5);
+    // fallthrough of the last word of seg1 = first block of seg2
+    assert_eq!(exp.micro_pc_of(0x1000), Some(0));
+    assert_eq!(exp.micro_pc_of(0x1004), Some(1)); // dense continuation
+    assert_eq!(exp.rows[0].npc_nt, 1);
+    assert!(matches!(
+        mvm::micro::run_micro(&prog, &exp, [0u8; 32], 100).unwrap(),
+        MicroEnd::Halted { .. }
+    ));
+
+    // (3) Entry at a mid-segment word: entry_micro_pc must follow the map,
+    // and the executor must start there (skipping earlier blocks).
+    let mut a = asm::Asm::new(0x1000);
+    a.ebreak(); // would fault if executed
+    a.li(A0, 0);
+    a.li(A7, 93);
+    a.ecall();
+    let (_, code3) = a.fini();
+    let elf3 = build_test_elf(0x1008, &[(0x1000, PF_X | PF_R, code3)]);
+    let prog3 = load(&elf3).unwrap();
+    let exp3 = expand(&prog3).unwrap();
+    assert_eq!(exp3.entry_micro_pc, 2); // third word (past ebreak + li)
+    assert!(matches!(
+        mvm::micro::run_micro(&prog3, &exp3, [0u8; 32], 100).unwrap(),
+        MicroEnd::Halted { retired: 2, .. }
+    ));
+}

@@ -708,26 +708,47 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         );
         b.prod(
             "jalr.jseq",
-            "JSEQ_i = (1⊕class[JALR])·npc_nt_i",
-            vec![one, c.fclass(class::JALR)],
+            "JSEQ_i = RETNE·npc_nt_i (final non-JALR row → ROM npc)",
+            vec![c.a(ab::RETNE, 0)],
             vec![c.fnpc_nt(i)],
             c.a(ab::JSEQ, i),
         );
         b.prod(
-            "jalr.jpc",
-            "JPC_i = JCOMP·DTGT1_i (COMPUTE → pc+1)",
-            vec![c.a(ab::JCOMP, 0)],
+            "jalr.inc",
+            "INC_i = INCG·DTGT1_i (non-final non-HALT row → pc+1)",
+            vec![c.a(ab::INCG, 0)],
             vec![c.a(ab::DTGT1, i)],
-            c.a(ab::JPC, i),
+            c.a(ab::INC, i),
         );
         b.prod(
             "jalr.jpca",
-            "JPCA_i = (JSEL∨JSELA)·DTGT2_i (dynamic)",
+            "JPCA_i = (JSEL∨JSELA)·DTGT2_i (dynamic commit target)",
             vec![c.a(ab::JSEL, 0), c.a(ab::JSELA, 0)],
             vec![c.a(ab::DTGT2, i)],
             c.a(ab::JPCA, i),
         );
+        b.prod(
+            "jalr.jpc",
+            "JPC_i = class[HALT]·pc_i (HALT self-latch)",
+            vec![c.fclass(class::HALT)],
+            vec![c.pc as u32 + i],
+            c.a(ab::JPC, i),
+        );
     }
+    b.prod(
+        "pc.retne",
+        "RETNE = (1⊕class[JALR])·RETIRE",
+        vec![one, c.fclass(class::JALR)],
+        vec![c.fretire()],
+        c.a(ab::RETNE, 0),
+    );
+    b.prod(
+        "pc.incg",
+        "INCG = (1⊕RETIRE)·(1⊕class[HALT])",
+        vec![one, c.fretire()],
+        vec![one, c.fclass(class::HALT)],
+        c.a(ab::INCG, 0),
+    );
 
     // ---------- retired increment ----------
     b.prod(
@@ -872,10 +893,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     for i in 0..a_rom {
         b.next_lin(
             "next.pc",
-            "pc'_i = JSEQ_i ⊕ WDEL_i ⊕ JPC_i ⊕ JPCA_i",
+            "pc'_i = JSEQ_i ⊕ WDEL_i ⊕ INC_i ⊕ JPC_i ⊕ JPCA_i",
             vec![
                 c.a(ab::JSEQ, i),
                 c.a(ab::WDEL, i),
+                c.a(ab::INC, i),
                 c.a(ab::JPC, i),
                 c.a(ab::JPCA, i),
             ],

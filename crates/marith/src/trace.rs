@@ -360,7 +360,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         } else {
             0
         };
-        let jpc = jcomp * dtgt1;
+        let jpc = cb(class::HALT) * (rec.micro_pc as u64);
         let jpca = (jsel | jsela) * dtgt2;
 
         // retired increment chain over the PRE-cycle counter value
@@ -606,8 +606,14 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.a(alu_bits::JSELA, 0) as usize] = jsela as u8;
         put(&mut r, cols.a(alu_bits::JPC, 0) as u64, jpc, 32);
         put(&mut r, cols.a(alu_bits::JPCA, 0) as u64, jpca, 32);
-        let jseq = if c != class::JALR { row.npc_nt as u64 } else { 0 };
+        let jseq = if c != class::JALR && row.retire { row.npc_nt as u64 } else { 0 };
         put(&mut r, cols.a(alu_bits::JSEQ, 0) as u64, jseq, 32);
+        let inc = if !row.retire && c != class::HALT { dtgt1 } else { 0 };
+        put(&mut r, cols.a(alu_bits::INC, 0) as u64, inc, 32);
+        r[cols.a(alu_bits::RETNE, 0) as usize] =
+            ((c != class::JALR) as u64 * (row.retire as u64)) as u8;
+        r[cols.a(alu_bits::INCG, 0) as usize] =
+            ((!row.retire as u64) * ((c != class::HALT) as u64)) as u8;
         put(&mut r, cols.a(alu_bits::DTGT1, 0) as u64, dtgt1, 32);
         put(&mut r, cols.a(alu_bits::DTGT2, 0) as u64, dtgt2, 32);
         {
