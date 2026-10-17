@@ -170,7 +170,11 @@ fn random_sat_witness(seed: u64) -> (Vec<Vec<bool>>, Vec<Vec<K>>) {
             bits[j] = false; // padding columns
         }
         rows.push(bits);
-        x_rows.push((0..W_VARS - 1).map(|_| K::from_bool(rng.next_u64() & 1 == 1)).collect());
+        x_rows.push(
+            (0..W_VARS - 1)
+                .map(|_| K::from_bool(rng.next_u64() & 1 == 1))
+                .collect(),
+        );
     }
     (rows, x_rows)
 }
@@ -197,12 +201,42 @@ fn stub_commitment_end_to_end() {
     assert_ne!(cm, cm2);
     // Layout: 16 + 16 + 8 + 8 + 8 + padding 8 = 64 columns.
     let layout = SegmentLayout::new(vec![
-        Segment { id: PolyId::Segment(0), log_len: 4, suffix: 0, padding: false },
-        Segment { id: PolyId::Segment(1), log_len: 4, suffix: 1, padding: false },
-        Segment { id: PolyId::Segment(2), log_len: 3, suffix: 4, padding: false },
-        Segment { id: PolyId::Segment(3), log_len: 3, suffix: 5, padding: false },
-        Segment { id: PolyId::Segment(4), log_len: 3, suffix: 6, padding: false },
-        Segment { id: PolyId::Segment(5), log_len: 3, suffix: 7, padding: true },
+        Segment {
+            id: PolyId::Segment(0),
+            log_len: 4,
+            suffix: 0,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(1),
+            log_len: 4,
+            suffix: 1,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(2),
+            log_len: 3,
+            suffix: 4,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(3),
+            log_len: 3,
+            suffix: 5,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(4),
+            log_len: 3,
+            suffix: 6,
+            padding: false,
+        },
+        Segment {
+            id: PolyId::Segment(5),
+            log_len: 3,
+            suffix: 7,
+            padding: true,
+        },
     ])
     .unwrap();
     // Virtual Spartan against the committed witness.

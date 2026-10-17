@@ -95,8 +95,12 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let z = dual.bin.z_tables(w_rows, x_rows)?;
 
     // Step 1: two outer sum-checks in lockstep.
-    let tau_bin: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::VS_TAU_BIN)).collect();
-    let tau_fld: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::VS_TAU_FLD)).collect();
+    let tau_bin: Vec<K> = (0..n)
+        .map(|_| ts.challenge_field(dom::VS_TAU_BIN))
+        .collect();
+    let tau_fld: Vec<K> = (0..n)
+        .map(|_| ts.challenge_field(dom::VS_TAU_FLD))
+        .collect();
     let mut engines = Vec::new();
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
@@ -200,7 +204,13 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         let seg_fold = fold_instances(&local_rows, &rinst);
         v_seg.push(mle_eval(&seg_fold, &rcol[..seg.log_len]));
     }
-    Ok(VirtualProof { outer, v, inner, v_w, v_seg })
+    Ok(VirtualProof {
+        outer,
+        v,
+        inner,
+        v_w,
+        v_seg,
+    })
 }
 
 /// Construction 2 verifier; outputs one VirtualClaim per non-padding segment.
@@ -228,8 +238,12 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     {
         return Err(SpartanError::BadShape);
     }
-    let tau_bin: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::VS_TAU_BIN)).collect();
-    let tau_fld: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::VS_TAU_FLD)).collect();
+    let tau_bin: Vec<K> = (0..n)
+        .map(|_| ts.challenge_field(dom::VS_TAU_BIN))
+        .collect();
+    let tau_fld: Vec<K> = (0..n)
+        .map(|_| ts.challenge_field(dom::VS_TAU_FLD))
+        .collect();
     // Lockstep outer rounds.
     let mut sv = [ScVerifier::new(K::ZERO), ScVerifier::new(K::ZERO)];
     let mut rinst: Vec<K> = Vec::with_capacity(s);
@@ -291,8 +305,9 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
         }
     }
     // eq(1)-style reconstruction of z_fold(ry).
-    let one_x_rows: Vec<Vec<K>> =
-        (0..q).map(|u| dual.bin.base.one_x_table(&x_rows[u])).collect();
+    let one_x_rows: Vec<Vec<K>> = (0..q)
+        .map(|u| dual.bin.base.one_x_table(&x_rows[u]))
+        .collect();
     let one_x_fold = fold_instances(&one_x_rows, &rinst);
     let vx = mle_eval(&one_x_fold, &ry[1..]);
     let vz = (K::ONE - ry[0]) * proof.v_w + ry[0] * vx;
@@ -324,7 +339,11 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
         let mut point = Vec::with_capacity(s + seg.log_len);
         point.extend_from_slice(&rinst);
         point.extend_from_slice(&rcol[..seg.log_len]);
-        claims.push(VirtualClaim { poly: seg.id, point, value: proof.v_seg[i] });
+        claims.push(VirtualClaim {
+            poly: seg.id,
+            point,
+            value: proof.v_seg[i],
+        });
     }
     Ok(claims)
 }
@@ -335,10 +354,10 @@ pub use crate::simd::SimdProof;
 
 #[cfg(test)]
 mod tests {
-    use super::super::r1cs::{mat_from_entries, R1cs};
     use super::*;
-    use crate::{PolyId, Segment};
+    use crate::r1cs::{mat_from_entries, R1cs};
     use crate::XorShift;
+    use crate::{PolyId, Segment};
     use mfield::K as F;
 
     fn rand_k(rng: &mut XorShift) -> F {
@@ -355,7 +374,10 @@ mod tests {
     ///   first half of the rows, plus one XOR row (w0 + w1 = w2), rest zero;
     /// - fld: pack32 product row (w[0..32] * w[32..64] = w[64..128] packed) and
     ///   pack64 equality row (w[128..192] == w[192..256] packed), rest zero.
-    fn dual_system(log_q: usize, seed: u64) -> (DualRelations, Vec<Vec<F>>, Vec<Vec<F>>, SegmentLayout) {
+    pub(super) fn dual_system(
+        log_q: usize,
+        seed: u64,
+    ) -> (DualRelations, Vec<Vec<F>>, Vec<Vec<F>>, SegmentLayout) {
         let w_vars = 512usize;
         let m = 2 * w_vars;
         let q = 1usize << log_q;
@@ -433,13 +455,32 @@ mod tests {
                 bits[j] = false; // padding columns
             }
             w_rows.push(bits.iter().map(|&b| F::from_bool(b)).collect());
-            x_rows.push((0..w_vars - 1).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect());
+            x_rows.push(
+                (0..w_vars - 1)
+                    .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+                    .collect(),
+            );
         }
         // layout: 0..127, 128..255, padding 256..511
         let layout = SegmentLayout::new(vec![
-            Segment { id: PolyId::Segment(0), log_len: 7, suffix: 0, padding: false },
-            Segment { id: PolyId::Segment(1), log_len: 7, suffix: 1, padding: false },
-            Segment { id: PolyId::Segment(2), log_len: 8, suffix: 1, padding: true },
+            Segment {
+                id: PolyId::Segment(0),
+                log_len: 7,
+                suffix: 0,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(1),
+                log_len: 7,
+                suffix: 1,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(2),
+                log_len: 8,
+                suffix: 1,
+                padding: true,
+            },
         ])
         .unwrap();
         (dual, w_rows, x_rows, layout)
@@ -471,7 +512,10 @@ mod tests {
                 k
             }
         }
-        let mut rec = Rec { inner: XorShift::new(42), log: Vec::new() };
+        let mut rec = Rec {
+            inner: XorShift::new(42),
+            log: Vec::new(),
+        };
         let pf = virtual_spartan_prove(&dual, &layout, &mut rec, &w_rows, &x_rows).unwrap();
         let mut ts2 = XorShift::new(42);
         let claims = virtual_spartan_verify(&dual, &layout, &mut ts2, &x_rows, &pf).unwrap();
@@ -555,14 +599,16 @@ mod tests {
         // Six terminal values.
         for t in 0..2 {
             for mi in 0..3 {
-                assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v[t][mi] = p.v[t][mi] + d));
+                assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v[t][mi] =
+                    p.v[t][mi] + d));
             }
         }
         // Inner rounds.
         for i in 0..pf.inner.len() {
             for j in 0..pf.inner[i].len() {
                 assert!(
-                    check(pf.clone(), &|p: &mut VirtualProof| p.inner[i][j] = p.inner[i][j] + d),
+                    check(pf.clone(), &|p: &mut VirtualProof| p.inner[i][j] =
+                        p.inner[i][j] + d),
                     "inner[{i}][{j}] tamper accepted"
                 );
             }
@@ -570,10 +616,12 @@ mod tests {
         // Witness claim and segment values.
         assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_w = p.v_w + d));
         for i in 0..pf.v_seg.len() {
-            assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_seg[i] = p.v_seg[i] + d));
+            assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_seg[i] =
+                p.v_seg[i] + d));
         }
         // Nonzero value for a padding segment must be rejected.
-        assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_seg[2] = p.v_seg[2] + F::ONE));
+        assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_seg[2] =
+            p.v_seg[2] + F::ONE));
     }
 
     #[test]
@@ -593,8 +641,18 @@ mod tests {
         let (dual, w_rows, x_rows, _layout) = dual_system(1, 3);
         // A layout with the wrong column-space size must be rejected.
         let bad = SegmentLayout::new(vec![
-            Segment { id: PolyId::Segment(0), log_len: 6, suffix: 0, padding: false },
-            Segment { id: PolyId::Segment(1), log_len: 6, suffix: 1, padding: false },
+            Segment {
+                id: PolyId::Segment(0),
+                log_len: 6,
+                suffix: 0,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(1),
+                log_len: 6,
+                suffix: 1,
+                padding: false,
+            },
         ])
         .unwrap();
         assert_eq!(bad.log_cols(), 7); // != log_m - 1 = 9
@@ -604,5 +662,146 @@ mod tests {
             SpartanError::BadLayout
         );
         let _ = rand_k(&mut XorShift::new(0));
+    }
+}
+
+#[cfg(test)]
+mod prop_tests {
+    use super::*;
+    use crate::XorShift;
+    use crate::{PolyId, Segment};
+    use mfield::K as F;
+
+    /// Property: random single-value tampering anywhere in a Virtual Spartan
+    /// proof (outer round of either relation, terminal, inner round, vW, any
+    /// segment value) always rejects, across dual-relation instances with
+    /// per-instance witnesses.
+    #[test]
+    fn random_virtual_tampering_always_rejects() {
+        for it in 0..6u64 {
+            let (dual, w_rows, x_rows, layout) = super::tests::dual_system(2, 500 + it);
+            assert!(dual.sat(&w_rows, &x_rows));
+            let seed = 91 + it;
+            let mut ts = XorShift::new(seed);
+            let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+            let mut rng = XorShift::new(7000 + it);
+            let delta = F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)) + F::ONE;
+            let mut bad = pf.clone();
+            let n_outer = bad.outer[0].len();
+            match rng.next_u64() % 6 {
+                0 => {
+                    let t = (rng.next_u64() & 1) as usize;
+                    let i = (rng.next_u64() as usize) % n_outer;
+                    let j = (rng.next_u64() as usize) % bad.outer[t][i].len();
+                    bad.outer[t][i][j] = bad.outer[t][i][j] + delta;
+                }
+                1 => {
+                    let t = (rng.next_u64() & 1) as usize;
+                    let mi = (rng.next_u64() as usize) % 3;
+                    bad.v[t][mi] = bad.v[t][mi] + delta;
+                }
+                2 => {
+                    let i = (rng.next_u64() as usize) % bad.inner.len();
+                    let j = (rng.next_u64() as usize) % bad.inner[i].len();
+                    bad.inner[i][j] = bad.inner[i][j] + delta;
+                }
+                3 => bad.v_w = bad.v_w + delta,
+                4 => {
+                    let i = (rng.next_u64() as usize) % bad.v_seg.len();
+                    bad.v_seg[i] = bad.v_seg[i] + delta;
+                }
+                _ => {
+                    // Sum-preserving outer tamper on the bin relation.
+                    bad.outer[0][0][0] = bad.outer[0][0][0] + delta;
+                    bad.outer[0][0][1] = bad.outer[0][0][1] + delta;
+                }
+            }
+            let mut ts = XorShift::new(seed);
+            assert!(
+                virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &bad).is_err(),
+                "virtual tamper accepted (iter {it})"
+            );
+        }
+    }
+
+    /// The eq-split identity holds for random rcol on random layouts: for a
+    /// bit-witness W, W_MLE(rinst, rcol) == sum_i eq(q_i, b_i) * Wi_MLE(rinst, r_i).
+    #[test]
+    fn segment_identity_random_points() {
+        use crate::poly::eq_points;
+        let mut rng = XorShift::new(31337);
+        let (s, log_cols, q, w_vars) = (2usize, 8usize, 4usize, 256usize);
+        let mut w_rows: Vec<Vec<F>> = Vec::new();
+        for _ in 0..q {
+            w_rows.push(
+                (0..w_vars)
+                    .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+                    .collect(),
+            );
+        }
+        // 128 + 64 + 32 + 32 = 256 columns.
+        let layout = SegmentLayout::new(vec![
+            Segment {
+                id: PolyId::Segment(0),
+                log_len: 7,
+                suffix: 0,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(1),
+                log_len: 6,
+                suffix: 2,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(2),
+                log_len: 5,
+                suffix: 6,
+                padding: false,
+            },
+            Segment {
+                id: PolyId::Segment(3),
+                log_len: 5,
+                suffix: 7,
+                padding: false,
+            },
+        ])
+        .unwrap();
+        assert_eq!(layout.log_cols(), log_cols);
+        for _ in 0..8 {
+            let rinst: Vec<F> = (0..s)
+                .map(|_| F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)))
+                .collect();
+            let rcol: Vec<F> = (0..log_cols)
+                .map(|_| F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)))
+                .collect();
+            // Full W table, flat index u | (c << s).
+            let mut flat = vec![F::ZERO; q << log_cols];
+            for u in 0..q {
+                for c in 0..(1usize << log_cols) {
+                    flat[u | (c << s)] = w_rows[u][c];
+                }
+            }
+            let mut point = rinst.clone();
+            point.extend_from_slice(&rcol);
+            let v_full = crate::poly::mle_eval(&flat, &point);
+            let mut acc = F::ZERO;
+            for (i, seg) in layout.segments.iter().enumerate() {
+                let mut seg_flat = vec![F::ZERO; q << seg.log_len];
+                for u in 0..q {
+                    for l in 0..(1usize << seg.log_len) {
+                        seg_flat[u | (l << s)] = w_rows[u][layout.column(i, l)];
+                    }
+                }
+                let mut seg_point = rinst.clone();
+                seg_point.extend_from_slice(&rcol[..seg.log_len]);
+                let v_seg = crate::poly::mle_eval(&seg_flat, &seg_point);
+                let q_bits: Vec<F> = (0..(log_cols - seg.log_len))
+                    .map(|j| F::from_bool((seg.suffix >> j) & 1 == 1))
+                    .collect();
+                acc = acc + eq_points(&rcol[seg.log_len..], &q_bits) * v_seg;
+            }
+            assert_eq!(v_full, acc, "segment split identity failed");
+        }
     }
 }

@@ -111,7 +111,14 @@ impl R1cs {
                 return Err(SpartanError::BadShape);
             }
         }
-        Ok(Self { a, b, c, log_m, w_vars, x_vars })
+        Ok(Self {
+            a,
+            b,
+            c,
+            log_m,
+            w_vars,
+            x_vars,
+        })
     }
 
     pub fn m(&self) -> usize {
@@ -177,7 +184,9 @@ impl R1cs {
         let bf = self.eval_row_fold(Mat::B, rrow);
         let cf = self.eval_row_fold(Mat::C, rrow);
         let r2 = r.square();
-        (0..af.len()).map(|i| af[i] + r * bf[i] + r2 * cf[i]).collect()
+        (0..af.len())
+            .map(|i| af[i] + r * bf[i] + r2 * cf[i])
+            .collect()
     }
 
     /// Construction 1 prover. Challenge-draw order (mirrored by `verify`):
@@ -193,7 +202,9 @@ impl R1cs {
         }
         let log_m = self.log_m;
         // Step 1: tau.
-        let tau: Vec<K> = (0..log_m).map(|_| ts.challenge_field(dom::SPARTAN_TAU)).collect();
+        let tau: Vec<K> = (0..log_m)
+            .map(|_| ts.challenge_field(dom::SPARTAN_TAU))
+            .collect();
         let z = self.z_table(w, x);
         let az = self.a.matvec(&z);
         let bz = self.b.matvec(&z);
@@ -215,6 +226,17 @@ impl R1cs {
         let fin = eng.finish();
         debug_assert_eq!(fin[0][2], fin[1][1]); // eq terminal consistent
         let v = [fin[0][0], fin[0][1], fin[1][0]];
+        // Terminal values must equal the MLEs of the freshly built Az/Bz/Cz
+        // tables at rx (guards the bind/final path against regressions).
+        #[cfg(debug_assertions)]
+        {
+            let az2 = self.a.matvec(&z);
+            let bz2 = self.b.matvec(&z);
+            let cz2 = self.c.matvec(&z);
+            debug_assert_eq!(v[0], mle_eval(&az2, &rx));
+            debug_assert_eq!(v[1], mle_eval(&bz2, &rx));
+            debug_assert_eq!(v[2], mle_eval(&cz2, &rx));
+        }
         // Step 4: r; c = vA + r*vB + r^2*vC.
         let r = ts.challenge_field(dom::SPARTAN_R);
         let c = v[0] + r * v[1] + r.square() * v[2];
@@ -233,7 +255,12 @@ impl R1cs {
         }
         // Step 6: vw = w_MLE(ry[1..]).
         let v_w = mle_eval(w, &ry[1..]);
-        Ok(SpartanProof { outer, v, inner, v_w })
+        Ok(SpartanProof {
+            outer,
+            v,
+            inner,
+            v_w,
+        })
     }
 
     /// Construction 1 verifier; outputs the virtual claim (ry[1..], vw).
@@ -250,7 +277,9 @@ impl R1cs {
         if proof.outer.len() != log_m || proof.inner.len() != log_m {
             return Err(SpartanError::BadShape);
         }
-        let tau: Vec<K> = (0..log_m).map(|_| ts.challenge_field(dom::SPARTAN_TAU)).collect();
+        let tau: Vec<K> = (0..log_m)
+            .map(|_| ts.challenge_field(dom::SPARTAN_TAU))
+            .collect();
         let mut sv = ScVerifier::new(K::ZERO);
         for p in &proof.outer {
             sv.round(ts, dom::SPARTAN_OUTER, p, 3)?;
@@ -280,7 +309,10 @@ impl R1cs {
         if e2 != matf * vz {
             return Err(SpartanError::InnerTerminalMismatch);
         }
-        Ok(SpartanClaim { point: ry[1..].to_vec(), value: proof.v_w })
+        Ok(SpartanClaim {
+            point: ry[1..].to_vec(),
+            value: proof.v_w,
+        })
     }
 }
 
@@ -387,7 +419,8 @@ mod tests {
         for i in 0..pf.outer.len() {
             for j in 0..pf.outer[i].len() {
                 assert!(
-                    check(pf.clone(), &|p: &mut SpartanProof| p.outer[i][j] = p.outer[i][j] + d),
+                    check(pf.clone(), &|p: &mut SpartanProof| p.outer[i][j] =
+                        p.outer[i][j] + d),
                     "outer[{i}][{j}] tamper accepted"
                 );
             }
@@ -405,7 +438,8 @@ mod tests {
         for i in 0..pf.inner.len() {
             for j in 0..pf.inner[i].len() {
                 assert!(
-                    check(pf.clone(), &|p: &mut SpartanProof| p.inner[i][j] = p.inner[i][j] + d),
+                    check(pf.clone(), &|p: &mut SpartanProof| p.inner[i][j] =
+                        p.inner[i][j] + d),
                     "inner[{i}][{j}] tamper accepted"
                 );
             }
@@ -427,7 +461,9 @@ mod tests {
     fn random_system(log_m: usize, seed: u64) -> (R1cs, Vec<F>, Vec<F>) {
         let m = 1usize << log_m;
         let mut rng = XorShift::new(seed);
-        let mut z: Vec<F> = (0..m).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect();
+        let mut z: Vec<F> = (0..m)
+            .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+            .collect();
         z[1] = F::ONE;
         let mut aent = Vec::new();
         let mut bent = Vec::new();
@@ -442,8 +478,7 @@ mod tests {
         let az = a.matvec(&z);
         let bz = b.matvec(&z);
         // Cz = Az ∘ Bz via the constant column z[1] = 1.
-        let cent: Vec<(u32, u32, F)> =
-            (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
+        let cent: Vec<(u32, u32, F)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
         let c = mat_from_entries(m, m, cent);
         let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
         let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
@@ -482,7 +517,10 @@ mod tests {
     #[test]
     fn brute_force_round_one_and_terminals() {
         let (r, w, x) = random_system(4, 99);
-        let mut rec = Rec { inner: XorShift::new(5), log: Vec::new() };
+        let mut rec = Rec {
+            inner: XorShift::new(5),
+            log: Vec::new(),
+        };
         let pf = r.prove(&mut rec, &w, &x).unwrap();
         let lm = r.log_m;
         let draws = &rec.log;
@@ -517,7 +555,9 @@ mod tests {
         }
         assert_round_msg(&pf.outer[0], &outer_evals, "outer round 1");
         // Outer total is 0 (satisfiable) by direct cube sum.
-        let total: F = (0..n).map(|i| eqt[i] * (az[i] * bz[i] - cz[i])).fold(F::ZERO, |s, v| s + v);
+        let total: F = (0..n)
+            .map(|i| eqt[i] * (az[i] * bz[i] - cz[i]))
+            .fold(F::ZERO, |s, v| s + v);
         assert_eq!(total, F::ZERO);
 
         // Terminals equal direct MLE evaluations of Az, Bz, Cz at rx.
@@ -611,4 +651,92 @@ mod tests {
     }
 }
 
+#[cfg(test)]
+mod prop_tests {
+    use super::*;
+    use crate::XorShift;
+    use mfield::K as F;
 
+    fn rand_k(rng: &mut XorShift) -> F {
+        F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
+    }
+
+    /// Property: for many random instances and random single-element tamperings
+    /// of the proof (any round message, terminal value, or witness claim),
+    /// verification always rejects.
+    #[test]
+    fn random_tampering_always_rejects() {
+        let mut rng = XorShift::new(0x5EED);
+        for it in 0..24u64 {
+            let log_m = 3 + (it % 3) as usize; // 8..32
+            let m = 1usize << log_m;
+            let mut z: Vec<F> = (0..m)
+                .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+                .collect();
+            z[1] = F::ONE;
+            let mut aent = Vec::new();
+            let mut bent = Vec::new();
+            for row in 0..m as u32 {
+                for _ in 0..2 {
+                    aent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
+                    bent.push((row, (rng.next_u64() % m as u64) as u32, rand_k(&mut rng)));
+                }
+            }
+            let a = mat_from_entries(m, m, aent);
+            let b = mat_from_entries(m, m, bent);
+            let az = a.matvec(&z);
+            let bz = b.matvec(&z);
+            let cent: Vec<(u32, u32, F)> = (0..m).map(|i| (i as u32, 1, az[i] * bz[i])).collect();
+            let c = mat_from_entries(m, m, cent);
+            let r = R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap();
+            let w: Vec<F> = (0..m / 2).map(|j| z[2 * j]).collect();
+            let x: Vec<F> = (1..m / 2).map(|j| z[2 * j + 1]).collect();
+            assert!(r.sat(&w, &x));
+
+            let seed = rng.next_u64();
+            let mut ts = XorShift::new(seed);
+            let pf = r.prove(&mut ts, &w, &x).unwrap();
+            // Random single-field tamper at a random proof position.
+            let delta = rand_k(&mut rng);
+            let mut bad = pf.clone();
+            let choice = rng.next_u64() % 5;
+            match choice {
+                0 => {
+                    let i = (rng.next_u64() as usize) % bad.outer.len();
+                    let j = (rng.next_u64() as usize) % bad.outer[i].len();
+                    bad.outer[i][j] = bad.outer[i][j] + delta;
+                }
+                1 => {
+                    let i = (rng.next_u64() as usize) % 3;
+                    bad.v[i] = bad.v[i] + delta;
+                }
+                2 => {
+                    let i = (rng.next_u64() as usize) % bad.inner.len();
+                    let j = (rng.next_u64() as usize) % bad.inner[i].len();
+                    bad.inner[i][j] = bad.inner[i][j] + delta;
+                }
+                3 => bad.v_w = bad.v_w + delta,
+                _ => {
+                    // Sum-preserving outer tamper: shift delta across c_0/c_1.
+                    bad.outer[0][0] = bad.outer[0][0] + delta;
+                    bad.outer[0][1] = bad.outer[0][1] + delta;
+                }
+            }
+            assert!(delta != F::ZERO || choice == 4);
+            let mut ts = XorShift::new(seed);
+            assert!(
+                r.verify(&mut ts, &x, &bad).is_err(),
+                "tampered proof accepted (iter {it}, choice {choice})"
+            );
+            // Shape attacks: truncated or extended round lists.
+            let mut short = pf.clone();
+            short.outer.pop();
+            let mut ts = XorShift::new(seed);
+            assert_eq!(r.verify(&mut ts, &x, &short), Err(SpartanError::BadShape));
+            let mut long = pf.clone();
+            long.inner.push(vec![F::ZERO; 3]);
+            let mut ts = XorShift::new(seed);
+            assert_eq!(r.verify(&mut ts, &x, &long), Err(SpartanError::BadShape));
+        }
+    }
+}

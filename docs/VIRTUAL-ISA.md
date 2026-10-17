@@ -94,6 +94,11 @@ originals, read by BinaryRouter-stores); `lowbits = addr[0..3) | width<<3`;
 
 ### 1.4 Shift kinds (EXACTLY FOUR; frozen selector math)
 
+**Amount masks (RV64I spec, binding):** the 64-bit register forms SLL/SRL/SRA
+take the amount from `rs2[5:0]` (6 bits, 0..63); the W register forms
+SLLW/SRLW/SRAW take it from `rs2[4:0]` (5 bits, 0..31). Immediate forms carry
+their amount in the instruction (6-bit shamt for RV64 shifts, 5-bit for W).
+
 A routing maps every output bit to exactly one source bit (or the constant-0
 source); the (hlo,hhi) selector pair (below) names it. The frozen encoding
 `hlo = kind*4 + (amount>>4)` stays one-hot-16 only for kind ≤ 3, so the kind
@@ -150,9 +155,12 @@ The register-shift expansion (§3) writes only x[rd] inside its block, so:
   forward, x0 shadow latch, or a one-row-earlier read). No ROM shape or
   semantics changes when it is decided: rows are identical either way.
 
-Register-shift block layouts (7 rows each, frozen shape 1 prologue + 6
-packed-select steps; the W forms substitute the sext32 row for the prologue
-or append it, per the §1.4 identities):
+Register-shift block layouts (frozen shape: 64-bit forms are 7 rows =
+1 prologue + 6 packed-select steps; the W forms are 6 rows = 1 sext32 row +
+5 packed-select steps, because W register shifts use the RISC-V spec's
+5-bit amount `SHAMT_W = rs2[4:0]` — "lower 5 bits of rs2", spike
+`RS2 & 0x1f` — mirroring the 5-bit W immediate encodings; rs2 bit 5 never
+participates in a W shift. Q3 resolution; consistent with §1.4's s <= 31):
 
 - SLL / SRL / SRA (kinds 0/1/2):
   1. `ALU{op=AND, imm_form=1, rd=x0, rs1=shift.rs2, imm=63}` — computes
@@ -169,6 +177,11 @@ or append it, per the §1.4 identities):
 - SRLW (kind 3): rows 1–6 = six `RSEL{SRLW}` as above (no prologue), row 7 =
   the trailing sext32 `ALU{ADDW, rd, rs1=rd, imm=0}` (supplies the
   truncation when shamt = 0 and no step fires; idempotent otherwise).
+
+W register shifts use `shamt = rs2[4:0]` (RISC-V spec; 5 bits), so in every
+W block the j=5 RSEL step is DEAD: its selector reads x[0], forcing the
+identity, and only steps j=0..4 compose the amount. The dead step keeps the
+frozen 7-row shape and makes rs2[5] irrelevant, exactly as the ISA demands.
 
 In every form: step 0 reads the original operand from x[shift.rs1] (or the
 sexted value in x[rd] for SRAW) — nothing has written it yet; steps 1..5

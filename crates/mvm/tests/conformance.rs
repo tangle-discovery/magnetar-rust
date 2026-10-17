@@ -421,6 +421,105 @@ fn directed_w_ops() {
     expect_value("sraw/shamt33", &[(T1, -8i64 as u64), (T2, 33)], &[e::r_type(0b0100000, T2, T1, 5, T0, O)], T0, 0xffff_ffff_ffff_fffc);
 }
 
+/// W REGISTER shifts with rs2 in [32, 63]: the RISC-V unprivileged spec
+/// (rv-64i.adoc: "the shift amount is encoded in the lower 5 bits of rs2"
+/// for SLLW/SRLW/SRAW; spike implements `RS2 & 0x1f`, QEMU likewise) takes
+/// rs2[4:0] — exactly mirroring the 5-bit W immediate encodings that the
+/// decoder must reject bit 6 of. These vectors PIN that semantics against
+/// the contrary reading (full 6-bit amount) that appeared in Q3.
+#[test]
+fn directed_w_shifts_register_amount_mask() {
+    use e::OP_32 as O;
+    // x = 0xdeadbeefcafebabe -> low32 = 0xcafebabe (bit 31 set).
+    // rs2 in [32,63] shifts by rs2 & 31.
+    expect_value(
+        "sllw/rs2=32->0",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 32)],
+        &[e::r_type(0, T2, T1, 1, T0, O)],
+        T0,
+        0xffff_ffff_cafe_babe,
+    );
+    expect_value(
+        "sllw/rs2=33->1",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 33)],
+        &[e::r_type(0, T2, T1, 1, T0, O)],
+        T0,
+        0xffff_ffff_95fd_757c,
+    );
+    expect_value(
+        "sllw/rs2=63->31",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 63)],
+        &[e::r_type(0, T2, T1, 1, T0, O)],
+        T0,
+        0, // bit 0 of 0xcafebabe is 0; shifting left 31 drops it
+    );
+    expect_value(
+        "sllw/rs2=63->31-alt",
+        &[(T1, 1), (T2, 63)],
+        &[e::r_type(0, T2, T1, 1, T0, O)],
+        T0,
+        0xffff_ffff_8000_0000,
+    );
+    expect_value(
+        "srlw/rs2=32->0",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 32)],
+        &[e::r_type(0, T2, T1, 5, T0, O)],
+        T0,
+        0xffff_ffff_cafe_babe,
+    );
+    expect_value(
+        "srlw/rs2=33->1",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 33)],
+        &[e::r_type(0, T2, T1, 5, T0, O)],
+        T0,
+        0x657f_5d5f,
+    );
+    expect_value(
+        "srlw/rs2=47->15",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 47)],
+        &[e::r_type(0, T2, T1, 5, T0, O)],
+        T0,
+        0x195fd,
+    );
+    expect_value(
+        "srlw/rs2=63->31",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 63)],
+        &[e::r_type(0, T2, T1, 5, T0, O)],
+        T0,
+        1,
+    );
+    // SRAW: rs2 = 32 shifts by ZERO (NOT a sign fill) — the "SRAW is
+    // coincidentally safe" claim is false at rs2 = 32.
+    expect_value(
+        "sraw/rs2=32->0",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 32)],
+        &[e::r_type(0b0100000, T2, T1, 5, T0, O)],
+        T0,
+        0xffff_ffff_cafe_babe,
+    );
+    expect_value(
+        "sraw/rs2=33->1",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 33)],
+        &[e::r_type(0b0100000, T2, T1, 5, T0, O)],
+        T0,
+        0xffff_ffff_e57f_5d5f,
+    );
+    expect_value(
+        "sraw/rs2=47->15",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 47)],
+        &[e::r_type(0b0100000, T2, T1, 5, T0, O)],
+        T0,
+        0xffff_ffff_ffff_95fd,
+    );
+    expect_value(
+        "sraw/rs2=63->31",
+        &[(T1, 0xdead_beef_cafe_babe), (T2, 63)],
+        &[e::r_type(0b0100000, T2, T1, 5, T0, O)],
+        T0,
+        0xffff_ffff_ffff_ffff,
+    );
+}
+
 #[test]
 fn directed_system_and_x0() {
     expect_value("fence/plain", &[(T0, 0x1234)], &[0x0ff0_000f], T0, 0x1234);

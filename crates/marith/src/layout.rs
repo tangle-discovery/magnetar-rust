@@ -24,7 +24,7 @@
 //! | segment  | width | justification |
 //! |----------|-------|---------------|
 //! | pc       | a_rom | "micro-PC bits (width = a_rom)" — ARCHITECTURE registry |
-//! | fetch    | 168   | decoded ROM row width per docs/VIRTUAL-ISA.md; PLACEHOLDER 168 until vm-rom merges (task item 2) |
+//! | fetch    | 175+2·a_rom | the decoded ROM row itself (docs/VIRTUAL-ISA.md §2 bit layout: class oh 16, rd/rs1/rs2 5×3, imm 64, npc pair 2·a, hlo/hhi 16×2, width 2, op 4, cond 3, ldk 3, jalr_sub 2, sel_snap, retire, pc 32) |
 //! | rs1v     | 64    | "register read values (64b each)" |
 //! | rs2v     | 64    | "register read values (64b each)" |
 //! | rdv      | 64    | "register write value" |
@@ -32,8 +32,8 @@
 //! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
 //! | ram_wv   | 64    | "RAM write value" |
 //! | shift_out| 64    | "shift router output word" |
-//! | alu      | 320   | bit-level temporaries; PROVISIONAL until s1.rs is written (task: fix when writing s1) |
-//! | flags    | 48    | halted/valid/ecall one-hot/eq/lt/ltu + retired u32; PROVISIONAL until s1.rs |
+//! | alu      | 6256  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
+//! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
 //! | tape     | 69    | ≤8 emitted bytes (64) + len in 0..=8 (4 bits) + emission-valid (1) |
@@ -43,17 +43,17 @@
 //! | oh.rs1/2/rd | 5  | RV64I has 32 regs ⇒ 5-bit register index one-hot |
 //! | oh.ramr/ramw | a_ram | address one-hot components (per ARCHITECTURE: "a_ram-bit one-hot") |
 //! | inc.regs / inc.ram | 64 | "64b each" increments |
-//! | oh.tape | 16     | tape write-port one-hot over the per-cycle emission slots (≤8 bytes ⇒ 8 positions × 2 = 16 with mode bit; tuned in M2) |
+//! | oh.tape | 16     | tape write-port one-hot (8 byte slots + 8 unused, pow2; tuned with mmem) |
 //! | inc.tape | 64    | "output tape" increment word |
 
 use std::fmt;
 
-/// Placeholder fetch row width until docs/VIRTUAL-ISA.md lands via vm-rom.
-pub const FETCH_WIDTH_PLACEHOLDER: u32 = 168;
-/// Provisional alu width; finalized in the same commit as s1.rs.
-pub const ALU_WIDTH_PROVISIONAL: u32 = 320;
-/// Provisional flags width; finalized in the same commit as s1.rs.
-pub const FLAGS_WIDTH_PROVISIONAL: u32 = 48;
+/// Fetch row width = the ROM row width of docs/VIRTUAL-ISA.md §2.
+pub const FETCH_FIXED_W: u32 = 175;
+/// Alu width (visa.rs alu_blocks; finalized with s1/s2).
+pub const ALU_WIDTH: u32 = 6256;
+/// Flags width (15 used bits + retired u32 @16..48).
+pub const FLAGS_WIDTH: u32 = 48;
 
 /// Segment identity + registry order (virtual first, then direct).
 /// Names/quotes from ARCHITECTURE.md "Witness layout registry (marith)".
@@ -116,6 +116,15 @@ pub enum AuxId {
 }
 
 impl SegId {
+    /// Stable numeric code (registry order index) — the mapping core's
+    /// `mpoly::PolyId::Segment(u32)` consumes ([DIV-note] in mpoly).
+    pub fn code(self) -> u32 {
+        Self::ORDER.iter().position(|&s| s == self).unwrap_or(usize::MAX) as u32
+    }
+    /// Inverse of `code`.
+    pub fn from_code(c: u32) -> Option<SegId> {
+        Self::ORDER.get(c as usize).copied()
+    }
     /// Registry order (ARCHITECTURE lists virtual first, then direct).
     pub const ORDER: [SegId; 14] = [
         SegId::Pc,
@@ -154,6 +163,13 @@ impl SegId {
 }
 
 impl AuxId {
+    /// Stable numeric code (registry order index) for claim plumbing.
+    pub fn code(self) -> u32 {
+        Self::ORDER.iter().position(|&a| a == self).unwrap_or(usize::MAX) as u32
+    }
+    pub fn from_code(c: u32) -> Option<AuxId> {
+        Self::ORDER.get(c as usize).copied()
+    }
     /// Registry order.
     pub const ORDER: [AuxId; 9] = [
         AuxId::OhRs1,
@@ -198,8 +214,13 @@ pub mod flags_bits {
     pub const LT: u32 = 11;
     /// unsigned less-than flag (sltu, bltu).
     pub const LTU: u32 = 12;
-    /// taken flag for conditional branch (this cycle's branch decision).
+    /// taken flag for conditional branch / jal / jalr-commit / ecall-exit.
     pub const TAKEN: u32 = 13;
+    /// store-enable (class[STORE]).
+    pub const STORE_EN: u32 = 14;
+    /// effective rd write-enable (ROM rd≠0 for most classes; data-dependent
+    /// on ECALL kinds 1/2).
+    pub const WEFF: u32 = 15;
     /// retired-instruction counter, 32 bits.
     pub const RETIRED: u32 = 16;
     pub const RETIRED_W: u32 = 32;
@@ -327,12 +348,12 @@ impl Layout {
     pub fn exact_width(s: SegId, a_rom: u32, a_ram: u32) -> u32 {
         match s {
             SegId::Pc => a_rom,
-            SegId::Fetch => FETCH_WIDTH_PLACEHOLDER,
+            SegId::Fetch => FETCH_FIXED_W + 2 * a_rom,
             SegId::Rs1v | SegId::Rs2v | SegId::Rdv | SegId::RamR | SegId::RamWv
             | SegId::ShiftOut => 64,
             SegId::RamWa => a_ram,
-            SegId::Alu => ALU_WIDTH_PROVISIONAL,
-            SegId::Flags => FLAGS_WIDTH_PROVISIONAL,
+            SegId::Alu => ALU_WIDTH,
+            SegId::Flags => FLAGS_WIDTH,
             SegId::StoreCopy => 128,
             SegId::LowBits => 5,
             SegId::Tape => 69,

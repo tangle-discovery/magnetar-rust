@@ -9,12 +9,35 @@
     "magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json",
     "magnetar-verify --vk vk.bin --cycles N --proof proof.bin --public public.json"
   ],
-  "guests": ["guests/committed/fibonacci.elf", "guests/committed/hot-cell-increment.elf"],
+  "guests": {
+    "fibonacci": "guests/fibonacci.elf",
+    "hot-cell-increment": "guests/hot-cell-increment.elf",
+    "stream-copy": "guests/stream-copy.elf",
+    "pointer-chase": "guests/pointer-chase.elf",
+    "binary-search": "guests/binary-search.elf",
+    "radix-sort-u64": "guests/radix-sort-u64.elf",
+    "lz4-decode": "guests/lz4-decode.elf",
+    "varint-decode": "guests/varint-decode.elf",
+    "sha256": "guests/sha256.elf",
+    "keccak-f1600": "guests/keccak-f1600.elf",
+    "sha256-merkle-path": "guests/sha256-merkle-path.elf",
+    "erc20-transfer": "guests/erc20-transfer.elf",
+    "erc20-transfer-from": "guests/erc20-transfer-from.elf",
+    "erc20-mixed-block": "guests/erc20-mixed-block.elf",
+    "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
+  },
   "crates": [
-    "mfield", "mhash", "mpoly", "msumcheck", "mpcs", "mspartan", "mmem",
-    "mvm", "marith", "mprove"
+    "mfield",
+    "mhash",
+    "mpoly",
+    "msumcheck",
+    "mpcs",
+    "mspartan",
+    "mmem",
+    "mvm",
+    "marith",
+    "mprove"
   ],
-  "security_bits_target": 120,
   "proof_system_stage": "M1 staged execution audit (see handoff.md)",
   "constraints": {
     "offline": true,
@@ -22,5 +45,15 @@
     "vk_max_bytes": 4096,
     "guest_abi": "docs/ARCHITECTURE.md items 1-2",
     "workloads": "docs/WORKLOADS.md"
-  }
+  },
+  "preprocess": [
+    "target/release/magnetar-preprocess"
+  ],
+  "prover": [
+    "target/release/magnetar-prove"
+  ],
+  "verifier": [
+    "target/release/magnetar-verify"
+  ],
+  "security_bits": 120
 }

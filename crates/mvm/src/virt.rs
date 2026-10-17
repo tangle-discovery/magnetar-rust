@@ -258,10 +258,15 @@ fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
     }
 }
 
-/// W register-shift block (docs §1.5): six 64-bit RSEL steps composed with
-/// an explicit sext32 row (`ADDIW rd, rs1, 0`). SLLW/SRLW take the sext32
-/// AFTER the chain (sext32∘shift64 == the W semantics); SRAW takes it FIRST.
-/// 7 rows total.
+/// W register-shift block (docs §1.5): the RISC-V spec pins W register
+/// shifts to `shamt = rs2[4:0]` (5 bits — vm-core's directed vectors, Q3).
+/// The block keeps the frozen 7-row shape: one explicit sext32 row
+/// (`ADDIW rd, ·, 0`) plus six RSEL steps, of which the j=5 step is DEAD —
+/// its selector reads x0, so it is always the identity — leaving steps
+/// j=0..4 to compose every 5-bit amount. SLLW/SRLW take the sext32 AFTER
+/// the chain (sext32∘shift64 == the W semantics for amounts <= 31); SRAW
+/// takes it FIRST (its 64-bit SRA chain then fills with bit 31 via the
+/// leading sext).
 fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
     let sext_first = kind == shift_kind::SRA;
     if sext_first {
@@ -274,8 +279,9 @@ fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
             j,
             rd,
             rs1: if j == 0 && !sext_first { rs1 } else { rd },
-            rs2,
-            sel_snap,
+            // j=5 is the dead step: W amounts live in rs2[4:0] only.
+            rs2: if j == 5 { 0 } else { rs2 },
+            sel_snap: sel_snap && j < 5,
         });
     }
     if !sext_first {
