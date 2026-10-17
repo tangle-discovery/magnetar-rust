@@ -38,4 +38,19 @@ fn main() {
         let res = bench_instance(n, dims_for(n), 64, 0x8E4C_0000u64 ^ (n as u64));
         res.report();
     }
+    // W3's soundness-modeled production schedule at N=16 for comparison.
+    {
+        use mpcs::commit::LigeritoParams;
+        let p = mpcs::params::params_for_log_len(16);
+        let my = LigeritoParams {
+            dims: p.dims.clone(),
+            queries: p.queries,
+            log_inv_rate: p.log_inv_rate,
+        };
+        let dims = my.dims.clone();
+        let queries = my.queries;
+        println!("W3 schedule at N=16: dims={dims:?} queries={queries}");
+        let res = mpcs::bench::bench_instance(16, dims, queries, 0x8E4C_7E57u64);
+        res.report();
+    }
 }
