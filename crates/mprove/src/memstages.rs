@@ -45,6 +45,7 @@ pub const AUX_PB8: u32 = 105;
 pub const AUX_Q8: u32 = 106;
 pub const AUX_CNT: u32 = 107;
 pub const AUX_LH: u32 = 108; // (u, l:4) one-hot of tape_len(u)
+pub const AUX_OHF: u32 = 109; // (u, m:a_rom) one-hot of pc(u)
 
 /// Aux components (code, log_len) for (log_t, log_l2); mirrored by the
 /// verifier; included in the G mosaic layout after the W segments.
@@ -63,17 +64,17 @@ pub fn tape_component_lens(log_t: u32, log_l2: u32) -> Vec<(u32, usize)> {
     ]
 }
 
-fn kb(b: u8) -> K {
+pub fn kb(b: u8) -> K {
     K((b & 1) as u128)
 }
 
-fn as_k(bits: &[u8]) -> Vec<K> {
+pub fn as_k(bits: &[u8]) -> Vec<K> {
     bits.iter().map(|&b| kb(b)).collect()
 }
 
 /// Replicate a table whose own vars are the LOW prefix of a bigger cube
 /// (concatenated copies: out[high << low_vars | low] = tab[low]).
-fn replicate(tab: &[K], low_vars: usize, total_vars: usize) -> Vec<K> {
+pub fn replicate(tab: &[K], low_vars: usize, total_vars: usize) -> Vec<K> {
     assert!(low_vars <= total_vars);
     if low_vars == total_vars {
         return tab.to_vec();
@@ -88,7 +89,7 @@ fn replicate(tab: &[K], low_vars: usize, total_vars: usize) -> Vec<K> {
 /// General embedding: `src` has `layout.len()` Boolean variables (in order,
 /// src index bit k = variable k); variable k of src sits at cube variable
 /// `positions[k]` of the target cube. Builds the full 2^total_vars table.
-fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {
+pub fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {
     assert_eq!(src.len(), 1 << positions.len());
     let mut out = Vec::with_capacity(1usize << total_vars);
     for idx in 0..(1usize << total_vars) {
@@ -113,7 +114,7 @@ fn eq_high(total: usize, n: usize, point: &[K]) -> Vec<K> {
 }
 
 /// Full-cube all-ones table.
-fn ones(cube: usize) -> Vec<K> {
+pub fn ones(cube: usize) -> Vec<K> {
     vec![K::ONE; 1 << cube]
 }
 
@@ -246,6 +247,9 @@ pub enum FacKind {
     Derived,
     /// Verifier-computable; both sides build identical tables.
     Public,
+    /// A factor over the committed ROM bit table; claims go to the dedicated
+    /// cm_ROM opening (not the G mosaic).
+    Rom,
 }
 
 pub struct Factor {
@@ -254,11 +258,11 @@ pub struct Factor {
 }
 
 /// Prefix positions 0..n (factor's own vars are the cube's low vars).
-fn pref(n: usize) -> Vec<usize> {
+pub fn pref(n: usize) -> Vec<usize> {
     (0..n).collect()
 }
 
-fn fac(kind: FacKind, tab: Vec<K>) -> Factor {
+pub fn fac(kind: FacKind, tab: Vec<K>) -> Factor {
     Factor { kind, tab }
 }
 
@@ -271,6 +275,7 @@ pub struct ScSpec {
     pub public_tabs: Vec<Vec<K>>,
 }
 
+#[derive(Clone)]
 pub struct ScProof {
     pub rounds: Vec<Vec<K>>,
     pub finals: Vec<K>,
@@ -318,6 +323,9 @@ pub fn sc_prove(
                     let pt: Vec<K> = pos.iter().map(|&p| rho[p]).collect();
                     claims.push((*code, pt, flat[fi]));
                 }
+                FacKind::Rom => {
+                    claims.push((999, rho.clone(), flat[fi]));
+                }
                 _ => {}
             }
             fi += 1;
@@ -348,6 +356,7 @@ impl msumcheck::ChallengeSource for RecordingBridge<'_> {
 pub fn sc_verify(
     spec_kinds: &[Vec<FacKind>],
     num_vars: usize,
+    rom_cube_vars: usize,
     claim: K,
     max_deg: usize,
     domv: u32,
@@ -372,6 +381,9 @@ pub fn sc_verify(
             let v = proof.finals[fi];
             if let FacKind::Base(code, pos) = k {
                 base_occ.push((*code, pos.clone(), fi));
+            }
+            if matches!(k, FacKind::Rom) {
+                base_occ.push((999, (0..rom_cube_vars).collect(), fi));
             }
             acc = acc * v;
             fi += 1;
@@ -398,7 +410,11 @@ pub fn sc_verify(
                 let tab = &public_tabs[pi];
                 pi += 1;
                 if mle_eval(tab, &rho) != v {
-                    return Err("public factor final mismatch".into());
+                    return Err(format!(
+                        "public factor final mismatch (public #{pi}, tab len {}, rho {})",
+                        tab.len(),
+                        rho.len()
+                    ));
                 }
             }
         }
@@ -424,17 +440,17 @@ pub struct TapeStageProof {
 }
 
 /// Draw a fresh point of n challenges.
-fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {
+pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {
     (0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()
 }
 
 /// Field-value table over the (u) cube replicated into `cube`.
-fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {
+pub fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {
     replicate(tab, lt, cube)
 }
 
 /// pow2 public table for an encoding cube (u: lt, i: per): value 2^i.
-fn pow2_u_i(cube: usize, lt: usize, per: usize) -> Vec<K> {
+pub fn pow2_u_i(cube: usize, lt: usize, per: usize) -> Vec<K> {
     let mut v = Vec::with_capacity(1 << cube);
     for idx in 0..(1usize << cube) {
         let i = idx >> lt;
@@ -1122,6 +1138,7 @@ pub fn verify_tape(
         let (_, cls) = sc_verify(
             &ki,
             num_vars,
+            num_vars,
             K::ZERO,
             tape_sc_degs()[i],
             dom::TWIST,
@@ -1402,3 +1419,747 @@ mod embed_tests {
 }
 
 
+
+// ================= SHOUT: fetch -> ROM binding =================
+
+/// The ROM bit table: rows x width_bits, row-major, zero-padded to a pow2
+/// >= 2^13 (packing minimum). Shared by preprocess (cm_ROM) and the prover.
+/// ROM bit table in the (m low, b high) layout: idx = m + (b << a_rom),
+/// padded to a power-of-two length (packing minimum 2^13).
+pub fn rom_bit_table(rom: &mvm::rom::Rom) -> Vec<u8> {
+    let a = rom.a_rom as usize;
+    let rows = rom.rows.len().max(1usize << a);
+    let w = mvm::rom::RomRow::width_bits(rom.a_rom) as usize;
+    let wp = w.next_power_of_two();
+    let mut bits = vec![0u8; rows * wp];
+    for (m, row) in rom.rows.iter().enumerate() {
+        for (b, &bit) in row.to_bits(rom.a_rom).iter().enumerate() {
+            bits[m + (b << a)] = bit;
+        }
+    }
+    let min = 1usize << 13;
+    let target = bits.len().next_power_of_two().max(min);
+    bits.resize(target, 0);
+    bits
+}
+
+/// The witness-side fetch line per cycle: width_bits bits from the Fetch
+/// segment (cols [base, base+width)). Returns (fetch_bits, pc_bits).
+pub fn shout_witness_bits(
+    w_bits: &[Vec<u8>],
+    a_rom: u32,
+    log_t: u32,
+    pc_base: usize,
+    fetch_base: usize,
+) -> (Vec<u8>, Vec<u8>) {
+    let t = 1usize << log_t;
+    let w = mvm::rom::RomRow::width_bits(a_rom) as usize;
+    let wp = w.next_power_of_two();
+    let mut fb = vec![0u8; t * wp];
+    let ap = (a_rom as usize).next_power_of_two();
+    let mut pb = vec![0u8; t * ap];
+    for u in 0..t {
+        for b in 0..w {
+            fb[u + (b << log_t as usize)] = w_bits[u].get(fetch_base + b).copied().unwrap_or(0) & 1;
+        }
+        for m in 0..a_rom as usize {
+            pb[u + (m << log_t as usize)] = w_bits[u].get(pc_base + m).copied().unwrap_or(0) & 1;
+        }
+    }
+    (fb, pb)
+}
+
+/// One-hot fetch placement: OHF(u, m) = 1 iff pc(u) == m.
+pub fn build_ohf(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u8> {
+    let t = 1usize << log_t as usize;
+    let a = a_rom as usize;
+    let mut ohf = vec![0u8; t * (1usize << a)];
+    for u in 0..t {
+        let mut m = 0usize;
+        for i in 0..a {
+            m |= (pc_bits[u + (i << log_t as usize)] as usize) << i;
+        }
+        ohf[u + (m << log_t as usize)] = 1;
+    }
+    ohf
+}
+
+/// The shout stage proof: H1..H6 sumchecks + the ROM-opening claims are
+/// collected as stage claims; the ROMC claims return separately for the
+/// dedicated cm_ROM opening.
+pub struct ShoutStageProof {
+    pub scs: Vec<ScProof>,
+}
+
+impl Clone for ShoutStageProof {
+    fn clone(&self) -> Self {
+        ShoutStageProof {
+            scs: self.scs.clone(),
+        }
+    }
+}
+
+pub struct ShoutStage {
+    pub lt: usize,
+    pub la: usize, // a_rom vars
+    pub lw: usize, // width bit-vars (pow2-padded)
+}
+
+impl ShoutStage {
+    pub fn new(log_t: u32, a_rom: u32, width_bits: u32) -> ShoutStage {
+        ShoutStage {
+            lt: log_t as usize,
+            la: a_rom as usize,
+            lw: (width_bits as usize).next_power_of_two().trailing_zeros() as usize,
+        }
+    }
+    fn c_um(&self) -> usize {
+        self.lt + self.la
+    }
+    fn c_ui(&self) -> usize {
+        self.lt + self.la
+    }
+    fn c_ub(&self) -> usize {
+        self.lt + self.lw
+    }
+    fn c_mb(&self) -> usize {
+        self.la + self.lw
+    }
+}
+
+/// Prover: `fetch_bits`/`pc_bits` from [`shout_witness_bits`], `ohf` from
+/// [`build_ohf`], `rom_bits` = [`rom_bit_table`]. Returns (wire proof,
+/// mosaic claims, ROM-opening claims on rom_bits).
+pub fn prove_shout(
+    st: &ShoutStage,
+    fetch_bits: &[u8],
+    pc_bits: &[u8],
+    ohf: &[u8],
+    rom_bits: &[u8],
+    fetch_code: u32,   // SegId::Fetch mosaic component code
+    fetch_alloc_vars: usize,
+    pc_code: u32,      // SegId::Pc
+    pc_alloc_vars: usize,
+    ts: &mut Transcript,
+) -> Result<(ShoutStageProof, Vec<(u32, Vec<K>, K)>, Vec<(Vec<K>, K)>), String> {
+    let lt = st.lt;
+    let la = st.la;
+    let lw = st.lw;
+    let mut scs = Vec::new();
+    let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
+    let mut rom_claims: Vec<(Vec<K>, K)> = Vec::new();
+    let t = 1usize << lt;
+
+    // derived tables
+    let gam: Vec<K> = (0..(1usize << lw)).map(|_| ts.challenge_field(dom::SHOUT)).collect();
+    let pf: Vec<K> = (0..t)
+        .map(|u| {
+            let mut v = K::ZERO;
+            for i in 0..la {
+                v = v + K(1u128 << i) * K(pc_bits[u + (i << lt)] as u128);
+            }
+            v
+        })
+        .collect();
+    let fy: Vec<K> = (0..t)
+        .map(|u| {
+            let mut v = K::ZERO;
+            for b in 0..(1usize << lw) {
+                let bit = fetch_bits.get(u + (b << lt)).copied().unwrap_or(0) & 1;
+                v = v + gam[b] * K(bit as u128);
+            }
+            v
+        })
+        .collect();
+    let ry: Vec<K> = (0..(1usize << la))
+        .map(|m| {
+            let mut v = K::ZERO;
+            for b in 0..(1usize << lw) {
+                let bit = rom_bits.get(m + (b << st.la)).copied().unwrap_or(0) & 1;
+                v = v + gam[b] * K(bit as u128);
+            }
+            v
+        })
+        .collect();
+
+    // H1 (u, m): OHF boolean + one-hot; eq over u.
+    {
+        let cube = st.c_um();
+        let pu = fresh_point_shout(lt, ts);
+        let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
+        let dm: Vec<K> = (0..(1usize << cube))
+            .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
+            .collect();
+        let ohf_k = as_k(ohf);
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::SHOUT,
+            products: vec![
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone())],
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone())],
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone())],
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, dm.clone()), fac(FacKind::Public, ones(cube))],
+            ],
+            public_tabs: vec![eq_u.clone(), eq_u.clone(), eq_u.clone(), eq_u, dm, ones(cube)],
+        };
+        let (scf, cls) = sc_prove(&spec, None, ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
+    // H2 (u, m): value tie OHF*MF = PF; eq over u.
+    {
+        let cube = st.c_um();
+        let pu = fresh_point_shout(lt, ts);
+        let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
+        let dm: Vec<K> = (0..(1usize << cube))
+            .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
+            .collect();
+        let mf: Vec<K> = (0..(1usize << cube)).map(|idx| K((idx >> lt) as u128)).collect();
+        let ohf_k = as_k(ohf);
+        let pf_rep = rep_u(&pf, lt, cube);
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::SHOUT,
+            products: vec![
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone()), fac(FacKind::Public, mf.clone())],
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, dm.clone()), fac(FacKind::Derived, pf_rep)],
+            ],
+            public_tabs: vec![eq_u.clone(), eq_u, dm, mf],
+        };
+        let (scf, cls) = sc_prove(&spec, None, ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
+    // H3 (u, i): PF encoding from the Pc segment bits (i = bit-index vars).
+    {
+        let cube = lt + pc_alloc_vars;
+        let pu = fresh_point_shout(lt, ts);
+        #[cfg(test)]
+        eprintln!("H3 prover pu {:?}", pu.iter().map(|k| k.0 % 97).collect::<Vec<_>>());
+        let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
+        let di: Vec<K> = (0..(1usize << cube))
+            .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
+            .collect();
+        let pow2 = pow2_u_i(cube, lt, 1usize << pc_alloc_vars);
+        let pcbits: Vec<K> = (0..(1usize << cube))
+            .map(|idx| K(pc_bits[(idx & ((1 << lt) - 1)) + ((idx >> lt) << lt) - ((idx >> lt) << lt) + ((idx >> lt) << lt) * 0] as u128))
+            .collect();
+        // pcbits: value = pc bit (u, i)
+        let pcbits: Vec<K> = (0..(1usize << cube))
+            .map(|idx| {
+                let u = idx & ((1 << lt) - 1);
+                let i = idx >> lt;
+                K(pc_bits[u + (i << lt)] as u128)
+            })
+            .collect();
+        let pf_rep = rep_u(&pf, lt, cube);
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::SHOUT,
+            products: vec![
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, di.clone()), fac(FacKind::Derived, pf_rep.clone())],
+                vec![
+                    fac(FacKind::Public, eq_u.clone()),
+                    fac(FacKind::Base(pc_code, seg_positions(lt, pc_alloc_vars)), pcbits),
+                    fac(FacKind::Public, pow2.clone()),
+                ],
+            ],
+            public_tabs: vec![eq_u.clone(), eq_u, di, pow2],
+        };
+        let (scf, cls) = sc_prove(&spec, None, ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
+    // H4 (u, m): OHF*(Fy + Ry) = 0 pointwise; eq over the full cube.
+    {
+        let cube = st.c_um();
+        let pt = fresh_point_shout(cube, ts);
+        let eqt = eq_table(&pt);
+        let ohf_k = as_k(ohf);
+        let fy_rep = rep_u(&fy, lt, cube);
+        let ry_rep = expand_to(&ry, &(lt..lt + la).collect::<Vec<_>>(), cube);
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::SHOUT,
+            products: vec![
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone()), fac(FacKind::Derived, fy_rep.clone())],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k), fac(FacKind::Derived, ry_rep)],
+            ],
+            public_tabs: vec![eqt.clone(), eqt],
+        };
+        let (scf, cls) = sc_prove(&spec, None, ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
+    // H5 (u, b): Fy encoding from the Fetch segment bits (gamma batch).
+    {
+        let cube = st.c_ub();
+        let pu = fresh_point_shout(lt, ts);
+        let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
+        let db: Vec<K> = (0..(1usize << cube))
+            .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
+            .collect();
+        let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> lt]).collect();
+        let fbits: Vec<K> = (0..(1usize << cube))
+            .map(|idx| {
+                let u = idx & ((1 << lt) - 1);
+                let b = idx >> lt;
+                K(fetch_bits[u + (b << lt)] as u128)
+            })
+            .collect();
+        let fy_rep = rep_u(&fy, lt, cube);
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::SHOUT,
+            products: vec![
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, db.clone()), fac(FacKind::Derived, fy_rep.clone())],
+                vec![
+                    fac(FacKind::Public, eq_u.clone()),
+                    fac(FacKind::Base(fetch_code, seg_positions(lt, fetch_alloc_vars)), fbits),
+                    fac(FacKind::Public, gb.clone()),
+                ],
+            ],
+            public_tabs: vec![eq_u.clone(), eq_u, db, gb],
+        };
+        let (scf, cls) = sc_prove(&spec, None, ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
+    // H6 (m, b): Ry encoding from the ROM bits (claims -> cm_ROM opening).
+    {
+        let cube = st.c_mb();
+        let pm = fresh_point_shout(la, ts);
+        let eq_m = expand_to(&eq_table(&pm), &(0..la).collect::<Vec<_>>(), cube);
+        let db: Vec<K> = (0..(1usize << cube))
+            .map(|idx| if idx >> la == 0 { K::ONE } else { K::ZERO })
+            .collect();
+        let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> la]).collect();
+        let rb: Vec<K> = (0..(1usize << cube))
+            .map(|idx| {
+                let m = idx & ((1 << la) - 1);
+                let b = idx >> la;
+                K(rom_bits[m + (b << la)] as u128)
+            })
+            .collect();
+        let ry_rep = rep_u(&ry, la, cube);
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::SHOUT,
+            products: vec![
+                vec![fac(FacKind::Public, eq_m.clone()), fac(FacKind::Public, db.clone()), fac(FacKind::Derived, ry_rep)],
+                vec![fac(FacKind::Public, eq_m.clone()), fac(FacKind::Rom, rb), fac(FacKind::Public, gb.clone())],
+            ],
+            public_tabs: vec![eq_m.clone(), eq_m, db, gb],
+        };
+        let (scf, cls) = sc_prove_rom(&spec, &mut rom_claims, ts);
+        scs.push(scf);
+    }
+    #[cfg(test)]
+    {
+        for (code, pt, v) in &claims {
+            // Segment claims carry [col, u] points; the local tables are
+            // u-low — reorder before evaluating.
+            let (tab, alloc): (Vec<K>, usize) = if *code == AUX_OHF {
+                (ohf.iter().map(|&b| K(b as u128)).collect(), 0)
+            } else if *code == pc_code {
+                (
+                    pc_bits.iter().map(|&b| K(b as u128)).collect(),
+                    pc_bits.len() / (1usize << (pt.len() - pc_alloc_vars)),
+                )
+            } else if *code == fetch_code {
+                (
+                    fetch_bits.iter().map(|&b| K(b as u128)).collect(),
+                    fetch_bits.len() / (1usize << (pt.len() - fetch_alloc_vars)),
+                )
+            } else {
+                continue;
+            };
+            let eval_pt: Vec<K> = if alloc == 0 {
+                pt.clone()
+            } else {
+                let a = alloc.trailing_zeros() as usize;
+                let mut q = pt[a..].to_vec();
+                q.extend_from_slice(&pt[..a]);
+                q
+            };
+            let got = mle_eval(&tab, &eval_pt);
+            assert_eq!(got, *v, "shout self-check: false claim code {code}");
+        }
+    }
+    Ok((ShoutStageProof { scs }, claims, rom_claims))
+}
+
+fn fresh_point_shout(n: usize, ts: &mut Transcript) -> Vec<K> {
+    (0..n).map(|_| ts.challenge_field(dom::SHOUT)).collect()
+}
+
+/// sc_prove variant whose FacKind::Rom factor claims go to `out` as
+/// (point, value) pairs for the dedicated cm_ROM opening.
+fn sc_prove_rom(
+    spec: &ScSpec,
+    out: &mut Vec<(Vec<K>, K)>,
+    ts: &mut Transcript,
+) -> (ScProof, Vec<(u32, Vec<K>, K)>) {
+    let (proof, cls) = sc_prove(spec, None, ts);
+    for (code, pt, v) in cls {
+        if code == 999 {
+            out.push((pt, v));
+        }
+    }
+    (proof, Vec::new())
+}
+
+/// FacKind::Rom claims: position-aware points over the (m, b) cube.
+/// Segment-component claim positions: col vars first (low), then u vars —
+/// the mosaic segment layout is (col low, u high).
+pub fn seg_positions_public(lt: usize, alloc_vars: usize) -> Vec<usize> {
+    seg_positions(lt, alloc_vars)
+}
+
+fn seg_positions(lt: usize, alloc_vars: usize) -> Vec<usize> {
+    let col: Vec<usize> = (lt..lt + alloc_vars).collect();
+    let u: Vec<usize> = (0..lt).collect();
+    [col, u].concat()
+}
+
+fn fetch_positions(lt: usize, alloc: usize, lw: usize) -> Vec<usize> {
+    (0..lt).chain(lt..lt + lw.min(alloc)).collect()
+}
+
+/// Jailed verifier: rebuilds public factors only; checks the six sumchecks
+/// and returns (mosaic claims, ROM-opening claims).
+pub fn verify_shout(
+    st: &ShoutStage,
+    pc_alloc_vars: usize,
+    fetch_alloc_vars: usize,
+    pc_code: u32,
+    fetch_code: u32,
+    rom_log_len: usize, // rom_bit_table trailing zeros (>= 13)
+    proof: &ShoutStageProof,
+    ts: &mut Transcript,
+) -> Result<(Vec<(u32, Vec<K>, K)>, Vec<(Vec<K>, K)>), String> {
+    let lt = st.lt;
+    let la = st.la;
+    let lw = st.lw;
+    if proof.scs.len() != 6 {
+        return Err(format!("shout: {} sumchecks, want 6", proof.scs.len()));
+    }
+    let _ = rom_log_len;
+    // The gamma vector is drawn FIRST (H5/H6 depend on it).
+    let gam: Vec<K> = (0..(1usize << lw)).map(|_| ts.challenge_field(dom::SHOUT)).collect();
+    let mut claims = Vec::new();
+    let mut rom_claims = Vec::new();
+    // (num_vars, kinds, tabs) per sumcheck, built with the same draws the
+    // prover made.
+    for i in 0..6 {
+        let (num_vars, kinds, tabs): (usize, Vec<Vec<FacKind>>, Vec<Vec<K>>) = match i {
+            0 | 1 => {
+                let cube = lt + la;
+                let pu = fresh_point_shout(lt, ts);
+                let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
+                let dm: Vec<K> = (0..(1usize << cube))
+                    .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
+                    .collect();
+                let e = eq_u.clone();
+                let tabs = if i == 0 {
+                    vec![e.clone(), e.clone(), e.clone(), e.clone(), dm.clone(), ones(cube)]
+                } else {
+                    let mf: Vec<K> = (0..(1usize << cube)).map(|idx| K((idx >> lt) as u128)).collect();
+                    vec![e.clone(), mf, e, dm]
+                };
+                let kinds = if i == 0 {
+                    vec![
+                        vec![FacKind::Public, FacKind::Base(AUX_OHF, pref(cube)), FacKind::Base(AUX_OHF, pref(cube))],
+                        vec![FacKind::Public, FacKind::Base(AUX_OHF, pref(cube))],
+                        vec![FacKind::Public, FacKind::Base(AUX_OHF, pref(cube))],
+                        vec![FacKind::Public, FacKind::Public, FacKind::Public],
+                    ]
+                } else {
+                    vec![
+                        vec![FacKind::Public, FacKind::Base(AUX_OHF, pref(cube)), FacKind::Public],
+                        vec![FacKind::Public, FacKind::Public, FacKind::Derived],
+                    ]
+                };
+                (cube, kinds, tabs)
+            }
+            2 => {
+                let cube = lt + pc_alloc_vars;
+                let pu = fresh_point_shout(lt, ts);
+                #[cfg(test)]
+                eprintln!("H3 verifier pu {:?}", pu.iter().map(|k| k.0 % 97).collect::<Vec<_>>());
+                let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
+                let di: Vec<K> = (0..(1usize << cube))
+                    .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
+                    .collect();
+                let pow2 = pow2_u_i(cube, lt, 1usize << pc_alloc_vars);
+                (
+                    cube,
+                    vec![
+                        vec![FacKind::Public, FacKind::Public, FacKind::Derived],
+                        vec![
+                            FacKind::Public,
+                            FacKind::Base(pc_code, seg_positions(lt, pc_alloc_vars)),
+                            FacKind::Public,
+                        ],
+                    ],
+                    vec![eq_u.clone(), di, eq_u, pow2],
+                )
+            }
+            3 => {
+                let cube = lt + la;
+                let pt = fresh_point_shout(cube, ts);
+                let eqt = eq_table(&pt);
+                (
+                    cube,
+                    vec![
+                        vec![FacKind::Public, FacKind::Base(AUX_OHF, pref(cube)), FacKind::Derived],
+                        vec![FacKind::Public, FacKind::Base(AUX_OHF, pref(cube)), FacKind::Derived],
+                    ],
+                    vec![eqt.clone(), eqt],
+                )
+            }
+            4 => {
+                let cube = lt + lw;
+                let pu = fresh_point_shout(lt, ts);
+                let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
+                let db: Vec<K> = (0..(1usize << cube))
+                    .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
+                    .collect();
+                let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> lt]).collect();
+                (
+                    cube,
+                    vec![
+                        vec![FacKind::Public, FacKind::Public, FacKind::Derived],
+                        vec![
+                            FacKind::Public,
+                            FacKind::Base(fetch_code, seg_positions(lt, fetch_alloc_vars)),
+                            FacKind::Public,
+                        ],
+                    ],
+                    vec![eq_u.clone(), db, eq_u, gb],
+                )
+            }
+            _ => {
+                let cube = la + lw;
+                let pm = fresh_point_shout(la, ts);
+                let eq_m = expand_to(&eq_table(&pm), &(0..la).collect::<Vec<_>>(), cube);
+                let db: Vec<K> = (0..(1usize << cube))
+                    .map(|idx| if idx >> la == 0 { K::ONE } else { K::ZERO })
+                    .collect();
+                let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> la]).collect();
+                (
+                    cube,
+                    vec![
+                        vec![FacKind::Public, FacKind::Public, FacKind::Derived],
+                        vec![FacKind::Public, FacKind::Rom, FacKind::Public],
+                    ],
+                    vec![eq_m.clone(), db, eq_m, gb],
+                )
+            }
+        };
+        let (_, cls) = sc_verify(
+            &kinds,
+            num_vars,
+            num_vars,
+            K::ZERO,
+            tape_sc_degs_shout(i, pc_alloc_vars),
+            dom::SHOUT,
+            &tabs,
+            &proof.scs[i],
+            ts,
+            None,
+        )
+        .map_err(|e| format!("shout sc{i}: {e}"))?;
+        for (code, pt, v) in cls {
+            if code == 999 {
+                rom_claims.push((pt, v));
+            } else {
+                claims.push((code, pt, v));
+            }
+        }
+    }
+    Ok((claims, rom_claims))
+}
+
+
+fn tape_sc_degs_shout(i: usize, _pcav: usize) -> usize {
+    match i {
+        0 => 3,
+        1 => 3,
+        2 => 3,
+        3 => 3,
+        4 => 3,
+        _ => 3,
+    }
+}
+
+#[cfg(test)]
+mod shout_tests {
+    use super::*;
+
+    fn setup() -> (Vec<Vec<u8>>, mvm::rom::Rom, u32, usize, usize, usize, usize) {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/committed/fibonacci.elf"),
+        )
+        .unwrap();
+        let prog = mvm::elf::load(&bytes).unwrap();
+        let input = [3u8; 32];
+        let sys = crate::protocol3::build_vs(&prog, &input, 1 << 13).unwrap();
+        let w_bits: Vec<Vec<u8>> = sys
+            .w_rows
+            .iter()
+            .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
+            .collect();
+        let exp = mvm::virt::expand(&prog).unwrap();
+        let rom = mvm::rom::Rom::build(&exp);
+        let layout = marith::layout::Layout::new(exp.a_rom, 30, sys.log_t);
+        let pc_base = layout.col_base(marith::layout::SegId::Pc) as usize;
+        let fetch_base = layout.col_base(marith::layout::SegId::Fetch) as usize;
+        let pc_alloc = layout
+            .segs
+            .iter()
+            .find(|s| s.id == marith::layout::SegId::Pc)
+            .unwrap()
+            .alloc
+            .trailing_zeros() as usize;
+        let fetch_alloc = layout
+            .segs
+            .iter()
+            .find(|s| s.id == marith::layout::SegId::Fetch)
+            .unwrap()
+            .alloc
+            .trailing_zeros() as usize;
+        (w_bits, rom, sys.log_t, pc_base, fetch_base, pc_alloc, fetch_alloc)
+    }
+
+    #[test]
+    fn shout_stage_roundtrip_and_tamper() {
+        let (w_bits, rom, log_t, pc_base, fetch_base, pc_alloc, fetch_alloc) = setup();
+        let a_rom = rom.a_rom;
+        let width = mvm::rom::RomRow::width_bits(a_rom) as u32;
+        let st = ShoutStage::new(log_t, a_rom, width);
+        let (fetch_bits, pc_bits) = shout_witness_bits(&w_bits, a_rom, log_t, pc_base, fetch_base);
+        let ohf = build_ohf(&pc_bits, a_rom, log_t);
+        let rom_bits = rom_bit_table(&rom);
+        let fetch_code = marith::layout::SegId::Fetch.code();
+        let pc_code = marith::layout::SegId::Pc.code();
+        // brute witness check: fetch row == ROM row at pc(u)
+        {
+            let t = 1usize << log_t as usize;
+            let w = mvm::rom::RomRow::width_bits(a_rom) as usize;
+            for u in 0..t {
+                let mut m = 0usize;
+                for i in 0..a_rom as usize {
+                    m |= (pc_bits[u + (i << log_t as usize)] as usize) << i;
+                }
+                for b in 0..w {
+                    let fb = fetch_bits[u + (b << log_t as usize)];
+                    let rb = rom_bits[m + ((b as usize) << a_rom as usize)];
+                    if fb != rb {
+                        panic!(
+                            "fetch != ROM at u={u} b={b} (m={m}): fb={} rb={} rom_row_bit={}",
+                            fb,
+                            rb,
+                            rom.rows[m].to_bits(a_rom)[b]
+                        );
+                    }
+                }
+            }
+        }
+        {
+            let row0: Vec<u8> = rom.rows[0].to_bits(a_rom).into_iter().take(8).collect();
+            let a = a_rom as usize;
+            let cols: Vec<u8> = (0..8)
+                .map(|b| rom_bits[0 + (b << a.trailing_zeros())])
+                .collect();
+            let rows: Vec<u8> = (0..8).map(|m| rom_bits[m]).collect();
+            eprintln!(
+                "row0={:?} col-read={:?} row-read={:?} a={}",
+                row0, cols, rows, a
+            );
+        }
+        let mut ts = Transcript::new("magnetar-m3-shout");
+        let t0 = std::time::Instant::now();
+        let (proof, claims_p, rom_claims_p) = prove_shout(
+            &st, &fetch_bits, &pc_bits, &ohf, &rom_bits, fetch_code, fetch_alloc, pc_code, pc_alloc, &mut ts,
+        )
+        .expect("prove_shout");
+        let t_prove = t0.elapsed();
+        assert!(!rom_claims_p.is_empty());
+        let mut tv = Transcript::new("magnetar-m3-shout");
+        let (claims_v, rom_claims_v) = verify_shout(
+            &st, pc_alloc, fetch_alloc, pc_code, fetch_code, rom_bits.len().trailing_zeros() as usize, &proof, &mut tv,
+        )
+        .expect("verify_shout");
+        let norm = |c: Vec<(u32, Vec<K>, K)>| {
+            let mut v = c;
+            v.sort_by(|a, b| (a.0, format!("{:?}", a.1)).cmp(&(b.0, format!("{:?}", b.1))));
+            v
+        };
+        assert_eq!(norm(claims_p.clone()), norm(claims_v), "mosaic claims agree");
+        assert_eq!(rom_claims_p, rom_claims_v, "rom claims agree");
+        // ROM claims verify against the committed ROM bit table.
+        let mut to = Transcript::new("magnetar-m3-romopen");
+        let (op, cm) =
+            crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims_p, (rom_bits.len().trailing_zeros() - 7) as u32, &mut to)
+                .unwrap();
+        let mut tov = Transcript::new("magnetar-m3-romopen");
+        crate::pcs::verify_bit_table_claims(
+            &rom_claims_v,
+            &cm,
+            &op,
+            (rom_bits.len().trailing_zeros() - 7) as u32,
+            &mut tov,
+        )
+        .unwrap();
+        eprintln!(
+            "shout: 6 scs, {} mosaic claims, {} rom claims, prove {:?}",
+            claims_p.len(),
+            rom_claims_p.len(),
+            t_prove
+        );
+        // Tamper: flip a byte in sc0 rounds.
+        let mut bad = proof.clone();
+        if let Some(r) = bad.scs[0].rounds.first_mut() {
+            r[0] = r[0] + K::ONE;
+        }
+        let mut tv2 = Transcript::new("magnetar-m3-shout");
+        assert!(
+            verify_shout(&st, pc_alloc, fetch_alloc, pc_code, fetch_code, 0, &bad, &mut tv2).is_err(),
+            "tampered shout accepted"
+        );
+    }
+}
+
+pub fn shout_stage_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, p.scs.len() as u32);
+    for sc in &p.scs {
+        let scb = sc_to_bytes(sc);
+        put_u32(&mut b, scb.len() as u32);
+        b.extend_from_slice(&scb);
+    }
+    b
+}
+
+pub fn shout_stage_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, String> {
+    let mut sr = SectionReader::new(bytes);
+    let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    let mut scs = Vec::with_capacity(n);
+    for _ in 0..n {
+        let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        let sub = sr.take(m).map_err(|e| e.to_string())?;
+        scs.push(sc_from_bytes(sub)?);
+    }
+    if !sr.done() {
+        return Err("trailing bytes in shout stage".into());
+    }
+    Ok(ShoutStageProof { scs })
+}
