@@ -529,7 +529,8 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (1, 0) => {
-                        let sh = b & 63;
+                        // W register shifts: rs2[4:0] (spec; spike `RS2 & 0x1f`).
+                        let sh = if isw { b & 31 } else { b & 63 };
                         if isw {
                             Self::sext32(a << sh & 0xffff_ffff)
                         } else {
@@ -537,7 +538,7 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (5, 0) => {
-                        let sh = b & 63;
+                        let sh = if isw { b & 31 } else { b & 63 };
                         if isw {
                             Self::sext32((a & 0xffff_ffff) >> sh)
                         } else {
@@ -545,7 +546,7 @@ impl<'a> RefVm<'a> {
                         }
                     }
                     (5, 0b0100000) => {
-                        let sh = b & 63;
+                        let sh = if isw { b & 31 } else { b & 63 };
                         if isw {
                             ((((a as u32) as i32) as i64) >> sh) as u64
                         } else {
@@ -651,9 +652,8 @@ fn make_elf(code: &[u8], data: &[u8]) -> Vec<u8> {
 
 /// Full gate: boundary equality vs the reference, ROM self-checks, V
 /// accounting. Returns (retired, V) with V = non-padding virtual cycles.
-/// `with_interp` adds the mvm::interp tracing leg (skipped for programs
-/// that exercise W register shifts by >= 32 — vm-core interp masks W
-/// amounts with &31, question Q3).
+/// `with_interp` adds the mvm::interp tracing leg. (W register shifts use
+/// rs2[4:0] everywhere — spec semantics, see Q3 resolution.)
 fn cross_check(w: &Workload, budget: u64) -> (u64, u64) {
     cross_check_impl(w, budget, true)
 }
@@ -956,10 +956,11 @@ fn wl_shifts() -> Workload {
     Workload { name: "shifts", elf: make_elf(&code, &data), input: [0x55; 32] }
 }
 
-/// W register shifts with shamt in [32, 63]: RISC-V says the 32-bit window
-/// empties (SLLW/SRLW yield 0; SRAW fills with the sign). vm-core's interp
-/// currently masks W shift amounts with `& 31` (question Q3), so this case
-/// is validated micro-vs-independent-reference only.
+/// W REGISTER shifts with rs2 in [32, 63]: the RISC-V spec takes rs2[4:0]
+/// ("lower 5 bits of rs2"; spike `RS2 & 0x1f`), so rs2=32 shifts by 0,
+/// rs2=33 by 1, rs2=63 by 31. Runs the FULL 3-way cross-validation (micro
+/// leg vs RefVm leg vs mvm::interp leg) plus directed final-register pins
+/// on hand-computed spec values.
 #[test]
 fn gate_w_shifts_big_amounts() {
     let mut a = asm::Asm::new(0x1000);
@@ -970,7 +971,7 @@ fn gate_w_shifts_big_amounts() {
     a.ld(T3, A4, 24); // 63
     a.sllw(S0, T0, T1);
     a.srlw(S1, T0, T1);
-    a.sraw(S2, T0, T1);
+    a.sraw(S2, T0, T2);
     a.sllw(S3, T0, T2);
     a.srlw(S4, T0, T2);
     a.sraw(S5, T0, T3);
@@ -988,36 +989,42 @@ fn gate_w_shifts_big_amounts() {
     }
     let w = Workload { name: "w-shifts-big", elf: make_elf(&code, &data), input: [0x99; 32] };
 
+    // Full gate: ROM selfchecks, block bounds, micro vs RefVm vs interp,
+    // boundary-by-boundary equality (interp leg INCLUDED).
+    cross_check(&w, 100_000);
+
+    // Directed pins (x_low32 = 0xcafebabe; hand-computed spec values):
+    // S0 = sllw(x, 33)  -> shift 1
+    // S1 = srlw(x, 33)  -> shift 1
+    // S2 = sraw(x, 32)  -> shift 0 (NOT sign fill)
+    // S3 = sllw(x, 32)  -> shift 0
+    // S4 = srlw(x, 32)  -> shift 0
+    // S5 = sraw(x, 63)  -> shift 31 -> all sign bits
+    // S6 = sllw(x, 63)  -> shift 31 -> bit 0 of 0xcafebabe is 0
+    // S7 = srlw(x, 63)  -> shift 31 -> 1
+    let want = [
+        0xffff_ffff_95fd_757cu64, // S0
+        0x657f_5d5fu64,           // S1
+        0xffff_ffff_cafe_babeu64, // S2
+        0xffff_ffff_cafe_babeu64, // S3
+        0xffff_ffff_cafe_babeu64, // S4
+        0xffff_ffff_ffff_ffffu64, // S5
+        0x0000_0000_0000_0000u64, // S6
+        0x0000_0000_0000_0001u64, // S7
+    ];
     let prog = load(&w.elf).unwrap();
-    let exp = expand(&prog).unwrap();
-    let rom = Rom::build(&exp);
-    rom.selfcheck().unwrap();
-    let mut boundaries: Vec<(u32, [u64; 32], Vec<u8>, u32)> = Vec::new();
-    let end = run_micro_trace(&prog, &exp, w.input, 100_000, &mut |rec, st| {
-        if rec.row.retire {
-            boundaries.push((rec.row.pc, *st.x, st.output.to_vec(), rec.retired));
-        }
-    })
-    .unwrap();
-    assert!(matches!(end, MicroEnd::Halted { .. }));
-    let mut refv = RefVm::new(&prog, w.input);
-    let rtrace = refv.run_trace(100_000).unwrap();
-    assert_eq!(boundaries.len(), rtrace.len());
-    for (b, r) in boundaries.iter().zip(&rtrace) {
-        assert_eq!(b.0, r.pc);
-        assert_eq!(b.1, r.x);
-        assert_eq!(b.2, r.out);
-        assert_eq!(b.3, r.retired);
+    let end = mvm::interp::run(&prog, w.input, u64::MAX).unwrap();
+    let mut expect: Vec<u8> = Vec::new();
+    for v in want {
+        expect.extend_from_slice(&v.to_le_bytes());
     }
-    // RISC-V semantics: shamt >= 32 empties the 32-bit window.
-    assert_eq!(refv.x[S0 as usize], 0, "sllw by 33 must be 0");
-    assert_eq!(refv.x[S1 as usize], 0, "srlw by 33 must be 0");
-    assert_eq!(refv.x[S3 as usize], 0, "sllw by 32 must be 0");
-    assert_eq!(refv.x[S4 as usize], 0, "srlw by 32 must be 0");
-    assert_eq!(refv.x[S6 as usize], 0, "sllw by 63 must be 0");
-    assert_eq!(refv.x[S7 as usize], 0, "srlw by 63 must be 0");
-    // sraw(t0, 63): t0 = 0xdeadbeefcafebabe, low bit 31 = 1 -> all ones.
-    assert_eq!(refv.x[S5 as usize], u64::MAX);
+    assert_eq!(end.output(), expect.as_slice(), "interp output (spec values)");
+    let mut refv = RefVm::new(&prog, w.input);
+    refv.run_trace(100_000).unwrap();
+    let regs = [S0, S1, S2, S3, S4, S5, S6, S7];
+    for (i, r) in regs.iter().enumerate() {
+        assert_eq!(refv.x[*r as usize], want[i], "RefVm S-register {i}");
+    }
 }
 
 fn wl_jalr() -> Workload {
@@ -1319,12 +1326,13 @@ fn gate_expansion_table_shape() {
     for v in &exp.vinsts {
         per_class[v.class() as usize] += 1;
     }
-    // The shifts workload must contain the 7-row register-shift blocks.
-    assert_eq!(per_class[mvm::rom::class_lane::RSEL as usize] % 6, 0);
-    assert_eq!(
-        per_class[mvm::rom::class_lane::RSEL as usize] / 6,
-        exp.blocks.iter().filter(|b| b.len == 7).count()
-    );
+    // Register-shift blocks: 6 steps (7 rows) for 64-bit forms, 5 steps
+    // (6 rows) for the W forms (rs2[4:0]; spec semantics, Q3 resolution).
+    let rsel = per_class[mvm::rom::class_lane::RSEL as usize];
+    let blocks64 = exp.blocks.iter().filter(|b| b.len == 7).count();
+    let blocksw = exp.blocks.iter().filter(|b| b.len == 6).count();
+    assert_eq!(rsel, blocks64 * 6 + blocksw * 5, "RSEL rows decompose into 64-bit (6-step) and W (5-step) blocks");
+    assert!(blocksw > 0, "the shifts workload must contain W register-shift blocks");
     println!(
         "shifts workload rows per class: ALU={} OPW={} LUI={} AUIPC={} LOAD={} STORE={} SHIFTI={} RSEL={} BR={} JAL={} JALR={} ECALL={}",
         per_class[0], per_class[1], per_class[2], per_class[3], per_class[4], per_class[5],
@@ -1467,9 +1475,9 @@ fn gate_fuzz_random_datapath() {
             input: seed_bytes(seed as u8),
         };
         assert!(loads > 0);
-        // interp leg skipped: random register shift amounts exceed 31 and
-        // vm-core's interp masks W amounts with &31 (questions.md Q3).
-        cross_check_impl(&w, 500_000, false);
+        // Interp leg INCLUDED: with the Q3 resolution (W register shifts
+        // rs2[4:0], matching interp) all three legs agree on any amount.
+        cross_check_impl(&w, 500_000, true);
         made += 1;
     }
     println!("fuzz programs cross-validated: {made}");

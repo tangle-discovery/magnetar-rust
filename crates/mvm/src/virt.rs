@@ -258,17 +258,20 @@ fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
     }
 }
 
-/// W register-shift block (docs §1.5): six 64-bit RSEL steps composed with
-/// an explicit sext32 row (`ADDIW rd, rs1, 0`). SLLW/SRLW take the sext32
-/// AFTER the chain (sext32∘shift64 == the W semantics); SRAW takes it FIRST.
-/// 7 rows total.
+/// W register-shift block (docs §1.5): FIVE 64-bit RSEL steps (rs2[4:0])
+/// composed with an explicit sext32 row (`ADDIW rd, rs1, 0`). SLLW/SRLW
+/// take the sext32 AFTER the chain (sext32∘shift64 == the W semantics for
+/// amounts <= 31); SRAW takes it FIRST. 6 rows total.
 fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    // W register shifts use rs2[4:0] — the RISC-V spec's lower-5-bit amount
+    // (spike: `RS2 & 0x1f`), mirroring the 5-bit W immediate encodings the
+    // decoder enforces. Hence FIVE RSEL steps (j = 0..=4), never bit 5.
     let sext_first = kind == shift_kind::SRA;
     if sext_first {
         out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: 0, imm_form: true });
     }
     let sel_snap = rs2 == rd && rd != 0;
-    for j in 0u8..6 {
+    for j in 0u8..5 {
         out.push(VInst::Rsel {
             kind,
             j,
