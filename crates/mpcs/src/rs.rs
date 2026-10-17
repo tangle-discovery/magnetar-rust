@@ -58,34 +58,125 @@ fn pi_cached(k: u32) -> &'static [u32] {
 /// Values of P (coefficients `c`, deg < 2^ell where ell = log2(c.len())) on the
 /// coset a + V_ell, in V-index order: out[j] = P(a + point(ell, j)).
 pub(crate) fn eval_coset(c: &[K], a: K) -> Vec<K> {
-    let n = c.len();
-    assert!(n.is_power_of_two(), "coefficient count must be a power of two");
-    let ell = n.trailing_zeros();
-    if ell == 0 {
-        return vec![c[0]];
+    eval_deg(c, a, c.len().trailing_zeros())
+}
+
+/// Tail cutoff: below this remaining degree the descent switches to direct
+/// sparse evaluation against cached per-domain power tables (the coset offset
+/// dissolves into the submask coefficient combination).
+const TAIL_D: u32 = 8;
+
+/// Cached tables T_u[j] = point(dom, j)^u for u < 2^d, per (dom, d) pair.
+fn tail_tables(dom: u32, d: u32) -> std::sync::Arc<Vec<Vec<K>>> {
+    use std::collections::HashMap;
+    use std::sync::{Arc, Mutex};
+    static TAILS: OnceLock<Mutex<HashMap<u64, Arc<Vec<Vec<K>>>>>> = OnceLock::new();
+    let lock = TAILS.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut guard = lock.lock().unwrap();
+    let key = ((dom as u64) << 32) | d as u64;
+    if let Some(t) = guard.get(&key) {
+        return t.clone();
     }
-    let h = n / 2;
-    let w = tower::tau(ell - 1);
+    let m = 1usize << dom;
+    let nu = 1usize << d;
+    let pts = tower::points(dom);
+    let mut tabs: Vec<Vec<K>> = vec![Vec::new(); nu];
+    tabs[0] = vec![K::ONE; m];
+    // Frobenius iterates for the power-of-two indices.
+    let mut cur = pts.clone();
+    let mut b = 1usize;
+    while b < nu {
+        tabs[b] = cur.clone();
+        if 2 * b < nu {
+            for v in cur.iter_mut() {
+                *v = v.square();
+            }
+        }
+        b <<= 1;
+    }
+    // Fill the rest by pointwise products with the lowest set bit part.
+    for u in 1..nu {
+        if u.is_power_of_two() {
+            continue;
+        }
+        let low = u & u.wrapping_neg();
+        let base = tabs[u - low].clone();
+        let tl = &tabs[low];
+        tabs[u] = base.iter().zip(tl.iter()).map(|(x, y)| x.mul(*y)).collect();
+    }
+    let arc = Arc::new(tabs);
+    guard.insert(key, arc.clone());
+    arc
+}
+
+/// Values of P (coeffs `c`, deg < 2^d, d = log2(c.len()) <= dom) on the coset
+/// a + V_dom in V-index order.
+fn eval_deg(c: &[K], a: K, dom: u32) -> Vec<K> {
+    assert!(c.len().is_power_of_two());
+    let d = c.len().trailing_zeros();
+    assert!(d <= dom, "degree bound exceeds domain");
+    let n = 1usize << dom;
+    if d == 0 {
+        return vec![c[0]; n];
+    }
+    if d <= TAIL_D && dom <= TAIL_D + 2 {
+        // Sparse tail: (a + p)^w = sum_{u subseteq w} a^{w^u} p^u (char 2).
+        let tabs = tail_tables(dom, d);
+        let mut cc = vec![K::ZERO; c.len()];
+        // powers of a
+        let mut apow = vec![K::ZERO; c.len()];
+        apow[0] = K::ONE;
+        for e in 1..c.len() {
+            apow[e] = apow[e - 1].mul(a);
+        }
+        for (w, &cw) in c.iter().enumerate() {
+            if cw.is_zero() {
+                continue;
+            }
+            let mut u = w;
+            loop {
+                // submask u of w: iterate submasks of w, including w and 0
+                cc[u] = cc[u] + cw.mul(apow[w ^ u]);
+                if u == 0 {
+                    break;
+                }
+                u = (u - 1) & w;
+            }
+        }
+        let mut out = vec![K::ZERO; n];
+        for (u, &cu) in cc.iter().enumerate() {
+            if cu.is_zero() {
+                continue;
+            }
+            let t = &tabs[u];
+            for j in 0..n {
+                out[j] = out[j] + cu.mul(t[j]);
+            }
+        }
+        return out;
+    }
+    let h = c.len() / 2;
+    let w = tower::tau(dom - 1);
     // Taylor split: P(X) = Q(X^2) + X R(X^2).
     let e: Vec<K> = (0..h).map(|j| c[2 * j]).collect();
     let o: Vec<K> = (0..h).map(|j| c[2 * j + 1]).collect();
     let a2 = a.mul(a);
     let aw = a + w;
     let aw2 = aw.mul(aw);
-    let q = eval_coset(&e, a2); // Q at a^2 + V_{ell-1}
-    let r = eval_coset(&o, a2); // R at a^2 + V_{ell-1}
-    let q2 = eval_coset(&e, aw2); // Q at (a+w)^2 + V_{ell-1}
-    let r2 = eval_coset(&o, aw2); // R at (a+w)^2 + V_{ell-1}
-    let pi = pi_cached(ell - 1);
-    let pts = tower::points(ell - 1);
+    let q = eval_deg(&e, a2, dom - 1); // Q at a^2 + V_{dom-1}
+    let r = eval_deg(&o, a2, dom - 1); // R at a^2 + V_{dom-1}
+    let q2 = eval_deg(&e, aw2, dom - 1); // Q at (a+w)^2 + V_{dom-1}
+    let r2 = eval_deg(&o, aw2, dom - 1); // R at (a+w)^2 + V_{dom-1}
+    let pi = pi_cached(dom - 1);
+    let pts = tower::points(dom - 1);
     let mut out = vec![K::ZERO; n];
-    for i in 0..h {
+    for i in 0..n / 2 {
         let p = pi[i] as usize;
         let u = pts[i];
-        // value at a + u: (a+u)^2 = a^2 + u^2, u^2 = point(ell-1, pi[i])
+        // value at a + u: (a+u)^2 = a^2 + u^2, u^2 = point(dom-1, pi[i])
         out[i] = q[p] + (a + u).mul(r[p]);
         // value at (a + w) + u: ((a+w)+u)^2 = (a+w)^2 + u^2
-        out[h + i] = q2[p] + (aw + u).mul(r2[p]);
+        out[n / 2 + i] = q2[p] + (aw + u).mul(r2[p]);
     }
     out
 }
@@ -101,10 +192,8 @@ pub fn fft_eval(coeffs: &[K], in_deg_bound: u32, out_k: u32) -> Vec<K> {
         "coeffs exceed in_deg_bound"
     );
     let n = 1usize << out_k;
-    let mut c = vec![K::ZERO; n];
     let take = coeffs.len().min(n);
-    c[..take].copy_from_slice(&coeffs[..take]);
-    eval_coset(&c, K::ZERO)
+    eval_deg(&coeffs[..take], K::ZERO, out_k)
 }
 
 // ---------------- interpolation (D&C fallback) ----------------
