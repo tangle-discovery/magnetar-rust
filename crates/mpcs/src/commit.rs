@@ -147,11 +147,21 @@ where
     T: Send + Sync,
     F: Fn(usize, usize, &mut [T]) + Send + Sync,
 {
+    for_each_chunk_mut_parallel_min(buf, 4096, f);
+}
+
+/// `for_each_chunk_mut_parallel` for heavy per-item work (e.g. one
+/// `lagrange_row` per query): parallelizes from 2 items up.
+pub(crate) fn for_each_chunk_mut_parallel_min<T, F>(buf: &mut [T], min_items: usize, f: F)
+where
+    T: Send + Sync,
+    F: Fn(usize, usize, &mut [T]) + Send + Sync,
+{
     let n = buf.len();
     if n == 0 {
         return;
     }
-    if n < 4096 {
+    if n < min_items.max(2) {
         f(0, n, buf);
         return;
     }
