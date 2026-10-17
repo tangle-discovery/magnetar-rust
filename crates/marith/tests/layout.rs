@@ -87,7 +87,7 @@ fn documented_total_for_reference_shape() {
     // rs2v 576, rdv 640, ram_r 704, ram_wa 768, ram_wv 832, shift_out 896,
     // alu 8192 (alloc 8192), flags 16384, store_copy 16512, lowbits 16640,
     // tape 16768 → end 16896, total 32768.
-    assert_eq!(l.width(SegId::Fetch), 201);
+    assert_eq!(l.width(SegId::Fetch), 202);
     assert_eq!(l.col_base(SegId::Fetch), 256);
     assert_eq!(l.col_base(SegId::Rs1v), 512);
     assert_eq!(l.col_base(SegId::Alu), 8192);

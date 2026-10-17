@@ -24,7 +24,7 @@
 //! | segment  | width | justification |
 //! |----------|-------|---------------|
 //! | pc       | a_rom | "micro-PC bits (width = a_rom)" — ARCHITECTURE registry |
-//! | fetch    | 177+2·a_rom | the decoded ROM row itself (docs §2 D4: class oh 16, rd/rs1/rs2 6×3 cell indices, imm 64, npc pair 2·a, hlo/hhi 16×2, width 2, op 4, cond 3, ldk 3, jalr_sub 2, retire, pc 32) |
+//! | fetch    | 177+2·a_rom | the decoded ROM row itself (docs §2 D4: class oh 16, rd/rs1/rs2 6×3 cell indices, imm 64, npc pair 2·a, hlo/hhi 16×2, width 2, op 4, cond 3, ldk 3, jalr_sub 2, retire, pc 32, is_block_head) |
 //! | rs1v     | 64    | "register read values (64b each)" |
 //! | rs2v     | 64    | "register read values (64b each)" |
 //! | rdv      | 64    | "register write value" |
@@ -32,7 +32,7 @@
 //! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
 //! | ram_wv   | 64    | "RAM write value" |
 //! | shift_out| 64    | "shift router output word" |
-//! | alu      | 6257  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
+//! | alu      | 6353  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
 //! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
@@ -49,9 +49,9 @@
 use std::fmt;
 
 /// Fetch row width = the ROM row width of docs/VIRTUAL-ISA.md §2.
-pub const FETCH_FIXED_W: u32 = 177;
+pub const FETCH_FIXED_W: u32 = 178;
 /// Alu width (visa.rs alu_blocks; finalized with s1/s2).
-pub const ALU_WIDTH: u32 = 6257;
+pub const ALU_WIDTH: u32 = 6353;
 /// Flags width (15 used bits + retired u32 @16..48).
 pub const FLAGS_WIDTH: u32 = 48;
 

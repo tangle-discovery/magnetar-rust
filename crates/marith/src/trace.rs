@@ -638,6 +638,20 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             put(&mut r, cols.a(alu_bits::PCINC, 0) as u64, v, 32);
         }
         r[cols.a(alu_bits::JCOMP, 0) as usize] = jcomp as u8;
+        // D5: effective target pc on JALR-COMMIT rows (0 elsewhere).
+        let eff_pc = if c == class::JALR && row.jalr_sub != 0 as u8 {
+            rec.eff_pc as u64
+        } else {
+            0
+        };
+        put(&mut r, cols.a(alu_bits::EFFPC, 0) as u64, eff_pc, 32);
+        {
+            // EPCS = JSEL·(rs1v & !1 low 32), EPCA = JSELA·(SUM & !1 low 32)
+            let epcs = jsel * ((rs1v & !1u64) & 0xffff_ffff);
+            let epca = jsela * ((sum & !1u64) & 0xffff_ffff);
+            put(&mut r, cols.a(alu_bits::EPCS, 0) as u64, epcs, 32);
+            put(&mut r, cols.a(alu_bits::EPCA, 0) as u64, epca, 32);
+        }
         {
             let mut v = 0u64;
             for i in 0..32 {

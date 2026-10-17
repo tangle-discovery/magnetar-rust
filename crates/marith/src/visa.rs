@@ -113,6 +113,7 @@ pub struct FetchOfs {
     pub jalr_sub: u32,
     pub retire: u32,
     pub pc: u32,
+    pub is_block_head: u32,
     pub width_total: u32,
 }
 
@@ -136,7 +137,8 @@ impl FetchOfs {
             jalr_sub: 142 + 2 * a,
             retire: 144 + 2 * a,
             pc: 145 + 2 * a,
-            width_total: 177 + 2 * a,
+            is_block_head: 177 + 2 * a,
+            width_total: 178 + 2 * a,
         }
     }
 }
@@ -258,7 +260,10 @@ pub mod alu_bits {
     pub const INC: u32 = 6223; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
     pub const RETNE: u32 = 6255; // 1 ((1⊕class[JALR])·RETIRE)
     pub const INCG: u32 = 6256; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    pub const WIDTH: u32 = 6257;
+    pub const EFFPC: u32 = 6257; // 32 (D5: JALR-COMMIT effective target pc)
+    pub const EPCS: u32 = 6289; // 32 (JSEL·Σβ(rs1v[1..32]))
+    pub const EPCA: u32 = 6321; // 32 (JSELA·Σβ(SUM[1..32]))
+    pub const WIDTH: u32 = 6353;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -344,8 +349,9 @@ mod tests {
             assert_eq!(f.ldk + 3, f.jalr_sub);
             assert_eq!(f.jalr_sub + 2, f.retire);
             assert_eq!(f.retire + 1, f.pc);
-            assert_eq!(f.pc + 32, f.width_total);
-            assert_eq!(f.width_total, 177 + 2 * a);
+            assert_eq!(f.pc + 32, f.is_block_head);
+            assert_eq!(f.is_block_head + 1, f.width_total);
+            assert_eq!(f.width_total, 178 + 2 * a);
         }
     }
 
@@ -428,6 +434,9 @@ mod tests {
             (INC, 32),
             (RETNE, 1),
             (INCG, 1),
+            (EFFPC, 32),
+            (EPCS, 32),
+            (EPCA, 32),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();

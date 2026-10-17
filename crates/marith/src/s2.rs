@@ -52,6 +52,11 @@ fn pk(base: u32) -> Vec<(u32, u128)> {
     betas_mapped(base, 64)
 }
 
+/// β-form of one 32-bit word at base column.
+fn pk32(base: u32) -> Vec<(u32, u128)> {
+    betas_mapped(base, 32)
+}
+
 pub struct S2 {
     pub mats: SparseR1cs<u128>,
     pub reg: ConstraintRegistry,
@@ -182,6 +187,40 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
             .chain((0..64).map(|i| (c.rs1v as u32 + i, beta(i))))
             .collect(),
         betas_mapped(c.a(ab::RSELT, 0), 64),
+    );
+
+    // ---- D5: JALR-COMMIT effective-target (eff_pc) claim hook ----
+    // Shout's dynamic lookup consumes this direct witness; bound here to the
+    // in-row arithmetic: COMMIT_SEL eff_pc = rs1v & !1 (low 32),
+    // COMMIT_ADD eff_pc = (rs1v + imm) & !1 = SUM & !1 (low 32).
+    b.row(
+        "jalr.epcs",
+        "Σβ EPCS = JSEL·Σβ_{1≤i<33}(rs1v_i)",
+        vec![(c.a(ab::JSEL, 0), 1)],
+        (1..33u32).map(|i| (c.rs1v as u32 + i, beta(i))).collect(),
+        (0..32u32).map(|i| (c.a(ab::EPCS, i), beta(i))).collect(),
+    );
+    b.row(
+        "jalr.epca",
+        "Σβ EPCA = JSELA·Σβ_{1≤i<33}(SUM_i)",
+        vec![(c.a(ab::JSELA, 0), 1)],
+        (1..33u32).map(|i| (c.a(ab::SUM, i), beta(i))).collect(),
+        (0..32u32).map(|i| (c.a(ab::EPCA, i), beta(i))).collect(),
+    );
+    b.plin(
+        "jalr.effpc",
+        "Σβ_{<32} EFFPC = EPCS ⊕ EPCA; EFFPC_0 = 0 (target & !1)",
+        (0..32u32).flat_map(|i| {
+            if i == 0 {
+                vec![(c.a(ab::EFFPC, 0), beta(0))]
+            } else {
+                vec![(c.a(ab::EFFPC, i), beta(i))]
+            }
+        })
+        .chain(pk32(c.a(ab::EPCS, 0)))
+        .chain(pk32(c.a(ab::EPCA, 0)))
+        .collect(),
+        vec![],
     );
 
     // ---- store copy binds ----

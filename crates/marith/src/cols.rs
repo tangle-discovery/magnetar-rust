@@ -100,6 +100,9 @@ impl Cols {
     pub fn fpc(&self, i: u32) -> u32 {
         self.fetch as u32 + self.f.pc + i
     }
+    pub fn fis_block_head(&self) -> u32 {
+        self.fetch as u32 + self.f.is_block_head
+    }
 
     // ---- alu fields ----
     pub fn a(&self, blk: u32, i: u32) -> u32 {
