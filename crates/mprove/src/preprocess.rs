@@ -70,11 +70,17 @@ pub fn ram0_table(prog: &Program) -> Vec<K> {
         .chunks(8)
         .map(|w| K::from_u64(u64::from_le_bytes(w.try_into().unwrap())))
         .collect();
-    // mpcs minimum table length is 2^6; zero-pad the word table.
-    let min = 64usize;
-    if t.len() < min {
-        t.resize(min, K::ZERO);
+    // mpcs minimum table length is 2^6 AND the committed length must be a
+    // power of two (R4-m6: non-pow2 tables panicked at commit_params).
+    // Zero-pad to next_pow2(max(len, 64)); also bound the image blowup from
+    // sparse high-address data segments (R4-m6): refuse images above 2^24
+    // words (the protocol's RAM table cap) rather than allocating GBs.
+    const MAX_WORDS: usize = 1 << 24;
+    if t.len() > MAX_WORDS {
+        return Vec::new(); // caller (preprocess) turns this into an error
     }
+    let target = t.len().max(64).next_power_of_two();
+    t.resize(target, K::ZERO);
     t
 }
 
@@ -86,6 +92,9 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
     let entry_micro_pc = exp.entry_micro_pc;
     let rtable = rom_table(&rom);
     let atable = ram0_table(prog);
+    if atable.is_empty() {
+        return Err("initial RAM image exceeds 2^24 words (sparse high dseg); sparse-commit path pending".into());
+    }
     // Pad both committed tables to the mpcs minimum (2^6 K-elements) with
     // zero elements. The vk fields describe the LOGICAL structures (a_rom
     // rows, width_bits cols; ram words); the committed table is the bitmap
