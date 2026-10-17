@@ -1,0 +1,608 @@
+//! Virtual Spartan (paper §5.3, Construction 2): jointly reduces two SIMD R1CS
+//! relations (bin over F2 coefficients, fld over K) sharing one bit-valued
+//! witness W to per-segment virtual evaluation claims.
+
+use crate::poly::{eq_points, mle_eval};
+use crate::r1cs::MATS;
+use crate::simd::{fold_instances, SimdR1cs};
+use crate::sumcheck::{ScVerifier, SumcheckBuilder};
+use crate::{dom, ChallengeSource, SegmentLayout, SpartanError, VirtualClaim};
+use mfield::K;
+use mpoly::eq_table;
+
+/// The two relations. Bin = F2-coefficient relation over witness bits;
+/// fld = K-coefficient relation (packing rows).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Rel {
+    Bin = 0,
+    Fld = 1,
+}
+
+/// Two SIMD R1CS relations with the same q, m and column layout, sharing the
+/// bit-valued witness W (and the public inputs x: both use z_u = (w_u,1,x_u)).
+#[derive(Clone, Debug)]
+pub struct DualRelations {
+    pub bin: SimdR1cs,
+    pub fld: SimdR1cs,
+}
+
+impl DualRelations {
+    pub fn new(bin: SimdR1cs, fld: SimdR1cs) -> Result<Self, SpartanError> {
+        if bin.log_q != fld.log_q
+            || bin.base.log_m != fld.base.log_m
+            || bin.base.w_vars != fld.base.w_vars
+            || bin.base.x_vars != fld.base.x_vars
+        {
+            return Err(SpartanError::BadShape);
+        }
+        Ok(Self { bin, fld })
+    }
+
+    pub fn rel(&self, t: Rel) -> &SimdR1cs {
+        match t {
+            Rel::Bin => &self.bin,
+            Rel::Fld => &self.fld,
+        }
+    }
+
+    pub fn log_q(&self) -> usize {
+        self.bin.log_q
+    }
+
+    pub fn log_m(&self) -> usize {
+        self.bin.base.log_m
+    }
+
+    /// Both relations hold for the shared witnesses.
+    pub fn sat(&self, w_rows: &[Vec<K>], x_rows: &[Vec<K>]) -> bool {
+        self.bin.sat(w_rows, x_rows) && self.fld.sat(w_rows, x_rows)
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct VirtualProof {
+    /// Outer round polys per relation (4 coeffs each): [Rel::Bin][Rel::Fld].
+    pub outer: [Vec<Vec<K>>; 2],
+    /// Six terminal values v[t][M], M ordered A, B, C.
+    pub v: [[K; 3]; 2],
+    /// Inner round polys (3 coeffs each), log_m rounds.
+    pub inner: Vec<Vec<K>>,
+    /// vW = W_MLE(rinst, rcol).
+    pub v_w: K,
+    /// Per-segment values v_i (zero for padding segments), layout order.
+    pub v_seg: Vec<K>,
+}
+
+/// Construction 2 prover. Challenge-draw order (mirrored by the verifier):
+/// tau_bin (s+log_m), tau_fld (s+log_m); per outer round: one VS_RINST
+/// challenge for instance rounds, VS_RROW_BIN then VS_RROW_FLD for row
+/// rounds; six VS_ALPHA; log_m VS_INNER.
+pub fn virtual_spartan_prove<S: ChallengeSource>(
+    dual: &DualRelations,
+    layout: &SegmentLayout,
+    ts: &mut S,
+    w_rows: &[Vec<K>],
+    x_rows: &[Vec<K>],
+) -> Result<VirtualProof, SpartanError> {
+    let s = dual.log_q();
+    let log_m = dual.log_m();
+    let n = s + log_m;
+    let m = 1usize << log_m;
+    if layout.log_cols() != log_m - 1 {
+        return Err(SpartanError::BadLayout);
+    }
+    // Shared z_u = (w_u, 1, x_u): identical for both relations.
+    let z = dual.bin.z_tables(w_rows, x_rows)?;
+
+    // Step 1: two outer sum-checks in lockstep.
+    let tau_bin: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::VS_TAU_BIN)).collect();
+    let tau_fld: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::VS_TAU_FLD)).collect();
+    let mut engines = Vec::new();
+    for t in [Rel::Bin, Rel::Fld] {
+        let rel = dual.rel(t);
+        let [az, bz, cz] = rel.block_tables(&z);
+        let eqt = eq_table(if t == Rel::Bin { &tau_bin } else { &tau_fld });
+        let eng = SumcheckBuilder::new(vec![vec![az, bz, eqt.clone()], vec![cz, eqt]]);
+        engines.push(eng);
+    }
+    let mut outer: [Vec<Vec<K>>; 2] = [Vec::with_capacity(n), Vec::with_capacity(n)];
+    let mut rinst: Vec<K> = Vec::with_capacity(s);
+    let mut rrow: [Vec<K>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
+    for i in 0..n {
+        let p0 = engines[0].round_polynomial();
+        let p1 = engines[1].round_polynomial();
+        outer[0].push(p0.clone());
+        outer[1].push(p1.clone());
+        if i < s {
+            // Instance-coordinate rounds share ONE challenge.
+            let r = ts.challenge_field(dom::VS_RINST);
+            engines[0].bind(r);
+            engines[1].bind(r);
+            rinst.push(r);
+        } else {
+            // Row-coordinate rounds use separate challenges.
+            let rb = ts.challenge_field(dom::VS_RROW_BIN);
+            let rf = ts.challenge_field(dom::VS_RROW_FLD);
+            engines[0].bind(rb);
+            engines[1].bind(rf);
+            rrow[0].push(rb);
+            rrow[1].push(rf);
+        }
+    }
+    // Step 2: six terminal values.
+    let mut engines = engines.into_iter();
+    let eng0 = engines.next().unwrap();
+    let eng1 = engines.next().unwrap();
+    let fin0 = eng0.finish();
+    let fin1 = eng1.finish();
+    debug_assert_eq!(fin0[0][2], fin0[1][1]);
+    debug_assert_eq!(fin1[0][2], fin1[1][1]);
+    let v = [
+        [fin0[0][0], fin0[0][1], fin0[1][0]],
+        [fin1[0][0], fin1[0][1], fin1[1][0]],
+    ];
+    // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
+    let mut alpha = [[K::ZERO; 3]; 2];
+    for t in 0..2 {
+        for mi in 0..3 {
+            alpha[t][mi] = ts.challenge_field(dom::VS_ALPHA);
+        }
+    }
+    let mut vstar = K::ZERO;
+    for t in 0..2 {
+        for mi in 0..3 {
+            vstar = vstar + alpha[t][mi] * v[t][mi];
+        }
+    }
+    // Step 4: ONE inner sum-check over the base columns against the shared
+    // folded z: h(y) = (sum_{t,M} alpha_{t,M} M_t(rrow_t, y)) * z_fold(rinst, y).
+    let z_fold = fold_instances(&z, &rinst);
+    let mut m_batch = vec![K::ZERO; m];
+    for t in [Rel::Bin, Rel::Fld] {
+        let rel = dual.rel(t);
+        let rt = t as usize;
+        for (mi, which) in MATS.iter().enumerate() {
+            let f = rel.base.eval_row_fold(*which, &rrow[rt]);
+            for i in 0..m {
+                m_batch[i] = m_batch[i] + alpha[rt][mi] * f[i];
+            }
+        }
+    }
+    let mut eng = SumcheckBuilder::new(vec![vec![m_batch, z_fold]]);
+    debug_assert_eq!(eng.total(), vstar);
+    let mut inner = Vec::with_capacity(log_m);
+    let mut ry: Vec<K> = Vec::with_capacity(log_m);
+    for _ in 0..log_m {
+        inner.push(eng.round_polynomial());
+        let r = ts.challenge_field(dom::VS_INNER);
+        eng.bind(r);
+        ry.push(r);
+    }
+    let rcol = &ry[1..];
+    // vW = W_MLE(rinst, rcol).
+    let w_fold = fold_instances(w_rows, &rinst);
+    let v_w = mle_eval(&w_fold, rcol);
+    // Step 6: per-segment values v_i = W_i_MLE(rinst, r_i).
+    let q = 1usize << s;
+    let mut v_seg = Vec::with_capacity(layout.segments.len());
+    for seg in &layout.segments {
+        if seg.padding {
+            v_seg.push(K::ZERO);
+            continue;
+        }
+        let mut local_rows: Vec<Vec<K>> = Vec::with_capacity(q);
+        for u in 0..q {
+            let row: Vec<K> = (0..(1usize << seg.log_len))
+                .map(|l| w_rows[u][l | ((seg.suffix as usize) << seg.log_len)])
+                .collect();
+            local_rows.push(row);
+        }
+        let seg_fold = fold_instances(&local_rows, &rinst);
+        v_seg.push(mle_eval(&seg_fold, &rcol[..seg.log_len]));
+    }
+    Ok(VirtualProof { outer, v, inner, v_w, v_seg })
+}
+
+/// Construction 2 verifier; outputs one VirtualClaim per non-padding segment.
+pub fn virtual_spartan_verify<S: ChallengeSource>(
+    dual: &DualRelations,
+    layout: &SegmentLayout,
+    ts: &mut S,
+    x_rows: &[Vec<K>],
+    proof: &VirtualProof,
+) -> Result<Vec<VirtualClaim>, SpartanError> {
+    let s = dual.log_q();
+    let log_m = dual.log_m();
+    let n = s + log_m;
+    let q = 1usize << s;
+    if x_rows.len() != q {
+        return Err(SpartanError::BadShape);
+    }
+    if layout.log_cols() != log_m - 1 {
+        return Err(SpartanError::BadLayout);
+    }
+    if proof.outer[0].len() != n
+        || proof.outer[1].len() != n
+        || proof.inner.len() != log_m
+        || proof.v_seg.len() != layout.segments.len()
+    {
+        return Err(SpartanError::BadShape);
+    }
+    let tau_bin: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::VS_TAU_BIN)).collect();
+    let tau_fld: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::VS_TAU_FLD)).collect();
+    // Lockstep outer rounds.
+    let mut sv = [ScVerifier::new(K::ZERO), ScVerifier::new(K::ZERO)];
+    let mut rinst: Vec<K> = Vec::with_capacity(s);
+    let mut rrow: [Vec<K>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
+    for i in 0..n {
+        sv[0].verify_sum(&proof.outer[0][i], 3)?;
+        sv[1].verify_sum(&proof.outer[1][i], 3)?;
+        if i < s {
+            let r = ts.challenge_field(dom::VS_RINST);
+            sv[0].fold(&proof.outer[0][i], r);
+            sv[1].fold(&proof.outer[1][i], r);
+            rinst.push(r);
+        } else {
+            let rb = ts.challenge_field(dom::VS_RROW_BIN);
+            let rf = ts.challenge_field(dom::VS_RROW_FLD);
+            sv[0].fold(&proof.outer[0][i], rb);
+            sv[1].fold(&proof.outer[1][i], rf);
+            rrow[0].push(rb);
+            rrow[1].push(rf);
+        }
+    }
+    // Step 2 terminal identities: e_t = eq(tau_t, rinst||rrow_t)*(vA*vB - vC).
+    for (t, tau) in [(0usize, &tau_bin), (1usize, &tau_fld)] {
+        let mut rx = rinst.clone();
+        rx.extend_from_slice(&rrow[t]);
+        let e = sv[t].claimed;
+        let eq_tr = eq_points(tau, &rx);
+        if e != eq_tr * (proof.v[t][0] * proof.v[t][1] - proof.v[t][2]) {
+            return Err(SpartanError::OuterTerminalMismatch);
+        }
+    }
+    // Step 3: alpha coefficients and v*.
+    let mut alpha = [[K::ZERO; 3]; 2];
+    for t in 0..2 {
+        for mi in 0..3 {
+            alpha[t][mi] = ts.challenge_field(dom::VS_ALPHA);
+        }
+    }
+    let mut vstar = K::ZERO;
+    for t in 0..2 {
+        for mi in 0..3 {
+            vstar = vstar + alpha[t][mi] * proof.v[t][mi];
+        }
+    }
+    // Step 4: inner sum-check.
+    let mut sv2 = ScVerifier::new(vstar);
+    for p in &proof.inner {
+        sv2.round(ts, dom::VS_INNER, p, 2)?;
+    }
+    let ry = sv2.challenges.clone();
+    let e2 = sv2.claimed;
+    let rcol = &ry[1..];
+    let mut matf = K::ZERO;
+    for t in [Rel::Bin, Rel::Fld] {
+        let rel = dual.rel(t);
+        let rt = t as usize;
+        for (mi, which) in MATS.iter().enumerate() {
+            matf = matf + alpha[rt][mi] * rel.base.eval_m(*which, &rrow[rt], &ry);
+        }
+    }
+    // eq(1)-style reconstruction of z_fold(ry).
+    let one_x_rows: Vec<Vec<K>> =
+        (0..q).map(|u| dual.bin.base.one_x_table(&x_rows[u])).collect();
+    let one_x_fold = fold_instances(&one_x_rows, &rinst);
+    let vx = mle_eval(&one_x_fold, &ry[1..]);
+    let vz = (K::ONE - ry[0]) * proof.v_w + ry[0] * vx;
+    if e2 != matf * vz {
+        return Err(SpartanError::InnerTerminalMismatch);
+    }
+    // Step 7: vW = sum_i eq(q_i, b_i) * v_i.
+    let log_cols = layout.log_cols();
+    let mut acc = K::ZERO;
+    for (i, seg) in layout.segments.iter().enumerate() {
+        if seg.padding && !proof.v_seg[i].is_zero() {
+            return Err(SpartanError::SegmentMismatch);
+        }
+        let q_bits: Vec<K> = (0..(log_cols - seg.log_len))
+            .map(|j| K::from_bool((seg.suffix >> j) & 1 == 1))
+            .collect();
+        let qi = &rcol[seg.log_len..];
+        acc = acc + eq_points(qi, &q_bits) * proof.v_seg[i];
+    }
+    if acc != proof.v_w {
+        return Err(SpartanError::SegmentMismatch);
+    }
+    // Step 8: output claims for non-padding segments.
+    let mut claims = Vec::new();
+    for (i, seg) in layout.segments.iter().enumerate() {
+        if seg.padding {
+            continue;
+        }
+        let mut point = Vec::with_capacity(s + seg.log_len);
+        point.extend_from_slice(&rinst);
+        point.extend_from_slice(&rcol[..seg.log_len]);
+        claims.push(VirtualClaim { poly: seg.id, point, value: proof.v_seg[i] });
+    }
+    Ok(claims)
+}
+
+// Re-export the shared SIMD proof shape for consumers that compose the
+// reductions.
+pub use crate::simd::SimdProof;
+
+#[cfg(test)]
+mod tests {
+    use super::super::r1cs::{mat_from_entries, R1cs};
+    use super::*;
+    use crate::{PolyId, Segment};
+    use crate::XorShift;
+    use mfield::K as F;
+
+    fn rand_k(rng: &mut XorShift) -> F {
+        F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))
+    }
+
+    /// beta_i = 2^i basis elements for packing.
+    fn beta(i: u32) -> F {
+        F(1u128 << i)
+    }
+
+    /// Toy dual system with w_vars = 512 (m = 1024, log_m = 10), q instances:
+    /// - bin: booleanity rows for every w bit (z_{2c}^2 = z_{2c}) over the
+    ///   first half of the rows, plus one XOR row (w0 + w1 = w2), rest zero;
+    /// - fld: pack32 product row (w[0..32] * w[32..64] = w[64..128] packed) and
+    ///   pack64 equality row (w[128..192] == w[192..256] packed), rest zero.
+    fn dual_system(log_q: usize, seed: u64) -> (DualRelations, Vec<Vec<F>>, Vec<Vec<F>>, SegmentLayout) {
+        let w_vars = 512usize;
+        let m = 2 * w_vars;
+        let q = 1usize << log_q;
+        // bin matrices
+        let mut ba = Vec::new();
+        let mut bb = Vec::new();
+        let mut bc = Vec::new();
+        for c in 0..w_vars {
+            ba.push((c as u32, (2 * c) as u32, F::ONE));
+            bb.push((c as u32, (2 * c) as u32, F::ONE));
+            bc.push((c as u32, (2 * c) as u32, F::ONE));
+        }
+        ba.push((w_vars as u32, 0, F::ONE));
+        ba.push((w_vars as u32, 2, F::ONE));
+        bb.push((w_vars as u32, 1, F::ONE));
+        bc.push((w_vars as u32, 4, F::ONE));
+        let bin_mat = R1cs::new(
+            mat_from_entries(m, m, ba),
+            mat_from_entries(m, m, bb),
+            mat_from_entries(m, m, bc),
+            w_vars,
+            w_vars - 1,
+        )
+        .unwrap();
+        // fld matrices: product row 0, equality row 1.
+        let mut fa = Vec::new();
+        let mut fb = Vec::new();
+        let mut fc = Vec::new();
+        for i in 0..32u32 {
+            fa.push((0, (2 * i) as u32, beta(i)));
+            fb.push((0, (2 * (32 + i)) as u32, beta(i)));
+        }
+        for j in 0..64u32 {
+            fc.push((0, (2 * (64 + j)) as u32, beta(j)));
+        }
+        for i in 0..64u32 {
+            fa.push((1, (2 * (128 + i)) as u32, beta(i)));
+            fc.push((1, (2 * (192 + i)) as u32, beta(i)));
+        }
+        fb.push((1, 1, F::ONE)); // constant column
+        let fld_mat = R1cs::new(
+            mat_from_entries(m, m, fa),
+            mat_from_entries(m, m, fb),
+            mat_from_entries(m, m, fc),
+            w_vars,
+            w_vars - 1,
+        )
+        .unwrap();
+        let dual = DualRelations::new(
+            SimdR1cs::new(bin_mat, log_q).unwrap(),
+            SimdR1cs::new(fld_mat, log_q).unwrap(),
+        )
+        .unwrap();
+        // witnesses
+        let mut rng = XorShift::new(seed);
+        let mut w_rows = Vec::new();
+        let mut x_rows = Vec::new();
+        for _u in 0..q {
+            let mut bits = vec![false; w_vars];
+            for b in bits.iter_mut() {
+                *b = rng.next_u64() & 1 == 1;
+            }
+            bits[2] = bits[0] ^ bits[1]; // xor row
+            let a = pack_bits_le(&bits[0..32]);
+            let b = pack_bits_le(&bits[32..64]);
+            let prod = a * b; // support < 62, fits 64 slots
+            let pb = prod.to_bits();
+            for j in 0..64 {
+                bits[64 + j] = pb[j] == 1;
+            }
+            for j in 0..64 {
+                bits[192 + j] = bits[128 + j]; // equality row
+            }
+            for j in 256..w_vars {
+                bits[j] = false; // padding columns
+            }
+            w_rows.push(bits.iter().map(|&b| F::from_bool(b)).collect());
+            x_rows.push((0..w_vars - 1).map(|_| F::from_bool(rng.next_u64() & 1 == 1)).collect());
+        }
+        // layout: 0..127, 128..255, padding 256..511
+        let layout = SegmentLayout::new(vec![
+            Segment { id: PolyId::Segment(0), log_len: 7, suffix: 0, padding: false },
+            Segment { id: PolyId::Segment(1), log_len: 7, suffix: 1, padding: false },
+            Segment { id: PolyId::Segment(2), log_len: 8, suffix: 1, padding: true },
+        ])
+        .unwrap();
+        (dual, w_rows, x_rows, layout)
+    }
+
+    fn pack_bits_le(bits: &[bool]) -> F {
+        let mut v = 0u128;
+        for (i, &b) in bits.iter().enumerate() {
+            if b {
+                v |= 1u128 << i;
+            }
+        }
+        F(v)
+    }
+
+    #[test]
+    fn dual_relations_sat_and_roundtrip() {
+        let (dual, w_rows, x_rows, layout) = dual_system(2, 1234);
+        assert!(dual.sat(&w_rows, &x_rows));
+        // Record the challenge stream to recover rinst / ry for direct checks.
+        struct Rec<S> {
+            inner: S,
+            log: Vec<F>,
+        }
+        impl<S: ChallengeSource> ChallengeSource for Rec<S> {
+            fn challenge_field(&mut self, dom: u32) -> F {
+                let k = self.inner.challenge_field(dom);
+                self.log.push(k);
+                k
+            }
+        }
+        let mut rec = Rec { inner: XorShift::new(42), log: Vec::new() };
+        let pf = virtual_spartan_prove(&dual, &layout, &mut rec, &w_rows, &x_rows).unwrap();
+        let mut ts2 = XorShift::new(42);
+        let claims = virtual_spartan_verify(&dual, &layout, &mut ts2, &x_rows, &pf).unwrap();
+        assert_eq!(claims.len(), 2);
+        // Challenge stream: 2n tau, then per outer round 1 (instance) or 2
+        // (row) challenges, then 6 alphas, then log_m inner challenges.
+        let (s, log_m) = (dual.log_q(), dual.log_m());
+        let n = s + log_m;
+        let mut idx = 2 * n;
+        let mut rinst: Vec<F> = Vec::new();
+        let mut rrows: [Vec<F>; 2] = [Vec::new(), Vec::new()];
+        for i in 0..n {
+            if i < s {
+                rinst.push(rec.log[idx]);
+                idx += 1;
+            } else {
+                rrows[0].push(rec.log[idx]);
+                rrows[1].push(rec.log[idx + 1]);
+                idx += 2;
+            }
+        }
+        idx += 6; // alphas
+        let ry = &rec.log[idx..idx + log_m];
+        let rcol = &ry[1..];
+        // Direct MLE checks against flat joint tables.
+        let (q, w_vars) = (1usize << s, dual.bin.base.w_vars);
+        let mut flat_w = vec![F::ZERO; q * w_vars];
+        for u in 0..q {
+            for c in 0..w_vars {
+                flat_w[u | (c << s)] = w_rows[u][c];
+            }
+        }
+        let mut point_w = rinst.clone();
+        point_w.extend_from_slice(rcol);
+        assert_eq!(pf.v_w, crate::poly::mle_eval(&flat_w, &point_w));
+        for (i, claim) in claims.iter().enumerate() {
+            let seg = &layout.segments[i];
+            let log_len = seg.log_len;
+            let mut flat = vec![F::ZERO; q << log_len];
+            for u in 0..q {
+                for l in 0..(1usize << log_len) {
+                    flat[u | (l << s)] = w_rows[u][layout.column(i, l)];
+                }
+            }
+            assert_eq!(claim.point.len(), s + log_len);
+            assert_eq!(
+                claim.value,
+                crate::poly::mle_eval(&flat, &claim.point),
+                "segment {i} claim mismatch"
+            );
+            assert_eq!(&claim.point[..s], &rinst[..]);
+            assert_eq!(&claim.point[s..], &rcol[..log_len]);
+        }
+    }
+
+    #[test]
+    fn virtual_tamper() {
+        let (dual, w_rows, x_rows, layout) = dual_system(2, 77);
+        let mut ts = XorShift::new(5);
+        let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+        let d = F(0xabcd_ef01_2345_6789_fedc_ba98_7654_3210);
+
+        let check = |mut p: VirtualProof, tweak: &dyn Fn(&mut VirtualProof)| {
+            tweak(&mut p);
+            let mut ts = XorShift::new(5);
+            virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &p).is_err()
+        };
+        // Outer messages of both relations.
+        for t in 0..2 {
+            for i in 0..pf.outer[t].len() {
+                for j in 0..pf.outer[t][i].len() {
+                    assert!(
+                        check(pf.clone(), &|p: &mut VirtualProof| {
+                            p.outer[t][i][j] = p.outer[t][i][j] + d
+                        }),
+                        "outer[{t}][{i}][{j}] tamper accepted"
+                    );
+                }
+            }
+        }
+        // Six terminal values.
+        for t in 0..2 {
+            for mi in 0..3 {
+                assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v[t][mi] = p.v[t][mi] + d));
+            }
+        }
+        // Inner rounds.
+        for i in 0..pf.inner.len() {
+            for j in 0..pf.inner[i].len() {
+                assert!(
+                    check(pf.clone(), &|p: &mut VirtualProof| p.inner[i][j] = p.inner[i][j] + d),
+                    "inner[{i}][{j}] tamper accepted"
+                );
+            }
+        }
+        // Witness claim and segment values.
+        assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_w = p.v_w + d));
+        for i in 0..pf.v_seg.len() {
+            assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_seg[i] = p.v_seg[i] + d));
+        }
+        // Nonzero value for a padding segment must be rejected.
+        assert!(check(pf.clone(), &|p: &mut VirtualProof| p.v_seg[2] = p.v_seg[2] + F::ONE));
+    }
+
+    #[test]
+    fn virtual_rejects_unsat() {
+        // Break the fld product in one instance.
+        let (dual, mut w_rows, x_rows, layout) = dual_system(1, 99);
+        w_rows[1][70] = w_rows[1][70] + F::ONE;
+        assert!(!dual.sat(&w_rows, &x_rows));
+        let mut ts = XorShift::new(13);
+        let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+        let mut ts = XorShift::new(13);
+        assert!(virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &pf).is_err());
+    }
+
+    #[test]
+    fn layout_log_cols_check() {
+        let (dual, w_rows, x_rows, _layout) = dual_system(1, 3);
+        // A layout with the wrong column-space size must be rejected.
+        let bad = SegmentLayout::new(vec![
+            Segment { id: PolyId::Segment(0), log_len: 6, suffix: 0, padding: false },
+            Segment { id: PolyId::Segment(1), log_len: 6, suffix: 1, padding: false },
+        ])
+        .unwrap();
+        assert_eq!(bad.log_cols(), 7); // != log_m - 1 = 9
+        let mut ts = XorShift::new(1);
+        assert_eq!(
+            virtual_spartan_prove(&dual, &bad, &mut ts, &w_rows, &x_rows).unwrap_err(),
+            SpartanError::BadLayout
+        );
+        let _ = rand_k(&mut XorShift::new(0));
+    }
+}
