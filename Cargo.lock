@@ -32,6 +32,13 @@ version = "0.1.0"
 [[package]]
 name = "mprove"
 version = "0.1.0"
+dependencies = [
+ "mfield",
+ "mhash",
+ "mpoly",
+ "mspartan",
+ "msumcheck",
+]
 
 [[package]]
 name = "mspartan"
