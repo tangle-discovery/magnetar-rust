@@ -2,3 +2,7 @@
 name = "mmem"
 version.workspace = true
 edition.workspace = true
+
+[dependencies]
+mfield = { path = "../mfield" }
+mpoly = { path = "../mpoly" }

@@ -20,3 +20,8 @@ pub mod router;
 pub mod tape;
 
 pub use claims::{PolyId, VirtualClaim};
+
+/// Integration surface (M3): claim mapping onto mpoly::VirtualClaim.
+pub mod integration {
+    pub use crate::claims::{to_virtual_claim, wrap, PolyIdShape};
+}
