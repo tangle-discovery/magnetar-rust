@@ -84,6 +84,10 @@ fn input32() -> [u8; 32] {
 
 /// Run one program through the full pipeline and check every row.
 fn gate(name: &str, elf: Vec<u8>) {
+    gate_budget(name, elf, 4096)
+}
+
+fn gate_budget(name: &str, elf: Vec<u8>, budget: u64) {
     let prog = load(&elf).expect("elf");
     let exp = expand(&prog).expect("expand");
     let a_rom = {
@@ -94,7 +98,7 @@ fn gate(name: &str, elf: Vec<u8>) {
         a
     };
     let mut records = Vec::new();
-    let end = run_micro_with(&prog, &exp, input32(), 4096, &mut |r| {
+    let end = run_micro_with(&prog, &exp, input32(), budget, &mut |r| {
         records.push(r.clone())
     })
     .expect("micro run");
@@ -507,4 +511,28 @@ fn gate_detects_tampering() {
     // flip rdv bit on the write row (cycle 2)
     w[2][cols.rdv as usize + 1] ^= 1;
     assert!(count_failures(w) > 0, "rdv tamper must be detected");
+}
+
+/// Scale smoke: 2^14-cycle budget (4x the standard gate) with a loop long
+/// enough to stay real for most of it — headroom check toward the 2^20
+/// trace-length requirement (per-cycle check cost is flat).
+#[test]
+fn gate_scale_16k() {
+    // 3000-iteration loop ≈ 12k real cycles + halt + padding to 16384.
+    let words = code(&[
+        addi(A7, X0, 3),
+        addi(A1, X0, 2),
+        addi(A0, X0, 1),
+        addi(A2, X0, 2000),
+        addi(A2, A2, 1000),        // a2 = 3000
+        ECALL,                     // 5: emit 2 bytes
+        addi(A0, A0, 1),           // 6
+        addi(A2, A2, -1),          // 7
+        b_type(1, -12, A2, X0),    // 8 → 5
+        addi(A7, X0, 93),
+        addi(A0, X0, 0),
+        ECALL,
+    ]);
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, words)]);
+    gate_budget("scale-16k", elf, 16384);
 }
