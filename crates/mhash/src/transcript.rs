@@ -280,6 +280,77 @@ mod tests {
     }
 
     #[test]
+    fn transcript_framing_golden_vectors() {
+        // Recompute the pinned framing straight from the documentation with
+        // bare sha256() calls and compare against the Transcript API.
+        let domain = "golden";
+        let mut buf = b"MAGNETAR-TS".to_vec();
+        buf.extend_from_slice(domain.as_bytes());
+        let mut state = sha256(&buf);
+
+        let dom = dom::TWIST;
+        // absorb_u32: data = 4 BE bytes
+        let mut b2 = b"MAGNETAR-ABS".to_vec();
+        b2.extend_from_slice(&dom.to_be_bytes());
+        b2.extend_from_slice(&4u32.to_be_bytes());
+        b2.extend_from_slice(&0xDEAD_BEEFu32.to_be_bytes());
+        b2.extend_from_slice(&state);
+        state = sha256(&b2);
+
+        // absorb_field: data = 16 LE bytes
+        let k = K::from_canonical_bytes([0x11; 16]);
+        let mut b3 = b"MAGNETAR-ABS".to_vec();
+        b3.extend_from_slice(&dom.to_be_bytes());
+        b3.extend_from_slice(&16u32.to_be_bytes());
+        b3.extend_from_slice(&k.canonical_bytes());
+        b3.extend_from_slice(&state);
+        state = sha256(&b3);
+
+        // absorb_fields(2): data = 32 LE bytes
+        let ks = [k, K::ONE];
+        let mut b4 = b"MAGNETAR-ABS".to_vec();
+        b4.extend_from_slice(&dom.to_be_bytes());
+        b4.extend_from_slice(&32u32.to_be_bytes());
+        for x in &ks {
+            b4.extend_from_slice(&x.canonical_bytes());
+        }
+        b4.extend_from_slice(&state);
+        state = sha256(&b4);
+
+        // challenge_field: counter 0, state untouched
+        let mut b5 = b"MAGNETAR-CHAL".to_vec();
+        b5.extend_from_slice(&dom::PCS.to_be_bytes());
+        b5.extend_from_slice(&state);
+        b5.extend_from_slice(&0u32.to_be_bytes());
+        let want = K::from_canonical_bytes(sha256(&b5)[..16].try_into().unwrap());
+
+        let mut t = Transcript::new(domain);
+        t.absorb_u32(dom, 0xDEAD_BEEF);
+        t.absorb_field(dom, k);
+        t.absorb_fields(dom, &ks);
+        assert_eq!(t.challenge_field(dom::PCS), want);
+
+        // challenge_u32: replicate the documented rejection sampling from
+        // counter 1 and check the accepted value.
+        let n = 10u32;
+        let limit = (u32::MAX / n) * n;
+        let mut counter = 1u32;
+        let expected = loop {
+            let mut b6 = b"MAGNETAR-U32".to_vec();
+            b6.extend_from_slice(&dom::PCS.to_be_bytes());
+            b6.extend_from_slice(&state);
+            b6.extend_from_slice(&counter.to_be_bytes());
+            let h = sha256(&b6);
+            let val = u32::from_be_bytes([h[0], h[1], h[2], h[3]]);
+            if val < limit {
+                break val % n;
+            }
+            counter += 1;
+        };
+        assert_eq!(t.challenge_u32(dom::PCS, n), expected);
+    }
+
+    #[test]
     fn transcript_challenge_u32_bounds() {
         let mut t = Transcript::new("bounds");
         for _ in 0..200 {

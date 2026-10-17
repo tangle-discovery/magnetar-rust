@@ -376,6 +376,19 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn sha256_kat_million_a() {
+        let mut h = Sha256::new();
+        let chunk = [b'a'; 1000];
+        for _ in 0..1000 {
+            h.update(&chunk);
+        }
+        assert_eq!(
+            hex(&h.finalize()),
+            "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0"
+        );
+    }
+
+    #[test]
     fn sha256_incremental_matches_oneshot() {
         let mut rng = Rng::new(0xDEADBEEF);
         for len in 0..200usize {

@@ -170,6 +170,38 @@ mod tests {
     }
 
     #[test]
+    fn merkle_encoding_pins() {
+        use crate::sha2::sha256;
+        // leaf framing: SHA-256(0x00 || u64_be(i) || value)
+        let mut buf = vec![0x00u8];
+        buf.extend_from_slice(&7u64.to_be_bytes());
+        buf.extend_from_slice(&[0xAB; 5]);
+        assert_eq!(merkle_leaf(7, &[0xAB; 5]), sha256(&buf));
+        // node framing: SHA-256(0x01 || l || r)
+        let l = [1u8; 32];
+        let r = [2u8; 32];
+        let mut nbuf = vec![0x01u8];
+        nbuf.extend_from_slice(&l);
+        nbuf.extend_from_slice(&r);
+        assert_eq!(merkle_node(&l, &r), sha256(&nbuf));
+        // the leaf index participates
+        assert_ne!(merkle_leaf(0, &[9u8; 32]), merkle_leaf(1, &[9u8; 32]));
+    }
+
+    #[test]
+    fn merkle_rejects_wrong_path_lengths() {
+        let leaves: Vec<[u8; 32]> = (0..8u64).map(|i| [i as u8; 32]).collect();
+        let root = merkle_root(&leaves);
+        let path = merkle_open(&leaves, 3);
+        assert!(merkle_verify(&root, 3, &leaves[3], &path));
+        assert!(!merkle_verify(&root, 3, &leaves[3], &path[..2]));
+        assert!(!merkle_verify(&root, 3, &leaves[3], &path[..1]));
+        let mut long = path.clone();
+        long.push(merkle_node(&[3u8; 32], &[4u8; 32]));
+        assert!(!merkle_verify(&root, 3, &leaves[3], &long));
+    }
+
+    #[test]
     fn merkle_4096_leaf_property() {
         // 2^12-leaf tree of pseudo-random leaves: 100 random indices verify;
         // every single-byte mutation of any path element in 20 sampled paths
