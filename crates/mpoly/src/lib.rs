@@ -148,21 +148,27 @@ impl SparseMatrix {
     }
 
     /// `M(rrow, rcol) = sum over nnz of v * eq(rrow, row) * eq(rcol, col)`.
+    /// The eq tables are computed once and indexed per entry (bit-identical
+    /// to per-entry `eq_eval`, which they equal at Boolean points).
     pub fn eval(&self, rrow: &[K], rcol: &[K]) -> K {
         debug_assert_eq!(rrow.len(), self.rows.max(1).next_power_of_two().trailing_zeros() as usize);
         debug_assert_eq!(rcol.len(), self.cols.max(1).next_power_of_two().trailing_zeros() as usize);
+        let er = eq_table(rrow);
+        let ec = eq_table(rcol);
         let mut acc = K::ZERO;
         for &(r, c, v) in &self.entries {
-            acc = acc.add(v.mul(eq_eval(rrow, r as u64)).mul(eq_eval(rcol, c as u64)));
+            acc = acc.add(v.mul(er[r as usize]).mul(ec[c as usize]));
         }
         acc
     }
 
     /// Folded column vector `vcol[c] = M(rrow, e_c)`: length `cols`.
+    /// Same eq-table lookup trick as [`Self::eval`].
     pub fn eval_row_fold(&self, rrow: &[K]) -> Vec<K> {
+        let er = eq_table(rrow);
         let mut out = vec![K::ZERO; self.cols];
         for &(r, c, v) in &self.entries {
-            out[c as usize] = out[c as usize].add(v.mul(eq_eval(rrow, r as u64)));
+            out[c as usize] = out[c as usize].add(v.mul(er[r as usize]));
         }
         out
     }
