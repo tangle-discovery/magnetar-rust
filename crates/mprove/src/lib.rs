@@ -7,6 +7,7 @@
 
 pub mod audit;
 pub mod engine;
+pub mod pcs;
 pub mod preprocess;
 pub mod protocol3;
 pub mod ledger;
