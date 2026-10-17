@@ -242,6 +242,9 @@ pub mod intrinsics;
 mod frobenius;
 
 #[cfg(test)]
+mod naive;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
