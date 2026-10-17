@@ -114,6 +114,9 @@ pub struct RomRow {
     pub retire: bool,
     /// RV64I byte address of the source instruction (0 for PAD/HALT).
     pub pc: u32,
+    /// D5: set on EVERY block head — the FIRST row of each RV64I
+    /// instruction's block. PAD/HALT rows are never block heads.
+    pub is_block_head: bool,
 }
 
 impl RomRow {
@@ -136,6 +139,7 @@ impl RomRow {
             jalr_sub: 0,
             retire: false,
             pc: 0,
+            is_block_head: false,
         }
     }
 
@@ -148,10 +152,10 @@ impl RomRow {
         self.hhi = 1 << hhi;
     }
 
-    /// Row width in bits: 177 + 2*a (docs §2; D4: registers widened to 6-bit
-    /// cell indices, sel_snap dropped).
+    /// Row width in bits: 178 + 2*a (docs §2; D4 widened registers to 6-bit
+    /// cell indices and dropped sel_snap; D5 adds the is_block_head MSB).
     pub fn width_bits(a_rom: u32) -> usize {
-        177 + 2 * a_rom as usize
+        178 + 2 * a_rom as usize
     }
 
     /// Bit `i` of the fixed-width row serialization (LSB-first layout of
@@ -180,7 +184,8 @@ impl RomRow {
             | get(self.ldk as u64, 139 + 2 * a, 3)
             | get(self.jalr_sub as u64, 142 + 2 * a, 2)
             | get(self.retire as u64, 144 + 2 * a, 1)
-            | get(self.pc as u64, 145 + 2 * a, 32);
+            | get(self.pc as u64, 145 + 2 * a, 32)
+            | get(self.is_block_head as u64, 177 + 2 * a, 1);
         b &= 1;
         b
     }
@@ -224,6 +229,8 @@ pub enum RomCol {
     /// jalr_sub bit i (0..2).
     JalrSub(u8),
     Retire,
+    /// D5: block-head flag (set on the first row of every RV64I block).
+    IsBlockHead,
     /// The HALT class lane (class one-hot bit 12), exposed by name.
     IsHalt,
     /// pc bit i (0..32).
@@ -350,6 +357,7 @@ impl Rom {
                 Ldk(i) => (r.ldk >> i) & 1,
                 JalrSub(i) => (r.jalr_sub >> i) & 1,
                 Retire => r.retire as u8,
+                IsBlockHead => r.is_block_head as u8,
                 IsHalt => (r.class == class_lane::HALT) as u8,
                 Pc(i) => ((r.pc >> i) & 1) as u8,
             }
@@ -437,16 +445,17 @@ mod tests {
 
     #[test]
     fn row_bit_layout_matches_spec_ranges() {
-        // docs §2 (D4): a_rom = 4 ⇒ width 177 + 8 = 185 bits; spot-check
+        // docs §2 (D4+D5): a_rom = 4 ⇒ width 178 + 8 = 186 bits; spot-check
         // fields at their shifted positions.
         let a = 4u32;
-        assert_eq!(RomRow::width_bits(a), 185);
+        assert_eq!(RomRow::width_bits(a), 186);
         let mut r = RomRow::zeroed(class_lane::STORE);
         r.width = 3; // SD
         r.rs2 = 5;
         r.rs1 = 32; // tmp via the rs1 port (6-bit field)
         r.imm = u64::MAX; // -1
         r.pc = 0x1234_5678;
+        r.is_block_head = true; // D5 MSB
         assert_eq!(r.bits_at(5, a), 1); // class lane STORE
         assert_eq!(r.bits_at(28 + 0, a), 1); // rs2 cell bit 0 = 1
         assert_eq!(r.bits_at(28 + 2, a), 1); // rs2 cell bit 2 = 1
@@ -454,9 +463,10 @@ mod tests {
         assert_eq!(r.bits_at(34 + 63, a), 1); // imm sign bit
         assert_eq!(r.bits_at(130 + 2 * a as usize + 1, a), 1); // width bit 1
         assert_eq!(r.bits_at(0, a), 0); // not ALU lane
+        assert_eq!(r.bits_at(177 + 2 * a as usize, a), 1); // is_block_head MSB
         // full serialization width and a round-trip spot check
         let bits = r.to_bits(a);
-        assert_eq!(bits.len(), 185);
+        assert_eq!(bits.len(), 186);
         assert_eq!(bits[145 + 2 * a as usize + 20], 1); // pc bit 20
     }
 

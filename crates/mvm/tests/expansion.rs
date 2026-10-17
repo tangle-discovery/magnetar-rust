@@ -1054,6 +1054,58 @@ fn gate_d4_tmp_cell_and_rd0_shifts() {
 /// was right). So sllw/srlw/sraw by "33" shift by 1, by "32" by 0, by "63"
 /// by 31. Cross-checked micro == reference == interp.
 #[test]
+fn gate_d5_block_head_and_eff_pc() {
+    // is_block_head: exactly one per block, at its first row; never on
+    // PAD/HALT rows. eff_pc: the JALR-COMMIT witness equals the recomputed
+    // 64-bit-safe target; 0 elsewhere.
+    let w = wl_jalr();
+    let prog = load(&w.elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    let rom = Rom::build(&exp);
+    rom.selfcheck().unwrap();
+    let bh = rom.column_bits(RomCol::IsBlockHead);
+    assert_eq!(bh.iter().filter(|&&b| b == 1).count(), exp.blocks.len());
+    for b in &exp.blocks {
+        assert_eq!(bh[b.start as usize], 1, "block at {:08x} head flag", b.pc);
+        for k in 1..b.len {
+            assert_eq!(bh[(b.start + k) as usize], 0);
+        }
+    }
+    // PAD region (incl. HALT) carries no block-head flag.
+    for i in exp.row_count as usize..rom.rows.len() {
+        assert_eq!(bh[i], 0);
+        assert!(!rom.rows[i].is_block_head);
+    }
+    // row 0 is always a block head.
+    assert_eq!(bh[0], 1);
+
+    // eff_pc witness on COMMIT rows; the resolved target must be a decoded
+    // block head (the by-pc Shout instance's selected row).
+    let mut commits = 0;
+    run_micro_trace(&prog, &exp, w.input, 100_000, &mut |rec, _| {
+        let is_commit = rec.row.class == mvm::rom::class_lane::JALR
+            && rec.row.jalr_sub != mvm::rom::jalr_sub::COMPUTE;
+        if is_commit {
+            commits += 1;
+            assert!(rec.taken);
+            assert_eq!(rec.eff_pc & 1, 0);
+            assert_eq!(rec.eff_pc % 4, 0, "targets are 4-aligned in wl_jalr");
+            let m = exp.micro_pc_of(rec.eff_pc).expect("eff_pc decodes");
+            assert_eq!(rom.rows[m as usize].is_block_head, true);
+            assert_eq!(rom.rows[m as usize].pc, rec.eff_pc);
+        } else {
+            assert_eq!(rec.eff_pc, 0, "eff_pc nonzero on non-COMMIT row");
+        }
+    })
+    .unwrap();
+    assert!(commits >= 3, "wl_jalr has >= 3 JALR commits");
+}
+
+/// W register shifts with rs2[5] set: RISC-V pins W forms to shamt =
+/// rs2[4:0] (vm-core's directed vectors; questions.md Q3 retracted — interp
+/// was right). So sllw/srlw/sraw by "33" shift by 1, by "32" by 0, by "63"
+/// by 31. Cross-checked micro == reference == interp.
+#[test]
 fn gate_w_shifts_big_amounts() {
     let mut a = asm::Asm::new(0x1000);
     a.lui(A4, 2);
