@@ -32,7 +32,7 @@
 //! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
 //! | ram_wv   | 64    | "RAM write value" |
 //! | shift_out| 64    | "shift router output word" |
-//! | alu      | 3949  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
+//! | alu      | 5997  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
 //! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
