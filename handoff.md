@@ -71,6 +71,29 @@ argument, and the handoff states its exact strength:
 The staged gaps are deliberate, documented, and tracked in docs/SOUNDNESS.md;
 they do not weaken any rejection probe of the check.
 
+### PCS parameter derivation (landed, W3)
+
+The M3 commitment stack's parameters are now derived from PROVEN bounds only
+(unique-decoding / classical RS distance, Schwartz-Zippel + the linear-form
+lemma, SHA-256 collision resistance; NO proximity-gap conjecture):
+
+- `crates/mpcs/src/params.rs`: Ligerito parameter schedule — rate 1/4,
+  S = 64 queries per committed level, dims chosen per table size by minimizing
+  the modeled bytes per opening (nu0 in 6..=8, deeper nu in 3..=5, bottom
+  mu <= 15, single level iff n - nu0 <= 12), mirroring Ligerito.jl configs.jl.
+  6 unit tests green (schedule constraints n in 8..=24, minimum-S feasibility
+  sweep, size table n = 12..=24, growth 12->14 = 1.051x < 1.5).
+- `docs/SOUNDNESS.md` rows 12-16: the full inequality chains. Minimum S from
+  `2S + 2^{128-2S} <= 147` (rows 12-15 total at the worst size n = 17, l = 24)
+  is S = 62; the feasible window is [62, 73] and the chosen S = 64 is its
+  unique minimizer. Total PCS-stack error at the worst size:
+  238/2^128 ~= 2^-120.11 <= 2^-120 (7% margin; enumerated 49 + 36 + 88 + 65
+  units for rows 12/13/14/15); at n = 14: 220/2^128. Modeled bytes per
+  opening: 86,416 B at n = 14, 92,704 B at n = 17 (witness packing at
+  T = 2^20 -> l = 24, l' = 17; ROM/RAM0 at 2^24 words -> n = 17), schedule
+  [(11,6)] single level. Human-readable derivation with the per-row chains:
+  knowledge page pages/magnetar-rust/pcs/params.md.
+
 ## Ownership note
 
 The msumcheck worker (this session) built the M1 release-candidate end-to-end
