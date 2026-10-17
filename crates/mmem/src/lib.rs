@@ -14,5 +14,6 @@ pub mod dep;
 pub mod claims;
 pub mod onehot;
 pub mod addr;
+pub mod twist;
 
 pub use claims::{PolyId, VirtualClaim};
