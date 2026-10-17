@@ -138,6 +138,11 @@ impl LigeritoProver {
         &self.params
     }
 
+    /// The committed table (read-only accessor for tests/tools).
+    pub fn table(&self) -> &[K] {
+        &self.t
+    }
+
     pub fn open(&mut self, tr: &mut Transcript, r: &[K], v: K) -> LigeritoProof {
         let params = self.params.clone();
         params.validate().expect("invalid LigeritoParams");
@@ -769,3 +774,87 @@ mod tests {
     }
 }
 
+
+#[cfg(test)]
+mod more_tests {
+    use super::*;
+    use crate::commit::commit;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    fn stmt(cm: &[u8; 32], r: &[K], v: K) -> Transcript {
+        let mut tr = Transcript::new("mpcs-ligerito-test");
+        tr.absorb_bytes(dom::PCS, cm);
+        let mut rb = Vec::new();
+        for x in r {
+            rb.extend_from_slice(&x.canonical_bytes());
+        }
+        tr.absorb_bytes(dom::PCS, &rb);
+        tr.absorb_field(dom::PCS, v);
+        tr
+    }
+
+    #[test]
+    fn prover_reuse_two_statements() {
+        // Two opens on one prover (top matrix cached); both verify; each is
+        // deterministic for its statement.
+        let params = LigeritoParams::new(vec![(4, 6), (0, 4)], 24);
+        let n = 10usize;
+        let mut s = 0xE11u64;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let (cm, _) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+
+        let mut rs: Vec<Vec<K>> = Vec::new();
+        for _ in 0..2 {
+            rs.push((0..n).map(|_| rand_k(&mut s)).collect());
+        }
+        let t_snapshot = prover.table().to_vec();
+        let vs: Vec<K> = rs.iter().map(|r| mle_eval(&t_snapshot, r)).collect();
+
+        let mut proofs = Vec::new();
+        for k in 0..2 {
+            let mut tr = stmt(&cm, &rs[k], vs[k]);
+            let proof = prover.open(&mut tr, &rs[k], vs[k]);
+            let bytes = proof.to_bytes(&params);
+            // determinism per statement: reopen with a fresh transcript
+            let mut tr2 = stmt(&cm, &rs[k], vs[k]);
+            let proof2 = prover.open(&mut tr2, &rs[k], vs[k]);
+            assert_eq!(bytes, proof2.to_bytes(&params), "statement {k} not deterministic");
+            let mut vtr = stmt(&cm, &rs[k], vs[k]);
+            assert!(verify(&params, &cm, &rs[k], vs[k], &proof, &mut vtr), "statement {k}");
+            proofs.push(bytes);
+        }
+        assert_ne!(proofs[0], proofs[1]);
+    }
+
+    #[test]
+    fn verify_rejects_cross_statement_proof() {
+        // Proof for statement A must not verify for statement B even when the
+        // verifier transcript is seeded for B.
+        let params = LigeritoParams::new(vec![(3, 5)], 8);
+        let n = 8usize;
+        let mut s = 0xD00Du64;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let v = mle_eval(&t, &r);
+        let (cm, _) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+        let mut tr = stmt(&cm, &r, v);
+        let proof = prover.open(&mut tr, &r, v);
+        // different point, honest value
+        let r2: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let v2 = mle_eval(prover.table(), &r2);
+        let mut vtr = stmt(&cm, &r2, v2);
+        assert!(!verify(&params, &cm, &r2, v2, &proof, &mut vtr));
+    }
+}
