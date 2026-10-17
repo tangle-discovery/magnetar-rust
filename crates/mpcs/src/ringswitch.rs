@@ -59,28 +59,31 @@ pub const PACK_SIZE: usize = 1 << PACK_VARS; // 128
 
 /// Pack a bit table (one byte per bit) into K elements: P_G(w) has bit j equal to
 /// `bits[128*w + j]`. Equivalently each 16 LE bytes of the chunk reinterpreted
-/// as a u128. `bits.len()` must be a positive multiple of 128.
+/// as a u128. `bits.len()` must be a positive multiple of 128. Elements pack
+/// independently (parallel over fixed chunks; byte-identical).
 pub fn pack_bits(bits: &[u8]) -> Vec<K> {
     assert!(
         !bits.is_empty() && bits.len() % PACK_SIZE == 0,
         "bit table length must be a positive multiple of 128"
     );
-    let mut out = Vec::with_capacity(bits.len() / PACK_SIZE);
-    let mut w = 0usize;
-    while w < bits.len() {
-        let mut buf = [0u8; 16];
-        for (b, slot) in buf.iter_mut().enumerate() {
-            let mut byte = 0u8;
-            for i in 0..8 {
-                if bits[w + 8 * b + i] & 1 == 1 {
-                    byte |= 1 << i;
+    let mut out = vec![K::ZERO; bits.len() / PACK_SIZE];
+    let src = bits;
+    crate::commit::for_each_chunk_mut_parallel_min(&mut out, 2, |start, end, dst| {
+        for (w, slot) in (start..end).zip(dst.iter_mut()) {
+            let base = w * PACK_SIZE;
+            let mut buf = [0u8; 16];
+            for (b, slot_b) in buf.iter_mut().enumerate() {
+                let mut byte = 0u8;
+                for i in 0..8 {
+                    if src[base + 8 * b + i] & 1 == 1 {
+                        byte |= 1 << i;
+                    }
                 }
+                *slot_b = byte;
             }
-            *slot = byte;
+            *slot = K(u128::from_le_bytes(buf));
         }
-        out.push(K(u128::from_le_bytes(buf)));
-        w += PACK_SIZE;
-    }
+    });
     out
 }
 
