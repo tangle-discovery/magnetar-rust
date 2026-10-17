@@ -59,7 +59,13 @@ pub fn expand_text(seg: &Segment) -> Result<TextResult, String> {
             off += 4;
             w32
         } else {
-            let w32 = expand_c(hw).map_err(|e| format!("pc {old_pc:#x} halfword {hw:#06x}: {e}"))?;
+            // rust-lld pads inter-instruction gaps with 0x0000 halfwords
+            // (R_RISCV_ALIGN); they are never executed. Expand to a NOP.
+            let w32 = if hw == 0 {
+                0x0000_0013 // addi x0, x0, 0
+            } else {
+                expand_c(hw).map_err(|e| format!("pc {old_pc:#x} halfword {hw:#06x}: {e}"))?
+            };
             off += 2;
             w32
         };
