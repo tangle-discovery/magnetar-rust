@@ -39,6 +39,13 @@ pub fn enc_u(opcode: u32, rd: u32, imm20: i32) -> u32 {
     opcode | (rd << 7) | (imm20 as u32 & 0xfffff) << 12
 }
 
+/// U-type immediate (LUI/AUIPC): the 20-bit field at bits 31:12, holding
+/// the target value's bits 31:12 (sign-extended to 32 bits by hardware).
+pub fn imm_u20(w: u32) -> i32 {
+    let field = (w >> 12) & 0xfffff;
+    (field << 12) as i32
+}
+
 pub fn enc_j(opcode: u32, rd: u32, imm: i32) -> u32 {
     let i = imm as u32;
     opcode
