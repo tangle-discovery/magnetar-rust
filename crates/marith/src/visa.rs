@@ -1,0 +1,443 @@
+//! Virtual-ISA facing layout: the fetch (= ROM row) field offsets of
+//! docs/VIRTUAL-ISA.md §2, the alu/flags sub-block offsets of the marith
+//! witness, and the machine config for the s1/s2 builders.
+//!
+//! RECONCILED with vm-rom's binding spec (merged): fetch IS the ROM row
+//! (width 175 + 2·a_rom); class lanes / op codes are re-exported from
+//! `mvm::rom`. The alu/flags blocks below are marith's own (frozen with the
+//! width table in layout.rs).
+//!
+//! ECALL NOTE (Q-rom-1, questions page): the ECALL RomRow currently has
+//! rs1=rs2=0, so StepRecord.rs1v/rs2v are 0 on ecall cycles. The trace
+//! builder reconstructs the architectural a7/a0/a1 (shadow register file over
+//! the write log) and writes them into the row's rs1v/rs2v/RSELB-style
+//! ecall ports; the circuit constrains against those. When vm-rom lands
+//! rs1=17/rs2=10 (+rs3v), only `trace::ecall_ports` changes.
+
+use mvm::rom::{alu_op as aop, class_lane, jalr_sub as jsub, ldk};
+
+/// Class lanes (re-exported; docs §1).
+pub mod class {
+    pub const ALU: u32 = super::class_lane::ALU as u32;
+    pub const OPW: u32 = super::class_lane::OPW as u32;
+    pub const LUI: u32 = super::class_lane::LUI as u32;
+    pub const AUIPC: u32 = super::class_lane::AUIPC as u32;
+    pub const LOAD: u32 = super::class_lane::LOAD as u32;
+    pub const STORE: u32 = super::class_lane::STORE as u32;
+    pub const SHIFTI: u32 = super::class_lane::SHIFTI as u32;
+    pub const RSEL: u32 = super::class_lane::RSEL as u32;
+    pub const BRANCH: u32 = super::class_lane::BRANCH as u32;
+    pub const JAL: u32 = super::class_lane::JAL as u32;
+    pub const JALR: u32 = super::class_lane::JALR as u32;
+    pub const ECALL: u32 = super::class_lane::ECALL as u32;
+    pub const HALT: u32 = super::class_lane::HALT as u32;
+    pub const FAULT: u32 = super::class_lane::FAULT as u32;
+    pub const PAD: u32 = super::class_lane::PAD as u32;
+    pub const OH_W: u32 = 16;
+}
+
+/// ALU op codes (re-exported).
+pub mod op {
+    pub const ADD: u32 = super::aop::ADD as u32;
+    pub const SUB: u32 = super::aop::SUB as u32;
+    pub const XOR: u32 = super::aop::XOR as u32;
+    pub const OR: u32 = super::aop::OR as u32;
+    pub const AND: u32 = super::aop::AND as u32;
+    pub const SLT: u32 = super::aop::SLT as u32;
+    pub const SLTU: u32 = super::aop::SLTU as u32;
+    pub const ADDW: u32 = super::aop::ADDW as u32;
+    pub const SUBW: u32 = super::aop::SUBW as u32;
+    pub const PASS: u32 = super::aop::PASS as u32;
+    pub const OH_W: u32 = 16;
+}
+
+/// LOAD kinds (re-exported; ldk codes 0..=6).
+pub mod loadk {
+    pub const LB: u32 = super::ldk::LB as u32;
+    pub const LH: u32 = super::ldk::LH as u32;
+    pub const LW: u32 = super::ldk::LW as u32;
+    pub const LD: u32 = super::ldk::LD as u32;
+    pub const LBU: u32 = super::ldk::LBU as u32;
+    pub const LHU: u32 = super::ldk::LHU as u32;
+    pub const LWU: u32 = super::ldk::LWU as u32;
+}
+
+/// JALR sub-steps (re-exported).
+pub mod jsubc {
+    pub const COMPUTE: u32 = super::jsub::COMPUTE as u32;
+    pub const COMMIT_SEL: u32 = super::jsub::COMMIT_SEL as u32;
+    pub const COMMIT_ADD: u32 = super::jsub::COMMIT_ADD as u32;
+}
+
+/// Branch condition codes (docs §1.6).
+pub mod cond {
+    pub const BEQ: u32 = 0;
+    pub const BNE: u32 = 1;
+    pub const BLT: u32 = 2;
+    pub const BGE: u32 = 3;
+    pub const BLTU: u32 = 4;
+    pub const BGEU: u32 = 5;
+    pub const OH_W: u32 = 8;
+}
+
+/// ECALL kind slots in flags ECALL_OH.
+pub mod ecall_kind {
+    pub const NONE: u32 = 0;
+    pub const GET_LEN: u32 = 1; // a7=1
+    pub const READ_INPUT: u32 = 2; // a7=2
+    pub const WRITE_OUTPUT: u32 = 3; // a7=3
+    pub const EXIT: u32 = 4; // a7=93
+    pub const OH_W: u32 = 8;
+}
+
+/// Relative offsets inside the fetch segment = the ROM row serialization of
+/// docs §2 (LSB-first): class[16] rd[5] rs1[5] rs2[5] imm[64] npc_nt[a]
+/// npc_t[a] hlo[16] hhi[16] width[2] op[4] cond[3] ldk[3] jalr_sub[2]
+/// sel_snap[1] retire[1] pc[32].
+#[derive(Clone, Copy, Debug)]
+pub struct FetchOfs {
+    pub class: u32,
+    pub rd: u32,
+    pub rs1: u32,
+    pub rs2: u32,
+    pub imm: u32,
+    pub npc_nt: u32,
+    pub npc_t: u32,
+    pub hlo: u32,
+    pub hhi: u32,
+    pub width: u32,
+    pub op: u32,
+    pub cond: u32,
+    pub ldk: u32,
+    pub jalr_sub: u32,
+    pub sel_snap: u32,
+    pub retire: u32,
+    pub pc: u32,
+    pub width_total: u32,
+}
+
+impl FetchOfs {
+    pub fn new(a_rom: u32) -> FetchOfs {
+        let a = a_rom;
+        FetchOfs {
+            class: 0,
+            rd: 16,
+            rs1: 21,
+            rs2: 26,
+            imm: 31,
+            npc_nt: 95,
+            npc_t: 95 + a,
+            hlo: 95 + 2 * a,
+            hhi: 111 + 2 * a,
+            width: 127 + 2 * a,
+            op: 129 + 2 * a,
+            cond: 133 + 2 * a,
+            ldk: 136 + 2 * a,
+            jalr_sub: 139 + 2 * a,
+            sel_snap: 141 + 2 * a,
+            retire: 142 + 2 * a,
+            pc: 143 + 2 * a,
+            width_total: 175 + 2 * a,
+        }
+    }
+}
+
+/// Relative offsets inside the alu segment. Blocks (in order):
+///
+/// | block | width | meaning |
+/// |-------|-------|---------|
+/// | A | 64 | adder A operand (rs1v, or pc for AUIPC rows) |
+/// | B | 64 | adder B operand (raw ⊕ neg, neg on sub-family/branch) |
+/// | RAW | 64 | raw second operand (imm if imm_form else rs2v) |
+/// | T1,T2 | 64×2 | s2 B-mux product temps |
+/// | D1 | 64 | s2 A-mux product temp (auipc) |
+/// | CIN | 1 | adder carry-in (= neg) |
+/// | CARRY | 64 | carries c_1..c_64 (COUT = bit 63) |
+/// | SUM | 64 | ripple sums (also load/store/jalr addr, link sums) |
+/// | M1 | 64 | A_i·B_i (maj product) |
+/// | MACT | 64 | c_i·(A_i⊕B_i) (maj product) |
+/// | ANDT | 64 | rs1v_i·RAW_i (and/or logic leaf) |
+/// | OPOH | 16 | one-hot decode of the 4-bit op field |
+/// | CONDOH | 8 | one-hot decode of the 3-bit cond field |
+/// | SUBOH | 4 | one-hot decode of the 2-bit jalr_sub field |
+/// | WEO | 4 | rd≠0 or-tree internals |
+/// | LDKOH | 8 | one-hot decode of the 3-bit ldk field |
+/// | LDSEL | 8 | load byte-select one-hot over addr[0..3) |
+/// | LSELB | 64 | selected load bytes (byte k at bits 8k) |
+/// | LDEXT | 64 | load result after width-truncate + extension |
+/// | EQ12 | 63 | eq(rs1v, rs2v) AND-tree (root = bit 62) |
+/// | EQ2Z | 63 | eq(rs2v, 0) AND-tree (root = bit 62) |
+/// | SGN,LT1,LT2 | 3 | signed-compare helpers |
+/// | SELS | 16 | out-mux selects (one per source, see s1.rs) |
+/// | TAKP | 8 | branch taken product temps |
+/// | EXIT93 | 1 | class[ECALL]·OH[EXIT]·EQ2Z-root |
+/// | HLATCH | 1 | (1⊕halted)·EXIT93 |
+/// | RSELB | 1 | RSEL selector bit b |
+/// | RSELT | 64 | RSEL packed select temp (s2): b·(rs1v ⊕ shift_out) |
+/// | JPC | 32 | jalr COMMIT_SEL pc' bits (rs1v & !1, low a_rom) |
+/// | JPCA | 32 | jalr COMMIT_ADD pc' bits (SUM & !1, low a_rom) |
+/// | RCARRY | 32 | retired-increment carry chain |
+/// | WDEL | 32 | branch pc delta temp (s2): takenB·(npc_t ⊕ npc_nt) |
+/// | KINDZ | 56 | a7 high-zero tree (rs1v[7..64] all zero) |
+/// | KINDEQ | 28 | eq(low7 rs1v, k) trees for k ∈ {1,2,3,93}: 4×7 |
+/// | OFFZ | 63 | input-offset high-zero tree (rs2v[6..64] all zero) |
+/// | OFFOH | 64 | one-hot decode of rs2v low 6 bits (input read) |
+/// | ECIN | 64 | ecall kind-2 input-read result word |
+pub mod alu_bits {
+    pub const A: u32 = 0; // 64
+    pub const B: u32 = 64; // 64
+    pub const RAW: u32 = 128; // 64
+    pub const T1: u32 = 192; // 64
+    pub const T2: u32 = 256; // 64
+    pub const D1: u32 = 320; // 64
+    pub const CIN: u32 = 384; // 1
+    pub const CARRY: u32 = 385; // 64: c_1..c_64, COUT = CARRY[63]
+    pub const SUM: u32 = 449; // 64
+    pub const M1: u32 = 513; // 64
+    pub const MACT: u32 = 577; // 64
+    pub const ANDT: u32 = 641; // 64
+    pub const OPOH_TREE: u32 = 705; // 48
+    pub const OPOH: u32 = 753; // 16
+    pub const CONDOH_TREE: u32 = 769; // 16
+    pub const CONDOH: u32 = 785; // 8
+    pub const SUBOH_TREE: u32 = 793; // 4
+    pub const SUBOH: u32 = 797; // 4
+    pub const WEO: u32 = 801; // 4 (rd≠0 or-tree; WE = WEO[3])
+    pub const RS2Z: u32 = 805; // 4 (rs2==0 tree; root = RS2Z[3])
+    pub const RS2ZG: u32 = 809; // 1 (RS2Z ∧ (ALU∨OPW))
+    pub const LDKOH_TREE: u32 = 810; // 16
+    pub const LDKOH: u32 = 826; // 8
+    pub const LDSEL_TREE: u32 = 834; // 16
+    pub const LDSEL: u32 = 850; // 8
+    pub const LSELB: u32 = 858; // 64
+    pub const LDEXT: u32 = 922; // 64
+    pub const EQ12: u32 = 986; // 63 (root = EQ12[62])
+    pub const EQ2Z: u32 = 1049; // 63 (root = EQ2Z[62])
+    pub const SGN: u32 = 1112; // 1
+    pub const LT1: u32 = 1113; // 1
+    pub const LT2: u32 = 1114; // 1
+    pub const SELS: u32 = 1115; // 16
+    pub const TAKP: u32 = 1131; // 8 (6 used)
+    pub const TAKJ: u32 = 1139; // 1
+    pub const TAKB: u32 = 1140; // 1
+    pub const EXIT93: u32 = 1141; // 1
+    pub const HLATCH: u32 = 1142; // 1
+    pub const RSELB: u32 = 1143; // 1
+    pub const RSELBT: u32 = 1144; // 6
+    pub const RSELT: u32 = 1150; // 64
+    pub const JSEL: u32 = 1214; // 1
+    pub const JSELA: u32 = 1215; // 1
+    pub const JPC: u32 = 1216; // 32
+    pub const JPCA: u32 = 1248; // 32
+    pub const RCARRY: u32 = 1280; // 32
+    pub const WDEL: u32 = 1312; // 32
+    pub const KINDZ: u32 = 1344; // 56
+    pub const KINDEQ: u32 = 1400; // 24 (4 kinds × 6; root_k = KINDEQ[6k+5])
+    pub const OFFZ: u32 = 1424; // 57
+    pub const OFFLO: u32 = 1481; // 1
+    pub const OH32_TREE: u32 = 1482; // 128
+    pub const OH32: u32 = 1610; // 32
+    pub const OHR: u32 = 1642; // 32
+    pub const OFFP: u32 = 1674; // 2048 (64 output bits × 32 products)
+    pub const ECIN: u32 = 3722; // 64
+    pub const EC_A1: u32 = 3786; // 64 (ecall a1 third port, pending rs3v)
+    pub const TAPEOH_TREE: u32 = 3850; // 24
+    pub const TAPEOH: u32 = 3874; // 8 (one-hot of LEN value 1..=8)
+    pub const TAPEP: u32 = 3882; // 64 (tape byte products)
+    pub const WEFFP: u32 = 3946; // 3
+    pub const LDSELPT: u32 = 3949; // 512 (64 bits × 8 byte-position products)
+    pub const LDWD: u32 = 4461; // 64 (the selected 8-byte window)
+    pub const LDPT: u32 = 4525; // 448 (64 bits × 7 kind products)
+    pub const SELT: u32 = 4973; // 1024 (16 out-mux packed select temps)
+    pub const OUT: u32 = 5997; // 64 (final out-mux output word)
+    pub const JSEQ: u32 = 6061; // 32 (sequential npc gated by ¬class[JALR])
+    pub const DTGT1: u32 = 6093; // 32 (pc+1 increment result, a_rom bits used)
+    pub const DTGT2: u32 = 6125; // 32 (dynamic JALR target micro-pc; Shout Q2 binds it)
+    pub const JPCM: u32 = 6157; // 32 ((JSEL∨JSELA)·DTGT2)
+    pub const PCINC: u32 = 6189; // 32 (pc+1 carries)
+    pub const JCOMP: u32 = 6221; // 1 (class[JALR]·SUBOH[COMPUTE])
+    pub const WIDTH: u32 = 6222;
+}
+
+/// Machine config: which classes the emitted matrices cover.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MachineConfig {
+    pub has_alu: bool,
+    pub has_opw: bool,
+    pub has_lui: bool,
+    pub has_auipc: bool,
+    pub has_load: bool,
+    pub has_store: bool,
+    pub has_shifti: bool,
+    pub has_rsel: bool,
+    pub has_branch: bool,
+    pub has_jal: bool,
+    pub has_jalr: bool,
+    pub has_ecall: bool,
+    pub has_halt_pad: bool,
+    pub has_fault: bool,
+}
+
+impl MachineConfig {
+    /// Full RV64I machine.
+    pub const FULL: MachineConfig = MachineConfig {
+        has_alu: true,
+        has_opw: true,
+        has_lui: true,
+        has_auipc: true,
+        has_load: true,
+        has_store: true,
+        has_shifti: true,
+        has_rsel: true,
+        has_branch: true,
+        has_jal: true,
+        has_jalr: true,
+        has_ecall: true,
+        has_halt_pad: true,
+        has_fault: true,
+    };
+
+    pub fn class_enabled(&self, c: u32) -> bool {
+        match c {
+            class::ALU => self.has_alu,
+            class::OPW => self.has_opw,
+            class::LUI => self.has_lui,
+            class::AUIPC => self.has_auipc,
+            class::LOAD => self.has_load,
+            class::STORE => self.has_store,
+            class::SHIFTI => self.has_shifti,
+            class::RSEL => self.has_rsel,
+            class::BRANCH => self.has_branch,
+            class::JAL => self.has_jal,
+            class::JALR => self.has_jalr,
+            class::ECALL => self.has_ecall,
+            class::HALT => self.has_halt_pad,
+            class::FAULT => self.has_fault,
+            _ => false,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fetch_offsets_match_spec() {
+        for a in [6u32, 8, 12, 16] {
+            let f = FetchOfs::new(a);
+            // docs §2 ranges, in order and disjoint.
+            assert_eq!(f.class + 16, f.rd);
+            assert_eq!(f.rd + 5, f.rs1);
+            assert_eq!(f.rs1 + 5, f.rs2);
+            assert_eq!(f.rs2 + 5, f.imm);
+            assert_eq!(f.imm + 64, f.npc_nt);
+            assert_eq!(f.npc_nt + a, f.npc_t);
+            assert_eq!(f.npc_t + a, f.hlo);
+            assert_eq!(f.hlo + 16, f.hhi);
+            assert_eq!(f.hhi + 16, f.width);
+            assert_eq!(f.width + 2, f.op);
+            assert_eq!(f.op + 4, f.cond);
+            assert_eq!(f.cond + 3, f.ldk);
+            assert_eq!(f.ldk + 3, f.jalr_sub);
+            assert_eq!(f.jalr_sub + 2, f.sel_snap);
+            assert_eq!(f.sel_snap + 1, f.retire);
+            assert_eq!(f.retire + 1, f.pc);
+            assert_eq!(f.pc + 32, f.width_total);
+            assert_eq!(f.width_total, 175 + 2 * a);
+        }
+    }
+
+    #[test]
+    fn alu_blocks_disjoint_and_tight() {
+        use alu_bits::*;
+        let blocks = [
+            (A, 64),
+            (B, 64),
+            (RAW, 64),
+            (T1, 64),
+            (T2, 64),
+            (D1, 64),
+            (CIN, 1),
+            (CARRY, 64),
+            (SUM, 64),
+            (M1, 64),
+            (MACT, 64),
+            (ANDT, 64),
+            (OPOH_TREE, 48),
+            (OPOH, 16),
+            (CONDOH_TREE, 16),
+            (CONDOH, 8),
+            (SUBOH_TREE, 4),
+            (SUBOH, 4),
+            (WEO, 4),
+            (RS2Z, 4),
+            (RS2ZG, 1),
+            (LDKOH_TREE, 16),
+            (LDKOH, 8),
+            (LDSEL_TREE, 16),
+            (LDSEL, 8),
+            (LSELB, 64),
+            (LDEXT, 64),
+            (EQ12, 63),
+            (EQ2Z, 63),
+            (SGN, 1),
+            (LT1, 1),
+            (LT2, 1),
+            (SELS, 16),
+            (TAKP, 8),
+            (TAKJ, 1),
+            (TAKB, 1),
+            (EXIT93, 1),
+            (HLATCH, 1),
+            (RSELB, 1),
+            (RSELBT, 6),
+            (RSELT, 64),
+            (JSEL, 1),
+            (JSELA, 1),
+            (JPC, 32),
+            (JPCA, 32),
+            (RCARRY, 32),
+            (WDEL, 32),
+            (KINDZ, 56),
+            (KINDEQ, 24),
+            (OFFZ, 57),
+            (OFFLO, 1),
+            (OH32_TREE, 128),
+            (OH32, 32),
+            (OHR, 32),
+            (OFFP, 2048),
+            (ECIN, 64),
+            (EC_A1, 64),
+            (TAPEOH_TREE, 24),
+            (TAPEOH, 8),
+            (TAPEP, 64),
+            (WEFFP, 3),
+            (LDSELPT, 512),
+            (LDWD, 64),
+            (LDPT, 448),
+            (SELT, 1024),
+            (OUT, 64),
+            (JSEQ, 32),
+            (DTGT1, 32),
+            (DTGT2, 32),
+            (JPCM, 32),
+            (PCINC, 32),
+            (JCOMP, 1),
+        ];
+        let mut sorted = blocks.to_vec();
+        sorted.sort();
+        for w in sorted.windows(2) {
+            assert!(w[0].0 + w[0].1 <= w[1].0, "alu block overlap at {}", w[0].0);
+        }
+        assert_eq!(blocks.iter().map(|b| b.1).sum::<u32>(), WIDTH);
+    }
+
+    #[test]
+    fn class_lanes_match_mvm() {
+        assert_eq!(class::ALU, mvm::rom::class_lane::ALU as u32);
+        assert_eq!(class::ECALL, mvm::rom::class_lane::ECALL as u32);
+        assert_eq!(op::ADDW, mvm::rom::alu_op::ADDW as u32);
+        assert!(MachineConfig::FULL.class_enabled(class::LOAD));
+    }
+}
