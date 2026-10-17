@@ -41,6 +41,7 @@ dependencies = [
  "mpoly",
  "mspartan",
  "msumcheck",
+ "mvm",
 ]
 
 [[package]]

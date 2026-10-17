@@ -67,7 +67,12 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
     if cycles == 0 || !cycles.is_power_of_two() {
         return Err("--cycles must be a positive power of two".into());
     }
-    let _ = (prog, inp);
-    let _ = (proof, public);
-    Err("prove not implemented before M3 (protocol assembly pending)".into())
+    let seed = mprove::audit::pad_input(&inp);
+    let out = mprove::audit::prove(&prog, &seed, cycles)?;
+    // The prover re-verifies its own proof before emitting it: never ship an
+    // artifact the jailed verifier would reject.
+    mprove::audit::verify(&out.vk.to_bytes(), cycles, &out.proof, &out.public)
+        .map_err(|e| format!("internal: self-check failed: {e}"))?;
+    std::fs::write(proof, &out.proof).map_err(|e| format!("write {proof}: {e}"))?;
+    std::fs::write(public, out.public.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
 }
