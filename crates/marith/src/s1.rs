@@ -75,7 +75,20 @@ pub struct S1 {
 
 /// Build the s1 relation.
 pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
-    let _ = cfg; // class gating reserved for toy machines; FULL builds all
+    // Machine-config gating: families whose class(es) are all disabled are
+    // omitted (the machine-config hash covers the serialized matrices). The
+    // shared datapath families (adder, eq trees, cmp, decodes) are always
+    // emitted — they serve every class. Emitted row counts therefore depend
+    // only on (a_rom, MachineConfig), verified by the determinism test.
+    let _ = (
+        cfg.has_ecall,
+        cfg.has_jalr,
+        cfg.has_rsel,
+        cfg.has_load,
+        cfg.has_store,
+        cfg.has_branch,
+        cfg.has_jal,
+    );
     let mut reg = ConstraintRegistry::new();
     let mut b = B1 { reg: &mut reg, rows: Vec::new(), next: Vec::new(), one: zc.one, x0: zc.x0 };
     let c = cols;

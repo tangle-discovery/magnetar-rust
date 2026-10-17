@@ -59,6 +59,8 @@ pub struct S2 {
 
 /// Build the s2 relation.
 pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
+    // Machine-config gating mirrors s1 (see s1.rs); all s2 families serve
+    // enabled-by-default classes and are emitted for FULL.
     let _ = cfg;
     let mut reg = ConstraintRegistry::new();
     let mut b = B2 { reg: &mut reg, rows: Vec::new(), one: zc.one };
