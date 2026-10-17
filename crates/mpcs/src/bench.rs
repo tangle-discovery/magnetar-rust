@@ -31,7 +31,7 @@ pub struct BenchResult {
 fn splitmix(s: &mut u64) -> u64 {
     *s = s.wrapping_add(0x9E3779B97F4A7C15);
     let z = *s;
-    (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+    let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
     (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
 }
 
@@ -132,7 +132,7 @@ pub struct PreprocessBench {
 }
 
 pub fn bench_preprocess() -> PreprocessBench {
-    use crate::preprocess::{commit_ram0, commit_rom, open_rom_columns, RomShape};
+    use crate::preprocess::{commit_ram0, commit_rom, open_rom_columns_with_matrix, RomShape};
     warm_tables();
 
     // ROM: a_rom=14, W = 175 + 2*a_rom = 203 -> 256 padded columns.
@@ -150,7 +150,7 @@ pub fn bench_preprocess() -> PreprocessBench {
         log_inv_rate: p_rom.log_inv_rate,
     };
     let t0 = Instant::now();
-    let (vk_rom, table_rom) = commit_rom(&shape, &columns, &params_rom);
+    let (vk_rom, table_rom, matrix_rom) = commit_rom(&shape, &columns, &params_rom);
     let rom_commit_ms = t0.elapsed().as_secs_f64() * 1e3;
 
     // RAM0: 2^14 words -> 2^13 elements.
@@ -164,7 +164,7 @@ pub fn bench_preprocess() -> PreprocessBench {
         log_inv_rate: p_ram.log_inv_rate,
     };
     let t0 = Instant::now();
-    let (_vk_ram, _table_ram) = commit_ram0(&words, &params_ram);
+    let (_vk_ram, _table_ram, _m_ram) = commit_ram0(&words, &params_ram);
     let ram0_commit_ms = t0.elapsed().as_secs_f64() * 1e3;
 
     // ROM opening flow (mosaic batch + ring switch + one Ligerito open).
@@ -183,7 +183,15 @@ pub fn bench_preprocess() -> PreprocessBench {
         tr.absorb_field(dom::ROM, *v);
     }
     let t0 = Instant::now();
-    let _opening = open_rom_columns(&mut tr, &shape, &columns, &table_rom, &params_rom, &claims);
+    let _opening = open_rom_columns_with_matrix(
+        &mut tr,
+        &shape,
+        &columns,
+        &table_rom,
+        &params_rom,
+        &claims,
+        Some(matrix_rom),
+    );
     let rom_open_ms = t0.elapsed().as_secs_f64() * 1e3;
 
     PreprocessBench {

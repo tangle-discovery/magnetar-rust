@@ -134,6 +134,15 @@ impl LigeritoProver {
         }
     }
 
+    /// Prover seeded with an already-encoded top matrix (from `commit`):
+    /// the first `open` skips the re-encode. Proof bytes are identical to
+    /// `new` (the encoding is a pure function of the table).
+    pub fn with_matrix(params: LigeritoParams, t: Vec<K>, matrix: EncodedMatrix) -> Self {
+        let mut p = Self::new(params, t);
+        p.top = Some(matrix);
+        p
+    }
+
     pub fn params(&self) -> &LigeritoParams {
         &self.params
     }
