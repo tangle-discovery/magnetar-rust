@@ -27,12 +27,14 @@ fn s_type(f3: u32, imm: i32, rs1: u32, rs2: u32) -> u32 {
     let imm = (imm as u32) & 0xfff;
     ((imm >> 5) << 25) | (rs2 << 20) | (rs1 << 15) | (f3 << 12) | ((imm & 0x1f) << 7) | 0x23
 }
-fn b_type(f3: u32, off: i32) -> u32 {
+fn b_type(f3: u32, off: i32, rs1: u32, rs2: u32) -> u32 {
     let o = (off as u32) & 0x1fff;
     (((o >> 12) & 1) << 31)
         | (((o >> 5) & 0x3f) << 25)
         | (((o >> 1) & 0xf) << 8)
         | (((o >> 11) & 1) << 7)
+        | (rs2 << 20)
+        | (rs1 << 15)
         | (f3 << 12)
         | 0x63
 }
@@ -201,7 +203,7 @@ fn gate_fibonacci() {
         addi(A0, A1, 0),    // x = y
         addi(A1, T3, 0),    // y = t
         addi(A2, A2, -1),   // count--
-        b_type(1, -16),     // bne a2, x0, loop (to instr 4)
+        b_type(1, -16, A2, X0), // bne a2, x0, loop (to instr 4)
         addi(A7, X0, 3),    // a7 = 3 (write output)
         addi(A1, X0, 4),    // a1 = 4 bytes
         ECALL,              // emit low 4 bytes of a0
@@ -226,7 +228,7 @@ fn gate_hot_cell_increment() {
         addi(T2, X0, 5),
         addi(T1, T1, 1),      // 5: loop
         addi(T2, T2, -1),
-        b_type(1, -8),        // bne t2, x0 → instr 5
+        b_type(1, -8, T2, X0),  // bne t2, x0 → instr 5
         s_type(3, 0, T0, T1), // sd t1, 0(t0)
         addi(A0, X0, 0),
         ECALL,
@@ -251,7 +253,7 @@ fn gate_stream_copy() {
         addi(T0, T0, 8),
         addi(T1, T1, 8),
         addi(T2, T2, -1),
-        b_type(1, -20),             // bne → instr 5
+        b_type(1, -20, T2, X0),     // bne t2, x0 → instr 5
         addi(A0, X0, 0),
         ECALL,
     ]);
@@ -279,7 +281,7 @@ fn gate_pointer_chase() {
         add(T3, T0, T3),            // t3 = table + idx*4
         i_type(0x03, 2, 0, T1, T3), // lw t1, 0(t3)
         addi(T2, T2, -1),
-        b_type(1, -20),             // bne → instr 5
+        b_type(1, -16, T2, X0),     // bne t2, x0 → instr 4 (slli)
         addi(A0, X0, 0),
         ECALL,
     ]);
@@ -331,11 +333,15 @@ fn gate_coverage_extra() {
         r_type(0x33, 1, 0, T2, T2, A2),   // sllw (register W, kinds 0 + sext32)
         r_type(0x33, 5, 0, T2, T2, A2),   // srlw (kind 3 + trailing sext32)
         r_type(0x33, 5, 0x20, T2, T2, A2),// sraw (kind 2 + sext32)
-        j_type(8, T3),                 // jal t3, +2 instrs (skip one; keep ra for the jalr)
+        b_type(4, 8, T1, T2),         // blt t1, t2 (taken: -7 < 9) → skip 1
+        addi(T1, X0, 1),              // dead
+        b_type(6, 8, T2, T1),         // bltu t2, t1 (taken: 9 < -7 unsigned) → skip 1
+        addi(T1, X0, 2),              // dead
+        j_type(8, T3),                // jal t3, +2 instrs (skip one; keep ra for the jalr)
         addi(T1, X0, 99),              // (skipped)
         addi(T1, X0, 55),              // landed
         addi(T3, X0, 0),               // ret-ish: jalr x0 via commit-add
-        i_type(0x67, 0, 100, X0, RA),  // jalr x0, ra, 100 → 0x1030+100 = 0x1094 (ecall block)
+        i_type(0x67, 0, 116, X0, RA),  // jalr x0, ra, 116 → 0x1030+116 = 0x10A4 (ecall block)
         addi(A0, X0, 0),
         ECALL,
     ]);
@@ -368,4 +374,29 @@ fn trace_deterministic() {
     assert_eq!(t1.w_bits, t2.w_bits);
     assert_eq!(t1.aux.oh_rs1, t2.aux.oh_rs1);
     assert_eq!(t1.aux.inc_ram, t2.aux.inc_ram);
+}
+
+/// Long-run gate: ~2400 REAL (non-padding) cycles incl. ecall-3 tape writes
+/// every 8 iterations, exercising the retired counter, tape slots, and the
+/// pc' chain across a longer chain before halt.
+#[test]
+fn gate_long_loop() {
+    // li a7,3; li a1,4; li a0,seed; li a2,600
+    // loop: ecall(3) [emit 4 bytes]; addi a0,a0,1; addi a2,a2,-1; bne; then
+    // li a7,93; li a0,0; ecall
+    let prog = code(&[
+        addi(A7, X0, 3),
+        addi(A1, X0, 4),
+        addi(A0, X0, 0x2a),
+        addi(A2, X0, 600),
+        ECALL,               // 4: emit low 4 bytes of a0
+        addi(A0, A0, 1),     // 5
+        addi(A2, A2, -1),    // 6
+        b_type(1, -12, A2, X0),  // 7: bne a2, x0 → 4
+        addi(A7, X0, 93),
+        addi(A0, X0, 0),
+        ECALL,
+    ]);
+    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, prog)]);
+    gate("long-loop", elf);
 }
