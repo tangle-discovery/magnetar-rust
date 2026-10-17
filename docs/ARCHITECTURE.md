@@ -119,6 +119,36 @@ from transcript, check round poly degree and endpoints, final claim values.
 Deterministic: no thread scheduling may affect output; parallelism only via
 deterministic chunked reduction (fold partial sums in fixed order per chunk).
 
+## Amendment v2.1 (director, h+1): no cross-instance constraints — the state tape
+
+The paper chains CPU state across SIMD instances with the next multilinear extension
+plus a boundary sum-check (Remark 4). We replace that mechanism entirely:
+
+- The per-cycle CPU state (micro-PC, halted flag, retired-instruction counter — the
+  ONLY circuit-local chained state; registers/RAM/bytecode/tape consistency is owned
+  by the other memory arguments) is modeled as a fourth BinaryTwist instance with a
+  single memory cell (K=1, L = state bits ≈ 14+a_rom+24): p=1 read (state_in, a
+  virtual segment), 1 write (state_out, a virtual segment). The address is degenerate
+  (zero address bits): the one-hot address components and address virtualization
+  vanish; the identities reduce to a prefix-XOR over the committed `inc.state` aux
+  segment: Val(0,o,j) = M0(o) ⊕ ⊕_{j'<j} Inc(o,j').
+- `inc.state` is a DIRECT (committed) segment; the bit relation s1 enforces the
+  linear identity inc.state = state_in ⊕ state_out per bit (linear over F2).
+- M0 (public constants): micro-PC = entry, halted=0, retired=0 — verifier-evaluable.
+- FINAL-STATE BINDING: the verifier additionally checks state_T = M0 ⊕ (XOR over ALL
+  cycles of inc.state) = {halted=1, retired=R} where R ≤ N is checked against
+  --cycles. The all-cycles sum is proven by one tiny public-weight sum-check to an
+  MLE claim on inc.state (which MosaicPCS proves like every other component).
+- The circuit therefore references ONLY its own row: state_in (virtual) → transition
+  → state_out (virtual). Every SIMD instance is uniform; no boundary instance
+  special-cases; x = the 32 input bytes, identical across instances.
+- HALT rows: state_out = state_in (halted already 1, micro-PC self-loop, retired
+  unchanged) — uniform padding.
+
+Segment registry additions: virtual `state_in`, `state_out`; aux `inc.state`
+(+ `oh.state` NOT needed — degenerate). Memory lead owns this instance (call it
+BinaryTwist state, p=1); rows in docs/SOUNDNESS.md get a `state` entry.
+
 ## Witness layout registry (marith) — the shared spine
 
 One virtual cycle = one SIMD instance (C=1; q=T instances). The bit-witness W is a
@@ -132,21 +162,22 @@ virtual (uncommitted; owner discharges its claims):
 - `rs1v`,`rs2v` register read values (64b each); `rdv` register write value
 - `ram_r`       RAM word read this cycle; `ram_wa`,`ram_wv` RAM write addr/val
 - `shift_out`   shift router output word
+- `state_in`,`state_out` CPU state (micro-PC, halted, retired) read/written this cycle
 direct (committed inside G):
 - `alu`         bit-level temporaries (adders, xor/and trees, one-hot decodes)
-- `flags`       condition/halt/ecall-kind/valid bits, retired-instruction counter
+- `flags`       condition/ecall-kind/valid bits
 - `store_copy`  copy of (old RAM word, store source word) bound to the virtual
                 originals, read by BinaryRouter-stores
 - `lowbits`     the 3 low address bits of stores (+ width bits), read by R-stores
 - `tape`        bytes emitted this cycle + emission valid/len bits
-auxiliary (committed inside G, produced by memory arguments; not read by R1CS):
+auxiliary (committed inside G, produced by memory arguments; not read by R1CS
+except `inc.state`):
 - `oh.rs1`,`oh.rs2`,`oh.rd` (5b one-hot ×3), `oh.ramr`,`oh.ramw` (a_ram-bit one-hot
-  components), `inc.regs`, `inc.ram` (64b each), `oh.tape`, `inc.tape` (output tape)
-Boundary state (public initial/final binding) rides the next-multilinear-extension
-mechanism + one extra sum-check over instance coordinates (paper Remark 4): initial
-state is the all-zero registers + sp=0xfffff000 constant + entry micro-PC; final
-public state = {halted=1, retired≤N}; uniform per-instance public input
-x = 32 input bytes + zero padding (identical across instances; folded once).
+  components), `inc.regs`, `inc.ram` (64b each), `oh.tape`, `inc.tape` (output tape),
+  `inc.state` (CPU state; DIRECT-shaped aux bound to state_in/state_out by s1).
+Uniform per-instance public input x = 32 input bytes (identical across instances;
+folded once by the verifier). Initial state enters as Twist-state M0 constants;
+final state (halted, retired) binds via the all-cycles sum identity above.
 
 ## Protocol skeleton (Construction 3, adapted for a jailed verifier)
 

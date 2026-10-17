@@ -2,3 +2,6 @@
 name = "mhash"
 version.workspace = true
 edition.workspace = true
+
+[dependencies]
+mfield = { path = "../mfield" }
