@@ -625,4 +625,20 @@ mod tests {
         }
     }
 
+    /// Determinism: identical inputs produce byte-identical proofs (the layers
+    /// are purely sequential with fixed order; this pins it).
+    #[test]
+    fn proofs_are_deterministic() {
+        let l = 10usize;
+        let mut s = 0xd00d_cafeu64;
+        let g_bits = rand_bits(&mut s, 1usize << l);
+        let r: Vec<K> = (0..l).map(|_| rand_k(&mut s)).collect();
+        let v = mle_eval(&lift_bits(&g_bits), &r);
+        let mut p1 = Transcript::new("ringswitch-test");
+        let mut p2 = Transcript::new("ringswitch-test");
+        let a = prove_ringswitch(&mut p1, &g_bits, &r, v);
+        let b = prove_ringswitch(&mut p2, &g_bits, &r, v);
+        assert_eq!(a, b);
+        assert_eq!(a.to_bytes(), b.to_bytes());
+    }
 }
