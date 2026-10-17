@@ -106,6 +106,11 @@ originals, read by BinaryRouter-stores); `lowbits = addr[0..3) | width<<3`;
 
 ### 1.4 Shift kinds (EXACTLY FOUR; frozen selector math)
 
+**FROZEN (D2-rev, lead):** the selector space is 16×16 one-hots — 256
+routings, exactly four kinds, with the W forms decomposing via the sext32
+rows of the expansion table; the earlier "+48-bit widening" proposal is
+CANCELLED and must not be reintroduced.
+
 **Amount masks (RV64I spec, binding):** the 64-bit register forms SLL/SRL/SRA
 take the amount from `rs2[5:0]` (6 bits, 0..63); the W register forms
 SLLW/SRLW/SRAW take it from `rs2[4:0]` (5 bits, 0..31). Immediate forms carry
@@ -142,12 +147,13 @@ idempotent for shamt ≥ 1. The 64-bit forms use six steps (j = 0..5, tmp
 holds rs2[5:0] after the &63 mask); the W forms use five steps (j = 0..4 —
 the &31 mask zeroes tmp bit 5, so no dead step is emitted; D4/D6).
 
-Selector-pair encoding (frozen): routing index = kind(4) x amount(64) = 256
-routings; `hlo = kind*4 + (amount>>4)` (16 one-hot values), `hhi = amount &
-15` (16 one-hot values). The ROM stores each as a 16-bit one-hot pattern
-(1<<value). SHIFTI/RSEL rows carry a one-hot pair; every other class carries
-hlo=hhi=0 (all-zero = "no shift this cycle", matching paper §5.4: Qsh
-identically zero when no shift).
+Selector-pair encoding (frozen): routing index = kind(4) × amount(64) =
+4 × 64 = 256 routings (arithmetic consistent with the frozen 16×16
+selector space); `hlo = kind*4 + (amount>>4)` (16 one-hot values),
+`hhi = amount & 15` (16 one-hot values). The ROM stores each as a 16-bit
+one-hot pattern (1<<value). SHIFTI/RSEL rows carry a one-hot pair; every
+other class carries hlo=hhi=0 (all-zero = "no shift this cycle", matching
+paper §5.4: Qsh identically zero when no shift).
 
 ### 1.5 RSEL — the packed-select micro-step (frozen; D4 selector path)
 
