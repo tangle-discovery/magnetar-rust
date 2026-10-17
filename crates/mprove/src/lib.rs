@@ -8,6 +8,7 @@
 pub mod audit;
 pub mod preprocess;
 pub mod protocol3;
+pub mod memstages;
 pub mod ledger;
 pub mod protocol;
 pub mod wire;
