@@ -315,9 +315,10 @@ impl SumcheckVerifier {
         }
     }
 
-    /// Check one round: `round_poly.len() <= max_deg + 1`, the sum of the
-    /// round polynomial over this variable's boolean points equals the
-    /// running value, then sample the challenge and update.
+    /// Check one round: the round polynomial must have exactly `max_deg + 1`
+    /// monomial coefficients, the sum of the round polynomial over this
+    /// variable's boolean points must equal the running value; then sample
+    /// the challenge and update. Returns the sampled challenge.
     ///
     /// [DIV-note, char 2] The sum over the boolean points is `p(0) + p(1)`,
     /// which in coefficients is `SUM_{j >= 1} c_j` (c_0 cancels). The
@@ -331,7 +332,33 @@ impl SumcheckVerifier {
         round_poly: &[K],
         max_deg: usize,
     ) -> Result<K, SumcheckError> {
-        if round_poly.len() > max_deg + 1 {
+        self.round_with(ts, dom, round_poly, max_deg)
+    }
+
+    /// Generic-challenge variant of [`SumcheckVerifier::round`] (Amendment
+    /// v2.2 ruling 6): check the round polynomial, sample `r` from `ts`
+    /// under `dom`, fold the running claim with `r`, return `r`.
+    pub fn round_with<S: ChallengeSource>(
+        &mut self,
+        ts: &mut S,
+        dom: u32,
+        round_poly: &[K],
+        max_deg: usize,
+    ) -> Result<K, SumcheckError> {
+        self.verify_sum(round_poly, max_deg)?;
+        let r = ts.challenge_field(dom);
+        self.fold(round_poly, r);
+        Ok(r)
+    }
+
+    /// Check one round polynomial WITHOUT sampling: it must have exactly
+    /// `max_deg + 1` monomial coefficients and satisfy the sum-check
+    /// identity `p(0) + p(1) == running claim` (in coefficients,
+    /// `SUM_{j >= 1} c_j == claimed`; c_0 cancels in characteristic 2).
+    /// Split out for lockstep verifiers that sample one challenge for
+    /// several relations (ruling 6).
+    pub fn verify_sum(&self, round_poly: &[K], max_deg: usize) -> Result<(), SumcheckError> {
+        if round_poly.len() != max_deg + 1 {
             return Err(SumcheckError::DegreeTooHigh);
         }
         let mut s = K::ZERO;
@@ -341,17 +368,28 @@ impl SumcheckVerifier {
         if s != self.running {
             return Err(SumcheckError::RoundSumMismatch);
         }
-        let r = ts.challenge_field(dom);
-        let mut ev = K::ZERO;
+        Ok(())
+    }
+
+    /// Fold the running claim with an externally supplied challenge:
+    /// `running <- p(r) = SUM_j c_j r^j`; `r` is recorded in
+    /// [`SumcheckVerifier::challenges`]. Companion of [`Self::verify_sum`].
+    pub fn fold(&mut self, round_poly: &[K], r: K) {
+        let mut acc = K::ZERO;
         let mut xp = K::ONE;
         for &c in round_poly {
-            ev = ev.add(xp.mul(c));
+            acc = acc.add(xp.mul(c));
             xp = xp.mul(r);
         }
-        self.running = ev;
+        self.running = acc;
         self.challenges.push(r);
         self.rounds_left = self.rounds_left.saturating_sub(1);
-        Ok(r)
+    }
+
+    /// The current running claim (the value the next round polynomial must
+    /// sum to); starts at `claimed_sum` and becomes `p(r)` after each round.
+    pub fn running_claim(&self) -> K {
+        self.running
     }
 
     /// Closing check: the final claim rebuilt from the terminal factor
@@ -752,4 +790,63 @@ mod tests {
         let v = SumcheckVerifier::new(claimed, 0);
         v.final_check(rebuilt_final(&finals)).unwrap();
     }
+
+    /// Ruling 6 split helpers: verify_sum + fold with an external challenge
+    /// matches round_with on the same stream; running_claim/challenges track
+    /// the state; short or long round polynomials are DegreeTooHigh.
+    #[test]
+    fn verify_sum_fold_matches_round_with() {
+        let mut next = rng(0x5417_0008);
+        let vars = 5;
+        let products: Vec<Vec<Vec<K>>> = vec![vec![
+            rand_table(1 << vars, &mut next),
+            rand_table(1 << vars, &mut next),
+        ]];
+        let claimed = brute_total(&products);
+        let (rps, finals) = prove(products, &mut XorShift(0x5417_0008), DOM).unwrap();
+
+        let mut ts_a = XorShift(0x5417_0008);
+        let mut direct = SumcheckVerifier::new(claimed, vars);
+        for rp in &rps {
+            direct.round_with(&mut ts_a, DOM, rp, 2).unwrap();
+        }
+        direct.final_check(rebuilt_final(&finals)).unwrap();
+
+        // Lockstep replay: check first, then fold with the SAME challenge
+        // the direct path sampled (drawn here from a recording-free clone
+        // of the stream by re-running round_by round).
+        let mut ts_b = XorShift(0x5417_0008);
+        let mut lock = SumcheckVerifier::new(claimed, vars);
+        for rp in &rps {
+            lock.verify_sum(rp, 2).unwrap();
+            let r = ts_b.challenge_field(DOM);
+            lock.fold(rp, r);
+        }
+        assert_eq!(lock.challenges, direct.challenges);
+        assert_eq!(lock.running_claim(), direct.running_claim());
+        lock.final_check(rebuilt_final(&finals)).unwrap();
+
+        // Exact-length enforcement in both directions.
+        let mut v = SumcheckVerifier::new(claimed, vars);
+        let mut short = rps[0].clone();
+        short.pop();
+        assert_eq!(
+            v.verify_sum(&short, 2).unwrap_err(),
+            SumcheckError::DegreeTooHigh
+        );
+        let mut long = rps[0].clone();
+        long.push(K(7));
+        assert_eq!(
+            v.verify_sum(&long, 2).unwrap_err(),
+            SumcheckError::DegreeTooHigh
+        );
+        // Wrong sum still caught by the split path.
+        let mut bad = rps[0].clone();
+        bad[1] = bad[1].add(K(1));
+        assert_eq!(
+            v.verify_sum(&bad, 2).unwrap_err(),
+            SumcheckError::RoundSumMismatch
+        );
+    }
+
 }

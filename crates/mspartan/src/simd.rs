@@ -4,12 +4,11 @@
 //! base columns only, using the block-diagonal identity
 //! (I_q ⊗ M)((rinst,rrow),(u,y)) = eq(rinst,u) · M(rrow,y).
 
-use mpoly::{eq_points, mle_eval};
 use crate::r1cs::R1cs;
-use crate::sumcheck::{ScVerifier, SumcheckBuilder};
-use crate::{dom, ChallengeSource, SpartanError};
+use crate::{dom, ChallengeSource, ScBridge, SpartanError};
 use mfield::K;
-use mpoly::eq_table;
+use msumcheck::{SumcheckBuilder, SumcheckVerifier};
+use mpoly::{eq_points, eq_table, mle_eval};
 
 /// SIMD R1CS: `base` applied to q = 2^log_q instance-witness pairs.
 #[derive(Clone, Debug)]
@@ -198,12 +197,12 @@ impl SimdR1cs {
             return Err(SpartanError::BadShape);
         }
         let tau: Vec<K> = (0..n).map(|_| ts.challenge_field(dom::SIMD_TAU)).collect();
-        let mut sv = ScVerifier::new(K::ZERO);
+        let mut sv = SumcheckVerifier::new(K::ZERO, n);
         for p in &proof.outer {
-            sv.round(ts, dom::SIMD_OUTER, p, 3)?;
+            sv.round_with(&mut ScBridge { inner: ts }, dom::SIMD_OUTER, p, 3)?;
         }
         let rx = sv.challenges.clone();
-        let e = sv.claimed;
+        let e = sv.running_claim();
         let eq_tr = eq_points(&tau, &rx);
         if e != eq_tr * (proof.v[0] * proof.v[1] - proof.v[2]) {
             return Err(SpartanError::OuterTerminalMismatch);
@@ -211,12 +210,12 @@ impl SimdR1cs {
         let (rinst, rrow) = rx.split_at(self.log_q);
         let r = ts.challenge_field(dom::SIMD_R);
         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
-        let mut sv2 = ScVerifier::new(c);
+        let mut sv2 = SumcheckVerifier::new(c, self.base.log_m);
         for p in &proof.inner {
-            sv2.round(ts, dom::SIMD_INNER, p, 2)?;
+            sv2.round_with(&mut ScBridge { inner: ts }, dom::SIMD_INNER, p, 2)?;
         }
         let ry = sv2.challenges.clone();
-        let e2 = sv2.claimed;
+        let e2 = sv2.running_claim();
         // Direct base-matrix evaluations (verifier-side, O(nnz)).
         let matf = self.base.eval_m(crate::r1cs::Mat::A, rrow, &ry)
             + r * self.base.eval_m(crate::r1cs::Mat::B, rrow, &ry)

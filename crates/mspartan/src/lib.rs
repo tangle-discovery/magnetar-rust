@@ -162,68 +162,30 @@ impl SegmentLayout {
     }
 }
 
-pub(crate) mod sumcheck {
-    use mfield::K;
+/// Adapter that drives msumcheck's verifier from a mspartan challenge
+/// source (the two crates deliberately keep identically-shaped
+/// `ChallengeSource` traits; ruling 6 makes msumcheck the verifier engine).
+pub(crate) struct ScBridge<'a, S: ?Sized> {
+    pub(crate) inner: &'a mut S,
+}
 
-    pub(crate) use msumcheck::SumcheckBuilder;
-
-    /// Verifier state machine: running claim + sampled challenges.
-    pub(crate) struct ScVerifier {
-        pub claimed: K,
-        pub challenges: Vec<K>,
+impl<S: ChallengeSource + ?Sized> msumcheck::ChallengeSource for ScBridge<'_, S> {
+    fn challenge_field(&mut self, dom: u32) -> K {
+        self.inner.challenge_field(dom)
     }
+}
 
-    impl ScVerifier {
-        pub(crate) fn new(claimed: K) -> Self {
-            Self {
-                claimed,
-                challenges: Vec::new(),
+/// Sumcheck rejections map onto the Spartan error surface (the two
+/// reachable variants preserve the old ScVerifier behavior; the others are
+/// unreachable from the ported verify paths).
+impl From<msumcheck::SumcheckError> for SpartanError {
+    fn from(e: msumcheck::SumcheckError) -> Self {
+        match e {
+            msumcheck::SumcheckError::DegreeTooHigh => SpartanError::DegreeTooHigh,
+            msumcheck::SumcheckError::RoundSumMismatch => SpartanError::RoundSumMismatch,
+            msumcheck::SumcheckError::FinalMismatch | msumcheck::SumcheckError::BadShape => {
+                SpartanError::RoundSumMismatch
             }
-        }
-
-        /// Check `poly` has exactly deg+1 monomial coefficients and the
-        /// sum-check identity p(0) + p(1) == running claim. In char 2 with
-        /// p(X) = SUM c_j X^j this is SUM_{j>=1} c_j == claimed (c_0 cancels).
-        /// Mirrors msumcheck::SumcheckVerifier::round.
-        pub(crate) fn verify_sum(&self, poly: &[K], deg: usize) -> Result<(), crate::SpartanError> {
-            if poly.len() != deg + 1 {
-                return Err(crate::SpartanError::DegreeTooHigh);
-            }
-            let mut s = K::ZERO;
-            for &c in poly.iter().skip(1) {
-                s = s + c;
-            }
-            if s != self.claimed {
-                return Err(crate::SpartanError::RoundSumMismatch);
-            }
-            Ok(())
-        }
-
-        /// Fold the running claim with an externally supplied challenge:
-        /// claimed <- p(r) = SUM_j c_j r^j.
-        pub(crate) fn fold(&mut self, poly: &[K], r: K) {
-            let mut acc = K::ZERO;
-            let mut rp = K::ONE;
-            for &c in poly {
-                acc = acc + c * rp;
-                rp = rp * r;
-            }
-            self.claimed = acc;
-            self.challenges.push(r);
-        }
-
-        /// Check the round polynomial, then sample the challenge from `ts`.
-        pub(crate) fn round<S: crate::ChallengeSource>(
-            &mut self,
-            ts: &mut S,
-            dom: u32,
-            poly: &[K],
-            deg: usize,
-        ) -> Result<(), crate::SpartanError> {
-            self.verify_sum(poly, deg)?;
-            let r = ts.challenge_field(dom);
-            self.fold(poly, r);
-            Ok(())
         }
     }
 }

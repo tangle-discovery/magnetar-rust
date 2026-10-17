@@ -2,13 +2,12 @@
 //! relations (bin over F2 coefficients, fld over K) sharing one bit-valued
 //! witness W to per-segment virtual evaluation claims.
 
-use mpoly::{eq_points, mle_eval};
 use crate::r1cs::MATS;
 use crate::simd::{fold_instances, SimdR1cs};
-use crate::sumcheck::{ScVerifier, SumcheckBuilder};
-use crate::{dom, ChallengeSource, SegmentLayout, SpartanError, VirtualClaim};
+use crate::{dom, ChallengeSource, ScBridge, SegmentLayout, SpartanError, VirtualClaim};
 use mfield::K;
-use mpoly::eq_table;
+use msumcheck::{SumcheckBuilder, SumcheckVerifier};
+use mpoly::{eq_points, eq_table, mle_eval};
 
 /// The two relations. Bin = F2-coefficient relation over witness bits;
 /// fld = K-coefficient relation (packing rows).
@@ -245,7 +244,10 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
         .map(|_| ts.challenge_field(dom::VS_TAU_FLD))
         .collect();
     // Lockstep outer rounds.
-    let mut sv = [ScVerifier::new(K::ZERO), ScVerifier::new(K::ZERO)];
+    let mut sv = [
+        SumcheckVerifier::new(K::ZERO, n),
+        SumcheckVerifier::new(K::ZERO, n),
+    ];
     let mut rinst: Vec<K> = Vec::with_capacity(s);
     let mut rrow: [Vec<K>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
     for i in 0..n {
@@ -269,7 +271,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     for (t, tau) in [(0usize, &tau_bin), (1usize, &tau_fld)] {
         let mut rx = rinst.clone();
         rx.extend_from_slice(&rrow[t]);
-        let e = sv[t].claimed;
+        let e = sv[t].running_claim();
         let eq_tr = eq_points(tau, &rx);
         if e != eq_tr * (proof.v[t][0] * proof.v[t][1] - proof.v[t][2]) {
             return Err(SpartanError::OuterTerminalMismatch);
@@ -289,12 +291,12 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
         }
     }
     // Step 4: inner sum-check.
-    let mut sv2 = ScVerifier::new(vstar);
+    let mut sv2 = SumcheckVerifier::new(vstar, log_m);
     for p in &proof.inner {
-        sv2.round(ts, dom::VS_INNER, p, 2)?;
+        sv2.round_with(&mut ScBridge { inner: ts }, dom::VS_INNER, p, 2)?;
     }
     let ry = sv2.challenges.clone();
-    let e2 = sv2.claimed;
+    let e2 = sv2.running_claim();
     let rcol = &ry[1..];
     let mut matf = K::ZERO;
     for t in [Rel::Bin, Rel::Fld] {

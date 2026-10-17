@@ -2,11 +2,10 @@
 //! reduction with an outer sum-check over rows and an inner sum-check over
 //! columns.
 
-use mpoly::{eq_points, mle_eval};
-use crate::sumcheck::{ScVerifier, SumcheckBuilder};
-use crate::{dom, ChallengeSource, SpartanError};
+use crate::{dom, ChallengeSource, ScBridge, SpartanError};
 use mfield::K;
-use mpoly::eq_table;
+use msumcheck::{SumcheckBuilder, SumcheckVerifier};
+use mpoly::{eq_points, eq_table, mle_eval};
 
 /// Which constraint matrix.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -247,12 +246,12 @@ impl R1cs {
         let tau: Vec<K> = (0..log_m)
             .map(|_| ts.challenge_field(dom::SPARTAN_TAU))
             .collect();
-        let mut sv = ScVerifier::new(K::ZERO);
+        let mut sv = SumcheckVerifier::new(K::ZERO, log_m);
         for p in &proof.outer {
-            sv.round(ts, dom::SPARTAN_OUTER, p, 3)?;
+            sv.round_with(&mut ScBridge { inner: ts }, dom::SPARTAN_OUTER, p, 3)?;
         }
         let rx = sv.challenges.clone();
-        let e = sv.claimed;
+        let e = sv.running_claim();
         // Step 3: e = eq(tau, rx) * (vA*vB - vC).
         let eq_tr = eq_points(&tau, &rx);
         if e != eq_tr * (proof.v[0] * proof.v[1] - proof.v[2]) {
@@ -260,12 +259,12 @@ impl R1cs {
         }
         let r = ts.challenge_field(dom::SPARTAN_R);
         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
-        let mut sv2 = ScVerifier::new(c);
+        let mut sv2 = SumcheckVerifier::new(c, log_m);
         for p in &proof.inner {
-            sv2.round(ts, dom::SPARTAN_INNER, p, 2)?;
+            sv2.round_with(&mut ScBridge { inner: ts }, dom::SPARTAN_INNER, p, 2)?;
         }
         let ry = sv2.challenges.clone();
-        let e2 = sv2.claimed;
+        let e2 = sv2.running_claim();
         // Step 6 identity: e' = (A + r*B + r^2*C)(rx,ry) * z(ry) with
         // z(ry) = (1-ry[0])*vw + ry[0]*(1,x)(ry[1..]).
         let matf = self.eval_m(Mat::A, &rx, &ry)
