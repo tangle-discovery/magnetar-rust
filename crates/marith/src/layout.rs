@@ -116,6 +116,15 @@ pub enum AuxId {
 }
 
 impl SegId {
+    /// Stable numeric code (registry order index) — the mapping core's
+    /// `mpoly::PolyId::Segment(u32)` consumes ([DIV-note] in mpoly).
+    pub fn code(self) -> u32 {
+        Self::ORDER.iter().position(|&s| s == self).unwrap_or(usize::MAX) as u32
+    }
+    /// Inverse of `code`.
+    pub fn from_code(c: u32) -> Option<SegId> {
+        Self::ORDER.get(c as usize).copied()
+    }
     /// Registry order (ARCHITECTURE lists virtual first, then direct).
     pub const ORDER: [SegId; 14] = [
         SegId::Pc,
@@ -154,6 +163,13 @@ impl SegId {
 }
 
 impl AuxId {
+    /// Stable numeric code (registry order index) for claim plumbing.
+    pub fn code(self) -> u32 {
+        Self::ORDER.iter().position(|&a| a == self).unwrap_or(usize::MAX) as u32
+    }
+    pub fn from_code(c: u32) -> Option<AuxId> {
+        Self::ORDER.get(c as usize).copied()
+    }
     /// Registry order.
     pub const ORDER: [AuxId; 9] = [
         AuxId::OhRs1,
