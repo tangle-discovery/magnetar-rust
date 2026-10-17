@@ -5,6 +5,7 @@ edition.workspace = true
 
 [dependencies]
 mfield = { path = "../mfield" }
+mhash = { path = "../mhash" }
 
 [dev-dependencies]
 mpoly = { path = "../mpoly" }

@@ -73,6 +73,7 @@ name = "msumcheck"
 version = "0.1.0"
 dependencies = [
  "mfield",
+ "mhash",
  "mpoly",
 ]
 

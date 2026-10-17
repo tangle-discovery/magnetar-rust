@@ -14,6 +14,7 @@
 use mfield::K;
 
 pub mod parallel;
+pub mod f256;
 use parallel::{par_bind_chunks, par_fill};
 
 /// Fiat-Shamir challenge source (stand-in for `mhash::Transcript` until it
