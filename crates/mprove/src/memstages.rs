@@ -277,14 +277,27 @@ pub struct ScSpec {
 
 #[derive(Clone)]
 pub struct ScProof {
-    pub rounds: Vec<Vec<K>>,
-    pub finals: Vec<K>,
+    // D6: the msumcheck engine is F256; the stage's claim tuples stay K and
+    // are projected at the engine boundary (VS/tape claims are K-valued).
+    pub rounds: Vec<Vec<mfield::tower256::F256>>,
+    pub finals: Vec<mfield::tower256::F256>,
+}
+
+fn f256(x: K) -> mfield::tower256::F256 {
+    mfield::tower256::F256::from_k(x)
+}
+
+fn k_of(x: mfield::tower256::F256) -> K {
+    x.to_k().expect("stage claims embed K canonically")
 }
 
 pub struct TsBridge<'a>(pub &'a mut Transcript);
 impl msumcheck::ChallengeSource for TsBridge<'_> {
     fn challenge_field(&mut self, domv: u32) -> K {
         self.0.challenge_field(domv)
+    }
+    fn challenge_field256(&mut self, domv: u32) -> mfield::tower256::F256 {
+        self.0.challenge_field256(domv)
     }
 }
 
@@ -312,8 +325,9 @@ pub fn sc_prove(
                 .collect();
             panic!("sumcheck prove ({} vars): {e:?} factor lens {lens:?}", spec.num_vars)
         });
-    let flat: Vec<K> = finals.iter().flatten().copied().collect();
-    let rho = rec.chal.clone();
+    let flat: Vec<mfield::tower256::F256> = finals.iter().flatten().copied().collect();
+    let rho256 = rec.chal.clone();
+    let rho: Vec<K> = rho256.iter().map(|&x| k_of(x)).collect();
     let mut claims = Vec::new();
     let mut fi = 0usize;
     for prod in &spec.products {
@@ -321,10 +335,10 @@ pub fn sc_prove(
             match &f.kind {
                 FacKind::Base(code, pos) => {
                     let pt: Vec<K> = pos.iter().map(|&p| rho[p]).collect();
-                    claims.push((*code, pt, flat[fi]));
+                    claims.push((*code, pt, k_of(flat[fi])));
                 }
                 FacKind::Rom => {
-                    claims.push((999, rho.clone(), flat[fi]));
+                    claims.push((999, rho.clone(), k_of(flat[fi])));
                 }
                 _ => {}
             }
@@ -337,12 +351,15 @@ pub fn sc_prove(
 /// Bridge that records the challenges it draws (prover-side claim points).
 pub struct RecordingBridge<'a> {
     pub ts: &'a mut Transcript,
-    pub chal: Vec<K>,
+    pub chal: Vec<mfield::tower256::F256>,
     pub dom: u32,
 }
 impl msumcheck::ChallengeSource for RecordingBridge<'_> {
     fn challenge_field(&mut self, domv: u32) -> K {
-        let v = self.ts.challenge_field(domv);
+        self.ts.challenge_field(domv)
+    }
+    fn challenge_field256(&mut self, domv: u32) -> mfield::tower256::F256 {
+        let v = self.ts.challenge_field256(domv);
         if domv == self.dom {
             self.chal.push(v);
         }
@@ -372,11 +389,14 @@ pub fn sc_verify(
             proof.finals.len()
         ));
     }
-    let mut rebuilt = K::ZERO;
+    let mut rebuilt = mfield::tower256::F256::ZERO;
     let mut fi = 0usize;
     let mut base_occ: Vec<(u32, Vec<usize>, usize)> = Vec::new(); // (code, pos, flat idx)
     for prod in spec_kinds {
-        let mut acc = K::ONE;
+        let mut acc = mfield::tower256::F256::ZERO;
+        for prod in std::iter::once(prod) {
+            acc = mfield::tower256::F256::ONE;
+        }
         for k in prod {
             let v = proof.finals[fi];
             if let FacKind::Base(code, pos) = k {
@@ -390,8 +410,8 @@ pub fn sc_verify(
         }
         rebuilt = rebuilt + acc;
     }
-    let rho = msumcheck::verify(
-        claim,
+    let rho256 = msumcheck::verify(
+        f256(claim),
         &proof.rounds,
         max_deg,
         rebuilt,
@@ -399,6 +419,7 @@ pub fn sc_verify(
         domv,
     )
     .map_err(|e| format!("sumcheck: {e:?}"))?;
+    let rho: Vec<K> = rho256.iter().map(|&x| k_of(x)).collect();
     // Public finals: fold the verifier table at rho.
     let mut pi = 0usize;
     let mut fj = 0usize;
@@ -409,7 +430,7 @@ pub fn sc_verify(
             if matches!(k, FacKind::Public) {
                 let tab = &public_tabs[pi];
                 pi += 1;
-                if mle_eval(tab, &rho) != v {
+                if mle_eval(tab, &rho) != k_of(v) {
                     return Err(format!(
                         "public factor final mismatch (public #{pi}, tab len {}, rho {})",
                         tab.len(),
@@ -423,7 +444,7 @@ pub fn sc_verify(
         .into_iter()
         .map(|(code, pos, idx)| {
             let pt: Vec<K> = pos.iter().map(|&p| rho[p]).collect();
-            (code, pt, proof.finals[idx])
+            (code, pt, k_of(proof.finals[idx]))
         })
         .collect();
     Ok((rho, claims))
@@ -1205,27 +1226,41 @@ pub fn q8_public_mle(output: &[u8], log_l2: u32, pt: &[K]) -> K {
 // ---- codec ----
 
 pub fn sc_to_bytes(sc: &ScProof) -> Vec<u8> {
+    // D6: 32-byte canonical F256 framing.
     let mut b = Vec::new();
     put_u32(&mut b, sc.rounds.len() as u32);
     for r in &sc.rounds {
         put_u32(&mut b, r.len() as u32);
-        put_fields(&mut b, r);
+        for x in r {
+            b.extend_from_slice(&x.canonical_bytes());
+        }
     }
     put_u32(&mut b, sc.finals.len() as u32);
-    put_fields(&mut b, &sc.finals);
+    for x in &sc.finals {
+        b.extend_from_slice(&x.canonical_bytes());
+    }
     b
 }
 
 pub fn sc_from_bytes(bytes: &[u8]) -> Result<ScProof, String> {
     let mut sr = SectionReader::new(bytes);
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
-    let mut rounds = Vec::with_capacity(n);
+    let mut rounds = Vec::new();
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
-        rounds.push(sr.fields(m).map_err(|e| e.to_string())?);
+        let mut r = Vec::new();
+        for _ in 0..m {
+            let raw = sr.take(32).map_err(|e| e.to_string())?;
+            r.push(mfield::tower256::F256::from_canonical_bytes(raw.try_into().unwrap()));
+        }
+        rounds.push(r);
     }
     let m = sr.u32().map_err(|e| e.to_string())? as usize;
-    let finals = sr.fields(m).map_err(|e| e.to_string())?;
+    let mut finals = Vec::new();
+    for _ in 0..m {
+        let raw = sr.take(32).map_err(|e| e.to_string())?;
+        finals.push(mfield::tower256::F256::from_canonical_bytes(raw.try_into().unwrap()));
+    }
     if !sr.done() {
         return Err("trailing bytes in sumcheck".into());
     }
@@ -2128,7 +2163,7 @@ mod shout_tests {
         // Tamper: flip a byte in sc0 rounds.
         let mut bad = proof.clone();
         if let Some(r) = bad.scs[0].rounds.first_mut() {
-            r[0] = r[0] + K::ONE;
+            r[0] = r[0] + mfield::tower256::F256::ONE;
         }
         let mut tv2 = Transcript::new("magnetar-m3-shout");
         assert!(

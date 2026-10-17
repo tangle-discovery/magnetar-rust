@@ -149,6 +149,9 @@ pub fn vs_claim_to_component(
     log_t: u32,
     claim: &mpoly::VirtualClaim,
 ) -> Result<(usize, Vec<K>, K), String> {
+    // D6: VirtualClaim is F256; the PCS still works over K, so points and
+    // values are projected back through the canonical embedding (VS claims
+    // are K-valued).
     let code = match claim.poly {
         PolyId::Segment(c) => c,
         other => return Err(format!("not a segment claim: {other:?}")),
@@ -158,12 +161,16 @@ pub fn vs_claim_to_component(
         .position(|&c| c == code)
         .ok_or_else(|| format!("segment code {code} not a real component"))?;
     let s = log_t as usize;
-    let rinst = &claim.point[..s];
-    let rcol = &claim.point[s..];
+    let proj = |x: &mfield::tower256::F256| -> K {
+        x.to_k().expect("VS claims embed K canonically")
+    };
+    let rinst: Vec<K> = claim.point[..s].iter().map(proj).collect();
+    let rcol: Vec<K> = claim.point[s..].iter().map(proj).collect();
     let mut r = Vec::with_capacity(claim.point.len());
-    r.extend_from_slice(rcol);
-    r.extend_from_slice(rinst);
-    Ok((i, r, claim.value))
+    r.extend_from_slice(&rcol);
+    r.extend_from_slice(&rinst);
+    let v = proj(&claim.value);
+    Ok((i, r, v))
 }
 
 /// The full PCS argument payload (SECTION_MOSAIC body).

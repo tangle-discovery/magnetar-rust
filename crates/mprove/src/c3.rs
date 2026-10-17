@@ -488,7 +488,10 @@ mod claim_audit {
                 let s = sys.log_t as usize;
                 let mut pt = c.point[s..].to_vec();
                 pt.extend_from_slice(&c.point[..s]);
-                claims.push((i, pt, c.value));
+                // D6: project the F256 claim back to K (claims are K-valued).
+                let v = c.value.to_k().expect("K-valued");
+                let ptk: Vec<mfield::K> = pt.iter().map(|&x| x.to_k().expect("K-valued")).collect();
+                claims.push((i, ptk, v));
             }
         }
         for &(code, ref pt, v) in &tape_claims {

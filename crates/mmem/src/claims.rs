@@ -73,8 +73,9 @@ pub fn to_virtual_claim(
 ) -> mpoly::VirtualClaim {
     mpoly::VirtualClaim {
         poly: shape.to_poly_id(),
-        point: point.iter().map(|&x| mfield::K(x)).collect(),
-        value: mfield::K(value),
+        // D6: mpoly claims are F256; the stub K embeds canonically.
+        point: point.iter().map(|&x| mfield::tower256::F256::from_k(mfield::K(x))).collect(),
+        value: mfield::tower256::F256::from_k(mfield::K(value)),
     }
 }
 
