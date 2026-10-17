@@ -32,6 +32,11 @@ pub struct StepRecord {
     pub ram_r: u64,
     pub ram_wa: u32,
     pub ram_wv: u64,
+    /// D5 witness (JALR-COMMIT rows only): the in-row computed dynamic
+    /// fetch target `(rs1v + imm) & !1`, computed in u64 and faulted
+    /// (FetchOutsideImem) if it reaches 2^32 before truncation — the key
+    /// of the by-pc Shout lookup (docs §1.8). 0 on every other row.
+    pub eff_pc: u32,
     /// BinaryRouter shift output (the row's fixed routing applied to rs1v).
     pub shift_out: u64,
     pub taken: bool,
@@ -65,6 +70,7 @@ impl StepRecord {
             ram_r: 0,
             ram_wa: 0,
             ram_wv: 0,
+            eff_pc: 0,
             shift_out: 0,
             taken: false,
             halted: false,
@@ -370,7 +376,15 @@ impl<'a> Cpu<'a> {
                 }
                 jalr_sub::COMMIT_SEL => {
                     let t = self.read(rs1); // rs1-field = the t register (rd)
-                    let target = (t & !1u64) as u32;
+                    let tgt64 = t & !1u64;
+                    // 64-bit-safe dynamic target (D5, AUIPC ruling): fault
+                    // instead of truncating — a target at or above 2^32 is
+                    // outside the addressable image.
+                    if tgt64 >= 1u64 << 32 {
+                        return Err(Fault::FetchOutsideImem { pc: tgt64 as u32 });
+                    }
+                    let target = tgt64 as u32;
+                    rec.eff_pc = target;
                     let link = row.pc as u64 + 4;
                     rec.rdv = link;
                     self.write(rd, link);
@@ -379,8 +393,13 @@ impl<'a> Cpu<'a> {
                 }
                 _ => {
                     // COMMIT_ADD (rd = x0): recompute from the original base.
-                    let target =
-                        (self.read(rs1).wrapping_add(imm as u64) & !1u64) as u32;
+                    let tgt64 =
+                        self.read(rs1).wrapping_add(imm as u64) & !1u64;
+                    if tgt64 >= 1u64 << 32 {
+                        return Err(Fault::FetchOutsideImem { pc: tgt64 as u32 });
+                    }
+                    let target = tgt64 as u32;
+                    rec.eff_pc = target;
                     rec.taken = true;
                     next_opt = Some(self.fetch_target(target)?);
                 }

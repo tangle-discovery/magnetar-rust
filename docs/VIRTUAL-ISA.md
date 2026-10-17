@@ -2,7 +2,8 @@
 
 Owner: vm-rom. Status: M1 draft, frozen for the ROM row schema; amended by
 D4 (64-cell register file, tmp = cell 32; selector via tmp; sel_snap
-dropped; register fields 6-bit). This document
+dropped; register fields 6-bit) and D5 (is_block_head MSB; JALR eff_pc
+witness + the gated by-pc Shout instance). This document
 binds (a) the virtual instruction classes and their exact semantics, (b) the
 ROM row bit layout, (c) the complete expansion table for RV64I, (d) the
 micro-pc assignment algorithm, (e) a worked example. `mvm::virt`,
@@ -105,6 +106,11 @@ originals, read by BinaryRouter-stores); `lowbits = addr[0..3) | width<<3`;
 
 ### 1.4 Shift kinds (EXACTLY FOUR; frozen selector math)
 
+**FROZEN (D2-rev, lead):** the selector space is 16×16 one-hots — 256
+routings, exactly four kinds, with the W forms decomposing via the sext32
+rows of the expansion table; the earlier "+48-bit widening" proposal is
+CANCELLED and must not be reintroduced.
+
 **Amount masks (RV64I spec, binding):** the 64-bit register forms SLL/SRL/SRA
 take the amount from `rs2[5:0]` (6 bits, 0..63); the W register forms
 SLLW/SRLW/SRAW take it from `rs2[4:0]` (5 bits, 0..31). Immediate forms carry
@@ -141,12 +147,13 @@ idempotent for shamt ≥ 1. The 64-bit forms use six steps (j = 0..5, tmp
 holds rs2[5:0] after the &63 mask); the W forms use five steps (j = 0..4 —
 the &31 mask zeroes tmp bit 5, so no dead step is emitted; D4/D6).
 
-Selector-pair encoding (frozen): routing index = kind(4) x amount(64) = 256
-routings; `hlo = kind*4 + (amount>>4)` (16 one-hot values), `hhi = amount &
-15` (16 one-hot values). The ROM stores each as a 16-bit one-hot pattern
-(1<<value). SHIFTI/RSEL rows carry a one-hot pair; every other class carries
-hlo=hhi=0 (all-zero = "no shift this cycle", matching paper §5.4: Qsh
-identically zero when no shift).
+Selector-pair encoding (frozen): routing index = kind(4) × amount(64) =
+4 × 64 = 256 routings (arithmetic consistent with the frozen 16×16
+selector space); `hlo = kind*4 + (amount>>4)` (16 one-hot values),
+`hhi = amount & 15` (16 one-hot values). The ROM stores each as a 16-bit
+one-hot pattern (1<<value). SHIFTI/RSEL rows carry a one-hot pair; every
+other class carries hlo=hhi=0 (all-zero = "no shift this cycle", matching
+paper §5.4: Qsh identically zero when no shift).
 
 ### 1.5 RSEL — the packed-select micro-step (frozen; D4 selector path)
 
@@ -232,15 +239,35 @@ npc_notTaken = map[pc+4].
 
 Why two commit variants: the pair must flow t from COMPUTE to COMMIT through
 the register file; the only boundary-safe slot is rd (its final value is the
-link pc+4). When rd = x0 the COMPUTE write is discarded, so COMMIT re-reads
-the untouched rs1 and re-adds imm (one extra adder use; no extra row).
+link pc+4). When rd = x0 the COMPUTE write is discarded (lands in tmp, D4),
+so COMMIT re-reads the untouched rs1 and re-adds imm (one extra adder use;
+no extra row).
+
+`eff_pc` witness (D5, binding): every JALR-COMMIT row's StepRecord carries
+`eff_pc` = the in-row computed dynamic target `(rs1v + imm) & !1` —
+COMMIT_SEL computes it from the stored t (rs1v), COMMIT_ADD re-adds imm to
+the original base. The computation is 64-bit-safe per the AUIPC ruling: it
+is done in u64, and a target ≥ 2^32 faults `Fetch::FetchOutsideImem`
+BEFORE any truncation (a truncating wrap could alias a valid in-image pc —
+unsound); a target < 2^32 that is misaligned (bit 1 set after the !1
+mask) faults `Fetch::FetchMisaligned` and one outside IMEM faults
+`Fetch::FetchOutsideImem`, both via the normal fetch validation. The
+RESOLVED next micro-pc (map[eff_pc]) is not a row field: it goes to
+state_out.micro_pc of the executing cycle.
 
 Runtime validity of the dynamic target: pc' must be 4-aligned and inside an
 X segment (i.e. in the pc→micro-pc map); otherwise the executor faults
-`FetchMisaligned` / `Fault::FetchOutsideImem`. Circuit note Q2: the dynamic
-lookup map[pc'] is realized by the Shout one-hot fetch machinery (an extra
-bytecode-table query on the imem-address column); coordination with the
-memory worker is recorded in the questions page.
+`FetchMisaligned` / `Fault::FetchOutsideImem`. Circuit realization of the
+dynamic lookup map[pc'] (D5, memory-lead-owned): a GATED BY-PC Shout
+instance — a one-hot selection over the ROM rows keyed on the pc column.
+The instance is gated to JALR-COMMIT cycles (the gate is the row's
+class ∧ jalr_sub ≠ COMPUTE flag); the selected row must satisfy
+`pc_col == eff_pc'` (32-bit equality with the cycle's eff_pc witness);
+`state_out.npc` = the selected row's index (which IS map[eff_pc], a block
+head by construction); and the selected row's `is_block_head` column reads
+1 — the D5 flag exists precisely so this instance can prove it landed on
+a block head. Coordination with the memory worker is recorded in the
+questions page (Q2 resolved by this instance).
 
 ### 1.9 ECALL (1 row)
 
@@ -275,13 +302,14 @@ execution: faults cannot be proven).
 
 ## 2. ROM row bit layout
 
-Fixed width W_row = 177 + 2·a_rom bits (a_rom = log2 of the padded row
+Fixed width W_row = 178 + 2·a_rom bits (a_rom = log2 of the padded row
 count). D4 widened the register fields from 5 to 6 bits (cell indices) and
-dropped the former sel_snap bit (its role is covered by the tmp cell); the
-derived formula below follows mechanically from the field table — the
-task's provisional "179/180 + 2·a_rom" figures are inconsistent with these
-binding ranges (175 + 3 − 1 = 177; see the vm questions page). Fields,
-LSB-first, bit ranges [lo, hi):
+dropped the former sel_snap bit (its role is covered by the tmp cell); D5
+adds the 1-bit is_block_head MSB. The derived formula below follows
+mechanically from the field table — the task's provisional "179/180 +
+2·a_rom" figures are inconsistent with these binding ranges (175 + 3 − 1
++ 1 = 178; see the vm questions page). Fields, LSB-first, bit ranges
+[lo, hi):
 
 | range              | width    | field |
 |--------------------|----------|-------|
@@ -301,6 +329,7 @@ LSB-first, bit ranges [lo, hi):
 | [142+2a, 144+2a)   | 2        | jalr_sub (0 compute, 1 commit-sel, 2 commit-add) |
 | [144+2a, 145+2a)   | 1        | retire (last row of an RV64I block) |
 | [145+2a, 177+2a)   | 32       | pc — RV64I byte address of the source instruction (AUIPC/JAL/JALR-link data; also the JALR dynamic-lookup key column) |
+| [177+2a, 178+2a)   | 1        | is_block_head (D5) — 1 on the FIRST row of every RV64I instruction's block; 0 elsewhere (never on PAD/HALT) |
 
 `is_halt` is the class-one-hot bit 12 (exposed as its own RomCol). Unused
 fields of a class are ZERO (canonical): e.g. an ALU row has width=0,
@@ -310,7 +339,7 @@ name a reserved cell (33..63), and rd never names 32 (rd=x0 writes route
 to cell 32 by convention); both are ROM self-check errors.
 
 Row width formula: W_row(a) = 16 + 3·6 + 64 + 2a + 2·16 + 2 + 4 + 3 + 3
-+ 2 + 1 + 32 = 177 + 2a.
++ 2 + 1 + 32 + 1 = 178 + 2a.
 
 ## 3. Complete expansion table (every RV64I mnemonic)
 
@@ -356,8 +385,9 @@ reserved cell (33..63).
    `off + 4 ≤ len`; decode each word (any invalid word ⇒ `ExpansionError`:
    the program is not a conforming RV64I image).
 2. Append each instruction's block rows in decode order; block b occupies
-   micro-pcs [m_b, m_b + len_b); `map[pc_b] = m_b`. Blocks are dense: m_{b+1}
-   = m_b + len_b. Zero rows are skipped (no gaps).
+   micro-pcs [m_b, m_b + len_b); `map[pc_b] = m_b`. The first row of every
+   block carries `is_block_head = 1` (D5); PAD/HALT rows never do. Blocks
+   are dense: m_{b+1} = m_b + len_b. Zero rows are skipped (no gaps).
 3. `entry_micro_pc = map[entry]`; entry must be 4-aligned, inside an X
    segment, and decoded (else `ExpansionError`).
 4. npc resolution: `npc(pc) = map[pc]` when pc is a decoded in-X word; else
@@ -442,7 +472,8 @@ Per virtual cycle the micro-executor emits `StepRecord`
 (`mvm::micro`): micro_pc, row, rs1_idx, rs2_idx, rd_idx (the 6-bit cell
 indices the row actually uses, 0..63 — D4; they mirror the row's
 rd/rs1/rs2 fields so 6-bit one-hots bind 1:1 to the ROM columns), rs1v,
-rs2v, rdv, ram_r, ram_wa, ram_wv, shift_out, taken, halted, ecall_kind
+rs2v, rdv, ram_r, ram_wa, ram_wv, eff_pc (D5: the JALR-COMMIT dynamic
+target witness; 0 elsewhere), shift_out, taken, halted, ecall_kind
 (0 none, 1,2,3, 93), store_en, store_copy, lowbits, tape_val, tape_len,
 retired (after the cycle).
 These map 1:1 onto the virtual/direct segments of the witness registry in
@@ -454,4 +485,5 @@ decoded ROM columns via Shout).
 Open circuit items (tracked in the vm questions page, not blockers):
 Q1 RESOLVED by D4 (the selector snapshot became the tmp cell — a normal
 same-row read through the rs2 port; no cross-row constraint remains);
-Q2 dynamic JALR target lookup.
+Q2 RESOLVED by D5 (the gated by-pc Shout instance of §1.8, memory-lead
+owned).
