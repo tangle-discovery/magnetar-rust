@@ -1,17 +1,18 @@
 //! mpcs::rs — additive FFT / Reed–Solomon over the tower domains (design §2).
 //!
-//! Forward transform (`fft_eval`): Gao–Mateer-style descent over the stable tower
-//! basis. P(X) = Q(X^2) + X R(X^2) (Taylor split by monomial parity); since
-//! squaring preserves cosets of V_k, the halves are recovered by evaluating the
-//! split polys on offset/squared cosets and reindexing with the Frobenius
-//! permutation tables `tower::pi`. Correctness is pinned by tests against naive
-//! polynomial evaluation.
+//! Both transforms use the **g-split descent** over the subspace chain
+//! V_0 ⊂ V_1 ⊂ …: write P = A + g_{k-1}·B (g the linearized vanishing
+//! polynomial, division is a triangular pass with no inversions). Then
+//! values(P on V_k) = values(A on V_{k-1}) ++ values(C on V_{k-1}) with
+//! C = A(X+τ) + g_{k-1}(τ)·B(X+τ), because g_{k-1} is linearized and vanishes
+//! on V_{k-1}. Interpolation inverts the same step: B(X+τ) is recovered from
+//! C and a Taylor shift of A, so no coset evaluations are needed anywhere.
+//! Cost O(2^k · k) field operations per transform (plus the O(2^k k) Taylor
+//! shifts), versus O(2^k k^2)/O(4^k)-style for the earlier forms.
 //!
-//! Interpolation (`fft_interp`): DIVIDE & CONQUER fallback, O(2^k k^2) — the
-//! spec-sanctioned fallback (design §2): P = A + g_{k-1} D with the coset
-//! difference handled through `poly_shift` (an involution) and the linearized
-//! vanishing polynomial. TODO(transposed): the transposed linear-circuit
-//! interpolation resisted a focused attempt; this ships the D&C form.
+//! Reference implementations kept for tests: the Gao–Mateer-style 4-way Taylor
+//! descent (`eval_deg`) and the divide & conquer interpolation
+//! (`fft_interp_dc`), the spec-sanctioned fallback (design §2).
 
 use mfield::K;
 use std::sync::OnceLock;
@@ -45,6 +46,135 @@ pub(crate) fn poly_shift(c: &mut [K], s: K) {
         // even' = Q_s + s * R_s ; odd' = R_s
         c[2 * j] = c[2 * j] + c[2 * j + 1].mul(s);
     }
+}
+
+// ---------------- g-split subspace transforms ----------------
+
+/// Cached (g_k(tau_k), g_k(tau_k)^{-1}) = (W_{k+1}/W_k, its inverse).
+fn gtau_tables() -> &'static Vec<(K, K)> {
+    static T: OnceLock<Vec<(K, K)>> = OnceLock::new();
+    T.get_or_init(|| {
+        (0..127u32)
+            .map(|k| {
+                let g = tower::w_const(k + 1).mul(tower::w_const(k).inv());
+                (g, g.inv())
+            })
+            .collect()
+    })
+}
+
+/// Split P (coefficients, len 2^d, d >= 1) into (A, B) with
+/// P = A + g_{d-1} * B and deg A, deg B < 2^{d-1}.
+///
+/// g_{d-1} = sum_j gamma_j X^{2^j} is monic with leading term X^{2^{d-1}},
+/// so matching the top coefficient block of P solves B by descending
+/// substitution (each unknown appears once with coefficient 1), and A then
+/// follows from the low block. O(2^d · d) additions/multiplications, no
+/// inversions.
+pub(crate) fn divide_g(c: &[K]) -> (Vec<K>, Vec<K>) {
+    let n = c.len();
+    assert!(n.is_power_of_two() && n >= 2, "divide_g needs a power-of-two length");
+    let d = n.trailing_zeros() as usize;
+    let h = n / 2;
+    let g = tower::g_sparse(d as u32 - 1);
+    debug_assert_eq!(g.last().map(|&(j, _)| j + 1), Some(d as u32), "g must be monic");
+    // g*B[i] = sum_j gamma_j * B[i - 2^j] (B out of range is zero).
+    let mut b = vec![K::ZERO; h];
+    for t in (0..h).rev() {
+        // coefficient i = h + t of P: B[t] (gamma = 1, j = d-1) plus terms
+        // B[h + t - 2^j] with 2^j > t (indices > t: descending solve).
+        let mut acc = c[h + t];
+        for &(j, gamma) in g {
+            let shift = 1usize << j;
+            if shift <= t || j as usize + 1 == d {
+                continue;
+            }
+            acc = acc + gamma.mul(b[h + t - shift]);
+        }
+        b[t] = acc;
+    }
+    let mut a = vec![K::ZERO; h];
+    for (i, ai) in a.iter_mut().enumerate() {
+        let mut acc = c[i];
+        for &(j, gamma) in g {
+            let shift = 1usize << j;
+            if shift > i {
+                break;
+            }
+            acc = acc + gamma.mul(b[i - shift]);
+        }
+        *ai = acc;
+    }
+    (a, b)
+}
+
+/// Values of P (coefficients c, deg < 2^d with d = log2(c.len()), d <= dom)
+/// over the subspace V_dom, in V-index order.
+pub(crate) fn eval_subspace(c: &[K], dom: u32) -> Vec<K> {
+    assert!(c.len().is_power_of_two());
+    let d = c.len().trailing_zeros();
+    assert!(d <= dom, "degree bound exceeds domain");
+    if c.len() == 1 {
+        return vec![c[0]; 1usize << dom];
+    }
+    if d < dom {
+        // Pure domain split: V_dom = V_{dom-1} ++ (tau_{dom-1} + V_{dom-1});
+        // the coset half is the shifted polynomial on V_{dom-1}.
+        let mut shifted = c.to_vec();
+        poly_shift(&mut shifted, tower::tau(dom - 1));
+        let mut out = eval_subspace(c, dom - 1);
+        out.extend_from_slice(&eval_subspace(&shifted, dom - 1));
+        return out;
+    }
+    // d == dom: g-split descent.
+    let (a, b) = divide_g(c);
+    let tau = tower::tau(dom - 1);
+    let (gtv, _) = gtau_tables()[dom as usize - 1];
+    let mut bt = b;
+    poly_shift(&mut bt, tau);
+    let mut cshift = a.clone();
+    poly_shift(&mut cshift, tau);
+    // C = A(X+tau) + g_{dom-1}(tau) * B(X+tau), deg < 2^{dom-1}.
+    for (cc, bb) in cshift.iter_mut().zip(bt.iter()) {
+        *cc = *cc + gtv.mul(*bb);
+    }
+    let mut out = eval_subspace(&a, dom - 1);
+    out.extend_from_slice(&eval_subspace(&cshift, dom - 1));
+    out
+}
+
+/// Coefficients of the unique poly of deg < 2^k taking values `vals` over
+/// V_k — the inverse of `eval_subspace(vals.len() bits, k)`.
+pub(crate) fn interp_subspace(vals: &[K]) -> Vec<K> {
+    let n = vals.len();
+    assert!(n.is_power_of_two(), "value count must be a power of two");
+    if n == 1 {
+        return vec![vals[0]];
+    }
+    let d = n.trailing_zeros();
+    let h = n / 2;
+    let tau = tower::tau(d - 1);
+    let (gtv, ginv) = gtau_tables()[d as usize - 1];
+    let a = interp_subspace(&vals[..h]);
+    let cc = interp_subspace(&vals[h..]);
+    // B(X+tau) = (C + A(X+tau)) / g_{d-1}(tau); B = poly_shift(B_tau, tau).
+    let mut at = a.clone();
+    poly_shift(&mut at, tau);
+    let mut bt = cc;
+    for (bb, aa) in bt.iter_mut().zip(at.iter()) {
+        *bb = (*bb + *aa).mul(ginv);
+    }
+    poly_shift(&mut bt, tau);
+    // P = A + g_{d-1} * B: scatter the shifted copies of B.
+    let mut out = vec![K::ZERO; n];
+    out[..h].copy_from_slice(&a);
+    for &(j, gamma) in tower::g_sparse(d - 1) {
+        let base = 1usize << j;
+        for t in 0..h {
+            out[base + t] = out[base + t] + gamma.mul(bt[t]);
+        }
+    }
+    out
 }
 
 // ---------------- forward transform ----------------
@@ -193,13 +323,14 @@ pub fn fft_eval(coeffs: &[K], in_deg_bound: u32, out_k: u32) -> Vec<K> {
     );
     let n = 1usize << out_k;
     let take = coeffs.len().min(n);
-    eval_deg(&coeffs[..take], K::ZERO, out_k)
+    eval_subspace(&coeffs[..take], out_k)
 }
 
-// ---------------- interpolation (D&C fallback) ----------------
+// ---------------- interpolation (D&C reference) ----------------
 
-/// Coefficients of the unique poly of deg < 2^k taking values `vals` over D_k.
-pub fn fft_interp(vals: &[K]) -> Vec<K> {
+/// Reference divide & conquer interpolation (design §2 fallback), O(2^k k^2).
+/// Kept for cross-checking `fft_interp` (now the g-split inverse).
+pub(crate) fn fft_interp_dc(vals: &[K]) -> Vec<K> {
     let n = vals.len();
     assert!(n.is_power_of_two(), "value count must be a power of two");
     let k = n.trailing_zeros();
@@ -208,14 +339,14 @@ pub fn fft_interp(vals: &[K]) -> Vec<K> {
     }
     let h = n / 2;
     let w = tower::tau(k - 1);
-    let a = fft_interp(&vals[..h]); // A: values on V_{k-1} = low half
+    let a = fft_interp_dc(&vals[..h]); // A: values on V_{k-1} = low half
     let a_cos = eval_coset(&a, w); // A on the coset w + V_{k-1}
     let g = tower::g_eval(k - 1, w); // = W_k / W_{k-1}, nonzero
     let ginv = g.inv();
     let dvals: Vec<K> = (0..h)
         .map(|i| (vals[h + i] + a_cos[i]).mul(ginv))
         .collect();
-    let d_hat = fft_interp(&dvals); // coeffs of D(X + w)
+    let d_hat = fft_interp_dc(&dvals); // coeffs of D(X + w)
     let mut d = d_hat;
     poly_shift(&mut d, w); // coeffs of D (involution)
     // P = A + g_{k-1} * D with g_{k-1} linearized (sparse).
@@ -228,6 +359,12 @@ pub fn fft_interp(vals: &[K]) -> Vec<K> {
         }
     }
     out
+}
+
+/// Coefficients of the unique poly of deg < 2^k taking values `vals` over
+/// D_k (g-split inverse; cross-checked against `fft_interp_dc` in tests).
+pub fn fft_interp(vals: &[K]) -> Vec<K> {
+    interp_subspace(vals)
 }
 
 // ---------------- RS extension and Lagrange ----------------
@@ -386,6 +523,30 @@ mod tests {
             let c = fft_interp(&vals);
             let naive = naive_interp(&vals);
             assert_eq!(c, naive, "k={k}");
+        }
+    }
+
+    #[test]
+    fn gsplit_matches_reference_implementations() {
+        let mut s = 0x55u64;
+        for k in 0..=10u32 {
+            let n = 1usize << k;
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            assert_eq!(fft_interp(&vals), fft_interp_dc(&vals), "interp k={k}");
+            // eval over V_k and over V_{k+2} (short-coeff subspace case) vs
+            // the Gao-Mateer-style descent.
+            let c = fft_interp(&vals);
+            assert_eq!(
+                fft_eval(&c, k, k),
+                eval_deg(&c, K::ZERO, k),
+                "eval k={k}"
+            );
+            assert_eq!(
+                fft_eval(&c, k, k + 2),
+                eval_deg(&c, K::ZERO, k + 2),
+                "eval short k={k} dom={}",
+                k + 2
+            );
         }
     }
 
