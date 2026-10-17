@@ -230,3 +230,30 @@ provisional in layout.rs), or (iii) declare the reached level honestly in
 magnetar.json (≈ 119.9 bits at n = 24 under the sharpest counting). The
 n = 17 statement (238·2^−128 ≤ 2^−120) is unaffected; S = 64 and the dims
 schedule remain the optimal choices at every n either way.
+
+## D6 recompute (director decree, h+9.2): challenge field escalated to GF(2^256)
+
+Per D6 all Fiat-Shamir challenges and all sum-check arithmetic run over F256 =
+GF(2^256) (mfield tower step y^2+y+mu over GF(2^128), half-trace-checked
+irreducible; 32B LE serialization; SHA-256 full-digest challenges). Witness
+tables stay F128-valued (packing + Ligerito commitments unchanged; F128
+embeds canonically). Recomputed rows:
+
+- Rows 1-3 (VS): d·r/2^256 — 3·33/2^256 ≈ 2^-250.6 combined. NEGLIGIBLE.
+- Rows 4-11 (Twist/one-hot/addr/Router/Shout): every term is coeff·rounds/|K|;
+  at 2^256 all land between 2^-240 and 2^-247 (their coefficients are ≤ ~500,
+  rounds ≤ ~132). NEGLIGIBLE. (Row 6b state tape same form.)
+- Row 12 (Mosaic batch): 2ℓ/2^256 ≈ 2^-243. NEGLIGIBLE.
+- Row 13 (ring switch): (2ℓ'+2)/2^256 ≈ 2^-243. NEGLIGIBLE.
+- Row 14 (Ligerito eval arg): K-challenge terms now /2^256 ≈ 2^-248.6. NEGLIGIBLE.
+- Row 15 (RS proximity/binding): FIELD-SIZE INDEPENDENT: (R+1)·4^-S +
+  (R+1)·S·2^-128 with S = QUERIES = 64, R+1 ≈ 4-6 levels ⇒ ≈ 2^-125.5 +
+  2^-121.4 ≈ **2^-121.3** — now the DOMINANT term.
+- Row 16 (FS multiplier): ≤ N_ch/2^256 negligible; QROM loss constant additive.
+
+**Post-D6 total ≈ 2^-121.3 (PCS-bound).** PENDING per D6 item 3: pcs lead's
+independent confirmation that Ligerito rows clear 2^-120 with PROVEN bounds
+only at S=64 (their w3 registry check flagged n=24 worst-case 2^-119.3..-119.9
+at F128 including the K rows D6 removed; the residual RS term is the 2^-121.3
+above). security_bits in magnetar.json stays at the achieved level until that
+confirmation lands; 120 only then.
