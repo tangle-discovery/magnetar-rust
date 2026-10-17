@@ -32,6 +32,7 @@ const S4: u8 = 20;
 const S5: u8 = 21;
 const S6: u8 = 22;
 const S7: u8 = 23;
+const S9: u8 = 25;
 const A0: u8 = 10;
 const A1: u8 = 11;
 const A2: u8 = 12;
@@ -694,6 +695,22 @@ fn cross_check(w: &Workload, budget: u64) -> (u64, u64) {
         assert_eq!(b.2, r.out, "{}: boundary {i} output", w.name);
         assert_eq!(b.3, r.retired, "{}: boundary {i} retired", w.name);
     }
+
+    // (a) interp leg: the shipped interpreter's tracing hook must produce
+    // the same boundary stream (pc, regs, retired) as the micro-executor.
+    let mut itrace: Vec<(u32, [u64; 32], u64)> = Vec::new();
+    let iend = mvm::interp::run_traced(&prog, w.input, budget, &mut |si| {
+        itrace.push((si.pc_before, si.regs, si.retired));
+    })
+    .unwrap_or_else(|f| panic!("{}: interp faulted: {f}", w.name));
+    assert_eq!(boundaries.len(), itrace.len(), "{}: interp boundary count", w.name);
+    for (i, (b, si)) in boundaries.iter().zip(&itrace).enumerate() {
+        assert_eq!(b.0, si.0, "{}: interp boundary {i} pc", w.name);
+        assert_eq!(b.1, si.1, "{}: interp boundary {i} regs", w.name);
+        assert_eq!(b.3 as u64, si.2, "{}: interp boundary {i} retired", w.name);
+    }
+    assert_eq!(iend.output(), &refv.out, "{}: interp output", w.name);
+    assert!(matches!(iend, mvm::interp::RunEnd::Halted { .. }), "{}: interp halted", w.name);
     match &end {
         MicroEnd::Halted { retired, output, .. } => {
             assert_eq!(*retired, rtrace.len() as u32, "{}: final retired", w.name);
@@ -877,9 +894,10 @@ fn wl_shifts() -> Workload {
     a.ld(T0, A4, 0);
     a.ld(T1, A4, 8);
     a.ld(T2, A4, 16); // 5
-    a.ld(T3, A4, 24); // 33
+    a.ld(T3, A4, 24); // 21
     a.ld(T4, A4, 32); // 0
     a.ld(T5, A4, 40); // 63
+    a.ld(S9, A4, 48); // 33 (64-bit shift amount)
     a.slli(S0, T0, 5);
     a.srli(S1, T0, 33);
     a.srai(S2, T0, 17);
@@ -887,15 +905,15 @@ fn wl_shifts() -> Workload {
     a.srliw(S4, T1, 9);
     a.sraiw(S5, T1, 13);
     a.sll(S6, T0, T2);
-    a.srl(S7, T0, T3);
+    a.srl(S7, T0, S9); // 64-bit shift by 33
     a.sra(A5, T0, T2);
-    a.sllw(A6, T1, T3);
-    a.srlw(A7, T1, T4);
-    a.sraw(T6, T1, T5);
+    a.sllw(A6, T1, T3); // W register shift by 21
+    a.srlw(A7, T1, T4); // W register shift by 0
+    a.sraw(T6, T1, T5); // W register shift by 63
     // sel_snap: rd == rs2 (incl. all-equal).
     a.ld(A0, A4, 16); // amount 5
     a.sll(A0, T0, A0);
-    a.ld(A1, A4, 24); // amount 33
+    a.ld(A1, A4, 48); // amount 33 (64-bit kind, snap)
     a.srl(A1, T0, A1);
     a.ld(A2, A4, 16); // amount 5
     a.sllw(A2, A2, A2); // all-equal
@@ -909,10 +927,74 @@ fn wl_shifts() -> Workload {
     let mut data = Vec::new();
     data.extend_from_slice(&0xdead_beef_cafe_babeu64.to_le_bytes());
     data.extend_from_slice(&0x0123_4567_89ab_cdefu64.to_le_bytes());
-    for v in [5u64, 33, 0, 63] {
+    for v in [5u64, 21, 0, 63, 33] {
         data.extend_from_slice(&v.to_le_bytes());
     }
     Workload { name: "shifts", elf: make_elf(&code, &data), input: [0x55; 32] }
+}
+
+/// W register shifts with shamt in [32, 63]: RISC-V says the 32-bit window
+/// empties (SLLW/SRLW yield 0; SRAW fills with the sign). vm-core's interp
+/// currently masks W shift amounts with `& 31` (question Q3), so this case
+/// is validated micro-vs-independent-reference only.
+#[test]
+fn gate_w_shifts_big_amounts() {
+    let mut a = asm::Asm::new(0x1000);
+    a.lui(A4, 2);
+    a.ld(T0, A4, 0);
+    a.ld(T1, A4, 8); // 33
+    a.ld(T2, A4, 16); // 32
+    a.ld(T3, A4, 24); // 63
+    a.sllw(S0, T0, T1);
+    a.srlw(S1, T0, T1);
+    a.sraw(S2, T0, T1);
+    a.sllw(S3, T0, T2);
+    a.srlw(S4, T0, T2);
+    a.sraw(S5, T0, T3);
+    a.sllw(S6, T0, T3);
+    a.srlw(S7, T0, T3);
+    for r in [S0, S1, S2, S3, S4, S5, S6, S7] {
+        emit8(&mut a, r);
+    }
+    halt(&mut a);
+    let (_, code) = a.fini();
+    let mut data = Vec::new();
+    data.extend_from_slice(&0xdead_beef_cafe_babeu64.to_le_bytes());
+    for v in [33u64, 32, 63] {
+        data.extend_from_slice(&v.to_le_bytes());
+    }
+    let w = Workload { name: "w-shifts-big", elf: make_elf(&code, &data), input: [0x99; 32] };
+
+    let prog = load(&w.elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    let rom = Rom::build(&exp);
+    rom.selfcheck().unwrap();
+    let mut boundaries: Vec<(u32, [u64; 32], Vec<u8>, u32)> = Vec::new();
+    let end = run_micro_trace(&prog, &exp, w.input, 100_000, &mut |rec, st| {
+        if rec.row.retire {
+            boundaries.push((rec.row.pc, *st.x, st.output.to_vec(), rec.retired));
+        }
+    })
+    .unwrap();
+    assert!(matches!(end, MicroEnd::Halted { .. }));
+    let mut refv = RefVm::new(&prog, w.input);
+    let rtrace = refv.run_trace(100_000).unwrap();
+    assert_eq!(boundaries.len(), rtrace.len());
+    for (b, r) in boundaries.iter().zip(&rtrace) {
+        assert_eq!(b.0, r.pc);
+        assert_eq!(b.1, r.x);
+        assert_eq!(b.2, r.out);
+        assert_eq!(b.3, r.retired);
+    }
+    // RISC-V semantics: shamt >= 32 empties the 32-bit window.
+    assert_eq!(refv.x[S0 as usize], 0, "sllw by 33 must be 0");
+    assert_eq!(refv.x[S1 as usize], 0, "srlw by 33 must be 0");
+    assert_eq!(refv.x[S3 as usize], 0, "sllw by 32 must be 0");
+    assert_eq!(refv.x[S4 as usize], 0, "srlw by 32 must be 0");
+    assert_eq!(refv.x[S6 as usize], 0, "sllw by 63 must be 0");
+    assert_eq!(refv.x[S7 as usize], 0, "srlw by 63 must be 0");
+    // sraw(t0, 63): t0 = 0xdeadbeefcafebabe, low bit 31 = 1 -> all ones.
+    assert_eq!(refv.x[S5 as usize], u64::MAX);
 }
 
 fn wl_jalr() -> Workload {
