@@ -859,3 +859,55 @@ mod more_tests {
     }
 }
 
+
+#[cfg(test)]
+mod w3_schedule_tests {
+    use super::*;
+    use crate::commit::{commit, LigeritoParams as MyParams};
+    use crate::params;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    /// W3's soundness-modeled schedule must drive the full protocol unchanged.
+    #[test]
+    fn w3_params_schedule_roundtrip() {
+        for (n, seed) in [(8u32, 1u64), (10, 2), (12, 3), (14, 4), (16, 5)] {
+            let p = params::params_for_log_len(n);
+            let my = MyParams {
+                dims: p.dims.clone(),
+                queries: p.queries,
+                log_inv_rate: p.log_inv_rate,
+            };
+            let nvars = n as usize;
+            let mut s = seed.wrapping_mul(0x1DEA_0000_0000_0001);
+            let t: Vec<K> = (0..(1usize << nvars)).map(|_| rand_k(&mut s)).collect();
+            let r: Vec<K> = (0..nvars).map(|_| rand_k(&mut s)).collect();
+            let v = mle_eval(&t, &r);
+            let (cm, _) = commit(&t, &my);
+            let mut prover = LigeritoProver::new(my.clone(), t);
+            let mut tr = Transcript::new("mpcs-ligerito-w3sched");
+            tr.absorb_bytes(dom::PCS, &cm);
+            tr.absorb_fields(dom::PCS, &r);
+            tr.absorb_field(dom::PCS, v);
+            let proof = prover.open(&mut tr, &r, v);
+            let mut vtr = Transcript::new("mpcs-ligerito-w3sched");
+            vtr.absorb_bytes(dom::PCS, &cm);
+            vtr.absorb_fields(dom::PCS, &r);
+            vtr.absorb_field(dom::PCS, v);
+            assert!(
+                verify(&my, &cm, &r, v, &proof, &mut vtr),
+                "W3 schedule roundtrip failed at n={n} dims={:?}",
+                p.dims
+            );
+        }
+    }
+}
