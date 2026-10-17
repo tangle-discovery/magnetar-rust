@@ -347,8 +347,9 @@ mod tests {
             assert_eq!(f.ldk + 3, f.jalr_sub);
             assert_eq!(f.jalr_sub + 2, f.retire);
             assert_eq!(f.retire + 1, f.pc);
-            assert_eq!(f.pc + 32, f.width_total);
-            assert_eq!(f.width_total, 177 + 2 * a);
+            assert_eq!(f.pc + 32, f.is_block_head);
+            assert_eq!(f.is_block_head + 1, f.width_total);
+            assert_eq!(f.width_total, 178 + 2 * a);
         }
     }
 
