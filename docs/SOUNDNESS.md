@@ -240,6 +240,13 @@ tables stay F128-valued (packing + Ligerito commitments unchanged; F128
 embeds canonically). Recomputed rows:
 
 - Rows 1-3 (VS): d·r/2^256 — 3·33/2^256 ≈ 2^-250.6 combined. NEGLIGIBLE.
+  FS status (R3-M3 remediation, h+13): every round polynomial, the six
+  terminals, v_w, and the per-segment values are absorbed into the
+  transcript before any challenge depending on them (dom tags VS_OUTER_POLY/
+  VS_TERMINALS/VS_INNER_POLY/VS_VW/VS_VSEG), on both prover and verifier.
+  The reductions are therefore standard FS-sequential: per-round knowledge
+  error d/|K| under adaptive provers, total d·r/|K| as tabulated, and the
+  QROM multiplier (row 16) applies to the whole composed argument.
 - Rows 4-11 (Twist/one-hot/addr/Router/Shout): every term is coeff·rounds/|K|;
   at 2^256 all land between 2^-240 and 2^-247 (their coefficients are ≤ ~500,
   rounds ≤ ~132). NEGLIGIBLE. (Row 6b state tape same form.)
