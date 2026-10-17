@@ -184,9 +184,13 @@ Protocol (public-coin, transcript continued; dom RING_SW):
  5. Final: prover sends v* := P_G(rho) (single K element). Verifier computes
     g(rho) = sum_u alpha_u * A^u(rho) by the transposition algorithm:
     maintain a 128x128 bit matrix M = E_{0,0}; for each i in 0..l'-1:
-      M <- M + colscale(M, rho_i) + rowscale(M, r_{7+i}),
+      M <- M + colscale(M, r_{7+i}) + rowscale(M, rho_i),
     where colscale multiplies each COLUMN (read as a K element by basis combination)
-    by rho_i and rowscale each ROW by r_{7+i}; then A^u(rho) = row_u(M) as K element.
+    by the ring point coordinate r_{7+i} and rowscale multiplies each ROW by the
+    sum-check challenge rho_i; then A^u(rho) = row_u(M) as K element.
+    [Corrected per W2-N1: the doc's original scalar labels were swapped; the pinned
+    identity A^u(rho) = sum_w eq(rho,w)*bit_u(eq(r_high,w)) is the spec and the
+    assignment above satisfies it (three-way derivation in questions-w2.md).]
     (Cost 2*128*l' K-multiplications — matches the paper's count; note colscale needs
     a transpose, a componentwise multiply, and a transpose back.)
     Check g(rho) * v* == final round value; output claim (rho, v*) on P_G.
