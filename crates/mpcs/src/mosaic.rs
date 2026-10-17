@@ -214,14 +214,24 @@ pub fn lift_claim(layout: &MosaicLayout, i: usize, r_i: &[K]) -> Vec<K> {
     r
 }
 
-/// h(x) = sum_i alpha_i * eq(r_i || s_i, x) over {0,1}^l, O(Nc * 2^l).
+/// h(x) = sum_i alpha_i * eq(r_i || s_i, x) over {0,1}^l. The suffix s_i is
+/// Boolean, so eq(s_i, x_high) is the delta at s_i: h places
+/// alpha_i * eq(r_i, .) into component i's block — O(2^{l_i}) per claim, not
+/// O(2^l). Values are identical to the streamed form (same function).
 fn h_table(layout: &MosaicLayout, claims: &[(usize, Vec<K>, K)], alphas: &[K]) -> Vec<K> {
     let mut h = vec![K::ZERO; 1usize << layout.l()];
     for ((i, r_i, _), &a) in claims.iter().zip(alphas.iter()) {
-        let pt = lift_claim(layout, *i, r_i);
-        let e = eq_table(&pt);
-        for (hj, ej) in h.iter_mut().zip(e.iter()) {
-            *hj = *hj + a.mul(*ej);
+        let e = eq_table(r_i);
+        let start = layout.block_start(*i);
+        let block = &mut h[start..start + e.len()];
+        if a == K::ONE {
+            for (hj, ej) in block.iter_mut().zip(e.iter()) {
+                *hj = *hj + *ej;
+            }
+        } else {
+            for (hj, ej) in block.iter_mut().zip(e.iter()) {
+                *hj = *hj + a.mul(*ej);
+            }
         }
     }
     h
@@ -563,6 +573,54 @@ mod tests {
                 );
             }
         }
+    }
+
+    /// Parallel folds are byte-identical across thread counts: the full
+    /// batch + ring-switch transcript must not depend on ENCODE_THREADS
+    /// (field addition is XOR, chunks are disjoint).
+    #[test]
+    fn batch_and_ringswitch_deterministic_across_threads() {
+        use crate::commit::set_encode_threads;
+        let comps: Vec<usize> = vec![10, 10, 10, 10];
+        let l = 12usize;
+        let mut rng = 0xD11u64;
+        let lay = MosaicLayout::with_log_len(&comps, l).unwrap();
+        let tables: Vec<Vec<u8>> = comps
+            .iter()
+            .map(|&li| rand_bits(&mut rng, 1usize << li))
+            .collect();
+        let refs: Vec<&[u8]> = tables.iter().map(|t| t.as_slice()).collect();
+        let g = build_g(&lay, &refs);
+
+        let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+        for (i, &li) in comps.iter().enumerate() {
+            let r_i: Vec<K> = (0..li).map(|_| rand_k(&mut rng)).collect();
+            let pk: Vec<K> = tables[i].iter().map(|&b| K((b & 1) as u128)).collect();
+            let v = mle_eval(&pk, &r_i);
+            claims.push((i, r_i, v));
+        }
+
+        let run = |nthreads: usize| -> Vec<u8> {
+            set_encode_threads(nthreads);
+            let mut tp = Transcript::new("mosaic-det");
+            absorb_statement(&mut tp, &claims);
+            let batch = prove_batch(&mut tp, &lay, &g, &claims);
+            let rs = prove_ringswitch(&mut tp, &g, &batch.r_G, batch.v_G);
+            let mut out = Vec::new();
+            for m in &batch.round_msgs {
+                for k in m {
+                    out.extend_from_slice(&k.canonical_bytes());
+                }
+            }
+            out.extend_from_slice(&rs.to_bytes());
+            out
+        };
+        let b1 = run(1);
+        for nthreads in [2usize, 7, 16] {
+            let bn = run(nthreads);
+            assert_eq!(b1, bn, "thread count {nthreads} changed the proof bytes");
+        }
+        set_encode_threads(0);
     }
 
     /// End-to-end: 20+ mixed-size components -> batch -> ring switch, with the

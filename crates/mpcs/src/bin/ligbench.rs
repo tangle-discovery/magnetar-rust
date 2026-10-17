@@ -1,7 +1,7 @@
-//! ligbench — time Ligerito commit/open/verify at N = 14 and N = 16
-//! (queries = 64). Run with --release.
+//! ligbench — time Ligerito commit/open/verify at N = 14, 16, 17
+//! (queries = 64), plus the preprocess commitments. Run with --release.
 
-use mpcs::bench::bench_instance;
+use mpcs::bench::{bench_instance, bench_preprocess};
 
 fn dims_for(n: u32) -> Vec<(u32, u32)> {
     // (mu0,nu0)=(N-6,6), then (N-10,4), (N-14,4) as N allows.
@@ -34,7 +34,7 @@ fn main() {
             reps as f64 / s
         );
     }
-    for n in [14u32, 16] {
+    for n in [14u32, 16, 17] {
         let res = bench_instance(n, dims_for(n), 64, 0x8E4C_0000u64 ^ (n as u64));
         res.report();
     }
@@ -52,5 +52,13 @@ fn main() {
         println!("W3 schedule at N=16: dims={dims:?} queries={queries}");
         let res = mpcs::bench::bench_instance(16, dims, queries, 0x8E4C_7E57u64);
         res.report();
+    }
+    // Preprocess commitments (M3): ROM a_rom=14/W=203 and RAM0 2^14 words.
+    {
+        let b = bench_preprocess();
+        println!(
+            "preprocess: commit_rom(a=14,W=203) {:>8.1} ms  commit_ram0(2^14 words) {:>8.1} ms  rom_open(1 column) {:>8.1} ms",
+            b.rom_commit_ms, b.ram0_commit_ms, b.rom_open_ms
+        );
     }
 }
