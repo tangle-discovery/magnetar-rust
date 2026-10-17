@@ -94,6 +94,11 @@ originals, read by BinaryRouter-stores); `lowbits = addr[0..3) | width<<3`;
 
 ### 1.4 Shift kinds (EXACTLY FOUR; frozen selector math)
 
+**Amount masks (RV64I spec, binding):** the 64-bit register forms SLL/SRL/SRA
+take the amount from `rs2[5:0]` (6 bits, 0..63); the W register forms
+SLLW/SRLW/SRAW take it from `rs2[4:0]` (5 bits, 0..31). Immediate forms carry
+their amount in the instruction (6-bit shamt for RV64 shifts, 5-bit for W).
+
 A routing maps every output bit to exactly one source bit (or the constant-0
 source); the (hlo,hhi) selector pair (below) names it. The frozen encoding
 `hlo = kind*4 + (amount>>4)` stays one-hot-16 only for kind ≤ 3, so the kind
