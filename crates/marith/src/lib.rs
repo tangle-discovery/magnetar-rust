@@ -1,1 +1,7 @@
-// marith
+//! marith — witness-layout registry, trace builder, and the two SIMD R1CS
+//! relations s1 (over GF(2)) / s2 (over GF(2^128)) arithmetizing one virtual
+//! cycle of the RV64I machine over one shared bit-witness (paper §5.1).
+//!
+//! Dependency DAG: `marith` depends ONLY on `mvm`.
+
+pub mod kfield;
