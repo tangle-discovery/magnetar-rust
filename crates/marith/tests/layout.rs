@@ -193,3 +193,34 @@ fn s1_s2_registries_dense_and_documented() {
     assert!(!s1.reg.table().is_empty());
     assert!(s1.reg.table().lines().count() >= s1.mats.num_rows());
 }
+
+#[test]
+fn s1_s2_matrices_deterministic() {
+    use marith::cols::Cols;
+    use marith::r1cs::ZCols;
+    use marith::s1::build_s1;
+    use marith::s2::build_s2;
+    use marith::visa::MachineConfig;
+    for a_rom in [6u32, 12] {
+        let build = || {
+            let l = Layout::new(a_rom, 30, 10);
+            let cols = Cols::new(l);
+            let zc = ZCols::new(a_rom, cols.layout.total_cols());
+            (build_s1(&cols, &MachineConfig::FULL, &zc), build_s2(&cols, &MachineConfig::FULL, &zc))
+        };
+        let (m1a, m2a) = build();
+        let (m1b, m2b) = build();
+        assert_eq!(m1a.mats.rows.len(), m1b.mats.rows.len());
+        assert_eq!(m1a.mats.next_rows.len(), m1b.mats.next_rows.len());
+        assert_eq!(m2a.mats.rows.len(), m2b.mats.rows.len());
+        for (x, y) in m1a.mats.rows.iter().zip(&m1b.mats.rows) {
+            assert_eq!(x.id, y.id);
+            assert_eq!(x.a, y.a);
+            assert_eq!(x.b, y.b);
+            assert_eq!(x.c, y.c);
+        }
+        for (x, y) in m2a.mats.rows.iter().zip(&m2b.mats.rows) {
+            assert_eq!(x, y);
+        }
+    }
+}
