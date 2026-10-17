@@ -7,4 +7,5 @@
 pub mod abi;
 pub mod decode;
 pub mod elf;
+pub mod interp;
 mod sha256;
