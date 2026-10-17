@@ -5,6 +5,9 @@ version = 4
 [[package]]
 name = "marith"
 version = "0.1.0"
+dependencies = [
+ "mvm",
+]
 
 [[package]]
 name = "mfield"

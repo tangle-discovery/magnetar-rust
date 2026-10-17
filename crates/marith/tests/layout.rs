@@ -82,18 +82,23 @@ fn documented_total_for_reference_shape() {
     for s in &l.segs {
         end = end.max(s.base + s.alloc as u64);
     }
-    // Reference shape a_rom=12: fetch = 128+2a = 152, alu = 707, flags = 48.
+    // Reference shape a_rom=12: fetch = 175+2a = 199, alu = 1504, flags = 48.
     // bases align UP to each subcube's width: pc 0, fetch 256, rs1v 512,
     // rs2v 576, rdv 640, ram_r 704, ram_wa 768, ram_wv 832, shift_out 896,
-    // alu 1024 (alloc 1024), flags 2048, store_copy 2176, lowbits 2304,
-    // tape 2432 → end 2560, total 4096.
-    assert_eq!(end, 2560);
-    assert_eq!(l.total_cols(), 4096);
-    assert_eq!(l.log_total_cols(), 12);
-    assert_eq!(l.width(SegId::Fetch), 152);
+    // alu 2048 (alloc 2048), flags 4096, store_copy 4224, lowbits 4352,
+    // tape 4480 → end 4608, total 8192.
+    assert_eq!(l.width(SegId::Fetch), 199);
     assert_eq!(l.col_base(SegId::Fetch), 256);
     assert_eq!(l.col_base(SegId::Rs1v), 512);
-    assert_eq!(l.col_base(SegId::Alu), 1024);
+    assert_eq!(l.col_base(SegId::Alu), 2048);
+    assert_eq!(l.alloc_width(SegId::Alu), 2048);
+    assert_eq!(l.col_base(SegId::Flags), 4096);
+    assert_eq!(l.col_base(SegId::StoreCopy), 4224);
+    assert_eq!(l.col_base(SegId::LowBits), 4352);
+    assert_eq!(l.col_base(SegId::Tape), 4480);
+    assert_eq!(end, 4608);
+    assert_eq!(l.total_cols(), 8192);
+    assert_eq!(l.log_total_cols(), 13);
 }
 
 #[test]

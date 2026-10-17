@@ -1,291 +1,288 @@
-//! marith virtual ISA v1 — the micro-class set and the bit layout of the
-//! `fetch`, `alu`, and `flags` segments. PROPOSAL pending vm-rom's
-//! docs/VIRTUAL-ISA.md (see questions page); all remapping on merge is
-//! confined to this module.
+//! Virtual-ISA facing layout: the fetch (= ROM row) field offsets of
+//! docs/VIRTUAL-ISA.md §2, the alu/flags sub-block offsets of the marith
+//! witness, and the machine config for the s1/s2 builders.
 //!
-//! # Micro-classes (fetch CLASS one-hot, 16 slots)
+//! RECONCILED with vm-rom's binding spec (merged): fetch IS the ROM row
+//! (width 175 + 2·a_rom); class lanes / op codes are re-exported from
+//! `mvm::rom`. The alu/flags blocks below are marith's own (frozen with the
+//! width table in layout.rs).
 //!
-//! Each virtual cycle executes ONE micro-instruction; RV64I instructions
-//! expand (vm-rom) into ≥1 steps; the step that completes a guest
-//! instruction carries VALID=1 (retired increments on it).
-//!
-//! | slot | class | semantics (one cycle) |
-//! |------|-------|------------------------|
-//! | 0  | ALU    | rd = op(rs1v, B): add/sub/xor/or/and/slt/sltu; B = bsel(rs2v, imm, ~rs2v, ~imm, 0) |
-//! | 1  | WADD   | rd = sext32(rs1v + B + cin) — addw/subw/addiw |
-//! | 2  | IMM    | rd = imm (LUI, AUIPC and JAL/JALR links are baked constants) |
-//! | 3  | LOAD   | addr = rs1v+imm; rd = select+sext(ram_r, addr[2:0], op) |
-//! | 4  | STORE  | addr = rs1v+imm; binds store_copy/ram_wa/lowbits; ram_wv via Router |
-//! | 5  | SHIFT  | RSEL: rd = sel ? shift_out : rs1v; sel = Σ_{k<6} OPOH[k]·rs2v[k] ⊕ OPOH[6] (k = shamt bit for register shifts; 6 = static) |
-//! | 6  | BRANCH | flags eq/lt/ltu from (rs1v, ~rs2v, cin=1) wiring; TAKEN = cond(op); pc' = taken ? npc_t : npc_u |
-//! | 7  | JAL    | rd = imm (link); TAKEN≡1; pc' = npc_t |
-//! | 8  | JALR   | rd = imm (link); pc' = addr & ~1 (addr = rs1v+imm) |
-//! | 9  | ECALL  | rs1=a7 (kind), rs2=a0, rs3=a1 (third port: requested from vm-rom); behaviors per kind |
-//! | 10 | FENCE  | no-op, VALID=1 |
-//!
-//! ECALL kinds (decoded into flags ECALL_OH one-hot over low 7 bits of rs1v
-//! with the high 57 bits range-checked to zero): slots 1,2,3,93.
-//!
-//! # fetch segment layout (width = 128 + 2·a_rom)
-//!
-//! | field | bits | rel offset | meaning |
-//! |-------|------|-----------|---------|
-//! | CLASS | 16 | 0 | micro-class one-hot |
-//! | OP | 8 | 16 | sub-opcode (per class; SHIFT: shamt-bit index 0..5, 6=static) |
-//! | VALID | 1 | 24 | retires a guest instruction |
-//! | WE | 1 | 25 | rd write-enable (ROM bakes rd≠0) |
-//! | BSEL | 3 | 26 | 0=rs2v 1=imm 2=~rs2v 3=~imm 4=zero |
-//! | IMM | 64 | 29 | immediate / baked constant / link value |
-//! | RS1/RS2/RD | 5 each | 93/98/103 | register indices (for aux one-hots) |
-//! | ROUTE_LO/HI | 8 each | 108/116 | shift-routing one-hot pair factors (Router) |
-//! | PCSRC | 2 | 124 | 0=seq(npc_u) 1=branch-select 2=jalr(addr&~1) 3=latch |
-//! | MEM | 2 | 126 | 0=none 1=read 2=write |
-//! | NPC_U | a_rom | 128 | sequential next micro-pc |
-//! | NPC_T | a_rom | 128+a_rom | taken/alt next micro-pc |
+//! ECALL NOTE (Q-rom-1, questions page): the ECALL RomRow currently has
+//! rs1=rs2=0, so StepRecord.rs1v/rs2v are 0 on ecall cycles. The trace
+//! builder reconstructs the architectural a7/a0/a1 (shadow register file over
+//! the write log) and writes them into the row's rs1v/rs2v/RSELB-style
+//! ecall ports; the circuit constrains against those. When vm-rom lands
+//! rs1=17/rs2=10 (+rs3v), only `trace::ecall_ports` changes.
 
-/// Micro-class slots (fetch CLASS one-hot indices).
+use mvm::rom::{alu_op as aop, class_lane, jalr_sub as jsub, ldk};
+
+/// Class lanes (re-exported; docs §1).
 pub mod class {
-    pub const ALU: u32 = 0;
-    pub const WADD: u32 = 1;
-    pub const IMM: u32 = 2;
-    pub const LOAD: u32 = 3;
-    pub const STORE: u32 = 4;
-    pub const SHIFT: u32 = 5;
-    pub const BRANCH: u32 = 6;
-    pub const JAL: u32 = 7;
-    pub const JALR: u32 = 8;
-    pub const ECALL: u32 = 9;
-    pub const FENCE: u32 = 10;
-    pub const COUNT: u32 = 11;
+    pub const ALU: u32 = super::class_lane::ALU as u32;
+    pub const OPW: u32 = super::class_lane::OPW as u32;
+    pub const LUI: u32 = super::class_lane::LUI as u32;
+    pub const AUIPC: u32 = super::class_lane::AUIPC as u32;
+    pub const LOAD: u32 = super::class_lane::LOAD as u32;
+    pub const STORE: u32 = super::class_lane::STORE as u32;
+    pub const SHIFTI: u32 = super::class_lane::SHIFTI as u32;
+    pub const RSEL: u32 = super::class_lane::RSEL as u32;
+    pub const BRANCH: u32 = super::class_lane::BRANCH as u32;
+    pub const JAL: u32 = super::class_lane::JAL as u32;
+    pub const JALR: u32 = super::class_lane::JALR as u32;
+    pub const ECALL: u32 = super::class_lane::ECALL as u32;
+    pub const HALT: u32 = super::class_lane::HALT as u32;
+    pub const FAULT: u32 = super::class_lane::FAULT as u32;
+    pub const PAD: u32 = super::class_lane::PAD as u32;
     pub const OH_W: u32 = 16;
 }
 
-/// ALU sub-opcodes (OP field for class ALU).
-pub mod alu_op {
-    pub const ADD: u32 = 0;
-    pub const SUB: u32 = 1;
-    pub const XOR: u32 = 2;
-    pub const OR: u32 = 3;
-    pub const AND: u32 = 4;
-    pub const SLT: u32 = 5;
-    pub const SLTU: u32 = 6;
+/// ALU op codes (re-exported).
+pub mod op {
+    pub const ADD: u32 = super::aop::ADD as u32;
+    pub const SUB: u32 = super::aop::SUB as u32;
+    pub const XOR: u32 = super::aop::XOR as u32;
+    pub const OR: u32 = super::aop::OR as u32;
+    pub const AND: u32 = super::aop::AND as u32;
+    pub const SLT: u32 = super::aop::SLT as u32;
+    pub const SLTU: u32 = super::aop::SLTU as u32;
+    pub const ADDW: u32 = super::aop::ADDW as u32;
+    pub const SUBW: u32 = super::aop::SUBW as u32;
+    pub const PASS: u32 = super::aop::PASS as u32;
+    pub const OH_W: u32 = 16;
 }
 
-/// LOAD sub-opcodes (OP field for class LOAD).
-pub mod load_op {
-    pub const LB: u32 = 0;
-    pub const LBU: u32 = 1;
-    pub const LH: u32 = 2;
-    pub const LHU: u32 = 3;
-    pub const LW: u32 = 4;
-    pub const LWU: u32 = 5;
-    pub const LD: u32 = 6;
+/// LOAD kinds (re-exported; ldk codes 0..=6).
+pub mod loadk {
+    pub const LB: u32 = super::ldk::LB as u32;
+    pub const LH: u32 = super::ldk::LH as u32;
+    pub const LW: u32 = super::ldk::LW as u32;
+    pub const LD: u32 = super::ldk::LD as u32;
+    pub const LBU: u32 = super::ldk::LBU as u32;
+    pub const LHU: u32 = super::ldk::LHU as u32;
+    pub const LWU: u32 = super::ldk::LWU as u32;
 }
 
-/// STORE sub-opcodes (OP field for class STORE; also fixes lowbits width mode).
-pub mod store_op {
-    pub const SB: u32 = 0;
-    pub const SH: u32 = 1;
-    pub const SW: u32 = 2;
-    pub const SD: u32 = 3;
+/// JALR sub-steps (re-exported).
+pub mod jsubc {
+    pub const COMPUTE: u32 = super::jsub::COMPUTE as u32;
+    pub const COMMIT_SEL: u32 = super::jsub::COMMIT_SEL as u32;
+    pub const COMMIT_ADD: u32 = super::jsub::COMMIT_ADD as u32;
 }
 
-/// BRANCH sub-opcodes (OP field for class BRANCH).
-pub mod branch_op {
+/// Branch condition codes (docs §1.6).
+pub mod cond {
     pub const BEQ: u32 = 0;
     pub const BNE: u32 = 1;
     pub const BLT: u32 = 2;
     pub const BGE: u32 = 3;
     pub const BLTU: u32 = 4;
     pub const BGEU: u32 = 5;
-}
-
-/// BSEL codes.
-pub mod bsel {
-    pub const RS2: u32 = 0;
-    pub const IMM: u32 = 1;
-    pub const NOT_RS2: u32 = 2;
-    pub const NOT_IMM: u32 = 3;
-    pub const ZERO: u32 = 4;
-}
-
-/// PCSRC codes.
-pub mod pcsrc {
-    pub const SEQ: u32 = 0;
-    pub const BRANCH: u32 = 1;
-    pub const JALR: u32 = 2;
-    pub const LATCH: u32 = 3;
-}
-
-/// MEM codes.
-pub mod mem {
-    pub const NONE: u32 = 0;
-    pub const READ: u32 = 1;
-    pub const WRITE: u32 = 2;
-}
-
-/// ECALL kind slots in flags ECALL_OH (one-hot over kinds; slot 0 = none).
-pub mod ecall_kind {
-    pub const NONE: u32 = 0;
-    pub const GET_LEN: u32 = 1; // a7=1: a0 := 32
-    pub const READ_INPUT: u32 = 2; // a7=2: a0 := LE word from public x at offset a0
-    pub const WRITE_OUTPUT: u32 = 3; // a7=3: append low a1 bytes of a0 to tape
-    pub const EXIT: u32 = 4; // a7=93: halt iff a0=0
     pub const OH_W: u32 = 8;
 }
 
-/// Relative offsets inside the fetch segment (see table above).
+/// ECALL kind slots in flags ECALL_OH.
+pub mod ecall_kind {
+    pub const NONE: u32 = 0;
+    pub const GET_LEN: u32 = 1; // a7=1
+    pub const READ_INPUT: u32 = 2; // a7=2
+    pub const WRITE_OUTPUT: u32 = 3; // a7=3
+    pub const EXIT: u32 = 4; // a7=93
+    pub const OH_W: u32 = 8;
+}
+
+/// Relative offsets inside the fetch segment = the ROM row serialization of
+/// docs §2 (LSB-first): class[16] rd[5] rs1[5] rs2[5] imm[64] npc_nt[a]
+/// npc_t[a] hlo[16] hhi[16] width[2] op[4] cond[3] ldk[3] jalr_sub[2]
+/// sel_snap[1] retire[1] pc[32].
 #[derive(Clone, Copy, Debug)]
 pub struct FetchOfs {
-    pub class: u32,   // 16
-    pub op: u32,      // 8
-    pub valid: u32,   // 1
-    pub we: u32,      // 1
-    pub bsel: u32,    // 3
-    pub imm: u32,     // 64
-    pub rs1: u32,     // 5
-    pub rs2: u32,     // 5
-    pub rd: u32,      // 5
-    pub route_lo: u32, // 8
-    pub route_hi: u32, // 8
-    pub pcsrc: u32,   // 2
-    pub mem: u32,     // 2
-    pub npc_u: u32,   // a_rom
-    pub npc_t: u32,   // a_rom
+    pub class: u32,
+    pub rd: u32,
+    pub rs1: u32,
+    pub rs2: u32,
+    pub imm: u32,
+    pub npc_nt: u32,
+    pub npc_t: u32,
+    pub hlo: u32,
+    pub hhi: u32,
     pub width: u32,
+    pub op: u32,
+    pub cond: u32,
+    pub ldk: u32,
+    pub jalr_sub: u32,
+    pub sel_snap: u32,
+    pub retire: u32,
+    pub pc: u32,
+    pub width_total: u32,
 }
 
 impl FetchOfs {
     pub fn new(a_rom: u32) -> FetchOfs {
+        let a = a_rom;
         FetchOfs {
             class: 0,
-            op: 16,
-            valid: 24,
-            we: 25,
-            bsel: 26,
-            imm: 29,
-            rs1: 93,
-            rs2: 98,
-            rd: 103,
-            route_lo: 108,
-            route_hi: 116,
-            pcsrc: 124,
-            mem: 126,
-            npc_u: 128,
-            npc_t: 128 + a_rom,
-            width: 128 + 2 * a_rom,
+            rd: 16,
+            rs1: 21,
+            rs2: 26,
+            imm: 31,
+            npc_nt: 95,
+            npc_t: 95 + a,
+            hlo: 95 + 2 * a,
+            hhi: 111 + 2 * a,
+            width: 127 + 2 * a,
+            op: 129 + 2 * a,
+            cond: 133 + 2 * a,
+            ldk: 136 + 2 * a,
+            jalr_sub: 139 + 2 * a,
+            sel_snap: 141 + 2 * a,
+            retire: 142 + 2 * a,
+            pc: 143 + 2 * a,
+            width_total: 175 + 2 * a,
         }
     }
 }
 
-/// Relative offsets inside the alu segment (exact width 707; every block
-/// documented; the adder is the shared 64-bit ripple adder over (rs1v, B,
-/// CIN), where SUB/SLT*/BRANCH wiring uses B=~rs2v, CIN=1).
+/// Relative offsets inside the alu segment. Blocks (in order):
+///
+/// | block | width | meaning |
+/// |-------|-------|---------|
+/// | A | 64 | adder A operand (rs1v, or pc for AUIPC rows) |
+/// | B | 64 | adder B operand (raw ⊕ neg, neg on sub-family/branch) |
+/// | RAW | 64 | raw second operand (imm if imm_form else rs2v) |
+/// | T1,T2 | 64×2 | s2 B-mux product temps |
+/// | D1 | 64 | s2 A-mux product temp (auipc) |
+/// | CIN | 1 | adder carry-in (= neg) |
+/// | CARRY | 64 | carries c_1..c_64 (COUT = bit 63) |
+/// | SUM | 64 | ripple sums (also load/store/jalr addr, link sums) |
+/// | M1 | 64 | A_i·B_i (maj product) |
+/// | MACT | 64 | c_i·(A_i⊕B_i) (maj product) |
+/// | ANDT | 64 | rs1v_i·RAW_i (and/or logic leaf) |
+/// | OPOH | 16 | one-hot decode of the 4-bit op field |
+/// | CONDOH | 8 | one-hot decode of the 3-bit cond field |
+/// | SUBOH | 4 | one-hot decode of the 2-bit jalr_sub field |
+/// | WEO | 4 | rd≠0 or-tree internals |
+/// | LDKOH | 8 | one-hot decode of the 3-bit ldk field |
+/// | LDSEL | 8 | load byte-select one-hot over addr[0..3) |
+/// | LSELB | 64 | selected load bytes (byte k at bits 8k) |
+/// | LDEXT | 64 | load result after width-truncate + extension |
+/// | EQ12 | 63 | eq(rs1v, rs2v) AND-tree (root = bit 62) |
+/// | EQ2Z | 63 | eq(rs2v, 0) AND-tree (root = bit 62) |
+/// | SGN,LT1,LT2 | 3 | signed-compare helpers |
+/// | SELS | 16 | out-mux selects (one per source, see s1.rs) |
+/// | TAKP | 8 | branch taken product temps |
+/// | EXIT93 | 1 | class[ECALL]·OH[EXIT]·EQ2Z-root |
+/// | HLATCH | 1 | (1⊕halted)·EXIT93 |
+/// | RSELB | 1 | RSEL selector bit b |
+/// | RSELT | 64 | RSEL packed select temp (s2): b·(rs1v ⊕ shift_out) |
+/// | JPC | 32 | jalr COMMIT_SEL pc' bits (rs1v & !1, low a_rom) |
+/// | JPCA | 32 | jalr COMMIT_ADD pc' bits (SUM & !1, low a_rom) |
+/// | RCARRY | 32 | retired-increment carry chain |
+/// | WDEL | 32 | branch pc delta temp (s2): takenB·(npc_t ⊕ npc_nt) |
+/// | KINDZ | 56 | a7 high-zero tree (rs1v[7..64] all zero) |
+/// | KINDEQ | 28 | eq(low7 rs1v, k) trees for k ∈ {1,2,3,93}: 4×7 |
+/// | OFFZ | 63 | input-offset high-zero tree (rs2v[6..64] all zero) |
+/// | OFFOH | 64 | one-hot decode of rs2v low 6 bits (input read) |
+/// | ECIN | 64 | ecall kind-2 input-read result word |
 pub mod alu_bits {
-    /// B operand, 64 bits: output of the BSEL mux.
-    pub const B: u32 = 0;
-    /// carry-in bit (1 exactly for sub-family wiring).
-    pub const CIN: u32 = 64;
-    /// carries c_1..c_64 (c_{i+1} = maj(rs1v_i, B_i, c_i), c_0 = CIN);
-    /// COUT = CARRY bit 63 (= c_64).
-    pub const CARRY: u32 = 65; // 64 bits
-    /// sum bits sum_i = rs1v_i ⊕ B_i ⊕ c_i (also the load/store/jalr addr).
-    pub const SUM: u32 = 129; // 64 bits
-    /// AND tree leaf products o_i = rs1v_i · B_i (used by or/and logic ops).
-    pub const ANDT: u32 = 193; // 64 bits
-    /// final out-mux output (the word rd is written with, pre-WE).
-    pub const OUT: u32 = 257; // 64 bits
-    /// load byte-select one-hot (8 bits): sel_k ⟺ addr[2:0] == k.
-    pub const LDSEL: u32 = 321; // 8 bits
-    /// load result after byte select + sign extension.
-    pub const LDEXT: u32 = 329; // 64 bits
-    /// eq(rs1v, rs2v) AND-tree internals (63 nodes; root = last bit).
-    pub const EQ12: u32 = 393; // 63 bits
-    /// eq(rs2v, 0) AND-tree internals (63 nodes).
-    pub const EQ2Z: u32 = 456; // 63 bits
-    /// branch pc-delta temp: WDEL = TAKEN·(NPC_T ⊕ NPC_U), a_rom bits.
-    pub const WDEL: u32 = 519; // 32 bits
-    /// SGN = rs1v_63 ⊕ rs2v_63 (signed-compare helper).
-    pub const SGN: u32 = 551;
-    /// LT1 = SGN · rs1v_63.
-    pub const LT1: u32 = 552;
-    /// LT2 = (1⊕SGN) · (1⊕COUT)  [ltu = 1⊕COUT under sub wiring].
-    pub const LT2: u32 = 553;
-    /// high-zero tree: all of rs1v[7..64] are zero (a7 range), 56 nodes.
-    pub const KINDZ: u32 = 554; // 56 bits
-    /// kind eq-trees: eq(low7(rs1v), k) for k ∈ {1,2,3,93}: 4 × 6 nodes.
-    pub const KINDEQ: u32 = 610; // 24 bits
-    /// OP one-hot decode (8 bits).
-    pub const OPOH: u32 = 634; // 8 bits
-    /// RSEL selector bit: sel = Σ_{k<6} OPOH[k]·rs2v[k] ⊕ OPOH[6].
-    pub const RSELSEL: u32 = 642;
-    /// RSEL packed select temp: RSELT = sel·(rs1v ⊕ shift_out) (64 bits).
-    pub const RSELT: u32 = 643; // 64 bits
-    /// exact alu width.
-    pub const WIDTH: u32 = 707;
+    pub const A: u32 = 0; // 64
+    pub const B: u32 = 64; // 64
+    pub const RAW: u32 = 128; // 64
+    pub const T1: u32 = 192; // 64
+    pub const T2: u32 = 256; // 64
+    pub const D1: u32 = 320; // 64
+    pub const CIN: u32 = 384; // 1
+    pub const CARRY: u32 = 385; // 64
+    pub const SUM: u32 = 449; // 64
+    pub const M1: u32 = 513; // 64
+    pub const MACT: u32 = 577; // 64
+    pub const ANDT: u32 = 641; // 64
+    pub const OPOH: u32 = 705; // 16
+    pub const CONDOH: u32 = 721; // 8
+    pub const SUBOH: u32 = 729; // 4
+    pub const WEO: u32 = 733; // 4
+    pub const LDKOH: u32 = 737; // 8
+    pub const LDSEL: u32 = 745; // 8
+    pub const LSELB: u32 = 753; // 64
+    pub const LDEXT: u32 = 817; // 64
+    pub const EQ12: u32 = 881; // 63
+    pub const EQ2Z: u32 = 944; // 63
+    pub const SGN: u32 = 1007;
+    pub const LT1: u32 = 1008;
+    pub const LT2: u32 = 1009;
+    pub const SELS: u32 = 1010; // 16
+    pub const TAKP: u32 = 1026; // 8
+    pub const EXIT93: u32 = 1034; // 1
+    pub const HLATCH: u32 = 1035; // 1
+    pub const RSELB: u32 = 1036; // 1
+    pub const RSELT: u32 = 1037; // 64
+    pub const JPC: u32 = 1101; // 32
+    pub const JPCA: u32 = 1133; // 32
+    pub const RCARRY: u32 = 1165; // 32
+    pub const WDEL: u32 = 1197; // 32
+    pub const KINDZ: u32 = 1229; // 56
+    pub const KINDEQ: u32 = 1285; // 28
+    pub const OFFZ: u32 = 1313; // 63
+    pub const OFFOH: u32 = 1376; // 64
+    pub const ECIN: u32 = 1440; // 64
+    pub const WIDTH: u32 = 1504;
 }
 
-/// Additional flags bits beyond layout::flags_bits (STORE_EN).
-pub mod flags_ext {
-    /// store-enable (mem write) — linear in fetch MEM bits.
-    pub const STORE_EN: u32 = 14;
-}
-
-/// Which micro-classes exist (machine config for the builders).
+/// Machine config: which classes the emitted matrices cover.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct MachineConfig {
     pub has_alu: bool,
-    pub has_wadd: bool,
-    pub has_imm: bool,
+    pub has_opw: bool,
+    pub has_lui: bool,
+    pub has_auipc: bool,
     pub has_load: bool,
     pub has_store: bool,
-    pub has_shift: bool,
+    pub has_shifti: bool,
+    pub has_rsel: bool,
     pub has_branch: bool,
     pub has_jal: bool,
     pub has_jalr: bool,
     pub has_ecall: bool,
-    pub has_fence: bool,
+    pub has_halt_pad: bool,
+    pub has_fault: bool,
 }
 
 impl MachineConfig {
     /// Full RV64I machine.
     pub const FULL: MachineConfig = MachineConfig {
         has_alu: true,
-        has_wadd: true,
-        has_imm: true,
+        has_opw: true,
+        has_lui: true,
+        has_auipc: true,
         has_load: true,
         has_store: true,
-        has_shift: true,
+        has_shifti: true,
+        has_rsel: true,
         has_branch: true,
         has_jal: true,
         has_jalr: true,
         has_ecall: true,
-        has_fence: true,
+        has_halt_pad: true,
+        has_fault: true,
     };
 
     pub fn class_enabled(&self, c: u32) -> bool {
         match c {
             class::ALU => self.has_alu,
-            class::WADD => self.has_wadd,
-            class::IMM => self.has_imm,
+            class::OPW => self.has_opw,
+            class::LUI => self.has_lui,
+            class::AUIPC => self.has_auipc,
             class::LOAD => self.has_load,
             class::STORE => self.has_store,
-            class::SHIFT => self.has_shift,
+            class::SHIFTI => self.has_shifti,
+            class::RSEL => self.has_rsel,
             class::BRANCH => self.has_branch,
             class::JAL => self.has_jal,
             class::JALR => self.has_jalr,
             class::ECALL => self.has_ecall,
-            class::FENCE => self.has_fence,
+            class::HALT => self.has_halt_pad,
+            class::FAULT => self.has_fault,
             _ => false,
         }
-    }
-
-    pub fn to_bits(&self) -> [u8; class::COUNT as usize] {
-        let mut b = [0u8; class::COUNT as usize];
-        for c in 0..class::COUNT as usize {
-            b[c] = self.class_enabled(c as u32) as u8;
-        }
-        b
     }
 }
 
@@ -294,63 +291,89 @@ mod tests {
     use super::*;
 
     #[test]
-    fn fetch_layout_consistent() {
-        for a in [8u32, 12, 16, 20] {
+    fn fetch_offsets_match_spec() {
+        for a in [6u32, 8, 12, 16] {
             let f = FetchOfs::new(a);
-            assert_eq!(f.npc_t, f.npc_u + a);
-            assert_eq!(f.width, f.npc_t + a);
-            assert_eq!(f.width, 128 + 2 * a);
-            // fields are disjoint and ordered
-            assert!(f.op + 8 <= f.valid);
-            assert!(f.bsel + 3 <= f.imm);
-            assert!(f.imm + 64 <= f.rs1);
-            assert!(f.rd + 5 <= f.route_lo);
-            assert!(f.mem + 2 <= f.npc_u);
+            // docs §2 ranges, in order and disjoint.
+            assert_eq!(f.class + 16, f.rd);
+            assert_eq!(f.rd + 5, f.rs1);
+            assert_eq!(f.rs1 + 5, f.rs2);
+            assert_eq!(f.rs2 + 5, f.imm);
+            assert_eq!(f.imm + 64, f.npc_nt);
+            assert_eq!(f.npc_nt + a, f.npc_t);
+            assert_eq!(f.npc_t + a, f.hlo);
+            assert_eq!(f.hlo + 16, f.hhi);
+            assert_eq!(f.hhi + 16, f.width);
+            assert_eq!(f.width + 2, f.op);
+            assert_eq!(f.op + 4, f.cond);
+            assert_eq!(f.cond + 3, f.ldk);
+            assert_eq!(f.ldk + 3, f.jalr_sub);
+            assert_eq!(f.jalr_sub + 2, f.sel_snap);
+            assert_eq!(f.sel_snap + 1, f.retire);
+            assert_eq!(f.retire + 1, f.pc);
+            assert_eq!(f.pc + 32, f.width_total);
+            assert_eq!(f.width_total, 175 + 2 * a);
         }
     }
 
     #[test]
-    fn alu_blocks_disjoint() {
+    fn alu_blocks_disjoint_and_tight() {
         use alu_bits::*;
-        let blocks: [(u32, u32); 16] = [
+        let blocks = [
+            (A, 64),
             (B, 64),
+            (RAW, 64),
+            (T1, 64),
+            (T2, 64),
+            (D1, 64),
             (CIN, 1),
             (CARRY, 64),
             (SUM, 64),
+            (M1, 64),
+            (MACT, 64),
             (ANDT, 64),
-            (OUT, 64),
+            (OPOH, 16),
+            (CONDOH, 8),
+            (SUBOH, 4),
+            (WEO, 4),
+            (LDKOH, 8),
             (LDSEL, 8),
+            (LSELB, 64),
             (LDEXT, 64),
             (EQ12, 63),
             (EQ2Z, 63),
-            (WDEL, 32),
             (SGN, 1),
             (LT1, 1),
             (LT2, 1),
-            (OPOH, 8),
+            (SELS, 16),
+            (TAKP, 8),
+            (EXIT93, 1),
+            (HLATCH, 1),
+            (RSELB, 1),
             (RSELT, 64),
+            (JPC, 32),
+            (JPCA, 32),
+            (RCARRY, 32),
+            (WDEL, 32),
+            (KINDZ, 56),
+            (KINDEQ, 28),
+            (OFFZ, 63),
+            (OFFOH, 64),
+            (ECIN, 64),
         ];
-        // KINDZ/KINDZ+56 == KINDEQ, RSELSEL checked separately
-        let mut ranges: Vec<(u32, u32)> = blocks.to_vec();
-        ranges.push((KINDZ, 56));
-        ranges.push((RSELSEL, 1));
-        let mut sorted = ranges.clone();
+        let mut sorted = blocks.to_vec();
         sorted.sort();
         for w in sorted.windows(2) {
-            assert!(w[0].0 + w[0].1 <= w[1].0, "overlap");
+            assert!(w[0].0 + w[0].1 <= w[1].0, "alu block overlap at {}", w[0].0);
         }
-        assert_eq!(RSELT + 64, WIDTH);
-        assert_eq!(KINDEQ + 24, OPOH);
+        assert_eq!(blocks.iter().map(|b| b.1).sum::<u32>(), WIDTH);
     }
 
     #[test]
-    fn machine_config_class_map() {
-        let m = MachineConfig::FULL;
-        for c in 0..class::COUNT {
-            assert!(m.class_enabled(c));
-        }
-        assert!(!m.class_enabled(class::COUNT));
-        let bits = m.to_bits();
-        assert!(bits.iter().all(|&b| b == 1));
+    fn class_lanes_match_mvm() {
+        assert_eq!(class::ALU, mvm::rom::class_lane::ALU as u32);
+        assert_eq!(class::ECALL, mvm::rom::class_lane::ECALL as u32);
+        assert_eq!(op::ADDW, mvm::rom::alu_op::ADDW as u32);
+        assert!(MachineConfig::FULL.class_enabled(class::LOAD));
     }
 }
