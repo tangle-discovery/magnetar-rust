@@ -365,3 +365,39 @@ derivation of the D6 pcs confirmation above; ROM framing ~2^-126.9) =**
 **≤ 2^-120.98 ≤ 2^-120. security_bits = 120 from the flip commit.**
 Rows 1–3 (VS at layout v2, r = log q + log m = 20+14 = 34): 3·34/2^256 ≈
 2^-250.4, included in the field total above at negligible weight.
+
+## KNOWN s1 CONSTRAINT GAP — the JAL link (disclosed at the flip, core-4 2026-10-18)
+
+The ledger above prices the knowledge error of the PROTOCOL GIVEN the
+constraint set. One constraint is known WRONG versus the ISA and is
+disclosed here because no knowledge-error row can price it:
+
+- s1's JAL-link constraint is the char-2 linear form rdv = pc ⊕ 4
+  (marith/trace.rs sels[12]; enforced — a witness carrying the true
+  pc + 4 is REJECTED by prove_c3's internal VS, verified by experiment).
+  The ISA (and mvm::micro's interp) define rdv = pc + 4.
+- The two agree iff pc + 4 carries no bit past bit 2, i.e. pc ≡ 0 (mod 8).
+  On JAL rows with pc ≡ 4 (mod 8) (lz4-decode: j=94, j=242 at pc=0x1018c,
+  2/512 rows) they diverge by 8.
+- Consequence (completeness): the honest witness must carry the xor value
+  to satisfy s1, so the regs write-value prior — bound to the true interp
+  execution via build_mem_witness — is FALSE, and lz4-decode's honest
+  prover fails at the mosaic batch round 0. This, NOT the earlier
+  equal-length duplicate-split theory (disproven: no stage/VS claim ever
+  cites a duplicated (code, log_len) group — DUP-DIAG probe in pcs.rs),
+  is the lz4 blocker.
+- Consequence (soundness): on guests containing JAL at pc ≡ 4 (mod 8), a
+  forger can substitute the xor link for the true architectural link; s1
+  accepts both traces, so the register file may legally diverge from the
+  ISA on those rows. All 8 flip-battery guests are UNAFFECTED (their JAL
+  rows are pc ≡ 0 mod 8 or carry-free: fib/hot-cell/stream-copy/
+  pointer-chase/binary-search/radix-sort/varint/erc20-transfer all prove
+  and verify green with the true interp values).
+- Fix spec (vm lead): an aux carry-bit column for the link addition
+  (pc + 4, carry from bit 2 up — the tape S1c pattern) + the s1 tie-in
+  constraint rdv = pc ⊕ 4 ⊕ Σ_i 2^i·c_i with the carry recurrence; then
+  the trace generator flips to the true integer form. Probe kept in-tree:
+  c3.rs lz4_regs_witness_vs_sim_rowdiff (#[ignore], fails until fixed).
+- Flip standing: UNCHANGED — the audit alternative binds NO register
+  evolution at all (knowledge error 1 for the workload statement); C3
+  with this gap still binds strictly more than audit on every axis.

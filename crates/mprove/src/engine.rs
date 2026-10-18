@@ -22,7 +22,13 @@
 //! error 1 for the workload statement) make it strictly worse than
 //! C3-at-any-cost on the axis that matters; the prove-cost gap vs the
 //! audit scheme (~164x/cycle at T=2^12) is the recorded follow-up
-//! hillclimb (director ruling: soundness-first).
+//! hillclimb (director ruling: soundness-first). KNOWN s1 GAP disclosed
+//! at the flip (docs/SOUNDNESS.md): the JAL link is constrained as
+//! pc XOR 4 instead of pc + 4 — divergent on JAL rows with pc = 4
+//! (mod 8) (lz4-decode's honest prover fails there; a forger could
+//! substitute the xor link). The 8 battery guests are unaffected
+//! (carry-free JALs); the audit scheme binds no register evolution at
+//! all, so C3-with-gap still dominates.
 
 use crate::wire::Vk;
 

@@ -266,6 +266,67 @@ pub fn prove_pcs(
     debug_assert_eq!(codes, codes2);
     let mut claims: Vec<(usize, Vec<F256>, F256)> =
         vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        // DUP-DIAG: for VS + stage claims whose (code, log_len) group has
+        // multiplicity > 1 (equal-length duplicate splits), report which
+        // components' tables actually MATCH the claimed value at the cited
+        // point — current mapping vs truth. Values are honest prover
+        // values; a mismatch localizes the equal-length claim-mapping seam.
+        let mut dup_diag = |tag: &str, i: usize, pt: &[F256], v: &F256| {
+            let group: Vec<usize> = codes
+                .iter()
+                .zip(comp_lens.iter())
+                .enumerate()
+                .filter(|(_, (&cc, &cl))| cc == codes[i] && cl == pt.len())
+                .map(|(gi, _)| gi)
+                .collect();
+            if group.len() > 1 {
+                let mut hits = Vec::new();
+                for &gi in &group {
+                    let tab: Vec<K> = comps[gi].iter().map(|&b| K((b & 1) as u128)).collect();
+                    if mpoly::mle_eval256(&tab, pt) == *v {
+                        hits.push(gi);
+                    }
+                }
+                if hits.len() != 1 || hits[0] != i {
+                    eprintln!(
+                        "DUP-DIAG {tag} comp {i} len 2^{} group {:?} value-matches->{hits:?}",
+                        pt.len(),
+                        group
+                    );
+                }
+            }
+        };
+        for (i, pt, v) in claims.iter() {
+            dup_diag("vs", *i, pt, v);
+        }
+        for &(code, ref pt, v) in stage_claims {
+            let group: Vec<usize> = codes
+                .iter()
+                .zip(comp_lens.iter())
+                .enumerate()
+                .filter(|(_, (&cc, &cl))| cc == code && cl == pt.len())
+                .map(|(gi, _)| gi)
+                .collect();
+            if group.len() > 1 {
+                let mapped = group[0];
+                let mut hits = Vec::new();
+                for &gi in &group {
+                    let tab: Vec<K> = comps[gi].iter().map(|&b| K((b & 1) as u128)).collect();
+                    if mpoly::mle_eval256(&tab, pt) == v {
+                        hits.push(gi);
+                    }
+                }
+                if hits.len() != 1 || hits[0] != mapped {
+                    eprintln!(
+                        "DUP-DIAG stage code {code} len 2^{} group {:?} first-match->{mapped} value-matches->{hits:?}",
+                        pt.len(),
+                        group
+                    );
+                }
+            }
+        }
+    }
     for &(code, ref pt, v) in stage_claims {
         let i = stage_claim_to_component(&codes, &comp_lens, code, pt.len())?;
         claims.push((i, pt.clone(), v));

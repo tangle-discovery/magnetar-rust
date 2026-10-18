@@ -1053,3 +1053,88 @@ mod tests {
         c3_guest_body("erc20-transfer", [0x77u8; 32]);
     }
 }
+
+#[cfg(test)]
+mod lz4_rowdiff {
+    use super::*;
+
+    /// KNOWN s1 GAP probe (core-4, 2026-10-18) — run with:
+    ///   cargo test -p mprove --lib lz4_regs_witness -- --nocapture --ignored
+    /// FAILS by design until the vm lead lands the JAL-link carry fix:
+    /// 2/512 lz4 rows (j=94,242; JAL at pc=0x1018c ≡ 4 mod 8) where the
+    /// s1-satisfying witness Rdv = pc XOR 4 = 0x10188 but the true interp
+    /// execution writes pc + 4 = 0x10190 (build_mem_witness follows the
+    /// interp). This value divergence is what falsifies the regs write
+    /// prior and kills lz4's honest prover at the mosaic batch round 0 —
+    /// NOT the earlier equal-length-split theory (disproven by DUP-DIAG:
+    /// no claim ever cites a duplicated (code,len) group).
+    #[test]
+    #[ignore = "known s1 JAL-link gap; see docs/SOUNDNESS.md + the module comment in marith/trace.rs"]
+    fn lz4_regs_witness_vs_sim_rowdiff() {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/lz4-decode.elf"),
+        )
+        .expect("lz4-decode.elf");
+        let prog = mvm::elf::load(&bytes).expect("load");
+        let input = [0u8; 32];
+        let sys = crate::protocol3::build_vs(&prog, &input, 1 << 13).unwrap();
+        let exp = mvm::virt::expand(&prog).unwrap();
+        let mut records = Vec::new();
+        let _end = mvm::micro::run_micro_with(&prog, &exp, input, 1 << 13, &mut |r| {
+            records.push(r.clone())
+        })
+        .unwrap();
+        let w_mem = crate::memwire::build_mem_witness(&records, sys.log_t);
+        // forward-simulate the regs trace: write_value(j) = pre ^ inc
+        let t = 1usize << sys.log_t;
+        let mut cells = vec![0u64; 1 << crate::memwire::REGS_A];
+        cells[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
+        let mut sim_wv = Vec::with_capacity(t);
+        for j in 0..t {
+            let wa = w_mem.regs.write_addrs[j];
+            let v = cells[wa] ^ w_mem.regs.incs[j];
+            sim_wv.push(v);
+            cells[wa] = v;
+        }
+        // the Rdv witness column bits from the VS rows
+        let layout = marith::layout::Layout::new(exp.a_rom, 30, sys.log_t);
+        let base = layout.col_base(marith::layout::SegId::Rdv) as usize;
+        let mut bad = 0usize;
+        for j in 0..t {
+            let mut wit = 0u64;
+            for b in 0..64 {
+                let bit = (sys.w_rows[j][(base + b) as usize].0 & 1) as u64;
+                wit |= bit << b;
+            }
+            if wit != sim_wv[j] {
+                if bad < 12 {
+                    let rec = records.get(j);
+                    eprintln!(
+                        "ROWDIFF j={j} wit={wit:#x} sim={:#x} rdv={:#x} micro_pc={} rs1v={:#x} rs2v={:#x} rd={} rs1={} rs2={} class={:?} hlo={:#x} hhi={:#x} eff_pc={:#x} imm={:#x} rom_pc={:#x} npc_t={:#x} width={} taken={:?}",
+                        sim_wv[j],
+                        rec.map(|r| r.rdv).unwrap_or(0),
+                        rec.map(|r| r.micro_pc).unwrap_or(0),
+                        rec.map(|r| r.rs1v).unwrap_or(0),
+                        rec.map(|r| r.rs2v).unwrap_or(0),
+                        rec.map(|r| r.rd_idx).unwrap_or(0),
+                        rec.map(|r| r.rs1_idx).unwrap_or(0),
+                        rec.map(|r| r.rs2_idx).unwrap_or(0),
+                        rec.map(|r| r.row.class),
+                        rec.map(|r| r.row.hlo).unwrap_or(0),
+                        rec.map(|r| r.row.hhi).unwrap_or(0),
+                        rec.map(|r| r.eff_pc).unwrap_or(0),
+                        rec.map(|r| r.row.imm).unwrap_or(0),
+                        rec.map(|r| r.row.pc).unwrap_or(0),
+                        rec.map(|r| r.row.npc_t).unwrap_or(0),
+                        rec.map(|r| r.row.width).unwrap_or(0),
+                        rec.map(|r| r.taken),
+                    );
+                }
+                bad += 1;
+            }
+        }
+        eprintln!("ROWDIFF total mismatching rows: {bad}/{t}");
+        assert_eq!(bad, 0, "regs sim write values differ from Rdv witness");
+    }
+}
