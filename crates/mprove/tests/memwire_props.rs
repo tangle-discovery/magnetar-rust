@@ -322,8 +322,11 @@ fn synth_lanes(n: usize, seed: u64) -> Vec<(u16, u16)> {
     };
     (0..(1usize << n))
         .map(|_| {
-            let kind = (nx() as usize) % 5; // 0..3 kinds + extra None weight
-            let kind = kind.min(3);
+            // VM shift_kind space is 0..2 (SLL/SRL/SRA; the ROM's frozen
+            // lane encoding has NO None slot — hlo==0 is the non-shift row).
+            // The old fixtures drew kind 3, which no real ROM row carries.
+            let kind = (nx() as usize) % 4; // 0..2 kinds + extra SLL weight
+            let kind = kind.min(2);
             let amount = (nx() as usize) % 64;
             let lane_lo = kind * 4 + (amount >> 4);
             let lane_hi = amount & 15;
