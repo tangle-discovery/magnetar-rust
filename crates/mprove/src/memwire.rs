@@ -59,26 +59,26 @@ use mmem::onehot::Component;
 use mmem::twist::{self, ELL, TwistTrace};
 use mvm::micro::StepRecord;
 
-type K = u128;
+pub(crate) type K = u128;
 
 pub fn fk256(x: K) -> F256 {
     F256::from_k(FK(x))
 }
 
-fn absorb_flds(tr: &mut Transcript, d: u32, vs: &[K]) {
+pub(crate) fn absorb_flds(tr: &mut Transcript, d: u32, vs: &[K]) {
     let owned: Vec<FK> = vs.iter().map(|&x| FK(x)).collect();
     tr.absorb_fields(d, &owned);
 }
 
-fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {
+pub(crate) fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {
     tr.absorb_field(d, FK(v));
 }
 
-fn challenge_fld(tr: &mut Transcript, d: u32) -> K {
+pub(crate) fn challenge_fld(tr: &mut Transcript, d: u32) -> K {
     tr.challenge_field(d).0
 }
 
-fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {
+pub(crate) fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {
     (0..n).map(|_| challenge_fld(tr, d)).collect()
 }
 
@@ -293,7 +293,7 @@ impl Iota0 {
 }
 
 /// eq(pt, x) for coordinate vector pt vs integer x.
-fn eqv(pt: &[K], x: usize) -> K {
+pub(crate) fn eqv(pt: &[K], x: usize) -> K {
     let mut acc: K = 1;
     for (t, &mt) in pt.iter().enumerate() {
         acc = mul(acc, add(add(1, mt), ((x >> t) & 1) as u128));
@@ -1459,7 +1459,7 @@ fn flds256(b: &mut Vec<u8>, vs: &[K]) {
     }
 }
 
-fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
+pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
@@ -1627,7 +1627,7 @@ pub fn twist_stage_to_bytes(p: &TwistStageProof) -> Vec<u8> {
     b
 }
 
-fn put_sc(b: &mut Vec<u8>, sc: &BoundSc) {
+pub(crate) fn put_sc(b: &mut Vec<u8>, sc: &BoundSc) {
     put_u32(b, sc.sc.rounds.len() as u32);
     for r in &sc.sc.rounds {
         put_u32(b, r.0.len() as u32);

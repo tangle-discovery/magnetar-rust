@@ -294,3 +294,379 @@ fn ram0_opening_binds_iota_claims() {
     let mut tv2 = Transcript::new("ram0-open");
     assert!(mprove::pcs::verify_bit_table_claims(&bad, &cm, &op, log_len - 7, &mut tv2).is_err());
 }
+
+// ─── state / shift / store stages (memwire_stages) ──────────────────────────
+
+use mprove::memwire_stages::*;
+use mmem::dep::ChallengeSource;
+
+struct FixedChallenges {
+    cs: Vec<u128>,
+    i: usize,
+}
+impl ChallengeSource for FixedChallenges {
+    fn challenge_field(&mut self) -> u128 {
+        let v = self.cs[self.i];
+        self.i += 1;
+        v
+    }
+}
+
+fn synth_lanes(n: usize, seed: u64) -> Vec<(u16, u16)> {
+    let mut s = seed | 1;
+    let mut nx = || {
+        s ^= s << 13;
+        s ^= s >> 7;
+        s ^= s << 17;
+        s
+    };
+    (0..(1usize << n))
+        .map(|_| {
+            let kind = (nx() as usize) % 5; // 0..3 kinds + extra None weight
+            let kind = kind.min(3);
+            let amount = (nx() as usize) % 64;
+            let lane_lo = kind * 4 + (amount >> 4);
+            let lane_hi = amount & 15;
+            (1u16 << lane_lo, 1u16 << lane_hi)
+        })
+        .collect()
+}
+
+fn synth_words(n: usize, seed: u64) -> Vec<u64> {
+    let mut s = seed | 1;
+    let mut nx = || {
+        s ^= s << 13;
+        s ^= s >> 7;
+        s ^= s << 17;
+        s
+    };
+    (0..(1usize << n)).map(|_| nx()).collect()
+}
+
+#[test]
+fn shift_sparse_matches_dense() {
+    let n = 3usize;
+    let src = synth_words(n, 91);
+    let lanes = synth_lanes(n, 424);
+    let mut tr = Transcript::new(TS);
+    let out = shift_stage_prove(&mut tr, &src, &lanes, n);
+    // dense reference with the SAME challenges
+    let nc = 1usize << n;
+    let jj = 21;
+    let num_vars = jj + n;
+    let xv: Vec<u128> = (0..nc)
+        .flat_map(|j| {
+            let sj = src[j];
+            (0..128).map(move |u| if u < 64 { ((sj >> u) & 1) as u128 } else { 0 })
+        })
+        .collect();
+    let qlo: Vec<u128> = (0..nc)
+        .flat_map(|j| {
+            let l = lanes[j].0.trailing_zeros() as usize;
+            (0..16).map(move |i| (i == l) as u128)
+        })
+        .collect();
+    let qhi: Vec<u128> = (0..nc)
+        .flat_map(|j| {
+            let l = lanes[j].1.trailing_zeros() as usize;
+            (0..16).map(move |i| (i == l) as u128)
+        })
+        .collect();
+    let mut rtab = vec![0u128; 1 << 21];
+    for kind in 1..4usize {
+        for m in 0..64usize {
+            let (l_lo, l_hi) = mprove::memwire_stages::lanes_pub(kind, m);
+            for o in 0..64usize {
+                let u = mprove::memwire_stages::route_pub(kind, m, o);
+                if u == 64 {
+                    continue;
+                }
+                rtab[l_lo | (l_hi << 4) | (u << 8) | (o << 15)] = 1;
+            }
+        }
+    }
+    use mmem::dep::sumcheck::{prove, Factor, Product, SumcheckInstance, TableFactor};
+    let inst = SumcheckInstance {
+        num_vars,
+        claim: out.proof.y_claim,
+        products: vec![Product {
+            factors: vec![
+                Factor::Table(TableFactor { id: 0, vars: (8..15).chain(jj..jj + n).collect(), vals: xv }),
+                Factor::Table(TableFactor { id: 1, vars: (0..4).chain(jj..jj + n).collect(), vals: qlo }),
+                Factor::Table(TableFactor { id: 2, vars: (4..8).chain(jj..jj + n).collect(), vals: qhi }),
+                Factor::Table(TableFactor { id: 3, vars: (0..21).collect(), vals: rtab }),
+                Factor::Eq { tau: out.r_o.clone(), first_var: 15 },
+                Factor::Eq { tau: out.r_j.clone(), first_var: jj },
+            ],
+        }],
+    };
+    let mut fc = FixedChallenges { cs: out.proof.sc.rho.clone(), i: 0 };
+    let (dsc, drho) = prove(&inst, &mut fc);
+    assert_eq!(drho, out.proof.sc.rho, "rho sequences differ");
+    assert_eq!(dsc.rounds.len(), out.proof.sc.sc.rounds.len());
+    for (v, (a, b)) in dsc.rounds.iter().zip(out.proof.sc.sc.rounds.iter()).enumerate() {
+        assert_eq!(a.0, b.0, "shift round {v} differs from the dense driver");
+    }
+    assert_eq!(dsc.claims.len(), out.proof.sc.sc.claims.len());
+    for (a, b) in dsc.claims.iter().zip(out.proof.sc.sc.claims.iter()) {
+        assert_eq!((a.id, a.value), (b.id, b.value), "shift claim mismatch");
+    }
+}
+
+#[test]
+fn store_sparse_matches_dense() {
+    let n = 3usize;
+    let nc = 1usize << n;
+    let old = synth_words(n, 55);
+    let src = synth_words(n, 56);
+    let width: Vec<usize> = (0..nc).map(|j| (old[j] as usize) % 4).collect();
+    let low3: Vec<[u8; 3]> = (0..nc)
+        .map(|j| [(src[j] & 1) as u8, ((src[j] >> 1) & 1) as u8, ((src[j] >> 2) & 1) as u8])
+        .collect();
+    let store: Vec<bool> = (0..nc).map(|j| (old[j] >> 7) & 1 == 1).collect();
+    let w = StoreWit { old: &old, src: &src, width: &width, low3: &low3, store: &store };
+    let mut ts = Transcript::new(TS);
+    let fq: Vec<u128> = (0..6).map(|_| ts.challenge_field(mhash::dom::ROUTER).0).collect();
+    let fj: Vec<u128> = (0..n).map(|_| ts.challenge_field(mhash::dom::ROUTER).0).collect();
+    // honest claim: the compressed increment at (fq, fj)
+    let wts = col_weights(&fq);
+    let eqf = mmem::dep::mle::eq_table(&fj);
+    let claim: u128 = (0..nc)
+        .map(|j| {
+            let bytes = WIDTH_BYTES[width[j]];
+            let off = (low3[j][0] as usize) | ((low3[j][1] as usize) << 1) | ((low3[j][2] as usize) << 2);
+            let mut new = old[j];
+            if store[j] {
+                for b in 0..bytes {
+                    let lane = off + b;
+                    if lane < 8 {
+                        for t in 0..8 {
+                            let o = 8 * lane + t;
+                            new = (new & !(1u64 << o)) | (((src[j] >> (8 * b + t)) & 1) << o);
+                        }
+                    }
+                }
+            }
+            let inc = old[j] ^ new;
+            let mut cw: u128 = 0;
+            for c in 0..64 {
+                if (inc >> c) & 1 == 1 {
+                    cw = mmem::dep::field::add(cw, wts[c]);
+                }
+            }
+            mmem::dep::field::mul(eqf[j], cw)
+        })
+        .fold(0, mmem::dep::field::add);
+    let mut tr = Transcript::new(TS);
+    let out = store_stage_prove(&mut tr, &w, &fq, &fj, claim, n);
+    // dense reference
+    let jj = 12;
+    let num_vars = jj + n;
+    let xv: Vec<u128> = (0..nc)
+        .flat_map(|j| {
+            let (oj, sj) = (old[j], src[j]);
+            (0..128).map(move |u| {
+                if u < 64 { ((oj >> u) & 1) as u128 } else { ((sj >> (u - 64)) & 1) as u128 }
+            })
+        })
+        .collect();
+    let gv: Vec<u128> = (0..nc).map(|j| store[j] as u128).collect();
+    let wb = |j: usize, b: usize| -> u128 { ((width[j] >> b) & 1) as u128 };
+    let ab = |j: usize, t: usize| -> u128 { low3[j][t] as u128 };
+    // Wb/Ab tables: vals[(j<<1)|h] = (1 + h + bit) mod 2
+    let mut wb0v = vec![0u128; nc << 1];
+    let mut wb1v = vec![0u128; nc << 1];
+    let mut ab0v = vec![0u128; nc << 1];
+    let mut ab1v = vec![0u128; nc << 1];
+    let mut ab2v = vec![0u128; nc << 1];
+    for j in 0..nc {
+        for h in 0..2usize {
+            wb0v[(j << 1) | h] = ((1 + h + wb(j, 0) as usize) & 1) as u128;
+            wb1v[(j << 1) | h] = ((1 + h + wb(j, 1) as usize) & 1) as u128;
+            ab0v[(j << 1) | h] = ((1 + h + ab(j, 0) as usize) & 1) as u128;
+            ab1v[(j << 1) | h] = ((1 + h + ab(j, 1) as usize) & 1) as u128;
+            ab2v[(j << 1) | h] = ((1 + h + ab(j, 2) as usize) & 1) as u128;
+        }
+    }
+    let mut rcv = vec![0u128; 1 << 12];
+    for h in 0..4usize {
+        for u in 0..128usize {
+            for a in 0..8usize {
+                let v = if u < 64 {
+                    let byte = u >> 3;
+                    if byte < a || byte >= a + WIDTH_BYTES[h] { 0u128 } else { wts[u] }
+                } else {
+                    let sb = (u - 64) >> 3;
+                    if sb >= WIDTH_BYTES[h] || a + sb >= 8 { 0u128 } else { wts[(u - 64) + 8 * a] }
+                };
+                rcv[h | (u << 2) | (a << 9)] = v;
+            }
+        }
+    }
+    use mmem::dep::sumcheck::{prove, Factor, Product, SumcheckInstance, TableFactor};
+    let inst = SumcheckInstance {
+        num_vars,
+        claim,
+        products: vec![Product {
+            factors: vec![
+                Factor::Table(TableFactor { id: 0, vars: (2..9).chain(jj..jj + n).collect(), vals: xv }),
+                Factor::Table(TableFactor { id: 1, vars: (jj..jj + n).collect(), vals: gv }),
+                Factor::Table(TableFactor { id: 2, vars: { let mut v = vec![0usize]; v.extend(jj..jj + n); v }, vals: wb0v }),
+                Factor::Table(TableFactor { id: 3, vars: { let mut v = vec![1usize]; v.extend(jj..jj + n); v }, vals: wb1v }),
+                Factor::Table(TableFactor { id: 4, vars: { let mut v = vec![9usize]; v.extend(jj..jj + n); v }, vals: ab0v }),
+                Factor::Table(TableFactor { id: 5, vars: { let mut v = vec![10usize]; v.extend(jj..jj + n); v }, vals: ab1v }),
+                Factor::Table(TableFactor { id: 6, vars: { let mut v = vec![11usize]; v.extend(jj..jj + n); v }, vals: ab2v }),
+                Factor::Table(TableFactor { id: 7, vars: (0..12).collect(), vals: rcv }),
+                Factor::Eq { tau: fj.clone(), first_var: jj },
+            ],
+        }],
+    };
+    let mut fc = FixedChallenges { cs: out.proof.sc.rho.clone(), i: 0 };
+    let (dsc, drho) = prove(&inst, &mut fc);
+    assert_eq!(drho, out.proof.sc.rho, "rho sequences differ");
+    for (v, (a, b)) in dsc.rounds.iter().zip(out.proof.sc.sc.rounds.iter()).enumerate() {
+        assert_eq!(a.0, b.0, "store round {v} differs from the dense driver");
+    }
+    for (a, b) in dsc.claims.iter().zip(out.proof.sc.sc.claims.iter()) {
+        assert_eq!((a.id, a.value), (b.id, b.value), "store claim mismatch");
+    }
+}
+
+#[test]
+fn state_roundtrip_and_full_tamper() {
+    let n = 4usize;
+    let nc = 1usize << n;
+    // honest state chain as the trace builder defines it: st_in[j] = the
+    // state BEFORE cycle j (st_in[0] = M0 = all zero); inc[j] = st_in[j] ^
+    // st_in[j+1] (the final row self-loops).
+    let nc = 1usize << n;
+    let st_in_h = |j: usize| j >= 9;
+    let st_in_r = |j: usize| (j as u64).min(7);
+    let final_retired = st_in_r(nc) as u32;
+    let mut bits: Vec<Vec<u8>> = vec![vec![0u8; 33]; nc];
+    for j in 0..nc {
+        let next = if j + 1 < nc { j + 1 } else { j };
+        bits[j][0] = (st_in_h(j) as u8) ^ (st_in_h(next) as u8);
+        for t in 0..32 {
+            bits[j][1 + t] = (((st_in_r(j) >> t) & 1) ^ ((st_in_r(next) >> t) & 1)) as u8;
+        }
+    }
+    let mut tr = Transcript::new(TS);
+    let out = state_stage_prove(&mut tr, &bits, final_retired);
+    let mut tv = Transcript::new(TS);
+    state_stage_verify(&mut tv, final_retired, 33, n, &out.proof).expect("state round-trip");
+    let nmsg = out.proof.n_messages();
+    assert!(nmsg > 40, "state message count {nmsg}");
+    for i in 0..nmsg {
+        let mut bad = out.proof.clone();
+        assert!(bad.flip_message(i), "flip {i}");
+        let mut tv = Transcript::new(TS);
+        assert!(state_stage_verify(&mut tv, final_retired, 33, n, &bad).is_err(), "state tamper {i} accepted");
+    }
+    // codec round-trip
+    let bytes = state_stage_to_bytes(&out.proof);
+    let back = state_stage_from_bytes(&bytes).expect("codec");
+    assert_eq!(state_stage_to_bytes(&back), bytes);
+    let mut tv2 = Transcript::new(TS);
+    state_stage_verify(&mut tv2, final_retired, 33, n, &back).expect("codec verifies");
+}
+
+#[test]
+fn shift_roundtrip_and_full_tamper() {
+    let n = 3usize;
+    let src = synth_words(n, 7);
+    let lanes = synth_lanes(n, 8);
+    let mut tr = Transcript::new(TS);
+    let out = shift_stage_prove(&mut tr, &src, &lanes, n);
+    let mut tv = Transcript::new(TS);
+    shift_stage_verify(&mut tv, n, &out.proof).expect("shift round-trip");
+    let nmsg = out.proof.n_messages();
+    for i in 0..nmsg {
+        let mut bad = out.proof.clone();
+        assert!(bad.flip_message(i), "flip {i}");
+        let mut tv = Transcript::new(TS);
+        assert!(shift_stage_verify(&mut tv, n, &bad).is_err(), "shift tamper {i} accepted");
+    }
+    let bytes = shift_stage_to_bytes(&out.proof);
+    let back = shift_stage_from_bytes(&bytes).expect("codec");
+    assert_eq!(shift_stage_to_bytes(&back), bytes);
+    let mut tv2 = Transcript::new(TS);
+    shift_stage_verify(&mut tv2, n, &back).expect("codec verifies");
+}
+
+#[test]
+fn store_roundtrip_and_full_tamper() {
+    let n = 3usize;
+    let nc = 1usize << n;
+    let old = synth_words(n, 100);
+    let src = synth_words(n, 101);
+    let width: Vec<usize> = (0..nc).map(|j| (old[j] as usize) % 4).collect();
+    let low3: Vec<[u8; 3]> = (0..nc)
+        .map(|j| [(src[j] & 1) as u8, ((src[j] >> 1) & 1) as u8, ((src[j] >> 2) & 1) as u8])
+        .collect();
+    let store: Vec<bool> = (0..nc).map(|j| (old[j] >> 7) & 1 == 1).collect();
+    let w = StoreWit { old: &old, src: &src, width: &width, low3: &low3, store: &store };
+    let mut ts = Transcript::new(TS);
+    let fq: Vec<u128> = (0..6).map(|_| ts.challenge_field(mhash::dom::ROUTER).0).collect();
+    let fj: Vec<u128> = (0..n).map(|_| ts.challenge_field(mhash::dom::ROUTER).0).collect();
+    let wts = col_weights(&fq);
+    let eqf = mmem::dep::mle::eq_table(&fj);
+    let claim: u128 = (0..nc)
+        .map(|j| {
+            let bytes = WIDTH_BYTES[width[j]];
+            let off = (low3[j][0] as usize) | ((low3[j][1] as usize) << 1) | ((low3[j][2] as usize) << 2);
+            let mut new = old[j];
+            if store[j] {
+                for b in 0..bytes {
+                    let lane = off + b;
+                    if lane < 8 {
+                        for t in 0..8 {
+                            let o = 8 * lane + t;
+                            new = (new & !(1u64 << o)) | (((src[j] >> (8 * b + t)) & 1) << o);
+                        }
+                    }
+                }
+            }
+            let inc = old[j] ^ new;
+            let mut cw: u128 = 0;
+            for c in 0..64 {
+                if (inc >> c) & 1 == 1 {
+                    cw = mmem::dep::field::add(cw, wts[c]);
+                }
+            }
+            mmem::dep::field::mul(eqf[j], cw)
+        })
+        .fold(0, mmem::dep::field::add);
+    let mut tr = Transcript::new(TS);
+    let out = store_stage_prove(&mut tr, &w, &fq, &fj, claim, n);
+    let mut tv = Transcript::new(TS);
+    store_stage_verify(&mut tv, &fq, &fj, claim, n, &out.proof).expect("store round-trip");
+    let nmsg = out.proof.n_messages();
+    for i in 0..nmsg {
+        let mut bad = out.proof.clone();
+        assert!(bad.flip_message(i), "flip {i}");
+        let mut tv = Transcript::new(TS);
+        assert!(store_stage_verify(&mut tv, &fq, &fj, claim, n, &bad).is_err(), "store tamper {i} accepted");
+    }
+    let bytes = store_stage_to_bytes(&out.proof);
+    let back = store_stage_from_bytes(&bytes).expect("codec");
+    assert_eq!(store_stage_to_bytes(&back), bytes);
+    let mut tv2 = Transcript::new(TS);
+    store_stage_verify(&mut tv2, &fq, &fj, claim, n, &back).expect("codec verifies");
+}
+
+#[test]
+fn routers_at_n10_roundtrip() {
+    // sparse-size sanity: both routers verify at n = 10 (the dense driver
+    // cannot run here).
+    let n = 10usize;
+    let src = synth_words(n, 2024);
+    let lanes = synth_lanes(n, 2025);
+    let mut tr = Transcript::new(TS);
+    let t0 = std::time::Instant::now();
+    let out = shift_stage_prove(&mut tr, &src, &lanes, n);
+    let tp = t0.elapsed();
+    let mut tv = Transcript::new(TS);
+    shift_stage_verify(&mut tv, n, &out.proof).expect("shift n=10");
+    eprintln!("shift n=10 prove {:?}", tp);
+}
