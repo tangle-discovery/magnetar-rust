@@ -267,7 +267,12 @@ pub fn state_stage_to_bytes(p: &StateStageProof) -> Vec<u8> {
 pub fn state_stage_from_bytes(bytes: &[u8]) -> Result<StateStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let rd = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        Ok(sr.fields256(n).map_err(|e| e.to_string())?.iter().map(|x| x.to_k().unwrap().0).collect())
+        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
+        let mut out = Vec::with_capacity(n);
+        for x in fs.iter() {
+            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
+        }
+        Ok(out)
     };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut rounds = Vec::with_capacity(nr);
@@ -399,28 +404,36 @@ pub fn decode_lanes(h: (u16, u16)) -> (ShiftKind, usize) {
 pub fn shift_stage_prove(
     tr: &mut Transcript,
     src_words: &[u64],
+    // the ShiftOut SEGMENT words per cycle (0 on non-shift rows — the ROM
+    // leaves hlo/hhi at 0 there, so the Q tables are genuinely zero).
+    shift_outs: &[u64],
     lanes: &[(u16, u16)],
     n: usize,
 ) -> ShiftStageOut {
     let nc = 1usize << n;
     assert_eq!(src_words.len(), nc);
+    assert_eq!(shift_outs.len(), nc);
     let r_o = challenge_vec(tr, dom::ROUTER, 6);
     let r_j = challenge_vec(tr, dom::ROUTER, n);
     let eqj = eq_table(&r_j);
     let eqo: Vec<K> = (0..64).map(|o| eqv(&r_o, o)).collect();
-    let routes: Vec<(usize, usize)> = (0..nc)
+    // routing per cycle; None on non-shift rows (hlo == 0).
+    let routes: Vec<Option<(usize, usize)>> = (0..nc)
         .map(|j| {
-            let (k, m) = decode_lanes(lanes[j]);
-            (k as usize, m)
+            if lanes[j].0 == 0 {
+                assert_eq!(lanes[j].1, 0, "hhi set with hlo clear");
+                assert_eq!(shift_outs[j], 0, "shift_out set on a non-shift row");
+                None
+            } else {
+                let (k, m) = decode_lanes(lanes[j]);
+                let out = mmem::router::apply_shift(k, m, src_words[j]);
+                assert_eq!(out, shift_outs[j], "apply_shift != ShiftOut segment at cycle {j}");
+                Some((k as usize, m))
+            }
         })
         .collect();
     // Y claim on ShiftOut at [r_o ‖ r_j].
-    let outs: Vec<u64> = (0..nc)
-        .map(|j| {
-            let (k, m) = decode_lanes(lanes[j]);
-            mmem::router::apply_shift(k, m, src_words[j])
-        })
-        .collect();
+    let outs: Vec<u64> = shift_outs.to_vec();
     let ytab: Vec<K> = (0..nc)
         .flat_map(|j| {
             let oj = outs[j];
@@ -439,7 +452,7 @@ pub fn shift_stage_prove(
     for tv in 0..4 {
         let mut cands: Vec<Vec<(K, u8, K)>> = Vec::with_capacity(nc);
         for j in 0..nc {
-            let (kj, mj) = routes[j];
+            let Some((kj, mj)) = routes[j] else { cands.push(Vec::new()); continue };
             let (lane_lo, lane_hi) = lanes_of(kj, mj);
             let mut v = Vec::new();
             for kind in 1..4usize {
@@ -460,7 +473,7 @@ pub fn shift_stage_prove(
         }
         let mut ys = vec![0u128; 3];
         for j in 0..nc {
-            let (kj, mj) = routes[j];
+            let Some((kj, mj)) = routes[j] else { continue };
             let (lane_lo, _) = lanes_of(kj, mj);
             let mut qpre: K = 1;
             for tp in 0..tv {
@@ -487,7 +500,7 @@ pub fn shift_stage_prove(
     for tv in 0..4 {
         let mut cands: Vec<Vec<(K, u8, K)>> = Vec::with_capacity(nc);
         for j in 0..nc {
-            let (kj, mj) = routes[j];
+            let Some((kj, mj)) = routes[j] else { cands.push(Vec::new()); continue };
             let (_, lane_hi) = lanes_of(kj, mj);
             let mut v = Vec::new();
             for kind in 1..4usize {
@@ -509,7 +522,7 @@ pub fn shift_stage_prove(
         }
         let mut ys = vec![0u128; 3];
         for j in 0..nc {
-            let (kj, mj) = routes[j];
+            let Some((kj, mj)) = routes[j] else { continue };
             let (lane_lo, lane_hi) = lanes_of(kj, mj);
             let qlo_s = eq4(&rho_lo, lane_lo);
             let mut qpre: K = 1;
@@ -532,8 +545,18 @@ pub fn shift_stage_prove(
         hi_bnd.push(r);
     }
     let rho_hi = hi_bnd.clone();
-    let qlo_s: Vec<K> = (0..nc).map(|j| eq4(&rho_lo, lanes_of(routes[j].0, routes[j].1).0)).collect();
-    let qhi_s: Vec<K> = (0..nc).map(|j| eq4(&rho_hi, lanes_of(routes[j].0, routes[j].1).1)).collect();
+    let qlo_s: Vec<K> = (0..nc)
+        .map(|j| match routes[j] {
+            Some((k, m)) => eq4(&rho_lo, lanes_of(k, m).0),
+            None => 0,
+        })
+        .collect();
+    let qhi_s: Vec<K> = (0..nc)
+        .map(|j| match routes[j] {
+            Some((k, m)) => eq4(&rho_hi, lanes_of(k, m).1),
+            None => 0,
+        })
+        .collect();
     let base: Vec<K> = (0..nc)
         .map(|j| mul(mul(eqj[j], qlo_s[j]), qhi_s[j]))
         .collect();
@@ -659,7 +682,11 @@ pub fn shift_stage_prove(
         TableClaim { id: 2, value: arrays[2][0] },
         TableClaim { id: 3, value: r_hat },
     ];
-    for c in &claims {
+    // (id, value) pairs, id-ascending — exactly sc_verify_bound's order.
+    let mut sorted = claims.clone();
+    sorted.sort_by_key(|c| c.id);
+    for c in &sorted {
+        tr.absorb_u32(dom::ROUTER, c.id as u32);
         absorb_fld(tr, dom::ROUTER, c.value);
     }
     let rho_final = rho;
@@ -696,6 +723,8 @@ pub fn shift_stage_prove(
 /// Verifier side: returns everything c3 needs to build the mosaic claims.
 pub struct ShiftChecks {
     pub rho: Vec<K>,
+    pub r_o: Vec<K>,
+    pub r_j: Vec<K>,
     pub y_claim: K,
     pub rs1v_claim: K,
     pub hlo_lanes: Vec<K>,
@@ -717,7 +746,7 @@ pub fn shift_stage_verify(tr: &mut Transcript, n: usize, proof: &ShiftStageProof
                 ph(2, (4..8).chain(jj..jj + n).collect()),
                 ph(3, (0..21).collect()),
                 Factor::Eq { tau: r_o.clone(), first_var: 15 },
-                Factor::Eq { tau: r_j, first_var: jj },
+                Factor::Eq { tau: r_j.clone(), first_var: jj },
             ],
         }],
     };
@@ -757,6 +786,8 @@ pub fn shift_stage_verify(tr: &mut Transcript, n: usize, proof: &ShiftStageProof
     }
     Ok(ShiftChecks {
         rho,
+        r_o,
+        r_j,
         y_claim: proof.y_claim,
         rs1v_claim: proof.rs1v_claim,
         hlo_lanes: proof.hlo_lanes.clone(),
@@ -829,7 +860,12 @@ pub fn shift_stage_to_bytes(p: &ShiftStageProof) -> Vec<u8> {
 pub fn shift_stage_from_bytes(bytes: &[u8]) -> Result<ShiftStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let rd = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        Ok(sr.fields256(n).map_err(|e| e.to_string())?.iter().map(|x| x.to_k().unwrap().0).collect())
+        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
+        let mut out = Vec::with_capacity(n);
+        for x in fs.iter() {
+            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
+        }
+        Ok(out)
     };
     let y = rd(&mut sr, 1)?[0];
     let sc = crate::memwire::get_sc(&mut sr)?;
@@ -1146,7 +1182,10 @@ pub fn store_stage_prove(
         TableClaim { id: 6, value: arrays[6][0] },
         TableClaim { id: 7, value: rc_const },
     ];
-    for c in &claims {
+    let mut sorted = claims.clone();
+    sorted.sort_by_key(|c| c.id);
+    for c in &sorted {
+        tr.absorb_u32(dom::ROUTER, c.id as u32);
         absorb_fld(tr, dom::ROUTER, c.value);
     }
     let rho_final = rho;
@@ -1291,7 +1330,12 @@ pub fn store_stage_from_bytes(bytes: &[u8]) -> Result<StoreStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let sc = crate::memwire::get_sc(&mut sr)?;
     let rd = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        Ok(sr.fields256(n).map_err(|e| e.to_string())?.iter().map(|x| x.to_k().unwrap().0).collect())
+        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
+        let mut out = Vec::with_capacity(n);
+        for x in fs.iter() {
+            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
+        }
+        Ok(out)
     };
     let lb = rd(&mut sr, 5)?;
     if !sr.done() {

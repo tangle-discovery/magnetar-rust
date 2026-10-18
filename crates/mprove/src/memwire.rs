@@ -1460,34 +1460,44 @@ fn flds256(b: &mut Vec<u8>, vs: &[K]) {
 }
 
 pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
+    let rd_k = |f: &mfield::tower256::F256| -> Result<K, String> {
+        f.to_k().map(|x| x.0).ok_or_else(|| "non-canonical field element".to_string())
+    };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
         let fs = sr.fields256(m).map_err(|e| e.to_string())?;
-        rounds.push(RoundMsg(fs.iter().map(|x| x.to_k().unwrap().0).collect()));
+        let mut msg = Vec::with_capacity(m);
+        for x in &fs {
+            msg.push(rd_k(x)?);
+        }
+        rounds.push(RoundMsg(msg));
     }
     let nc = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut claims = Vec::with_capacity(nc);
     for _ in 0..nc {
         let id = sr.u32().map_err(|e| e.to_string())? as usize;
-        let v = sr.field256().map_err(|e| e.to_string())?.to_k().unwrap().0;
+        let v = rd_k(&sr.field256().map_err(|e| e.to_string())?)?;
         claims.push(TableClaim { id, value: v });
     }
     let nrho = sr.u32().map_err(|e| e.to_string())? as usize;
-    let rho = sr
-        .fields256(nrho)
-        .map_err(|e| e.to_string())?
-        .iter()
-        .map(|x| x.to_k().unwrap().0)
-        .collect();
+    let mut rho = Vec::with_capacity(nrho);
+    for x in sr.fields256(nrho).map_err(|e| e.to_string())?.iter() {
+        rho.push(rd_k(x)?);
+    }
     Ok(BoundSc { sc: SumcheckProof { rounds, claims }, rho })
 }
 
 pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let rd_k = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        Ok(sr.fields256(n).map_err(|e| e.to_string())?.iter().map(|x| x.to_k().unwrap().0).collect())
+        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
+        let mut out = Vec::with_capacity(n);
+        for x in fs.iter() {
+            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
+        }
+        Ok(out)
     };
     let q = rd_k(&mut sr, 6)?;
     let nj = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -1517,7 +1527,8 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         let fq = rd_k(&mut sr, 6)?;
         let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
         let fj = rd_k(&mut sr, nj2)?;
-        let v = sr.field256().map_err(|e| e.to_string())?.to_k().unwrap().0;
+        let v = sr.field256().map_err(|e| e.to_string())?
+            .to_k().map(|x| x.0).ok_or("non-canonical field element")?;
         let bits = rd_k(&mut sr, 64)?;
         (Some((v, bits)), Some((fq, fj)))
     } else {
@@ -1532,7 +1543,8 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
             let nr = sr.u32().map_err(|e| e.to_string())? as usize;
             let r = rd_k(&mut sr, nr)?;
             let r_prime = rd_k(&mut sr, nr)?;
-            let big_c = sr.field256().map_err(|e| e.to_string())?.to_k().unwrap().0;
+            let big_c = sr.field256().map_err(|e| e.to_string())?
+                .to_k().map(|x| x.0).ok_or("non-canonical field element")?;
             let sc = get_sc(&mut sr)?;
             ohs.push(OnehotSc { sc, r, r_prime, big_c });
         }

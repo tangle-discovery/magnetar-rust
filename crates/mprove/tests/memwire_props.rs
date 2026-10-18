@@ -348,8 +348,14 @@ fn shift_sparse_matches_dense() {
     let n = 3usize;
     let src = synth_words(n, 91);
     let lanes = synth_lanes(n, 424);
+    let outs_ref: Vec<u64> = (0..(1usize << n))
+        .map(|j| {
+            let (k, m) = decode_lanes(lanes[j]);
+            mmem::router::apply_shift(k, m, src[j])
+        })
+        .collect();
     let mut tr = Transcript::new(TS);
-    let out = shift_stage_prove(&mut tr, &src, &lanes, n);
+    let out = shift_stage_prove(&mut tr, &src, &outs_ref, &lanes, n);
     // dense reference with the SAME challenges
     let nc = 1usize << n;
     let jj = 21;
@@ -576,8 +582,14 @@ fn shift_roundtrip_and_full_tamper() {
     let n = 3usize;
     let src = synth_words(n, 7);
     let lanes = synth_lanes(n, 8);
+    let outs_ref: Vec<u64> = (0..(1usize << n))
+        .map(|j| {
+            let (k, m) = decode_lanes(lanes[j]);
+            mmem::router::apply_shift(k, m, src[j])
+        })
+        .collect();
     let mut tr = Transcript::new(TS);
-    let out = shift_stage_prove(&mut tr, &src, &lanes, n);
+    let out = shift_stage_prove(&mut tr, &src, &outs_ref, &lanes, n);
     let mut tv = Transcript::new(TS);
     shift_stage_verify(&mut tv, n, &out.proof).expect("shift round-trip");
     let nmsg = out.proof.n_messages();
@@ -662,9 +674,15 @@ fn routers_at_n10_roundtrip() {
     let n = 10usize;
     let src = synth_words(n, 2024);
     let lanes = synth_lanes(n, 2025);
+    let outs_ref: Vec<u64> = (0..(1usize << n))
+        .map(|j| {
+            let (k, m) = decode_lanes(lanes[j]);
+            mmem::router::apply_shift(k, m, src[j])
+        })
+        .collect();
     let mut tr = Transcript::new(TS);
     let t0 = std::time::Instant::now();
-    let out = shift_stage_prove(&mut tr, &src, &lanes, n);
+    let out = shift_stage_prove(&mut tr, &src, &outs_ref, &lanes, n);
     let tp = t0.elapsed();
     let mut tv = Transcript::new(TS);
     shift_stage_verify(&mut tv, n, &out.proof).expect("shift n=10");

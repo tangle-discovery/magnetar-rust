@@ -70,8 +70,9 @@ pub fn ram0_table(prog: &Program) -> Vec<K> {
         .chunks(8)
         .map(|w| K::from_u64(u64::from_le_bytes(w.try_into().unwrap())))
         .collect();
-    // mpcs minimum table length is 2^6; zero-pad the word table.
-    let min = 64usize;
+    // Same 128-word floor as `ram0_word_list` (the committed bit table's
+    // word axis) so vk.log_words_ram is the word-list log for every program.
+    let min = 128usize;
     if t.len() < min {
         t.resize(min, K::ZERO);
     }
@@ -105,6 +106,9 @@ pub fn ram0_word_list(prog: &Program) -> Vec<u64> {
 
 /// RAM0 bit table: index = bit c + 64·k (c low 6 vars, k high) — the
 /// Î-claim geometry of the TwistRam stage and the RAM0 opening.
+/// Minimum committed word count (the bit table is words x 64 >= 2^13).
+pub const RAM0_MIN_WORDS: usize = 128;
+
 pub fn ram0_bit_table(words: &[u64]) -> Vec<u8> {
     let mut bits = vec![0u8; words.len() * 64];
     for (k, &w) in words.iter().enumerate() {
