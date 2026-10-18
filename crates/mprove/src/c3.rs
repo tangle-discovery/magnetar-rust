@@ -493,9 +493,24 @@ pub fn prove_c3(
     extra.extend(ram.aux.iter().cloned());
     extra.extend(scan.aux.iter().cloned());
     let mut stage_claims = asm.claims.clone();
-    if std::env::var("MAGNETAR_NOSCANCLAIMS").is_err() {
-    stage_claims.extend(scan.claims.iter().filter(|c| c.code != crate::memstages::AUX_OFFW && c.code != crate::memstages::AUX_OFFSW).map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
-    }
+    stage_claims.extend(scan.claims.iter().map(|c| {
+        // prior claims arrive as [q(6) || r_j(n)]; the wrapper components
+        // are (u low n, i high 6) — reorder to [r_j || q]. Other scan
+        // claims are already in component order.
+        let is_prior = c.code == crate::memstages::AUX_OFFW
+            || c.code == crate::memstages::AUX_OFFSW;
+        let pt: Vec<F256> = if is_prior {
+            let n = c.point.len() - 6;
+            c.point[n..]
+                .iter()
+                .chain(c.point[..n].iter())
+                .map(|&k| F256::from_k(mfield::K(k)))
+                .collect()
+        } else {
+            c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect()
+        };
+        (c.code, pt, F256::from_k(mfield::K(c.value)))
+    }).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims.clone());
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         for (c, pt, v) in stage_claims.iter() {
@@ -808,9 +823,24 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &sh.hlo_lanes, &sh.hhi_lanes, &st.rho, st.g_claim, st.x_claim, &st.lb,
     );
     let mut stage_claims = asm.claims.clone();
-    if std::env::var("MAGNETAR_NOSCANCLAIMS").is_err() {
-    stage_claims.extend(scan_claims.iter().filter(|c| c.code != crate::memstages::AUX_OFFW && c.code != crate::memstages::AUX_OFFSW).map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
-    }
+    stage_claims.extend(scan_claims.iter().map(|c| {
+        // prior claims arrive as [q(6) || r_j(n)]; the wrapper components
+        // are (u low n, i high 6) — reorder to [r_j || q]. Other scan
+        // claims are already in component order.
+        let is_prior = c.code == crate::memstages::AUX_OFFW
+            || c.code == crate::memstages::AUX_OFFSW;
+        let pt: Vec<F256> = if is_prior {
+            let n = c.point.len() - 6;
+            c.point[n..]
+                .iter()
+                .chain(c.point[..n].iter())
+                .map(|&k| F256::from_k(mfield::K(k)))
+                .collect()
+        } else {
+            c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect()
+        };
+        (c.code, pt, F256::from_k(mfield::K(c.value)))
+    }).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
