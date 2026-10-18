@@ -70,15 +70,53 @@ pub fn ram0_table(prog: &Program) -> Vec<K> {
         .chunks(8)
         .map(|w| K::from_u64(u64::from_le_bytes(w.try_into().unwrap())))
         .collect();
-    // mpcs minimum table length is 2^6; zero-pad the word table. The
-    // committed length must also be a power of two (params_for_log_len
-    // takes log2 of the length), so round up first.
-    let min = 64usize;
-    let target = t.len().next_power_of_two().max(min);
-    if t.len() < target {
-        t.resize(target, K::ZERO);
+    // Same 128-word floor as `ram0_word_list` (the committed bit table's
+    // word axis) so vk.log_words_ram is the word-list log for every program.
+    let min = 128usize;
+    if t.len() < min {
+        t.resize(min, K::ZERO);
     }
     t
+}
+
+/// Initial RAM word list (u64 view of the dseg image, zero-padded to the mpcs
+/// minimum word count 2^6 — the committed bit table's word axis).
+pub fn ram0_word_list(prog: &Program) -> Vec<u64> {
+    let mut end = 0usize;
+    for &(base, ref bytes) in prog.dsegs.iter() {
+        end = end.max(base as usize + bytes.len());
+    }
+    let words = end.div_ceil(8);
+    let mut image = vec![0u8; words * 8];
+    for &(base, ref bytes) in prog.dsegs.iter() {
+        image[base as usize..base as usize + bytes.len()].copy_from_slice(bytes);
+    }
+    let mut t: Vec<u64> = image
+        .chunks(8)
+        .map(|w| u64::from_le_bytes(w.try_into().unwrap()))
+        .collect();
+    // 128 words minimum: the committed BIT table (×64) must reach the mpcs
+    // minimum of 2^6 packed K-elements (2^13 bits).
+    let min = 128usize;
+    if t.len() < min {
+        t.resize(min, 0);
+    }
+    t
+}
+
+/// RAM0 bit table: index = bit c + 64·k (c low 6 vars, k high) — the
+/// Î-claim geometry of the TwistRam stage and the RAM0 opening.
+/// Minimum committed word count (the bit table is words x 64 >= 2^13).
+pub const RAM0_MIN_WORDS: usize = 128;
+
+pub fn ram0_bit_table(words: &[u64]) -> Vec<u8> {
+    let mut bits = vec![0u8; words.len() * 64];
+    for (k, &w) in words.iter().enumerate() {
+        for c in 0..64 {
+            bits[(k << 6) | c] = ((w >> c) & 1) as u8;
+        }
+    }
+    bits
 }
 
 /// Full preprocess: expand, build ROM, commit both tables, emit the Vk.
@@ -101,18 +139,23 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
     } else if !rtable.len().is_power_of_two() {
         rtable.resize(rtable.len().next_power_of_two(), K::ZERO);
     }
-    // cm_ROM commits the ROM BIT table (row layout (m low, b high) — the
-    // Shout stage's claim geometry); the packed packing basis matches
-    // mprove::pcs::open_bit_table_claims.
+    // cm_RAM0 commits the initial-RAM BIT table (word k low-coordinates × 64
+    // bit columns, index = bit c + 64·k — the memory lead's Î-claim geometry:
+    // a claim at [q(6) ‖ r_low(log_words)] is the MLE of the eq6-compressed
+    // word table, opened by mprove::pcs::open_bit_table_claims against this
+    // commitment). Packed 128 bits per K element (two words per element).
     let rom_bits = crate::memstages::rom_bit_table(&rom);
     let rom_log = rom_bits.len().trailing_zeros() as u32;
     let (cm_rom, _mat) = mpcs::commit::commit(
         &mpcs::ringswitch::pack_bits(&rom_bits),
         &mpcs::params::params_for_log_len(rom_log - 7),
     );
+    let ram0_words = ram0_word_list(prog);
+    let ram0_bits = ram0_bit_table(&ram0_words);
+    let ram0_log = ram0_bits.len().trailing_zeros() as u32;
     let (cm_ram0, _mat) = mpcs::commit::commit(
-        &atable,
-        &mpcs::params::params_for_log_len(atable.len().trailing_zeros() as u32),
+        &mpcs::ringswitch::pack_bits(&ram0_bits),
+        &mpcs::params::params_for_log_len(ram0_log - 7),
     );
     let width_bits = mvm::rom::RomRow::width_bits(rom.a_rom);
     Ok(Preprocessed {
