@@ -1,1811 +1,3584 @@
 //! keccak-f1600: lanes[x+5y] = [a,b,c,d,0,...,0]; apply all 24 rounds of
 //! Keccak-f[1600]; emit all 25 lanes LE64. Correctness is enforced by the
-//! build-time workload tests (guests/tests/workloads.rs) against an
-//! independent FIPS 202 implementation and public vectors.
+//! build-time workload tests (guests/tests/workloads.rs) against the
+//! commission-spec reference, plus the generator's per-round simulation.
 //!
-//! Cycle-lean form (vm 2026-10-18): θ's lane updates are folded into the
-//! ρπ rotation inputs (b = rotl(a ^ d, r)), the round constants fold into
-//! the first χ xor of the next round's application, and the whole
-//! permutation keeps the state as 25 named locals so the compiler never
-//! round-trips lanes through memory between steps.
+//! Hand-scheduled whole-program asm (s4/guest-perf 2026-10-18, +zbb): one
+//! global_asm block is the entire guest; no Rust codegen runs at runtime.
+//! State: 23 lanes in registers, lanes 23-24 parked on the stack, five
+//! theta/chi homes, scratch x7. Per round: theta c-chains (20 xor + 2 ld),
+//! a 13-op d composition, rho-pi as pi's 24-cycle walked in reverse
+//! (xor+rori per edge, one stack break), chi with andn (10 ops/row), iota
+//! from a pc-relative rc table. Round 0 specializes the 21 zero lanes.
 #![no_std]
 #![no_main]
 
-#[path = "../common/mod.rs"]
-mod common;
+use core::arch::global_asm;
 
-use common::{emit_le64, exit0, read_seed_words};
+global_asm!(
+    ".option arch, +zbb",
+    ".section .text._start,\"ax\",@progbits",
+    ".globl _start",
+"_start:",
+    "li x17, 2",
+    "li x10, 8",
+    "ecall",
+    "mv x11, x10",
+    "li x10, 16",
+    "ecall",
+    "mv x12, x10",
+    "li x10, 24",
+    "ecall",
+    "mv x13, x10",
+    "li x10, 0",
+    "ecall",
+    "rori x9, x11, 63",
+    "rori x3, x12, 63",
+    "xor x1, x10, x3",
+    "rori x3, x13, 63",
+    "xor x3, x11, x3",
+    "rori x4, x10, 63",
+    "xor x8, x13, x4",
+    "mv x7, x12",
+    "sd x11, -120(sp)",
+    "rori x11, x1, 20",
+    "rori x16, x8, 44",
+    "rori x20, x3, 3",
+    "rori x6, x8, 25",
+    "rori x25, x9, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "rori x12, x3, 21",
+    "rori x23, x7, 39",
+    "rori x24, x8, 56",
+    "rori x30, x7, 8",
+    "rori x4, x9, 23",
+    "sd x4, -96(sp)",
+    "rori x26, x8, 37",
+    "rori x14, x8, 50",
+    "rori x4, x1, 62",
+    "sd x4, -104(sp)",
+    "rori x5, x7, 9",
+    "rori x19, x1, 19",
+    "rori x27, x9, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "rori x13, x7, 43",
+    "rori x29, x3, 49",
+    "rori x28, x1, 54",
+    "rori x22, x3, 58",
+    "rori x18, x9, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab)",
+    "ld x1, %lo(.Lkrc_tab)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+8)",
+    "ld x1, %lo(.Lkrc_tab+8)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+16)",
+    "ld x1, %lo(.Lkrc_tab+16)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+24)",
+    "ld x1, %lo(.Lkrc_tab+24)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+32)",
+    "ld x1, %lo(.Lkrc_tab+32)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+40)",
+    "ld x1, %lo(.Lkrc_tab+40)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+48)",
+    "ld x1, %lo(.Lkrc_tab+48)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+56)",
+    "ld x1, %lo(.Lkrc_tab+56)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+64)",
+    "ld x1, %lo(.Lkrc_tab+64)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+72)",
+    "ld x1, %lo(.Lkrc_tab+72)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+80)",
+    "ld x1, %lo(.Lkrc_tab+80)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+88)",
+    "ld x1, %lo(.Lkrc_tab+88)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+96)",
+    "ld x1, %lo(.Lkrc_tab+96)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+104)",
+    "ld x1, %lo(.Lkrc_tab+104)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+112)",
+    "ld x1, %lo(.Lkrc_tab+112)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+120)",
+    "ld x1, %lo(.Lkrc_tab+120)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+128)",
+    "ld x1, %lo(.Lkrc_tab+128)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+136)",
+    "ld x1, %lo(.Lkrc_tab+136)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+144)",
+    "ld x1, %lo(.Lkrc_tab+144)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+152)",
+    "ld x1, %lo(.Lkrc_tab+152)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+160)",
+    "ld x1, %lo(.Lkrc_tab+160)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+168)",
+    "ld x1, %lo(.Lkrc_tab+168)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+176)",
+    "ld x1, %lo(.Lkrc_tab+176)(x1)",
+    "xor x10, x10, x1",
+    "xor x1, x10, x15",
+    "xor x1, x1, x21",
+    "xor x1, x1, x26",
+    "xor x1, x1, x31",
+    "xor x3, x11, x16",
+    "xor x3, x3, x22",
+    "xor x3, x3, x27",
+    "xor x3, x3, x5",
+    "xor x4, x12, x18",
+    "xor x4, x4, x23",
+    "xor x4, x4, x28",
+    "xor x4, x4, x6",
+    "xor x8, x13, x19",
+    "xor x8, x8, x24",
+    "xor x8, x8, x29",
+    "ld x7, -96(sp)",
+    "xor x8, x8, x7",
+    "xor x9, x14, x20",
+    "xor x9, x9, x25",
+    "xor x9, x9, x30",
+    "ld x7, -104(sp)",
+    "xor x9, x9, x7",
+    "mv x7, x9",
+    "rori x9, x3, 63",
+    "xor x9, x9, x7",
+    "rori x7, x7, 63",
+    "xor x7, x7, x4",
+    "rori x4, x4, 63",
+    "sd x1, -112(sp)",
+    "xor x1, x1, x4",
+    "rori x4, x8, 63",
+    "xor x3, x3, x4",
+    "ld x4, -112(sp)",
+    "rori x4, x4, 63",
+    "xor x8, x8, x4",
+    "sd x11, -120(sp)",
+    "xor x11, x16, x1",
+    "rori x11, x11, 20",
+    "xor x16, x20, x8",
+    "rori x16, x16, 44",
+    "xor x20, x6, x3",
+    "rori x20, x20, 3",
+    "xor x6, x25, x8",
+    "rori x6, x6, 25",
+    "xor x25, x31, x9",
+    "rori x25, x25, 46",
+    "xor x31, x12, x3",
+    "rori x31, x31, 2",
+    "xor x12, x23, x3",
+    "rori x12, x12, 21",
+    "xor x23, x24, x7",
+    "rori x23, x23, 39",
+    "xor x24, x30, x8",
+    "rori x24, x24, 56",
+    "ld x30, -96(sp)",
+    "xor x30, x30, x7",
+    "rori x30, x30, 8",
+    "xor x4, x26, x9",
+    "rori x4, x4, 23",
+    "sd x4, -96(sp)",
+    "xor x26, x14, x8",
+    "rori x26, x26, 37",
+    "ld x14, -104(sp)",
+    "xor x14, x14, x8",
+    "rori x14, x14, 50",
+    "xor x4, x5, x1",
+    "rori x4, x4, 62",
+    "sd x4, -104(sp)",
+    "xor x5, x19, x7",
+    "rori x5, x5, 9",
+    "xor x19, x27, x1",
+    "rori x19, x19, 19",
+    "xor x27, x15, x9",
+    "rori x27, x27, 28",
+    "xor x15, x13, x7",
+    "rori x15, x15, 36",
+    "xor x13, x29, x7",
+    "rori x13, x13, 43",
+    "xor x29, x28, x3",
+    "rori x29, x29, 49",
+    "xor x28, x22, x1",
+    "rori x28, x28, 54",
+    "xor x22, x18, x3",
+    "rori x22, x22, 58",
+    "xor x18, x21, x9",
+    "rori x18, x18, 61",
+    "ld x21, -120(sp)",
+    "xor x21, x21, x1",
+    "rori x21, x21, 63",
+    "xor x10, x10, x9",
+    "andn x1, x12, x11",
+    "andn x3, x13, x12",
+    "andn x4, x14, x13",
+    "xor x12, x12, x4",
+    "andn x4, x10, x14",
+    "xor x13, x13, x4",
+    "andn x4, x11, x10",
+    "xor x10, x10, x1",
+    "xor x11, x11, x3",
+    "xor x14, x14, x4",
+    "andn x1, x18, x16",
+    "andn x3, x19, x18",
+    "andn x4, x20, x19",
+    "xor x18, x18, x4",
+    "andn x4, x15, x20",
+    "xor x19, x19, x4",
+    "andn x4, x16, x15",
+    "xor x15, x15, x1",
+    "xor x16, x16, x3",
+    "xor x20, x20, x4",
+    "andn x1, x23, x22",
+    "andn x3, x24, x23",
+    "andn x4, x25, x24",
+    "xor x23, x23, x4",
+    "andn x4, x21, x25",
+    "xor x24, x24, x4",
+    "andn x4, x22, x21",
+    "xor x21, x21, x1",
+    "xor x22, x22, x3",
+    "xor x25, x25, x4",
+    "andn x1, x28, x27",
+    "andn x3, x29, x28",
+    "andn x4, x30, x29",
+    "xor x28, x28, x4",
+    "andn x4, x26, x30",
+    "xor x29, x29, x4",
+    "andn x4, x27, x26",
+    "xor x26, x26, x1",
+    "xor x27, x27, x3",
+    "xor x30, x30, x4",
+    "ld x8, -96(sp)",
+    "ld x7, -104(sp)",
+    "andn x1, x6, x5",
+    "andn x3, x8, x6",
+    "andn x4, x7, x8",
+    "xor x6, x6, x4",
+    "andn x4, x31, x7",
+    "xor x8, x8, x4",
+    "andn x4, x5, x31",
+    "xor x31, x31, x1",
+    "xor x5, x5, x3",
+    "xor x7, x7, x4",
+    "sd x8, -96(sp)",
+    "sd x7, -104(sp)",
+    "lui x1, %hi(.Lkrc_tab+184)",
+    "ld x1, %lo(.Lkrc_tab+184)(x1)",
+    "xor x10, x10, x1",
+    "mv x1, x11",
+    "li x11, 8",
+    "li x17, 3",
+    "ecall",
+    "mv x10, x1",
+    "ecall",
+    "mv x10, x12",
+    "ecall",
+    "mv x10, x13",
+    "ecall",
+    "mv x10, x14",
+    "ecall",
+    "mv x10, x15",
+    "ecall",
+    "mv x10, x16",
+    "ecall",
+    "mv x10, x18",
+    "ecall",
+    "mv x10, x19",
+    "ecall",
+    "mv x10, x20",
+    "ecall",
+    "mv x10, x21",
+    "ecall",
+    "mv x10, x22",
+    "ecall",
+    "mv x10, x23",
+    "ecall",
+    "mv x10, x24",
+    "ecall",
+    "mv x10, x25",
+    "ecall",
+    "mv x10, x26",
+    "ecall",
+    "mv x10, x27",
+    "ecall",
+    "mv x10, x28",
+    "ecall",
+    "mv x10, x29",
+    "ecall",
+    "mv x10, x30",
+    "ecall",
+    "mv x10, x31",
+    "ecall",
+    "mv x10, x5",
+    "ecall",
+    "mv x10, x6",
+    "ecall",
+    "ld x10, -96(sp)",
+    "ecall",
+    "ld x10, -104(sp)",
+    "ecall",
+    "li x17, 93",
+    "li x10, 0",
+    "ecall",
+    ".section .rodata",
+    ".align 3",
+".Lkrc_tab:",
+    ".quad 0x1, 0x8082, 0x800000000000808a, 0x8000000080008000",
+    ".quad 0x808b, 0x80000001, 0x8000000080008081, 0x8000000000008009",
+    ".quad 0x8a, 0x88, 0x80008009, 0x8000000a",
+    ".quad 0x8000808b, 0x800000000000008b, 0x8000000000008089, 0x8000000000008003",
+    ".quad 0x8000000000008002, 0x8000000000000080, 0x800a, 0x800000008000000a",
+    ".quad 0x8000000080008081, 0x8000000000008080, 0x80000001, 0x8000000080008008",
+);
 
-const RC: [u64; 24] = [
-    0x0000000000000001, 0x0000000000008082, 0x800000000000808a, 0x8000000080008000,
-    0x000000000000808b, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
-    0x000000000000008a, 0x0000000000000088, 0x0000000080008009, 0x000000008000000a,
-    0x000000008000808b, 0x800000000000008b, 0x8000000000008089, 0x8000000000008003,
-    0x8000000000008002, 0x8000000000000080, 0x000000000000800a, 0x800000008000000a,
-    0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008,
-];
+// _start is defined by the global_asm block above; no Rust entry point.
 
-#[inline(always)]
-fn rotl(x: u64, r: u32) -> u64 {
-    if r == 0 {
-        x
-    } else {
-        (x << r) | (x >> (64 - r))
-    }
-}
-
-/// chi over one row in place: o_j = b_j ^ (!b_{j+1} & b_{j+2}).
-#[inline(always)]
-fn chi5(b0: u64, b1: u64, b2: u64, b3: u64, b4: u64) -> (u64, u64, u64, u64, u64) {
-    let n1 = !b1;
-    let n2 = !b2;
-    let n3 = !b3;
-    let n4 = !b4;
-    let n0 = !b0;
-    (
-        b0 ^ (n1 & b2),
-        b1 ^ (n2 & b3),
-        b2 ^ (n3 & b4),
-        b3 ^ (n4 & b0),
-        b4 ^ (n0 & b1),
-    )
-}
-
-fn keccak_f1600(st: &mut [u64; 25]) {
-    let (mut a0, mut a1, mut a2, mut a3, mut a4) = (st[0], st[1], st[2], st[3], st[4]);
-    let (mut a5, mut a6, mut a7, mut a8, mut a9) = (st[5], st[6], st[7], st[8], st[9]);
-    let (mut a10, mut a11, mut a12, mut a13, mut a14) = (st[10], st[11], st[12], st[13], st[14]);
-    let (mut a15, mut a16, mut a17, mut a18, mut a19) = (st[15], st[16], st[17], st[18], st[19]);
-    let (mut a20, mut a21, mut a22, mut a23, mut a24) = (st[20], st[21], st[22], st[23], st[24]);
-    // round 0
-    let c0 = a0 ^ a5 ^ a10 ^ a15 ^ a20;
-    let c1 = a1 ^ a6 ^ a11 ^ a16 ^ a21;
-    let c2 = a2 ^ a7 ^ a12 ^ a17 ^ a22;
-    let c3 = a3 ^ a8 ^ a13 ^ a18 ^ a23;
-    let c4 = a4 ^ a9 ^ a14 ^ a19 ^ a24;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a6 = (a6 ^ d1).rotate_left(44);
-    a12 = (a12 ^ d2).rotate_left(43);
-    a18 = (a18 ^ d3).rotate_left(21);
-    a24 = (a24 ^ d4).rotate_left(14);
-    let u = a24 ^ (!a0 & a6);
-    let v = a18 ^ (!a24 & a0);
-    a0 = a0 ^ (!a6 & a12);
-    a6 = a6 ^ (!a12 & a18);
-    a12 = a12 ^ (!a18 & a24);
-    a18 = v;
-    a24 = u;
-    a3 = (a3 ^ d3).rotate_left(28);
-    a9 = (a9 ^ d4).rotate_left(20);
-    a10 = (a10 ^ d0).rotate_left(3);
-    a16 = (a16 ^ d1).rotate_left(45);
-    a22 = (a22 ^ d2).rotate_left(61);
-    let u = a22 ^ (!a3 & a9);
-    let v = a16 ^ (!a22 & a3);
-    a3 = a3 ^ (!a9 & a10);
-    a9 = a9 ^ (!a10 & a16);
-    a10 = a10 ^ (!a16 & a22);
-    a16 = v;
-    a22 = u;
-    a1 = (a1 ^ d1).rotate_left(1);
-    a7 = (a7 ^ d2).rotate_left(6);
-    a13 = (a13 ^ d3).rotate_left(25);
-    a19 = (a19 ^ d4).rotate_left(8);
-    a20 = (a20 ^ d0).rotate_left(18);
-    let u = a20 ^ (!a1 & a7);
-    let v = a19 ^ (!a20 & a1);
-    a1 = a1 ^ (!a7 & a13);
-    a7 = a7 ^ (!a13 & a19);
-    a13 = a13 ^ (!a19 & a20);
-    a19 = v;
-    a20 = u;
-    a4 = (a4 ^ d4).rotate_left(27);
-    a5 = (a5 ^ d0).rotate_left(36);
-    a11 = (a11 ^ d1).rotate_left(10);
-    a17 = (a17 ^ d2).rotate_left(15);
-    a23 = (a23 ^ d3).rotate_left(56);
-    let u = a23 ^ (!a4 & a5);
-    let v = a17 ^ (!a23 & a4);
-    a4 = a4 ^ (!a5 & a11);
-    a5 = a5 ^ (!a11 & a17);
-    a11 = a11 ^ (!a17 & a23);
-    a17 = v;
-    a23 = u;
-    a2 = (a2 ^ d2).rotate_left(62);
-    a8 = (a8 ^ d3).rotate_left(55);
-    a14 = (a14 ^ d4).rotate_left(39);
-    a15 = (a15 ^ d0).rotate_left(41);
-    a21 = (a21 ^ d1).rotate_left(2);
-    let u = a21 ^ (!a2 & a8);
-    let v = a15 ^ (!a21 & a2);
-    a2 = a2 ^ (!a8 & a14);
-    a8 = a8 ^ (!a14 & a15);
-    a14 = a14 ^ (!a15 & a21);
-    a15 = v;
-    a21 = u;
-    a0 ^= RC[0];
-    // round 1
-    let c0 = a0 ^ a1 ^ a2 ^ a3 ^ a4;
-    let c1 = a5 ^ a6 ^ a7 ^ a8 ^ a9;
-    let c2 = a10 ^ a11 ^ a12 ^ a13 ^ a14;
-    let c3 = a15 ^ a16 ^ a17 ^ a18 ^ a19;
-    let c4 = a20 ^ a21 ^ a22 ^ a23 ^ a24;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a9 = (a9 ^ d1).rotate_left(44);
-    a13 = (a13 ^ d2).rotate_left(43);
-    a17 = (a17 ^ d3).rotate_left(21);
-    a21 = (a21 ^ d4).rotate_left(14);
-    let u = a21 ^ (!a0 & a9);
-    let v = a17 ^ (!a21 & a0);
-    a0 = a0 ^ (!a9 & a13);
-    a9 = a9 ^ (!a13 & a17);
-    a13 = a13 ^ (!a17 & a21);
-    a17 = v;
-    a21 = u;
-    a18 = (a18 ^ d3).rotate_left(28);
-    a22 = (a22 ^ d4).rotate_left(20);
-    a1 = (a1 ^ d0).rotate_left(3);
-    a5 = (a5 ^ d1).rotate_left(45);
-    a14 = (a14 ^ d2).rotate_left(61);
-    let u = a14 ^ (!a18 & a22);
-    let v = a5 ^ (!a14 & a18);
-    a18 = a18 ^ (!a22 & a1);
-    a22 = a22 ^ (!a1 & a5);
-    a1 = a1 ^ (!a5 & a14);
-    a5 = v;
-    a14 = u;
-    a6 = (a6 ^ d1).rotate_left(1);
-    a10 = (a10 ^ d2).rotate_left(6);
-    a19 = (a19 ^ d3).rotate_left(25);
-    a23 = (a23 ^ d4).rotate_left(8);
-    a2 = (a2 ^ d0).rotate_left(18);
-    let u = a2 ^ (!a6 & a10);
-    let v = a23 ^ (!a2 & a6);
-    a6 = a6 ^ (!a10 & a19);
-    a10 = a10 ^ (!a19 & a23);
-    a19 = a19 ^ (!a23 & a2);
-    a23 = v;
-    a2 = u;
-    a24 = (a24 ^ d4).rotate_left(27);
-    a3 = (a3 ^ d0).rotate_left(36);
-    a7 = (a7 ^ d1).rotate_left(10);
-    a11 = (a11 ^ d2).rotate_left(15);
-    a15 = (a15 ^ d3).rotate_left(56);
-    let u = a15 ^ (!a24 & a3);
-    let v = a11 ^ (!a15 & a24);
-    a24 = a24 ^ (!a3 & a7);
-    a3 = a3 ^ (!a7 & a11);
-    a7 = a7 ^ (!a11 & a15);
-    a11 = v;
-    a15 = u;
-    a12 = (a12 ^ d2).rotate_left(62);
-    a16 = (a16 ^ d3).rotate_left(55);
-    a20 = (a20 ^ d4).rotate_left(39);
-    a4 = (a4 ^ d0).rotate_left(41);
-    a8 = (a8 ^ d1).rotate_left(2);
-    let u = a8 ^ (!a12 & a16);
-    let v = a4 ^ (!a8 & a12);
-    a12 = a12 ^ (!a16 & a20);
-    a16 = a16 ^ (!a20 & a4);
-    a20 = a20 ^ (!a4 & a8);
-    a4 = v;
-    a8 = u;
-    a0 ^= RC[1];
-    // round 2
-    let c0 = a0 ^ a6 ^ a12 ^ a18 ^ a24;
-    let c1 = a3 ^ a9 ^ a10 ^ a16 ^ a22;
-    let c2 = a1 ^ a7 ^ a13 ^ a19 ^ a20;
-    let c3 = a4 ^ a5 ^ a11 ^ a17 ^ a23;
-    let c4 = a2 ^ a8 ^ a14 ^ a15 ^ a21;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a22 = (a22 ^ d1).rotate_left(44);
-    a19 = (a19 ^ d2).rotate_left(43);
-    a11 = (a11 ^ d3).rotate_left(21);
-    a8 = (a8 ^ d4).rotate_left(14);
-    let u = a8 ^ (!a0 & a22);
-    let v = a11 ^ (!a8 & a0);
-    a0 = a0 ^ (!a22 & a19);
-    a22 = a22 ^ (!a19 & a11);
-    a19 = a19 ^ (!a11 & a8);
-    a11 = v;
-    a8 = u;
-    a17 = (a17 ^ d3).rotate_left(28);
-    a14 = (a14 ^ d4).rotate_left(20);
-    a6 = (a6 ^ d0).rotate_left(3);
-    a3 = (a3 ^ d1).rotate_left(45);
-    a20 = (a20 ^ d2).rotate_left(61);
-    let u = a20 ^ (!a17 & a14);
-    let v = a3 ^ (!a20 & a17);
-    a17 = a17 ^ (!a14 & a6);
-    a14 = a14 ^ (!a6 & a3);
-    a6 = a6 ^ (!a3 & a20);
-    a3 = v;
-    a20 = u;
-    a9 = (a9 ^ d1).rotate_left(1);
-    a1 = (a1 ^ d2).rotate_left(6);
-    a23 = (a23 ^ d3).rotate_left(25);
-    a15 = (a15 ^ d4).rotate_left(8);
-    a12 = (a12 ^ d0).rotate_left(18);
-    let u = a12 ^ (!a9 & a1);
-    let v = a15 ^ (!a12 & a9);
-    a9 = a9 ^ (!a1 & a23);
-    a1 = a1 ^ (!a23 & a15);
-    a23 = a23 ^ (!a15 & a12);
-    a15 = v;
-    a12 = u;
-    a21 = (a21 ^ d4).rotate_left(27);
-    a18 = (a18 ^ d0).rotate_left(36);
-    a10 = (a10 ^ d1).rotate_left(10);
-    a7 = (a7 ^ d2).rotate_left(15);
-    a4 = (a4 ^ d3).rotate_left(56);
-    let u = a4 ^ (!a21 & a18);
-    let v = a7 ^ (!a4 & a21);
-    a21 = a21 ^ (!a18 & a10);
-    a18 = a18 ^ (!a10 & a7);
-    a10 = a10 ^ (!a7 & a4);
-    a7 = v;
-    a4 = u;
-    a13 = (a13 ^ d2).rotate_left(62);
-    a5 = (a5 ^ d3).rotate_left(55);
-    a2 = (a2 ^ d4).rotate_left(39);
-    a24 = (a24 ^ d0).rotate_left(41);
-    a16 = (a16 ^ d1).rotate_left(2);
-    let u = a16 ^ (!a13 & a5);
-    let v = a24 ^ (!a16 & a13);
-    a13 = a13 ^ (!a5 & a2);
-    a5 = a5 ^ (!a2 & a24);
-    a2 = a2 ^ (!a24 & a16);
-    a24 = v;
-    a16 = u;
-    a0 ^= RC[2];
-    // round 3
-    let c0 = a0 ^ a9 ^ a13 ^ a17 ^ a21;
-    let c1 = a1 ^ a5 ^ a14 ^ a18 ^ a22;
-    let c2 = a2 ^ a6 ^ a10 ^ a19 ^ a23;
-    let c3 = a3 ^ a7 ^ a11 ^ a15 ^ a24;
-    let c4 = a4 ^ a8 ^ a12 ^ a16 ^ a20;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a14 = (a14 ^ d1).rotate_left(44);
-    a23 = (a23 ^ d2).rotate_left(43);
-    a7 = (a7 ^ d3).rotate_left(21);
-    a16 = (a16 ^ d4).rotate_left(14);
-    let u = a16 ^ (!a0 & a14);
-    let v = a7 ^ (!a16 & a0);
-    a0 = a0 ^ (!a14 & a23);
-    a14 = a14 ^ (!a23 & a7);
-    a23 = a23 ^ (!a7 & a16);
-    a7 = v;
-    a16 = u;
-    a11 = (a11 ^ d3).rotate_left(28);
-    a20 = (a20 ^ d4).rotate_left(20);
-    a9 = (a9 ^ d0).rotate_left(3);
-    a18 = (a18 ^ d1).rotate_left(45);
-    a2 = (a2 ^ d2).rotate_left(61);
-    let u = a2 ^ (!a11 & a20);
-    let v = a18 ^ (!a2 & a11);
-    a11 = a11 ^ (!a20 & a9);
-    a20 = a20 ^ (!a9 & a18);
-    a9 = a9 ^ (!a18 & a2);
-    a18 = v;
-    a2 = u;
-    a22 = (a22 ^ d1).rotate_left(1);
-    a6 = (a6 ^ d2).rotate_left(6);
-    a15 = (a15 ^ d3).rotate_left(25);
-    a4 = (a4 ^ d4).rotate_left(8);
-    a13 = (a13 ^ d0).rotate_left(18);
-    let u = a13 ^ (!a22 & a6);
-    let v = a4 ^ (!a13 & a22);
-    a22 = a22 ^ (!a6 & a15);
-    a6 = a6 ^ (!a15 & a4);
-    a15 = a15 ^ (!a4 & a13);
-    a4 = v;
-    a13 = u;
-    a8 = (a8 ^ d4).rotate_left(27);
-    a17 = (a17 ^ d0).rotate_left(36);
-    a1 = (a1 ^ d1).rotate_left(10);
-    a10 = (a10 ^ d2).rotate_left(15);
-    a24 = (a24 ^ d3).rotate_left(56);
-    let u = a24 ^ (!a8 & a17);
-    let v = a10 ^ (!a24 & a8);
-    a8 = a8 ^ (!a17 & a1);
-    a17 = a17 ^ (!a1 & a10);
-    a1 = a1 ^ (!a10 & a24);
-    a10 = v;
-    a24 = u;
-    a19 = (a19 ^ d2).rotate_left(62);
-    a3 = (a3 ^ d3).rotate_left(55);
-    a12 = (a12 ^ d4).rotate_left(39);
-    a21 = (a21 ^ d0).rotate_left(41);
-    a5 = (a5 ^ d1).rotate_left(2);
-    let u = a5 ^ (!a19 & a3);
-    let v = a21 ^ (!a5 & a19);
-    a19 = a19 ^ (!a3 & a12);
-    a3 = a3 ^ (!a12 & a21);
-    a12 = a12 ^ (!a21 & a5);
-    a21 = v;
-    a5 = u;
-    a0 ^= RC[3];
-    // round 4
-    let c0 = a0 ^ a8 ^ a11 ^ a19 ^ a22;
-    let c1 = a3 ^ a6 ^ a14 ^ a17 ^ a20;
-    let c2 = a1 ^ a9 ^ a12 ^ a15 ^ a23;
-    let c3 = a4 ^ a7 ^ a10 ^ a18 ^ a21;
-    let c4 = a2 ^ a5 ^ a13 ^ a16 ^ a24;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a20 = (a20 ^ d1).rotate_left(44);
-    a15 = (a15 ^ d2).rotate_left(43);
-    a10 = (a10 ^ d3).rotate_left(21);
-    a5 = (a5 ^ d4).rotate_left(14);
-    let u = a5 ^ (!a0 & a20);
-    let v = a10 ^ (!a5 & a0);
-    a0 = a0 ^ (!a20 & a15);
-    a20 = a20 ^ (!a15 & a10);
-    a15 = a15 ^ (!a10 & a5);
-    a10 = v;
-    a5 = u;
-    a7 = (a7 ^ d3).rotate_left(28);
-    a2 = (a2 ^ d4).rotate_left(20);
-    a22 = (a22 ^ d0).rotate_left(3);
-    a17 = (a17 ^ d1).rotate_left(45);
-    a12 = (a12 ^ d2).rotate_left(61);
-    let u = a12 ^ (!a7 & a2);
-    let v = a17 ^ (!a12 & a7);
-    a7 = a7 ^ (!a2 & a22);
-    a2 = a2 ^ (!a22 & a17);
-    a22 = a22 ^ (!a17 & a12);
-    a17 = v;
-    a12 = u;
-    a14 = (a14 ^ d1).rotate_left(1);
-    a9 = (a9 ^ d2).rotate_left(6);
-    a4 = (a4 ^ d3).rotate_left(25);
-    a24 = (a24 ^ d4).rotate_left(8);
-    a19 = (a19 ^ d0).rotate_left(18);
-    let u = a19 ^ (!a14 & a9);
-    let v = a24 ^ (!a19 & a14);
-    a14 = a14 ^ (!a9 & a4);
-    a9 = a9 ^ (!a4 & a24);
-    a4 = a4 ^ (!a24 & a19);
-    a24 = v;
-    a19 = u;
-    a16 = (a16 ^ d4).rotate_left(27);
-    a11 = (a11 ^ d0).rotate_left(36);
-    a6 = (a6 ^ d1).rotate_left(10);
-    a1 = (a1 ^ d2).rotate_left(15);
-    a21 = (a21 ^ d3).rotate_left(56);
-    let u = a21 ^ (!a16 & a11);
-    let v = a1 ^ (!a21 & a16);
-    a16 = a16 ^ (!a11 & a6);
-    a11 = a11 ^ (!a6 & a1);
-    a6 = a6 ^ (!a1 & a21);
-    a1 = v;
-    a21 = u;
-    a23 = (a23 ^ d2).rotate_left(62);
-    a18 = (a18 ^ d3).rotate_left(55);
-    a13 = (a13 ^ d4).rotate_left(39);
-    a8 = (a8 ^ d0).rotate_left(41);
-    a3 = (a3 ^ d1).rotate_left(2);
-    let u = a3 ^ (!a23 & a18);
-    let v = a8 ^ (!a3 & a23);
-    a23 = a23 ^ (!a18 & a13);
-    a18 = a18 ^ (!a13 & a8);
-    a13 = a13 ^ (!a8 & a3);
-    a8 = v;
-    a3 = u;
-    a0 ^= RC[4];
-    // round 5
-    let c0 = a0 ^ a7 ^ a14 ^ a16 ^ a23;
-    let c1 = a2 ^ a9 ^ a11 ^ a18 ^ a20;
-    let c2 = a4 ^ a6 ^ a13 ^ a15 ^ a22;
-    let c3 = a1 ^ a8 ^ a10 ^ a17 ^ a24;
-    let c4 = a3 ^ a5 ^ a12 ^ a19 ^ a21;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a2 = (a2 ^ d1).rotate_left(44);
-    a4 = (a4 ^ d2).rotate_left(43);
-    a1 = (a1 ^ d3).rotate_left(21);
-    a3 = (a3 ^ d4).rotate_left(14);
-    let u = a3 ^ (!a0 & a2);
-    let v = a1 ^ (!a3 & a0);
-    a0 = a0 ^ (!a2 & a4);
-    a2 = a2 ^ (!a4 & a1);
-    a4 = a4 ^ (!a1 & a3);
-    a1 = v;
-    a3 = u;
-    a10 = (a10 ^ d3).rotate_left(28);
-    a12 = (a12 ^ d4).rotate_left(20);
-    a14 = (a14 ^ d0).rotate_left(3);
-    a11 = (a11 ^ d1).rotate_left(45);
-    a13 = (a13 ^ d2).rotate_left(61);
-    let u = a13 ^ (!a10 & a12);
-    let v = a11 ^ (!a13 & a10);
-    a10 = a10 ^ (!a12 & a14);
-    a12 = a12 ^ (!a14 & a11);
-    a14 = a14 ^ (!a11 & a13);
-    a11 = v;
-    a13 = u;
-    a20 = (a20 ^ d1).rotate_left(1);
-    a22 = (a22 ^ d2).rotate_left(6);
-    a24 = (a24 ^ d3).rotate_left(25);
-    a21 = (a21 ^ d4).rotate_left(8);
-    a23 = (a23 ^ d0).rotate_left(18);
-    let u = a23 ^ (!a20 & a22);
-    let v = a21 ^ (!a23 & a20);
-    a20 = a20 ^ (!a22 & a24);
-    a22 = a22 ^ (!a24 & a21);
-    a24 = a24 ^ (!a21 & a23);
-    a21 = v;
-    a23 = u;
-    a5 = (a5 ^ d4).rotate_left(27);
-    a7 = (a7 ^ d0).rotate_left(36);
-    a9 = (a9 ^ d1).rotate_left(10);
-    a6 = (a6 ^ d2).rotate_left(15);
-    a8 = (a8 ^ d3).rotate_left(56);
-    let u = a8 ^ (!a5 & a7);
-    let v = a6 ^ (!a8 & a5);
-    a5 = a5 ^ (!a7 & a9);
-    a7 = a7 ^ (!a9 & a6);
-    a9 = a9 ^ (!a6 & a8);
-    a6 = v;
-    a8 = u;
-    a15 = (a15 ^ d2).rotate_left(62);
-    a17 = (a17 ^ d3).rotate_left(55);
-    a19 = (a19 ^ d4).rotate_left(39);
-    a16 = (a16 ^ d0).rotate_left(41);
-    a18 = (a18 ^ d1).rotate_left(2);
-    let u = a18 ^ (!a15 & a17);
-    let v = a16 ^ (!a18 & a15);
-    a15 = a15 ^ (!a17 & a19);
-    a17 = a17 ^ (!a19 & a16);
-    a19 = a19 ^ (!a16 & a18);
-    a16 = v;
-    a18 = u;
-    a0 ^= RC[5];
-    // round 6
-    let c0 = a0 ^ a5 ^ a10 ^ a15 ^ a20;
-    let c1 = a2 ^ a7 ^ a12 ^ a17 ^ a22;
-    let c2 = a4 ^ a9 ^ a14 ^ a19 ^ a24;
-    let c3 = a1 ^ a6 ^ a11 ^ a16 ^ a21;
-    let c4 = a3 ^ a8 ^ a13 ^ a18 ^ a23;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a12 = (a12 ^ d1).rotate_left(44);
-    a24 = (a24 ^ d2).rotate_left(43);
-    a6 = (a6 ^ d3).rotate_left(21);
-    a18 = (a18 ^ d4).rotate_left(14);
-    let u = a18 ^ (!a0 & a12);
-    let v = a6 ^ (!a18 & a0);
-    a0 = a0 ^ (!a12 & a24);
-    a12 = a12 ^ (!a24 & a6);
-    a24 = a24 ^ (!a6 & a18);
-    a6 = v;
-    a18 = u;
-    a1 = (a1 ^ d3).rotate_left(28);
-    a13 = (a13 ^ d4).rotate_left(20);
-    a20 = (a20 ^ d0).rotate_left(3);
-    a7 = (a7 ^ d1).rotate_left(45);
-    a19 = (a19 ^ d2).rotate_left(61);
-    let u = a19 ^ (!a1 & a13);
-    let v = a7 ^ (!a19 & a1);
-    a1 = a1 ^ (!a13 & a20);
-    a13 = a13 ^ (!a20 & a7);
-    a20 = a20 ^ (!a7 & a19);
-    a7 = v;
-    a19 = u;
-    a2 = (a2 ^ d1).rotate_left(1);
-    a14 = (a14 ^ d2).rotate_left(6);
-    a21 = (a21 ^ d3).rotate_left(25);
-    a8 = (a8 ^ d4).rotate_left(8);
-    a15 = (a15 ^ d0).rotate_left(18);
-    let u = a15 ^ (!a2 & a14);
-    let v = a8 ^ (!a15 & a2);
-    a2 = a2 ^ (!a14 & a21);
-    a14 = a14 ^ (!a21 & a8);
-    a21 = a21 ^ (!a8 & a15);
-    a8 = v;
-    a15 = u;
-    a3 = (a3 ^ d4).rotate_left(27);
-    a10 = (a10 ^ d0).rotate_left(36);
-    a22 = (a22 ^ d1).rotate_left(10);
-    a9 = (a9 ^ d2).rotate_left(15);
-    a16 = (a16 ^ d3).rotate_left(56);
-    let u = a16 ^ (!a3 & a10);
-    let v = a9 ^ (!a16 & a3);
-    a3 = a3 ^ (!a10 & a22);
-    a10 = a10 ^ (!a22 & a9);
-    a22 = a22 ^ (!a9 & a16);
-    a9 = v;
-    a16 = u;
-    a4 = (a4 ^ d2).rotate_left(62);
-    a11 = (a11 ^ d3).rotate_left(55);
-    a23 = (a23 ^ d4).rotate_left(39);
-    a5 = (a5 ^ d0).rotate_left(41);
-    a17 = (a17 ^ d1).rotate_left(2);
-    let u = a17 ^ (!a4 & a11);
-    let v = a5 ^ (!a17 & a4);
-    a4 = a4 ^ (!a11 & a23);
-    a11 = a11 ^ (!a23 & a5);
-    a23 = a23 ^ (!a5 & a17);
-    a5 = v;
-    a17 = u;
-    a0 ^= RC[6];
-    // round 7
-    let c0 = a0 ^ a1 ^ a2 ^ a3 ^ a4;
-    let c1 = a10 ^ a11 ^ a12 ^ a13 ^ a14;
-    let c2 = a20 ^ a21 ^ a22 ^ a23 ^ a24;
-    let c3 = a5 ^ a6 ^ a7 ^ a8 ^ a9;
-    let c4 = a15 ^ a16 ^ a17 ^ a18 ^ a19;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a13 = (a13 ^ d1).rotate_left(44);
-    a21 = (a21 ^ d2).rotate_left(43);
-    a9 = (a9 ^ d3).rotate_left(21);
-    a17 = (a17 ^ d4).rotate_left(14);
-    let u = a17 ^ (!a0 & a13);
-    let v = a9 ^ (!a17 & a0);
-    a0 = a0 ^ (!a13 & a21);
-    a13 = a13 ^ (!a21 & a9);
-    a21 = a21 ^ (!a9 & a17);
-    a9 = v;
-    a17 = u;
-    a6 = (a6 ^ d3).rotate_left(28);
-    a19 = (a19 ^ d4).rotate_left(20);
-    a2 = (a2 ^ d0).rotate_left(3);
-    a10 = (a10 ^ d1).rotate_left(45);
-    a23 = (a23 ^ d2).rotate_left(61);
-    let u = a23 ^ (!a6 & a19);
-    let v = a10 ^ (!a23 & a6);
-    a6 = a6 ^ (!a19 & a2);
-    a19 = a19 ^ (!a2 & a10);
-    a2 = a2 ^ (!a10 & a23);
-    a10 = v;
-    a23 = u;
-    a12 = (a12 ^ d1).rotate_left(1);
-    a20 = (a20 ^ d2).rotate_left(6);
-    a8 = (a8 ^ d3).rotate_left(25);
-    a16 = (a16 ^ d4).rotate_left(8);
-    a4 = (a4 ^ d0).rotate_left(18);
-    let u = a4 ^ (!a12 & a20);
-    let v = a16 ^ (!a4 & a12);
-    a12 = a12 ^ (!a20 & a8);
-    a20 = a20 ^ (!a8 & a16);
-    a8 = a8 ^ (!a16 & a4);
-    a16 = v;
-    a4 = u;
-    a18 = (a18 ^ d4).rotate_left(27);
-    a1 = (a1 ^ d0).rotate_left(36);
-    a14 = (a14 ^ d1).rotate_left(10);
-    a22 = (a22 ^ d2).rotate_left(15);
-    a5 = (a5 ^ d3).rotate_left(56);
-    let u = a5 ^ (!a18 & a1);
-    let v = a22 ^ (!a5 & a18);
-    a18 = a18 ^ (!a1 & a14);
-    a1 = a1 ^ (!a14 & a22);
-    a14 = a14 ^ (!a22 & a5);
-    a22 = v;
-    a5 = u;
-    a24 = (a24 ^ d2).rotate_left(62);
-    a7 = (a7 ^ d3).rotate_left(55);
-    a15 = (a15 ^ d4).rotate_left(39);
-    a3 = (a3 ^ d0).rotate_left(41);
-    a11 = (a11 ^ d1).rotate_left(2);
-    let u = a11 ^ (!a24 & a7);
-    let v = a3 ^ (!a11 & a24);
-    a24 = a24 ^ (!a7 & a15);
-    a7 = a7 ^ (!a15 & a3);
-    a15 = a15 ^ (!a3 & a11);
-    a3 = v;
-    a11 = u;
-    a0 ^= RC[7];
-    // round 8
-    let c0 = a0 ^ a6 ^ a12 ^ a18 ^ a24;
-    let c1 = a1 ^ a7 ^ a13 ^ a19 ^ a20;
-    let c2 = a2 ^ a8 ^ a14 ^ a15 ^ a21;
-    let c3 = a3 ^ a9 ^ a10 ^ a16 ^ a22;
-    let c4 = a4 ^ a5 ^ a11 ^ a17 ^ a23;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a19 = (a19 ^ d1).rotate_left(44);
-    a8 = (a8 ^ d2).rotate_left(43);
-    a22 = (a22 ^ d3).rotate_left(21);
-    a11 = (a11 ^ d4).rotate_left(14);
-    let u = a11 ^ (!a0 & a19);
-    let v = a22 ^ (!a11 & a0);
-    a0 = a0 ^ (!a19 & a8);
-    a19 = a19 ^ (!a8 & a22);
-    a8 = a8 ^ (!a22 & a11);
-    a22 = v;
-    a11 = u;
-    a9 = (a9 ^ d3).rotate_left(28);
-    a23 = (a23 ^ d4).rotate_left(20);
-    a12 = (a12 ^ d0).rotate_left(3);
-    a1 = (a1 ^ d1).rotate_left(45);
-    a15 = (a15 ^ d2).rotate_left(61);
-    let u = a15 ^ (!a9 & a23);
-    let v = a1 ^ (!a15 & a9);
-    a9 = a9 ^ (!a23 & a12);
-    a23 = a23 ^ (!a12 & a1);
-    a12 = a12 ^ (!a1 & a15);
-    a1 = v;
-    a15 = u;
-    a13 = (a13 ^ d1).rotate_left(1);
-    a2 = (a2 ^ d2).rotate_left(6);
-    a16 = (a16 ^ d3).rotate_left(25);
-    a5 = (a5 ^ d4).rotate_left(8);
-    a24 = (a24 ^ d0).rotate_left(18);
-    let u = a24 ^ (!a13 & a2);
-    let v = a5 ^ (!a24 & a13);
-    a13 = a13 ^ (!a2 & a16);
-    a2 = a2 ^ (!a16 & a5);
-    a16 = a16 ^ (!a5 & a24);
-    a5 = v;
-    a24 = u;
-    a17 = (a17 ^ d4).rotate_left(27);
-    a6 = (a6 ^ d0).rotate_left(36);
-    a20 = (a20 ^ d1).rotate_left(10);
-    a14 = (a14 ^ d2).rotate_left(15);
-    a3 = (a3 ^ d3).rotate_left(56);
-    let u = a3 ^ (!a17 & a6);
-    let v = a14 ^ (!a3 & a17);
-    a17 = a17 ^ (!a6 & a20);
-    a6 = a6 ^ (!a20 & a14);
-    a20 = a20 ^ (!a14 & a3);
-    a14 = v;
-    a3 = u;
-    a21 = (a21 ^ d2).rotate_left(62);
-    a10 = (a10 ^ d3).rotate_left(55);
-    a4 = (a4 ^ d4).rotate_left(39);
-    a18 = (a18 ^ d0).rotate_left(41);
-    a7 = (a7 ^ d1).rotate_left(2);
-    let u = a7 ^ (!a21 & a10);
-    let v = a18 ^ (!a7 & a21);
-    a21 = a21 ^ (!a10 & a4);
-    a10 = a10 ^ (!a4 & a18);
-    a4 = a4 ^ (!a18 & a7);
-    a18 = v;
-    a7 = u;
-    a0 ^= RC[8];
-    // round 9
-    let c0 = a0 ^ a9 ^ a13 ^ a17 ^ a21;
-    let c1 = a2 ^ a6 ^ a10 ^ a19 ^ a23;
-    let c2 = a4 ^ a8 ^ a12 ^ a16 ^ a20;
-    let c3 = a1 ^ a5 ^ a14 ^ a18 ^ a22;
-    let c4 = a3 ^ a7 ^ a11 ^ a15 ^ a24;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a23 = (a23 ^ d1).rotate_left(44);
-    a16 = (a16 ^ d2).rotate_left(43);
-    a14 = (a14 ^ d3).rotate_left(21);
-    a7 = (a7 ^ d4).rotate_left(14);
-    let u = a7 ^ (!a0 & a23);
-    let v = a14 ^ (!a7 & a0);
-    a0 = a0 ^ (!a23 & a16);
-    a23 = a23 ^ (!a16 & a14);
-    a16 = a16 ^ (!a14 & a7);
-    a14 = v;
-    a7 = u;
-    a22 = (a22 ^ d3).rotate_left(28);
-    a15 = (a15 ^ d4).rotate_left(20);
-    a13 = (a13 ^ d0).rotate_left(3);
-    a6 = (a6 ^ d1).rotate_left(45);
-    a4 = (a4 ^ d2).rotate_left(61);
-    let u = a4 ^ (!a22 & a15);
-    let v = a6 ^ (!a4 & a22);
-    a22 = a22 ^ (!a15 & a13);
-    a15 = a15 ^ (!a13 & a6);
-    a13 = a13 ^ (!a6 & a4);
-    a6 = v;
-    a4 = u;
-    a19 = (a19 ^ d1).rotate_left(1);
-    a12 = (a12 ^ d2).rotate_left(6);
-    a5 = (a5 ^ d3).rotate_left(25);
-    a3 = (a3 ^ d4).rotate_left(8);
-    a21 = (a21 ^ d0).rotate_left(18);
-    let u = a21 ^ (!a19 & a12);
-    let v = a3 ^ (!a21 & a19);
-    a19 = a19 ^ (!a12 & a5);
-    a12 = a12 ^ (!a5 & a3);
-    a5 = a5 ^ (!a3 & a21);
-    a3 = v;
-    a21 = u;
-    a11 = (a11 ^ d4).rotate_left(27);
-    a9 = (a9 ^ d0).rotate_left(36);
-    a2 = (a2 ^ d1).rotate_left(10);
-    a20 = (a20 ^ d2).rotate_left(15);
-    a18 = (a18 ^ d3).rotate_left(56);
-    let u = a18 ^ (!a11 & a9);
-    let v = a20 ^ (!a18 & a11);
-    a11 = a11 ^ (!a9 & a2);
-    a9 = a9 ^ (!a2 & a20);
-    a2 = a2 ^ (!a20 & a18);
-    a20 = v;
-    a18 = u;
-    a8 = (a8 ^ d2).rotate_left(62);
-    a1 = (a1 ^ d3).rotate_left(55);
-    a24 = (a24 ^ d4).rotate_left(39);
-    a17 = (a17 ^ d0).rotate_left(41);
-    a10 = (a10 ^ d1).rotate_left(2);
-    let u = a10 ^ (!a8 & a1);
-    let v = a17 ^ (!a10 & a8);
-    a8 = a8 ^ (!a1 & a24);
-    a1 = a1 ^ (!a24 & a17);
-    a24 = a24 ^ (!a17 & a10);
-    a17 = v;
-    a10 = u;
-    a0 ^= RC[9];
-    // round 10
-    let c0 = a0 ^ a8 ^ a11 ^ a19 ^ a22;
-    let c1 = a1 ^ a9 ^ a12 ^ a15 ^ a23;
-    let c2 = a2 ^ a5 ^ a13 ^ a16 ^ a24;
-    let c3 = a3 ^ a6 ^ a14 ^ a17 ^ a20;
-    let c4 = a4 ^ a7 ^ a10 ^ a18 ^ a21;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a15 = (a15 ^ d1).rotate_left(44);
-    a5 = (a5 ^ d2).rotate_left(43);
-    a20 = (a20 ^ d3).rotate_left(21);
-    a10 = (a10 ^ d4).rotate_left(14);
-    let u = a10 ^ (!a0 & a15);
-    let v = a20 ^ (!a10 & a0);
-    a0 = a0 ^ (!a15 & a5);
-    a15 = a15 ^ (!a5 & a20);
-    a5 = a5 ^ (!a20 & a10);
-    a20 = v;
-    a10 = u;
-    a14 = (a14 ^ d3).rotate_left(28);
-    a4 = (a4 ^ d4).rotate_left(20);
-    a19 = (a19 ^ d0).rotate_left(3);
-    a9 = (a9 ^ d1).rotate_left(45);
-    a24 = (a24 ^ d2).rotate_left(61);
-    let u = a24 ^ (!a14 & a4);
-    let v = a9 ^ (!a24 & a14);
-    a14 = a14 ^ (!a4 & a19);
-    a4 = a4 ^ (!a19 & a9);
-    a19 = a19 ^ (!a9 & a24);
-    a9 = v;
-    a24 = u;
-    a23 = (a23 ^ d1).rotate_left(1);
-    a13 = (a13 ^ d2).rotate_left(6);
-    a3 = (a3 ^ d3).rotate_left(25);
-    a18 = (a18 ^ d4).rotate_left(8);
-    a8 = (a8 ^ d0).rotate_left(18);
-    let u = a8 ^ (!a23 & a13);
-    let v = a18 ^ (!a8 & a23);
-    a23 = a23 ^ (!a13 & a3);
-    a13 = a13 ^ (!a3 & a18);
-    a3 = a3 ^ (!a18 & a8);
-    a18 = v;
-    a8 = u;
-    a7 = (a7 ^ d4).rotate_left(27);
-    a22 = (a22 ^ d0).rotate_left(36);
-    a12 = (a12 ^ d1).rotate_left(10);
-    a2 = (a2 ^ d2).rotate_left(15);
-    a17 = (a17 ^ d3).rotate_left(56);
-    let u = a17 ^ (!a7 & a22);
-    let v = a2 ^ (!a17 & a7);
-    a7 = a7 ^ (!a22 & a12);
-    a22 = a22 ^ (!a12 & a2);
-    a12 = a12 ^ (!a2 & a17);
-    a2 = v;
-    a17 = u;
-    a16 = (a16 ^ d2).rotate_left(62);
-    a6 = (a6 ^ d3).rotate_left(55);
-    a21 = (a21 ^ d4).rotate_left(39);
-    a11 = (a11 ^ d0).rotate_left(41);
-    a1 = (a1 ^ d1).rotate_left(2);
-    let u = a1 ^ (!a16 & a6);
-    let v = a11 ^ (!a1 & a16);
-    a16 = a16 ^ (!a6 & a21);
-    a6 = a6 ^ (!a21 & a11);
-    a21 = a21 ^ (!a11 & a1);
-    a11 = v;
-    a1 = u;
-    a0 ^= RC[10];
-    // round 11
-    let c0 = a0 ^ a7 ^ a14 ^ a16 ^ a23;
-    let c1 = a4 ^ a6 ^ a13 ^ a15 ^ a22;
-    let c2 = a3 ^ a5 ^ a12 ^ a19 ^ a21;
-    let c3 = a2 ^ a9 ^ a11 ^ a18 ^ a20;
-    let c4 = a1 ^ a8 ^ a10 ^ a17 ^ a24;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a4 = (a4 ^ d1).rotate_left(44);
-    a3 = (a3 ^ d2).rotate_left(43);
-    a2 = (a2 ^ d3).rotate_left(21);
-    a1 = (a1 ^ d4).rotate_left(14);
-    let u = a1 ^ (!a0 & a4);
-    let v = a2 ^ (!a1 & a0);
-    a0 = a0 ^ (!a4 & a3);
-    a4 = a4 ^ (!a3 & a2);
-    a3 = a3 ^ (!a2 & a1);
-    a2 = v;
-    a1 = u;
-    a20 = (a20 ^ d3).rotate_left(28);
-    a24 = (a24 ^ d4).rotate_left(20);
-    a23 = (a23 ^ d0).rotate_left(3);
-    a22 = (a22 ^ d1).rotate_left(45);
-    a21 = (a21 ^ d2).rotate_left(61);
-    let u = a21 ^ (!a20 & a24);
-    let v = a22 ^ (!a21 & a20);
-    a20 = a20 ^ (!a24 & a23);
-    a24 = a24 ^ (!a23 & a22);
-    a23 = a23 ^ (!a22 & a21);
-    a22 = v;
-    a21 = u;
-    a15 = (a15 ^ d1).rotate_left(1);
-    a19 = (a19 ^ d2).rotate_left(6);
-    a18 = (a18 ^ d3).rotate_left(25);
-    a17 = (a17 ^ d4).rotate_left(8);
-    a16 = (a16 ^ d0).rotate_left(18);
-    let u = a16 ^ (!a15 & a19);
-    let v = a17 ^ (!a16 & a15);
-    a15 = a15 ^ (!a19 & a18);
-    a19 = a19 ^ (!a18 & a17);
-    a18 = a18 ^ (!a17 & a16);
-    a17 = v;
-    a16 = u;
-    a10 = (a10 ^ d4).rotate_left(27);
-    a14 = (a14 ^ d0).rotate_left(36);
-    a13 = (a13 ^ d1).rotate_left(10);
-    a12 = (a12 ^ d2).rotate_left(15);
-    a11 = (a11 ^ d3).rotate_left(56);
-    let u = a11 ^ (!a10 & a14);
-    let v = a12 ^ (!a11 & a10);
-    a10 = a10 ^ (!a14 & a13);
-    a14 = a14 ^ (!a13 & a12);
-    a13 = a13 ^ (!a12 & a11);
-    a12 = v;
-    a11 = u;
-    a5 = (a5 ^ d2).rotate_left(62);
-    a9 = (a9 ^ d3).rotate_left(55);
-    a8 = (a8 ^ d4).rotate_left(39);
-    a7 = (a7 ^ d0).rotate_left(41);
-    a6 = (a6 ^ d1).rotate_left(2);
-    let u = a6 ^ (!a5 & a9);
-    let v = a7 ^ (!a6 & a5);
-    a5 = a5 ^ (!a9 & a8);
-    a9 = a9 ^ (!a8 & a7);
-    a8 = a8 ^ (!a7 & a6);
-    a7 = v;
-    a6 = u;
-    a0 ^= RC[11];
-    // round 12
-    let c0 = a0 ^ a5 ^ a10 ^ a15 ^ a20;
-    let c1 = a4 ^ a9 ^ a14 ^ a19 ^ a24;
-    let c2 = a3 ^ a8 ^ a13 ^ a18 ^ a23;
-    let c3 = a2 ^ a7 ^ a12 ^ a17 ^ a22;
-    let c4 = a1 ^ a6 ^ a11 ^ a16 ^ a21;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a24 = (a24 ^ d1).rotate_left(44);
-    a18 = (a18 ^ d2).rotate_left(43);
-    a12 = (a12 ^ d3).rotate_left(21);
-    a6 = (a6 ^ d4).rotate_left(14);
-    let u = a6 ^ (!a0 & a24);
-    let v = a12 ^ (!a6 & a0);
-    a0 = a0 ^ (!a24 & a18);
-    a24 = a24 ^ (!a18 & a12);
-    a18 = a18 ^ (!a12 & a6);
-    a12 = v;
-    a6 = u;
-    a2 = (a2 ^ d3).rotate_left(28);
-    a21 = (a21 ^ d4).rotate_left(20);
-    a15 = (a15 ^ d0).rotate_left(3);
-    a14 = (a14 ^ d1).rotate_left(45);
-    a8 = (a8 ^ d2).rotate_left(61);
-    let u = a8 ^ (!a2 & a21);
-    let v = a14 ^ (!a8 & a2);
-    a2 = a2 ^ (!a21 & a15);
-    a21 = a21 ^ (!a15 & a14);
-    a15 = a15 ^ (!a14 & a8);
-    a14 = v;
-    a8 = u;
-    a4 = (a4 ^ d1).rotate_left(1);
-    a23 = (a23 ^ d2).rotate_left(6);
-    a17 = (a17 ^ d3).rotate_left(25);
-    a11 = (a11 ^ d4).rotate_left(8);
-    a5 = (a5 ^ d0).rotate_left(18);
-    let u = a5 ^ (!a4 & a23);
-    let v = a11 ^ (!a5 & a4);
-    a4 = a4 ^ (!a23 & a17);
-    a23 = a23 ^ (!a17 & a11);
-    a17 = a17 ^ (!a11 & a5);
-    a11 = v;
-    a5 = u;
-    a1 = (a1 ^ d4).rotate_left(27);
-    a20 = (a20 ^ d0).rotate_left(36);
-    a19 = (a19 ^ d1).rotate_left(10);
-    a13 = (a13 ^ d2).rotate_left(15);
-    a7 = (a7 ^ d3).rotate_left(56);
-    let u = a7 ^ (!a1 & a20);
-    let v = a13 ^ (!a7 & a1);
-    a1 = a1 ^ (!a20 & a19);
-    a20 = a20 ^ (!a19 & a13);
-    a19 = a19 ^ (!a13 & a7);
-    a13 = v;
-    a7 = u;
-    a3 = (a3 ^ d2).rotate_left(62);
-    a22 = (a22 ^ d3).rotate_left(55);
-    a16 = (a16 ^ d4).rotate_left(39);
-    a10 = (a10 ^ d0).rotate_left(41);
-    a9 = (a9 ^ d1).rotate_left(2);
-    let u = a9 ^ (!a3 & a22);
-    let v = a10 ^ (!a9 & a3);
-    a3 = a3 ^ (!a22 & a16);
-    a22 = a22 ^ (!a16 & a10);
-    a16 = a16 ^ (!a10 & a9);
-    a10 = v;
-    a9 = u;
-    a0 ^= RC[12];
-    // round 13
-    let c0 = a0 ^ a1 ^ a2 ^ a3 ^ a4;
-    let c1 = a20 ^ a21 ^ a22 ^ a23 ^ a24;
-    let c2 = a15 ^ a16 ^ a17 ^ a18 ^ a19;
-    let c3 = a10 ^ a11 ^ a12 ^ a13 ^ a14;
-    let c4 = a5 ^ a6 ^ a7 ^ a8 ^ a9;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a21 = (a21 ^ d1).rotate_left(44);
-    a17 = (a17 ^ d2).rotate_left(43);
-    a13 = (a13 ^ d3).rotate_left(21);
-    a9 = (a9 ^ d4).rotate_left(14);
-    let u = a9 ^ (!a0 & a21);
-    let v = a13 ^ (!a9 & a0);
-    a0 = a0 ^ (!a21 & a17);
-    a21 = a21 ^ (!a17 & a13);
-    a17 = a17 ^ (!a13 & a9);
-    a13 = v;
-    a9 = u;
-    a12 = (a12 ^ d3).rotate_left(28);
-    a8 = (a8 ^ d4).rotate_left(20);
-    a4 = (a4 ^ d0).rotate_left(3);
-    a20 = (a20 ^ d1).rotate_left(45);
-    a16 = (a16 ^ d2).rotate_left(61);
-    let u = a16 ^ (!a12 & a8);
-    let v = a20 ^ (!a16 & a12);
-    a12 = a12 ^ (!a8 & a4);
-    a8 = a8 ^ (!a4 & a20);
-    a4 = a4 ^ (!a20 & a16);
-    a20 = v;
-    a16 = u;
-    a24 = (a24 ^ d1).rotate_left(1);
-    a15 = (a15 ^ d2).rotate_left(6);
-    a11 = (a11 ^ d3).rotate_left(25);
-    a7 = (a7 ^ d4).rotate_left(8);
-    a3 = (a3 ^ d0).rotate_left(18);
-    let u = a3 ^ (!a24 & a15);
-    let v = a7 ^ (!a3 & a24);
-    a24 = a24 ^ (!a15 & a11);
-    a15 = a15 ^ (!a11 & a7);
-    a11 = a11 ^ (!a7 & a3);
-    a7 = v;
-    a3 = u;
-    a6 = (a6 ^ d4).rotate_left(27);
-    a2 = (a2 ^ d0).rotate_left(36);
-    a23 = (a23 ^ d1).rotate_left(10);
-    a19 = (a19 ^ d2).rotate_left(15);
-    a10 = (a10 ^ d3).rotate_left(56);
-    let u = a10 ^ (!a6 & a2);
-    let v = a19 ^ (!a10 & a6);
-    a6 = a6 ^ (!a2 & a23);
-    a2 = a2 ^ (!a23 & a19);
-    a23 = a23 ^ (!a19 & a10);
-    a19 = v;
-    a10 = u;
-    a18 = (a18 ^ d2).rotate_left(62);
-    a14 = (a14 ^ d3).rotate_left(55);
-    a5 = (a5 ^ d4).rotate_left(39);
-    a1 = (a1 ^ d0).rotate_left(41);
-    a22 = (a22 ^ d1).rotate_left(2);
-    let u = a22 ^ (!a18 & a14);
-    let v = a1 ^ (!a22 & a18);
-    a18 = a18 ^ (!a14 & a5);
-    a14 = a14 ^ (!a5 & a1);
-    a5 = a5 ^ (!a1 & a22);
-    a1 = v;
-    a22 = u;
-    a0 ^= RC[13];
-    // round 14
-    let c0 = a0 ^ a6 ^ a12 ^ a18 ^ a24;
-    let c1 = a2 ^ a8 ^ a14 ^ a15 ^ a21;
-    let c2 = a4 ^ a5 ^ a11 ^ a17 ^ a23;
-    let c3 = a1 ^ a7 ^ a13 ^ a19 ^ a20;
-    let c4 = a3 ^ a9 ^ a10 ^ a16 ^ a22;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a8 = (a8 ^ d1).rotate_left(44);
-    a11 = (a11 ^ d2).rotate_left(43);
-    a19 = (a19 ^ d3).rotate_left(21);
-    a22 = (a22 ^ d4).rotate_left(14);
-    let u = a22 ^ (!a0 & a8);
-    let v = a19 ^ (!a22 & a0);
-    a0 = a0 ^ (!a8 & a11);
-    a8 = a8 ^ (!a11 & a19);
-    a11 = a11 ^ (!a19 & a22);
-    a19 = v;
-    a22 = u;
-    a13 = (a13 ^ d3).rotate_left(28);
-    a16 = (a16 ^ d4).rotate_left(20);
-    a24 = (a24 ^ d0).rotate_left(3);
-    a2 = (a2 ^ d1).rotate_left(45);
-    a5 = (a5 ^ d2).rotate_left(61);
-    let u = a5 ^ (!a13 & a16);
-    let v = a2 ^ (!a5 & a13);
-    a13 = a13 ^ (!a16 & a24);
-    a16 = a16 ^ (!a24 & a2);
-    a24 = a24 ^ (!a2 & a5);
-    a2 = v;
-    a5 = u;
-    a21 = (a21 ^ d1).rotate_left(1);
-    a4 = (a4 ^ d2).rotate_left(6);
-    a7 = (a7 ^ d3).rotate_left(25);
-    a10 = (a10 ^ d4).rotate_left(8);
-    a18 = (a18 ^ d0).rotate_left(18);
-    let u = a18 ^ (!a21 & a4);
-    let v = a10 ^ (!a18 & a21);
-    a21 = a21 ^ (!a4 & a7);
-    a4 = a4 ^ (!a7 & a10);
-    a7 = a7 ^ (!a10 & a18);
-    a10 = v;
-    a18 = u;
-    a9 = (a9 ^ d4).rotate_left(27);
-    a12 = (a12 ^ d0).rotate_left(36);
-    a15 = (a15 ^ d1).rotate_left(10);
-    a23 = (a23 ^ d2).rotate_left(15);
-    a1 = (a1 ^ d3).rotate_left(56);
-    let u = a1 ^ (!a9 & a12);
-    let v = a23 ^ (!a1 & a9);
-    a9 = a9 ^ (!a12 & a15);
-    a12 = a12 ^ (!a15 & a23);
-    a15 = a15 ^ (!a23 & a1);
-    a23 = v;
-    a1 = u;
-    a17 = (a17 ^ d2).rotate_left(62);
-    a20 = (a20 ^ d3).rotate_left(55);
-    a3 = (a3 ^ d4).rotate_left(39);
-    a6 = (a6 ^ d0).rotate_left(41);
-    a14 = (a14 ^ d1).rotate_left(2);
-    let u = a14 ^ (!a17 & a20);
-    let v = a6 ^ (!a14 & a17);
-    a17 = a17 ^ (!a20 & a3);
-    a20 = a20 ^ (!a3 & a6);
-    a3 = a3 ^ (!a6 & a14);
-    a6 = v;
-    a14 = u;
-    a0 ^= RC[14];
-    // round 15
-    let c0 = a0 ^ a9 ^ a13 ^ a17 ^ a21;
-    let c1 = a4 ^ a8 ^ a12 ^ a16 ^ a20;
-    let c2 = a3 ^ a7 ^ a11 ^ a15 ^ a24;
-    let c3 = a2 ^ a6 ^ a10 ^ a19 ^ a23;
-    let c4 = a1 ^ a5 ^ a14 ^ a18 ^ a22;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a16 = (a16 ^ d1).rotate_left(44);
-    a7 = (a7 ^ d2).rotate_left(43);
-    a23 = (a23 ^ d3).rotate_left(21);
-    a14 = (a14 ^ d4).rotate_left(14);
-    let u = a14 ^ (!a0 & a16);
-    let v = a23 ^ (!a14 & a0);
-    a0 = a0 ^ (!a16 & a7);
-    a16 = a16 ^ (!a7 & a23);
-    a7 = a7 ^ (!a23 & a14);
-    a23 = v;
-    a14 = u;
-    a19 = (a19 ^ d3).rotate_left(28);
-    a5 = (a5 ^ d4).rotate_left(20);
-    a21 = (a21 ^ d0).rotate_left(3);
-    a12 = (a12 ^ d1).rotate_left(45);
-    a3 = (a3 ^ d2).rotate_left(61);
-    let u = a3 ^ (!a19 & a5);
-    let v = a12 ^ (!a3 & a19);
-    a19 = a19 ^ (!a5 & a21);
-    a5 = a5 ^ (!a21 & a12);
-    a21 = a21 ^ (!a12 & a3);
-    a12 = v;
-    a3 = u;
-    a8 = (a8 ^ d1).rotate_left(1);
-    a24 = (a24 ^ d2).rotate_left(6);
-    a10 = (a10 ^ d3).rotate_left(25);
-    a1 = (a1 ^ d4).rotate_left(8);
-    a17 = (a17 ^ d0).rotate_left(18);
-    let u = a17 ^ (!a8 & a24);
-    let v = a1 ^ (!a17 & a8);
-    a8 = a8 ^ (!a24 & a10);
-    a24 = a24 ^ (!a10 & a1);
-    a10 = a10 ^ (!a1 & a17);
-    a1 = v;
-    a17 = u;
-    a22 = (a22 ^ d4).rotate_left(27);
-    a13 = (a13 ^ d0).rotate_left(36);
-    a4 = (a4 ^ d1).rotate_left(10);
-    a15 = (a15 ^ d2).rotate_left(15);
-    a6 = (a6 ^ d3).rotate_left(56);
-    let u = a6 ^ (!a22 & a13);
-    let v = a15 ^ (!a6 & a22);
-    a22 = a22 ^ (!a13 & a4);
-    a13 = a13 ^ (!a4 & a15);
-    a4 = a4 ^ (!a15 & a6);
-    a15 = v;
-    a6 = u;
-    a11 = (a11 ^ d2).rotate_left(62);
-    a2 = (a2 ^ d3).rotate_left(55);
-    a18 = (a18 ^ d4).rotate_left(39);
-    a9 = (a9 ^ d0).rotate_left(41);
-    a20 = (a20 ^ d1).rotate_left(2);
-    let u = a20 ^ (!a11 & a2);
-    let v = a9 ^ (!a20 & a11);
-    a11 = a11 ^ (!a2 & a18);
-    a2 = a2 ^ (!a18 & a9);
-    a18 = a18 ^ (!a9 & a20);
-    a9 = v;
-    a20 = u;
-    a0 ^= RC[15];
-    // round 16
-    let c0 = a0 ^ a8 ^ a11 ^ a19 ^ a22;
-    let c1 = a2 ^ a5 ^ a13 ^ a16 ^ a24;
-    let c2 = a4 ^ a7 ^ a10 ^ a18 ^ a21;
-    let c3 = a1 ^ a9 ^ a12 ^ a15 ^ a23;
-    let c4 = a3 ^ a6 ^ a14 ^ a17 ^ a20;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a5 = (a5 ^ d1).rotate_left(44);
-    a10 = (a10 ^ d2).rotate_left(43);
-    a15 = (a15 ^ d3).rotate_left(21);
-    a20 = (a20 ^ d4).rotate_left(14);
-    let u = a20 ^ (!a0 & a5);
-    let v = a15 ^ (!a20 & a0);
-    a0 = a0 ^ (!a5 & a10);
-    a5 = a5 ^ (!a10 & a15);
-    a10 = a10 ^ (!a15 & a20);
-    a15 = v;
-    a20 = u;
-    a23 = (a23 ^ d3).rotate_left(28);
-    a3 = (a3 ^ d4).rotate_left(20);
-    a8 = (a8 ^ d0).rotate_left(3);
-    a13 = (a13 ^ d1).rotate_left(45);
-    a18 = (a18 ^ d2).rotate_left(61);
-    let u = a18 ^ (!a23 & a3);
-    let v = a13 ^ (!a18 & a23);
-    a23 = a23 ^ (!a3 & a8);
-    a3 = a3 ^ (!a8 & a13);
-    a8 = a8 ^ (!a13 & a18);
-    a13 = v;
-    a18 = u;
-    a16 = (a16 ^ d1).rotate_left(1);
-    a21 = (a21 ^ d2).rotate_left(6);
-    a1 = (a1 ^ d3).rotate_left(25);
-    a6 = (a6 ^ d4).rotate_left(8);
-    a11 = (a11 ^ d0).rotate_left(18);
-    let u = a11 ^ (!a16 & a21);
-    let v = a6 ^ (!a11 & a16);
-    a16 = a16 ^ (!a21 & a1);
-    a21 = a21 ^ (!a1 & a6);
-    a1 = a1 ^ (!a6 & a11);
-    a6 = v;
-    a11 = u;
-    a14 = (a14 ^ d4).rotate_left(27);
-    a19 = (a19 ^ d0).rotate_left(36);
-    a24 = (a24 ^ d1).rotate_left(10);
-    a4 = (a4 ^ d2).rotate_left(15);
-    a9 = (a9 ^ d3).rotate_left(56);
-    let u = a9 ^ (!a14 & a19);
-    let v = a4 ^ (!a9 & a14);
-    a14 = a14 ^ (!a19 & a24);
-    a19 = a19 ^ (!a24 & a4);
-    a24 = a24 ^ (!a4 & a9);
-    a4 = v;
-    a9 = u;
-    a7 = (a7 ^ d2).rotate_left(62);
-    a12 = (a12 ^ d3).rotate_left(55);
-    a17 = (a17 ^ d4).rotate_left(39);
-    a22 = (a22 ^ d0).rotate_left(41);
-    a2 = (a2 ^ d1).rotate_left(2);
-    let u = a2 ^ (!a7 & a12);
-    let v = a22 ^ (!a2 & a7);
-    a7 = a7 ^ (!a12 & a17);
-    a12 = a12 ^ (!a17 & a22);
-    a17 = a17 ^ (!a22 & a2);
-    a22 = v;
-    a2 = u;
-    a0 ^= RC[16];
-    // round 17
-    let c0 = a0 ^ a7 ^ a14 ^ a16 ^ a23;
-    let c1 = a3 ^ a5 ^ a12 ^ a19 ^ a21;
-    let c2 = a1 ^ a8 ^ a10 ^ a17 ^ a24;
-    let c3 = a4 ^ a6 ^ a13 ^ a15 ^ a22;
-    let c4 = a2 ^ a9 ^ a11 ^ a18 ^ a20;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a3 = (a3 ^ d1).rotate_left(44);
-    a1 = (a1 ^ d2).rotate_left(43);
-    a4 = (a4 ^ d3).rotate_left(21);
-    a2 = (a2 ^ d4).rotate_left(14);
-    let u = a2 ^ (!a0 & a3);
-    let v = a4 ^ (!a2 & a0);
-    a0 = a0 ^ (!a3 & a1);
-    a3 = a3 ^ (!a1 & a4);
-    a1 = a1 ^ (!a4 & a2);
-    a4 = v;
-    a2 = u;
-    a15 = (a15 ^ d3).rotate_left(28);
-    a18 = (a18 ^ d4).rotate_left(20);
-    a16 = (a16 ^ d0).rotate_left(3);
-    a19 = (a19 ^ d1).rotate_left(45);
-    a17 = (a17 ^ d2).rotate_left(61);
-    let u = a17 ^ (!a15 & a18);
-    let v = a19 ^ (!a17 & a15);
-    a15 = a15 ^ (!a18 & a16);
-    a18 = a18 ^ (!a16 & a19);
-    a16 = a16 ^ (!a19 & a17);
-    a19 = v;
-    a17 = u;
-    a5 = (a5 ^ d1).rotate_left(1);
-    a8 = (a8 ^ d2).rotate_left(6);
-    a6 = (a6 ^ d3).rotate_left(25);
-    a9 = (a9 ^ d4).rotate_left(8);
-    a7 = (a7 ^ d0).rotate_left(18);
-    let u = a7 ^ (!a5 & a8);
-    let v = a9 ^ (!a7 & a5);
-    a5 = a5 ^ (!a8 & a6);
-    a8 = a8 ^ (!a6 & a9);
-    a6 = a6 ^ (!a9 & a7);
-    a9 = v;
-    a7 = u;
-    a20 = (a20 ^ d4).rotate_left(27);
-    a23 = (a23 ^ d0).rotate_left(36);
-    a21 = (a21 ^ d1).rotate_left(10);
-    a24 = (a24 ^ d2).rotate_left(15);
-    a22 = (a22 ^ d3).rotate_left(56);
-    let u = a22 ^ (!a20 & a23);
-    let v = a24 ^ (!a22 & a20);
-    a20 = a20 ^ (!a23 & a21);
-    a23 = a23 ^ (!a21 & a24);
-    a21 = a21 ^ (!a24 & a22);
-    a24 = v;
-    a22 = u;
-    a10 = (a10 ^ d2).rotate_left(62);
-    a13 = (a13 ^ d3).rotate_left(55);
-    a11 = (a11 ^ d4).rotate_left(39);
-    a14 = (a14 ^ d0).rotate_left(41);
-    a12 = (a12 ^ d1).rotate_left(2);
-    let u = a12 ^ (!a10 & a13);
-    let v = a14 ^ (!a12 & a10);
-    a10 = a10 ^ (!a13 & a11);
-    a13 = a13 ^ (!a11 & a14);
-    a11 = a11 ^ (!a14 & a12);
-    a14 = v;
-    a12 = u;
-    a0 ^= RC[17];
-    // round 18
-    let c0 = a0 ^ a5 ^ a10 ^ a15 ^ a20;
-    let c1 = a3 ^ a8 ^ a13 ^ a18 ^ a23;
-    let c2 = a1 ^ a6 ^ a11 ^ a16 ^ a21;
-    let c3 = a4 ^ a9 ^ a14 ^ a19 ^ a24;
-    let c4 = a2 ^ a7 ^ a12 ^ a17 ^ a22;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a18 = (a18 ^ d1).rotate_left(44);
-    a6 = (a6 ^ d2).rotate_left(43);
-    a24 = (a24 ^ d3).rotate_left(21);
-    a12 = (a12 ^ d4).rotate_left(14);
-    let u = a12 ^ (!a0 & a18);
-    let v = a24 ^ (!a12 & a0);
-    a0 = a0 ^ (!a18 & a6);
-    a18 = a18 ^ (!a6 & a24);
-    a6 = a6 ^ (!a24 & a12);
-    a24 = v;
-    a12 = u;
-    a4 = (a4 ^ d3).rotate_left(28);
-    a17 = (a17 ^ d4).rotate_left(20);
-    a5 = (a5 ^ d0).rotate_left(3);
-    a23 = (a23 ^ d1).rotate_left(45);
-    a11 = (a11 ^ d2).rotate_left(61);
-    let u = a11 ^ (!a4 & a17);
-    let v = a23 ^ (!a11 & a4);
-    a4 = a4 ^ (!a17 & a5);
-    a17 = a17 ^ (!a5 & a23);
-    a5 = a5 ^ (!a23 & a11);
-    a23 = v;
-    a11 = u;
-    a3 = (a3 ^ d1).rotate_left(1);
-    a16 = (a16 ^ d2).rotate_left(6);
-    a9 = (a9 ^ d3).rotate_left(25);
-    a22 = (a22 ^ d4).rotate_left(8);
-    a10 = (a10 ^ d0).rotate_left(18);
-    let u = a10 ^ (!a3 & a16);
-    let v = a22 ^ (!a10 & a3);
-    a3 = a3 ^ (!a16 & a9);
-    a16 = a16 ^ (!a9 & a22);
-    a9 = a9 ^ (!a22 & a10);
-    a22 = v;
-    a10 = u;
-    a2 = (a2 ^ d4).rotate_left(27);
-    a15 = (a15 ^ d0).rotate_left(36);
-    a8 = (a8 ^ d1).rotate_left(10);
-    a21 = (a21 ^ d2).rotate_left(15);
-    a14 = (a14 ^ d3).rotate_left(56);
-    let u = a14 ^ (!a2 & a15);
-    let v = a21 ^ (!a14 & a2);
-    a2 = a2 ^ (!a15 & a8);
-    a15 = a15 ^ (!a8 & a21);
-    a8 = a8 ^ (!a21 & a14);
-    a21 = v;
-    a14 = u;
-    a1 = (a1 ^ d2).rotate_left(62);
-    a19 = (a19 ^ d3).rotate_left(55);
-    a7 = (a7 ^ d4).rotate_left(39);
-    a20 = (a20 ^ d0).rotate_left(41);
-    a13 = (a13 ^ d1).rotate_left(2);
-    let u = a13 ^ (!a1 & a19);
-    let v = a20 ^ (!a13 & a1);
-    a1 = a1 ^ (!a19 & a7);
-    a19 = a19 ^ (!a7 & a20);
-    a7 = a7 ^ (!a20 & a13);
-    a20 = v;
-    a13 = u;
-    a0 ^= RC[18];
-    // round 19
-    let c0 = a0 ^ a1 ^ a2 ^ a3 ^ a4;
-    let c1 = a15 ^ a16 ^ a17 ^ a18 ^ a19;
-    let c2 = a5 ^ a6 ^ a7 ^ a8 ^ a9;
-    let c3 = a20 ^ a21 ^ a22 ^ a23 ^ a24;
-    let c4 = a10 ^ a11 ^ a12 ^ a13 ^ a14;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a17 = (a17 ^ d1).rotate_left(44);
-    a9 = (a9 ^ d2).rotate_left(43);
-    a21 = (a21 ^ d3).rotate_left(21);
-    a13 = (a13 ^ d4).rotate_left(14);
-    let u = a13 ^ (!a0 & a17);
-    let v = a21 ^ (!a13 & a0);
-    a0 = a0 ^ (!a17 & a9);
-    a17 = a17 ^ (!a9 & a21);
-    a9 = a9 ^ (!a21 & a13);
-    a21 = v;
-    a13 = u;
-    a24 = (a24 ^ d3).rotate_left(28);
-    a11 = (a11 ^ d4).rotate_left(20);
-    a3 = (a3 ^ d0).rotate_left(3);
-    a15 = (a15 ^ d1).rotate_left(45);
-    a7 = (a7 ^ d2).rotate_left(61);
-    let u = a7 ^ (!a24 & a11);
-    let v = a15 ^ (!a7 & a24);
-    a24 = a24 ^ (!a11 & a3);
-    a11 = a11 ^ (!a3 & a15);
-    a3 = a3 ^ (!a15 & a7);
-    a15 = v;
-    a7 = u;
-    a18 = (a18 ^ d1).rotate_left(1);
-    a5 = (a5 ^ d2).rotate_left(6);
-    a22 = (a22 ^ d3).rotate_left(25);
-    a14 = (a14 ^ d4).rotate_left(8);
-    a1 = (a1 ^ d0).rotate_left(18);
-    let u = a1 ^ (!a18 & a5);
-    let v = a14 ^ (!a1 & a18);
-    a18 = a18 ^ (!a5 & a22);
-    a5 = a5 ^ (!a22 & a14);
-    a22 = a22 ^ (!a14 & a1);
-    a14 = v;
-    a1 = u;
-    a12 = (a12 ^ d4).rotate_left(27);
-    a4 = (a4 ^ d0).rotate_left(36);
-    a16 = (a16 ^ d1).rotate_left(10);
-    a8 = (a8 ^ d2).rotate_left(15);
-    a20 = (a20 ^ d3).rotate_left(56);
-    let u = a20 ^ (!a12 & a4);
-    let v = a8 ^ (!a20 & a12);
-    a12 = a12 ^ (!a4 & a16);
-    a4 = a4 ^ (!a16 & a8);
-    a16 = a16 ^ (!a8 & a20);
-    a8 = v;
-    a20 = u;
-    a6 = (a6 ^ d2).rotate_left(62);
-    a23 = (a23 ^ d3).rotate_left(55);
-    a10 = (a10 ^ d4).rotate_left(39);
-    a2 = (a2 ^ d0).rotate_left(41);
-    a19 = (a19 ^ d1).rotate_left(2);
-    let u = a19 ^ (!a6 & a23);
-    let v = a2 ^ (!a19 & a6);
-    a6 = a6 ^ (!a23 & a10);
-    a23 = a23 ^ (!a10 & a2);
-    a10 = a10 ^ (!a2 & a19);
-    a2 = v;
-    a19 = u;
-    a0 ^= RC[19];
-    // round 20
-    let c0 = a0 ^ a6 ^ a12 ^ a18 ^ a24;
-    let c1 = a4 ^ a5 ^ a11 ^ a17 ^ a23;
-    let c2 = a3 ^ a9 ^ a10 ^ a16 ^ a22;
-    let c3 = a2 ^ a8 ^ a14 ^ a15 ^ a21;
-    let c4 = a1 ^ a7 ^ a13 ^ a19 ^ a20;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a11 = (a11 ^ d1).rotate_left(44);
-    a22 = (a22 ^ d2).rotate_left(43);
-    a8 = (a8 ^ d3).rotate_left(21);
-    a19 = (a19 ^ d4).rotate_left(14);
-    let u = a19 ^ (!a0 & a11);
-    let v = a8 ^ (!a19 & a0);
-    a0 = a0 ^ (!a11 & a22);
-    a11 = a11 ^ (!a22 & a8);
-    a22 = a22 ^ (!a8 & a19);
-    a8 = v;
-    a19 = u;
-    a21 = (a21 ^ d3).rotate_left(28);
-    a7 = (a7 ^ d4).rotate_left(20);
-    a18 = (a18 ^ d0).rotate_left(3);
-    a4 = (a4 ^ d1).rotate_left(45);
-    a10 = (a10 ^ d2).rotate_left(61);
-    let u = a10 ^ (!a21 & a7);
-    let v = a4 ^ (!a10 & a21);
-    a21 = a21 ^ (!a7 & a18);
-    a7 = a7 ^ (!a18 & a4);
-    a18 = a18 ^ (!a4 & a10);
-    a4 = v;
-    a10 = u;
-    a17 = (a17 ^ d1).rotate_left(1);
-    a3 = (a3 ^ d2).rotate_left(6);
-    a14 = (a14 ^ d3).rotate_left(25);
-    a20 = (a20 ^ d4).rotate_left(8);
-    a6 = (a6 ^ d0).rotate_left(18);
-    let u = a6 ^ (!a17 & a3);
-    let v = a20 ^ (!a6 & a17);
-    a17 = a17 ^ (!a3 & a14);
-    a3 = a3 ^ (!a14 & a20);
-    a14 = a14 ^ (!a20 & a6);
-    a20 = v;
-    a6 = u;
-    a13 = (a13 ^ d4).rotate_left(27);
-    a24 = (a24 ^ d0).rotate_left(36);
-    a5 = (a5 ^ d1).rotate_left(10);
-    a16 = (a16 ^ d2).rotate_left(15);
-    a2 = (a2 ^ d3).rotate_left(56);
-    let u = a2 ^ (!a13 & a24);
-    let v = a16 ^ (!a2 & a13);
-    a13 = a13 ^ (!a24 & a5);
-    a24 = a24 ^ (!a5 & a16);
-    a5 = a5 ^ (!a16 & a2);
-    a16 = v;
-    a2 = u;
-    a9 = (a9 ^ d2).rotate_left(62);
-    a15 = (a15 ^ d3).rotate_left(55);
-    a1 = (a1 ^ d4).rotate_left(39);
-    a12 = (a12 ^ d0).rotate_left(41);
-    a23 = (a23 ^ d1).rotate_left(2);
-    let u = a23 ^ (!a9 & a15);
-    let v = a12 ^ (!a23 & a9);
-    a9 = a9 ^ (!a15 & a1);
-    a15 = a15 ^ (!a1 & a12);
-    a1 = a1 ^ (!a12 & a23);
-    a12 = v;
-    a23 = u;
-    a0 ^= RC[20];
-    // round 21
-    let c0 = a0 ^ a9 ^ a13 ^ a17 ^ a21;
-    let c1 = a3 ^ a7 ^ a11 ^ a15 ^ a24;
-    let c2 = a1 ^ a5 ^ a14 ^ a18 ^ a22;
-    let c3 = a4 ^ a8 ^ a12 ^ a16 ^ a20;
-    let c4 = a2 ^ a6 ^ a10 ^ a19 ^ a23;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a7 = (a7 ^ d1).rotate_left(44);
-    a14 = (a14 ^ d2).rotate_left(43);
-    a16 = (a16 ^ d3).rotate_left(21);
-    a23 = (a23 ^ d4).rotate_left(14);
-    let u = a23 ^ (!a0 & a7);
-    let v = a16 ^ (!a23 & a0);
-    a0 = a0 ^ (!a7 & a14);
-    a7 = a7 ^ (!a14 & a16);
-    a14 = a14 ^ (!a16 & a23);
-    a16 = v;
-    a23 = u;
-    a8 = (a8 ^ d3).rotate_left(28);
-    a10 = (a10 ^ d4).rotate_left(20);
-    a17 = (a17 ^ d0).rotate_left(3);
-    a24 = (a24 ^ d1).rotate_left(45);
-    a1 = (a1 ^ d2).rotate_left(61);
-    let u = a1 ^ (!a8 & a10);
-    let v = a24 ^ (!a1 & a8);
-    a8 = a8 ^ (!a10 & a17);
-    a10 = a10 ^ (!a17 & a24);
-    a17 = a17 ^ (!a24 & a1);
-    a24 = v;
-    a1 = u;
-    a11 = (a11 ^ d1).rotate_left(1);
-    a18 = (a18 ^ d2).rotate_left(6);
-    a20 = (a20 ^ d3).rotate_left(25);
-    a2 = (a2 ^ d4).rotate_left(8);
-    a9 = (a9 ^ d0).rotate_left(18);
-    let u = a9 ^ (!a11 & a18);
-    let v = a2 ^ (!a9 & a11);
-    a11 = a11 ^ (!a18 & a20);
-    a18 = a18 ^ (!a20 & a2);
-    a20 = a20 ^ (!a2 & a9);
-    a2 = v;
-    a9 = u;
-    a19 = (a19 ^ d4).rotate_left(27);
-    a21 = (a21 ^ d0).rotate_left(36);
-    a3 = (a3 ^ d1).rotate_left(10);
-    a5 = (a5 ^ d2).rotate_left(15);
-    a12 = (a12 ^ d3).rotate_left(56);
-    let u = a12 ^ (!a19 & a21);
-    let v = a5 ^ (!a12 & a19);
-    a19 = a19 ^ (!a21 & a3);
-    a21 = a21 ^ (!a3 & a5);
-    a3 = a3 ^ (!a5 & a12);
-    a5 = v;
-    a12 = u;
-    a22 = (a22 ^ d2).rotate_left(62);
-    a4 = (a4 ^ d3).rotate_left(55);
-    a6 = (a6 ^ d4).rotate_left(39);
-    a13 = (a13 ^ d0).rotate_left(41);
-    a15 = (a15 ^ d1).rotate_left(2);
-    let u = a15 ^ (!a22 & a4);
-    let v = a13 ^ (!a15 & a22);
-    a22 = a22 ^ (!a4 & a6);
-    a4 = a4 ^ (!a6 & a13);
-    a6 = a6 ^ (!a13 & a15);
-    a13 = v;
-    a15 = u;
-    a0 ^= RC[21];
-    // round 22
-    let c0 = a0 ^ a8 ^ a11 ^ a19 ^ a22;
-    let c1 = a4 ^ a7 ^ a10 ^ a18 ^ a21;
-    let c2 = a3 ^ a6 ^ a14 ^ a17 ^ a20;
-    let c3 = a2 ^ a5 ^ a13 ^ a16 ^ a24;
-    let c4 = a1 ^ a9 ^ a12 ^ a15 ^ a23;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a10 = (a10 ^ d1).rotate_left(44);
-    a20 = (a20 ^ d2).rotate_left(43);
-    a5 = (a5 ^ d3).rotate_left(21);
-    a15 = (a15 ^ d4).rotate_left(14);
-    let u = a15 ^ (!a0 & a10);
-    let v = a5 ^ (!a15 & a0);
-    a0 = a0 ^ (!a10 & a20);
-    a10 = a10 ^ (!a20 & a5);
-    a20 = a20 ^ (!a5 & a15);
-    a5 = v;
-    a15 = u;
-    a16 = (a16 ^ d3).rotate_left(28);
-    a1 = (a1 ^ d4).rotate_left(20);
-    a11 = (a11 ^ d0).rotate_left(3);
-    a21 = (a21 ^ d1).rotate_left(45);
-    a6 = (a6 ^ d2).rotate_left(61);
-    let u = a6 ^ (!a16 & a1);
-    let v = a21 ^ (!a6 & a16);
-    a16 = a16 ^ (!a1 & a11);
-    a1 = a1 ^ (!a11 & a21);
-    a11 = a11 ^ (!a21 & a6);
-    a21 = v;
-    a6 = u;
-    a7 = (a7 ^ d1).rotate_left(1);
-    a17 = (a17 ^ d2).rotate_left(6);
-    a2 = (a2 ^ d3).rotate_left(25);
-    a12 = (a12 ^ d4).rotate_left(8);
-    a22 = (a22 ^ d0).rotate_left(18);
-    let u = a22 ^ (!a7 & a17);
-    let v = a12 ^ (!a22 & a7);
-    a7 = a7 ^ (!a17 & a2);
-    a17 = a17 ^ (!a2 & a12);
-    a2 = a2 ^ (!a12 & a22);
-    a12 = v;
-    a22 = u;
-    a23 = (a23 ^ d4).rotate_left(27);
-    a8 = (a8 ^ d0).rotate_left(36);
-    a18 = (a18 ^ d1).rotate_left(10);
-    a3 = (a3 ^ d2).rotate_left(15);
-    a13 = (a13 ^ d3).rotate_left(56);
-    let u = a13 ^ (!a23 & a8);
-    let v = a3 ^ (!a13 & a23);
-    a23 = a23 ^ (!a8 & a18);
-    a8 = a8 ^ (!a18 & a3);
-    a18 = a18 ^ (!a3 & a13);
-    a3 = v;
-    a13 = u;
-    a14 = (a14 ^ d2).rotate_left(62);
-    a24 = (a24 ^ d3).rotate_left(55);
-    a9 = (a9 ^ d4).rotate_left(39);
-    a19 = (a19 ^ d0).rotate_left(41);
-    a4 = (a4 ^ d1).rotate_left(2);
-    let u = a4 ^ (!a14 & a24);
-    let v = a19 ^ (!a4 & a14);
-    a14 = a14 ^ (!a24 & a9);
-    a24 = a24 ^ (!a9 & a19);
-    a9 = a9 ^ (!a19 & a4);
-    a19 = v;
-    a4 = u;
-    a0 ^= RC[22];
-    // round 23
-    let c0 = a0 ^ a7 ^ a14 ^ a16 ^ a23;
-    let c1 = a1 ^ a8 ^ a10 ^ a17 ^ a24;
-    let c2 = a2 ^ a9 ^ a11 ^ a18 ^ a20;
-    let c3 = a3 ^ a5 ^ a12 ^ a19 ^ a21;
-    let c4 = a4 ^ a6 ^ a13 ^ a15 ^ a22;
-    let d0 = c4 ^ c1.rotate_left(1);
-    let d1 = c0 ^ c2.rotate_left(1);
-    let d2 = c1 ^ c3.rotate_left(1);
-    let d3 = c2 ^ c4.rotate_left(1);
-    let d4 = c3 ^ c0.rotate_left(1);
-    a0 = a0 ^ d0;
-    a1 = (a1 ^ d1).rotate_left(44);
-    a2 = (a2 ^ d2).rotate_left(43);
-    a3 = (a3 ^ d3).rotate_left(21);
-    a4 = (a4 ^ d4).rotate_left(14);
-    let u = a4 ^ (!a0 & a1);
-    let v = a3 ^ (!a4 & a0);
-    a0 = a0 ^ (!a1 & a2);
-    a1 = a1 ^ (!a2 & a3);
-    a2 = a2 ^ (!a3 & a4);
-    a3 = v;
-    a4 = u;
-    a5 = (a5 ^ d3).rotate_left(28);
-    a6 = (a6 ^ d4).rotate_left(20);
-    a7 = (a7 ^ d0).rotate_left(3);
-    a8 = (a8 ^ d1).rotate_left(45);
-    a9 = (a9 ^ d2).rotate_left(61);
-    let u = a9 ^ (!a5 & a6);
-    let v = a8 ^ (!a9 & a5);
-    a5 = a5 ^ (!a6 & a7);
-    a6 = a6 ^ (!a7 & a8);
-    a7 = a7 ^ (!a8 & a9);
-    a8 = v;
-    a9 = u;
-    a10 = (a10 ^ d1).rotate_left(1);
-    a11 = (a11 ^ d2).rotate_left(6);
-    a12 = (a12 ^ d3).rotate_left(25);
-    a13 = (a13 ^ d4).rotate_left(8);
-    a14 = (a14 ^ d0).rotate_left(18);
-    let u = a14 ^ (!a10 & a11);
-    let v = a13 ^ (!a14 & a10);
-    a10 = a10 ^ (!a11 & a12);
-    a11 = a11 ^ (!a12 & a13);
-    a12 = a12 ^ (!a13 & a14);
-    a13 = v;
-    a14 = u;
-    a15 = (a15 ^ d4).rotate_left(27);
-    a16 = (a16 ^ d0).rotate_left(36);
-    a17 = (a17 ^ d1).rotate_left(10);
-    a18 = (a18 ^ d2).rotate_left(15);
-    a19 = (a19 ^ d3).rotate_left(56);
-    let u = a19 ^ (!a15 & a16);
-    let v = a18 ^ (!a19 & a15);
-    a15 = a15 ^ (!a16 & a17);
-    a16 = a16 ^ (!a17 & a18);
-    a17 = a17 ^ (!a18 & a19);
-    a18 = v;
-    a19 = u;
-    a20 = (a20 ^ d2).rotate_left(62);
-    a21 = (a21 ^ d3).rotate_left(55);
-    a22 = (a22 ^ d4).rotate_left(39);
-    a23 = (a23 ^ d0).rotate_left(41);
-    a24 = (a24 ^ d1).rotate_left(2);
-    let u = a24 ^ (!a20 & a21);
-    let v = a23 ^ (!a24 & a20);
-    a20 = a20 ^ (!a21 & a22);
-    a21 = a21 ^ (!a22 & a23);
-    a22 = a22 ^ (!a23 & a24);
-    a23 = v;
-    a24 = u;
-    a0 ^= RC[23];
-    // un-permute: slot s holds logical lane L[s]
-    st[0] = a0; st[1] = a1; st[2] = a2; st[3] = a3; st[4] = a4;
-    st[5] = a5; st[6] = a6; st[7] = a7; st[8] = a8; st[9] = a9;
-    st[10] = a10; st[11] = a11; st[12] = a12; st[13] = a13; st[14] = a14;
-    st[15] = a15; st[16] = a16; st[17] = a17; st[18] = a18; st[19] = a19;
-    st[20] = a20; st[21] = a21; st[22] = a22; st[23] = a23; st[24] = a24;
-}
-
-#[no_mangle]
-pub extern "C" fn _start() -> ! {
-    let [a, b, c, dd] = read_seed_words();
-    let mut st = [0u64; 25];
-    st[0] = a;
-    st[1] = b;
-    st[2] = c;
-    st[3] = dd;
-    keccak_f1600(&mut st);
-    let mut j = 0usize;
-    while j < 25 {
-        emit_le64(st[j]);
-        j += 1;
-    }
-    exit0()
+#[panic_handler]
+fn panic(_info: &core::panic::PanicInfo) -> ! {
+    loop {}
 }
