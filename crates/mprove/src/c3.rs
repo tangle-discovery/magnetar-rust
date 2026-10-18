@@ -268,6 +268,7 @@ pub fn prove_c3(
         log_words: 0,
         regs: true,
         inc_code: memwire::AUX_INC_REGS,
+        prior_row_low: false,
     };
     let regs_codes = vec![
         marith::layout::SegId::Rs1v.code(),
@@ -287,6 +288,7 @@ pub fn prove_c3(
         log_words,
         regs: false,
         inc_code: memwire::AUX_INC_RAM,
+        prior_row_low: false,
     };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
@@ -331,6 +333,10 @@ pub fn prove_c3(
         log_words: 0,
         regs: false,
         inc_code: memwire::AUX_INC_SCAN,
+        // the wrappers are (u low n, i high 6) — the prior claim cites
+        // them as [r_j ‖ q] (the WIP-5 attempt failed only because it
+        // split the point at len-6 instead of 6; scan@6 is the match).
+        prior_row_low: true,
     };
     let scan_codes = vec![
         crate::memstages::AUX_OFFW,
@@ -684,6 +690,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         log_words: 0,
         regs: true,
         inc_code: memwire::AUX_INC_REGS,
+        prior_row_low: false,
     };
     let regs_codes = vec![
         marith::layout::SegId::Rs1v.code(),
@@ -703,6 +710,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         log_words,
         regs: false,
         inc_code: memwire::AUX_INC_RAM,
+        prior_row_low: false,
     };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
@@ -739,6 +747,10 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         log_words: 0,
         regs: false,
         inc_code: memwire::AUX_INC_SCAN,
+        // the wrappers are (u low n, i high 6) — the prior claim cites
+        // them as [r_j ‖ q] (the WIP-5 attempt failed only because it
+        // split the point at len-6 instead of 6; scan@6 is the match).
+        prior_row_low: true,
     };
     let scan_codes = vec![
         crate::memstages::AUX_OFFW,
