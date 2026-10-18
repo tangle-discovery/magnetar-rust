@@ -70,12 +70,13 @@ pub fn ram0_table(prog: &Program) -> Vec<K> {
         .chunks(8)
         .map(|w| K::from_u64(u64::from_le_bytes(w.try_into().unwrap())))
         .collect();
-    // Same 128-word floor as `ram0_word_list` (the committed bit table's
-    // word axis) so vk.log_words_ram is the word-list log for every program.
-    let min = 128usize;
-    if t.len() < min {
-        t.resize(min, K::ZERO);
-    }
+    // Same target as `ram0_word_list` (the committed bit table's word axis):
+    // the 128-word floor AND a power-of-two length — guests with dsegs
+    // larger than the floor produced non-pow2 bit tables and the RAM0
+    // opening rejected them ("bit table not a power-of-two length"; caught
+    // on stream-copy in the merged-tree battery).
+    let target = t.len().next_power_of_two().max(RAM0_MIN_WORDS);
+    t.resize(target, K::ZERO);
     t
 }
 
@@ -95,12 +96,10 @@ pub fn ram0_word_list(prog: &Program) -> Vec<u64> {
         .chunks(8)
         .map(|w| u64::from_le_bytes(w.try_into().unwrap()))
         .collect();
-    // 128 words minimum: the committed BIT table (×64) must reach the mpcs
-    // minimum of 2^6 packed K-elements (2^13 bits).
-    let min = 128usize;
-    if t.len() < min {
-        t.resize(min, 0);
-    }
+    // Same target as `ram0_table`: 128-word floor AND a power-of-two word
+    // count (the committed bit table must be a pow2 bit length).
+    let target = t.len().next_power_of_two().max(RAM0_MIN_WORDS);
+    t.resize(target, 0);
     t
 }
 
