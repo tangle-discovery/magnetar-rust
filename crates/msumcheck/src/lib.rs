@@ -463,12 +463,24 @@ impl SumcheckVerifier {
 /// full round loop against any challenge source (F256 challenges) and
 /// returns (round polynomials, per-product per-factor final claims), all
 /// F256.
+/// Engine thread count for prover-side sum-checks: `MAGNETAR_THREADS` if
+/// set, else available parallelism. Results are order-invariant (chunked
+/// char-2 folds commute), so this changes SPEED only, never bytes.
+pub fn engine_threads() -> usize {
+    match std::env::var("MAGNETAR_THREADS") {
+        Ok(v) => v.parse().unwrap_or(1).max(1),
+        Err(_) => std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(1),
+    }
+}
+
 pub fn prove(
     products: Vec<Vec<Vec<K>>>,
     ts: &mut impl ChallengeSource,
     dom: u32,
 ) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
-    let mut b = SumcheckBuilder::try_new(products)?;
+    let mut b = SumcheckBuilder::try_new(products)?.with_threads(engine_threads());
     let rounds = b.num_rounds();
     let mut rps = Vec::with_capacity(rounds);
     for _ in 0..rounds {
