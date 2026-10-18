@@ -246,17 +246,27 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             c.a(ab::LDSEL, k),
         );
     }
-    // WEO / RS2Z eq0 trees (leaves 1⊕bit over 5 bits; 4 nodes).
+    // WEO / RS2Z eq0 trees. rs2z is the 6-BIT tree (D4's 64-cell file:
+    // rs2 index 32 = the tmp cell is NOT x0) — 5 nodes, root RS2Z[4], the
+    // width the layout reserves (visa.rs). weo remains the 5-bit rd tree
+    // (width 4; unconsumed downstream — see the family table).
     {
         let rd = [c.frd(0), c.frd(1), c.frd(2), c.frd(3), c.frd(4)];
         eq0_tree(&mut b, "weo.node", "eq5(rd,0) prefix-AND node", &rd, c.a(ab::WEO, 0));
-        let rs2 = [c.frs2(0), c.frs2(1), c.frs2(2), c.frs2(3), c.frs2(4)];
-        eq0_tree(&mut b, "rs2z.node", "eq5(rs2,0) prefix-AND node", &rs2, c.a(ab::RS2Z, 0));
+        let rs2 = [
+            c.frs2(0),
+            c.frs2(1),
+            c.frs2(2),
+            c.frs2(3),
+            c.frs2(4),
+            c.frs2(5),
+        ];
+        eq0_tree6(&mut b, "rs2z.node", "eq6(rs2,0) prefix-AND node", &rs2, c.a(ab::RS2Z, 0));
     }
     b.prod(
         "rs2zg",
-        "RS2ZG = eq5(rs2,0)·(class[ALU]+class[OPW])",
-        vec![c.a(ab::RS2Z, 3)],
+        "RS2ZG = eq6(rs2,0)·(class[ALU]+class[OPW])",
+        vec![c.a(ab::RS2Z, 4)],
         vec![c.fclass(class::ALU), c.fclass(class::OPW)],
         c.a(ab::RS2ZG, 0),
     );
@@ -991,6 +1001,20 @@ fn eq0_tree(b: &mut B1, name: &'static str, ident: &'static str, bits: &[u32; 5]
     let l1 = leaf(1);
     b.prod(name, ident, l0, l1, base);
     for k in 1..4u32 {
+        b.prod(name, ident, vec![base + k - 1], leaf(k + 1), base + k);
+    }
+}
+
+/// eq0-tree over 6 leaves (1⊕b_i): node k = AND of leaves 0..=k+1; root at
+/// base+4. The 6-bit zero test the D4 register-file indices require (index
+/// 32 = tmp cell ≠ x0).
+fn eq0_tree6(b: &mut B1, name: &'static str, ident: &'static str, bits: &[u32; 6], base: u32) {
+    let one = b.one;
+    let leaf = |i: u32| vec![one, bits[i as usize]];
+    let l0 = leaf(0);
+    let l1 = leaf(1);
+    b.prod(name, ident, l0, l1, base);
+    for k in 1..5u32 {
         b.prod(name, ident, vec![base + k - 1], leaf(k + 1), base + k);
     }
 }
