@@ -15,33 +15,76 @@ fn assert_layout_invariants(l: &Layout) {
         assert_eq!(a.id, AuxId::ORDER[i], "aux order");
     }
 
-    // Subcube sizes are powers of two and cover the exact width.
+    let total = l.total_cols();
+    assert!(total.is_power_of_two());
+    // v2 packing: pinned segments own one aligned alloc subcube; unpinned
+    // own exactly [base, base+width); interior gaps + tail are zero padding.
+    let mut cover = vec![false; total as usize];
     for s in &l.segs {
         assert!(s.alloc.is_power_of_two(), "{} alloc pow2", s.id.name());
         assert!(s.alloc >= s.width, "{} alloc covers width", s.id.name());
         assert!(s.alloc < 2 * s.width.max(1), "{} alloc tight", s.id.name());
-        // Alignment: base is a multiple of the subcube width.
-        assert_eq!(s.base % s.alloc as u64, 0, "{} aligned", s.id.name());
+        let (start, end) = if marith::layout::is_pinned(s.id) {
+            assert_eq!(s.base % s.alloc as u64, 0, "{} pinned aligned", s.id.name());
+            (s.base, s.base + s.alloc as u64)
+        } else {
+            (s.base, s.base + s.width as u64)
+        };
+        assert!(end <= total, "{} within total", s.id.name());
+        for c in start..end {
+            assert!(!cover[c as usize], "{} column overlap at {c}", s.id.name());
+            cover[c as usize] = true;
+        }
     }
+    // Registry-order bases are non-decreasing and disjoint.
+    for w in l.segs.windows(2) {
+        assert!(w[0].base < w[1].base, "base order");
+    }
+
+    // The subcube decomposition partitions [0, total) EXACTLY on aligned,
+    // start-respecting subcubes inside the owning range (or a gap/tail).
+    let mut sub_cover = vec![false; total as usize];
+    for sc in l.subcubes() {
+        assert_eq!(sc.start % (1u64 << sc.log_len), 0, "subcube aligned");
+        assert!(sc.start + (1u64 << sc.log_len) <= total, "subcube inside");
+        let inside = sc
+            .id
+            .map(|id| {
+                let spec = l.segs.iter().find(|t| t.id == id).unwrap();
+                let (a, b) = if marith::layout::is_pinned(id) {
+                    (spec.base, spec.base + spec.alloc as u64)
+                } else {
+                    (spec.base, spec.base + spec.width as u64)
+                };
+                sc.start >= a && sc.start + (1u64 << sc.log_len) <= b
+            })
+            .unwrap_or(true);
+        assert!(inside, "subcube crosses its owner's range");
+        for c in sc.start..sc.start + (1u64 << sc.log_len) {
+            assert!(!sub_cover[c as usize], "subcube overlap at {c}");
+            sub_cover[c as usize] = true;
+        }
+    }
+    assert!(sub_cover.iter().all(|&b| b), "subcube partition exact");
+    // Non-padding subcubes cover exactly the segments' owned ranges.
+    assert_eq!(
+        l.seg_subcubes().iter().map(|sc| 1u64 << sc.log_len).sum::<u64>(),
+        l.segs
+            .iter()
+            .map(|s| if marith::layout::is_pinned(s.id) { s.alloc as u64 } else { s.width as u64 })
+            .sum::<u64>(),
+        "segment subcube coverage"
+    );
+
+    // Aux keeps the v1 treatment (own space, pow2 subcubes).
     for a in &l.aux {
         assert!(a.alloc.is_power_of_two());
         assert!(a.alloc >= a.width);
         assert_eq!(a.base % a.alloc as u64, 0, "{} aligned", a.id.name());
     }
-
-    // Registry-order bases are non-decreasing and disjoint.
-    for w in l.segs.windows(2) {
-        assert!(w[0].base + w[0].alloc as u64 <= w[1].base);
-    }
     for w in l.aux.windows(2) {
         assert!(w[0].base + w[0].alloc as u64 <= w[1].base);
     }
-
-    // Total is a power of two covering the last segment's end.
-    assert!(l.total_cols().is_power_of_two());
-    let end = l.segs.last().unwrap().base + l.segs.last().unwrap().alloc as u64;
-    assert!(l.total_cols() >= end);
-    assert!(l.total_cols() < 2 * end.max(1), "total tight");
     assert_eq!(l.aux_total_cols().is_power_of_two(), true);
 
     // Contract widths.
@@ -60,7 +103,7 @@ fn assert_layout_invariants(l: &Layout) {
 
 #[test]
 fn invariants_across_shapes() {
-    for a_rom in [8u32, 10, 12, 16] {
+    for a_rom in [8u32, 10, 12, 16, 20, 30] {
         for log_t in [6u32, 10, 12] {
             let l = Layout::new(a_rom, 30, log_t);
             assert_layout_invariants(&l);
@@ -75,41 +118,42 @@ fn a_ram_is_pinned_to_30() {
 
 #[test]
 fn documented_total_for_reference_shape() {
-    // Reference shape a_rom=12 (D4+D5+v2.1 state tape): fetch = 178+2a = 202,
-    // state_in/out = a+33 = 45 (alloc 64) at 960/1024, alu = 6257, flags = 48,
-    // inc.state = 45 at 16896. Bases: pc 0, fetch 256, rs1v 512, rs2v 576,
-    // rdv 640, ram_r 704, ram_wa 768, ram_wv 832, shift_out 896, state_in 960,
-    // state_out 1024, alu 8192 (alloc 8192), flags 16384, store_copy 16512,
-    // lowbits 16640, tape 16768, inc.state 16896 -> end 16960, total 32768.
+    // Reference shape a_rom=12 (D4+D5+v2.1 state tape), registry v2 packed
+    // placement: fetch = 178+2a = 202, state_in/out = a+33 = 45, alu = 6257,
+    // flags = 48, inc.state = 45. Pinned segments keep whole pow2 subcubes;
+    // unpinned wide segments (alu, flags, lowbits, store_copy) pack at exact
+    // width with granularity min(alloc, 128).
     let l = Layout::new(12, 30, 10);
-    let mut end = 0;
-    for t in &l.segs {
-        end = end.max(t.base + t.alloc as u64);
+    for s in &l.segs {
+        eprintln!(
+            "{:10} base={:5} width={:5} alloc={:5} pinned={}",
+            s.id.name(),
+            s.base,
+            s.width,
+            s.alloc,
+            marith::layout::is_pinned(s.id)
+        );
     }
+    eprintln!(
+        "packed_end={} total={} subcubes={}",
+        l.packed_end(),
+        l.total_cols(),
+        l.subcubes().len()
+    );
     assert_eq!(l.width(SegId::Fetch), 202);
     assert_eq!(l.width(SegId::StateIn), 45);
     assert_eq!(l.width(SegId::StateOut), 45);
     assert_eq!(l.width(SegId::IncState), 45);
-    assert_eq!(l.col_base(SegId::Fetch), 256);
-    assert_eq!(l.col_base(SegId::StateIn), 960);
-    assert_eq!(l.col_base(SegId::StateOut), 1024);
-    assert_eq!(l.col_base(SegId::Rs1v), 512);
-    assert_eq!(l.col_base(SegId::Alu), 8192);
-    assert_eq!(l.alloc_width(SegId::Alu), 8192);
-    assert_eq!(l.col_base(SegId::Flags), 16384);
-    assert_eq!(l.col_base(SegId::StoreCopy), 16512);
-    assert_eq!(l.col_base(SegId::LowBits), 16640);
-    assert_eq!(l.col_base(SegId::Tape), 16768);
-    assert_eq!(l.col_base(SegId::IncState), 16896);
-    assert_eq!(end, 16960);
-    assert_eq!(l.total_cols(), 32768);
+    // v2 documented totals (see pages/magnetar-rust/vm/layout-slimming.md).
+    assert_eq!(l.total_cols(), 8192);
+    assert!(l.packed_end() <= 8192);
 }
 
 #[test]
 fn serialization_round_trip() {
     for l in [Layout::new(8, 30, 6), Layout::new(12, 30, 10), Layout::new(16, 30, 20)] {
         let s = l.to_string();
-        assert!(s.starts_with("{\"version\":1"));
+        assert!(s.starts_with("{\"version\":2"));
         let back = Layout::parse(&s).expect("round trip");
         assert_eq!(back, l);
         // whitespace-tolerant

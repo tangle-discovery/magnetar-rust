@@ -120,7 +120,7 @@ pub const MIN_QUERIES: usize = 62;
 /// 6..=8 and deeper nu in 3..=5 bottoming at mu <= 15, R <= 3 (the CR-only
 /// Merkle window (R+1)*S <= 256 at S = 64) covers every n <= 38; n = 39
 /// would require R >= 4.
-pub const MAX_LOG_LEN: u32 = 38;
+pub const MAX_LOG_LEN: u32 = 33;
 
 /// log2 of the inverse rate: 2 means rate 1/4 (codeword length 4 * 2^{mu_i}).
 pub const LOG_INV_RATE: u32 = 2;
@@ -180,9 +180,15 @@ fn admissible_schedules(n: u32) -> Vec<Vec<(u32, u32)>> {
         }
         extend_schedule(&mut sched, &mut out);
     }
-    // Proven-window filter: R <= 3 (CR-only Merkle union (R+1)*S <= 256 at
-    // S = 64; see the envelope section in the module docs).
-    out.retain(|dims| dims.len() <= 4);
+    // Proven-window filter: R <= 2 (CR-only Merkle union (R+1)*S <= 192 at
+    // S = 64). R = 3 was admitted by cb99229 as "exactly at the bar"
+    // ((R+1)*S = 256 = 2^8 units of 2^-128), but the bar is a TOTAL and the
+    // same paragraph's RS proximity term (R+1)*4^-S = 2^-126 must be added:
+    // 256 + 4 units = 2^-119.98 > 2^-120 under the CR-only framing. Until
+    // either S is raised for R=3 schedules or the ROM framing is declared
+    // as the model, the filter admits R <= 2 (192 + 3 units <= 2^-120.66).
+    // (Referee finding R3.)
+    out.retain(|dims| dims.len() <= 3);
     out
 }
 
@@ -210,7 +216,7 @@ pub fn params_for_log_len(n: u32) -> LigeritoParams {
     assert!(n >= 6, "tables shorter than 2^6 K-elements are not supported");
     assert!(
         n <= MAX_LOG_LEN,
-        "n = {n} outside the proven envelope: R <= 3 covers n <= {MAX_LOG_LEN}"
+        "n = {n} outside the proven envelope: R <= 2 covers n <= {MAX_LOG_LEN} (referee R3: R=3 exceeded the 2^-120 total under the CR-only framing)"
     );
     let schedules = admissible_schedules(n);
     let mut best: Option<(Vec<(u32, u32)>, u64)> = None;
@@ -404,16 +410,14 @@ mod tests {
             (27, 223296),
             (28, 241824),
             (29, 262400),
-            (30, 293248),
-            (31, 311776),
-            (32, 332352),
-            (33, 354976),
-            (34, 389888),
-            (35, 426848),
-            (36, 465856),
-            (37, 531392),
-            (38, 662464),
+            (30, 297312),
+            (31, 334272),
+            (32, 399808),
+            (33, 530880),
         ];
+        // n = 34..38 rows REMOVED: R = 3 schedules are no longer admitted
+        // (referee R3 — the CR-only total at R = 3 is 2^-119.98 > 2^-120);
+        // MAX_LOG_LEN is 33 accordingly.
         for &(n, bytes) in expected {
             assert_eq!(
                 modeled_bytes_per_opening(&params_for_log_len(n)),

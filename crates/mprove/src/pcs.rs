@@ -32,9 +32,11 @@ use mpcs::ringswitch::{
 use mpoly::PolyId;
 
 /// The deterministic mosaic layout for (a_rom, log_t, log_l2?): one
-/// component per REAL marith segment (log_len = log_q + seg alloc), plus
-/// the tape aux components when `log_l2` is given. l = the smallest
-/// l >= log_q + log_cols at which the greedy suffix assignment fits.
+/// component per REAL marith segment subcube (log_len = log_q + subcube
+/// log_len; registry v2: pinned segments are one alloc-wide subcube,
+/// unpinned segments decompose exactly), plus the tape aux components when
+/// `log_l2` is given. l = the smallest l >= log_q + log_cols at which the
+/// greedy suffix assignment fits.
 /// Returns (layout, component codes (SegId codes then AUX codes >= 100), l).
 pub fn mosaic_layout_for(
     a_rom: u32,
@@ -43,12 +45,12 @@ pub fn mosaic_layout_for(
 ) -> Result<(MosaicLayout, Vec<u32>, usize), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let base_l = log_t as usize + layout.log_total_cols() as usize;
-    let mut comp_lens: Vec<usize> = layout
-        .segs
+    let scs = layout.seg_subcubes();
+    let mut comp_lens: Vec<usize> = scs
         .iter()
-        .map(|s| log_t as usize + s.alloc.trailing_zeros() as usize)
+        .map(|sc| log_t as usize + sc.log_len as usize)
         .collect();
-    let mut codes: Vec<u32> = layout.segs.iter().map(|s| s.id.code()).collect();
+    let mut codes: Vec<u32> = scs.iter().map(|sc| sc.id.unwrap().code()).collect();
     for (code, len) in extra {
         comp_lens.push(*len);
         codes.push(*code);
@@ -67,9 +69,21 @@ pub fn mosaic_layout_for(
     }
 }
 
+/// Segment-component table log-lens (log_t + subcube log_len), registry
+/// order — the verifier-side counterpart of g_components' lengths.
+fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
+    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    layout
+        .seg_subcubes()
+        .iter()
+        .map(|sc| log_t as usize + sc.log_len as usize)
+        .collect()
+}
+
 /// Pack the per-segment witness bit tables from the marith trace, plus the
-/// tape aux bit tables when given. Segment i's component covers columns
-/// [base, base+2^alloc) (alloc-wide subcube, intra-seg padding zero).
+/// tape aux bit tables when given. One component per segment subcube
+/// (registry v2): subcube columns `[start, start+2^k)`; intra-segment
+/// padding bits (pinned segments only) are zero in the trace rows.
 pub fn g_components(
     w_bits: &[Vec<u8>],
     a_rom: u32,
@@ -84,10 +98,11 @@ pub fn g_components(
             w_bits.len()
         ));
     }
-    let mut comps = Vec::with_capacity(layout.segs.len());
-    for spec in &layout.segs {
-        let log_len = spec.alloc.trailing_zeros() as usize;
-        let base = spec.base as usize;
+    let scs = layout.seg_subcubes();
+    let mut comps = Vec::with_capacity(scs.len());
+    for sc in &scs {
+        let log_len = sc.log_len as usize;
+        let base = sc.start as usize;
         let mut bits = vec![0u8; q << log_len];
         for (u, row) in w_bits.iter().enumerate() {
             if row.len() < base + (1usize << log_len) {
@@ -98,7 +113,7 @@ pub fn g_components(
         }
         comps.push(bits);
     }
-    let mut codes: Vec<u32> = layout.segs.iter().map(|s| s.id.code()).collect();
+    let mut codes: Vec<u32> = scs.iter().map(|sc| sc.id.unwrap().code()).collect();
     for (code, b) in extra {
         if !b.len().is_power_of_two() || b.len() < 2 {
             return Err(format!("extra table {code} len {} not pow2", b.len()));
@@ -143,28 +158,65 @@ fn unpack_bits(packed: &[K], n: usize) -> Vec<u8> {
     out
 }
 
-/// Convert a VS VirtualClaim (point = [rinst, rcol]) into a mosaic component
-/// claim (i, r_i = [rcol, rinst], v_i) LSB-first.
-pub fn vs_claim_to_component(
+/// Convert the VS VirtualClaims (point = [rinst, rcol_local], emitted in
+/// SegmentLayout order) into mosaic component claims (i, r_i = [rcol,
+/// rinst], v_i) LSB-first. VS emits one claim per non-padding subcube in
+/// layout order, which is exactly the component order (both derive from
+/// `Layout::seg_subcubes`), so claim j maps to component j, cross-checked
+/// by (segment code, point length) with a monotone cursor.
+pub fn vs_claims_to_components(
     codes: &[u32],
+    comp_lens: &[usize],
     log_t: u32,
-    claim: &mpoly::VirtualClaim,
-) -> Result<(usize, Vec<F256>, F256), String> {
-    let code = match claim.poly {
-        PolyId::Segment(c) => c,
-        other => return Err(format!("not a segment claim: {other:?}")),
-    };
-    let i = codes
-        .iter()
-        .position(|&c| c == code)
-        .ok_or_else(|| format!("segment code {code} not a real component"))?;
+    claims: &[mpoly::VirtualClaim],
+) -> Result<Vec<(usize, Vec<F256>, F256)>, String> {
+    if claims.len() > codes.len() {
+        return Err(format!(
+            "{} VS claims for {} components",
+            claims.len(),
+            codes.len()
+        ));
+    }
     let s = log_t as usize;
-    let rinst = &claim.point[..s];
-    let rcol = &claim.point[s..];
-    let mut r = Vec::with_capacity(claim.point.len());
-    r.extend_from_slice(rcol);
-    r.extend_from_slice(rinst);
-    Ok((i, r, claim.value))
+    let mut out = Vec::with_capacity(claims.len());
+    let mut next = 0usize;
+    for c in claims {
+        let code = match c.poly {
+            PolyId::Segment(c) => c,
+            other => return Err(format!("not a segment claim: {other:?}")),
+        };
+        let k = c.point.len() - s; // local column vars
+        let i = codes[next..]
+            .iter()
+            .zip(comp_lens[next..].iter())
+            .position(|(&cc, &cl)| cc == code && cl == s + k)
+            .map(|p| next + p)
+            .ok_or_else(|| format!("no component for segment code {code} with log_len {k}"))?;
+        let rinst = &c.point[..s];
+        let rcol = &c.point[s..];
+        let mut r = Vec::with_capacity(c.point.len());
+        r.extend_from_slice(rcol);
+        r.extend_from_slice(rinst);
+        out.push((i, r, c.value));
+        next = i + 1;
+    }
+    Ok(out)
+}
+
+/// Map one stage claim (code, point over the component's own cube) to its
+/// component by (code, point length). Stage consumers claim whole PINNED
+/// segments (unique code, single subcube) or aux vectors (codes >= 100).
+fn stage_claim_to_component(
+    codes: &[u32],
+    comp_lens: &[usize],
+    code: u32,
+    pt_len: usize,
+) -> Result<usize, String> {
+    codes
+        .iter()
+        .zip(comp_lens.iter())
+        .position(|(&cc, &cl)| cc == code && cl == pt_len)
+        .ok_or_else(|| format!("stage claim on unknown component {code} (pt len {pt_len})"))
 }
 
 /// The full PCS argument payload (SECTION_MOSAIC body).
@@ -187,31 +239,24 @@ pub fn prove_pcs(
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
     let (comps, codes) = g_components(w_bits, a_rom, log_t, extra)?;
+    let comp_lens: Vec<usize> = comps.iter().map(|c| c.len().trailing_zeros() as usize).collect();
     let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.len().trailing_zeros() as usize)).collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
     debug_assert_eq!(codes, codes2);
-    let mut claims: Vec<(usize, Vec<F256>, F256)> = vs_claims
-        .iter()
-        .map(|c| vs_claim_to_component(&codes, log_t, c))
-        .collect::<Result<_, _>>()?;
+    let mut claims: Vec<(usize, Vec<F256>, F256)> =
+        vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
     for &(code, ref pt, v) in stage_claims {
-        let i = codes
-            .iter()
-            .position(|&c| c == code)
-            .ok_or_else(|| format!("stage claim on unknown component {code}"))?;
+        let i = stage_claim_to_component(&codes, &comp_lens, code, pt.len())?;
         claims.push((i, pt.clone(), v));
     }
     canonicalize(&mut claims);
     #[cfg(test)]
     {
-        let s = log_t as usize;
-        for c in vs_claims {
-            let (i, pt, v) = vs_claim_to_component(&codes, log_t, c)?;
+        for (i, pt, v) in vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)? {
             let tab: Vec<K> = comps[i].iter().map(|&b| K((b & 1) as u128)).collect();
             let got = mpoly::mle_eval256(&tab, &pt);
             assert_eq!(got, v, "FALSE VS claim on comp {i}");
         }
-        let _ = s;
         for (i, pt, v) in &claims {
             let tab: Vec<K> = comps[*i].iter().map(|&b| K((b & 1) as u128)).collect();
             let got = mpoly::mle_eval256(&tab, pt);
@@ -266,15 +311,13 @@ pub fn verify_pcs(
     ts: &mut Transcript,
 ) -> Result<(), String> {
     let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
-    let mut claims: Vec<(usize, Vec<F256>, F256)> = vs_claims
-        .iter()
-        .map(|c| vs_claim_to_component(&codes, log_t, c))
-        .collect::<Result<_, _>>()?;
+    let mut comp_lens = seg_comp_lens(a_rom, log_t);
+    comp_lens.extend(extra.iter().map(|(_, len)| *len));
+    debug_assert_eq!(codes.len(), comp_lens.len());
+    let mut claims: Vec<(usize, Vec<F256>, F256)> =
+        vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
     for &(code, ref pt, v) in stage_claims {
-        let i = codes
-            .iter()
-            .position(|&c| c == code)
-            .ok_or_else(|| format!("stage claim on unknown component {code}"))?;
+        let i = stage_claim_to_component(&codes, &comp_lens, code, pt.len())?;
         claims.push((i, pt.clone(), v));
     }
     canonicalize(&mut claims);
@@ -426,8 +469,12 @@ mod tests {
         };
         let (comps, codes) =
         g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t, &[]).unwrap();
-        for claim in &claims {
-            let (i, r, v) = vs_claim_to_component(&codes, sys.log_t, claim).unwrap();
+        let comp_lens: Vec<usize> =
+            comps.iter().map(|c| c.len().trailing_zeros() as usize).collect();
+        for (claim, (i, r, v)) in claims
+            .iter()
+            .zip(vs_claims_to_components(&codes, &comp_lens, sys.log_t, &claims).unwrap())
+        {
             let bits_k: Vec<K> = comps[i].iter().map(|&b| K((b & 1) as u128)).collect();
             assert_eq!(
                 mpoly::mle_eval256(&bits_k, &r),
@@ -435,6 +482,7 @@ mod tests {
                 "component {i} (seg {:?}) MLE != VS claim",
                 marith::layout::SegId::from_code(codes[i])
             );
+            drop(claim);
         }
         drop(proof);
     }

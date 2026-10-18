@@ -8,16 +8,28 @@
 //! widths, and column bases. Names are code identifiers per ARCHITECTURE.md
 //! and are FROZEN after M2 review per machine version.
 //!
-//! # Alignment rule
+//! # Packing rule (registry v2)
 //!
-//! Segments occupy aligned subcubes of the column space in the registry
-//! order below (virtual first, then direct). The subcube allocated to a
-//! segment has power-of-two width `alloc = 2^ceil(log2(exact_width))` and its
-//! base column is a multiple of `alloc` (bases are cumulative aligned sums in
-//! registry order). The column space itself is a cube of dimension
-//! `log2(total_cols)` with `total_cols = 2^ceil(log2(aligned_end))`; columns
-//! beyond `aligned_end` are zero padding. Auxiliary vectors get the same
-//! treatment in their own column space.
+//! Segments occupy contiguous ranges of the column space in the registry
+//! order below (virtual first, then direct), packed at their TRUE widths.
+//! Per-segment power-of-two subcubes (registry v1) inflated exact widths
+//! summing to ~7.3k bits to total_cols = 2^15; v2 halves that twice.
+//!
+//! Each segment is either PINNED — it keeps one power-of-two subcube of
+//! width `alloc = 2^ceil(log2(width))` (zero padding inside, beyond the
+//! exact width) because a memory stage claims the whole subcube — or
+//! UNPINNED — its exact range `[base, base+width)` is decomposed greedily
+//! into aligned subcubes (see [`Layout::subcubes`]). Unpinned segments place
+//! at alignment granularity `min(alloc, 128)`, pinned segments at `alloc`.
+//! The column space is a cube of dimension `log2(total_cols)` with
+//! `total_cols = 2^ceil(log2(end))`; columns beyond `end` are zero padding
+//! (the tail decomposes into padding subcubes like any free range).
+//! Auxiliary vectors keep the v1 treatment (own column space, pow2 subcubes).
+//!
+//! Pinned set (whole-subcube stage consumers in mprove): Pc, Fetch (Shout),
+//! RamWa, StateIn, StateOut, IncState (state/RAM twists), Tape (tape twist).
+//! Unpinned wide segments (Mosaic consumers only): Alu, Flags, LowBits,
+//! StoreCopy; every segment of width <= 64 is a single subcube either way.
 //!
 //! # Width table (exact widths; every choice justified)
 //!
@@ -275,9 +287,11 @@ pub struct SegSpec {
     pub id: SegId,
     /// exact bit width (used bits).
     pub width: u32,
-    /// allocated power-of-two subcube width 2^ceil(log2(width)).
+    /// power-of-two width `2^ceil(log2(width))`: the segment's single
+    /// subcube when pinned (zero padding inside); informational otherwise
+    /// (unpinned segments own exactly `[base, base+width)`).
     pub alloc: u32,
-    /// aligned base column.
+    /// base column (aligned to the packing granularity; see module doc).
     pub base: u64,
 }
 
@@ -324,6 +338,45 @@ fn next_pow2(x: u64) -> u64 {
     1u64 << (u64::BITS - (x - 1).leading_zeros())
 }
 
+/// Whether a segment is PINNED: it keeps a single power-of-two subcube of
+/// width `alloc` (zero padding inside), because a memory stage consumes a
+/// claim over the whole subcube (see the packing rule above).
+pub fn is_pinned(s: SegId) -> bool {
+    matches!(
+        s,
+        SegId::Pc
+            | SegId::Fetch
+            | SegId::RamWa
+            | SegId::StateIn
+            | SegId::StateOut
+            | SegId::Tape
+            | SegId::IncState
+    )
+}
+
+/// One aligned subcube of the packed column space (derived placement unit):
+/// the columns `[start, start + 2^log_len)`. `id` is the owning segment, or
+/// `None` for zero padding (the tail beyond the last segment).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Subcube {
+    pub id: Option<SegId>,
+    pub start: u64,
+    pub log_len: u32,
+}
+
+/// Largest k with `c % 2^k == 0 && c + 2^k <= end` (greedy decomposition
+/// step; the subcube `[c, c+2^k)` never crosses `end`).
+fn largest_subcube_at(c: u64, end: u64) -> u32 {
+    let mut k = 0u32;
+    loop {
+        let k1 = k + 1;
+        if c % (1u64 << k1) != 0 || c + (1u64 << k1) > end {
+            return k;
+        }
+        k = k1;
+    }
+}
+
 impl Layout {
     /// Build the registry from the machine shape. a_ram must be 30 per the
     /// architecture contract.
@@ -338,9 +391,14 @@ impl Layout {
         let mut cursor: u64 = 0;
         for (id, w) in widths {
             let alloc = 1u64 << ceil_log2(w.max(1));
-            let base = cursor.div_ceil(alloc) * alloc;
+            let pinned = is_pinned(id);
+            let gran = if pinned || alloc <= 128 { alloc } else { 128 };
+            let base = cursor.div_ceil(gran) * gran;
+            // Pinned segments own their whole alloc subcube (zero padding
+            // inside); unpinned segments own exactly [base, base+width).
+            let span = if pinned { alloc } else { w as u64 };
             segs.push(SegSpec { id, width: w, alloc: alloc as u32, base });
-            cursor = base + alloc;
+            cursor = base + span;
         }
         let total = next_pow2(cursor.max(1));
 
@@ -419,6 +477,76 @@ impl Layout {
     /// Total (power-of-two) column count of the segment space.
     pub fn total_cols(&self) -> u64 {
         self.total
+    }
+
+    /// End column of a segment's owned range: pinned segments own
+    /// `[base, base+alloc)`, unpinned own `[base, base+width)`.
+    pub fn seg_end(&self, s: SegId) -> u64 {
+        let spec = self.segs.iter().find(|t| t.id == s).expect("registry segment");
+        let span = if is_pinned(s) {
+            spec.alloc as u64
+        } else {
+            spec.width as u64
+        };
+        spec.base + span
+    }
+
+    /// End of the packed segment region (start of the zero tail).
+    pub fn packed_end(&self) -> u64 {
+        self.segs.last().map(|s| self.seg_end(s.id)).unwrap_or(0)
+    }
+
+    /// Deterministic decomposition of every segment's owned range into
+    /// aligned subcubes: registry order, ascending start within a segment.
+    /// Pinned segments are a single `alloc`-wide subcube; unpinned segments
+    /// decompose their exact range greedily (largest aligned subcube first).
+    pub fn seg_subcubes(&self) -> Vec<Subcube> {
+        let mut out = Vec::new();
+        for spec in &self.segs {
+            let end = self.seg_end(spec.id);
+            let mut c = spec.base;
+            while c < end {
+                let k = largest_subcube_at(c, end);
+                out.push(Subcube { id: Some(spec.id), start: c, log_len: k });
+                c += 1u64 << k;
+            }
+        }
+        out
+    }
+
+    /// Decomposition of all zero padding (interior alignment gaps between
+    /// segments + the tail beyond the last segment) into aligned padding
+    /// subcubes (greedy, ascending).
+    pub fn tail_subcubes(&self) -> Vec<Subcube> {
+        let mut out = Vec::new();
+        let mut gaps: Vec<(u64, u64)> = Vec::new();
+        let mut prev = 0u64;
+        for spec in &self.segs {
+            if spec.base > prev {
+                gaps.push((prev, spec.base));
+            }
+            prev = self.seg_end(spec.id);
+        }
+        if prev < self.total {
+            gaps.push((prev, self.total));
+        }
+        for (a, b) in gaps {
+            let mut c = a;
+            while c < b {
+                let k = largest_subcube_at(c, b);
+                out.push(Subcube { id: None, start: c, log_len: k });
+                c += 1u64 << k;
+            }
+        }
+        out
+    }
+
+    /// The full exact partition of the column space: segment subcubes
+    /// (non-padding) followed by zero-padding subcubes (interior gaps + tail).
+    pub fn subcubes(&self) -> Vec<Subcube> {
+        let mut out = self.seg_subcubes();
+        out.extend(self.tail_subcubes());
+        out
     }
 
     /// log2 of total_cols.
@@ -527,7 +655,7 @@ impl fmt::Display for Layout {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "{{\"version\":1,\"a_rom\":{},\"a_ram\":{},\"log_t\":{},\"segs\":[",
+            "{{\"version\":2,\"a_rom\":{},\"a_ram\":{},\"log_t\":{},\"segs\":[",
             self.a_rom, self.a_ram, self.log_t
         )?;
         for (i, s) in self.segs.iter().enumerate() {

@@ -250,6 +250,14 @@ embeds canonically). Recomputed rows:
   (R+1)·S·2^-128 with S = QUERIES = 64, R+1 ≈ 4-6 levels ⇒ ≈ 2^-125.5 +
   2^-121.4 ≈ **2^-121.3** — now the DOMINANT term.
 - Row 16 (FS multiplier): ≤ N_ch/2^256 negligible; QROM loss constant additive.
+  TREATMENT NOTE (referee R7): the field-dependent rows (1-14) absorb the FS
+  multiplicative factor at the 2^256 scale; the field-INDEPENDENT row-15 terms
+  (RS queries, SHA-256 Merkle binding) are charged the standard ADDITIVE QROM
+  constant rather than the multiplicative factor — the row-15 quoted totals
+  already include every additive term enumerated. Schedules with R=3 are no
+  longer admitted (params.rs filter, referee R3): under the CR-only framing
+  their total is 2^-119.98 > 2^-120; R<=2 stands at 2^-120.66 with the RS term
+  added. The ROM framing (~2^-126.9) is unaffected at any R<=3.
 
 **Post-D6 total ≈ 2^-121.3 (PCS-bound).** PENDING per D6 item 3: pcs lead's
 independent confirmation that Ligerito rows clear 2^-120 with PROVEN bounds

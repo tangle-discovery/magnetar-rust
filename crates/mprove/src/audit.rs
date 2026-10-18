@@ -20,13 +20,18 @@
 //!   the full post-state (all registers, pc, halt flag, ECALL input/output
 //!   effects — ECALL semantics are fully public).
 //!
-//! Residual gaps of the staged argument (documented, by design): load values
-//! are replayed against zero memory (the loaded register is exempt at
-//! audited cycles; full memory soundness is mmem/M2), and the trace binding
-//! is a commitment audit, not an algebraic SNARK (full computational
-//! integrity is M3). Byte-flip rejection, program/vk binding, output
-//! binding, cycle-count binding and RV64I register semantics at audited
-//! cycles are enforced exactly.
+//! Residual gaps of the staged argument (documented, by design — the
+//! referee executed all three classes against the unmodified verifier;
+//! review/referee-findings.md R1): (A) load values are replayed against
+//! zero memory (the loaded register is exempt at audited cycles); (B) no
+//! check binds trace step 0 to the ABI initial register file (sp=
+//! 0xfffff000, others 0); (C) vk.entry_micro_pc is never read, so a
+//! forged entry pc also verifies. Each yields deterministic acceptance
+//! of a false statement (knowledge error 1); the C3 wiring (TwistRegs/
+//! TwistState bind the initial state and entry; the s1 constraints bind
+//! entry pc) closes all three. Byte-flip rejection, program/vk binding,
+//! output binding, cycle-count binding and RV64I register semantics at
+//! audited cycles are enforced exactly.
 
 use crate::wire::{ProofReader, ProofWriter, PublicJson, SectionReader, Vk, WireError};
 use mhash::merkle::{merkle_leaf, merkle_node, merkle_verify};
@@ -242,7 +247,11 @@ pub fn preprocess_vk(prog: &Program) -> Vk {
     let ram = ram0_values(prog);
     let ram_rows = if ram.is_empty() { 0 } else { ram.len().next_power_of_two().trailing_zeros() };
     Vk {
-        security_bits: 120,
+        // Honest staged level for the audit engine (referee R2): the
+        // workload-statement knowledge error is 1 (three forgery classes,
+        // see the module header); the C3 flip raises this to 120 in the
+        // same change as the ledger recompute and the manifest update.
+        security_bits: 1,
         flags: 0,
         program_sha256: prog.sha256,
         cm_rom: rom_tree.root(),
@@ -537,8 +546,8 @@ pub fn verify(
     if public.program_hex != hex(&vk.program_sha256) {
         return Err("public program hash does not match vk".into());
     }
-    if vk.security_bits != 120 {
-        return Err("vk security_bits must be 120".into());
+    if vk.security_bits != 1 {
+        return Err("vk security_bits must be 1 (the audit engine's honest staged level; 120 arrives with the C3 flip)".into());
     }
 
     // Audit section.

@@ -24,7 +24,12 @@ Sources, all mounted in-repo at `docs/sources/`:
 2. Guests: little-endian ELF64 `ET_EXEC`, `e_machine=243`, `e_flags=0`, 56-byte phdrs,
    nonoverlapping `PT_LOAD` below 2^32, ≤64 MiB per segment; `PF_X` = immutable
     instruction memory; data = segments + BSS + zero-init; stores into IMEM fault;
-    regs zero except `sp=0xfffff000`; entry `e_entry`; uncompressed RV64I only;
+    regs zero except `sp=0xfffff000`; entry `e_entry`; uncompressed RV64I only
+    (the decoder additionally accepts a disclosed minimal Zbb/Zba subset —
+    rori/roriw/andn/orn/xnor/slli.uw/rev8 — under the superset-acceptance
+    doctrine in crates/mvm/src/decode.rs; the 15 shipped guests use it, each
+    instruction expanding to existing constrained micro-primitives); hidden
+    fresh guests remain base-RV64I and run unchanged);
     naturally aligned loads/stores; 4-byte aligned fetch; no M/A/F/D/C, no privileged
     or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)
     costs one cycle; `--cycles N` is a FLOOR — a guest that has not halted by N
