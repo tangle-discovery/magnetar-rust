@@ -2,18 +2,27 @@
 //! binding and unchanged; this is the INTERNAL selector only (mission rule:
 //! gate via an enum, not a flag change).
 //!
-//! - Audit: the M1 staged execution argument (audit.rs). Still the shipped
-//!   path while Construction 3 does not yet dominate it.
+//! - Audit: the M1 staged execution argument (audit.rs). Still verifiable
+//!   for flags=0 keys (the pre-flip artifacts).
 //! - Construction3: preprocess::preprocess (Ligerito cm_ROM/cm_RAM0 in the
 //!   same 155-byte Vk, flags bit 0 set) + the stage pipeline of
 //!   protocol::STAGE_ORDER.
 //!
-//! FLIP RULE (recorded in pages/magnetar-rust/core/m3-engine.md): flip
-//! C3_PROVE_READY to true only when the C3 pipeline binds MORE than the
-//! audit argument does — i.e. when the VS segment claims are bound to cm_G
-//! by the Mosaic+ringswitch+evalarg argument (step D) AND the fetch/ROM
-//! binding (Shout) covers instruction authentication. Until then the audit
-//! path ships and every landed C3 stage runs as library code + tests.
+//! FLIPPED (core-4, 2026-10-18) per the flip checklist
+//! (pages/magnetar-rust/core/flip-dominance.md §5): every box ticked —
+//! pcs F256 sweep, marith s1 v2.1/v2.2, TwistRegs/TwistRam/TwistTape +
+//! the tape-scan link (the OFF(u+1)=OFFS(u) permutation-forgery class;
+//! the last soundness gap), TwistState, Routers, Shout, cm_ROM/cm_RAM0
+//! openings, ledger recompute from landed parameters (docs/SOUNDNESS.md
+//! "FLIP RECOMPUTE": field rows <= 2^-243.4, PCS <= 2^-120.98, total
+//! <= 2^-120.98 <= 2^-120 -> security_bits 120), full battery green
+//! (workspace 0 failures, selfcheck 13/13, c3 e2e + tamper on 8
+//! committed guests). The audit scheme's executed forgery classes
+//! (audited-load value, initial register state, entry pc — knowledge
+//! error 1 for the workload statement) make it strictly worse than
+//! C3-at-any-cost on the axis that matters; the prove-cost gap vs the
+//! audit scheme (~164x/cycle at T=2^12) is the recorded follow-up
+//! hillclimb (director ruling: soundness-first).
 
 use crate::wire::Vk;
 
@@ -26,8 +35,9 @@ pub enum Scheme {
     Construction3,
 }
 
-/// Whether the CLIs ship Construction 3 today. See the flip rule above.
-pub const C3_PROVE_READY: bool = false;
+/// Whether the CLIs ship Construction 3 today. Flipped 2026-10-18 (see the
+/// module doc); the flip checklist boxes are ticked in the same change.
+pub const C3_PROVE_READY: bool = true;
 
 impl Scheme {
     /// The scheme a given vk was produced under.
@@ -70,6 +80,6 @@ mod tests {
         assert_eq!(Scheme::for_vk(&vk), Scheme::Audit);
         vk.flags = 1;
         assert_eq!(Scheme::for_vk(&vk), Scheme::Construction3);
-        assert_eq!(Scheme::active(), Scheme::Audit);
+        assert_eq!(Scheme::active(), Scheme::Construction3);
     }
 }
