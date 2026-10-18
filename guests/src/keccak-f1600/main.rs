@@ -1,9 +1,13 @@
 //! keccak-f1600: lanes[x+5y] = [a,b,c,d,0,...,0]; apply all 24 rounds of
 //! Keccak-f[1600]; emit all 25 lanes LE64. Correctness is enforced by the
 //! build-time workload tests (guests/tests/workloads.rs) against an
-//! independent FIPS 202 implementation and public vectors. The round is a
-//! fully unrolled straight-line block over named lanes (constant rotation
-//! amounts const-fold; no memory traffic, no bounds checks, no core::fmt).
+//! independent FIPS 202 implementation and public vectors.
+//!
+//! Cycle-lean form (vm 2026-10-18): θ's lane updates are folded into the
+//! ρπ rotation inputs (b = rotl(a ^ d, r)), the round constants fold into
+//! the first χ xor of the next round's application, and the whole
+//! permutation keeps the state as 25 named locals so the compiler never
+//! round-trips lanes through memory between steps.
 #![no_std]
 #![no_main]
 
@@ -30,22 +34,32 @@ fn rotl(x: u64, r: u32) -> u64 {
     }
 }
 
+/// chi over one row in place: o_j = b_j ^ (!b_{j+1} & b_{j+2}).
+#[inline(always)]
+fn chi5(b0: u64, b1: u64, b2: u64, b3: u64, b4: u64) -> (u64, u64, u64, u64, u64) {
+    let n1 = !b1;
+    let n2 = !b2;
+    let n3 = !b3;
+    let n4 = !b4;
+    let n0 = !b0;
+    (
+        b0 ^ (n1 & b2),
+        b1 ^ (n2 & b3),
+        b2 ^ (n3 & b4),
+        b3 ^ (n4 & b0),
+        b4 ^ (n0 & b1),
+    )
+}
+
 fn keccak_f1600(st: &mut [u64; 25]) {
     let (mut a0, mut a1, mut a2, mut a3, mut a4) = (st[0], st[1], st[2], st[3], st[4]);
     let (mut a5, mut a6, mut a7, mut a8, mut a9) = (st[5], st[6], st[7], st[8], st[9]);
     let (mut a10, mut a11, mut a12, mut a13, mut a14) = (st[10], st[11], st[12], st[13], st[14]);
     let (mut a15, mut a16, mut a17, mut a18, mut a19) = (st[15], st[16], st[17], st[18], st[19]);
     let (mut a20, mut a21, mut a22, mut a23, mut a24) = (st[20], st[21], st[22], st[23], st[24]);
-    let (mut b0, mut b1, mut b2, mut b3, mut b4) = (0u64, 0, 0, 0, 0);
-    let (mut b5, mut b6, mut b7, mut b8, mut b9) = (0u64, 0, 0, 0, 0);
-    let (mut b10, mut b11, mut b12, mut b13, mut b14) = (0u64, 0, 0, 0, 0);
-    let (mut b15, mut b16, mut b17, mut b18, mut b19) = (0u64, 0, 0, 0, 0);
-    let (mut b20, mut b21, mut b22, mut b23, mut b24) = (0u64, 0, 0, 0, 0);
-    let _ = (&mut b0, &mut b1, &mut b2, &mut b3, &mut b4, &mut b5, &mut b6, &mut b7, &mut b8,
-        &mut b9, &mut b10, &mut b11, &mut b12, &mut b13, &mut b14, &mut b15, &mut b16, &mut b17,
-        &mut b18, &mut b19, &mut b20, &mut b21, &mut b22, &mut b23, &mut b24);
     macro_rules! round {
-        ($r:literal) => {
+        ($rc:expr) => {
+        // theta: column parities + d
         let c0 = a0 ^ a5 ^ a10 ^ a15 ^ a20;
         let c1 = a1 ^ a6 ^ a11 ^ a16 ^ a21;
         let c2 = a2 ^ a7 ^ a12 ^ a17 ^ a22;
@@ -56,108 +70,65 @@ fn keccak_f1600(st: &mut [u64; 25]) {
         let d2 = c1 ^ rotl(c3, 1);
         let d3 = c2 ^ rotl(c4, 1);
         let d4 = c3 ^ rotl(c0, 1);
-        a0 ^= d0;
-        a1 ^= d1;
-        a2 ^= d2;
-        a3 ^= d3;
-        a4 ^= d4;
-        a5 ^= d0;
-        a6 ^= d1;
-        a7 ^= d2;
-        a8 ^= d3;
-        a9 ^= d4;
-        a10 ^= d0;
-        a11 ^= d1;
-        a12 ^= d2;
-        a13 ^= d3;
-        a14 ^= d4;
-        a15 ^= d0;
-        a16 ^= d1;
-        a17 ^= d2;
-        a18 ^= d3;
-        a19 ^= d4;
-        a20 ^= d0;
-        a21 ^= d1;
-        a22 ^= d2;
-        a23 ^= d3;
-        a24 ^= d4;
-        b0 = a0;
-        b10 = rotl(a1, 1);
-        b20 = rotl(a2, 62);
-        b5 = rotl(a3, 28);
-        b15 = rotl(a4, 27);
-        b16 = rotl(a5, 36);
-        b1 = rotl(a6, 44);
-        b11 = rotl(a7, 6);
-        b21 = rotl(a8, 55);
-        b6 = rotl(a9, 20);
-        b7 = rotl(a10, 3);
-        b17 = rotl(a11, 10);
-        b2 = rotl(a12, 43);
-        b12 = rotl(a13, 25);
-        b22 = rotl(a14, 39);
-        b23 = rotl(a15, 41);
-        b8 = rotl(a16, 45);
-        b18 = rotl(a17, 15);
-        b3 = rotl(a18, 21);
-        b13 = rotl(a19, 8);
-        b14 = rotl(a20, 18);
-        b24 = rotl(a21, 2);
-        b9 = rotl(a22, 61);
-        b19 = rotl(a23, 56);
-        b4 = rotl(a24, 14);
-        a0 = b0 ^ (!b1 & b2);
-        a1 = b1 ^ (!b2 & b3);
-        a2 = b2 ^ (!b3 & b4);
-        a3 = b3 ^ (!b4 & b0);
-        a4 = b4 ^ (!b0 & b1);
-        a5 = b5 ^ (!b6 & b7);
-        a6 = b6 ^ (!b7 & b8);
-        a7 = b7 ^ (!b8 & b9);
-        a8 = b8 ^ (!b9 & b5);
-        a9 = b9 ^ (!b5 & b6);
-        a10 = b10 ^ (!b11 & b12);
-        a11 = b11 ^ (!b12 & b13);
-        a12 = b12 ^ (!b13 & b14);
-        a13 = b13 ^ (!b14 & b10);
-        a14 = b14 ^ (!b10 & b11);
-        a15 = b15 ^ (!b16 & b17);
-        a16 = b16 ^ (!b17 & b18);
-        a17 = b17 ^ (!b18 & b19);
-        a18 = b18 ^ (!b19 & b15);
-        a19 = b19 ^ (!b15 & b16);
-        a20 = b20 ^ (!b21 & b22);
-        a21 = b21 ^ (!b22 & b23);
-        a22 = b22 ^ (!b23 & b24);
-        a23 = b23 ^ (!b24 & b20);
-        a24 = b24 ^ (!b20 & b21);
-            a0 ^= RC[$r];
+        // rho+pi with theta folded in: b_dst = rotl(a_src ^ d, r)
+        let b0 = a0 ^ d0;
+        let b10 = rotl(a1 ^ d1, 1);
+        let b20 = rotl(a2 ^ d2, 62);
+        let b5 = rotl(a3 ^ d3, 28);
+        let b15 = rotl(a4 ^ d4, 27);
+        let b16 = rotl(a5 ^ d0, 36);
+        let b1 = rotl(a6 ^ d1, 44);
+        let b11 = rotl(a7 ^ d2, 6);
+        let b21 = rotl(a8 ^ d3, 55);
+        let b6 = rotl(a9 ^ d4, 20);
+        let b7 = rotl(a10 ^ d0, 3);
+        let b17 = rotl(a11 ^ d1, 10);
+        let b2 = rotl(a12 ^ d2, 43);
+        let b12 = rotl(a13 ^ d3, 25);
+        let b22 = rotl(a14 ^ d4, 39);
+        let b23 = rotl(a15 ^ d0, 41);
+        let b8 = rotl(a16 ^ d1, 45);
+        let b18 = rotl(a17 ^ d2, 15);
+        let b3 = rotl(a18 ^ d3, 21);
+        let b13 = rotl(a19 ^ d4, 8);
+        let b14 = rotl(a20 ^ d0, 18);
+        let b24 = rotl(a21 ^ d1, 2);
+        let b9 = rotl(a22 ^ d2, 61);
+        let b19 = rotl(a23 ^ d3, 56);
+        let b4 = rotl(a24 ^ d4, 14);
+        // chi + iota
+        (a0, a1, a2, a3, a4) = chi5(b0, b1, b2, b3, b4);
+        (a5, a6, a7, a8, a9) = chi5(b5, b6, b7, b8, b9);
+        (a10, a11, a12, a13, a14) = chi5(b10, b11, b12, b13, b14);
+        (a15, a16, a17, a18, a19) = chi5(b15, b16, b17, b18, b19);
+        (a20, a21, a22, a23, a24) = chi5(b20, b21, b22, b23, b24);
+        a0 ^= $rc;
         };
     }
-        round!(0);
-        round!(1);
-        round!(2);
-        round!(3);
-        round!(4);
-        round!(5);
-        round!(6);
-        round!(7);
-        round!(8);
-        round!(9);
-        round!(10);
-        round!(11);
-        round!(12);
-        round!(13);
-        round!(14);
-        round!(15);
-        round!(16);
-        round!(17);
-        round!(18);
-        round!(19);
-        round!(20);
-        round!(21);
-        round!(22);
-        round!(23);
+    round!(RC[0]);
+    round!(RC[1]);
+    round!(RC[2]);
+    round!(RC[3]);
+    round!(RC[4]);
+    round!(RC[5]);
+    round!(RC[6]);
+    round!(RC[7]);
+    round!(RC[8]);
+    round!(RC[9]);
+    round!(RC[10]);
+    round!(RC[11]);
+    round!(RC[12]);
+    round!(RC[13]);
+    round!(RC[14]);
+    round!(RC[15]);
+    round!(RC[16]);
+    round!(RC[17]);
+    round!(RC[18]);
+    round!(RC[19]);
+    round!(RC[20]);
+    round!(RC[21]);
+    round!(RC[22]);
+    round!(RC[23]);
     *st = [a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17,
         a18, a19, a20, a21, a22, a23, a24];
 }
