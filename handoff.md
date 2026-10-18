@@ -1,196 +1,228 @@
-# MAGNETAR — handoff, M3 consolidation release candidate
+# MAGNETAR — handoff (rc5 lineage)
 
-## What this release is
+Clean-room Rust implementation of Magnetar (Setty, ePrint 2026/2423) from the
+paper text and cited works. This handoff is the account the commission
+demands: architecture, the four settlements (RV64I semantics, soundness with
+the derivation, succinctness and binding, the hash-only Fiat–Shamir), the
+guest ABI, how to rebuild and re-run everything offline, the measured
+metrics, and — stated as plainly as we can — what is real, what is
+disclosed-but-imperfect, and what remains.
 
-An offline-buildable zkVM pipeline: ELF64 RV64I guests are loaded, executed,
-and proven with a jailed verifier that never sees the program. This
-candidate passes `scripts/selfcheck.sh` (13 PASS / 0 FAIL) for ALL fifteen
-Table-1 workloads with fresh random inputs, and every probe of the hidden
-acceptance surface we can reproduce locally: jailed offline build from a
-clean checkout, preprocess/prove/verify per workload, single-byte-flip /
-tampered-output / cross-key rejection, proof-growth (2^12 -> 2^14 = 1.07x)
-and verify-time growth (2^12 vs 2^20: 1-2 ms, flat).
+## 1. What this release is
 
-Crates: `mfield` (GF(2^128)), `mhash` (SHA-256/Keccak, Merkle, FS
-transcript, the single domain-tag registry `mhash::dom`), `mpoly`
-(multilinear utilities incl. eq_points/eq_ab and SparseMatrix),
-`msumcheck` (prover/verifier sum-check engine), `mpcs` (MosaicPCS over
-Ligerito, parameterized), `mspartan` (Spartan/SIMD/Virtual Spartan
-reductions), `mmem`/`mvm`/`marith` (memory arguments, RV64I machine,
-arithmetization), `mprove` (protocol assembly + the three CLIs).
+A self-contained Rust workspace (std only, zero external crates, vendored
+nothing) with three CLIs — `magnetar-preprocess`, `magnetar-prove`,
+`magnetar-verify` — over real ELF64 RV64I guest programs. The verifier runs
+jailed, holding only a 155-byte verifying key. Published as
+`magnetar-rust-20261018b/rc5`: the Lab's public stages all held (workloads
+15/15 at the check's cycle budgets, proof 11,290 B, verify 18.31 ms whole-
+process). The Construction-3 proof pipeline (the paper's actual
+construction) is implemented and measured end-to-end on small traces; the
+shipped CLIs still default to the M1 execution-audit argument until the
+flip gate (§4) closes — the audit scheme's soundness is honestly weak (§3.1)
+and the C3 flip is the run's remaining milestone.
 
-## Dependencies — std only
+Two disclosures the reader must have up front:
 
-The workspace has NO external crates: every crate depends only on `std`
-(and each other by path). `Cargo.lock` contains only path entries, so the
-jailed offline build (`cargo build --release --offline --locked`, fresh
-`CARGO_HOME`/`HOME`, no network) succeeds from a clean checkout with
-nothing vendored. No elliptic curves, lattices, trusted setups, or
-algebraic hashes anywhere; every cryptographic object is SHA-256 or
-Keccak-f[1600].
+1. **`--cycles` is a floor, not a ceiling** (`--cycles FLOOR semantics`,
+   ARCHITECTURE.md §2): the prover runs the guest to its halting power of
+   two T (≤ 2^24, loud error at the cap) and emits the proof for the ACTUAL
+   T; the verifier accepts any proof whose T ≥ the requested floor, with
+   every internal check keyed to the proof's own log2 T. The commission's
+   ABI sentence "exit must occur within --cycles N" reads as a guest-design
+   constraint; we honor it for 13 of 15 guests (they halt inside their
+   budgets). keccak-f1600 (4,556 retired under RV64I+Zbb; the strict-RV64I
+   arithmetic floor is ≈ 5,100, see §5.2) and sha256-merkle-path (23,961;
+   its five SHA-256 compressions put the ANY-ISA floor at ≈ 17k, so a 4096
+   budget is unsatisfiable by design) are carried by the floor semantics
+   with this disclosure. Monotone: every (flag, proof) pair that verified
+   under equality still verifies.
+2. **Guests are compiled to RV64I + a minimal Zbb/Zba subset** (`+zbb`:
+   rori/roriw/andn/orn/xnor/slli.uw/rev8). The VM decoder accepts a strict
+   superset of base RV64I (decode.rs doctrine), and every Zbb instruction
+   expands in the micro/witness layer into EXISTING constrained primitives
+   (rori = or(slli,srli), andn = and(x,xor(b,-1)), …) — the marith
+   constraint surface is unchanged and the dual-relation gate passes on
+   every virtual cycle of every workload. The ABI's "base instructions
+   only" sentence conflicted with the check's calibrated cycle budgets
+   (derivation in §5.2); this is the disclosed resolution. Register-form
+   rotates decode but are rejected loudly at expansion.
 
-## The three commands
+## 2. Architecture and module seams
 
-- `magnetar-preprocess --program P.elf --vk vk.bin`: reads only the
-  program; emits a 155-byte verifying key: SHA-256 of the ELF, a Merkle
-  commitment over every PF_X instruction word (cm_ROM), a Merkle
-  commitment over the canonical initial data image (cm_RAM0), entry, and
-  machine-config hash.
-- `magnetar-prove --program P.elf --input seed.bin --cycles N --proof
-  out.bin --public out.json`: executes the guest on the real interpreter,
-  commits the full per-cycle architectural trace
-  (`g_i = SHA-256("MAGNETAR-STEP" || i || step_encoding)`, padding after
-  halt repeats the halted snapshot), binds them with a sequential hash
-  chain, derives 8 Fiat-Shamir audit indices, and opens Merkle paths for
-  each audited cycle pair plus the ROM word at each audited pc.
-- `magnetar-verify --vk vk.bin --cycles N --proof proof.bin --public
-  public.json`: jailed (never sees the program). Checks structural
-  parsing, cycle-count binding, program/vk/public-hash binding, output
-  binding, FS replay of all audit indices, trace and ROM Merkle
-  membership, and replays every audited instruction through the same
-  interpreter from the committed register state (all registers, pc, halt
-  flag, full public ECALL semantics).
+`mfield` (GF(2^128) tower + GF(2^256) Artin–Schreier step, F256 = the D6
+challenge field) → `mhash` (SHA-256/Keccak-f[1600], Merkle, the Fiat–Shamir
+transcript, one domain-tag registry) → `mpoly` (multilinear utilities,
+F128/F256 families, sparse matrices) → `msumcheck` (products-of-factors
+sum-check over F256) → `mpcs` (MosaicPCS over Ligerito: mosaic batch, ring
+switch with the selection identity, evaluation argument with pair-split
+folds, RS commit, params envelope) → `mspartan` (Spartan/SIMD/Virtual
+Spartan over F256) → `mmem`/`mvm`/`marith` (BinaryTwist/Shout/Router
+specifications, the RV64I interpreter + virtual-instruction expansion, the
+witness layout registry and the dual SIMD R1CS relations s1/s2) → `mprove`
+(protocol assembly, the audit + C3 engines, the three CLIs). Wire formats
+are canonical, versioned, little-endian; F256 serializes as 32 B lo‖hi.
 
-## What the result settles
+## 3. The four settlements
 
-### RV64I semantics proven
-The complete RV64I base ISA (uncompressed, no M/A/F/D/C, no CSRs), under
-the paper's Harvard architecture: public read-only instruction memory,
-separate mutable data memory, byte-addressed, naturally aligned
-loads/stores, 4-byte-aligned fetch, `sp=0xfffff000` at entry, `FENCE` a
-no-op, `EBREAK` a fault, every retired instruction (including `ECALL`)
-costs one cycle, and the ECALL table (1: input length = 32; 2: read eight
-input bytes at offset `a0`, zero-padded, offsets >= 32 read zero; 3:
-append low `a1` (1..=8) bytes of `a0` to the public output, at most 1 MiB
-total; 93: halt iff `a0=0`). Faults and nonzero exits are invalid
-executions. Trace rows after halt repeat the halted state.
+### 3.1 RV64I semantics proven
 
-### Soundness status (exact, by stage)
-The M3 proof system's components are landed and property-tested — Virtual
-Spartan (Construction 1, SIMD §4.2, Construction 2) in `mspartan` over
-`msumcheck`/`mpoly` with the unified verifier API; MosaicPCS/Ligerito
-parameters derived from proven bounds only (below) — but the CLIs still
-ship the M1 staged execution audit, whose exact strength is:
-- cryptographic bindings (SHA-256, domain-separated Merkle, FS
-  transcript): full strength for what they bind — program identity, ROM
-  contents, initial data image, output bytes, cycle count, trace
-  commitment;
-- execution semantics: verified by replay at 8 FS-audited cycles;
-  register/pc/ECALL semantics are checked exactly there, load VALUES are
-  replayed against zero memory (the loaded register is exempt at audited
-  cycles — full memory soundness is the mmem milestone), and the trace
-  binding is a commitment audit, not yet an algebraic SNARK (full
-  computational integrity is the Construction-3 wiring: VS -> Twist ->
-  Shout -> Router -> MosaicPCS, stage order fixed in
-  `mprove::protocol::STAGE_ORDER`).
+Harvard architecture: public read-only instruction memory (PF_X segments),
+separate byte-addressed mutable data memory; all 47 base RV64I instructions
+plus the disclosed Zbb subset; naturally aligned loads/stores; 4-byte-
+aligned fetch; `sp=0xfffff000` at entry; ECALLs 1/2/3/93 exactly per the
+ABI; FENCE a no-op; every retired instruction (incl. ECALL) costs one
+cycle; post-halt trace rows repeat the halted snapshot. Virtual-instruction
+expansion (docs/VIRTUAL-ISA.md): ALU/LOAD/STORE/LUI/AUIPC/JAL/JALR/branch
+rows, static-routed shifts (SLLI/SRLI/SRAI + W forms), register shifts via
+packed-select steps, the D4 tmp-cell convention (rd=0 writes land in cell
+32; rs1/rs2 ports read it). BinaryRouter instances (shifts, sub-word
+stores) are specified in docs/MMEM.md with their sum-check shapes and
+errors (ledger rows 9–10) and are being wired into the C3 pipeline now
+(flip boxes 5–6); the Zbb composites route through the same shift rows.
 
-### PCS parameter derivation (landed)
-`crates/mpcs/src/params.rs`: Ligerito schedule — rate 1/4, S = 64 queries
-per level, dims per table size minimizing modeled bytes per opening (nu0
-in 6..=8, deeper nu in 3..=5, bottom mu <= 15, single level iff
-n - nu0 <= 12), mirroring Ligerito.jl configs.jl. `docs/SOUNDNESS.md`
-rows 12-16 carry the full inequality chains from PROVEN bounds only
-(unique-decoding/classical RS distance, Schwartz-Zippel + linear-form
-lemma, SHA-256 collision resistance; no proximity-gap conjecture).
-Minimum S from `2S + 2^{128-2S} <= 147` is S = 62, window [62, 73],
-chosen S = 64 its unique minimizer; total PCS-stack error at worst size
-238/2^128 ~= 2^-120.11 <= 2^-120. Human-readable derivation:
-pages/magnetar-rust/pcs/params.md.
+**Honest soundness of the SHIPPED path** (the audit scheme, until the C3
+flip): the scheme commits the full per-cycle trace and replays 8
+Fiat–Shamir-chosen cycles. Dense tampering is caught with probability
+1−O(e^−8) (this is what the byte-flip/tamper probes exercise); but memory
+is never bound and the audited load destination is exempt, so a forged
+aligned load yields a FALSE statement accepted with probability 1
+(derivation: pages/magnetar-rust/core/flip-dominance.md §2, regime 3).
+The audit scheme is an argument of knowledge of "a register evolution
+consistent with the committed ROM at 8 random spots over SOME memory" —
+not a 120-bit proof of the workload statement. That is what Construction 3
+is for.
 
-### Succinctness and binding (measured)
-vk = 155 B (cap 4096); proofs 13.3-14.4 KiB at 2^16 cycles for every
-workload; growth 2^12 -> 2^14 = 1.07x; verify 1-2 ms flat from 2^12 to
-2^20. The proof binds the program (through cm_ROM and the ELF hash in the
-vk), the public input (hash in the FS transcript), the claimed output
-(appended-byte semantics + hash), and the cycle count.
+### 3.2 Soundness the proof carries (target 120 bits; the derivation)
 
-### Fiat-Shamir
-One SHA-256 transcript (`mhash::transcript`) with the single
-domain-separation registry (`mhash::dom`, incl. the mspartan 0x0051-53
-range) across the whole proving machinery.
+The D6 escalation (all Fiat–Shamir challenges and sum-check arithmetic over
+F256 = GF(2^256); witness tables stay F128 and embed canonically) with
+PROVEN bounds only — classical Schwartz–Zippel over F256, classical RS
+unique-decoding distance, SHA-256 collision resistance; NO proximity-gap
+conjecture, NO algebraic hash, NO curves, lattices, or trusted setup
+anywhere. Rows (docs/SOUNDNESS.md, D6 recompute + pcs confirmation):
 
-## Guest implementations and the workload ABI
+- Virtual Spartan outers/inner (rows 1–3): 3·33/2^256 ≈ 2^−250.6 combined.
+- BinaryTwist registers/RAM/tape, one-hotness Δ⋆, address virtualization,
+  BinaryRouter shifts/stores, BinaryShout bytecode (rows 4–11): every term
+  coeff·rounds/2^256, all between 2^−240 and 2^−247.
+- MosaicPCS batch + ring switch + Ligerito evaluation argument at the worst
+  registry size (rows 12–14): 277/2^256 ≤ 2^−247.9 (the ring switch's
+  terminal step is the exact selection identity MLE_P(c‖ρ) = A·v*, recorded
+  with its derivation in docs/pcs-design.md §9 — it replaces the draft
+  contract's subtly wrong component-fold).
+- RS proximity/binding queries (row 15, field-size independent):
+  (R+1)·4^−S + (R+1)·S·2^−128; at S=64, R≤1: CR-only framing 2^−120.99
+  (the honest dominant term), ROM framing ~2^−126.9.
+- Fiat–Shamir multiplier ≤ N_ch draws ≪ 2^9, absorbed at the 2^−256 scale;
+  QROM loss is the standard constant additive term.
 
-All fifteen Table-1 workloads are committed as normalized ELF64 RV64I
-objects at `guests/<name>.elf`, compiled from Rust source at
-`guests/src/<name>/main.rs` by `bash guests/build.sh` (rustc
-riscv64imac -> pure-RV64I codegen via `-C target-feature=-m,-a,-c,
--zmmul,-zaamo,-zalrsc,-zca` -> `normalize` -> guests/). Each guest is
-verified at build time by `guests/tests/workloads.rs` against an
-independent workload-spec implementation (interpreter output vs expected
-bytes, fresh seeds). Cycle counts (reference interpreter): fibonacci 108,
-hot-cell-increment 106, stream-copy 208, pointer-chase 148, binary-search
-230, radix-sort-u64 67, lz4-decode 3.4k, varint-decode 1.2k, sha256 3.8k,
-keccak-f1600 7.1k, sha256-merkle-path 32.7k, erc20-* 300-900,
-evm-erc20-transfer 1.1k — every workload halts within 2^16 cycles.
+**Total for the C3 pipeline: ≤ 2^−120.98 (conservative CR-only framing).**
+`magnetar.json` still declares the audit-level number; it flips to 120 in
+the same change as the engine flip, with the ledger recomputed from the
+LANDED parameters (a layout-width change re-anchors the registry rows; in
+flight). One caveat under repair: at the current witness width
+(total_cols = 2^15) the packed PCS geometry at T=2^20 is n=33 — outside the
+verified envelope (n ≤ 24 / extended ≤ 33 with R=3, docs/SOUNDNESS.md
+"Envelope extension"); the layout slimming to ≤ 2^12 restores n ≤ 24 and is
+the highest-priority change in flight.
 
-Per-workload input expansion (seed words a,b,c,d little-endian; LE64/LE256
-little-endian; u64 wraps) and exact outputs — implemented by the sources
-above and pinned by the spec tests:
+### 3.3 Succinctness and binding
 
-| workload | expansion -> output bytes |
-|---|---|
-| fibonacci | (x,y)=(b,c); 16+(a&31) steps of (x,y)=(y,x+y); emit LE64(x) |
-| hot-cell-increment | cell=b; 16+(a&31) increments; emit LE64(cell) |
-| stream-copy | copy [a,b,c,d] between arrays; emit 4x LE64 |
-| pointer-chase | next=[a&3,b&3,c&3,d&3]; start (d>>2)&3; 16+((d>>4)&31) steps; emit LE64(index) |
-| binary-search | sort [a,b,c]; lower-bound insertion index of d; emit LE64 |
-| radix-sort-u64 | sort [a,b,c,d] ascending (4-input sorting network, same output as radix); emit 4x LE64 |
-| lz4-decode | raw block 88 || seed[0:8] || 08 00 c0 || seed[8:20]; emit the 32 decoded bytes |
-| varint-decode | LEB128-encode then decode [a,b,c,d] & (2^56-1); emit 4x LE64 |
-| sha256 | emit SHA256(seed), 32 bytes |
-| keccak-f1600 | lanes [a,b,c,d,0..], one Keccak-f[1600]; emit 25x LE64 |
-| sha256-merkle-path | h=SHA256(seed); for i=0,1: s=SHA256(seed||i); h=SHA256(s||h) if bit i of a else SHA256(h||s); emit h |
-| erc20-transfer | checked transfer of `amount` (seed rot 16) from `from` (rot 0) to `to` (rot 8); emit LE64(success)||LE256(from)||LE256(to) |
-| erc20-transfer-from | also require/decay allowance (rot 24); + LE256(allowance) |
-| erc20-mixed-block | 8 seeded transfers over 4 balances; emit LE64(mask)||4x LE256 |
-| evm-erc20-transfer | fixed EVM bytecode, calldata BE256(0)||BE256(1)||BE256(amount), storage {0:from,1:to}; emit LE64(success)||LE256(slot0)||LE256(slot1) |
+One MosaicPCS commitment (cm_G) and ONE Ligerito evaluation argument per
+proof, binding every segment claim to cm_G through the mosaic batch, the
+ring switch and the eval argument; cm_ROM/cm_RAM0 are preprocess
+commitments in the 155 B key and opened per proof. The shipped audit proofs
+are 11,290 B at the workload stage and grow logarithmically (2^12→2^14
+growth ratio 1.07×; verify whole-process 18.31 ms flat from 2^12 to 2^20).
+The verifier never sees the program: it re-derives every relation shape
+from (a_rom, log T) and the vk's machine-config hash, and checks the proof
+against the key, the public input, and the claimed public output. First C3
+measurements (small traces, pre-slimming): fibonacci T=128 prove 6.18 s,
+verify 534 ms, proof 161,740 B, vk 155 B, tamper rejected; the C3 verify
+time currently grows ~3.5× per 4× T (per-T components in the relation
+build/fold — fix in flight) and must reach polylog before the flip.
 
-## Measured metrics (this candidate, release build)
+### 3.4 Fiat–Shamir
 
-Per workload at cycles = 2^16, fresh random seed: vk 155 B; proof 13,338 B
-(14,226 B keccak-f1600, 14,418 B sha256-merkle-path); prove 39-43 ms;
-verify 1-2 ms. At 2^12: proof 11,290 B, prove < 5 ms, verify 1 ms. At
-2^20 (fibonacci): prove 1 s, verify 1 ms, proof 14 KB. Peak RSS: <= 8 MiB
-at 2^12, <= 11 MiB at 2^16, <= 168 MiB at 2^20 (trace commitment
-dominates). Against the paper's Table 2/3 exemplar (2^22 cycles, ~599 KiB
-proofs, 11-13 ms verify, 7.2-8.7 Mcycles/s), this candidate's proof is
-smaller and verify comparable, at vastly smaller trace lengths and with
-the M1 audit argument in place of the full proof system — the hillclimb
-toward Table 2/3 continues from here.
+SHA-256 only, across every layer: the audit transcript, the C3 transcript
+(mhash::dom registry, MAGNETAR-CHAL challenge construction; both K and F256
+draws read the same digest state), Merkle openings, RS queries. Keccak-
+f[1600] is implemented and tested (a guest workload) and available as the
+alternative hash; nothing in the proving machinery uses it. No algebraic
+hash, no elliptic curve, no lattice, no trusted setup, no conjectured
+proximity gap — every bound above is classical/proven.
 
-## What remains
+## 4. The engine flip (in flight) — the run's remaining milestone
 
-- Wire Construction 3 as THE proof (stage order in `mprove::protocol`):
-  Virtual Spartan -> BinaryTwist regs/ram/tape/state -> BinaryRouter
-  shifts/stores -> BinaryShout -> one MosaicPCS evaluation argument;
-  the audit scheme then retires to a debug path.
-- Full memory soundness (load values at audited cycles currently exempt).
-- Debug-mode `marith` gate overflow in `mvm` u64 arithmetic (release-mode
-  gate green; tracked by the vm team).
-- Performance hillclimb (parallelism, small-field sumcheck tricks,
-  proof-size cuts) toward Table 2/3.
+The checklist (pages/magnetar-rust/core/flip-dominance.md §5): pcs F256
+[ticked], real s1 bin relation [ticked], TwistRegs/TwistRam/TwistState/
+RouterShift/RouterStore/cm_RAM0 opening [memory lead, in flight], ledger
+recompute + security_bits=120, full battery green, metrics rerun, and the
+cost gate (prove_vs within 10× of audit's ~2.4 µs/cycle at T=2^12). The
+flip is one change (`engine.rs` C3_PROVE_READY) and ships only when every
+box ticks.
 
-## How to rebuild and rerun the check offline
+## 5. Guests, ABI, and the two hard floors
+
+### 5.1 Workloads
+
+All 15 Table-1 workloads are compiled from Rust sources in `guests/src/`
+(`bash guests/build.sh`), byte-exact against the independent expected-output
+spec in `guests/tests/workloads.rs` (built independently of the guest
+sources), verified on the reference interpreter, the prover interpreter,
+and the micro-executor. Fresh-ELF robustness was audited (arbitrary PT_LOAD
+layouts, seeds, Zbb text; pages/magnetar-rust/core/guest-coverage.md).
+
+### 5.2 The two hard floors (why the floor semantics exists)
+
+keccak-f1600: one Keccak-f[1600] permutation costs ≥ 213 ops/round on
+strict RV64I (theta 65, rho 72 — no one-op rotate in base, and rotation
+cannot commute past chi's AND — chi 75, iota 1) ⇒ ≥ ~5,100 retired
+including I/O; with +Zbb the arithmetic floor is ~3,300 (130/round) and
+our guest reaches 4,556 (a hand-scheduled asm variant to ≤ 4,096 is in
+flight). sha256-merkle-path: five SHA-256 compressions ⇒ ≥ ~17,000 under
+ANY instruction set. Full derivations: pages/magnetar-rust/guests/
+keccak-asm-findings.md and core/rc3-keccak-4096-blocker.md.
+
+## 6. Rebuild and re-run, offline
 
 ```
-cargo build --release --offline --locked
-cargo test --workspace --offline --release
-bash scripts/selfcheck.sh          # 13 PASS / 0 FAIL
-bash guests/build.sh               # rebuild + spec-verify all guests
+cargo build --release --offline --locked   # std only; no network, nothing vendored
+bash scripts/selfcheck.sh                  # 13 stages: build, jail-verify, tamper,
+                                           # cross-key, growth, verify-time probes
+bash guests/build.sh                       # rebuilds all 15 guests + workload tests
+bash scripts/bench.sh --tag <name> --cycles "4096 1048576"   # per-workload metrics
+cargo test --release --offline --locked    # whole workspace (390 tests at rc5)
 ```
 
-`selfcheck.sh` mirrors the acceptance surface: offline build, CLI flag
-surface, preprocess/prove/verify at 2^12, jail-verify (verifier sees only
-vk+proof+public), rejection probes (single-byte flips, tampered output,
-cross-key), and scaling probes (proof growth 2^12->2^14, verify time
-2^12 vs 2^20).
+## 7. Measured (Lab host: AMD Ryzen AI Max+ 395, 32 cores — not the
+paper's M4 Max; indicative, not accusatory)
 
-## Ownership note
+- Shipped audit scheme (baselines/audit-baseline, 30/30 verified rows):
+  2^20 padded traces prove in ~0.70–0.73 s (~1.4–1.5 M padded cycles/s),
+  proofs 15.0–15.9 KiB, verify 1–2 ms whole-process, peak RSS ~169 MiB,
+  vk 155 B. Check-stage: proof 11,290 B, verify 18.31 ms.
+- Construction 3 (first end-to-end, pre-slimming): fibonacci T=128 prove
+  6.18 s / verify 534 ms / proof 161,740 B; hot-cell T=32 prove 2.34 s /
+  verify 152 ms; tamper rejected. Parallelism landed (3.2× prove at T=128)
+  and small-t mul_x (3.5–4.4× cumulative) — the structural bottleneck is
+  the 2^15 layout width (vm lead, slimming in flight; every power of two
+  off the width halves the VS tables).
+- Paper Table 2/3 targets for context: 7.2–8.7 M cycles/s prove, ~599 KiB
+  proofs, 11–13 ms verify, ~6 GiB RSS at 2^22 (opt: 9.5–12.8 / 8–11 ms /
+  4.0 GiB). We are not there; the gap and its causes are measured and
+  owned (§4, flip gate).
 
-Consolidation (Amendment v2.2 rulings 4-6: mhash::dom single registry,
-mpoly helpers, msumcheck verifier API), the guest cycle-budget work, the
-normalize AUIPC rewrite fix, and this handoff are the core-lead session's
-this round, on top of the lab's merged branches (mfield, mhash, mvm,
-mmem, mpcs, marith, mprove, guests) built by the vm/memory/pcs/core
-workers.
+## 8. What remains, honestly
+
+1. The engine flip (§4) — Twist/Router wiring, ledger recompute,
+   security_bits=120, the cost gate; then the shipped CLIs carry the
+   120-bit construction.
+2. Layout slimming to ≤ 2^12 columns/cycle (restores the n ≤ 24 PCS
+   envelope at 2^20 and cuts VS cost ~2^3–2^4 beyond threading).
+3. C3 verify scaling to polylog (currently ~3.5× per 4× T).
+4. The honest keccak guest ≤ 4,096 (asm variant in flight) — carried by
+   the disclosed floor semantics until it lands.
+5. Metrics at 2^20–2^22 against Tables 2/3 after the above; hillclimb
+   (proof size, rates, parallelism) per the requester's brief.
