@@ -243,6 +243,11 @@ pub fn prove_c3(
         let mut tv = Transcript::new(C3_TRANSCRIPT);
         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
     };
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for c in vs_claims.iter() {
+            eprintln!("PVS {:?} {} {}", c.poly, c.point.len(), c.value.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+        }
+    }
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
     let w_bits: Vec<Vec<u8>> = sys
         .w_rows
@@ -453,6 +458,11 @@ pub fn prove_c3(
     extra.extend(ram.aux.iter().cloned());
     let mut stage_claims = asm.claims.clone();
     stage_claims.extend(shout_claims.clone());
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for (c, pt, v) in stage_claims.iter() {
+            eprintln!("PDUMP {c} {} {}", pt.len(), v.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+        }
+    }
     // ledger (debug replay of producer/consumer edges)
     let mut ledger = crate::ledger::ClaimLedger::new();
     for (i, c) in stage_claims.iter().enumerate() {
@@ -609,6 +619,11 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     ts.absorb_bytes(dom::VSO, output);
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for c in claims.iter() {
+            eprintln!("VVS {:?} {} {}", c.poly, c.point.len(), c.value.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+        }
+    }
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let lt = log_t as usize;
     // TwistRegs.
@@ -723,6 +738,12 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     );
     let mut stage_claims = asm.claims.clone();
     stage_claims.extend(shout_claims);
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
+        for (c, pt, v) in stage_claims.iter() {
+            eprintln!("VDUMP {c} {} {}", pt.len(), v.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+        }
+    }
     // PCS over segments + aux.
     let extra = stage_extra_lens(log_t, log_l2, a_rom);
     let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())
