@@ -587,6 +587,59 @@ impl Machine {
             Inst::Fence => {
                 self.pc = next4(pc)?;
             }
+            // ---- Zbb subset (superset doctrine; see decode.rs) ----
+            Inst::Rol { rd, rs1, rs2 } => {
+                let s = self.x[rs2 as usize] as u32 & 63;
+                wr!(rd, self.x[rs1 as usize].rotate_left(s));
+                self.pc = next4(pc)?;
+            }
+            Inst::Ror { rd, rs1, rs2 } => {
+                let s = self.x[rs2 as usize] as u32 & 63;
+                wr!(rd, self.x[rs1 as usize].rotate_right(s));
+                self.pc = next4(pc)?;
+            }
+            Inst::Rolw { rd, rs1, rs2 } => {
+                let s = self.x[rs2 as usize] as u32 & 31;
+                let v = (self.x[rs1 as usize] as u32).rotate_left(s);
+                wr!(rd, sext32(v));
+                self.pc = next4(pc)?;
+            }
+            Inst::Rorw { rd, rs1, rs2 } => {
+                let s = self.x[rs2 as usize] as u32 & 31;
+                let v = (self.x[rs1 as usize] as u32).rotate_right(s);
+                wr!(rd, sext32(v));
+                self.pc = next4(pc)?;
+            }
+            Inst::Andn { rd, rs1, rs2 } => {
+                wr!(rd, self.x[rs1 as usize] & !self.x[rs2 as usize]);
+                self.pc = next4(pc)?;
+            }
+            Inst::Orn { rd, rs1, rs2 } => {
+                wr!(rd, self.x[rs1 as usize] | !self.x[rs2 as usize]);
+                self.pc = next4(pc)?;
+            }
+            Inst::Xnor { rd, rs1, rs2 } => {
+                wr!(rd, !(self.x[rs1 as usize] ^ self.x[rs2 as usize]));
+                self.pc = next4(pc)?;
+            }
+            Inst::Rori { rd, rs1, shamt } => {
+                wr!(rd, self.x[rs1 as usize].rotate_right(shamt as u32));
+                self.pc = next4(pc)?;
+            }
+            Inst::Roriw { rd, rs1, shamt } => {
+                let v = (self.x[rs1 as usize] as u32).rotate_right(shamt as u32);
+                wr!(rd, sext32(v));
+                self.pc = next4(pc)?;
+            }
+            Inst::SlliUw { rd, rs1, shamt } => {
+                let v = ((self.x[rs1 as usize] as u32) << shamt) as u64;
+                wr!(rd, v);
+                self.pc = next4(pc)?;
+            }
+            Inst::Rev8 { rd, rs1 } => {
+                wr!(rd, self.x[rs1 as usize].swap_bytes());
+                self.pc = next4(pc)?;
+            }
             Inst::Ebreak => return Err(Fault::Ebreak { pc }),
             Inst::Ecall => {
                 let a7 = self.x[17];
