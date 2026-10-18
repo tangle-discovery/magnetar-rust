@@ -286,6 +286,36 @@ pub fn prove_pcs(
         for (i, pt, v) in &claims {
             let tab: Vec<K> = comps[*i].iter().map(|&b| K((b & 1) as u128)).collect();
             let got = mpoly::mle_eval256(&tab, pt);
+            if got != *v {
+                // SCAN-DIAG: which reading of the point matches the claim?
+                let rev = |p: &[F256]| p.iter().rev().copied().collect::<Vec<F256>>();
+                let mut cands: Vec<(String, Vec<F256>)> = vec![
+                    ("as-given".into(), pt.clone()),
+                    ("reversed".into(), rev(pt)),
+                ];
+                for split in [6usize, pt.len() - 6] {
+                    let a: Vec<F256> = pt[..split].to_vec();
+                    let b: Vec<F256> = pt[split..].to_vec();
+                    cands.push((format!("swap@{split}"), [b.clone(), a.clone()].concat()));
+                    cands.push((format!("revhalves@{split}"), [rev(&a), rev(&b)].concat()));
+                    cands.push((format!("swaprev@{split}"), [rev(&b), rev(&a)].concat()));
+                }
+                let mut hits = String::new();
+                for (name, cp) in &cands {
+                    let g = mpoly::mle_eval256(&tab, cp);
+                    if g == *v {
+                        hits.push_str(&format!(" {name}=MATCH"));
+                    }
+                }
+                eprintln!(
+                    "SCAN-DIAG comp {i} code {} pt_len {} claim {:?} got {:?} |{}",
+                    codes[*i],
+                    pt.len(),
+                    v.canonical_bytes(),
+                    got.canonical_bytes(),
+                    hits
+                );
+            }
             assert_eq!(
                 got, *v,
                 "FALSE claim: comp {i} (code {}) pt_len {} pt {:?} comp16 {:?}",

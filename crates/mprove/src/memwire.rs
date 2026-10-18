@@ -926,6 +926,13 @@ pub struct TwistStageParams {
     /// (e.g. the tape scan) MUST use its own code or the (code, log_len)
     /// mosaic claim mapping collides (the lz4 lesson).
     pub inc_code: u32,
+    /// Prior-claim point order against the cited component's OWN cube:
+    /// false (segments: column vars are the LOW 6) pushes [q ‖ r_j];
+    /// true (row-low aux tables, e.g. the tape-scan OFF/OFFS wrappers
+    /// (u low n, i high 6)) pushes [r_j ‖ q]. The VALUE is the same
+    /// eq6-compressed column MLE either way — only the cited geometry
+    /// differs.
+    pub prior_row_low: bool,
 }
 
 /// A derived mosaic claim: (component code, point, value).
@@ -1179,10 +1186,19 @@ pub fn twist_stage_prove(
     // ---- aux tables + mosaic claims ----
     let mut aux: Vec<(u32, Vec<u8>)> = Vec::new();
     let mut claims: Vec<StageClaim> = Vec::new();
-    // priors: one claim per prior on its segment at [q ‖ r_j].
+    // priors: one claim per prior on its segment at [q ‖ r_j] (segments:
+    // column vars low) or [r_j ‖ q] (row-low aux tables — the scan's
+    // wrappers).
+    let prior_point = |q: &[K], r_j: &[K]| -> Vec<K> {
+        if params.prior_row_low {
+            [r_j.to_vec(), q.to_vec()].concat()
+        } else {
+            [q.to_vec(), r_j.to_vec()].concat()
+        }
+    };
     for (s, &code) in prior_codes.iter().enumerate() {
         let _ = s;
-        claims.push(StageClaim { code, point: [q.clone(), r_j.clone()].concat(), value: prior[s] });
+        claims.push(StageClaim { code, point: prior_point(&q, &r_j), value: prior[s] });
     }
     // components per sequence (+inc word table) with all their claims.
     let comp_base = aux_code_base(params.regs);
@@ -1423,13 +1439,20 @@ pub fn twist_stage_verify(
     // over read seq s; I3 and every I1 run over the WRITE sequence (p).
     let comp_base = aux_code_base(params.regs);
     let inc_code = params.inc_code;
+    let prior_point = |q: &[K], r_j: &[K]| -> Vec<K> {
+        if params.prior_row_low {
+            [r_j.to_vec(), q.to_vec()].concat()
+        } else {
+            [q.to_vec(), r_j.to_vec()].concat()
+        }
+    };
     let mut claims: Vec<StageClaim> = Vec::new();
     claims.extend(
         proof
             .prior
             .iter()
             .zip(prior_codes.iter())
-            .map(|(&v, &code)| StageClaim { code, point: [q.clone(), r_j.clone()].concat(), value: v }),
+            .map(|(&v, &code)| StageClaim { code, point: prior_point(&q, &r_j), value: v }),
     );
     for (s, x) in proof.i2.iter().enumerate() {
         for i in 0..d {

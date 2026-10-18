@@ -56,7 +56,7 @@ fn sparse_matches_dense_driver() {
     let mut m0 = vec![0u64; 1 << a];
     m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
     let trace = synth_twist(a, n, p, 42, m0.clone());
-    let params = TwistStageParams { a, d, n, p, log_words: 0, regs: true };
+    let params = TwistStageParams { a, d, n, p, log_words: 0, regs: true, inc_code: AUX_INC_REGS, prior_row_low: false };
     let codes = vec![0u32, 1, 2];
     let mut tr = Transcript::new(TS);
     let sp = twist_stage_prove(&mut tr, &trace, &params, &[], codes.clone());
@@ -82,7 +82,7 @@ fn regs_roundtrip_and_full_tamper() {
     let mut m0 = vec![0u64; 1 << a];
     m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
     let trace = synth_twist(a, n, p, 4242, m0);
-    let params = TwistStageParams { a, d, n, p, log_words: 0, regs: true };
+    let params = TwistStageParams { a, d, n, p, log_words: 0, regs: true, inc_code: AUX_INC_REGS, prior_row_low: false };
     let codes = vec![0u32, 1, 2];
     let mut tr = Transcript::new(TS);
     let sp = twist_stage_prove(&mut tr, &trace, &params, &[], codes.clone());
@@ -110,7 +110,7 @@ fn ram_roundtrip_and_full_tamper() {
     // m0 stays sparse (the stage simulates cells sparsely; the dense
     // history() view would allocate cells×cycles).
     let trace = synth_twist(a, n, p, 31337, vec![0]);
-    let params = TwistStageParams { a, d, n, p, log_words, regs: false };
+    let params = TwistStageParams { a, d, n, p, log_words, regs: false, inc_code: AUX_INC_RAM, prior_row_low: false };
     let codes = vec![0u32, 1];
     let mut tr = Transcript::new(TS);
     let sp = twist_stage_prove(&mut tr, &trace, &params, &words, codes.clone());
@@ -151,7 +151,7 @@ fn fibonacci_witness_roundtrip() {
     let log_words = words.len().trailing_zeros() as usize;
     attach_ram0(&mut w, &words, log_words);
     // regs
-    let regs_params = TwistStageParams { a: REGS_A, d: REGS_D, n: log_t as usize, p: 2, log_words: 0, regs: true };
+    let regs_params = TwistStageParams { a: REGS_A, d: REGS_D, n: log_t as usize, p: 2, log_words: 0, regs: true, inc_code: AUX_INC_REGS, prior_row_low: false };
     let codes = vec![
         marith::layout::SegId::Rs1v.code(),
         marith::layout::SegId::Rs2v.code(),
@@ -168,7 +168,7 @@ fn fibonacci_witness_roundtrip() {
     let mut tv2 = Transcript::new(TS);
     twist_stage_verify(&mut tv2, &regs_params, &codes, &back).expect("codec round-trip verifies");
     // ram
-    let ram_params = TwistStageParams { a: RAM_A, d: RAM_D, n: log_t as usize, p: 1, log_words, regs: false };
+    let ram_params = TwistStageParams { a: RAM_A, d: RAM_D, n: log_t as usize, p: 1, log_words, regs: false, inc_code: AUX_INC_RAM, prior_row_low: false };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let mut tr2 = Transcript::new(TS);
     let sp2 = twist_stage_prove(&mut tr2, &w.ram, &ram_params, &words, ram_codes.clone());
