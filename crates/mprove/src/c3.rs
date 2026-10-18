@@ -729,21 +729,6 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &tape_proof,
         &mut ts,
     )?;
-    // TwistState.
-    let state_proof = state_stage_from_bytes(&p.state_section)?;
-    let (state_rho, state_cols) =
-        state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
-            .map_err(|e| format!("TwistState: {e}"))?;
-    // RouterShift.
-    let shift_proof = shift_stage_from_bytes(&p.shift_section)?;
-    let sh = shift_stage_verify(&mut ts, lt, &shift_proof)
-        .map_err(|e| format!("RouterShift: {e}"))?;
-    // RouterStore: claim + points from the RAM stage's fresh claim.
-    let (fq, fj) = ram_proof
-        .fresh_pts
-        .clone()
-        .ok_or("RAM stage missing the fresh claim points")?;
-    let wts = col_weights(&fq);
     // ---- tape-scan (STAGE 4b) ----
     let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;
     let scan_params = memwire::TwistStageParams {
@@ -761,6 +746,22 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     ];
     let scan_claims = memwire::twist_stage_verify(&mut ts, &scan_params, &scan_codes, &scan_proof)
         .map_err(|e| format!("tape-scan: {e}"))?;
+
+    // TwistState.
+    let state_proof = state_stage_from_bytes(&p.state_section)?;
+    let (state_rho, state_cols) =
+        state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
+            .map_err(|e| format!("TwistState: {e}"))?;
+    // RouterShift.
+    let shift_proof = shift_stage_from_bytes(&p.shift_section)?;
+    let sh = shift_stage_verify(&mut ts, lt, &shift_proof)
+        .map_err(|e| format!("RouterShift: {e}"))?;
+    // RouterStore: claim + points from the RAM stage's fresh claim.
+    let (fq, fj) = ram_proof
+        .fresh_pts
+        .clone()
+        .ok_or("RAM stage missing the fresh claim points")?;
+    let wts = col_weights(&fq);
 
     let (_v, fbits) = ram_proof.fresh.clone().ok_or("RAM stage missing the fresh claim")?;
     let mut fresh_compressed: u128 = 0;
