@@ -8,12 +8,13 @@
 
 use std::time::Instant;
 
+use mfield::tower256::F256;
 use mfield::K;
 
 use crate::commit::{commit, LigeritoParams};
 use crate::evalarg::{verify, LigeritoProver};
 use mhash::{dom, Transcript};
-use mpoly::mle_eval;
+use mpoly::mle_eval256;
 
 pub struct BenchResult {
     pub n: u32,
@@ -37,6 +38,13 @@ fn splitmix(s: &mut u64) -> u64 {
 
 fn rand_k(s: &mut u64) -> K {
     K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+}
+
+fn rand_f256(s: &mut u64) -> F256 {
+    F256 {
+        lo: rand_k(s),
+        hi: rand_k(s),
+    }
 }
 
 /// Total user+system CPU time of this process in seconds (Linux /proc).
@@ -76,8 +84,8 @@ pub fn bench_instance(n: u32, dims: Vec<(u32, u32)>, queries: usize, seed: u64) 
     let nvars = n as usize;
     let mut s = seed;
     let t: Vec<K> = (0..(1usize << nvars)).map(|_| rand_k(&mut s)).collect();
-    let r: Vec<K> = (0..nvars).map(|_| rand_k(&mut s)).collect();
-    let v = mle_eval(&t, &r);
+    let r: Vec<F256> = (0..nvars).map(|_| rand_f256(&mut s)).collect();
+    let v = mle_eval256(&t, &r);
 
     let cpu0 = cpu_seconds();
     let t0 = Instant::now();
@@ -168,19 +176,21 @@ pub fn bench_preprocess() -> PreprocessBench {
     let ram0_commit_ms = t0.elapsed().as_secs_f64() * 1e3;
 
     // ROM opening flow (mosaic batch + ring switch + one Ligerito open).
-    let r0: Vec<K> = (0..a).map(|_| rand_k(&mut s)).collect();
+    let r0: Vec<F256> = (0..a).map(|_| rand_f256(&mut s)).collect();
     let bits_k = |c: &Vec<u8>| {
         c.iter()
             .map(|&b| K::from_bool(b == 1))
             .collect::<Vec<_>>()
     };
-    let claims = vec![(0usize, r0.clone(), mle_eval(&bits_k(&columns[0]), &r0))];
+    let claims = vec![(0usize, r0.clone(), mle_eval256(&bits_k(&columns[0]), &r0))];
     let mut tr = Transcript::new("mpcs-preprocess-bench");
     tr.absorb_bytes(dom::ROM, &vk_rom.cm_rom);
     for (i, r, v) in &claims {
         tr.absorb_u32(dom::ROM, *i as u32);
-        tr.absorb_fields(dom::ROM, r);
-        tr.absorb_field(dom::ROM, *v);
+        for x in r {
+            tr.absorb_field256(dom::ROM, *x);
+        }
+        tr.absorb_field256(dom::ROM, *v);
     }
     let t0 = Instant::now();
     let _opening = open_rom_columns_with_matrix(

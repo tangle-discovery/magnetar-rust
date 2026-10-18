@@ -29,17 +29,18 @@
 //! r_G, then ring switching (§6) reduces to a claim on P_G.
 //!
 //! Transcript protocol (order pinned; caller absorbs the statement — the claims
-//! (i, r_i, v_i) — before entering): alpha_i per claim in order; then per round:
-//! absorb the 3 round coefficients, draw the challenge. v_G is NOT absorbed
+//! (i, r_i, v_i) — before entering): alpha_i per claim in order
+//! (challenge_field256); then per round: absorb the 3 round coefficients (one
+//! blob of 3 canonical F256), draw the F256 challenge. v_G is NOT absorbed
 //! here; it is bound downstream through the ring-switch s-vector check.
 //!
 //! Determinism: sequential, fixed order everywhere.
 
-use mfield::K;
+use mfield::tower256::F256;
 use mhash::{dom, Transcript};
-use mpoly::{eq_table, mle_bind_all};
+use mpoly::{eq_table256, mle_bind_all256};
 #[cfg(test)]
-use mpoly::mle_eval;
+use mpoly::mle_eval256;
 
 use crate::ringswitch::poly2_eval;
 
@@ -204,14 +205,18 @@ pub fn build_g(layout: &MosaicLayout, components: &[&[u8]]) -> Vec<u8> {
 }
 
 /// Free lift (Eq. 4): r = r_i || s_i, with r_i on the low l_i variables and the
-/// Boolean suffix on the high variables; Ghat(r) = phat_i(r_i).
-pub fn lift_claim(layout: &MosaicLayout, i: usize, r_i: &[K]) -> Vec<K> {
+/// Boolean suffix on the high variables; Ghat(r) = phat_i(r_i). Points are
+/// F256 (D6 challenge field).
+pub fn lift_claim(layout: &MosaicLayout, i: usize, r_i: &[F256]) -> Vec<F256> {
     assert_eq!(r_i.len(), layout.log_len(i), "component {i} point size");
     let sfx = layout.suffix(i);
     let mut r = Vec::with_capacity(layout.l());
     r.extend_from_slice(r_i);
     for k in 0..layout.suffix_len(i) {
-        r.push(K(((sfx >> k) & 1) as u128));
+        r.push(F256 {
+            lo: mfield::K(((sfx >> k) & 1) as u128),
+            hi: mfield::K::ZERO,
+        });
     }
     r
 }
@@ -220,26 +225,33 @@ pub fn lift_claim(layout: &MosaicLayout, i: usize, r_i: &[K]) -> Vec<K> {
 /// Boolean, so eq(s_i, x_high) is the delta at s_i: h places
 /// alpha_i * eq(r_i, .) into component i's block — O(2^{l_i}) per claim, not
 /// O(2^l). Values are identical to the streamed form (same function).
-fn h_table(layout: &MosaicLayout, claims: &[(usize, Vec<K>, K)], alphas: &[K]) -> Vec<K> {
-    let mut h = vec![K::ZERO; 1usize << layout.l()];
+fn h_table(
+    layout: &MosaicLayout,
+    claims: &[(usize, Vec<F256>, F256)],
+    alphas: &[F256],
+) -> Vec<F256> {
+    let mut h = vec![F256::ZERO; 1usize << layout.l()];
     for ((i, r_i, _), &a) in claims.iter().zip(alphas.iter()) {
-        let e = eq_table(r_i);
+        let e = eq_table256(r_i);
         let start = layout.block_start(*i);
         let block = &mut h[start..start + e.len()];
-        if a == K::ONE {
+        if a == F256::ONE {
             for (hj, ej) in block.iter_mut().zip(e.iter()) {
-                *hj = *hj + *ej;
+                *hj = hj.add(*ej);
             }
         } else {
             for (hj, ej) in block.iter_mut().zip(e.iter()) {
-                *hj = *hj + a.mul(*ej);
+                *hj = hj.add(a.mul(*ej));
             }
         }
     }
     h
 }
 
-fn validate_claims(layout: &MosaicLayout, claims: &[(usize, Vec<K>, K)]) -> Result<(), String> {
+fn validate_claims(
+    layout: &MosaicLayout,
+    claims: &[(usize, Vec<F256>, F256)],
+) -> Result<(), String> {
     for (ci, &(i, ref r_i, _)) in claims.iter().enumerate() {
         if i >= layout.n_components() {
             return Err(format!("mosaic batch: claim {ci} references component {i}"));
@@ -259,9 +271,9 @@ fn validate_claims(layout: &MosaicLayout, claims: &[(usize, Vec<K>, K)]) -> Resu
 /// the l round messages (3 coefficients each).
 #[derive(Clone, Debug)]
 pub struct BatchOutput {
-    pub r_G: Vec<K>,
-    pub v_G: K,
-    pub round_msgs: Vec<[K; 3]>,
+    pub r_G: Vec<F256>,
+    pub v_G: F256,
+    pub round_msgs: Vec<[F256; 3]>,
 }
 
 /// Batching prover: reduces the claims (i, r_i, v_i) to one claim Ghat(r_G) = v_G
@@ -271,14 +283,14 @@ pub fn prove_batch(
     transcript: &mut Transcript,
     layout: &MosaicLayout,
     g_bits: &[u8],
-    claims: &[(usize, Vec<K>, K)],
+    claims: &[(usize, Vec<F256>, F256)],
 ) -> BatchOutput {
     assert_eq!(g_bits.len(), 1usize << layout.l(), "g table size");
     validate_claims(layout, claims).expect("prover: malformed claims");
 
-    let alphas: Vec<K> = claims
+    let alphas: Vec<F256> = claims
         .iter()
-        .map(|_| transcript.challenge_field(dom::MOSAIC))
+        .map(|_| transcript.challenge_field256(dom::MOSAIC))
         .collect();
 
     let mut b = h_table(layout, claims, &alphas);
@@ -294,9 +306,9 @@ pub fn prove_batch(
 pub fn verify_batch(
     transcript: &mut Transcript,
     layout: &MosaicLayout,
-    claims: &[(usize, Vec<K>, K)],
-    round_msgs: &[[K; 3]],
-    v_G: K,
+    claims: &[(usize, Vec<F256>, F256)],
+    round_msgs: &[[F256; 3]],
+    v_G: F256,
 ) -> Result<(), String> {
     validate_claims(layout, claims)?;
     if round_msgs.len() != layout.l() {
@@ -307,30 +319,30 @@ pub fn verify_batch(
         ));
     }
 
-    let alphas: Vec<K> = claims
+    let alphas: Vec<F256> = claims
         .iter()
-        .map(|_| transcript.challenge_field(dom::MOSAIC))
+        .map(|_| transcript.challenge_field256(dom::MOSAIC))
         .collect();
 
-    let mut claim = K::ZERO;
+    let mut claim = F256::ZERO;
     for ((_, _, v), &a) in claims.iter().zip(alphas.iter()) {
-        claim = claim + a.mul(*v);
+        claim = claim.add(a.mul(*v));
     }
 
     let mut r_G = Vec::with_capacity(layout.l());
     for (ri, cmsg) in round_msgs.iter().enumerate() {
-        transcript.absorb_fields(dom::MOSAIC, cmsg);
-        if cmsg[1] + cmsg[2] != claim {
+        crate::ringswitch::absorb_f256s(transcript, dom::MOSAIC, cmsg);
+        if cmsg[1].add(cmsg[2]) != claim {
             return Err(format!("mosaic batch: round {ri} sum check failed"));
         }
-        let rho = transcript.challenge_field(dom::MOSAIC);
+        let rho = transcript.challenge_field256(dom::MOSAIC);
         r_G.push(rho);
         claim = poly2_eval(cmsg, rho);
     }
 
     // verifier recomputes h folded at r_G itself
     let mut h = h_table(layout, claims, &alphas);
-    mle_bind_all(&mut h, &r_G);
+    mle_bind_all256(&mut h, &r_G);
     if h[0].mul(v_G) != claim {
         return Err("mosaic batch: terminal check failed".into());
     }
@@ -340,7 +352,10 @@ pub fn verify_batch(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ringswitch::{check_ringswitch, pack_bits, prove_ringswitch};
+    use crate::ringswitch::{
+        check_ringswitch, pack_bits, prove_ringswitch, F256_PACK_VARS,
+    };
+    use mfield::K;
 
     fn splitmix(s: &mut u64) -> u64 {
         *s = s.wrapping_add(0x9E3779B97F4A7C15);
@@ -349,21 +364,21 @@ mod tests {
         (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
     }
 
-    fn rand_k(s: &mut u64) -> K {
+    fn rand_f256(s: &mut u64) -> F256 {
         let lo = splitmix(s) as u128;
         let hi = splitmix(s) as u128;
-        K((hi << 64) | lo)
+        F256 { lo: K(lo), hi: K(hi) }
     }
 
     fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {
         (0..n).map(|_| (splitmix(s) & 1) as u8).collect()
     }
 
-    fn absorb_statement(t: &mut Transcript, claims: &[(usize, Vec<K>, K)]) {
+    fn absorb_statement(t: &mut Transcript, claims: &[(usize, Vec<F256>, F256)]) {
         for (i, r, v) in claims {
             t.absorb_u32(dom::MOSAIC, *i as u32);
-            t.absorb_fields(dom::MOSAIC, r);
-            t.absorb_field(dom::MOSAIC, *v);
+            crate::ringswitch::absorb_f256s(t, dom::MOSAIC, r);
+            t.absorb_field256(dom::MOSAIC, *v);
         }
     }
 
@@ -493,13 +508,13 @@ mod tests {
             let g = build_g(&lay, &refs);
             let gk: Vec<K> = g.iter().map(|&b| K((b & 1) as u128)).collect();
             for i in 0..ncomp {
-                let r_i: Vec<K> = (0..comps[i]).map(|_| rand_k(&mut rng)).collect();
+                let r_i: Vec<F256> = (0..comps[i]).map(|_| rand_f256(&mut rng)).collect();
                 let pk: Vec<K> = tables[i].iter().map(|&b| K((b & 1) as u128)).collect();
                 let r = lift_claim(&lay, i, &r_i);
                 assert_eq!(r.len(), l);
                 assert_eq!(
-                    mle_eval(&gk, &r),
-                    mle_eval(&pk, &r_i),
+                    mle_eval256(&gk, &r),
+                    mle_eval256(&pk, &r_i),
                     "lift inst={inst} comp={i}"
                 );
             }
@@ -524,18 +539,18 @@ mod tests {
         let gk: Vec<K> = g.iter().map(|&b| K((b & 1) as u128)).collect();
 
         // claims on every component at random points
-        let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+        let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
         for (i, &li) in comps.iter().enumerate() {
-            let r_i: Vec<K> = (0..li).map(|_| rand_k(&mut rng)).collect();
+            let r_i: Vec<F256> = (0..li).map(|_| rand_f256(&mut rng)).collect();
             let pk: Vec<K> = tables[i].iter().map(|&b| K((b & 1) as u128)).collect();
-            let v_i = mle_eval(&pk, &r_i);
+            let v_i = mle_eval256(&pk, &r_i);
             claims.push((i, r_i, v_i));
         }
 
         let mut tp = Transcript::new("mosaic-test");
         absorb_statement(&mut tp, &claims);
         let out = prove_batch(&mut tp, &lay, &g, &claims);
-        assert_eq!(out.v_G, mle_eval(&gk, &out.r_G), "v_G == Ghat(r_G)");
+        assert_eq!(out.v_G, mle_eval256(&gk, &out.r_G), "v_G == Ghat(r_G)");
         let mut tv = Transcript::new("mosaic-test");
         absorb_statement(&mut tv, &claims);
         assert!(verify_batch(&mut tv, &lay, &claims, &out.round_msgs, out.v_G).is_ok());
@@ -543,7 +558,10 @@ mod tests {
         // wrong v_G rejected
         let mut tv = Transcript::new("mosaic-test");
         absorb_statement(&mut tv, &claims);
-        assert!(verify_batch(&mut tv, &lay, &claims, &out.round_msgs, out.v_G + K::ONE).is_err());
+        assert!(
+            verify_batch(&mut tv, &lay, &claims, &out.round_msgs, out.v_G.add(F256::ONE))
+                .is_err()
+        );
 
         // tamper: flip one bit of any component; dishonest transcript rejected
         for k in 0..comps.len() {
@@ -562,17 +580,23 @@ mod tests {
             );
         }
 
-        // tamper one round message byte-wise: any single-coefficient change rejected
+        // tamper one round message byte-wise: any single-byte change rejected
         for ri in 0..out.round_msgs.len() {
             for ci in 0..3 {
-                let mut msgs = out.round_msgs.clone();
-                msgs[ri][ci] = msgs[ri][ci] + K::ONE;
-                let mut tv = Transcript::new("mosaic-test");
-                absorb_statement(&mut tv, &claims);
-                assert!(
-                    verify_batch(&mut tv, &lay, &claims, &msgs, out.v_G).is_err(),
-                    "tampered round {ri} coeff {ci} accepted"
-                );
+                for limb in 0..2 {
+                    let mut msgs = out.round_msgs.clone();
+                    if limb == 0 {
+                        msgs[ri][ci].lo = K(msgs[ri][ci].lo.0 ^ 1);
+                    } else {
+                        msgs[ri][ci].hi = K(msgs[ri][ci].hi.0 ^ (1 << 100));
+                    }
+                    let mut tv = Transcript::new("mosaic-test");
+                    absorb_statement(&mut tv, &claims);
+                    assert!(
+                        verify_batch(&mut tv, &lay, &claims, &msgs, out.v_G).is_err(),
+                        "tampered round {ri} coeff {ci} limb {limb} accepted"
+                    );
+                }
             }
         }
     }
@@ -594,11 +618,11 @@ mod tests {
         let refs: Vec<&[u8]> = tables.iter().map(|t| t.as_slice()).collect();
         let g = build_g(&lay, &refs);
 
-        let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+        let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
         for (i, &li) in comps.iter().enumerate() {
-            let r_i: Vec<K> = (0..li).map(|_| rand_k(&mut rng)).collect();
+            let r_i: Vec<F256> = (0..li).map(|_| rand_f256(&mut rng)).collect();
             let pk: Vec<K> = tables[i].iter().map(|&b| K((b & 1) as u128)).collect();
-            let v = mle_eval(&pk, &r_i);
+            let v = mle_eval256(&pk, &r_i);
             claims.push((i, r_i, v));
         }
 
@@ -642,11 +666,11 @@ mod tests {
         let gk: Vec<K> = g.iter().map(|&b| K((b & 1) as u128)).collect();
         let packed = pack_bits(&g);
 
-        let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+        let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
         for (i, &li) in comps.iter().enumerate() {
-            let r_i: Vec<K> = (0..li).map(|_| rand_k(&mut rng)).collect();
+            let r_i: Vec<F256> = (0..li).map(|_| rand_f256(&mut rng)).collect();
             let pk: Vec<K> = tables[i].iter().map(|&b| K((b & 1) as u128)).collect();
-            let v_i = mle_eval(&pk, &r_i);
+            let v_i = mle_eval256(&pk, &r_i);
             claims.push((i, r_i, v_i));
         }
 
@@ -654,17 +678,21 @@ mod tests {
         let mut tp = Transcript::new("mosaic-e2e");
         absorb_statement(&mut tp, &claims);
         let batch = prove_batch(&mut tp, &lay, &g, &claims);
-        assert_eq!(batch.v_G, mle_eval(&gk, &batch.r_G));
+        assert_eq!(batch.v_G, mle_eval256(&gk, &batch.r_G));
         let rs = prove_ringswitch(&mut tp, &g, &batch.r_G, batch.v_G);
 
         let mut tv = Transcript::new("mosaic-e2e");
         absorb_statement(&mut tv, &claims);
         verify_batch(&mut tv, &lay, &claims, &batch.round_msgs, batch.v_G)
             .expect("batch verify");
-        let (rho, vstar) =
+        let (r_eval, v_eval) =
             check_ringswitch(&mut tv, &batch.r_G, batch.v_G, &rs).expect("ringswitch verify");
-        assert_eq!(rho.len(), l - 7);
-        assert_eq!(vstar, mle_eval(&packed, &rho), "v* == P_G(rho) directly");
+        assert_eq!(r_eval.len(), l - F256_PACK_VARS + 1);
+        assert_eq!(
+            v_eval,
+            mle_eval256(&packed, &r_eval),
+            "v_eval == MLE_{{P_G}}(gamma||rho) directly"
+        );
 
         // dishonest chain: flip one bit of any component -> rejected end-to-end
         let mut bad = tables.clone();
