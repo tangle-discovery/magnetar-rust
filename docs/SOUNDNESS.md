@@ -295,6 +295,20 @@ n >= 19 — not the R+1 = 4..6 assumed in the draft above):
   RS distance and Merkle statements on the same assumptions as the F128
   derivation. CONFIRMED: rows 12-15 clear 2^-120 at S = 64; the whole-run
   budget is now set by the non-PCS rows per the D6 recompute above.
+- Envelope extension (pcs lead, 2026-10-18, with the landed F256 composition;
+  params.rs enforces it): the schedule window is R <= 3 at every n <= 38
+  (l <= 45). Derivation at the worst envelope corner (l = 45, l' = 37,
+  mu0 = 30, S = 64, R = 3): rows 12-14 field terms
+  (2l+1) + (2l'+2) + (2*mu0 + S(R+1) + R + 2) = 91 + 76 + 321 = 488 units of
+  2^-256 <= 2^-247.1, NEGLIGIBLE; row 15 RS proximity (R+1)*4^-S =
+  4*2^-128 = 2^-126, PROVEN; row 15 Merkle CR-only union (R+1)*S*2^-128 =
+  256*2^-128 = exactly 2^-120 (<= the bar; margin at R <= 2 with 192 rows =
+  2^-120.4); ROM framing union over (R+1)*S*(mu+2) <= 4*64*32 = 8192 digest
+  equations <= 2^-243, NEGLIGIBLE. R = 4 is OUTSIDE the window
+  (5*64 = 320 > 256) and `admissible_schedules` filters it; n >= 39 is
+  rejected loudly by `params_for_log_len` (R >= 4 forced there). This covers
+  the C3 geometry at the CURRENT marith widths (n = 33 measured by the core
+  lead's vs_profile) and the post-slimming target (n ~= 22).
 - Design consequence (implementation contract, pcs-design addendum pending):
   folded tables at levels >= 1 become F256-valued (folds at F256 coordinates)
   and are committed as F128 PAIRS (component-split; each F256 entry = two F128
