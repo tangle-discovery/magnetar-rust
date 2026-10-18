@@ -13,6 +13,7 @@ pub mod preprocess;
 pub mod protocol3;
 pub mod memstages;
 pub mod memstages_stages;
+pub mod memwire;
 pub mod regs;
 pub mod ledger;
 pub mod protocol;
