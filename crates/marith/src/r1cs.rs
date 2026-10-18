@@ -2,21 +2,24 @@
 //! and s2 (over K = GF(2^128), coefficients u128 in the packing basis).
 //!
 //! One SIMD instance = one virtual cycle (C=1). The extended witness of an
-//! instance is the bit vector z = (w, 1, x, bc) (paper §5.1), where
+//! instance is the bit vector z = (w, 1, x) (paper §5.1, v2.1/v2.2 shape),
+//! where
 //!
 //! * `w` — the instance's W row bits, in Layout column order (total_cols),
 //! * `1` — the constant-one column,
-//! * `x` — the uniform public input bits (32 input bytes + zero padding, 256),
-//! * `bc` — public boundary constants: entry micro-PC (a_rom bits) then the
-//!   cycle bound N (32 bits); available to every row so the matrices stay
-//!   constant across instances.
+//! * `x` — the uniform public input bits (32 input bytes + zero padding, 256).
 //!
-//! A constraint row is (Az)·(Bz) = Cz with sparse entry lists; entries may
-//! also reference the NEXT instance's z columns (`next` rows) — these are the
-//! cross-cycle chaining constraints of paper Remark 4 (pc', retired', halt
-//! latch). They are kept in a SEPARATE list, clearly marked, so core can wire
-//! them through the next-multilinear-extension mechanism; the gate checks
-//! them between consecutive rows.
+//! There are NO boundary-constant columns (v2.2): the entry micro-pc and the
+//! cycle bound N bind through the public boundary forms (layout.rs
+//! `BoundaryBind` / boundary.rs), never through z.
+//!
+//! A constraint row is (Az)·(Bz) = Cz with sparse entry lists. The
+//! `next_rows` field is the Remark-4 seam for cross-cycle rows — it MUST be
+//! EMPTY in v2.1-clean relations (cross-cycle structure — register/RAM/pc
+//! continuity — is delegated to the memory-argument stages via the state
+//! tape: state_in/state_out segments + inc.state). mprove's v22 gate rejects
+//! any relation that fills it; the field remains so the gate has something
+//! to count.
 
 use crate::kfield;
 
