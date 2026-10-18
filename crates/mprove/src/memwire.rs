@@ -375,18 +375,31 @@ fn sparse_kv(
         let mut ys = vec![0u128; deg_j + 1];
         let half = eqf.len() / 2;
         for e in 0..half {
-            let pairs: Vec<(K, K)> = std::iter::once((eqf[2 * e], eqf[2 * e + 1]))
+            let pairs1: Vec<(K, K)> = std::iter::once((eqf[2 * e], eqf[2 * e + 1]))
                 .chain(compf.iter().map(|c| (c[2 * e], c[2 * e + 1])))
                 .chain(std::iter::once((vsf[2 * e], vsf[2 * e + 1])))
-                .chain(w2f.iter().map(|c| (c[2 * e], c[2 * e + 1])))
                 .collect();
+            let pairs2: Vec<(K, K)> = if w2f.is_some() {
+                std::iter::once((eqf[2 * e], eqf[2 * e + 1]))
+                    .chain(compf.iter().map(|c| (c[2 * e], c[2 * e + 1])))
+                    .chain(w2f.iter().map(|c| (c[2 * e], c[2 * e + 1])))
+                    .collect()
+            } else {
+                Vec::new()
+            };
             for (pi, &x) in pts.iter().enumerate().take(deg_j + 1) {
-                let mut acc: K = 1;
-                for &(lo, hi) in &pairs {
-                    let delta = add(hi, lo);
-                    acc = mul(acc, add(lo, mul(x, delta)));
+                let ev = |pairs: &[(K, K)]| -> K {
+                    let mut acc: K = 1;
+                    for &(lo, hi) in pairs {
+                        acc = mul(acc, add(lo, mul(x, add(hi, lo))));
+                    }
+                    acc
+                };
+                let mut term = ev(&pairs1);
+                if !pairs2.is_empty() {
+                    term = add(term, ev(&pairs2));
                 }
-                ys[pi] = add(ys[pi], acc);
+                ys[pi] = add(ys[pi], term);
             }
         }
         let msg = round_from_ys(&ys);
@@ -436,12 +449,16 @@ fn sparse_i1(
         let mut ys = vec![0u128; deg_k + 1];
         for j in 0..t {
             let aj = wa[j];
-            let soft = eqv(&rho, aj);
+            // bound eq part, current slot, and the UNBOUND coordinates'
+            // eq(r_k, ·) evaluation at the selected address.
+            let mut soft = eqv(&rho, aj);
+            for t2 in (v + 1)..a {
+                soft = mul(soft, add(add(1, r_k[t2]), ((aj >> t2) & 1) as u128));
+            }
             let gw = mul(g[j], incw[j]);
-            let eqk = add(1, add(r_k[v], 0)); // (1 + r_k[v]) base
             for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
                 // (1 + r_k[v] + X)·(1 + X + A_v)
-                let f1 = add(eqk, x);
+                let f1 = add(add(1, r_k[v]), x);
                 let f2 = add(add(1, x), ((aj >> v) & 1) as u128);
                 ys[pi] = add(ys[pi], mul(mul(gw, soft), mul(f1, f2)));
             }
@@ -1472,4 +1489,82 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         return Err("trailing bytes in twist stage section".into());
     }
     Ok(TwistStageProof { prior, i2, i3, i1, ram0_iota, incw_bits, fresh, fresh_pts, onehot, nonempty, bitbind, q, r_j })
+}
+
+pub fn twist_stage_to_bytes(p: &TwistStageProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    flds256(&mut b, &p.q);
+    put_u32(&mut b, p.r_j.len() as u32);
+    flds256(&mut b, &p.r_j);
+    put_u32(&mut b, p.prior.len() as u32);
+    flds256(&mut b, &p.prior);
+    put_u32(&mut b, p.i2.len() as u32);
+    for x in &p.i2 {
+        put_sc(&mut b, x);
+    }
+    put_sc(&mut b, &p.i3);
+    put_u32(&mut b, p.i1.len() as u32);
+    for x in &p.i1 {
+        put_sc(&mut b, x);
+    }
+    put_u32(&mut b, p.ram0_iota.len() as u32);
+    flds256(&mut b, &p.ram0_iota);
+    put_u32(&mut b, p.incw_bits.len() as u32);
+    for bits in &p.incw_bits {
+        put_u32(&mut b, bits.len() as u32);
+        flds256(&mut b, bits);
+    }
+    match (&p.fresh, &p.fresh_pts) {
+        (Some((v, bits)), Some((fq, fj))) => {
+            put_u32(&mut b, 1);
+            flds256(&mut b, fq);
+            put_u32(&mut b, fj.len() as u32);
+            flds256(&mut b, fj);
+            fld256(&mut b, *v);
+            flds256(&mut b, bits);
+        }
+        _ => put_u32(&mut b, 0),
+    }
+    put_u32(&mut b, p.onehot.len() as u32);
+    for ohs in &p.onehot {
+        put_u32(&mut b, ohs.len() as u32);
+        for oh in ohs {
+            put_u32(&mut b, oh.r.len() as u32);
+            flds256(&mut b, &oh.r);
+            flds256(&mut b, &oh.r_prime);
+            fld256(&mut b, oh.big_c);
+            put_sc(&mut b, &oh.sc);
+        }
+    }
+    put_u32(&mut b, p.nonempty.len() as u32);
+    for nes in &p.nonempty {
+        put_u32(&mut b, nes.len() as u32);
+        for ne in nes {
+            put_sc(&mut b, ne);
+        }
+    }
+    put_u32(&mut b, p.bitbind.len() as u32);
+    for bb in &p.bitbind {
+        put_u32(&mut b, bb.gamma.len() as u32);
+        flds256(&mut b, &bb.gamma);
+        put_u32(&mut b, bb.bits.len() as u32);
+        flds256(&mut b, &bb.bits);
+        put_sc(&mut b, &bb.sc);
+    }
+    b
+}
+
+fn put_sc(b: &mut Vec<u8>, sc: &BoundSc) {
+    put_u32(b, sc.sc.rounds.len() as u32);
+    for r in &sc.sc.rounds {
+        put_u32(b, r.0.len() as u32);
+        flds256(b, &r.0);
+    }
+    put_u32(b, sc.sc.claims.len() as u32);
+    for c in &sc.sc.claims {
+        put_u32(b, c.id as u32);
+        fld256(b, c.value);
+    }
+    put_u32(b, sc.rho.len() as u32);
+    flds256(b, &sc.rho);
 }

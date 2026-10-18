@@ -94,7 +94,9 @@ pub fn ram0_word_list(prog: &Program) -> Vec<u64> {
         .chunks(8)
         .map(|w| u64::from_le_bytes(w.try_into().unwrap()))
         .collect();
-    let min = 64usize;
+    // 128 words minimum: the committed BIT table (×64) must reach the mpcs
+    // minimum of 2^6 packed K-elements (2^13 bits).
+    let min = 128usize;
     if t.len() < min {
         t.resize(min, 0);
     }
