@@ -224,16 +224,20 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     dual: &DualRelations,
     layout: &SegmentLayout,
     ts: &mut S,
-    x_rows: &[Vec<K>],
+    x: &[K],
     proof: &VirtualProof,
 ) -> Result<Vec<VirtualClaim>, SpartanError> {
     let s = dual.log_q();
     let log_m = dual.log_m();
     let n = s + log_m;
     let q = 1usize << s;
-    if x_rows.len() != q {
+    // The public input is uniform across the q SIMD instances, so the
+    // verifier holds ONE x row — never a per-instance table (the old
+    // x_rows = vec![x; q] shape was O(T·m) memory: 549 GiB at T=2^20).
+    if x.len() != dual.bin.base.w_vars - 1 {
         return Err(SpartanError::BadShape);
     }
+    let _ = q;
     if layout.log_cols() != log_m - 1 {
         return Err(SpartanError::BadLayout);
     }
@@ -313,12 +317,11 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
             matf = matf + alpha[rt][mi] * rel.base.eval_m(*which, &rrow[rt], &ry);
         }
     }
-    // eq(1)-style reconstruction of z_fold(ry).
-    let one_x_rows: Vec<Vec<K>> = (0..q)
-        .map(|u| dual.bin.base.one_x_table(&x_rows[u]))
-        .collect();
-    let one_x_fold = fold_instances(&one_x_rows, &rinst);
-    let vx = fold_table256(&one_x_fold, &ry[1..]);
+    // eq(1)-style reconstruction of z_fold(ry). x is uniform across the q
+    // instances, so one_x_table is ONE table and the instance fold is the
+    // identity on it (each fold step of identical halves is a fixed point).
+    let one_x = embed_table(&dual.bin.base.one_x_table(x));
+    let vx = fold_table256(&one_x, &ry[1..]);
     let vz = (F256::ONE - ry[0]) * proof.v_w + ry[0] * vx;
     if e2 != matf * vz {
         return Err(SpartanError::InnerTerminalMismatch);
@@ -444,6 +447,11 @@ mod tests {
         .unwrap();
         // witnesses
         let mut rng = XorShift::new(seed);
+        // Public input is UNIFORM across instances (protocol contract: the
+        // verifier holds one x); draw it once.
+        let x: Vec<F> = (0..w_vars - 1)
+            .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
+            .collect();
         let mut w_rows = Vec::new();
         let mut x_rows = Vec::new();
         for _u in 0..q {
@@ -466,11 +474,7 @@ mod tests {
                 bits[j] = false; // padding columns
             }
             w_rows.push(bits.iter().map(|&b| F::from_bool(b)).collect());
-            x_rows.push(
-                (0..w_vars - 1)
-                    .map(|_| F::from_bool(rng.next_u64() & 1 == 1))
-                    .collect(),
-            );
+            x_rows.push(x.clone());
         }
         // layout: 0..127, 128..255, padding 256..511
         let layout = SegmentLayout::new(vec![
@@ -533,7 +537,7 @@ mod tests {
         };
         let pf = virtual_spartan_prove(&dual, &layout, &mut rec, &w_rows, &x_rows).unwrap();
         let mut ts2 = XorShift::new(42);
-        let claims = virtual_spartan_verify(&dual, &layout, &mut ts2, &x_rows, &pf).unwrap();
+        let claims = virtual_spartan_verify(&dual, &layout, &mut ts2, &x_rows[0], &pf).unwrap();
         assert_eq!(claims.len(), 2);
         // Challenge stream: 2n tau, then per outer round 1 (instance) or 2
         // (row) challenges, then 6 alphas, then log_m inner challenges.
@@ -599,7 +603,7 @@ mod tests {
         let check = |mut p: VirtualProof, tweak: &dyn Fn(&mut VirtualProof)| {
             tweak(&mut p);
             let mut ts = XorShift::new(5);
-            virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &p).is_err()
+            virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows[0], &p).is_err()
         };
         // Outer messages of both relations.
         for t in 0..2 {
@@ -651,7 +655,7 @@ mod tests {
         let mut ts = XorShift::new(13);
         let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
         let mut ts = XorShift::new(13);
-        assert!(virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &pf).is_err());
+        assert!(virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows[0], &pf).is_err());
     }
 
     #[test]
@@ -741,7 +745,7 @@ mod prop_tests {
             }
             let mut ts = XorShift::new(seed);
             assert!(
-                virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &bad).is_err(),
+                virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows[0], &bad).is_err(),
                 "virtual tamper accepted (iter {it})"
             );
         }
