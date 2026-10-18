@@ -22,7 +22,6 @@
 //! index/selector claims → Shout; Î/ROM claims → Mosaic openings.
 
 use crate::ledger::{ClaimLedger, Stage};
-use mfield::tower256::F256;
 use mfield::K as FK;
 use mfield::tower256::F256;
 use mhash::{dom, Transcript};
