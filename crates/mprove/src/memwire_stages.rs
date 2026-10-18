@@ -312,7 +312,11 @@ pub(crate) fn route_source(kind: usize, m: usize, o: usize) -> usize {
 }
 
 pub(crate) fn lanes_of(kind: usize, m: usize) -> (usize, usize) {
-    (kind * 4 + (m >> 4), m & 15)
+    // kind is the ShiftKind DISCRIMINANT (Sll=1, Srl=2, Sra=3) but the ROM's
+    // frozen lane encoding packs the VM numbering (SLL=0, SRL=1, SRA=2, no
+    // None slot) — see decode_routing. This must INVERT decode_routing so
+    // the Qlo/Qhi sumchecks reconstruct the ROM's actual lane bits.
+    ((kind - 1) * 4 + (m >> 4), m & 15)
 }
 
 fn eq4(pt: &[K], lane: usize) -> K {
