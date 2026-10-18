@@ -854,9 +854,16 @@ pub fn prove_tape(
             .collect();
         let q8_rep = expand_to(&as_k(&tt.bits[5]), &q8_pos, cube);
         // PB8 own layout (u, col=8j+b): u low, col bits 0..2 = b, 3..5 = j.
+        // The cube's j vars sit at (lt..lt+3) — wpj_rep (replicated low),
+        // jf_ujq and S4/S5 all use that convention. The pre-2026-10-18 map
+        // chained (lt+3..lt+6) — the q vars — which coincides with the j
+        // reading exactly while every routed offset is 8-aligned (q ≡ j
+        // mod 8 on WPJ support, true for every current guest's 8-byte tape
+        // rows) and is WRONG otherwise (caught by the carried-additions
+        // fixture with 1-byte rows).
         let pb8_pos: Vec<usize> = (0..st.lt)
             .chain(st.lt + 3 + st.lq..st.lt + 3 + st.lq + 3)
-            .chain(st.lt + 3..st.lt + 6)
+            .chain(st.lt..st.lt + 3)
             .collect();
         let pb8_rep = expand_to(&as_k(&tt.bits[4]), &pb8_pos, cube);
         let spec = ScSpec {
@@ -1107,7 +1114,7 @@ fn tape_sc_kinds(st: &TapeStage) -> Vec<Vec<Vec<FacKind>>> {
         // S3
         vec![
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), FacKind::Base(AUX_Q8, (st.lt + 3..st.lt + 3 + st.lq).chain(st.lt + 3 + st.lq..st.lt + 6 + st.lq).collect())],
-            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), FacKind::Base(AUX_PB8, (0..st.lt).chain(st.lt + 3 + st.lq..st.lt + 6 + st.lq).chain(st.lt + 3..st.lt + 6).collect())],
+            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), FacKind::Base(AUX_PB8, (0..st.lt).chain(st.lt + 3 + st.lq..st.lt + 6 + st.lq).chain(st.lt..st.lt + 3).collect())],
         ],
         // S4 (carry-residual form)
         vec![
@@ -1531,6 +1538,81 @@ mod tape_tests {
         let mut short = out.clone();
         short.pop();
         assert!(build_tape_tables(&w_bits, tape_base, &short, log_t).is_err());
+    }
+
+    /// The characteristic-2 carry identity behind the S1/S4 residual terms:
+    /// K(a) + K(b) + K(a+b) = K(carry_residual(a,b)) for ALL integers —
+    /// including carrying additions, where the bare three-term sum is
+    /// nonzero (the pre-5276b1b S1/S4 failed e2e on exactly those).
+    #[test]
+    fn carry_residual_identity_exact() {
+        let cases = [
+            (0u64, 0u64),
+            (1, 0),
+            (1, 1),   // first carry
+            (3, 1),   // ripple
+            (0x20, 0x20),
+            (0xffff_ffff, 1),
+            (0x7fff_ffff_ffff_ffff, 0x7fff_ffff_ffff_ffff),
+            (143, 1),
+        ];
+        for (a, b) in cases {
+            let lhs = K(a as u128) + K(b as u128) + K((a + b) as u128);
+            let r = carry_residual(a, b);
+            assert_eq!(lhs, r, "({a}+{b}): K-sum must equal the residual");
+            assert_eq!(K(a as u128) + K(b as u128) + K((a + b) as u128) + r, K::ZERO, "corrected identity must vanish");
+            if a & b == 0 {
+                assert_eq!(r, K::ZERO, "carry-free addition needs no residual");
+            }
+        }
+    }
+
+    /// Regression (5276b1b): a tape whose per-row additions CARRY (1-byte
+    /// emissions from offset 0: acc = 0,1,2,3 -> carries at odd offsets)
+    /// must prove AND verify. The bare S1 sum over these tables is nonzero
+    /// (0x6 at rows 1 and 3); the residual-corrected sumchecks hold.
+    #[test]
+    fn tape_stage_carried_additions_roundtrip() {
+        let log_t = 3u32;
+        let t = 1usize << log_t;
+        let tape_base = 0usize;
+        let width = 128usize; // full tape alloc: 64 tape bytes + len bits at 64..68
+        let mut w_bits = vec![vec![0u8; width]; t];
+        let out = vec![0xdeu8, 0xad, 0xbe, 0xef];
+        for (u, &b) in out.iter().enumerate() {
+            // tape byte bits: PB8(u, col=8*0+b) = bit b of the emitted byte
+            // (S3 checks WPJ*(Q8+PB8): the routed tape byte must equal the
+            // output byte bit-for-bit).
+            for bi in 0..8 {
+                w_bits[u][bi] = (b >> bi) & 1;
+            }
+            // len(u) = 1: acc 0,1,2,3 — integer carries at rows 1 and 3.
+            w_bits[u][64] = 1;
+        }
+        let tt = build_tape_tables(&w_bits, tape_base, &out, log_t).expect("tables");
+        let mut raw = K::ZERO;
+        for u in 0..t {
+            raw = raw + tt.f_off[u] + tt.f_lf[u] + tt.f_offs[u];
+        }
+        assert_ne!(raw, K::ZERO, "fixture must carry (bare S1 sum nonzero)");
+        assert_eq!(raw, K(0x4), "rows 1 and 3 carry: 1^1^2=2, 3^1^4=6, xor-sum 4");
+        let mut res = K::ZERO;
+        for u in 0..t {
+            res = res + tt.f_rl[u];
+        }
+        assert_eq!(raw + res, K::ZERO, "residual-corrected S1 sum vanishes");
+        let tape_code = marith::layout::SegId::Tape.code();
+        let tape_alloc = 7usize;
+        let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
+            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+            .collect();
+        let mut ts = Transcript::new("magnetar-m3-tape");
+        let (_proof, claims_p) =
+            prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts).expect("prove");
+        let mut tv = Transcript::new("magnetar-m3-tape");
+        let claims_v = verify_tape(log_t, tt.log_l2, tt.out_len, tape_code, tape_alloc, &out, &_proof, &mut tv)
+            .expect("verify");
+        assert_eq!(claims_p.len(), claims_v.len());
     }
 }
 
