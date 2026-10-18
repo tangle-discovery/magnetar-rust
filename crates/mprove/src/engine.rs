@@ -22,13 +22,12 @@
 //! error 1 for the workload statement) make it strictly worse than
 //! C3-at-any-cost on the axis that matters; the prove-cost gap vs the
 //! audit scheme (~164x/cycle at T=2^12) is the recorded follow-up
-//! hillclimb (director ruling: soundness-first). KNOWN s1 GAP disclosed
-//! at the flip (docs/SOUNDNESS.md): the JAL link is constrained as
-//! pc XOR 4 instead of pc + 4 — divergent on JAL rows with pc = 4
-//! (mod 8) (lz4-decode's honest prover fails there; a forger could
-//! substitute the xor link). The 8 battery guests are unaffected
-//! (carry-free JALs); the audit scheme binds no register evolution at
-//! all, so C3-with-gap still dominates.
+//! hillclimb (director ruling: soundness-first). The JAL-link s1 gap
+//! (found + disclosed at the flip; s1 constrained the link as pc XOR 4
+//! against the ISA's pc + 4) was FIXED in the same release lineage: the
+//! link now rides the ROM imm constant (pc + 4 at virt build time) via
+//! s2's out-mux — exact, ROM-authenticated, lz4-decode proves green
+//! (docs/SOUNDNESS.md "RESOLVED: the JAL-link s1 constraint gap").
 
 use crate::wire::Vk;
 

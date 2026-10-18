@@ -366,7 +366,7 @@ derivation of the D6 pcs confirmation above; ROM framing ~2^-126.9) =**
 Rows 1–3 (VS at layout v2, r = log q + log m = 20+14 = 34): 3·34/2^256 ≈
 2^-250.4, included in the field total above at negligible weight.
 
-## KNOWN s1 CONSTRAINT GAP — the JAL link (disclosed at the flip, core-4 2026-10-18)
+## RESOLVED: the JAL-link s1 constraint gap (found + disclosed + FIXED by core-4, 2026-10-18)
 
 The ledger above prices the knowledge error of the PROTOCOL GIVEN the
 constraint set. One constraint is known WRONG versus the ISA and is
@@ -398,6 +398,14 @@ disclosed here because no knowledge-error row can price it:
   constraint rdv = pc ⊕ 4 ⊕ Σ_i 2^i·c_i with the carry recurrence; then
   the trace generator flips to the true integer form. Probe kept in-tree:
   c3.rs lz4_regs_witness_vs_sim_rowdiff (#[ignore], fails until fixed).
-- Flip standing: UNCHANGED — the audit alternative binds NO register
-  evolution at all (knowledge error 1 for the workload statement); C3
-  with this gap still binds strictly more than audit on every axis.
+- Flip standing: was unchanged even with the gap (the audit alternative
+  binds NO register evolution at all).
+- **RESOLUTION (rc17)**: the link now rides the ROM's imm field — virt.rs
+  sets imm = pc + 4 (true integer arithmetic, wrapping) on JAL and
+  JALR-COMMIT_SEL rows; s2's out-mux W_12 reads fimm (the LUI pattern);
+  the trace generator's out mux and SELT fill both use imm. Exact in the
+  beta basis (both sides embed the same integer), ROM-authenticated by the
+  fetch/Shout path — no carry chain needed, ROM width unchanged. The
+  marith gate is green on all 15 workloads; the witness-vs-interp rowdiff
+  probe is green (0/512); lz4-decode PROVES AND VERIFIES end-to-end with
+  tamper (487,412 B, 343.5 s) and joined the c3 battery (9 guests).

@@ -322,18 +322,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         } else if sels[11] != 0 {
             rs1v ^ rselt
         } else if sels[12] != 0 {
-            // KNOWN s1 GAP (disclosed 2026-10-18, core-4): s1's JAL-link
-            // constraint is the char-2 linear form rdv = pc XOR 4; the ISA
-            // (and interp) define rdv = pc + 4. They agree iff pc+4 does
-            // not carry past bit 2 (pc ≡ 0 mod 8). On JAL rows with
-            // pc ≡ 4 (mod 8) the honest witness MUST use the xor value to
-            // satisfy s1, so the regs write-value prior (bound to the true
-            // interp execution) is false — lz4-decode's honest prover fails
-            // at the mosaic (2 rows: j=94,242, pc=0x1018c) — and a forger
-            // could substitute the xor link for the true one (s1 accepts
-            // both traces). Fix spec (vm lead): a carry-bit aux column for
-            // the link addition (the tape S1c pattern) + the s1 tie-in.
-            (row.pc as u64) ^ 4
+            // JAL / JALR-COMMIT_SEL link = pc + 4, carried as the ROM
+            // constant in the row's imm field (set at virt build time with
+            // true integer arithmetic). Fixes the disclosed JAL-link gap:
+            // the old char-2 form (pc XOR 4) diverged from the ISA whenever
+            // pc+4 carried past bit 2 (pc ≡ 4 mod 8) — lz4 j=94,242.
+            imm
         } else if sels[13] != 0 {
             sum & !1
         } else if sels[14] != 0 {
@@ -373,7 +367,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             ldext_val,
             rec.shift_out,
             rs1v ^ rselt,
-            (row.pc as u64) ^ 4,
+            imm, // JAL / JALR-COMMIT_SEL link: the ROM constant pc+4
             sum & !1,
             32,
             ecin,

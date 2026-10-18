@@ -1052,24 +1052,23 @@ mod tests {
     fn c3_battery_erc20_transfer() {
         c3_guest_body("erc20-transfer", [0x77u8; 32]);
     }
+    #[test]
+    fn c3_battery_lz4_decode() {
+        c3_guest_body("lz4-decode", [0x88u8; 32]);
+    }
 }
 
 #[cfg(test)]
 mod lz4_rowdiff {
     use super::*;
 
-    /// KNOWN s1 GAP probe (core-4, 2026-10-18) — run with:
-    ///   cargo test -p mprove --lib lz4_regs_witness -- --nocapture --ignored
-    /// FAILS by design until the vm lead lands the JAL-link carry fix:
-    /// 2/512 lz4 rows (j=94,242; JAL at pc=0x1018c ≡ 4 mod 8) where the
-    /// s1-satisfying witness Rdv = pc XOR 4 = 0x10188 but the true interp
-    /// execution writes pc + 4 = 0x10190 (build_mem_witness follows the
-    /// interp). This value divergence is what falsifies the regs write
-    /// prior and kills lz4's honest prover at the mosaic batch round 0 —
-    /// NOT the earlier equal-length-split theory (disproven by DUP-DIAG:
-    /// no claim ever cites a duplicated (code,len) group).
+    /// JAL-LINK regression probe (core-4, 2026-10-18; GREEN since the fix):
+    /// the witness Rdv column must equal the interp's register-write values
+    /// on EVERY row. Caught the JAL-link gap (2/512 rows at pc ≡ 4 mod 8
+    /// where s1's old char-2 constraint forced rdv = pc XOR 4 against the
+    /// ISA's pc + 4); the fix carries the link as the ROM imm constant
+    /// (virt.rs) read by s2's out-mux W_12 (the LUI pattern).
     #[test]
-    #[ignore = "known s1 JAL-link gap; see docs/SOUNDNESS.md + the module comment in marith/trace.rs"]
     fn lz4_regs_witness_vs_sim_rowdiff() {
         let bytes = std::fs::read(
             std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
