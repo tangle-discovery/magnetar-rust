@@ -100,6 +100,9 @@ pub const AUX_OH_RAMR: u32 = 124;
 pub const AUX_OH_RAMW: u32 = 127;
 pub const AUX_INC_REGS: u32 = 122;
 pub const AUX_INC_RAM: u32 = 123;
+/// Tape-scan instance: increment-word code (own code — the (6+n) geometry
+/// is shared with the regs/ram increment tables).
+pub const AUX_INC_SCAN: u32 = 150;
 
 pub const REGS_A: usize = 6;
 pub const REGS_D: usize = 2;
