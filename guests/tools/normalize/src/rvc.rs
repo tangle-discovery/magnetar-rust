@@ -195,10 +195,6 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
                 match (f7, f3) {
                     (0x00, _) => Ok(()),
                     (0x20, 0) | (0x20, 5) => Ok(()), // SUB / SRA
-                    // Zbb complementing logic (XNOR/ORN/ANDN).
-                    (0x20, 4) | (0x20, 6) | (0x20, 7) => Ok(()),
-                    // Zbb register rotates (ROL/ROR).
-                    (0x30, 1) | (0x30, 5) => Ok(()),
                     _ => Err(format!("OP funct7={f7:#x} funct3={f3} is illegal")),
                 }
             }
@@ -208,7 +204,7 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
             match f3 {
                 0 => Ok(()),
                 1 if f7 == 0 => Ok(()),
-                5 if f7 == 0 || f7 == 0x20 || f7 == 0x30 => Ok(()),
+                5 if f7 == 0 || f7 == 0x20 => Ok(()),
                 _ => Err(format!("OP-IMM-32 funct3={f3} funct7={f7:#x} is illegal")),
             }
         }
@@ -227,7 +223,6 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
                 match (f7, f3) {
                     (0x00, _) => Ok(()),
                     (0x20, 0) | (0x20, 5) => Ok(()), // SUBW / SRAW
-                    (0x30, 1) | (0x30, 5) => Ok(()), // Zbb ROLW / RORW
                     _ => Err(format!("OP-32 funct7={f7:#x} funct3={f3} is illegal")),
                 }
             }

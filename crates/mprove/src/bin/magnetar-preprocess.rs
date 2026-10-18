@@ -38,6 +38,9 @@ fn main() -> ExitCode {
 fn run(program: &str, vk_path: &str) -> Result<(), String> {
     let bytes = std::fs::read(program).map_err(|e| format!("read {program}: {e}"))?;
     let prog = mvm::elf::load(&bytes).map_err(|e| format!("program: {e}"))?;
+    // STRICT RV64I (operator ruling 2026-10-18): reject any program whose
+    // PF_X words are not all base RV64I, instead of keying/proving it.
+    mprove::audit::strict_rv64i_gate(&prog)?;
     // Internal engine gate (mprove::engine): Construction 3 preprocess
     // commits ROM/RAM0 via Ligerito into the same 155-byte Vk; the audit
     // scheme emits the M1 Merkle vk. Flag surface unchanged either way.

@@ -267,16 +267,15 @@ impl Machine {
                         3 => (a < imm_i(w) as u64) as u64,
                         4 => a ^ imm_i(w) as u64,
                         7 => a & imm_i(w) as u64,
-                        1 => match w >> 26 {
-                            0 => a << sh,
-                            0x1a => (((a as u32) << sh) as u64), // Zba SLLI_UW
-                            _ => return Err(self.fault(cycle, "SLLI funct6 illegal")),
-                        },
+                        1 => {
+                            if (w >> 26) != 0 {
+                                return Err(self.fault(cycle, "SLLI funct6 illegal"));
+                            }
+                            a << sh
+                        }
                         5 => match w >> 26 {
                             0 => a >> sh,
                             0x10 => ((a as i64) >> sh) as u64,
-                            0x18 => a.rotate_right(sh), // Zbb RORI
-                            0x1a => a.swap_bytes(), // Zbb REV8 (RV64)
                             _ => return Err(self.fault(cycle, "SRLI/SRAI funct6 illegal")),
                         },
                         6 => {
@@ -301,15 +300,10 @@ impl Machine {
                         (0, 2) => ((a as i64) < (b as i64)) as u64,
                         (0, 3) => (a < b) as u64,
                         (0, 4) => a ^ b,
-                        (0x20, 4) => !(a ^ b),
                         (0, 5) => a >> sh,
                         (0x20, 5) => ((a as i64) >> sh) as u64,
                         (0, 6) => a | b,
-                        (0x20, 6) => a | !b,
                         (0, 7) => a & b,
-                        (0x20, 7) => a & !b,
-                        (0x30, 1) => a.rotate_left(sh),
-                        (0x30, 5) => a.rotate_right(sh),
                         _ => {
                             return Err(self.fault(cycle, format!("OP f7={f7:#x} f3={f3} (M?)")))
                         }
@@ -332,7 +326,6 @@ impl Machine {
                             match (w >> 25) & 0x7f {
                                 0 => sext(((a as u32) >> sh) as u64, 32),
                                 0x20 => sext((((a as u32) as i32 >> sh) as u32) as u64, 32),
-                                0x30 => sext((a as u32).rotate_right(sh) as u64, 32), // Zbb RORIW
                                 _ => return Err(self.fault(cycle, "SRLIW/SRAIW funct7 illegal")),
                             }
                         }
@@ -349,8 +342,6 @@ impl Machine {
                         (0, 1) => sext(((a as u32) << sh) as u64, 32),
                         (0, 5) => sext(((a as u32) >> sh) as u64, 32),
                         (0x20, 5) => sext((((a as u32) as i32 >> sh) as u32) as u64, 32),
-                        (0x30, 1) => sext((a as u32).rotate_left(b as u32 & 31) as u64, 32), // Zbb ROLW
-                        (0x30, 5) => sext((a as u32).rotate_right(b as u32 & 31) as u64, 32), // Zbb RORW
                         _ => {
                             return Err(self.fault(cycle, format!("OP-32 f7={f7:#x} f3={f3} (M32?)")))
                         }

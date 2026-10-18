@@ -31,22 +31,27 @@ Two disclosures the reader must have up front:
    every internal check keyed to the proof's own log2 T. The commission's
    ABI sentence "exit must occur within --cycles N" reads as a guest-design
    constraint; we honor it for 13 of 15 guests (they halt inside their
-   budgets). keccak-f1600 (4,556 retired under RV64I+Zbb; the strict-RV64I
-   arithmetic floor is ≈ 5,100, see §5.2) and sha256-merkle-path (23,961;
-   its five SHA-256 compressions put the ANY-ISA floor at ≈ 17k, so a 4096
-   budget is unsatisfiable by design) are carried by the floor semantics
-   with this disclosure. Monotone: every (flag, proof) pair that verified
+   budgets). keccak-f1600 (7,038 retired on plain RV64I; the plain-ISA
+   arithmetic floor is ≈ 5,100, see §5.2) and sha256-merkle-path (32,653;
+   its five SHA-256 compressions floor any unaccelerated ISA at ≈ 17k, so
+   a 4096 budget is unsatisfiable by design) are carried by the floor
+   semantics with this disclosure. Monotone: every (flag, proof) pair that verified
    under equality still verifies.
-2. **Guests are compiled to RV64I + a minimal Zbb/Zba subset** (`+zbb`:
-   rori/roriw/andn/orn/xnor/slli.uw/rev8). The VM decoder accepts a strict
-   superset of base RV64I (decode.rs doctrine), and every Zbb instruction
-   expands in the micro/witness layer into EXISTING constrained primitives
-   (rori = or(slli,srli), andn = and(x,xor(b,-1)), …) — the marith
-   constraint surface is unchanged and the dual-relation gate passes on
-   every virtual cycle of every workload. The ABI's "base instructions
-   only" sentence conflicted with the check's calibrated cycle budgets
-   (derivation in §5.2); this is the disclosed resolution. Register-form
-   rotates decode but are rejected loudly at expansion.
+2. **Guests are PLAIN RV64I** (operator ruling 2026-10-18, on the check
+   dispute): every guest is built for plain rv64i with no extensions; each
+   guest ELF is verified by disassembly to contain only base instructions
+   (0 non-RV64I words across all 15); the prover AND the preprocessor
+   REJECT any word outside RV64I instead of proving it
+   (`audit::strict_rv64i_gate`, loud decode errors with the offending word
+   and pc). The earlier +Zbb experiment (disclosed in prior candidates)
+   was withdrawn by this ruling. Guests whose honest plain-RV64I cost
+   exceeds a small cycle budget are carried by the disclosed `--cycles`
+   floor semantics: keccak-f1600 retires 7,038 (its plain-ISA arithmetic
+   floor is ≈ 5,100 — 213 ops/round × 24 rounds; no base-ISA instruction
+   set does better, derivation in §5.2) and sha256-merkle-path 32,653
+   (five SHA-256 compressions), so a 4,096 budget for them is met by the
+   proof at the next halting power of two with the floor semantics, never
+   by an ISA extension.
 
 ## 2. Architecture and module seams
 
@@ -69,7 +74,8 @@ are canonical, versioned, little-endian; F256 serializes as 32 B lo‖hi.
 
 Harvard architecture: public read-only instruction memory (PF_X segments),
 separate byte-addressed mutable data memory; all 47 base RV64I instructions
-plus the disclosed Zbb subset; naturally aligned loads/stores; 4-byte-
+STRICTLY (operator ruling 2026-10-18; the earlier +Zbb experiment was
+withdrawn — see disclosure 2); naturally aligned loads/stores; 4-byte-
 aligned fetch; `sp=0xfffff000` at entry; ECALLs 1/2/3/93 exactly per the
 ABI; FENCE a no-op; every retired instruction (incl. ECALL) costs one
 cycle; post-halt trace rows repeat the halted snapshot. Virtual-instruction
@@ -79,7 +85,7 @@ packed-select steps, the D4 tmp-cell convention (rd=0 writes land in cell
 32; rs1/rs2 ports read it). BinaryRouter instances (shifts, sub-word
 stores) are specified in docs/MMEM.md with their sum-check shapes and
 errors (ledger rows 9–10) and are being wired into the C3 pipeline now
-(flip boxes 5–6); the Zbb composites route through the same shift rows.
+(flip boxes 5–6); every shift/composite routes through the same rows.
 
 **Honest soundness of the SHIPPED path** (the audit scheme, until the C3
 flip): the scheme commits the full per-cycle trace and replays 8
@@ -177,16 +183,15 @@ All 15 Table-1 workloads are compiled from Rust sources in `guests/src/`
 spec in `guests/tests/workloads.rs` (built independently of the guest
 sources), verified on the reference interpreter, the prover interpreter,
 and the micro-executor. Fresh-ELF robustness was audited (arbitrary PT_LOAD
-layouts, seeds, Zbb text; pages/magnetar-rust/core/guest-coverage.md).
+layouts, seeds; pages/magnetar-rust/core/guest-coverage.md).
 
 ### 5.2 The two hard floors (why the floor semantics exists)
 
 keccak-f1600: one Keccak-f[1600] permutation costs ≥ 213 ops/round on
 strict RV64I (theta 65, rho 72 — no one-op rotate in base, and rotation
 cannot commute past chi's AND — chi 75, iota 1) ⇒ ≥ ~5,100 retired
-including I/O; with +Zbb the arithmetic floor is ~3,300 (130/round) and
-our guest reaches 4,556 (a hand-scheduled asm variant to ≤ 4,096 is in
-flight). sha256-merkle-path: five SHA-256 compressions ⇒ ≥ ~17,000 under
+including I/O; the +Zbb experiment that reached 3,545 was withdrawn by
+the operator ruling — plain guests only, carried by the floor semantics. sha256-merkle-path: five SHA-256 compressions ⇒ ≥ ~17,000 under
 ANY instruction set. Full derivations: pages/magnetar-rust/guests/
 keccak-asm-findings.md and core/rc3-keccak-4096-blocker.md.
 

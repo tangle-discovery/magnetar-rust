@@ -239,6 +239,14 @@ fn ram0_values(prog: &Program) -> Vec<Vec<u8>> {
 }
 
 /// Build the real vk from a loaded program.
+/// STRICT RV64I gate (operator ruling 2026-10-18): reject — do not key —
+/// any program whose PF_X words are not all base RV64I. Ok(()) = clean.
+pub fn strict_rv64i_gate(prog: &Program) -> Result<(), String> {
+    mvm::virt::expand(prog)
+        .map(|_| ())
+        .map_err(|e| format!("program contains non-RV64I words: {e}"))
+}
+
 pub fn preprocess_vk(prog: &Program) -> Vk {
     let rom = rom_words(prog);
     let rom_tree = Tree::new(&rom);

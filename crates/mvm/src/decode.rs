@@ -33,6 +33,11 @@
 //! listing, so a prover built against this decoder accepts every hidden
 //! conforming ELF.
 //!
+//! STRICT RV64I ONLY (operator ruling 2026-10-18): every non-base word —
+//! including all Zbb/Zba encodings — is rejected loudly. The delivered
+//! guests are built for plain rv64i with no extensions, and the prover and
+//! preprocessor reject (rather than prove) any word outside the base set.
+//!
 //! ## Rejections (loud, with the offending word)
 //!
 //! Any opcode not listed above; any funct3/funct6/funct7 not in the base
@@ -112,27 +117,6 @@ pub enum Inst {
     Sllw { rd: u8, rs1: u8, rs2: u8 },
     Srlw { rd: u8, rs1: u8, rs2: u8 },
     Sraw { rd: u8, rs1: u8, rs2: u8 },
-    // Zbb subset (superset-acceptance doctrine, decision record
-    // pages/magnetar-rust/guests/zbb-decision.md): immediate rotates and
-    // three-input logic that rustc emits for +zbb codegen. Register-form
-    // rotates decode but the expansion layer rejects them (guests use
-    // immediate forms; hidden conforming ELFs are base RV64I and cannot
-    // contain any Zbb encoding).
-    Rol { rd: u8, rs1: u8, rs2: u8 },
-    Ror { rd: u8, rs1: u8, rs2: u8 },
-    Rolw { rd: u8, rs1: u8, rs2: u8 },
-    Rorw { rd: u8, rs1: u8, rs2: u8 },
-    Andn { rd: u8, rs1: u8, rs2: u8 },
-    Orn { rd: u8, rs1: u8, rs2: u8 },
-    Xnor { rd: u8, rs1: u8, rs2: u8 },
-    // Zbb immediate rotate: shamt is the full 6-bit (64-bit) / 5-bit (W) amount.
-    Rori { rd: u8, rs1: u8, shamt: u8 },
-    Roriw { rd: u8, rs1: u8, shamt: u8 },
-    // Zba SLLI_UW (rustc emits it for u32 shifts under +zbb codegen):
-    // zero-extend(low32(rs1) << shamt).
-    SlliUw { rd: u8, rs1: u8, shamt: u8 },
-    // Zbb REV8 (opcode 0x13, f3=5, imm12 0x6b8 in RV64): byte-reverse.
-    Rev8 { rd: u8, rs1: u8 },
     // Misc / system.
     Fence,
     Ecall,
@@ -279,20 +263,14 @@ pub fn decode(w: u32) -> Result<Inst, String> {
                 6 => Inst::Ori { rd: d, rs1: r1, imm: imm_i32(w) },
                 7 => Inst::Andi { rd: d, rs1: r1, imm: imm_i32(w) },
                 1 => {
-                    match funct6(w) {
-                        0 => Inst::Slli { rd: d, rs1: r1, shamt: shamt6(w) },
-                        // Zba SLLI_UW: zero-extend(low32(rs1) << shamt).
-                        0b011010 => Inst::SlliUw { rd: d, rs1: r1, shamt: shamt6(w) },
-                        _ => return Err(bad(w, "SLLI funct6 != 0 (or non-RV64 shamt)")),
+                    if funct6(w) != 0 {
+                        return Err(bad(w, "SLLI funct6 != 0 (or non-RV64 shamt)"));
                     }
+                    Inst::Slli { rd: d, rs1: r1, shamt: shamt6(w) }
                 }
                 5 => match funct6(w) {
                     0 => Inst::Srli { rd: d, rs1: r1, shamt: shamt6(w) },
                     0b010000 => Inst::Srai { rd: d, rs1: r1, shamt: shamt6(w) },
-                    // Zbb RORI: funct6 011000, 6-bit shamt (64-bit rotate right).
-                    0b011000 => Inst::Rori { rd: d, rs1: r1, shamt: shamt6(w) },
-                    // Zbb REV8 (RV64 imm12 0x6b8 = funct6 011010, shamt 111000).
-                    0b011010 => Inst::Rev8 { rd: d, rs1: r1 },
                     _ => return Err(bad(w, "SRLI/SRAI funct6 reserved")),
                 },
                 _ => unreachable!(),
@@ -300,16 +278,6 @@ pub fn decode(w: u32) -> Result<Inst, String> {
         }
         0x33 => {
             let (d, r1, r2) = (rd(w), rs1(w), rs2(w));
-            // Zbb rotates (f7 0110000) and complementing logic (f7 0100000
-            // at the AND/OR/XOR positions) decode under the superset
-            // doctrine; everything else outside the base set is rejected.
-            if f7 == 0b0110000 {
-                return match f3 {
-                    1 => Ok(Inst::Rol { rd: d, rs1: r1, rs2: r2 }),
-                    5 => Ok(Inst::Ror { rd: d, rs1: r1, rs2: r2 }),
-                    _ => Err(bad(w, "OP Zbb-rotate funct3 not ROL/ROR")),
-                };
-            }
             if f7 != 0 && f7 != 0b0100000 {
                 return Err(bad(w, "OP funct7 not in base set (M-extension is rejected)"));
             }
@@ -320,13 +288,10 @@ pub fn decode(w: u32) -> Result<Inst, String> {
                 (2, 0) => Inst::Slt { rd: d, rs1: r1, rs2: r2 },
                 (3, 0) => Inst::Sltu { rd: d, rs1: r1, rs2: r2 },
                 (4, 0) => Inst::Xor { rd: d, rs1: r1, rs2: r2 },
-                (4, 0b0100000) => Inst::Xnor { rd: d, rs1: r1, rs2: r2 },
                 (5, 0) => Inst::Srl { rd: d, rs1: r1, rs2: r2 },
                 (5, 0b0100000) => Inst::Sra { rd: d, rs1: r1, rs2: r2 },
                 (6, 0) => Inst::Or { rd: d, rs1: r1, rs2: r2 },
-                (6, 0b0100000) => Inst::Orn { rd: d, rs1: r1, rs2: r2 },
                 (7, 0) => Inst::And { rd: d, rs1: r1, rs2: r2 },
-                (7, 0b0100000) => Inst::Andn { rd: d, rs1: r1, rs2: r2 },
                 _ => return Err(bad(w, "OP SUB/SRA funct7 only valid for ADD/SRL positions")),
             }
         }
@@ -343,8 +308,6 @@ pub fn decode(w: u32) -> Result<Inst, String> {
                 5 => match f7 {
                     0 => Inst::Srliw { rd: d, rs1: r1, imm: imm_i32(w) },
                     0b0100000 => Inst::Sraiw { rd: d, rs1: r1, imm: imm_i32(w) },
-                    // Zbb RORIW: imm[11:5] = 0110000, 5-bit shamt.
-                    0b0110000 => Inst::Roriw { rd: d, rs1: r1, shamt: (w >> 20) as u8 & 0x1f },
                     _ => return Err(bad(w, "SRLIW/SRAIW imm[11:5] reserved (shamt bit 6 set)")),
                 },
                 _ => return Err(bad(w, "OP-IMM-32 funct3 not in base set")),
@@ -352,14 +315,6 @@ pub fn decode(w: u32) -> Result<Inst, String> {
         }
         0x3b => {
             let (d, r1, r2) = (rd(w), rs1(w), rs2(w));
-            // Zbb W-rotates (f7 0110000).
-            if f7 == 0b0110000 {
-                return match f3 {
-                    1 => Ok(Inst::Rolw { rd: d, rs1: r1, rs2: r2 }),
-                    5 => Ok(Inst::Rorw { rd: d, rs1: r1, rs2: r2 }),
-                    _ => Err(bad(w, "OP-32 Zbb-rotate funct3 not ROLW/RORW")),
-                };
-            }
             if f7 != 0 && f7 != 0b0100000 {
                 return Err(bad(w, "OP-32 funct7 not in base set (M-extension W ops rejected)"));
             }
