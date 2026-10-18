@@ -427,6 +427,12 @@ pub fn shift_stage_prove(
             } else {
                 let (k, m) = decode_lanes(lanes[j]);
                 let out = mmem::router::apply_shift(k, m, src_words[j]);
+                if out != shift_outs[j] {
+                    eprintln!(
+                        "SHIFTDBG j={j} lanes=({:#06x},{:#06x}) kind={k:?} m={m} src={:#018x} apply={:#018x} seg={:#018x}",
+                        lanes[j].0, lanes[j].1, src_words[j], out, shift_outs[j]
+                    );
+                }
                 assert_eq!(out, shift_outs[j], "apply_shift != ShiftOut segment at cycle {j}");
                 Some((k as usize, m))
             }
