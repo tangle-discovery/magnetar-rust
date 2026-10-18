@@ -22,7 +22,7 @@ equals the achieved total; if < 120, say so there and here.
 | 10 | BinaryRouter sub-word stores | K | 12 + n = 32 | 6 | (9·2 + 3·4 + 6n)/\|K\| = 150/\|K\| | §5.4; explicit-a eq-binding form (docs/MMEM.md §4.2) |
 | 11 | BinaryShout bytecode | K | (d+1)=5 point-instances × (a+n)=36 | 5 | 5·36·5/\|K\| = 900/\|K\| | §4.4, Lemma 2.1; α0 forces exact-one with ∆⋆ |
 | 12 | MosaicPCS batch | K | ℓ (G width) | 2 | 2ℓ/2^128 + Nc/2^128 (S-Z total degree); sharp: (2ℓ+1)/2^128 | §5.2 + pcs-design §7 |
-| 13 | Ring switching | K→packed | ℓ′ = ℓ−7 | 2 | (2ℓ′+2)/2^128 | [2024/504] §1.3; pcs-design §6 |
+| 13 | Ring switching | K→packed | ℓ′ = ℓ−7 (F128); ℓ′ = ℓ−8 under the landed D6 F256 composition (d = 8 pair packing, pcs-design §9) | 2 | (2ℓ′+2)/2^128; /2^256 per D6 | [2024/504] §1.3; pcs-design §6, §9 |
 | 14 | Ligerito evaluation argument | K | μ0 rounds (deg 2) | 2 | (2μ0 + S(R+1) + R + 2)/2^128 | pcs-design §5; [2025/1187] via Ligerito.jl |
 | 15 | Ligerito proximity/binding (queries) | RS over K, rate 1/4 | S per level, R+1 levels | — | (R+1)·4^−S + (R+1)·S·2^−128 | RS d = N−k+1 (classical, PROVEN); SHA-256 CR |
 | 16 | Fiat–Shamir (QROM) multiplier | — | ≤ N_ch draws | — | multiplier ≤ N_ch ≤ 3μ0+128+S(R+1) = 225 at n=17 | pcs-design §4 (count below) |
@@ -264,10 +264,17 @@ PCS rows under F256 challenges, S = 64, actual params.rs schedules (R <= 1 at
 EVERY n <= 24: single level for n <= 18, [(mu0,6),(mu-3..5,3..)] two levels for
 n >= 19 — not the R+1 = 4..6 assumed in the draft above):
 
-- Rows 12-14 field terms at the worst registry size (l = 31, l' = 24, mu0 = 18,
-  S = 64, R = 1): 2l/2^256 + (2l'+2)/2^256 + (2*mu0 + S(R+1) + R + 2)/2^256
-  = (62 + 50 + 164)/2^256 <= 2^-248.5. NEGLIGIBLE (Schwartz-Zippel over F256,
-  PROVEN).
+- Rows 12-14 field terms at the worst registry size (l = 31, mu0 = 18,
+  S = 64, R = 1), as LANDED (pcs-design §9: the ring switch packs d = 8, so
+  its sum-check runs l' = l - 8 = 23 rounds, not l - 7 = 24; the terminal
+  pair fold is the exact selection identity c = 1 + tau/MU, A = tau/MU and
+  adds NO challenge):
+  2l/2^256 + (2l'+2)/2^256 + (2*mu0 + S(R+1) + R + 2)/2^256
+  = (62 + 48 + 167)/2^256 = 277/2^256 <= 2^-247.9. NEGLIGIBLE
+  (Schwartz-Zippel over F256, PROVEN). [Pre-landing recompute of the same
+  formula gave (62 + 50 + 164)/2^256 and quoted "<= 2^-248.5" — the exponent
+  there was a rounding slip: 276/2^256 = 2^-247.89; the landed numbers are
+  strictly smaller and equally negligible.]
 - Row 15 RS proximity: field-size INDEPENDENT (classical MDS distance of
   RS(N=4*2^mu, k=2^mu) over any 4*2^mu distinct points; codeword ENTRIES stay
   F128-valued — only the check weights moved to F256): error < (R+1)*4^-S
@@ -282,7 +289,7 @@ n >= 19 — not the R+1 = 4..6 assumed in the draft above):
   treats every opened row as an independent collision lottery against the
   fixed tree; the tree is committed before any query).
 - **PCS stack total (D6): ROM framing ~2^-127 + negligible = ~2^-126.9;
-  CR-only framing <= 2^-127 + 2^-120.99 + 2^-248.5 = 2^-120.98.** Both clear
+  CR-only framing <= 2^-127 + 2^-120.99 + 2^-247.9 = 2^-120.98.** Both clear
   2^-120 with PROVEN bounds only. No term in the D6 escalation is conjectural:
   the F256 move changes only Schwartz-Zippel fields (classical) and leaves the
   RS distance and Merkle statements on the same assumptions as the F128

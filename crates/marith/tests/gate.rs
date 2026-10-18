@@ -1,8 +1,9 @@
 //! THE ARITHMETIZATION GATE (task item 6): for real conformance programs,
 //! run the micro-executor → Trace → assert for EVERY cycle row j:
 //!   (A1 z_j)◦(B1 z_j) == C1 z_j over F2   and   (A2 z_j)◦(B2 z_j) == C2 z_j
-//! over K (kfield), including the Remark-4 next rows between consecutive
-//! rows. Failures print cycle index, micro_pc, and the constraint id+name.
+//! over K (kfield), plus the v2.1 state-tape invariants between consecutive
+//! rows (chain out[j] = in[j+1], inc = in⊕out, final halted). Failures print
+//! cycle index, micro_pc, and the constraint id+name.
 
 use marith::cols::Cols;
 use marith::layout::Layout;

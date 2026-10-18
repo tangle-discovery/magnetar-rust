@@ -1,14 +1,17 @@
-//! Construction 3 protocol assembly (STEP B skeleton).
+//! Construction 3 protocol assembly (STEP B).
 //!
 //! Pipeline: ELF → micro-execution records → marith trace → dual SIMD R1CS →
 //! Virtual Spartan → per-segment claims in the ledger → (stages C/D land in
 //! memstages.rs) → MosaicPCS + ONE PCS eval argument.
 //!
-//! BLOCKED PIECES (pages/magnetar-rust/core/questions.md Q2/Q3): marith's
-//! SparseR1cs still emits Remark-4 next_rows and pre-v2.2 contiguous z with
-//! boundary-constant columns. Until the vm team lands the v2.1/v2.2 revision,
-//! `convert_marith` REJECTS such relations rather than silently dropping
-//! constraints — that rejection is the soundness gate for the whole engine.
+//! v2.1/v2.2 soundness gate: marith's relations must carry NO Remark-4
+//! next_rows (cross-cycle structure belongs to the memory-argument stages:
+//! state tape, register/RAM arguments) and NO boundary-constant column
+//! references (z = w | 1 | x exactly; boundary constants bind through the
+//! public boundary forms). The revision landed (marith state-tape
+//! conversion): s1 and s2 are gate-clean, and `convert_marith` accepts both.
+//! The rejection below is retained verbatim — it is the soundness gate for
+//! any future relation regression.
 
 use mfield::tower256::F256;
 use mfield::K;
@@ -228,11 +231,101 @@ mod tests {
         let v2 = v22_violations(&dual.s2.mats, &zc);
         assert_eq!(v1, (0, 0), "s1 must be v2.1/v2.2-clean");
         assert_eq!(v2, (0, 0), "s2 must be v2.1/v2.2-clean");
+        assert!(dual.s1.mats.next_rows.is_empty(), "raw s1 must carry no next_rows");
         assert!(convert_marith(&s1w, &zc).is_ok(), "s1 must convert");
         assert!(convert_marith(&dual.s2.mats, &zc).is_ok(), "s2 must convert");
         let (_, seg, w) = build_dual_relation(dual.layout.a_rom, dual.log_t).expect("full dual");
         assert!(w > 0);
         assert!(seg.log_cols() > 0);
+    }
+
+    #[test]
+    fn gate_rejects_next_rows_and_bc_refs() {
+        // The REJECTION side of the soundness gate: a relation carrying a
+        // Remark-4 next_row or a boundary-constant column reference must be
+        // counted by v22_violations and REFUSED by convert_marith — never
+        // silently dropped or padded away.
+        use marith::r1cs::{R1csRow, SparseR1cs, ZCols};
+        let w_cols = 512u32;
+        let zc = ZCols::new(6, w_cols as u64);
+        let x_end = zc.x0 + marith::layout::Layout::PUBLIC_INPUT_BITS;
+        // Dirty 1: one next_row (Remark-4 chaining row).
+        let nexty = SparseR1cs {
+            rows: vec![R1csRow {
+                id: 1,
+                a: vec![(0, 1u128)],
+                b: vec![(zc.one, 1)],
+                c: vec![(1, 1)],
+            }],
+            next_rows: vec![R1csRow {
+                id: 2,
+                a: vec![(0, 1u128)],
+                b: vec![(zc.one, 1)],
+                c: vec![(1, 1)],
+            }],
+        };
+        assert_eq!(v22_violations(&nexty, &zc), (1, 0));
+        let err = convert_marith(&nexty, &zc).expect_err("next_rows must be refused");
+        assert!(err.contains("next_rows"), "error names next_rows: {err}");
+        // Dirty 2: a bc-column reference (column at/after x_end).
+        let bcy = SparseR1cs {
+            rows: vec![R1csRow {
+                id: 1,
+                a: vec![(0, 1u128)],
+                b: vec![(x_end, 1)],
+                c: vec![(1, 1)],
+            }],
+            next_rows: vec![],
+        };
+        assert_eq!(v22_violations(&bcy, &zc), (0, 1));
+        let err = convert_marith(&bcy, &zc).expect_err("bc refs must be refused");
+        assert!(err.contains("boundary-constant"), "error names bc: {err}");
+        // And build_dual_relation could never have returned them: it errs on
+        // any nonzero count (same check, public-parameter path).
+    }
+
+    #[test]
+    fn bin_relation_is_full_s1() {
+        // The Construction-3 bin relation must be the CONVERTED s1 — every
+        // s1 constraint row present (nothing dropped), never the empty 0=0
+        // padding relation. Compare distinct nonzero rows per matrix.
+        let prog = load_fibonacci();
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
+        let bin = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
+        let nz_rows = |r: &mspartan::r1cs::R1cs| {
+            let mut s = std::collections::BTreeSet::new();
+            for m in [r.mat(mspartan::r1cs::Mat::A), r.mat(mspartan::r1cs::Mat::B), r.mat(mspartan::r1cs::Mat::C)] {
+                s.extend(m.entries.iter().map(|&(row, _, _)| row));
+            }
+            s.len()
+        };
+        let s1_rows = dual.s1.mats.rows.len();
+        assert!(s1_rows > 0, "s1 has constraint rows");
+        assert!(nz_rows(&bin) > 0, "bin relation is non-empty");
+        // Every s1 row survives conversion (nothing dropped; every row has a
+        // non-empty A side by construction, so union(a,b,c) covers all rows).
+        assert_eq!(nz_rows(&bin), s1_rows, "all s1 rows converted into bin");
+        // The assembled dual keeps it: bin non-empty, same shape as fld.
+        let (dd, _, _) = build_dual_relation(dual.layout.a_rom, dual.log_t).expect("dual rel");
+        assert_eq!(nz_rows(&dd.bin.base), s1_rows, "VS bin carries all s1 rows");
+        assert_eq!(
+            nz_rows(&dd.fld.base),
+            dual.s2.mats.rows.len(),
+            "VS fld carries all s2 rows"
+        );
+        eprintln!(
+            "dual relation: a_rom={} log_t={} total_cols={} | s1 rows={} (next={}) -> bin nnz_rows={} m={} | s2 rows={} -> fld m={}",
+            dual.layout.a_rom,
+            dual.log_t,
+            dual.layout.total_cols(),
+            s1_rows,
+            dual.s1.mats.next_rows.len(),
+            nz_rows(&dd.bin.base),
+            dd.bin.base.m(),
+            dual.s2.mats.rows.len(),
+            dd.fld.base.m()
+        );
     }
 
     #[test]
@@ -277,11 +370,13 @@ mod tests {
 
 
 // ===========================================================================
-// STEP B: Virtual Spartan assembly over the real dual system (largest sound
-// subset). Today: bin relation = the empty 0=0 relation (s1 blocked by Q2/Q3,
-// see v22_violations), fld relation = converted s2 (gate-clean, satisfied by
-// the real witness — see tests). When the vm team lands the v2.1/v2.2 marith
-// revision, build_dual_relation() is the single switch to widen the subset.
+// STEP B: Virtual Spartan assembly over the FULL dual system. Since the
+// marith v2.1/v2.2 revision landed, bin = converted s1 (the GF(2)-side
+// relation — no next_rows, no bc refs; gate-checked in build_dual_relation)
+// and fld = converted s2. build_dual_relation ERRS on any violation rather
+// than degrading to a subset, so the bin relation can never silently become
+// an empty 0=0 again (pinned by tests: gate_rejects_* and
+// bin_relation_is_full_s1).
 // ===========================================================================
 
 use crate::ledger::{ClaimLedger, Stage};
@@ -379,15 +474,6 @@ fn x_row(input32: &[u8; 32], x_vars: usize) -> Vec<K> {
         x[j] = K((b & 1) as u128);
     }
     x
-}
-
-/// The zero 0=0 relation with the same shape as `shape_of` (all matrices
-/// empty at m×m). Soundness-neutral padding relation.
-fn empty_relation_like(shape_of: &mspartan::r1cs::R1cs) -> mspartan::r1cs::R1cs {
-    let m = 1usize << shape_of.log_m;
-    let z = mspartan::r1cs::SparseMat::zero(m, m);
-    mspartan::r1cs::R1cs::new(z.clone(), z.clone(), z, shape_of.w_vars, shape_of.x_vars)
-        .expect("zero relation is well-formed")
 }
 
 /// Build the dual relation (bin, fld) from public parameters ONLY — used by
@@ -611,6 +697,15 @@ mod vs_tests {
         mvm::elf::load(&bytes).expect("load")
     }
 
+    fn load_hot_cell() -> mvm::elf::Program {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/committed/hot-cell-increment.elf"),
+        )
+        .expect("committed hot-cell-increment.elf");
+        mvm::elf::load(&bytes).expect("load")
+    }
+
     #[test]
     fn dual_sats_over_real_witness() {
         let prog = load_fib();
@@ -622,6 +717,28 @@ mod vs_tests {
         let t = dual.w_bits.len();
         let x = x_row(&[0u8; 32], w_vars - 1);
         for row in 0..t {
+            let mut w = vec![K::ZERO; w_vars];
+            for (j, &b) in dual.w_bits[row].iter().enumerate() {
+                w[j] = K((b & 1) as u128);
+            }
+            assert!(r1cs.sat(&w, &x), "s2 violated at trace row {row}");
+            assert!(r1.sat(&w, &x), "s1 violated at trace row {row}");
+        }
+    }
+
+    #[test]
+    fn dual_sats_over_real_witness_hot_cell() {
+        // Second committed guest: both converted relations satisfied by the
+        // real witness on a load/store-heavy trace (not just fibonacci's
+        // ALU/branch profile).
+        let prog = load_hot_cell();
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
+        let r1 = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
+        let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
+        let w_vars = zc.w as usize;
+        let x = x_row(&[0u8; 32], w_vars - 1);
+        for row in 0..dual.w_bits.len() {
             let mut w = vec![K::ZERO; w_vars];
             for (j, &b) in dual.w_bits[row].iter().enumerate() {
                 w[j] = K((b & 1) as u128);

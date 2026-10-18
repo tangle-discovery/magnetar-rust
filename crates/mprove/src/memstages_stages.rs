@@ -2286,7 +2286,7 @@ pub fn shout_stage_verify(
 use mpcs::commit::{commit, LigeritoParams};
 use mpcs::evalarg::{verify as eval_verify, LigeritoProof, LigeritoProver};
 use mpcs::mosaic::{self, MosaicLayout};
-use mpcs::ringswitch::{check_ringswitch, pack_bits, prove_ringswitch_with_rho, RingSwitchProof};
+use mpcs::ringswitch::{check_ringswitch, pack_bits, prove_ringswitch_with_eval, RingSwitchProof};
 
 /// P_G needs ≥ 2^6 K-elements for the Ligerito eval-arg: l ≥ 13, and the
 /// layout must fit Σ 2^{l_i} ≤ 2^l.
@@ -2382,23 +2382,23 @@ pub fn mosaic_stage_prove(
     let (cm_g, matrix) = commit(&packed, &g_params);
 
     tr.absorb_bytes(dom::MOSAIC, &cm_g);
-    let claims: Vec<(usize, Vec<FK>, FK)> = components
+    let claims: Vec<(usize, Vec<F256>, F256)> = components
         .iter()
         .enumerate()
-        .map(|(i, c)| (i, c.point.iter().map(|&x| FK(x)).collect(), FK(c.value)))
+        .map(|(i, c)| (i, c.point.iter().map(|&x| F256::from_k(FK(x))).collect(), F256::from_k(FK(c.value))))
         .collect();
     for (i, r, v) in &claims {
         tr.absorb_u32(dom::MOSAIC, *i as u32);
-        tr.absorb_fields(dom::MOSAIC, r);
-        tr.absorb_field(dom::MOSAIC, *v);
+        for x in r {
+            tr.absorb_field256(dom::MOSAIC, *x);
+        }
+        tr.absorb_field256(dom::MOSAIC, *v);
     }
     let batch = mosaic::prove_batch(tr, &layout, &g_bits, &claims);
-    let (rs, rho) = prove_ringswitch_with_rho(tr, &g_bits, &batch.r_G, batch.v_G);
-    tr.absorb_fields(dom::PCS, &rho);
+    let (rs, r_eval, v_eval) =
+        prove_ringswitch_with_eval(tr, &g_bits, &batch.r_G, batch.v_G);
     let mut prover = LigeritoProver::with_matrix(g_params, packed, matrix);
-    eprintln!("DBG eval_g open (l bits)");
-    let eval_g = prover.open(tr, &rho, rs.final_value);
-    eprintln!("DBG eval_g ok");
+    let eval_g = prover.open(tr, &r_eval, v_eval);
 
     // ROM / RAM0 openings.
     let rom_claims = ctx
@@ -2411,11 +2411,9 @@ pub fn mosaic_stage_prove(
         let pt = pad_point(point, public.rom_log_len);
         absorb_flds(tr, dom::ROM, &pt);
         absorb_fld(tr, dom::ROM, *value);
-        let pt_k: Vec<FK> = pt.iter().map(|&x| FK(x)).collect();
-        eprintln!("DBG rom open");
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
         let mut p = LigeritoProver::new(public.rom_params.clone(), tables.rom.clone());
-        let pf = p.open(tr, &pt_k, FK(*value));
-        eprintln!("DBG rom ok");
+        let pf = p.open(tr, &pt_k, F256::from_k(FK(*value)));
         eval_rom.push((pt, *value, pf));
     }
     let ram0_claims = ctx
@@ -2428,14 +2426,9 @@ pub fn mosaic_stage_prove(
         let pt = pad_point(point, public.ram0_log_len);
         absorb_flds(tr, dom::RAM0, &pt);
         absorb_fld(tr, dom::RAM0, *value);
-        let pt_k: Vec<FK> = pt.iter().map(|&x| FK(x)).collect();
-        eprintln!("DBG ram0 open pt={:?} val={:x} mle={:x} tablen={}",
-            pt.iter().map(|x| x & 0xf).collect::<Vec<_>>(), *value & 0xff,
-            mpoly::mle_eval(&tables.ram0, &pt.iter().map(|&x| mfield::K(x)).collect::<Vec<_>>()).0 & 0xff,
-            tables.ram0.len());
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
         let mut p = LigeritoProver::new(public.ram0_params.clone(), tables.ram0.clone());
-        let pf = p.open(tr, &pt_k, FK(*value));
-        eprintln!("DBG ram0 ok");
+        let pf = p.open(tr, &pt_k, F256::from_k(FK(*value)));
         eval_ram0.push((pt, *value, pf));
     }
 
@@ -2478,27 +2471,27 @@ pub fn mosaic_stage_verify(
     let log_lens: Vec<usize> = proof.comp_points.iter().map(|p| p.len()).collect();
     let l = mosaic_log_len(&log_lens);
     let layout = MosaicLayout::with_log_len(&log_lens, l).map_err(|e| e)?;
-    let claims: Vec<(usize, Vec<FK>, FK)> = proof
+    let claims: Vec<(usize, Vec<F256>, F256)> = proof
         .comp_points
         .iter()
         .zip(proof.comp_values.iter())
         .enumerate()
-        .map(|(i, (p, v))| (i, p.iter().map(|&x| FK(x)).collect(), FK(*v)))
+        .map(|(i, (p, v))| (i, p.iter().map(|&x| F256::from_k(FK(x))).collect(), F256::from_k(FK(*v))))
         .collect();
     tr.absorb_bytes(dom::MOSAIC, &cm_g);
     for (i, r, v) in &claims {
         tr.absorb_u32(dom::MOSAIC, *i as u32);
-        tr.absorb_fields(dom::MOSAIC, r);
-        tr.absorb_field(dom::MOSAIC, *v);
+        for x in r {
+            tr.absorb_field256(dom::MOSAIC, *x);
+        }
+        tr.absorb_field256(dom::MOSAIC, *v);
     }
     mosaic::verify_batch(tr, &layout, &claims, &proof.batch.round_msgs, proof.batch.v_G)
         .map_err(|e| format!("mosaic batch: {e}"))?;
-    let (rho, vstar) = check_ringswitch(tr, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
+    let (r_eval, v_eval) = check_ringswitch(tr, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
         .map_err(|e| format!("ringswitch: {e}"))?;
-    let rho_u: Vec<K> = rho.iter().map(|&x| x.0).collect();
-    absorb_flds(tr, dom::PCS, &rho_u);
     let g_params = toy_commit_params(1usize << (l - 7));
-    if !eval_verify(&g_params, &cm_g, &rho, vstar, &proof.eval_g, tr) {
+    if !eval_verify(&g_params, &cm_g, &r_eval, v_eval, &proof.eval_g, tr) {
         return Err("P_G evaluation argument rejected".into());
     }
 
@@ -2517,8 +2510,8 @@ pub fn mosaic_stage_verify(
         }
         absorb_flds(tr, dom::ROM, pt);
         absorb_fld(tr, dom::ROM, *v);
-        let pt_k: Vec<FK> = pt.iter().map(|&x| FK(x)).collect();
-        if !eval_verify(&public.rom_params, &public.cm_rom, &pt_k, FK(*v), pf, tr) {
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        if !eval_verify(&public.rom_params, &public.cm_rom, &pt_k, F256::from_k(FK(*v)), pf, tr) {
             return Err("ROM opening rejected".into());
         }
     }
@@ -2536,8 +2529,8 @@ pub fn mosaic_stage_verify(
         }
         absorb_flds(tr, dom::RAM0, pt);
         absorb_fld(tr, dom::RAM0, *v);
-        let pt_k: Vec<FK> = pt.iter().map(|&x| FK(x)).collect();
-        if !eval_verify(&public.ram0_params, &public.cm_ram0, &pt_k, FK(*v), pf, tr) {
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        if !eval_verify(&public.ram0_params, &public.cm_ram0, &pt_k, F256::from_k(FK(*v)), pf, tr) {
             return Err("RAM0 opening rejected".into());
         }
     }
@@ -2797,6 +2790,21 @@ impl ShoutStageProof {
     }
 }
 
+/// Both limbs of an F256 as flat u128 words (tamper-sweep granularity: one
+/// limb per step; every byte of the canonical serialization is covered since
+/// each limb flip changes canonical bytes).
+fn f256_words(x: F256) -> [K; 2] {
+    [x.lo.0, x.hi.0]
+}
+
+fn flip_f256_limb(x: &mut F256, limb: usize) {
+    if limb % 2 == 0 {
+        x.lo = FK(x.lo.0 ^ 1);
+    } else {
+        x.hi = FK(x.hi.0 ^ (1 << 100));
+    }
+}
+
 impl MosaicStageProof {
     pub fn messages(&self) -> Vec<K> {
         let mut v = Vec::new();
@@ -2805,16 +2813,21 @@ impl MosaicStageProof {
         }
         v.extend(self.comp_values.clone());
         for m in &self.batch.round_msgs {
-            v.extend(m.iter().map(|&x| x.0));
+            v.extend(m.iter().flat_map(|&x| f256_words(x)));
         }
-        v.push(self.batch.v_G.0);
-        v.extend(self.rs.s.iter().map(|&x| x.0));
+        v.extend(f256_words(self.batch.v_G));
+        v.extend(self.rs.s.iter().flat_map(|&x| f256_words(x)));
         for r in &self.rs.rounds {
-            v.extend(r.iter().map(|&x| x.0));
+            v.extend(r.iter().flat_map(|&x| f256_words(x)));
         }
-        v.push(self.rs.final_value.0);
-        v.extend(self.eval_g.rounds.iter().flat_map(|r| r.iter().map(|&x| x.0)));
-        v.push(self.eval_g.w.0);
+        v.extend(f256_words(self.rs.final_value));
+        v.extend(
+            self.eval_g
+                .rounds
+                .iter()
+                .flat_map(|r| r.iter().flat_map(|&x| f256_words(x))),
+        );
+        v.extend(f256_words(self.eval_g.w));
         for (pt, val, _) in &self.eval_rom {
             v.extend(pt.clone());
             v.push(*val);
@@ -2841,9 +2854,9 @@ impl MosaicStageProof {
             count += p.len();
         }
         count += self.comp_values.len();
-        count += self.batch.round_msgs.len() * 3 + 1;
-        count += self.rs.s.len() + self.rs.rounds.len() * 3 + 1;
-        count += self.eval_g.rounds.len() * 3 + 1;
+        count += (self.batch.round_msgs.len() * 3 + 1) * 2;
+        count += (self.rs.s.len() + self.rs.rounds.len() * 3 + 1) * 2;
+        count += (self.eval_g.rounds.len() * 3 + 1) * 2;
         let mut open_offs: Vec<usize> = Vec::new();
         for (pt, _, _) in self.eval_rom.iter().chain(self.eval_ram0.iter()) {
             open_offs.push(count);
@@ -2868,35 +2881,31 @@ impl MosaicStageProof {
         }
         idx -= self.comp_values.len();
         {
-            let n = self.batch.round_msgs.len();
-            if idx < n * 3 + 1 {
-                let flat = idx.min(n * 3);
-                let (r, c) = (flat / 3, flat % 3);
-                if idx == n * 3 {
-                    self.batch.v_G = FK(self.batch.v_G.0 ^ 1);
+            let n = (self.batch.round_msgs.len() * 3 + 1) * 2;
+            if idx < n {
+                if idx / 2 == self.batch.round_msgs.len() * 3 {
+                    flip_f256_limb(&mut self.batch.v_G, idx);
                 } else {
-                    let x = &mut self.batch.round_msgs[r][c];
-                    *x = FK(x.0 ^ 1);
+                    let flat = idx / 2;
+                    flip_f256_limb(&mut self.batch.round_msgs[flat / 3][flat % 3], idx);
                 }
                 return true;
             }
-            idx -= n * 3 + 1;
+            idx -= n;
         }
         {
-            let nrs = self.rs.s.len() + self.rs.rounds.len() * 3 + 1;
+            let base = self.rs.s.len() * 2;
+            let nrs = base + (self.rs.rounds.len() * 3 + 1) * 2;
             if idx < nrs {
-                if idx < self.rs.s.len() {
-                    let x = &mut self.rs.s[idx];
-                    *x = FK(x.0 ^ 1);
+                if idx < base {
+                    flip_f256_limb(&mut self.rs.s[idx / 2], idx);
                 } else {
-                    let j = idx - self.rs.s.len();
-                    let flat = j.min(self.rs.rounds.len() * 3);
-                    if j == self.rs.rounds.len() * 3 {
-                        self.rs.final_value = FK(self.rs.final_value.0 ^ 1);
+                    let j = idx - base;
+                    if j / 2 == self.rs.rounds.len() * 3 {
+                        flip_f256_limb(&mut self.rs.final_value, idx);
                     } else {
-                        let (r, c) = (flat / 3, flat % 3);
-                        let x = &mut self.rs.rounds[r][c];
-                        *x = FK(x.0 ^ 1);
+                        let flat = j / 2;
+                        flip_f256_limb(&mut self.rs.rounds[flat / 3][flat % 3], idx);
                     }
                 }
                 return true;
@@ -2904,14 +2913,13 @@ impl MosaicStageProof {
             idx -= nrs;
         }
         {
-            let neg = self.eval_g.rounds.len() * 3 + 1;
+            let neg = (self.eval_g.rounds.len() * 3 + 1) * 2;
             if idx < neg {
-                if idx == self.eval_g.rounds.len() * 3 {
-                    self.eval_g.w = FK(self.eval_g.w.0 ^ 1);
+                if idx / 2 == self.eval_g.rounds.len() * 3 {
+                    flip_f256_limb(&mut self.eval_g.w, idx);
                 } else {
-                    let (r, c) = (idx / 3, idx % 3);
-                    let x = &mut self.eval_g.rounds[r][c];
-                    *x = FK(x.0 ^ 1);
+                    let flat = idx / 2;
+                    flip_f256_limb(&mut self.eval_g.rounds[flat / 3][flat % 3], idx);
                 }
                 return true;
             }
@@ -2953,6 +2961,10 @@ use crate::wire::{put_u32, SectionReader, WireError};
 
 fn put_k(b: &mut Vec<u8>, v: K) {
     b.extend_from_slice(&FK(v).canonical_bytes());
+}
+
+fn put_f256(b: &mut Vec<u8>, v: F256) {
+    b.extend_from_slice(&v.canonical_bytes());
 }
 
 fn put_ks(b: &mut Vec<u8>, vs: &[K]) {
@@ -3382,13 +3394,13 @@ pub fn mosaic_to_bytes(
     put_u32(&mut b, p.batch.round_msgs.len() as u32);
     for m in &p.batch.round_msgs {
         for x in m {
-            put_k(&mut b, x.0);
+            put_f256(&mut b, *x);
         }
     }
-    put_k(&mut b, p.batch.v_G.0);
+    put_f256(&mut b, p.batch.v_G);
     put_u32(&mut b, p.batch.r_G.len() as u32);
     for x in &p.batch.r_G {
-        put_k(&mut b, x.0);
+        put_f256(&mut b, *x);
     }
     let rs_b = p.rs.to_bytes();
     put_u32(&mut b, rs_b.len() as u32);
@@ -3435,14 +3447,14 @@ pub fn mosaic_from_bytes(
     let mut round_msgs = Vec::new();
     for _ in 0..nrm {
         round_msgs.push([
-            r.field()?,
-            r.field()?,
-            r.field()?,
+            r.field256()?,
+            r.field256()?,
+            r.field256()?,
         ]);
     }
-    let v_G = r.field()?;
+    let v_G = r.field256()?;
     let nrg = r.u32()? as usize;
-    let r_G = r.fields(nrg)?;
+    let r_G = r.fields256(nrg)?;
     let rs_len = r.u32()? as usize;
     let rs_bytes = r.take(rs_len)?;
     let rs = RingSwitchProof::from_bytes(rs_bytes).ok_or(WireError::BadLength)?;

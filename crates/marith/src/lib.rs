@@ -9,9 +9,12 @@
 //!   `PolyId::Segment(u32)`), Layout (widths, aligned subcube bases,
 //!   serialization), boundary forms, `public_input_poly`.
 //! - `r1cs`: SparseR1cs<u8|u128> with `rows` (intra-instance) and
-//!   `next_rows` (Remark 4: A,B evaluate on the current instance, C on the
-//!   NEXT; chaining rows linear). ZCols/build_z fix z = (w,1,x,bc),
-//!   bc = entry_micro_pc || N.
+//!   `next_rows` (Remark-4 seam — MUST stay empty per v2.1: cross-cycle
+//!   structure belongs to the memory-argument stages; the v22 gate in
+//!   mprove rejects any relation that fills it). ZCols/build_z fix
+//!   z = (w, 1, x) exactly (v2.2: no boundary-constant columns — the
+//!   entry micro-pc and cycle bound bind through the public boundary
+//!   forms in `boundary`/`layout`).
 //! - `s1`/`s2`: builders (Layout, MachineConfig, &ZCols) -> matrices +
 //!   ConstraintRegistry (stable u32 ids; `table()` renders the registry).
 //! - `trace`: build_trace(records, input, layout) -> W rows + aux vectors.
