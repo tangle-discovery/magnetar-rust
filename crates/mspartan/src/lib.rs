@@ -35,6 +35,10 @@ pub use virtual_spartan::{
     virtual_spartan_prove, virtual_spartan_verify, DualRelations, Rel, VirtualProof,
 };
 
+/// Prover-side thread count (MAGNETAR_THREADS or available parallelism);
+/// see msumcheck::engine_threads. Order-invariant folds: speed only.
+pub use msumcheck::engine_threads;
+
 /// Fiat–Shamir challenge source. Deliberately the same shape as msumcheck's so
 /// a later unify is trivial. `challenge_field256` is the D6-canonical draw
 /// used by all reductions here; `challenge_field` is the legacy K view (for

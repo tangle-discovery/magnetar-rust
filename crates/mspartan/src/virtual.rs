@@ -102,6 +102,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         .map(|_| ts.challenge_field256(dom::VS_TAU_FLD))
         .collect();
     let mut engines = Vec::new();
+    let threads = crate::engine_threads();
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
         let [az, bz, cz] = rel.block_tables(&z);
@@ -109,7 +110,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         let eng = SumcheckBuilder::new256(vec![
             vec![embed_table(&az), embed_table(&bz), eqt.clone()],
             vec![embed_table(&cz), eqt],
-        ]);
+        ])
+        .with_threads(threads);
         engines.push(eng);
     }
     let mut outer: [Vec<Vec<F256>>; 2] = [Vec::with_capacity(n), Vec::with_capacity(n)];
@@ -175,7 +177,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             }
         }
     }
-    let mut eng = SumcheckBuilder::new256(vec![vec![m_batch, z_fold]]);
+    let mut eng = SumcheckBuilder::new256(vec![vec![m_batch, z_fold]])
+        .with_threads(threads);
     debug_assert_eq!(eng.total(), vstar);
     let mut inner = Vec::with_capacity(log_m);
     let mut ry: Vec<F256> = Vec::with_capacity(log_m);

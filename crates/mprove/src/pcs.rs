@@ -14,7 +14,7 @@
 //!   dom::PCS <- cm_G; dom::MOSAIC <- (i, r_i, v_i) per claim;
 //!   then mosaic::prove_batch -> ringswitch -> ONE evalarg open.
 
-use crate::wire::{put_field, put_fields, put_u32, SectionReader};
+use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mfield::tower256::F256;
 use mfield::K;
 use mhash::dom;
@@ -27,7 +27,7 @@ use mpcs::mosaic::{
 };
 use mpcs::params::params_for_log_len;
 use mpcs::ringswitch::{
-    check_ringswitch, prove_ringswitch_with_rho, RingSwitchProof, PACK_VARS,
+    check_ringswitch, prove_ringswitch_with_eval, RingSwitchProof, PACK_VARS,
 };
 use mpoly::PolyId;
 
@@ -107,21 +107,6 @@ pub fn g_components(
         codes.push(*code);
     }
     Ok((comps, codes))
-}
-
-/// [D6-boundary] The mosaic / ringswitch / Ligerito stack (mpcs) still runs
-/// over K points and values; VS and stage claims are F256 per D6. Claims
-/// that live in the canonical K image pass through; anything else is a LOUD
-/// error until the pcs F256 sweep lands (pages/magnetar-rust/core/m3-f256-sweep.md).
-pub fn claim_to_k(i: usize, r: &[F256], v: F256) -> Result<(usize, Vec<K>, K), String> {
-    let rk: Vec<K> = r
-        .iter()
-        .map(|&x| x.to_k().ok_or_else(|| "claim point outside the K image (pcs F256 sweep pending)".to_string()))
-        .collect::<Result<_, _>>()?;
-    let vk = v
-        .to_k()
-        .ok_or_else(|| "claim value outside the K image (pcs F256 sweep pending)".to_string())?;
-    Ok((i, rk, vk))
 }
 
 /// Canonical claim order (deterministic across prover/verifier): sort by
@@ -240,13 +225,9 @@ pub fn prove_pcs(
             );
         }
     }
-    let kclaims: Vec<(usize, Vec<K>, K)> = claims
-        .iter()
-        .map(|(i, r, v)| claim_to_k(*i, r, *v))
-        .collect::<Result<_, _>>()?;
     let g_bits = build_g(&ml, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
     let p_g = pack_bits(&g_bits);
-    if l < PACK_VARS {
+    if l < PACK_VARS + 1 {
         return Err(format!("packed table too small for ring switch (l={l})"));
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
@@ -260,10 +241,11 @@ pub fn prove_pcs(
         }
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
-    let batch = mosaic_prove_batch(ts, &ml, &g_bits, &kclaims);
-    let (rs, rho) = prove_ringswitch_with_rho(ts, &g_bits, &batch.r_G, batch.v_G);
+    let batch = mosaic_prove_batch(ts, &ml, &g_bits, &claims);
+    let (rs, r_eval, v_eval) =
+        prove_ringswitch_with_eval(ts, &g_bits, &batch.r_G, batch.v_G);
     let mut prover = LigeritoProver::with_matrix(params, p_g, matrix);
-    let lig = prover.open(ts, &rho, rs.final_value);
+    let lig = prover.open(ts, &r_eval, v_eval);
     Ok(PcsProof {
         cm_g,
         batch,
@@ -304,10 +286,6 @@ pub fn verify_pcs(
             .collect();
         eprintln!("VCLAIMS {lens:?}");
     }
-    let kclaims: Vec<(usize, Vec<K>, K)> = claims
-        .iter()
-        .map(|(i, r, v)| claim_to_k(*i, r, *v))
-        .collect::<Result<_, _>>()?;
     if claims.len() < ml.n_components() {
         return Err(format!(
             "{} claims for {} components",
@@ -324,11 +302,12 @@ pub fn verify_pcs(
         }
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
-    mosaic_verify_batch(ts, &ml, &kclaims, &proof.batch.round_msgs, proof.batch.v_G)
+    mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
         .map_err(|e| format!("mosaic batch: {e}"))?;
-    let (rho, vstar) = check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
-        .map_err(|e| format!("ring switch: {e}"))?;
-    if !lig_verify(&params, &proof.cm_g, &rho, vstar, &proof.lig, ts) {
+    let (r_eval, v_eval) =
+        check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
+            .map_err(|e| format!("ring switch: {e}"))?;
+    if !lig_verify(&params, &proof.cm_g, &r_eval, v_eval, &proof.lig, ts) {
         return Err("Ligerito eval argument rejected".into());
     }
     Ok(())
@@ -341,12 +320,12 @@ pub fn pcs_proof_to_bytes(p: &PcsProof, log_t: u32, a_rom: u32, extra: &[(u32, u
     let params = params_for_log_len((l - PACK_VARS) as u32);
     let mut b = Vec::new();
     b.extend_from_slice(&p.cm_g);
-    put_fields(&mut b, &p.batch.r_G);
-    put_field(&mut b, p.batch.v_G);
+    put_fields256(&mut b, &p.batch.r_G);
+    put_field256(&mut b, p.batch.v_G);
     put_u32(&mut b, p.batch.round_msgs.len() as u32);
     for m in &p.batch.round_msgs {
-        put_fields(&mut b, m);
-    }  // each is [K; 3]
+        put_fields256(&mut b, m);
+    }  // each is [F256; 3]
     let rs = p.rs.to_bytes();
     put_u32(&mut b, rs.len() as u32);
     b.extend_from_slice(&rs);
@@ -371,13 +350,13 @@ pub fn pcs_proof_from_bytes(
     let cm_g: [u8; 32] = take(&mut sr, 32)?.try_into().unwrap();
     let ml = mosaic_layout_for(a_rom, log_t, extra)?.0;
     let nr = ml.l();
-    let r_g = sr.fields(nr).map_err(|e| e.to_string())?;
-    let v_g = sr.field().map_err(|e| e.to_string())?;
+    let r_g = sr.fields256(nr).map_err(|e| e.to_string())?;
+    let v_g = sr.field256().map_err(|e| e.to_string())?;
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
-    let mut round_msgs: Vec<[K; 3]> = Vec::with_capacity(n);
+    let mut round_msgs: Vec<[F256; 3]> = Vec::with_capacity(n);
     for _ in 0..n {
-        let m: [K; 3] = sr
-            .fields(3)
+        let m: [F256; 3] = sr
+            .fields256(3)
             .map_err(|e| e.to_string())?
             .try_into()
             .unwrap();
@@ -516,7 +495,7 @@ mod tests {
         // Tamper: one mosaic round message flipped.
         let mut bad2 = pcs2.clone_cm(&params);
         if let Some(m) = bad2.batch.round_msgs.first_mut() {
-            m[0] = m[0] + K::ONE;
+            m[0] = m[0].add(F256::ONE);
         }
         let mut ts_v3 = Transcript::new("magnetar-m3");
         let claims4 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v3).unwrap();
@@ -567,10 +546,10 @@ pub fn open_bit_table_claims(
     }
     let layout = MosaicLayout::with_log_len(&[log_len], log_len)
         .map_err(|e| format!("bit-table layout: {e}"))?;
-    let mclaims: Vec<(usize, Vec<K>, K)> = claims
+    let mclaims: Vec<(usize, Vec<F256>, F256)> = claims
         .iter()
-        .map(|(p, v)| claim_to_k(0, p, *v))
-        .collect::<Result<_, _>>()?;
+        .map(|(p, v)| (0, p.clone(), *v))
+        .collect();
     let packed = mpcs::ringswitch::pack_bits(bits);
     let (cm, matrix) = mpcs::commit::commit(
         &packed,
@@ -584,13 +563,14 @@ pub fn open_bit_table_claims(
         ts.absorb_field256(dom::MOSAIC, *v);
     }
     let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);
-    let (rs, rho) = prove_ringswitch_with_rho(ts, bits, &batch.r_G, batch.v_G);
+    let (rs, r_eval, v_eval) =
+        prove_ringswitch_with_eval(ts, bits, &batch.r_G, batch.v_G);
     let mut prover = LigeritoProver::with_matrix(
         params_for_log_len((log_len - PACK_VARS) as u32),
         packed,
         matrix,
     );
-    let lig = prover.open(ts, &rho, rs.final_value);
+    let lig = prover.open(ts, &r_eval, v_eval);
     Ok((
         BitTableOpening { batch, rs, lig },
         cm,
@@ -611,10 +591,10 @@ pub fn verify_bit_table_claims(
     let log_len = claims[0].0.len();
     let layout = MosaicLayout::with_log_len(&[log_len], log_len)
         .map_err(|e| format!("bit-table layout: {e}"))?;
-    let mclaims: Vec<(usize, Vec<K>, K)> = claims
+    let mclaims: Vec<(usize, Vec<F256>, F256)> = claims
         .iter()
-        .map(|(p, v)| claim_to_k(0, p, *v))
-        .collect::<Result<_, _>>()?;
+        .map(|(p, v)| (0, p.clone(), *v))
+        .collect();
     ts.absorb_bytes(dom::PCS, cm);
     for (p, v) in claims {
         for &r in p.iter() {
@@ -624,13 +604,14 @@ pub fn verify_bit_table_claims(
     }
     mosaic_verify_batch(ts, &layout, &mclaims, &opening.batch.round_msgs, opening.batch.v_G)
         .map_err(|e| format!("bit-table batch: {e}"))?;
-    let (rho, vstar) = check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
-        .map_err(|e| format!("bit-table ring switch: {e}"))?;
+    let (r_eval, v_eval) =
+        check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
+            .map_err(|e| format!("bit-table ring switch: {e}"))?;
     let ok = lig_verify(
         &params_for_log_len(params_log_len),
         cm,
-        &rho,
-        vstar,
+        &r_eval,
+        v_eval,
         &opening.lig,
         ts,
     );
@@ -688,11 +669,11 @@ mod bit_table_tests {
 pub fn bit_table_opening_to_bytes(p: &BitTableOpening, params_log_len: u32) -> Vec<u8> {
     let params = params_for_log_len(params_log_len);
     let mut b = Vec::new();
-    put_fields(&mut b, &p.batch.r_G);
-    put_field(&mut b, p.batch.v_G);
+    put_fields256(&mut b, &p.batch.r_G);
+    put_field256(&mut b, p.batch.v_G);
     put_u32(&mut b, p.batch.round_msgs.len() as u32);
     for m in &p.batch.round_msgs {
-        put_fields(&mut b, m);
+        put_fields256(&mut b, m);
     }
     let rs = p.rs.to_bytes();
     put_u32(&mut b, rs.len() as u32);
@@ -710,13 +691,13 @@ pub fn bit_table_opening_from_bytes(
 ) -> Result<BitTableOpening, String> {
     let params = params_for_log_len(params_log_len);
     let mut sr = SectionReader::new(bytes);
-    let r_g = sr.fields(log_len).map_err(|e| e.to_string())?;
-    let v_g = sr.field().map_err(|e| e.to_string())?;
+    let r_g = sr.fields256(log_len).map_err(|e| e.to_string())?;
+    let v_g = sr.field256().map_err(|e| e.to_string())?;
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
-    let mut round_msgs: Vec<[K; 3]> = Vec::with_capacity(n);
+    let mut round_msgs: Vec<[F256; 3]> = Vec::with_capacity(n);
     for _ in 0..n {
         round_msgs.push(
-            sr.fields(3)
+            sr.fields256(3)
                 .map_err(|e| e.to_string())?
                 .try_into()
                 .unwrap(),
@@ -760,11 +741,11 @@ pub fn pcs_wire_len(
 ) -> Result<usize, String> {
     let mut sr = SectionReader::new(bytes);
     sr.take(32).map_err(|e| e.to_string())?; // cm_g
-    sr.fields(n_rounds).map_err(|e| e.to_string())?;
-    sr.field().map_err(|e| e.to_string())?;
+    sr.fields256(n_rounds).map_err(|e| e.to_string())?;
+    sr.field256().map_err(|e| e.to_string())?;
     let n_r = sr.u32().map_err(|e| e.to_string())? as usize;
     for _ in 0..n_r {
-        sr.fields(3).map_err(|e| e.to_string())?;
+        sr.fields256(3).map_err(|e| e.to_string())?;
     }
     let rs_len = sr.u32().map_err(|e| e.to_string())? as usize;
     sr.take(rs_len).map_err(|e| e.to_string())?;

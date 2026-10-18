@@ -66,8 +66,13 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     if cycles == 0 || !cycles.is_power_of_two() {
         return Err("cycles must be a positive power of two".into());
     }
-    if 1u64 << log2_t != cycles as u64 {
-        return Err(format!("proof is for 2^{log2_t} cycles, flag says {cycles}"));
+    // `--cycles` is a FLOOR (ARCHITECTURE.md §1): the proof's own trace
+    // length may be any power of two >= the flag. audit::verify re-checks
+    // against the proof's T; this early gate only enforces the floor.
+    if log2_t > 31 || (1u64 << log2_t) < cycles as u64 {
+        return Err(format!(
+            "proof is for 2^{log2_t} cycles, flag (floor) says {cycles}"
+        ));
     }
     match mprove::engine::Scheme::for_vk(&vk) {
         mprove::engine::Scheme::Audit => {

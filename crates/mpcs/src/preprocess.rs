@@ -179,9 +179,10 @@ impl PreprocessVk {
 
 use crate::commit::{commit, EncodedMatrix, LigeritoParams};
 use crate::mosaic::{build_g, prove_batch, verify_batch, MosaicLayout};
-use crate::ringswitch::{check_ringswitch, prove_ringswitch_with_rho};
+use crate::ringswitch::{check_ringswitch, prove_ringswitch_with_eval};
 use crate::evalarg::{verify, LigeritoProver};
-use mhash::{dom, Transcript};
+use mfield::tower256::F256;
+use mhash::Transcript;
 
 /// Prover-side preprocess commitment of the packed ROM table. Returns the vk
 /// fields (root + dims), the packed table, and the encoded matrix (hand it to
@@ -221,9 +222,9 @@ pub fn rom_layout(shape: &RomShape) -> MosaicLayout {
 /// batch, ring-switch, ONE Ligerito evaluation argument against cm_ROM.
 /// Prover side; `tr` continues the proof transcript (statement pre-absorbed).
 pub struct RomOpening {
-    pub batch_r: Vec<K>,
-    pub batch_v: K,
-    pub batch_rounds: Vec<[K; 3]>,
+    pub batch_r: Vec<F256>,
+    pub batch_v: F256,
+    pub batch_rounds: Vec<[F256; 3]>,
     pub ring: crate::ringswitch::RingSwitchProof,
     pub lig: crate::evalarg::LigeritoProof,
 }
@@ -234,7 +235,7 @@ pub fn open_rom_columns(
     columns: &[Vec<u8>],
     table: &[K],
     params: &LigeritoParams,
-    claims: &[(usize, Vec<K>, K)],
+    claims: &[(usize, Vec<F256>, F256)],
 ) -> RomOpening {
     open_rom_columns_with_matrix(tr, shape, columns, table, params, claims, None)
 }
@@ -247,7 +248,7 @@ pub fn open_rom_columns_with_matrix(
     columns: &[Vec<u8>],
     table: &[K],
     params: &LigeritoParams,
-    claims: &[(usize, Vec<K>, K)],
+    claims: &[(usize, Vec<F256>, F256)],
     matrix: Option<EncodedMatrix>,
 ) -> RomOpening {
     let layout = rom_layout(shape);
@@ -259,12 +260,13 @@ pub fn open_rom_columns_with_matrix(
     }
     let g_bits = build_g(&layout, &comps);
     let batch = prove_batch(tr, &layout, &g_bits, claims);
-    let (ring, rho) = prove_ringswitch_with_rho(tr, &g_bits, &batch.r_G, batch.v_G);
+    let (ring, r_eval, v_eval) =
+        prove_ringswitch_with_eval(tr, &g_bits, &batch.r_G, batch.v_G);
     let mut prover = match matrix {
         Some(m) => LigeritoProver::with_matrix(params.clone(), table.to_vec(), m),
         None => LigeritoProver::new(params.clone(), table.to_vec()),
     };
-    let lig = prover.open(tr, &rho, ring.final_value);
+    let lig = prover.open(tr, &r_eval, v_eval);
     RomOpening {
         batch_r: batch.r_G,
         batch_v: batch.v_G,
@@ -280,18 +282,19 @@ pub fn verify_rom_opening(
     shape: &RomShape,
     params: &LigeritoParams,
     cm: &[u8; 32],
-    claims: &[(usize, Vec<K>, K)],
+    claims: &[(usize, Vec<F256>, F256)],
     opening: &RomOpening,
 ) -> bool {
     let layout = rom_layout(shape);
     if verify_batch(tr, &layout, claims, &opening.batch_rounds, opening.batch_v).is_err() {
         return false;
     }
-    let Ok((rho, vstar)) = check_ringswitch(tr, &opening.batch_r, opening.batch_v, &opening.ring)
+    let Ok((r_eval, v_eval)) =
+        check_ringswitch(tr, &opening.batch_r, opening.batch_v, &opening.ring)
     else {
         return false;
     };
-    verify(params, cm, &rho, vstar, &opening.lig, tr)
+    verify(params, cm, &r_eval, v_eval, &opening.lig, tr)
 }
 
 #[cfg(test)]
@@ -355,7 +358,7 @@ mod tests {
     fn rom_opening_flow_end_to_end() {
         use crate::commit::LigeritoParams;
         use mhash::{dom, Transcript};
-        use mpoly::mle_eval;
+        use mpoly::mle_eval256;
 
         let a = 10u32; // 1024 ROM rows
         let w = 24u32; // 24 bit-columns -> padded to 32
@@ -374,33 +377,40 @@ mod tests {
         assert_eq!(table.len(), table_len);
 
         // claims on a few columns (including a padded one: v = 0)
-        let bits_k = |c: &Vec<u8>| c.iter().map(|&b| mfield::K::from_bool(b == 1)).collect::<Vec<_>>();
-        let claims: Vec<(usize, Vec<K>, K)> = [0usize, 3, 23]
+        let bits_k =
+            |c: &Vec<u8>| c.iter().map(|&b| mfield::K::from_bool(b == 1)).collect::<Vec<_>>();
+        let claims: Vec<(usize, Vec<F256>, F256)> = [0usize, 3, 23]
             .iter()
             .map(|&i| {
-                let r: Vec<K> = (0..a).map(|_| K::from_u64(rand(&mut s))).collect();
-                let v = mle_eval(&bits_k(&columns[i]), &r);
+                let r: Vec<F256> = (0..a)
+                    .map(|_| {
+                        let lo = K::from_u64(rand(&mut s));
+                        let hi = K::from_u64(rand(&mut s));
+                        F256 { lo, hi }
+                    })
+                    .collect();
+                let v = mle_eval256(&bits_k(&columns[i]), &r);
                 (i, r, v)
             })
             .collect();
 
+        let absorb_claims = |tr: &mut Transcript| {
+            tr.absorb_bytes(dom::ROM, &vk.cm_rom);
+            for (i, r, v) in &claims {
+                tr.absorb_u32(dom::ROM, *i as u32);
+                for x in r {
+                    tr.absorb_field256(dom::ROM, *x);
+                }
+                tr.absorb_field256(dom::ROM, *v);
+            }
+        };
         let mut tr = Transcript::new("rom-opening-test");
-        tr.absorb_bytes(dom::ROM, &vk.cm_rom);
-        for (i, r, v) in &claims {
-            tr.absorb_u32(dom::ROM, *i as u32);
-            tr.absorb_fields(dom::ROM, r);
-            tr.absorb_field(dom::ROM, *v);
-        }
+        absorb_claims(&mut tr);
         let opening =
             open_rom_columns_with_matrix(&mut tr, &shape, &columns, &table, &params, &claims, Some(matrix));
 
         let mut vt = Transcript::new("rom-opening-test");
-        vt.absorb_bytes(dom::ROM, &vk.cm_rom);
-        for (i, r, v) in &claims {
-            vt.absorb_u32(dom::ROM, *i as u32);
-            vt.absorb_fields(dom::ROM, r);
-            vt.absorb_field(dom::ROM, *v);
-        }
+        absorb_claims(&mut vt);
         assert!(
             verify_rom_opening(&mut vt, &shape, &params, &vk.cm_rom, &claims, &opening),
             "ROM opening verifies end-to-end"
@@ -408,14 +418,9 @@ mod tests {
 
         // tampered column claim value rejected
         let mut vt2 = Transcript::new("rom-opening-test");
-        vt2.absorb_bytes(dom::ROM, &vk.cm_rom);
-        for (i, r, v) in &claims {
-            vt2.absorb_u32(dom::ROM, *i as u32);
-            vt2.absorb_fields(dom::ROM, r);
-            vt2.absorb_field(dom::ROM, *v);
-        }
+        absorb_claims(&mut vt2);
         let mut bad = claims.clone();
-        bad[1].2 = bad[1].2 + K::ONE;
+        bad[1].2 = bad[1].2.add(F256::ONE);
         assert!(
             !verify_rom_opening(&mut vt2, &shape, &params, &vk.cm_rom, &bad, &opening),
             "tampered ROM claim rejected"
@@ -426,12 +431,7 @@ mod tests {
         assert_eq!(vk2.cm_rom, vk.cm_rom);
         assert_eq!(table2, table);
         let mut tr3 = Transcript::new("rom-opening-test");
-        tr3.absorb_bytes(dom::ROM, &vk.cm_rom);
-        for (i, r, v) in &claims {
-            tr3.absorb_u32(dom::ROM, *i as u32);
-            tr3.absorb_fields(dom::ROM, r);
-            tr3.absorb_field(dom::ROM, *v);
-        }
+        absorb_claims(&mut tr3);
         let fresh = open_rom_columns_with_matrix(&mut tr3, &shape, &columns, &table, &params, &claims, None);
         assert_eq!(fresh.lig.to_bytes(&params), opening.lig.to_bytes(&params));
         assert_eq!(fresh.ring.to_bytes(), opening.ring.to_bytes());
@@ -450,40 +450,42 @@ mod tests {
         use crate::commit::LigeritoParams;
         use crate::evalarg::{verify, LigeritoProver};
         use mhash::{dom, Transcript};
-        use mpoly::mle_eval;
+        use mpoly::mle_eval256;
 
         let words: Vec<u64> = (0..512).map(|i| (i as u64).wrapping_mul(0xDEADBEEF)).collect();
         let params = LigeritoParams::new(vec![(6, 2)], 12);
         let (vk, table, _m) = commit_ram0(&words, &params);
         assert_eq!(table.len(), 256);
 
-        // K-valued claim directly on the packed table (no ring switch needed)
-        let r: Vec<K> = (0..8)
-            .map(|_| K::from_u64((0x1234_5678u64 ^ (words.len() as u64)) as u64))
+        // F256-valued claim directly on the packed table (no ring switch needed)
+        let r: Vec<F256> = (0..8)
+            .map(|j| F256::from_k(K::from_u64(11 * (j as u64 + 1))))
             .collect();
-        let r: Vec<K> = vec![
-            K::from_u64(11), K::from_u64(22), K::from_u64(33), K::from_u64(44),
-            K::from_u64(55), K::from_u64(66), K::from_u64(77), K::from_u64(88),
-        ];
-        let v = mle_eval(&table, &r);
+        let v = mle_eval256(&table, &r);
         let mut tr = Transcript::new("ram0-opening-test");
         tr.absorb_bytes(dom::RAM0, &vk.cm_ram0);
-        tr.absorb_fields(dom::RAM0, &r);
-        tr.absorb_field(dom::RAM0, v);
+        for x in &r {
+            tr.absorb_field256(dom::RAM0, *x);
+        }
+        tr.absorb_field256(dom::RAM0, v);
         let mut prover = LigeritoProver::new(params.clone(), table.clone());
         let proof = prover.open(&mut tr, &r, v);
 
         let mut vt = Transcript::new("ram0-opening-test");
         vt.absorb_bytes(dom::RAM0, &vk.cm_ram0);
-        vt.absorb_fields(dom::RAM0, &r);
-        vt.absorb_field(dom::RAM0, v);
+        for x in &r {
+            vt.absorb_field256(dom::RAM0, *x);
+        }
+        vt.absorb_field256(dom::RAM0, v);
         assert!(verify(&params, &vk.cm_ram0, &r, v, &proof, &mut vt));
         // wrong value rejected
         let mut vt2 = Transcript::new("ram0-opening-test");
         vt2.absorb_bytes(dom::RAM0, &vk.cm_ram0);
-        vt2.absorb_fields(dom::RAM0, &r);
-        vt2.absorb_field(dom::RAM0, v + K::ONE);
-        assert!(!verify(&params, &vk.cm_ram0, &r, v + K::ONE, &proof, &mut vt2));
+        for x in &r {
+            vt2.absorb_field256(dom::RAM0, *x);
+        }
+        vt2.absorb_field256(dom::RAM0, v.add(F256::ONE));
+        assert!(!verify(&params, &vk.cm_ram0, &r, v.add(F256::ONE), &proof, &mut vt2));
     }
 
     #[test]

@@ -2,13 +2,14 @@
 //! Ligerito evaluation argument against cm_G, with the packed table committed
 //! exactly as the protocol commits it (docs/pcs-design.md §6-7).
 
+use mfield::tower256::F256;
 use mfield::K;
 use mhash::{dom, Transcript};
 use mpcs::commit::{commit, LigeritoParams};
 use mpcs::evalarg::{verify, LigeritoProver};
 use mpcs::mosaic::{build_g, lift_claim, prove_batch, verify_batch, MosaicLayout};
-use mpcs::ringswitch::{check_ringswitch, prove_ringswitch_with_rho, RingSwitchProof};
-use mpoly::mle_eval;
+use mpcs::ringswitch::{check_ringswitch, prove_ringswitch_with_eval};
+use mpoly::mle_eval256;
 
 fn splitmix(s: &mut u64) -> u64 {
     *s = s.wrapping_add(0x9E3779B97F4A7C15);
@@ -23,6 +24,13 @@ fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {
 
 fn rand_k(s: &mut u64) -> K {
     K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+}
+
+fn rand_f256(s: &mut u64) -> F256 {
+    F256 {
+        lo: rand_k(s),
+        hi: rand_k(s),
+    }
 }
 
 fn bits_as_k(bits: &[u8]) -> Vec<K> {
@@ -64,13 +72,13 @@ fn mosaic_ringswitch_single_argument_e2e() {
     assert_eq!(p_g.len(), 1usize << l_prime);
 
     // component claims: v_i = phat_i(r_i); lift exactness checked inline
-    let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+    let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
     for (i, &n) in comp_lens.iter().enumerate() {
-        let r_i: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v_i = mle_eval(&bits_as_k(&comps[i]), &r_i);
+        let r_i: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v_i = mle_eval256(&bits_as_k(&comps[i]), &r_i);
         let lifted = lift_claim(&layout, i, &r_i);
         assert_eq!(
-            mle_eval(&bits_as_k(&g_bits), &lifted),
+            mle_eval256(&bits_as_k(&g_bits), &lifted),
             v_i,
             "free lift (Eq 4) for component {i}"
         );
@@ -83,39 +91,42 @@ fn mosaic_ringswitch_single_argument_e2e() {
     let (cm, _) = commit(&p_g, &params);
 
     // statement absorbed by the "caller"
+    let absorb_stmt = |tr: &mut Transcript| {
+        tr.absorb_bytes(dom::PCS, &cm);
+        for (i, r_i, v_i) in &claims {
+            tr.absorb_u32(dom::MOSAIC, *i as u32);
+            for x in r_i {
+                tr.absorb_field256(dom::MOSAIC, *x);
+            }
+            tr.absorb_field256(dom::MOSAIC, *v_i);
+        }
+    };
     let mut tr = Transcript::new("mpcs-e2e-m2");
-    tr.absorb_bytes(dom::PCS, &cm);
-    for (i, r_i, v_i) in &claims {
-        tr.absorb_u32(dom::MOSAIC, *i as u32);
-        tr.absorb_fields(dom::MOSAIC, r_i);
-        tr.absorb_field(dom::MOSAIC, *v_i);
-    }
+    absorb_stmt(&mut tr);
 
     // 1) batching
     let batch = prove_batch(&mut tr, &layout, &g_bits, &claims);
 
-    // 2) ring switching to the packed representation (rho comes back to the prover)
-    let (rs, rho) = prove_ringswitch_with_rho(&mut tr, &g_bits, &batch.r_G, batch.v_G);
+    // 2) ring switching: the pair claim folds to the single P_G eval claim
+    let (rs, r_eval, v_eval) =
+        prove_ringswitch_with_eval(&mut tr, &g_bits, &batch.r_G, batch.v_G);
 
-    // 3) ONE Ligerito evaluation argument at (rho, v*)
+    // 3) ONE Ligerito evaluation argument at (r_eval, v_eval)
     let mut prover = LigeritoProver::new(params.clone(), p_g.clone());
-    let lig = prover.open(&mut tr, &rho, rs.final_value);
+    let lig = prover.open(&mut tr, &r_eval, v_eval);
 
     // ---- verifier replay on an identically-seeded transcript ----
     let mut vt = Transcript::new("mpcs-e2e-m2");
-    vt.absorb_bytes(dom::PCS, &cm);
-    for (i, r_i, v_i) in &claims {
-        vt.absorb_u32(dom::MOSAIC, *i as u32);
-        vt.absorb_fields(dom::MOSAIC, r_i);
-        vt.absorb_field(dom::MOSAIC, *v_i);
-    }
+    absorb_stmt(&mut vt);
     verify_batch(&mut vt, &layout, &claims, &batch.round_msgs, batch.v_G)
         .expect("mosaic batch verifies");
-    let (rho, vstar) = check_ringswitch(&mut vt, &batch.r_G, batch.v_G, &rs)
+    let (r_eval_v, v_eval_v) = check_ringswitch(&mut vt, &batch.r_G, batch.v_G, &rs)
         .expect("ring switch verifies");
-    // cross-check: v* is the true MLE of the packed table at rho
-    assert_eq!(vstar, mle_eval(&p_g, &rho), "v* == P_G(rho)");
-    assert!(verify(&params, &cm, &rho, vstar, &lig, &mut vt), "evalarg verifies");
+    assert_eq!(r_eval_v, r_eval);
+    assert_eq!(v_eval_v, v_eval);
+    // cross-check: v_eval is the true MLE of the packed table at r_eval
+    assert_eq!(v_eval, mle_eval256(&p_g, &r_eval), "v_eval == MLE_P_G(gamma||rho)");
+    assert!(verify(&params, &cm, &r_eval, v_eval, &lig, &mut vt), "evalarg verifies");
 }
 
 /// Tamper one bit of one component AFTER the commitment: a "prover" that proves
@@ -131,10 +142,10 @@ fn tampered_component_rejected_end_to_end() {
     let l = layout.l();
     let p_g = pack_bits(&g_bits);
 
-    let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+    let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
     for (i, &n) in comp_lens.iter().enumerate() {
-        let r_i: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v_i = mle_eval(&bits_as_k(&comps[i]), &r_i);
+        let r_i: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v_i = mle_eval256(&bits_as_k(&comps[i]), &r_i);
         claims.push((i, r_i, v_i));
     }
 
@@ -147,33 +158,41 @@ fn tampered_component_rejected_end_to_end() {
     let base = layout.block_start(2);
     bad_bits[base] ^= 1;
 
+    let absorb_stmt = |tr: &mut Transcript| {
+        tr.absorb_bytes(dom::PCS, &cm);
+        for (i, r_i, v_i) in &claims {
+            tr.absorb_u32(dom::MOSAIC, *i as u32);
+            for x in r_i {
+                tr.absorb_field256(dom::MOSAIC, *x);
+            }
+            tr.absorb_field256(dom::MOSAIC, *v_i);
+        }
+    };
     let mut tr = Transcript::new("mpcs-e2e-m2-tamper");
-    tr.absorb_bytes(dom::PCS, &cm);
-    for (i, r_i, v_i) in &claims {
-        tr.absorb_u32(dom::MOSAIC, *i as u32);
-        tr.absorb_fields(dom::MOSAIC, r_i);
-        tr.absorb_field(dom::MOSAIC, *v_i);
-    }
+    absorb_stmt(&mut tr);
     // dishonest prover: batch over the tampered table, original claims
     let batch = prove_batch(&mut tr, &layout, &bad_bits, &claims);
-    let bad_vg = mle_eval(&bits_as_k(&bad_bits), &batch.r_G);
-    let (rs, rho) = prove_ringswitch_with_rho(&mut tr, &bad_bits, &batch.r_G, bad_vg);
+    let bad_vg = mle_eval256(&bits_as_k(&bad_bits), &batch.r_G);
+    let (rs, r_eval, v_eval) =
+        prove_ringswitch_with_eval(&mut tr, &bad_bits, &batch.r_G, bad_vg);
     let mut prover = LigeritoProver::new(params.clone(), pack_bits(&bad_bits));
-    let lig = prover.open(&mut tr, &rho, rs.final_value);
+    let lig = prover.open(&mut tr, &r_eval, v_eval);
 
     let mut vt = Transcript::new("mpcs-e2e-m2-tamper");
-    vt.absorb_bytes(dom::PCS, &cm);
-    for (i, r_i, v_i) in &claims {
-        vt.absorb_u32(dom::MOSAIC, *i as u32);
-        vt.absorb_fields(dom::MOSAIC, r_i);
-        vt.absorb_field(dom::MOSAIC, *v_i);
-    }
+    absorb_stmt(&mut vt);
     // The chain must fail: batch identity first (claims no longer match the table).
     let batch_ok = verify_batch(&mut vt, &layout, &claims, &batch.round_msgs, batch.v_G).is_ok();
     let rs_res = check_ringswitch(&mut vt, &batch.r_G, batch.v_G, &rs);
     let rs_ok = rs_res.is_ok();
     let lig_ok = rs_ok
-        && verify(&params, &cm, &rho, rs.final_value, &lig, &mut vt);
+        && verify(
+            &params,
+            &cm,
+            &rs_res.as_ref().unwrap().0,
+            rs_res.as_ref().unwrap().1,
+            &lig,
+            &mut vt,
+        );
     assert!(
         !(batch_ok && rs_ok && lig_ok),
         "tampered component accepted end-to-end"
@@ -191,12 +210,12 @@ fn full_pipeline_determinism() {
     let g_bits = build_g(&layout, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
     let l = layout.l();
     let p_g = pack_bits(&g_bits);
-    let claims: Vec<(usize, Vec<K>, K)> = comp_lens
+    let claims: Vec<(usize, Vec<F256>, F256)> = comp_lens
         .iter()
         .enumerate()
         .map(|(i, &n)| {
-            let r_i: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-            let v_i = mle_eval(&bits_as_k(&comps[i]), &r_i);
+            let r_i: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+            let v_i = mle_eval256(&bits_as_k(&comps[i]), &r_i);
             (i, r_i, v_i)
         })
         .collect();
@@ -209,13 +228,16 @@ fn full_pipeline_determinism() {
         tr.absorb_bytes(dom::PCS, &cm);
         for (i, r_i, v_i) in &claims {
             tr.absorb_u32(dom::MOSAIC, *i as u32);
-            tr.absorb_fields(dom::MOSAIC, r_i);
-            tr.absorb_field(dom::MOSAIC, *v_i);
+            for x in r_i {
+                tr.absorb_field256(dom::MOSAIC, *x);
+            }
+            tr.absorb_field256(dom::MOSAIC, *v_i);
         }
         let batch = prove_batch(&mut tr, &layout, &g_bits, &claims);
-        let (rs, rho) = prove_ringswitch_with_rho(&mut tr, &g_bits, &batch.r_G, batch.v_G);
+        let (rs, r_eval, v_eval) =
+            prove_ringswitch_with_eval(&mut tr, &g_bits, &batch.r_G, batch.v_G);
         let mut prover = LigeritoProver::new(params.clone(), p_g.clone());
-        let lig = prover.open(&mut tr, &rho, rs.final_value);
+        let lig = prover.open(&mut tr, &r_eval, v_eval);
         (rs.to_bytes(), lig.to_bytes(&params))
     };
 

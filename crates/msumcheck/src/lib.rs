@@ -305,10 +305,26 @@ fn accumulate_round_contribs(
         }
         acc[0] = acc[0].add(p0);
         acc[1] = acc[1].add(p1);
+        // Small t (0..7 embedded) multiplies are shift+reduce (mul_small),
+        // not carry-less multiplies: bounds a_k + t·(a_k+b_k) cost ~0 muls.
+        let deltas: [F256; 5] = [
+            a[0].add(b[0]),
+            a[1].add(b[1]),
+            a[2].add(b[2]),
+            a[3].add(b[3]),
+            a[4].add(b[4]),
+        ];
         for (t, &big_t) in tt.iter().enumerate().skip(2) {
+            let tval = (big_t.lo.0 as u64) & 0xff;
             let mut prd = F256::ONE;
-            for k in 0..d {
-                prd = prd.mul(a[k].add(big_t.mul(a[k].add(b[k]))));
+            if tval <= 7 {
+                for k in 0..d {
+                    prd = prd.mul(a[k].add(deltas[k].mul_small(tval)));
+                }
+            } else {
+                for k in 0..d {
+                    prd = prd.mul(a[k].add(big_t.mul(deltas[k])));
+                }
             }
             acc[t] = acc[t].add(prd);
         }
@@ -463,12 +479,24 @@ impl SumcheckVerifier {
 /// full round loop against any challenge source (F256 challenges) and
 /// returns (round polynomials, per-product per-factor final claims), all
 /// F256.
+/// Engine thread count for prover-side sum-checks: `MAGNETAR_THREADS` if
+/// set, else available parallelism. Results are order-invariant (chunked
+/// char-2 folds commute), so this changes SPEED only, never bytes.
+pub fn engine_threads() -> usize {
+    match std::env::var("MAGNETAR_THREADS") {
+        Ok(v) => v.parse().unwrap_or(1).max(1),
+        Err(_) => std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(1),
+    }
+}
+
 pub fn prove(
     products: Vec<Vec<Vec<K>>>,
     ts: &mut impl ChallengeSource,
     dom: u32,
 ) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
-    let mut b = SumcheckBuilder::try_new(products)?;
+    let mut b = SumcheckBuilder::try_new(products)?.with_threads(engine_threads());
     let rounds = b.num_rounds();
     let mut rps = Vec::with_capacity(rounds);
     for _ in 0..rounds {

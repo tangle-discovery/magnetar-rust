@@ -1,8 +1,23 @@
-//! mpcs::evalarg — the Ligerito evaluation argument (design §4).
+//! mpcs::evalarg — the Ligerito evaluation argument (design §4, F256
+//! composition per §9/D6).
 //!
-//! Statement: cm = Commit(T) for a table T of 2^N K-elements (MLE, LSB-first),
-//! claim MLE(T)(r) = v. The caller absorbs the statement before entering
-//! (dom PCS_CM for the root if not already absorbed).
+//! Statement: cm = Commit(T) for a table T of 2^N K-elements (MLE,
+//! LSB-first; the committed table stays F128-valued), claim MLE(T)(r) = v
+//! with the evaluation point r in F256^N and value v in F256. The caller
+//! absorbs the statement before entering (dom PCS_CM for the root if not
+//! already absorbed).
+//!
+//! F256 composition: all challenges (queries excluded), round messages, eq /
+//! Lagrange weights and the verifier g-table live in F256 (K values embed
+//! canonically via `F256::from_k`). Level 0 folds T at r[0..nu0) — the fold
+//! coordinates are F256, so the folded table V1 is F256-VALUED. Folded tables
+//! at levels >= 1 are committed by COMPONENT SPLIT: each F256 entry
+//! lo + tau*hi commits as the F128 pair (lo, hi), i.e. the level's matrix
+//! doubles its column count (dims (mu_i, nu_i + 1) over the split table),
+//! each column RS-encoded as usual over K; opened row bytes double at levels
+//! >= 1. The top commitment E_0, the RS codes, rate, query count and Merkle
+//! shapes are unchanged (codeword entries stay F128-valued; only the check
+//! weights moved to F256 — docs/SOUNDNESS.md "D6 pcs confirmation").
 //!
 //! Transcript order (binding): level 0 folds T at r[0..nu0) (NOT Fiat–Shamir),
 //! commits cm_1 and absorbs its root (PCS_CM), draws queries Q_0 (PCS_QUERY,
@@ -13,17 +28,31 @@
 //! for i < R, commit cm_{i+1} and absorb its root BEFORE drawing Q_i on E_i;
 //! open rows (PCS_ROWS); alpha_i (PCS_ALPHA), beta_i (PCS_LAMBDA); glue
 //! g += beta_i * sum_t alpha_i^t * L-row and claim += beta_i * enforced_i with
-//! enforced_i = sum_t alpha_i^t <row_t, eq(rs_i, .)>. The remaining mu_R rounds
-//! run to the end; terminal check w * g == last round value at the last
-//! challenge, with the verifier's own g-table.
+//! enforced_i = sum_t alpha_i^t <row_t paired-folded at rs_i>. The remaining
+//! mu_R rounds run to the end; terminal check w * g == last round value at the
+//! last challenge, with the verifier's own g-table.
 
+use mfield::tower256::F256;
 use mfield::K;
 use mhash::{dom, Transcript};
-use mpoly::{eq_table, mle_bind, mle_eval};
+use mpoly::{eq_table256, mle_bind256, mle_eval256};
 
 use crate::commit::{encode_matrix, verify_row, EncodedMatrix, LigeritoParams};
+use crate::ringswitch::absorb_f256s;
 use crate::rs::lagrange_row;
 use crate::tower;
+
+/// The column count of level i's committed matrix: level 0 commits the F128
+/// table (2^{nu_0} columns); levels >= 1 commit the component-split of an
+/// F256-valued folded table (2^{nu_i + 1} columns).
+fn matrix_cols(params: &LigeritoParams, level: usize) -> usize {
+    let nu = params.dims[level].1 as usize;
+    if level == 0 {
+        1 << nu
+    } else {
+        1 << (nu + 1)
+    }
+}
 
 /// Queries drawn for level i: `queries` distinct indices in [0, 4*2^{mu_i}),
 /// clamped to the row count when it is smaller.
@@ -41,65 +70,91 @@ fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {
     set.into_iter().collect()
 }
 
-/// Sum-check round polynomial as values at X = 0, 1, 2:
+/// Sum-check round polynomial as values at X = 0, 1, 2 (embedded in F256):
 /// S(X) = sum_b V(b)(X) * g(b)(X) over the remaining variables b.
-fn round_poly(vt: &[K], gt: &[K]) -> [K; 3] {
+fn round_poly(vt: &[F256], gt: &[F256]) -> [F256; 3] {
     assert_eq!(vt.len(), gt.len());
     assert!(vt.len() >= 2);
-    let mut s = [K::ZERO; 3];
-    for xk in [K::ZERO, K::ONE, K(2u128)] {
-        let mut acc = K::ZERO;
+    let mut s = [F256::ZERO, F256::ZERO, F256::ZERO];
+    for (xk, slot) in [F256::ZERO, F256::ONE, F256::from_k(K(2u128))].iter().zip(s.iter_mut()) {
+        let mut acc = F256::ZERO;
         for i in 0..vt.len() / 2 {
             let va = vt[2 * i];
             let vb = vt[2 * i + 1];
             let ga = gt[2 * i];
             let gb = gt[2 * i + 1];
-            let v = va + (vb + va).mul(xk);
-            let g = ga + (gb + ga).mul(xk);
-            acc = acc + v.mul(g);
+            let v = va.add(vb.add(va).mul(*xk));
+            let g = ga.add(gb.add(ga).mul(*xk));
+            acc = acc.add(v.mul(g));
         }
-        s[xk.0 as usize] = acc;
+        *slot = acc;
     }
     s
 }
 
-fn round_eval(s: &[K; 3], c: K) -> K {
-    // S given by values at X = 0, 1, 2 (field elements K(0), K(1), K(2) = x).
-    // Coefficients: c2 = (d2 + 2*d1) / 6, c1 = d1 + c2 with d1 = s1+s0, d2 = s2+s0.
-    let d1 = s[1] + s[0];
-    let d2 = s[2] + s[0];
-    let two = K(2u128);
-    let six = K(2u128).mul(K(3u128));
-    let c2 = (d2 + d1.mul(two)).mul(six.inv());
-    let c1 = d1 + c2;
-    s[0] + c1.mul(c) + c2.mul(c.mul(c))
+fn round_eval(s: &[F256; 3], c: F256) -> F256 {
+    // S given by values at X = 0, 1, 2 (F256 elements 0, 1, 2 = embedded K
+    // values). Coefficients: c2 = (d2 + 2*d1) / 6, c1 = d1 + c2 with
+    // d1 = s1+s0, d2 = s2+s0.
+    let d1 = s[1].add(s[0]);
+    let d2 = s[2].add(s[0]);
+    let two = F256::from_k(K(2u128));
+    let six = F256::from_k(K(2u128).mul(K(3u128)));
+    let c2 = d2.add(d1.mul(two)).mul(six.inv());
+    let c1 = d1.add(c2);
+    s[0].add(c1.mul(c)).add(c2.mul(c).mul(c))
 }
 
-/// enforced_i = sum_t alpha^t * <row_t, eq(fold_point, .)> from opened rows.
-fn enforced_from_rows(rows: &[Vec<K>], eqf: &[K], alpha: K) -> K {
-    let mut apow = K::ONE;
-    let mut acc = K::ZERO;
+/// Level-0 enforced term: sum_t alpha^t * <row_t, eq(fold_point, .)> with the
+/// row entries (K) embedded and the dot over F256.
+fn enforced_from_rows(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256 {
+    let mut apow = F256::ONE;
+    let mut acc = F256::ZERO;
     for row in rows {
         assert_eq!(row.len(), eqf.len());
-        let mut dot = K::ZERO;
+        let mut dot = F256::ZERO;
         for (a, b) in row.iter().zip(eqf.iter()) {
-            dot = dot + a.mul(*b);
+            dot = dot.add(F256::from_k(*a).mul(*b));
         }
-        acc = acc + apow.mul(dot);
+        acc = acc.add(apow.mul(dot));
+        apow = apow.mul(alpha);
+    }
+    acc
+}
+
+/// Level-i (>= 1) enforced term over the component-split rows: the row
+/// carries the F128 pair (lo, hi) in consecutive entries for each fold
+/// position c, so the dot is
+///     sum_t alpha^t * sum_c eq(rs_i, c) * (row[2c] + tau * row[2c+1]).
+fn enforced_from_rows_paired(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256 {
+    let mut apow = F256::ONE;
+    let mut acc = F256::ZERO;
+    for row in rows {
+        assert_eq!(row.len(), 2 * eqf.len());
+        let mut dot = F256::ZERO;
+        for (c, w) in eqf.iter().enumerate() {
+            let pair = F256 {
+                lo: row[2 * c],
+                hi: row[2 * c + 1],
+            };
+            dot = dot.add(w.mul(pair));
+        }
+        acc = acc.add(apow.mul(dot));
         apow = apow.mul(alpha);
     }
     acc
 }
 
 /// g += weight * sum_t alpha^t * L_{x_t}(.), rows over D_{mu} (g.len() = 2^mu).
-/// Rows are computed in parallel over the queries into per-query partials,
-/// then folded in fixed order — field addition is XOR, so the result is
-/// identical for any thread count.
-fn add_lagrange_terms(g: &mut [K], xs: &[K], alpha: K, weight: K) {
+/// The Lagrange row is K-valued (the RS domain is over K) and embeds into the
+/// F256 g-table. Rows are computed in parallel over the queries into
+/// per-query partials, then folded in fixed order — field addition is XOR, so
+/// the result is identical for any thread count.
+fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256) {
     let mu = g.len().trailing_zeros();
     // apow[t] = alpha^t, sequential (cheap).
-    let mut apow = K::ONE;
-    let apows: Vec<K> = xs
+    let mut apow = F256::ONE;
+    let apows: Vec<F256> = xs
         .iter()
         .map(|_| {
             let cur = apow;
@@ -107,7 +162,7 @@ fn add_lagrange_terms(g: &mut [K], xs: &[K], alpha: K, weight: K) {
             cur
         })
         .collect();
-    let mut parts: Vec<Vec<K>> = vec![Vec::new(); xs.len()];
+    let mut parts: Vec<Vec<F256>> = vec![Vec::new(); xs.len()];
     {
         let parts_slice = &mut parts[..];
         let apows = &apows[..];
@@ -115,13 +170,13 @@ fn add_lagrange_terms(g: &mut [K], xs: &[K], alpha: K, weight: K) {
             for (t, part) in (start..end).zip(slot.iter_mut()) {
                 let row = lagrange_row(xs[t], mu);
                 let w = weight.mul(apows[t]);
-                *part = row.iter().map(|&l| w.mul(l)).collect();
+                *part = row.iter().map(|&l| w.mul(F256::from_k(l))).collect();
             }
         });
     }
     for part in &parts {
         for (gb, lb) in g.iter_mut().zip(part.iter()) {
-            *gb = *gb + *lb;
+            *gb = gb.add(*lb);
         }
     }
 }
@@ -134,14 +189,15 @@ pub struct LigeritoProver {
 }
 
 /// The proof: recursive roots, opened rows + paths per level (0..=R), all
-/// round polynomials (mu0 of them), and the terminal w.
+/// round polynomials (mu0 of them), and the terminal w. Rows stay K-valued
+/// (committed codewords); round messages and w are F256.
 #[derive(Clone, Debug)]
 pub struct LigeritoProof {
     pub roots: Vec<[u8; 32]>,
     pub rows: Vec<Vec<Vec<K>>>,
     pub paths: Vec<Vec<Vec<[u8; 32]>>>,
-    pub rounds: Vec<[K; 3]>,
-    pub w: K,
+    pub rounds: Vec<[F256; 3]>,
+    pub w: F256,
 }
 
 impl LigeritoProver {
@@ -174,7 +230,7 @@ impl LigeritoProver {
         &self.t
     }
 
-    pub fn open(&mut self, tr: &mut Transcript, r: &[K], v: K) -> LigeritoProof {
+    pub fn open(&mut self, tr: &mut Transcript, r: &[F256], v: F256) -> LigeritoProof {
         let params = self.params.clone();
         params.validate().expect("invalid LigeritoParams");
         let dims = params.dims.clone();
@@ -189,25 +245,27 @@ impl LigeritoProver {
             .take()
             .unwrap_or_else(|| encode_matrix(&self.t, mu0, nu0));
 
-        // Level-0 fold at r[0..nu0): bind the LOW nu0 variables in order.
-        let mut v_cur = self.t.clone();
+        // Level-0 fold at r[0..nu0): bind the LOW nu0 variables in order, at
+        // the F256 claim coordinates. The folded table is F256-valued.
+        let mut v_cur: Vec<F256> = self.t.iter().map(|&x| F256::from_k(x)).collect();
         for j in 0..nu0 as usize {
-            mle_bind(&mut v_cur, r[j]);
+            mle_bind256(&mut v_cur, r[j]);
         }
         debug_assert_eq!(v_cur.len(), 1usize << mu0);
-        debug_assert_eq!(mle_eval(&v_cur, &r[nu0 as usize..]), v, "fold-at-r identity");
+        debug_assert_eq!(mle_eval256(&self.t, r), v, "fold-at-r identity");
 
         let mut roots: Vec<[u8; 32]> = Vec::new();
         let mut rows_out: Vec<Vec<Vec<K>>> = Vec::new();
         let mut paths_out: Vec<Vec<Vec<[u8; 32]>>> = Vec::new();
-        let mut rounds: Vec<[K; 3]> = Vec::new();
-        let mut challenges: Vec<K> = Vec::new(); // all PCS_ROUND challenges, in order
+        let mut rounds: Vec<[F256; 3]> = Vec::new();
+        let mut challenges: Vec<F256> = Vec::new(); // all PCS_ROUND challenges, in order
 
         // cm_1 (if levels follow), root absorbed before the level-0 queries.
+        // Levels >= 1 commit the component split (columns double).
         let mut mat: Option<EncodedMatrix> = None;
         if rr >= 1 {
             let (mu1, nu1) = dims[1];
-            let m = encode_matrix(&v_cur, mu1, nu1);
+            let m = encode_matrix(&split_table(&v_cur), mu1, nu1 + 1);
             tr.absorb_bytes(dom::PCS, &m.root());
             roots.push(m.root());
             mat = Some(m);
@@ -222,11 +280,11 @@ impl LigeritoProver {
         }
         rows_out.push(q0.iter().map(|&q| e0.row(q)).collect());
         paths_out.push(opened0.iter().map(|(_, p)| p.clone()).collect());
-        let alpha0 = tr.challenge_field(dom::PCS);
-        let lambda = tr.challenge_field(dom::PCS);
+        let alpha0 = tr.challenge_field256(dom::PCS);
+        let lambda = tr.challenge_field256(dom::PCS);
 
         // g1 = lambda*eq(r_hi, .) + sum_t alpha0^t L_{x_t}(.); enforced0; C1.
-        let mut g = eq_table(&r[nu0 as usize..]);
+        let mut g = eq_table256(&r[nu0 as usize..]);
         for gb in g.iter_mut() {
             *gb = lambda.mul(*gb);
         }
@@ -234,15 +292,15 @@ impl LigeritoProver {
             .iter()
             .map(|&q| tower::point(mu0 + 2, q as u64))
             .collect();
-        add_lagrange_terms(&mut g, &xs0, alpha0, K::ONE);
-        let eqfold = eq_table(&r[..nu0 as usize]);
+        add_lagrange_terms(&mut g, &xs0, alpha0, F256::ONE);
+        let eqfold = eq_table256(&r[..nu0 as usize]);
         let enforced0 = enforced_from_rows(&rows_out[0], &eqfold, alpha0);
-        let mut claim = lambda.mul(v) + enforced0;
+        let mut claim = lambda.mul(v).add(enforced0);
         #[cfg(debug_assertions)]
         {
-            let mut tot = K::ZERO;
+            let mut tot = F256::ZERO;
             for i in 0..v_cur.len() {
-                tot = tot + v_cur[i].mul(g[i]);
+                tot = tot.add(v_cur[i].mul(g[i]));
             }
             debug_assert_eq!(tot, claim, "level-0 claimed-sum identity");
         }
@@ -252,14 +310,14 @@ impl LigeritoProver {
             let (mui, nui) = dims[i];
             for _ in 0..nui {
                 let rp = round_poly(&v_cur, &g);
-                debug_assert_eq!(rp[0] + rp[1], claim, "round sum mismatch (prover)");
-                tr.absorb_fields(dom::PCS, &rp);
+                debug_assert_eq!(rp[0].add(rp[1]), claim, "round sum mismatch (prover)");
+                absorb_f256s(tr, dom::PCS, &rp);
                 rounds.push(rp);
-                let c = tr.challenge_field(dom::PCS);
+                let c = tr.challenge_field256(dom::PCS);
                 challenges.push(c);
                 claim = round_eval(&rp, c);
-                mle_bind(&mut v_cur, c);
-                mle_bind(&mut g, c);
+                mle_bind256(&mut v_cur, c);
+                mle_bind256(&mut g, c);
             }
             debug_assert_eq!(v_cur.len(), 1usize << mui);
 
@@ -267,7 +325,7 @@ impl LigeritoProver {
             let mut next_mat: Option<EncodedMatrix> = None;
             if i < rr {
                 let (mun, nun) = dims[i + 1];
-                let m = encode_matrix(&v_cur, mun, nun);
+                let m = encode_matrix(&split_table(&v_cur), mun, nun + 1);
                 tr.absorb_bytes(dom::PCS, &m.root());
                 roots.push(m.root());
                 next_mat = Some(m);
@@ -284,21 +342,21 @@ impl LigeritoProver {
             rows_out.push(rows.clone());
             paths_out.push(opened.iter().map(|(_, p)| p.clone()).collect());
 
-            let alpha = tr.challenge_field(dom::PCS);
-            let beta = tr.challenge_field(dom::PCS);
-            let rsi = eq_table(&challenges[challenges.len() - nui as usize..]);
-            let enforced = enforced_from_rows(&rows, &rsi, alpha);
+            let alpha = tr.challenge_field256(dom::PCS);
+            let beta = tr.challenge_field256(dom::PCS);
+            let rsi = eq_table256(&challenges[challenges.len() - nui as usize..]);
+            let enforced = enforced_from_rows_paired(&rows, &rsi, alpha);
             let xs: Vec<K> = qi
                 .iter()
                 .map(|&q| tower::point(mui + 2, q as u64))
                 .collect();
             add_lagrange_terms(&mut g, &xs, alpha, beta);
-            claim = claim + beta.mul(enforced);
+            claim = claim.add(beta.mul(enforced));
             #[cfg(debug_assertions)]
             {
-                let mut tot = K::ZERO;
+                let mut tot = F256::ZERO;
                 for b in 0..v_cur.len() {
-                    tot = tot + v_cur[b].mul(g[b]);
+                    tot = tot.add(v_cur[b].mul(g[b]));
                 }
                 debug_assert_eq!(tot, claim, "glue identity at level {i}");
             }
@@ -311,13 +369,13 @@ impl LigeritoProver {
         // Final rounds.
         while v_cur.len() > 1 {
             let rp = round_poly(&v_cur, &g);
-            debug_assert_eq!(rp[0] + rp[1], claim, "final round sum mismatch (prover)");
-            tr.absorb_fields(dom::PCS, &rp);
+            debug_assert_eq!(rp[0].add(rp[1]), claim, "final round sum mismatch (prover)");
+            absorb_f256s(tr, dom::PCS, &rp);
             rounds.push(rp);
-            let c = tr.challenge_field(dom::PCS);
+            let c = tr.challenge_field256(dom::PCS);
             claim = round_eval(&rp, c);
-            mle_bind(&mut v_cur, c);
-            mle_bind(&mut g, c);
+            mle_bind256(&mut v_cur, c);
+            mle_bind256(&mut g, c);
         }
         let w = v_cur[0];
         debug_assert_eq!(w.mul(g[0]), claim, "terminal identity (prover)");
@@ -333,13 +391,28 @@ impl LigeritoProver {
     }
 }
 
+/// Component split of an F256-valued folded vector into the committed F128
+/// pair table (interleaved at the lowest bit: W[2j] = lo(V[j]),
+/// W[2j+1] = hi(V[j)]). `pair_split` layout: the pair selector is the NEW
+/// lowest variable, so chopping W as (mu, nu + 1) puts each pair's two
+/// entries in adjacent columns of the same row — matching the paired
+/// enforced-term fold in the verifier.
+pub fn split_table(v: &[F256]) -> Vec<K> {
+    let mut out = Vec::with_capacity(2 * v.len());
+    for c in v {
+        out.push(c.lo);
+        out.push(c.hi);
+    }
+    out
+}
+
 /// Verifier: recomputes every challenge in the prover's order, checks Merkle
 /// paths per level, the sum-check state machine, and the terminal identity.
 pub fn verify(
     params: &LigeritoParams,
     cm: &[u8; 32],
-    r: &[K],
-    v: K,
+    r: &[F256],
+    v: F256,
     proof: &LigeritoProof,
     tr: &mut Transcript,
 ) -> bool {
@@ -375,7 +448,7 @@ pub fn verify(
     }
     for (t, &q) in q0.iter().enumerate() {
         let rb = rows_to_bytes(&proof.rows[0][t]);
-        if rb.len() != (1usize << dims[0].1) * 16 {
+        if rb.len() != matrix_cols(params, 0) * 16 {
             return false;
         }
         tr.absorb_bytes(dom::PCS, &rb);
@@ -383,11 +456,11 @@ pub fn verify(
             return false;
         }
     }
-    let alpha0 = tr.challenge_field(dom::PCS);
-    let lambda = tr.challenge_field(dom::PCS);
+    let alpha0 = tr.challenge_field256(dom::PCS);
+    let lambda = tr.challenge_field256(dom::PCS);
 
     // Verifier g-table (built eagerly, same values as the prover's).
-    let mut g = eq_table(&r[nu0 as usize..]);
+    let mut g = eq_table256(&r[nu0 as usize..]);
     for gb in g.iter_mut() {
         *gb = lambda.mul(*gb);
     }
@@ -395,26 +468,26 @@ pub fn verify(
         .iter()
         .map(|&q| tower::point(mu0 + 2, q as u64))
         .collect();
-    add_lagrange_terms(&mut g, &xs0, alpha0, K::ONE);
-    let eqfold = eq_table(&r[..nu0 as usize]);
+    add_lagrange_terms(&mut g, &xs0, alpha0, F256::ONE);
+    let eqfold = eq_table256(&r[..nu0 as usize]);
     let enforced0 = enforced_from_rows(&proof.rows[0], &eqfold, alpha0);
-    let mut claim = lambda.mul(v) + enforced0;
+    let mut claim = lambda.mul(v).add(enforced0);
 
     let mut round_idx = 0usize;
-    let mut challenges: Vec<K> = Vec::new();
+    let mut challenges: Vec<F256> = Vec::new();
     for i in 1..=rr {
         let (mui, nui) = dims[i];
         for _ in 0..nui {
             let rp = proof.rounds[round_idx];
             round_idx += 1;
-            if rp[0] + rp[1] != claim {
+            if rp[0].add(rp[1]) != claim {
                 return false;
             }
-            tr.absorb_fields(dom::PCS, &rp);
-            let c = tr.challenge_field(dom::PCS);
+            absorb_f256s(tr, dom::PCS, &rp);
+            let c = tr.challenge_field256(dom::PCS);
             challenges.push(c);
             claim = round_eval(&rp, c);
-            mle_bind(&mut g, c);
+            mle_bind256(&mut g, c);
         }
 
         if i < rr {
@@ -428,7 +501,7 @@ pub fn verify(
         };
         if proof.rows[i].len() != si
             || proof.paths[i].len() != si
-            || proof.rows[i].iter().any(|row| row.len() != 1usize << nui)
+            || proof.rows[i].iter().any(|row| row.len() != matrix_cols(params, i))
         {
             return false;
         }
@@ -442,29 +515,29 @@ pub fn verify(
                 return false;
             }
         }
-        let alpha = tr.challenge_field(dom::PCS);
-        let beta = tr.challenge_field(dom::PCS);
-        let rsi = eq_table(&challenges[challenges.len() - nui as usize..]);
-        let enforced = enforced_from_rows(&proof.rows[i], &rsi, alpha);
+        let alpha = tr.challenge_field256(dom::PCS);
+        let beta = tr.challenge_field256(dom::PCS);
+        let rsi = eq_table256(&challenges[challenges.len() - nui as usize..]);
+        let enforced = enforced_from_rows_paired(&proof.rows[i], &rsi, alpha);
         let xs: Vec<K> = qi
             .iter()
             .map(|&q| tower::point(mui + 2, q as u64))
             .collect();
         add_lagrange_terms(&mut g, &xs, alpha, beta);
-        claim = claim + beta.mul(enforced);
+        claim = claim.add(beta.mul(enforced));
     }
 
     // Final rounds.
     while round_idx < proof.rounds.len() {
         let rp = proof.rounds[round_idx];
         round_idx += 1;
-        if rp[0] + rp[1] != claim {
+        if rp[0].add(rp[1]) != claim {
             return false;
         }
-        tr.absorb_fields(dom::PCS, &rp);
-        let c = tr.challenge_field(dom::PCS);
+        absorb_f256s(tr, dom::PCS, &rp);
+        let c = tr.challenge_field256(dom::PCS);
         claim = round_eval(&rp, c);
-        mle_bind(&mut g, c);
+        mle_bind256(&mut g, c);
     }
     // Terminal: w * g == last round value at the last challenge.
     proof.w.mul(g[0]) == claim
@@ -487,6 +560,7 @@ fn sample_queries_capped(tr: &mut Transcript, n: usize, s: usize) -> Option<Vec<
 
 impl LigeritoProof {
     /// Canonical byte serialization: roots | rows | paths | rounds | w.
+    /// Rows are K (16B); rounds are 3 F256 (32B each) per round; w is F256.
     pub fn to_bytes(&self, params: &LigeritoParams) -> Vec<u8> {
         let mut out = Vec::new();
         for root in &self.roots {
@@ -516,8 +590,9 @@ impl LigeritoProof {
         out
     }
 
-    /// Inverse of `to_bytes` (sizes derived from params); structural checks
-    /// happen in `verify`.
+    /// Inverse of `to_bytes` (sizes derived from params; level-0 rows have
+    /// 2^{nu_0} K-entries, level-i (>= 1) rows have 2^{nu_i + 1}); structural
+    /// checks happen in `verify`.
     pub fn from_bytes(bytes: &[u8], params: &LigeritoParams) -> Option<Self> {
         let dims = &params.dims;
         let (mu0, _nu0) = dims[0];
@@ -539,12 +614,13 @@ impl LigeritoProof {
             roots.push(r);
         }
         let mut rows = Vec::with_capacity(rr + 1);
-        for (i, &(_mu, nu)) in dims.iter().enumerate() {
+        for i in 0..dims.len() {
             let s = query_count(params, i);
+            let cols = matrix_cols(params, i);
             let mut level = Vec::with_capacity(s);
             for _ in 0..s {
-                let mut row = Vec::with_capacity(1usize << nu);
-                for _ in 0..(1usize << nu) {
+                let mut row = Vec::with_capacity(cols);
+                for _ in 0..cols {
                     let b = take(16, &mut off)?;
                     row.push(K::from_canonical_bytes(b.try_into().ok()?));
                 }
@@ -552,7 +628,6 @@ impl LigeritoProof {
             }
             rows.push(level);
         }
-        let _ = mu0;
         let mut paths = Vec::with_capacity(rr + 1);
         for (i, &(mu, _nu)) in dims.iter().enumerate() {
             let s = query_count(params, i);
@@ -572,15 +647,15 @@ impl LigeritoProof {
         }
         let mut rounds = Vec::new();
         for _ in 0..mu0 {
-            let mut rp = [K::ZERO; 3];
+            let mut rp = [F256::ZERO; 3];
             for x in rp.iter_mut() {
-                let b = take(16, &mut off)?;
-                *x = K::from_canonical_bytes(b.try_into().ok()?);
+                let b = take(32, &mut off)?;
+                *x = F256::from_canonical_bytes(b.try_into().ok()?);
             }
             rounds.push(rp);
         }
-        let wb = take(16, &mut off)?;
-        let w = K::from_canonical_bytes(wb.try_into().ok()?);
+        let wb = take(32, &mut off)?;
+        let w = F256::from_canonical_bytes(wb.try_into().ok()?);
         if off != bytes.len() {
             return None;
         }
@@ -610,6 +685,13 @@ mod tests {
         K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
 
+    pub(crate) fn rand_f256(s: &mut u64) -> F256 {
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
+    }
+
     fn dims_for(n: u32) -> Vec<(u32, u32)> {
         // (mu0,nu0)=(N-6,6), then (N-10,4), (N-14,4) as N allows.
         let mut dims = vec![(n - 6, 6u32)];
@@ -622,7 +704,7 @@ mod tests {
         dims
     }
 
-    fn stmt_transcript(cm: &[u8; 32], r: &[K], v: K) -> Transcript {
+    fn stmt_transcript(cm: &[u8; 32], r: &[F256], v: F256) -> Transcript {
         let mut tr = Transcript::new("mpcs-ligerito-test");
         tr.absorb_bytes(dom::PCS, cm);
         let mut rb = Vec::new();
@@ -630,7 +712,7 @@ mod tests {
             rb.extend_from_slice(&x.canonical_bytes());
         }
         tr.absorb_bytes(dom::PCS, &rb);
-        tr.absorb_field(dom::PCS, v);
+        tr.absorb_field256(dom::PCS, v);
         tr
     }
 
@@ -639,8 +721,8 @@ mod tests {
         let n = (params.dims[0].0 + params.dims[0].1) as usize;
         let mut s = seed;
         let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v = mle_eval(&t, &r);
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
         let (cm, _m) = commit(&t, &params);
         let mut prover = LigeritoProver::new(params.clone(), t);
         let mut tr = stmt_transcript(&cm, &r, v);
@@ -691,36 +773,106 @@ mod tests {
         }
     }
 
+    /// The F256 points exercise the K image too: claims whose coordinates and
+    /// value are canonical K elements (hi = 0) verify identically.
+    #[test]
+    fn roundtrip_k_image_points() {
+        let params = LigeritoParams::new(dims_for(8), 24);
+        let n = 8usize;
+        let mut s = 0x33u64;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let r: Vec<F256> = (0..n).map(|_| F256::from_k(rand_k(&mut s))).collect();
+        let v = mle_eval256(&t, &r);
+        assert!(v.to_k().is_some(), "K-table at K point has K value");
+        let (cm, _) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+        let mut tr = stmt_transcript(&cm, &r, v);
+        let proof = prover.open(&mut tr, &r, v);
+        let mut vtr = stmt_transcript(&cm, &r, v);
+        assert!(verify(&params, &cm, &r, v, &proof, &mut vtr));
+    }
+
     #[test]
     fn identity_level0_row_fold_and_sum() {
-        // sum_b V1(b) L_x(b) == rs_extend(V1)[x] == <row_x, eq(r_low, .)>
+        // sum_b V1(b) L_x(b) == <row_x, eq256(r_low, .)> over F256 for fully
+        // random fold coordinates, and == rs_extend(K fold) when the fold
+        // coordinates are in the K image.
         use crate::rs::rs_extend;
         let mut s = 0xABCDu64;
         let (mu0, nu0) = (4u32, 3u32);
         let n = (mu0 + nu0) as usize;
         let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let mut v1 = t.clone();
+        // fully F256 fold coordinates: exercise the generic path
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let mut v1: Vec<F256> = t.iter().map(|&x| F256::from_k(x)).collect();
         for j in 0..nu0 {
-            mle_bind(&mut v1, r[j as usize]);
+            mle_bind256(&mut v1, r[j as usize]);
         }
-        let ext = rs_extend(&v1);
         let (_, m) = commit(&t, &LigeritoParams::new(vec![(mu0, nu0)], 4));
-        let eqf = eq_table(&r[..nu0 as usize]);
+        let eqf = eq_table256(&r[..nu0 as usize]);
         for q in [0usize, 1, 7, 20, 63] {
             let row = m.row(q);
-            let mut dot = K::ZERO;
-            for (a, b) in row.iter().zip(eqf.iter()) {
-                dot = dot + a.mul(*b);
-            }
+            let dot = enforced_from_rows(&[row], &eqf, F256::ONE);
             let x = tower::point(mu0 + 2, q as u64);
             let lrow = lagrange_row(x, mu0);
-            let mut acc = K::ZERO;
+            let mut acc = F256::ZERO;
             for b in 0..(1usize << mu0) {
-                acc = acc + v1[b].mul(lrow[b]);
+                acc = acc.add(v1[b].mul(F256::from_k(lrow[b])));
             }
-            assert_eq!(dot, ext[q], "row fold identity at q={q}");
-            assert_eq!(acc, ext[q], "lagrange sum identity at q={q}");
+            assert_eq!(dot, acc, "row fold identity (F256) at q={q}");
+        }
+        // K-image fold coordinates: the F256 identity collapses to the
+        // K-valued rs_extend of the folded vector
+        let r: Vec<F256> = (0..n).map(|_| F256::from_k(rand_k(&mut s))).collect();
+        let mut v1: Vec<F256> = t.iter().map(|&x| F256::from_k(x)).collect();
+        let mut v1_k = t.clone();
+        for j in 0..nu0 {
+            mle_bind256(&mut v1, r[j as usize]);
+            mpoly::mle_bind(&mut v1_k, r[j as usize].to_k().unwrap());
+        }
+        let eqf = eq_table256(&r[..nu0 as usize]);
+        let ext = rs_extend(&v1_k);
+        for q in [0usize, 1, 7, 20, 63] {
+            let row = m.row(q);
+            let dot = enforced_from_rows(&[row], &eqf, F256::ONE);
+            assert_eq!(dot, F256::from_k(ext[q]), "row fold identity (K image) at q={q}");
+        }
+    }
+
+    /// Levels >= 1 identity: the paired fold of a committed split row equals
+    /// the F256-interpolation of the folded vector at the query point, and its
+    /// lo/hi components are the K rs_extend of the component vectors.
+    #[test]
+    fn identity_paired_row_fold_levels_ge_1() {
+        use crate::rs::rs_extend;
+        let mut s2 = 0x600Du64;
+        let mu = 4u32; // folded vector length 2^mu
+        let nu = 3u32; // fold width: split table 2^{mu+nu} F256 = 2^{mu+nu+1} K
+        // commit the split of the UNfolded table and check the row identity
+        let full: Vec<F256> = (0..(1usize << (mu + nu))).map(|_| rand_f256(&mut s2)).collect();
+        let m = encode_matrix(&split_table(&full), mu, nu + 1);
+        let mut vfold = full.clone();
+        let rs: Vec<F256> = (0..nu).map(|_| rand_f256(&mut s2)).collect();
+        for &c in &rs {
+            mle_bind256(&mut vfold, c);
+        }
+        assert_eq!(vfold.len(), 1usize << mu);
+        let eqf = eq_table256(&rs);
+        for q in [0usize, 3, 33, 63] {
+            let row = m.row(q);
+            let dot = enforced_from_rows_paired(&[row], &eqf, F256::ONE);
+            let x = tower::point(mu + 2, q as u64);
+            let lrow = lagrange_row(x, mu);
+            let mut acc = F256::ZERO;
+            for b in 0..(1usize << mu) {
+                acc = acc.add(vfold[b].mul(F256::from_k(lrow[b])));
+            }
+            assert_eq!(dot, acc, "paired row fold identity at q={q}");
+            // component view: lo of the dot == rs_extend(lo(vfold))[q]
+            let lo_comp: Vec<K> = vfold.iter().map(|&c| c.lo).collect();
+            let hi_comp: Vec<K> = vfold.iter().map(|&c| c.hi).collect();
+            assert_eq!(dot.lo, rs_extend(&lo_comp)[q], "lo component at q={q}");
+            assert_eq!(dot.hi, rs_extend(&hi_comp)[q], "hi component at q={q}");
         }
     }
 
@@ -730,18 +882,18 @@ mod tests {
         let n = 8usize;
         let mut s = 0x51u64;
         let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v = mle_eval(&t, &r);
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
         let (cm, _) = commit(&t, &params);
         let mut prover = LigeritoProver::new(params.clone(), t);
         let mut tr = stmt_transcript(&cm, &r, v);
         let proof = prover.open(&mut tr, &r, v);
 
-        let mut vtr = stmt_transcript(&cm, &r, v + K::ONE);
-        assert!(!verify(&params, &cm, &r, v + K::ONE, &proof, &mut vtr));
+        let mut vtr = stmt_transcript(&cm, &r, v.add(F256::ONE));
+        assert!(!verify(&params, &cm, &r, v.add(F256::ONE), &proof, &mut vtr));
 
         let mut r2 = r.clone();
-        r2[3] = r2[3] + K::ONE;
+        r2[3] = r2[3].add(F256::ONE);
         let mut vtr2 = stmt_transcript(&cm, &r2, v);
         assert!(!verify(&params, &cm, &r2, v, &proof, &mut vtr2));
     }
@@ -752,8 +904,8 @@ mod tests {
         let n = 10usize;
         let mut s = 0x77u64;
         let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v = mle_eval(&t, &r);
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
         let (cm, _) = commit(&t, &params);
 
         set_encode_threads(1);
@@ -791,8 +943,8 @@ mod tests {
         let n = 8usize;
         let mut s = 0x1234u64;
         let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v = mle_eval(&t, &r);
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
         let (cm, _) = commit(&t, &params);
         let mut prover = LigeritoProver::new(params.clone(), t);
         let mut tr = stmt_transcript(&cm, &r, v);
@@ -834,7 +986,14 @@ mod more_tests {
         K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
 
-    fn stmt(cm: &[u8; 32], r: &[K], v: K) -> Transcript {
+    fn rand_f256(s: &mut u64) -> F256 {
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
+    }
+
+    fn stmt(cm: &[u8; 32], r: &[F256], v: F256) -> Transcript {
         let mut tr = Transcript::new("mpcs-ligerito-test");
         tr.absorb_bytes(dom::PCS, cm);
         let mut rb = Vec::new();
@@ -842,7 +1001,7 @@ mod more_tests {
             rb.extend_from_slice(&x.canonical_bytes());
         }
         tr.absorb_bytes(dom::PCS, &rb);
-        tr.absorb_field(dom::PCS, v);
+        tr.absorb_field256(dom::PCS, v);
         tr
     }
 
@@ -857,12 +1016,12 @@ mod more_tests {
         let (cm, _) = commit(&t, &params);
         let mut prover = LigeritoProver::new(params.clone(), t);
 
-        let mut rs: Vec<Vec<K>> = Vec::new();
+        let mut rs: Vec<Vec<F256>> = Vec::new();
         for _ in 0..2 {
-            rs.push((0..n).map(|_| rand_k(&mut s)).collect());
+            rs.push((0..n).map(|_| rand_f256(&mut s)).collect());
         }
         let t_snapshot = prover.table().to_vec();
-        let vs: Vec<K> = rs.iter().map(|r| mle_eval(&t_snapshot, r)).collect();
+        let vs: Vec<F256> = rs.iter().map(|r| mle_eval256(&t_snapshot, r)).collect();
 
         let mut proofs = Vec::new();
         for k in 0..2 {
@@ -888,15 +1047,15 @@ mod more_tests {
         let n = 8usize;
         let mut s = 0xD00Du64;
         let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v = mle_eval(&t, &r);
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
         let (cm, _) = commit(&t, &params);
         let mut prover = LigeritoProver::new(params.clone(), t);
         let mut tr = stmt(&cm, &r, v);
         let proof = prover.open(&mut tr, &r, v);
         // different point, honest value
-        let r2: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v2 = mle_eval(prover.table(), &r2);
+        let r2: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v2 = mle_eval256(prover.table(), &r2);
         let mut vtr = stmt(&cm, &r2, v2);
         assert!(!verify(&params, &cm, &r2, v2, &proof, &mut vtr));
     }
@@ -920,6 +1079,13 @@ mod w3_schedule_tests {
         K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
 
+    fn rand_f256(s: &mut u64) -> F256 {
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
+    }
+
     /// W3's soundness-modeled schedule must drive the full protocol unchanged.
     #[test]
     fn w3_params_schedule_roundtrip() {
@@ -933,19 +1099,23 @@ mod w3_schedule_tests {
             let nvars = n as usize;
             let mut s = seed.wrapping_mul(0x1DEA_0000_0000_0001);
             let t: Vec<K> = (0..(1usize << nvars)).map(|_| rand_k(&mut s)).collect();
-            let r: Vec<K> = (0..nvars).map(|_| rand_k(&mut s)).collect();
-            let v = mle_eval(&t, &r);
+            let r: Vec<F256> = (0..nvars).map(|_| rand_f256(&mut s)).collect();
+            let v = mle_eval256(&t, &r);
             let (cm, _) = commit(&t, &my);
             let mut prover = LigeritoProver::new(my.clone(), t);
             let mut tr = Transcript::new("mpcs-ligerito-w3sched");
             tr.absorb_bytes(dom::PCS, &cm);
-            tr.absorb_fields(dom::PCS, &r);
-            tr.absorb_field(dom::PCS, v);
+            for &x in &r {
+                tr.absorb_field256(dom::PCS, x);
+            }
+            tr.absorb_field256(dom::PCS, v);
             let proof = prover.open(&mut tr, &r, v);
             let mut vtr = Transcript::new("mpcs-ligerito-w3sched");
             vtr.absorb_bytes(dom::PCS, &cm);
-            vtr.absorb_fields(dom::PCS, &r);
-            vtr.absorb_field(dom::PCS, v);
+            for &x in &r {
+                vtr.absorb_field256(dom::PCS, x);
+            }
+            vtr.absorb_field256(dom::PCS, v);
             assert!(
                 verify(&my, &cm, &r, v, &proof, &mut vtr),
                 "W3 schedule roundtrip failed at n={n} dims={:?}",
@@ -960,11 +1130,11 @@ mod mosaic_end_to_end {
     use super::*;
     use crate::commit::{commit, LigeritoParams as MyParams};
     use crate::mosaic::{build_g, lift_claim, prove_batch, verify_batch, MosaicLayout};
-    use crate::ringswitch::lift_bits;
+    use crate::ringswitch::{check_ringswitch, pack_bits, prove_ringswitch, F256_PACK_VARS};
 
-    fn mle_eval_bits(table: &[u8], point: &[K]) -> K {
-        let ktab: Vec<K> = table.iter().map(|&b| K::from_bool(b == 1)).collect();
-        mle_eval(&ktab, point)
+    fn mle_eval_bits(table: &[u8], point: &[F256]) -> F256 {
+        let ktab: Vec<K> = table.iter().map(|&b| K((b & 1) as u128)).collect();
+        mle_eval256(&ktab, point)
     }
 
     fn splitmix(s: &mut u64) -> u64 {
@@ -982,6 +1152,13 @@ mod mosaic_end_to_end {
         K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
 
+    fn rand_f256(s: &mut u64) -> F256 {
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
+    }
+
     /// §7 end-to-end: mosaic batch (W3) collapses component claims to a single
     /// (r_G, v_G) claim on the packed table P_G, which is then opened with ONE
     /// Ligerito evaluation argument against cm_G over the same transcript.
@@ -992,8 +1169,8 @@ mod mosaic_end_to_end {
             let params = params_for_log_len(n);
             let mut s = 0xC0FFEEu64;
             let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-            let r: Vec<K> = (0..n as usize).map(|_| rand_k(&mut s)).collect();
-            let v = mle_eval(&t, &r);
+            let r: Vec<F256> = (0..n as usize).map(|_| rand_f256(&mut s)).collect();
+            let v = mle_eval256(&t, &r);
             let mut tr = Transcript::new("size-check");
             tr.absorb_bytes(dom::PCS, &[0u8; 32]);
             let mut prover = LigeritoProver::new(params.clone(), t);
@@ -1008,17 +1185,17 @@ mod mosaic_end_to_end {
 #[test]
     fn mosaic_batch_then_single_ligerito_open() {
         let mut s = 0x5EEDu64;
-        let comp_lens = [7usize, 6, 5];
+        let comp_lens = [8usize, 7, 5];
         let layout = MosaicLayout::new(&comp_lens).expect("layout");
         let comps: Vec<Vec<u8>> = comp_lens.iter().map(|&n| rand_bits(&mut s, 1 << n)).collect();
         let g_bits = build_g(&layout, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
-        let packed = lift_bits(&g_bits); // P_G
+        let packed = pack_bits(&g_bits); // P_G (committed F128 packing)
         let l_prime = packed.len().trailing_zeros();
 
         // claims on each component
-        let mut claims: Vec<(usize, Vec<K>, K)> = Vec::new();
+        let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
         for (i, &n) in comp_lens.iter().enumerate() {
-            let r_i: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let r_i: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
             let v_i = mle_eval_bits(&comps[i], &r_i);
             // free lift identity: Ghat(r_i || s_i) == phat_i(r_i)
             let lifted = lift_claim(&layout, i, &r_i);
@@ -1037,8 +1214,8 @@ mod mosaic_end_to_end {
         // absorb the statement claims
         for (i, r_i, v_i) in &claims {
             tr.absorb_u32(dom::MOSAIC, *i as u32);
-            tr.absorb_fields(dom::MOSAIC, r_i);
-            tr.absorb_field(dom::MOSAIC, *v_i);
+            absorb_f256s(&mut tr, dom::MOSAIC, r_i);
+            tr.absorb_field256(dom::MOSAIC, *v_i);
         }
         let batch = prove_batch(&mut tr, &layout, &g_bits, &claims);
         // Verifier replays on its own identically-seeded transcript.
@@ -1046,8 +1223,8 @@ mod mosaic_end_to_end {
         vt.absorb_bytes(dom::PCS, &cm);
         for (i, r_i, v_i) in &claims {
             vt.absorb_u32(dom::MOSAIC, *i as u32);
-            vt.absorb_fields(dom::MOSAIC, r_i);
-            vt.absorb_field(dom::MOSAIC, *v_i);
+            absorb_f256s(&mut vt, dom::MOSAIC, r_i);
+            vt.absorb_field256(dom::MOSAIC, *v_i);
         }
         verify_batch(
             &mut vt,
@@ -1058,14 +1235,23 @@ mod mosaic_end_to_end {
         )
         .expect("mosaic batch verifies");
 
-        // ONE Ligerito open for the packed table claim
+        // ring switch reduces to the single P_G claim; ONE Ligerito open
+        let (rs, r_eval, v_eval) =
+            crate::ringswitch::prove_ringswitch_with_eval(&mut tr, &g_bits, &batch.r_G, batch.v_G);
+        assert_eq!(r_eval.len(), layout.l() - F256_PACK_VARS + 1);
+        assert_eq!(v_eval, mle_eval256(&packed, &r_eval));
         let mut prover = LigeritoProver::new(params.clone(), packed);
-        let proof = prover.open(&mut tr, &batch.r_G, batch.v_G);
+        let proof = prover.open(&mut tr, &r_eval, v_eval);
+
+        let (r_eval_v, v_eval_v) =
+            check_ringswitch(&mut vt, &batch.r_G, batch.v_G, &rs).expect("ringswitch verify");
+        assert_eq!(r_eval_v, r_eval);
+        assert_eq!(v_eval_v, v_eval);
         assert!(verify(
             &params,
             &cm,
-            &batch.r_G,
-            batch.v_G,
+            &r_eval,
+            v_eval,
             &proof,
             &mut vt
         ));
@@ -1075,24 +1261,26 @@ mod mosaic_end_to_end {
         tr2.absorb_bytes(dom::PCS, &cm);
         for (i, r_i, v_i) in &claims {
             tr2.absorb_u32(dom::MOSAIC, *i as u32);
-            tr2.absorb_fields(dom::MOSAIC, r_i);
-            tr2.absorb_field(dom::MOSAIC, *v_i);
+            absorb_f256s(&mut tr2, dom::MOSAIC, r_i);
+            tr2.absorb_field256(dom::MOSAIC, *v_i);
         }
         let batch2 = prove_batch(&mut tr2, &layout, &g_bits, &claims);
         let mut vt2 = Transcript::new("mpcs-mosaic-e2e");
         vt2.absorb_bytes(dom::PCS, &cm);
         for (i, r_i, v_i) in &claims {
             vt2.absorb_u32(dom::MOSAIC, *i as u32);
-            vt2.absorb_fields(dom::MOSAIC, r_i);
-            vt2.absorb_field(dom::MOSAIC, *v_i);
+            absorb_f256s(&mut vt2, dom::MOSAIC, r_i);
+            vt2.absorb_field256(dom::MOSAIC, *v_i);
         }
         verify_batch(&mut vt2, &layout, &claims, &batch2.round_msgs, batch2.v_G)
             .expect("replay verifies");
+        let (r_eval2, _v_eval2) =
+            check_ringswitch(&mut vt2, &batch2.r_G, batch2.v_G, &rs).expect("rs");
         assert!(!verify(
             &params,
             &cm,
-            &batch2.r_G,
-            batch2.v_G + K::ONE,
+            &r_eval2,
+            v_eval.add(F256::ONE),
             &proof,
             &mut vt2
         ));
@@ -1116,14 +1304,21 @@ mod size_and_ser_tests {
         K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
 
+    fn rand_f256(s: &mut u64) -> F256 {
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
+    }
+
     #[allow(clippy::type_complexity)]
-    fn make_proof(seed: u64, dims: Vec<(u32, u32)>, queries: usize) -> (MyParams, [u8; 32], Vec<K>, K, LigeritoProof) {
+    fn make_proof(seed: u64, dims: Vec<(u32, u32)>, queries: usize) -> (MyParams, [u8; 32], Vec<F256>, F256, LigeritoProof) {
         let params = MyParams::new(dims, queries);
         let n = (params.dims[0].0 + params.dims[0].1) as usize;
         let mut s = seed;
         let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v = mle_eval(&t, &r);
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
         let (cm, _) = commit(&t, &params);
         let mut prover = LigeritoProver::new(params.clone(), t);
         let mut tr = Transcript::new("mpcs-size-test");
@@ -1132,8 +1327,10 @@ mod size_and_ser_tests {
         (params, cm, r, v, proof)
     }
 
-    /// Serialized proof length must equal the §4 size model:
-    /// sum_i S_i*2^{nu_i}*16 + S_i*(mu_i+2)*32 per level + 3*16*mu0 + R*32 + 16.
+    /// Serialized proof length must equal the §4/§9 size model:
+    /// level 0 rows S*2^{nu_0}*16; level i >= 1 rows S*2^{nu_i+1}*16 (pair
+    /// split); paths S*(mu_i+2)*32 per level; rounds 3*32*mu0; R*32 roots; 32
+    /// for the F256 w.
     #[test]
     fn proof_size_matches_design_model() {
         let dims = vec![(6u32, 4u32), (2, 4)]; // N=10, R=1, every level has rows >= S
@@ -1143,12 +1340,13 @@ mod size_and_ser_tests {
         let mut model = 0usize;
         for (i, &(mu, nu)) in dims.iter().enumerate() {
             let s = queries.min(4usize << mu);
-            model += s * (1usize << nu) * 16; // rows
+            let cols = if i == 0 { 1usize << nu } else { 1usize << (nu + 1) };
+            model += s * cols * 16; // rows
             model += s * (mu as usize + 2) * 32; // merkle paths
         }
-        model += 3 * 16 * dims[0].0 as usize; // round messages
+        model += 3 * 32 * dims[0].0 as usize; // round messages (F256)
         model += (dims.len() - 1) * 32; // roots
-        model += 16; // w
+        model += 32; // w (F256)
         assert_eq!(bytes.len(), model, "proof size vs §4 model");
         // and W3's modeled_bytes_per_opening agrees (it clamps S per level too)
         let w3p = w3::LigeritoParams {
@@ -1164,7 +1362,7 @@ mod size_and_ser_tests {
         let (params, cm, r, v, proof) = make_proof(0xB2, vec![(3, 5)], 8);
         let bytes = proof.to_bytes(&params);
         assert!(LigeritoProof::from_bytes(&bytes[..bytes.len() - 1], &params).is_none());
-        assert!(LigeritoProof::from_bytes(&bytes[..bytes.len() - 16], &params).is_none());
+        assert!(LigeritoProof::from_bytes(&bytes[..bytes.len() - 32], &params).is_none());
         let mut long = bytes.clone();
         long.extend_from_slice(&[0u8; 4]);
         assert!(LigeritoProof::from_bytes(&long, &params).is_none());
@@ -1194,8 +1392,16 @@ mod multilevel_tamper {
         K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
 
+    fn rand_f256(s: &mut u64) -> F256 {
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
+    }
+
     /// Full byte-flip sweep on a recursive (R=1) schedule: roots, both levels'
-    /// rows/paths, round polys and w are all covered by the serialization.
+    /// rows/paths (including the doubled pair-split rows at level 1), round
+    /// polys and w are all covered by the serialization.
     #[test]
     fn flip_any_byte_rejected_multilevel() {
         let dims = vec![(4u32, 6u32), (0, 4)]; // N=10, R=1, clamp at level 1
@@ -1203,8 +1409,8 @@ mod multilevel_tamper {
         let n = 10usize;
         let mut s = 0xC0FFEEu64;
         let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        let r: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
-        let v = mle_eval(&t, &r);
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
         let (cm, _) = commit(&t, &params);
         let mut prover = LigeritoProver::new(params.clone(), t);
         let mut tr = Transcript::new("mpcs-ml-tamper");

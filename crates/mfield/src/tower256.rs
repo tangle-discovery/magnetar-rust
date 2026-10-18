@@ -59,8 +59,36 @@ impl F256 {
     #[inline]
     pub fn add(self, o: F256) -> F256 {
         F256 {
-            lo: K(self.lo.0 ^ o.lo.0),
-            hi: K(self.hi.0 ^ o.hi.0),
+            lo: self.lo.add(o.lo),
+            hi: self.hi.add(o.hi),
+        }
+    }
+
+    /// Multiply by x ∈ K (the element "2"): base-field multiplication acts
+    /// coordinate-wise on the tower representation. Shift+reduce, no
+    /// carry-less multiply — used by the round-polynomial hot loop.
+    #[inline]
+    pub fn mul_x(self) -> F256 {
+        F256 {
+            lo: self.lo.mul_x(),
+            hi: self.hi.mul_x(),
+        }
+    }
+
+    /// Multiply by a small integer t < 8 (a degree-≤3 polynomial in x) with
+    /// at most two mul_x and adds. Falls back to a full multiply otherwise.
+    #[inline]
+    pub fn mul_small(self, t: u64) -> F256 {
+        match t {
+            0 => F256::ZERO,
+            1 => self,
+            2 => self.mul_x(),
+            3 => self.mul_x().add(self),
+            4 => self.mul_x().mul_x(),
+            5 => self.mul_x().mul_x().add(self),
+            6 => self.mul_x().mul_x().add(self.mul_x()),
+            7 => self.mul_x().mul_x().add(self.mul_x()).add(self),
+            _ => self.mul(F256::from_k(K::from_u64(t))),
         }
     }
 

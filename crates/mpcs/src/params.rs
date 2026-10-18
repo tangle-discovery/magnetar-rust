@@ -49,29 +49,31 @@
 //! (`Ligerito.jl`); we need less because our opened rows are rate-1/4 RS
 //! codeword rows over a 128-bit field.
 //!
-//! # Modeled bytes per opening (S = 64)
+//! # Modeled bytes per opening (S = 64, D6 F256 composition)
 //!
-//! `B(n) = sum_i S*2^{nu_i}*16 + S*sum_i (mu_i+2)*32 + 3*16*mu0 + 32*R + 16`
-//! (rows + Merkle paths + round messages + roots + final w; pcs-design §4).
+//! `B(n) = S*2^{nu_0}*16 + sum_{i>=1} S*2^{nu_i+1}*16 + S*sum_i (mu_i+2)*32
+//! + 3*32*mu0 + 32*R + 32` (rows — level 0 F128, deeper levels the component
+//! split — + Merkle paths + F256 round messages + roots + the F256 final w;
+//! pcs-design §4/§9).
 //!
 //! ```text
 //! n   dims                    B(n) bytes   ~KiB
-//! 12  [(6,6)]                   82224      80.3
-//! 13  [(7,6)]                   84320      82.3
-//! 14  [(8,6)]                   86416      84.4
-//! 15  [(9,6)]                   88512      86.4
-//! 16  [(10,6)]                  90608      88.5
-//! 17  [(11,6)]                  92704      90.5
-//! 18  [(12,6)]                  94800      92.6
-//! 19  [(13,6),(10,3)]          129696     126.7
-//! 20  [(14,6),(11,3)]          133840     130.7
-//! 21  [(15,6),(12,3)]          137984     134.8
-//! 22  [(16,6),(13,3)]          142128     138.8
-//! 23  [(17,6),(14,3)]          146272     142.8
-//! 24  [(18,6),(15,3)]          150416     146.9
+//! 12  [(6,6)]                   82528      80.6
+//! 13  [(7,6)]                   84672      82.7
+//! 14  [(8,6)]                   86816      84.8
+//! 15  [(9,6)]                   88960      86.9
+//! 16  [(10,6)]                  91104      89.0
+//! 17  [(11,6)]                  93248      91.1
+//! 18  [(12,6)]                  95392      93.2
+//! 19  [(13,6),(10,3)]          138528     135.3
+//! 20  [(14,6),(11,3)]          142720     139.4
+//! 21  [(15,6),(12,3)]          146912     143.5
+//! 22  [(16,6),(13,3)]          151104     147.6
+//! 23  [(17,6),(14,3)]          155296     151.7
+//! 24  [(18,6),(15,3)]          159488     155.8
 //! ```
 //!
-//! Growth 2^12 -> 2^14 table entries: 86416 / 82224 = 1.051 < 1.5.
+//! Growth 2^12 -> 2^14 table entries: 86816 / 82528 = 1.052 < 1.5.
 
 /// Number of query positions opened per committed level: S = 64.
 /// Minimum feasible value is 62 (see module docs); 64 is the unique minimizer
@@ -98,20 +100,25 @@ impl LigeritoParams {
     }
 }
 
-/// Modeled proof bytes per opening (pcs-design §4 size model):
-/// `sum_i S*2^{nu_i}*16 + S*sum_i (mu_i+2)*32 + 3*16*mu0 + 32*R + 16`.
+/// Modeled proof bytes per opening (pcs-design §4 size model under the D6
+/// F256 composition, §9): level-0 opened rows are F128 (2^{nu_0} K-elements,
+/// 16 B each); levels i >= 1 open the component split (2^{nu_i + 1} K per
+/// row); Merkle paths of length log2(4*2^{mu_i}) = mu_i + 2 per query; round
+/// messages are 3 F256 (32 B) per round; deeper roots 32 B each; final w is
+/// one F256 (32 B).
 pub fn modeled_bytes_per_opening(p: &LigeritoParams) -> u64 {
     let s = p.queries as u64;
     let mut bytes: u64 = 0;
-    for &(mu, nu) in &p.dims {
-        bytes += s * (1u64 << nu) * 16; // opened rows: 2^{nu_i} K-elements, 16 B each
+    for (i, &(mu, nu)) in p.dims.iter().enumerate() {
+        let cols = if i == 0 { 1u64 << nu } else { 1u64 << (nu + 1) };
+        bytes += s * cols * 16; // opened rows
         bytes += s * (mu as u64 + 2) * 32; // Merkle paths of length log2(4*2^{mu_i}) = mu_i + 2
     }
     let mu0 = p.dims[0].0 as u64;
     let r = p.r() as u64;
-    bytes += 3 * 16 * mu0; // round messages: 3 coefficients x mu0 rounds
+    bytes += 3 * 32 * mu0; // round messages: 3 F256 coefficients x mu0 rounds
     bytes += 32 * r; // deeper-level roots absorbed during open
-    bytes += 16; // final w
+    bytes += 32; // final w (F256)
     bytes
 }
 
@@ -291,19 +298,19 @@ mod tests {
     #[test]
     fn size_table_matches_doc_comment() {
         let expected: &[(u32, u64)] = &[
-            (12, 82224),
-            (13, 84320),
-            (14, 86416),
-            (15, 88512),
-            (16, 90608),
-            (17, 92704),
-            (18, 94800),
-            (19, 129696),
-            (20, 133840),
-            (21, 137984),
-            (22, 142128),
-            (23, 146272),
-            (24, 150416),
+            (12, 82528),
+            (13, 84672),
+            (14, 86816),
+            (15, 88960),
+            (16, 91104),
+            (17, 93248),
+            (18, 95392),
+            (19, 138528),
+            (20, 142720),
+            (21, 146912),
+            (22, 151104),
+            (23, 155296),
+            (24, 159488),
         ];
         for &(n, bytes) in expected {
             assert_eq!(
