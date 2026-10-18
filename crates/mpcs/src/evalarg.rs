@@ -1377,6 +1377,86 @@ mod size_and_ser_tests {
 }
 
 #[cfg(test)]
+mod deep_schedule_tests {
+    use super::*;
+    use crate::commit::commit;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    fn rand_f256(s: &mut u64) -> F256 {
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
+    }
+
+    /// The envelope's deepest shape (R = 3, four levels, three pair-split
+    /// commitments) drives the full protocol: honest round-trip accepts,
+    /// wrong value rejects. Mirrors the R = 3 region of the params table
+    /// (n >= 30) at a memory-light size by pinning the dims directly.
+    #[test]
+    fn roundtrip_r3_deep_schedule() {
+        let dims = vec![(10u32, 6u32), (7, 3), (4, 3), (1, 3)]; // n = 16, R = 3
+        let params = LigeritoParams::new(dims, 24);
+        assert_eq!(params.r_levels(), 3);
+        let n = 16usize;
+        let mut s = 0xE0E0u64;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
+        let (cm, _) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+        let mut tr = Transcript::new("mpcs-r3-deep");
+        tr.absorb_bytes(dom::PCS, &cm);
+        let proof = prover.open(&mut tr, &r, v);
+        let mut vtr = Transcript::new("mpcs-r3-deep");
+        vtr.absorb_bytes(dom::PCS, &cm);
+        assert!(
+            verify(&params, &cm, &r, v, &proof, &mut vtr),
+            "R = 3 deep schedule roundtrip"
+        );
+        // wrong value rejected
+        let mut vtr2 = Transcript::new("mpcs-r3-deep");
+        vtr2.absorb_bytes(dom::PCS, &cm);
+        assert!(!verify(&params, &cm, &r, v.add(F256::ONE), &proof, &mut vtr2));
+        // and every serialization byte tamper rejects
+        let bytes = proof.to_bytes(&params);
+        for i in 0..bytes.len() {
+            let mut bad = bytes.clone();
+            bad[i] ^= 0x10;
+            let p = LigeritoProof::from_bytes(&bad, &params).unwrap();
+            let mut vtr3 = Transcript::new("mpcs-r3-deep");
+            vtr3.absorb_bytes(dom::PCS, &cm);
+            assert!(
+                !verify(&params, &cm, &r, v, &p, &mut vtr3),
+                "R=3: flipped byte {i} accepted"
+            );
+        }
+    }
+
+    /// params_for_log_len pins the R <= 3 window across the whole envelope.
+    #[test]
+    fn params_schedule_respects_window() {
+        use crate::params::{params_for_log_len, MAX_LOG_LEN};
+        for n in 6..=MAX_LOG_LEN {
+            let p = params_for_log_len(n);
+            assert!(p.dims.len() <= 4, "n = {n} chose R = {}", p.dims.len() - 1);
+        }
+        let p33 = params_for_log_len(33);
+        assert_eq!(p33.dims.len() - 1, 3, "n = 33 sits at R = 3");
+    }
+}
+
+#[cfg(test)]
 mod multilevel_tamper {
     use super::*;
     use crate::commit::{commit, LigeritoParams as MyParams};
