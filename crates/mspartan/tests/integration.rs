@@ -226,6 +226,10 @@ fn virtual_public_roundtrip() {
     let mut rng = TsXor::new(5);
     let mut w_rows = Vec::new();
     let mut x_rows = Vec::new();
+    // Public input uniform across instances (protocol contract).
+    let x_pub: Vec<K> = (0..w_vars - 1)
+        .map(|_| K::from_bool(rng.next_u64() & 1 == 1))
+        .collect();
     for _ in 0..q {
         let mut bits = vec![false; w_vars];
         for b in bits.iter_mut() {
@@ -254,11 +258,7 @@ fn virtual_public_roundtrip() {
             bits[j] = false; // padding columns
         }
         w_rows.push(bits.iter().map(|&b| K::from_bool(b)).collect());
-        x_rows.push(
-            (0..w_vars - 1)
-                .map(|_| K::from_bool(rng.next_u64() & 1 == 1))
-                .collect(),
-        );
+        x_rows.push(x_pub.clone());
     }
     assert!(dual.sat(&w_rows, &x_rows));
     // Layout over the 64 columns: 16 + 16 + 8 + 8 + 8 + padding 8.
@@ -304,7 +304,7 @@ fn virtual_public_roundtrip() {
     let mut ts = TsXor::new(3);
     let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
     let mut ts = TsXor::new(3);
-    let claims = virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &pf).unwrap();
+    let claims = virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows[0], &pf).unwrap();
     assert_eq!(claims.len(), 5);
     // Direct MLE check per segment from the committed-to bit matrix.
     for (i, claim) in claims.iter().enumerate() {
@@ -321,5 +321,5 @@ fn virtual_public_roundtrip() {
     let mut bad = pf.clone();
     bad.v_seg[0] = bad.v_seg[0] + F256::from_k(K(11));
     let mut ts = TsXor::new(3);
-    assert!(virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &bad).is_err());
+    assert!(virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows[0], &bad).is_err());
 }
