@@ -266,6 +266,7 @@ pub fn prove_c3(
         p: 2,
         log_words: 0,
         regs: true,
+        inc_code: memwire::AUX_INC_REGS,
     };
     let regs_codes = vec![
         marith::layout::SegId::Rs1v.code(),
@@ -284,6 +285,7 @@ pub fn prove_c3(
         p: 1,
         log_words,
         regs: false,
+        inc_code: memwire::AUX_INC_RAM,
     };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
@@ -635,6 +637,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         p: 2,
         log_words: 0,
         regs: true,
+        inc_code: memwire::AUX_INC_REGS,
     };
     let regs_codes = vec![
         marith::layout::SegId::Rs1v.code(),
@@ -653,6 +656,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         p: 1,
         log_words,
         regs: false,
+        inc_code: memwire::AUX_INC_RAM,
     };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)

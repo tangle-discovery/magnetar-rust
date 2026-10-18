@@ -913,6 +913,11 @@ pub struct TwistStageParams {
     pub p: usize,
     pub log_words: usize,
     pub regs: bool,
+    /// Increment-word aux component code. The increment tables of two
+    /// twist-stage instances share the (6+n) geometry, so a THIRD instance
+    /// (e.g. the tape scan) MUST use its own code or the (code, log_len)
+    /// mosaic claim mapping collides (the lz4 lesson).
+    pub inc_code: u32,
 }
 
 /// A derived mosaic claim: (component code, point, value).
@@ -1178,7 +1183,7 @@ pub fn twist_stage_prove(
             comp_reg.push((comp_base + (s * d + i) as u32, comp_bits(&seqs[s], i, w, n)));
         }
     }
-    let inc_code = if params.regs { AUX_INC_REGS } else { AUX_INC_RAM };
+    let inc_code = params.inc_code;
     let inc_table = inc_bits(&trace.incs, n);
     let mut push_comp_claim = |code: u32, chunk: &[K], pt_j: &[K], val: K, claims: &mut Vec<StageClaim>| {
         claims.push(StageClaim { code, point: [chunk.to_vec(), pt_j.to_vec()].concat(), value: val });
@@ -1403,7 +1408,7 @@ pub fn twist_stage_verify(
     // (reads 0..p-1, write = p) owns comp codes base + s*d + i. I2[s] runs
     // over read seq s; I3 and every I1 run over the WRITE sequence (p).
     let comp_base = aux_code_base(params.regs);
-    let inc_code = if params.regs { AUX_INC_REGS } else { AUX_INC_RAM };
+    let inc_code = params.inc_code;
     let mut claims: Vec<StageClaim> = Vec::new();
     claims.extend(
         proof
