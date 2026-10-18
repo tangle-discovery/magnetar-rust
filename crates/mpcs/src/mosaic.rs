@@ -293,6 +293,14 @@ pub fn prove_batch(
         .map(|_| transcript.challenge_field256(dom::MOSAIC))
         .collect();
 
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        let mut cl = F256::ZERO;
+        for ((_, _, v), a) in claims.iter().zip(alphas.iter()) {
+            cl = cl.add(a.mul(*v));
+        }
+        let cb = cl.canonical_bytes();
+        eprintln!("PBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}", claims.len(), cb[0], cb[1], cb[2], cb[3]);
+    }
     let mut b = h_table(layout, claims, &alphas);
     // a starts as the {0,1} table g_bits: the bit0 round runs mask-based.
     let (round_msgs, _chals, v_G) =
@@ -329,6 +337,14 @@ pub fn verify_batch(
         claim = claim.add(a.mul(*v));
     }
 
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        let mut cl = F256::ZERO;
+        for ((_, _, v), a) in claims.iter().zip(alphas.iter()) {
+            cl = cl.add(a.mul(*v));
+        }
+        let cb = cl.canonical_bytes();
+        eprintln!("VBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}", claims.len(), cb[0], cb[1], cb[2], cb[3]);
+    }
     let mut r_G = Vec::with_capacity(layout.l());
     for (ri, cmsg) in round_msgs.iter().enumerate() {
         crate::ringswitch::absorb_f256s(transcript, dom::MOSAIC, cmsg);
