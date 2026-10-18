@@ -137,7 +137,7 @@ fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
     d
 }
 
-fn sample_point(j: usize) -> K {
+pub(crate) fn sample_point(j: usize) -> K {
     match j {
         0 => 0,
         1 => 1,
@@ -145,7 +145,7 @@ fn sample_point(j: usize) -> K {
     }
 }
 
-fn interpolate(ys: &[K]) -> Vec<K> {
+pub(crate) fn interpolate(ys: &[K]) -> Vec<K> {
     let n = ys.len();
     let xs: Vec<K> = (0..n).map(sample_point).collect();
     let mut coeffs = vec![0u128; n];
