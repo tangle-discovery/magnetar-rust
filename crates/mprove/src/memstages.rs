@@ -60,6 +60,12 @@ pub const AUX_LF5: u32 = 110;
 pub const AUX_CL: u32 = 111;
 /// (u, j:3, i:5) — carry-into-bit-i of the integer addition OFF(u) + j.
 pub const AUX_CJ: u32 = 112;
+/// 64-bit zero-extended OFF/OFFS wrappers ((u, i:6)) — the tape-scan
+/// twist stage's prior claims are 64-bit value columns with (6+n)
+/// geometry; the wrappers carry the same values as the 32-bit tables
+/// (tied by S7) at the matching width.
+pub const AUX_OFFW: u32 = 113;
+pub const AUX_OFFSW: u32 = 114;
 
 /// Aux components (code, log_len) for (log_t, log_l2); mirrored by the
 /// verifier; included in the G mosaic layout after the W segments.
@@ -77,6 +83,8 @@ pub fn tape_component_lens(log_t: u32, log_l2: u32) -> Vec<(u32, usize)> {
         (AUX_CNT, q + (t + 4).next_power_of_two().trailing_zeros() as usize),
         (AUX_LH, t + 4),
         (AUX_CJ, t + 8),
+        (AUX_OFFW, t + 6),
+        (AUX_OFFSW, t + 6),
     ]
 }
 
@@ -310,6 +318,8 @@ pub fn build_tape_tables(
             enc_bits(&cnt, cbits, log_l2),
             lh,
             cj,
+            enc_bits(&f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 64, log_t),
+            enc_bits(&f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 64, log_t),
         ],
         out_len,
         f_off,
@@ -705,6 +715,23 @@ fn len_zero_hi_tab(alloc: usize) -> Vec<K> {
 fn c0_delta_tab(cb: usize) -> Vec<K> {
     let mut v = vec![K::ZERO; 1usize << cb];
     v[0] = K::ONE;
+    v
+}
+
+/// 2^i over i:6 (64 entries).
+fn pow2_64_tab() -> Vec<K> {
+    (0..64usize).map(|i| K(1u128 << i)).collect()
+}
+
+/// 1-var delta at zero (gates the 6th i-var): [1, 0].
+fn i6_zero_tab() -> Vec<K> {
+    vec![K::ONE, K::ZERO]
+}
+
+/// i:6 delta at 32 (1 iff the 6-bit index equals 32).
+fn i6_32_tab() -> Vec<K> {
+    let mut v = vec![K::ZERO; 64];
+    v[32] = K::ONE;
     v
 }
 
@@ -1183,6 +1210,39 @@ pub fn prove_tape(
         claims.extend(cls);
     }
 
+    // ---- S7: 64-bit wrapper ties over (u, i:6) — valOFFW = valOFF and
+    // valOFFSW = valOFFS (the wrappers feed the tape-scan twist stage's
+    // 64-bit priors; the 32-bit tables stay the tape stage's own). The
+    // 32-bit factors sit on the cube's LOW 5 i-vars and are gated by
+    // d(i6 = 0) so they fire once (an un-gated replica sums to 0); d32
+    // pins the wrappers' bit 32 to zero.
+    {
+        let cube = st.lt + 6;
+        let pu = fresh_point(st.lt, ts);
+        let eqt = expand_to(&eq_table(&pu), &(0..st.lt).collect::<Vec<_>>(), cube);
+        let pow6 = expand_to(&pow2_64_tab(), &(st.lt..cube).collect::<Vec<_>>(), cube);
+        let d6 = expand_to(&i6_zero_tab(), &(st.lt + 5..cube).collect::<Vec<_>>(), cube);
+        let d32 = expand_to(&i6_32_tab(), &(st.lt..cube).collect::<Vec<_>>(), cube);
+        let pos_w: Vec<usize> = pref(cube);
+        let pos_32: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 5).collect();
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::TWIST,
+            products: vec![
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, pow6.clone()), bexp(AUX_OFFW, &tt.bits[10], &pos_w, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, pow6.clone()), fac(FacKind::Public, d6.clone()), bexp(AUX_OFF, &tt.bits[0], &pos_32, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, d32.clone()), bexp(AUX_OFFW, &tt.bits[10], &pos_w, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, pow6.clone()), bexp(AUX_OFFSW, &tt.bits[11], &pos_w, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, pow6), fac(FacKind::Public, d6), bexp(AUX_OFFS, &tt.bits[1], &pos_32, cube)],
+                vec![fac(FacKind::Public, eqt), fac(FacKind::Public, d32), bexp(AUX_OFFSW, &tt.bits[11], &pos_w, cube)],
+            ],
+            public_tabs: Vec::new(),
+        };
+        let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
     // ---- D1: Q8 = public output at a random point ----
     {
         let pt = fresh_point(st.lq + 3, ts);
@@ -1325,13 +1385,22 @@ fn tape_sc_kinds(st: &TapeStage, tape_alloc: usize, tape_code: u32) -> Vec<Vec<V
             vec![e(), e(), FacKind::Base(AUX_LH, pref(st.lt + 4)), e()],
             vec![e(), e(), e(), FacKind::Base(AUX_LF5, (0..st.lt).chain(st.lt + 4..st.lt + 9).collect())],
         ],
+        // S7 (u, i:6) — 64-bit wrapper ties
+        vec![
+            vec![e(), e(), FacKind::Base(AUX_OFFW, pref(st.lt + 6))],
+            vec![e(), e(), e(), FacKind::Base(AUX_OFF, (0..st.lt).chain(st.lt..st.lt + 5).collect())],
+            vec![e(), e(), FacKind::Base(AUX_OFFW, pref(st.lt + 6))],
+            vec![e(), e(), FacKind::Base(AUX_OFFSW, pref(st.lt + 6))],
+            vec![e(), e(), e(), FacKind::Base(AUX_OFFS, (0..st.lt).chain(st.lt..st.lt + 5).collect())],
+            vec![e(), e(), FacKind::Base(AUX_OFFSW, pref(st.lt + 6))],
+        ],
     ]
 }
 
 /// Max degree per sumcheck (wire order: S1v, S1c, S1t, S2a', S2b', S3,
 /// S4v, S4c, S5, S6).
 fn tape_sc_degs() -> Vec<usize> {
-    vec![3, 4, 3, 4, 3, 3, 4, 4, 4, 4]
+    vec![3, 4, 3, 4, 3, 3, 4, 4, 4, 4, 4]
 }
 
 /// Verifier: replay the whole stage. Returns the mosaic claims.
@@ -1348,8 +1417,8 @@ pub fn verify_tape(
     let st = TapeStage::new(log_t, log_l2, out_len);
     let lt = st.lt;
     let lq = st.lq;
-    if proof.scs.len() != 10 {
-        return Err(format!("tape stage: {} sumchecks, want 10", proof.scs.len()));
+    if proof.scs.len() != 11 {
+        return Err(format!("tape stage: {} sumchecks, want 11", proof.scs.len()));
     }
     let kinds = tape_sc_kinds(&st, tape_alloc, tape_code);
     let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
@@ -1478,7 +1547,7 @@ pub fn verify_tape(
                 }
                 tabs = vec![e.clone(), PubTab::Small { vars, table }, e, PubTab::Ones];
             }
-            _ => {
+            9 => {
                 // S6' (u, l:4, i:5): p1-p5 = [eu, d0i, ...], p6 = [eu, dl, pow2].
                 let cube = st.lt + 9;
                 let eu = PubTab::EqAt { point: pts[0].clone(), positions: (0..lt).collect() };
@@ -1496,6 +1565,22 @@ pub fn verify_tape(
                     eu, dl, p2,
                 ];
             }
+            _ => {
+                // S7 (u, i:6): [eu, pow6] x4, [eu, pow6, d6] x2, [eu, d32] x2.
+                let cube = st.lt + 6;
+                let eu = PubTab::EqAt { point: pts[0].clone(), positions: (0..lt).collect() };
+                let p6 = PubTab::Small { vars: (lt..cube).collect(), table: pow2_64_tab() };
+                let d6 = PubTab::Small { vars: (lt + 5..cube).collect(), table: i6_zero_tab() };
+                let d32 = PubTab::Small { vars: (lt..cube).collect(), table: i6_32_tab() };
+                tabs = vec![
+                    eu.clone(), p6.clone(),
+                    eu.clone(), p6.clone(), d6.clone(),
+                    eu.clone(), d32.clone(),
+                    eu.clone(), p6.clone(),
+                    eu.clone(), p6, d6,
+                    eu, d32,
+                ];
+            }
         }
         let num_vars = match i {
             0 => st.lt + 5,
@@ -1507,7 +1592,8 @@ pub fn verify_tape(
             6 => s4v_cube,
             7 => s4c_cube,
             8 => st.c_ujql(),
-            _ => st.lt + 9,
+            9 => st.lt + 9,
+            _ => st.lt + 6,
         };
         // Public factors count check.
         let npub: usize = ki.iter().map(|p| p.iter().filter(|k| matches!(k, FacKind::Public)).count()).sum();
@@ -1648,7 +1734,7 @@ fn tape_map_opt(
     lq: usize,
     alloc: usize,
 ) -> Option<(u32, usize, usize, usize)> {
-    if i == 8 {
+    if i == 9 {
         Some((tape_code, lt, lq, alloc))
     } else {
         None
