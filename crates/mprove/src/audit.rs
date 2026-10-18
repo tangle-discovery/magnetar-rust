@@ -332,10 +332,15 @@ pub fn prove(
     }
 
     // Pass 2: recollect exactly the audited (real) steps by re-running.
+    // Collect j whenever j < retired — including j = i-1 for an audit index
+    // i == retired (the opening loop needs it even though the byte branch
+    // above took the padding path).
     let mut wanted: Vec<u64> = Vec::new();
     for &i in indices.iter() {
-        if i < retired {
+        if i - 1 < retired {
             wanted.push(i - 1);
+        }
+        if i < retired {
             wanted.push(i);
         }
     }
