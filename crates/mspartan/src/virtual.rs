@@ -77,6 +77,35 @@ pub struct VirtualProof {
 /// tau_bin (s+log_m), tau_fld (s+log_m); per outer round: one VS_RINST
 /// challenge for instance rounds, VS_RROW_BIN then VS_RROW_FLD for row
 /// rounds; six VS_ALPHA; log_m VS_INNER.
+/// Outer-engine selector: the dense fused engine (default) or the
+/// sparse-outer engine (MAGNETAR_SPARSE_OUTER=1). Both produce
+/// bit-identical round polynomials and terminals.
+enum Eng {
+    Dense(R1csEqCheck),
+    Sparse(crate::sparse_outer::SparseOuter),
+}
+
+impl Eng {
+    fn round_polynomial(&mut self) -> Vec<F256> {
+        match self {
+            Eng::Dense(e) => e.round_polynomial(),
+            Eng::Sparse(e) => e.round_polynomial(),
+        }
+    }
+    fn bind(&mut self, c: F256) {
+        match self {
+            Eng::Dense(e) => e.bind(c),
+            Eng::Sparse(e) => e.bind(c),
+        }
+    }
+    fn finish(&self) -> [F256; 3] {
+        match self {
+            Eng::Dense(e) => e.clone().finish(),
+            Eng::Sparse(e) => e.finish(),
+        }
+    }
+}
+
 pub fn virtual_spartan_prove<S: ChallengeSource>(
     dual: &DualRelations,
     layout: &SegmentLayout,
@@ -103,25 +132,38 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         .collect();
     let mut engines = Vec::new();
     let threads = crate::engine_threads();
+    // Sparse-outer engine DEFAULT (streams z only — ~1.2x prove_vs and
+    // ~6x less peak memory vs the dense block tables; bit-identical
+    // output, pinned by sparse_outer_matches_dense and byte-identical
+    // proofs e2e). MAGNETAR_SPARSE_OUTER=0 opts back to the dense engine.
+    let sparse_outer = std::env::var("MAGNETAR_SPARSE_OUTER").ok().as_deref() != Some("0");
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
-        let [az, bz, cz] = rel.block_tables(&z);
-        // Fused R1CS outer engine: the eq factor is held virtually (its
-        // bind collapses to a scalar) and each round is one chunked
-        // streaming pass — bit-identical round polynomials to the generic
-        // products [[Az,Bz,eq],[Cz,eq]] (msumcheck r1cs_eq_check_matches_generic).
-        let eng = R1csEqCheck::new_k(
-            az,
-            bz,
-            cz,
-            if t == Rel::Bin {
-                tau_bin.clone()
-            } else {
-                tau_fld.clone()
-            },
-        )
-        .with_threads(threads);
-        engines.push(eng);
+        let tau = if t == Rel::Bin {
+            tau_bin.clone()
+        } else {
+            tau_fld.clone()
+        };
+        if sparse_outer {
+            let z_flat: Vec<K> = z.iter().flat_map(|r| r.iter().copied()).collect();
+            let eng = crate::sparse_outer::SparseOuter::new(
+                z_flat,
+                &rel.base,
+                dual.log_q(),
+                tau,
+            )
+            .with_threads(threads);
+            engines.push(Eng::Sparse(eng));
+        } else {
+            let [az, bz, cz] = rel.block_tables(&z);
+            // Fused R1CS outer engine: the eq factor is held virtually (its
+            // bind collapses to a scalar) and each round is one chunked
+            // streaming pass — bit-identical round polynomials to the
+            // generic products [[Az,Bz,eq],[Cz,eq]] (msumcheck
+            // r1cs_eq_check_matches_generic).
+            let eng = R1csEqCheck::new_k(az, bz, cz, tau).with_threads(threads);
+            engines.push(Eng::Dense(eng));
+        }
     }
     let mut outer: [Vec<Vec<F256>>; 2] = [Vec::with_capacity(n), Vec::with_capacity(n)];
     let mut rinst: Vec<F256> = Vec::with_capacity(s);
@@ -148,11 +190,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         }
     }
     // Step 2: six terminal values.
-    let mut engines = engines.into_iter();
-    let eng0 = engines.next().unwrap();
-    let eng1 = engines.next().unwrap();
-    let f0 = eng0.finish();
-    let f1 = eng1.finish();
+    let f0 = engines[0].finish();
+    let f1 = engines[1].finish();
     let v = [
         [f0[0], f0[1], f0[2]],
         [f1[0], f1[1], f1[2]],

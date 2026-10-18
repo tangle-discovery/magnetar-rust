@@ -23,6 +23,7 @@ use mfield::tower256::F256;
 use mfield::K;
 
 pub mod r1cs;
+pub mod sparse_outer;
 pub mod simd;
 // The deliverable names the file `virtual.rs`; `virtual` is a Rust keyword, so
 // the module is imported under a legal name.

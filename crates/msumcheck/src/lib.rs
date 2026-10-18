@@ -334,6 +334,12 @@ fn accumulate_round_contribs(
 /// Solve `V c = e` for the Vandermonde system `V[t][j] = t^j` on nodes
 /// t = 0..n-1 (embedded in F256; distinct nodes -> invertible over any
 /// field). Gaussian elimination; n <= 6 in protocol use.
+/// Public re-export for engines outside this crate that share the exact
+/// node convention (t = 0..n-1 embedded in F256).
+pub fn vandermonde_pub(evals: &[F256]) -> Vec<F256> {
+    vandermonde_solve(evals)
+}
+
 fn vandermonde_solve(evals: &[F256]) -> Vec<F256> {
     let n = evals.len();
     if n <= 1 {
