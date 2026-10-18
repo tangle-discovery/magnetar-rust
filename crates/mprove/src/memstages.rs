@@ -367,9 +367,83 @@ impl msumcheck::ChallengeSource for RecordingBridge<'_> {
     }
 }
 
+/// A verifier-side PUBLIC table, represented lazily. The tape/shout stage
+/// verifiers only ever read each public table's MLE at the final sumcheck
+/// challenge rho; materializing the 2^num_vars table for that single
+/// evaluation made verify O(T). Every public table in these stages is one
+/// of a handful of closed shapes whose MLE at a point is computable in
+/// O(num_vars) or O(2^small) with the small factor independent of T.
+/// `eval` is exactly `mle_eval256` of the materialized table (pinned by
+/// `pubtab_shapes_match_materialized`).
+#[derive(Clone, Debug)]
+pub enum PubTab {
+    /// eq(τ, ·) where variable k of τ sits at cube variable `positions[k]`;
+    /// constant along the other cube variables.
+    EqAt { point: Vec<K>, positions: Vec<usize> },
+    /// Indicator that the bits in [from, to) are ALL zero.
+    DeltaZero { from: usize, to: usize },
+    /// The all-ones table.
+    Ones,
+    /// Integer value of the bits in [from, to) as a field element
+    /// (multilinear: sum_k 2^k · rho[from + k]).
+    BitsLinear { from: usize, to: usize },
+    /// MLE of a small K-valued table over explicit cube variables
+    /// (table bit k of the local index <-> cube variable vars[k]).
+    /// |vars| <= PUBTAB_SMALL_MAX keeps this independent of T.
+    Small { vars: Vec<usize>, table: Vec<K> },
+}
+
+pub const PUBTAB_SMALL_MAX: usize = 12;
+
+impl PubTab {
+    pub fn eval(&self, rho: &[F256]) -> F256 {
+        match self {
+            PubTab::EqAt { point, positions } => {
+                let mut acc = F256::ONE;
+                for (k, &pos) in positions.iter().enumerate() {
+                    let a = F256::from_k(point[k]);
+                    let b = rho[pos];
+                    acc = acc.mul(a.mul(b).add(F256::ONE.add(a).mul(F256::ONE.add(b))));
+                }
+                acc
+            }
+            PubTab::DeltaZero { from, to } => {
+                let mut acc = F256::ONE;
+                for j in *from..*to {
+                    acc = acc.mul(F256::ONE.add(rho[j]));
+                }
+                acc
+            }
+            PubTab::Ones => F256::ONE,
+            PubTab::BitsLinear { from, to } => {
+                let mut acc = F256::ZERO;
+                for (k, j) in (*from..*to).enumerate() {
+                    acc = acc.add(F256::from_k(K(1u128 << k)).mul(rho[j]));
+                }
+                acc
+            }
+            PubTab::Small { vars, table } => {
+                assert!(vars.len() <= PUBTAB_SMALL_MAX, "PubTab::Small is O(2^vars)");
+                assert_eq!(table.len(), 1usize << vars.len());
+                let mut acc = F256::ZERO;
+                for (idx, &v) in table.iter().enumerate() {
+                    let mut term = F256::from_k(v);
+                    for (k, &pos) in vars.iter().enumerate() {
+                        let b = rho[pos];
+                        let a = if (idx >> k) & 1 == 1 { F256::ONE } else { F256::ZERO };
+                        term = term.mul(a.mul(b).add(F256::ONE.add(a).mul(F256::ONE.add(b))));
+                    }
+                    acc = acc.add(term);
+                }
+                acc
+            }
+        }
+    }
+}
+
 /// Verify: replay rounds (FS), rebuild the closing value from claimed
-/// factor finals, check public finals against verifier tables at rho, and
-/// emit Base claims as (component, rho-prefix point, value).
+/// factor finals, check public finals against the lazy verifier tables at
+/// rho, and emit Base claims as (component, rho-prefix point, value).
 pub fn sc_verify(
     spec_kinds: &[Vec<FacKind>],
     num_vars: usize,
@@ -377,7 +451,7 @@ pub fn sc_verify(
     claim: F256,
     max_deg: usize,
     domv: u32,
-    public_tabs: &[Vec<K>],
+    public_tabs: &[PubTab],
     proof: &ScProof,
     ts: &mut Transcript,
     tape_map: Option<(u32, usize, usize, usize)>, // (seg code, lt, lq, alloc)
@@ -426,10 +500,9 @@ pub fn sc_verify(
             if matches!(k, FacKind::Public) {
                 let tab = &public_tabs[pi];
                 pi += 1;
-                if mle_eval256(tab, &rho) != v {
+                if tab.eval(&rho) != v {
                     return Err(format!(
-                        "public factor final mismatch (public #{pi}, tab len {}, rho {})",
-                        tab.len(),
+                        "public factor final mismatch (public #{pi}, rho {})",
                         rho.len()
                     ));
                 }
@@ -1052,85 +1125,102 @@ pub fn verify_tape(
             9 => vec![fresh_point(st.c_ujql(), ts)],
             _ => vec![fresh_point(st.lt, ts)],
         };
-        let mut tabs = Vec::new();
+        let mut tabs: Vec<PubTab> = Vec::new();
         let mut ki = kinds[i].clone();
         match i {
             0 => {
-                let e = eq_table(&pts[0]);
+                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..st.c_u()).collect() };
                 tabs = vec![e.clone(), e.clone(), e];
             }
             1 | 2 | 3 => {
                 let per = if i == 3 { 4 } else { 32 };
                 let cube = st.c_ui(per);
-                let eu = expand_to(&eq_table(&pts[0]), &(0..lt).collect::<Vec<_>>(), cube);
-                let dlt: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-                    .collect();
-                let p2 = pow2_u_i(cube, lt, per);
-                tabs = vec![eu.clone(), dlt, eu, p2];
+                let eu = PubTab::EqAt { point: pts[0].clone(), positions: (0..lt).collect() };
+                let dlt = PubTab::DeltaZero { from: lt, to: cube };
+                // pow2 of the per-bit encoding index: same builder, small cube.
+                let p2_small = pow2_u_i(per.trailing_zeros() as usize, 0, per);
+                tabs = vec![
+                    eu.clone(),
+                    dlt,
+                    eu,
+                    PubTab::Small { vars: (lt..cube).collect(), table: p2_small },
+                ];
             }
             4 => {
                 let cube = st.c_ujq();
-                let e = eq_high(cube, lq, &pts[0]);
-                let duj: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx & ((1 << (lt + 3)) - 1) == 0 { K::ONE } else { K::ZERO })
-                    .collect();
+                let e = PubTab::EqAt { point: pts[0].clone(), positions: (cube - lq..cube).collect() };
+                let duj = PubTab::DeltaZero { from: 0, to: lt + 3 };
                 tabs = vec![e.clone(), e, duj];
             }
             5 => {
                 let cube = st.c_qc();
-                let eq_q = expand_to(&eq_table(&pts[0]), &(0..lq).collect::<Vec<_>>(), cube);
-                let dc: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx >> lq == 0 { K::ONE } else { K::ZERO })
-                    .collect();
-                let mut want = Vec::with_capacity(1 << cube);
-                for idx in 0..(1usize << cube) {
-                    let q = idx & ((1 << lq) - 1);
-                    want.push(K(if q < out_len { 1 } else { 0 }));
-                }
-                tabs = vec![eq_q.clone(), dc.clone(), eq_q, dc, want];
+                let eq_q = PubTab::EqAt { point: pts[0].clone(), positions: (0..lq).collect() };
+                let dc = PubTab::DeltaZero { from: lq, to: cube };
+                let want: Vec<K> = (0..(1usize << lq)).map(|q| K(if q < out_len { 1 } else { 0 })).collect();
+                tabs = vec![
+                    eq_q.clone(),
+                    dc.clone(),
+                    eq_q,
+                    dc,
+                    PubTab::Small { vars: (0..lq).collect(), table: want },
+                ];
             }
             6 => {
                 let cube = st.c_qc();
-                let eq_q = expand_to(&eq_table(&pts[0]), &(0..lq).collect::<Vec<_>>(), cube);
-                let dlt: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx >> lq == 0 { K::ONE } else { K::ZERO })
-                    .collect();
-                let mut p2 = Vec::with_capacity(1 << cube);
-                for idx in 0..(1usize << cube) {
-                    let c = idx >> lq;
-                    p2.push(K(1u128 << c.min(127)));
-                }
-                tabs = vec![eq_q.clone(), dlt, eq_q, p2];
+                let eq_q = PubTab::EqAt { point: pts[0].clone(), positions: (0..lq).collect() };
+                let dlt = PubTab::DeltaZero { from: lq, to: cube };
+                let m = cube - lq;
+                let p2: Vec<K> = (0..(1usize << m)).map(|c| K(1u128 << c.min(127))).collect();
+                tabs = vec![
+                    eq_q.clone(),
+                    dlt,
+                    eq_q,
+                    PubTab::Small { vars: (lq..cube).collect(), table: p2 },
+                ];
             }
             7 => {
-                let e = eq_table(&pts[0]);
+                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..st.c_ujqb()).collect() };
                 tabs = vec![e.clone(), e];
             }
             8 => {
-                let e = eq_table(&pts[0]);
                 let cube = st.c_ujq();
-                let jf = jf_ujq(cube, lt);
-                let qf = qf_ujq(cube, lt);
+                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..cube).collect() };
+                let jf = PubTab::BitsLinear { from: lt, to: lt + 3 };
+                let qf = PubTab::BitsLinear { from: lt + 3, to: cube };
                 tabs = vec![e.clone(), e.clone(), jf, e, qf];
             }
             9 => {
-                let e = eq_table(&pts[0]);
                 let cube = st.c_ujql();
-                let lt4 = lt4_ujql(cube, lt, lq);
-                tabs = vec![e.clone(), lt4.clone(), e, ones(cube)];
+                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..cube).collect() };
+                let lbase = lt + 3 + lq;
+                let mut vars: Vec<usize> = (lt..lt + 3).collect();
+                vars.extend(lbase..cube);
+                let mut table = Vec::with_capacity(1 << 7);
+                for idx in 0..(1usize << 7) {
+                    let j = (idx & 7) as u64;
+                    let l = (idx >> 3) as u64;
+                    table.push(K(if j < l { 1 } else { 0 }));
+                }
+                tabs = vec![e.clone(), PubTab::Small { vars, table }, e, PubTab::Ones];
             }
             _ => {
                 // S6 (u, l:4 vars), eq over u
                 let cube = st.lt + 4;
-                let eu = expand_to(&eq_table(&pts[0]), &(0..lt).collect::<Vec<_>>(), cube);
-                let dl: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-                    .collect();
-                let lv: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| K((idx >> lt) as u128))
-                    .collect();
-                tabs = vec![eu.clone(), eu.clone(), eu.clone(), eu.clone(), dl.clone(), ones(cube), eu.clone(), lv, eu, dl];
+                let eu = PubTab::EqAt { point: pts[0].clone(), positions: (0..lt).collect() };
+                let dl = PubTab::DeltaZero { from: lt, to: cube };
+                let lv = PubTab::BitsLinear { from: lt, to: cube };
+                tabs = vec![
+                    eu.clone(),
+                    eu.clone(),
+                    eu.clone(),
+                    eu.clone(),
+                    dl.clone(),
+                    PubTab::Ones,
+                    eu.clone(),
+                    lv,
+                    eu,
+                    dl,
+                ];
             }
         }
         // The S1c cube uses 4-bit encodings; kinds already reflect that.
@@ -1875,19 +1965,17 @@ pub fn verify_shout(
     // (num_vars, kinds, tabs) per sumcheck, built with the same draws the
     // prover made.
     for i in 0..6 {
-        let (num_vars, kinds, tabs): (usize, Vec<Vec<FacKind>>, Vec<Vec<K>>) = match i {
+        let (num_vars, kinds, tabs): (usize, Vec<Vec<FacKind>>, Vec<PubTab>) = match i {
             0 | 1 => {
                 let cube = lt + la;
                 let pu = fresh_point_shout(lt, ts);
-                let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
-                let dm: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-                    .collect();
+                let eq_u = PubTab::EqAt { point: pu, positions: (0..lt).collect() };
+                let dm = PubTab::DeltaZero { from: lt, to: cube };
                 let e = eq_u.clone();
                 let tabs = if i == 0 {
-                    vec![e.clone(), e.clone(), e.clone(), e.clone(), dm.clone(), ones(cube)]
+                    vec![e.clone(), e.clone(), e.clone(), e.clone(), dm.clone(), PubTab::Ones]
                 } else {
-                    let mf: Vec<K> = (0..(1usize << cube)).map(|idx| K((idx >> lt) as u128)).collect();
+                    let mf = PubTab::BitsLinear { from: lt, to: cube };
                     vec![e.clone(), mf, e, dm]
                 };
                 let kinds = if i == 0 {
@@ -1910,11 +1998,11 @@ pub fn verify_shout(
                 let pu = fresh_point_shout(lt, ts);
                 #[cfg(test)]
                 eprintln!("H3 verifier pu {:?}", pu.iter().map(|k| k.0 % 97).collect::<Vec<_>>());
-                let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
-                let di: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-                    .collect();
-                let pow2 = pow2_u_i(cube, lt, 1usize << pc_alloc_vars);
+                let eq_u = PubTab::EqAt { point: pu, positions: (0..lt).collect() };
+                let di = PubTab::DeltaZero { from: lt, to: cube };
+                // pow2 over the pc-index bits: same builder, small cube (the
+                // eval-side assert guards pc_alloc_vars <= PUBTAB_SMALL_MAX).
+                let pow2_small = pow2_u_i(pc_alloc_vars, 0, 1usize << pc_alloc_vars);
                 (
                     cube,
                     vec![
@@ -1925,13 +2013,18 @@ pub fn verify_shout(
                             FacKind::Public,
                         ],
                     ],
-                    vec![eq_u.clone(), di, eq_u, pow2],
+                    vec![
+                        eq_u.clone(),
+                        di,
+                        eq_u,
+                        PubTab::Small { vars: (lt..cube).collect(), table: pow2_small },
+                    ],
                 )
             }
             3 => {
                 let cube = lt + la;
                 let pt = fresh_point_shout(cube, ts);
-                let eqt = eq_table(&pt);
+                let eqt = PubTab::EqAt { point: pt, positions: (0..cube).collect() };
                 (
                     cube,
                     vec![
@@ -1944,11 +2037,9 @@ pub fn verify_shout(
             4 => {
                 let cube = lt + lw;
                 let pu = fresh_point_shout(lt, ts);
-                let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
-                let db: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-                    .collect();
-                let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> lt]).collect();
+                let eq_u = PubTab::EqAt { point: pu, positions: (0..lt).collect() };
+                let db = PubTab::DeltaZero { from: lt, to: cube };
+                let gb = PubTab::Small { vars: (lt..cube).collect(), table: gam.clone() };
                 (
                     cube,
                     vec![
@@ -1965,11 +2056,9 @@ pub fn verify_shout(
             _ => {
                 let cube = la + lw;
                 let pm = fresh_point_shout(la, ts);
-                let eq_m = expand_to(&eq_table(&pm), &(0..la).collect::<Vec<_>>(), cube);
-                let db: Vec<K> = (0..(1usize << cube))
-                    .map(|idx| if idx >> la == 0 { K::ONE } else { K::ZERO })
-                    .collect();
-                let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> la]).collect();
+                let eq_m = PubTab::EqAt { point: pm, positions: (0..la).collect() };
+                let db = PubTab::DeltaZero { from: la, to: cube };
+                let gb = PubTab::Small { vars: (la..cube).collect(), table: gam.clone() };
                 (
                     cube,
                     vec![
@@ -2179,4 +2268,90 @@ pub fn shout_stage_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, String> {
         return Err("trailing bytes in shout stage".into());
     }
     Ok(ShoutStageProof { scs })
+}
+
+#[cfg(test)]
+mod pubtab_tests {
+    use super::*;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    fn rand_f256(s: &mut u64) -> F256 {
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
+    }
+
+    fn materialize(tab: &PubTab, cube: usize) -> Vec<K> {
+        match tab {
+            PubTab::EqAt { point, positions } => {
+                expand_to(&eq_table(point), positions, cube)
+            }
+            PubTab::DeltaZero { from, to } => (0..(1usize << cube))
+                .map(|idx| {
+                    let bits = idx & (((1usize << (to - from)) - 1) << from);
+                    if bits == 0 {
+                        K::ONE
+                    } else {
+                        K::ZERO
+                    }
+                })
+                .collect(),
+            PubTab::Ones => vec![K::ONE; 1 << cube],
+            PubTab::BitsLinear { from, to } => (0..(1usize << cube))
+                .map(|idx| K(((idx >> from) & ((1usize << (to - from)) - 1)) as u128))
+                .collect(),
+            PubTab::Small { vars, table } => {
+                let mut out = vec![K::ZERO; 1 << cube];
+                for (idx, o) in out.iter_mut().enumerate() {
+                    let mut s = 0usize;
+                    for (k, &pos) in vars.iter().enumerate() {
+                        s |= ((idx >> pos) & 1) << k;
+                    }
+                    *o = table[s];
+                }
+                out
+            }
+        }
+    }
+
+    /// Every PubTab shape's lazy eval must equal mle_eval256 of the
+    /// materialized table at random points — this pins the verifier's
+    /// closed forms against the O(T) tables they replace.
+    #[test]
+    fn pubtab_shapes_match_materialized() {
+        let mut s = 0xC0FFEEu64;
+        for cube in [4usize, 7, 9, 11] {
+            let rho: Vec<F256> = (0..cube).map(|_| rand_f256(&mut s)).collect();
+            let pt: Vec<K> = (0..3).map(|_| rand_k(&mut s)).collect();
+            let gam: Vec<K> = (0..8).map(|_| rand_k(&mut s)).collect();
+            let tabs = vec![
+                PubTab::EqAt { point: pt.clone(), positions: vec![0, cube - 2, cube - 1] },
+                PubTab::DeltaZero { from: 2, to: cube },
+                PubTab::Ones,
+                PubTab::BitsLinear { from: 3, to: cube },
+                PubTab::Small { vars: vec![1, 2, cube - 1], table: gam.clone() },
+                PubTab::DeltaZero { from: 0, to: 0 },
+            ];
+            for tab in &tabs {
+                let mat = materialize(tab, cube);
+                assert_eq!(
+                    tab.eval(&rho),
+                    mle_eval256(&mat, &rho),
+                    "shape {:?} at cube {cube}",
+                    std::mem::discriminant(tab)
+                );
+            }
+        }
+    }
 }

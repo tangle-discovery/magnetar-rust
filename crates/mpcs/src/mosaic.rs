@@ -38,7 +38,7 @@
 
 use mfield::tower256::F256;
 use mhash::{dom, Transcript};
-use mpoly::{eq_table256, mle_bind_all256};
+use mpoly::{eq_points256, eq_table256, mle_bind_all256};
 #[cfg(test)]
 use mpoly::mle_eval256;
 
@@ -340,10 +340,26 @@ pub fn verify_batch(
         claim = poly2_eval(cmsg, rho);
     }
 
-    // verifier recomputes h folded at r_G itself
-    let mut h = h_table(layout, claims, &alphas);
-    mle_bind_all256(&mut h, &r_G);
-    if h[0].mul(v_G) != claim {
+    // verifier recomputes h folded at r_G itself — directly, in time
+    // O(n_claims * l) instead of materializing the 2^l table: h is the sum
+    // over claims of alpha_i * eq(r_i) placed on the dyadic block
+    // [suffix_i << |r_i|, (suffix_i + 1) << |r_i|), whose MLE at r_G is
+    // eq_points(r_i, r_G[..|r_i|]) * eq_points(bits(suffix_i), r_G[|r_i|..]).
+    let mut h_v = F256::ZERO;
+    for ((i, r_i, _), &a) in claims.iter().zip(alphas.iter()) {
+        let ll = layout.log_len(*i);
+        let mut term = eq_points256(r_i, &r_G[..ll]);
+        let suf_len = layout.l() - ll;
+        if suf_len > 0 {
+            let suffix = layout.suffix(*i);
+            let suf_bits: Vec<F256> = (0..suf_len)
+                .map(|k| if (suffix >> k) & 1 == 1 { F256::ONE } else { F256::ZERO })
+                .collect();
+            term = term.mul(eq_points256(&suf_bits, &r_G[ll..]));
+        }
+        h_v = h_v.add(a.mul(term));
+    }
+    if h_v.mul(v_G) != claim {
         return Err("mosaic batch: terminal check failed".into());
     }
     Ok(())
@@ -554,6 +570,37 @@ mod tests {
         let mut tv = Transcript::new("mosaic-test");
         absorb_statement(&mut tv, &claims);
         assert!(verify_batch(&mut tv, &lay, &claims, &out.round_msgs, out.v_G).is_ok());
+
+        // The verifier's direct (polylog) h~(r_G) must equal the
+        // materialized h_table folded at r_G — random-point equivalence.
+        {
+            let mut rng2 = rng.wrapping_mul(0x1234567) | 1;
+            let alphas: Vec<F256> =
+                (0..claims.len()).map(|_| rand_f256(&mut rng2)).collect();
+            let mut h = h_table(&lay, &claims, &alphas);
+            mle_bind_all256(&mut h, &out.r_G);
+            let mut direct = F256::ZERO;
+            for ((i, r_i, _), &a) in claims.iter().zip(alphas.iter()) {
+                let ll = lay.log_len(*i);
+                let mut term = eq_points256(r_i, &out.r_G[..ll]);
+                let suf_len = lay.l() - ll;
+                if suf_len > 0 {
+                    let suffix = lay.suffix(*i);
+                    let suf_bits: Vec<F256> = (0..suf_len)
+                        .map(|k| {
+                            if (suffix >> k) & 1 == 1 {
+                                F256::ONE
+                            } else {
+                                F256::ZERO
+                            }
+                        })
+                        .collect();
+                    term = term.mul(eq_points256(&suf_bits, &out.r_G[ll..]));
+                }
+                direct = direct.add(a.mul(term));
+            }
+            assert_eq!(h[0], direct, "direct h~(r_G) != materialized fold");
+        }
 
         // wrong v_G rejected
         let mut tv = Transcript::new("mosaic-test");

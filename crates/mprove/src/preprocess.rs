@@ -70,10 +70,13 @@ pub fn ram0_table(prog: &Program) -> Vec<K> {
         .chunks(8)
         .map(|w| K::from_u64(u64::from_le_bytes(w.try_into().unwrap())))
         .collect();
-    // mpcs minimum table length is 2^6; zero-pad the word table.
+    // mpcs minimum table length is 2^6; zero-pad the word table. The
+    // committed length must also be a power of two (params_for_log_len
+    // takes log2 of the length), so round up first.
     let min = 64usize;
-    if t.len() < min {
-        t.resize(min, K::ZERO);
+    let target = t.len().next_power_of_two().max(min);
+    if t.len() < target {
+        t.resize(target, K::ZERO);
     }
     t
 }
