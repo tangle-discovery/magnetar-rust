@@ -1510,3 +1510,55 @@ mod multilevel_tamper {
         }
     }
 }
+
+#[cfg(test)]
+mod gtable_scaling {
+    use super::*;
+    use mfield::tower256::F256;
+    use mfield::K;
+
+    /// Evidence bench: the verifier g-table work (eq build + per-query
+    /// Lagrange row additions + folds) at increasing mu0. This is the ONE
+    /// verify-side term linear in the committed-table size (2^mu0 grows
+    /// with log_t): documents the polylog gap for the pcs lead.
+    #[test]
+    fn gtable_scaling_evidence() {
+        let mut seed = 0x1234_5678_9abc_def0u64;
+        let mut nx = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        // mu <= 16: the tower tables cap below 18 (rs.rs index bound).
+        for mu in [8u32, 11, 14, 16] {
+            let r: Vec<F256> = (0..mu)
+                .map(|_| F256 {
+                    lo: K(nx() as u128),
+                    hi: K(nx() as u128),
+                })
+                .collect();
+            let t0 = std::time::Instant::now();
+            let mut g = eq_table256(&r);
+            let t_eq = t0.elapsed();
+            let s = 64usize;
+            let xs: Vec<K> = (0..s).map(|_| K(nx() as u128)).collect();
+            let t1 = std::time::Instant::now();
+            add_lagrange_terms(&mut g, &xs, F256::ONE, F256::ONE);
+            let t_lag = t1.elapsed();
+            let t2 = std::time::Instant::now();
+            for _ in 0..mu {
+                mle_bind256(&mut g, F256::ONE);
+            }
+            let t_bind = t2.elapsed();
+            eprintln!(
+                "GTABLE mu={mu} entries={} eq={:?} lagrange64={:?} folds={:?} total={:?}",
+                1usize << mu,
+                t_eq,
+                t_lag,
+                t_bind,
+                t_eq + t_lag + t_bind
+            );
+        }
+    }
+}
