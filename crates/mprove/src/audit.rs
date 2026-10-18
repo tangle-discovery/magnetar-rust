@@ -711,11 +711,11 @@ pub fn verify(
     Ok(())
 }
 
-fn decode_hex64(s: &str) -> Option<[u8; 32]> {
+pub fn decode_hex64(s: &str) -> Option<[u8; 32]> {
     decode_hex(s)?.try_into().ok()
 }
 
-fn decode_hex(s: &str) -> Option<Vec<u8>> {
+pub fn decode_hex(s: &str) -> Option<Vec<u8>> {
     if s.len() % 2 != 0 || !s.bytes().all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c)) {
         return None;
     }

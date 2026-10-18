@@ -66,22 +66,27 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     if cycles == 0 || !cycles.is_power_of_two() {
         return Err("cycles must be a positive power of two".into());
     }
-    // `--cycles` is a FLOOR (ARCHITECTURE.md §1): the proof's own trace
-    // length may be any power of two >= the flag. audit::verify re-checks
-    // against the proof's T; this early gate only enforces the floor.
-    if log2_t > 31 || (1u64 << log2_t) < cycles as u64 {
-        return Err(format!(
-            "proof is for 2^{log2_t} cycles, flag (floor) says {cycles}"
-        ));
-    }
     match mprove::engine::Scheme::for_vk(&vk) {
         mprove::engine::Scheme::Audit => {
+            // `--cycles` is a FLOOR for audit proofs (the trace is padded to
+            // exactly the budget; ARCHITECTURE.md §1).
+            if log2_t > 31 || (1u64 << log2_t) < cycles as u64 {
+                return Err(format!(
+                    "proof is for 2^{log2_t} cycles, flag (floor) says {cycles}"
+                ));
+            }
             mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)
         }
-        mprove::engine::Scheme::Construction3 => Err(
-            "Construction 3 verify path pending step D (vs claims -> cm_G binding); \
-             vk carries flags=1"
-                .into(),
-        ),
+        mprove::engine::Scheme::Construction3 => {
+            // C3: the proof's T is TRACE-driven (next_pow2(retired), stated
+            // in the header and bound by the argument itself; retired is
+            // bound exactly by TwistState) — the flag was the prover's run
+            // budget and imposes no verifier-side floor.
+            let input = mprove::audit::decode_hex64(&public.input_hex)
+                .ok_or("public input must be exactly 64 lowercase hex chars")?;
+            let output = mprove::audit::decode_hex(&public.output_hex)
+                .ok_or("public output must be lowercase hex")?;
+            mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes)
+        }
     }
 }
