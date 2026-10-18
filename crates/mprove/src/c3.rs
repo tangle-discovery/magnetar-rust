@@ -965,12 +965,22 @@ mod tests {
     /// by the audit-scheme selfcheck and the metrics harness).
     fn c3_guest_body(name: &str, input: [u8; 32]) {
         let t0 = std::time::Instant::now();
-        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join(format!("../../guests/committed/{name}.elf"));
-        let Ok(bytes) = std::fs::read(&path) else {
-            eprintln!("{name}.elf not committed; skipping");
-            return;
+        // The compliance rebuild keeps most guests at guests/<name>.elf; the
+        // committed/ dir holds the pinned pair. Prefer committed/, fall back
+        // to the top level — and FAIL (not skip) when neither exists, so the
+        // battery cannot silently degrade to a subset.
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests");
+        let path = {
+            let committed = base.join(format!("committed/{name}.elf"));
+            if committed.exists() {
+                committed
+            } else {
+                let top = base.join(format!("{name}.elf"));
+                assert!(top.exists(), "battery guest {name}.elf not found (guests/ or guests/committed/)");
+                top
+            }
         };
+        let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {name}.elf: {e}"));
         let prog = mvm::elf::load(&bytes).expect("load");
         let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
         let wire = c3_to_bytes(&p);
