@@ -23,12 +23,15 @@ Sources, all mounted in-repo at `docs/sources/`:
    the listed ones arrive exactly in this form.
 2. Guests: little-endian ELF64 `ET_EXEC`, `e_machine=243`, `e_flags=0`, 56-byte phdrs,
    nonoverlapping `PT_LOAD` below 2^32, ≤64 MiB per segment; `PF_X` = immutable
-   instruction memory; data = segments + BSS + zero-init; stores into IMEM fault;
-   regs zero except `sp=0xfffff000`; entry `e_entry`; uncompressed RV64I only;
-   naturally aligned loads/stores; 4-byte aligned fetch; no M/A/F/D/C, no privileged
-   or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)
-   costs one cycle; exit within `--cycles N` (padding repeats halted state); faults
-   and nonzero exits are invalid executions (cannot be proven).
+    instruction memory; data = segments + BSS + zero-init; stores into IMEM fault;
+    regs zero except `sp=0xfffff000`; entry `e_entry`; uncompressed RV64I only;
+    naturally aligned loads/stores; 4-byte aligned fetch; no M/A/F/D/C, no privileged
+    or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)
+    costs one cycle; `--cycles N` is a FLOOR — a guest that has not halted by N
+    cycles is re-run by the prover at 2N, 4N, ... up to 2^24 (ABI: a spent budget
+    is not a fault), the proof is for the halting power of two T ≥ N (padding
+    repeats halted state), the verifier requires proof-T ≥ N; faults and nonzero
+    exits are invalid executions (cannot be proven).
    ECALL (reads `a7`): 1 → `a0=32`; 2 → read ≤8 input bytes at offset `a0`,
    zero-pad right, LE u64 into `a0` (offset ≥32 gives 0); 3 → append low `a1`
    bytes of `a0` LE to public output, `1<=a1<=8`, output ≤ 1 MiB; 93 → halt iff `a0=0`.

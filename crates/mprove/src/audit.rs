@@ -40,6 +40,11 @@ use mvm::interp::{self, Machine, RunEnd, StepInfo};
 /// Number of Fiat-Shamir audit indices.
 pub const AUDIT_K: usize = 8;
 
+/// Auto-budget ceiling for the `--cycles` FLOOR semantics: the prover
+/// doubles the requested budget until the guest halts, at most to this
+/// bound (2^24 keeps the trace tree under ~1 GiB on the Lab host).
+pub const AUTO_BUDGET_MAX: u32 = 1 << 24;
+
 const D_VK: u32 = 0x564B_0001;
 const D_PUBLIC: u32 = 0x5042_0001;
 const D_RUN: u32 = 0x5255_0001;
@@ -273,6 +278,15 @@ pub fn pad_input(raw: &[u8]) -> [u8; INPUT_LEN] {
 }
 
 /// Run the guest, commit the trace, open the audits; produce proof + public.
+///
+/// `--cycles` semantics (binding, ARCHITECTURE.md §1): a FLOOR. The prover
+/// runs the guest at the requested budget; if the guest has not halted when
+/// the budget is spent (ABI: `CycleLimit` is not a fault — mvm/abi.rs), the
+/// budget is doubled and the guest re-run, up to [`AUTO_BUDGET_MAX`]. The
+/// proof is emitted for the halting power of two `T >= cycles` (padding
+/// after halt repeats the halted snapshot as before); the proof header and
+/// the Fiat-Shamir transcript carry the ACTUAL `log2_T`. Guests that halt
+/// within the requested budget behave exactly as before (T = cycles).
 pub fn prove(
     prog_bytes: &[u8],
     input: &[u8; INPUT_LEN],
@@ -281,25 +295,40 @@ pub fn prove(
     if cycles == 0 || !cycles.is_power_of_two() {
         return Err("--cycles must be a positive power of two".into());
     }
-    let t = cycles as u64;
     let prog = elf::load(prog_bytes).map_err(|e| format!("program: {e}"))?;
     let vk = preprocess_vk(&prog);
 
-    // Pass 1: trace leaves + chain + final snapshot.
-    let mut leaves: Vec<[u8; 32]> = Vec::with_capacity(t as usize);
-    let mut final_step: Option<StepInfo> = None;
-    let end = interp::run_traced(&prog, *input, t, &mut |s: StepInfo| {
-        let enc = encode_step(&s);
-        leaves.push(cycle_leaf(leaves.len() as u64, &enc));
-        if s.halted {
-            final_step = Some(s);
+    // Pass 1: trace leaves + chain + final snapshot. Auto-budget: if the
+    // guest has not halted when the budget is spent (ABI: CycleLimit is not
+    // a fault), double and re-run; the LAST iteration's leaves are kept.
+    let mut budget = cycles;
+    let (mut leaves, mut final_step, mut end) = loop {
+        let mut leaves: Vec<[u8; 32]> = Vec::with_capacity(budget as usize);
+        let mut final_step: Option<StepInfo> = None;
+        let end = interp::run_traced(&prog, *input, budget as u64, &mut |s: StepInfo| {
+            let enc = encode_step(&s);
+            leaves.push(cycle_leaf(leaves.len() as u64, &enc));
+            if s.halted {
+                final_step = Some(s);
+            }
+        })
+        .map_err(|f| format!("guest fault: {f}"))?;
+        if matches!(end, RunEnd::Halted { .. }) {
+            break (leaves, final_step, end);
         }
-    })
-    .map_err(|f| format!("guest fault: {f}"))?;
+        if budget >= AUTO_BUDGET_MAX {
+            return Err(format!(
+                "guest did not halt within --cycles {cycles} nor the auto-budget cap \
+                 of {AUTO_BUDGET_MAX} cycles (invalid execution)"
+            ));
+        }
+        budget *= 2;
+    };
+    let t = budget as u64;
     let retired = match &end {
         RunEnd::Halted { cycles, .. } => *cycles,
         RunEnd::NotHalted { .. } => {
-            return Err("guest did not halt within --cycles (invalid execution)".into())
+            return Err("internal: guest halted in probe but not in traced run".into())
         }
     };
     let output = end.output().to_vec();
@@ -316,26 +345,32 @@ pub fn prove(
     let root = tree.root();
     let chain = chain_tip(&leaves);
 
-    // Fiat-Shamir audit indices (same order on the verifier).
+    // Fiat-Shamir audit indices (same order on the verifier). The transcript
+    // binds the ACTUAL padded trace length (budget), not the requested floor.
     let mut ts = Transcript::new("magnetar-m1-exec-audit");
     ts.absorb_bytes(D_VK, &vk.to_bytes());
     ts.absorb_bytes(D_PUBLIC, input);
     ts.absorb_bytes(D_PUBLIC, &output);
-    ts.absorb_u32(D_RUN, cycles.trailing_zeros());
+    ts.absorb_u32(D_RUN, budget.trailing_zeros());
     ts.absorb_u32(D_RUN, retired as u32);
     ts.absorb_bytes(D_TRACE, &root);
     ts.absorb_bytes(D_CHAIN, &chain);
     let mut indices = Vec::with_capacity(AUDIT_K);
     for _ in 0..AUDIT_K {
         // Sample in [1, T): each audit opens the pair (i-1, i).
-        indices.push(ts.challenge_u32(D_AUDIT, cycles - 1) as u64 + 1);
+        indices.push(ts.challenge_u32(D_AUDIT, budget - 1) as u64 + 1);
     }
 
     // Pass 2: recollect exactly the audited (real) steps by re-running.
+    // Collect j whenever j < retired — including j = i-1 for an audit index
+    // i == retired (the opening loop needs it even though the byte branch
+    // above took the padding path). [Cherry-picked from main 19f1bc8.]
     let mut wanted: Vec<u64> = Vec::new();
     for &i in indices.iter() {
-        if i < retired {
+        if i - 1 < retired {
             wanted.push(i - 1);
+        }
+        if i < retired {
             wanted.push(i);
         }
     }
@@ -401,7 +436,7 @@ pub fn prove(
         }
     }
 
-    let mut w = ProofWriter::new(cycles.trailing_zeros(), retired as u32);
+    let mut w = ProofWriter::new(budget.trailing_zeros(), retired as u32);
     w.section(|b| b.extend_from_slice(&sec));
     let proof = w.finish();
 
@@ -476,11 +511,19 @@ pub fn verify(
     if cycles == 0 || !cycles.is_power_of_two() {
         return Err("cycles must be a positive power of two".into());
     }
-    let t = cycles as u64;
     let (mut reader, log2_t, retired32) =
         ProofReader::new(proof).map_err(|e| format!("proof: {e}"))?;
-    if 1u64 << log2_t != t {
-        return Err(format!("proof is for 2^{log2_t} cycles, flag says {cycles}"));
+    if log2_t == 0 || log2_t > 31 {
+        return Err(format!("proof trace length 2^{log2_t} out of supported range"));
+    }
+    // `--cycles` is a FLOOR (ARCHITECTURE.md §1): the proof is for the
+    // halting power of two T = 2^log2_t >= cycles. All internal checks use
+    // the proof's OWN T; the flag only sets the minimum.
+    let t = 1u64 << log2_t;
+    if t < cycles as u64 {
+        return Err(format!(
+            "proof is for 2^{log2_t} cycles, flag (floor) says {cycles}"
+        ));
     }
     let retired = retired32 as u64;
     if retired == 0 || retired > t {
@@ -531,20 +574,21 @@ pub fn verify(
     }
 
     // Fiat-Shamir replay (must reproduce the prover's indices, in order).
+    // The prover absorbed the ACTUAL T (2^log2_t), not the flag floor.
     let mut ts = Transcript::new("magnetar-m1-exec-audit");
     ts.absorb_bytes(D_VK, &vk.to_bytes());
     ts.absorb_bytes(D_PUBLIC, &input);
     ts.absorb_bytes(D_PUBLIC, &output);
-    ts.absorb_u32(D_RUN, cycles.trailing_zeros());
+    ts.absorb_u32(D_RUN, log2_t);
     ts.absorb_u32(D_RUN, retired32);
     ts.absorb_bytes(D_TRACE, &root);
     ts.absorb_bytes(D_CHAIN, &chain);
     let mut indices = Vec::with_capacity(AUDIT_K);
     for _ in 0..AUDIT_K {
-        indices.push(ts.challenge_u32(D_AUDIT, cycles - 1) as u64 + 1);
+        indices.push(ts.challenge_u32(D_AUDIT, (t as u32) - 1) as u64 + 1);
     }
 
-    let trace_depth = cycles.trailing_zeros() as usize;
+    let trace_depth = log2_t as usize;
     let rom_depth = vk.log_rows_rom as usize;
 
     for &i in &indices {
@@ -706,5 +750,72 @@ mod tests {
             bad[0] ^= 1;
             assert!(!merkle_verify(&bad, i, &values[i], &path));
         }
+    }
+
+    // ---- --cycles FLOOR semantics (auto-budget) ----
+
+    /// A tiny looping guest: spins `n` NOPs then exits. Built with the
+    /// test-only ELF builder so the test owns the exact cycle count.
+    fn spin_guest(n: u64) -> Vec<u8> {
+        // addi a0,x0,0 ; addi a7,x0,93 ; [n x nop] ; ecall  -- halt after n+3.
+        use mvm::elf::testutil::enc;
+        let mut words: Vec<u32> = vec![
+            enc::i_type(0, 0, 0, 10, enc::OP_IMM),
+            enc::i_type(93, 0, 0, 17, enc::OP_IMM),
+        ];
+        for _ in 0..n {
+            words.push(enc::i_type(0, 0, 0, 0, enc::OP_IMM)); // nop
+        }
+        words.push(0x00000073); // ecall
+        let mut img: Vec<u8> = Vec::new();
+        for w in words {
+            img.extend_from_slice(&w.to_le_bytes());
+        }
+        elf::testutil::build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, img)])
+    }
+
+    #[test]
+    fn floor_semantics_round_up_and_verify_below_floor_rejected() {
+        // Guest needs 2 + 300 + 1 = 303 retired cycles: floor 256 rounds to
+        // T = 512 (2^9); floor 4096 proves at exactly 4096 (no round-up).
+        let prog = spin_guest(300);
+        let input = [0u8; INPUT_LEN];
+        let p256 = prove(&prog, &input, 256).expect("prove floor 256 must succeed");
+        let (_, log2_t, retired) = ProofReader::new(&p256.proof).unwrap();
+        assert_eq!((log2_t, retired as u64), (9, 303));
+        // Verify at the FLOOR (256 <= 512): accepts.
+        verify(&p256.vk.to_bytes(), 256, &p256.proof, &p256.public)
+            .expect("verify accepts proof-T above the floor");
+        // Verify at the EXACT T: accepts (unchanged behavior).
+        verify(&p256.vk.to_bytes(), 512, &p256.proof, &p256.public)
+            .expect("verify accepts exact T");
+        // Verify ABOVE the proof's T: rejects.
+        assert!(verify(&p256.vk.to_bytes(), 1024, &p256.proof, &p256.public).is_err());
+        // A guest that fits: floor 4096 proves at exactly 4096.
+        let p4096 = prove(&prog, &input, 4096).expect("prove floor 4096 must succeed");
+        let (_, log2_t, _) = ProofReader::new(&p4096.proof).unwrap();
+        assert_eq!(log2_t, 12);
+        verify(&p4096.vk.to_bytes(), 4096, &p4096.proof, &p4096.public)
+            .expect("verify exact");
+        // Tamper still rejected under floor semantics.
+        let mut bad = p256.proof.clone();
+        bad[20] ^= 1;
+        assert!(verify(&p256.vk.to_bytes(), 256, &bad, &p256.public).is_err());
+    }
+
+    #[test]
+    fn auto_budget_cap_rejects_non_halting_guest() {
+        // jal x0, 0 — never halts; the cap must trip with the loud error.
+        let img = 0x0000006fu32.to_le_bytes().to_vec();
+        let prog = elf::testutil::build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, img)]);
+        let input = [0u8; INPUT_LEN];
+        let err = match prove(&prog, &input, 128) {
+            Ok(_) => panic!("non-halting guest must fail"),
+            Err(e) => e,
+        };
+        assert!(
+            err.contains("auto-budget cap"),
+            "unexpected error: {err}"
+        );
     }
 }
