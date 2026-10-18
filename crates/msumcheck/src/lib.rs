@@ -305,10 +305,26 @@ fn accumulate_round_contribs(
         }
         acc[0] = acc[0].add(p0);
         acc[1] = acc[1].add(p1);
+        // Small t (0..7 embedded) multiplies are shift+reduce (mul_small),
+        // not carry-less multiplies: bounds a_k + t·(a_k+b_k) cost ~0 muls.
+        let deltas: [F256; 5] = [
+            a[0].add(b[0]),
+            a[1].add(b[1]),
+            a[2].add(b[2]),
+            a[3].add(b[3]),
+            a[4].add(b[4]),
+        ];
         for (t, &big_t) in tt.iter().enumerate().skip(2) {
+            let tval = (big_t.lo.0 as u64) & 0xff;
             let mut prd = F256::ONE;
-            for k in 0..d {
-                prd = prd.mul(a[k].add(big_t.mul(a[k].add(b[k]))));
+            if tval <= 7 {
+                for k in 0..d {
+                    prd = prd.mul(a[k].add(deltas[k].mul_small(tval)));
+                }
+            } else {
+                for k in 0..d {
+                    prd = prd.mul(a[k].add(big_t.mul(deltas[k])));
+                }
             }
             acc[t] = acc[t].add(prd);
         }

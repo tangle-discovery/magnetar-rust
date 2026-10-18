@@ -71,6 +71,15 @@ impl K {
         K(frobenius::square(self.0))
     }
 
+    /// Multiply by the generator x (the element "2"): shift + reduce by
+    /// x^128 ≡ x^7+x^2+x+1. ~2 ns vs a full carry-less multiply; used by
+    /// the sum-check round-polynomial hot loop for small-t bounds.
+    #[inline]
+    pub fn mul_x(self) -> K {
+        let overflow = (self.0 >> 127) as u128 * POLY;
+        K((self.0 << 1) ^ overflow)
+    }
+
     /// XOR (addition in characteristic 2).
     #[inline]
     pub fn add(self, o: K) -> K {
@@ -380,6 +389,47 @@ mod tests {
         for _ in 0..2000 {
             let (a, b) = (next(), next());
             assert_eq!(K(a).mul(K(b)), K(mul_portable(a, b)), "a={a:#x} b={b:#x}");
+        }
+    }
+
+    #[test]
+    fn mul_x_and_mul_small_match_full_mul() {
+        let edges = [
+            0u128,
+            1,
+            2,
+            3,
+            0x87,
+            1 << 63,
+            1 << 121,
+            1 << 127,
+            !0u128,
+            0xdead_beef_cafe_f00d,
+        ];
+        for &a in &edges {
+            let k = K(a);
+            assert_eq!(k.mul_x(), k.mul(K(2)), "mul_x a={a:#x}");
+            for t in 0u64..8 {
+                assert_eq!(
+                    tower256::F256::from_k(k).mul_small(t),
+                    tower256::F256::from_k(k).mul(tower256::F256::from_k(K::from_u64(t))),
+                    "mul_small a={a:#x} t={t}"
+                );
+            }
+        }
+        let mut next = rng();
+        for _ in 0..2000 {
+            let k = K(next());
+            let f = tower256::F256::from_k(k);
+            assert_eq!(k.mul_x(), k.mul(K(2)));
+            assert_eq!(f.mul_x(), f.mul(tower256::F256::from_k(K(2))));
+            for t in 0u64..8 {
+                assert_eq!(
+                    f.mul_small(t),
+                    f.mul(tower256::F256::from_k(K::from_u64(t))),
+                    "t={t}"
+                );
+            }
         }
     }
 }
