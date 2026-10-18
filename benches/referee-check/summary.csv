@@ -1,0 +1,5 @@
+guest,cycles,log2_cycles,log2_proof_t,retired,preprocess_ms,vk_bytes,prove_ms,prove_kcycles_per_s_padded,prove_kcycles_per_s_retired,proof_bytes,verify_ms_median,verify_ms_min,verify_ms_max,peak_rss_kib,scheme,verified
+fibonacci,4096,12,12,108,2,155,4,1024.0,27.0,11290,1,1,1,9808,audit,1
+fibonacci,1048576,20,20,108,2,155,696,1506.6,0.2,15386,1,0,1,171936,audit,1
+sha256,4096,12,12,2595,2,155,5,819.2,519.0,13250,0,0,1,9528,audit,1
+sha256,1048576,20,20,2595,2,155,680,1542.0,3.8,15386,1,1,1,173244,audit,1
