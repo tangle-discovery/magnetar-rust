@@ -623,6 +623,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 v |= (condoh_k * cond_flags[k]) << k;
             }
             v |= cb(class::JAL) << 7;
+            // TAKP[6]: the PASS select temp (sel.pass/sel.imm consume it);
+            // PASS-class rows first appear in the Zbb composites' discarded
+            // writes, but the identity is general.
+            v |= psp << 6;
             put(&mut r, cols.a(alu_bits::TAKP, 0) as u64, v, 8);
         }
         r[cols.a(alu_bits::TAKJ, 0) as usize] =

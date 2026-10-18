@@ -505,9 +505,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             c.fclass(class::FAULT),
         ];
         for k in 0..8u32 {
-            a.push(c.a(ab::TAKP, k));
+            // TAKP[6] is the PASS select temp (sel.pass/sel.imm), not a
+            // taken-cause: PASS rows carry taken=0. Exclude it from the sum.
+            if k != 6 {
+                a.push(c.a(ab::TAKP, k));
+            }
         }
-        b.lin("taken.bind", "TAKEN = ΣTAKP[0..8) ⊕ TAKJ ⊕ EXIT93 ⊕ class[FAULT]", a, vec![]);
+        b.lin("taken.bind", "TAKEN = ΣTAKP[k≠6] ⊕ TAKJ ⊕ EXIT93 ⊕ class[FAULT]", a, vec![]);
     }
 
     // ---------- ecall ----------
