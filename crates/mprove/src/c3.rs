@@ -468,6 +468,8 @@ mod claim_audit {
             crate::memstages::build_ohf(&pcb, sys.a_rom, sys.log_t),
         ));
         let (comps, codes) = crate::pcs::g_components(&w_bits, sys.a_rom, sys.log_t, &extra).unwrap();
+        let comp_lens: Vec<usize> =
+            comps.iter().map(|c| c.len().trailing_zeros() as usize).collect();
         let mut claims: Vec<(usize, Vec<mfield::tower256::F256>, mfield::tower256::F256)> = Vec::new();
         {
             let mut tv = Transcript::new(C3_TRANSCRIPT);
@@ -479,17 +481,18 @@ mod claim_audit {
                 &mut tv,
             )
             .unwrap();
-            for c in vc {
-                let i = codes.iter().position(|&x| x == match c.poly {
-                    mpoly::PolyId::Segment(cc) => cc,
-                    _ => unreachable!(),
-                }).unwrap();
-                // convert [rinst, rcol] -> LSB-first [rcol, rinst]
-                let s = sys.log_t as usize;
-                let mut pt = c.point[s..].to_vec();
-                pt.extend_from_slice(&c.point[..s]);
-                claims.push((i, pt, c.value));
-            }
+            // Registry v2: claims map to subcube components in layout order
+            // (vs_claims_to_components does the order-monotone (code,
+            // log_len) match).
+            let seg_n = codes.len() - extra.len();
+            let mapped = crate::pcs::vs_claims_to_components(
+                &codes[..seg_n],
+                &comp_lens[..seg_n],
+                sys.log_t,
+                &vc,
+            )
+            .unwrap();
+            claims.extend(mapped);
         }
         for &(code, ref pt, v) in &tape_claims {
             let i = codes.iter().position(|&x| x == code).unwrap();
