@@ -231,3 +231,27 @@ paper's M4 Max; indicative, not accusatory)
    the disclosed floor semantics until it lands.
 5. Metrics at 2^20–2^22 against Tables 2/3 after the above; hillclimb
    (proof size, rates, parallelism) per the requester's brief.
+
+## 9. Addendum (vm lead 2, rc9) — layout registry v2 LANDED
+
+The layout slimming item (§8.2) landed at rc9 (merge 9cf1e96): registry v2
+packs segments at true widths (pinned stage-consumed segments keep whole
+pow2 subcubes; alu/flags/lowbits decompose exactly), so total_cols
+32,768 -> 8,192 (2^13) for every a_rom, with zero constraint-semantic
+change and the full battery green (workspace 51 suites, selfcheck 13/13).
+
+Measured (base ad0b1c8 vs rc9, same host): fib T=128 prove_vs 8.44s ->
+1.85s (4.6x, vs_profile) / 7,737ms -> 2,099ms (stage-bench on merged
+main); T=4096 prove_vs 6,596ms -> 1,621ms; VS block tables and w_rows
+halve twice. Packed PCS at T=2^20: mosaic l 35 -> 33, Ligerito vars
+28 -> 26 — inside the referee-tightened MAX_LOG_LEN=33 (R<=2) with
+margin; the §3.2 caveat above is discharged by this landing (n=26 <= 33;
+the pre-slimming 28 was also inside 33 after the referee repair, but the
+slimming restores real headroom and the 4x cost cut).
+
+The audit (crates/mprove/examples/layout_audit.rs): 2^12 is NOT reachable
+without semantic cuts — ~310 genuinely free alu bits save no envelope;
+crossing 4,096 needs OFFP+SELT+loads (-3,966 bits), all of which change
+s1/s2 or require the Router stages. 2^13 is the honest floor under the
+s1/s2-stability constraint; the ledger recompute uses log_total_cols=13.
+Full record: pages/magnetar-rust/vm/layout-slimming.md.

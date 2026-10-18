@@ -160,8 +160,13 @@ BinaryTwist state, p=1); rows in docs/SOUNDNESS.md get a `state` entry.
 ## Witness layout registry (marith) — the shared spine
 
 One virtual cycle = one SIMD instance (C=1; q=T instances). The bit-witness W is a
-matrix, row j = cycle j; columns are SEGMENTS, each an aligned subcube of the column
-space. Registry (names are code identifiers; widths finalized by vm in
+matrix, row j = cycle j; columns are SEGMENTS, each a contiguous packed range of the
+column space (registry v2): stage-consumed segments (pc/fetch/ram_wa/state x3/tape)
+occupy one aligned power-of-two subcube; unpinned segments (alu/flags/lowbits) are
+decomposed greedily into aligned subcubes at their exact widths — total_cols is the
+next power of two of the packed end (2^13 for every a_rom; see
+marith/src/layout.rs "Packing rule").
+Registry (names are code identifiers; widths finalized by vm in
 `marith/src/layout.rs`, committed before SYNC-2, then FROZEN per machine version):
 
 virtual (uncommitted; owner discharges its claims):
