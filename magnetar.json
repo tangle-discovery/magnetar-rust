@@ -1,9 +1,23 @@
 {
-  "security_bits": 120,
-  "build": ["cargo", "build", "--release", "--offline", "--locked"],
-  "preprocess": ["target/release/magnetar-preprocess"],
-  "prover": ["target/release/magnetar-prove"],
-  "verifier": ["target/release/magnetar-verify"],
+  "security_bits": 1,
+  "security_bits_target": 120,
+  "security_bits_note": "The SHIPPED proof engine is the M1 staged execution audit: 8 Fiat-Shamir spot replays of the committed per-cycle trace. Its knowledge error for the workload statement is 1 (three executed forgery classes: audited-load value, initial register state, entry pc \u2014 see handoff.md section 3.1 and review/referee-findings.md R1); its byte-level tamper/cross-key/corruption rejection is SHA-256-collision-scale (2^-128). The Construction-3 pipeline (BinarySpartan/Virtual Spartan + BinaryTwist/Shout/Router + MosaicPCS over Ligerito over the GF(2^256) challenge field) is implemented, property-tested, and measured end-to-end with a PROVEN-bounds ledger total of <= 2^-120.98; security_bits becomes 120 in the same change that flips the CLIs to it (docs/SOUNDNESS.md, flip checklist).",
+  "build": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "preprocess": [
+    "target/release/magnetar-preprocess"
+  ],
+  "prover": [
+    "target/release/magnetar-prove"
+  ],
+  "verifier": [
+    "target/release/magnetar-verify"
+  ],
   "guests": {
     "fibonacci": "guests/fibonacci.elf",
     "hot-cell-increment": "guests/hot-cell-increment.elf",

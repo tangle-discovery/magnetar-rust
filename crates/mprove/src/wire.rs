@@ -320,7 +320,7 @@ mod tests {
 
     fn vk() -> Vk {
         Vk {
-            security_bits: 120,
+            security_bits: 1,
             flags: 0,
             program_sha256: [1; 32],
             cm_rom: [2; 32],

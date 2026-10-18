@@ -84,14 +84,17 @@ errors (ledger rows 9–10) and are being wired into the C3 pipeline now
 **Honest soundness of the SHIPPED path** (the audit scheme, until the C3
 flip): the scheme commits the full per-cycle trace and replays 8
 Fiat–Shamir-chosen cycles. Dense tampering is caught with probability
-1−O(e^−8) (this is what the byte-flip/tamper probes exercise); but memory
-is never bound and the audited load destination is exempt, so a forged
-aligned load yields a FALSE statement accepted with probability 1
-(derivation: pages/magnetar-rust/core/flip-dominance.md §2, regime 3).
-The audit scheme is an argument of knowledge of "a register evolution
-consistent with the committed ROM at 8 random spots over SOME memory" —
-not a 120-bit proof of the workload statement. That is what Construction 3
-is for.
+1−O(e^−8) (this is what the byte-flip/tamper probes exercise); but THREE
+executed forgery classes (the referee ran all three against the
+unmodified verifier, review/referee-findings.md R1) yield deterministic
+acceptance of FALSE statements: (A) memory is never bound and the audited
+load destination is exempt — a forged aligned load; (B) nothing binds
+trace step 0 to the ABI initial register file — a forged initial state;
+(C) vk.entry_micro_pc is never read — a forged entry pc. The audit scheme
+is an argument of knowledge of "a register evolution consistent with the
+committed ROM at 8 random spots, over SOME memory, from SOME initial
+register file, and from SOME entry pc" — not a 120-bit proof of the
+workload statement. That is what Construction 3 is for.
 
 ### 3.2 Soundness the proof carries (target 120 bits; the derivation)
 
@@ -102,7 +105,9 @@ unique-decoding distance, SHA-256 collision resistance; NO proximity-gap
 conjecture, NO algebraic hash, NO curves, lattices, or trusted setup
 anywhere. Rows (docs/SOUNDNESS.md, D6 recompute + pcs confirmation):
 
-- Virtual Spartan outers/inner (rows 1–3): 3·33/2^256 ≈ 2^−250.6 combined.
+- Virtual Spartan outers/inner (rows 1–3): (3·33 + 3·33 + 2·13)/2^256 =
+  224/2^256 ≈ 2^−248.2 combined (an earlier draft's 2^−250.6 was an
+  arithmetic slip; immaterial to the total — referee finding R4).
 - BinaryTwist registers/RAM/tape, one-hotness Δ⋆, address virtualization,
   BinaryRouter shifts/stores, BinaryShout bytecode (rows 4–11): every term
   coeff·rounds/2^256, all between 2^−240 and 2^−247.
