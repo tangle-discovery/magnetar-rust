@@ -555,6 +555,14 @@ pub struct R1csEqCheck {
     az: Vec<F256>,
     bz: Vec<F256>,
     cz: Vec<F256>,
+    /// Round-1 view: the initial K tables before the first bind (emptied
+    /// by it). Round 1 — half of all streamed entries — reads these at
+    /// 16 B/entry and embeds in-register (`from_k` is a struct move);
+    /// bound outputs are genuinely F256 and live in az/bz/cz from round
+    /// 2 on. Values are identical; only the storage width changes.
+    az0: Vec<K>,
+    bz0: Vec<K>,
+    cz0: Vec<K>,
     tau: Vec<F256>,
     scalar: F256,
     threads: usize,
@@ -573,9 +581,12 @@ impl R1csEqCheck {
         assert_eq!(az.len(), cz.len());
         assert_eq!(az.len(), 1usize << tau.len());
         R1csEqCheck {
-            az: az.iter().map(|&k| F256::from_k(k)).collect(),
-            bz: bz.iter().map(|&k| F256::from_k(k)).collect(),
-            cz: cz.iter().map(|&k| F256::from_k(k)).collect(),
+            az: Vec::new(),
+            bz: Vec::new(),
+            cz: Vec::new(),
+            az0: az,
+            bz0: bz,
+            cz0: cz,
             tau,
             scalar: F256::ONE,
             threads: 1,
@@ -588,7 +599,7 @@ impl R1csEqCheck {
     }
 
     pub fn num_rounds(&self) -> usize {
-        self.az.len().trailing_zeros() as usize
+        (self.az.len() + self.az0.len()).trailing_zeros() as usize
     }
 
     /// The eq scalar accumulated from all collapsed coordinates (the
@@ -602,25 +613,53 @@ impl R1csEqCheck {
     /// scan (no eq table, no eq bind). Call `bind` next with the challenge
     /// drawn FROM this round message (transcript order).
     pub fn round_polynomial(&mut self) -> Vec<F256> {
-        let len = self.az.len();
+        let len = self.az.len() + self.az0.len();
         if len == 1 {
             // No variables left: the round polynomial is the constant
             // eq*(Az*Bz + Cz) at the single point (mirrors the generic
             // engine's `half == 0` path).
-            let a = self.az[0];
-            let b = self.bz[0];
-            let cc = self.cz[0];
+            let a = self.factor_a(0);
+            let b = self.factor_b(0);
+            let cc = self.factor_c(0);
             return vec![self.scalar.mul(a.mul(b).add(cc))];
         }
         let evals = self.eval_pass(len / 2);
         vandermonde_solve(&evals)
     }
 
+    #[inline]
+    fn factor_a(&self, i: usize) -> F256 {
+        if self.az0.is_empty() {
+            self.az[i]
+        } else {
+            F256::from_k(self.az0[i])
+        }
+    }
+
+    #[inline]
+    fn factor_b(&self, i: usize) -> F256 {
+        if self.bz0.is_empty() {
+            self.bz[i]
+        } else {
+            F256::from_k(self.bz0[i])
+        }
+    }
+
+    #[inline]
+    fn factor_c(&self, i: usize) -> F256 {
+        if self.cz0.is_empty() {
+            self.cz[i]
+        } else {
+            F256::from_k(self.cz0[i])
+        }
+    }
+
     /// Bind cube variable 0 at `c`: az/bz/cz fold in one parallel pass;
     /// the eq coordinate collapses to the scalar
     /// `scalar *= (1+c)*(1+tau[0]) + c*tau[0]` (O(1)).
     pub fn bind(&mut self, c: F256) {
-        if self.az.len() == 1 {
+        let len = self.az.len() + self.az0.len();
+        if len == 1 {
             return;
         }
         self.scalar = self.scalar.mul(
@@ -630,6 +669,61 @@ impl R1csEqCheck {
                 .add(c.mul(self.tau[0])),
         );
         self.tau.remove(0);
+        if !self.az0.is_empty() {
+            // First bind: K inputs -> F256 outputs (the bound values are
+            // genuinely F256; from here on az/bz/cz carry them).
+            let half = len / 2;
+            let mut a = Vec::with_capacity(half);
+            let mut b = Vec::with_capacity(half);
+            let mut c3 = Vec::with_capacity(half);
+            let f = |k0: K, k1: K| F256::from_k(k0).add(c.mul(F256::from_k(k0).add(F256::from_k(k1))));
+            if self.threads <= 1 {
+                for i in 0..half {
+                    a.push(f(self.az0[2 * i], self.az0[2 * i + 1]));
+                    b.push(f(self.bz0[2 * i], self.bz0[2 * i + 1]));
+                    c3.push(f(self.cz0[2 * i], self.cz0[2 * i + 1]));
+                }
+            } else {
+                let n = half;
+                let t = self.threads;
+                let cpt = n.div_ceil(t);
+                let outs: Vec<(Vec<F256>, Vec<F256>, Vec<F256>)> = std::thread::scope(|sc| {
+                    let az0 = &self.az0;
+                    let bz0 = &self.bz0;
+                    let cz0 = &self.cz0;
+                    let mut hs = Vec::new();
+                    for th in 0..t {
+                        let (s0, s1) = (th * cpt, ((th + 1) * cpt).min(n));
+                        hs.push(sc.spawn(move || {
+                            let mut a = Vec::with_capacity(s1.saturating_sub(s0));
+                            let mut b = Vec::with_capacity(s1.saturating_sub(s0));
+                            let mut c3 = Vec::with_capacity(s1.saturating_sub(s0));
+                            for i in s0..s1 {
+                                a.push(f(az0[2 * i], az0[2 * i + 1]));
+                                b.push(f(bz0[2 * i], bz0[2 * i + 1]));
+                                c3.push(f(cz0[2 * i], cz0[2 * i + 1]));
+                            }
+                            (a, b, c3)
+                        }));
+                    }
+                    hs.into_iter()
+                        .map(|h| h.join().expect("r1cs bind worker"))
+                        .collect()
+                });
+                for (oa, ob, oc) in outs {
+                    a.extend(oa);
+                    b.extend(ob);
+                    c3.extend(oc);
+                }
+            }
+            self.az = a;
+            self.bz = b;
+            self.cz = c3;
+            self.az0 = Vec::new();
+            self.bz0 = Vec::new();
+            self.cz0 = Vec::new();
+            return;
+        }
         if self.threads <= 1 {
             bind_vec(&mut self.az, c);
             bind_vec(&mut self.bz, c);
@@ -650,8 +744,12 @@ impl R1csEqCheck {
 
     /// Consume: terminal (vA, vB, vC) at the fully bound point.
     pub fn finish(self) -> [F256; 3] {
-        assert_eq!(self.az.len(), 1);
-        [self.az[0], self.bz[0], self.cz[0]]
+        assert_eq!(self.az.len() + self.az0.len(), 1);
+        [
+            self.factor_a(0),
+            self.factor_b(0),
+            self.factor_c(0),
+        ]
     }
 
     /// The evaluation pass: per chunk (of R1CS_EQ_PAIRS pairs) generate
@@ -662,7 +760,8 @@ impl R1csEqCheck {
         let n_chunks = half.div_ceil(R1CS_EQ_PAIRS);
         let k = R1CS_EQ_PAIRS.ilog2() as usize + 1; // low cube vars per chunk
 
-        // Shared immutable views for the workers.
+        // Shared immutable views for the workers (round 1 reads the K
+        // tables; later rounds the F256 bound tables).
         let (az, bz, cz, tau, scalar, threads) = (
             &self.az,
             &self.bz,
@@ -671,6 +770,28 @@ impl R1csEqCheck {
             &self.scalar,
             self.threads,
         );
+        let (az0, bz0, cz0) = (&self.az0, &self.bz0, &self.cz0);
+        let fa = |i: usize| {
+            if az0.is_empty() {
+                az[i]
+            } else {
+                F256::from_k(az0[i])
+            }
+        };
+        let fb = |i: usize| {
+            if bz0.is_empty() {
+                bz[i]
+            } else {
+                F256::from_k(bz0[i])
+            }
+        };
+        let fc = |i: usize| {
+            if cz0.is_empty() {
+                cz[i]
+            } else {
+                F256::from_k(cz0[i])
+            }
+        };
 
         let process_block =
             |c0: usize, c1: usize| -> [F256; 4] {
@@ -720,12 +841,12 @@ impl R1csEqCheck {
                 for i in p0..p1 {
                     let e0 = eqv[2 * (i - p0)];
                     let e1 = eqv[2 * (i - p0) + 1];
-                    let a0 = az[2 * i];
-                    let a1 = az[2 * i + 1];
-                    let b0 = bz[2 * i];
-                    let b1 = bz[2 * i + 1];
-                    let cc0 = cz[2 * i];
-                    let cc1 = cz[2 * i + 1];
+                    let a0 = fa(2 * i);
+                    let a1 = fa(2 * i + 1);
+                    let b0 = fb(2 * i);
+                    let b1 = fb(2 * i + 1);
+                    let cc0 = fc(2 * i);
+                    let cc1 = fc(2 * i + 1);
                     let da = a0.add(a1);
                     let db = b0.add(b1);
                     let dcc = cc0.add(cc1);
