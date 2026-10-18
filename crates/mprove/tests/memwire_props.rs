@@ -59,7 +59,7 @@ fn sparse_matches_dense_driver() {
     let params = TwistStageParams { a, d, n, p, log_words: 0, regs: true };
     let codes = vec![0u32, 1, 2];
     let mut tr = Transcript::new(TS);
-    let sp = twist_stage_prove(&mut tr, &trace, &params, &[], codes);
+    let sp = twist_stage_prove(&mut tr, &trace, &params, &[], codes.clone());
     // dense reference: same transcript until the divergence points — the
     // transcript ORDERS differ (eq6 compression), so instead compare against
     // a fresh dense run driven by the SPARSE challenges: not directly
@@ -67,9 +67,10 @@ fn sparse_matches_dense_driver() {
     // replaying the sparse challenges through the dense driver below.
     // (a) structural: verify accepts the sparse proof on a fresh transcript.
     let mut tv = Transcript::new(TS);
-    let claims = twist_stage_verify(&mut tv, &params, &sp.proof).expect("sparse regs verifies");
+    let claims = twist_stage_verify(&mut tv, &params, &codes, &sp.proof).expect("sparse regs verifies");
     assert_eq!(claims.len(), sp.claims.len(), "claim count mismatch");
     for (c1, c2) in claims.iter().zip(sp.claims.iter()) {
+        assert_eq!(c1.code, c2.code, "claim code mismatch");
         assert_eq!(c1.point, c2.point, "claim point mismatch");
         assert_eq!(c1.value, c2.value, "claim value mismatch");
     }
@@ -84,9 +85,9 @@ fn regs_roundtrip_and_full_tamper() {
     let params = TwistStageParams { a, d, n, p, log_words: 0, regs: true };
     let codes = vec![0u32, 1, 2];
     let mut tr = Transcript::new(TS);
-    let sp = twist_stage_prove(&mut tr, &trace, &params, &[], codes);
+    let sp = twist_stage_prove(&mut tr, &trace, &params, &[], codes.clone());
     let mut tv = Transcript::new(TS);
-    twist_stage_verify(&mut tv, &params, &sp.proof).expect("regs round-trip");
+    twist_stage_verify(&mut tv, &params, &codes, &sp.proof).expect("regs round-trip");
     let n_msgs = sp.proof.n_messages();
     assert!(n_msgs > 200, "expected a real message count, got {n_msgs}");
     for i in 0..n_msgs {
@@ -94,7 +95,7 @@ fn regs_roundtrip_and_full_tamper() {
         assert!(bad.flip_message(i), "flip {i}");
         let mut tv = Transcript::new(TS);
         assert!(
-            twist_stage_verify(&mut tv, &params, &bad).is_err(),
+            twist_stage_verify(&mut tv, &params, &codes, &bad).is_err(),
             "regs tamper {i} accepted"
         );
     }
@@ -112,9 +113,9 @@ fn ram_roundtrip_and_full_tamper() {
     let params = TwistStageParams { a, d, n, p, log_words, regs: false };
     let codes = vec![0u32, 1];
     let mut tr = Transcript::new(TS);
-    let sp = twist_stage_prove(&mut tr, &trace, &params, &words, codes);
+    let sp = twist_stage_prove(&mut tr, &trace, &params, &words, codes.clone());
     let mut tv = Transcript::new(TS);
-    twist_stage_verify(&mut tv, &params, &sp.proof).expect("ram round-trip");
+    twist_stage_verify(&mut tv, &params, &codes, &sp.proof).expect("ram round-trip");
     let n_msgs = sp.proof.n_messages();
     assert!(n_msgs > 200, "expected a real message count, got {n_msgs}");
     for i in 0..n_msgs {
@@ -122,7 +123,7 @@ fn ram_roundtrip_and_full_tamper() {
         assert!(bad.flip_message(i), "flip {i}");
         let mut tv = Transcript::new(TS);
         assert!(
-            twist_stage_verify(&mut tv, &params, &bad).is_err(),
+            twist_stage_verify(&mut tv, &params, &codes, &bad).is_err(),
             "ram tamper {i} accepted"
         );
     }
@@ -159,22 +160,87 @@ fn fibonacci_witness_roundtrip() {
     let mut tr = Transcript::new(TS);
     let sp = twist_stage_prove(&mut tr, &w.regs, &regs_params, &[], codes.clone());
     let mut tv = Transcript::new(TS);
-    let vc = twist_stage_verify(&mut tv, &regs_params, &sp.proof).expect("fib regs verifies");
-    assert_eq!(vc.len(), sp.claims.len());
+    let vc = twist_stage_verify(&mut tv, &regs_params, &codes, &sp.proof).expect("fib regs verifies");
     // section codec round-trip
     let bytes = twist_stage_to_bytes(&sp.proof);
     let back = twist_stage_from_bytes(&bytes).expect("codec");
     assert_eq!(twist_stage_to_bytes(&back), bytes);
     let mut tv2 = Transcript::new(TS);
-    twist_stage_verify(&mut tv2, &regs_params, &back).expect("codec round-trip verifies");
+    twist_stage_verify(&mut tv2, &regs_params, &codes, &back).expect("codec round-trip verifies");
     // ram
     let ram_params = TwistStageParams { a: RAM_A, d: RAM_D, n: log_t as usize, p: 1, log_words, regs: false };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let mut tr2 = Transcript::new(TS);
-    let sp2 = twist_stage_prove(&mut tr2, &w.ram, &ram_params, &words, ram_codes);
+    let sp2 = twist_stage_prove(&mut tr2, &w.ram, &ram_params, &words, ram_codes.clone());
     let mut tv3 = Transcript::new(TS);
-    twist_stage_verify(&mut tv3, &ram_params, &sp2.proof).expect("fib ram verifies");
-    // honest-prior sanity: the compressed prior claims match the segments.
+    twist_stage_verify(&mut tv3, &ram_params, &ram_codes, &sp2.proof).expect("fib ram verifies");
+    assert_eq!(vc.len(), sp.claims.len());
+    for (c1, c2) in vc.iter().zip(sp.claims.iter()) {
+        assert_eq!(c1.code, c2.code, "fib regs claim code mismatch");
+        assert_eq!(c1.point, c2.point, "fib regs claim point mismatch");
+        assert_eq!(c1.value, c2.value, "fib regs claim value mismatch");
+    }
+    // honest-prior regression: every prior claim equals the eq6-compressed
+    // MLE of its committed SEGMENT (catches the load-address class of bug —
+    // the twist's simulated reads must return exactly the segment values).
+    {
+        let a_rom = exp.a_rom;
+        let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+        let trace = marith::trace::build_trace(&records, &input, layout.clone());
+        let wts = col_weights(&sp.proof.q);
+        let r_j = &sp.proof.r_j;
+        let check = |base: usize, claim: u128| {
+            let vals: Vec<u128> = (0..(1usize << log_t))
+                .map(|j| {
+                    let mut w = 0u128;
+                    for c in 0..64 {
+                        if trace.w_bits[j][base + c] == 1 {
+                            w = mmem::dep::field::add(w, wts[c]);
+                        }
+                    }
+                    w
+                })
+                .collect();
+            assert_eq!(mmem::dep::mle::eval_mle(&vals, r_j), claim, "regs prior vs segment");
+        };
+        check(
+            layout.col_base(marith::layout::SegId::Rs1v) as usize,
+            sp.proof.prior[0],
+        );
+        check(
+            layout.col_base(marith::layout::SegId::Rs2v) as usize,
+            sp.proof.prior[1],
+        );
+        check(
+            layout.col_base(marith::layout::SegId::Rdv) as usize,
+            sp.proof.prior[2],
+        );
+        // RAM priors against RamR / RamWv (q/r_j from the RAM stage proof).
+        let wts2 = col_weights(&sp2.proof.q);
+        let rj2 = &sp2.proof.r_j;
+        let check2 = |base: usize, claim: u128| {
+            let vals: Vec<u128> = (0..(1usize << log_t))
+                .map(|j| {
+                    let mut w = 0u128;
+                    for c in 0..64 {
+                        if trace.w_bits[j][base + c] == 1 {
+                            w = mmem::dep::field::add(w, wts2[c]);
+                        }
+                    }
+                    w
+                })
+                .collect();
+            assert_eq!(mmem::dep::mle::eval_mle(&vals, rj2), claim, "ram prior vs segment");
+        };
+        check2(
+            layout.col_base(marith::layout::SegId::RamR) as usize,
+            sp2.proof.prior[0],
+        );
+        check2(
+            layout.col_base(marith::layout::SegId::RamWv) as usize,
+            sp2.proof.prior[1],
+        );
+    }
     let _ = add(0u128, 0u128);
     let _ = FK::ZERO;
 }

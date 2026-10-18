@@ -132,6 +132,15 @@ fn ram_word_addr(rec: &StepRecord) -> usize {
     ((((rec.ram_wa as u64) & !7u64) >> 3) as usize) & ((1usize << RAM_A) - 1)
 }
 
+/// LOAD-row word address: the load address lives in the ALU sum
+/// (rs1v + imm), NOT in rec.ram_wa (which the micro engine sets on store
+/// cycles only — micro.rs `rec.ram_wa = wa`). Mirrors trace.rs's aux
+/// computation: u32-truncate the sum, align down to 8, index the word cell.
+fn ram_load_word_addr(rec: &StepRecord) -> usize {
+    let sum = rec.rs1v.wrapping_add(rec.row.imm) as u32;
+    (((sum & !7u32) as usize) >> 3) & ((1usize << RAM_A) - 1)
+}
+
 fn weff_of(rec: &StepRecord) -> bool {
     use mvm::rom::class_lane::*;
     let c = rec.row.class;
@@ -191,7 +200,14 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         let store = rec.store_en;
         let mem_row =
             rec.row.class == mvm::rom::class_lane::LOAD || rec.row.class == mvm::rom::class_lane::STORE;
-        ram_ra.push(if mem_row { ram_word_addr(rec) } else { 0 });
+        // read address: LOAD → the ALU-computed address; STORE → the store
+        // word address (both read the old word for the RamR prior).
+        let ra = if rec.row.class == mvm::rom::class_lane::LOAD {
+            ram_load_word_addr(rec)
+        } else {
+            ram_word_addr(rec)
+        };
+        ram_ra.push(if mem_row { ra } else { 0 });
         ram_wa.push(if store { ram_word_addr(rec) } else { 0 });
         ram_inc.push(if store { rec.store_copy.0 ^ rec.ram_wv } else { 0 });
         shifts.push(decode_routing(rec.row.hlo, rec.row.hhi));
@@ -1227,12 +1243,16 @@ fn aux_code_base(regs: bool) -> u32 {
 pub fn twist_stage_verify(
     tr: &mut Transcript,
     params: &TwistStageParams,
+    prior_codes: &[u32],
     proof: &TwistStageProof,
 ) -> Result<Vec<StageClaim>, String> {
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     let w = a / d;
     if proof.i2.len() != p || proof.i1.len() != p + 1 {
         return Err("identity proof count".into());
+    }
+    if prior_codes.len() != p + 1 {
+        return Err("prior code count".into());
     }
     let q = challenge_vec(tr, dom::TWIST, 6);
     let r_j = challenge_vec(tr, dom::TWIST, n);
@@ -1373,35 +1393,48 @@ pub fn twist_stage_verify(
         }
     }
     // Derive the same claim list as the prover (points/values from the proof).
+    // Component codes follow the prover's comp_reg numbering: sequence s
+    // (reads 0..p-1, write = p) owns comp codes base + s*d + i. I2[s] runs
+    // over read seq s; I3 and every I1 run over the WRITE sequence (p).
     let comp_base = aux_code_base(params.regs);
     let inc_code = if params.regs { AUX_INC_REGS } else { AUX_INC_RAM };
     let mut claims: Vec<StageClaim> = Vec::new();
-    claims.extend(proof.prior.iter().map(|&v| StageClaim { code: u32::MAX, point: [q.clone(), r_j.clone()].concat(), value: v }));
-    let mut ci = 0usize;
-    for x in proof.i2.iter().chain(std::iter::once(&proof.i3)).chain(proof.i1.iter()) {
+    claims.extend(
+        proof
+            .prior
+            .iter()
+            .zip(prior_codes.iter())
+            .map(|(&v, &code)| StageClaim { code, point: [q.clone(), r_j.clone()].concat(), value: v }),
+    );
+    for (s, x) in proof.i2.iter().enumerate() {
         for i in 0..d {
-            claims.push(StageClaim { code: comp_base + ci as u32, point: [x.rho[i * w..(i + 1) * w].to_vec(), x.rho[a..].to_vec()].concat(), value: x.claim(i).unwrap() });
+            claims.push(StageClaim { code: comp_base + (s * d + i) as u32, point: [x.rho[i * w..(i + 1) * w].to_vec(), x.rho[a..].to_vec()].concat(), value: x.claim(i).unwrap() });
         }
-        ci += d;
     }
-    for ohs in &proof.onehot {
-        for oh in ohs {
+    for x in std::iter::once(&proof.i3).chain(proof.i1.iter()) {
+        for i in 0..d {
+            claims.push(StageClaim { code: comp_base + (p * d + i) as u32, point: [x.rho[i * w..(i + 1) * w].to_vec(), x.rho[a..].to_vec()].concat(), value: x.claim(i).unwrap() });
+        }
+    }
+    for (si, ohs) in proof.onehot.iter().enumerate() {
+        for (ci, oh) in ohs.iter().enumerate() {
+            let code = comp_base + (si * d + ci) as u32;
             let mut pt_r = oh.r.clone();
             pt_r.extend(oh.sc.rho.iter().copied());
-            claims.push(StageClaim { code: u32::MAX, point: pt_r, value: oh.sc.claim(0).unwrap() });
+            claims.push(StageClaim { code, point: pt_r, value: oh.sc.claim(0).unwrap() });
             let mut pt_rp = oh.r_prime.clone();
             pt_rp.extend(oh.sc.rho.iter().copied());
-            claims.push(StageClaim { code: u32::MAX, point: pt_rp, value: oh.sc.claim(1).unwrap() });
+            claims.push(StageClaim { code, point: pt_rp, value: oh.sc.claim(1).unwrap() });
         }
     }
-    for nes in &proof.nonempty {
-        for ne in nes {
-            claims.push(StageClaim { code: u32::MAX, point: ne.rho.clone(), value: ne.claim(0).unwrap() });
+    for (si, nes) in proof.nonempty.iter().enumerate() {
+        for (ci, ne) in nes.iter().enumerate() {
+            claims.push(StageClaim { code: comp_base + (si * d + ci) as u32, point: ne.rho.clone(), value: ne.claim(0).unwrap() });
         }
     }
-    for bb in &proof.bitbind {
+    for (si, bb) in proof.bitbind.iter().enumerate() {
         for i in 0..d {
-            claims.push(StageClaim { code: u32::MAX, point: [bb.sc.rho[i * w..(i + 1) * w].to_vec(), bb.sc.rho[a..].to_vec()].concat(), value: bb.sc.claim(i).unwrap() });
+            claims.push(StageClaim { code: comp_base + (si * d + i) as u32, point: [bb.sc.rho[i * w..(i + 1) * w].to_vec(), bb.sc.rho[a..].to_vec()].concat(), value: bb.sc.claim(i).unwrap() });
         }
     }
     for (k, ptj) in incw_points.iter().enumerate() {
