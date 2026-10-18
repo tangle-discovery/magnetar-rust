@@ -79,7 +79,12 @@ pub(crate) fn challenge_fld(tr: &mut Transcript, d: u32) -> K {
 }
 
 pub(crate) fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {
+    DRAW_COUNT.with(|c| c.set(c.get() + n));
     (0..n).map(|_| challenge_fld(tr, d)).collect()
+}
+
+thread_local! {
+    pub static DRAW_COUNT: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
 fn absorb_claims_sorted(tr: &mut Transcript, d: u32, claims: &[TableClaim]) {
@@ -976,6 +981,7 @@ pub fn twist_stage_prove(
     ram_words: &[u64],
     prior_codes: Vec<u32>,
 ) -> TwistStageOut {
+    let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     let w = a / d;
     let t = 1usize << n;
@@ -1243,6 +1249,10 @@ pub fn twist_stage_prove(
         let _ = v;
         claims.push(StageClaim { code: inc_code, point: [fq.clone(), fj.clone()].concat(), value: compressed });
     }
+    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() {
+        let d = DRAW_COUNT.with(|c| c.get());
+        eprintln!("TWPDBG prove draws={d} (a={},d={},n={},p={},regs={})", params.a, params.d, params.n, params.p, params.regs);
+    }
     aux.extend(comp_reg);
     aux.push((inc_code, inc_table));
     TwistStageOut { proof, aux, claims, prior_codes }
@@ -1260,6 +1270,7 @@ pub fn twist_stage_verify(
     prior_codes: &[u32],
     proof: &TwistStageProof,
 ) -> Result<Vec<StageClaim>, String> {
+    let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     let w = a / d;
     if proof.i2.len() != p || proof.i1.len() != p + 1 {
@@ -1459,6 +1470,10 @@ pub fn twist_stage_verify(
         let compressed: K = bits.iter().zip(wts_f.iter()).fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
         let fj = &proof.fresh_pts.as_ref().unwrap().1;
         claims.push(StageClaim { code: inc_code, point: [fq.clone(), fj.clone()].concat(), value: compressed });
+    }
+    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() {
+        let d = DRAW_COUNT.with(|c| c.get());
+        eprintln!("TWPDBG verify draws={d} (a={},d={},n={},p={},regs={})", params.a, params.d, params.n, params.p, params.regs);
     }
     Ok(claims)
 }
