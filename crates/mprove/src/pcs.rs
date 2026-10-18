@@ -271,6 +271,11 @@ pub fn prove_pcs(
         claims.push((i, pt.clone(), v));
     }
     canonicalize(&mut claims);
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for (i, pt, v) in claims.iter() {
+            eprintln!("PIDX {i} {} {:02x}", pt.len(), v.canonical_bytes()[0]);
+        }
+    }
     #[cfg(test)]
     {
         for (i, pt, v) in vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)? {
@@ -342,6 +347,11 @@ pub fn verify_pcs(
         claims.push((i, pt.clone(), v));
     }
     canonicalize(&mut claims);
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for (i, pt, v) in claims.iter() {
+            eprintln!("VIDX {i} {} {:02x}", pt.len(), v.canonical_bytes()[0]);
+        }
+    }
     #[cfg(test)]
     {
         let lens: Vec<(usize, usize, [u8; 32])> = claims
