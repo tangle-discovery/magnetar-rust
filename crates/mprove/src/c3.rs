@@ -51,6 +51,7 @@ pub struct C3Proof {
     pub regs_section: Vec<u8>,
     pub ram_section: Vec<u8>,
     pub tape_section: Vec<u8>,
+    pub scan_section: Vec<u8>,
     pub state_section: Vec<u8>,
     pub shift_section: Vec<u8>,
     pub store_section: Vec<u8>,
@@ -305,6 +306,38 @@ pub fn prove_c3(
         .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
         .collect();
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
+    // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----
+    // One synthetic cell: read at u sees m0 ^ incs[<u] = OFFS(u-1)
+    // (telescoping), forced to equal the OFF(u) prior; the write value
+    // OFF(u) ^ inc[u] = OFFS(u) is bound by the OFFS prior. Kills the
+    // permutation forgery (free per-row offsets).
+    let t_rows = 1usize << sys.log_t;
+    let scan_incs: Vec<u64> = (0..t_rows)
+        .map(|u| tt.f_off[u].0 as u64 ^ tt.f_offs[u].0 as u64)
+        .collect();
+    let scan_trace = mmem::twist::TwistTrace {
+        n: sys.log_t as usize,
+        a: 1,
+        read_addrs: vec![vec![0usize; t_rows]],
+        write_addrs: vec![0usize; t_rows],
+        incs: scan_incs,
+        m0: vec![0u64; 2],
+    };
+    let scan_params = memwire::TwistStageParams {
+        a: 1,
+        d: 1,
+        n: sys.log_t as usize,
+        p: 1,
+        log_words: 0,
+        regs: false,
+        inc_code: memwire::AUX_INC_SCAN,
+    };
+    let scan_codes = vec![
+        crate::memstages::AUX_OFFW,
+        crate::memstages::AUX_OFFSW,
+    ];
+    let scan = memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
+
     // ---- STAGE 5: TwistState ----
     let inc_base = layout.col_base(marith::layout::SegId::IncState) as usize;
     let state_bits: Vec<Vec<u8>> = (0..t)
@@ -458,7 +491,9 @@ pub fn prove_c3(
     extra.push((crate::memstages::AUX_OHF, ohf));
     extra.extend(regs.aux.iter().cloned());
     extra.extend(ram.aux.iter().cloned());
+    extra.extend(scan.aux.iter().cloned());
     let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(scan.claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims.clone());
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         for (c, pt, v) in stage_claims.iter() {
@@ -518,6 +553,7 @@ pub fn prove_c3(
         regs_section: memwire::twist_stage_to_bytes(&regs.proof),
         ram_section: memwire::twist_stage_to_bytes(&ram.proof),
         tape_section: tape_stage_to_bytes(&tape_proof),
+        scan_section: memwire::twist_stage_to_bytes(&scan.proof),
         state_section: state_stage_to_bytes(&state.proof),
         shift_section: shift_stage_to_bytes(&shift.proof),
         store_section: store_stage_to_bytes(&store.proof),
@@ -547,6 +583,13 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
         }
     }
     out.push((memwire::AUX_INC_RAM, lt + 6));
+    // tape-scan instance: (p+1)=2 comps of w=a/d=1 bit (codes from
+    // aux_code_base(regs=false) = AUX_OH_RAMR.. — lens lt+1 differ from the
+    // RAM comps' lt+9, so the (code, log_len) mapping disambiguates), plus
+    // its own increment table (shared (6+n) geometry — own code).
+    out.push((memwire::AUX_OH_RAMR, lt + 1));
+    out.push((memwire::AUX_OH_RAMR + 1, lt + 1));
+    out.push((memwire::AUX_INC_SCAN, lt + 6));
     out
 }
 
@@ -557,6 +600,7 @@ pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
     w.section(|b| b.extend_from_slice(&p.regs_section));
     w.section(|b| b.extend_from_slice(&p.ram_section));
     w.section(|b| b.extend_from_slice(&p.tape_section));
+    w.section(|b| b.extend_from_slice(&p.scan_section));
     w.section(|b| b.extend_from_slice(&p.state_section));
     w.section(|b| b.extend_from_slice(&p.shift_section));
     w.section(|b| b.extend_from_slice(&p.store_section));
@@ -578,6 +622,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
     let regs = sect("TwistRegs")?;
     let ram = sect("TwistRam")?;
     let tape = sect("TwistTape")?;
+    let scan_sec = sect("tape-scan")?;
     let state = sect("TwistState")?;
     let shift = sect("RouterShift")?;
     let store = sect("RouterStore")?;
@@ -594,6 +639,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
         regs_section: regs,
         ram_section: ram,
         tape_section: tape,
+        scan_section: scan_sec,
         state_section: state,
         shift_section: shift,
         store_section: store,
@@ -698,6 +744,24 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .clone()
         .ok_or("RAM stage missing the fresh claim points")?;
     let wts = col_weights(&fq);
+    // ---- tape-scan (STAGE 4b) ----
+    let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;
+    let scan_params = memwire::TwistStageParams {
+        a: 1,
+        d: 1,
+        n: log_t as usize,
+        p: 1,
+        log_words: 0,
+        regs: false,
+        inc_code: memwire::AUX_INC_SCAN,
+    };
+    let scan_codes = vec![
+        crate::memstages::AUX_OFFW,
+        crate::memstages::AUX_OFFSW,
+    ];
+    let scan_claims = memwire::twist_stage_verify(&mut ts, &scan_params, &scan_codes, &scan_proof)
+        .map_err(|e| format!("tape-scan: {e}"))?;
+
     let (_v, fbits) = ram_proof.fresh.clone().ok_or("RAM stage missing the fresh claim")?;
     let mut fresh_compressed: u128 = 0;
     for c in 0..64 {
@@ -741,6 +805,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &sh.hlo_lanes, &sh.hhi_lanes, &st.rho, st.g_claim, st.x_claim, &st.lb,
     );
     let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(scan_claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
