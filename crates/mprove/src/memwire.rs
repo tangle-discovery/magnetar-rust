@@ -153,10 +153,16 @@ fn weff_of(rec: &StepRecord) -> bool {
 pub fn decode_routing(hlo: u16, hhi: u16) -> (mmem::router::ShiftKind, usize) {
     let l = hlo.trailing_zeros() as usize;
     let m = hhi.trailing_zeros() as usize;
+    // The ROM's frozen encoding (rom.rs set_routing) packs the VM's
+    // shift_kind numbering: SLL=0, SRL=1, SRA=2 (mvm::virt::shift_kind —
+    // NO None slot; hlo == 0 is the non-shift row, filtered before this).
+    // ShiftKind's discriminants are None=0, Sll=1, Srl=2, Sra=3 — the old
+    // l/4-as-discriminant mapping was off by one and decoded every SRLI as
+    // SLL (caught on varint-decode cycle 22: lanes (0x0010,0x0100) decoded
+    // Sll-8 against a segment holding Srl-8).
     let kind = match l / 4 {
-        0 => mmem::router::ShiftKind::None,
-        1 => mmem::router::ShiftKind::Sll,
-        2 => mmem::router::ShiftKind::Srl,
+        0 => mmem::router::ShiftKind::Sll,
+        1 => mmem::router::ShiftKind::Srl,
         _ => mmem::router::ShiftKind::Sra,
     };
     (kind, (l % 4) * 16 + m)
