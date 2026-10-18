@@ -242,6 +242,18 @@ pub fn prove_pcs(
     let comp_lens: Vec<usize> = comps.iter().map(|c| c.len().trailing_zeros() as usize).collect();
     let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.len().trailing_zeros() as usize)).collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        if codes != codes2 {
+            eprintln!("GDBG CODE ORDER MISMATCH: {:?} vs {:?}", codes, codes2);
+        }
+        for j in 0..comps.len().min(ml.n_components()) {
+            let actual = comps[j].len().trailing_zeros() as usize;
+            let declared = ml.log_len(j);
+            if actual != declared {
+                eprintln!("GDBG comp {j} code {} actual_log {actual} declared_log {declared}", codes.get(j).unwrap_or(&9999));
+            }
+        }
+    }
     debug_assert_eq!(codes, codes2);
     let mut claims: Vec<(usize, Vec<F256>, F256)> =
         vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
