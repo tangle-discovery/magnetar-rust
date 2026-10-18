@@ -333,5 +333,12 @@ verify_bit_table_claims; memstages_stages mosaic stage).
 Size model (S = 64, F256): B(n) per opening — level-0 rows S*2^{nu_0}*16;
 levels i >= 1 S*2^{nu_i+1}*16 (pair split); paths S*(mu_i+2)*32 per level;
 round messages 3*32*mu0; roots 32*R; final w 32 — e.g. B(12) = 82 528,
-B(17) = 93 248, B(24) = 159 488 (full table in crates/mpcs/src/params.rs;
-tests pin measured == modeled).
+B(17) = 93 248, B(24) = 159 488, B(33) = 354 976 (full table in
+crates/mpcs/src/params.rs; tests pin measured == modeled).
+
+Envelope: params_for_log_len covers 6 <= n <= 38 with R <= 3 ENFORCED (the
+proven CR-only window (R+1)*S <= 256 at S = 64 — margin at R <= 2, exactly at
+the bar at R = 3; R = 4 would need 320 > 256 and is filtered; n >= 39 is
+rejected loudly). See docs/SOUNDNESS.md "Envelope extension" for the
+corner-case derivation (488/2^256 field + 2^-126 RS + 2^-120 Merkle
+CR-only / 2^-243 ROM).
