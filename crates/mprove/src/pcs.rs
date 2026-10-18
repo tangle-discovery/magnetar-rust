@@ -219,7 +219,6 @@ fn stage_claim_to_component(
         .ok_or_else(|| format!("stage claim on unknown component {code} (pt len {pt_len})"))
 }
 
-/// The full PCS argument payload (SECTION_MOSAIC body).
 pub struct PcsProof {
     pub cm_g: [u8; 32],
     pub batch: BatchOutput,
@@ -243,6 +242,16 @@ pub fn prove_pcs(
     let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.len().trailing_zeros() as usize)).collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        // duplicate (code, rlen) pairs make code-based claim mapping ambiguous
+        for a in 0..codes.len() {
+            for b2 in (a + 1)..codes.len() {
+                if codes[a] == codes[b2]
+                    && comps[a].len() == comps[b2].len()
+                {
+                    eprintln!("GDBG DUP code {} len 2^{} at comps {a},{b2}", codes[a], comps[a].len().trailing_zeros());
+                }
+            }
+        }
         if codes != codes2 {
             eprintln!("GDBG CODE ORDER MISMATCH: {:?} vs {:?}", codes, codes2);
         }
