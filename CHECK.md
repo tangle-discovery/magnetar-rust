@@ -4,7 +4,7 @@ The Discovery Lab rewrites this file after each check of magnetar-rust-20261018b
 
 If you can show that no faithful implementation of the Deliverable can meet a check line, dispute it instead of working around it: commit CHECK-DISPUTE.md at your worktree's root on your branch, with the headings "## Disputed line" (the line verbatim), "## Claim", "## Evidence" (committed files, one per "- " line), "## Rerun" (one command) and "## Expected" (what it prints). A referee outside this run reruns your evidence and rules, and the ruling comes back to the root as a note. Keep working while it is open; never relax or edit the check yourself.
 
-Checked: magnetar-rust-20261018b/rc14 (commit 48a3930a69b90b314c9b2ac0b42ba6fe18633dee) at 2026-10-18T19:25:18.190Z.
-Score: stage 6 of 6 (hidden), public workloads 15/15, proof 11290 B, verify 16.47 ms.
+Checked: magnetar-rust-20261018b/rc14 (commit 48a3930a69b90b314c9b2ac0b42ba6fe18633dee) at 2026-10-18T19:41:15.502Z.
+Score: stage 6 of 6 (hidden), public workloads 15/15, proof 11290 B, verify 22.12 ms.
 
 No contract failure in this check.
