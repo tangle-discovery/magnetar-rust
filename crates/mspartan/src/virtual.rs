@@ -7,7 +7,7 @@ use crate::simd::{fold_instances, SimdR1cs};
 use crate::{dom, ChallengeSource, ScBridge, SegmentLayout, SpartanError, VirtualClaim};
 use mfield::tower256::F256;
 use mfield::K;
-use msumcheck::{SumcheckBuilder, SumcheckVerifier};
+use msumcheck::{R1csEqCheck, SumcheckBuilder, SumcheckVerifier};
 use mpoly::{embed_table, eq_points256, eq_table256, fold_table256};
 
 /// The two relations. Bin = F2-coefficient relation over witness bits;
@@ -106,11 +106,20 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
         let [az, bz, cz] = rel.block_tables(&z);
-        let eqt = eq_table256(if t == Rel::Bin { &tau_bin } else { &tau_fld });
-        let eng = SumcheckBuilder::new256(vec![
-            vec![embed_table(&az), embed_table(&bz), eqt.clone()],
-            vec![embed_table(&cz), eqt],
-        ])
+        // Fused R1CS outer engine: the eq factor is held virtually (its
+        // bind collapses to a scalar) and each round is one chunked
+        // streaming pass — bit-identical round polynomials to the generic
+        // products [[Az,Bz,eq],[Cz,eq]] (msumcheck r1cs_eq_check_matches_generic).
+        let eng = R1csEqCheck::new_k(
+            az,
+            bz,
+            cz,
+            if t == Rel::Bin {
+                tau_bin.clone()
+            } else {
+                tau_fld.clone()
+            },
+        )
         .with_threads(threads);
         engines.push(eng);
     }
@@ -142,13 +151,11 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let mut engines = engines.into_iter();
     let eng0 = engines.next().unwrap();
     let eng1 = engines.next().unwrap();
-    let fin0 = eng0.finish();
-    let fin1 = eng1.finish();
-    debug_assert_eq!(fin0[0][2], fin0[1][1]);
-    debug_assert_eq!(fin1[0][2], fin1[1][1]);
+    let f0 = eng0.finish();
+    let f1 = eng1.finish();
     let v = [
-        [fin0[0][0], fin0[0][1], fin0[1][0]],
-        [fin1[0][0], fin1[0][1], fin1[1][0]],
+        [f0[0], f0[1], f0[2]],
+        [f1[0], f1[1], f1[2]],
     ];
     // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
     let mut alpha = [[F256::ZERO; 3]; 2];
