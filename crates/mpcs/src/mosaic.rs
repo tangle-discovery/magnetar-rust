@@ -333,6 +333,18 @@ pub fn verify_batch(
     for (ri, cmsg) in round_msgs.iter().enumerate() {
         crate::ringswitch::absorb_f256s(transcript, dom::MOSAIC, cmsg);
         if cmsg[1].add(cmsg[2]) != claim {
+            if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() && ri == 0 {
+                eprintln!(
+                    "MOSAICDBG claims={} l={} round0 claim={:?} msg1+2={:?}",
+                    claims.len(),
+                    layout.l(),
+                    claim,
+                    cmsg[1].add(cmsg[2])
+                );
+                for (i, r_i, v_i) in claims.iter() {
+                    eprintln!("MOSAICDBG comp {} rlen {} v {:?}", i, r_i.len(), v_i);
+                }
+            }
             return Err(format!("mosaic batch: round {ri} sum check failed"));
         }
         let rho = transcript.challenge_field256(dom::MOSAIC);
