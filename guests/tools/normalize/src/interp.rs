@@ -277,6 +277,7 @@ impl Machine {
                             0 => a >> sh,
                             0x10 => ((a as i64) >> sh) as u64,
                             0x18 => a.rotate_right(sh), // Zbb RORI
+                            0x1a if (w >> 20) & 0xfff == 0x6b8 => a.swap_bytes(), // Zbb REV8
                             _ => return Err(self.fault(cycle, "SRLI/SRAI funct6 illegal")),
                         },
                         _ => unreachable!(),

@@ -142,10 +142,30 @@ pub extern "C" fn _start() -> ! {
     st[2] = c;
     st[3] = dd;
     keccak_f1600(&mut st);
-    let mut j = 0usize;
-    while j < 25 {
-        emit_le64(st[j]);
-        j += 1;
-    }
+    emit_le64(st[0]);
+    emit_le64(st[1]);
+    emit_le64(st[2]);
+    emit_le64(st[3]);
+    emit_le64(st[4]);
+    emit_le64(st[5]);
+    emit_le64(st[6]);
+    emit_le64(st[7]);
+    emit_le64(st[8]);
+    emit_le64(st[9]);
+    emit_le64(st[10]);
+    emit_le64(st[11]);
+    emit_le64(st[12]);
+    emit_le64(st[13]);
+    emit_le64(st[14]);
+    emit_le64(st[15]);
+    emit_le64(st[16]);
+    emit_le64(st[17]);
+    emit_le64(st[18]);
+    emit_le64(st[19]);
+    emit_le64(st[20]);
+    emit_le64(st[21]);
+    emit_le64(st[22]);
+    emit_le64(st[23]);
+    emit_le64(st[24]);
     exit0()
 }

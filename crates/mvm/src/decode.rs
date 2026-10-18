@@ -128,6 +128,8 @@ pub enum Inst {
     // Zbb immediate rotate: shamt is the full 6-bit (64-bit) / 5-bit (W) amount.
     Rori { rd: u8, rs1: u8, shamt: u8 },
     Roriw { rd: u8, rs1: u8, shamt: u8 },
+    // Zbb REV8: byte-reverse (imm[11:0] = 0x6b8).
+    Rev8 { rd: u8, rs1: u8 },
     // Zba SLLI_UW (rustc emits it for u32 shifts under +zbb codegen):
     // zero-extend(low32(rs1) << shamt).
     SlliUw { rd: u8, rs1: u8, shamt: u8 },
@@ -289,6 +291,8 @@ pub fn decode(w: u32) -> Result<Inst, String> {
                     0b010000 => Inst::Srai { rd: d, rs1: r1, shamt: shamt6(w) },
                     // Zbb RORI: funct6 011000, 6-bit shamt (64-bit rotate right).
                     0b011000 => Inst::Rori { rd: d, rs1: r1, shamt: shamt6(w) },
+                    // Zbb REV8 (byte reverse): imm[11:0] = 0b011010111000.
+                    0b011010 if (w >> 20) & 0xfff == 0x6b8 => Inst::Rev8 { rd: d, rs1: r1 },
                     _ => return Err(bad(w, "SRLI/SRAI funct6 reserved")),
                 },
                 _ => unreachable!(),

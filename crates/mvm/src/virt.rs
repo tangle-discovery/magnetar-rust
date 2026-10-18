@@ -285,6 +285,32 @@ fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionErr
                 out.push(VInst::Alu { op: alu_op::XOR, rd, rs1: rd, rs2, imm: 0, imm_form: false });
             }
         }
+        Inst::Rev8 { rd, rs1 } => {
+            // Byte reverse as a composite of existing constrained rows
+            // (superset doctrine: constraint surface unchanged). Discipline:
+            // ShiftI reads registers only; the tmp cell (rd=0 writes) is
+            // readable only as ALU rs2 — so bytes route through rd (3 rows:
+            // SRLI/AND/SLLI) and accumulate in tmp via OR rs2=TMP.
+            if rd == 0 {
+                out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
+            } else {
+                // tmp = 0
+                out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
+                // byte 0: (x << 56) & 0xff00..00
+                out.push(VInst::ShiftI { kind: shift_kind::SLL, amount: 56, rd, rs1 });
+                out.push(VInst::Alu { op: alu_op::AND, rd, rs1: rd, rs2: 0, imm: 0xff00_0000_0000_0000u64 as i64, imm_form: true });
+                out.push(VInst::Alu { op: alu_op::OR, rd: 0, rs1: rd, rs2: TMP_CELL, imm: 0, imm_form: false });
+                // bytes 1..8: ((x >> 8j) & 0xff) << (56 - 8j)
+                for j in 1u8..8 {
+                    out.push(VInst::ShiftI { kind: shift_kind::SRL, amount: 8 * j, rd, rs1 });
+                    out.push(VInst::Alu { op: alu_op::AND, rd, rs1: rd, rs2: 0, imm: 0xff, imm_form: true });
+                    out.push(VInst::ShiftI { kind: shift_kind::SLL, amount: 56 - 8 * j, rd, rs1: rd });
+                    out.push(VInst::Alu { op: alu_op::OR, rd: 0, rs1: rd, rs2: TMP_CELL, imm: 0, imm_form: false });
+                }
+                // rd = tmp
+                out.push(VInst::Alu { op: alu_op::OR, rd, rs1: 0, rs2: TMP_CELL, imm: 0, imm_form: false });
+            }
+        }
         Inst::SlliUw { rd, rs1, shamt } => {
             if rd == 0 {
                 out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });

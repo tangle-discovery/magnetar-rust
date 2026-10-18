@@ -159,16 +159,17 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
         },
         OP_IMM => {
             if f3 == 1 {
-                // SLLI: funct6 (bits 31:26) must be 0
-                if (w >> 26) != 0 {
-                    Err("SLLI with nonzero funct6 (F extension?)".into())
-                } else {
-                    Ok(())
+                // SLLI: funct6 (bits 31:26) must be 0, or the Zba SLLI_UW
+                // slot the superset doctrine accepts (decode.rs).
+                match w >> 26 {
+                    0 | 0b011010 => Ok(()),
+                    _ => Err("SLLI with illegal funct6 (F extension?)".into()),
                 }
             } else if f3 == 5 {
-                // SRLI/SRAI: funct6 must be 0 or 010000
+                // SRLI/SRAI: funct6 0, 0x10 (SRAI), 0x18 (Zbb RORI), or the
+                // exact Zbb REV8 pattern (imm[11:0] = 0x6b8).
                 let f6 = w >> 26;
-                if f6 == 0 || f6 == 0x10 {
+                if f6 == 0 || f6 == 0x10 || f6 == 0x18 || (f6 == 0x1a && (w >> 20) & 0xfff == 0x6b8) {
                     Ok(())
                 } else {
                     Err(format!("shift-right-imm funct6={f6:#x} is illegal"))
@@ -195,16 +196,23 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
                 match (f7, f3) {
                     (0x00, _) => Ok(()),
                     (0x20, 0) | (0x20, 5) => Ok(()), // SUB / SRA
+                    // Zbb complementing logic (decode.rs superset doctrine):
+                    // XNOR / ORN / ANDN.
+                    (0x20, 4) | (0x20, 6) | (0x20, 7) => Ok(()),
+                    // Zbb register rotates: ROL / ROR (decode accepts; the
+                    // micro-expansion rejects them loudly — base-RV64I
+                    // hidden ELFs cannot contain the encodings).
+                    (0x30, 1) | (0x30, 5) => Ok(()),
                     _ => Err(format!("OP funct7={f7:#x} funct3={f3} is illegal")),
                 }
             }
         }
         OP_IMM32 => {
-            // ADDIW, SLLIW, SRLIW, SRAIW
+            // ADDIW, SLLIW, SRLIW, SRAIW (+ Zbb RORIW: f7 0x30 at f3=5).
             match f3 {
                 0 => Ok(()),
                 1 if f7 == 0 => Ok(()),
-                5 if f7 == 0 || f7 == 0x20 => Ok(()),
+                5 if f7 == 0 || f7 == 0x20 || f7 == 0x30 => Ok(()),
                 _ => Err(format!("OP-IMM-32 funct3={f3} funct7={f7:#x} is illegal")),
             }
         }
@@ -223,6 +231,8 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
                 match (f7, f3) {
                     (0x00, _) => Ok(()),
                     (0x20, 0) | (0x20, 5) => Ok(()), // SUBW / SRAW
+                    // Zbb W rotates ROLW / RORW (decode-only superset).
+                    (0x30, 1) | (0x30, 5) => Ok(()),
                     _ => Err(format!("OP-32 funct7={f7:#x} funct3={f3} is illegal")),
                 }
             }

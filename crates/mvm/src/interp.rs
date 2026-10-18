@@ -631,6 +631,10 @@ impl Machine {
                 wr!(rd, sext32(v));
                 self.pc = next4(pc)?;
             }
+            Inst::Rev8 { rd, rs1 } => {
+                wr!(rd, self.x[rs1 as usize].swap_bytes());
+                self.pc = next4(pc)?;
+            }
             Inst::SlliUw { rd, rs1, shamt } => {
                 let v = ((self.x[rs1 as usize] as u32) << shamt) as u64;
                 wr!(rd, v);
