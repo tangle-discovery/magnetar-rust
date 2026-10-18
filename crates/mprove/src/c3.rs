@@ -515,35 +515,36 @@ mod claim_audit {
             &ml,
             &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
         );
-        // [D6-boundary] mosaic batch still runs over K claims; VS claims are
-        // F256 — outside the K image until the pcs F256 sweep lands.
-        let mut canon: Vec<(usize, Vec<mfield::K>, mfield::K)> = claims
-            .iter()
-            .map(|(i, r, v)| {
-                crate::pcs::claim_to_k(*i, r, *v)
-                    .expect("claim outside K image: pcs F256 sweep pending")
-            })
-            .collect();
+        // D6: the mosaic batch runs natively over F256 claims.
+        let mut canon = claims.clone();
         canon.sort_by(|a, b| {
-            let ka = (a.0, a.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), a.2 .0);
-            let kb = (b.0, b.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), b.2 .0);
+            let ka = (
+                a.0,
+                a.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(),
+                a.2.canonical_bytes(),
+            );
+            let kb = (
+                b.0,
+                b.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(),
+                b.2.canonical_bytes(),
+            );
             ka.cmp(&kb)
         });
+        let absorb_stmt = |t: &mut Transcript| {
+            t.absorb_bytes(dom::PCS, &[1u8; 32]);
+            for (i, r, v) in &canon {
+                t.absorb_u32(dom::MOSAIC, *i as u32);
+                for x in r {
+                    t.absorb_field256(dom::MOSAIC, *x);
+                }
+                t.absorb_field256(dom::MOSAIC, *v);
+            }
+        };
         let mut tp = Transcript::new("iso-batch");
-        tp.absorb_bytes(dom::PCS, &[1u8; 32]);
-        for (i, r, v) in &canon {
-            tp.absorb_u32(dom::MOSAIC, *i as u32);
-            tp.absorb_fields(dom::MOSAIC, r);
-            tp.absorb_field(dom::MOSAIC, *v);
-        }
+        absorb_stmt(&mut tp);
         let bo = prove_batch(&mut tp, &ml, &g_bits, &canon);
         let mut tv = Transcript::new("iso-batch");
-        tv.absorb_bytes(dom::PCS, &[1u8; 32]);
-        for (i, r, v) in &canon {
-            tv.absorb_u32(dom::MOSAIC, *i as u32);
-            tv.absorb_fields(dom::MOSAIC, r);
-            tv.absorb_field(dom::MOSAIC, *v);
-        }
+        absorb_stmt(&mut tv);
         verify_batch(&mut tv, &ml, &canon, &bo.round_msgs, bo.v_G).expect("iso batch verifies");
         eprintln!("iso batch OK at l={l}");
     }
