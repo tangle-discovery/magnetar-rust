@@ -402,52 +402,21 @@ pub fn consumer_for_seg(id: &marith::layout::SegId) -> Stage {
     }
 }
 
-/// marith Layout -> mspartan SegmentLayout. Real segments become subcube
-/// entries (log_len = alloc, suffix = base >> alloc); the free column ranges
-/// (interior alignment gaps + the zero tail) decompose greedily into disjoint
-/// padding subcubes so the partition is exact.
+/// marith Layout -> mspartan SegmentLayout. The packed registry v2 column
+/// space decomposes EXACTLY into aligned subcubes: each segment's owned
+/// range (single `alloc` subcube when pinned, greedy exact decomposition
+/// otherwise), then the zero tail as padding subcubes. The partition is
+/// exact by construction (marith::layout::Layout::subcubes).
 pub fn segment_layout_from(layout: &Layout) -> Result<SegmentLayout, String> {
-    let total = layout.total_cols() as usize;
-    let mut free = vec![true; total];
     let mut segs: Vec<Segment> = Vec::new();
-    for spec in &layout.segs {
-        let log_len = spec.alloc.trailing_zeros() as usize;
-        let start = spec.base as usize;
-        for c in start..start + (1usize << log_len) {
-            free[c] = false;
-        }
+    for sc in layout.subcubes() {
+        let code = sc.id.map(|s| s.code()).unwrap_or(u32::MAX);
         segs.push(Segment {
-            id: mpoly::PolyId::Segment(spec.id.code()),
-            log_len,
-            suffix: spec.base >> log_len as u64,
-            padding: false,
+            id: mpoly::PolyId::Segment(code),
+            log_len: sc.log_len as usize,
+            suffix: sc.start >> sc.log_len,
+            padding: sc.id.is_none(),
         });
-    }
-    let mut c = 0usize;
-    while c < total {
-        if !free[c] {
-            c += 1;
-            continue;
-        }
-        // Largest aligned subcube [c, c+2^k) entirely free.
-        let mut k = 0usize;
-        loop {
-            let k1 = k + 1;
-            if c % (1usize << k1) != 0 || c + (1usize << k1) > total {
-                break;
-            }
-            if (c + (1usize << k)..c + (1usize << k1)).any(|d| !free[d]) {
-                break;
-            }
-            k = k1;
-        }
-        segs.push(Segment {
-            id: mpoly::PolyId::Segment(u32::MAX),
-            log_len: k,
-            suffix: (c >> k) as u64,
-            padding: true,
-        });
-        c += 1usize << k;
     }
     SegmentLayout::new(segs).map_err(|e| format!("segment layout: {e:?}"))
 }

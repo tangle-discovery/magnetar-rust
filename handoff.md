@@ -84,14 +84,17 @@ errors (ledger rows 9–10) and are being wired into the C3 pipeline now
 **Honest soundness of the SHIPPED path** (the audit scheme, until the C3
 flip): the scheme commits the full per-cycle trace and replays 8
 Fiat–Shamir-chosen cycles. Dense tampering is caught with probability
-1−O(e^−8) (this is what the byte-flip/tamper probes exercise); but memory
-is never bound and the audited load destination is exempt, so a forged
-aligned load yields a FALSE statement accepted with probability 1
-(derivation: pages/magnetar-rust/core/flip-dominance.md §2, regime 3).
-The audit scheme is an argument of knowledge of "a register evolution
-consistent with the committed ROM at 8 random spots over SOME memory" —
-not a 120-bit proof of the workload statement. That is what Construction 3
-is for.
+1−O(e^−8) (this is what the byte-flip/tamper probes exercise); but THREE
+executed forgery classes (the referee ran all three against the
+unmodified verifier, review/referee-findings.md R1) yield deterministic
+acceptance of FALSE statements: (A) memory is never bound and the audited
+load destination is exempt — a forged aligned load; (B) nothing binds
+trace step 0 to the ABI initial register file — a forged initial state;
+(C) vk.entry_micro_pc is never read — a forged entry pc. The audit scheme
+is an argument of knowledge of "a register evolution consistent with the
+committed ROM at 8 random spots, over SOME memory, from SOME initial
+register file, and from SOME entry pc" — not a 120-bit proof of the
+workload statement. That is what Construction 3 is for.
 
 ### 3.2 Soundness the proof carries (target 120 bits; the derivation)
 
@@ -102,7 +105,9 @@ unique-decoding distance, SHA-256 collision resistance; NO proximity-gap
 conjecture, NO algebraic hash, NO curves, lattices, or trusted setup
 anywhere. Rows (docs/SOUNDNESS.md, D6 recompute + pcs confirmation):
 
-- Virtual Spartan outers/inner (rows 1–3): 3·33/2^256 ≈ 2^−250.6 combined.
+- Virtual Spartan outers/inner (rows 1–3): (3·33 + 3·33 + 2·13)/2^256 =
+  224/2^256 ≈ 2^−248.2 combined (an earlier draft's 2^−250.6 was an
+  arithmetic slip; immaterial to the total — referee finding R4).
 - BinaryTwist registers/RAM/tape, one-hotness Δ⋆, address virtualization,
   BinaryRouter shifts/stores, BinaryShout bytecode (rows 4–11): every term
   coeff·rounds/2^256, all between 2^−240 and 2^−247.
@@ -226,3 +231,27 @@ paper's M4 Max; indicative, not accusatory)
    the disclosed floor semantics until it lands.
 5. Metrics at 2^20–2^22 against Tables 2/3 after the above; hillclimb
    (proof size, rates, parallelism) per the requester's brief.
+
+## 9. Addendum (vm lead 2, rc9) — layout registry v2 LANDED
+
+The layout slimming item (§8.2) landed at rc9 (merge 9cf1e96): registry v2
+packs segments at true widths (pinned stage-consumed segments keep whole
+pow2 subcubes; alu/flags/lowbits decompose exactly), so total_cols
+32,768 -> 8,192 (2^13) for every a_rom, with zero constraint-semantic
+change and the full battery green (workspace 51 suites, selfcheck 13/13).
+
+Measured (base ad0b1c8 vs rc9, same host): fib T=128 prove_vs 8.44s ->
+1.85s (4.6x, vs_profile) / 7,737ms -> 2,099ms (stage-bench on merged
+main); T=4096 prove_vs 6,596ms -> 1,621ms; VS block tables and w_rows
+halve twice. Packed PCS at T=2^20: mosaic l 35 -> 33, Ligerito vars
+28 -> 26 — inside the referee-tightened MAX_LOG_LEN=33 (R<=2) with
+margin; the §3.2 caveat above is discharged by this landing (n=26 <= 33;
+the pre-slimming 28 was also inside 33 after the referee repair, but the
+slimming restores real headroom and the 4x cost cut).
+
+The audit (crates/mprove/examples/layout_audit.rs): 2^12 is NOT reachable
+without semantic cuts — ~310 genuinely free alu bits save no envelope;
+crossing 4,096 needs OFFP+SELT+loads (-3,966 bits), all of which change
+s1/s2 or require the Router stages. 2^13 is the honest floor under the
+s1/s2-stability constraint; the ledger recompute uses log_total_cols=13.
+Full record: pages/magnetar-rust/vm/layout-slimming.md.

@@ -1452,7 +1452,7 @@ mod deep_schedule_tests {
             assert!(p.dims.len() <= 4, "n = {n} chose R = {}", p.dims.len() - 1);
         }
         let p33 = params_for_log_len(33);
-        assert_eq!(p33.dims.len() - 1, 3, "n = 33 sits at R = 3");
+        assert_eq!(p33.dims.len() - 1, 2, "n = 33 sits at R = 2 (R=3 removed by referee R3)");
     }
 }
 

@@ -24,7 +24,12 @@ Sources, all mounted in-repo at `docs/sources/`:
 2. Guests: little-endian ELF64 `ET_EXEC`, `e_machine=243`, `e_flags=0`, 56-byte phdrs,
    nonoverlapping `PT_LOAD` below 2^32, ≤64 MiB per segment; `PF_X` = immutable
     instruction memory; data = segments + BSS + zero-init; stores into IMEM fault;
-    regs zero except `sp=0xfffff000`; entry `e_entry`; uncompressed RV64I only;
+    regs zero except `sp=0xfffff000`; entry `e_entry`; uncompressed RV64I only
+    (the decoder additionally accepts a disclosed minimal Zbb/Zba subset —
+    rori/roriw/andn/orn/xnor/slli.uw/rev8 — under the superset-acceptance
+    doctrine in crates/mvm/src/decode.rs; the 15 shipped guests use it, each
+    instruction expanding to existing constrained micro-primitives); hidden
+    fresh guests remain base-RV64I and run unchanged);
     naturally aligned loads/stores; 4-byte aligned fetch; no M/A/F/D/C, no privileged
     or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)
     costs one cycle; `--cycles N` is a FLOOR — a guest that has not halted by N
@@ -155,8 +160,13 @@ BinaryTwist state, p=1); rows in docs/SOUNDNESS.md get a `state` entry.
 ## Witness layout registry (marith) — the shared spine
 
 One virtual cycle = one SIMD instance (C=1; q=T instances). The bit-witness W is a
-matrix, row j = cycle j; columns are SEGMENTS, each an aligned subcube of the column
-space. Registry (names are code identifiers; widths finalized by vm in
+matrix, row j = cycle j; columns are SEGMENTS, each a contiguous packed range of the
+column space (registry v2): stage-consumed segments (pc/fetch/ram_wa/state x3/tape)
+occupy one aligned power-of-two subcube; unpinned segments (alu/flags/lowbits) are
+decomposed greedily into aligned subcubes at their exact widths — total_cols is the
+next power of two of the packed end (2^13 for every a_rom; see
+marith/src/layout.rs "Packing rule").
+Registry (names are code identifiers; widths finalized by vm in
 `marith/src/layout.rs`, committed before SYNC-2, then FROZEN per machine version):
 
 virtual (uncommitted; owner discharges its claims):
