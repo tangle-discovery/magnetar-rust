@@ -134,12 +134,39 @@ pub struct TapeTables {
     pub f_offs: Vec<K>,
     pub f_lf: Vec<K>,
     pub f_cnt: Vec<K>,
+    /// Carry residuals R(a,b) = sum_i 2^i c_i of the integer additions below
+    /// (characteristic 2: K(a) + K(b) + K(a+b) = K(R) — see `carry_residual`).
+    /// f_rl[u] = R(f_off[u], f_lf[u]); f_rj[u + (j<<log_t)] = R(f_off[u], j).
+    pub f_rl: Vec<K>,
+    pub f_rj: Vec<K>,
     /// bit tables, same order as [`tape_component_lens`].
     pub bits: Vec<Vec<u8>>,
     /// public output length.
     pub out_len: usize,
     /// public output bytes.
     pub output: Vec<u8>,
+}
+
+/// Carry residual of the integer addition a + b: R = sum_i 2^i c_i where
+/// c_i is the carry INTO bit i (c_0 = 0, c_{i+1} = maj(a_i, b_i, c_i)).
+/// The sum bits satisfy (a+b)_i = a_i XOR b_i XOR c_i, so as field
+/// embeddings in characteristic 2:
+///   K(a) + K(b) + K(a+b) = K(a^b^(a+b)) = K(R).
+/// This is the exact correction term for field-valued sumchecks that state
+/// integer-successor identities (S1: OFFS = OFF + LF; S4: q = OFF + j) —
+/// without it the identities fail on any witness whose addition carries
+/// (the pre-2026-10-18 S1/S4 failed e2e on stream-copy/varint/lz4).
+pub fn carry_residual(a: u64, b: u64) -> K {
+    let mut c = 0u64;
+    let mut r = 0u128;
+    for i in 0..64usize {
+        r |= ((c & 1) as u128) << i;
+        let ai = (a >> i) & 1;
+        let bi = (b >> i) & 1;
+        // maj(ai, bi, c&1)
+        c = (ai & bi) | (ai & c) | (bi & c);
+    }
+    K(r)
 }
 
 pub fn build_tape_tables(
@@ -181,6 +208,16 @@ pub fn build_tape_tables(
         return Err(format!(
             "trace tape emits {acc} bytes, public output is {out_len}"
         ));
+    }
+    // Carry residuals for the field-valued integer-successor identities.
+    let f_rl: Vec<K> = (0..t)
+        .map(|u| carry_residual(f_off[u].0 as u64, f_lf[u].0 as u64))
+        .collect();
+    let mut f_rj = vec![K::ZERO; t * 8];
+    for u in 0..t {
+        for j in 0..8usize {
+            f_rj[u + (j << log_t as usize)] = carry_residual(f_off[u].0 as u64, j as u64);
+        }
     }
     let mut wpj = vec![0u8; t * 8 * l2];
     let mut cnt = vec![0u64; l2];
@@ -240,6 +277,8 @@ pub fn build_tape_tables(
         f_off,
         f_offs,
         f_lf,
+        f_rl,
+        f_rj,
     })
 }
 
@@ -643,7 +682,11 @@ pub fn prove_tape(
     let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
     let mut d4_value = K::ZERO;
 
-    // ---- S1: recurrence OFF(u) + LF(u) + OFFS(u) = 0 ----
+    // ---- S1: recurrence OFF(u) + LF(u) + OFFS(u) + RL(u) = 0 ----
+    // OFFS(u) = OFF(u) + LF(u) as INTEGERS; in characteristic 2 the field
+    // identity needs the carry residual RL(u) = carry_residual(OFF, LF)
+    // (without it the sum is nonzero on any carrying addition — the
+    // pre-fix stage failed e2e on stream-copy/varint/lz4).
     {
         let pt = fresh_point(st.c_u(), ts);
         let eqt = eq_table(&pt);
@@ -655,8 +698,9 @@ pub fn prove_tape(
                 vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, tt.f_off.clone())],
                 vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, tt.f_lf.clone())],
                 vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, tt.f_offs.clone())],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, tt.f_rl.clone())],
             ],
-            public_tabs: vec![eqt.clone(), eqt.clone(), eqt],
+            public_tabs: vec![eqt.clone(), eqt.clone(), eqt.clone(), eqt],
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -843,6 +887,10 @@ pub fn prove_tape(
         let pt = fresh_point(cube, ts);
         let eqt = eq_table(&pt);
         let wpj = as_k(&tt.bits[3]);
+        // Carry residual of OFF(u) + j (integer), replicated over q — see
+        // S1's note: Field(q) + Field(OFF(u)) + Field(j) + Field(RJ) = 0 is
+        // the exact characteristic-2 form of q = OFF(u) + j.
+        let rjv_rep = replicate(&tt.f_rj, st.lt + 3, cube);
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
@@ -863,6 +911,11 @@ pub fn prove_tape(
                     fac(FacKind::Base(AUX_WPJ, pref(cube)), wpj.clone()),
                     fac(FacKind::Public, qf_ujq(cube, st.lt)),
                 ],
+                vec![
+                    fac(FacKind::Public, eqt.clone()),
+                    fac(FacKind::Base(AUX_WPJ, pref(cube)), wpj),
+                    fac(FacKind::Derived, rjv_rep),
+                ],
             ],
             public_tabs: vec![
                 eqt.clone(),
@@ -870,10 +923,11 @@ pub fn prove_tape(
                 jf_ujq(cube, st.lt),
                 eqt.clone(),
                 qf_ujq(cube, st.lt),
+                eqt,
             ],
         };
         // NOTE: public_tabs ordering must follow Public factors in order
-        // (eq, eq, eq, jf, qf).
+        // (eq, eq, eq, eq, jf, qf).
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
         claims.extend(cls);
@@ -1033,8 +1087,8 @@ fn tape_sc_kinds(st: &TapeStage) -> Vec<Vec<Vec<FacKind>>> {
     fn e() -> FacKind { FacKind::Public }
     fn d() -> FacKind { FacKind::Derived }
     vec![
-        // S1
-        vec![vec![e(), d()], vec![e(), d()], vec![e(), d()]],
+        // S1 (carry-residual form; see prove_tape)
+        vec![vec![e(), d()], vec![e(), d()], vec![e(), d()], vec![e(), d()]],
         // S1a
         vec![vec![e(), e(), d()], vec![e(), FacKind::Base(AUX_OFF, pref(st.c_ui(32))), e()]],
         // S1b
@@ -1055,11 +1109,12 @@ fn tape_sc_kinds(st: &TapeStage) -> Vec<Vec<Vec<FacKind>>> {
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), FacKind::Base(AUX_Q8, (st.lt + 3..st.lt + 3 + st.lq).chain(st.lt + 3 + st.lq..st.lt + 6 + st.lq).collect())],
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), FacKind::Base(AUX_PB8, (0..st.lt).chain(st.lt + 3 + st.lq..st.lt + 6 + st.lq).chain(st.lt + 3..st.lt + 6).collect())],
         ],
-        // S4
+        // S4 (carry-residual form)
         vec![
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), d()],
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), e()],
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), e()],
+            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), d()],
         ],
         // S5
         vec![
@@ -1130,7 +1185,7 @@ pub fn verify_tape(
         match i {
             0 => {
                 let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..st.c_u()).collect() };
-                tabs = vec![e.clone(), e.clone(), e];
+                tabs = vec![e.clone(), e.clone(), e.clone(), e];
             }
             1 | 2 | 3 => {
                 let per = if i == 3 { 4 } else { 32 };
@@ -1187,7 +1242,7 @@ pub fn verify_tape(
                 let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..cube).collect() };
                 let jf = PubTab::BitsLinear { from: lt, to: lt + 3 };
                 let qf = PubTab::BitsLinear { from: lt + 3, to: cube };
-                tabs = vec![e.clone(), e.clone(), jf, e, qf];
+                tabs = vec![e.clone(), e.clone(), jf, e.clone(), qf, e];
             }
             9 => {
                 let cube = st.c_ujql();
