@@ -53,6 +53,13 @@ pub const AUX_Q8: u32 = 106;
 pub const AUX_CNT: u32 = 107;
 pub const AUX_LH: u32 = 108; // (u, l:4) one-hot of tape_len(u)
 pub const AUX_OHF: u32 = 109; // (u, m:a_rom) one-hot of pc(u)
+/// (u, i:5) — 32-bit zero-extended tape len(u); committed so the value
+/// identities (S1v) and the row carry chain (S1c) pin it to the trace.
+pub const AUX_LF5: u32 = 110;
+/// (u, i:5) — carry-into-bit-i of the integer addition OFF(u) + len(u).
+pub const AUX_CL: u32 = 111;
+/// (u, j:3, i:5) — carry-into-bit-i of the integer addition OFF(u) + j.
+pub const AUX_CJ: u32 = 112;
 
 /// Aux components (code, log_len) for (log_t, log_l2); mirrored by the
 /// verifier; included in the G mosaic layout after the W segments.
@@ -62,12 +69,14 @@ pub fn tape_component_lens(log_t: u32, log_l2: u32) -> Vec<(u32, usize)> {
     vec![
         (AUX_OFF, t + 5),
         (AUX_OFFS, t + 5),
-        (AUX_LF, t + 2),
+        (AUX_LF5, t + 5),
+        (AUX_CL, t + 5),
         (AUX_WPJ, t + 3 + q),
         (AUX_PB8, t + 6),
         (AUX_Q8, q + 3),
         (AUX_CNT, q + (t + 4).next_power_of_two().trailing_zeros() as usize),
         (AUX_LH, t + 4),
+        (AUX_CJ, t + 8),
     ]
 }
 
@@ -219,6 +228,33 @@ pub fn build_tape_tables(
             f_rj[u + (j << log_t as usize)] = carry_residual(f_off[u].0 as u64, j as u64);
         }
     }
+    // Carry-BIT tables (committed): cl[u][i] = carry into bit i of
+    // OFF(u) + len(u); cj[u][j][i] = carry into bit i of OFF(u) + j.
+    let maj3 = |a: u64, b: u64, c: u64| (a & b) | (a & c) | (b & c);
+    let mut cl = vec![0u8; t * 32];
+    for u in 0..t {
+        let a = f_off[u].0 as u64;
+        let b = f_lf[u].0 as u64;
+        let mut c = 0u64;
+        for i in 0..32usize {
+            cl[u + (i << log_t as usize)] = c as u8;
+            c = maj3((a >> i) & 1, (b >> i) & 1, c);
+        }
+    }
+    let mut cj = vec![0u8; t * 8 * 32];
+    for u in 0..t {
+        for j in 0..8usize {
+            let a = f_off[u].0 as u64;
+            let jj = j as u64;
+            let mut c = 0u64;
+            for i in 0..32usize {
+                cj[u + (j << log_t as usize) + (i << (log_t as usize + 3))] = c as u8;
+                c = maj3((a >> i) & 1, (jj >> i) & 1, c);
+            }
+        }
+    }
+    let _ = &f_rl;
+    let _ = &f_rj;
     let mut wpj = vec![0u8; t * 8 * l2];
     let mut cnt = vec![0u64; l2];
     for u in 0..t {
@@ -266,12 +302,14 @@ pub fn build_tape_tables(
         bits: vec![
             enc_bits(&f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t),
             enc_bits(&f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t),
-            enc_bits(&f_lf.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 4, log_t),
+            enc_bits(&f_lf.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t),
+            cl,
             wpj,
             pb8,
             q8,
             enc_bits(&cnt, cbits, log_l2),
             lh,
+            cj,
         ],
         out_len,
         f_off,
@@ -310,6 +348,16 @@ pub fn pref(n: usize) -> Vec<usize> {
 
 pub fn fac(kind: FacKind, tab: Vec<K>) -> Factor {
     Factor { kind, tab }
+}
+
+/// Committed factor with the component's OWN vars at `pos` of the sumcheck
+/// cube: the FacKind carries `pos` (component-length, for the claim point),
+/// the engine table is the component expanded over the full cube.
+pub fn bexp(code: u32, bits: &[u8], pos: &[usize], cube: usize) -> Factor {
+    fac(
+        FacKind::Base(code, pos.to_vec()),
+        expand_to(&as_k(bits), pos, cube),
+    )
 }
 
 pub struct ScSpec {
@@ -608,6 +656,69 @@ fn qf_ujq(cube: usize, lt: usize) -> Vec<K> {
     v
 }
 
+/// 2^i over the i:5 subcube (32 entries).
+fn pow2_i_tab() -> Vec<K> {
+    (0..32usize).map(|i| K(1u128 << i)).collect()
+}
+
+/// pow2 expanded over a (.., i:5) cube with the i vars at [lt..lt+5).
+fn pow2_u_pub(cube: usize, lt: usize) -> Vec<K> {
+    expand_to(&pow2_i_tab(), &(lt..cube).collect::<Vec<_>>(), cube)
+}
+
+/// successor delta over (i:5, i':5): 1 iff i' = i+1 (i < 31).
+fn succ_delta_tab() -> Vec<K> {
+    let mut v = vec![K::ZERO; 1024];
+    for i in 0..31usize {
+        v[i | ((i + 1) << 5)] = K::ONE;
+    }
+    v
+}
+
+/// corner delta over (i:5, i':5): 1 iff (i, i') == (a, b).
+fn corner_delta_tab(a: usize, b: usize) -> Vec<K> {
+    let mut v = vec![K::ZERO; 1024];
+    v[a | (b << 5)] = K::ONE;
+    v
+}
+
+/// (i:5, c:alloc) selector for the trace len columns: 1 iff c == 64 + i
+/// (i < 4 — the 4 len bit-columns sit at tape cols 64..68).
+fn len_sel_tab(alloc: usize) -> Vec<K> {
+    let mut v = vec![K::ZERO; 32 * (1usize << alloc)];
+    for i in 0..4usize {
+        v[i | ((64 + i) << 5)] = K::ONE;
+    }
+    v
+}
+
+/// (i:5, c:alloc) pin for the zero-extended half: 1 iff i >= 4 and c == 0.
+fn len_zero_hi_tab(alloc: usize) -> Vec<K> {
+    let mut v = vec![K::ZERO; 32 * (1usize << alloc)];
+    for i in 4..32usize {
+        v[i] = K::ONE;
+    }
+    v
+}
+
+/// i:5 delta at zero: 1 iff i == 0 (32 entries).
+fn i0_delta_tab() -> Vec<K> {
+    let mut v = vec![K::ZERO; 32];
+    v[0] = K::ONE;
+    v
+}
+
+/// bit i of j over (j:3, i:5): (j >> i) & 1 for i < 3, else 0.
+fn j_bit_tab() -> Vec<K> {
+    let mut v = vec![K::ZERO; 256];
+    for j in 0..8usize {
+        for i in 0..3usize {
+            v[j | (i << 3)] = K(((j >> i) & 1) as u128);
+        }
+    }
+    v
+}
+
 /// LT4(j < l) over the (u, j:3, q, l:4) cube.
 fn lt4_ujql(cube: usize, lt: usize, lq: usize) -> Vec<K> {
     let mut v = Vec::with_capacity(1 << cube);
@@ -682,61 +793,86 @@ pub fn prove_tape(
     let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
     let mut d4_value = K::ZERO;
 
-    // ---- S1: recurrence OFF(u) + LF(u) + OFFS(u) + RL(u) = 0 ----
-    // OFFS(u) = OFF(u) + LF(u) as INTEGERS; in characteristic 2 the field
-    // identity needs the carry residual RL(u) = carry_residual(OFF, LF)
-    // (without it the sum is nonzero on any carrying addition — the
-    // pre-fix stage failed e2e on stream-copy/varint/lz4).
+    // ---- S1v: value identity OFF + LF + OFFS + R = 0 over (u, i:5) ----
+    // All factors are committed bits or public: val(X) = sum_i 2^i X_i, so
+    // sum_u eq_u*(valOFF + valLF + valOFFS + valCL) = 0 states, with the
+    // S1c chain making CL the true carry vector, that
+    // OFFS(u) = OFF(u) + len(u) AS INTEGERS (char 2: a+b = a xor b xor R).
     {
-        let pt = fresh_point(st.c_u(), ts);
-        let eqt = eq_table(&pt);
-        let spec = ScSpec {
-            num_vars: st.c_u(),
-            claim: K::ZERO,
-            domv: dom::TWIST,
-            products: vec![
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, tt.f_off.clone())],
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, tt.f_lf.clone())],
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, tt.f_offs.clone())],
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, tt.f_rl.clone())],
-            ],
-            public_tabs: vec![eqt.clone(), eqt.clone(), eqt.clone(), eqt],
-        };
-        let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
-        scs.push(scf);
-        claims.extend(cls);
-    }
-    // ---- S1a/S1b/S1c: encoding identities ----
-    for (which, per, ftab, code) in [
-        (0usize, 32usize, &tt.f_off, AUX_OFF),
-        (1, 32, &tt.f_offs, AUX_OFFS),
-        (2, 4, &tt.f_lf, AUX_LF),
-    ] {
-        let cube = st.c_ui(per);
-        // eq over u only (expanded over the encoding vars) + delta(i==0).
+        let cube = st.lt + 5;
         let pu = fresh_point(st.lt, ts);
         let eq_u = expand_to(&eq_table(&pu), &(0..st.lt).collect::<Vec<_>>(), cube);
-        let dlt: Vec<K> = (0..(1usize << cube))
-            .map(|idx| if idx >> st.lt == 0 { K::ONE } else { K::ZERO })
-            .collect();
-        let pow2 = pow2_u_i(cube, st.lt, per);
+        let pow2 = expand_to(&pow2_i_tab(), &(st.lt..cube).collect::<Vec<_>>(), cube);
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![
-                vec![
-                    fac(FacKind::Public, eq_u.clone()),
-                    fac(FacKind::Public, dlt.clone()),
-                    fac(FacKind::Derived, rep_u(ftab, st.lt, cube)),
-                ],
-                vec![
-                    fac(FacKind::Public, eq_u.clone()),
-                    fac(FacKind::Base(code, pref(cube)), as_k(&tt.bits[which])),
-                    fac(FacKind::Public, pow2.clone()),
-                ],
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, pow2.clone()), fac(FacKind::Base(AUX_OFF, pref(cube)), as_k(&tt.bits[0]))],
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, pow2.clone()), fac(FacKind::Base(AUX_LF5, pref(cube)), as_k(&tt.bits[2]))],
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, pow2.clone()), fac(FacKind::Base(AUX_OFFS, pref(cube)), as_k(&tt.bits[1]))],
+                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, pow2), fac(FacKind::Base(AUX_CL, pref(cube)), as_k(&tt.bits[3]))],
             ],
-            public_tabs: vec![eq_u.clone(), dlt, eq_u, pow2],
+            public_tabs: vec![eq_u.clone(), pow2_u_pub(cube, st.lt), eq_u.clone(), pow2_u_pub(cube, st.lt), eq_u.clone(), pow2_u_pub(cube, st.lt), eq_u, pow2_u_pub(cube, st.lt)],
+        };
+        let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
+    // ---- S1c: CL is the carry chain of OFF + len over (u, i:5, i':5) ----
+    // successor-deltas keep every factor public or committed:
+    //   [i'=i+1]*(CL(u,i') + OFF_i*LF_i + OFF_i*CL_i + LF_i*CL_i)
+    // + [i=0=i']*CL(u,0) + [i=31=i']*OFF_31*CL_31  == 0
+    // (len bits live only in LF5's low 4; LF_i = 0 for i>=4 is forced by S1t).
+    {
+        let cube = st.lt + 10;
+        let pt = fresh_point(cube, ts);
+        let eqt = eq_table(&pt);
+        let dsucc = expand_to(&succ_delta_tab(), &(st.lt..st.lt + 5).chain(st.lt + 5..st.lt + 10).collect::<Vec<_>>(), cube);
+        let d00 = expand_to(&corner_delta_tab(0, 0), &(st.lt..st.lt + 5).chain(st.lt + 5..st.lt + 10).collect::<Vec<_>>(), cube);
+        let d31 = expand_to(&corner_delta_tab(31, 31), &(st.lt..st.lt + 5).chain(st.lt + 5..st.lt + 10).collect::<Vec<_>>(), cube);
+        let pos_ui: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 5).collect();
+        let pos_ui2: Vec<usize> = (0..st.lt).chain(st.lt + 5..st.lt + 10).collect();
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::TWIST,
+            products: vec![
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, dsucc.clone()), bexp(AUX_CL, &tt.bits[3], &pos_ui2, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, d00.clone()), bexp(AUX_CL, &tt.bits[3], &pos_ui, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, dsucc.clone()), bexp(AUX_OFF, &tt.bits[0], &pos_ui, cube), bexp(AUX_LF5, &tt.bits[2], &pos_ui, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, dsucc.clone()), bexp(AUX_OFF, &tt.bits[0], &pos_ui, cube), bexp(AUX_CL, &tt.bits[3], &pos_ui, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, dsucc.clone()), bexp(AUX_LF5, &tt.bits[2], &pos_ui, cube), bexp(AUX_CL, &tt.bits[3], &pos_ui, cube)],
+                vec![fac(FacKind::Public, eqt), fac(FacKind::Public, d31.clone()), bexp(AUX_OFF, &tt.bits[0], &pos_ui, cube), bexp(AUX_CL, &tt.bits[3], &pos_ui, cube)],
+            ],
+            public_tabs: Vec::new(),
+        };
+        let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
+    // ---- S1t: LF5 ties to the trace tape segment over (u, i:5, c:alloc) ----
+    //   [c = 64+i]*(Tape(u,c) + LF5(u,i)) + [i>=4, c=0]*LF5(u,i) == 0
+    // pins LF5's low 4 bits to the trace len columns and the rest to zero.
+    {
+        let cube = st.lt + 5 + tape_alloc_vars;
+        let pt = fresh_point(cube, ts);
+        let eqt = eq_table(&pt);
+        let ds = expand_to(&len_sel_tab(tape_alloc_vars), &(st.lt..st.lt + 5).chain(st.lt + 5..cube).collect::<Vec<_>>(), cube);
+        let dz4 = expand_to(&len_zero_hi_tab(tape_alloc_vars), &(st.lt..st.lt + 5).chain(st.lt + 5..cube).collect::<Vec<_>>(), cube);
+        // tape component layout: col low, u high (tape_bits idx = (u<<alloc)|col).
+        let pos_tape: Vec<usize> = (st.lt + 5..cube).chain(0..st.lt).collect();
+        let pos_ui: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 5).collect();
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::TWIST,
+            products: vec![
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, ds.clone()), bexp(tape_code, tape_bits, &pos_tape, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, ds), bexp(AUX_LF5, &tt.bits[2], &pos_ui, cube)],
+                vec![fac(FacKind::Public, eqt), fac(FacKind::Public, dz4), bexp(AUX_LF5, &tt.bits[2], &pos_ui, cube)],
+            ],
+            public_tabs: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -758,7 +894,7 @@ pub fn prove_tape(
             products: vec![
                 vec![
                     fac(FacKind::Public, eqq.clone()),
-                    fac(FacKind::Base(AUX_WPJ, pref(cube)), as_k(&tt.bits[3])),
+                    fac(FacKind::Base(AUX_WPJ, pref(cube)), as_k(&tt.bits[4])),
                 ],
                 vec![
                     fac(FacKind::Public, eqq.clone()),
@@ -832,7 +968,7 @@ pub fn prove_tape(
                 ],
                 vec![
                     fac(FacKind::Public, eq_q.clone()),
-                    fac(FacKind::Base(AUX_CNT, pref(cube)), as_k(&tt.bits[6])),
+                    fac(FacKind::Base(AUX_CNT, pref(cube)), as_k(&tt.bits[7])),
                     fac(FacKind::Public, pow2.clone()),
                 ],
             ],
@@ -847,12 +983,12 @@ pub fn prove_tape(
         let cube = st.c_ujqb();
         let pt = fresh_point(cube, ts);
         let eqt = eq_table(&pt);
-        let wpj_rep = replicate(&as_k(&tt.bits[3]), st.c_ujq(), cube);
+        let wpj_rep = replicate(&as_k(&tt.bits[4]), st.c_ujq(), cube);
         // Q8 own layout (q, b): q low.
         let q8_pos: Vec<usize> = (st.lt + 3..st.lt + 3 + st.lq)
             .chain(st.lt + 3 + st.lq..st.lt + 3 + st.lq + 3)
             .collect();
-        let q8_rep = expand_to(&as_k(&tt.bits[5]), &q8_pos, cube);
+        let q8_rep = expand_to(&as_k(&tt.bits[6]), &q8_pos, cube);
         // PB8 own layout (u, col=8j+b): u low, col bits 0..2 = b, 3..5 = j.
         // The cube's j vars sit at (lt..lt+3) — wpj_rep (replicated low),
         // jf_ujq and S4/S5 all use that convention. The pre-2026-10-18 map
@@ -865,7 +1001,7 @@ pub fn prove_tape(
             .chain(st.lt + 3 + st.lq..st.lt + 3 + st.lq + 3)
             .chain(st.lt..st.lt + 3)
             .collect();
-        let pb8_rep = expand_to(&as_k(&tt.bits[4]), &pb8_pos, cube);
+        let pb8_rep = expand_to(&as_k(&tt.bits[5]), &pb8_pos, cube);
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
@@ -888,16 +1024,25 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
     }
-    // ---- S4: WPJ·(OFF(u) + j + q) = 0 over (u,j,q) ----
+    // ---- S4v: routing value identity over (u, j:3, q, i:5) ----
+    //   eq_(u,j,q)*WPJ*(Field(q) + Field(j) + valOFF(u) + valCJ(u,j)) = 0
+    // with valOFF = sum_i 2^i OFF_i and valCJ the carry residual of
+    // OFF(u)+j (chain proven in S4c): states q = OFF(u) + j AS INTEGERS on
+    // the WPJ support. The eq spans (u,j,q) ONLY — the value identity holds
+    // i-AGGREGATED, not pointwise in i, so a full-cube eq would break the
+    // claimed sum. All factors committed/public.
     {
-        let cube = st.c_ujq();
-        let pt = fresh_point(cube, ts);
-        let eqt = eq_table(&pt);
-        let wpj = as_k(&tt.bits[3]);
-        // Carry residual of OFF(u) + j (integer), replicated over q — see
-        // S1's note: Field(q) + Field(OFF(u)) + Field(j) + Field(RJ) = 0 is
-        // the exact characteristic-2 form of q = OFF(u) + j.
-        let rjv_rep = replicate(&tt.f_rj, st.lt + 3, cube);
+        let cube = st.c_ujq() + 5;
+        let pt = fresh_point(st.c_ujq(), ts);
+        let eqt = replicate(&eq_table(&pt), st.c_ujq(), cube);
+        let wpj_rep = replicate(&as_k(&tt.bits[4]), st.c_ujq(), cube);
+        let pow2 = expand_to(&pow2_i_tab(), &(st.lt + 3 + st.lq..cube).collect::<Vec<_>>(), cube);
+        // i=0 delta over the i:5 tail: gates the i-replicated qf/jf factors
+        // so each (u,j,q) contributes exactly once (an un-gated constant
+        // factor would vanish: 32 copies sum to 0 in characteristic 2).
+        let d0i = expand_to(&i0_delta_tab(), &(st.lt + 3 + st.lq..cube).collect::<Vec<_>>(), cube);
+        let pos_off: Vec<usize> = (0..st.lt).chain(st.lt + 3 + st.lq..cube).collect();
+        let pos_cj: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain(st.lt + 3 + st.lq..cube).collect();
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
@@ -905,36 +1050,63 @@ pub fn prove_tape(
             products: vec![
                 vec![
                     fac(FacKind::Public, eqt.clone()),
-                    fac(FacKind::Base(AUX_WPJ, pref(cube)), wpj.clone()),
-                    fac(FacKind::Derived, rep_u(&tt.f_off, st.lt, cube).clone()),
+                    fac(FacKind::Base(AUX_WPJ, pref(st.c_ujq())), wpj_rep.clone()),
+                    fac(FacKind::Public, replicate(&qf_ujq(st.c_ujq(), st.lt), st.c_ujq(), cube)),
+                    fac(FacKind::Public, d0i.clone()),
                 ],
                 vec![
                     fac(FacKind::Public, eqt.clone()),
-                    fac(FacKind::Base(AUX_WPJ, pref(cube)), wpj.clone()),
-                    fac(FacKind::Public, jf_ujq(cube, st.lt)),
+                    fac(FacKind::Base(AUX_WPJ, pref(st.c_ujq())), wpj_rep.clone()),
+                    fac(FacKind::Public, replicate(&jf_ujq(st.c_ujq(), st.lt), st.c_ujq(), cube)),
+                    fac(FacKind::Public, d0i),
                 ],
                 vec![
                     fac(FacKind::Public, eqt.clone()),
-                    fac(FacKind::Base(AUX_WPJ, pref(cube)), wpj.clone()),
-                    fac(FacKind::Public, qf_ujq(cube, st.lt)),
+                    fac(FacKind::Base(AUX_WPJ, pref(st.c_ujq())), wpj_rep.clone()),
+                    fac(FacKind::Public, pow2.clone()),
+                    bexp(AUX_OFF, &tt.bits[0], &pos_off, cube),
                 ],
                 vec![
-                    fac(FacKind::Public, eqt.clone()),
-                    fac(FacKind::Base(AUX_WPJ, pref(cube)), wpj),
-                    fac(FacKind::Derived, rjv_rep),
+                    fac(FacKind::Public, eqt),
+                    fac(FacKind::Base(AUX_WPJ, pref(st.c_ujq())), wpj_rep),
+                    fac(FacKind::Public, pow2),
+                    bexp(AUX_CJ, &tt.bits[9], &pos_cj, cube),
                 ],
             ],
-            public_tabs: vec![
-                eqt.clone(),
-                eqt.clone(),
-                jf_ujq(cube, st.lt),
-                eqt.clone(),
-                qf_ujq(cube, st.lt),
-                eqt,
-            ],
+            public_tabs: Vec::new(),
         };
-        // NOTE: public_tabs ordering must follow Public factors in order
-        // (eq, eq, eq, eq, jf, qf).
+        let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
+        scs.push(scf);
+        claims.extend(cls);
+    }
+    // ---- S4c: CJ is the carry chain of OFF(u) + j over (u, j:3, i:5, i':5) ----
+    // same successor-delta pattern as S1c with the 3-bit j operand public.
+    {
+        let cube = st.lt + 3 + 10;
+        let pt = fresh_point(cube, ts);
+        let eqt = eq_table(&pt);
+        let ipos = st.lt + 3;
+        let dsucc = expand_to(&succ_delta_tab(), &(ipos..ipos + 5).chain(ipos + 5..ipos + 10).collect::<Vec<_>>(), cube);
+        let d00 = expand_to(&corner_delta_tab(0, 0), &(ipos..ipos + 5).chain(ipos + 5..ipos + 10).collect::<Vec<_>>(), cube);
+        let d31 = expand_to(&corner_delta_tab(31, 31), &(ipos..ipos + 5).chain(ipos + 5..ipos + 10).collect::<Vec<_>>(), cube);
+        let jbit = expand_to(&j_bit_tab(), &(st.lt..st.lt + 3).chain(ipos..ipos + 5).collect::<Vec<_>>(), cube);
+        let pos_off: Vec<usize> = (0..st.lt).chain(ipos..ipos + 5).collect();
+        let pos_cj: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain(ipos..ipos + 5).collect();
+        let pos_cj2: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain(ipos + 5..ipos + 10).collect();
+        let spec = ScSpec {
+            num_vars: cube,
+            claim: K::ZERO,
+            domv: dom::TWIST,
+            products: vec![
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, dsucc.clone()), bexp(AUX_CJ, &tt.bits[9], &pos_cj2, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, d00), bexp(AUX_CJ, &tt.bits[9], &pos_cj, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, dsucc.clone()), bexp(AUX_OFF, &tt.bits[0], &pos_off, cube), fac(FacKind::Public, jbit.clone())],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, dsucc.clone()), bexp(AUX_OFF, &tt.bits[0], &pos_off, cube), bexp(AUX_CJ, &tt.bits[9], &pos_cj, cube)],
+                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, dsucc), fac(FacKind::Public, jbit.clone()), bexp(AUX_CJ, &tt.bits[9], &pos_cj, cube)],
+                vec![fac(FacKind::Public, eqt), fac(FacKind::Public, d31), bexp(AUX_OFF, &tt.bits[0], &pos_off, cube), bexp(AUX_CJ, &tt.bits[9], &pos_cj, cube)],
+            ],
+            public_tabs: Vec::new(),
+        };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
         claims.extend(cls);
@@ -947,10 +1119,10 @@ pub fn prove_tape(
         let lq_ = st.lq;
         let pt = fresh_point(cube, ts);
         let eqt = eq_table(&pt);
-        let wpj_rep = replicate(&as_k(&tt.bits[3]), st.c_ujq(), cube);
+        let wpj_rep = replicate(&as_k(&tt.bits[4]), st.c_ujq(), cube);
         // LH(u, l): committed one-hot of tape_len(u), embedded over (u,j,q,l).
         let lh_pos: Vec<usize> = (0..st.lt).chain(lt_ + 3 + lq_..lt_ + 3 + lq_ + 4).collect();
-        let lh_rep = expand_to(&as_k(&tt.bits[7]), &lh_pos, cube);
+        let lh_rep = expand_to(&as_k(&tt.bits[8]), &lh_pos, cube);
         let lt4 = lt4_ujql(cube, lt_, lq_);
         let spec = ScSpec {
             num_vars: cube,
@@ -982,7 +1154,7 @@ pub fn prove_tape(
         let cube = st.lt + 4;
         let pu = fresh_point(st.lt, ts);
         let eqt = expand_to(&eq_table(&pu), &(0..st.lt).collect::<Vec<_>>(), cube);
-        let lh_k = as_k(&tt.bits[7]);
+        let lh_k = as_k(&tt.bits[8]);
         let dl: Vec<K> = (0..(1usize << cube))
             .map(|idx| if idx >> st.lt == 0 { K::ONE } else { K::ZERO })
             .collect();
@@ -1042,7 +1214,7 @@ pub fn prove_tape(
     // ---- D1: Q8 = public output at a random point ----
     {
         let pt = fresh_point(st.lq + 3, ts);
-        let v = mle_eval(&as_k(&tt.bits[5]), &pt);
+        let v = mle_eval(&as_k(&tt.bits[6]), &pt);
         assert_eq!(
             v,
             q8_public_mle(&tt.output, tt.log_l2, &pt),
@@ -1072,7 +1244,7 @@ pub fn prove_tape(
     {
         // PB8 cube (u, col6): u low. Tape component cube (col_alloc, u): col low.
         let p = fresh_point(st.lt + 6, ts); // [u vars, col vars c0..c5]
-        let v = mle_eval(&as_k(&tt.bits[4]), &p);
+        let v = mle_eval(&as_k(&tt.bits[5]), &p);
         let mut pt_tape = Vec::with_capacity(st.lt + tape_alloc_vars);
         pt_tape.extend_from_slice(&p[st.lt..]); // col vars c0..c5 (low)
         for _ in 6..tape_alloc_vars {
@@ -1088,20 +1260,44 @@ pub fn prove_tape(
     Ok((TapeStageProof { scs, d4: d4_value }, claims))
 }
 
-/// The factor-kind skeletons of the ten tape sumchecks, in wire order.
+/// The factor-kind skeletons of the eleven tape sumchecks, in wire order:
+/// S1v, S1c, S1t, S2a, S2b, S2c, S3, S4v, S4c, S5, S6.
 /// Public tables are built by the verifier in the same flattened order.
-fn tape_sc_kinds(st: &TapeStage) -> Vec<Vec<Vec<FacKind>>> {
+fn tape_sc_kinds(st: &TapeStage, tape_alloc: usize, tape_code: u32) -> Vec<Vec<Vec<FacKind>>> {
     fn e() -> FacKind { FacKind::Public }
     fn d() -> FacKind { FacKind::Derived }
+    let ui: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 5).collect();
+    let ui2: Vec<usize> = (0..st.lt).chain(st.lt + 5..st.lt + 10).collect();
+    let s1t_cube = st.lt + 5 + tape_alloc;
+    let s4v_off: Vec<usize> = (0..st.lt).chain(st.lt + 3 + st.lq..st.lt + 3 + st.lq + 5).collect();
+    let s4v_cj: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain(st.lt + 3 + st.lq..st.lt + 3 + st.lq + 5).collect();
+    let ipos = st.lt + 3;
+    let s4c_off: Vec<usize> = (0..st.lt).chain(ipos..ipos + 5).collect();
+    let s4c_cj: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain(ipos..ipos + 5).collect();
+    let s4c_cj2: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain(ipos + 5..ipos + 10).collect();
     vec![
-        // S1 (carry-residual form; see prove_tape)
-        vec![vec![e(), d()], vec![e(), d()], vec![e(), d()], vec![e(), d()]],
-        // S1a
-        vec![vec![e(), e(), d()], vec![e(), FacKind::Base(AUX_OFF, pref(st.c_ui(32))), e()]],
-        // S1b
-        vec![vec![e(), e(), d()], vec![e(), FacKind::Base(AUX_OFFS, pref(st.c_ui(32))), e()]],
-        // S1c
-        vec![vec![e(), e(), d()], vec![e(), FacKind::Base(AUX_LF, pref(st.c_ui(4))), e()]],
+        // S1v: value identity (u, i:5)
+        vec![
+            vec![e(), e(), FacKind::Base(AUX_OFF, ui.clone())],
+            vec![e(), e(), FacKind::Base(AUX_LF5, ui.clone())],
+            vec![e(), e(), FacKind::Base(AUX_OFFS, ui.clone())],
+            vec![e(), e(), FacKind::Base(AUX_CL, ui.clone())],
+        ],
+        // S1c: carry chain (u, i:5, i':5)
+        vec![
+            vec![e(), e(), FacKind::Base(AUX_CL, ui2.clone())],
+            vec![e(), e(), FacKind::Base(AUX_CL, ui.clone())],
+            vec![e(), e(), FacKind::Base(AUX_OFF, ui.clone()), FacKind::Base(AUX_LF5, ui.clone())],
+            vec![e(), e(), FacKind::Base(AUX_OFF, ui.clone()), FacKind::Base(AUX_CL, ui.clone())],
+            vec![e(), e(), FacKind::Base(AUX_LF5, ui.clone()), FacKind::Base(AUX_CL, ui.clone())],
+            vec![e(), e(), FacKind::Base(AUX_OFF, ui.clone()), FacKind::Base(AUX_CL, ui.clone())],
+        ],
+        // S1t: LF5 <-> trace tape segment (u, i:5, c:alloc)
+        vec![
+            vec![e(), e(), FacKind::Base(tape_code, (st.lt + 5..s1t_cube).chain(0..st.lt).collect())],
+            vec![e(), e(), FacKind::Base(AUX_LF5, ui.clone())],
+            vec![e(), e(), FacKind::Base(AUX_LF5, ui.clone())],
+        ],
         // S2a
         vec![
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq()))],
@@ -1116,12 +1312,21 @@ fn tape_sc_kinds(st: &TapeStage) -> Vec<Vec<Vec<FacKind>>> {
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), FacKind::Base(AUX_Q8, (st.lt + 3..st.lt + 3 + st.lq).chain(st.lt + 3 + st.lq..st.lt + 6 + st.lq).collect())],
             vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), FacKind::Base(AUX_PB8, (0..st.lt).chain(st.lt + 3 + st.lq..st.lt + 6 + st.lq).chain(st.lt..st.lt + 3).collect())],
         ],
-        // S4 (carry-residual form)
+        // S4v: routing value identity (u, j:3, q, i:5); qf/jf gated by d0i
         vec![
-            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), d()],
-            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), e()],
-            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), e()],
-            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), d()],
+            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), e(), e()],
+            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), e(), e()],
+            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), e(), FacKind::Base(AUX_OFF, s4v_off)],
+            vec![e(), FacKind::Base(AUX_WPJ, pref(st.c_ujq())), e(), FacKind::Base(AUX_CJ, s4v_cj)],
+        ],
+        // S4c: carry chain of OFF + j (u, j:3, i:5, i':5)
+        vec![
+            vec![e(), e(), FacKind::Base(AUX_CJ, s4c_cj2)],
+            vec![e(), e(), FacKind::Base(AUX_CJ, s4c_cj.clone())],
+            vec![e(), e(), FacKind::Base(AUX_OFF, s4c_off.clone()), e()],
+            vec![e(), e(), FacKind::Base(AUX_OFF, s4c_off.clone()), FacKind::Base(AUX_CJ, s4c_cj.clone())],
+            vec![e(), e(), e(), FacKind::Base(AUX_CJ, s4c_cj.clone())],
+            vec![e(), e(), FacKind::Base(AUX_OFF, s4c_off), FacKind::Base(AUX_CJ, s4c_cj)],
         ],
         // S5
         vec![
@@ -1150,9 +1355,10 @@ fn tape_sc_kinds(st: &TapeStage) -> Vec<Vec<Vec<FacKind>>> {
     ]
 }
 
-/// Max degree per sumcheck (wire order).
+/// Max degree per sumcheck (wire order: S1v, S1c, S1t, S2a, S2b, S2c, S3,
+/// S4v, S4c, S5, S6).
 fn tape_sc_degs() -> Vec<usize> {
-    vec![2, 3, 3, 3, 3, 4, 3, 3, 3, 4, 3]
+    vec![3, 4, 3, 3, 4, 3, 3, 4, 4, 4, 3]
 }
 
 /// Verifier: replay the whole stage. Returns the mosaic claims.
@@ -1172,18 +1378,23 @@ pub fn verify_tape(
     if proof.scs.len() != 11 {
         return Err(format!("tape stage: {} sumchecks, want 11", proof.scs.len()));
     }
-    let kinds = tape_sc_kinds(&st);
+    let kinds = tape_sc_kinds(&st, tape_alloc, tape_code);
     let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
+    let s1t_cube = st.lt + 5 + tape_alloc;
+    let s4v_cube = st.c_ujq() + 5;
+    let s4c_cube = st.lt + 3 + 10;
     for (i, sc) in proof.scs.iter().enumerate() {
         // Draw the same points the prover drew, build the public tables.
         let pts: Vec<Vec<K>> = match i {
-            0 => vec![fresh_point(st.c_u(), ts)],
-            1 | 2 | 3 => vec![fresh_point(st.lt, ts)],
-            4 => vec![fresh_point(lq, ts)],
+            0 => vec![fresh_point(st.lt, ts)],
+            1 => vec![fresh_point(st.lt + 10, ts)],
+            2 => vec![fresh_point(s1t_cube, ts)],
+            3 => vec![fresh_point(lq, ts)],
+            4 => vec![fresh_point(st.lq, ts)],
             5 => vec![fresh_point(st.lq, ts)],
-            6 => vec![fresh_point(st.lq, ts)],
-            7 => vec![fresh_point(st.c_ujqb(), ts)],
-            8 => vec![fresh_point(st.c_ujq(), ts)],
+            6 => vec![fresh_point(st.c_ujqb(), ts)],
+            7 => vec![fresh_point(st.c_ujq(), ts)],
+            8 => vec![fresh_point(s4c_cube, ts)],
             9 => vec![fresh_point(st.c_ujql(), ts)],
             _ => vec![fresh_point(st.lt, ts)],
         };
@@ -1191,30 +1402,41 @@ pub fn verify_tape(
         let mut ki = kinds[i].clone();
         match i {
             0 => {
-                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..st.c_u()).collect() };
-                tabs = vec![e.clone(), e.clone(), e.clone(), e];
+                // S1v: [eq_u, pow2_i] per product. pow2 = the 2^i VALUE
+                // table — its MLE is the product form, NOT linear in the
+                // bits, so it must be Small (BitsLinear is the
+                // integer-value-of-bits table).
+                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..lt).collect() };
+                let p = PubTab::Small { vars: (lt..lt + 5).collect(), table: pow2_i_tab() };
+                tabs = vec![e.clone(), p.clone(), e.clone(), p.clone(), e.clone(), p.clone(), e, p];
             }
-            1 | 2 | 3 => {
-                let per = if i == 3 { 4 } else { 32 };
-                let cube = st.c_ui(per);
-                let eu = PubTab::EqAt { point: pts[0].clone(), positions: (0..lt).collect() };
-                let dlt = PubTab::DeltaZero { from: lt, to: cube };
-                // pow2 of the per-bit encoding index: same builder, small cube.
-                let p2_small = pow2_u_i(per.trailing_zeros() as usize, 0, per);
+            1 => {
+                // S1c: [eq, dsucc/d00/d31b] in product order.
+                let eq = PubTab::EqAt { point: pts[0].clone(), positions: (0..st.lt + 10).collect() };
+                let ic: Vec<usize> = (st.lt..st.lt + 5).chain(st.lt + 5..st.lt + 10).collect();
+                let ds = PubTab::Small { vars: ic.clone(), table: succ_delta_tab() };
+                let d00 = PubTab::Small { vars: ic.clone(), table: corner_delta_tab(0, 0) };
+                let d31 = PubTab::Small { vars: ic, table: corner_delta_tab(31, 31) };
                 tabs = vec![
-                    eu.clone(),
-                    dlt,
-                    eu,
-                    PubTab::Small { vars: (lt..cube).collect(), table: p2_small },
+                    eq.clone(), ds.clone(), eq.clone(), d00, eq.clone(), ds.clone(), eq.clone(),
+                    ds.clone(), eq.clone(), ds, eq, d31,
                 ];
             }
-            4 => {
+            2 => {
+                // S1t: [eq, ds] x2 + [eq, dz4].
+                let eq = PubTab::EqAt { point: pts[0].clone(), positions: (0..s1t_cube).collect() };
+                let ic: Vec<usize> = (st.lt..st.lt + 5).chain(st.lt + 5..s1t_cube).collect();
+                let ds = PubTab::Small { vars: ic.clone(), table: len_sel_tab(tape_alloc) };
+                let dz = PubTab::Small { vars: ic, table: len_zero_hi_tab(tape_alloc) };
+                tabs = vec![eq.clone(), ds.clone(), eq.clone(), ds, eq, dz];
+            }
+            3 => {
                 let cube = st.c_ujq();
                 let e = PubTab::EqAt { point: pts[0].clone(), positions: (cube - lq..cube).collect() };
                 let duj = PubTab::DeltaZero { from: 0, to: lt + 3 };
                 tabs = vec![e.clone(), e, duj];
             }
-            5 => {
+            4 => {
                 let cube = st.c_qc();
                 let eq_q = PubTab::EqAt { point: pts[0].clone(), positions: (0..lq).collect() };
                 let dc = PubTab::DeltaZero { from: lq, to: cube };
@@ -1227,7 +1449,7 @@ pub fn verify_tape(
                     PubTab::Small { vars: (0..lq).collect(), table: want },
                 ];
             }
-            6 => {
+            5 => {
                 let cube = st.c_qc();
                 let eq_q = PubTab::EqAt { point: pts[0].clone(), positions: (0..lq).collect() };
                 let dlt = PubTab::DeltaZero { from: lq, to: cube };
@@ -1240,16 +1462,35 @@ pub fn verify_tape(
                     PubTab::Small { vars: (lq..cube).collect(), table: p2 },
                 ];
             }
-            7 => {
+            6 => {
                 let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..st.c_ujqb()).collect() };
                 tabs = vec![e.clone(), e];
             }
-            8 => {
-                let cube = st.c_ujq();
-                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..cube).collect() };
+            7 => {
+                // S4v: [eq_(u,j,q), qf, d0i], [eq, jf, d0i], [eq, pow2], [eq, pow2].
+                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..st.c_ujq()).collect() };
+                let qf = PubTab::BitsLinear { from: lt + 3, to: lt + 3 + lq };
                 let jf = PubTab::BitsLinear { from: lt, to: lt + 3 };
-                let qf = PubTab::BitsLinear { from: lt + 3, to: cube };
-                tabs = vec![e.clone(), e.clone(), jf, e.clone(), qf, e];
+                let p = PubTab::Small { vars: (lt + 3 + lq..s4v_cube).collect(), table: pow2_i_tab() };
+                let d0 = PubTab::Small { vars: (lt + 3 + lq..s4v_cube).collect(), table: i0_delta_tab() };
+                tabs = vec![e.clone(), qf, d0.clone(), e.clone(), jf, d0, e.clone(), p.clone(), e, p];
+            }
+            8 => {
+                // S4c: [eq, dsucc]x4, [eq, d00], [eq, d31], [eq, jbit]x2.
+                let eq = PubTab::EqAt { point: pts[0].clone(), positions: (0..s4c_cube).collect() };
+                let ipos = st.lt + 3;
+                let ic: Vec<usize> = (ipos..ipos + 5).chain(ipos + 5..ipos + 10).collect();
+                let ds = PubTab::Small { vars: ic.clone(), table: succ_delta_tab() };
+                let d00 = PubTab::Small { vars: ic.clone(), table: corner_delta_tab(0, 0) };
+                let d31 = PubTab::Small { vars: ic, table: corner_delta_tab(31, 31) };
+                let jb = PubTab::Small {
+                    vars: (st.lt..st.lt + 3).chain(ipos..ipos + 5).collect(),
+                    table: j_bit_tab(),
+                };
+                tabs = vec![
+                    eq.clone(), ds.clone(), eq.clone(), d00, eq.clone(), ds.clone(), jb.clone(),
+                    eq.clone(), ds.clone(), eq.clone(), ds, jb, eq, d31,
+                ];
             }
             9 => {
                 let cube = st.c_ujql();
@@ -1285,15 +1526,15 @@ pub fn verify_tape(
                 ];
             }
         }
-        // The S1c cube uses 4-bit encodings; kinds already reflect that.
         let num_vars = match i {
-            0 => st.c_u(),
-            1 | 2 => st.c_ui(32),
-            3 => st.c_ui(4),
-            4 => st.c_ujq(),
-            5 | 6 => st.c_qc(),
-            7 => st.c_ujqb(),
-            8 => st.c_ujq(),
+            0 => st.lt + 5,
+            1 => st.lt + 10,
+            2 => s1t_cube,
+            3 => st.c_ujq(),
+            4 | 5 => st.c_qc(),
+            6 => st.c_ujqb(),
+            7 => s4v_cube,
+            8 => s4c_cube,
             9 => st.c_ujql(),
             _ => st.lt + 4,
         };
