@@ -48,7 +48,6 @@ fn synth_ram_words(log_words: usize, seed: u64) -> Vec<u64> {
 }
 
 #[test]
-#[ignore = "I1 discharger round-polynomial bug under debug (I2/I3 verify; see pages/magnetar-rust/memory/checkin-1.md)"]
 fn sparse_matches_dense_driver() {
     // regs-shaped synthetic instance, dense-compatible size: run the dense
     // twist_mem_prove and the sparse stage on aligned transcripts and compare
@@ -77,7 +76,6 @@ fn sparse_matches_dense_driver() {
 }
 
 #[test]
-#[ignore = "I1 discharger round-polynomial bug under debug (I2/I3 verify; see pages/magnetar-rust/memory/checkin-1.md)"]
 fn regs_roundtrip_and_full_tamper() {
     let (a, d, n, p) = (6usize, 2usize, 4usize, 2usize);
     let mut m0 = vec![0u64; 1 << a];
@@ -103,17 +101,14 @@ fn regs_roundtrip_and_full_tamper() {
 }
 
 #[test]
-#[ignore = "I1 discharger round-polynomial bug under debug (I2/I3 verify; see pages/magnetar-rust/memory/checkin-1.md)"]
 fn ram_roundtrip_and_full_tamper() {
     // a = 27: the wired RAM width — only the sparse driver can run here.
     let (a, d, n, p) = (27usize, 3usize, 3usize, 1usize);
     let log_words = 6usize;
     let words = synth_ram_words(log_words, 777);
-    let mut m0 = vec![0u64; 1 << a];
-    for (k, &w) in words.iter().enumerate() {
-        m0[k] = w;
-    }
-    let trace = synth_twist(a, n, p, 31337, m0);
+    // m0 stays sparse (the stage simulates cells sparsely; the dense
+    // history() view would allocate cells×cycles).
+    let trace = synth_twist(a, n, p, 31337, vec![0]);
     let params = TwistStageParams { a, d, n, p, log_words, regs: false };
     let codes = vec![0u32, 1];
     let mut tr = Transcript::new(TS);
@@ -134,7 +129,6 @@ fn ram_roundtrip_and_full_tamper() {
 }
 
 #[test]
-#[ignore = "I1 discharger round-polynomial bug under debug (I2/I3 verify; see pages/magnetar-rust/memory/checkin-1.md)"]
 fn fibonacci_witness_roundtrip() {
     let bytes = std::fs::read(
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests/committed/fibonacci.elf"),

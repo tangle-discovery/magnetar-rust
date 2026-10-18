@@ -449,9 +449,12 @@ fn sparse_i1(
         let mut ys = vec![0u128; deg_k + 1];
         for j in 0..t {
             let aj = wa[j];
-            // bound eq part, current slot, and the UNBOUND coordinates'
-            // eq(r_k, ·) evaluation at the selected address.
+            // bound selectors, the BOUND eq-weight slots (1+r_t+ρ_t), and the
+            // UNBOUND coordinates' eq(r_k, ·) evaluation at the selected address.
             let mut soft = eqv(&rho, aj);
+            for t2 in 0..v {
+                soft = mul(soft, add(add(1, r_k[t2]), rho[t2]));
+            }
             for t2 in (v + 1)..a {
                 soft = mul(soft, add(add(1, r_k[t2]), ((aj >> t2) & 1) as u128));
             }
@@ -469,13 +472,20 @@ fn sparse_i1(
         rho.push(r);
     }
     let rho_k = rho[..a].to_vec();
+    // After the k-rounds the eq(r_k) slots are bound to ρ: their product is a
+    // j-INDEPENDENT constant — fold it into G. The component folds carry the
+    // selectors only.
+    let mut ceq: K = 1;
+    for t2 in 0..a {
+        ceq = mul(ceq, add(add(1, r_k[t2]), rho_k[t2]));
+    }
     let mut compf: Vec<Vec<K>> = (0..d)
         .map(|i| {
             let ch = &rho_k[i * w..(i + 1) * w];
             (0..t).map(|j| eqv(ch, (wa[j] >> (i * w)) & ((1 << w) - 1))).collect()
         })
         .collect();
-    let mut gf = g.to_vec();
+    let mut gf: Vec<K> = g.iter().map(| &x | mul(x, ceq)).collect();
     let mut incwf = incw.to_vec();
     for _ in 0..n {
         let mut ys = vec![0u128; deg_j + 1];
@@ -510,7 +520,9 @@ fn sparse_i1(
         .enumerate()
         .map(|(i, c)| TableClaim { id: i, value: c[0] })
         .collect();
-    claims.push(TableClaim { id: d, value: gf[0] });
+    // The G claim is the RAW table claim (the ceq constant folds out of the
+    // final product identity): evaluate G's MLE at the j-part of ρ*.
+    claims.push(TableClaim { id: d, value: eval_mle(g, &rho[a..]) });
     claims.push(TableClaim { id: d + 1, value: incwf[0] });
     absorb_claims_sorted(tr, dtag, &claims);
     BoundSc { sc: SumcheckProof { rounds, claims }, rho }
@@ -570,6 +582,9 @@ fn sparse_bitbind(
         rho.push(r);
     }
     let rho_k = rho[..a].to_vec();
+    // The bound W factor's value Ŵ(ρ_k) = Σ γ_t ρ_k[t] is a j-INDEPENDENT
+    // constant multiplying every j-round polynomial.
+    let wconst: K = gamma.iter().zip(rho_k.iter()).fold(0, |acc, (&g, &r)| add(acc, mul(g, r)));
     let mut eqf = eq_table(rho_cycle);
     let mut compf: Vec<Vec<K>> = (0..d)
         .map(|i| {
@@ -589,7 +604,7 @@ fn sparse_bitbind(
                 for &(lo, hi) in &pairs {
                     acc = mul(acc, add(lo, mul(x, add(hi, lo))));
                 }
-                ys[pi] = add(ys[pi], acc);
+                ys[pi] = add(ys[pi], mul(wconst, acc));
             }
         }
         let msg = round_from_ys(&ys);
@@ -720,7 +735,9 @@ pub struct TwistStageProof {
 /// Number of protocol messages (field elements) — for tamper sweeps.
 impl TwistStageProof {
     pub fn n_messages(&self) -> usize {
-        let mut n = self.prior.len() + self.ram0_iota.len() + self.q.len() + self.r_j.len();
+        // q and r_j are redrawn by the verifier — flipping the stored echoes is
+        // a no-op, so they are not part of the tamper enumeration.
+        let mut n = self.prior.len() + self.ram0_iota.len();
         for x in self.i2.iter().chain(std::iter::once(&self.i3)).chain(self.i1.iter()) {
             n += x.sc.rounds.iter().map(|r| r.0.len()).sum::<usize>();
             n += x.sc.claims.len();
@@ -762,7 +779,7 @@ impl TwistStageProof {
             *i -= sl.len();
             None
         };
-        for v in [&mut self.prior, &mut self.ram0_iota, &mut self.q, &mut self.r_j] {
+        for v in [&mut self.prior, &mut self.ram0_iota] {
             if flip_slice(v, &mut i).is_some() {
                 return true;
             }
@@ -942,14 +959,37 @@ pub fn twist_stage_prove(
     let r_j = challenge_vec(tr, dom::TWIST, n);
     let wts = col_weights(&q);
 
-    // priors: eq6-compressed value columns at (q, r_j) — one mosaic claim each.
+    // priors: eq6-compressed value columns at (q, r_j) — one mosaic claim
+    // each. Values come from a SPARSE forward simulation (never the dense
+    // TwistTrace::history(), which materializes cells×cycles).
+    let mut cells: std::collections::HashMap<usize, u64> = std::collections::HashMap::new();
+    if params.regs {
+        cells.insert(twist::REG_SP_INDEX, twist::REG_SP_WORD);
+    } else {
+        for (k, &wv) in ram_words.iter().enumerate() {
+            if wv != 0 {
+                cells.insert(k, wv);
+            }
+        }
+    }
+    let mut reads: Vec<Vec<u64>> = vec![Vec::with_capacity(t); p];
+    let mut writes: Vec<u64> = Vec::with_capacity(t);
+    for j in 0..t {
+        for s in 0..p {
+            reads[s].push(cells.get(&seqs[s][j]).copied().unwrap_or(0));
+        }
+        writes.push(cells.get(&trace.write_addrs[j]).copied().unwrap_or(0) ^ trace.incs[j]);
+        let wr = trace.write_addrs[j];
+        let nv = cells.get(&wr).copied().unwrap_or(0) ^ trace.incs[j];
+        cells.insert(wr, nv);
+    }
     let mut prior = Vec::with_capacity(p + 1);
     for s in 0..p {
-        let vals: Vec<K> = (0..t).map(|j| compress(&wts, trace.read_value(s, j))).collect();
+        let vals: Vec<K> = (0..t).map(|j| compress(&wts, reads[s][j])).collect();
         prior.push(eval_mle(&vals, &r_j));
     }
     {
-        let vals: Vec<K> = (0..t).map(|j| compress(&wts, trace.write_value(j))).collect();
+        let vals: Vec<K> = (0..t).map(|j| compress(&wts, writes[j])).collect();
         prior.push(eval_mle(&vals, &r_j));
     }
     absorb_flds(tr, dom::TWIST, &prior);
