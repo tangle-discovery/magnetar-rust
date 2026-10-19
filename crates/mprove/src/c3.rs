@@ -253,6 +253,7 @@ pub fn prove_c3(
         records.push(r.clone())
     })
     .map_err(|f| format!("guest fault: {f:?}"))?;
+    tmark("guest_exec");
     let (out, retired) = match end {
         mvm::micro::MicroEnd::Halted { output, retired, .. } => (output, retired),
         mvm::micro::MicroEnd::NotHalted { .. } => {

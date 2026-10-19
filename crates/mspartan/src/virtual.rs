@@ -122,6 +122,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     }
     // Shared z_u = (w_u, 1, x_u): identical for both relations.
     let z = dual.bin.z_tables(w_rows, x_rows)?;
+    crate::vs_tmark("vs:z_tables");
 
     // Step 1: two outer sum-checks in lockstep.
     let tau_bin: Vec<F256> = (0..n)
@@ -190,6 +191,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         }
     }
     // Step 2: six terminal values.
+    crate::vs_tmark("vs:outer");
     let f0 = engines[0].finish();
     let f1 = engines[1].finish();
     let v = [
@@ -225,6 +227,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     }
     let mut eng = SumcheckBuilder::new256(vec![vec![m_batch, z_fold]])
         .with_threads(threads);
+    crate::vs_tmark("vs:minner_prep");
     debug_assert_eq!(eng.total(), vstar);
     let mut inner = Vec::with_capacity(log_m);
     let mut ry: Vec<F256> = Vec::with_capacity(log_m);
@@ -238,6 +241,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     // vW = W_MLE(rinst, rcol).
     let w_fold = fold_instances(w_rows, &rinst);
     let v_w = fold_table256(&w_fold, rcol);
+    crate::vs_tmark("vs:vw");
     // Step 6: per-segment values v_i = W_i_MLE(rinst, r_i).
     let q = 1usize << s;
     let mut v_seg = Vec::with_capacity(layout.segments.len());
@@ -256,6 +260,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         let seg_fold = fold_instances(&local_rows, &rinst);
         v_seg.push(fold_table256(&seg_fold, &rcol[..seg.log_len]));
     }
+    crate::vs_tmark("vs:segs");
     Ok(VirtualProof {
         outer,
         v,

@@ -173,6 +173,9 @@ impl SparseOuter {
 
     /// Instance-phase round message: cube = (u: q_rem low bits, rho: high),
     /// entries pair along u bit 0; eq factors as eu(u) * erho(rho).
+    /// Parallel over u-pairs with fixed chunk boundaries; partial [F256; 4]
+    /// XOR-reductions in fixed chunk order (char-2 addition commutes), so
+    /// the message is bit-identical for any thread count.
     fn instance_round(&mut self, q_rem: usize, m: usize) -> [F256; 4] {
         let uk = q_rem.trailing_zeros() as usize; // remaining u coords
         let erho = self.eq_rho_table(uk, m);
@@ -189,38 +192,89 @@ impl SparseOuter {
             }
             l *= 2;
         }
+        let pairs = q_rem / 2;
+        let threads = self.threads.min(pairs.max(1));
+        let mut partials = vec![F256::ZERO; 4 * threads];
+        let clen = pairs.div_ceil(threads).max(1);
+        let z0 = &self.z0;
+        let z = &self.z;
+        let (ea, eb, ec) = (&self.base.a.entries, &self.base.b.entries, &self.base.c.entries);
+        let blocks: Vec<&mut [F256]> = partials.chunks_mut(4).collect();
+        std::thread::scope(|s| {
+            let mut handles = Vec::new();
+            for (c, partials) in blocks.into_iter().enumerate() {
+                let erho = &erho;
+                let eu = &eu;
+                handles.push(s.spawn(move || {
+                    let k_round1 = !z0.is_empty();
+                    // per-thread scratch for the two matvec vectors
+                    let mut v = |ents: &[(u32, u32, K)], base: usize| -> Vec<F256> {
+                        if k_round1 {
+                            let mut out = vec![K::ZERO; m];
+                            for &(r, c2, val) in ents {
+                                let idx = base + c2 as usize;
+                                out[r as usize] = out[r as usize] + val.mul(z0[idx]);
+                            }
+                            out.iter().map(|&k| F256::from_k(k)).collect()
+                        } else {
+                            let mut out = vec![F256::ZERO; m];
+                            for &(r, c2, val) in ents {
+                                let idx = base + c2 as usize;
+                                out[r as usize] = out[r as usize].add(F256::from_k(val).mul(z[idx]));
+                            }
+                            out
+                        }
+                    };
+                    let start = c * clen;
+                    let end = ((c + 1) * clen).min(pairs);
+                    for u2 in start..end {
+                        let (b0u, b1u) = (2 * u2 * m, (2 * u2 + 1) * m);
+                        let a0v = v(ea, b0u);
+                        let b0v = v(eb, b0u);
+                        let c0v = v(ec, b0u);
+                        let a1v = v(ea, b1u);
+                        let b1v = v(eb, b1u);
+                        let c1v = v(ec, b1u);
+                        let e0u = eu[2 * u2];
+                        let e1u = eu[2 * u2 + 1];
+                        for rho in 0..m {
+                            let er = erho[rho];
+                            let e0 = e0u.mul(er);
+                            let e1 = e1u.mul(er);
+                            let a0 = a0v[rho];
+                            let a1 = a1v[rho];
+                            let b0 = b0v[rho];
+                            let b1 = b1v[rho];
+                            let cc0 = c0v[rho];
+                            let cc1 = c1v[rho];
+                            let da = a0.add(a1);
+                            let db = b0.add(b1);
+                            let dcc = cc0.add(cc1);
+                            let de = e0.add(e1);
+                            partials[0] = partials[0].add(e0.mul(a0.mul(b0).add(cc0)));
+                            partials[1] = partials[1].add(e1.mul(a1.mul(b1).add(cc1)));
+                            let a2 = a0.add(da.mul_small(2));
+                            let b2 = b0.add(db.mul_small(2));
+                            let c2 = cc0.add(dcc.mul_small(2));
+                            let e2 = e0.add(de.mul_small(2));
+                            partials[2] = partials[2].add(e2.mul(a2.mul(b2).add(c2)));
+                            let a3 = a0.add(da.mul_small(3));
+                            let b3 = b0.add(db.mul_small(3));
+                            let c3 = cc0.add(dcc.mul_small(3));
+                            let e3 = e0.add(de.mul_small(3));
+                            partials[3] = partials[3].add(e3.mul(a3.mul(b3).add(c3)));
+                        }
+                    }
+                }));
+            }
+            for h in handles {
+                let _ = h.join();
+            }
+        });
         let mut acc = [F256::ZERO; 4];
-        for u2 in 0..(q_rem / 2) {
-            let (a0v, b0v, c0v) = self.matvec_instance(2 * u2, m);
-            let (a1v, b1v, c1v) = self.matvec_instance(2 * u2 + 1, m);
-            let e0u = eu[2 * u2];
-            let e1u = eu[2 * u2 + 1];
-            for rho in 0..m {
-                let er = erho[rho];
-                let e0 = e0u.mul(er);
-                let e1 = e1u.mul(er);
-                let a0 = a0v[rho];
-                let a1 = a1v[rho];
-                let b0 = b0v[rho];
-                let b1 = b1v[rho];
-                let cc0 = c0v[rho];
-                let cc1 = c1v[rho];
-                let da = a0.add(a1);
-                let db = b0.add(b1);
-                let dcc = cc0.add(cc1);
-                let de = e0.add(e1);
-                acc[0] = acc[0].add(e0.mul(a0.mul(b0).add(cc0)));
-                acc[1] = acc[1].add(e1.mul(a1.mul(b1).add(cc1)));
-                let a2 = a0.add(da.mul_small(2));
-                let b2 = b0.add(db.mul_small(2));
-                let c2 = cc0.add(dcc.mul_small(2));
-                let e2 = e0.add(de.mul_small(2));
-                acc[2] = acc[2].add(e2.mul(a2.mul(b2).add(c2)));
-                let a3 = a0.add(da.mul_small(3));
-                let b3 = b0.add(db.mul_small(3));
-                let c3 = cc0.add(dcc.mul_small(3));
-                let e3 = e0.add(de.mul_small(3));
-                acc[3] = acc[3].add(e3.mul(a3.mul(b3).add(c3)));
+        for c in 0..threads {
+            for t in 0..4 {
+                acc[t] = acc[t].add(partials[c * 4 + t]);
             }
         }
         acc
@@ -250,32 +304,55 @@ impl SparseOuter {
             }
             l *= 2;
         }
+        let pairs = len / 2;
+        let threads = self.threads.min(pairs.max(1));
+        let mut partials = vec![F256::ZERO; 4 * threads];
+        let clen = pairs.div_ceil(threads).max(1);
+        let blocks: Vec<&mut [F256]> = partials.chunks_mut(4).collect();
+        std::thread::scope(|s| {
+            let mut handles = Vec::new();
+            for (c, partials) in blocks.into_iter().enumerate() {
+                let eqv = &eqv;
+                handles.push(s.spawn(move || {
+                    let start = c * clen;
+                    let end = ((c + 1) * clen).min(pairs);
+                    for i in start..end {
+                        let e0 = eqv[2 * i];
+                        let e1 = eqv[2 * i + 1];
+                        let a0 = az[2 * i];
+                        let a1 = az[2 * i + 1];
+                        let b0 = bz[2 * i];
+                        let b1 = bz[2 * i + 1];
+                        let cc0 = cz[2 * i];
+                        let cc1 = cz[2 * i + 1];
+                        let da = a0.add(a1);
+                        let db = b0.add(b1);
+                        let dcc = cc0.add(cc1);
+                        let de = e0.add(e1);
+                        partials[0] = partials[0].add(e0.mul(a0.mul(b0).add(cc0)));
+                        partials[1] = partials[1].add(e1.mul(a1.mul(b1).add(cc1)));
+                        let a2 = a0.add(da.mul_small(2));
+                        let b2 = b0.add(db.mul_small(2));
+                        let c2 = cc0.add(dcc.mul_small(2));
+                        let e2 = e0.add(de.mul_small(2));
+                        partials[2] = partials[2].add(e2.mul(a2.mul(b2).add(c2)));
+                        let a3 = a0.add(da.mul_small(3));
+                        let b3 = b0.add(db.mul_small(3));
+                        let c3 = cc0.add(dcc.mul_small(3));
+                        let e3 = e0.add(de.mul_small(3));
+                        partials[3] = partials[3].add(e3.mul(a3.mul(b3).add(c3)));
+                    }
+                }));
+            }
+            for h in handles {
+                let _ = h.join();
+            }
+        });
         let mut acc = [F256::ZERO; 4];
-        for i in 0..(len / 2) {
-            let e0 = eqv[2 * i];
-            let e1 = eqv[2 * i + 1];
-            let a0 = az[2 * i];
-            let a1 = az[2 * i + 1];
-            let b0 = bz[2 * i];
-            let b1 = bz[2 * i + 1];
-            let cc0 = cz[2 * i];
-            let cc1 = cz[2 * i + 1];
-            let da = a0.add(a1);
-            let db = b0.add(b1);
-            let dcc = cc0.add(cc1);
-            let de = e0.add(e1);
-            acc[0] = acc[0].add(e0.mul(a0.mul(b0).add(cc0)));
-            acc[1] = acc[1].add(e1.mul(a1.mul(b1).add(cc1)));
-            let a2 = a0.add(da.mul_small(2));
-            let b2 = b0.add(db.mul_small(2));
-            let c2 = cc0.add(dcc.mul_small(2));
-            let e2 = e0.add(de.mul_small(2));
-            acc[2] = acc[2].add(e2.mul(a2.mul(b2).add(c2)));
-            let a3 = a0.add(da.mul_small(3));
-            let b3 = b0.add(db.mul_small(3));
-            let c3 = cc0.add(dcc.mul_small(3));
-            let e3 = e0.add(de.mul_small(3));
-            acc[3] = acc[3].add(e3.mul(a3.mul(b3).add(c3)));
+        for c in 0..threads {
+            for t in 0..4 {
+                acc[t] = acc[t].add(partials[c * 4 + t]);
+            }
         }
         acc
     }
@@ -296,26 +373,68 @@ impl SparseOuter {
         let m = self.base.m();
         if len > m {
             // Instance phase: fold z along u (pairs of instance slices).
+            // Parallel over u-pair blocks with FIXED m-aligned boundaries:
+            // every output slot is written by exactly one worker as a pure
+            // function of the inputs (bit-identical for any thread count).
             let q_rem = len / m;
             let half = len / 2;
             let mut nz: Vec<F256> = vec![F256::ZERO; half];
             let pair = |x0: F256, x1: F256| x0.add(c.mul(x0.add(x1)));
-            for u2 in 0..(q_rem / 2) {
-                for y in 0..m {
-                    let i0 = (2 * u2) * m + y;
-                    let i1 = (2 * u2 + 1) * m + y;
-                    nz[u2 * m + y] = pair(self.z_at(i0), self.z_at(i1));
+            let upairs = q_rem / 2;
+            let threads = self.threads.min(upairs.max(1));
+            let clen = upairs.div_ceil(threads).max(1) * m;
+            let z0 = &self.z0;
+            let z = &self.z;
+            let blocks: Vec<&mut [F256]> = nz.chunks_mut(clen).collect();
+            std::thread::scope(|s| {
+                let mut handles = Vec::new();
+                for (bi, blk) in blocks.into_iter().enumerate() {
+                    handles.push(s.spawn(move || {
+                        let u0 = (bi * clen) / m;
+                        for (k, out) in blk.iter_mut().enumerate() {
+                            let u2 = u0 + k / m;
+                            let y = k % m;
+                            let i0 = (2 * u2) * m + y;
+                            let i1 = (2 * u2 + 1) * m + y;
+                            let x0 = if z0.is_empty() { z[i0] } else { F256::from_k(z0[i0]) };
+                            let x1 = if z0.is_empty() { z[i1] } else { F256::from_k(z0[i1]) };
+                            *out = pair(x0, x1);
+                        }
+                    }));
                 }
-            }
+                for h in handles {
+                    let _ = h.join();
+                }
+            });
             self.z = nz;
             self.z0 = Vec::new();
         } else if self.row.is_some() {
             let [a, b, cc] = self.row.as_mut().unwrap();
             for v in [a, b, cc] {
                 let half = v.len() / 2;
-                for i in 0..half {
-                    v[i] = v[2 * i].add(c.mul(v[2 * i].add(v[2 * i + 1])));
+                let threads = self.threads.min(half.max(1));
+                let clen = half.div_ceil(threads).max(1);
+                let mut scratch = vec![F256::ZERO; half];
+                {
+                    let src: &[F256] = &v[..];
+                    let blocks: Vec<&mut [F256]> = scratch.chunks_mut(clen).collect();
+                    std::thread::scope(|s| {
+                        let mut handles = Vec::new();
+                        for (bi, blk) in blocks.into_iter().enumerate() {
+                            handles.push(s.spawn(move || {
+                                let base = bi * clen;
+                                for (k, out) in blk.iter_mut().enumerate() {
+                                    let i = base + k;
+                                    *out = src[2 * i].add(c.mul(src[2 * i].add(src[2 * i + 1])));
+                                }
+                            }));
+                        }
+                        for h in handles {
+                            let _ = h.join();
+                        }
+                    });
                 }
+                v[..half].copy_from_slice(&scratch);
                 v.truncate(half);
             }
         } else {

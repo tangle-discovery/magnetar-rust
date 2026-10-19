@@ -413,3 +413,22 @@ mod tests {
         assert_eq!(eq_points(&a, &b), mle_eval(&ta, &b));
     }
 }
+
+/// Profiling marks for the VS engine (this run's speed program): env-gated,
+/// zero cost when unset.
+pub(crate) fn vs_tmark(label: &str) {
+    use std::sync::Mutex;
+    use std::time::Instant;
+    static LAST: Mutex<Option<Instant>> = Mutex::new(None);
+    let now = Instant::now();
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        let mut g = LAST.lock().unwrap();
+        match *g {
+            Some(t) => eprintln!("[c3-timing] {:>16} {:>9.3} s", label, now.duration_since(t).as_secs_f64()),
+            None => eprintln!("[c3-timing] {:>16} {:>9} ", label, "start"),
+        }
+        *g = Some(now);
+    } else {
+        *LAST.lock().unwrap() = Some(now);
+    }
+}
