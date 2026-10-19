@@ -215,6 +215,30 @@ fn assemble_claims(
     Assembled { extra_codes: Vec::new(), claims, iota }
 }
 
+
+/// Profiling marks (this run's speed program): MAGNETAR_TIMING=1 prints
+/// per-stage wall time of prove_c3 to stderr. Zero cost when unset
+/// (one env read per mark; marks are few).
+pub(crate) fn tmark(label: &str) {
+    use std::sync::Mutex;
+    use std::time::Instant;
+    static LAST: Mutex<Option<Instant>> = Mutex::new(None);
+    let now = Instant::now();
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        let mut g = LAST.lock().unwrap();
+        match *g {
+            Some(t) => eprintln!("[c3-timing] {:>16} {:>9.3} s", label, now.duration_since(t).as_secs_f64()),
+            None => eprintln!("[c3-timing] {:>16} {:>9} ", label, "start"),
+        }
+    }
+    *LAST.lock().unwrap() = Some(now);
+}
+
+/// Sequence-aware mark (labels the s-th sub-stage of a loop).
+pub(crate) fn tmark_seq(label: &str, s: usize) {
+    tmark(&format!("{label}[{s}]"));
+}
+
 /// Full proving pipeline over the real engine.
 pub fn prove_c3(
     prog: &mvm::elf::Program,
@@ -222,6 +246,7 @@ pub fn prove_c3(
     budget: u64,
 ) -> Result<C3Proof, String> {
     let sys = build_vs(prog, input, budget)?;
+    tmark("build_vs");
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     let mut records = Vec::new();
     let end = mvm::micro::run_micro_with(prog, &exp, *input, budget, &mut |r| {
@@ -239,6 +264,7 @@ pub fn prove_c3(
     records.truncate(tpad);
     let mut ts = Transcript::new(C3_TRANSCRIPT);
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
+    tmark("prove_vs");
     ts.absorb_bytes(dom::VSO, &out);
     let vs_claims = {
         let mut tv = Transcript::new(C3_TRANSCRIPT);
@@ -276,6 +302,7 @@ pub fn prove_c3(
         marith::layout::SegId::Rdv.code(),
     ];
     let regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
+    tmark("twist_regs");
     // ---- STAGE 3: TwistRam ----
     let words = crate::preprocess::ram0_word_list(prog);
     let log_words = words.len().trailing_zeros() as usize;
@@ -292,6 +319,7 @@ pub fn prove_c3(
     };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
+    tmark("twist_ram");
     // ---- STAGE 4: TwistTape ----
     let tape_spec = layout
         .segs
@@ -308,6 +336,7 @@ pub fn prove_c3(
         .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
         .collect();
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
+    tmark("tape");
     // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----
     // One synthetic cell: read at u sees m0 ^ incs[<u] = OFFS(u-1)
     // (telescoping), forced to equal the OFF(u) prior; the write value
@@ -343,6 +372,7 @@ pub fn prove_c3(
         crate::memstages::AUX_OFFSW,
     ];
     let scan = memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
+    tmark("scan");
 
     // ---- STAGE 5: TwistState ----
     let inc_base = layout.col_base(marith::layout::SegId::IncState) as usize;
@@ -350,6 +380,7 @@ pub fn prove_c3(
         .map(|j| (0..33).map(|k| w_bits[j][inc_base + a_rom + k]).collect())
         .collect();
     let state = state_stage_prove(&mut ts, &state_bits, retired as u32);
+    tmark("state");
     // ---- STAGE 6: RouterShift ----
     let rs1v_base = layout.col_base(marith::layout::SegId::Rs1v) as usize;
     let src_words: Vec<u64> = (0..t)
@@ -373,6 +404,7 @@ pub fn prove_c3(
         })
         .collect();
     let shift = shift_stage_prove(&mut ts, &src_words, &shift_outs, &lanes, log_t);
+    tmark("shift");
     // ---- STAGE 7: RouterStore ----
     // Witness columns read from the COMMITTED bits (the LowBits segment
     // carries the ALU sum's low bits + the ROM width field, and StoreCopy
@@ -424,6 +456,7 @@ pub fn prove_c3(
         store: &storen,
     };
     let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);
+    tmark("store");
     // ---- STAGE 8: Shout ----
     let rom = mvm::rom::Rom::build(&exp);
     let pc_spec = layout
@@ -461,6 +494,7 @@ pub fn prove_c3(
         pc_spec.alloc.trailing_zeros() as usize,
         &mut ts,
     )?;
+    tmark("shout");
     // ---- claim assembly + mosaic extras ----
     let asm = assemble_claims(
         &layout,
@@ -485,6 +519,7 @@ pub fn prove_c3(
         store.x_claim,
         &store.proof.lb,
     );
+    tmark("assemble");
     // aux tables for the mosaic: tape components + regs/ram comp tables.
     let lens = crate::memstages::tape_component_lens(sys.log_t, log_l2);
     let mut extra: Vec<(u32, Vec<u8>)> = tt
@@ -522,6 +557,7 @@ pub fn prove_c3(
     }
     // ---- STAGE 9: PCS + openings ----
     let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, &extra, &vs_claims, &stage_claims, &mut ts)?;
+    tmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
     let (rom_open, _cm) = crate::pcs::open_bit_table_claims(
         &rom_bits,
@@ -529,6 +565,7 @@ pub fn prove_c3(
         rom_log - 7,
         &mut ts,
     )?;
+    tmark("rom_open");
     let ram0_bits = crate::preprocess::ram0_bit_table(&words);
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
     let iota_f: Vec<(Vec<F256>, F256)> = asm
@@ -538,6 +575,7 @@ pub fn prove_c3(
         .collect();
     let (ram0_open, _cm0) =
         crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
+    tmark("ram0_open");
     for e in ledger.entries() {
         let _ = e;
     }
@@ -551,6 +589,7 @@ pub fn prove_c3(
     put_u32(&mut mosaic, rom_open_bytes.len() as u32);
     mosaic.extend_from_slice(&rom_open_bytes);
     mosaic.extend_from_slice(&ram0_open_bytes);
+    tmark("serialize");
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,
