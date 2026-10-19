@@ -62,7 +62,12 @@ pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
 
 impl SimdR1cs {
     pub fn new(base: R1cs, log_q: usize) -> Result<Self, SpartanError> {
-        if log_q > 16 {
+        // Shape guard only: the VERIFIER is polylog in q and safe to any
+        // supported trace length (verify_c3 admits log_t <= 24). The old
+        // log_q <= 16 rejection also blocked verification of large traces;
+        // the prover-side memory envelope is guarded separately in
+        // virtual_spartan_prove (block-diagonal q*m tables).
+        if log_q > 24 {
             return Err(SpartanError::BadShape);
         }
         Ok(Self { base, log_q })

@@ -691,3 +691,36 @@ fn routers_at_n10_roundtrip() {
     shift_stage_verify(&mut tv, n, &out.proof).expect("shift n=10");
     eprintln!("shift n=10 prove {:?}", tp);
 }
+
+/// Shape-equivalence lock for the verify-side G closed form: the MLE of the
+/// materialized g_table (the OLD verifier path: O(2^n) table + O(2^n) fold)
+/// equals lt_mle(point, r_j) — the O(n) closed form twist_stage_verify now
+/// uses. Same convention chain as the prover's table build (LSB-first bits,
+/// eval_mle bind order), checked over random points at several n.
+#[test]
+fn g_table_closed_form_equivalence() {
+    use mprove::memstages_stages::g_table;
+    use mmem::dep::field::{add, mul};
+    use mmem::dep::mle::eval_mle;
+
+    let mut seed: u64 = 0xC0FFEE;
+    let mut next = || {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        ((seed >> 11) as u128) | (((seed >> 25) as u128) << 64)
+    };
+    for n in [2usize, 3, 5, 7] {
+        let r_j: Vec<u128> = (0..n).map(|_| next() & 1).collect();
+        let pt: Vec<u128> = (0..n).map(|_| next() & 1).collect();
+        // challenge-like (non-Boolean) points too: lt_mle and eval_mle are
+        // both multilinear extensions, so identity at Boolean points pins it
+        // everywhere; use Boolean draws plus a random char-2 combination.
+        let mut pt2 = pt.clone();
+        pt2[0] = add(pt[0], mul(pt[1], pt[pt.len() - 1]));
+        for point in [pt, pt2] {
+            let g = g_table(n, &r_j);
+            let dense = eval_mle(&g, &point);
+            let closed = mmem::dep::mle::lt_mle(&point, &r_j);
+            assert_eq!(dense, closed, "n={n} G closed form diverged");
+        }
+    }
+}

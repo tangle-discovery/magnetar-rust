@@ -393,26 +393,6 @@ pub fn sc_verify_bound(
 
 /// Same instance with all table values zeroed (verifier-side: table VALUES
 /// never enter the checks, only windows/ids/lengths).
-fn verifier_instance(inst: &SumcheckInstance) -> SumcheckInstance {
-    let zero = |f: &Factor| match f {
-        Factor::Table(t) => Factor::Table(TableFactor {
-            id: t.id,
-            vars: t.vars.clone(),
-            vals: vec![0u128; t.vals.len()],
-        }),
-        other => other.clone(),
-    };
-    SumcheckInstance {
-        num_vars: inst.num_vars,
-        claim: inst.claim,
-        products: inst
-            .products
-            .iter()
-            .map(|p| Product { factors: p.factors.iter().map(zero).collect() })
-            .collect(),
-    }
-}
-
 // ─── stage context: ledger + id allocation + G-component registry ────────────
 
 #[derive(Default)]
@@ -636,7 +616,12 @@ pub fn onehot_verify(tr: &mut Transcript, comp_w: usize, n: usize, proof: &Oneho
         return Err("∆⋆ params mismatch".into());
     }
     let rho = challenge_vec(tr, dom::TWIST, n);
-    let ph = vec![0u128; 1 << n];
+    // Structure-only placeholders: sc_verify_bound reads ids/vars and the
+    // CLAIM VALUES, never table contents — the old vec![0; 1<<n] zero
+    // tables (a per-T allocation per component per sequence) are pure
+    // cost. The checked equations are unchanged.
+    let ph0 = TableFactor { id: 0, vars: (0..n).collect(), vals: Vec::new() };
+    let ph1 = TableFactor { id: 1, vars: (0..n).collect(), vals: Vec::new() };
     let inst = SumcheckInstance {
         num_vars: n,
         claim: 0,
@@ -644,16 +629,16 @@ pub fn onehot_verify(tr: &mut Transcript, comp_w: usize, n: usize, proof: &Oneho
             Product {
                 factors: vec![
                     Factor::Eq { tau: rho.clone(), first_var: 0 },
-                    Factor::Table(TableFactor::span(0, 0, n, ph.clone())),
-                    Factor::Table(TableFactor::span(0, 0, n, ph.clone())),
-                    Factor::Table(TableFactor::span(0, 0, n, ph)),
+                    Factor::Table(ph0.clone()),
+                    Factor::Table(ph0.clone()),
+                    Factor::Table(ph0),
                 ],
             },
             Product {
                 factors: vec![
                     Factor::Eq { tau: rho, first_var: 0 },
                     Factor::Const(proof.big_c),
-                    Factor::Table(TableFactor::span(1, 0, n, vec![0u128; 1 << n])),
+                    Factor::Table(ph1),
                 ],
             },
         ],
@@ -684,13 +669,18 @@ pub fn nonempty_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize)
 
 pub fn nonempty_verify(tr: &mut Transcript, w: usize, n: usize, proof: &BoundSc) -> Result<(), String> {
     let rho = challenge_vec(tr, dom::TWIST, n);
+    // Structure-only (see onehot_verify): no table values enter the check.
     let inst = SumcheckInstance {
         num_vars: w + n,
         claim: 1,
         products: vec![Product {
             factors: vec![
                 Factor::Eq { tau: rho, first_var: w },
-                Factor::Table(TableFactor::span(0, 0, w + n, vec![0u128; 1 << (w + n)])),
+                Factor::Table(TableFactor {
+                    id: 0,
+                    vars: (0..w + n).collect(),
+                    vals: Vec::new(),
+                }),
             ],
         }],
     };
@@ -1258,32 +1248,18 @@ pub fn twist_mem_verify(
         return Err("identity proof count".into());
     }
 
-    let ph = vec![0u128; 1 << (w + n)];
-    let phv = vec![0u128; 1 << (a + n)];
+    // Structure-only instances (memwire's _v builders): table values never
+    // enter verify-side checks — the old 2^(w+n)/2^(a+n) zero tables were
+    // pure allocation cost.
     for (s, x) in proof.i2.iter().enumerate() {
-        let inst = verifier_instance(&i2_instance(
-            &(0..d).map(|_| ph.clone()).collect::<Vec<_>>(),
-            &phv,
-            &r_j,
-            proof.prior[s],
-            a,
-            n,
-        ));
+        let inst = crate::memwire::i2_inst_v(a, d, n, &r_j, proof.prior[s]);
         let rho = sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I2[{s}]: {e}"))?;
         if rho != x.rho {
             return Err("I2 ρ* mismatch".into());
         }
     }
     {
-        let inst = verifier_instance(&i3_instance(
-            &(0..d).map(|_| ph.clone()).collect::<Vec<_>>(),
-            &phv,
-            &vec![0u128; 1 << n],
-            &r_j,
-            proof.prior[p],
-            a,
-            n,
-        ));
+        let inst = crate::memwire::i3_inst_v(a, d, n, &r_j, proof.prior[p]);
         let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.i3.sc).map_err(|e| format!("I3: {e}"))?;
         if rho != proof.i3.rho {
             return Err("I3 ρ* mismatch".into());
@@ -1303,9 +1279,10 @@ pub fn twist_mem_verify(
         let r_k = &src_points[k][..a];
         let r_j_d = &src_points[k][a..];
         let vsv = if k < p { proof.i2[k].claim(d)? } else { proof.i3.claim(d)? };
-        let g = g_table(n, r_j_d);
+        // G closed form (see memwire::twist_stage_verify): lt_mle IS the
+        // MLE of the g_table — no O(2^n) materialization.
         let gclaim = x.claim(d)?;
-        if gclaim != eval_mle(&g, &x.rho[a..]) {
+        if gclaim != lt_mle(&x.rho[a..], r_j_d) {
             return Err("I1 G claim ≠ closed form".into());
         }
         let m0_eval = match &params.m0 {
@@ -1320,15 +1297,7 @@ pub fn twist_mem_verify(
                 mul(ram0_tail(r_k, *log_words), iota)
             }
         };
-        let inst = verifier_instance(&i1_instance(
-            &(0..d).map(|_| ph.clone()).collect::<Vec<_>>(),
-            &g,
-            &vec![0u128; 1 << n],
-            r_k,
-            add(vsv, m0_eval),
-            a,
-            n,
-        ));
+        let inst = crate::memwire::i1_inst_v(a, d, n, r_k, add(vsv, m0_eval));
         let rho = sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I1[{k}]: {e}"))?;
         if rho != x.rho {
             return Err("I1 ρ* mismatch".into());
