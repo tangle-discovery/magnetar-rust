@@ -388,12 +388,15 @@ pub fn prove_pcs(
         }
     }
     let g_bits = build_g(&ml, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
+    crate::c3::tmark("pcs:build_g");
     let p_g = pack_bits(&g_bits);
+    crate::c3::tmark("pcs:pack");
     if l < PACK_VARS + 1 {
         return Err(format!("packed table too small for ring switch (l={l})"));
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
     let (cm_g, matrix) = mpcs::commit::commit(&p_g, &params);
+    crate::c3::tmark("pcs:commit");
     // Statement absorb (F256 framing: 32-byte lo||hi per field, D6).
     ts.absorb_bytes(dom::PCS, &cm_g);
     for (i, r_i, v_i) in &claims {
@@ -404,8 +407,10 @@ pub fn prove_pcs(
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
     let batch = mosaic_prove_batch(ts, &ml, &g_bits, &claims);
+    crate::c3::tmark("pcs:batch");
     let (rs, r_eval, v_eval) =
         prove_ringswitch_with_eval(ts, &g_bits, &batch.r_G, batch.v_G);
+    crate::c3::tmark("pcs:ringswitch");
     let mut prover = LigeritoProver::with_matrix(params, p_g, matrix);
     let lig = prover.open(ts, &r_eval, v_eval);
     Ok(PcsProof {
