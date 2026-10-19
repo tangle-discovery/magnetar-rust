@@ -8,7 +8,7 @@ TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}"
 STAGE="$TARGET_DIR/guests-stage"
 NORM="$TARGET_DIR/release/normalize"
 cargo build -p normalize --release
-for name in checkfit-loop14 checkfit-memheavy checkfit-maxdata; do
+for name in checkfit-loop12 checkfit-loop14 checkfit-memheavy checkfit-maxdata; do
   src="guests/src/$name/main.rs"
   echo "== $name =="
   rustc --edition 2021 \
