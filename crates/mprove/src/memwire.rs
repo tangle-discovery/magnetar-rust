@@ -53,7 +53,7 @@ use mfield::K as FK;
 use mfield::tower256::F256;
 use mhash::{dom, Transcript};
 use mmem::dep::field::{add, inv, mul};
-use mmem::dep::mle::{bind_leading, eq_table, eval_mle};
+use mmem::dep::mle::{bind_leading, eq_table, eval_mle, lt_mle};
 use mmem::dep::sumcheck::{Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor};
 use mmem::onehot::Component;
 use mmem::twist::{self, ELL, TwistTrace};
@@ -855,7 +855,7 @@ fn ph_j(id: usize, a: usize, n: usize) -> TableFactor {
     TableFactor { id, vars: (a..a + n).collect(), vals: Vec::new() }
 }
 
-fn i2_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {
+pub(crate) fn i2_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {
     let mut fs = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
     for i in 0..d {
         fs.push(Factor::Table(ph_expand(i, a, n)));
@@ -864,7 +864,7 @@ fn i2_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInsta
     SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] }
 }
 
-fn i3_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {
+pub(crate) fn i3_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {
     let mut p1 = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
     let mut p2 = p1.clone();
     for i in 0..d {
@@ -876,7 +876,7 @@ fn i3_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInsta
     SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: p1 }, Product { factors: p2 }] }
 }
 
-fn i1_inst_v(a: usize, d: usize, n: usize, r_k: &[K], claim: K) -> SumcheckInstance {
+pub(crate) fn i1_inst_v(a: usize, d: usize, n: usize, r_k: &[K], claim: K) -> SumcheckInstance {
     let mut fs = vec![Factor::Eq { tau: r_k.to_vec(), first_var: 0 }];
     for i in 0..d {
         fs.push(Factor::Table(ph_expand(i, a, n)));
@@ -1524,9 +1524,14 @@ pub fn twist_stage_verify(
     for (k, x) in proof.i1.iter().enumerate() {
         let r_k = &src_points[k][..a];
         let r_jd = &src_points[k][a..];
-        let g = g_table(n, r_jd);
+        // G(j') = LT̂(j'-bits, r_jd) is ALREADY multilinear in its first
+        // argument, so the MLE of the materialized g_table at the sumcheck
+        // point is exactly lt_mle(point, r_jd) — O(n) closed form instead
+        // of an O(2^n) table build + O(2^n) fold per discharger (the old
+        // form was the dominant per-T verify term of this stage; the check
+        // is IDENTICAL — see tests::g_table_closed_form_equivalence).
         let gclaim = x.claim(d)?;
-        if gclaim != eval_mle(&g, &x.rho[a..]) {
+        if gclaim != lt_mle(&x.rho[a..], r_jd) {
             return Err("I1 G claim ≠ closed form".into());
         }
         let vsv = if k < p { proof.i2[k].claim(d)? } else { proof.i3.claim(d)? };

@@ -120,6 +120,13 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     if layout.log_cols() != log_m - 1 {
         return Err(SpartanError::BadLayout);
     }
+    // Prover memory envelope: the block-diagonal z-tables materialize
+    // 3 * q * m field elements; above log_q = 16 that exceeds this host's
+    // practical RAM for every landed layout. Clean error instead of an
+    // OOM abort (the layout-slimming work item is what lifts this).
+    if s > 16 {
+        return Err(SpartanError::BadShape);
+    }
     // Shared z_u = (w_u, 1, x_u): identical for both relations.
     let z = dual.bin.z_tables(w_rows, x_rows)?;
     crate::vs_tmark("vs:z_tables");
