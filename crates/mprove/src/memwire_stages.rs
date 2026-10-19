@@ -459,44 +459,71 @@ pub fn shift_stage_prove(
 
     // ---- lo rounds: Qlo mixed; hi and lo_{>tv} forced by the one-hots ----
     let mut lo_bnd: Vec<K> = Vec::new();
+    let _sh_t0 = std::time::Instant::now();
     for tv in 0..4 {
-        let mut cands: Vec<Vec<(K, u8, K)>> = Vec::with_capacity(nc);
-        for j in 0..nc {
-            let Some((kj, mj)) = routes[j] else { cands.push(Vec::new()); continue };
-            let (lane_lo, lane_hi) = lanes_of(kj, mj);
-            let mut v = Vec::new();
-            for kind in 1..4usize {
-                for m in 0..64usize {
-                    let (l_lo, l_hi) = lanes_of(kind, m);
-                    if l_hi != lane_hi || (l_lo >> (tv + 1)) != (lane_lo >> (tv + 1)) {
-                        continue;
-                    }
-                    let mut w: K = 1;
-                    for tp in 0..tv {
-                        w = mul(w, add(add(1, lo_bnd[tp]), ((l_lo >> tp) & 1) as u128));
-                    }
-                    let d = route_dot(kind, m, src_words[j], &eqo);
-                    v.push((w, ((l_lo >> tv) & 1) as u8, d));
+        // Parallel over cycles with fixed chunk boundaries; per-chunk [K; 3]
+        // partials XOR-reduce in chunk order (char-2 addition commutes), so
+        // the round message is bit-identical for any thread count.
+        let nthreads = crate::fill_threads().min(nc.max(1));
+        let clen = nc.div_ceil(nthreads).max(1);
+        let mut partials = vec![0u128; 3 * nthreads];
+        {
+            let blocks: Vec<&mut [K]> = partials.chunks_mut(3).collect();
+            std::thread::scope(|s| {
+                let mut hs = Vec::new();
+                for (ci, ch) in blocks.into_iter().enumerate() {
+                    let lo_bnd = &lo_bnd;
+                    let routes = &routes;
+                    let eqo = &eqo;
+                    let eqj = &eqj;
+                    let pts3 = &pts3;
+                    let src_words = &src_words;
+                    hs.push(s.spawn(move || {
+                        let start = ci * clen;
+                        let end = ((ci + 1) * clen).min(nc);
+                        for j in start..end {
+                            let Some((kj, mj)) = routes[j] else { continue };
+                            let (lane_lo, lane_hi) = lanes_of(kj, mj);
+                            let mut cands: Vec<(K, u8, K)> = Vec::new();
+                            for kind in 1..4usize {
+                                for m in 0..64usize {
+                                    let (l_lo, l_hi) = lanes_of(kind, m);
+                                    if l_hi != lane_hi || (l_lo >> (tv + 1)) != (lane_lo >> (tv + 1)) {
+                                        continue;
+                                    }
+                                    let mut w: K = 1;
+                                    for tp in 0..tv {
+                                        w = mul(w, add(add(1, lo_bnd[tp]), ((l_lo >> tp) & 1) as u128));
+                                    }
+                                    let d = route_dot(kind, m, src_words[j], eqo);
+                                    cands.push((w, ((l_lo >> tv) & 1) as u8, d));
+                                }
+                            }
+                            let mut qpre: K = 1;
+                            for tp in 0..tv {
+                                qpre = mul(qpre, add(add(1, lo_bnd[tp]), ((lane_lo >> tp) & 1) as u128));
+                            }
+                            for (pi, &x) in pts3.iter().enumerate() {
+                                let qlo_x = add(add(1, x), ((lane_lo >> tv) & 1) as u128);
+                                let mut sum: K = 0;
+                                for &(w, lb, d) in &cands {
+                                    let r_t = add(add(1, x), lb as u128);
+                                    sum = add(sum, mul(mul(w, r_t), d));
+                                }
+                                ch[pi] = add(ch[pi], mul(mul(mul(eqj[j], qpre), qlo_x), sum));
+                            }
+                        }
+                    }));
                 }
-            }
-            cands.push(v);
+                for h in hs {
+                    let _ = h.join();
+                }
+            });
         }
         let mut ys = vec![0u128; 3];
-        for j in 0..nc {
-            let Some((kj, mj)) = routes[j] else { continue };
-            let (lane_lo, _) = lanes_of(kj, mj);
-            let mut qpre: K = 1;
-            for tp in 0..tv {
-                qpre = mul(qpre, add(add(1, lo_bnd[tp]), ((lane_lo >> tp) & 1) as u128));
-            }
-            for (pi, &x) in pts3.iter().enumerate() {
-                let qlo_x = add(add(1, x), ((lane_lo >> tv) & 1) as u128);
-                let mut s: K = 0;
-                for &(w, lb, d) in &cands[j] {
-                    let r_t = add(add(1, x), lb as u128);
-                    s = add(s, mul(mul(w, r_t), d));
-                }
-                ys[pi] = add(ys[pi], mul(mul(mul(eqj[j], qpre), qlo_x), s));
+        for c in 0..nthreads {
+            for t in 0..3 {
+                ys[t] = add(ys[t], partials[c * 3 + t]);
             }
         }
         let (msg, r) = add_round(tr, dom::ROUTER, &ys);
@@ -508,45 +535,70 @@ pub fn shift_stage_prove(
     // ---- hi rounds: Qhi mixed; lo bound; hi_{>tv} forced ----
     let mut hi_bnd: Vec<K> = Vec::new();
     for tv in 0..4 {
-        let mut cands: Vec<Vec<(K, u8, K)>> = Vec::with_capacity(nc);
-        for j in 0..nc {
-            let Some((kj, mj)) = routes[j] else { cands.push(Vec::new()); continue };
-            let (_, lane_hi) = lanes_of(kj, mj);
-            let mut v = Vec::new();
-            for kind in 1..4usize {
-                for m in 0..64usize {
-                    let (l_lo, l_hi) = lanes_of(kind, m);
-                    if (l_hi >> (tv + 1)) != (lane_hi >> (tv + 1)) {
-                        continue;
-                    }
-                    let w_lo = eq4(&rho_lo, l_lo);
-                    let mut w: K = 1;
-                    for tp in 0..tv {
-                        w = mul(w, add(add(1, hi_bnd[tp]), ((l_hi >> tp) & 1) as u128));
-                    }
-                    let d = route_dot(kind, m, src_words[j], &eqo);
-                    v.push((mul(w_lo, w), ((l_hi >> tv) & 1) as u8, d));
+        let nthreads = crate::fill_threads().min(nc.max(1));
+        let clen = nc.div_ceil(nthreads).max(1);
+        let mut partials = vec![0u128; 3 * nthreads];
+        {
+            let blocks: Vec<&mut [K]> = partials.chunks_mut(3).collect();
+            std::thread::scope(|s| {
+                let mut hs = Vec::new();
+                for (ci, ch) in blocks.into_iter().enumerate() {
+                    let hi_bnd = &hi_bnd;
+                    let rho_lo = &rho_lo;
+                    let routes = &routes;
+                    let eqo = &eqo;
+                    let eqj = &eqj;
+                    let pts3 = &pts3;
+                    let src_words = &src_words;
+                    hs.push(s.spawn(move || {
+                        let start = ci * clen;
+                        let end = ((ci + 1) * clen).min(nc);
+                        for j in start..end {
+                            let Some((kj, mj)) = routes[j] else { continue };
+                            let (_, lane_hi) = lanes_of(kj, mj);
+                            let mut cands: Vec<(K, u8, K)> = Vec::new();
+                            for kind in 1..4usize {
+                                for m in 0..64usize {
+                                    let (l_lo, l_hi) = lanes_of(kind, m);
+                                    if (l_hi >> (tv + 1)) != (lane_hi >> (tv + 1)) {
+                                        continue;
+                                    }
+                                    let w_lo = eq4(rho_lo, l_lo);
+                                    let mut w: K = 1;
+                                    for tp in 0..tv {
+                                        w = mul(w, add(add(1, hi_bnd[tp]), ((l_hi >> tp) & 1) as u128));
+                                    }
+                                    let d = route_dot(kind, m, src_words[j], eqo);
+                                    cands.push((mul(w_lo, w), ((l_hi >> tv) & 1) as u8, d));
+                                }
+                            }
+                            let (lane_lo, lane_hi) = lanes_of(kj, mj);
+                            let qlo_s = eq4(rho_lo, lane_lo);
+                            let mut qpre: K = 1;
+                            for tp in 0..tv {
+                                qpre = mul(qpre, add(add(1, hi_bnd[tp]), ((lane_hi >> tp) & 1) as u128));
+                            }
+                            for (pi, &x) in pts3.iter().enumerate() {
+                                let qhi_x = add(add(1, x), ((lane_hi >> tv) & 1) as u128);
+                                let mut sum: K = 0;
+                                for &(w, lb, d) in &cands {
+                                    let r_t = add(add(1, x), lb as u128);
+                                    sum = add(sum, mul(mul(w, r_t), d));
+                                }
+                                ch[pi] = add(ch[pi], mul(mul(mul(mul(eqj[j], qlo_s), qpre), qhi_x), sum));
+                            }
+                        }
+                    }));
                 }
-            }
-            cands.push(v);
+                for h in hs {
+                    let _ = h.join();
+                }
+            });
         }
         let mut ys = vec![0u128; 3];
-        for j in 0..nc {
-            let Some((kj, mj)) = routes[j] else { continue };
-            let (lane_lo, lane_hi) = lanes_of(kj, mj);
-            let qlo_s = eq4(&rho_lo, lane_lo);
-            let mut qpre: K = 1;
-            for tp in 0..tv {
-                qpre = mul(qpre, add(add(1, hi_bnd[tp]), ((lane_hi >> tp) & 1) as u128));
-            }
-            for (pi, &x) in pts3.iter().enumerate() {
-                let qhi_x = add(add(1, x), ((lane_hi >> tv) & 1) as u128);
-                let mut s: K = 0;
-                for &(w, lb, d) in &cands[j] {
-                    let r_t = add(add(1, x), lb as u128);
-                    s = add(s, mul(mul(w, r_t), d));
-                }
-                ys[pi] = add(ys[pi], mul(mul(mul(mul(eqj[j], qlo_s), qpre), qhi_x), s));
+        for c in 0..nthreads {
+            for t in 0..3 {
+                ys[t] = add(ys[t], partials[c * 3 + t]);
             }
         }
         let (msg, r) = add_round(tr, dom::ROUTER, &ys);
@@ -555,6 +607,10 @@ pub fn shift_stage_prove(
         hi_bnd.push(r);
     }
     let rho_hi = hi_bnd.clone();
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        eprintln!("[c3-timing]        shift:lohi {:>9.3} s", _sh_t0.elapsed().as_secs_f64());
+    }
+    let _sh_t1 = std::time::Instant::now();
     let qlo_s: Vec<K> = (0..nc)
         .map(|j| match routes[j] {
             Some((k, m)) => eq4(&rho_lo, lanes_of(k, m).0),
@@ -623,6 +679,10 @@ pub fn shift_stage_prove(
         u_bnd.push(r);
     }
     let rho_u = u_bnd.clone();
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        eprintln!("[c3-timing]        shift:u_r {:>9.3} s", _sh_t1.elapsed().as_secs_f64());
+    }
+    let _sh_t2 = std::time::Instant::now();
     // X scalar per cycle: X̂(ρ_u, j) = (1+ρ_u6)·mle6_word.
     let xs: Vec<K> = (0..nc).map(|j| mul(add(1, rho_u[6]), mle6_word(&rho_u[0..6], src_words[j]))).collect();
     // ---- o rounds: eq_o mixed; everything else scalar (factorized) ----
@@ -677,6 +737,10 @@ pub fn shift_stage_prove(
         rho.push(r);
         o_bnd.push(r);
     }
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        eprintln!("[c3-timing]        shift:o_r {:>9.3} s", _sh_t2.elapsed().as_secs_f64());
+    }
+    let _sh_t3 = std::time::Instant::now();
     let r_hat = wired_rsh_mle(&rho[..21]);
     let eo_hat: K = (0..6).fold(1u128, |a, t| mul(a, add(add(1, r_o[t]), rho[t + 15])));
     // ---- j rounds ----
@@ -685,6 +749,9 @@ pub fn shift_stage_prove(
         let (msg, r) = j_round(tr, dom::ROUTER, &mut arrays, mul(r_hat, eo_hat), 4);
         rounds.push(RoundMsg(msg));
         rho.push(r);
+    }
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        eprintln!("[c3-timing]        shift:j_r {:>9.3} s", _sh_t3.elapsed().as_secs_f64());
     }
     let claims = vec![
         TableClaim { id: 0, value: arrays[0][0] },
