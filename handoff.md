@@ -11,7 +11,7 @@ what is real, what is disclosed-but-imperfect, and what remains.
 ## 1. What this release is
 
 A self-contained Rust workspace (std only today; zero external crates,
-vendored nothing — the library-adoption program is in flight, §10) with three
+vendored 12 crates on 2026-10-19 — §10 has the adopted/rejected ledger) with three
 CLIs — `magnetar-preprocess`, `magnetar-prove`, `magnetar-verify` — over real
 ELF64 RV64I guest programs. The verifier runs jailed, holding only a
 155-byte verifying key. The shipped engine is **Construction 3**, the paper's
@@ -271,3 +271,59 @@ against ours, licence-checked, adopted only on ≥1.3× wins or audit-value
 parity, proofs byte-identical, fresh-CARGO_HOME offline build re-proven)
 lands in `docs/library-choices.md` and is summarized here before the run's
 freeze (2026-10-21 16:12Z).
+
+**LANDED (2026-10-19, library/vendor lead; commits eef9a69 + 7013617 on
+runs/magnetar-rust-20261019f/supervised-manager-7781414b7a85; full detail +
+reproduction in the Knowledge page
+`pages/magnetar-rust/core/library-choices.md`).** The workspace is no longer
+std-only: 12 vendored crates, 9.1 MB, offline fresh-CARGO_HOME locked build
+re-proven green.
+
+Adopted (each behind the UNCHANGED module API — wrap, not rewrite; proof
+bytes re-verified identical, sha256 of the fibonacci-4096 proof/vk/public all
+match the pre-adoption baseline):
+
+- **sha2 0.10.9** (RustCrypto, MIT OR Apache-2.0) backs `mhash::sha256` /
+  `Sha256`. Measured 1.45x one-shot (2175 vs 1503 MiB/s) and 1.48x on the
+  4-KiB Merkle-chunk pattern (1989 vs 1340) — the prover hot path. Pure-Rust
+  SHA-NI, runtime-detected, no C toolchain. Portable reference + KAT tests
+  retained in-module as cross-checks.
+- **tiny-keccak 2.0.2** (CC0-1.0, zero deps, 261M downloads; feature
+  "keccak") backs `keccak_f1600`: 1.16x raw permutation, bit-identical state
+  (2e6-chained-permutation test added). Audit value at parity-plus; Keccak is
+  dormant in the protocol today.
+- **mfield CLMUL kernel rewrite (technique port, no new dep)**: Karatsuba
+  (3 PCLMULQDQ, was 4) + 0x87 fold kept in the xmm domain, re-derived for the
+  packing basis (LSB-first; NOT polyval's reflected convention — measured
+  basis probe rejects both LE/BE readings of polyval output). Dependent-chain
+  mul 72.3 -> 135.3 M/s (1.87x, now ABOVE polyval's 115M); F256::mul
+  21.6 -> 29.0 M/s (1.34x) free. Bit-identical (edges + 5000 randoms vs the
+  portable reference; mfield 27/27).
+
+Rejected (measured or verified, see the page for links): **gf128** — does not
+exist on crates.io (0 search results; RustCrypto/universal-hashes hosts only
+ghash/poly1305/polyval); **binius** — every binius-* crate is a 3-line
+reserved placeholder, not installable, and its tower basis would break
+byte-identity anyway; **polyval/ghash** — fastest public clmul mul but the
+GHASH-reflected element convention is basis-incompatible (technique ported
+instead, above); **hekate-math 0.12.1** — Verus-verified F(2^256) tower,
+Apache-2.0, the strongest find, but its x86_64 kernels are the software path
+(native PCLMULQDQ on the roadmap) so it cannot win on our host; tower rooted
+at the AES field differs from ours; **additive-fft-reed-solomon** — GF(2^8/
+2^16) only; **butterfly-fft** — 112 downloads, too young; **rayon** —
+warm-pool parity vs our deterministic par_for (16.1 vs 15.1 ms) and 1.5x
+slower via par_chunks, no win to trade for the crossbeam stack; **criterion**
+— dev-only weight the jailed offline build should not carry; **Merkle /
+multilinear / RS+additive-FFT over GF(2^128/2^256)** — no mature crate
+exists (honest rejection-by-absence; storage-world RS crates are GF(2^8)).
+
+aarch64 (static audit; rustup's CDN is blocked here so no cross-compile
+proof): every accelerated path is x86_64-cfg'd with a compiling portable
+fallback — the workspace should build for aarch64 as-is, but the fallback
+costs 16.8x on field mul (127.7 vs 7.6 ns measured on the same scalar code)
+and SHA-256 falls to the sha2 soft path. Cheapest fast path: (1) PMULL
+mirror of the new CLMUL kernel (vmull_p64, stable, runtime "aes" detection);
+(2) our own ARMv8 SHA2-intrinsics module behind the same mhash dispatch
+(the sha2 crate's aarch64 NEON module needs its `asm` feature, which drags
+sha2-asm/cc on all targets); (3) hekate-math if a dependency-flavored
+aarch64 push happens later.
