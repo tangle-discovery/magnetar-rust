@@ -58,12 +58,13 @@ impl K {
     /// two agree bit-for-bit.
     #[inline]
     pub fn mul(self, o: K) -> K {
-        if crate::intrinsics::clmul_available() {
-            let (hi, lo) = crate::intrinsics::clmul_wide(self.0, o.0);
-            K(reduce_wide(hi, lo))
-        } else {
-            K(mul_portable(self.0, o.0))
+        #[cfg(target_arch = "x86_64")]
+        {
+            if crate::intrinsics::clmul_available() {
+                return K(crate::intrinsics::clmul_reduce(self.0, o.0));
+            }
         }
+        K(mul_portable(self.0, o.0))
     }
 
     #[inline]
