@@ -17,7 +17,11 @@
 use mfield::tower256::F256;
 use mfield::K;
 
+pub mod compact;
 pub mod parallel;
+
+pub use compact::{prove_compact, CFactor};
+
 use parallel::{par_bind_chunks, par_fill};
 
 /// Fiat-Shamir challenge source. `challenge_field256` is the D6-canonical

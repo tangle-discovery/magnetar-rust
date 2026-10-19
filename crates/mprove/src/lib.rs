@@ -28,3 +28,16 @@ pub use wire::{
     SECTION_TWIST_REGS, SECTION_TWIST_STATE, SECTION_TWIST_TAPE, SECTION_VS, VK_MAGIC,
     VK_VERSION, VK_SERIALIZED_LEN,
 };
+
+/// Worker count for deterministic parallel table fills (this run's speed
+/// program): MAGNETAR_THREADS if set, else available parallelism. All
+/// fillers that consult this write fixed chunk boundaries as pure slot
+/// functions, so outputs are bit-identical for any thread count.
+pub(crate) fn fill_threads() -> usize {
+    match std::env::var("MAGNETAR_THREADS") {
+        Ok(v) => v.parse().unwrap_or(1).max(1),
+        Err(_) => std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(1),
+    }
+}
