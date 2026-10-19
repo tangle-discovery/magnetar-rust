@@ -467,8 +467,11 @@ pub fn verify_pcs(
         }
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
-    mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
+    let r_g_derived = mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
         .map_err(|e| format!("mosaic batch: {e}"))?;
+    if r_g_derived != proof.batch.r_G {
+        return Err("mosaic: echoed r_G != redrawn round challenges".into());
+    }
     let (r_eval, v_eval) =
         check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
             .map_err(|e| format!("ring switch: {e}"))?;
@@ -772,8 +775,11 @@ pub fn verify_bit_table_claims(
         }
         ts.absorb_field256(dom::MOSAIC, *v);
     }
-    mosaic_verify_batch(ts, &layout, &mclaims, &opening.batch.round_msgs, opening.batch.v_G)
+    let r_g_derived = mosaic_verify_batch(ts, &layout, &mclaims, &opening.batch.round_msgs, opening.batch.v_G)
         .map_err(|e| format!("bit-table batch: {e}"))?;
+    if r_g_derived != opening.batch.r_G {
+        return Err("bit-table: echoed r_G != redrawn round challenges".into());
+    }
     let (r_eval, v_eval) =
         check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
             .map_err(|e| format!("bit-table ring switch: {e}"))?;

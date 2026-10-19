@@ -987,20 +987,20 @@ mod tests {
         let vk = vk_of(&prog);
         verify_c3(&vk, &input, &p.output, &wire).expect("verify_c3");
         let prove_s = t0.elapsed().as_secs_f32();
-        // Tamper sweep: flip one byte in each of ~9 spread positions
+        // Tamper sweep: flip one byte in each of 96 spread windows
         // (headers + every section's head/tail) — all must reject.
         let mut accepted = 0usize;
         let mut i = 0usize;
-        while i < wire.len() && accepted < 9 {
+        while i < wire.len() && accepted < 96 {
             let mut bad = wire.clone();
             bad[i] ^= 1;
             if verify_c3(&vk, &input, &p.output, &bad).is_ok() {
                 accepted += 1;
                 eprintln!("{name}: tamper at byte {i} ACCEPTED");
             }
-            i += (wire.len() / 9).max(1);
+            i += (wire.len() / 96).max(1);
         }
-        assert_eq!(accepted, 0, "{name}: flipped bytes must reject");
+        assert_eq!(accepted, 0, "{name}: flipped bytes must reject (96-window sweep)");
         // Wrong output binding.
         let mut out2 = p.output.clone();
         if out2.is_empty() {
@@ -1055,6 +1055,74 @@ mod tests {
     #[test]
     fn c3_battery_lz4_decode() {
         c3_guest_body("lz4-decode", [0x88u8; 32]);
+    }
+
+    /// SUPERVISOR-ORDERED SEED SWEEP on binary-search (the JAL-link
+    /// repro guest): the bad seed from /tmp/opencode/bsearch_bad_seed.bin
+    /// when present + 16 fresh deterministic seeds, each a full
+    /// roundtrip. The pre-rc17 xor-link bug was seed-dependent (JALs at
+    /// pc ≡ 4 mod 8); this sweep pins the fix across seeds.
+    #[test]
+    fn c3_battery_binary_search_seed_sweep() {
+        let mut seeds: Vec<[u8; 32]> = (1..=16u8)
+            .map(|k| {
+                let mut s = [0u8; 32];
+                s[0] = k;
+                s[1] = 0xB5;
+                s[2] = k.wrapping_mul(31);
+                for (i, b) in s.iter_mut().enumerate() {
+                    *b = b
+                        .wrapping_mul(31)
+                        .wrapping_add((k as u8).wrapping_mul((i as u8) + 7));
+                }
+                s
+            })
+            .collect();
+        if let Ok(bs) = std::fs::read("/tmp/opencode/bsearch_bad_seed.bin") {
+            if bs.len() == 32 {
+                let mut s = [0u8; 32];
+                s.copy_from_slice(&bs);
+                seeds.push(s);
+            }
+        } else {
+            eprintln!("bsearch_bad_seed.bin absent; running the 16 deterministic seeds only");
+        }
+        for (n, seed) in seeds.iter().enumerate() {
+            let t0 = std::time::Instant::now();
+            let path = {
+                let committed = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("../../guests/committed/binary-search.elf");
+                if committed.exists() {
+                    committed
+                } else {
+                    std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../../guests/binary-search.elf")
+                }
+            };
+            let bytes = std::fs::read(&path).expect("binary-search.elf");
+            let prog = mvm::elf::load(&bytes).expect("load");
+            let p = prove_c3(&prog, seed, 1 << 13).expect("prove_c3");
+            let wire = c3_to_bytes(&p);
+            let vk = vk_of(&prog);
+            verify_c3(&vk, seed, &p.output, &wire).expect("verify_c3");
+            // wrong output must reject
+            let mut out2 = p.output.clone();
+            if out2.is_empty() {
+                out2.push(0);
+            } else {
+                out2[0] ^= 1;
+            }
+            assert!(
+                verify_c3(&vk, seed, &out2, &wire).is_err(),
+                "bsearch seed {n}: output tamper accepted"
+            );
+            eprintln!(
+                "bsearch seed {n}/{:>2}: roundtrip OK + output-tamper reject ({:.1}s, {}B)",
+                seeds.len(),
+                t0.elapsed().as_secs_f32(),
+                wire.len()
+            );
+        }
     }
 }
 

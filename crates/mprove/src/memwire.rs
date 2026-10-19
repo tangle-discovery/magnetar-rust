@@ -1297,6 +1297,15 @@ pub fn twist_stage_verify(
     }
     let q = challenge_vec(tr, dom::TWIST, 6);
     let r_j = challenge_vec(tr, dom::TWIST, n);
+    // The codec serializes the prover's q/r_j as echoes; the verifier
+    // REDRAWS them — a mismatching echo (malleable encoding: a byte flip
+    // the verifier would otherwise ignore) must reject loudly.
+    if proof.q != q {
+        return Err("twist stage: echoed q ≠ redrawn challenge".into());
+    }
+    if proof.r_j != r_j {
+        return Err("twist stage: echoed r_j ≠ redrawn challenge".into());
+    }
     absorb_flds(tr, dom::TWIST, &proof.prior);
     let wts = col_weights(&q);
     for (s, x) in proof.i2.iter().enumerate() {
