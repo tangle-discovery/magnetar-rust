@@ -10,8 +10,9 @@ what is real, what is disclosed-but-imperfect, and what remains.
 
 ## 1. What this release is
 
-A self-contained Rust workspace (std only today; zero external crates,
-vendored 12 crates on 2026-10-19 — §10 has the adopted/rejected ledger) with three
+A self-contained Rust workspace (std-only until 2026-10-19, when the
+library-adoption program landed 12 vendored crates — §10 has the ledger)
+with three
 CLIs — `magnetar-preprocess`, `magnetar-prove`, `magnetar-verify` — over real
 ELF64 RV64I guest programs. The verifier runs jailed, holding only a
 155-byte verifying key. The shipped engine is **Construction 3**, the paper's
