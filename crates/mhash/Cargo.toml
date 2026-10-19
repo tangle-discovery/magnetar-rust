@@ -5,3 +5,10 @@ edition.workspace = true
 
 [dependencies]
 mfield = { path = "../mfield" }
+# 2026-10-19 library adoption (see pages/magnetar-rust/core/library-choices.md):
+# sha2 0.10.9 (MIT OR Apache-2.0) backs the SHA-256 hot path (1.45x one-shot,
+# 1.48x on the Merkle 4-KiB pattern, digests identical); tiny-keccak 2.0.2
+# (CC0-1.0, zero deps) backs the Keccak-f1600 permutation (1.16x, bit-identical
+# state cross-checked). Both vendored for the offline jailed build.
+sha2 = "0.10.9"
+tiny-keccak = { version = "2.0.2", features = ["keccak"] }

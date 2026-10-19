@@ -1,0 +1,9 @@
+# Offline, jailed builds: replace crates-io with the committed vendor dir
+# (2026-10-19 library adoption: sha2 0.10.9 + tiny-keccak 2.0.2, see
+# pages/magnetar-rust/core/library-choices.md). `cargo build --offline
+# --locked` needs no network and no registry cache.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
