@@ -317,7 +317,7 @@ pub fn verify_batch(
     claims: &[(usize, Vec<F256>, F256)],
     round_msgs: &[[F256; 3]],
     v_G: F256,
-) -> Result<(), String> {
+) -> Result<Vec<F256>, String> {
     validate_claims(layout, claims)?;
     if round_msgs.len() != layout.l() {
         return Err(format!(
@@ -390,7 +390,10 @@ pub fn verify_batch(
     if h_v.mul(v_G) != claim {
         return Err("mosaic batch: terminal check failed".into());
     }
-    Ok(())
+    // The derived round-challenge point is RETURNED so callers can bind the
+    // wire's echoed r_G against it (a mismatching echo is a malleable
+    // encoding: bytes the verifier would otherwise ignore).
+    Ok(r_G)
 }
 
 #[cfg(test)]

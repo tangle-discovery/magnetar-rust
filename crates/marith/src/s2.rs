@@ -257,11 +257,10 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
             s11w.push((c.rs1v as u32 + i, beta(i)));
             s11w.push((c.a(ab::RSELT, i), beta(i)));
         }
-        let mut s12w = Vec::new();
-        for i in 0..32 {
-            s12w.push((c.fpc(i), beta(i)));
-        }
-        s12w.push((one, beta(2)));
+        // JAL / JALR-COMMIT_SEL link: W_12 = IMM (the ROM constant
+        // pc + 4 set at virt build time) — the LUI pattern. The old form
+        // (packed PC + beta(2)) constrained the char-2 xor link.
+        let s12w: Vec<(u32, u128)> = (0..64).map(|i| (c.fimm(i), beta(i))).collect();
         let mut s13w = Vec::new();
         for i in 1..64 {
             s13w.push((c.a(ab::SUM, i), beta(i)));

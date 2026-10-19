@@ -71,11 +71,32 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
         return Err("--cycles must be a positive power of two".into());
     }
     let seed = mprove::audit::pad_input(&inp);
-    let out = mprove::audit::prove(&prog, &seed, cycles)?;
-    // The prover re-verifies its own proof before emitting it: never ship an
-    // artifact the jailed verifier would reject.
-    mprove::audit::verify(&out.vk.to_bytes(), cycles, &out.proof, &out.public)
-        .map_err(|e| format!("internal: self-check failed: {e}"))?;
-    std::fs::write(proof, &out.proof).map_err(|e| format!("write {proof}: {e}"))?;
-    std::fs::write(public, out.public.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+    match mprove::engine::Scheme::active() {
+        mprove::engine::Scheme::Audit => {
+            let out = mprove::audit::prove(&prog, &seed, cycles)?;
+            // The prover re-verifies its own proof before emitting it: never ship an
+            // artifact the jailed verifier would reject.
+            mprove::audit::verify(&out.vk.to_bytes(), cycles, &out.proof, &out.public)
+                .map_err(|e| format!("internal: self-check failed: {e}"))?;
+            std::fs::write(proof, &out.proof).map_err(|e| format!("write {proof}: {e}"))?;
+            std::fs::write(public, out.public.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+        }
+        mprove::engine::Scheme::Construction3 => {
+            let elf = mvm::elf::load(&prog).map_err(|e| format!("load {program}: {e}"))?;
+            let vk = mprove::preprocess::preprocess(&elf)?.vk;
+            let p = mprove::c3::prove_c3(&elf, &seed, cycles as u64)?;
+            let bytes = mprove::c3::c3_to_bytes(&p);
+            // Same rule as the audit path: never ship an artifact the jailed
+            // verifier would reject.
+            mprove::c3::verify_c3(&vk, &seed, &p.output, &bytes)
+                .map_err(|e| format!("internal: self-check failed: {e}"))?;
+            let pj = mprove::wire::PublicJson {
+                program_hex: mprove::audit::hex(&vk.program_sha256),
+                input_hex: mprove::audit::hex(&seed),
+                output_hex: mprove::audit::hex(&p.output),
+            };
+            std::fs::write(proof, &bytes).map_err(|e| format!("write {proof}: {e}"))?;
+            std::fs::write(public, pj.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+        }
+    }
 }

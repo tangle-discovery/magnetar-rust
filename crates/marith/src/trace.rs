@@ -322,7 +322,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         } else if sels[11] != 0 {
             rs1v ^ rselt
         } else if sels[12] != 0 {
-            (row.pc as u64) ^ 4
+            // JAL / JALR-COMMIT_SEL link = pc + 4, carried as the ROM
+            // constant in the row's imm field (set at virt build time with
+            // true integer arithmetic). Fixes the disclosed JAL-link gap:
+            // the old char-2 form (pc XOR 4) diverged from the ISA whenever
+            // pc+4 carried past bit 2 (pc ≡ 4 mod 8) — lz4 j=94,242.
+            imm
         } else if sels[13] != 0 {
             sum & !1
         } else if sels[14] != 0 {
@@ -362,7 +367,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             ldext_val,
             rec.shift_out,
             rs1v ^ rselt,
-            (row.pc as u64) ^ 4,
+            imm, // JAL / JALR-COMMIT_SEL link: the ROM constant pc+4
             sum & !1,
             32,
             ecin,

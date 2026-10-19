@@ -79,7 +79,12 @@ pub(crate) fn challenge_fld(tr: &mut Transcript, d: u32) -> K {
 }
 
 pub(crate) fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {
+    DRAW_COUNT.with(|c| c.set(c.get() + n));
     (0..n).map(|_| challenge_fld(tr, d)).collect()
+}
+
+thread_local! {
+    pub static DRAW_COUNT: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
 fn absorb_claims_sorted(tr: &mut Transcript, d: u32, claims: &[TableClaim]) {
@@ -100,6 +105,9 @@ pub const AUX_OH_RAMR: u32 = 124;
 pub const AUX_OH_RAMW: u32 = 127;
 pub const AUX_INC_REGS: u32 = 122;
 pub const AUX_INC_RAM: u32 = 123;
+/// Tape-scan instance: increment-word code (own code — the (6+n) geometry
+/// is shared with the regs/ram increment tables).
+pub const AUX_INC_SCAN: u32 = 150;
 
 pub const REGS_A: usize = 6;
 pub const REGS_D: usize = 2;
@@ -918,6 +926,13 @@ pub struct TwistStageParams {
     /// (e.g. the tape scan) MUST use its own code or the (code, log_len)
     /// mosaic claim mapping collides (the lz4 lesson).
     pub inc_code: u32,
+    /// Prior-claim point order against the cited component's OWN cube:
+    /// false (segments: column vars are the LOW 6) pushes [q ‖ r_j];
+    /// true (row-low aux tables, e.g. the tape-scan OFF/OFFS wrappers
+    /// (u low n, i high 6)) pushes [r_j ‖ q]. The VALUE is the same
+    /// eq6-compressed column MLE either way — only the cited geometry
+    /// differs.
+    pub prior_row_low: bool,
 }
 
 /// A derived mosaic claim: (component code, point, value).
@@ -973,6 +988,7 @@ pub fn twist_stage_prove(
     ram_words: &[u64],
     prior_codes: Vec<u32>,
 ) -> TwistStageOut {
+    let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     let w = a / d;
     let t = 1usize << n;
@@ -1170,10 +1186,19 @@ pub fn twist_stage_prove(
     // ---- aux tables + mosaic claims ----
     let mut aux: Vec<(u32, Vec<u8>)> = Vec::new();
     let mut claims: Vec<StageClaim> = Vec::new();
-    // priors: one claim per prior on its segment at [q ‖ r_j].
+    // priors: one claim per prior on its segment at [q ‖ r_j] (segments:
+    // column vars low) or [r_j ‖ q] (row-low aux tables — the scan's
+    // wrappers).
+    let prior_point = |q: &[K], r_j: &[K]| -> Vec<K> {
+        if params.prior_row_low {
+            [r_j.to_vec(), q.to_vec()].concat()
+        } else {
+            [q.to_vec(), r_j.to_vec()].concat()
+        }
+    };
     for (s, &code) in prior_codes.iter().enumerate() {
         let _ = s;
-        claims.push(StageClaim { code, point: [q.clone(), r_j.clone()].concat(), value: prior[s] });
+        claims.push(StageClaim { code, point: prior_point(&q, &r_j), value: prior[s] });
     }
     // components per sequence (+inc word table) with all their claims.
     let comp_base = aux_code_base(params.regs);
@@ -1240,6 +1265,10 @@ pub fn twist_stage_prove(
         let _ = v;
         claims.push(StageClaim { code: inc_code, point: [fq.clone(), fj.clone()].concat(), value: compressed });
     }
+    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() {
+        let d = DRAW_COUNT.with(|c| c.get());
+        eprintln!("TWPDBG prove draws={d} (a={},d={},n={},p={},regs={})", params.a, params.d, params.n, params.p, params.regs);
+    }
     aux.extend(comp_reg);
     aux.push((inc_code, inc_table));
     TwistStageOut { proof, aux, claims, prior_codes }
@@ -1257,6 +1286,7 @@ pub fn twist_stage_verify(
     prior_codes: &[u32],
     proof: &TwistStageProof,
 ) -> Result<Vec<StageClaim>, String> {
+    let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     let w = a / d;
     if proof.i2.len() != p || proof.i1.len() != p + 1 {
@@ -1267,6 +1297,15 @@ pub fn twist_stage_verify(
     }
     let q = challenge_vec(tr, dom::TWIST, 6);
     let r_j = challenge_vec(tr, dom::TWIST, n);
+    // The codec serializes the prover's q/r_j as echoes; the verifier
+    // REDRAWS them — a mismatching echo (malleable encoding: a byte flip
+    // the verifier would otherwise ignore) must reject loudly.
+    if proof.q != q {
+        return Err("twist stage: echoed q ≠ redrawn challenge".into());
+    }
+    if proof.r_j != r_j {
+        return Err("twist stage: echoed r_j ≠ redrawn challenge".into());
+    }
     absorb_flds(tr, dom::TWIST, &proof.prior);
     let wts = col_weights(&q);
     for (s, x) in proof.i2.iter().enumerate() {
@@ -1409,13 +1448,20 @@ pub fn twist_stage_verify(
     // over read seq s; I3 and every I1 run over the WRITE sequence (p).
     let comp_base = aux_code_base(params.regs);
     let inc_code = params.inc_code;
+    let prior_point = |q: &[K], r_j: &[K]| -> Vec<K> {
+        if params.prior_row_low {
+            [r_j.to_vec(), q.to_vec()].concat()
+        } else {
+            [q.to_vec(), r_j.to_vec()].concat()
+        }
+    };
     let mut claims: Vec<StageClaim> = Vec::new();
     claims.extend(
         proof
             .prior
             .iter()
             .zip(prior_codes.iter())
-            .map(|(&v, &code)| StageClaim { code, point: [q.clone(), r_j.clone()].concat(), value: v }),
+            .map(|(&v, &code)| StageClaim { code, point: prior_point(&q, &r_j), value: v }),
     );
     for (s, x) in proof.i2.iter().enumerate() {
         for i in 0..d {
@@ -1456,6 +1502,10 @@ pub fn twist_stage_verify(
         let compressed: K = bits.iter().zip(wts_f.iter()).fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
         let fj = &proof.fresh_pts.as_ref().unwrap().1;
         claims.push(StageClaim { code: inc_code, point: [fq.clone(), fj.clone()].concat(), value: compressed });
+    }
+    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() {
+        let d = DRAW_COUNT.with(|c| c.get());
+        eprintln!("TWPDBG verify draws={d} (a={},d={},n={},p={},regs={})", params.a, params.d, params.n, params.p, params.regs);
     }
     Ok(claims)
 }

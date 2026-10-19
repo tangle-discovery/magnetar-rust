@@ -266,11 +266,77 @@ pub fn prove_pcs(
     debug_assert_eq!(codes, codes2);
     let mut claims: Vec<(usize, Vec<F256>, F256)> =
         vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        // DUP-DIAG: for VS + stage claims whose (code, log_len) group has
+        // multiplicity > 1 (equal-length duplicate splits), report which
+        // components' tables actually MATCH the claimed value at the cited
+        // point — current mapping vs truth. Values are honest prover
+        // values; a mismatch localizes the equal-length claim-mapping seam.
+        let mut dup_diag = |tag: &str, i: usize, pt: &[F256], v: &F256| {
+            let group: Vec<usize> = codes
+                .iter()
+                .zip(comp_lens.iter())
+                .enumerate()
+                .filter(|(_, (&cc, &cl))| cc == codes[i] && cl == pt.len())
+                .map(|(gi, _)| gi)
+                .collect();
+            if group.len() > 1 {
+                let mut hits = Vec::new();
+                for &gi in &group {
+                    let tab: Vec<K> = comps[gi].iter().map(|&b| K((b & 1) as u128)).collect();
+                    if mpoly::mle_eval256(&tab, pt) == *v {
+                        hits.push(gi);
+                    }
+                }
+                if hits.len() != 1 || hits[0] != i {
+                    eprintln!(
+                        "DUP-DIAG {tag} comp {i} len 2^{} group {:?} value-matches->{hits:?}",
+                        pt.len(),
+                        group
+                    );
+                }
+            }
+        };
+        for (i, pt, v) in claims.iter() {
+            dup_diag("vs", *i, pt, v);
+        }
+        for &(code, ref pt, v) in stage_claims {
+            let group: Vec<usize> = codes
+                .iter()
+                .zip(comp_lens.iter())
+                .enumerate()
+                .filter(|(_, (&cc, &cl))| cc == code && cl == pt.len())
+                .map(|(gi, _)| gi)
+                .collect();
+            if group.len() > 1 {
+                let mapped = group[0];
+                let mut hits = Vec::new();
+                for &gi in &group {
+                    let tab: Vec<K> = comps[gi].iter().map(|&b| K((b & 1) as u128)).collect();
+                    if mpoly::mle_eval256(&tab, pt) == v {
+                        hits.push(gi);
+                    }
+                }
+                if hits.len() != 1 || hits[0] != mapped {
+                    eprintln!(
+                        "DUP-DIAG stage code {code} len 2^{} group {:?} first-match->{mapped} value-matches->{hits:?}",
+                        pt.len(),
+                        group
+                    );
+                }
+            }
+        }
+    }
     for &(code, ref pt, v) in stage_claims {
         let i = stage_claim_to_component(&codes, &comp_lens, code, pt.len())?;
         claims.push((i, pt.clone(), v));
     }
     canonicalize(&mut claims);
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for (i, pt, v) in claims.iter() {
+            eprintln!("PIDX {i} {} {:02x}", pt.len(), v.canonical_bytes()[0]);
+        }
+    }
     #[cfg(test)]
     {
         for (i, pt, v) in vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)? {
@@ -281,6 +347,36 @@ pub fn prove_pcs(
         for (i, pt, v) in &claims {
             let tab: Vec<K> = comps[*i].iter().map(|&b| K((b & 1) as u128)).collect();
             let got = mpoly::mle_eval256(&tab, pt);
+            if got != *v {
+                // SCAN-DIAG: which reading of the point matches the claim?
+                let rev = |p: &[F256]| p.iter().rev().copied().collect::<Vec<F256>>();
+                let mut cands: Vec<(String, Vec<F256>)> = vec![
+                    ("as-given".into(), pt.clone()),
+                    ("reversed".into(), rev(pt)),
+                ];
+                for split in [6usize, pt.len() - 6] {
+                    let a: Vec<F256> = pt[..split].to_vec();
+                    let b: Vec<F256> = pt[split..].to_vec();
+                    cands.push((format!("swap@{split}"), [b.clone(), a.clone()].concat()));
+                    cands.push((format!("revhalves@{split}"), [rev(&a), rev(&b)].concat()));
+                    cands.push((format!("swaprev@{split}"), [rev(&b), rev(&a)].concat()));
+                }
+                let mut hits = String::new();
+                for (name, cp) in &cands {
+                    let g = mpoly::mle_eval256(&tab, cp);
+                    if g == *v {
+                        hits.push_str(&format!(" {name}=MATCH"));
+                    }
+                }
+                eprintln!(
+                    "SCAN-DIAG comp {i} code {} pt_len {} claim {:?} got {:?} |{}",
+                    codes[*i],
+                    pt.len(),
+                    v.canonical_bytes(),
+                    got.canonical_bytes(),
+                    hits
+                );
+            }
             assert_eq!(
                 got, *v,
                 "FALSE claim: comp {i} (code {}) pt_len {} pt {:?} comp16 {:?}",
@@ -342,6 +438,11 @@ pub fn verify_pcs(
         claims.push((i, pt.clone(), v));
     }
     canonicalize(&mut claims);
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for (i, pt, v) in claims.iter() {
+            eprintln!("VIDX {i} {} {:02x}", pt.len(), v.canonical_bytes()[0]);
+        }
+    }
     #[cfg(test)]
     {
         let lens: Vec<(usize, usize, [u8; 32])> = claims
@@ -366,8 +467,11 @@ pub fn verify_pcs(
         }
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
-    mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
+    let r_g_derived = mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
         .map_err(|e| format!("mosaic batch: {e}"))?;
+    if r_g_derived != proof.batch.r_G {
+        return Err("mosaic: echoed r_G != redrawn round challenges".into());
+    }
     let (r_eval, v_eval) =
         check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
             .map_err(|e| format!("ring switch: {e}"))?;
@@ -671,8 +775,11 @@ pub fn verify_bit_table_claims(
         }
         ts.absorb_field256(dom::MOSAIC, *v);
     }
-    mosaic_verify_batch(ts, &layout, &mclaims, &opening.batch.round_msgs, opening.batch.v_G)
+    let r_g_derived = mosaic_verify_batch(ts, &layout, &mclaims, &opening.batch.round_msgs, opening.batch.v_G)
         .map_err(|e| format!("bit-table batch: {e}"))?;
+    if r_g_derived != opening.batch.r_G {
+        return Err("bit-table: echoed r_G != redrawn round challenges".into());
+    }
     let (r_eval, v_eval) =
         check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
             .map_err(|e| format!("bit-table ring switch: {e}"))?;

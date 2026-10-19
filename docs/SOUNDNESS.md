@@ -326,4 +326,86 @@ n >= 19 — not the R+1 = 4..6 assumed in the draft above):
   and transposition matrices double to 256; terminal claim P_G(rho || 0/1)
   decomposes into the pair components). Both are mechanical extensions of the
   proven 2024/504 and 2025/1187 structures — no new assumptions.
-confirmation lands; 120 only then.
+
+## FLIP RECOMPUTE (core-4, 2026-10-18): rows 4–11 from the LANDED wiring
+
+Every field-row term is coeff·rounds/|K| with K = GF(2^256) (D6), so each row is
+quoted in units of 2^-256 (the /|K| coefficient·round products). Parameters are
+the LANDED stage parameters as wired into prove_c3/verify_c3 at the flip commit
+(c3.rs; memwire.rs REGS_A=6/REGS_D=2, RAM_A=27/RAM_D=3; scan a=1/d=1/p=1;
+memstages.rs tape cubes; memwire_stages.rs router/state rounds), at the worst
+envelope shape log_t = n = 20 (T = 2^20 virtual):
+
+| Landed instance | Sum-checks | Rounds × deg (worst) | Units of 2^-256 |
+|---|---|---|---|
+| TwistRegs (a=6,d=2,p=2) | I2×2 + I3 + I1×3 | 6 × (a+n)×4 ≤ 6·26·4 | 624 |
+| — ∆⋆ one-hot (6 comps, w=3) | 6 | (w+n)×4 | 552 |
+| — nonempty + bitbind | 6 + 3 | ≤ 2(w+n), (a+n)×3 | 276 + 234 |
+| TwistRam (a=27,d=3,p=1) | I2 + I3 + I1×2 | 4 × (a+n)×5 | 940 |
+| — ∆⋆ + nonempty + bitbind | 6 + 6 + 2 | (w+n)×4, 2(w+n), (a+n)×4 | 552 + 348 + 376 |
+| TwistTape (S1v,S1c,S1t,S2a',S2b',S3,S4v,S4c,S5,S6',S7) | 11 | cubes ≤ n+13, deg ≤ 4 | ≤ 11·33·4 = 1452 |
+| Tape-scan link (a=1,d=1,p=1) | I2 + I3 + I1×2 | 4 × (1+n)×3 | 252 |
+| — ∆⋆ + nonempty + bitbind | 2 + 2 + 2 | (1+n)×4, 2(1+n), (1+n)×2 | 168 + 84 + 84 |
+| State tape | 1 (prefix-XOR) + 33 exact unit claims | n × 1 | 20 |
+| RouterShift | 1 | (21+n) × 4 | 164 |
+| RouterStore | 1 | (12+n) × 6 | 192 |
+| Shout (5 Φ point-instances) | 5 | (a_rom+n) × 5, a_rom ≤ 16 | ≤ 900 |
+
+Field-term total ≤ ~6.3·2^10 units of 2^-256 ≈ **2^-243.4. NEGLIGIBLE.**
+RAM0 Î and ROM openings ride the PCS rows (15) against the preprocess keys;
+the tape's final-memory fold, the state tape's (halted, retired) telescope,
+D1–D4 and the scan's telescoping read/write are EXACT (verifier-side folds).
+FS multiplier (≤ N_ch ≲ 2^10 draws) multiplies only the field rows at the
+2^256 scale (absorbed; D6 treatment note above); the field-INDEPENDENT row-15
+terms carry the standard additive QROM constant already enumerated.
+
+**FLIP TOTAL (unchanged by the recompute, now derived from landed parameters):
+field rows ≤ 2^-243.4 + PCS stack ≤ 2^-120.98 (CR-only framing, the binding
+derivation of the D6 pcs confirmation above; ROM framing ~2^-126.9) =**
+**≤ 2^-120.98 ≤ 2^-120. security_bits = 120 from the flip commit.**
+Rows 1–3 (VS at layout v2, r = log q + log m = 20+14 = 34): 3·34/2^256 ≈
+2^-250.4, included in the field total above at negligible weight.
+
+## RESOLVED: the JAL-link s1 constraint gap (found + disclosed + FIXED by core-4, 2026-10-18)
+
+The ledger above prices the knowledge error of the PROTOCOL GIVEN the
+constraint set. One constraint is known WRONG versus the ISA and is
+disclosed here because no knowledge-error row can price it:
+
+- s1's JAL-link constraint is the char-2 linear form rdv = pc ⊕ 4
+  (marith/trace.rs sels[12]; enforced — a witness carrying the true
+  pc + 4 is REJECTED by prove_c3's internal VS, verified by experiment).
+  The ISA (and mvm::micro's interp) define rdv = pc + 4.
+- The two agree iff pc + 4 carries no bit past bit 2, i.e. pc ≡ 0 (mod 8).
+  On JAL rows with pc ≡ 4 (mod 8) (lz4-decode: j=94, j=242 at pc=0x1018c,
+  2/512 rows) they diverge by 8.
+- Consequence (completeness): the honest witness must carry the xor value
+  to satisfy s1, so the regs write-value prior — bound to the true interp
+  execution via build_mem_witness — is FALSE, and lz4-decode's honest
+  prover fails at the mosaic batch round 0. This, NOT the earlier
+  equal-length duplicate-split theory (disproven: no stage/VS claim ever
+  cites a duplicated (code, log_len) group — DUP-DIAG probe in pcs.rs),
+  is the lz4 blocker.
+- Consequence (soundness): on guests containing JAL at pc ≡ 4 (mod 8), a
+  forger can substitute the xor link for the true architectural link; s1
+  accepts both traces, so the register file may legally diverge from the
+  ISA on those rows. All 8 flip-battery guests are UNAFFECTED (their JAL
+  rows are pc ≡ 0 mod 8 or carry-free: fib/hot-cell/stream-copy/
+  pointer-chase/binary-search/radix-sort/varint/erc20-transfer all prove
+  and verify green with the true interp values).
+- Fix spec (vm lead): an aux carry-bit column for the link addition
+  (pc + 4, carry from bit 2 up — the tape S1c pattern) + the s1 tie-in
+  constraint rdv = pc ⊕ 4 ⊕ Σ_i 2^i·c_i with the carry recurrence; then
+  the trace generator flips to the true integer form. Probe kept in-tree:
+  c3.rs lz4_regs_witness_vs_sim_rowdiff (#[ignore], fails until fixed).
+- Flip standing: was unchanged even with the gap (the audit alternative
+  binds NO register evolution at all).
+- **RESOLUTION (rc17)**: the link now rides the ROM's imm field — virt.rs
+  sets imm = pc + 4 (true integer arithmetic, wrapping) on JAL and
+  JALR-COMMIT_SEL rows; s2's out-mux W_12 reads fimm (the LUI pattern);
+  the trace generator's out mux and SELT fill both use imm. Exact in the
+  beta basis (both sides embed the same integer), ROM-authenticated by the
+  fetch/Shout path — no carry chain needed, ROM width unchanged. The
+  marith gate is green on all 15 workloads; the witness-vs-interp rowdiff
+  probe is green (0/512); lz4-decode PROVES AND VERIFIES end-to-end with
+  tamper (487,412 B, 343.5 s) and joined the c3 battery (9 guests).

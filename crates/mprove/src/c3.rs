@@ -51,6 +51,7 @@ pub struct C3Proof {
     pub regs_section: Vec<u8>,
     pub ram_section: Vec<u8>,
     pub tape_section: Vec<u8>,
+    pub scan_section: Vec<u8>,
     pub state_section: Vec<u8>,
     pub shift_section: Vec<u8>,
     pub store_section: Vec<u8>,
@@ -267,6 +268,7 @@ pub fn prove_c3(
         log_words: 0,
         regs: true,
         inc_code: memwire::AUX_INC_REGS,
+        prior_row_low: false,
     };
     let regs_codes = vec![
         marith::layout::SegId::Rs1v.code(),
@@ -286,6 +288,7 @@ pub fn prove_c3(
         log_words,
         regs: false,
         inc_code: memwire::AUX_INC_RAM,
+        prior_row_low: false,
     };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
@@ -305,6 +308,42 @@ pub fn prove_c3(
         .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
         .collect();
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
+    // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----
+    // One synthetic cell: read at u sees m0 ^ incs[<u] = OFFS(u-1)
+    // (telescoping), forced to equal the OFF(u) prior; the write value
+    // OFF(u) ^ inc[u] = OFFS(u) is bound by the OFFS prior. Kills the
+    // permutation forgery (free per-row offsets).
+    let t_rows = 1usize << sys.log_t;
+    let scan_incs: Vec<u64> = (0..t_rows)
+        .map(|u| tt.f_off[u].0 as u64 ^ tt.f_offs[u].0 as u64)
+        .collect();
+    let scan_trace = mmem::twist::TwistTrace {
+        n: sys.log_t as usize,
+        a: 1,
+        read_addrs: vec![vec![0usize; t_rows]],
+        write_addrs: vec![0usize; t_rows],
+        incs: scan_incs,
+        m0: vec![0u64; 2],
+    };
+    let scan_params = memwire::TwistStageParams {
+        a: 1,
+        d: 1,
+        n: sys.log_t as usize,
+        p: 1,
+        log_words: 0,
+        regs: false,
+        inc_code: memwire::AUX_INC_SCAN,
+        // the wrappers are (u low n, i high 6) — the prior claim cites
+        // them as [r_j ‖ q] (the WIP-5 attempt failed only because it
+        // split the point at len-6 instead of 6; scan@6 is the match).
+        prior_row_low: true,
+    };
+    let scan_codes = vec![
+        crate::memstages::AUX_OFFW,
+        crate::memstages::AUX_OFFSW,
+    ];
+    let scan = memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
+
     // ---- STAGE 5: TwistState ----
     let inc_base = layout.col_base(marith::layout::SegId::IncState) as usize;
     let state_bits: Vec<Vec<u8>> = (0..t)
@@ -458,7 +497,9 @@ pub fn prove_c3(
     extra.push((crate::memstages::AUX_OHF, ohf));
     extra.extend(regs.aux.iter().cloned());
     extra.extend(ram.aux.iter().cloned());
+    extra.extend(scan.aux.iter().cloned());
     let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(scan.claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims.clone());
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         for (c, pt, v) in stage_claims.iter() {
@@ -518,6 +559,7 @@ pub fn prove_c3(
         regs_section: memwire::twist_stage_to_bytes(&regs.proof),
         ram_section: memwire::twist_stage_to_bytes(&ram.proof),
         tape_section: tape_stage_to_bytes(&tape_proof),
+        scan_section: memwire::twist_stage_to_bytes(&scan.proof),
         state_section: state_stage_to_bytes(&state.proof),
         shift_section: shift_stage_to_bytes(&shift.proof),
         store_section: store_stage_to_bytes(&store.proof),
@@ -547,6 +589,13 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
         }
     }
     out.push((memwire::AUX_INC_RAM, lt + 6));
+    // tape-scan instance: (p+1)=2 comps of w=a/d=1 bit (codes from
+    // aux_code_base(regs=false) = AUX_OH_RAMR.. — lens lt+1 differ from the
+    // RAM comps' lt+9, so the (code, log_len) mapping disambiguates), plus
+    // its own increment table (shared (6+n) geometry — own code).
+    out.push((memwire::AUX_OH_RAMR, lt + 1));
+    out.push((memwire::AUX_OH_RAMR + 1, lt + 1));
+    out.push((memwire::AUX_INC_SCAN, lt + 6));
     out
 }
 
@@ -557,6 +606,7 @@ pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
     w.section(|b| b.extend_from_slice(&p.regs_section));
     w.section(|b| b.extend_from_slice(&p.ram_section));
     w.section(|b| b.extend_from_slice(&p.tape_section));
+    w.section(|b| b.extend_from_slice(&p.scan_section));
     w.section(|b| b.extend_from_slice(&p.state_section));
     w.section(|b| b.extend_from_slice(&p.shift_section));
     w.section(|b| b.extend_from_slice(&p.store_section));
@@ -578,6 +628,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
     let regs = sect("TwistRegs")?;
     let ram = sect("TwistRam")?;
     let tape = sect("TwistTape")?;
+    let scan_sec = sect("tape-scan")?;
     let state = sect("TwistState")?;
     let shift = sect("RouterShift")?;
     let store = sect("RouterStore")?;
@@ -594,6 +645,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
         regs_section: regs,
         ram_section: ram,
         tape_section: tape,
+        scan_section: scan_sec,
         state_section: state,
         shift_section: shift,
         store_section: store,
@@ -638,6 +690,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         log_words: 0,
         regs: true,
         inc_code: memwire::AUX_INC_REGS,
+        prior_row_low: false,
     };
     let regs_codes = vec![
         marith::layout::SegId::Rs1v.code(),
@@ -657,6 +710,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         log_words,
         regs: false,
         inc_code: memwire::AUX_INC_RAM,
+        prior_row_low: false,
     };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
@@ -683,6 +737,28 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &tape_proof,
         &mut ts,
     )?;
+    // ---- tape-scan (STAGE 4b) ----
+    let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;
+    let scan_params = memwire::TwistStageParams {
+        a: 1,
+        d: 1,
+        n: log_t as usize,
+        p: 1,
+        log_words: 0,
+        regs: false,
+        inc_code: memwire::AUX_INC_SCAN,
+        // the wrappers are (u low n, i high 6) — the prior claim cites
+        // them as [r_j ‖ q] (the WIP-5 attempt failed only because it
+        // split the point at len-6 instead of 6; scan@6 is the match).
+        prior_row_low: true,
+    };
+    let scan_codes = vec![
+        crate::memstages::AUX_OFFW,
+        crate::memstages::AUX_OFFSW,
+    ];
+    let scan_claims = memwire::twist_stage_verify(&mut ts, &scan_params, &scan_codes, &scan_proof)
+        .map_err(|e| format!("tape-scan: {e}"))?;
+
     // TwistState.
     let state_proof = state_stage_from_bytes(&p.state_section)?;
     let (state_rho, state_cols) =
@@ -698,6 +774,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .clone()
         .ok_or("RAM stage missing the fresh claim points")?;
     let wts = col_weights(&fq);
+
     let (_v, fbits) = ram_proof.fresh.clone().ok_or("RAM stage missing the fresh claim")?;
     let mut fresh_compressed: u128 = 0;
     for c in 0..64 {
@@ -741,6 +818,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &sh.hlo_lanes, &sh.hhi_lanes, &st.rho, st.g_claim, st.x_claim, &st.lb,
     );
     let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(scan_claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
@@ -872,5 +950,258 @@ mod tests {
         let last = bad.len() - 3;
         bad[last] ^= 1;
         assert!(verify_c3(&vk, &input, &p.output, &bad).is_err());
+    }
+
+    /// The FLIP BATTERY: full-pipeline c3 roundtrip + tamper sweeps over
+    /// the committed guest corpus (flip checklist box 9: "c3 e2e + tamper
+    /// on >= 8 guests"). One #[test] per guest so the harness parallelizes
+    /// them; the shared body bounds tamper work per proof. Guest set
+    /// honesty note (2026-10-18): lz4-decode is EXCLUDED (equal-length
+    /// duplicate-split claim-mapping seam — an honest-prover completeness
+    /// bug at its 49-component shape, root-caused, pcs+memory fix
+    /// specified, DISCLOSED); sha256/keccak-f1600/sha256-merkle-path/
+    /// evm-erc20-transfer are EXCLUDED from the flip battery for cost
+    /// (padded T explodes prove wall-time on this host; they stay covered
+    /// by the audit-scheme selfcheck and the metrics harness).
+    fn c3_guest_body(name: &str, input: [u8; 32]) {
+        let t0 = std::time::Instant::now();
+        // The compliance rebuild keeps most guests at guests/<name>.elf; the
+        // committed/ dir holds the pinned pair. Prefer committed/, fall back
+        // to the top level — and FAIL (not skip) when neither exists, so the
+        // battery cannot silently degrade to a subset.
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests");
+        let path = {
+            let committed = base.join(format!("committed/{name}.elf"));
+            if committed.exists() {
+                committed
+            } else {
+                let top = base.join(format!("{name}.elf"));
+                assert!(top.exists(), "battery guest {name}.elf not found (guests/ or guests/committed/)");
+                top
+            }
+        };
+        let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {name}.elf: {e}"));
+        let prog = mvm::elf::load(&bytes).expect("load");
+        let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
+        let wire = c3_to_bytes(&p);
+        let vk = vk_of(&prog);
+        verify_c3(&vk, &input, &p.output, &wire).expect("verify_c3");
+        let prove_s = t0.elapsed().as_secs_f32();
+        // Tamper sweep: flip one byte in each of 96 spread windows
+        // (headers + every section's head/tail) — all must reject.
+        let mut accepted = 0usize;
+        let mut i = 0usize;
+        while i < wire.len() && accepted < 96 {
+            let mut bad = wire.clone();
+            bad[i] ^= 1;
+            if verify_c3(&vk, &input, &p.output, &bad).is_ok() {
+                accepted += 1;
+                eprintln!("{name}: tamper at byte {i} ACCEPTED");
+            }
+            i += (wire.len() / 96).max(1);
+        }
+        assert_eq!(accepted, 0, "{name}: flipped bytes must reject (96-window sweep)");
+        // Wrong output binding.
+        let mut out2 = p.output.clone();
+        if out2.is_empty() {
+            out2.push(0);
+        } else {
+            out2[0] ^= 1;
+        }
+        assert!(verify_c3(&vk, &input, &out2, &wire).is_err(), "{name}: output tamper");
+        // Wrong retired in the header (magic(4)+version(4)+log2_t(4)+retired(4)).
+        let mut bad3 = wire.clone();
+        bad3[12] ^= 1;
+        assert!(verify_c3(&vk, &input, &p.output, &bad3).is_err(), "{name}: retired tamper");
+        // Trailing garbage.
+        let mut bad2 = wire.clone();
+        bad2.extend_from_slice(&[0u8, 0, 0, 0, 1]);
+        assert!(verify_c3(&vk, &input, &p.output, &bad2).is_err(), "{name}: trailing garbage");
+        eprintln!("{name}: c3 roundtrip+tamper OK (prove+verify {prove_s:.1}s, {}B)", wire.len());
+    }
+
+    #[test]
+    fn c3_battery_fibonacci() {
+        c3_guest_body("fibonacci", [7u8; 32]);
+    }
+    #[test]
+    fn c3_battery_hot_cell_increment() {
+        c3_guest_body("hot-cell-increment", [0x11u8; 32]);
+    }
+    #[test]
+    fn c3_battery_stream_copy() {
+        c3_guest_body("stream-copy", [0x22u8; 32]);
+    }
+    #[test]
+    fn c3_battery_pointer_chase() {
+        c3_guest_body("pointer-chase", [0x33u8; 32]);
+    }
+    #[test]
+    fn c3_battery_binary_search() {
+        c3_guest_body("binary-search", [0x44u8; 32]);
+    }
+    #[test]
+    fn c3_battery_radix_sort_u64() {
+        c3_guest_body("radix-sort-u64", [0x55u8; 32]);
+    }
+    #[test]
+    fn c3_battery_varint_decode() {
+        c3_guest_body("varint-decode", [0x66u8; 32]);
+    }
+    #[test]
+    fn c3_battery_erc20_transfer() {
+        c3_guest_body("erc20-transfer", [0x77u8; 32]);
+    }
+    #[test]
+    fn c3_battery_lz4_decode() {
+        c3_guest_body("lz4-decode", [0x88u8; 32]);
+    }
+
+    /// SUPERVISOR-ORDERED SEED SWEEP on binary-search (the JAL-link
+    /// repro guest): the bad seed from /tmp/opencode/bsearch_bad_seed.bin
+    /// when present + 16 fresh deterministic seeds, each a full
+    /// roundtrip. The pre-rc17 xor-link bug was seed-dependent (JALs at
+    /// pc ≡ 4 mod 8); this sweep pins the fix across seeds.
+    #[test]
+    fn c3_battery_binary_search_seed_sweep() {
+        let mut seeds: Vec<[u8; 32]> = (1..=16u8)
+            .map(|k| {
+                let mut s = [0u8; 32];
+                s[0] = k;
+                s[1] = 0xB5;
+                s[2] = k.wrapping_mul(31);
+                for (i, b) in s.iter_mut().enumerate() {
+                    *b = b
+                        .wrapping_mul(31)
+                        .wrapping_add((k as u8).wrapping_mul((i as u8) + 7));
+                }
+                s
+            })
+            .collect();
+        if let Ok(bs) = std::fs::read("/tmp/opencode/bsearch_bad_seed.bin") {
+            if bs.len() == 32 {
+                let mut s = [0u8; 32];
+                s.copy_from_slice(&bs);
+                seeds.push(s);
+            }
+        } else {
+            eprintln!("bsearch_bad_seed.bin absent; running the 16 deterministic seeds only");
+        }
+        for (n, seed) in seeds.iter().enumerate() {
+            let t0 = std::time::Instant::now();
+            let path = {
+                let committed = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("../../guests/committed/binary-search.elf");
+                if committed.exists() {
+                    committed
+                } else {
+                    std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../../guests/binary-search.elf")
+                }
+            };
+            let bytes = std::fs::read(&path).expect("binary-search.elf");
+            let prog = mvm::elf::load(&bytes).expect("load");
+            let p = prove_c3(&prog, seed, 1 << 13).expect("prove_c3");
+            let wire = c3_to_bytes(&p);
+            let vk = vk_of(&prog);
+            verify_c3(&vk, seed, &p.output, &wire).expect("verify_c3");
+            // wrong output must reject
+            let mut out2 = p.output.clone();
+            if out2.is_empty() {
+                out2.push(0);
+            } else {
+                out2[0] ^= 1;
+            }
+            assert!(
+                verify_c3(&vk, seed, &out2, &wire).is_err(),
+                "bsearch seed {n}: output tamper accepted"
+            );
+            eprintln!(
+                "bsearch seed {n}/{:>2}: roundtrip OK + output-tamper reject ({:.1}s, {}B)",
+                seeds.len(),
+                t0.elapsed().as_secs_f32(),
+                wire.len()
+            );
+        }
+    }
+}
+
+#[cfg(test)]
+mod lz4_rowdiff {
+    use super::*;
+
+    /// JAL-LINK regression probe (core-4, 2026-10-18; GREEN since the fix):
+    /// the witness Rdv column must equal the interp's register-write values
+    /// on EVERY row. Caught the JAL-link gap (2/512 rows at pc ≡ 4 mod 8
+    /// where s1's old char-2 constraint forced rdv = pc XOR 4 against the
+    /// ISA's pc + 4); the fix carries the link as the ROM imm constant
+    /// (virt.rs) read by s2's out-mux W_12 (the LUI pattern).
+    #[test]
+    fn lz4_regs_witness_vs_sim_rowdiff() {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/lz4-decode.elf"),
+        )
+        .expect("lz4-decode.elf");
+        let prog = mvm::elf::load(&bytes).expect("load");
+        let input = [0u8; 32];
+        let sys = crate::protocol3::build_vs(&prog, &input, 1 << 13).unwrap();
+        let exp = mvm::virt::expand(&prog).unwrap();
+        let mut records = Vec::new();
+        let _end = mvm::micro::run_micro_with(&prog, &exp, input, 1 << 13, &mut |r| {
+            records.push(r.clone())
+        })
+        .unwrap();
+        let w_mem = crate::memwire::build_mem_witness(&records, sys.log_t);
+        // forward-simulate the regs trace: write_value(j) = pre ^ inc
+        let t = 1usize << sys.log_t;
+        let mut cells = vec![0u64; 1 << crate::memwire::REGS_A];
+        cells[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
+        let mut sim_wv = Vec::with_capacity(t);
+        for j in 0..t {
+            let wa = w_mem.regs.write_addrs[j];
+            let v = cells[wa] ^ w_mem.regs.incs[j];
+            sim_wv.push(v);
+            cells[wa] = v;
+        }
+        // the Rdv witness column bits from the VS rows
+        let layout = marith::layout::Layout::new(exp.a_rom, 30, sys.log_t);
+        let base = layout.col_base(marith::layout::SegId::Rdv) as usize;
+        let mut bad = 0usize;
+        for j in 0..t {
+            let mut wit = 0u64;
+            for b in 0..64 {
+                let bit = (sys.w_rows[j][(base + b) as usize].0 & 1) as u64;
+                wit |= bit << b;
+            }
+            if wit != sim_wv[j] {
+                if bad < 12 {
+                    let rec = records.get(j);
+                    eprintln!(
+                        "ROWDIFF j={j} wit={wit:#x} sim={:#x} rdv={:#x} micro_pc={} rs1v={:#x} rs2v={:#x} rd={} rs1={} rs2={} class={:?} hlo={:#x} hhi={:#x} eff_pc={:#x} imm={:#x} rom_pc={:#x} npc_t={:#x} width={} taken={:?}",
+                        sim_wv[j],
+                        rec.map(|r| r.rdv).unwrap_or(0),
+                        rec.map(|r| r.micro_pc).unwrap_or(0),
+                        rec.map(|r| r.rs1v).unwrap_or(0),
+                        rec.map(|r| r.rs2v).unwrap_or(0),
+                        rec.map(|r| r.rd_idx).unwrap_or(0),
+                        rec.map(|r| r.rs1_idx).unwrap_or(0),
+                        rec.map(|r| r.rs2_idx).unwrap_or(0),
+                        rec.map(|r| r.row.class),
+                        rec.map(|r| r.row.hlo).unwrap_or(0),
+                        rec.map(|r| r.row.hhi).unwrap_or(0),
+                        rec.map(|r| r.eff_pc).unwrap_or(0),
+                        rec.map(|r| r.row.imm).unwrap_or(0),
+                        rec.map(|r| r.row.pc).unwrap_or(0),
+                        rec.map(|r| r.row.npc_t).unwrap_or(0),
+                        rec.map(|r| r.row.width).unwrap_or(0),
+                        rec.map(|r| r.taken),
+                    );
+                }
+                bad += 1;
+            }
+        }
+        eprintln!("ROWDIFF total mismatching rows: {bad}/{t}");
+        assert_eq!(bad, 0, "regs sim write values differ from Rdv witness");
     }
 }
