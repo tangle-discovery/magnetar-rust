@@ -315,13 +315,102 @@ pub(crate) fn eqv(pt: &[K], x: usize) -> K {
     acc
 }
 
-/// Vs(m, j) = Î0(m) ⊕ Σ_{j'<j} eq(m, wa(j'))·IncW(j').
-fn vs_at(iota0: &Iota0, wa: &[usize], incw: &[K], pt: &[K], j: usize) -> K {
-    let mut acc = iota0.eval(pt);
-    for jp in 0..j {
-        acc = add(acc, mul(eqv(pt, wa[jp]), incw[jp]));
+/// eq over the coordinate range [lo, hi) of two integers.
+fn eq_range(u: usize, y: usize, lo: usize, hi: usize) -> K {
+    let mut acc: K = 1;
+    for t in lo..hi {
+        acc = mul(acc, add(add(1, ((u >> t) & 1) as u128), ((y >> t) & 1) as u128));
     }
     acc
+}
+
+/// Nonzero words of an Iota0::Words instance as (index, compressed weight),
+/// computed once per sparse driver call (the compression is round-invariant).
+struct IotaWords {
+    entries: Vec<(usize, K)>,
+}
+
+impl IotaWords {
+    fn new(iota0: &Iota0) -> Option<IotaWords> {
+        match iota0 {
+            Iota0::Words { words, wts, .. } => Some(IotaWords {
+                entries: words
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, &wv)| wv != 0)
+                    .map(|(k, &wv)| (k, compress(wts, wv)))
+                    .collect(),
+            }),
+            Iota0::Regs { .. } => None,
+        }
+    }
+}
+
+/// Affine parts of Î0 at the mixed points (rho_{<v}, X, u_{>v}) for each
+/// distinct read address u: Î0 = iw0 + X·iw1. (The v-coordinate factor is
+/// (1 + X + bit), linear in X, so Î0 is affine in X at every fixed u.)
+fn iota0_affine(
+    iota0: &Iota0,
+    iow: &Option<IotaWords>,
+    r_vals: &[usize],
+    rho: &[K],
+    v: usize,
+    a: usize,
+) -> (Vec<K>, Vec<K>) {
+    let mut iw0 = vec![0u128; r_vals.len()];
+    let mut iw1 = vec![0u128; r_vals.len()];
+    match (iota0, iow) {
+        (Iota0::Regs { wts }, _) => {
+            let cw = compress(wts, twist::REG_SP_WORD);
+            for (b, &u) in r_vals.iter().enumerate() {
+                let e = mul(
+                    eqv(rho, twist::REG_SP_INDEX),
+                    eq_range(u, twist::REG_SP_INDEX, v + 1, a),
+                );
+                iw0[b] = mul(e, mul(add(1, ((twist::REG_SP_INDEX >> v) & 1) as u128), cw));
+                iw1[b] = mul(e, cw);
+            }
+        }
+        (Iota0::Words { .. }, Some(words)) => {
+            // eq(rho_{<v}, k_{<v}) per word: incremental across rounds is the
+            // caller's job; here we recompute per word (O(v) each — W·a per
+            // round, negligible against the kernel matrix).
+            for &(k, cw) in words.entries.iter() {
+                let lo = eqv(rho, k);
+                let l0 = mul(lo, add(1, ((k >> v) & 1) as u128));
+                let l1 = lo;
+                if l0 == 0 && l1 == 0 {
+                    continue;
+                }
+                for (b, &u) in r_vals.iter().enumerate() {
+                    let e = eq_range(u, k, v + 1, a);
+                    if e == 0 {
+                        continue;
+                    }
+                    iw0[b] = add(iw0[b], mul(e, mul(l0, cw)));
+                    iw1[b] = add(iw1[b], mul(e, mul(l1, cw)));
+                }
+            }
+        }
+        (Iota0::Words { .. }, None) => unreachable!("IotaWords::new mismatch"),
+    }
+    (iw0, iw1)
+}
+
+/// Bucket a usize key stream into dense indices (order of first appearance).
+fn intern_buckets(keys: &[usize]) -> (Vec<usize>, Vec<usize>) {
+    let mut map = std::collections::HashMap::with_capacity(keys.len());
+    let mut bkt = Vec::with_capacity(keys.len());
+    let mut vals = Vec::new();
+    for &k in keys {
+        let next = vals.len();
+        let idx = *map.entry(k).or_insert(next);
+        if idx == next {
+            vals.push(k);
+        }
+        bkt.push(idx);
+    }
+    (bkt, vals)
 }
 
 /// Round message from per-sample-point sums at the declared degree.
@@ -360,33 +449,111 @@ fn sparse_kv(
     let deg_k = d + 1; // declared (expanded windows): d comps + V
     let deg_j = d + 2; // eq + d comps + V
     let pts: Vec<K> = (0..=deg_k.max(deg_j)).map(sample_point).collect();
-    // ---- k rounds ----
+    // ---- k rounds (restructured: the per-row summand is affine in the
+    // round-variable sample point X — every X-dependence is a (1+X+bit)
+    // factor — so we accumulate coefficient triples (c0,c1,c2) over rows
+    // and evaluate at the sample points at the end; the Vs coupling
+    // sum_{j'<j} eq(m_j, wa[j'])·incw[j'] is evaluated through buckets of
+    // DISTINCT read/write addresses with a running prefix, identical
+    // field values at every sample point, so the round messages — and the
+    // transcript bytes — are unchanged) ----
+    let (r_bkt, r_vals) = intern_buckets(addrs);
+    let (w_bkt, w_vals) = intern_buckets(wa);
+    let r_n = r_vals.len();
+    let w_n = w_vals.len();
+    let iow = IotaWords::new(iota0);
+    // pull (query scans write buckets) when D <= R, else push (writes fan
+    // out to read buckets); both are exact prefix evaluations.
+    let pull = w_n <= r_n;
+    // incremental eq prefixes over the bound coordinates: rlo[j] =
+    // eq(rho_{<v}, addrs[j]_{<v}), wlo[j] = eq(rho_{<v}, wa[j]_{<v}).
+    let mut rlo: Vec<K> = vec![1; t];
+    let mut wlo: Vec<K> = vec![1; t];
     for v in 0..a {
-        let mut ys = vec![0u128; deg_k + 1];
+        // kernel matrix: eh[b_r * w_n + b_w] = eq(u_{>v}, y_{>v})
+        let mut eh = vec![0u128; r_n * w_n];
+        for (bi, &u) in r_vals.iter().enumerate() {
+            for (bj, &y) in w_vals.iter().enumerate() {
+                eh[bi * w_n + bj] = eq_range(u, y, v + 1, a);
+            }
+        }
+        if std::env::var("MAGNETAR_KV_DEBUG").is_ok() {
+            eprintln!("KVDBG a={a} n={n} v={v} r_n={r_n} w_n={w_n} pull={pull}");
+        }
+        let (iw0, iw1) = iota0_affine(iota0, &iow, &r_vals, &rho, v, a);
+        let mut p0 = vec![0u128; w_n];
+        let mut p1 = vec![0u128; w_n];
+        let mut pend0 = vec![0u128; r_n];
+        let mut pend1 = vec![0u128; r_n];
+        let mut c0: K = 0;
+        let mut c1: K = 0;
+        let mut c2: K = 0;
         for j in 0..t {
-            let aj = addrs[j];
-            let soft = eqv(&rho, aj);
-            let base = mul(eqj[j], soft);
-            let selx = |x: K| add(add(1, x), ((aj >> v) & 1) as u128);
-            let mut m = rho.clone();
-            m.push(0);
-            for t2 in (v + 1)..a {
-                m.push(((aj >> t2) & 1) as u128);
-            }
-            for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
-                m[v] = x;
-                let vs = vs_at(iota0, wa, incw, &m, j);
-                let mut term = mul(mul(base, selx(x)), vs);
-                if let Some(w2) = second {
-                    term = add(term, mul(mul(base, selx(x)), w2[j]));
+            // query: Vs(m_j, j) = Î0(m_j) ⊕ Σ_{j'<j} eq(m_j, wa[j'])·incw[j']
+            let b = r_bkt[j];
+            let (q0, q1) = if pull {
+                let mut a0: K = 0;
+                let mut a1: K = 0;
+                let row = &eh[b * w_n..b * w_n + w_n];
+                for bj in 0..w_n {
+                    if p0[bj] == 0 && p1[bj] == 0 {
+                        continue;
+                    }
+                    a0 = add(a0, mul(row[bj], p0[bj]));
+                    a1 = add(a1, mul(row[bj], p1[bj]));
                 }
-                ys[pi] = add(ys[pi], term);
+                (a0, a1)
+            } else {
+                // push mode: pend[b] accumulates ALL inserts so far whose
+                // kernel against bucket b is nonzero — a prefix query must
+                // see every write before j, so it reads WITHOUT consuming.
+                (pend0[b], pend1[b])
+            };
+            let vs0 = add(iw0[b], q0);
+            let vs1 = add(iw1[b], q1);
+            let base = mul(eqj[j], rlo[j]);
+            let b0 = mul(base, add(1, ((addrs[j] >> v) & 1) as u128));
+            let b1 = base;
+            c0 = add(c0, mul(b0, vs0));
+            c1 = add(c1, add(mul(b0, vs1), mul(b1, vs0)));
+            c2 = add(c2, mul(b1, vs1));
+            if let Some(w2) = second {
+                c0 = add(c0, mul(b0, w2[j]));
+                c1 = add(c1, mul(b1, w2[j]));
             }
+            // insert write j (feeds queries at rows > j only)
+            let yb = w_bkt[j];
+            let wbase = wlo[j];
+            let e0 = mul(wbase, mul(add(1, ((wa[j] >> v) & 1) as u128), incw[j]));
+            let e1 = mul(wbase, incw[j]);
+            if pull {
+                p0[yb] = add(p0[yb], e0);
+                p1[yb] = add(p1[yb], e1);
+            } else {
+                for bi in 0..r_n {
+                    let e = eh[bi * w_n + yb];
+                    if e == 0 {
+                        continue;
+                    }
+                    pend0[bi] = add(pend0[bi], mul(e, e0));
+                    pend1[bi] = add(pend1[bi], mul(e, e1));
+                }
+            }
+        }
+        let mut ys = vec![0u128; deg_k + 1];
+        for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
+            ys[pi] = add(add(c0, mul(x, c1)), mul(mul(x, x), c2));
         }
         let msg = round_from_ys(&ys);
         let r = round_io(tr, dtag, &msg);
         rounds.push(RoundMsg(msg));
         rho.push(r);
+        // extend the incremental prefixes with coordinate v
+        let rv = rho[v];
+        for j in 0..t {
+            rlo[j] = mul(rlo[j], add(add(1, rv), ((addrs[j] >> v) & 1) as u128));
+            wlo[j] = mul(wlo[j], add(add(1, rv), ((wa[j] >> v) & 1) as u128));
+        }
     }
     // ---- j rounds: fold (eq, d comps, Vs[, W2]) separately ----
     let rho_k = rho[..a].to_vec();
@@ -397,9 +564,15 @@ fn sparse_kv(
             (0..t).map(|j| eqv(ch, (addrs[j] >> (i * w)) & ((1 << w) - 1))).collect()
         })
         .collect();
-    let mut vsf: Vec<K> = (0..t)
-        .map(|j| vs_at(iota0, wa, incw, &rho_k, j))
-        .collect();
+    // Vs at the fixed point rho_k is a plain prefix scan (m is
+    // j-independent here): one O(T·a) pass, Î0 evaluated once.
+    let iota_const = iota0.eval(&rho_k);
+    let mut vsf: Vec<K> = Vec::with_capacity(t);
+    let mut running: K = 0;
+    for j in 0..t {
+        vsf.push(add(iota_const, running));
+        running = add(running, mul(eqv(&rho_k, wa[j]), incw[j]));
+    }
     let mut w2f = second.map(|s| s.to_vec());
     for _ in 0..n {
         let mut ys = vec![0u128; deg_j + 1];
@@ -477,24 +650,33 @@ fn sparse_i1(
     let pts: Vec<K> = (0..=deg_k.max(deg_j)).map(sample_point).collect();
     for v in 0..a {
         let mut ys = vec![0u128; deg_k + 1];
+        // j-independent bound-eq product for the first v coordinates.
+        let mut bpre: K = 1;
+        for t2 in 0..v {
+            bpre = mul(bpre, add(add(1, r_k[t2]), rho[t2]));
+        }
+        let mut c0: K = 0;
+        let mut c1: K = 0;
+        let mut c2: K = 0;
         for j in 0..t {
             let aj = wa[j];
             // bound selectors, the BOUND eq-weight slots (1+r_t+ρ_t), and the
             // UNBOUND coordinates' eq(r_k, ·) evaluation at the selected address.
             let mut soft = eqv(&rho, aj);
-            for t2 in 0..v {
-                soft = mul(soft, add(add(1, r_k[t2]), rho[t2]));
-            }
             for t2 in (v + 1)..a {
                 soft = mul(soft, add(add(1, r_k[t2]), ((aj >> t2) & 1) as u128));
             }
             let gw = mul(g[j], incw[j]);
-            for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
-                // (1 + r_k[v] + X)·(1 + X + A_v)
-                let f1 = add(add(1, r_k[v]), x);
-                let f2 = add(add(1, x), ((aj >> v) & 1) as u128);
-                ys[pi] = add(ys[pi], mul(mul(gw, soft), mul(f1, f2)));
-            }
+            let s = mul(mul(gw, soft), bpre);
+            // (1 + r_k[v] + X)·(1 + X + A_v) = α + X·β + X²
+            let a1 = add(1, r_k[v]);
+            let b1v = add(1, ((aj >> v) & 1) as u128);
+            c0 = add(c0, mul(s, mul(a1, b1v)));
+            c1 = add(c1, mul(s, add(a1, b1v)));
+            c2 = add(c2, s);
+        }
+        for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
+            ys[pi] = add(add(c0, mul(x, c1)), mul(mul(x, x), c2));
         }
         let msg = round_from_ys(&ys);
         let r = round_io(tr, dtag, &msg);
@@ -582,29 +764,35 @@ fn sparse_bitbind(
     let _ = gpre;
     for v in 0..a {
         let mut ys = vec![0u128; deg_k + 1];
+        let mut c0: K = 0;
+        let mut c1: K = 0;
+        let mut c2: K = 0;
         for j in 0..t {
             let aj = addrs[j];
             let soft = eqv(&rho, aj);
             let base = mul(eqj[j], soft);
-            let selx = |x: K| add(add(1, x), ((aj >> v) & 1) as u128);
-            // Ŵ at the mixed point (rho, X, A_{>v}): Σ_t γ_t·m_t
-            let what = |x: K| -> K {
-                let mut acc: K = 0;
-                for (t2, &g) in gamma.iter().enumerate() {
-                    let m_bit = if t2 < v {
-                        rho[t2]
-                    } else if t2 == v {
-                        x
-                    } else {
-                        ((aj >> t2) & 1) as u128
-                    };
-                    acc = add(acc, mul(g, m_bit));
-                }
-                acc
-            };
-            for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
-                ys[pi] = add(ys[pi], mul(mul(base, selx(x)), what(x)));
+            // Ŵ at the mixed point (rho, X, A_{>v}) = Σ_t γ_t·m_t is affine
+            // in X (only coordinate v carries X): P + X·γ_v.
+            let mut psum: K = 0;
+            for (t2, &g) in gamma.iter().enumerate() {
+                let m_bit = if t2 < v {
+                    rho[t2]
+                } else if t2 > v {
+                    ((aj >> t2) & 1) as u128
+                } else {
+                    0
+                };
+                psum = add(psum, mul(g, m_bit));
             }
+            let gv = gamma[v];
+            let b0 = mul(base, add(1, ((aj >> v) & 1) as u128));
+            let b1 = base;
+            c0 = add(c0, mul(b0, psum));
+            c1 = add(c1, add(mul(b0, gv), mul(b1, psum)));
+            c2 = add(c2, mul(b1, gv));
+        }
+        for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
+            ys[pi] = add(add(c0, mul(x, c1)), mul(mul(x, x), c2));
         }
         let msg = round_from_ys(&ys);
         let r = round_io(tr, dtag, &msg);
