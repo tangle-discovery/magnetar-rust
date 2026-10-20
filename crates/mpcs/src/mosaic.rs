@@ -232,12 +232,16 @@ pub fn lift_claim(layout: &MosaicLayout, i: usize, r_i: &[F256]) -> Vec<F256> {
 /// in claim order, one worker batch per group of blocks, += sequenced
 /// within each block — bit-identical to the serial fill for any thread
 /// count (writes never cross block boundaries; field addition is XOR).
+/// REFERENCE materialized path (see `fill_h_block`).
+#[allow(dead_code)]
 fn h_table(
     layout: &MosaicLayout,
     claims: &[(usize, Vec<F256>, F256)],
     alphas: &[F256],
 ) -> Vec<F256> {
+    crate::commit::batch_rmark("batch:h alloc");
     let mut h = vec![F256::ZERO; 1usize << layout.l()];
+    crate::commit::batch_rmark("batch:h zeroed");
     // claim indices grouped by component, preserving claim order
     let mut by_comp: Vec<Vec<usize>> = vec![Vec::new(); layout.n_components()];
     for (ci, (i, _, _)) in claims.iter().enumerate() {
@@ -285,11 +289,18 @@ fn h_table(
             });
         }
     });
+    crate::commit::batch_rmark("batch:h filled");
     h
 }
 
 /// Fill ONE component block: the ordered XOR of its claims' alpha_i * eq
 /// tables (identical values to the serial claim loop for that block).
+///
+/// REFERENCE materialized path: no longer used by `prove_batch` (which runs
+/// the memory-bounded `blockwise_batch`); kept as the bit-identity oracle for
+/// `blockwise_matches_materialized` and the h(r_G) equivalence check in
+/// `batch_roundtrip_and_tamper`.
+#[allow(dead_code)]
 fn fill_h_block(
     view: &mut [F256],
     layout: &MosaicLayout,
@@ -334,6 +345,453 @@ fn validate_claims(
     Ok(())
 }
 
+// ---------------- blockwise (memory-bounded) batch sum-check ----------------
+//
+// The degree-2 sum-check of sum_x h(x)*Ghat(x) run WITHOUT materializing h or
+// any full-cube table. Both sides decompose over the layout's disjoint
+// component blocks, and h is kept in closed form per claim:
+//
+//   h_m,k(w) = R_m(k) * eq(p_m[k..], w_rem)   with the FULL claim point
+//   p_m = (r_m, suffix bits of m's component), restricted to w inside m's
+//   (compressed) component block, where
+//   R_m(k) = alpha_m * prod_{j<k} (1 + p_m[j] + c_j)   (char 2: eq(a,b) =
+//   1+a+b, so binding eq at challenge c scales by exactly this factor).
+//
+// Ghat is kept as per-component bound tables (round 0/1 straight off the
+// shared bit table, from round 2 one Vec<F256> per still-active component,
+// total sum_i 2^{l_i-k} entries — halving every round). When a component's
+// table exhausts to a single entry its scalar is FOLDED into whichever
+// surviving table covers its (compressed) position — or into a small sparse
+// `ext` list in the zero gap. Folding is exact: binding a table with a value
+// xored in at position p moves that value to p>>1 scaled by (1 + (p&1) + r),
+// which is precisely the scalar's own dense-bind update, so the folded
+// tables are always the DENSE bound-G table restricted to the blocks.
+//
+// Round messages are XORs of per-(component, claim) partial sums, each
+// computed with the same value formulas as the materialized engine
+// (`sumcheck2_prove_bits_a` over `h_table`), so every coefficient, challenge
+// and the terminal v_G are bit-identical to it (pinned by
+// `blockwise_matches_materialized`).
+
+/// Factorized eq: E(j) = eq(point, j) as lo[j & mask] * hi[j >> t] (small
+/// points keep a single table). Memory 2^ceil(m/2) entries instead of 2^m.
+struct EqFac {
+    lo: Vec<F256>,
+    hi: Vec<F256>,
+    t: usize,
+}
+
+impl EqFac {
+    fn new(point: &[F256]) -> EqFac {
+        let m = point.len();
+        if m <= 14 {
+            return EqFac {
+                lo: eq_table256(point),
+                hi: vec![F256::ONE],
+                t: m,
+            };
+        }
+        let t = m / 2;
+        EqFac {
+            lo: eq_table256(&point[..t]),
+            hi: eq_table256(&point[t..]),
+            t,
+        }
+    }
+
+    #[inline]
+    fn at(&self, j: usize) -> F256 {
+        if self.hi.len() == 1 {
+            self.lo[j]
+        } else {
+            self.lo[j & ((1usize << self.t) - 1)].mul(self.hi[j >> self.t])
+        }
+    }
+}
+
+/// bind of a {0,1} pair given as bits (mask form, no field mul on the bit
+/// side): f(g0, g1; r) = g0 + (g1 + g0)*r.
+#[inline]
+fn bind2_bits(g0: u8, g1: u8, r: &F256) -> F256 {
+    let a0 = (g0 & 1) as u128;
+    let d = a0 ^ (g1 & 1) as u128;
+    let m = 0u128.wrapping_sub(d);
+    F256 {
+        lo: mfield::K(a0 ^ (m & r.lo.0)),
+        hi: mfield::K(m & r.hi.0),
+    }
+}
+
+#[inline]
+fn bit_f256(b: u64) -> F256 {
+    F256 {
+        lo: mfield::K((b & 1) as u128),
+        hi: mfield::K::ZERO,
+    }
+}
+
+/// Sparse dense-gap values: (position in the current compressed index space,
+/// value). Positions halve (and values rescale) every round.
+#[derive(Clone, Debug)]
+struct ExtVal {
+    pos: usize,
+    val: F256,
+}
+
+fn blockwise_batch(
+    t: &mut Transcript,
+    dom_tag: u32,
+    layout: &MosaicLayout,
+    g_bits: &[u8],
+    claims: &[(usize, Vec<F256>, F256)],
+    alphas: &[F256],
+) -> (Vec<[F256; 3]>, Vec<F256>, F256) {
+    use std::sync::Mutex;
+
+    let l = layout.l();
+    let ncomp = layout.n_components();
+    let log_len = |i: usize| layout.log_len(i);
+    let suffix = |i: usize| layout.suffix(i);
+    let base = |i: usize| layout.block_start(i);
+
+    // claims grouped by component (claim order preserved)
+    let mut by_comp: Vec<Vec<usize>> = vec![Vec::new(); ncomp];
+    for (ci, &(i, _, _)) in claims.iter().enumerate() {
+        by_comp[i].push(ci);
+    }
+    // per-claim running scalar R_m(k) = alpha_m * prod_{j<k}(1 + p_m[j] + c_j)
+    let mut rscal: Vec<F256> = alphas.to_vec();
+    // per-component bound tables from round 2 on: Some(T) iff log_len(i) > k
+    // and k >= 2 (rounds 0/1 read g_bits directly).
+    let mut tabs: Vec<Option<Vec<F256>>> = vec![None; ncomp];
+    // exhausted-component scalars living outside every active table
+    let mut ext: Vec<ExtVal> = Vec::new();
+
+    let mut ext_insert = |ext: &mut Vec<ExtVal>, pos: usize, val: F256| {
+        if val == F256::ZERO {
+            return;
+        }
+        for e in ext.iter_mut() {
+            if e.pos == pos {
+                e.val = e.val.add(val);
+                return;
+            }
+        }
+        ext.push(ExtVal { pos, val });
+    };
+    // components of log-len 0 are exhausted from the start
+    for i in 0..ncomp {
+        if log_len(i) == 0 {
+            let g = bit_f256(g_bits[base(i)] as u64);
+            ext_insert(&mut ext, suffix(i) as usize, g);
+        }
+    }
+
+    // dense bound-G lookup at round k (used by the exhausted-h terms; active
+    // blocks cover disjoint compressed ranges, so at most one table matches).
+    let query_dense = |k: usize, w: usize, tabs: &Vec<Option<Vec<F256>>>, ext: &Vec<ExtVal>, c0: F256| -> F256 {
+        let mut v = F256::ZERO;
+        for i in 0..ncomp {
+            if log_len(i) > k {
+                let b = (suffix(i) << (log_len(i) - k)) as usize;
+                let len = 1usize << (log_len(i) - k);
+                if w >= b && w < b + len {
+                    v = match k {
+                        0 => bit_f256(g_bits[w] as u64),
+                        1 => bind2_bits(g_bits[2 * w], g_bits[2 * w + 1], &c0),
+                        _ => tabs[i].as_ref().expect("active table")[w - b],
+                    };
+                    break;
+                }
+            }
+        }
+        for e in ext.iter() {
+            if e.pos == w {
+                v = v.add(e.val);
+            }
+        }
+        v
+    };
+
+    let mut msgs: Vec<[F256; 3]> = Vec::with_capacity(l);
+    let mut chals: Vec<F256> = Vec::with_capacity(l);
+
+    // Pair-range parallel splitter: scoped threads over ceil(n/thr) chunks
+    // with per-worker local accumulators combined by XOR (order-free,
+    // byte-identical for any thread count — same policy as the encode
+    // stages). Unlike commit::for_each_chunk_parallel this has no
+    // small-count inline guard: the batch's work list is a few hundred
+    // sub-chunks of heavy work, which MUST split.
+    let par_pairs =
+        |nsub: usize, f: &(dyn Fn(usize, usize, &mut [F256; 3]) + Sync)| -> [F256; 3] {
+        let threads = crate::commit::worker_count_pub(nsub);
+        if threads <= 1 || nsub == 0 {
+            let mut local = [F256::ZERO, F256::ZERO, F256::ZERO];
+            if nsub > 0 {
+                f(0, nsub, &mut local);
+            }
+            return local;
+        }
+        let chunk = nsub.div_ceil(threads);
+        let ranges: Vec<(usize, usize)> = (0..threads)
+            .map(|t| (t * chunk, ((t + 1) * chunk).min(nsub)))
+            .filter(|&(s, e)| s < e)
+            .collect();
+        let mut results: Vec<[F256; 3]> = vec![[F256::ZERO; 3]; ranges.len()];
+        std::thread::scope(|s| {
+            for ((&(st, en), res)) in ranges.iter().zip(results.iter_mut()) {
+                let f = f;
+                s.spawn(move || f(st, en, res));
+            }
+        });
+        let mut total = [F256::ZERO, F256::ZERO, F256::ZERO];
+        for r in &results {
+            for z in 0..3 {
+                total[z] = total[z].add(r[z]);
+            }
+        }
+        total
+    };
+    // work granularity: sub-chunks of (component, claim) pair ranges
+    const PAIR_CHUNK: usize = 1 << 19;
+
+    for k in 0..l {
+        crate::commit::batch_rmark(&format!("bw:r{k} start"));
+        // ---- round message: c = [c0, c1, c2] ----
+        let c0v = chals.first().copied().unwrap_or(F256::ZERO);
+        let mut c = {
+            // sub-chunked (component, claim, j0, j1) work items over ACTIVE
+            // components' claims, largest-first for load balance.
+            let mut subs: Vec<(usize, usize, usize, usize)> = Vec::new();
+            for i in 0..ncomp {
+                if log_len(i) > k {
+                    let npairs = 1usize << (log_len(i) - k - 1);
+                    for &m in &by_comp[i] {
+                        let mut j0 = 0usize;
+                        while j0 < npairs {
+                            let j1 = (j0 + PAIR_CHUNK).min(npairs);
+                            subs.push((i, m, j0, j1));
+                            j0 = j1;
+                        }
+                    }
+                }
+            }
+            subs.sort_by_key(|&(i, _, _, _)| std::cmp::Reverse(1usize << (log_len(i) - k)));
+            let nsub = subs.len();
+            par_pairs(nsub, &|s, e, local| {
+                for wi in s..e {
+                    let (i, m, jstart, jend) = subs[wi];
+                    let li = log_len(i);
+                    let b = base(i);
+                    let r_m = &claims[m].1;
+                    let rk = r_m[k];
+                    let ef = EqFac::new(&r_m[k + 1..li]);
+                    // per-claim raw-limb accumulators
+                    let (mut t0, mut t1, mut t2) = ((0u128, 0u128), (0u128, 0u128), (0u128, 0u128));
+                    match k {
+                        0 => {
+                            // G as bits: products are masked XORs (values exact)
+                            for j in jstart..jend {
+                                let e = ef.at(j);
+                                let gb0 = g_bits[b + 2 * j] & 1;
+                                let gb1 = g_bits[b + 2 * j + 1] & 1;
+                                let m0 = 0u128.wrapping_sub(gb0 as u128);
+                                let m1 = 0u128.wrapping_sub(gb1 as u128);
+                                let md = 0u128.wrapping_sub((gb0 ^ gb1) as u128);
+                                t0.0 ^= m0 & e.lo.0;
+                                t0.1 ^= m0 & e.hi.0;
+                                t1.0 ^= m1 & e.lo.0;
+                                t1.1 ^= m1 & e.hi.0;
+                                t2.0 ^= md & e.lo.0;
+                                t2.1 ^= md & e.hi.0;
+                            }
+                        }
+                        1 => {
+                            // G bound once, read from the bit table in quads
+                            for j in jstart..jend {
+                                let a0 = bind2_bits(g_bits[b + 4 * j], g_bits[b + 4 * j + 1], &c0v);
+                                let a1 = bind2_bits(g_bits[b + 4 * j + 2], g_bits[b + 4 * j + 3], &c0v);
+                                let e = ef.at(j);
+                                let p0 = a0.mul(e);
+                                let p1 = a1.mul(e);
+                                let p2 = a0.add(a1).mul(e);
+                                t0.0 ^= p0.lo.0;
+                                t0.1 ^= p0.hi.0;
+                                t1.0 ^= p1.lo.0;
+                                t1.1 ^= p1.hi.0;
+                                t2.0 ^= p2.lo.0;
+                                t2.1 ^= p2.hi.0;
+                            }
+                        }
+                        _ => {
+                            let tab = tabs[i].as_ref().expect("active table");
+                            debug_assert_eq!(tab.len(), 2 * (1usize << (li - k - 1)));
+                            for j in jstart..jend {
+                                let a0 = tab[2 * j];
+                                let a1 = tab[2 * j + 1];
+                                let e = ef.at(j);
+                                let p0 = a0.mul(e);
+                                let p1 = a1.mul(e);
+                                let p2 = a0.add(a1).mul(e);
+                                t0.0 ^= p0.lo.0;
+                                t0.1 ^= p0.hi.0;
+                                t1.0 ^= p1.lo.0;
+                                t1.1 ^= p1.hi.0;
+                                t2.0 ^= p2.lo.0;
+                                t2.1 ^= p2.hi.0;
+                            }
+                        }
+                    }
+                    let tk = F256 {
+                        lo: mfield::K(t0.0),
+                        hi: mfield::K(t0.1),
+                    };
+                    let uk = F256 {
+                        lo: mfield::K(t1.0),
+                        hi: mfield::K(t1.1),
+                    };
+                    let vk = F256 {
+                        lo: mfield::K(t2.0),
+                        hi: mfield::K(t2.1),
+                    };
+                    // scale: c0 ^= R(1+rk)t; c2 ^= R v; c1 ^= R rk u + c0 + c2
+                    let rscal_m = rscal[m];
+                    let cc0 = rscal_m.mul(rk.add(F256::ONE)).mul(tk);
+                    let cc2 = rscal_m.mul(vk);
+                    let cc1 = rscal_m.mul(rk).mul(uk).add(cc0).add(cc2);
+                    local[0] = local[0].add(cc0);
+                    local[1] = local[1].add(cc1);
+                    local[2] = local[2].add(cc2);
+                }
+            })
+        };
+
+        // exhausted components' h terms: h_m(k) = R_m(k) exactly at the
+        // compressed suffix position; pair against the dense a-values there.
+        for i in 0..ncomp {
+            if log_len(i) <= k {
+                let mut h = F256::ZERO;
+                for &m in &by_comp[i] {
+                    h = h.add(rscal[m]);
+                }
+                if h == F256::ZERO {
+                    continue;
+                }
+                let pos = (suffix(i) >> (k - log_len(i))) as usize;
+                let pair = pos >> 1;
+                let sigma = pos & 1;
+                let a0 = query_dense(k, 2 * pair, &tabs, &ext, c0v);
+                let a1 = query_dense(k, 2 * pair + 1, &tabs, &ext, c0v);
+                let da = a0.add(a1);
+                if sigma == 0 {
+                    c[0] = c[0].add(a0.mul(h));
+                    c[1] = c[1].add(a1.mul(h));
+                } else {
+                    c[1] = c[1].add(a0.mul(h));
+                }
+                c[2] = c[2].add(da.mul(h));
+            }
+        }
+
+        crate::ringswitch::absorb_f256s(t, dom_tag, &c);
+        let r = t.challenge_field256(dom_tag);
+        msgs.push(c);
+        chals.push(r);
+
+        // ---- advance state k -> k+1 ----
+        // claim scalars: R_m *= (1 + p_m[k] + r)
+        for (m, &(i, ref pt, _)) in claims.iter().enumerate() {
+            let li = log_len(i);
+            let p = if k < li {
+                pt[k]
+            } else {
+                bit_f256(suffix(i) >> (k - li))
+            };
+            rscal[m] = rscal[m].mul(p.add(r).add(F256::ONE));
+        }
+        // ext halving: (p, v) -> (p>>1, v * (1 + (p&1) + r))
+        for e in ext.iter_mut() {
+            let low = e.pos & 1;
+            e.val = e.val.mul(bit_f256(low as u64).add(r).add(F256::ONE));
+            e.pos >>= 1;
+        }
+        // per-component transitions
+        for i in 0..ncomp {
+            let li = log_len(i);
+            if li > k + 1 {
+                if k + 1 == 2 {
+                    // materialize the double-bound table straight off the bits
+                    let b = base(i);
+                    let n = 1usize << (li - 2);
+                    let mut tab = vec![F256::ZERO; n];
+                    crate::commit::for_each_chunk_mut_parallel(&mut tab, |start, end, out| {
+                        for (w, slot) in (start..end).zip(out.iter_mut()) {
+                            let g = b + 4 * w;
+                            let v1 = bind2_bits(g_bits[g], g_bits[g + 1], &c0v);
+                            let v2 = bind2_bits(g_bits[g + 2], g_bits[g + 3], &c0v);
+                            *slot = v1.add(v2.add(v1).mul(r));
+                        }
+                    });
+                    tabs[i] = Some(tab);
+                } else if k >= 2 {
+                    // out-of-place bind into a fresh half-size Vec (parallel)
+                    let old = tabs[i].take().expect("active table");
+                    let mut next = vec![F256::ZERO; old.len() / 2];
+                    crate::ringswitch::mle_bind_into(&old, &mut next, r);
+                    tabs[i] = Some(next);
+                }
+            } else if li == k + 1 {
+                // exhausting now: final scalar, fold into a covering table
+                // or the sparse ext list
+                let b = base(i);
+                let (g, pos) = match li {
+                    1 => (bind2_bits(g_bits[b], g_bits[b + 1], &r), suffix(i) as usize),
+                    2 => {
+                        let v1 = bind2_bits(g_bits[b], g_bits[b + 1], &c0v);
+                        let v2 = bind2_bits(g_bits[b + 2], g_bits[b + 3], &c0v);
+                        (v1.add(v2.add(v1).mul(r)), suffix(i) as usize)
+                    }
+                    _ => {
+                        let old = tabs[i].take().expect("active table");
+                        debug_assert_eq!(old.len(), 2);
+                        (
+                            old[0].add(old[1].add(old[0]).mul(r)),
+                            suffix(i) as usize,
+                        )
+                    }
+                };
+                // fold into a surviving covering table, else ext
+                let mut folded = false;
+                for j2 in 0..ncomp {
+                    if log_len(j2) > k + 1 && k + 1 >= 2 {
+                        let bj = (suffix(j2) << (log_len(j2) - k - 1)) as usize;
+                        let lenj = 1usize << (log_len(j2) - k - 1);
+                        if pos >= bj && pos < bj + lenj {
+                            if let Some(tab) = tabs[j2].as_mut() {
+                                tab[pos - bj] = tab[pos - bj].add(g);
+                                folded = true;
+                            }
+                            break;
+                        }
+                    }
+                }
+                if !folded {
+                    ext_insert(&mut ext, pos, g);
+                }
+            }
+        }
+        crate::commit::batch_rmark(&format!("bw:r{k} end"));
+    }
+
+    // terminal: everything has folded into ext (positions all 0)
+    let mut v_G = F256::ZERO;
+    for e in &ext {
+        debug_assert_eq!(e.pos, 0);
+        v_G = v_G.add(e.val);
+    }
+    (msgs, chals, v_G)
+}
+
 /// Batch prover output: the terminal point r_G, the claimed Ghat(r_G) = v_G, and
 /// the l round messages (3 coefficients each).
 #[derive(Clone, Debug)]
@@ -367,11 +825,25 @@ pub fn prove_batch(
         }
         let cb = cl.canonical_bytes();
         eprintln!("PBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}", claims.len(), cb[0], cb[1], cb[2], cb[3]);
+        let mut per_comp = vec![0usize; layout.n_components()];
+        let mut claim_weight: u128 = 0;
+        for &(i, _, _) in claims.iter() {
+            per_comp[i] += 1;
+            claim_weight += 1u128 << layout.log_len(i);
+        }
+        let tot: u128 = (0..layout.n_components()).map(|i| 1u128 << layout.log_len(i)).sum();
+        eprintln!(
+            "PBATCH geom l={} comps={} sum_2^li={} claims_weight={} claims_per_comp(max/sum)={}/{}",
+            layout.l(),
+            layout.n_components(),
+            tot,
+            claim_weight,
+            per_comp.iter().copied().max().unwrap_or(0),
+            claims.len()
+        );
     }
-    let mut b = h_table(layout, claims, &alphas);
-    // a starts as the {0,1} table g_bits: the bit0 round runs mask-based.
     let (round_msgs, _chals, v_G) =
-        crate::ringswitch::sumcheck2_prove_bits_a(transcript, dom::MOSAIC, g_bits, &mut b);
+        blockwise_batch(transcript, dom::MOSAIC, layout, g_bits, claims, &alphas);
     BatchOutput { r_G: _chals, v_G, round_msgs }
 }
 
@@ -493,6 +965,129 @@ mod tests {
             t.absorb_u32(dom::MOSAIC, *i as u32);
             crate::ringswitch::absorb_f256s(t, dom::MOSAIC, r);
             t.absorb_field256(dom::MOSAIC, *v);
+        }
+    }
+
+    /// The blockwise engine is bit-identical to the materialized reference
+    /// (h_table + sumcheck2_prove_bits_a): identical round messages,
+    /// challenges and terminal v_G, across thread counts, mixed component
+    /// sizes (including the exhausting edge cases log-len 0/1/2), multiple
+    /// claims per component and claim-free components.
+    #[test]
+    fn blockwise_matches_materialized() {
+        use crate::commit::set_encode_threads;
+        let mut s = 0xB10C_5EED_u64;
+        let mut done = 0;
+        while done < 14 {
+            let ncomp = 3 + (splitmix(&mut s) as usize % 6);
+            let l = 9usize;
+            let comps: Vec<usize> = (0..ncomp)
+                .map(|_| (splitmix(&mut s) as usize % 5).min(4))
+                .collect();
+            let lay = match MosaicLayout::with_log_len(&comps, l) {
+                Ok(x) => x,
+                Err(_) => continue,
+            };
+            let tables: Vec<Vec<u8>> = comps
+                .iter()
+                .map(|&li| rand_bits(&mut s, 1usize << li))
+                .collect();
+            let refs: Vec<&[u8]> = tables.iter().map(|t| t.as_slice()).collect();
+            let g = build_g(&lay, &refs);
+
+            // 1-3 claims on most components, some left claim-free
+            let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
+            for (i, &li) in comps.iter().enumerate() {
+                let nc = (splitmix(&mut s) as usize % 4) % 3; // 0..=2
+                for _ in 0..nc {
+                    let r_i: Vec<F256> = if li == 0 {
+                        Vec::new()
+                    } else {
+                        (0..li).map(|_| rand_f256(&mut s)).collect()
+                    };
+                    let pk: Vec<K> = tables[i].iter().map(|&b| K((b & 1) as u128)).collect();
+                    let v_i = if li == 0 {
+                        F256 {
+                            lo: mfield::K((tables[i][0] & 1) as u128),
+                            hi: mfield::K::ZERO,
+                        }
+                    } else {
+                        mpoly::mle_eval256(&pk, &r_i)
+                    };
+                    claims.push((i, r_i, v_i));
+                }
+            }
+            if claims.is_empty() {
+                continue;
+            }
+            done += 1;
+
+            for &nthreads in &[1usize, 3, 8] {
+                set_encode_threads(nthreads);
+                let mut tp = Transcript::new("bw-mat");
+                absorb_statement(&mut tp, &claims);
+                let out_new = prove_batch(&mut tp, &lay, &g, &claims);
+
+                let mut tr = Transcript::new("bw-mat");
+                absorb_statement(&mut tr, &claims);
+                let alphas: Vec<F256> = claims
+                    .iter()
+                    .map(|_| tr.challenge_field256(dom::MOSAIC))
+                    .collect();
+                let mut h = h_table(&lay, &claims, &alphas);
+                let (msgs, chals, v_G) =
+                    crate::ringswitch::sumcheck2_prove_bits_a(&mut tr, dom::MOSAIC, &g, &mut h);
+                assert_eq!(out_new.round_msgs, msgs, "msgs inst {done} threads {nthreads}");
+                assert_eq!(out_new.r_G, chals, "chals inst {done} threads {nthreads}");
+                assert_eq!(out_new.v_G, v_G, "v_G inst {done} threads {nthreads}");
+
+                // and the whole thing still verifies
+                let mut tv = Transcript::new("bw-mat");
+                absorb_statement(&mut tv, &claims);
+                assert!(
+                    verify_batch(&mut tv, &lay, &claims, &out_new.round_msgs, out_new.v_G).is_ok(),
+                    "verify inst {done} threads {nthreads}"
+                );
+            }
+        }
+        set_encode_threads(0);
+    }
+
+    /// EqFac (the factorized eq oracle of the blockwise engine) equals the
+    /// full eq table entry-for-entry, including the factorized regime.
+    #[test]
+    fn eqfac_matches_eq_table() {
+        let mut s = 0xFAC_701_u64;
+        for &m in &[0usize, 1, 5, 13, 14, 15, 16, 17] {
+            let pt: Vec<F256> = (0..m).map(|_| rand_f256(&mut s)).collect();
+            let full = eq_table256(&pt);
+            let ef = EqFac::new(&pt);
+            if m <= 14 {
+                assert_eq!(ef.hi.len(), 1, "small point takes the single-table path");
+            } else {
+                assert!(ef.hi.len() > 1, "large point factorizes");
+            }
+            let n = full.len();
+            for j in 0..n {
+                assert_eq!(ef.at(j), full[j], "m={m} j={j}");
+            }
+        }
+        // factorized regime: check sampled j against the direct product
+        // (eq_table[j] = eq_points(pt, j-bits)); full tables are GiB here
+        for &m in &[20usize, 24, 25, 30] {
+            let pt: Vec<F256> = (0..m).map(|_| rand_f256(&mut s)).collect();
+            let ef = EqFac::new(&pt);
+            assert!(ef.hi.len() > 1);
+            let n = 1usize << m;
+            let stride = 1 + n / 8192;
+            let mut j = 0usize;
+            while j < n {
+                let jbits: Vec<F256> = (0..m)
+                    .map(|b| if (j >> b) & 1 == 1 { F256::ONE } else { F256::ZERO })
+                    .collect();
+                assert_eq!(ef.at(j), mpoly::eq_points256(&pt, &jbits), "m={m} j={j}");
+                j += stride;
+            }
         }
     }
 

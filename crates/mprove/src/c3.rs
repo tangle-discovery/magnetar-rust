@@ -267,7 +267,7 @@ pub fn prove_c3(
     input: &[u8; 32],
     budget: u64,
 ) -> Result<C3Proof, String> {
-    let sys = build_vs(prog, input, budget)?;
+    let mut sys = build_vs(prog, input, budget)?;
     tmark("build_vs");
     rmark("build_vs");
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
@@ -323,7 +323,7 @@ pub fn prove_c3(
         marith::layout::SegId::Rs2v.code(),
         marith::layout::SegId::Rdv.code(),
     ];
-    let regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
+    let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
     tmark("twist_regs");
     rmark("twist_regs");
     // ---- STAGE 3: TwistRam ----
@@ -341,9 +341,11 @@ pub fn prove_c3(
         prior_row_low: false,
     };
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
-    let ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
+    let mut ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
     tmark("twist_ram");
     rmark("twist_ram");
+    // w_mem's witness tables are folded; free before the tape/pcs stages
+    drop(w_mem);
     // ---- STAGE 4: TwistTape ----
     let tape_spec = layout
         .segs
@@ -354,7 +356,7 @@ pub fn prove_c3(
     let tape_base = tape_spec.base as usize;
     let tape_code = marith::layout::SegId::Tape.code();
     let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-    let tt = build_tape_tables(&w_bits, tape_base, &out, sys.log_t)?;
+    let mut tt = build_tape_tables(&w_bits, tape_base, &out, sys.log_t)?;
     rmark("tape_tables");
     let log_l2 = tt.log_l2;
     let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
@@ -363,6 +365,7 @@ pub fn prove_c3(
             .collect(),
     );
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
+    drop(tape_bits);
     tmark("tape");
     // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----
     // One synthetic cell: read at u sees m0 ^ incs[<u] = OFFS(u-1)
@@ -398,7 +401,7 @@ pub fn prove_c3(
         crate::memstages::AUX_OFFW,
         crate::memstages::AUX_OFFSW,
     ];
-    let scan = memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
+    let mut scan = memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
     tmark("scan");
 
     // ---- STAGE 5: TwistState ----
@@ -548,18 +551,27 @@ pub fn prove_c3(
     );
     tmark("assemble");
     // aux tables for the mosaic: tape components + regs/ram comp tables.
+    // Tables are MOVED (no clones): tt.bits and the stage aux fields are not
+    // read after this point.
     let lens = crate::memstages::tape_component_lens(sys.log_t, log_l2);
-    let mut extra: Vec<(u32, Vec<u8>)> = tt
-        .bits
-        .iter()
-        .cloned()
+    let mut extra: Vec<(u32, Vec<u8>)> = std::mem::take(&mut tt.bits)
+        .into_iter()
         .zip(lens.iter())
-        .map(|(b, (c, _))| (*c, (*b).clone()))
+        .map(|(b, (c, _))| {
+            (
+                *c,
+                std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
+            )
+        })
         .collect();
     extra.push((crate::memstages::AUX_OHF, ohf));
-    extra.extend(regs.aux.iter().cloned());
-    extra.extend(ram.aux.iter().cloned());
-    extra.extend(scan.aux.iter().cloned());
+    extra.extend(std::mem::take(&mut regs.aux));
+    extra.extend(std::mem::take(&mut ram.aux));
+    extra.extend(std::mem::take(&mut scan.aux));
+    let extra_lens: Vec<(u32, usize)> = extra
+        .iter()
+        .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
+        .collect();
     let mut stage_claims = asm.claims.clone();
     stage_claims.extend(scan.claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims.clone());
@@ -583,7 +595,16 @@ pub fn prove_c3(
         );
     }
     // ---- STAGE 9: PCS + openings ----
-    let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, &extra, &vs_claims, &stage_claims, &mut ts)?;
+    // Free the heavy pre-PCS artifacts first: the guest records and the
+    // trace rows (sys.w_rows/x_rows) are fully folded into the proof
+    // sections by now; w_bits is the last thing the pcs stage reads.
+    drop(records);
+    sys.w_rows.clear();
+    sys.w_rows.shrink_to_fit();
+    sys.x_rows.clear();
+    sys.x_rows.shrink_to_fit();
+    let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, extra, &vs_claims, &stage_claims, &mut ts)?;
+    drop(w_bits);
     tmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
     let (rom_open, _cm) = crate::pcs::open_bit_table_claims(
@@ -606,10 +627,6 @@ pub fn prove_c3(
     for e in ledger.entries() {
         let _ = e;
     }
-    let extra_lens: Vec<(u32, usize)> = extra
-        .iter()
-        .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
-        .collect();
     let rom_open_bytes = crate::pcs::bit_table_opening_to_bytes(&rom_open, rom_log - 7);
     let ram0_open_bytes = crate::pcs::bit_table_opening_to_bytes(&ram0_open, ram0_log - 7);
     let mut mosaic = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &extra_lens);

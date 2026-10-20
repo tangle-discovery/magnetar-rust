@@ -84,11 +84,12 @@ fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
 /// tape aux bit tables when given. One component per segment subcube
 /// (registry v2): subcube columns `[start, start+2^k)`; intra-segment
 /// padding bits (pinned segments only) are zero in the trace rows.
+/// The `extra` tables are MOVED into the components (no clone).
 pub fn g_components(
     w_bits: &[Vec<u8>],
     a_rom: u32,
     log_t: u32,
-    extra: &[(u32, Vec<u8>)], // (component code, bit table) appended after segments
+    mut extra: Vec<(u32, Vec<u8>)>,
 ) -> Result<(Vec<Vec<u8>>, Vec<u32>), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let q = 1usize << log_t;
@@ -99,7 +100,7 @@ pub fn g_components(
         ));
     }
     let scs = layout.seg_subcubes();
-    let mut comps = Vec::with_capacity(scs.len());
+    let mut comps = Vec::with_capacity(scs.len() + extra.len());
     for sc in &scs {
         let log_len = sc.log_len as usize;
         let base = sc.start as usize;
@@ -114,12 +115,12 @@ pub fn g_components(
         comps.push(bits);
     }
     let mut codes: Vec<u32> = scs.iter().map(|sc| sc.id.unwrap().code()).collect();
-    for (code, b) in extra {
+    for (code, b) in extra.drain(..) {
         if !b.len().is_power_of_two() || b.len() < 2 {
             return Err(format!("extra table {code} len {} not pow2", b.len()));
         }
-        comps.push(b.clone());
-        codes.push(*code);
+        comps.push(b);
+        codes.push(code);
     }
     Ok((comps, codes))
 }
@@ -228,18 +229,22 @@ pub struct PcsProof {
 
 /// Prover side. `ts` must be the SAME transcript object the VS stage used
 /// (stage order binding); the statement (cm_G + claims) is absorbed here.
+/// The `extra` mosaic tables are MOVED in (callers keep only their lengths).
 pub fn prove_pcs(
     w_bits: &[Vec<u8>],
     a_rom: u32,
     log_t: u32,
-    extra: &[(u32, Vec<u8>)],
+    extra: Vec<(u32, Vec<u8>)>,
     vs_claims: &[mpoly::VirtualClaim],
     stage_claims: &[(u32, Vec<F256>, F256)],
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
+    let lens: Vec<(u32, usize)> = extra
+        .iter()
+        .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
+        .collect();
     let (comps, codes) = g_components(w_bits, a_rom, log_t, extra)?;
     let comp_lens: Vec<usize> = comps.iter().map(|c| c.len().trailing_zeros() as usize).collect();
-    let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.len().trailing_zeros() as usize)).collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         // duplicate (code, rlen) pairs make code-based claim mapping ambiguous
@@ -388,7 +393,25 @@ pub fn prove_pcs(
         }
     }
     let g_bits = build_g(&ml, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
+    drop(comps); // the component tables are folded into g_bits; free before commit/batch
     crate::c3::tmark("pcs:build_g");
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        let mut hist = std::collections::BTreeMap::new();
+        for i in 0..ml.n_components() {
+            *hist.entry(ml.log_len(i)).or_insert(0usize) += 1;
+        }
+        let sum: u128 = (0..ml.n_components()).map(|i| 1u128 << ml.log_len(i)).sum();
+        eprintln!(
+            "GDBG geom l={} comps={} sum_2^li={} claims={} g_bits={}MiB h={}GiB hist={:?}",
+            l,
+            ml.n_components(),
+            sum,
+            claims.len(),
+            (1usize << l) / (1 << 20),
+            ((1usize << l) * 32) / (1 << 30),
+            hist
+        );
+    }
     let p_g = pack_bits(&g_bits);
     crate::c3::tmark("pcs:pack");
     if l < PACK_VARS + 1 {
@@ -408,8 +431,10 @@ pub fn prove_pcs(
     }
     let batch = mosaic_prove_batch(ts, &ml, &g_bits, &claims);
     crate::c3::tmark("pcs:batch");
+    crate::c3::rmark("pcs:batch");
     let (rs, r_eval, v_eval) =
         prove_ringswitch_with_eval(ts, &g_bits, &batch.r_G, batch.v_G);
+    drop(g_bits); // ringswitch was the last consumer of the bit table
     crate::c3::tmark("pcs:ringswitch");
     let mut prover = LigeritoProver::with_matrix(params, p_g, matrix);
     let lig = prover.open(ts, &r_eval, v_eval);
@@ -559,7 +584,7 @@ pub fn pcs_proof_from_bytes(
 /// Rebuild the packed table bits from a witness (debug oracle: used by tests
 /// and the ledger value replayer).
 pub fn packed_witness(w_bits: &[Vec<u8>], a_rom: u32, log_t: u32) -> Result<Vec<K>, String> {
-    let (comps, _) = g_components(w_bits, a_rom, log_t, &[])?;
+    let (comps, _) = g_components(w_bits, a_rom, log_t, Vec::new())?;
     let (ml, _, l) = mosaic_layout_for(a_rom, log_t, &[])?;
     let g_bits = build_g(&ml, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
     debug_assert_eq!(g_bits.len(), 1usize << l);

@@ -81,6 +81,28 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crate::rs::rs_extend;
 
+/// Crate-visible RSS mark (this run's speed program): MAGNETAR_RSS=1 prints
+/// VmRSS/VmHWM at the call site; zero cost when unset. For profiling the
+/// batch stage's large-table lifetimes.
+pub(crate) fn batch_rmark(label: &str) {
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let get = |key: &str| {
+            status
+                .lines()
+                .find(|l| l.starts_with(key))
+                .and_then(|l| l.split_whitespace().nth(1).map(|s| s.to_string()))
+                .unwrap_or_default()
+        };
+        eprintln!(
+            "[mpcs-rss] {:>28} VmRSS {} KiB VmHWM {} KiB",
+            label,
+            get("VmRSS:"),
+            get("VmHWM:")
+        );
+    }
+}
+
 /// 0 = auto (available_parallelism).
 static ENCODE_THREADS: AtomicUsize = AtomicUsize::new(0);
 

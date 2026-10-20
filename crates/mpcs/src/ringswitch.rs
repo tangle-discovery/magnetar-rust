@@ -445,6 +445,11 @@ pub(crate) fn bind_bits0(bits: &[u8], r: F256) -> Vec<F256> {
 /// The bound tables ping-pong through spare-capacity scratch (allocated
 /// once), as in [`sumcheck2_prove`]; values are bit-identical for any
 /// thread count.
+///
+/// REFERENCE materialized path: no longer used by mosaic::prove_batch
+/// (memory-bounded blockwise engine there); pinned as the bit-identity
+/// oracle by mosaic's `blockwise_matches_materialized`.
+#[allow(dead_code)]
 pub(crate) fn sumcheck2_prove_bits_a(
     t: &mut Transcript,
     dom_tag: u32,
@@ -467,6 +472,11 @@ pub(crate) fn sumcheck2_prove_bits_a(
     b_next.clear();
     mle_bind_into_spare(b, &mut b_next, r);
     std::mem::swap(b, &mut b_next);
+    crate::commit::batch_rmark(&format!(
+        "sc2:after r0 a={:e}",
+        a.len() as f64
+    ));
+    let mut round = 1usize;
     while a.len() > 1 {
         let c = round_poly2(&a, b);
         absorb_f256s(t, dom_tag, &c);
@@ -482,6 +492,16 @@ pub(crate) fn sumcheck2_prove_bits_a(
         std::mem::swap(b, &mut b_next);
         msgs.push(c);
         chals.push(r);
+        if round <= 2 || round % 8 == 0 || a.len() == 1 {
+            crate::commit::batch_rmark(&format!(
+                "sc2:r{round} a_len=2^{} a_cap=2^{} b_len=2^{} b_cap=2^{}",
+                a.len().trailing_zeros(),
+                a.capacity().trailing_zeros(),
+                b.len().trailing_zeros(),
+                b.capacity().trailing_zeros()
+            ));
+        }
+        round += 1;
     }
     debug_assert_eq!(a.len(), 1);
     (msgs, chals, a[0])
