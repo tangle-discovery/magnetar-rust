@@ -63,6 +63,62 @@ impl std::fmt::Display for WireError {
 }
 
 impl Vk {
+    /// C3 semantic gate (referee finding 3 @ rc7): range/consistency checks
+    /// on every vk field the verifier consumes downstream, so a corrupt key
+    /// is a clean Err instead of the Layout::new / params_for_log_len
+    /// asserts. `from_bytes` stays structural only (the flags=0 audit keys
+    /// share it); the C3 path calls this before touching layout/params.
+    pub fn check_c3(&self) -> Result<(), String> {
+        if self.flags & !1 != 0 {
+            return Err(format!("vk flags {:#x} has unknown bits", self.flags));
+        }
+        if self.security_bits != 120 {
+            return Err(format!(
+                "vk security_bits {} != 120 (the achieved ledger level)",
+                self.security_bits
+            ));
+        }
+        if !(1..=30).contains(&self.log_rows_rom) {
+            return Err(format!(
+                "vk log_rows_rom {} outside the micro-pc width sanity range 1..=30",
+                self.log_rows_rom
+            ));
+        }
+        let cols = mvm::rom::RomRow::width_bits(self.log_rows_rom) as u32;
+        if self.cols_rom != cols {
+            return Err(format!(
+                "vk cols_rom {} != ROM row width {} for log_rows_rom {}",
+                self.cols_rom, cols, self.log_rows_rom
+            ));
+        }
+        if self.entry_micro_pc >= (1u32 << self.log_rows_rom) {
+            return Err(format!(
+                "vk entry_micro_pc {:#x} does not fit the {}-bit micro-pc space",
+                self.entry_micro_pc, self.log_rows_rom
+            ));
+        }
+        // RAM0 opening geometry: the committed bit table is 2^(log_words+6)
+        // bits and the Ligerito params index is log_words - 1, which must
+        // land in the proven envelope [6, MAX_LOG_LEN].
+        if !(7..=34).contains(&self.log_words_ram) {
+            return Err(format!(
+                "vk log_words_ram {} outside the RAM0 envelope 7..=34",
+                self.log_words_ram
+            ));
+        }
+        // The machine-config digest is a PURE function of a_rom (protocol3::
+        // machine_constraint_hash) — recompute and compare so bytes 123-154
+        // are live in the key (referee: 41 of 155 vk bytes were
+        // cryptographically dead; this closes the last one on the C3 path).
+        let want = crate::protocol3::machine_constraint_hash(self.log_rows_rom);
+        if self.machine_config_hash != want {
+            return Err(
+                "vk machine_config_hash does not match the constraint set for log_rows_rom".into(),
+            );
+        }
+        Ok(())
+    }
+
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut b = Vec::with_capacity(VK_SERIALIZED_LEN);
         b.extend_from_slice(VK_MAGIC);

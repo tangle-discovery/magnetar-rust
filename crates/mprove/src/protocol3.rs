@@ -44,11 +44,35 @@ pub fn run_guest_with_end(
     input: [u8; 32],
     budget: u64,
 ) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
+    run_guest_inner(prog, exp, input, budget, exp.entry_micro_pc)
+}
+
+/// `run_guest_with_end` from an explicit start micro-pc — the forged-entry
+/// regression test's engine hook (see `run_micro_trace_from`). Same floor /
+/// padding semantics; the records are a LEGAL execution of the committed
+/// ROM starting at `start_micro_pc` (registers at the M0 image).
+pub fn run_guest_from_pc(
+    prog: &mvm::elf::Program,
+    exp: &mvm::virt::Expansion,
+    input: [u8; 32],
+    budget: u64,
+    start_micro_pc: u32,
+) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
+    run_guest_inner(prog, exp, input, budget, start_micro_pc)
+}
+
+fn run_guest_inner(
+    prog: &mvm::elf::Program,
+    exp: &mvm::virt::Expansion,
+    input: [u8; 32],
+    budget: u64,
+    start_micro_pc: u32,
+) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
     let cap: u64 = 1 << 24;
     let mut budget = budget.max(1);
     loop {
         let mut records = Vec::new();
-        let end = mvm::micro::run_micro_with(prog, exp, input, budget, &mut |r| {
+        let end = mvm::micro::run_micro_with_from(prog, exp, input, budget, start_micro_pc, &mut |r| {
             records.push(r.clone())
         })
         .map_err(|f| format!("guest fault: {f:?}"))?;
@@ -117,12 +141,24 @@ pub fn build_dual(
 ) -> Result<DualSystem, String> {
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     let records = run_guest(prog, &exp, input, cycles)?;
+    build_dual_with_records(&exp, &records, input, a_ram)
+}
+
+/// `build_dual` over caller-supplied records (the forged-entry regression
+/// test injects the records of a legal execution started at a decoy
+/// micro-pc; the honest path passes `run_guest` output).
+pub fn build_dual_with_records(
+    exp: &mvm::virt::Expansion,
+    records: &[mvm::micro::StepRecord],
+    input: [u8; 32],
+    a_ram: u32,
+) -> Result<DualSystem, String> {
     if records.is_empty() {
         return Err("guest retired no instructions".into());
     }
     let log_t = (records.len() as u64).next_power_of_two().trailing_zeros();
     let layout = Layout::new(exp.a_rom, a_ram, log_t);
-    let trace = marith::trace::build_trace(&records, &input, layout.clone());
+    let trace = marith::trace::build_trace(records, &input, layout.clone());
     let cols = marith::cols::Cols::new(layout.clone());
     let zc = marith::r1cs::ZCols::new(exp.a_rom, layout.total_cols());
     let cfg = marith::visa::MachineConfig::FULL;
@@ -547,6 +583,24 @@ pub fn build_vs(
     cycles: u64,
 ) -> Result<VsSystem, String> {
     let dual_sys = build_dual(prog, *input, cycles, 30)?;
+    build_vs_from_dual(dual_sys, input)
+}
+
+/// `build_vs` over caller-supplied records (see `build_dual_with_records`).
+pub fn build_vs_with_records(
+    prog: &mvm::elf::Program,
+    records: &[mvm::micro::StepRecord],
+    input: &[u8; 32],
+) -> Result<VsSystem, String> {
+    let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
+    let dual_sys = build_dual_with_records(&exp, records, *input, 30)?;
+    build_vs_from_dual(dual_sys, input)
+}
+
+fn build_vs_from_dual(
+    dual_sys: DualSystem,
+    input: &[u8; 32],
+) -> Result<VsSystem, String> {
     let log_t = dual_sys.log_t;
     let a_rom = dual_sys.layout.a_rom;
     let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;

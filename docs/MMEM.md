@@ -168,6 +168,15 @@ components, no eq weighting. Per-cycle increment correctness is owned by the
 s1 constraints; the binding owns the telescope (intermediate state flips
 legitimately still telescope — tested and documented). Uniform SIMD instances;
 x = input bytes only.
+IMPLEMENTED (2026-10-20, referee finding 1 @ rc7): the telescope covers the
+halted/retired bits (33 IncState unit claims at ρ*, claim `1 | R<<1`); the
+pc half of M0 — pc = vk.entry_micro_pc at row 0, plus halted=0/retired=0 —
+is bound by a_rom+33 EXACT verifier-folded unit claims on the STATE-IN
+segment at the row-0 cycle point e_0 (c3.rs `assemble_claims`), with every
+value computed by the verifier from the vk and folded into the MosaicPCS
+batch (no error term). s1's state.bind_* (state_in = the row's own
+pc/halted/retired segments) + the fetch/D3 chaining make this a binding on
+the whole execution's start, closing the forged-entry class.
 
 ## 3. BinaryShout (§4.4) — `shout.rs`
 

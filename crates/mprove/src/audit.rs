@@ -27,9 +27,14 @@
 //! check binds trace step 0 to the ABI initial register file (sp=
 //! 0xfffff000, others 0); (C) vk.entry_micro_pc is never read, so a
 //! forged entry pc also verifies. Each yields deterministic acceptance
-//! of a false statement (knowledge error 1); the C3 wiring (TwistRegs/
-//! TwistState bind the initial state and entry; the s1 constraints bind
-//! entry pc) closes all three. Byte-flip rejection, program/vk binding,
+//! of a false statement (knowledge error 1); the C3 wiring closes all
+//! three AS IMPLEMENTED (2026-10-20, after referee finding 1 @ rc7):
+//! TwistRegs' M0 constant binds the initial register file; the M0 row-0
+//! StateIn unit claims (c3.rs assemble_claims — pc = vk.entry_micro_pc,
+//! halted=0, retired=0, verifier-folded from the vk at the row-0 cycle
+//! point through the mosaic batch) bind the entry pc exactly; the state
+//! telescope + s1 constraints bind the rest. Byte-flip rejection,
+//! program/vk binding,
 //! output binding, cycle-count binding and RV64I register semantics at
 //! audited cycles are enforced exactly.
 
