@@ -38,7 +38,9 @@
 
 use mfield::tower256::F256;
 use mhash::{dom, Transcript};
-use mpoly::{eq_points256, eq_table256, mle_bind_all256};
+use mpoly::{eq_points256, eq_table256};
+#[cfg(test)]
+use mpoly::mle_bind_all256;
 #[cfg(test)]
 use mpoly::mle_eval256;
 
@@ -225,27 +227,92 @@ pub fn lift_claim(layout: &MosaicLayout, i: usize, r_i: &[F256]) -> Vec<F256> {
 /// Boolean, so eq(s_i, x_high) is the delta at s_i: h places
 /// alpha_i * eq(r_i, .) into component i's block — O(2^{l_i}) per claim, not
 /// O(2^l). Values are identical to the streamed form (same function).
+///
+/// Parallel over COMPONENTS (disjoint blocks): claims grouped by component
+/// in claim order, one worker batch per group of blocks, += sequenced
+/// within each block — bit-identical to the serial fill for any thread
+/// count (writes never cross block boundaries; field addition is XOR).
 fn h_table(
     layout: &MosaicLayout,
     claims: &[(usize, Vec<F256>, F256)],
     alphas: &[F256],
 ) -> Vec<F256> {
     let mut h = vec![F256::ZERO; 1usize << layout.l()];
-    for ((i, r_i, _), &a) in claims.iter().zip(alphas.iter()) {
+    // claim indices grouped by component, preserving claim order
+    let mut by_comp: Vec<Vec<usize>> = vec![Vec::new(); layout.n_components()];
+    for (ci, (i, _, _)) in claims.iter().enumerate() {
+        by_comp[*i].push(ci);
+    }
+    // (component, ordered claim indices) for non-empty groups, blocks
+    // sorted by start position so the mutable views split disjointly
+    let mut groups: Vec<(usize, Vec<usize>)> = by_comp
+        .into_iter()
+        .enumerate()
+        .filter(|(_, g)| !g.is_empty())
+        .collect();
+    groups.sort_by_key(|(comp, _)| layout.block_start(*comp));
+    if groups.is_empty() {
+        return h;
+    }
+    // split h into one mutable view per component block (safe std:
+    // successive split_at_mut over sorted disjoint ranges)
+    let mut views: Vec<&mut [F256]> = Vec::with_capacity(groups.len());
+    let mut rest: &mut [F256] = h.as_mut_slice();
+    let mut cursor = 0usize;
+    for (comp, _) in &groups {
+        let start = layout.block_start(*comp);
+        let len: usize = 1usize << layout.log_len(*comp);
+        debug_assert!(start >= cursor, "blocks must be sorted and disjoint");
+        let (_, r2) = rest.split_at_mut(start - cursor);
+        let (blk, r3) = r2.split_at_mut(len);
+        views.push(blk);
+        rest = r3;
+        cursor = start + len;
+    }
+    // batch the groups over the worker threads (fixed boundaries)
+    let threads = crate::commit::worker_count_pub(views.len());
+    let batch = views.len().div_ceil(threads).max(1);
+    std::thread::scope(|s| {
+        for (bi, vbatch) in views.chunks_mut(batch).enumerate() {
+            let groups_batch: Vec<&(usize, Vec<usize>)> = groups
+                [bi * batch..((bi + 1) * batch).min(groups.len())]
+                .iter()
+                .collect();
+            s.spawn(move || {
+                for (view, g) in vbatch.iter_mut().zip(groups_batch.iter()) {
+                    fill_h_block(view, layout, claims, alphas, g);
+                }
+            });
+        }
+    });
+    h
+}
+
+/// Fill ONE component block: the ordered XOR of its claims' alpha_i * eq
+/// tables (identical values to the serial claim loop for that block).
+fn fill_h_block(
+    view: &mut [F256],
+    layout: &MosaicLayout,
+    claims: &[(usize, Vec<F256>, F256)],
+    alphas: &[F256],
+    group: &(usize, Vec<usize>),
+) {
+    let (comp, cis) = group;
+    debug_assert_eq!(view.len(), 1usize << layout.log_len(*comp));
+    for &ci in cis.iter() {
+        let (_, r_i, _) = &claims[ci];
+        let a = alphas[ci];
         let e = eq_table256(r_i);
-        let start = layout.block_start(*i);
-        let block = &mut h[start..start + e.len()];
         if a == F256::ONE {
-            for (hj, ej) in block.iter_mut().zip(e.iter()) {
+            for (hj, ej) in view.iter_mut().zip(e.iter()) {
                 *hj = hj.add(*ej);
             }
         } else {
-            for (hj, ej) in block.iter_mut().zip(e.iter()) {
+            for (hj, ej) in view.iter_mut().zip(e.iter()) {
                 *hj = hj.add(a.mul(*ej));
             }
         }
     }
-    h
 }
 
 fn validate_claims(

@@ -152,6 +152,10 @@ struct EqLut<'a> {
     hi: Vec<(K, usize)>,
     last_hi: usize,
     hi_prod: F256,
+    /// IDENTITY fast path: the remaining positions are exactly the cube
+    /// variables r.. (contiguous from 0), so the low index is e & mask and
+    /// the high key is e >> nlow — O(1) gathers instead of a position loop.
+    identity: bool,
     _pad: std::marker::PhantomData<&'a ()>,
 }
 
@@ -173,6 +177,10 @@ impl<'a> EqLut<'a> {
                 hi.push((pt[k], off));
             }
         }
+        // identity layout: low offsets 0..nlow ascending, high offsets
+        // nlow.. ascending (every remaining cube variable present, in order)
+        let identity = low_off.iter().enumerate().all(|(k, &o)| o == k)
+            && hi.iter().enumerate().all(|(k, &(_, o))| o == low_off.len() + k);
         // doubling build of the LUT over the low coordinates
         let nlow = low_off.len();
         let mut lut = vec![F256::ZERO; 1usize << nlow];
@@ -189,11 +197,31 @@ impl<'a> EqLut<'a> {
             }
             l *= 2;
         }
-        EqLut { scalar: *scalar, lut, low_off, hi, last_hi: usize::MAX, hi_prod: F256::ZERO, _pad: Default::default() }
+        EqLut { scalar: *scalar, lut, low_off, hi, last_hi: usize::MAX, hi_prod: F256::ZERO, identity, _pad: Default::default() }
     }
 
     #[inline]
     fn eval(&mut self, e: usize) -> F256 {
+        if self.identity {
+            // low bits of e index the LUT directly; the high bits form the
+            // key (recomputed only when they change — sequential scans)
+            let nlow = self.low_off.len();
+            let g = e & ((1usize << nlow) - 1);
+            let key = e >> nlow;
+            if key != self.last_hi {
+                let mut p = F256::ONE;
+                for (j, &(ptk, _off)) in self.hi.iter().enumerate() {
+                    p = p.mul(if (key >> j) & 1 == 1 {
+                        F256::from_k(ptk)
+                    } else {
+                        F256::from_k(K(1u128).add(ptk))
+                    });
+                }
+                self.hi_prod = p;
+                self.last_hi = key;
+            }
+            return self.scalar.mul(self.lut[g]).mul(self.hi_prod);
+        }
         // recompute the high product only when the high bits changed
         let mut key = 0usize;
         for (j, &(_, off)) in self.hi.iter().enumerate() {
@@ -225,6 +253,11 @@ struct FactorView<'a> {
     f: &'a CFactor,
     r: usize,
     eq: Option<EqLut<'a>>,
+    /// Tab identity fast path: remaining positions are exactly the cube
+    /// variables r.. (ascending), so idx = e (low bits of the entry index,
+    /// in order) — direct indexing, no per-position gather loop. Same
+    /// values by construction.
+    tab_identity: bool,
 }
 
 impl<'a> FactorView<'a> {
@@ -233,13 +266,24 @@ impl<'a> FactorView<'a> {
             CFactor::Eq { .. } => Some(EqLut::build(f, r)),
             _ => None,
         };
-        FactorView { f, r, eq }
+        let tab_identity = match f {
+            // bound rounds remove matched positions, so identity factors
+            // hold pos == [r, r+1, ...] for the remaining variables
+            CFactor::Tab { pos, .. } => pos.iter().enumerate().all(|(k, &p)| p == r + k),
+            _ => false,
+        };
+        FactorView { f, r, eq, tab_identity }
     }
 
     #[inline]
     fn eval(&mut self, e: usize) -> F256 {
         match self.f {
             CFactor::Tab { src, pos } => {
+                if self.tab_identity {
+                    // identity positions: the factor's variables are the
+                    // LOW vars of the remaining cube — mask e to its width
+                    return src[e & (src.len() - 1)];
+                }
                 let mut idx = 0usize;
                 for (k, &p) in pos.iter().enumerate() {
                     idx |= ((e >> (p - self.r)) & 1) << k;
@@ -263,6 +307,16 @@ impl<'a> FactorView<'a> {
 
 /// Compact sum-check prover: same output contract as [`crate::prove`]
 /// (round polynomials + per-product per-factor finals, all F256).
+///
+/// Two exact recompute eliminations (bit-identical outputs):
+/// - constant Tab factors (every entry equal; e.g. an all-ones table) are
+///   read ONCE before the rounds and applied as a scalar — a bind of two
+///   equal halves is the identity, so constancy is preserved and the
+///   folded value stays the constant (factors still bind/fold normally
+///   for their final claims);
+/// - the first TWO factors of a product evaluate their t-family by the
+///   pair-Karatsuba identity (q0, q1, qDelta: 3 muls; t-scalars 4/5 via
+///   mul_small — same values as the per-t chain).
 pub fn prove_compact(
     products: Vec<Vec<CFactor>>,
     num_vars: usize,
@@ -297,6 +351,76 @@ pub fn prove_compact(
         }
     }
     let mut products = products;
+    // constant-Tab scan (once; constancy survives binds — folding two
+    // equal halves is the identity). Parallel per-factor chunked compares
+    // with early exit; deterministic (pure predicate per entry).
+    let nthreads_scan = threads.max(1);
+    let consts: Vec<Vec<Option<F256>>> = {
+        let jobs: Vec<(usize, usize)> = products
+            .iter()
+            .enumerate()
+            .flat_map(|(pi, p)| {
+                p.iter()
+                    .enumerate()
+                    .filter_map(move |(fi, f)| match f {
+                        CFactor::Tab { src, .. } if src.len() > 4096 => Some((pi, fi)),
+                        _ => None,
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .collect();
+        let mut big: Vec<Option<Option<F256>>> = jobs
+            .iter()
+            .map(|&(pi, fi)| {
+                let src = match &products[pi][fi] {
+                    CFactor::Tab { src, .. } => src,
+                    _ => unreachable!(),
+                };
+                let v0 = src[0];
+                // chunked parallel all-equal check (disjoint ranges)
+                let len = src.len();
+                let chunk = len.div_ceil(nthreads_scan).max(1);
+                let src_ref = &src[..];
+                let ok = std::thread::scope(|s| {
+                    let mut hs = Vec::new();
+                    for (ci, part) in src_ref.chunks(chunk).enumerate() {
+                        hs.push(s.spawn(move || {
+                            let _ = ci;
+                            part.iter().all(|&x| x == v0)
+                        }));
+                    }
+                    hs.into_iter().all(|h| h.join().unwrap_or(false))
+                });
+                if ok { Some(Some(v0)) } else { None }
+            })
+            .collect();
+        let mut map = std::collections::HashMap::new();
+        for (k, &(pi, fi)) in jobs.iter().enumerate() {
+            if let Some(v) = big[k].take() {
+                map.insert((pi, fi), v);
+            }
+        }
+        products
+            .iter()
+            .enumerate()
+            .map(|(pi, p)| {
+                p.iter()
+                    .enumerate()
+                    .map(|(fi, f)| match f {
+                        CFactor::Tab { src, .. } if src.len() <= 4096 => {
+                            let v0 = src[0];
+                            if src.iter().all(|&x| x == v0) {
+                                Some(v0)
+                            } else {
+                                None
+                            }
+                        }
+                        _ => *map.get(&(pi, fi)).unwrap_or(&None),
+                    })
+                    .collect()
+            })
+            .collect()
+    };
     let deg = products.iter().map(|p| p.len()).max().unwrap_or(0);
     let tt: Vec<F256> = (0..=deg).map(|t| F256::from_k(K::from_u64(t as u64))).collect();
     let mut rounds: Vec<Vec<F256>> = Vec::with_capacity(num_vars);
@@ -316,6 +440,7 @@ pub fn prove_compact(
         {
             // views are per-chunk (EqLut is per-thread state)
             let prods = &products;
+            let consts = &consts;
             let partials = &mut partials[..];
             let blocks: Vec<&mut [F256]> = partials.chunks_mut(deg + 1).collect();
             std::thread::scope(|s| {
@@ -344,36 +469,87 @@ pub fn prove_compact(
                                     a[k] = prod[k].eval(e0);
                                     b[k] = prod[k].eval(e1);
                                 }
-                                let mut p0 = F256::ONE;
-                                let mut p1 = F256::ONE;
+                                // constant factors apply as one scalar
+                                // (constancy survives binds: folding two
+                                // equal halves is the identity)
+                                let mut cprod = F256::ONE;
+                                let mut live: [usize; 5] = [0; 5];
+                                let mut dl = 0usize;
                                 for k in 0..d {
-                                    p0 = p0.mul(a[k]);
-                                    p1 = p1.mul(b[k]);
-                                }
-                                ch[0] = ch[0].add(p0);
-                                ch[1] = ch[1].add(p1);
-                                let deltas = [
-                                    a[0].add(b[0]),
-                                    a[1].add(b[1]),
-                                    a[2].add(b[2]),
-                                    a[3].add(b[3]),
-                                    a[4].add(b[4]),
-                                ];
-                                for (t, &big_t) in tt.iter().enumerate().skip(2) {
-                                    let tval = (big_t.lo.0 as u64) & 0xff;
-                                    let mut prd = F256::ONE;
-                                    if tval <= 7 {
-                                        for k in 0..d {
-                                            prd = prd.mul(a[k].add(deltas[k].mul_small(tval)));
-                                        }
-                                    } else {
-                                        for k in 0..d {
-                                            prd = prd.mul(a[k].add(big_t.mul(deltas[k])));
+                                    match consts[pi][k] {
+                                        Some(v) => cprod = cprod.mul(v),
+                                        None => {
+                                            live[dl] = k;
+                                            dl += 1;
                                         }
                                     }
-                                    ch[t] = ch[t].add(prd);
                                 }
-                                let _ = pi;
+                                let mut la = [F256::ZERO; 5];
+                                let mut lb = [F256::ZERO; 5];
+                                for j in 0..dl {
+                                    la[j] = a[live[j]];
+                                    lb[j] = b[live[j]];
+                                }
+                                if dl >= 2 && tt.len() <= 4 {
+                                    // pair-Karatsuba on the first two live
+                                    // factors (deg <= 3): q_t = q0 + t*D +
+                                    // t^2*C — 3 muls for the pair, one per
+                                    // remaining live factor and node
+                                    let q0 = la[0].mul(la[1]);
+                                    let q1 = lb[0].mul(lb[1]);
+                                    let da = la[0].add(lb[0]);
+                                    let db = la[1].add(lb[1]);
+                                    let cq = da.mul(db);
+                                    let dq = cq.add(q0).add(q1);
+                                    let q2 = q0.add(dq.mul_small(2)).add(cq.mul_small(4));
+                                    let q3 = q0.add(dq.mul_small(3)).add(cq.mul_small(5));
+                                    let mut prd = [q0, q1, q2, q3];
+                                    for j in 2..dl {
+                                        let dlt = la[j].add(lb[j]);
+                                        for (t, &big_t) in tt.iter().enumerate() {
+                                            let fj = if t == 0 {
+                                                la[j]
+                                            } else if t == 1 {
+                                                lb[j]
+                                            } else {
+                                                la[j].add(
+                                                    dlt.mul_small((big_t.lo.0 as u64) & 0xff),
+                                                )
+                                            };
+                                            prd[t] = prd[t].mul(fj);
+                                        }
+                                    }
+                                    for (t, &p_t) in prd.iter().enumerate() {
+                                        if t < tt.len() {
+                                            ch[t] = ch[t].add(cprod.mul(p_t));
+                                        }
+                                    }
+                                } else {
+                                    // generic per-node chain over the live
+                                    // factors (0/1 live, or deg > 3)
+                                    let deltas = [
+                                        la[0].add(lb[0]),
+                                        la[1].add(lb[1]),
+                                        la[2].add(lb[2]),
+                                        la[3].add(lb[3]),
+                                        la[4].add(lb[4]),
+                                    ];
+                                    for (t, &big_t) in tt.iter().enumerate() {
+                                        let tval = (big_t.lo.0 as u64) & 0xff;
+                                        let mut prd = F256::ONE;
+                                        if tval <= 7 {
+                                            for j in 0..dl {
+                                                prd =
+                                                    prd.mul(la[j].add(deltas[j].mul_small(tval)));
+                                            }
+                                        } else {
+                                            for j in 0..dl {
+                                                prd = prd.mul(la[j].add(big_t.mul(deltas[j])));
+                                            }
+                                        }
+                                        ch[t] = ch[t].add(cprod.mul(prd));
+                                    }
+                                }
                             }
                         }
                     }));

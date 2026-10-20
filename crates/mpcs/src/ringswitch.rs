@@ -66,6 +66,7 @@
 
 use mfield::tower256::F256;
 use mfield::K;
+use std::mem::MaybeUninit;
 use mhash::{dom, Transcript};
 use mpoly::eq_table256;
 
@@ -298,11 +299,54 @@ pub(crate) fn mle_bind_into(src: &[F256], dst: &mut [F256], r: F256) {
     });
 }
 
+/// Bind variable 0 of `src` into the SPARE (uninitialized) capacity of
+/// `dst` (must be empty with capacity >= src.len()/2). Every slot is
+/// written exactly once by the chunk workers before the length is set.
+/// Parallel fixed chunks over disjoint writes: identical for any thread
+/// count, and identical values to `mle_bind_into`.
+pub(crate) fn mle_bind_into_spare(src: &[F256], dst: &mut Vec<F256>, r: F256) {
+    assert_eq!(src.len() % 2, 0);
+    let half = src.len() / 2;
+    assert!(dst.is_empty() && dst.capacity() >= half);
+    let spare = &mut dst.spare_capacity_mut()[..half];
+    let threads = crate::commit::worker_count_pub(half);
+    if threads <= 1 {
+        for j in 0..half {
+            let va = src[2 * j];
+            let vb = src[2 * j + 1];
+            spare[j].write(va.add(vb.add(va).mul(r)));
+        }
+    } else {
+        let chunk = half.div_ceil(threads);
+        let blocks: Vec<&mut [MaybeUninit<F256>]> = spare.chunks_mut(chunk).collect();
+        std::thread::scope(|s| {
+            for (bi, blk) in blocks.into_iter().enumerate() {
+                let start = bi * chunk;
+                let end = (start + chunk).min(half);
+                s.spawn(move || {
+                    for j in start..end {
+                        let va = src[2 * j];
+                        let vb = src[2 * j + 1];
+                        blk[j - start].write(va.add(vb.add(va).mul(r)));
+                    }
+                });
+            }
+        });
+    }
+    unsafe { dst.set_len(half) };
+}
+
 /// Run the full degree-2 sum-check of sum a(x)*b(x) = (implicit claim) binding
 /// both tables variable 0 first; returns (round messages, challenges).
 /// Absorbs each message (one blob of the 3 coefficients) before drawing its
 /// challenge. Round polynomials and binds run over parallel fixed chunks
 /// (XOR-order-free, deterministic).
+///
+/// Buffers: the per-round bound tables ping-pong between `a`/`b` and the
+/// two scratch Vecs, whose FULL capacity is allocated once up front — the
+/// fresh half-size allocation per round (a 2^l-table sum-check previously
+/// allocated and dropped ~2 GiB per round, page-faulting every page) is
+/// gone. Values are identical for any thread count (disjoint writes).
 pub(crate) fn sumcheck2_prove(
     t: &mut Transcript,
     dom_tag: u32,
@@ -312,18 +356,21 @@ pub(crate) fn sumcheck2_prove(
     assert_eq!(a.len(), b.len());
     assert!(a.len().is_power_of_two());
     let nrounds = a.len().trailing_zeros() as usize;
+    let cap = a.len();
+    let mut a_next: Vec<F256> = Vec::with_capacity(cap);
+    let mut b_next: Vec<F256> = Vec::with_capacity(cap);
     let mut msgs = Vec::with_capacity(nrounds);
     let mut chals = Vec::with_capacity(nrounds);
     for _ in 0..nrounds {
         let c = round_poly2(a, b);
         absorb_f256s(t, dom_tag, &c);
         let r = t.challenge_field256(dom_tag);
-        let mut na = vec![F256::ZERO; a.len() / 2];
-        let mut nb = vec![F256::ZERO; b.len() / 2];
-        mle_bind_into(a, &mut na, r);
-        mle_bind_into(b, &mut nb, r);
-        *a = na;
-        *b = nb;
+        a_next.clear();
+        b_next.clear();
+        mle_bind_into_spare(a, &mut a_next, r);
+        mle_bind_into_spare(b, &mut b_next, r);
+        std::mem::swap(a, &mut a_next);
+        std::mem::swap(b, &mut b_next);
         msgs.push(c);
         chals.push(r);
     }
@@ -395,6 +442,9 @@ pub(crate) fn bind_bits0(bits: &[u8], r: F256) -> Vec<F256> {
 /// Degree-2 sum-check of sum a(x)*b(x) where a starts as the {0,1} table
 /// `a_bits` (no lift needed): round 0 runs mask-based, later rounds the
 /// F256-valued path. Returns (round messages, challenges, a[0] at the end).
+/// The bound tables ping-pong through spare-capacity scratch (allocated
+/// once), as in [`sumcheck2_prove`]; values are bit-identical for any
+/// thread count.
 pub(crate) fn sumcheck2_prove_bits_a(
     t: &mut Transcript,
     dom_tag: u32,
@@ -403,27 +453,33 @@ pub(crate) fn sumcheck2_prove_bits_a(
 ) -> (Vec<[F256; 3]>, Vec<F256>, F256) {
     assert_eq!(a_bits.len(), b.len());
     assert!(b.len().is_power_of_two() && b.len() >= 2);
-    let mut msgs = Vec::with_capacity(b.len().trailing_zeros() as usize);
-    let mut chals = Vec::with_capacity(b.len().trailing_zeros() as usize);
+    let nrounds = b.len().trailing_zeros() as usize;
+    let mut msgs = Vec::with_capacity(nrounds);
+    let mut chals = Vec::with_capacity(nrounds);
     let c = round_poly2_bit0(a_bits, b);
     absorb_f256s(t, dom_tag, &c);
     let r = t.challenge_field256(dom_tag);
     msgs.push(c);
     chals.push(r);
     let mut a = bind_bits0(a_bits, r);
-    let mut nb = vec![F256::ZERO; b.len() / 2];
-    mle_bind_into(b, &mut nb, r);
-    *b = nb;
+    let mut a_next: Vec<F256> = Vec::with_capacity(a.len());
+    let mut b_next: Vec<F256> = Vec::with_capacity(b.len());
+    b_next.clear();
+    mle_bind_into_spare(b, &mut b_next, r);
+    std::mem::swap(b, &mut b_next);
     while a.len() > 1 {
         let c = round_poly2(&a, b);
         absorb_f256s(t, dom_tag, &c);
         let r = t.challenge_field256(dom_tag);
-        let mut na = vec![F256::ZERO; a.len() / 2];
-        let mut nb = vec![F256::ZERO; b.len() / 2];
-        mle_bind_into(&a, &mut na, r);
-        mle_bind_into(b, &mut nb, r);
-        a = na;
-        *b = nb;
+        a_next.clear();
+        b_next.clear();
+        mle_bind_into_spare(&a, &mut a_next, r);
+        mle_bind_into_spare(b, &mut b_next, r);
+        // rotate: bound values become current, the old buffer (full
+        // capacity retained) becomes the next round's scratch
+        let old_a = std::mem::replace(&mut a, a_next);
+        a_next = old_a;
+        std::mem::swap(b, &mut b_next);
         msgs.push(c);
         chals.push(r);
     }

@@ -41,7 +41,9 @@ pub struct SimdClaim {
 
 /// eq(rinst, ·)-fold of q equal-length K rows at the F256 point rinst:
 /// out[j] = Σ_u eq(rinst,u)·rows[u][j] — genuinely F256 (the eq weights are
-/// F256), computed in F256 throughout.
+/// F256), computed in F256 throughout. Parallel over column blocks with
+/// FIXED boundaries; every output slot is a pure function of the inputs
+/// (bit-identical for any thread count).
 pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
     let q = rows.len();
     assert_eq!(q, 1usize << rinst.len());
@@ -51,12 +53,83 @@ pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
         assert_eq!(r.len(), len);
     }
     let mut out = vec![F256::ZERO; len];
-    for (u, row) in rows.iter().enumerate() {
-        let wgt = eqt[u];
-        for j in 0..len {
-            out[j] = out[j] + wgt * F256::from_k(row[j]);
+    let threads = crate::engine_threads().min(len.max(1));
+    let clen = len.div_ceil(threads).max(1);
+    let blocks: Vec<&mut [F256]> = out.chunks_mut(clen).collect();
+    std::thread::scope(|s| {
+        let mut handles = Vec::new();
+        for (bi, blk) in blocks.into_iter().enumerate() {
+            let eqt = &eqt;
+            handles.push(s.spawn(move || {
+                let base = bi * clen;
+                for (k2, slot) in blk.iter_mut().enumerate() {
+                    let j = base + k2;
+                    let mut acc = F256::ZERO;
+                    for (u, row) in rows.iter().enumerate() {
+                        acc = acc + eqt[u] * F256::from_k(row[j]);
+                    }
+                    *slot = acc;
+                }
+            }));
         }
+        for h in handles {
+            let _ = h.join();
+        }
+    });
+    out
+}
+
+/// `fold_instances` for 0/1-valued rows (witness/x bit tables): eq(u)·bit
+/// is eq(u) masked by the bit — pure XOR accumulation, no field
+/// multiplies. Values are identical to `fold_instances` on the same bits
+/// (0/1 products are exact); parallel over column blocks, fixed
+/// boundaries, deterministic.
+pub(crate) fn fold_instances_bits(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
+    let q = rows.len();
+    assert_eq!(q, 1usize << rinst.len());
+    let eqt = eq_table256(rinst);
+    let len = rows[0].len();
+    for r in rows {
+        assert_eq!(r.len(), len);
     }
+    let mut out = vec![F256::ZERO; len];
+    let threads = crate::engine_threads().min(len.max(1));
+    let clen = len.div_ceil(threads).max(1);
+    let blocks: Vec<&mut [F256]> = out.chunks_mut(clen).collect();
+    std::thread::scope(|s| {
+        let mut handles = Vec::new();
+        for (bi, blk) in blocks.into_iter().enumerate() {
+            let eqt = &eqt;
+            handles.push(s.spawn(move || {
+                let base = bi * clen;
+                // per-thread (lo, hi) XOR accumulators over the rows
+                let mut acc_lo = vec![0u128; blk.len()];
+                let mut acc_hi = vec![0u128; blk.len()];
+                for (u, row) in rows.iter().enumerate() {
+                    let w = eqt[u];
+                    if w.is_zero() {
+                        continue;
+                    }
+                    let (wl, wh) = (w.lo.0, w.hi.0);
+                    for k2 in 0..blk.len() {
+                        if row[base + k2].0 & 1 == 1 {
+                            acc_lo[k2] ^= wl;
+                            acc_hi[k2] ^= wh;
+                        }
+                    }
+                }
+                for (slot, (&l, &h)) in blk
+                    .iter_mut()
+                    .zip(acc_lo.iter().zip(acc_hi.iter()))
+                {
+                    *slot = F256 { lo: K(l), hi: K(h) };
+                }
+            }));
+        }
+        for h in handles {
+            let _ = h.join();
+        }
+    });
     out
 }
 
@@ -91,9 +164,29 @@ impl SimdR1cs {
         if w_rows.len() != self.q() || x_rows.len() != self.q() {
             return Err(SpartanError::BadShape);
         }
-        Ok((0..self.q())
-            .map(|u| self.base.z_table(&w_rows[u], &x_rows[u]))
-            .collect())
+        let q = self.q();
+        let mut out: Vec<Vec<K>> = Vec::with_capacity(q);
+        // parallel over instances: each z_u is a pure function of its rows
+        // (fixed boundaries; deterministic for any thread count)
+        let threads = crate::engine_threads().min(q.max(1));
+        let clen = q.div_ceil(threads).max(1);
+        out.resize_with(q, || vec![K::ZERO; 0]);
+        let blocks: Vec<&mut [Vec<K>]> = out.chunks_mut(clen).collect();
+        std::thread::scope(|s| {
+            let mut handles = Vec::new();
+            for (bi, blk) in blocks.into_iter().enumerate() {
+                handles.push(s.spawn(move || {
+                    let base = bi * clen;
+                    for (k2, slot) in blk.iter_mut().enumerate() {
+                        *slot = self.base.z_table(&w_rows[base + k2], &x_rows[base + k2]);
+                    }
+                }));
+            }
+            for h in handles {
+                let _ = h.join();
+            }
+        });
+        Ok(out)
     }
 
     /// All q instances satisfy the base structure.
@@ -172,7 +265,7 @@ impl SimdR1cs {
         let c = v[0] + r * v[1] + r.square() * v[2];
         // eq(rinst,u) folding of the q instances: the inner sum-check runs over
         // the base columns only, against the folded z vector.
-        let z_fold = fold_instances(&z, rinst);
+        let z_fold = fold_instances_bits(&z, rinst);
         let m_fold = self.base.batched_row_fold(rrow, r);
         let mut eng2 = SumcheckBuilder::new256(vec![vec![m_fold, z_fold]]);
         debug_assert_eq!(eng2.total(), c);
@@ -185,7 +278,7 @@ impl SimdR1cs {
             ry.push(rc);
         }
         // vW = W_MLE(rinst, rcol), rcol = ry[1..].
-        let w_fold = fold_instances(w_rows, rinst);
+        let w_fold = fold_instances_bits(w_rows, rinst);
         let v_w = fold_table256(&w_fold, &ry[1..]);
         Ok(SimdProof {
             outer,
@@ -237,7 +330,7 @@ impl SimdR1cs {
         let one_x_rows: Vec<Vec<K>> = (0..self.q())
             .map(|u| self.base.one_x_table(&x_rows[u]))
             .collect();
-        let one_x_fold = fold_instances(&one_x_rows, rinst);
+        let one_x_fold = fold_instances_bits(&one_x_rows, rinst);
         let vx = fold_table256(&one_x_fold, &ry[1..]);
         let vz = (F256::ONE - ry[0]) * proof.v_w + ry[0] * vx;
         if e2 != matf * vz {
@@ -538,7 +631,7 @@ mod tests {
         assert_eq!(total, F256::ZERO);
 
         // Inner round-1 message: z folded at rinst, matrices folded at rrow.
-        let z_fold = fold_instances(&z, rinst);
+        let z_fold = fold_instances_bits(&z, rinst);
         let m_fold = base.batched_row_fold(rrow, rbatch);
         let mut inner_evals = Vec::new();
         for j in 0..=2u64 {
