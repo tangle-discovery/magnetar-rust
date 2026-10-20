@@ -922,6 +922,99 @@ pub fn prove_compact(
     Ok((rounds, finals))
 }
 
+/// Obviously-correct MATERIALIZED reference prover over the same factor
+/// representation as [`CFactor`] (test-only). No pooling, no lazy
+/// tables, no sparse enumeration: every factor is expanded to its full
+/// `2^cube` table by a naive per-entry scan and handed to the generic
+/// [`crate::SumcheckBuilder`], which the bit-identity tests treat as
+/// ground truth. If [`prove_compact`] disagrees with
+/// [`prove_compact_ref`] on any shape, the compact engine is wrong.
+#[cfg(test)]
+pub(crate) mod ref_engine {
+    use crate::{ChallengeSource, SumcheckBuilder, SumcheckError};
+    use mfield::tower256::F256;
+    use mfield::K;
+    use std::sync::Arc;
+
+    /// Reference factor: the same data [`CFactor`] carries, stripped of
+    /// every performance mechanism (only the kinds the tests build).
+    #[derive(Clone)]
+    pub(crate) enum RefFactor {
+        /// F256 source table; bit k of the src index = cube variable
+        /// `pos[k]` (ascending).
+        Tab { src: Arc<Vec<F256>>, pos: Vec<usize> },
+        /// eq(pt, ·) embedded at ascending cube positions.
+        Eq { pt: Vec<K>, pos: Vec<usize>, scalar: F256 },
+    }
+
+    impl RefFactor {
+        /// A K-valued source table at ascending cube positions.
+        pub(crate) fn tab(src: Vec<K>, pos: Vec<usize>) -> RefFactor {
+            RefFactor::Tab {
+                src: Arc::new(src.iter().map(|&k| F256::from_k(k)).collect()),
+                pos,
+            }
+        }
+
+        /// eq(pt, ·) over the given ascending cube positions.
+        pub(crate) fn eq(pt: Vec<K>, pos: Vec<usize>) -> RefFactor {
+            RefFactor::Eq { pt, pos, scalar: F256::ONE }
+        }
+
+        /// Naive full-cube materialization onto the K lattice the generic
+        /// builder consumes (same lo-half embedding the tests use).
+        fn materialize(&self, num_vars: usize) -> Vec<K> {
+            let mut out = Vec::with_capacity(1usize << num_vars);
+            for e in 0..(1usize << num_vars) {
+                let v: K = match self {
+                    RefFactor::Tab { src, pos } => {
+                        let mut idx = 0usize;
+                        for (k, &p) in pos.iter().enumerate() {
+                            idx |= ((e >> p) & 1) << k;
+                        }
+                        K(src[idx].lo.0 as u128)
+                    }
+                    RefFactor::Eq { pt, pos, scalar } => {
+                        let mut v = K(scalar.lo.0 as u128);
+                        for (k, &p) in pos.iter().enumerate() {
+                            let bit = (e >> p) & 1;
+                            v = v * if bit == 1 { pt[k] } else { K(1u128).add(pt[k]) };
+                        }
+                        v
+                    }
+                };
+                out.push(v);
+            }
+            out
+        }
+    }
+
+    /// Materialized reference prover: expand every factor naively, then
+    /// run the generic [`SumcheckBuilder`]. Output contract identical to
+    /// [`super::prove_compact`] (round polynomials + per-product
+    /// per-factor finals, all F256), so the two are directly diffable.
+    pub(crate) fn prove_compact_ref(
+        products: Vec<Vec<RefFactor>>,
+        num_vars: usize,
+        ts: &mut impl ChallengeSource,
+        dom: u32,
+        threads: usize,
+    ) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
+        let mat: Vec<Vec<Vec<K>>> = products
+            .into_iter()
+            .map(|p| p.into_iter().map(|f| f.materialize(num_vars)).collect())
+            .collect();
+        let mut b = SumcheckBuilder::try_new(mat)?.with_threads(threads.max(1));
+        let mut rounds = Vec::with_capacity(num_vars);
+        for _ in 0..num_vars {
+            rounds.push(b.round_polynomial());
+            b.bind(ts.challenge_field256(dom));
+        }
+        let finals = b.finish();
+        Ok((rounds, finals))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
