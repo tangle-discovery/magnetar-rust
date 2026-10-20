@@ -239,6 +239,28 @@ pub(crate) fn tmark_seq(label: &str, s: usize) {
     tmark(&format!("{label}[{s}]"));
 }
 
+/// Peak-RSS mark (this run's speed program): MAGNETAR_RSS=1 prints the
+/// process VmRSS (live) and VmHWM (peak) at the call site. Zero cost when
+/// unset.
+pub(crate) fn rmark(label: &str) {
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let get = |key: &str| {
+            status
+                .lines()
+                .find(|l| l.starts_with(key))
+                .and_then(|l| l.split_whitespace().nth(1).map(|s| s.to_string()))
+                .unwrap_or_default()
+        };
+        eprintln!(
+            "[c3-rss] {:>16} VmRSS {} KiB VmHWM {} KiB",
+            label,
+            get("VmRSS:"),
+            get("VmHWM:")
+        );
+    }
+}
+
 /// Full proving pipeline over the real engine.
 pub fn prove_c3(
     prog: &mvm::elf::Program,
@@ -247,6 +269,7 @@ pub fn prove_c3(
 ) -> Result<C3Proof, String> {
     let sys = build_vs(prog, input, budget)?;
     tmark("build_vs");
+    rmark("build_vs");
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     // Floor semantics shared with protocol3::run_guest: double the budget
     // (up to 2^24) until the guest halts; prove at the halting power of two.
@@ -254,6 +277,7 @@ pub fn prove_c3(
         crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
             .map_err(|e| format!("guest run: {e}"))?;
     tmark("guest_exec");
+    rmark("guest_exec");
     let retired = records
         .iter()
         .find(|r| r.halted)
@@ -262,6 +286,7 @@ pub fn prove_c3(
     let mut ts = Transcript::new(C3_TRANSCRIPT);
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
     tmark("prove_vs");
+    rmark("prove_vs");
     ts.absorb_bytes(dom::VSO, &out);
     let vs_claims = {
         let mut tv = Transcript::new(C3_TRANSCRIPT);
@@ -300,6 +325,7 @@ pub fn prove_c3(
     ];
     let regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
     tmark("twist_regs");
+    rmark("twist_regs");
     // ---- STAGE 3: TwistRam ----
     let words = crate::preprocess::ram0_word_list(prog);
     let log_words = words.len().trailing_zeros() as usize;
@@ -317,6 +343,7 @@ pub fn prove_c3(
     let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
     let ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
     tmark("twist_ram");
+    rmark("twist_ram");
     // ---- STAGE 4: TwistTape ----
     let tape_spec = layout
         .segs
@@ -328,10 +355,13 @@ pub fn prove_c3(
     let tape_code = marith::layout::SegId::Tape.code();
     let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
     let tt = build_tape_tables(&w_bits, tape_base, &out, sys.log_t)?;
+    rmark("tape_tables");
     let log_l2 = tt.log_l2;
-    let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
-        .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
-        .collect();
+    let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
+        (0..(1usize << tape_alloc) * t)
+            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+            .collect(),
+    );
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
     tmark("tape");
     // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----
@@ -524,7 +554,7 @@ pub fn prove_c3(
         .iter()
         .cloned()
         .zip(lens.iter())
-        .map(|(b, (c, _))| (*c, b))
+        .map(|(b, (c, _))| (*c, (*b).clone()))
         .collect();
     extra.push((crate::memstages::AUX_OHF, ohf));
     extra.extend(regs.aux.iter().cloned());

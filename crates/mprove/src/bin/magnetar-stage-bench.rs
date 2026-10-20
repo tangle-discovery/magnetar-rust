@@ -76,9 +76,11 @@ fn main() {
                 continue;
             }
         };
-        let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * (1usize << sys.log_t))
-            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
-            .collect();
+        let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
+            (0..(1usize << tape_alloc) * (1usize << sys.log_t))
+                .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+                .collect(),
+        );
         let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
         let (_tape_proof, _claims) = mprove::memstages::prove_tape(
             &tt,
