@@ -238,7 +238,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let andt = rs1v & raw;
         let eq12 = (rs1v == rs2v) as u64;
         let eq2z = (rs2v == 0) as u64;
-        let sgn = ((rs1v >> 63) ^ (rs2v >> 63)) & 1;
+        // The sign-difference bit uses the TRUE second operand (raw: the
+        // sign-extended immediate on imm-form rows) — matching s1's cmp.sgn
+        // (fresh-ELF battery: SLTI with negative imm).
+        let sgn = ((rs1v >> 63) ^ (raw >> 63)) & 1;
         let lt1 = sgn & (rs1v >> 63);
         let ltu = 1 ^ cout;
         let lt2 = (1 ^ sgn) & ltu;
@@ -376,6 +379,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
 
         // taken
         let cond_flags = [eq12, 1 ^ eq12, lt, 1 ^ lt, ltu, 1 ^ ltu];
+        // PASS rows carry TAKP[6]=1 (s1 sel.pass), so taken.bind forces their
+        // TAKEN flag to 1; harmless: TAKB masks taken by BRANCH|JAL|ECALL
+        // classes only. (fresh-ELF battery: rd=0 register shifts, FENCE.)
+        let psp_row = cb(class::ALU) & opoh(op::PASS);
         let taken = if c == class::BRANCH {
             cond_flags[(row.cond as usize).min(5)]
         } else if c == class::JAL || (c == class::JALR && row.jalr_sub != 0) || c == class::FAULT {
@@ -384,8 +391,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             exit93
         } else {
             0
-        };
-        debug_assert_eq!(taken != 0, rec.taken, "taken mismatch at cycle {cycle}");
+        } | psp_row;
+        debug_assert_eq!(
+            (taken & !psp_row) != 0,
+            rec.taken,
+            "taken mismatch at cycle {cycle}"
+        );
 
         let takb = taken & (cb(class::BRANCH) | cb(class::JAL) | cb(class::ECALL));
         let wdel = if takb != 0 { (row.npc_t ^ row.npc_nt) as u64 } else { 0 };
@@ -627,6 +638,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 let condoh_k = (c == class::BRANCH && row.cond as usize == k) as u64;
                 v |= (condoh_k * cond_flags[k]) << k;
             }
+            // bit 6 is the PASS select temp (s1 sel.pass: TAKP[6] =
+            // ALU·OPOH[PASS]) — fresh-ELF battery: rd=0 register shifts and
+            // FENCE emit PASS rows and the witness never set this bit.
+            v |= psp << 6;
             v |= cb(class::JAL) << 7;
             put(&mut r, cols.a(alu_bits::TAKP, 0) as u64, v, 8);
         }
