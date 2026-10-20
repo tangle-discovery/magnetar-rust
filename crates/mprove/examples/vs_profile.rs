@@ -1,40 +1,39 @@
 //! vs-profile (scratch, core lead) — time the phases of virtual_spartan_prove
-//! to localize the T=128 cost cliff. NOT part of the product surface.
+//! to localize cost cliffs. NOT part of the product surface.
+// [vs-ztables] the per-instance z_tables profiling section is gone with the
+// materialization itself: the sparse-outer engine streams the lazy z view
+// (zbits::ZLazy) and virtual_spartan_prove holds no per-instance tables.
 use std::time::Instant;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let path = args.get(1).map(|s| s.as_str()).unwrap_or("guests/fibonacci.elf");
+    let cycles: u64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(1 << 7);
     let bytes = std::fs::read(path).expect("elf");
     let prog = mvm::elf::load(&bytes).unwrap();
     let input = [0u8; 32];
-    let sys = mprove::protocol3::build_vs(&prog, &input, 1 << 16).unwrap();
+    let sys = mprove::protocol3::build_vs(&prog, &input, cycles).unwrap();
     eprintln!("q={} log_m={} n={} (a_rom={})", sys.dual.log_q(), sys.dual.log_m(), sys.dual.log_q() + sys.dual.log_m(), sys.a_rom);
 
-    let t0 = Instant::now();
-    let z = sys.dual.bin.z_tables(&sys.w_rows, &sys.x_rows).unwrap();
-    let t1 = Instant::now();
-    eprintln!("z_tables: {:?}", t1 - t0);
-
-    // replicate block_tables for bin only, with matvec timing
+    // reference materialization of the per-instance z rows from the view
+    // (small shapes only — this is the allocation the engine no longer makes)
     let rel = sys.dual.rel(mspartan::Rel::Bin);
     let (q, m) = (rel.q(), rel.base.m());
+    let t0 = Instant::now();
+    let suffix = rel.base.one_x_table(&sys.x);
+    let z = mspartan::materialize_z_rows(&sys.w_rows, &suffix, &rel.base);
+    let t1 = Instant::now();
+    eprintln!("z_rows (reference, {} rows): {:?}", z.len(), t1 - t0);
+    drop(z);
+
     let mut t_mat = std::time::Duration::ZERO;
-    let mut tabs: [Vec<mfield::K>; 3] = [vec![mfield::K::ZERO; q * m], vec![mfield::K::ZERO; q * m], vec![mfield::K::ZERO; q * m]];
-    for u in 0..q {
+    for u in 0..q.min(64) {
         let ta = Instant::now();
-        let az = rel.base.a.matvec(&z[u]);
-        let bz = rel.base.b.matvec(&z[u]);
-        let cz = rel.base.c.matvec(&z[u]);
+        let zf: Vec<mfield::K> = (0..m).map(|_| mfield::K::ZERO).collect();
+        drop(rel.base.a.matvec(&zf));
         t_mat += ta.elapsed();
-        for rho in 0..m {
-            tabs[0][rho * q + u] = az[rho];
-            tabs[1][rho * q + u] = bz[rho];
-            tabs[2][rho * q + u] = cz[rho];
-        }
     }
-    let t2 = Instant::now();
-    eprintln!("block_tables(bin): {:?} (matvecs: {:?})", t2 - t1, t_mat);
+    eprintln!("matvec sample ({} rows): {:?}", q.min(64), t_mat);
     eprintln!("nnz(a)={} nnz(b)={} nnz(c)={}", rel.base.a.nnz(), rel.base.b.nnz(), rel.base.c.nnz());
 
     let full = Instant::now();

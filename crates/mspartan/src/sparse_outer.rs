@@ -4,11 +4,10 @@
 //!
 //! Linearity identity: binding the table `rho -> (A z_u)(rho)` along any
 //! cube axis equals `A` applied to `z` bound along the same axis, so the
-//! engine streams only `z` (one table: K in round 1, F256 afterwards) and
-//! keeps the three sparse matrices cache-resident (`nnz ~ 17k` at the v2
-//! layout, ~m). Round polynomials are bit-identical to
-//! [`msumcheck::R1csEqCheck`] on the same inputs and challenge sequence
-//! (pinned by `sparse_outer_matches_dense`).
+//! engine streams only `z` and keeps the three sparse matrices
+//! cache-resident (`nnz ~ 17k` at the v2 layout, ~m). Round polynomials
+//! are bit-identical to [`msumcheck::R1csEqCheck`] on the same inputs and
+//! challenge sequence (pinned by `sparse_outer_matches_dense`).
 //!
 //! Cube geometry (matches `simd.rs::block_tables`): block index
 //! `i = rho * q + u` — instance coordinates are the LOW bits, so instance
@@ -16,8 +15,21 @@
 //! factor is held virtually as in `R1csEqCheck` (binding collapses to a
 //! scalar); during the instance phase it factors as
 //! `eq(u) * eq(rho)` — a per-instance scalar times ONE per-round rho-table.
+//!
+//! z SOURCES. `Src::Flat` holds the per-instance z table materialized
+//! (`z_flat[u * m + y]`) and re-materializes half-size F256 tables on
+//! every instance bind — q*m*16 B + q*m/2*32 B peaks (16 GiB + 16 GiB at
+//! T=2^16, m=2^14), the shape that blew the 16 GiB cgroup cap at
+//! vs:z_tables. Production (`Src::Lazy`) streams z from the bit-packed
+//! witness + uniform (1,x) suffix via [`crate::zbits::ZLazy`]: instance
+//! binds only append a challenge, and every round re-derives each pair's
+//! two block rows from the bits (masked-XOR eq folds are exact, so every
+//! z VALUE — and therefore every round polynomial — is bit-identical to
+//! the Flat engine on the same witnesses; pinned by
+//! `sparse_outer_lazy_matches_flat`).
 
 use crate::r1cs::R1cs;
+use crate::zbits::{WitnessBits, ZLazy};
 use mfield::tower256::F256;
 use mfield::K;
 use msumcheck::vandermonde_pub;
@@ -74,18 +86,31 @@ fn acc_pair_scaled(
     partials[3] = partials[3].add(e3.mul(g[3]));
 }
 
+/// z source for the engine.
+enum Src<'a> {
+    /// Materialized per-instance z (`z_flat[u * m + y]`, the base
+    /// z_tables) — reference/test path; binds fold the arrays in place.
+    Flat {
+        /// Round-1 K view (emptied by the first bind).
+        z0: Vec<K>,
+        /// Folded F256 view after the first bind.
+        z: Vec<F256>,
+    },
+    /// Streaming z over the bit-packed W + uniform (1,x) suffix. Binds
+    /// append challenges; rounds materialize chunk-by-chunk from the bits.
+    Lazy(ZLazy<'a>),
+}
+
 /// Sparse-outer prover for one relation of the dual pair.
-pub struct SparseOuter {
+pub struct SparseOuter<'a> {
     base: R1cs,
-    /// Current z over the remaining cube, instance phase layout
-    /// `(u, y) -> u * m + y`; emptied at the instance->row boundary.
-    z: Vec<F256>,
-    /// Round-1 K view (emptied by the first bind).
-    z0: Vec<K>,
+    src: Src<'a>,
     /// Row-phase tables az/bz/cz over the remaining rho cube (built at the
     /// phase boundary as A·z_fold, then bound in place).
     row: Option<[Vec<F256>; 3]>,
-    log_q: usize,
+    /// The fully instance-folded z row at the phase boundary (the inner
+    /// sum-check's z_fold — virtual.rs takes it via `take_folded_z`).
+    z_fold_cache: Option<Vec<F256>>,
     tau: Vec<F256>,
     scalar: F256,
     threads: usize,
@@ -95,13 +120,41 @@ pub struct SparseOuter {
     bool_mats: [bool; 3],
 }
 
-impl SparseOuter {
+impl<'a> SparseOuter<'a> {
     /// `z_flat[u * m + y]` per instance (the base z_tables), the base R1CS
     /// (cloned), and the eq point tau (instance coordinates first).
     pub fn new(z_flat: Vec<K>, base: &R1cs, log_q: usize, tau: Vec<F256>) -> Self {
         let m = base.m();
         assert_eq!(z_flat.len(), (1usize << log_q) * m);
         assert_eq!(tau.len(), log_q + base.log_m);
+        Self::from_src(
+            Src::Flat {
+                z0: z_flat,
+                z: Vec::new(),
+            },
+            base,
+            tau,
+        )
+    }
+
+    /// Streaming source: bit-packed witness rows + the uniform (1, x)
+    /// suffix (`base.one_x_table(x)`, length m/2). z is never
+    /// materialized per instance — see the module docs.
+    pub fn new_lazy(
+        w: &'a WitnessBits,
+        suffix: Vec<K>,
+        base: &R1cs,
+        log_q: usize,
+        tau: Vec<F256>,
+    ) -> Self {
+        assert_eq!(w.rows(), 1usize << log_q);
+        assert_eq!(w.w_vars(), base.w_vars);
+        assert_eq!(suffix.len(), base.w_vars);
+        assert_eq!(tau.len(), log_q + base.log_m);
+        Self::from_src(Src::Lazy(ZLazy::new(w, suffix, log_q)), base, tau)
+    }
+
+    fn from_src(src: Src<'a>, base: &R1cs, tau: Vec<F256>) -> Self {
         let bool_mats = [
             base.a.entries.iter().all(|&(_, _, v)| v.0 & !1u128 == 0),
             base.b.entries.iter().all(|&(_, _, v)| v.0 & !1u128 == 0),
@@ -109,10 +162,9 @@ impl SparseOuter {
         ];
         SparseOuter {
             base: base.clone(),
-            z: Vec::new(),
-            z0: z_flat,
+            src,
             row: None,
-            log_q,
+            z_fold_cache: None,
             tau,
             scalar: F256::ONE,
             threads: 1,
@@ -129,7 +181,10 @@ impl SparseOuter {
         if let Some([a, _, _]) = &self.row {
             a.len()
         } else {
-            self.z.len() + self.z0.len()
+            match &self.src {
+                Src::Flat { z0, z } => z.len() + z0.len(),
+                Src::Lazy(v) => v.blocks() * self.base.m(),
+            }
         }
     }
 
@@ -141,13 +196,10 @@ impl SparseOuter {
         self.scalar
     }
 
-    #[inline]
-    fn z_at(&self, i: usize) -> F256 {
-        if self.z0.is_empty() {
-            self.z[i]
-        } else {
-            F256::from_k(self.z0[i])
-        }
+    /// The fully instance-folded z row, cached at the instance->row phase
+    /// boundary (consumed by virtual_spartan_prove's inner sum-check).
+    pub fn take_folded_z(&mut self) -> Option<Vec<F256>> {
+        self.z_fold_cache.take()
     }
 
     /// Degree-3 round polynomial `[c0..c3]`.
@@ -160,7 +212,10 @@ impl SparseOuter {
         }
         let evals = if len > m {
             debug_assert!(self.row.is_none(), "row tables exist in instance phase");
-            self.instance_round(len / m, m)
+            match &self.src {
+                Src::Flat { .. } => self.instance_round(len / m, m),
+                Src::Lazy(_) => self.instance_round_lazy(len / m, m),
+            }
         } else {
             self.row_round(len)
         };
@@ -174,45 +229,34 @@ impl SparseOuter {
         [a, b, c]
     }
 
+    /// The instance-folded z row at the current state: for Flat the
+    /// materialized arrays (z after >= 1 bind; the K row when q = 1), for
+    /// Lazy the eq-weighted fold of ALL instances over the bits (values
+    /// identical — the suffix is a fold fixed point in char 2).
+    fn boundary_z(&self) -> Vec<F256> {
+        match &self.src {
+            Src::Flat { z0, z } => {
+                if z0.is_empty() {
+                    z.clone()
+                } else {
+                    // q = 1, no instance binds ran: z0 is the single z row.
+                    z0.iter().map(|&k| F256::from_k(k)).collect()
+                }
+            }
+            Src::Lazy(v) => v.folded_z(),
+        }
+    }
+
     fn terminals(&self) -> (F256, F256, F256) {
         if let Some([a, b, c]) = &self.row {
             (a[0], b[0], c[0])
         } else {
             // Only reachable when no rounds ran (q = 1 path); compute the
             // row tables on demand.
-            let m = self.base.m();
-            let (a, b, c) = self.matvec_instance(0, m);
+            let zf = self.boundary_z();
+            let (a, b, c) = matvec_f(&zf, &self.base, &self.bool_mats);
             (a[0], b[0], c[0])
         }
-    }
-
-    /// az/bz/cz of instance u as dense m-vectors (entries iterated once;
-    /// round 1 multiplies in K and embeds, later rounds in F256).
-    fn matvec_instance(&self, u: usize, m: usize) -> (Vec<F256>, Vec<F256>, Vec<F256>) {
-        let k_round1 = !self.z0.is_empty();
-        let base = u * m;
-        let mut run = |ents: &[(u32, u32, K)]| -> Vec<F256> {
-            if k_round1 {
-                let mut out = vec![K::ZERO; m];
-                for &(r, c, v) in ents {
-                    let idx = base + c as usize;
-                    out[r as usize] = out[r as usize] + v.mul(self.z0[idx]);
-                }
-                out.iter().map(|&k| F256::from_k(k)).collect()
-            } else {
-                let mut out = vec![F256::ZERO; m];
-                for &(r, c, v) in ents {
-                    let idx = base + c as usize;
-                    out[r as usize] = out[r as usize].add(F256::from_k(v).mul(self.z[idx]));
-                }
-                out
-            }
-        };
-        (
-            run(&self.base.a.entries),
-            run(&self.base.b.entries),
-            run(&self.base.c.entries),
-        )
     }
 
     /// eq table over the RHO coordinates (tau[uk..]), pre-scaled by the
@@ -233,11 +277,12 @@ impl SparseOuter {
         t
     }
 
-    /// Instance-phase round message: cube = (u: q_rem low bits, rho: high),
-    /// entries pair along u bit 0; eq factors as eu(u) * erho(rho).
-    /// Parallel over u-pairs with fixed chunk boundaries; partial [F256; 4]
-    /// XOR-reductions in fixed chunk order (char-2 addition commutes), so
-    /// the message is bit-identical for any thread count.
+    /// Instance-phase round message over the MATERIALIZED source (Flat):
+    /// cube = (u: q_rem low bits, rho: high), entries pair along u bit 0;
+    /// eq factors as eu(u) * erho(rho). Parallel over u-pairs with fixed
+    /// chunk boundaries; partial [F256; 4] XOR-reductions in fixed chunk
+    /// order (char-2 addition commutes), so the message is bit-identical
+    /// for any thread count.
     ///
     /// Round-poly shape (Karatsuba on the u-pair product family): with
     /// p0 = Az0*Bz0, p1 = Az1*Bz1, cx = (Az0+Az1)(Bz0+Bz1) the t-bounds are
@@ -267,8 +312,14 @@ impl SparseOuter {
         let threads = self.threads.min(pairs.max(1));
         let mut partials = vec![F256::ZERO; 4 * threads];
         let clen = pairs.div_ceil(threads).max(1);
-        let z0 = &self.z0;
-        let z = &self.z;
+        let z0 = match &self.src {
+            Src::Flat { z0, .. } => z0,
+            _ => unreachable!("flat round on lazy source"),
+        };
+        let z = match &self.src {
+            Src::Flat { z, .. } => z,
+            _ => unreachable!("flat round on lazy source"),
+        };
         let (ea, eb, ec) = (&self.base.a.entries, &self.base.b.entries, &self.base.c.entries);
         let blocks: Vec<&mut [F256]> = partials.chunks_mut(4).collect();
         std::thread::scope(|s| {
@@ -388,19 +439,229 @@ impl SparseOuter {
         acc
     }
 
+    /// Instance-phase round message over the LAZY source: identical
+    /// arithmetic to `instance_round`, but each PAIR materializes its own
+    /// two block rows straight from the bit-packed witness (block 2i and
+    /// 2i+1 belong to pair i alone — no cross-pair sharing to exploit).
+    /// Level 0 (round 1) reads the bits directly from the packed words
+    /// (K 0/1 z entries); level >= 1 accumulates the eq-weighted masked-XOR
+    /// fold of the block's 2^level instances into per-thread row buffers,
+    /// reused across the thread's pairs. Per-thread scratch lives for the
+    /// whole round (like the flat engine); fixed chunk boundaries and
+    /// char-2 addition make the message bit-identical for any thread count.
+    fn instance_round_lazy(&mut self, q_rem: usize, m: usize) -> [F256; 4] {
+        let view = match &self.src {
+            Src::Lazy(v) => v,
+            _ => unreachable!("lazy round on flat source"),
+        };
+        // remaining u coordinates (the flat path's uk = log2(q_rem)):
+        // log_q minus the binds recorded so far. tau has already had the
+        // bound coordinates removed, so tau[0..uk] are the remaining
+        // instance coords and tau[uk..] the rho coords.
+        let uk = view.log_q() - view.level();
+        debug_assert_eq!(uk, q_rem.trailing_zeros() as usize);
+        let erho = self.eq_rho_table(uk, m);
+        // eq over the remaining u coordinates (small scan) — same as flat.
+        let mut eu = vec![F256::ZERO; q_rem];
+        eu[0] = F256::ONE;
+        let mut l = 1usize;
+        for j in 0..uk {
+            let tj = self.tau[j];
+            for q in 0..l {
+                let h = eu[q].mul(tj);
+                eu[q + l] = h;
+                eu[q] = eu[q].add(h);
+            }
+            l *= 2;
+        }
+        let pairs = q_rem / 2;
+        let threads = self.threads.min(pairs.max(1));
+        let mut partials = vec![F256::ZERO; 4 * threads];
+        // fold level (= binds recorded; 2^level instances per block).
+        let level = view.level();
+        // eq weights of the current fold level (2^level entries).
+        let eqw = view.eq_weights();
+        let suffix_f: Vec<F256> = view.suffix().iter().map(|&k| F256::from_k(k)).collect();
+        let suffix_k: &[K] = view.suffix();
+        let w_vars = self.base.w_vars;
+        let (ea, eb, ec) = (&self.base.a.entries, &self.base.b.entries, &self.base.c.entries);
+        let bm = &self.bool_mats;
+        let clen = pairs.div_ceil(threads).max(1);
+        let blocks: Vec<&mut [F256]> = partials.chunks_mut(4).collect();
+        std::thread::scope(|s| {
+            let mut handles = Vec::new();
+            for (c, partials) in blocks.into_iter().enumerate() {
+                let erho = &erho;
+                let eu = &eu;
+                let eqw = &eqw;
+                let suffix_f = &suffix_f;
+                handles.push(s.spawn(move || {
+                    let start = c * clen;
+                    let end = ((c + 1) * clen).min(pairs);
+                    if start >= end {
+                        return;
+                    }
+                    let (mut f0, mut f1, mut f2, mut f3, mut f4, mut f5) = (
+                        vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                        vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                    );
+                    if level == 0 {
+                        // z entries are the raw BITS: read them straight
+                        // from the packed words (value == from_k(v) * bit in
+                        // F256) and multiply in K — mirrors the flat
+                        // engine's round-1 path exactly.
+                        let (mut k0, mut k1, mut k2, mut k3, mut k4, mut k5) = (
+                            vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
+                            vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
+                        );
+                        let zof = |u: usize, c: usize| -> K {
+                            if c % 2 == 0 {
+                                K(view.bit(u, c / 2) as u128)
+                            } else {
+                                suffix_k[c / 2]
+                            }
+                        };
+                        let mv = |ents: &[(u32, u32, K)], is_bool: bool,
+                                  u: usize, out: &mut Vec<K>| {
+                            if is_bool {
+                                for &(r, c2, val) in ents {
+                                    if val.0 & 1 == 1 {
+                                        out[r as usize] =
+                                            out[r as usize] + zof(u, c2 as usize);
+                                    }
+                                }
+                            } else {
+                                for &(r, c2, val) in ents {
+                                    let zv = zof(u, c2 as usize);
+                                    if zv.0 & 1 == 1 {
+                                        out[r as usize] = out[r as usize] + val;
+                                    }
+                                }
+                            }
+                        };
+                        for u2 in start..end {
+                            for v in [&mut k0, &mut k1, &mut k2, &mut k3, &mut k4, &mut k5] {
+                                for slot in v.iter_mut() {
+                                    *slot = K::ZERO;
+                                }
+                            }
+                            mv(ea, bm[0], 2 * u2, &mut k0);
+                            mv(eb, bm[1], 2 * u2, &mut k1);
+                            mv(ec, bm[2], 2 * u2, &mut k2);
+                            mv(ea, bm[0], 2 * u2 + 1, &mut k3);
+                            mv(eb, bm[1], 2 * u2 + 1, &mut k4);
+                            mv(ec, bm[2], 2 * u2 + 1, &mut k5);
+                            // embed to the F256 accumulator view (struct copies)
+                            for rho in 0..m {
+                                f0[rho] = F256::from_k(k0[rho]);
+                                f1[rho] = F256::from_k(k1[rho]);
+                                f2[rho] = F256::from_k(k2[rho]);
+                                f3[rho] = F256::from_k(k3[rho]);
+                                f4[rho] = F256::from_k(k4[rho]);
+                                f5[rho] = F256::from_k(k5[rho]);
+                            }
+                            acc_pair_scaled(
+                                partials, erho, eu[2 * u2], eu[2 * u2 + 1],
+                                &f0, &f1, &f2, &f3, &f4, &f5,
+                            );
+                        }
+                    } else {
+                        // per-thread pair-row buffers (reused across pairs):
+                        // row = the block's eq-weighted masked-XOR fold.
+                        let (mut ra, mut rb) = (
+                            vec![F256::ZERO; w_vars],
+                            vec![F256::ZERO; w_vars],
+                        );
+                        let mut accum = |block: usize, row: &mut [F256]| {
+                            let bs = 1usize << level;
+                            let u0 = block * bs;
+                            for slot in row.iter_mut() {
+                                *slot = F256::ZERO;
+                            }
+                            for i in 0..bs {
+                                let wgt = &eqw[i];
+                                if wgt.is_zero() {
+                                    continue;
+                                }
+                                view.xor_row_into(u0 + i, wgt, row);
+                            }
+                        };
+                        let zof = |row: &[F256], c: usize| -> F256 {
+                            if c % 2 == 0 {
+                                row[c / 2]
+                            } else {
+                                suffix_f[c / 2]
+                            }
+                        };
+                        let mv = |ents: &[(u32, u32, K)], is_bool: bool,
+                                  row: &[F256], out: &mut Vec<F256>| {
+                            for slot in out.iter_mut() {
+                                *slot = F256::ZERO;
+                            }
+                            if is_bool {
+                                for &(r, c2, val) in ents {
+                                    if val.0 & 1 == 1 {
+                                        out[r as usize] =
+                                            out[r as usize].add(zof(row, c2 as usize));
+                                    }
+                                }
+                            } else {
+                                for &(r, c2, val) in ents {
+                                    out[r as usize] = out[r as usize]
+                                        .add(F256::from_k(val).mul(zof(row, c2 as usize)));
+                                }
+                            }
+                        };
+                        for u2 in start..end {
+                            accum(2 * u2, &mut ra);
+                            accum(2 * u2 + 1, &mut rb);
+                            mv(ea, bm[0], &ra, &mut f0);
+                            mv(eb, bm[1], &ra, &mut f1);
+                            mv(ec, bm[2], &ra, &mut f2);
+                            mv(ea, bm[0], &rb, &mut f3);
+                            mv(eb, bm[1], &rb, &mut f4);
+                            mv(ec, bm[2], &rb, &mut f5);
+                            acc_pair_scaled(
+                                partials, erho, eu[2 * u2], eu[2 * u2 + 1],
+                                &f0, &f1, &f2, &f3, &f4, &f5,
+                            );
+                        }
+                    }
+                }));
+            }
+            for h in handles {
+                let _ = h.join();
+            }
+        });
+        let mut acc = [F256::ZERO; 4];
+        for c in 0..threads {
+            for t in 0..4 {
+                acc[t] = acc[t].add(partials[c * 4 + t]);
+            }
+        }
+        acc
+    }
+
     /// Row-phase round message: cube = rho only, entries pair along rho
     /// bit 0; row tables bound in place between rounds. Same Karatsuba
     /// product family as the instance phase (3 full muls per pair; the eq
     /// values are per-entry, so e_t scales per pair).
     fn row_round(&mut self, len: usize) -> [F256; 4] {
         if self.row.is_none() {
-            // Phase boundary: az = A * z_fold over the single folded z.
+            // Phase boundary: az = A * z_fold over the single folded z
+            // (materialized from the source — for Lazy, the eq-fold of
+            // ALL instances over the bits, cached for the inner
+            // sum-check), then the source is dropped.
             let m = self.base.m();
             debug_assert_eq!(self.cur_len(), m);
-            let (a, b, c) = self.matvec_instance(0, m);
+            let zf = self.boundary_z();
+            let (a, b, c) = matvec_f(&zf, &self.base, &self.bool_mats);
             self.row = Some([a, b, c]);
-            self.z = Vec::new();
-            self.z0 = Vec::new();
+            self.z_fold_cache = Some(zf);
+            self.src = Src::Flat {
+                z0: Vec::new(),
+                z: Vec::new(),
+            };
         }
         let [az, bz, cz] = self.row.as_ref().unwrap();
         let mut eqv = vec![F256::ZERO; len];
@@ -484,42 +745,61 @@ impl SparseOuter {
         self.tau.remove(0);
         let m = self.base.m();
         if len > m {
-            // Instance phase: fold z along u (pairs of instance slices).
-            // Parallel over u-pair blocks with FIXED m-aligned boundaries:
-            // every output slot is written by exactly one worker as a pure
-            // function of the inputs (bit-identical for any thread count).
-            let q_rem = len / m;
-            let half = len / 2;
-            let mut nz: Vec<F256> = vec![F256::ZERO; half];
-            let pair = |x0: F256, x1: F256| x0.add(c.mul(x0.add(x1)));
-            let upairs = q_rem / 2;
-            let threads = self.threads.min(upairs.max(1));
-            let clen = upairs.div_ceil(threads).max(1) * m;
-            let z0 = &self.z0;
-            let z = &self.z;
-            let blocks: Vec<&mut [F256]> = nz.chunks_mut(clen).collect();
-            std::thread::scope(|s| {
-                let mut handles = Vec::new();
-                for (bi, blk) in blocks.into_iter().enumerate() {
-                    handles.push(s.spawn(move || {
-                        let u0 = (bi * clen) / m;
-                        for (k, out) in blk.iter_mut().enumerate() {
-                            let u2 = u0 + k / m;
-                            let y = k % m;
-                            let i0 = (2 * u2) * m + y;
-                            let i1 = (2 * u2 + 1) * m + y;
-                            let x0 = if z0.is_empty() { z[i0] } else { F256::from_k(z0[i0]) };
-                            let x1 = if z0.is_empty() { z[i1] } else { F256::from_k(z0[i1]) };
-                            *out = pair(x0, x1);
-                        }
-                    }));
+            match &mut self.src {
+                // Instance phase, flat source: fold z along u (pairs of
+                // instance slices). Parallel over u-pair blocks with FIXED
+                // m-aligned boundaries: every output slot is written by
+                // exactly one worker as a pure function of the inputs
+                // (bit-identical for any thread count).
+                Src::Flat { z0, z } => {
+                    let q_rem = len / m;
+                    let half = len / 2;
+                    let mut nz: Vec<F256> = vec![F256::ZERO; half];
+                    let pair = |x0: F256, x1: F256| x0.add(c.mul(x0.add(x1)));
+                    let upairs = q_rem / 2;
+                    let threads = self.threads.min(upairs.max(1));
+                    let clen = upairs.div_ceil(threads).max(1) * m;
+                    {
+                        let (z0r, zr): (&Vec<K>, &Vec<F256>) = (z0, z);
+                        let blocks: Vec<&mut [F256]> = nz.chunks_mut(clen).collect();
+                        std::thread::scope(|s| {
+                            let mut handles = Vec::new();
+                            for (bi, blk) in blocks.into_iter().enumerate() {
+                                handles.push(s.spawn(move || {
+                                    let u0 = (bi * clen) / m;
+                                    for (k, out) in blk.iter_mut().enumerate() {
+                                        let u2 = u0 + k / m;
+                                        let y = k % m;
+                                        let i0 = (2 * u2) * m + y;
+                                        let i1 = (2 * u2 + 1) * m + y;
+                                        let x0 = if z0r.is_empty() {
+                                            zr[i0]
+                                        } else {
+                                            F256::from_k(z0r[i0])
+                                        };
+                                        let x1 = if z0r.is_empty() {
+                                            zr[i1]
+                                        } else {
+                                            F256::from_k(z0r[i1])
+                                        };
+                                        *out = pair(x0, x1);
+                                    }
+                                }));
+                            }
+                            for h in handles {
+                                let _ = h.join();
+                            }
+                        });
+                    }
+                    *z = nz;
+                    z0.clear();
+                    z0.shrink_to_fit();
                 }
-                for h in handles {
-                    let _ = h.join();
-                }
-            });
-            self.z = nz;
-            self.z0 = Vec::new();
+                // Instance phase, lazy source: the fold is recorded, not
+                // materialized (rounds re-derive chunk rows from the bits
+                // with the recorded eq weights — same values).
+                Src::Lazy(v) => v.bind(c),
+            }
         } else if self.row.is_some() {
             let [a, b, cc] = self.row.as_mut().unwrap();
             for v in [a, b, cc] {
@@ -558,10 +838,40 @@ impl SparseOuter {
     }
 }
 
+/// The three row tables A·z, B·z, C·z over a folded z row (F256 values):
+/// bool matrices accumulate by add (0/1 coefficients mask exactly);
+/// otherwise from_k(v)·z — the embedding is a field homomorphism, so the
+/// values match K-domain products embedded after the fact.
+fn matvec_f(zf: &[F256], base: &R1cs, bool_mats: &[bool; 3]) -> (Vec<F256>, Vec<F256>, Vec<F256>) {
+    let m = base.m();
+    debug_assert_eq!(zf.len(), m);
+    let run = |ents: &[(u32, u32, K)], is_bool: bool| -> Vec<F256> {
+        let mut out = vec![F256::ZERO; m];
+        if is_bool {
+            for &(r, c, v) in ents {
+                if v.0 & 1 == 1 {
+                    out[r as usize] = out[r as usize].add(zf[c as usize]);
+                }
+            }
+        } else {
+            for &(r, c, v) in ents {
+                out[r as usize] = out[r as usize].add(F256::from_k(v).mul(zf[c as usize]));
+            }
+        }
+        out
+    };
+    (
+        run(&base.a.entries, bool_mats[0]),
+        run(&base.b.entries, bool_mats[1]),
+        run(&base.c.entries, bool_mats[2]),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::r1cs::{Mat, SparseMat};
+    use crate::WitnessBits;
     use msumcheck::R1csEqCheck;
 
     fn splitmix(s: &mut u64) -> u64 {
@@ -650,6 +960,88 @@ mod tests {
             let fs = sparse.finish();
             assert_eq!(fd, fs, "terminals (log_q {log_q}, log_m {log_m})");
             assert_eq!(eq_d, sparse.eq_scalar(), "eq scalar");
+        }
+    }
+
+    /// The LAZY source (bit-packed W + uniform suffix, chunked folds)
+    /// must produce BIT-IDENTICAL round polynomials, terminals, eq scalar,
+    /// AND folded z to the FLAT engine on the same witnesses (the
+    /// production path's byte-identity pin at engine level).
+    #[test]
+    fn sparse_outer_lazy_matches_flat() {
+        let mut s = 0x2BAD_2026u64;
+        for (log_q, log_m) in
+            [(1usize, 4usize), (2, 5), (3, 6), (0, 6), (5, 8), (6, 11)]
+        {
+            let q = 1usize << log_q;
+            let m = 1usize << log_m;
+            let w_vars = m / 2;
+            // Random sparse-ish matrices with ~1.5 nnz per row, some rows
+            // with 0/1 coefficients (bool-mat path).
+            let mut mk = || -> SparseMat {
+                let mut ents = Vec::new();
+                for row in 0..m as u32 {
+                    for _ in 0..2 {
+                        let col = (splitmix(&mut s) % m as u64) as u32;
+                        let v = if splitmix(&mut s) & 1 == 1 {
+                            K(splitmix(&mut s) as u128 & 1)
+                        } else {
+                            rand_k(&mut s)
+                        };
+                        if v != K::ZERO {
+                            ents.push((row, col, v));
+                        }
+                    }
+                }
+                ents.sort_by_key(|&(r, c, _)| (r, c));
+                ents.dedup_by_key(|&mut (r, c, _)| (r, c));
+                SparseMat::from_entries(m, m, ents)
+            };
+            let a = mk();
+            let b = mk();
+            let c = mk();
+            let base = R1cs::new(a, b, c, w_vars, w_vars - 1).unwrap();
+            // BIT witnesses (protocol contract: W is bit-valued) + uniform
+            // (1, x) suffix bits.
+            let w_rows: Vec<Vec<K>> = (0..q)
+                .map(|_| (0..w_vars).map(|_| K(splitmix(&mut s) as u128 & 1)).collect())
+                .collect();
+            let suffix: Vec<K> = (0..w_vars)
+                .map(|_| K(splitmix(&mut s) as u128 & 1))
+                .collect();
+            let w_bits = WitnessBits::from_k_rows(&w_rows, w_vars);
+            let suffix_ref = &suffix;
+            let w_ref = &w_rows;
+            let z_flat: Vec<K> = (0..q)
+                .flat_map(|u| {
+                    (0..m).map(move |y| {
+                        if y % 2 == 0 {
+                            w_ref[u][y / 2]
+                        } else {
+                            suffix_ref[y / 2]
+                        }
+                    })
+                })
+                .collect();
+            let n = log_q + log_m;
+            let tau: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+            let chals: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+
+            let mut flat = SparseOuter::new(z_flat, &base, log_q, tau.clone());
+            let mut lazy =
+                SparseOuter::new_lazy(&w_bits, suffix, &base, log_q, tau.clone());
+            assert_eq!(flat.num_rounds(), lazy.num_rounds());
+            for (r, &ch) in chals.iter().enumerate() {
+                let pf = flat.round_polynomial();
+                let pl = lazy.round_polynomial();
+                assert_eq!(pf, pl, "round {r} (log_q {log_q}, log_m {log_m})");
+                flat.bind(ch);
+                lazy.bind(ch);
+            }
+            assert_eq!(flat.eq_scalar(), lazy.eq_scalar(), "eq scalar");
+            assert_eq!(flat.finish(), lazy.finish(), "terminals");
+            // folded z: flat's boundary z vs lazy's cache (bit-identical).
+            assert_eq!(flat.take_folded_z(), lazy.take_folded_z(), "folded z");
         }
     }
 }
