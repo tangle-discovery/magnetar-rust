@@ -623,7 +623,7 @@ mod tests {
             verify_vs(sys.a_rom, sys.log_t, &input, &proof, &mut ts_v).expect("verify_vs")
         };
         let (comps, codes) =
-        g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t, &[]).unwrap();
+        g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t, Vec::new()).unwrap();
         let comp_lens: Vec<usize> =
             comps.iter().map(|c| c.len().trailing_zeros() as usize).collect();
         for (claim, (i, r, v)) in claims
@@ -664,7 +664,7 @@ mod tests {
             verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("verify_vs")
         };
         let t0 = std::time::Instant::now();
-        let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, &[], &claims, &[], &mut ts_p)
+        let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, Vec::new(), &claims, &[], &mut ts_p)
             .expect("prove_pcs");
         let t_pcs = t0.elapsed();
         let section = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &[]);

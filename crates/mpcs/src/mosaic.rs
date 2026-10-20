@@ -467,7 +467,7 @@ fn blockwise_batch(
     // exhausted-component scalars living outside every active table
     let mut ext: Vec<ExtVal> = Vec::new();
 
-    let mut ext_insert = |ext: &mut Vec<ExtVal>, pos: usize, val: F256| {
+    let ext_insert = |ext: &mut Vec<ExtVal>, pos: usize, val: F256| {
         if val == F256::ZERO {
             return;
         }

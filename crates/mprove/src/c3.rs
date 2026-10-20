@@ -596,13 +596,10 @@ pub fn prove_c3(
     }
     // ---- STAGE 9: PCS + openings ----
     // Free the heavy pre-PCS artifacts first: the guest records and the
-    // trace rows (sys.w_rows/x_rows) are fully folded into the proof
-    // sections by now; w_bits is the last thing the pcs stage reads.
+    // (bit-packed) witness storage are fully folded into the proof sections
+    // by now; w_bits is the last thing the pcs stage reads.
     drop(records);
-    sys.w_rows.clear();
-    sys.w_rows.shrink_to_fit();
-    sys.x_rows.clear();
-    sys.x_rows.shrink_to_fit();
+    drop(sys.w_rows);
     let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, extra, &vs_claims, &stage_claims, &mut ts)?;
     drop(w_bits);
     tmark("pcs");
