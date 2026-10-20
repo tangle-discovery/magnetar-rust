@@ -522,6 +522,26 @@ pub fn prove_pcs(
     })
 }
 
+/// Section 6.1 gate (operator ruling 2026-10-20): the verifier DERIVES the
+/// provable per-level security of the RS proximity query test from the
+/// parameters it is about to verify with — `(queries, log_inv_rate)` of the
+/// LigeritoParams reconstructed from the public geometry — and rejects any
+/// configuration whose derived bound
+/// `provable_bits = S*log2(2/(1+2^-log_inv_rate))` falls below the declared
+/// 120 bits. No typed constant is trusted; magnetar.json's
+/// `parameters.queries`/`parameters.rate` must match the engine constants
+/// (pinned by `magnetar_json_parameters_match_engine`).
+fn check_derived_security(params: &LigeritoParams) -> Result<(), String> {
+    let bits = mpcs::params::provable_bits(params.queries, params.log_inv_rate);
+    if bits < 120.0 {
+        return Err(format!(
+            "derived section-6.1 bound {bits:.2} bits < 120 at S = {}, rate 2^-{}",
+            params.queries, params.log_inv_rate
+        ));
+    }
+    Ok(())
+}
+
 /// Jailed verifier side: rebuild the layout, absorb the statement, replay
 /// and check EVERY round message down to the Ligerito argument.
 pub fn verify_pcs(
@@ -565,6 +585,7 @@ pub fn verify_pcs(
         ));
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
+    check_derived_security(&params)?;
     ts.absorb_bytes(dom::PCS, &proof.cm_g);
     for (i, r_i, v_i) in &claims {
         ts.absorb_u32(dom::MOSAIC, *i as u32);
@@ -899,6 +920,7 @@ pub fn verify_bit_table_claims(
     }
     let layout = MosaicLayout::with_log_len(&[log_len], log_len)
         .map_err(|e| format!("bit-table layout: {e}"))?;
+    check_derived_security(&params_for_log_len(params_log_len))?;
     let mclaims: Vec<(usize, Vec<F256>, F256)> = claims
         .iter()
         .map(|(p, v)| {
