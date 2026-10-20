@@ -1,2 +1,3 @@
 target/
 selfcheck-build.log
+__pycache__/
