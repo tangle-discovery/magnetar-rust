@@ -61,14 +61,14 @@ def asm(mn, *ops):
     loads = {"lb": (0, 0), "lh": (1, 0), "lw": (2, 0), "ld": (3, 0), "lbu": (0, 1), "lhu": (1, 1), "lwu": (2, 1)}
     if m in loads:
         f3, _ = loads[m]
-        return i_type(0x03, r(ops[0]), f3, r(ops[1]), ops[2])
+        return i_type(0x03, r(ops[0]), f3, r(ops[2]), ops[1])
     if m in ("sb", "sh", "sw", "sd"):
         f3 = {"sb": 0, "sh": 1, "sw": 2, "sd": 3}[m]
-        return s_type(0x23, f3, r(ops[1]), r(ops[0]), ops[2])
+        return s_type(0x23, f3, r(ops[2]), r(ops[0]), ops[1])
     itype = {"addi": (0x13, 0), "slti": (0x13, 2), "sltiu": (0x13, 3), "xori": (0x13, 4),
              "ori": (0x13, 6), "andi": (0x13, 7), "slli": (0x13, 1), "srli": (0x13, 5),
              "srai": (0x13, 5), "addiw": (0x1B, 0), "slliw": (0x1B, 1), "srliw": (0x1B, 5),
-             "sraiw": (0x1B, 5), "jalr_i": (0x67, 0)}
+             "sraiw": (0x1B, 5), "jalr_i": (0x67, 0), "jalr": (0x67, 0)}
     if m in itype:
         op, f3 = itype[m]
         shamt = ops[2] & 0x3F
@@ -96,7 +96,7 @@ def write_elf(path, segments, entry):
     phdrs, blob = b"", b""
     for s in segments:
         data = s["data"]
-        memsz = s.get("memsz", len(data))
+        memsz = max(len(data), s.get("memsz", 0))
         phdrs += struct.pack("<IIQQQQQQ", 1, s["flags"], off, s["vaddr"], s["vaddr"],
                              len(data), memsz, s.get("align", 0x1000))
         blob += data
