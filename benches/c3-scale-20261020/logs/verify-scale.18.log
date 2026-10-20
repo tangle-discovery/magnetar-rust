@@ -1,0 +1,98 @@
+[c3-timing]         build_vs     start 
+[c3-rss]         build_vs VmRSS 280128 KiB VmHWM 2385940 KiB
+[c3-timing]       guest_exec     0.019 s
+[c3-rss]       guest_exec VmRSS 326088 KiB VmHWM 2385940 KiB
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer   438.404 s
+[c3-timing]   vs:minner_prep     0.019 s
+[c3-timing]            vs:vw     0.198 s
+[c3-timing]          vs:segs     0.248 s
+[c3-timing]         prove_vs   438.871 s
+[c3-rss]         prove_vs VmRSS 401168 KiB VmHWM 2385940 KiB
+[c3-timing]      ram:presims     3.032 s
+[c3-timing]       ram:priors     0.179 s
+[c3-timing]       ram:i1i2i3     3.948 s
+[c3-timing]         ram:incw     0.755 s
+[c3-timing]     seq:comps[0]     0.011 s
+[c3-timing]    seq:onehot[0]     1.062 s
+[c3-timing]  seq:nonempty[0]     1.503 s
+[c3-timing]   seq:bitbind[0]     0.561 s
+[c3-timing]     seq:comps[1]     0.017 s
+[c3-timing]    seq:onehot[1]     0.792 s
+[c3-timing]  seq:nonempty[1]     1.162 s
+[c3-timing]   seq:bitbind[1]     0.463 s
+[c3-timing]     seq:comps[2]     0.024 s
+[c3-timing]    seq:onehot[2]     0.818 s
+[c3-timing]  seq:nonempty[2]     1.138 s
+[c3-timing]   seq:bitbind[2]     0.479 s
+[c3-timing]       twist_regs     0.012 s
+[c3-rss]       twist_regs VmRSS 2566092 KiB VmHWM 2672816 KiB
+[c3-timing]      ram:presims     0.000 s
+[c3-timing]       ram:priors     0.024 s
+[c3-timing]       ram:i1i2i3     9.082 s
+[c3-timing]         ram:incw     0.514 s
+[c3-timing]     seq:comps[0]     0.714 s
+[c3-timing]    seq:onehot[0]     2.807 s
+[c3-timing]  seq:nonempty[0]    84.314 s
+[c3-timing]   seq:bitbind[0]     3.109 s
+[c3-timing]     seq:comps[1]     0.662 s
+[c3-timing]    seq:onehot[1]     2.216 s
+[c3-timing]  seq:nonempty[1]    88.156 s
+[c3-timing]   seq:bitbind[1]     3.461 s
+[c3-timing]        twist_ram     0.472 s
+[c3-rss]        twist_ram VmRSS 3389396 KiB VmHWM 9938796 KiB
+[c3-rss]      tape_tables VmRSS 3541120 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S1     1.782 s
+[c3-rss]            tp:S1 VmRSS 3573892 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S1     0.091 s
+[c3-rss]            tp:S1 VmRSS 3573892 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S1     0.066 s
+[c3-rss]            tp:S1 VmRSS 3573892 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S2     0.217 s
+[c3-rss]            tp:S2 VmRSS 3639432 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S2     0.006 s
+[c3-rss]            tp:S2 VmRSS 3573892 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S3     0.048 s
+[c3-rss]            tp:S3 VmRSS 3573892 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S4     0.060 s
+[c3-rss]            tp:S4 VmRSS 3574020 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S4     2.834 s
+[c3-rss]            tp:S4 VmRSS 3574020 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S5     0.236 s
+[c3-rss]            tp:S5 VmRSS 3577096 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S6     7.363 s
+[c3-rss]            tp:S6 VmRSS 3577096 KiB VmHWM 9938796 KiB
+[c3-timing]            tp:S7     0.067 s
+[c3-rss]            tp:S7 VmRSS 3577096 KiB VmHWM 9938796 KiB
+[c3-timing]             tape     0.886 s
+[c3-timing]      ram:presims     0.001 s
+[c3-timing]       ram:priors     0.021 s
+[c3-timing]       ram:i1i2i3     1.050 s
+[c3-timing]         ram:incw     0.479 s
+[c3-timing]     seq:comps[0]     0.183 s
+[c3-timing]    seq:onehot[0]     0.473 s
+[c3-timing]  seq:nonempty[0]     0.197 s
+[c3-timing]   seq:bitbind[0]     0.179 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.495 s
+[c3-timing]  seq:nonempty[1]     0.243 s
+[c3-timing]   seq:bitbind[1]     0.211 s
+[c3-timing]             scan     0.004 s
+[c3-timing]            state     0.140 s
+[c3-timing]        shift:lohi     2.961 s
+[c3-timing]        shift:u_r     3.744 s
+[c3-timing]        shift:o_r     0.428 s
+[c3-timing]        shift:j_r     0.096 s
+[c3-timing]            shift     8.265 s
+[c3-timing]            store     4.859 s
+[c3-timing]            shout    22.271 s
+[c3-timing]         assemble     0.000 s
+[c3-timing]      pcs:build_g     1.611 s
+[c3-timing]         pcs:pack     3.895 s
+[c3-timing]       pcs:commit    31.888 s
+[mpcs-rss]                  bw:r0 start VmRSS 8811008 KiB VmHWM 9938796 KiB
+[mpcs-rss]                    bw:r0 end VmRSS 8811008 KiB VmHWM 9938796 KiB
+[mpcs-rss]                  bw:r1 start VmRSS 8811008 KiB VmHWM 9938796 KiB
+ELAPSED_MS 899135
+MAX_RSS_KIB 16182772
+EXIT -9

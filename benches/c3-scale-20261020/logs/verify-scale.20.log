@@ -1,0 +1,38 @@
+[c3-timing]         build_vs     start 
+[c3-rss]         build_vs VmRSS 9469400 KiB VmHWM 9488824 KiB
+[c3-timing]       guest_exec     0.019 s
+[c3-rss]       guest_exec VmRSS 9469812 KiB VmHWM 9488824 KiB
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer  1360.277 s
+[c3-timing]   vs:minner_prep     0.011 s
+[c3-timing]            vs:vw     0.012 s
+[c3-timing]          vs:segs     0.634 s
+[c3-timing]         prove_vs  1360.938 s
+[c3-rss]         prove_vs VmRSS 9544488 KiB VmHWM 9544488 KiB
+[c3-timing]      ram:presims     7.777 s
+[c3-timing]       ram:priors     0.473 s
+[c3-timing]       ram:i1i2i3    12.034 s
+[c3-timing]         ram:incw     3.011 s
+[c3-timing]     seq:comps[0]     0.049 s
+[c3-timing]    seq:onehot[0]     3.133 s
+[c3-timing]  seq:nonempty[0]     3.818 s
+[c3-timing]   seq:bitbind[0]     1.769 s
+[c3-timing]     seq:comps[1]     0.066 s
+[c3-timing]    seq:onehot[1]     3.619 s
+[c3-timing]  seq:nonempty[1]     4.389 s
+[c3-timing]   seq:bitbind[1]     1.812 s
+[c3-timing]     seq:comps[2]     0.076 s
+[c3-timing]    seq:onehot[2]     3.682 s
+[c3-timing]  seq:nonempty[2]     4.271 s
+[c3-timing]   seq:bitbind[2]     1.840 s
+[c3-timing]       twist_regs     0.073 s
+[c3-rss]       twist_regs VmRSS 9999928 KiB VmHWM 10421916 KiB
+[c3-timing]      ram:presims     0.001 s
+[c3-timing]       ram:priors     0.100 s
+[c3-timing]       ram:i1i2i3    35.167 s
+[c3-timing]         ram:incw     1.965 s
+[c3-timing]     seq:comps[0]    23.216 s
+[c3-timing]    seq:onehot[0]     9.221 s
+ELAPSED_MS 1512436
+MAX_RSS_KIB 15817096
+EXIT -9

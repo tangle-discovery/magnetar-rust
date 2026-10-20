@@ -1,0 +1,7 @@
+guest,point_log2_t,seed_a,cycles_flag,log2_t,retired,preprocess_ms,vk_bytes,prove_ms,prove_kcycles_per_s_padded,prove_kcycles_per_s_retired,proof_bytes,verify_ms_median,verify_ms_min,verify_ms_max,verify_peak_rss_kib,prove_peak_rss_kib,outcome
+verify-scale,12,656,4096,12,3963,150,155,15743,0.3,0.3,454236,169,168,171,49000,597420,ok
+verify-scale,14,2640,16384,14,15867,0,155,58376,0.3,0.3,486756,306,295,417,103864,2111764,ok
+verify-scale,16,10576,65536,16,63483,0,155,192067,0.3,0.3,518980,504,504,527,320464,8235908,ok
+sha256-merkle-path,15,0,4096,15,32651,127,155,145027,0.2,0.2,591888,343,318,366,319868,7026480,ok
+verify-scale,18,42320,262144,0,0,114,155,899135,0,0,0,0,0,0,0,16182772,oom_kill_sigkill
+verify-scale,20,169296,1048576,0,0,86,155,1512436,0,0,0,0,0,0,0,15817096,oom_kill_sigkill
