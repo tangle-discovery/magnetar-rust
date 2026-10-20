@@ -824,9 +824,13 @@ impl<'a> SparseOuter<'a> {
                                 view.xor_row_into(u0 + i, wgt, row);
                             }
                         };
+                        let (mut tacc, mut tlin) = (0u128, 0u128);
                         for u2 in start..end {
+                            let ta = std::time::Instant::now();
                             accum(2 * u2, &mut ra);
                             accum(2 * u2 + 1, &mut rb);
+                            let tb = std::time::Instant::now();
+                            tacc += (tb - ta).as_nanos();
                             let (mut g0, mut g1, mut g2) = (F256::ZERO, F256::ZERO, F256::ZERO);
                             for &rho in union.iter() {
                                 let r = rho as usize;
@@ -873,6 +877,10 @@ impl<'a> SparseOuter<'a> {
                                 g1,
                                 g2,
                             );
+                            tlin += (std::time::Instant::now() - tb).as_nanos();
+                        }
+                        if std::env::var("MAGNETAR_VSR").as_deref() == Ok("2") {
+                            eprintln!("[vsr] lvl{} accum={:.3}s lin={:.3}s", level, tacc as f64 / 1e9, tlin as f64 / 1e9);
                         }
                     }
                 }));
