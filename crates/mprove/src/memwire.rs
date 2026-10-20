@@ -47,7 +47,7 @@
 //! Both sets are absorbed by the transcript with ledger consumer Stage::Shout
 //! per the designed instance (ii).
 
-use crate::memstages_stages::{g_table, onehot_prove, onehot_verify, nonempty_prove, nonempty_verify, sample_point, interpolate, sc_verify_bound, BoundSc, OnehotSc};
+use crate::memstages_stages::{g_table, onehot_prove_at, nonempty_prove_at, onehot_verify, nonempty_verify, sample_point, interpolate, sc_verify_bound, BoundSc, OnehotSc};
 use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mfield::K as FK;
 use mfield::tower256::F256;
@@ -1338,16 +1338,19 @@ pub fn twist_stage_prove(
     let mut nonempty = Vec::with_capacity(p + 1);
     let mut bitbind = Vec::with_capacity(p + 1);
     for s in 0..=p {
-        let comps = trace.components(&seqs[s], d);
+        // [scale-memory] ∆⋆/nonempty run on the ADDRESS SEQUENCE (sparse
+        // drivers): the d × 2^(w+n) × 16 B materialized components — 6 GiB
+        // at T=2^18 on the RAM stage, the 2^20 OOM point — are gone;
+        // outputs byte-identical (onehot_nonempty_sparse_matches_materialized).
         crate::c3::tmark_seq("seq:comps", s);
         let mut ohs = Vec::with_capacity(d);
-        for c in &comps {
-            ohs.push(onehot_prove(tr, c, w, n));
+        for c in 0..d {
+            ohs.push(onehot_prove_at(tr, &seqs[s], c, w, n));
         }
         let mut nes = Vec::with_capacity(d);
         crate::c3::tmark_seq("seq:onehot", s);
-        for c in &comps {
-            nes.push(nonempty_prove(tr, c, w, n));
+        for c in 0..d {
+            nes.push(nonempty_prove_at(tr, &seqs[s], c, w, n));
         }
         onehot.push(ohs);
         nonempty.push(nes);
