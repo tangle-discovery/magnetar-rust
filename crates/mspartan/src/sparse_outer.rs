@@ -89,6 +89,10 @@ pub struct SparseOuter {
     tau: Vec<F256>,
     scalar: F256,
     threads: usize,
+    /// Per-matrix flag: every coefficient is 0/1 (detected once). The
+    /// matvec for such matrices accumulates by masked XOR — multiplication
+    /// by 0/1 is exact masking, so values are bit-identical.
+    bool_mats: [bool; 3],
 }
 
 impl SparseOuter {
@@ -98,6 +102,11 @@ impl SparseOuter {
         let m = base.m();
         assert_eq!(z_flat.len(), (1usize << log_q) * m);
         assert_eq!(tau.len(), log_q + base.log_m);
+        let bool_mats = [
+            base.a.entries.iter().all(|&(_, _, v)| v.0 & !1u128 == 0),
+            base.b.entries.iter().all(|&(_, _, v)| v.0 & !1u128 == 0),
+            base.c.entries.iter().all(|&(_, _, v)| v.0 & !1u128 == 0),
+        ];
         SparseOuter {
             base: base.clone(),
             z: Vec::new(),
@@ -107,6 +116,7 @@ impl SparseOuter {
             tau,
             scalar: F256::ONE,
             threads: 1,
+            bool_mats,
         }
     }
 
@@ -266,6 +276,7 @@ impl SparseOuter {
             for (c, partials) in blocks.into_iter().enumerate() {
                 let erho = &erho;
                 let eu = &eu;
+                let bm = &self.bool_mats;
                 handles.push(s.spawn(move || {
                     let start = c * clen;
                     let end = ((c + 1) * clen).min(pairs);
@@ -285,23 +296,32 @@ impl SparseOuter {
                             vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
                             vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
                         );
-                        let mv = |ents: &[(u32, u32, K)], base: usize, out: &mut Vec<K>| {
+                        let mv = |ents: &[(u32, u32, K)], is_bool: bool, base: usize, out: &mut Vec<K>| {
                             for slot in out.iter_mut() {
                                 *slot = K::ZERO;
                             }
-                            for &(r, c2, val) in ents {
-                                let idx = base + c2 as usize;
-                                out[r as usize] = out[r as usize] + val.mul(z0[idx]);
+                            if is_bool {
+                                for &(r, c2, val) in ents {
+                                    if val.0 & 1 == 1 {
+                                        let idx = base + c2 as usize;
+                                        out[r as usize] = out[r as usize] + z0[idx];
+                                    }
+                                }
+                            } else {
+                                for &(r, c2, val) in ents {
+                                    let idx = base + c2 as usize;
+                                    out[r as usize] = out[r as usize] + val.mul(z0[idx]);
+                                }
                             }
                         };
                         for u2 in start..end {
                             let (b0u, b1u) = (2 * u2 * m, (2 * u2 + 1) * m);
-                            mv(ea, b0u, &mut k0);
-                            mv(eb, b0u, &mut k1);
-                            mv(ec, b0u, &mut k2);
-                            mv(ea, b1u, &mut k3);
-                            mv(eb, b1u, &mut k4);
-                            mv(ec, b1u, &mut k5);
+                            mv(ea, bm[0], b0u, &mut k0);
+                            mv(eb, bm[1], b0u, &mut k1);
+                            mv(ec, bm[2], b0u, &mut k2);
+                            mv(ea, bm[0], b1u, &mut k3);
+                            mv(eb, bm[1], b1u, &mut k4);
+                            mv(ec, bm[2], b1u, &mut k5);
                             // embed to the F256 accumulator view (struct copies)
                             for rho in 0..m {
                                 f0[rho] = F256::from_k(k0[rho]);
@@ -321,23 +341,32 @@ impl SparseOuter {
                             vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
                             vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
                         );
-                        let mv = |ents: &[(u32, u32, K)], base: usize, out: &mut Vec<F256>| {
+                        let mv = |ents: &[(u32, u32, K)], is_bool: bool, base: usize, out: &mut Vec<F256>| {
                             for slot in out.iter_mut() {
                                 *slot = F256::ZERO;
                             }
-                            for &(r, c2, val) in ents {
-                                let idx = base + c2 as usize;
-                                out[r as usize] = out[r as usize].add(F256::from_k(val).mul(z[idx]));
+                            if is_bool {
+                                for &(r, c2, val) in ents {
+                                    if val.0 & 1 == 1 {
+                                        let idx = base + c2 as usize;
+                                        out[r as usize] = out[r as usize].add(z[idx]);
+                                    }
+                                }
+                            } else {
+                                for &(r, c2, val) in ents {
+                                    let idx = base + c2 as usize;
+                                    out[r as usize] = out[r as usize].add(F256::from_k(val).mul(z[idx]));
+                                }
                             }
                         };
                         for u2 in start..end {
                             let (b0u, b1u) = (2 * u2 * m, (2 * u2 + 1) * m);
-                            mv(ea, b0u, &mut f0);
-                            mv(eb, b0u, &mut f1);
-                            mv(ec, b0u, &mut f2);
-                            mv(ea, b1u, &mut f3);
-                            mv(eb, b1u, &mut f4);
-                            mv(ec, b1u, &mut f5);
+                            mv(ea, bm[0], b0u, &mut f0);
+                            mv(eb, bm[1], b0u, &mut f1);
+                            mv(ec, bm[2], b0u, &mut f2);
+                            mv(ea, bm[0], b1u, &mut f3);
+                            mv(eb, bm[1], b1u, &mut f4);
+                            mv(ec, bm[2], b1u, &mut f5);
                             acc_pair_scaled(
                                 partials, erho, eu[2 * u2], eu[2 * u2 + 1],
                                 &f0, &f1, &f2, &f3, &f4, &f5,
