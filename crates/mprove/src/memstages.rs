@@ -2393,26 +2393,30 @@ pub fn prove_shout(
         })
         .collect();
 
+    // OHF as a shared lazy byte table (one Arc copy; H1/H2/H4 pool it by
+    // source identity and fold it as a 0/1 byte source — never expanded to
+    // a 2^cube F256 table).
+    let ohf8 = msumcheck::CFactor::tab8(ohf, pref(st.c_um()));
+
     // H1 (u, m): OHF boolean + one-hot; eq over u.
     {
         let cube = st.c_um();
         let pu = fresh_point_shout(lt, ts);
-        let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
-        let dm: Vec<K> = (0..(1usize << cube))
-            .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-            .collect();
-        let ohf_k = as_k(ohf);
+        let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
+        let dm = fac_t(FacKind::Public, delta_zero_tab(cube - lt), (lt..cube).collect());
+        let ohf_k = fac(FacKind::Base(AUX_OHF, pref(cube)), ohf8.clone());
+        let ones_cf = fac(FacKind::Public, msumcheck::CFactor::cst(K::ONE));
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
             products: vec![
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone())],
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone())],
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone())],
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, dm.clone()), fac(FacKind::Public, ones(cube))],
+                vec![eq_u.clone(), ohf_k.clone(), ohf_k.clone()],
+                vec![eq_u.clone(), ohf_k.clone()],
+                vec![eq_u.clone(), ohf_k.clone()],
+                vec![eq_u.clone(), dm, ones_cf],
             ],
-            public_tabs: vec![eq_u.clone(), eq_u.clone(), eq_u.clone(), eq_u, dm, ones(cube)],
+            public_tabs: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2422,22 +2426,20 @@ pub fn prove_shout(
     {
         let cube = st.c_um();
         let pu = fresh_point_shout(lt, ts);
-        let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
-        let dm: Vec<K> = (0..(1usize << cube))
-            .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-            .collect();
-        let mf: Vec<K> = (0..(1usize << cube)).map(|idx| K((idx >> lt) as u128)).collect();
-        let ohf_k = as_k(ohf);
-        let pf_rep = rep_u(&pf, lt, cube);
+        let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
+        let dm = fac_t(FacKind::Public, delta_zero_tab(cube - lt), (lt..cube).collect());
+        let mf = fac(FacKind::Public, msumcheck::CFactor::bits((lt..cube).collect()));
+        let ohf_k = fac(FacKind::Base(AUX_OHF, pref(cube)), ohf8.clone());
+        let pf_rep = fac_t(FacKind::Derived, pf.clone(), (0..lt).collect());
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
             products: vec![
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone()), fac(FacKind::Public, mf.clone())],
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, dm.clone()), fac(FacKind::Derived, pf_rep)],
+                vec![eq_u.clone(), ohf_k, mf],
+                vec![eq_u, dm, pf_rep],
             ],
-            public_tabs: vec![eq_u.clone(), eq_u, dm, mf],
+            public_tabs: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2449,36 +2451,31 @@ pub fn prove_shout(
         let pu = fresh_point_shout(lt, ts);
         #[cfg(test)]
         eprintln!("H3 prover pu {:?}", pu.iter().map(|k| k.0 % 97).collect::<Vec<_>>());
-        let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
-        let di: Vec<K> = (0..(1usize << cube))
-            .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-            .collect();
-        let pow2 = pow2_u_i(cube, lt, 1usize << pc_alloc_vars);
-        let pcbits: Vec<K> = (0..(1usize << cube))
-            .map(|idx| K(pc_bits[(idx & ((1 << lt) - 1)) + ((idx >> lt) << lt) - ((idx >> lt) << lt) + ((idx >> lt) << lt) * 0] as u128))
-            .collect();
-        // pcbits: value = pc bit (u, i)
-        let pcbits: Vec<K> = (0..(1usize << cube))
-            .map(|idx| {
-                let u = idx & ((1 << lt) - 1);
-                let i = idx >> lt;
-                K(pc_bits[u + (i << lt)] as u128)
-            })
-            .collect();
-        let pf_rep = rep_u(&pf, lt, cube);
+        let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
+        let di = fac_t(FacKind::Public, delta_zero_tab(cube - lt), (lt..cube).collect());
+        // pow2 over the pc-index bits: same values as pow2_u_i, kept as the
+        // small (2^pc_alloc_vars)-entry source table at its own positions.
+        let per = 1usize << pc_alloc_vars;
+        let pow2 = fac_t(
+            FacKind::Public,
+            (0..per).map(|i| K(1u128 << i.min(per - 1))).collect(),
+            (lt..cube).collect(),
+        );
+        // pcbits: value = pc bit (u, i) — identity gather over the cube.
+        let pcbits = fac(
+            FacKind::Base(pc_code, seg_positions(lt, pc_alloc_vars)),
+            shout_tab8(pc_bits, cube),
+        );
+        let pf_rep = fac_t(FacKind::Derived, pf.clone(), (0..lt).collect());
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
             products: vec![
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, di.clone()), fac(FacKind::Derived, pf_rep.clone())],
-                vec![
-                    fac(FacKind::Public, eq_u.clone()),
-                    fac(FacKind::Base(pc_code, seg_positions(lt, pc_alloc_vars)), pcbits),
-                    fac(FacKind::Public, pow2.clone()),
-                ],
+                vec![eq_u.clone(), di, pf_rep],
+                vec![eq_u, pcbits, pow2],
             ],
-            public_tabs: vec![eq_u.clone(), eq_u, di, pow2],
+            public_tabs: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2488,17 +2485,17 @@ pub fn prove_shout(
     {
         let cube = st.c_um();
         let pt = fresh_point_shout(cube, ts);
-        let eqt = eq_table(&pt);
-        let ohf_k = as_k(ohf);
-        let fy_rep = rep_u(&fy, lt, cube);
-        let ry_rep = expand_to(&ry, &(lt..lt + la).collect::<Vec<_>>(), cube);
+        let eqt = fac_eq(FacKind::Public, pt, pref(cube));
+        let ohf_k = fac(FacKind::Base(AUX_OHF, pref(cube)), ohf8.clone());
+        let fy_rep = fac_t(FacKind::Derived, fy.clone(), (0..lt).collect());
+        let ry_rep = fac_t(FacKind::Derived, ry.clone(), (lt..lt + la).collect());
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
             products: vec![
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k.clone()), fac(FacKind::Derived, fy_rep.clone())],
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Base(AUX_OHF, pref(cube)), ohf_k), fac(FacKind::Derived, ry_rep)],
+                vec![eqt.clone(), ohf_k.clone(), fy_rep],
+                vec![eqt, ohf_k, ry_rep],
             ],
             public_tabs: Vec::new(),
         };
@@ -2510,32 +2507,23 @@ pub fn prove_shout(
     {
         let cube = st.c_ub();
         let pu = fresh_point_shout(lt, ts);
-        let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
-        let db: Vec<K> = (0..(1usize << cube))
-            .map(|idx| if idx >> lt == 0 { K::ONE } else { K::ZERO })
-            .collect();
-        let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> lt]).collect();
-        let fbits: Vec<K> = (0..(1usize << cube))
-            .map(|idx| {
-                let u = idx & ((1 << lt) - 1);
-                let b = idx >> lt;
-                K(fetch_bits[u + (b << lt)] as u128)
-            })
-            .collect();
-        let fy_rep = rep_u(&fy, lt, cube);
+        let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
+        let db = fac_t(FacKind::Public, delta_zero_tab(cube - lt), (lt..cube).collect());
+        let gb = fac_t(FacKind::Public, gam.clone(), (lt..cube).collect());
+        let fbits = fac(
+            FacKind::Base(fetch_code, seg_positions(lt, fetch_alloc_vars)),
+            shout_tab8(fetch_bits, cube),
+        );
+        let fy_rep = fac_t(FacKind::Derived, fy.clone(), (0..lt).collect());
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
             products: vec![
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, db.clone()), fac(FacKind::Derived, fy_rep.clone())],
-                vec![
-                    fac(FacKind::Public, eq_u.clone()),
-                    fac(FacKind::Base(fetch_code, seg_positions(lt, fetch_alloc_vars)), fbits),
-                    fac(FacKind::Public, gb.clone()),
-                ],
+                vec![eq_u.clone(), db, fy_rep],
+                vec![eq_u, fbits, gb],
             ],
-            public_tabs: vec![eq_u.clone(), eq_u, db, gb],
+            public_tabs: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2545,28 +2533,20 @@ pub fn prove_shout(
     {
         let cube = st.c_mb();
         let pm = fresh_point_shout(la, ts);
-        let eq_m = expand_to(&eq_table(&pm), &(0..la).collect::<Vec<_>>(), cube);
-        let db: Vec<K> = (0..(1usize << cube))
-            .map(|idx| if idx >> la == 0 { K::ONE } else { K::ZERO })
-            .collect();
-        let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> la]).collect();
-        let rb: Vec<K> = (0..(1usize << cube))
-            .map(|idx| {
-                let m = idx & ((1 << la) - 1);
-                let b = idx >> la;
-                K(rom_bits[m + (b << la)] as u128)
-            })
-            .collect();
-        let ry_rep = rep_u(&ry, la, cube);
+        let eq_m = fac_eq(FacKind::Public, pm, (0..la).collect());
+        let db = fac_t(FacKind::Public, delta_zero_tab(cube - la), (la..cube).collect());
+        let gb = fac_t(FacKind::Public, gam.clone(), (la..cube).collect());
+        let rb = fac(FacKind::Rom, shout_tab8(rom_bits, cube));
+        let ry_rep = fac_t(FacKind::Derived, ry.clone(), (0..la).collect());
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
             products: vec![
-                vec![fac(FacKind::Public, eq_m.clone()), fac(FacKind::Public, db.clone()), fac(FacKind::Derived, ry_rep)],
-                vec![fac(FacKind::Public, eq_m.clone()), fac(FacKind::Rom, rb), fac(FacKind::Public, gb.clone())],
+                vec![eq_m.clone(), db, ry_rep],
+                vec![eq_m, rb, gb],
             ],
-            public_tabs: vec![eq_m.clone(), eq_m, db, gb],
+            public_tabs: Vec::new(),
         };
         let (scf, cls) = sc_prove_rom(&spec, &mut rom_claims, ts);
         scs.push(scf);
@@ -2608,6 +2588,31 @@ pub fn prove_shout(
 
 fn fresh_point_shout(n: usize, ts: &mut Transcript) -> Vec<K> {
     (0..n).map(|_| ts.challenge_field(dom::SHOUT)).collect()
+}
+
+/// 1 iff all `n` own bits are zero (the shout dm/di/db delta tables).
+/// Kept as the SMALL table at its own cube positions — a one-entry sparse
+/// support, so products carrying it enumerate support x free vars instead
+/// of scanning the cube (values identical to the materialized delta).
+fn delta_zero_tab(n: usize) -> Vec<K> {
+    let mut v = vec![K::ZERO; 1usize << n];
+    v[0] = K::ONE;
+    v
+}
+
+/// Identity byte-table factor over `cube` vars for the shout bit tables
+/// (ohf/pc/fetch/rom: source index == cube index). Shares the source when
+/// its length is exactly 2^cube (every shout geometry today); the
+/// materialized fallback is defensive and value-identical.
+fn shout_tab8(src: &[u8], cube: usize) -> msumcheck::CFactor {
+    if src.len() == 1usize << cube {
+        msumcheck::CFactor::tab8(src, pref(cube))
+    } else {
+        msumcheck::CFactor::tab(
+            (0..(1usize << cube)).map(|i| K(src[i] as u128)).collect(),
+            pref(cube),
+        )
+    }
 }
 
 /// sc_prove variant whose FacKind::Rom factor claims go to `out` as

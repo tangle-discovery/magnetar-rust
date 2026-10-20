@@ -1264,6 +1264,29 @@ mod tests {
             assert_eq!(f1, f2, "tab8 finals differ (cube={cube})");
         }
     }
+
+    /// Bits (integer value of selected cube bits — the shout mf table
+    /// K(idx >> lt)) must match the materialized value table through
+    /// binds, with the bits at SUFFIX positions as the shout stage uses
+    /// them.
+    #[test]
+    fn bits_matches_materialized() {
+        for cube in [10usize, 13] {
+            let lt = 5usize;
+            let vals: Vec<K> = (0..(1usize << cube)).map(|e| K((e >> lt) as u128)).collect();
+            let eqpt: Vec<K> = (0..cube)
+                .map(|i| K(0x9E3779B97F4A7C15u128.wrapping_mul(i as u128 + 3)))
+                .collect();
+            let mk = |f: CFactor| vec![vec![CFactor::eq(eqpt.clone(), (0..cube).collect()), f]];
+            let mut ts1 = Ts;
+            let (r1, f1) =
+                prove_compact(mk(CFactor::tab(vals, (0..cube).collect())), cube, &mut ts1, 7, 3).unwrap();
+            let mut ts2 = Ts;
+            let (r2, f2) = prove_compact(mk(CFactor::bits((lt..cube).collect())), cube, &mut ts2, 7, 3).unwrap();
+            assert_eq!(r1, r2, "bits rounds differ (cube={cube})");
+            assert_eq!(f1, f2, "bits finals differ (cube={cube})");
+        }
+    }
 }
 
 #[cfg(test)]
