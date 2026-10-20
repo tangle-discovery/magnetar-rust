@@ -152,10 +152,19 @@ fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
         return;
     }
     if c.len() == 2 {
-        // P = c0 + c1*X over V_dom: one pass over the point table.
-        let pts = pts_cached(dom);
-        for (o, &p) in out.iter_mut().zip(pts.iter()) {
-            *o = c[0] + c[1].mul(p);
+        // P = c0 + c1*X over V_dom: one pass over the point table. Points
+        // beyond the cached range (dom > 17, e.g. the verifier's additive
+        // FFT at 2^18+-sized domains) are computed on the fly.
+        if dom <= 17 {
+            let pts = pts_cached(dom);
+            for (o, &p) in out.iter_mut().zip(pts.iter()) {
+                *o = c[0] + c[1].mul(p);
+            }
+        } else {
+            let n_pts = out.len();
+            for (o, j) in out.iter_mut().zip(0..n_pts as u64) {
+                *o = c[0] + c[1].mul(tower::point(dom, j));
+            }
         }
         return;
     }
@@ -472,7 +481,7 @@ pub fn rs_extend(vals: &[K]) -> Vec<K> {
 }
 
 /// Cached V_k point tables as static slices (tower::points returns a clone).
-fn pts_cached(k: u32) -> &'static [K] {
+pub(crate) fn pts_cached(k: u32) -> &'static [K] {
     static PTS: OnceLock<Vec<Vec<K>>> = OnceLock::new();
     &PTS.get_or_init(|| (0..=17u32).map(tower::points).collect())[k as usize]
 }

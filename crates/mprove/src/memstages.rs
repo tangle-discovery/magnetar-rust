@@ -771,17 +771,15 @@ impl PubTab {
             PubTab::Small { vars, table } => {
                 assert!(vars.len() <= PUBTAB_SMALL_MAX, "PubTab::Small is O(2^vars)");
                 assert_eq!(table.len(), 1usize << vars.len());
-                let mut acc = F256::ZERO;
-                for (idx, &v) in table.iter().enumerate() {
-                    let mut term = F256::from_k(v);
-                    for (k, &pos) in vars.iter().enumerate() {
-                        let b = rho[pos];
-                        let a = if (idx >> k) & 1 == 1 { F256::ONE } else { F256::ZERO };
-                        term = term.mul(a.mul(b).add(F256::ONE.add(a).mul(F256::ONE.add(b))));
-                    }
-                    acc = acc.add(term);
-                }
-                acc
+                // Tensor fold at the point rho[vars]: 2^k F256 muls instead
+                // of the per-entry Lagrange product (2^k * k muls). Bitwise
+                // identical by the MLE definition (pinned by
+                // pubtab_shapes_match_materialized).
+                let mut pts: Vec<F256> = vars.iter().map(|&p| rho[p]).collect();
+                let mut t: Vec<F256> = table.iter().map(|&v| F256::from_k(v)).collect();
+                mpoly::mle_bind_all256(&mut t, &pts);
+                let _ = &mut pts;
+                t[0]
             }
         }
     }
