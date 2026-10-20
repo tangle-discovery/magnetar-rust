@@ -106,6 +106,16 @@ impl Vk {
                 self.log_words_ram
             ));
         }
+        // The machine-config digest is a PURE function of a_rom (protocol3::
+        // machine_constraint_hash) — recompute and compare so bytes 123-154
+        // are live in the key (referee: 41 of 155 vk bytes were
+        // cryptographically dead; this closes the last one on the C3 path).
+        let want = crate::protocol3::machine_constraint_hash(self.log_rows_rom);
+        if self.machine_config_hash != want {
+            return Err(
+                "vk machine_config_hash does not match the constraint set for log_rows_rom".into(),
+            );
+        }
         Ok(())
     }
 
