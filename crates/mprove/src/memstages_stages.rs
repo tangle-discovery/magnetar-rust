@@ -691,6 +691,132 @@ pub fn nonempty_verify(tr: &mut Transcript, w: usize, n: usize, proof: &BoundSc)
     Ok(())
 }
 
+// ─── sparse (address-sequence) ∆⋆ / nonempty drivers [scale-memory] ─────────
+//
+// The wired twist stages call these per (sequence, chunk) on the ADDRESS
+// SEQUENCE itself. The one-hot component A(u, j) = 1 iff u = chunk_i(addrs[j])
+// is never materialized as a Vec<K> (the old path built d × 2^(w+n) × 16 B
+// tables — 6 GiB at T=2^18 for the RAM stage, and the 2^20 OOM point); every
+// factor value is recomputed from `addrs` in O(1). Round messages, claims and
+// ρ* are the same sums as the materialized drivers in a different summation
+// order — additions are XOR in char 2, so the transcript bytes are identical
+// (pinned by onehot_nonempty_sparse_matches_materialized).
+
+/// chunk_i of addrs[j].
+#[inline]
+fn chunk_of(addrs: &[usize], j: usize, i: usize, w: usize) -> usize {
+    (addrs[j] >> (i * w)) & ((1usize << w) - 1)
+}
+
+/// Address block folded at point r: B[j] = eq(r, chunk_i(addrs[j])) — exactly
+/// `onehot::fix_address_block` on the materialized component.
+fn fix_address_block_at(addrs: &[usize], i: usize, w: usize, n: usize, r: &[K]) -> Vec<K> {
+    let eqa = eq_table(r);
+    (0..(1usize << n)).map(|j| eqa[chunk_of(addrs, j, i, w)]).collect()
+}
+
+/// ∆⋆ on sequence chunk i (see onehot_prove; identical output).
+pub fn onehot_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize, n: usize) -> OnehotSc {
+    let mut ch = FsChallenges { tr, dom_tag: dom::TWIST };
+    let params: DeltaStarParams = onehot::sample_delta_star_params(w, &mut ch);
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    let a_r = fix_address_block_at(addrs, i, w, n, &params.r);
+    let a_rp = fix_address_block_at(addrs, i, w, n, &params.r_prime);
+    let inst = SumcheckInstance {
+        num_vars: n,
+        claim: 0,
+        products: vec![
+            Product {
+                factors: vec![
+                    Factor::Eq { tau: rho.clone(), first_var: 0 },
+                    Factor::Table(TableFactor::span(0, 0, n, a_r.clone())),
+                    Factor::Table(TableFactor::span(0, 0, n, a_r.clone())),
+                    Factor::Table(TableFactor::span(0, 0, n, a_r)),
+                ],
+            },
+            Product {
+                factors: vec![
+                    Factor::Eq { tau: rho, first_var: 0 },
+                    Factor::Const(params.big_c),
+                    Factor::Table(TableFactor::span(1, 0, n, a_rp)),
+                ],
+            },
+        ],
+    };
+    let sc = sc_prove_bound(tr, dom::TWIST, &inst);
+    OnehotSc { sc, r: params.r, r_prime: params.r_prime, big_c: params.big_c }
+}
+
+/// Non-emptiness on sequence chunk i (see nonempty_prove; identical output).
+///
+/// Sparse derivation: over the u-block (rounds v < w) the lanes are still
+/// Boolean, so for each j the only surviving u-lane is u = chi_j and its
+/// pre-bound table value factors as c_j = eq(chals_u[<v], chi_{j,<v}) times
+/// the round-v MLE factor (1 + X + chi_{j,v}); the eq(rho, j) factor is
+/// untouched by u-rounds. After the u-block the table value per j is the
+/// constant C_j = eq(chals_u, chi_j) and the j-rounds are the standard
+/// (eq, table) pair fold of two T-sized vectors.
+pub fn nonempty_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize, n: usize) -> BoundSc {
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    let t = 1usize << n;
+    let mut rounds: Vec<RoundMsg> = Vec::with_capacity(w + n);
+    let mut rho_all: Vec<K> = Vec::with_capacity(w + n);
+    let deg = 2usize;
+    let pts: Vec<K> = (0..=deg).map(sample_point).collect();
+    let mut eqf = eq_table(&rho);
+    let mut cvals: Vec<K> = vec![1u128; t];
+    // ---- u rounds (variables 0..w): degree 1, table factor only ----
+    for v in 0..w {
+        let mut m0: K = 0;
+        let mut m1: K = 0;
+        for j in 0..t {
+            let e = mul(eqf[j], cvals[j]);
+            if e != 0 {
+                m0 = add(m0, mul(e, add(1, ((chunk_of(addrs, j, i, w) >> v) & 1) as u128)));
+                m1 = add(m1, e);
+            }
+        }
+        let ys = [m0, add(m0, m1)];
+        let msg = interpolate(&ys);
+        let r = round_io_pub(tr, &msg);
+        rounds.push(RoundMsg(msg));
+        rho_all.push(r);
+        for (j, c) in cvals.iter_mut().enumerate() {
+            *c = mul(*c, add(add(1, r), ((chunk_of(addrs, j, i, w) >> v) & 1) as u128));
+        }
+    }
+    // ---- j rounds (variables w..w+n): degree 2, (eq, C) pair fold ----
+    for _ in 0..n {
+        let mut ys = vec![0u128; deg + 1];
+        let half = eqf.len() / 2;
+        for e in 0..half {
+            let (elo, ehi) = (eqf[2 * e], eqf[2 * e + 1]);
+            let (clo, chi) = (cvals[2 * e], cvals[2 * e + 1]);
+            for (pi, &x) in pts.iter().enumerate().take(deg + 1) {
+                let fe = add(elo, mul(x, add(ehi, elo)));
+                let fc = add(clo, mul(x, add(chi, clo)));
+                ys[pi] = add(ys[pi], mul(fe, fc));
+            }
+        }
+        let msg = interpolate(&ys);
+        let r = round_io_pub(tr, &msg);
+        rounds.push(RoundMsg(msg));
+        rho_all.push(r);
+        bind_leading(&mut eqf, r);
+        bind_leading(&mut cvals, r);
+    }
+    let claims = vec![TableClaim { id: 0, value: cvals[0] }];
+    absorb_claims(tr, dom::TWIST, &claims);
+    BoundSc { sc: SumcheckProof { rounds, claims }, rho: rho_all }
+}
+
+/// absorb-then-draw (the FS order Q1 requires; local twin of sparse_kv's
+/// round_io in memwire.rs, public-crate visibility).
+pub(crate) fn round_io_pub(tr: &mut Transcript, msg: &[K]) -> K {
+    absorb_flds(tr, dom::TWIST, msg);
+    challenge_fld(tr, dom::TWIST)
+}
+
 #[derive(Clone)]
 pub struct BitBindSc {
     pub sc: BoundSc,

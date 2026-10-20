@@ -94,6 +94,65 @@ fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
 /// (registry v2): subcube columns `[start, start+2^k)`; intra-segment
 /// padding bits (pinned segments only) are zero in the trace rows.
 /// The `extra` tables are MOVED into the components (no clone).
+/// [scale-memory] Fused g_components + build_g: places the per-subcube
+/// witness bits and the (moved-in) extra tables DIRECTLY into the one G
+/// allocation. The intermediate per-component tables of `g_components` (a
+/// full second copy of the committed bytes) never exist; outputs (codes,
+/// placement) are identical. `w_bits` is only READ here — the caller drops
+/// it right after (its bytes live on in G alone).
+pub fn build_g_direct(
+    w_bits: &[Vec<u8>],
+    a_rom: u32,
+    log_t: u32,
+    mut extra: Vec<(u32, Vec<u8>)>,
+    ml: &mpcs::mosaic::MosaicLayout,
+) -> Result<(Vec<u8>, Vec<u32>), String> {
+    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let q = 1usize << log_t;
+    if w_bits.len() != q {
+        return Err(format!(
+            "trace has {} rows, expected q = 2^{log_t}",
+            w_bits.len()
+        ));
+    }
+    let scs = layout.seg_subcubes();
+    if ml.n_components() != scs.len() + extra.len() {
+        return Err(format!(
+            "mosaic has {} components for {} subcubes + {} extras",
+            ml.n_components(),
+            scs.len(),
+            extra.len()
+        ));
+    }
+    let mut g = vec![0u8; 1usize << ml.l()];
+    let mut codes: Vec<u32> = Vec::with_capacity(scs.len() + extra.len());
+    for (ci, sc) in scs.iter().enumerate() {
+        let log_len = sc.log_len as usize;
+        let base = sc.start as usize;
+        debug_assert_eq!(ml.log_len(ci), log_t as usize + log_len);
+        let start = ml.block_start(ci);
+        for (u, row) in w_bits.iter().enumerate() {
+            if row.len() < base + (1usize << log_len) {
+                return Err("trace row narrower than segment subcube".into());
+            }
+            g[start + (u << log_len)..start + ((u + 1) << log_len)]
+                .copy_from_slice(&row[base..base + (1usize << log_len)]);
+        }
+        codes.push(sc.id.unwrap().code());
+    }
+    for (ci, (code, b)) in extra.drain(..).enumerate() {
+        if !b.len().is_power_of_two() || b.len() < 2 {
+            return Err(format!("extra table {code} len {} not pow2", b.len()));
+        }
+        debug_assert_eq!(ml.log_len(scs.len() + ci), b.len().trailing_zeros() as usize);
+        let start = ml.block_start(scs.len() + ci);
+        let n = b.len();
+        g[start..start + n].copy_from_slice(&b);
+        codes.push(code);
+    }
+    Ok((g, codes))
+}
+
 pub fn g_components(
     w_bits: &[Vec<u8>],
     a_rom: u32,
@@ -239,8 +298,11 @@ pub struct PcsProof {
 /// Prover side. `ts` must be the SAME transcript object the VS stage used
 /// (stage order binding); the statement (cm_G + claims) is absorbed here.
 /// The `extra` mosaic tables are MOVED in (callers keep only their lengths).
+/// [scale-memory] `w_bits` is moved in too and DROPPED as soon as its bits
+/// are placed in the single G allocation (the old path held the witness, the
+/// per-component copies AND G simultaneously — 3x the committed bytes).
 pub fn prove_pcs(
-    w_bits: &[Vec<u8>],
+    w_bits: Vec<Vec<u8>>,
     a_rom: u32,
     log_t: u32,
     extra: Vec<(u32, Vec<u8>)>,
@@ -252,9 +314,14 @@ pub fn prove_pcs(
         .iter()
         .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
         .collect();
-    let (comps, codes) = g_components(w_bits, a_rom, log_t, extra)?;
-    let comp_lens: Vec<usize> = comps.iter().map(|c| c.len().trailing_zeros() as usize).collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
+    let (g_bits, codes) = build_g_direct(&w_bits, a_rom, log_t, extra, &ml)?;
+    drop(w_bits); // the witness bytes now live only in g_bits
+    let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
+    // component byte views into g_bits (the old per-component tables)
+    let comps: Vec<&[u8]> = (0..ml.n_components())
+        .map(|i| &g_bits[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))])
+        .collect();
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         // duplicate (code, rlen) pairs make code-based claim mapping ambiguous
         for a in 0..codes.len() {
@@ -401,8 +468,8 @@ pub fn prove_pcs(
             );
         }
     }
-    let g_bits = build_g(&ml, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
-    drop(comps); // the component tables are folded into g_bits; free before commit/batch
+    // [scale-memory] G was built directly (build_g_direct) — no per-component
+    // copies to fold or free.
     crate::c3::tmark("pcs:build_g");
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         let mut hist = std::collections::BTreeMap::new();
@@ -673,7 +740,7 @@ mod tests {
             verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("verify_vs")
         };
         let t0 = std::time::Instant::now();
-        let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, Vec::new(), &claims, &[], &mut ts_p)
+        let pcs = prove_pcs(sys_w_bits(&sys), sys.a_rom, sys.log_t, Vec::new(), &claims, &[], &mut ts_p)
             .expect("prove_pcs");
         let t_pcs = t0.elapsed();
         let section = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &[]);

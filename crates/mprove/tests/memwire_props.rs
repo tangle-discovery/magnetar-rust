@@ -724,3 +724,58 @@ fn g_table_closed_form_equivalence() {
         }
     }
 }
+
+/// [scale-memory] sparse ∆⋆/nonempty drivers == materialized drivers, message
+/// for message: onehot_prove_at/nonempty_prove_at on an address sequence vs
+/// onehot_prove/nonempty_prove on the materialized one-hot component, across
+/// shapes (w,n) including the RAM chunk width. Byte-identity of the wired
+/// stages' transcripts depends on this.
+#[test]
+fn onehot_nonempty_sparse_matches_materialized() {
+    use mprove::memstages_stages::{onehot_prove, onehot_prove_at, nonempty_prove, nonempty_prove_at};
+
+    let mut s = 0xC0FFEE_u64;
+    let mut nx = || {
+        s ^= s << 13;
+        s ^= s >> 7;
+        s ^= s << 17;
+        s
+    };
+    for (w, n) in [(3usize, 4usize), (3, 5), (9, 4), (1, 6), (5, 3)] {
+        let t = 1usize << n;
+        let a = w * 2; // chunk i=1 of a=2w-bit addresses
+        let addrs: Vec<usize> = (0..t).map(|_| (nx() as usize) % (1usize << a)).collect();
+        // materialized component for chunk 1 (TwistTrace::components shape)
+        let mut comp: Vec<u128> = vec![0; 1 << (w + n)];
+        for (j, &ad) in addrs.iter().enumerate() {
+            comp[(j << w) | ((ad >> w) & ((1 << w) - 1))] = 1;
+        }
+        // ∆⋆: aligned fresh transcripts
+        let mut t1 = Transcript::new(TS);
+        let mut t2 = Transcript::new(TS);
+        let oh_m = onehot_prove(&mut t1, &comp, w, n);
+        let oh_s = onehot_prove_at(&mut t2, &addrs, 1, w, n);
+        assert_eq!(oh_m.r, oh_s.r, "onehot r (w={w},n={n})");
+        assert_eq!(oh_m.r_prime, oh_s.r_prime, "onehot r' (w={w},n={n})");
+        assert_eq!(oh_m.big_c, oh_s.big_c, "onehot C (w={w},n={n})");
+        assert_eq!(oh_m.sc.rho, oh_s.sc.rho, "onehot rho (w={w},n={n})");
+        assert_eq!(oh_m.sc.sc.claims.iter().map(|c|(c.id,c.value)).collect::<Vec<_>>(), oh_s.sc.sc.claims.iter().map(|c|(c.id,c.value)).collect::<Vec<_>>(), "onehot claims (w={w},n={n})");
+        assert_eq!(oh_m.sc.sc.rounds.len(), oh_s.sc.sc.rounds.len());
+        for (rm, rs) in oh_m.sc.sc.rounds.iter().zip(oh_s.sc.sc.rounds.iter()) {
+            assert_eq!(rm.0, rs.0, "onehot round msg (w={w},n={n})");
+        }
+        // nonempty
+        let mut t1 = Transcript::new(TS);
+        let mut t2 = Transcript::new(TS);
+        let ne_m = nonempty_prove(&mut t1, &comp, w, n);
+        let ne_s = nonempty_prove_at(&mut t2, &addrs, 1, w, n);
+        assert_eq!(ne_m.rho, ne_s.rho, "nonempty rho (w={w},n={n})");
+        assert_eq!(ne_m.sc.claims.iter().map(|c|(c.id,c.value)).collect::<Vec<_>>(), ne_s.sc.claims.iter().map(|c|(c.id,c.value)).collect::<Vec<_>>(), "nonempty claims (w={w},n={n})");
+        assert_eq!(ne_m.sc.rounds.len(), ne_s.sc.rounds.len());
+        for (rm, rs) in ne_m.sc.rounds.iter().zip(ne_s.sc.rounds.iter()) {
+            assert_eq!(rm.0, rs.0, "nonempty round msg (w={w},n={n})");
+        }
+        // the claim VALUE itself is the bound table at ρ* (not the sum);
+        // equality was already asserted above via the claims-tuple compare.
+    }
+}
