@@ -71,11 +71,11 @@ pub fn run_guest_with_end(
                     }
                 };
                 let v_real = first_halt as u64 + 1;
-                // Pad to at least T=2: a zero-retired trace (halt on the
-                // first cycle) degenerates log_t to 0 and the mosaic batch
-                // cannot close its claim/component widths. One extra
-                // halted-snapshot row is exactly the ABI's post-halt
-                // padding, so the proved statement is unchanged.
+                // Tiny-program floor: pad T to at least 8 cycles. Degenerate
+                // traces (T=1/2/4) trip minimum-size assumptions downstream
+                // (tape cells, sumcheck cubes); 8 is the smallest uniform
+                // shape the whole pipeline accepts, and padding rows repeat
+                // the halted state, so semantics are unchanged.
                 let t = v_real.next_power_of_two().max(8);
                 if (records.len() as u64) < t {
                     if budget >= cap {
