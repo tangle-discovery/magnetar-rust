@@ -101,6 +101,27 @@ open(sys.argv[2], "wb").write(struct.pack("<Q", int(sys.argv[1])) + b"\0" * 24)
 EOF
 }
 
+# parse_stages LOG STAGES G K — MAGNETAR_TIMING marks to rows; same-named
+# sub-marks (ram:*, seq:* appear once per memory argument) are summed.
+parse_stages() { python3 - "$1" "$2" "$3" "$4" <<'PYEOF'
+import re, sys
+log, out, g, k = sys.argv[1:5]
+marks = []
+for line in open(log):
+    m = re.match(r"\[c3-timing\]\s+(\S+)\s+(start|[\d.]+) s", line)
+    if m:
+        marks.append((m.group(1), m.group(2)))
+rows = [0.0 if val == "start" else float(val) for _, val in marks]
+with open(out, "a") as f:
+    summed = {}
+    for (label, _), secs in zip(marks, rows):
+        summed[label] = summed.get(label, 0.0) + secs
+    for label, secs in summed.items():
+        if secs > 0:
+            f.write(f"{g},{k},{label},{secs:.3f}\n")
+PYEOF
+}
+
 run_point() { # guest point_log2_t seed_a cycles_flag
   local G="$1" K="$2" A="$3" FLAG="$4"
   local ELF="$ROOT/guests/bin/$G.elf" LOG="$OUT/logs/$G.$K.log"
@@ -128,7 +149,10 @@ run_point() { # guest point_log2_t seed_a cycles_flag
   fi
   if [ "$RC" -ne 0 ]; then
     if [ "$RC" -eq 124 ]; then OUTCOME="timeout_${TIMEOUT_S}s";
+    elif [ "$RC" -eq 137 ] || [ "$RC" -eq 247 ]; then OUTCOME="oom_kill_sigkill";
     else OUTCOME="prove_fail_rc${RC}"; fi
+    # partial stage marks are still the record: parse them before writing the row
+    parse_stages "$LOG" "$STAGES" "$G" "$K"
     printf '%s,%s,%s,%s,0,0,%s,%s,%s,0,0,0,0,0,0,0,%s,%s\n' \
       "$G" "$K" "$A" "$FLAG" "$PP_MS" "$(stat -c%s "$WORK/vk.$G.bin" 2>/dev/null || echo 0)" \
       "$PROVE_MS" "${RSS:-0}" "$OUTCOME" >> "$CSV"
@@ -136,30 +160,7 @@ run_point() { # guest point_log2_t seed_a cycles_flag
     return 0
   fi
   [ -f "$WORK/proof.bin" ] || { OUTCOME="no_proof"; }
-  # stage marks -> stages.csv (label time between marks; start lines are 0)
-  python3 - "$LOG" "$STAGES" "$G" "$K" <<'EOF'
-import re, sys
-log, out, g, k = sys.argv[1:5]
-marks = []
-for line in open(log):
-    m = re.match(r"\[c3-timing\]\s+(\S+)\s+(start|[\d.]+) s", line)
-    if m:
-        marks.append((m.group(1), m.group(2)))
-rows = []
-prev = None
-for label, val in marks:
-    if val == "start":
-        rows.append(0.0); prev = label
-    else:
-        rows.append(float(val))
-with open(out, "a") as f:
-    summed = {}
-    for (label, _), secs in zip(marks, rows):
-        summed[label] = summed.get(label, 0.0) + secs
-    for label, secs in summed.items():
-        if secs > 0:
-            f.write(f"{g},{k},{label},{secs:.3f}\n")
-EOF
+  parse_stages "$LOG" "$STAGES" "$G" "$K"
   if [ "$OUTCOME" != "ok" ]; then
     printf '%s,%s,%s,%s,0,0,%s,%s,%s,0,0,0,0,0,0,0,%s,%s\n' \
       "$G" "$K" "$A" "$FLAG" "$PP_MS" "$(stat -c%s "$WORK/vk.$G.bin" 2>/dev/null || echo 0)" \
