@@ -190,7 +190,7 @@ EOF
   python3 - "$CSV" "$G" "$K" "$A" "$FLAG" "$LOG2_T" "$RETIRED" "$PP_MS" \
     "$(stat -c%s "$WORK/vk.$G.bin")" "$PROVE_MS" "$PROOF_BYTES" "$VRSS" "$RSS" "$V_OK" $VTIMES <<'EOF'
 import sys
-csv,g,k,a,flag,log2t,ret,pp,vkb,pms,pb,vrss,rss,vok = sys.argv[1:17]
+csv,g,k,a,flag,log2t,ret,pp,vkb,pms,pb,vrss,rss,vok = sys.argv[1:15]
 vt=[int(x) for x in sys.argv[17:]]
 padded = (2**int(log2t))/(int(pms)/1000.0)/1000.0 if int(pms)>0 else 0.0
 byret  = int(ret)/(int(pms)/1000.0)/1000.0 if int(pms)>0 and int(ret)>0 else 0.0
