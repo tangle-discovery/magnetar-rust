@@ -162,15 +162,21 @@ pub fn decode_routing(hlo: u16, hhi: u16) -> (mmem::router::ShiftKind, usize) {
     let l = hlo.trailing_zeros() as usize;
     let m = hhi.trailing_zeros() as usize;
     // The ROM's frozen encoding (rom.rs set_routing) packs the VM's
-    // shift_kind numbering: SLL=0, SRL=1, SRA=2 (mvm::virt::shift_kind —
-    // NO None slot; hlo == 0 is the non-shift row, filtered before this).
-    // ShiftKind's discriminants are None=0, Sll=1, Srl=2, Sra=3 — the old
-    // l/4-as-discriminant mapping was off by one and decoded every SRLI as
-    // SLL (caught on varint-decode cycle 22: lanes (0x0010,0x0100) decoded
-    // Sll-8 against a segment holding Srl-8).
+    // shift_kind numbering: SLL=0, SRL=1, SRA=2, SRLW=3 (mvm::virt::
+    // shift_kind — NO None slot; hlo == 0 is the non-shift row, filtered
+    // before this). ShiftKind's discriminants are None=0, Sll=1, Srl=2,
+    // Sra=3, Srlw=4 — the old l/4-as-discriminant mapping was off by one
+    // and decoded every SRLI as SLL (caught on varint-decode cycle 22:
+    // lanes (0x0010,0x0100) decoded Sll-8 against a segment holding
+    // Srl-8); lanes 12..15 are the W-only fourth kind SRLW (VIRTUAL-ISA
+    // §1.4: sext32(low32(x) >>l s)), which the `_ => Sra` catch-all used
+    // to swallow — misproving every SRLIW/SRLW row (sha256 breaker #1).
     let kind = match l / 4 {
         0 => mmem::router::ShiftKind::Sll,
         1 => mmem::router::ShiftKind::Srl,
+        2 => mmem::router::ShiftKind::Sra,
+        3 => mmem::router::ShiftKind::Srlw,
+        // l = 16 (hlo = 0, a non-shift row): callers filter hlo == 0.
         _ => mmem::router::ShiftKind::Sra,
     };
     (kind, (l % 4) * 16 + m)

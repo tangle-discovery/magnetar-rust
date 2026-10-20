@@ -305,6 +305,20 @@ pub(crate) fn route_source(kind: usize, m: usize, o: usize) -> usize {
         2 => {
             if o + m < 64 { o + m } else { 64 }
         }
+        // SRLW (ROM kind 3, lanes 12..15): sext32(low32(x) >>l s). Output
+        // bit o < 32 comes from x[o+m] while o+m < 32; bits above the
+        // window are 0 (zero source), except bit 31 of the un-shifted
+        // (m = 0) window, which sext replicates into bits 32..63. m ≥ 32
+        // (unencodable from a faithful ROM) shifts the window to zero.
+        4 => {
+            if o < 32 {
+                if o + m < 32 { o + m } else { 64 }
+            } else if m == 0 {
+                31
+            } else {
+                64
+            }
+        }
         _ => {
             if o + m < 64 { o + m } else { 63 }
         }
@@ -340,7 +354,7 @@ pub fn route_pub(kind: usize, m: usize, o: usize) -> usize {
 
 pub fn wired_rsh_mle(pt: &[K]) -> K {
     let mut acc: K = 0;
-    for kind in 1..4usize {
+    for kind in 1..=4usize {
         for m in 0..64usize {
             let (l_lo, l_hi) = lanes_of(kind, m);
             let w4 = eq4(&pt[0..4], l_lo);
@@ -485,7 +499,7 @@ pub fn shift_stage_prove(
                             let Some((kj, mj)) = routes[j] else { continue };
                             let (lane_lo, lane_hi) = lanes_of(kj, mj);
                             let mut cands: Vec<(K, u8, K)> = Vec::new();
-                            for kind in 1..4usize {
+                            for kind in 1..=4usize {
                                 for m in 0..64usize {
                                     let (l_lo, l_hi) = lanes_of(kind, m);
                                     if l_hi != lane_hi || (l_lo >> (tv + 1)) != (lane_lo >> (tv + 1)) {
@@ -557,7 +571,7 @@ pub fn shift_stage_prove(
                             let Some((kj, mj)) = routes[j] else { continue };
                             let (_, lane_hi) = lanes_of(kj, mj);
                             let mut cands: Vec<(K, u8, K)> = Vec::new();
-                            for kind in 1..4usize {
+                            for kind in 1..=4usize {
                                 for m in 0..64usize {
                                     let (l_lo, l_hi) = lanes_of(kind, m);
                                     if (l_hi >> (tv + 1)) != (lane_hi >> (tv + 1)) {
@@ -636,7 +650,7 @@ pub fn shift_stage_prove(
         let mut rsums: Vec<Vec<K>> = Vec::with_capacity(3);
         for &x in pts3.iter() {
             let mut rsum = vec![0u128; nclass];
-            for kind in 1..4usize {
+            for kind in 1..=4usize {
                 for m in 0..64usize {
                     let (l_lo, l_hi) = lanes_of(kind, m);
                     let w = mul(eq4(&rho_lo, l_lo), eq4(&rho_hi, l_hi));
@@ -706,7 +720,7 @@ pub fn shift_stage_prove(
         let mut ys = vec![0u128; 3];
         for (pi, &x) in pts3.iter().enumerate() {
             let mut so: K = 0;
-            for kind in 1..4usize {
+            for kind in 1..=4usize {
                 for m in 0..64usize {
                     let (l_lo, l_hi) = lanes_of(kind, m);
                     let w = mul(eq4(&rho_lo, l_lo), eq4(&rho_hi, l_hi));

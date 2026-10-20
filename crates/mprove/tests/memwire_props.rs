@@ -382,7 +382,7 @@ fn shift_sparse_matches_dense() {
         })
         .collect();
     let mut rtab = vec![0u128; 1 << 21];
-    for kind in 1..4usize {
+    for kind in 1..=4usize {
         for m in 0..64usize {
             let (l_lo, l_hi) = mprove::memwire_stages::lanes_pub(kind, m);
             for o in 0..64usize {
