@@ -152,10 +152,12 @@ fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
         return;
     }
     if c.len() == 2 {
-        // P = c0 + c1*X over V_dom: one pass over the point table. Points
-        // beyond the cached range (dom > 17, e.g. the verifier's additive
-        // FFT at 2^18+-sized domains) are computed on the fly.
-        if dom <= 17 {
+        // P = c0 + c1*X over V_dom: one pass over the point table. The
+        // point cache is lazy up to level 27 ([scale-memory]) — every
+        // prover/verifier dom in the supported envelope hits the table
+        // (the old dom <= 17 gate fell back to per-point tower::point
+        // reconstruction for doms 18..27, ~20x slower in this base case).
+        if dom <= 27 {
             let pts = pts_cached(dom);
             for (o, &p) in out.iter_mut().zip(pts.iter()) {
                 *o = c[0] + c[1].mul(p);
@@ -462,22 +464,16 @@ pub fn fft_interp(vals: &[K]) -> Vec<K> {
 /// only the 3 nontrivial cosets are evaluated.
 pub fn rs_extend(vals: &[K]) -> Vec<K> {
     let mu = vals.len().trailing_zeros();
-    let n = vals.len();
+    // [rate-2e18] the codeword over D_{mu+2} IS the interpolated poly
+    // evaluated over the whole 4x domain: the subspace point table orders
+    // D_{mu+2} as [D_mu, tau_mu+D_mu, tau_{mu+1}+D_mu,
+    // (tau_mu+tau_{mu+1})+D_mu] — exactly the old mask-0..3 coset order
+    // (message block preserved) — so ONE domain-extended eval replaces
+    // interp + 3x(Taylor shift + eval). Same poly, same points, same
+    // positions: identical values (pinned by
+    // rs_extend_matches_naive_lagrange_eval).
     let coeffs = fft_interp(vals);
-    let mut out = Vec::with_capacity(4 * n);
-    out.extend_from_slice(vals);
-    for mask in 1..4u64 {
-        // coset offset = sum of tau_{mu+i} for the set bits i of mask; shifts
-        // compose, so apply them one bit at a time (cheap at this size).
-        let mut shifted = coeffs.clone();
-        for i in 0..2u32 {
-            if (mask >> i) & 1 == 1 {
-                poly_shift(&mut shifted, tower::tau(mu + i));
-            }
-        }
-        out.extend(eval_subspace(&shifted, mu).iter());
-    }
-    out
+    eval_subspace(&coeffs, mu + 2)
 }
 
 /// Cached V_k point tables as static slices (tower::points returns a clone).
