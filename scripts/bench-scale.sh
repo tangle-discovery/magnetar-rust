@@ -82,8 +82,10 @@ GIT_TAG="$(git -C "$ROOT" describe --tags --abbrev=0 2>/dev/null || echo untagge
 HOST_KERNEL="$(uname -sr -m 2>/dev/null || echo unknown)"
 CSV="$OUT/summary.csv"
 STAGES="$OUT/stages.csv"
-printf 'guest,point_log2_t,seed_a,cycles_flag,log2_t,retired,preprocess_ms,vk_bytes,prove_ms,prove_kcycles_per_s_padded,prove_kcycles_per_s_retired,proof_bytes,verify_ms_median,verify_ms_min,verify_ms_max,verify_peak_rss_kib,prove_peak_rss_kib,outcome\n' > "$CSV"
-printf 'guest,point_log2_t,stage,seconds\n' > "$STAGES"
+# append-safe: a re-run with the same --tag (e.g. adding a larger point after
+# an extrapolation decision) extends the record instead of clobbering it.
+[ -f "$CSV" ] || printf 'guest,point_log2_t,seed_a,cycles_flag,log2_t,retired,preprocess_ms,vk_bytes,prove_ms,prove_kcycles_per_s_padded,prove_kcycles_per_s_retired,proof_bytes,verify_ms_median,verify_ms_min,verify_ms_max,verify_peak_rss_kib,prove_peak_rss_kib,outcome\n' > "$CSV"
+[ -f "$STAGES" ] || printf 'guest,point_log2_t,stage,seconds\n' > "$STAGES"
 
 # seed word0 = a for retired ~ 31/32 * 2^k  (retired = 27 + 6a, calibrated)
 seed_a() { python3 - "$1" <<'EOF'
