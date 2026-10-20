@@ -45,9 +45,11 @@ fn main() {
     let tt = mprove::memstages::build_tape_tables(&w_bits, tape_base, &out, sys.log_t).unwrap();
     let log_l2 = tt.log_l2;
     let t = 1usize << sys.log_t;
-    let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
-        .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
-        .collect();
+    let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
+        (0..(1usize << tape_alloc) * t)
+            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+            .collect(),
+    );
     let (tape_proof, _claims) = mprove::memstages::prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)
         .expect("prove_tape");
 
