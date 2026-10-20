@@ -96,6 +96,12 @@ fn worker_count(items: usize) -> usize {
     t.min(items).max(1)
 }
 
+/// Crate-visible worker count for parallel fills outside this module
+/// (e.g. the mosaic h-table fill): same policy as the encode stages.
+pub(crate) fn worker_count_pub(items: usize) -> usize {
+    worker_count(items)
+}
+
 /// Automatic thread count: the available-parallelism quota capped at 12.
 /// Measured on the release box (16-logical-CPU cgroup quota, SMT): the encode
 /// stage is ~10% faster at 11-12 threads than at the full 16 because two
