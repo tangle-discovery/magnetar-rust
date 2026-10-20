@@ -298,7 +298,7 @@ pub fn prove_c3(
         }
     }
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
-    let w_bits: Vec<Vec<u8>> = sys
+    let mut w_bits: Vec<Vec<u8>> = sys
         .w_rows
         .iter()
         .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
@@ -597,10 +597,19 @@ pub fn prove_c3(
     // ---- STAGE 9: PCS + openings ----
     // Free the heavy pre-PCS artifacts first: the guest records and the
     // (bit-packed) witness storage are fully folded into the proof sections
-    // by now; w_bits is the last thing the pcs stage reads.
+    // by now. [scale-memory] w_bits MOVES into prove_pcs (dropped there as
+    // soon as G is built); the old path held it through the whole batch.
     drop(records);
     drop(sys.w_rows);
-    let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, extra, &vs_claims, &stage_claims, &mut ts)?;
+    let pcs = prove_pcs(
+        std::mem::take(&mut w_bits),
+        sys.a_rom,
+        sys.log_t,
+        extra,
+        &vs_claims,
+        &stage_claims,
+        &mut ts,
+    )?;
     drop(w_bits);
     tmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
