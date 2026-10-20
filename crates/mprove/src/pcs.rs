@@ -56,11 +56,20 @@ pub fn mosaic_layout_for(
         codes.push(*code);
     }
     let mut l = base_l;
+    // Fresh-ELF battery: the AUX_OHF component is lt + a_rom wide, which can
+    // EXCEED base_l (log_t + log_total_cols) for a_rom past the manifest
+    // workloads (a_rom=15, log_t=6: OHF 21 > base 19) — start the search at
+    // the largest component so the first feasible l is found (the layout
+    // stays a deterministic function of (a_rom, log_t, extra)).
+    if let Some(&mx) = comp_lens.iter().max() {
+        l = l.max(mx);
+    }
+    let l0 = l;
     loop {
         if let Ok(ml) = MosaicLayout::with_log_len(&comp_lens, l) {
             return Ok((ml, codes, l));
         }
-        if l >= base_l + 2 || l >= 62 {
+        if l >= l0 + 2 || l >= 62 {
             return Err(format!(
                 "mosaic layout does not close for a_rom={a_rom} log_t={log_t} at l={l}"
             ));
