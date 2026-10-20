@@ -23,7 +23,7 @@ cm_ROM/cm_RAM0 openings against the preprocess keys.
 `magnetar.json` declares `security_bits: 120` from the landed ledger (§3.2).
 
 Where the release train stands (this run, `magnetar-rust-20261020b`, tagged
-rc6 at 87a7562, 2026-10-20): **all 15 public workloads preprocess, prove and
+rc9 (the soundness-complete release: the referee-demonstrated entry-point forgery is CLOSED — a_rom+33 exact verifier-folded M0 unit claims bind row-0 pc to vk.entry_micro_pc; every attack variant rejects; vk parser hardened; SOUNDNESS.md sums corrected, total 2^-120.98 stands), 2026-10-20): **all 15 public workloads preprocess, prove and
 verify at `--cycles 4096` inside the gate's 300 s per-prover budget** (root
 rehearsal: total 278 s prove under load, worst guest sha256-merkle-path
 129.4 s; verify 30–170 ms after the verify-time program; selfcheck 13/13
