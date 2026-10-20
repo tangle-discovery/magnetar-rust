@@ -912,6 +912,58 @@ mod bit_table_tests {
         let mut tv3 = Transcript::new("btt");
         assert!(verify_bit_table_claims(&claims, &cm2, &op, (log_len - PACK_VARS) as u32, &mut tv3).is_err());
     }
+
+    /// SMALL-a_rom geometry: claims over the LOGICAL cube (fewer vars) of a
+    /// committed table zero-padded past it (the ROM opening at a_rom 3/4:
+    /// table 2^13, claims 11/12 wide). The points zero-extend in the HIGH
+    /// variables, the batch runs at the TABLE width, and over-wide claims
+    /// are rejected. Regression for the prover panic at mosaic
+    /// validate_claims ("claim 0 point has 11 variables, component 0 has
+    /// 13").
+    #[test]
+    fn bit_table_opening_short_claims_zero_extend() {
+        let mut s = 0xA5A5u64;
+        let mut nx = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
+        };
+        // logical table 2^11 (a_rom=3 ROM shape), committed padded to 2^13
+        let logical_log = 11usize;
+        let table_log = 13usize;
+        let tab_bits: Vec<u8> = (0..(1usize << logical_log)).map(|_| (nx() & 1) as u8).collect();
+        let mut bits = tab_bits.clone();
+        bits.resize(1usize << table_log, 0);
+        // claims over the logical cube
+        let claims: Vec<(Vec<F256>, F256)> = (0..3)
+            .map(|_| {
+                let pt: Vec<K> = (0..logical_log).map(|_| K(nx() as u128)).collect();
+                let tab: Vec<K> = tab_bits.iter().map(|&b| K(b as u128)).collect();
+                let v = mpoly::mle_eval(&tab, &pt);
+                (
+                    pt.iter().map(|&x| F256::from_k(x)).collect(),
+                    F256::from_k(v),
+                )
+            })
+            .collect();
+        let mut ts = Transcript::new("btt-short");
+        let (op, cm) = open_bit_table_claims(&bits, &claims, (table_log - PACK_VARS) as u32, &mut ts)
+            .unwrap();
+        let mut tv = Transcript::new("btt-short");
+        verify_bit_table_claims(&claims, &cm, &op, (table_log - PACK_VARS) as u32, &mut tv)
+            .unwrap();
+        // a tampered value rejects
+        let mut bad = claims.clone();
+        bad[1].1 = bad[1].1 + F256::ONE;
+        let mut tv2 = Transcript::new("btt-short");
+        assert!(verify_bit_table_claims(&bad, &cm, &op, (table_log - PACK_VARS) as u32, &mut tv2).is_err());
+        // an over-wide claim (more vars than the committed table) errors
+        let mut wide = claims.clone();
+        wide[0].0.push(F256::from_k(K(1)));
+        let mut tv3 = Transcript::new("btt-short");
+        assert!(verify_bit_table_claims(&wide, &cm, &op, (table_log - PACK_VARS) as u32, &mut tv3).is_err());
+    }
 }
 
 pub fn bit_table_opening_to_bytes(p: &BitTableOpening, params_log_len: u32) -> Vec<u8> {

@@ -1151,6 +1151,78 @@ mod tests {
         c3_guest_body("lz4-decode", [0x88u8; 32]);
     }
 
+    /// SMALL-a_rom REGRESSION BATTERY: tiny programs crash the pipeline at
+    /// the geometry where the committed ROM bit table's 2^13-bit packing
+    /// floor exceeds the Shout stage's claim width (a_rom + log_wp < 13:
+    /// off by 2 vars at a_rom=3, 1 at a_rom=4). Before the zero-extension
+    /// fix in pcs::open_bit_table_claims the prover panicked at mosaic
+    /// validate_claims ("claim 0 point has 11 variables, component 0 has
+    /// 13") and the verifier derived its layout from the claim width.
+    /// Guests: the root's three probes (fresh-tiny*) + the input-consuming
+    /// sweep (fresh-ar3..6, a_rom 3..6). Expected outputs pinned against
+    /// the INDEPENDENT interpreter (guests/tools/fresh_battery.py expect)
+    /// and hand-computed models at seed 0x09 (see gen_small_arom.sh).
+    fn small_arom_body(name: &str, expect_hex: &str) {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests/fresh");
+        let path = base.join(format!("{name}.elf"));
+        assert!(path.exists(), "small-a_rom guest {name}.elf not committed");
+        let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {name}.elf: {e}"));
+        let prog = mvm::elf::load(&bytes).expect("load");
+        let input = [0x09u8; 32];
+        let p = prove_c3(&prog, &input, 1 << 12).expect("prove_c3");
+        let wire = c3_to_bytes(&p);
+        let vk = vk_of(&prog);
+        verify_c3(&vk, &input, &p.output, &wire).expect("verify_c3");
+        assert_eq!(
+            crate::audit::hex(&p.output),
+            expect_hex,
+            "{name}: output != independent model"
+        );
+        // one flipped proof byte must reject
+        let mut bad = wire.clone();
+        let mid = bad.len() / 2;
+        bad[mid] ^= 1;
+        assert!(verify_c3(&vk, &input, &p.output, &bad).is_err(), "{name}: tamper");
+        // wrong output must reject (empty outputs flip to non-empty)
+        let mut out2 = p.output.clone();
+        if out2.is_empty() {
+            out2.push(0);
+        } else {
+            out2[0] ^= 1;
+        }
+        assert!(verify_c3(&vk, &input, &out2, &wire).is_err(), "{name}: output tamper");
+        eprintln!("{name}: small-a_rom roundtrip OK ({}B)", wire.len());
+    }
+
+    #[test]
+    fn c3_small_arom_tiny3_exit() {
+        small_arom_body("fresh-tiny3-exit", "");
+    }
+    #[test]
+    fn c3_small_arom_tiny4_shift() {
+        small_arom_body("fresh-tiny4-shift", "1b1b1b1b1b1b1b09");
+    }
+    #[test]
+    fn c3_small_arom_tiny5_seedcmp() {
+        small_arom_body("fresh-tiny5-seedcmp", "");
+    }
+    #[test]
+    fn c3_small_arom_ar3() {
+        small_arom_body("fresh-ar3", "");
+    }
+    #[test]
+    fn c3_small_arom_ar4() {
+        small_arom_body("fresh-ar4", "a30c090909090909");
+    }
+    #[test]
+    fn c3_small_arom_ar5() {
+        small_arom_body("fresh-ar5", "6969696969696908");
+    }
+    #[test]
+    fn c3_small_arom_ar6() {
+        small_arom_body("fresh-ar6", "7474747474745443");
+    }
+
     /// SUPERVISOR-ORDERED SEED SWEEP on binary-search (the JAL-link
     /// repro guest): the bad seed from /tmp/opencode/bsearch_bad_seed.bin
     /// when present + 16 fresh deterministic seeds, each a full
