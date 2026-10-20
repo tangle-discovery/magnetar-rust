@@ -82,6 +82,9 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
             // in the header and bound by the argument itself; retired is
             // bound exactly by TwistState) — the flag was the prover's run
             // budget and imposes no verifier-side floor.
+            if public.program_hex != mprove::audit::hex(&vk.program_sha256) {
+                return Err("public program identity does not match the verifying key".into());
+            }
             let input = mprove::audit::decode_hex64(&public.input_hex)
                 .ok_or("public input must be exactly 64 lowercase hex chars")?;
             let output = mprove::audit::decode_hex(&public.output_hex)
