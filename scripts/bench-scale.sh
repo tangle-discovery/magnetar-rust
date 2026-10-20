@@ -67,9 +67,13 @@ for b in magnetar-preprocess magnetar-prove magnetar-verify; do
   [ -x "$BIN/$b" ] || { echo "bench-scale.sh: missing $BIN/$b" >&2; exit 1; }
 done
 command -v python3 >/dev/null || { echo "bench-scale.sh: python3 missing" >&2; exit 1; }
-for g in verify-scale sha256-merkle-path; do
-  [ -f "$ROOT/guests/bin/$g.elf" ] || { echo "bench-scale.sh: missing guests/bin/$g.elf (build with scripts/check-fit/build-fresh-guests.sh pattern)" >&2; exit 1; }
-done
+# verify-scale lives in guests/bench-bin (NOT guests/bin): the marith gate
+# test runs every guests/bin ELF with a fixed input and requires it to halt
+# in 16384 cycles; verify-scale is seed-dialed and must stay out of that set.
+# Build it from guests/src/verify-scale with the scripts/check-fit/build-fresh-guests.sh
+# rustc+normalize pattern if missing.
+[ -f "$ROOT/guests/bench-bin/verify-scale.elf" ] || { echo "bench-scale.sh: missing guests/bench-bin/verify-scale.elf" >&2; exit 1; }
+[ -f "$ROOT/guests/bin/sha256-merkle-path.elf" ] || { echo "bench-scale.sh: missing guests/bin/sha256-merkle-path.elf" >&2; exit 1; }
 
 RTIME="python3 $ROOT/scripts/rtime.py --"
 OUT="$ROOT/benches/$TAG"
@@ -124,7 +128,12 @@ PYEOF
 
 run_point() { # guest point_log2_t seed_a cycles_flag
   local G="$1" K="$2" A="$3" FLAG="$4"
-  local ELF="$ROOT/guests/bin/$G.elf" LOG="$OUT/logs/$G.$K.log"
+  local ELF
+  case "$G" in
+    verify-scale) ELF="$ROOT/guests/bench-bin/$G.elf" ;;
+    *) ELF="$ROOT/guests/bin/$G.elf" ;;
+  esac
+  local LOG="$OUT/logs/$G.$K.log"
   local SEED="$WORK/seed.$G.$K"
   if [ "$A" = "0" ]; then head -c 32 /dev/zero > "$SEED"; else make_seed "$A" "$SEED"; fi
   # preprocess (once per guest, cached by name)
