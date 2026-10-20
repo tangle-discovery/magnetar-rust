@@ -598,22 +598,79 @@ pub(crate) fn bind_var_bits0(bits: &[u8], j: usize, r: F256) -> Vec<F256> {
     out
 }
 
-/// s_v = Ghat(v || r_high) for all 256 v, by folding the high variables of the
-/// bit table at r_high (variables 8..l bound in order). The first (largest)
-/// fold runs mask-based straight off the bits; the rest bind the F256-valued
-/// table. Values are identical to folding the lifted table.
+/// s_v = Ghat(v || r_high) for all 256 v. Direct streamed evaluation
+/// against the eq(r_high, .) weights (factorized into sqrt-size tables):
+///     s_v = sum_w eq(r_high, w) * bit(G[256*w + v]),
+/// XOR-accumulated over w-chunks in parallel (order-free, byte-identical
+/// for any thread count) — identical values to folding the lifted table
+/// (binding at r_high is exactly this eq-weighted sum), with O(256)
+/// memory instead of a 2^(l-1)-entry F256 fold chain.
 fn s_vector(g_bits: &[u8], r: &[F256]) -> Vec<F256> {
     let l = r.len();
     assert!(l >= F256_PACK_VARS, "nothing to fold below the packing variables");
     if l == F256_PACK_VARS {
         return lift_bits256(&g_bits[..F256_PACK_SIZE]);
     }
-    let mut tbl = bind_var_bits0(g_bits, F256_PACK_VARS, r[F256_PACK_VARS]);
-    for k in F256_PACK_VARS + 1..l {
-        tbl = bind_var_buf256(&tbl, F256_PACK_VARS, r[k]);
+    let r_high = &r[F256_PACK_VARS..];
+    let nw = 1usize << r_high.len();
+    assert_eq!(g_bits.len(), nw * F256_PACK_SIZE, "bit table length");
+    // eq(r_high, w) = lo[w & mask] * hi[w >> t]
+    let t = r_high.len() / 2;
+    let lo = if t == 0 {
+        vec![F256::ONE]
+    } else {
+        eq_table256(&r_high[..t])
+    };
+    let hi = if r_high.len() == t {
+        vec![F256::ONE]
+    } else {
+        eq_table256(&r_high[t..])
+    };
+    let lo_mask = lo.len() - 1;
+    let threads = crate::commit::worker_count_pub(nw);
+    let chunk = nw.div_ceil(threads).max(1);
+    type Acc256 = [[u128; 2]; F256_PACK_SIZE];
+    let mut accs: Vec<Acc256> = vec![[[0u128; 2]; F256_PACK_SIZE]; threads];
+    std::thread::scope(|s| {
+        for (tid, acc) in accs.iter_mut().enumerate() {
+            let start = tid * chunk;
+            let end = ((tid + 1) * chunk).min(nw);
+            if start >= end {
+                continue;
+            }
+            let lo = &lo;
+            let hi = &hi;
+            s.spawn(move || {
+                for w in start..end {
+                    let e = if hi.len() == 1 {
+                        lo[w & lo_mask]
+                    } else {
+                        lo[w & lo_mask].mul(hi[w >> t])
+                    };
+                    let base = w * F256_PACK_SIZE;
+                    for (v, slot) in acc.iter_mut().enumerate().take(F256_PACK_SIZE) {
+                        let bit = g_bits[base + v] as u128 & 1;
+                        let m = 0u128.wrapping_sub(bit);
+                        slot[0] ^= m & e.lo.0;
+                        slot[1] ^= m & e.hi.0;
+                    }
+                }
+            });
+        }
+    });
+    let mut out = Vec::with_capacity(F256_PACK_SIZE);
+    for v in 0..F256_PACK_SIZE {
+        let mut val = (0u128, 0u128);
+        for acc in &accs {
+            val.0 ^= acc[v][0];
+            val.1 ^= acc[v][1];
+        }
+        out.push(F256 {
+            lo: K(val.0),
+            hi: K(val.1),
+        });
     }
-    debug_assert_eq!(tbl.len(), F256_PACK_SIZE);
-    tbl
+    out
 }
 
 /// Prover's g table: g(w) = sum_u alpha_u * bit_u(eq(r_high, w)), computed
