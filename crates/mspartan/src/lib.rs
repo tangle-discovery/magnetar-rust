@@ -38,7 +38,7 @@ pub use simd::{SimdClaim, SimdProof, SimdR1cs};
 pub use virtual_spartan::{
     virtual_spartan_prove, virtual_spartan_verify, DualRelations, Rel, VirtualProof,
 };
-pub use zbits::WitnessBits;
+pub use zbits::{materialize_z_rows, WitnessBits};
 
 /// Prover-side thread count (MAGNETAR_THREADS or available parallelism);
 /// see msumcheck::engine_threads. Order-invariant folds: speed only.

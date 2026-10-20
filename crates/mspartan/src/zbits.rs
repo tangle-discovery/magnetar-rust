@@ -420,7 +420,7 @@ pub(crate) fn fold_segment_w(
 /// only: q*m K entries — the pre-fix allocation; kept so
 /// MAGNETAR_SPARSE_OUTER=0 and the dense bit-identity reference keep
 /// working at small shapes).
-pub(crate) fn materialize_z_rows(w: &WitnessBits, suffix: &[K], base: &R1cs) -> Vec<Vec<K>> {
+pub fn materialize_z_rows(w: &WitnessBits, suffix: &[K], base: &R1cs) -> Vec<Vec<K>> {
     let m = base.m();
     let mut out = Vec::with_capacity(w.rows());
     for u in 0..w.rows() {
