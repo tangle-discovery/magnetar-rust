@@ -22,11 +22,10 @@
 //! T=2^16, m=2^14), the shape that blew the 16 GiB cgroup cap at
 //! vs:z_tables. Production (`Src::Lazy`) streams z from the bit-packed
 //! witness + uniform (1,x) suffix via [`crate::zbits::ZLazy`]: instance
-//! binds only append a challenge, and every round materializes the
-//! current fold level in bounded chunks (default 64 MiB,
-//! MAGNETAR_ZCHUNK_MIB) from the bits — masked-XOR folds are exact, so
-//! every z VALUE (and therefore every round polynomial) is bit-identical
-//! to the Flat engine on the same witnesses (pinned by
+//! binds only append a challenge, and every round re-derives each pair's
+//! two block rows from the bits (masked-XOR eq folds are exact, so every
+//! z VALUE — and therefore every round polynomial — is bit-identical to
+//! the Flat engine on the same witnesses; pinned by
 //! `sparse_outer_lazy_matches_flat`).
 
 use crate::r1cs::R1cs;
