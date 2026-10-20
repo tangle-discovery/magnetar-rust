@@ -128,11 +128,12 @@ pub fn eq_table256(r: &[F256]) -> Vec<F256> {
     for &rj in r {
         let len = t.len();
         t.resize(len * 2, F256::ZERO);
-        let one_minus = F256::ONE.add(rj); // 1 - rj in characteristic 2
+        // a*(1+rj) = a + a*rj and a*rj share the product a*rj: one mul per
+        // entry (the old form did two: a.mul(1+rj) and a.mul(rj)).
         for i in (0..len).rev() {
-            let a = t[i];
-            t[i] = a.mul(one_minus);
-            t[i + len] = a.mul(rj);
+            let m = t[i].mul(rj);
+            t[i + len] = m;
+            t[i] = t[i].add(m);
         }
     }
     t
@@ -277,9 +278,23 @@ impl SparseMatrix {
         debug_assert_eq!(rcol.len(), self.cols.max(1).next_power_of_two().trailing_zeros() as usize);
         let er = eq_table256(rrow);
         let ec = eq_table256(rcol);
+        self.eval256_with(&er, &ec)
+    }
+
+    /// [`Self::eval256`] with precomputed eq tables over the row and column
+    /// cubes (shared across the matrices of one verification — building the
+    /// 2^log tables once instead of per matrix is a 3x verifier cut).
+    pub fn eval256_with(&self, er: &[F256], ec: &[F256]) -> F256 {
+        debug_assert_eq!(er.len(), self.rows.max(1).next_power_of_two());
+        debug_assert_eq!(ec.len(), self.cols.max(1).next_power_of_two());
         let mut acc = F256::ZERO;
         for &(r, c, v) in &self.entries {
-            acc = acc.add(F256::from_k(v).mul(er[r as usize]).mul(ec[c as usize]));
+            // embedded-K value times F256 weights: (v,0)*(a,b) = (v*a, v*b)
+            let w = er[r as usize].mul(ec[c as usize]);
+            acc = acc.add(F256 {
+                lo: v.mul(w.lo),
+                hi: v.mul(w.hi),
+            });
         }
         acc
     }
