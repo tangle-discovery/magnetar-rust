@@ -196,8 +196,10 @@ pub struct TapeTables {
     /// f_rl[u] = R(f_off[u], f_lf[u]); f_rj[u + (j<<log_t)] = R(f_off[u], j).
     pub f_rl: Vec<K>,
     pub f_rj: Vec<K>,
-    /// bit tables, same order as [`tape_component_lens`].
-    pub bits: Vec<Vec<u8>>,
+    /// bit tables, same order as [`tape_component_lens`]. Shared (Arc):
+    /// every sumcheck that commits a component borrows the SAME bytes —
+    /// the compact engine folds each table once per stage.
+    pub bits: Vec<std::sync::Arc<Vec<u8>>>,
     /// public output length.
     pub out_len: usize,
     /// public output bytes.
@@ -348,18 +350,18 @@ pub fn build_tape_tables(
         f_cnt: f_cnt.clone(),
         output: output.to_vec(),
         bits: vec![
-            enc_bits(&f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t),
-            enc_bits(&f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t),
-            enc_bits(&f_lf.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t),
-            cl,
-            wpj,
-            pb8,
-            q8,
-            enc_bits(&cnt, cbits, log_l2),
-            lh,
-            cj,
-            enc_bits(&f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 64, log_t),
-            enc_bits(&f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 64, log_t),
+            std::sync::Arc::new(enc_bits(&f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t)),
+            std::sync::Arc::new(enc_bits(&f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t)),
+            std::sync::Arc::new(enc_bits(&f_lf.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 32, log_t)),
+            std::sync::Arc::new(cl),
+            std::sync::Arc::new(wpj),
+            std::sync::Arc::new(pb8),
+            std::sync::Arc::new(q8),
+            std::sync::Arc::new(enc_bits(&cnt, cbits, log_l2)),
+            std::sync::Arc::new(lh),
+            std::sync::Arc::new(cj),
+            std::sync::Arc::new(enc_bits(&f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 64, log_t)),
+            std::sync::Arc::new(enc_bits(&f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 64, log_t)),
         ],
         out_len,
         f_off,
@@ -414,8 +416,8 @@ pub fn fac_eq(kind: FacKind, pt: Vec<K>, pos: Vec<usize>) -> Factor {
 /// Committed factor with the component's OWN vars at `pos` of the sumcheck
 /// cube: the FacKind carries `pos` (component-length, for the claim point),
 /// the engine table is the component expanded over the full cube.
-pub fn bexp(code: u32, bits: &[u8], pos: &[usize], _cube: usize) -> Factor {
-    Factor { kind: FacKind::Base(code, pos.to_vec()), cf: msumcheck::CFactor::tab8(bits, pos.to_vec()) }
+pub fn bexp(code: u32, bits: &std::sync::Arc<Vec<u8>>, pos: &[usize], _cube: usize) -> Factor {
+    Factor { kind: FacKind::Base(code, pos.to_vec()), cf: msumcheck::CFactor::tab8s(bits.clone(), pos.to_vec()) }
 }
 
 pub struct ScSpec {
@@ -863,7 +865,7 @@ pub fn prove_tape(
     tt: &TapeTables,
     tape_code: u32,
     tape_alloc_vars: usize, // 7 for the 128-wide tape alloc
-    tape_bits: &[u8],
+    tape_bits: &std::sync::Arc<Vec<u8>>,
     ts: &mut Transcript,
 ) -> Result<(TapeStageProof, Vec<(u32, Vec<F256>, F256)>), String> {
     let st = TapeStage::new(tt.log_t, tt.log_l2, tt.out_len);
@@ -886,10 +888,10 @@ pub fn prove_tape(
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![
-                vec![eq_u.clone(), pow2.clone(), fac(FacKind::Base(AUX_OFF, pref(cube)), msumcheck::CFactor::tab8(&tt.bits[0], pref(cube)))],
-                vec![eq_u.clone(), pow2.clone(), fac(FacKind::Base(AUX_LF5, pref(cube)), msumcheck::CFactor::tab8(&tt.bits[2], pref(cube)))],
-                vec![eq_u.clone(), pow2.clone(), fac(FacKind::Base(AUX_OFFS, pref(cube)), msumcheck::CFactor::tab8(&tt.bits[1], pref(cube)))],
-                vec![eq_u.clone(), pow2, fac(FacKind::Base(AUX_CL, pref(cube)), msumcheck::CFactor::tab8(&tt.bits[3], pref(cube)))],
+                vec![eq_u.clone(), pow2.clone(), fac(FacKind::Base(AUX_OFF, pref(cube)), msumcheck::CFactor::tab8s(tt.bits[0].clone(), pref(cube)))],
+                vec![eq_u.clone(), pow2.clone(), fac(FacKind::Base(AUX_LF5, pref(cube)), msumcheck::CFactor::tab8s(tt.bits[2].clone(), pref(cube)))],
+                vec![eq_u.clone(), pow2.clone(), fac(FacKind::Base(AUX_OFFS, pref(cube)), msumcheck::CFactor::tab8s(tt.bits[1].clone(), pref(cube)))],
+                vec![eq_u.clone(), pow2, fac(FacKind::Base(AUX_CL, pref(cube)), msumcheck::CFactor::tab8s(tt.bits[3].clone(), pref(cube)))],
             ],
             public_tabs: Vec::new(),
         };
@@ -982,7 +984,7 @@ pub fn prove_tape(
         let pos_cnt: Vec<usize> = (st.lt + 3..st.lt + 3 + st.lq)
             .chain(st.lt + 3 + st.lq..cube)
             .collect();
-        let wpj_rep = msumcheck::CFactor::tab8(&tt.bits[4], (0..st.c_ujq()).collect());
+        let wpj_rep = msumcheck::CFactor::tab8s(tt.bits[4].clone(), (0..st.c_ujq()).collect());
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
@@ -1047,12 +1049,12 @@ pub fn prove_tape(
         let cube = st.c_ujqb();
         let pt = fresh_point(cube, ts);
         let eqt = fac_eq(FacKind::Public, pt, (0..cube).collect());
-        let wpj_rep = msumcheck::CFactor::tab8(&tt.bits[4], (0..st.c_ujq()).collect());
+        let wpj_rep = msumcheck::CFactor::tab8s(tt.bits[4].clone(), (0..st.c_ujq()).collect());
         // Q8 own layout (q, b): q low.
         let q8_pos: Vec<usize> = (st.lt + 3..st.lt + 3 + st.lq)
             .chain(st.lt + 3 + st.lq..st.lt + 3 + st.lq + 3)
             .collect();
-        let q8_rep = msumcheck::CFactor::tab8(&tt.bits[6], q8_pos.clone());
+        let q8_rep = msumcheck::CFactor::tab8s(tt.bits[6].clone(), q8_pos.clone());
         // PB8 own layout (u, col=8j+b): u low, col bits 0..2 = b, 3..5 = j.
         // The cube's j vars sit at (lt..lt+3) — wpj_rep (replicated low),
         // jf_ujq and S4/S5 all use that convention. The pre-2026-10-18 map
@@ -1065,7 +1067,7 @@ pub fn prove_tape(
             .chain(st.lt + 3 + st.lq..st.lt + 3 + st.lq + 3)
             .chain(st.lt..st.lt + 3)
             .collect();
-        let pb8_rep = msumcheck::CFactor::tab8(&tt.bits[5], pb8_pos.clone());
+        let pb8_rep = msumcheck::CFactor::tab8s(tt.bits[5].clone(), pb8_pos.clone());
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
@@ -1101,7 +1103,7 @@ pub fn prove_tape(
         let cube = st.c_ujq() + 5;
         let pt = fresh_point(st.c_ujq(), ts);
         let eqt = fac_eq(FacKind::Public, pt, (0..st.c_ujq()).collect());
-        let wpj_rep = msumcheck::CFactor::tab8(&tt.bits[4], (0..st.c_ujq()).collect());
+        let wpj_rep = msumcheck::CFactor::tab8s(tt.bits[4].clone(), (0..st.c_ujq()).collect());
         let pow2 = fac_t(FacKind::Public, pow2_i_tab(), (st.lt + 3 + st.lq..cube).collect());
         // i=0 delta over the i:5 tail: gates the i-replicated qf/jf factors
         // so each (u,j,q) contributes exactly once (an un-gated constant
@@ -1189,10 +1191,10 @@ pub fn prove_tape(
         let lq_ = st.lq;
         let pt = fresh_point(cube, ts);
         let eqt = fac_eq(FacKind::Public, pt, (0..cube).collect());
-        let wpj_rep = msumcheck::CFactor::tab8(&tt.bits[4], (0..st.c_ujq()).collect());
+        let wpj_rep = msumcheck::CFactor::tab8s(tt.bits[4].clone(), (0..st.c_ujq()).collect());
         // LH(u, l): committed one-hot of tape_len(u), embedded over (u,j,q,l).
         let lh_pos: Vec<usize> = (0..st.lt).chain(lt_ + 3 + lq_..lt_ + 3 + lq_ + 4).collect();
-        let lh_rep = msumcheck::CFactor::tab8(&tt.bits[8], lh_pos.clone());
+        let lh_rep = msumcheck::CFactor::tab8s(tt.bits[8].clone(), lh_pos.clone());
         let lt4 = fac_t(FacKind::Public, {
             let mut v = vec![K::ZERO; 128];
             for j in 0..8usize {
@@ -1343,7 +1345,7 @@ pub fn prove_tape(
             pt_tape.push(K::ZERO); // higher col bits
         }
         pt_tape.extend_from_slice(&p[..st.lt]); // u vars (high)
-        let v2 = mle_eval(&as_k(tape_bits), &pt_tape);
+        let v2 = mle_eval(&as_k(tape_bits.as_slice()), &pt_tape);
         assert_eq!(v, v2, "D4: PB8 copy must equal the tape segment bytes");
         claims.push((AUX_PB8, embed_point(&p), F256::from_k(v)));
         claims.push((tape_code, embed_point(&pt_tape), F256::from_k(v)));
@@ -1845,9 +1847,11 @@ mod tape_tests {
         };
         let t = 1usize << log_t;
         // Component layout: col low (idx = col + (u << alloc_vars)).
-        let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
-            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
-            .collect();
+        let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
+            (0..(1usize << tape_alloc) * t)
+                .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+                .collect(),
+        );
         let tt = build_tape_tables(&w_bits, tape_base, &out, log_t).expect("tables");
         let mut ts = Transcript::new("magnetar-m3-tape");
         let (proof, claims_p) =
@@ -1961,9 +1965,11 @@ mod tape_tests {
         assert_eq!(raw + res, K::ZERO, "residual-corrected S1 sum vanishes");
         let tape_code = marith::layout::SegId::Tape.code();
         let tape_alloc = 7usize;
-        let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
-            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
-            .collect();
+        let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
+            (0..(1usize << tape_alloc) * t)
+                .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+                .collect(),
+        );
         let mut ts = Transcript::new("magnetar-m3-tape");
         let (_proof, claims_p) =
             prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts).expect("prove");
