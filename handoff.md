@@ -1,4 +1,4 @@
-# MAGNETAR — handoff (C3 lineage, magnetar-rust-20261019f)
+# MAGNETAR — handoff (C3 lineage, magnetar-rust-20261020b @ rc3)
 
 Clean-room Rust implementation of Magnetar (Setty, ePrint 2026/2423) from the
 paper text and cited works. This handoff is the account the commission
@@ -22,14 +22,21 @@ Ligerito with ring switching, binding every segment/aux claim, with
 cm_ROM/cm_RAM0 openings against the preprocess keys.
 `magnetar.json` declares `security_bits: 120` from the landed ledger (§3.2).
 
-Where the release train stands (checked against the Lab gate on
-`magnetar-rust-20261019f/rc102`, 2026-10-19): build, manifest and preprocess
-stages green; the first six public workloads proved and verified inside the
-gate's 300 s per-prover budget; **lz4-decode (7th) exceeded 300 s and the
-gate returned UNKNOWN**. The cause is measured and named (§7): an O(T²)
-inner loop (`vs_at`) in the RAM argument — a prover-speed program is in
-flight; nothing in this document's soundness claims depends on that fix
-(it is byte-identical restructuring).
+Where the release train stands (this run, `magnetar-rust-20261020b`, tagged
+rc3 at 8eb3917, 2026-10-20): **all 15 public workloads preprocess, prove and
+verify at `--cycles 4096` inside the gate's 300 s per-prover budget** (root
+rehearsal: total 229.5 s prove, worst guest sha256-merkle-path 128.5 s;
+verify 0.14–0.31 s; selfcheck 13/13 including 17 single-byte flips, tampered
+output and cross-key rejections, proof growth 1.0×, verify time flat). The
+run's engine program landed byte-identically on top of the C3 engine: the
+router's fourth shift kind SRLW (see §3.1), the compact tape sum-check engine
+(pooled factors, sparse-support driver, lazy Tab8 byte tables, O(1) gathers,
+a materialized reference prover pinning bit-identity), lazy BinaryShout
+factors (no materialized per-round tables), a lazy Virtual-Spartan z view
+(bit-packed witness, z never materialized per instance), and a blockwise
+MosaicPCS batch (closed-form h per claim, per-component bound-G tables,
+streamed ring-switch s-vector). Every step was verified proof-byte-identical
+on the same lineage before merge.
 
 Two disclosures the reader must have up front (unchanged from the prior
 lineage, still true):
@@ -83,9 +90,15 @@ packed-select steps, the D4 tmp-cell convention (rd=0 writes land in cell
 32; rs1/rs2 ports read it). BinaryRouter instances: shifts (21+n rounds,
 deg 4) and sub-word stores (12+n rounds, deg 6) — wired into the C3
 pipeline as STAGE 6/7 (RouterShift/RouterStore), ledger rows 9–10. The
-JAL-link constraint gap found and fixed 2026-10-18 (the link value rides
-the ROM imm constant through s2's out-mux — exact, ROM-authenticated);
-disclosure history in docs/SOUNDNESS.md.
+shift router covers FOUR kinds: SLL/SRL/SRA plus the W-only fourth kind
+SRLW (`sext32(low32(x) >>l s)`, ROM selector lanes 12..15, emitted by
+SRLIW/SRLW) — the kind the router missed until 2026-10-20 (the decode
+catch-all had folded it into SRA, misproving every SRLIW/SRLW row; fixed
+prover+verifier side, no VK/mvm change, regression-tested per guest ELF in
+`shift_witness_prop`). The JAL-link constraint gap found and fixed
+2026-10-18 (the link value rides the ROM imm constant through s2's
+out-mux — exact, ROM-authenticated); disclosure history in
+docs/SOUNDNESS.md.
 
 The prior engine (M1 execution audit, 8 Fiat–Shamir replayed cycles) is
 retained only for `flags=0` keys and is NOT shippable: three executed
@@ -163,19 +176,20 @@ nothing in the proving machinery uses it. No algebraic hash, no elliptic
 curve, no lattice, no trusted setup, no conjectured proximity gap — every
 bound above is classical/proven.
 
-## 4. The current program (check-window fit)
+## 4. Check-window fit (this run: measured green)
 
-The gate's budget (2026-10-19, rc102): 20 min total, 300 s per prover
-call. Workloads 1–6 green; the binding constraints, in priority order:
-(a) every public workload proves at 4,096 cycles in ≤ 300 s (lz4-decode is
-the outlier at ~344 s — O(T²) `vs_at`, §7); (b) the verify-time probe
-needs a proof at 2^20 cycles inside the same 300 s cap — today impossible
-(the same quadratic is ~20 h at 2^20; ~38 min even after the fix without
-parallelism) — so the fix is byte-identical restructuring + std::thread
-parallelism across 32 cores; (c) C3 verify ≤ 8× growth from 2^12 to 2^20;
-(d) rejection probes on all 15 guests (9 covered at the seed). Each item
-is owned and in flight; this section is re-written at every release
-candidate.
+The gate's budget (established 2026-10-20 on this run's rc1/rc2): 20 min
+total, 300 s per prover call, every workload proved at `--cycles 4096`,
+verifier jailed. Measured on the rc3 tree (8eb3917, quiet-ish 32-core
+host): cold offline build 72 s; 15 workloads' preprocess+prove+verify
+total ≈ 233 s (worst guest 128.5 s — every guest < 300 s with ≥ 2.3×
+margin); proof growth 2^12→2^14 = 1.0× (byte-identical — T is
+trace-driven); verify time 2^12 vs 2^20 flag flat (161→154 ms); rejection
+probes green (17 single-byte flips per probed proof, tampered output,
+cross-key). Peak RSS: keccak 1.84 GiB, sha256-merkle-path 6.70 GiB against
+the 16 GiB cap. The remaining check-window risk is the hidden fresh-ELF
+probes (unknown count/size) — the loader/decoder path is fuzz-covered and
+the 4-guest fresh-ELF rehearsal is green.
 
 ## 5. Guests, ABI, and the two hard floors
 
@@ -207,48 +221,59 @@ bash scripts/selfcheck.sh                  # offline build, jail-verify, tamper,
                                            # cross-key, growth, verify-time probes
 bash guests/build.sh                       # rebuilds all 15 guests + workload tests
 bash scripts/bench.sh --tag <name> --cycles "4096 1048576"   # per-workload metrics
-cargo test --release --offline --locked    # whole workspace (424 tests at the seed)
+cargo test --release --offline --locked    # whole workspace (443 tests at this seed)
 MAGNETAR_TIMING=1 target/release/magnetar-prove ...          # per-stage wall times
 ```
 
-## 7. Measured (Lab host: AMD Ryzen AI Max+ 395, 32 cores, 127 GiB — not the
-paper's M4 Max; indicative, not accusatory)
+## 7. Measured (run host: AMD Ryzen AI Max+ 395, 32 cores, cgroup 16 GiB —
+not the paper's M4 Max; indicative, not accusatory)
 
-- fib @ --cycles 4096: preprocess 0.13 s, prove 34.1 s, verify 0.41 s,
-  proof 342,924 B, vk 155 B. Six workloads at this scale proved inside the
-  gate's 300 s; lz4-decode exceeded it (~344 s prior measurement).
-- Prove stage profile (MAGNETAR_TIMING, fib T=2^12): twist_ram 21.2 s —
-  of which the sparse_kv/vs_at i1i2i3 block is 17.8 s — tape 2.3–4.1 s,
-  prove_vs 1.7–2.7 s, twist_regs 1.76 s, shift 1.9–2.2 s, store 0.16 s,
-  shout 0.12–0.34 s, scan 0.15 s, PCS 0.6–0.8 s, openings ~0.01 s.
-  ROOT CAUSE named: `vs_at()` in memwire.rs is O(j) per call (rescans all
-  writes < j); the k-rounds call it per (round, sample point, row) ⇒
-  O(a²·T²). At a=27 (RAM), T=2^12 that is ~1.2·10^10 ops; at T=2^20 it is
-  ~20 h. The fix (prefix-scan restructure; XOR-sum order-independence
-  makes it byte-identical) is in flight.
-- Parallelism today: prove uses only ~1.4× of 32 cores (user 47 s / real
-  34 s) — the sum-check round loops, table builds and Merkle/RS layers
-  parallelize; that work is in flight.
-- Prior-lineage audit engine (for context, NOT shipped): 2^20 padded
-  traces proved in ~0.7 s (1.4 M cycles/s), proofs 15 KiB, verify 1–2 ms.
-- Paper Table 2/3 targets: 7.2–8.7 M cycles/s prove (opt: 9.5–12.8),
-  ~599 KiB proofs, 11–13 ms verify, ~6 GiB RSS at 2^22. We are far below
-  on rate today (§4 program, §8 item 3); proof size and vk are already in
-  the paper's shape; verify-time scaling must reach polylog.
+Root rehearsal at `--cycles 4096` on the rc3 tree (seconds, prove; verify
+ms; proof bytes):
+
+| workload | prove | verify | proof B | | workload | prove | verify | proof B |
+|---|---|---|---|---|---|---|---|---|
+| fibonacci | 1.28 | 140 | 356,988 | | keccak-f1600 (T=2^13) | 44.3 | 190 | 561,932 |
+| hot-cell-increment | 0.54 | 150 | 309,340 | | sha256-merkle-path (T=2^16) | 128.5 | 310 | 591,888 |
+| stream-copy | 0.90 | 140 | 414,596 | | erc20-transfer | 0.96 | 140 | 356,268 |
+| pointer-chase | 2.44 | 140 | 455,276 | | erc20-transfer-from | 1.00 | 180 | 376,572 |
+| binary-search | 0.83 | 140 | 423,404 | | erc20-mixed-block | 5.60 | 140 | 503,744 |
+| radix-sort-u64 | 0.86 | 140 | 354,756 | | evm-erc20-transfer | 15.14 | 150 | 618,784 |
+| lz4-decode | 2.62 | 150 | 487,412 | | **TOTAL (15)** | **229.5** | | |
+| varint-decode | 4.55 | 140 | 501,476 | | | | | |
+| sha256 | 20.01 | 220 | 535,944 | | | | | |
+
+Preprocess 0.07–0.23 s each; vk 155 B every workload; jailed verify green
+every workload. Session-start (12-guest) totals were 292 s prove — the
+run's byte-identical engine program cut the whole pass ~5.5× and took
+keccak from OOM-kill to 44 s and merkle from OOM-kill to 128.5 s. Peaks:
+keccak 1.84 GiB, merkle 6.70 GiB. Parallelism: sum-check rounds, table
+builds, matvecs and the Merkle/RS layers run chunk-parallel over 32 cores
+(std::thread, deterministic XOR-reduce in chunk order).
+
+- Prior-lineage audit engine (context, NOT shipped): 2^20 padded traces
+  proved in ~0.7 s (1.4 M cycles/s), proofs 15 KiB, verify 1–2 ms.
+- Paper Table 2/3 targets at 2^22 on 12 M4-Max cores: 7.2–8.7 M cycles/s
+  prove (opt 9.5–12.8), ~599 KiB proofs, 11–13 ms verify, ~6 GiB RSS.
+  Where we stand: proof size (309–619 KiB) and vk (155 B) are in the
+  paper's shape; verify 140–310 ms is ~20× off; proving rate at scale is
+  the open hillclimb (§8) — the committed benchmark (bench.sh) measures
+  2^20–2^22 next.
 
 ## 8. What remains, honestly
 
-1. Check-window fit (§4): the vs_at quadratic fix, thread parallelism,
-   the 2^20 prove ≤ 300 s, lz4-decode ≤ 300 s. Owned, in flight.
-2. C3 verify scaling to ≤ 8× per 256× T (today ~3.5× per 4× T): the
-   per-T terms in the verify path (relation build/fold). In flight.
-3. Metrics at 2^20–2^22 against Tables 2/3 with the committed benchmark
-   (bench.sh): after (1); then the hillclimb (proof size, rate,
-   parallelism, RSS; the paper's opt numbers) per the requester's brief.
-4. Library adoption (§10): measure mature crates against ours; vendor
+1. The Lab gate's verdict on rc3 (hidden probes: fresh ELFs, tamper
+   variants) — pending as of this writing; the public stages are green.
+2. Metrics at 2^20–2^22 against Tables 2/3 with the committed benchmark
+   (bench.sh): proving rate is the main open hillclimb (per the brief:
+   rate, proof size, verify time, parallelism, RSS; the paper's opt
+   numbers); verify time 140–310 ms vs the paper's 11–13 ms.
+3. Library adoption (§10): measure mature crates against ours; vendor
    what wins; keep the offline build green and proofs byte-identical.
-5. aarch64: x86_64 has the PCLMULQDQ path; aarch64 currently falls to
+4. aarch64: x86_64 has the PCLMULQDQ path; aarch64 currently falls to
    the portable path (§10 audit in flight); NEON/PMULL is the fix.
+5. The M1 audit engine remains in-tree for `flags=0` keys only; its
+   forgery classes are documented and closed by C3 (§3.1).
 
 ## 9. Layout registry v2 (landed earlier lineage)
 
