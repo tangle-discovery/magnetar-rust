@@ -54,16 +54,34 @@ pub fn run_guest_with_end(
         .map_err(|f| format!("guest fault: {f:?}"))?;
         match end {
             mvm::micro::MicroEnd::Halted { output, .. } => {
-                let first_halt = records
-                    .iter()
-                    .position(|r| r.halted)
-                    .ok_or("halted end without a halted record")?;
-                let v_real = first_halt + 1;
+                // Fresh-ELF battery edge: a guest whose halting ECALL
+                // consumes the FINAL budget cycle returns Halted without
+                // ever emitting a padded halted record (and a trace whose
+                // halted record lands at index == budget needs a larger
+                // pow2 tail, e.g. retiring exactly 4096 at --cycles 4096).
+                // Both re-run at a doubled budget instead of erroring.
+                let first_halt = match records.iter().position(|r| r.halted) {
+                    Some(p) => p,
+                    None => {
+                        if budget >= cap {
+                            return Err("halted end without a halted record".into());
+                        }
+                        budget = (budget * 2).min(cap);
+                        continue;
+                    }
+                };
+                let v_real = first_halt as u64 + 1;
                 let t = v_real.next_power_of_two();
-                if records.len() < t {
-                    return Err(format!("cycle budget {budget} below the padded trace length {t}"));
+                if (records.len() as u64) < t {
+                    if budget >= cap {
+                        return Err(format!(
+                            "cycle budget {budget} below the padded trace length {t}"
+                        ));
+                    }
+                    budget = t.max(budget * 2).min(cap);
+                    continue;
                 }
-                records.truncate(t);
+                records.truncate(t as usize);
                 return Ok((records, output));
             }
             mvm::micro::MicroEnd::NotHalted { .. } => {

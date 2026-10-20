@@ -285,10 +285,15 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     }
 
     // ---------- compare flags ----------
+    // The sign-difference bit reads the TRUE second operand (RAW = imm on
+    // immediate-form rows, rs2v otherwise). Found by the fresh-ELF battery:
+    // SLTI with a negative immediate compared the register-port value
+    // (x0 = 0 on imm rows) instead of the sign-extended immediate, so
+    // `rd = (rs1 <s imm)` was proven wrong for every negative imm.
     b.lin(
         "cmp.sgn",
-        "SGN = rs1v_63 ⊕ rs2v_63",
-        vec![c.a(ab::SGN, 0), c.rs1v as u32 + 63, c.rs2v as u32 + 63],
+        "SGN = rs1v_63 ⊕ RAW_63  (raw = s_imm ? imm : rs2v)",
+        vec![c.a(ab::SGN, 0), c.rs1v as u32 + 63, c.a(ab::RAW, 63)],
         vec![],
     );
     b.prod(
