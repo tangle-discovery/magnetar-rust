@@ -67,8 +67,8 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
     if inp.len() > 32 {
         return Err("input longer than 32 bytes".into());
     }
-    if cycles == 0 || !cycles.is_power_of_two() {
-        return Err("--cycles must be a positive power of two".into());
+    if cycles == 0 {
+        return Err("--cycles must be a positive integer".into());
     }
     let seed = mprove::audit::pad_input(&inp);
     match mprove::engine::Scheme::active() {

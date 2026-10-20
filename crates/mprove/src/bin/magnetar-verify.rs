@@ -63,8 +63,8 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;
     let (_reader, log2_t, _retired) =
         mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;
-    if cycles == 0 || !cycles.is_power_of_two() {
-        return Err("cycles must be a positive power of two".into());
+    if cycles == 0 {
+        return Err("cycles must be a positive integer".into());
     }
     match mprove::engine::Scheme::for_vk(&vk) {
         mprove::engine::Scheme::Audit => {

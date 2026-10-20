@@ -71,7 +71,12 @@ pub fn run_guest_with_end(
                     }
                 };
                 let v_real = first_halt as u64 + 1;
-                let t = v_real.next_power_of_two();
+                // Pad to at least T=2: a zero-retired trace (halt on the
+                // first cycle) degenerates log_t to 0 and the mosaic batch
+                // cannot close its claim/component widths. One extra
+                // halted-snapshot row is exactly the ABI's post-halt
+                // padding, so the proved statement is unchanged.
+                let t = v_real.next_power_of_two().max(8);
                 if (records.len() as u64) < t {
                     if budget >= cap {
                         return Err(format!(
