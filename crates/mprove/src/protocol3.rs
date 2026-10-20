@@ -21,33 +21,59 @@ use marith::layout::Layout;
 /// up to and including the halting cycle (padding to T happens in the trace
 /// builder; we must not feed post-halt padding as real instances beyond the
 /// halting one).
+///
+/// `--cycles` floor semantics (binding, magnetar-prove.rs docstring): if the
+/// guest has not halted by `budget`, the budget is doubled (up to 2^24) and
+/// the run restarted; the proof is for the halting power of two.
 pub fn run_guest(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
     input: [u8; 32],
     budget: u64,
 ) -> Result<Vec<mvm::micro::StepRecord>, String> {
-    let mut records = Vec::new();
-    let end = mvm::micro::run_micro_with(prog, exp, input, budget, &mut |r| {
-        records.push(r.clone())
-    })
-    .map_err(|f| format!("guest fault: {f:?}"))?;
-    if !matches!(end, mvm::micro::MicroEnd::Halted { .. }) {
-        return Err("guest did not halt within the cycle budget".into());
-    }
-    let first_halt = records
-        .iter()
-        .position(|r| r.halted)
-        .ok_or("halted end without a halted record")?;
-    let v_real = first_halt + 1;
-    let t = v_real.next_power_of_two();
-    if records.len() < t {
-        return Err(format!(
-            "cycle budget {budget} below the padded trace length {t}"
-        ));
-    }
-    records.truncate(t);
+    let (records, _) = run_guest_with_end(prog, exp, input, budget)?;
     Ok(records)
+}
+
+/// `run_guest` plus the guest's public output (the halting ECALL payload).
+/// Shared by `run_guest` and the C3 prover so both use identical floor
+/// semantics.
+pub fn run_guest_with_end(
+    prog: &mvm::elf::Program,
+    exp: &mvm::virt::Expansion,
+    input: [u8; 32],
+    budget: u64,
+) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
+    let cap: u64 = 1 << 24;
+    let mut budget = budget.max(1);
+    loop {
+        let mut records = Vec::new();
+        let end = mvm::micro::run_micro_with(prog, exp, input, budget, &mut |r| {
+            records.push(r.clone())
+        })
+        .map_err(|f| format!("guest fault: {f:?}"))?;
+        match end {
+            mvm::micro::MicroEnd::Halted { output, .. } => {
+                let first_halt = records
+                    .iter()
+                    .position(|r| r.halted)
+                    .ok_or("halted end without a halted record")?;
+                let v_real = first_halt + 1;
+                let t = v_real.next_power_of_two();
+                if records.len() < t {
+                    return Err(format!("cycle budget {budget} below the padded trace length {t}"));
+                }
+                records.truncate(t);
+                return Ok((records, output));
+            }
+            mvm::micro::MicroEnd::NotHalted { .. } => {
+                if budget >= cap {
+                    return Err("guest did not halt within the cycle budget".into());
+                }
+                budget = (budget * 2).min(cap);
+            }
+        }
+    }
 }
 
 /// Everything needed to run Virtual Spartan once the converter unblocks:

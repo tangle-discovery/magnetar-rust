@@ -248,21 +248,17 @@ pub fn prove_c3(
     let sys = build_vs(prog, input, budget)?;
     tmark("build_vs");
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
-    let mut records = Vec::new();
-    let end = mvm::micro::run_micro_with(prog, &exp, *input, budget, &mut |r| {
-        records.push(r.clone())
-    })
-    .map_err(|f| format!("guest fault: {f:?}"))?;
+    // Floor semantics shared with protocol3::run_guest: double the budget
+    // (up to 2^24) until the guest halts; prove at the halting power of two.
+    let (records, out) =
+        crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
+            .map_err(|e| format!("guest run: {e}"))?;
     tmark("guest_exec");
-    let (out, retired) = match end {
-        mvm::micro::MicroEnd::Halted { output, retired, .. } => (output, retired),
-        mvm::micro::MicroEnd::NotHalted { .. } => {
-            return Err("guest did not halt within budget".into())
-        }
-    };
-    let first_halt = records.iter().position(|r| r.halted).ok_or("no halted record")?;
-    let tpad = (first_halt + 1).next_power_of_two();
-    records.truncate(tpad);
+    let retired = records
+        .iter()
+        .find(|r| r.halted)
+        .ok_or("no halted record")?
+        .retired;
     let mut ts = Transcript::new(C3_TRANSCRIPT);
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
     tmark("prove_vs");
