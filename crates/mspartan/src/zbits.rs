@@ -223,6 +223,37 @@ impl<'a> ZLazy<'a> {
         eq_table256(&self.challenges)
     }
 
+    /// Original witness bit of instance `u`, column `j` (0/1).
+    #[inline]
+    pub(crate) fn bit(&self, u: usize, j: usize) -> u8 {
+        self.w.bit(u, j)
+    }
+
+    /// XOR the eq-weighted bits of instance `u` into `row`
+    /// (row[j] ^= weight where bit(u, j) == 1): one instance's
+    /// contribution to a block fold. Zero words skip whole stretches.
+    pub(crate) fn xor_row_into(&self, u: usize, wgt: &F256, row: &mut [F256]) {
+        let (wl, wh) = (wgt.lo.0, wgt.hi.0);
+        let rw = self.w.row_words();
+        let base = u * rw;
+        for wi in 0..rw {
+            let mut word = self.w.words[base + wi];
+            if word == 0 {
+                continue;
+            }
+            while word != 0 {
+                let b = word.trailing_zeros() as usize;
+                let j = wi * 128 + b;
+                let f = row[j];
+                row[j] = F256 {
+                    lo: K(f.lo.0 ^ wl),
+                    hi: K(f.hi.0 ^ wh),
+                };
+                word &= word - 1;
+            }
+        }
+    }
+
     /// Materialize block `u'`'s W region (z[2j], j < w_vars) as F256:
     /// the eq-weighted fold of the block's 2^level original bit rows —
     /// masked XOR accumulation (fold_instances_bits semantics: products

@@ -441,17 +441,15 @@ impl<'a> SparseOuter<'a> {
     }
 
     /// Instance-phase round message over the LAZY source: identical
-    /// arithmetic to `instance_round`, but the two blocks of each pair are
-    /// materialized from the bit-packed witness in bounded chunks (the
-    /// current fold level from the bound challenges — masked-XOR folds of
-    /// bits are exact, so values are bit-identical to the Flat engine).
-    ///
-    /// Structure: sequential over chunks (bounded scratch); per chunk the
-    /// block rows are materialized in parallel (fixed split), then the
-    /// pairs' matvecs run in parallel with per-thread [F256; 4] partials
-    /// in FIXED thread slots accumulated across chunks — char-2 addition
-    /// commutes, so the message is bit-identical for any chunking or
-    /// thread count.
+    /// arithmetic to `instance_round`, but each PAIR materializes its own
+    /// two block rows straight from the bit-packed witness (block 2i and
+    /// 2i+1 belong to pair i alone — no cross-pair sharing to exploit).
+    /// Level 0 (round 1) reads the bits directly from the packed words
+    /// (K 0/1 z entries); level >= 1 accumulates the eq-weighted masked-XOR
+    /// fold of the block's 2^level instances into per-thread row buffers,
+    /// reused across the thread's pairs. Per-thread scratch lives for the
+    /// whole round (like the flat engine); fixed chunk boundaries and
+    /// char-2 addition make the message bit-identical for any thread count.
     fn instance_round_lazy(&mut self, q_rem: usize, m: usize) -> [F256; 4] {
         let view = match &self.src {
             Src::Lazy(v) => v,
@@ -486,180 +484,156 @@ impl<'a> SparseOuter<'a> {
         let eqw = view.eq_weights();
         let suffix_f: Vec<F256> = view.suffix().iter().map(|&k| F256::from_k(k)).collect();
         let suffix_k: &[K] = view.suffix();
-        // chunk bound: materialized scratch <= ZCHUNK MiB (default 64).
-        let mib = std::env::var("MAGNETAR_ZCHUNK_MIB")
-            .ok()
-            .and_then(|s| s.parse::<usize>().ok())
-            .unwrap_or(64)
-            .max(1);
         let w_vars = self.base.w_vars;
-        let cap = (mib * 1024 * 1024) / (2 * w_vars * 32).max(1);
-        let chunk = pairs.div_ceil(threads * 4).clamp(1, cap.max(1));
         let (ea, eb, ec) = (&self.base.a.entries, &self.base.b.entries, &self.base.c.entries);
         let bm = &self.bool_mats;
-        let nchunks = pairs.div_ceil(chunk);
-        for ci in 0..nchunks {
-            let p0 = ci * chunk;
-            let pc = chunk.min(pairs - p0); // pairs in this chunk
-            // ---- materialize the chunk's 2*pc block rows (parallel, fixed
-            // split; each row is a pure function of the bits + challenges;
-            // level 0 returns the bits embedded — hi = 0, lo = 0/1)
-            let blocks_rows: Vec<Vec<F256>> = {
-                let threads_m = threads.min((2 * pc).max(1));
-                let step = (2 * pc).div_ceil(threads_m).max(1);
-                let mut collected: Vec<Option<Vec<Vec<F256>>>> =
-                    (0..threads_m).map(|_| None).collect();
-                {
-                    let slots: Vec<&mut Option<Vec<Vec<F256>>>> =
-                        collected.iter_mut().collect();
-                    std::thread::scope(|s| {
-                        let mut hs = Vec::new();
-                        for (t, slot) in slots.into_iter().enumerate() {
-                            let b_lo = t * step;
-                            let b_hi = ((t + 1) * step).min(2 * pc);
-                            let eqw = &eqw;
-                            hs.push(s.spawn(move || {
-                                if b_lo >= b_hi {
-                                    *slot = Some(Vec::new());
-                                    return;
-                                }
-                                let mut out = Vec::with_capacity(b_hi - b_lo);
-                                for b in b_lo..b_hi {
-                                    out.push(view.materialize_w(p0 * 2 + b, eqw));
-                                }
-                                *slot = Some(out);
-                            }));
-                        }
-                        for h in hs {
-                            let _ = h.join();
-                        }
-                    });
-                }
-                collected.into_iter().flatten().flatten().collect()
-            };
-            // ---- mv + round-poly accumulation over the chunk's pairs
-            let rows_ref = &blocks_rows;
-            let suffix_f = &suffix_f;
-            let suffix_k = suffix_k;
-            let blocks: Vec<&mut [F256]> = partials.chunks_mut(4).collect();
-            std::thread::scope(|s| {
-                let mut handles = Vec::new();
-                for (t, partials) in blocks.into_iter().enumerate() {
-                    let erho = &erho;
-                    let eu = &eu;
-                    handles.push(s.spawn(move || {
-                        let start = t * chunk;
-                        let end = ((t + 1) * chunk).min(pc);
-                        if start >= end {
-                            return;
-                        }
-                        let (mut f0, mut f1, mut f2, mut f3, mut f4, mut f5) = (
-                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
-                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+        let clen = pairs.div_ceil(threads).max(1);
+        let blocks: Vec<&mut [F256]> = partials.chunks_mut(4).collect();
+        std::thread::scope(|s| {
+            let mut handles = Vec::new();
+            for (c, partials) in blocks.into_iter().enumerate() {
+                let erho = &erho;
+                let eu = &eu;
+                let eqw = &eqw;
+                let suffix_f = &suffix_f;
+                handles.push(s.spawn(move || {
+                    let start = c * clen;
+                    let end = ((c + 1) * clen).min(pairs);
+                    if start >= end {
+                        return;
+                    }
+                    let (mut f0, mut f1, mut f2, mut f3, mut f4, mut f5) = (
+                        vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                        vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                    );
+                    if level == 0 {
+                        // z entries are the raw BITS: read them straight
+                        // from the packed words (value == from_k(v) * bit in
+                        // F256) and multiply in K — mirrors the flat
+                        // engine's round-1 path exactly.
+                        let (mut k0, mut k1, mut k2, mut k3, mut k4, mut k5) = (
+                            vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
+                            vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
                         );
-                        if level == 0 {
-                            // z entries are BITS: multiply in K (value ==
-                            // from_k(v) * bit in F256), embed per pair —
-                            // mirrors the flat engine's round-1 path.
-                            let (mut k0, mut k1, mut k2, mut k3, mut k4, mut k5) = (
-                                vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
-                                vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
-                            );
-                            let zof = |row: &[F256], c: usize| -> K {
-                                if c % 2 == 0 {
-                                    K(row[c / 2].lo.0 & 1)
-                                } else {
-                                    suffix_k[(c - 1) / 2]
+                        let zof = |u: usize, c: usize| -> K {
+                            if c % 2 == 0 {
+                                K(view.bit(u, c / 2) as u128)
+                            } else {
+                                suffix_k[c / 2]
+                            }
+                        };
+                        let mv = |ents: &[(u32, u32, K)], is_bool: bool,
+                                  u: usize, out: &mut Vec<K>| {
+                            if is_bool {
+                                for &(r, c2, val) in ents {
+                                    if val.0 & 1 == 1 {
+                                        out[r as usize] =
+                                            out[r as usize] + zof(u, c2 as usize);
+                                    }
                                 }
-                            };
-                            let mv = |ents: &[(u32, u32, K)], is_bool: bool,
-                                      row: &[F256], out: &mut Vec<K>| {
-                                for slot in out.iter_mut() {
+                            } else {
+                                for &(r, c2, val) in ents {
+                                    let zv = zof(u, c2 as usize);
+                                    if zv.0 & 1 == 1 {
+                                        out[r as usize] = out[r as usize] + val;
+                                    }
+                                }
+                            }
+                        };
+                        for u2 in start..end {
+                            for v in [&mut k0, &mut k1, &mut k2, &mut k3, &mut k4, &mut k5] {
+                                for slot in v.iter_mut() {
                                     *slot = K::ZERO;
                                 }
-                                if is_bool {
-                                    for &(r, c2, val) in ents {
-                                        if val.0 & 1 == 1 {
-                                            out[r as usize] = out[r as usize] + zof(row, c2 as usize);
-                                        }
-                                    }
-                                } else {
-                                    for &(r, c2, val) in ents {
-                                        let zv = zof(row, c2 as usize);
-                                        if zv.0 & 1 == 1 {
-                                            out[r as usize] = out[r as usize] + val;
-                                        }
-                                    }
-                                }
-                            };
-                            for i in start..end {
-                                let (ra, rb) = (&rows_ref[2 * i], &rows_ref[2 * i + 1]);
-                                mv(ea, bm[0], ra, &mut k0);
-                                mv(eb, bm[1], ra, &mut k1);
-                                mv(ec, bm[2], ra, &mut k2);
-                                mv(ea, bm[0], rb, &mut k3);
-                                mv(eb, bm[1], rb, &mut k4);
-                                mv(ec, bm[2], rb, &mut k5);
-                                for rho in 0..m {
-                                    f0[rho] = F256::from_k(k0[rho]);
-                                    f1[rho] = F256::from_k(k1[rho]);
-                                    f2[rho] = F256::from_k(k2[rho]);
-                                    f3[rho] = F256::from_k(k3[rho]);
-                                    f4[rho] = F256::from_k(k4[rho]);
-                                    f5[rho] = F256::from_k(k5[rho]);
-                                }
-                                acc_pair_scaled(
-                                    partials, erho, eu[2 * (p0 + i)], eu[2 * (p0 + i) + 1],
-                                    &f0, &f1, &f2, &f3, &f4, &f5,
-                                );
                             }
-                        } else {
-                            let zof = |row: &[F256], c: usize| -> F256 {
-                                if c % 2 == 0 {
-                                    row[c / 2]
-                                } else {
-                                    suffix_f[(c - 1) / 2]
-                                }
-                            };
-                            let mv = |ents: &[(u32, u32, K)], is_bool: bool,
-                                      row: &[F256], out: &mut Vec<F256>| {
-                                for slot in out.iter_mut() {
-                                    *slot = F256::ZERO;
-                                }
-                                if is_bool {
-                                    for &(r, c2, val) in ents {
-                                        if val.0 & 1 == 1 {
-                                            out[r as usize] = out[r as usize].add(zof(row, c2 as usize));
-                                        }
-                                    }
-                                } else {
-                                    for &(r, c2, val) in ents {
-                                        out[r as usize] = out[r as usize]
-                                            .add(F256::from_k(val).mul(zof(row, c2 as usize)));
-                                    }
-                                }
-                            };
-                            for i in start..end {
-                                let (ra, rb) = (&rows_ref[2 * i], &rows_ref[2 * i + 1]);
-                                mv(ea, bm[0], ra, &mut f0);
-                                mv(eb, bm[1], ra, &mut f1);
-                                mv(ec, bm[2], ra, &mut f2);
-                                mv(ea, bm[0], rb, &mut f3);
-                                mv(eb, bm[1], rb, &mut f4);
-                                mv(ec, bm[2], rb, &mut f5);
-                                acc_pair_scaled(
-                                    partials, erho, eu[2 * (p0 + i)], eu[2 * (p0 + i) + 1],
-                                    &f0, &f1, &f2, &f3, &f4, &f5,
-                                );
+                            mv(ea, bm[0], 2 * u2, &mut k0);
+                            mv(eb, bm[1], 2 * u2, &mut k1);
+                            mv(ec, bm[2], 2 * u2, &mut k2);
+                            mv(ea, bm[0], 2 * u2 + 1, &mut k3);
+                            mv(eb, bm[1], 2 * u2 + 1, &mut k4);
+                            mv(ec, bm[2], 2 * u2 + 1, &mut k5);
+                            // embed to the F256 accumulator view (struct copies)
+                            for rho in 0..m {
+                                f0[rho] = F256::from_k(k0[rho]);
+                                f1[rho] = F256::from_k(k1[rho]);
+                                f2[rho] = F256::from_k(k2[rho]);
+                                f3[rho] = F256::from_k(k3[rho]);
+                                f4[rho] = F256::from_k(k4[rho]);
+                                f5[rho] = F256::from_k(k5[rho]);
                             }
+                            acc_pair_scaled(
+                                partials, erho, eu[2 * u2], eu[2 * u2 + 1],
+                                &f0, &f1, &f2, &f3, &f4, &f5,
+                            );
                         }
-                    }));
-                }
-                for h in handles {
-                    let _ = h.join();
-                }
-            });
-        }
+                    } else {
+                        // per-thread pair-row buffers (reused across pairs):
+                        // row = the block's eq-weighted masked-XOR fold.
+                        let (mut ra, mut rb) = (
+                            vec![F256::ZERO; w_vars],
+                            vec![F256::ZERO; w_vars],
+                        );
+                        let mut accum = |block: usize, row: &mut [F256]| {
+                            let bs = 1usize << level;
+                            let u0 = block * bs;
+                            for slot in row.iter_mut() {
+                                *slot = F256::ZERO;
+                            }
+                            for i in 0..bs {
+                                let wgt = &eqw[i];
+                                if wgt.is_zero() {
+                                    continue;
+                                }
+                                view.xor_row_into(u0 + i, wgt, row);
+                            }
+                        };
+                        let zof = |row: &[F256], c: usize| -> F256 {
+                            if c % 2 == 0 {
+                                row[c / 2]
+                            } else {
+                                suffix_f[c / 2]
+                            }
+                        };
+                        let mv = |ents: &[(u32, u32, K)], is_bool: bool,
+                                  row: &[F256], out: &mut Vec<F256>| {
+                            for slot in out.iter_mut() {
+                                *slot = F256::ZERO;
+                            }
+                            if is_bool {
+                                for &(r, c2, val) in ents {
+                                    if val.0 & 1 == 1 {
+                                        out[r as usize] =
+                                            out[r as usize].add(zof(row, c2 as usize));
+                                    }
+                                }
+                            } else {
+                                for &(r, c2, val) in ents {
+                                    out[r as usize] = out[r as usize]
+                                        .add(F256::from_k(val).mul(zof(row, c2 as usize)));
+                                }
+                            }
+                        };
+                        for u2 in start..end {
+                            accum(2 * u2, &mut ra);
+                            accum(2 * u2 + 1, &mut rb);
+                            mv(ea, bm[0], &ra, &mut f0);
+                            mv(eb, bm[1], &ra, &mut f1);
+                            mv(ec, bm[2], &ra, &mut f2);
+                            mv(ea, bm[0], &rb, &mut f3);
+                            mv(eb, bm[1], &rb, &mut f4);
+                            mv(ec, bm[2], &rb, &mut f5);
+                            acc_pair_scaled(
+                                partials, erho, eu[2 * u2], eu[2 * u2 + 1],
+                                &f0, &f1, &f2, &f3, &f4, &f5,
+                            );
+                        }
+                    }
+                }));
+            }
+            for h in handles {
+                let _ = h.join();
+            }
+        });
         let mut acc = [F256::ZERO; 4];
         for c in 0..threads {
             for t in 0..4 {
