@@ -103,6 +103,23 @@ pub(crate) fn batch_rmark(label: &str) {
     }
 }
 
+/// [rate-2e18] env-gated per-round WALL clock for the mosaic batch loop:
+/// MAGNETAR_ROUND_TIMING=1 prints `[mpcs-round] bw:rK <secs>` per round
+/// (start-marks carry the previous round's elapsed; zero cost when unset).
+pub(crate) fn batch_round_t0() -> Option<std::time::Instant> {
+    if std::env::var("MAGNETAR_ROUND_TIMING").is_ok() {
+        Some(std::time::Instant::now())
+    } else {
+        None
+    }
+}
+
+pub(crate) fn batch_round_mark(t0: &Option<std::time::Instant>, label: &str) {
+    if let Some(t0) = t0 {
+        eprintln!("[mpcs-round] {:>10} {:>9.3} s", label, t0.elapsed().as_secs_f64());
+    }
+}
+
 /// 0 = auto (available_parallelism).
 static ENCODE_THREADS: AtomicUsize = AtomicUsize::new(0);
 

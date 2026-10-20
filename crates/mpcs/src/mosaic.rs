@@ -586,6 +586,7 @@ fn blockwise_batch(
     const PAIR_CHUNK: usize = 1 << 19;
 
     for k in 0..l {
+        let rt0 = crate::commit::batch_round_t0();
         crate::commit::batch_rmark(&format!("bw:r{k} start"));
         // eq over the already-bound source-bit patterns p < 2^k (the
         // streaming rounds' second factor; empty when tabs cover round k).
@@ -597,6 +598,17 @@ fn blockwise_batch(
         // ---- round message: c = [c0, c1, c2] ----
         let c0v = chals.first().copied().unwrap_or(F256::ZERO);
         let mut c = {
+            // [rate-2e18] per-claim eq factors built ONCE per round and
+            // shared immutably across workers: the old per-work-item
+            // EqFac::new re-derived 2^t + 2^(m-t) muls per sub-chunk —
+            // redundant megaseconds at the 274-claim scale point.
+            let efs: Vec<EqFac> = claims
+                .iter()
+                .map(|&(i, ref pt, _)| {
+                    let cut = (k + 1).min(pt.len());
+                    EqFac::new(&pt[cut..])
+                })
+                .collect();
             // sub-chunked (component, claim, j0, j1) work items over ACTIVE
             // components' claims, largest-first for load balance.
             let mut subs: Vec<(usize, usize, usize, usize)> = Vec::new();
@@ -623,71 +635,246 @@ fn blockwise_batch(
                     let b = base(i);
                     let r_m = &claims[m].1;
                     let rk = r_m[k];
-                    let ef = EqFac::new(&r_m[k + 1..li]);
-                    // per-claim raw-limb accumulators
-                    let (mut t0, mut t1, mut t2) = ((0u128, 0u128), (0u128, 0u128), (0u128, 0u128));
+                    let ef = &efs[m];
+                    // per-claim raw-limb accumulators. t2 = t0 ^ t1 in every
+                    // path: the third coefficient sums the SAME products
+                    // pairwise — (a0+a1)*e = a0*e + a1*e (char-2
+                    // distributivity) — so the limb XOR of the first two
+                    // accumulators IS the third (bit-identical).
+                    let (mut t0, mut t1) = ((0u128, 0u128), (0u128, 0u128));
                     if k == 0 {
-                        // G as bits: products are masked XORs (values exact)
-                        for j in jstart..jend {
-                            let e = ef.at(j);
-                            let gb0 = g_bits[b + 2 * j] & 1;
-                            let gb1 = g_bits[b + 2 * j + 1] & 1;
-                            let m0 = 0u128.wrapping_sub(gb0 as u128);
-                            let m1 = 0u128.wrapping_sub(gb1 as u128);
-                            let md = 0u128.wrapping_sub((gb0 ^ gb1) as u128);
-                            t0.0 ^= m0 & e.lo.0;
-                            t0.1 ^= m0 & e.hi.0;
-                            t1.0 ^= m1 & e.lo.0;
-                            t1.1 ^= m1 & e.hi.0;
-                            t2.0 ^= md & e.lo.0;
-                            t2.1 ^= md & e.hi.0;
+                        if ef.hi.len() == 1 {
+                            // G as bits: products are masked XORs (values exact)
+                            for j in jstart..jend {
+                                let e = ef.lo[j];
+                                let gb0 = g_bits[b + 2 * j] & 1;
+                                let gb1 = g_bits[b + 2 * j + 1] & 1;
+                                let m0 = 0u128.wrapping_sub(gb0 as u128);
+                                let m1 = 0u128.wrapping_sub(gb1 as u128);
+                                t0.0 ^= m0 & e.lo.0;
+                                t0.1 ^= m0 & e.hi.0;
+                                t1.0 ^= m1 & e.lo.0;
+                                t1.1 ^= m1 & e.hi.0;
+                            }
+                        } else {
+                            // [rate-2e18] h-factorized round 0:
+                            // t0 = XOR_h hi[h]*(XOR_{l: g0} lo[l]) — two muls
+                            // per h-block instead of one per pair; the eq
+                            // factor splits lo/hi at the same t and the
+                            // products regroup by distributivity (XOR is
+                            // order-free: identical limbs).
+                            let t = ef.t;
+                            let lt = 1usize << t;
+                            debug_assert!(t <= 19 && jstart % lt == 0 && jend % lt == 0);
+                            for h in (jstart >> t)..(jend >> t) {
+                                let yh = b + (h << (t + 1));
+                                let (mut a0, mut a1) = ((0u128, 0u128), (0u128, 0u128));
+                                for l in 0..lt {
+                                    let g0 = g_bits[yh + 2 * l] & 1;
+                                    let g1 = g_bits[yh + 2 * l + 1] & 1;
+                                    if g0 | g1 != 0 {
+                                        let e = &ef.lo[l];
+                                        if g0 == 1 {
+                                            a0.0 ^= e.lo.0;
+                                            a0.1 ^= e.hi.0;
+                                        }
+                                        if g1 == 1 {
+                                            a1.0 ^= e.lo.0;
+                                            a1.1 ^= e.hi.0;
+                                        }
+                                    }
+                                }
+                                let hv = ef.hi[h];
+                                if a0.0 | a0.1 != 0 {
+                                    let c = hv.mul(F256 { lo: mfield::K(a0.0), hi: mfield::K(a0.1) });
+                                    t0.0 ^= c.lo.0;
+                                    t0.1 ^= c.hi.0;
+                                }
+                                if a1.0 | a1.1 != 0 {
+                                    let c = hv.mul(F256 { lo: mfield::K(a1.0), hi: mfield::K(a1.1) });
+                                    t1.0 ^= c.lo.0;
+                                    t1.1 ^= c.hi.0;
+                                }
+                            }
                         }
                     } else if k == 1 {
-                        // G bound once, read from the bit table in quads
-                        for j in jstart..jend {
-                            let a0 = bind2_bits(g_bits[b + 4 * j], g_bits[b + 4 * j + 1], &c0v);
-                            let a1 = bind2_bits(g_bits[b + 4 * j + 2], g_bits[b + 4 * j + 3], &c0v);
-                            let e = ef.at(j);
-                            let p0 = a0.mul(e);
-                            let p1 = a1.mul(e);
-                            let p2 = a0.add(a1).mul(e);
-                            t0.0 ^= p0.lo.0;
-                            t0.1 ^= p0.hi.0;
-                            t1.0 ^= p1.lo.0;
-                            t1.1 ^= p1.hi.0;
-                            t2.0 ^= p2.lo.0;
-                            t2.1 ^= p2.hi.0;
+                        // [rate-2e18] s/t decomposition: a0 = s0 + t0*c0
+                        // with bits s0 = g0, t0 = g0^g1 (bind2_bits
+                        // expanded), so a0*e = (s0?e:0) ^ (t0?(c0*e):0) —
+                        // masked products are exact (0*x = 0, 1*x = x).
+                        if ef.hi.len() == 1 {
+                            for j in jstart..jend {
+                                let e = ef.lo[j];
+                                let u = c0v.mul(e);
+                                let y = b + 4 * j;
+                                let g0 = g_bits[y] & 1;
+                                let g1 = g_bits[y + 1] & 1;
+                                let g2 = g_bits[y + 2] & 1;
+                                let g3 = g_bits[y + 3] & 1;
+                                let ms0 = 0u128.wrapping_sub(g0 as u128);
+                                let mt0 = 0u128.wrapping_sub((g0 ^ g1) as u128);
+                                let ms1 = 0u128.wrapping_sub(g2 as u128);
+                                let mt1 = 0u128.wrapping_sub((g2 ^ g3) as u128);
+                                t0.0 ^= (ms0 & e.lo.0) ^ (mt0 & u.lo.0);
+                                t0.1 ^= (ms0 & e.hi.0) ^ (mt0 & u.hi.0);
+                                t1.0 ^= (ms1 & e.lo.0) ^ (mt1 & u.lo.0);
+                                t1.1 ^= (ms1 & e.hi.0) ^ (mt1 & u.hi.0);
+                            }
+                        } else {
+                            // [rate-2e18] h-factorized round 1:
+                            // t0 ^= hi[h]*AccS0[h] ^ (c0*hi[h])*AccT0[h],
+                            // the Accs conditional XORs of lo[l] over the
+                            // quad bits — a few muls per h-block instead of
+                            // four per pair.
+                            let t = ef.t;
+                            let lt = 1usize << t;
+                            debug_assert!(t <= 19 && jstart % lt == 0 && jend % lt == 0);
+                            for h in (jstart >> t)..(jend >> t) {
+                                let yh = b + (h << (t + 2));
+                                let (mut as0, mut at0) = ((0u128, 0u128), (0u128, 0u128));
+                                let (mut as1, mut at1) = ((0u128, 0u128), (0u128, 0u128));
+                                for l in 0..lt {
+                                    let y = yh + 4 * l;
+                                    let g0 = g_bits[y] & 1;
+                                    let g1 = g_bits[y + 1] & 1;
+                                    let g2 = g_bits[y + 2] & 1;
+                                    let g3 = g_bits[y + 3] & 1;
+                                    if g0 | g1 | g2 | g3 != 0 {
+                                        let e = &ef.lo[l];
+                                        if g0 == 1 {
+                                            as0.0 ^= e.lo.0;
+                                            as0.1 ^= e.hi.0;
+                                        }
+                                        if (g0 ^ g1) == 1 {
+                                            at0.0 ^= e.lo.0;
+                                            at0.1 ^= e.hi.0;
+                                        }
+                                        if g2 == 1 {
+                                            as1.0 ^= e.lo.0;
+                                            as1.1 ^= e.hi.0;
+                                        }
+                                        if (g2 ^ g3) == 1 {
+                                            at1.0 ^= e.lo.0;
+                                            at1.1 ^= e.hi.0;
+                                        }
+                                    }
+                                }
+                                let hv = ef.hi[h];
+                                let ch = c0v.mul(hv);
+                                if as0.0 | as0.1 != 0 {
+                                    let c = hv.mul(F256 { lo: mfield::K(as0.0), hi: mfield::K(as0.1) });
+                                    t0.0 ^= c.lo.0;
+                                    t0.1 ^= c.hi.0;
+                                }
+                                if at0.0 | at0.1 != 0 {
+                                    let c = ch.mul(F256 { lo: mfield::K(at0.0), hi: mfield::K(at0.1) });
+                                    t0.0 ^= c.lo.0;
+                                    t0.1 ^= c.hi.0;
+                                }
+                                if as1.0 | as1.1 != 0 {
+                                    let c = hv.mul(F256 { lo: mfield::K(as1.0), hi: mfield::K(as1.1) });
+                                    t1.0 ^= c.lo.0;
+                                    t1.1 ^= c.hi.0;
+                                }
+                                if at1.0 | at1.1 != 0 {
+                                    let c = ch.mul(F256 { lo: mfield::K(at1.0), hi: mfield::K(at1.1) });
+                                    t1.0 ^= c.lo.0;
+                                    t1.1 ^= c.hi.0;
+                                }
+                            }
                         }
                     } else if streaming {
-                        // [scale-memory] pre-materialization round: the
+                        // [rate-2e18] p-outer + h-factorized streaming: the
                         // bound value at compressed pair position x (side
                         // 0/1 of pair j) is XOR of eq(p, chals[0..k]) over
-                        // the set source bits (x<<k)|p — accumulate the
-                        // SAME products as the tab path, one coef mul per
-                        // source-bit pair (masked XOR into t0/t1/t2).
+                        // the set source bits (x<<k)|p. Per source-bit
+                        // pattern p, accumulate the XOR of the eq factors
+                        // over set side bits (conditional adds — no
+                        // per-pair field products), then flush
+                        // eqk[p]*hi[h]*acc: the SAME products as the old
+                        // per-pair e.mul(eqk[p]) loop, regrouped by
+                        // distributivity; XOR is order-free (identical limbs).
                         let kp = 1usize << k;
-                        for j in jstart..jend {
-                            let e = ef.at(j);
-                            if e == F256::ZERO {
-                                continue;
-                            }
-                            let y0 = b + ((2 * j) << k);
-                            for p in 0..kp {
-                                let c = e.mul(eqk[p]);
-                                if c == F256::ZERO {
+                        if ef.hi.len() == 1 {
+                            let mut acc0 = vec![(0u128, 0u128); kp];
+                            let mut acc1 = vec![(0u128, 0u128); kp];
+                            for j in jstart..jend {
+                                let e = ef.lo[j];
+                                if e.lo.0 == 0 && e.hi.0 == 0 {
                                     continue;
                                 }
-                                let g0 = g_bits[y0 + p] & 1;
-                                let g1 = g_bits[y0 + kp + p] & 1;
-                                let m0 = 0u128.wrapping_sub(g0 as u128);
-                                let m1 = 0u128.wrapping_sub(g1 as u128);
-                                let md = 0u128.wrapping_sub((g0 ^ g1) as u128);
-                                t0.0 ^= m0 & c.lo.0;
-                                t0.1 ^= m0 & c.hi.0;
-                                t1.0 ^= m1 & c.lo.0;
-                                t1.1 ^= m1 & c.hi.0;
-                                t2.0 ^= md & c.lo.0;
-                                t2.1 ^= md & c.hi.0;
+                                let y0 = b + ((2 * j) << k);
+                                for p in 0..kp {
+                                    if g_bits[y0 + p] & 1 == 1 {
+                                        acc0[p].0 ^= e.lo.0;
+                                        acc0[p].1 ^= e.hi.0;
+                                    }
+                                    if g_bits[y0 + kp + p] & 1 == 1 {
+                                        acc1[p].0 ^= e.lo.0;
+                                        acc1[p].1 ^= e.hi.0;
+                                    }
+                                }
+                            }
+                            for p in 0..kp {
+                                let ep = eqk[p];
+                                if acc0[p].0 | acc0[p].1 != 0 {
+                                    let c = ep.mul(F256 { lo: mfield::K(acc0[p].0), hi: mfield::K(acc0[p].1) });
+                                    t0.0 ^= c.lo.0;
+                                    t0.1 ^= c.hi.0;
+                                }
+                                if acc1[p].0 | acc1[p].1 != 0 {
+                                    let c = ep.mul(F256 { lo: mfield::K(acc1[p].0), hi: mfield::K(acc1[p].1) });
+                                    t1.0 ^= c.lo.0;
+                                    t1.1 ^= c.hi.0;
+                                }
+                            }
+                        } else {
+                            let t = ef.t;
+                            let lt = 1usize << t;
+                            debug_assert!(t <= 19 && jstart % lt == 0 && jend % lt == 0);
+                            let mut acc0 = vec![(0u128, 0u128); kp];
+                            let mut acc1 = vec![(0u128, 0u128); kp];
+                            for h in (jstart >> t)..(jend >> t) {
+                                let yh = b + ((h << t) << (k + 1));
+                                for p in 0..kp {
+                                    acc0[p] = (0, 0);
+                                    acc1[p] = (0, 0);
+                                }
+                                for l in 0..lt {
+                                    let e = &ef.lo[l];
+                                    if e.lo.0 == 0 && e.hi.0 == 0 {
+                                        continue;
+                                    }
+                                    let y0 = yh + (l << (k + 1));
+                                    for p in 0..kp {
+                                        if g_bits[y0 + p] & 1 == 1 {
+                                            acc0[p].0 ^= e.lo.0;
+                                            acc0[p].1 ^= e.hi.0;
+                                        }
+                                        if g_bits[y0 + kp + p] & 1 == 1 {
+                                            acc1[p].0 ^= e.lo.0;
+                                            acc1[p].1 ^= e.hi.0;
+                                        }
+                                    }
+                                }
+                                let hv = ef.hi[h];
+                                for p in 0..kp {
+                                    let nz0 = acc0[p].0 | acc0[p].1 != 0;
+                                    let nz1 = acc1[p].0 | acc1[p].1 != 0;
+                                    if nz0 | nz1 {
+                                        let eh = eqk[p].mul(hv);
+                                        if nz0 {
+                                            let c = eh.mul(F256 { lo: mfield::K(acc0[p].0), hi: mfield::K(acc0[p].1) });
+                                            t0.0 ^= c.lo.0;
+                                            t0.1 ^= c.hi.0;
+                                        }
+                                        if nz1 {
+                                            let c = eh.mul(F256 { lo: mfield::K(acc1[p].0), hi: mfield::K(acc1[p].1) });
+                                            t1.0 ^= c.lo.0;
+                                            t1.1 ^= c.hi.0;
+                                        }
+                                    }
+                                }
                             }
                         }
                     } else {
@@ -699,15 +886,13 @@ fn blockwise_batch(
                             let e = ef.at(j);
                             let p0 = a0.mul(e);
                             let p1 = a1.mul(e);
-                            let p2 = a0.add(a1).mul(e);
                             t0.0 ^= p0.lo.0;
                             t0.1 ^= p0.hi.0;
                             t1.0 ^= p1.lo.0;
                             t1.1 ^= p1.hi.0;
-                            t2.0 ^= p2.lo.0;
-                            t2.1 ^= p2.hi.0;
                         }
                     }
+                    let t2 = (t0.0 ^ t1.0, t0.1 ^ t1.1);
                     let tk = F256 {
                         lo: mfield::K(t0.0),
                         hi: mfield::K(t0.1),
@@ -869,6 +1054,7 @@ fn blockwise_batch(
             }
         }
         crate::commit::batch_rmark(&format!("bw:r{k} end"));
+        crate::commit::batch_round_mark(&rt0, &format!("bw:r{k}"));
     }
 
     // terminal: everything has folded into ext (positions all 0)
@@ -1230,6 +1416,60 @@ mod tests {
             assert_eq!(eager.round_msgs, msgs, "ref msgs thr={nthreads}");
             assert_eq!(eager.r_G, chals, "ref chals thr={nthreads}");
             assert_eq!(eager.v_G, v_G, "ref v_G thr={nthreads}");
+        }
+        set_encode_threads(0);
+    }
+
+    /// [rate-2e18] the h-factorized round-0/1/streaming paths (eq points
+    /// longer than 14 coordinates split lo/hi, products regrouped per
+    /// h-block by distributivity; round 1 additionally uses the s/t
+    /// decomposition of bind2; every path derives the third coefficient as
+    /// the limb XOR of the first two) are byte-identical to the eager
+    /// engine and verify, across thread counts. Shape: comps [18, 12, 3]
+    /// in l=20, cap 17 -> k_mat 3 (the li=18 claims stream round 2 with a
+    /// 15-coordinate point AND take the factorized rounds 0/1; li=12 stays
+    /// on the small-point paths; li=3 exercises the early exhaust).
+    #[test]
+    fn blockwise_big_factorized_match_eager() {
+        use crate::commit::set_encode_threads;
+        let mut s = 0x5EED_B1_u64;
+        let comps = vec![18usize, 12, 3];
+        let lay = MosaicLayout::with_log_len(&comps, 20).unwrap();
+        let tables: Vec<Vec<u8>> = comps
+            .iter()
+            .map(|&li| rand_bits(&mut s, 1usize << li))
+            .collect();
+        let refs: Vec<&[u8]> = tables.iter().map(|t| t.as_slice()).collect();
+        let g = build_g(&lay, &refs);
+        let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
+        for (i, &li) in comps.iter().enumerate() {
+            let ncl = if li == 18 { 2 } else { 1 };
+            for _ in 0..ncl {
+                let r_i: Vec<F256> = (0..li).map(|_| rand_f256(&mut s)).collect();
+                let pk: Vec<K> = tables[i].iter().map(|&b| K((b & 1) as u128)).collect();
+                let v_i = mpoly::mle_eval256(&pk, &r_i);
+                claims.push((i, r_i, v_i));
+            }
+        }
+        for &nthreads in &[1usize, 3, 8] {
+            set_encode_threads(nthreads);
+            let mut te = Transcript::new("bw-big");
+            absorb_statement(&mut te, &claims);
+            let eager = prove_batch_with_cap(&mut te, &lay, &g, &claims, 18);
+            for &cap in &[17usize, 16] {
+                let mut tc = Transcript::new("bw-big");
+                absorb_statement(&mut tc, &claims);
+                let capped = prove_batch_with_cap(&mut tc, &lay, &g, &claims, cap);
+                assert_eq!(eager.round_msgs, capped.round_msgs, "msgs cap={cap} thr={nthreads}");
+                assert_eq!(eager.r_G, capped.r_G, "chals cap={cap} thr={nthreads}");
+                assert_eq!(eager.v_G, capped.v_G, "v_G cap={cap} thr={nthreads}");
+                let mut tv = Transcript::new("bw-big");
+                absorb_statement(&mut tv, &claims);
+                assert!(
+                    verify_batch(&mut tv, &lay, &claims, &capped.round_msgs, capped.v_G).is_ok(),
+                    "verify cap={cap} thr={nthreads}"
+                );
+            }
         }
         set_encode_threads(0);
     }
