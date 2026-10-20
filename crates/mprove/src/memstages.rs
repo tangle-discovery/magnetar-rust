@@ -420,6 +420,47 @@ pub fn bexp(code: u32, bits: &std::sync::Arc<Vec<u8>>, pos: &[usize], _cube: usi
     Factor { kind: FacKind::Base(code, pos.to_vec()), cf: msumcheck::CFactor::tab8s(bits.clone(), pos.to_vec()) }
 }
 
+/// Naive full-cube materialization of a compact factor onto the K lattice
+/// (diagnostic diff harness only): out[e] = value of the factor at cube
+/// point e, with bit k of the source index = cube variable pos[k].
+fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
+    use msumcheck::CFactor;
+    let gather = |pos: &[usize], e: usize| -> usize {
+        let mut idx = 0usize;
+        for (k, &p) in pos.iter().enumerate() {
+            idx |= ((e >> p) & 1) << k;
+        }
+        idx
+    };
+    let mut out = Vec::with_capacity(1usize << num_vars);
+    for e in 0..(1usize << num_vars) {
+        let v: mfield::K = match cf {
+            CFactor::Tab { src, pos } => mfield::K(src[gather(pos, e)].lo.0 as u128),
+            CFactor::Tab8 { src, pos } => mfield::K(src[gather(pos, e)] as u128),
+            CFactor::Eq { pt, pos, scalar } => {
+                let mut v = mfield::K(scalar.lo.0 as u128);
+                for (k, &p) in pos.iter().enumerate() {
+                    let bit = (e >> p) & 1;
+                    v = v * if bit == 1 { pt[k] } else { mfield::K(1u128).add(pt[k]) };
+                }
+                v
+            }
+            CFactor::Bits { pos, weights, offset } => {
+                let mut v = mfield::K(offset.lo.0 as u128);
+                for (k, &p) in pos.iter().enumerate() {
+                    if (e >> p) & 1 == 1 {
+                        v = v + weights[k];
+                    }
+                }
+                v
+            }
+            CFactor::Const { v } => mfield::K(v.lo.0 as u128),
+        };
+        out.push(v);
+    }
+    out
+}
+
 pub struct ScSpec {
     pub num_vars: usize,
     pub claim: K,
@@ -468,6 +509,145 @@ pub fn sc_prove(
         });
     let flat: Vec<F256> = finals.iter().flatten().copied().collect();
     let rho = rec.chal.clone();
+    // Diagnostic diff harness (env-gated, off by default): replay the
+    // recorded challenges through a MATERIALIZED SumcheckBuilder over the
+    // same factors and diff every round polynomial. Localizes compact-
+    // engine shape bugs without touching outputs.
+    if std::env::var("MAGNETAR_DIFF_REF").is_ok() {
+        let mat: Vec<Vec<Vec<mfield::K>>> = spec
+            .products
+            .iter()
+            .map(|p| p.iter().map(|f| materialize_k(&f.cf, spec.num_vars)).collect())
+            .collect();
+        let mut b = msumcheck::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+        let mut mismatched = false;
+        for r in 0..spec.num_vars {
+            let want = b.round_polynomial();
+            if want != rounds[r] {
+                mismatched = true;
+                eprintln!(
+                    "DIFF_REF MISMATCH num_vars={} round={} got={:?} want={:?}",
+                    spec.num_vars, r, rounds[r], want
+                );
+                // Per-product localization: single-product engine run with
+                // replayed challenges vs single-product materialized run.
+                for (pi, prod) in spec.products.iter().enumerate() {
+                    let cfs: Vec<Vec<msumcheck::CFactor>> =
+                        vec![prod.iter().map(|f| f.cf.clone()).collect()];
+                    let mut rp = ReplayBridge { chal: rho.clone(), next: 0, dom: spec.domv };
+                    let (er, _) = msumcheck::prove_compact(
+                        cfs,
+                        spec.num_vars,
+                        &mut rp,
+                        spec.domv,
+                        1,
+                    )
+                    .unwrap();
+                    let mut b2 = msumcheck::SumcheckBuilder::try_new(vec![prod
+                        .iter()
+                        .map(|f| materialize_k(&f.cf, spec.num_vars))
+                        .collect::<Vec<_>>()])
+                    .unwrap()
+                    .with_threads(1);
+                    let mut bad = None;
+                    for rr in 0..spec.num_vars {
+                        let w = b2.round_polynomial();
+                        if w != er[rr] {
+                            bad = Some(rr);
+                            eprintln!(
+                                "DIFF_REF product={} round={} eng={:?} ref={:?}",
+                                pi, rr, er[rr], w
+                            );
+                            break;
+                        }
+                        b2.bind(rho[rr]);
+                    }
+                    if bad.is_none() {
+                        eprintln!("DIFF_REF product={} CLEAN", pi);
+                    }
+                }
+                break;
+            }
+            b.bind(rho[r]);
+        }
+        // Factor dump (MAGNETAR_DUMP_FACTORS=path): serialize the spec's
+        // CFactors + recorded challenges for standalone replay.
+        if mismatched {
+            if let Ok(path) = std::env::var("MAGNETAR_DUMP_FACTORS") {
+            use std::io::Write;
+            let mut f = std::io::BufWriter::new(std::fs::File::create(&path).unwrap());
+            let put_u64 = |f: &mut dyn std::io::Write, v: u64| {
+                f.write_all(&v.to_le_bytes()).unwrap();
+            };
+            let put_f256 = |f: &mut dyn std::io::Write, v: F256| {
+                f.write_all(&v.lo.0.to_le_bytes()).unwrap();
+                f.write_all(&v.hi.0.to_le_bytes()).unwrap();
+            };
+            put_u64(&mut f, spec.num_vars as u64);
+            put_u64(&mut f, rho.len() as u64);
+            for c in &rho {
+                put_f256(&mut f, *c);
+            }
+            put_u64(&mut f, spec.products.len() as u64);
+            for prod in &spec.products {
+                put_u64(&mut f, prod.len() as u64);
+                for fac in prod {
+                    match &fac.cf {
+                        msumcheck::CFactor::Eq { pt, pos, scalar } => {
+                            f.write_all(&[0u8]).unwrap();
+                            put_u64(&mut f, pt.len() as u64);
+                            for k in pt {
+                                f.write_all(&k.0.to_le_bytes()).unwrap();
+                            }
+                            put_u64(&mut f, pos.len() as u64);
+                            for p in pos {
+                                put_u64(&mut f, *p as u64);
+                            }
+                            put_f256(&mut f, *scalar);
+                        }
+                        msumcheck::CFactor::Tab { src, pos } => {
+                            f.write_all(&[1u8]).unwrap();
+                            put_u64(&mut f, src.len() as u64);
+                            for v in src.iter() {
+                                put_f256(&mut f, *v);
+                            }
+                            put_u64(&mut f, pos.len() as u64);
+                            for p in pos.iter() {
+                                put_u64(&mut f, *p as u64);
+                            }
+                        }
+                        msumcheck::CFactor::Tab8 { src, pos } => {
+                            f.write_all(&[2u8]).unwrap();
+                            put_u64(&mut f, src.len() as u64);
+                            f.write_all(src).unwrap();
+                            put_u64(&mut f, pos.len() as u64);
+                            for p in pos.iter() {
+                                put_u64(&mut f, *p as u64);
+                            }
+                        }
+                        msumcheck::CFactor::Bits { pos, weights, offset } => {
+                            f.write_all(&[3u8]).unwrap();
+                            put_u64(&mut f, pos.len() as u64);
+                            for p in pos.iter() {
+                                put_u64(&mut f, *p as u64);
+                            }
+                            for k in weights {
+                                f.write_all(&k.0.to_le_bytes()).unwrap();
+                            }
+                            put_f256(&mut f, *offset);
+                        }
+                        msumcheck::CFactor::Const { v } => {
+                            f.write_all(&[4u8]).unwrap();
+                            put_f256(&mut f, *v);
+                        }
+                    }
+                }
+            }
+            drop(f);
+                eprintln!("DUMP_FACTORS wrote {} ({} vars)", path, spec.num_vars);
+            }
+        }
+    }
     let mut claims = Vec::new();
     let mut fi = 0usize;
     for prod in &spec.products {
@@ -491,8 +671,7 @@ pub fn sc_prove(
 /// Bridge that records the challenges it draws (prover-side claim points).
 /// The engine draws F256 (D6); the recording stores the full F256 draw (the
 /// legacy K view would lose the hi half and corrupt the claim points).
-pub struct RecordingBridge<'a> {
-    pub ts: &'a mut Transcript,
+pub struct RecordingBridge<'a> {    pub ts: &'a mut Transcript,
     pub chal: Vec<F256>,
     pub dom: u32,
 }
@@ -507,6 +686,30 @@ impl msumcheck::ChallengeSource for RecordingBridge<'_> {
             self.chal.push(v);
         }
         v
+    }
+}
+
+/// Diagnostic bridge: replays a recorded challenge sequence (diff harness
+/// only — lets a fresh single-product prove_compact run follow the exact
+/// challenge path of the original full-spec run).
+struct ReplayBridge {
+    chal: Vec<F256>,
+    next: usize,
+    dom: u32,
+}
+impl msumcheck::ChallengeSource for ReplayBridge {
+    fn challenge_field(&mut self, _domv: u32) -> K {
+        K::ONE
+    }
+
+    fn challenge_field256(&mut self, domv: u32) -> F256 {
+        if domv == self.dom {
+            let v = self.chal[self.next.min(self.chal.len() - 1)];
+            self.next += 1;
+            v
+        } else {
+            F256::ONE
+        }
     }
 }
 

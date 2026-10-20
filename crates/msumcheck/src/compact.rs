@@ -198,7 +198,11 @@ fn renumber(idx: u64, p: usize) -> u64 {
 
 /// Fold a support list over own-index bit `p` (rank in `pos`) with
 /// challenge `c`: pairs merge as `w0 + c·(w0 + w1)`; zero results drop.
-/// Output stays sorted ascending (bit deletion is monotone).
+/// Output is sorted ascending by index. NOTE: renumbering (deleting bit
+/// `p`) is NOT order-preserving (`0b01 < 0b10` but renumber(0b01) >
+/// renumber(0b10) for p=1), so the merge order alone does not keep the
+/// output sorted — an explicit sort is required (binary-search lookups
+/// and the next fold's two-pointer merge both assume ascending order).
 fn fold_support(sup: &[(u64, F256)], p: usize, c: F256) -> Vec<(u64, F256)> {
     let step = 1u64 << p;
     let mut out = Vec::with_capacity(sup.len());
@@ -260,6 +264,9 @@ fn fold_support(sup: &[(u64, F256)], p: usize, c: F256) -> Vec<(u64, F256)> {
             (None, None) => break,
         }
     }
+    // distinct surviving indices renumber to distinct indices, so sorting
+    // by index cannot collide; this fixes the merge's order inversions.
+    out.sort_unstable_by_key(|(idx, _)| *idx);
     out
 }
 
@@ -776,11 +783,16 @@ pub fn prove_compact(
             // WITHOUT var r (offset 0): drop that bit and dedup — support
             // pairs differing only in the round variable collapse to one
             // half-index (both parities are covered by the e0/e1 pair).
+            // renumber is NOT order-preserving, so the projected list of
+            // a sorted support is NOT sorted: sort before dedup, or
+            // non-adjacent duplicates survive and their terms cancel in
+            // char 2 (silently dropping real contributions).
             let rrank = dpos.iter().position(|&p| p == r);
             let proj: Vec<u64> = match rrank {
                 Some(k) => {
                     let mut v: Vec<u64> = sup.iter().map(|(i, _)| renumber(*i, k)).collect();
-                    v.dedup(); // input sorted ⇒ projection sorted (monotone)
+                    v.sort_unstable();
+                    v.dedup();
                     v
                 }
                 None => sup.iter().map(|(i, _)| *i).collect(),
@@ -1600,7 +1612,93 @@ mod shape_tests {
         }
     }
 
-    /// S3-like shapes: eq(prefix) × tab8(prefix) × tab8(suffix-run) and
+    /// REGRESSION (evm-erc20-transfer tape sc2): a scattered Tab8 whose
+    /// own index maps col-bits to HIGH cube vars and u-bits to LOW cube
+    /// vars. Support entries differing ONLY in the round variable must
+    /// project to ONE half-index visit — renumber is not order-preserving
+    /// (0 < 1 < 8 maps to 0, 1, 0), so a middle entry in sorted order
+    /// makes the duplicate NON-ADJACENT and `dedup()` alone misses it:
+    /// the half-index is then visited twice and its term cancels in
+    /// char 2. Deterministic construction + randomized breadth.
+    #[test]
+    fn scattered_tape_regression() {
+        let mut s = 0xE7A_2026u64;
+        let rk = move |_s: &mut u64| -> K {
+            *_s = _s.wrapping_add(0x9E3779B97F4A7C15);
+            let z = *_s;
+            let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+            K(((z ^ (z >> 27)) as u128) << 64 | z.wrapping_mul(0x94D049BB133111EB) as u128)
+        };
+        // Deterministic core: lc=3 col bits (cube 7..10), lt=5 u bits
+        // (cube 0..5), 2 free vars (cube 5..7). Hot own indices (u<<3)|col:
+        //   8  = (u=1, col=0)   — pair member (u bit 2 = 0)
+        //   40 = (u=5, col=0)   — pair member (u bit 2 = 1); 8 and 40
+        //                         differ ONLY in the round-2 variable.
+        //   17 = (u=2, col=1)   — sorts between 8 and 40 (col=1 never
+        //                         selected by `sel`), making the two
+        //                         projections of 8/40 NON-ADJACENT.
+        // After the two folds the support is [0, 1, 8]: projections over
+        // bit 3 are [0, 1, 0] — the duplicate 0s are non-adjacent.
+        for seed in 0..25u64 {
+            let (lt, lc, li) = (5usize, 3usize, 2usize);
+            let cube = lt + lc + li; // 10
+            let mut bytes = vec![0u8; 1 << (lt + lc)];
+            bytes[8] = 1;
+            bytes[17] = 1;
+            bytes[40] = 1;
+            if seed > 0 {
+                // randomized breadth: extra hot points (still sparse)
+                for _ in 0..12 {
+                    let v = rk(&mut s).0 as usize % (1 << (lt + lc));
+                    bytes[v] = 1;
+                }
+            }
+            // selector over the suffix run (free vars + col vars): fires
+            // iff col == 0 (locals 0..4 sweep the 2 free bits).
+            let sel_len = li + lc;
+            let mut sel = vec![K::ZERO; 1 << sel_len];
+            for i in 0..4usize {
+                sel[i] = K::ONE;
+            }
+            let eqpt: Vec<K> = (0..cube).map(|_| rk(&mut s)).collect();
+            // scattered pos: col bits first (high cube vars), then u bits
+            // (low cube vars) — the tape layout (u<<lc)|col.
+            let pos_tape: Vec<usize> = (lt..lt + lc).chain(0..lt).collect();
+            let shape = vec![vec![
+                CFactor::eq(eqpt.clone(), (0..cube).collect()),
+                CFactor::tab(sel.clone(), (lt..cube).collect()),
+                CFactor::tab8s(Arc::new(bytes.clone()), pos_tape),
+            ]];
+            let mat: Vec<Vec<Vec<K>>> = shape
+                .iter()
+                .map(|p| p.iter().map(|f| expand_cf(f, cube)).collect())
+                .collect();
+            let mut ts1 = TsC;
+            let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+            let mut ref_rounds = Vec::new();
+            for _ in 0..cube {
+                ref_rounds.push(b.round_polynomial());
+                let c = ts1.challenge_field256(7);
+                b.bind(c);
+            }
+            let ref_finals = b.finish();
+            for threads in [1usize, 4] {
+                let mut ts2 = TsC;
+                let (rounds, finals) =
+                    prove_compact(shape.clone(), cube, &mut ts2, 7, threads).unwrap();
+                assert_eq!(
+                    rounds, ref_rounds,
+                    "scattered-tape rounds differ (seed={seed}, t={threads})"
+                );
+                assert_eq!(
+                    finals, ref_finals,
+                    "scattered-tape finals differ (seed={seed}, t={threads})"
+                );
+            }
+        }
+    }
+
+    /// S1t-like shapes: eq(prefix) × tab8(prefix) × tab8(suffix-run) and
     /// eq × tab8(prefix) × tab8(scattered) must match the materialized
     /// engine round-for-round.
     #[test]
