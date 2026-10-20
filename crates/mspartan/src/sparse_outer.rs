@@ -22,6 +22,58 @@ use mfield::tower256::F256;
 use mfield::K;
 use msumcheck::vandermonde_pub;
 
+/// Per-pair round-polynomial contribution, Karatsuba form (see
+/// `instance_round`): 3 full muls per entry (p0, p1, cx) + t-scalar
+/// smalls, the eq u-scalars applied once per pair. Values are exactly
+/// Σ_rho e_t·erho·(Az_t·Bz_t + Cz_t) for t = 0..3 — bit-identical to the
+/// per-rho-scaled loop by char-2 distributivity.
+#[inline]
+fn acc_pair_scaled(
+    partials: &mut [F256],
+    erho: &[F256],
+    e0u: F256,
+    e1u: F256,
+    a0v: &[F256],
+    b0v: &[F256],
+    c0v: &[F256],
+    a1v: &[F256],
+    b1v: &[F256],
+    c1v: &[F256],
+) {
+    let de = e0u.add(e1u);
+    let e2 = e0u.add(de.mul_small(2));
+    let e3 = e0u.add(de.mul_small(3));
+    let mut g = [F256::ZERO; 4];
+    for rho in 0..erho.len() {
+        let er = erho[rho];
+        let a0 = a0v[rho];
+        let a1 = a1v[rho];
+        let b0 = b0v[rho];
+        let b1 = b1v[rho];
+        let c0 = c0v[rho];
+        let c1 = c1v[rho];
+        let p0 = a0.mul(b0);
+        let p1 = a1.mul(b1);
+        let cx = a0.add(a1).mul(b0.add(b1));
+        let d = cx.add(p0).add(p1); // = a0*b1 + a1*b0
+        // ab_t = p0 + t*d + t^2*cx with FIELD squares: 2^2 = 4, 3^2 = 5
+        // (char 2: (1+x)^2 = 1 + x^2) — all t-scalars are mul_small.
+        let ab2 = p0.add(d.mul_small(2)).add(cx.mul_small(4));
+        let ab3 = p0.add(d.mul_small(3)).add(cx.mul_small(5));
+        let dcc = c0.add(c1);
+        let c2 = c0.add(dcc.mul_small(2));
+        let c3 = c0.add(dcc.mul_small(3));
+        g[0] = g[0].add(er.mul(p0.add(c0)));
+        g[1] = g[1].add(er.mul(p1.add(c1)));
+        g[2] = g[2].add(er.mul(ab2.add(c2)));
+        g[3] = g[3].add(er.mul(ab3.add(c3)));
+    }
+    partials[0] = partials[0].add(e0u.mul(g[0]));
+    partials[1] = partials[1].add(e1u.mul(g[1]));
+    partials[2] = partials[2].add(e2.mul(g[2]));
+    partials[3] = partials[3].add(e3.mul(g[3]));
+}
+
 /// Sparse-outer prover for one relation of the dual pair.
 pub struct SparseOuter {
     base: R1cs,
@@ -176,6 +228,15 @@ impl SparseOuter {
     /// Parallel over u-pairs with fixed chunk boundaries; partial [F256; 4]
     /// XOR-reductions in fixed chunk order (char-2 addition commutes), so
     /// the message is bit-identical for any thread count.
+    ///
+    /// Round-poly shape (Karatsuba on the u-pair product family): with
+    /// p0 = Az0*Bz0, p1 = Az1*Bz1, cx = (Az0+Az1)(Bz0+Bz1) the t-bounds are
+    /// ab_t = p0 + t*D + t^2*cx (D = cx+p0+p1) — 3 full multiplies per
+    /// (pair, rho) instead of 4, all t-scalars via mul_small/mul_x. The eq
+    /// factor splits e_t = e0u + t*(e0u+e1u) per PAIR, so the per-rho sums
+    /// g_t = sum_rho erho*(ab_t + cz_t) accumulate UNscaled and scale once
+    /// per pair: sum_rho e_t*erho*(...) = e_t*g_t exactly (char-2
+    /// distributivity — bit-identical to the per-rho-scaled form).
     fn instance_round(&mut self, q_rem: usize, m: usize) -> [F256; 4] {
         let uk = q_rem.trailing_zeros() as usize; // remaining u coords
         let erho = self.eq_rho_table(uk, m);
@@ -206,63 +267,81 @@ impl SparseOuter {
                 let erho = &erho;
                 let eu = &eu;
                 handles.push(s.spawn(move || {
+                    let start = c * clen;
+                    let end = ((c + 1) * clen).min(pairs);
+                    if start >= end {
+                        return;
+                    }
                     let k_round1 = !z0.is_empty();
-                    // per-thread scratch for the two matvec vectors
-                    let mut v = |ents: &[(u32, u32, K)], base: usize| -> Vec<F256> {
-                        if k_round1 {
-                            let mut out = vec![K::ZERO; m];
+                    // per-thread matvec scratch, REUSED across pairs (the
+                    // previous fresh m-length Vec per matvec memset
+                    // ~512KB*6 per pair — gigabytes of pure zeroing).
+                    if k_round1 {
+                        let (mut k0, mut k1, mut k2, mut k3, mut k4, mut k5) = (
+                            vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
+                            vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
+                        );
+                        let (mut f0, mut f1, mut f2, mut f3, mut f4, mut f5) = (
+                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                        );
+                        let mv = |ents: &[(u32, u32, K)], base: usize, out: &mut Vec<K>| {
+                            for slot in out.iter_mut() {
+                                *slot = K::ZERO;
+                            }
                             for &(r, c2, val) in ents {
                                 let idx = base + c2 as usize;
                                 out[r as usize] = out[r as usize] + val.mul(z0[idx]);
                             }
-                            out.iter().map(|&k| F256::from_k(k)).collect()
-                        } else {
-                            let mut out = vec![F256::ZERO; m];
+                        };
+                        for u2 in start..end {
+                            let (b0u, b1u) = (2 * u2 * m, (2 * u2 + 1) * m);
+                            mv(ea, b0u, &mut k0);
+                            mv(eb, b0u, &mut k1);
+                            mv(ec, b0u, &mut k2);
+                            mv(ea, b1u, &mut k3);
+                            mv(eb, b1u, &mut k4);
+                            mv(ec, b1u, &mut k5);
+                            // embed to the F256 accumulator view (struct copies)
+                            for rho in 0..m {
+                                f0[rho] = F256::from_k(k0[rho]);
+                                f1[rho] = F256::from_k(k1[rho]);
+                                f2[rho] = F256::from_k(k2[rho]);
+                                f3[rho] = F256::from_k(k3[rho]);
+                                f4[rho] = F256::from_k(k4[rho]);
+                                f5[rho] = F256::from_k(k5[rho]);
+                            }
+                            acc_pair_scaled(
+                                partials, erho, eu[2 * u2], eu[2 * u2 + 1],
+                                &f0, &f1, &f2, &f3, &f4, &f5,
+                            );
+                        }
+                    } else {
+                        let (mut f0, mut f1, mut f2, mut f3, mut f4, mut f5) = (
+                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                        );
+                        let mv = |ents: &[(u32, u32, K)], base: usize, out: &mut Vec<F256>| {
+                            for slot in out.iter_mut() {
+                                *slot = F256::ZERO;
+                            }
                             for &(r, c2, val) in ents {
                                 let idx = base + c2 as usize;
                                 out[r as usize] = out[r as usize].add(F256::from_k(val).mul(z[idx]));
                             }
-                            out
-                        }
-                    };
-                    let start = c * clen;
-                    let end = ((c + 1) * clen).min(pairs);
-                    for u2 in start..end {
-                        let (b0u, b1u) = (2 * u2 * m, (2 * u2 + 1) * m);
-                        let a0v = v(ea, b0u);
-                        let b0v = v(eb, b0u);
-                        let c0v = v(ec, b0u);
-                        let a1v = v(ea, b1u);
-                        let b1v = v(eb, b1u);
-                        let c1v = v(ec, b1u);
-                        let e0u = eu[2 * u2];
-                        let e1u = eu[2 * u2 + 1];
-                        for rho in 0..m {
-                            let er = erho[rho];
-                            let e0 = e0u.mul(er);
-                            let e1 = e1u.mul(er);
-                            let a0 = a0v[rho];
-                            let a1 = a1v[rho];
-                            let b0 = b0v[rho];
-                            let b1 = b1v[rho];
-                            let cc0 = c0v[rho];
-                            let cc1 = c1v[rho];
-                            let da = a0.add(a1);
-                            let db = b0.add(b1);
-                            let dcc = cc0.add(cc1);
-                            let de = e0.add(e1);
-                            partials[0] = partials[0].add(e0.mul(a0.mul(b0).add(cc0)));
-                            partials[1] = partials[1].add(e1.mul(a1.mul(b1).add(cc1)));
-                            let a2 = a0.add(da.mul_small(2));
-                            let b2 = b0.add(db.mul_small(2));
-                            let c2 = cc0.add(dcc.mul_small(2));
-                            let e2 = e0.add(de.mul_small(2));
-                            partials[2] = partials[2].add(e2.mul(a2.mul(b2).add(c2)));
-                            let a3 = a0.add(da.mul_small(3));
-                            let b3 = b0.add(db.mul_small(3));
-                            let c3 = cc0.add(dcc.mul_small(3));
-                            let e3 = e0.add(de.mul_small(3));
-                            partials[3] = partials[3].add(e3.mul(a3.mul(b3).add(c3)));
+                        };
+                        for u2 in start..end {
+                            let (b0u, b1u) = (2 * u2 * m, (2 * u2 + 1) * m);
+                            mv(ea, b0u, &mut f0);
+                            mv(eb, b0u, &mut f1);
+                            mv(ec, b0u, &mut f2);
+                            mv(ea, b1u, &mut f3);
+                            mv(eb, b1u, &mut f4);
+                            mv(ec, b1u, &mut f5);
+                            acc_pair_scaled(
+                                partials, erho, eu[2 * u2], eu[2 * u2 + 1],
+                                &f0, &f1, &f2, &f3, &f4, &f5,
+                            );
                         }
                     }
                 }));
@@ -281,7 +360,9 @@ impl SparseOuter {
     }
 
     /// Row-phase round message: cube = rho only, entries pair along rho
-    /// bit 0; row tables bound in place between rounds.
+    /// bit 0; row tables bound in place between rounds. Same Karatsuba
+    /// product family as the instance phase (3 full muls per pair; the eq
+    /// values are per-entry, so e_t scales per pair).
     fn row_round(&mut self, len: usize) -> [F256; 4] {
         if self.row.is_none() {
             // Phase boundary: az = A * z_fold over the single folded z.
@@ -325,22 +406,24 @@ impl SparseOuter {
                         let b1 = bz[2 * i + 1];
                         let cc0 = cz[2 * i];
                         let cc1 = cz[2 * i + 1];
-                        let da = a0.add(a1);
-                        let db = b0.add(b1);
-                        let dcc = cc0.add(cc1);
                         let de = e0.add(e1);
-                        partials[0] = partials[0].add(e0.mul(a0.mul(b0).add(cc0)));
-                        partials[1] = partials[1].add(e1.mul(a1.mul(b1).add(cc1)));
-                        let a2 = a0.add(da.mul_small(2));
-                        let b2 = b0.add(db.mul_small(2));
-                        let c2 = cc0.add(dcc.mul_small(2));
                         let e2 = e0.add(de.mul_small(2));
-                        partials[2] = partials[2].add(e2.mul(a2.mul(b2).add(c2)));
-                        let a3 = a0.add(da.mul_small(3));
-                        let b3 = b0.add(db.mul_small(3));
-                        let c3 = cc0.add(dcc.mul_small(3));
                         let e3 = e0.add(de.mul_small(3));
-                        partials[3] = partials[3].add(e3.mul(a3.mul(b3).add(c3)));
+                        // Karatsuba product family (see instance_round);
+                        // t^2 as FIELD squares: 4 and 5 (char 2).
+                        let p0 = a0.mul(b0);
+                        let p1 = a1.mul(b1);
+                        let cx = a0.add(a1).mul(b0.add(b1));
+                        let d = cx.add(p0).add(p1);
+                        let ab2 = p0.add(d.mul_small(2)).add(cx.mul_small(4));
+                        let ab3 = p0.add(d.mul_small(3)).add(cx.mul_small(5));
+                        let dcc = cc0.add(cc1);
+                        let c2 = cc0.add(dcc.mul_small(2));
+                        let c3 = cc0.add(dcc.mul_small(3));
+                        partials[0] = partials[0].add(e0.mul(p0.add(cc0)));
+                        partials[1] = partials[1].add(e1.mul(p1.add(cc1)));
+                        partials[2] = partials[2].add(e2.mul(ab2.add(c2)));
+                        partials[3] = partials[3].add(e3.mul(ab3.add(c3)));
                     }
                 }));
             }

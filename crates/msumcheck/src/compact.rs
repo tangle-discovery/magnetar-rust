@@ -152,6 +152,10 @@ struct EqLut<'a> {
     hi: Vec<(K, usize)>,
     last_hi: usize,
     hi_prod: F256,
+    /// IDENTITY fast path: the remaining positions are exactly the cube
+    /// variables r.. (contiguous from 0), so the low index is e & mask and
+    /// the high key is e >> nlow — O(1) gathers instead of a position loop.
+    identity: bool,
     _pad: std::marker::PhantomData<&'a ()>,
 }
 
@@ -173,6 +177,10 @@ impl<'a> EqLut<'a> {
                 hi.push((pt[k], off));
             }
         }
+        // identity layout: low offsets 0..nlow ascending, high offsets
+        // nlow.. ascending (every remaining cube variable present, in order)
+        let identity = low_off.iter().enumerate().all(|(k, &o)| o == k)
+            && hi.iter().enumerate().all(|(k, &(_, o))| o == low_off.len() + k);
         // doubling build of the LUT over the low coordinates
         let nlow = low_off.len();
         let mut lut = vec![F256::ZERO; 1usize << nlow];
@@ -189,11 +197,31 @@ impl<'a> EqLut<'a> {
             }
             l *= 2;
         }
-        EqLut { scalar: *scalar, lut, low_off, hi, last_hi: usize::MAX, hi_prod: F256::ZERO, _pad: Default::default() }
+        EqLut { scalar: *scalar, lut, low_off, hi, last_hi: usize::MAX, hi_prod: F256::ZERO, identity, _pad: Default::default() }
     }
 
     #[inline]
     fn eval(&mut self, e: usize) -> F256 {
+        if self.identity {
+            // low bits of e index the LUT directly; the high bits form the
+            // key (recomputed only when they change — sequential scans)
+            let nlow = self.low_off.len();
+            let g = e & ((1usize << nlow) - 1);
+            let key = e >> nlow;
+            if key != self.last_hi {
+                let mut p = F256::ONE;
+                for (j, &(ptk, _off)) in self.hi.iter().enumerate() {
+                    p = p.mul(if (key >> j) & 1 == 1 {
+                        F256::from_k(ptk)
+                    } else {
+                        F256::from_k(K(1u128).add(ptk))
+                    });
+                }
+                self.hi_prod = p;
+                self.last_hi = key;
+            }
+            return self.scalar.mul(self.lut[g]).mul(self.hi_prod);
+        }
         // recompute the high product only when the high bits changed
         let mut key = 0usize;
         for (j, &(_, off)) in self.hi.iter().enumerate() {
@@ -225,6 +253,11 @@ struct FactorView<'a> {
     f: &'a CFactor,
     r: usize,
     eq: Option<EqLut<'a>>,
+    /// Tab identity fast path: remaining positions are exactly the cube
+    /// variables r.. (ascending), so idx = e (low bits of the entry index,
+    /// in order) — direct indexing, no per-position gather loop. Same
+    /// values by construction.
+    tab_identity: bool,
 }
 
 impl<'a> FactorView<'a> {
@@ -233,13 +266,24 @@ impl<'a> FactorView<'a> {
             CFactor::Eq { .. } => Some(EqLut::build(f, r)),
             _ => None,
         };
-        FactorView { f, r, eq }
+        let tab_identity = match f {
+            // bound rounds remove matched positions, so identity factors
+            // hold pos == [r, r+1, ...] for the remaining variables
+            CFactor::Tab { pos, .. } => pos.iter().enumerate().all(|(k, &p)| p == r + k),
+            _ => false,
+        };
+        FactorView { f, r, eq, tab_identity }
     }
 
     #[inline]
     fn eval(&mut self, e: usize) -> F256 {
         match self.f {
             CFactor::Tab { src, pos } => {
+                if self.tab_identity {
+                    // identity positions: the factor's variables are the
+                    // LOW vars of the remaining cube — mask e to its width
+                    return src[e & (src.len() - 1)];
+                }
                 let mut idx = 0usize;
                 for (k, &p) in pos.iter().enumerate() {
                     idx |= ((e >> (p - self.r)) & 1) << k;

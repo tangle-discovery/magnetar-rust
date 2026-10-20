@@ -3,7 +3,7 @@
 //! witness W to per-segment virtual evaluation claims.
 
 use crate::r1cs::MATS;
-use crate::simd::{fold_instances, SimdR1cs};
+use crate::simd::{fold_instances_bits, SimdR1cs};
 use crate::{dom, ChallengeSource, ScBridge, SegmentLayout, SpartanError, VirtualClaim};
 use mfield::tower256::F256;
 use mfield::K;
@@ -153,7 +153,29 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             tau_fld.clone()
         };
         if sparse_outer {
-            let z_flat: Vec<K> = z.iter().flat_map(|r| r.iter().copied()).collect();
+            // parallel flatten over instance rows (fixed boundaries; the
+            // q*m K entries are a pure concatenation — deterministic)
+            let m_row = z.first().map(|r| r.len()).unwrap_or(0);
+            let mut z_flat = vec![K::ZERO; z.len() * m_row];
+            {
+                let threads = crate::engine_threads().min(z.len().max(1));
+                let clen = z.len().div_ceil(threads).max(1);
+                let blocks: Vec<&mut [K]> = z_flat.chunks_mut(clen * m_row).collect();
+                std::thread::scope(|sc| {
+                    let mut hs = Vec::new();
+                    for (bi, blk) in blocks.into_iter().enumerate() {
+                        let src = &z[bi * clen..(bi * clen + blk.len() / m_row.max(1))];
+                        hs.push(sc.spawn(move || {
+                            for (dst, row) in blk.chunks_mut(m_row).zip(src.iter()) {
+                                dst.copy_from_slice(&row[..]);
+                            }
+                        }));
+                    }
+                    for h in hs {
+                        let _ = h.join();
+                    }
+                });
+            }
             let eng = crate::sparse_outer::SparseOuter::new(
                 z_flat,
                 &rel.base,
@@ -220,17 +242,52 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     }
     // Step 4: ONE inner sum-check over the base columns against the shared
     // folded z: h(y) = (sum_{t,M} alpha_{t,M} M_t(rrow_t, y)) * z_fold(rinst, y).
-    let z_fold = fold_instances(&z, &rinst);
+    let z_fold = fold_instances_bits(&z, &rinst);
     let mut m_batch = vec![F256::ZERO; m];
-    for t in [Rel::Bin, Rel::Fld] {
-        let rel = dual.rel(t);
-        let rt = t as usize;
-        for (mi, which) in MATS.iter().enumerate() {
-            let f = rel.base.eval_row_fold(*which, &rrow[rt]);
-            for i in 0..m {
-                m_batch[i] = m_batch[i] + alpha[rt][mi] * f[i];
+    {
+        // the six folded matrices, then the alpha combination parallel over
+        // columns (disjoint writes; pure function of the tables per i)
+        let tables: Vec<Vec<F256>> = [Rel::Bin, Rel::Fld]
+            .iter()
+            .flat_map(|t| {
+                let rel = dual.rel(*t);
+                let rr = &rrow[*t as usize];
+                MATS.iter().map(move |&which| rel.base.eval_row_fold(which, rr)).collect::<Vec<_>>()
+            })
+            .collect();
+        let alphas: [F256; 6] = {
+            let mut a = [F256::ZERO; 6];
+            for t in 0..2 {
+                for mi in 0..3 {
+                    a[t * 3 + mi] = alpha[t][mi];
+                }
             }
-        }
+            a
+        };
+        let threads = crate::engine_threads().min(m.max(1));
+        let clen = m.div_ceil(threads).max(1);
+        let blocks: Vec<&mut [F256]> = m_batch.chunks_mut(clen).collect();
+        let tables = &tables;
+        std::thread::scope(|s| {
+            let mut handles = Vec::new();
+            for (bi, blk) in blocks.into_iter().enumerate() {
+                let alphas = &alphas;
+                handles.push(s.spawn(move || {
+                    let base = bi * clen;
+                    for (k2, slot) in blk.iter_mut().enumerate() {
+                        let i = base + k2;
+                        let mut acc = F256::ZERO;
+                        for (f, &a) in tables.iter().zip(alphas.iter()) {
+                            acc = acc + a * f[i];
+                        }
+                        *slot = acc;
+                    }
+                }));
+            }
+            for h in handles {
+                let _ = h.join();
+            }
+        });
     }
     let mut eng = SumcheckBuilder::new256(vec![vec![m_batch, z_fold]])
         .with_threads(threads);
@@ -246,26 +303,48 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     }
     let rcol = &ry[1..];
     // vW = W_MLE(rinst, rcol).
-    let w_fold = fold_instances(w_rows, &rinst);
+    let w_fold = fold_instances_bits(w_rows, &rinst);
     let v_w = fold_table256(&w_fold, rcol);
     crate::vs_tmark("vs:vw");
     // Step 6: per-segment values v_i = W_i_MLE(rinst, r_i).
     let q = 1usize << s;
-    let mut v_seg = Vec::with_capacity(layout.segments.len());
-    for seg in &layout.segments {
-        if seg.padding {
-            v_seg.push(F256::ZERO);
-            continue;
-        }
-        let mut local_rows: Vec<Vec<K>> = Vec::with_capacity(q);
-        for u in 0..q {
-            let row: Vec<K> = (0..(1usize << seg.log_len))
-                .map(|l| w_rows[u][l | ((seg.suffix as usize) << seg.log_len)])
-                .collect();
-            local_rows.push(row);
-        }
-        let seg_fold = fold_instances(&local_rows, &rinst);
-        v_seg.push(fold_table256(&seg_fold, &rcol[..seg.log_len]));
+    let mut v_seg = vec![F256::ZERO; layout.segments.len()];
+    {
+        // segments are independent — parallel over segments (disjoint
+        // outputs; each v_seg[i] is a pure function of w_rows)
+        let segs: Vec<(usize, &crate::Segment)> = layout
+            .segments
+            .iter()
+            .enumerate()
+            .filter(|(_, seg)| !seg.padding)
+            .collect();
+        let threads = crate::engine_threads().min(segs.len().max(1));
+        let clen = segs.len().div_ceil(threads).max(1);
+        let v_out = std::sync::Mutex::new(&mut v_seg);
+        let rinst_ref = &rinst;
+        std::thread::scope(|sc| {
+            let mut handles = Vec::new();
+            for chunk in segs.chunks(clen) {
+                let v_out = &v_out;
+                handles.push(sc.spawn(move || {
+                    for (i, seg) in chunk {
+                        let mut local_rows: Vec<Vec<K>> = Vec::with_capacity(q);
+                        for u in 0..q {
+                            let row: Vec<K> = (0..(1usize << seg.log_len))
+                                .map(|l| w_rows[u][l | ((seg.suffix as usize) << seg.log_len)])
+                                .collect();
+                            local_rows.push(row);
+                        }
+                        let seg_fold = fold_instances_bits(&local_rows, rinst_ref);
+                        let v = fold_table256(&seg_fold, &rcol[..seg.log_len]);
+                        v_out.lock().unwrap()[*i] = v;
+                    }
+                }));
+            }
+            for h in handles {
+                let _ = h.join();
+            }
+        });
     }
     crate::vs_tmark("vs:segs");
     Ok(VirtualProof {
