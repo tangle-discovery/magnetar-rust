@@ -3,13 +3,15 @@
 //!
 //! The RouterShift stage (memwire_stages::shift_stage_prove) asserts, for
 //! every cycle whose ROM lanes (hlo,hhi) are nonzero, that
-//! `apply_shift(decode_lanes(lanes)) == the ShiftOut segment word`. The
-//! stage's alphabet is the three 64-bit kinds (Sll/Srl/Sra); the expansion
-//! must therefore never emit a routed row the router cannot prove. This
-//! property runs the micro-executor over EVERY guest ELF and checks the
-//! exact per-record relation the stage binds — it failed on sha256.elf and
-//! sha256-merkle-path.elf before SRLW rows were decomposed (kind-3 lanes
-//! misdecoded as Sra), and must stay green for all guests.
+//! `apply_shift(decode_routing(lanes)) == the ShiftOut segment word`. The
+//! ROM's frozen encoding has FOUR kinds (VIRTUAL-ISA §1.4; kind 3 = SRLW,
+//! lanes 12..15) and the router must be able to prove every one of them —
+//! the router's kind space and decode_routing drifted once before (kind-3
+//! lanes decoded as Sra broke sha256.elf). This property runs the
+//! micro-executor over EVERY guest ELF and checks the exact per-record
+//! relation the stage binds; it failed on sha256.elf and
+//! sha256-merkle-path.elf before the router learned SRLW, and must stay
+//! green for all guests.
 
 use mvm::elf::load;
 use mvm::micro::run_micro_with;
