@@ -122,8 +122,17 @@ retained only for `flags=0` keys and is NOT shippable: three executed
 forgery classes against it (forged aligned load; forged initial register
 file; forged entry pc) are what Construction 3 closes — registers/RAM/
 tape/state are now BinaryTwist/Shout arguments bound to the single
-MosaicPCS commitment, and the initial state, entry pc and output tape are
-verifier-folded exactly.
+MosaicPCS commitment. As implemented (2026-10-20, after the referee's
+demonstrated entry forgery @ rc7): the initial REGISTER file is bound by
+TwistRegs' M0 constant (sp=0xfffff000, others 0) and RAM0 by the
+preprocess commitment; the ENTRY PC is bound by a_rom+33 exact
+verifier-folded unit claims on the StateIn segment at the row-0 cycle
+point — pc = vk.entry_micro_pc, halted=0, retired=0, every value computed
+by the verifier from the vk and checked in the MosaicPCS batch with no
+error term (`verify_c3` reads `vk.entry_micro_pc`; regression:
+`forged_entry_rejected` reproduces the referee's computation-skipping,
+mid-entry, wrong-entry and skip-to-halt witnesses and asserts rejection);
+the output tape is bound by the verifier-side final-memory fold.
 
 ### 3.2 Soundness the proof carries (target 120 bits; the derivation)
 
@@ -145,15 +154,16 @@ rounds — at the worst envelope n=20, in units of 2^-256):
 | TwistRam I2+I3+I1×2 + ∆⋆ + nonempty/bitbind | 940, 1,276 | ≤ 2,216 |
 | TwistTape (11 cubes ≤ n+13, deg ≤4) | 11×33×4 | ≤ 1,452 |
 | Tape-scan link + ∆⋆/nonempty/bitbind | 252, 336 | ≤ 588 |
-| State tape + 33 exact unit claims | n×1 | 20 |
+| State tape + 33 exact unit claims + (a_rom+33) exact M0 row-0 claims | n×1 | 20 |
 | RouterShift / RouterStore | 164 / 192 | 356 |
 | BinaryShout (5 Φ point-instances) | (a_rom+n)×5 | ≤ 900 |
 | Virtual Spartan outers/inner (r=34) | 3·34 etc. | ≤ 2^-250.4 |
-| **Field-term total** | | **≤ ~6.3·2^10 ≈ 2^-243.4** |
+| **Field-term total** | | **≤ 7,218 units ≈ 2^-243.2** |
 
 The exact verifier-side folds (tape final-memory, state (halted, retired)
-telescope, D1–D4, scan telescoping) carry NO error term. RAM0/ROM openings
-ride the PCS rows against the preprocess keys.
+telescope, the M0 row-0 entry binding — pc = vk.entry_micro_pc, halted=0,
+retired=0, values from the vk —, D1–D4, scan telescoping) carry NO error
+term. RAM0/ROM openings ride the PCS rows against the preprocess keys.
 
 PCS stack (docs/SOUNDNESS.md "D6 pcs confirmation", independent recompute):
 MosaicPCS batch + ring switch + Ligerito evaluation argument at the worst

@@ -54,6 +54,15 @@ Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
 - State tape (director D1, v2.1): all-cycles prefix-XOR final binding, n
   rounds degree 1, error n/|K|; final-state binding exact (public halted=1,
   retired=R<=N; per-cycle increments owned by s1 constraints — MMEM.md §2.4).
+  INITIAL-STATE (M0) binding exact since 2026-10-20 (referee finding 1 @ rc7,
+  the forged-entry class): row 0 of the trace is bound by a_rom+33
+  verifier-folded unit claims on the StateIn segment at the row-0 cycle
+  point e_0 = 0^log_t — pc = vk.entry_micro_pc, halted = 0, retired = 0 —
+  computed by the verifier FROM THE VK (never from the proof) and checked in
+  the mosaic batch with NO error term (they ride the PCS rows 12–15 like
+  every other stage claim). s1's state.bind_* ties StateIn to the row's own
+  pc/flags segments and the fetch/D3 argument chains rows, so the whole
+  execution — not just row 0 — starts at the program's entry point.
 - Registers (row 4) use K=64 cells per D2 (x0..x31 + tmp=32 + unused 33..63);
   a=6, d=1.
 - Rows 4–11 are implemented and property-tested in crates/mmem on stub field /
@@ -257,7 +266,7 @@ embeds canonically). Recomputed rows:
   already include every additive term enumerated. Schedules with R=3 are no
   longer admitted (params.rs filter, referee R3): under the CR-only framing
   their total is 2^-119.98 > 2^-120; R<=2 stands at 2^-120.66 with the RS term
-  added. The ROM framing (~2^-126.9) is unaffected at any R<=3.
+  added. The ROM framing (~2^-126.9) is unaffected at any R<=2.
 
 **Post-D6 total ≈ 2^-121.3 (PCS-bound).** PENDING per D6 item 3: pcs lead's
 independent confirmation that Ligerito rows clear 2^-120 with PROVEN bounds
@@ -304,19 +313,22 @@ n >= 19 — not the R+1 = 4..6 assumed in the draft above):
   derivation. CONFIRMED: rows 12-15 clear 2^-120 at S = 64; the whole-run
   budget is now set by the non-PCS rows per the D6 recompute above.
 - Envelope extension (pcs lead, 2026-10-18, with the landed F256 composition;
-  params.rs enforces it): the schedule window is R <= 3 at every n <= 38
-  (l <= 45). Derivation at the worst envelope corner (l = 45, l' = 37,
-  mu0 = 30, S = 64, R = 3): rows 12-14 field terms
-  (2l+1) + (2l'+2) + (2*mu0 + S(R+1) + R + 2) = 91 + 76 + 321 = 488 units of
+  CORRECTED 2026-10-20 per referee flag B to match params.rs, which admits
+  R <= 2 only — referee R3: at R=3 the CR-only total is 2^-119.98 > 2^-120):
+  the schedule window is R <= 2 at every n <= 33 (MAX_LOG_LEN = 33, l <= 41;
+  `params_for_log_len` rejects n > 33 loudly). Derivation at the worst
+  envelope corner (l = 41, l' = 33, dims [(25,8),(20,5),(15,5)] so
+  mu0 = 60, S = 64, R = 2): rows 12-14 field terms
+  (2l+1) + (2l'+2) + (2*mu0 + S(R+1) + R + 2) = 83 + 68 + 316 = 467 units of
   2^-256 <= 2^-247.1, NEGLIGIBLE; row 15 RS proximity (R+1)*4^-S =
-  4*2^-128 = 2^-126, PROVEN; row 15 Merkle CR-only union (R+1)*S*2^-128 =
-  256*2^-128 = exactly 2^-120 (<= the bar; margin at R <= 2 with 192 rows =
-  2^-120.4); ROM framing union over (R+1)*S*(mu+2) <= 4*64*32 = 8192 digest
-  equations <= 2^-243, NEGLIGIBLE. R = 4 is OUTSIDE the window
-  (5*64 = 320 > 256) and `admissible_schedules` filters it; n >= 39 is
-  rejected loudly by `params_for_log_len` (R >= 4 forced there). This covers
-  the C3 geometry at the CURRENT marith widths (n = 33 measured by the core
-  lead's vs_profile) and the post-slimming target (n ~= 22).
+  3*2^-128, PROVEN; row 15 Merkle CR-only union (R+1)*S*2^-128 =
+  192*2^-128 = 2^-120.42 <= the bar; ROM framing union over
+  (R+1)*S*(mu+2) <= 3*64*27 = 5,184 digest equations <= 2^-243, NEGLIGIBLE.
+  R = 3 is OUTSIDE the window (4*64 = 256 > 256-budget at the S-linear
+  Merkle term alone) and `admissible_schedules` filters it; n >= 34 is
+  rejected loudly by `params_for_log_len`. This covers the C3 geometry at
+  the CURRENT marith widths (n = 26 measured: dims [(20,6),(15,5)], R = 1)
+  and the post-slimming target (n ~= 22).
 - Design consequence (implementation contract, pcs-design addendum pending):
   folded tables at levels >= 1 become F256-valued (folds at F256 coordinates)
   and are committed as F128 PAIRS (component-split; each F256 entry = two F128
@@ -346,21 +358,28 @@ envelope shape log_t = n = 20 (T = 2^20 virtual):
 | TwistTape (S1v,S1c,S1t,S2a',S2b',S3,S4v,S4c,S5,S6',S7) | 11 | cubes ≤ n+13, deg ≤ 4 | ≤ 11·33·4 = 1452 |
 | Tape-scan link (a=1,d=1,p=1) | I2 + I3 + I1×2 | 4 × (1+n)×3 | 252 |
 | — ∆⋆ + nonempty + bitbind | 2 + 2 + 2 | (1+n)×4, 2(1+n), (1+n)×2 | 168 + 84 + 84 |
-| State tape | 1 (prefix-XOR) + 33 exact unit claims | n × 1 | 20 |
+| State tape | 1 (prefix-XOR) + 33 exact unit claims + (a_rom+33) exact M0 row-0 claims | n × 1 | 20 |
 | RouterShift | 1 | (21+n) × 4 | 164 |
 | RouterStore | 1 | (12+n) × 6 | 192 |
 | Shout (5 Φ point-instances) | 5 | (a_rom+n) × 5, a_rom ≤ 16 | ≤ 900 |
 
-Field-term total ≤ ~6.3·2^10 units of 2^-256 ≈ **2^-243.4. NEGLIGIBLE.**
+Field-term total: the rows above sum to 624+552+276+234+940+552+348+376+
+1452+252+168+84+84+20+164+192+900 = **7,218 units of 2^-256 ≈ 2^-243.2.
+NEGLIGIBLE.** (Referee flag A corrected 2026-10-20: the table previously
+claimed "~6.3·2^10 ≈ 2^-243.4", a 12% understatement of its own rows; the
+total below is unaffected — both are ~123 bits below the binding term.)
+The M0 row-0 StateIn claims add NO field term (exact, verifier-folded;
+they ride PCS rows 12–15 like every stage claim).
 RAM0 Î and ROM openings ride the PCS rows (15) against the preprocess keys;
 the tape's final-memory fold, the state tape's (halted, retired) telescope,
-D1–D4 and the scan's telescoping read/write are EXACT (verifier-side folds).
+the M0 row-0 entry binding, D1–D4 and the scan's telescoping read/write are
+EXACT (verifier-side folds).
 FS multiplier (≤ N_ch ≲ 2^10 draws) multiplies only the field rows at the
 2^256 scale (absorbed; D6 treatment note above); the field-INDEPENDENT row-15
 terms carry the standard additive QROM constant already enumerated.
 
 **FLIP TOTAL (unchanged by the recompute, now derived from landed parameters):
-field rows ≤ 2^-243.4 + PCS stack ≤ 2^-120.98 (CR-only framing, the binding
+field rows ≤ 2^-243.2 + PCS stack ≤ 2^-120.98 (CR-only framing, the binding
 derivation of the D6 pcs confirmation above; ROM framing ~2^-126.9) =**
 **≤ 2^-120.98 ≤ 2^-120. security_bits = 120 from the flip commit.**
 Rows 1–3 (VS at layout v2, r = log q + log m = 20+14 = 34): 3·34/2^256 ≈
