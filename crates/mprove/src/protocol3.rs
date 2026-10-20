@@ -594,8 +594,7 @@ pub fn verify_vs(
     // x is uniform across instances: the verifier holds ONE row (the old
     // per-instance x_rows table was O(T·m) — 549 GiB at T=2^20).
     absorb_vs_statement(ts, a_rom, log_t, input32);
-    virtual_spartan_verify(&dual, &seg, ts, &x, proof)
-        .map_err(|e| format!("vs verify: {e:?}"))
+    virtual_spartan_verify(&dual, &seg, ts, &x, proof).map_err(|e| format!("vs verify: {e:?}"))
 }
 
 /// Record the VS claims in the ledger with their consuming stages.

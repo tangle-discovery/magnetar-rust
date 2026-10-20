@@ -457,12 +457,17 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     let ry = sv2.challenges.clone();
     let e2 = sv2.running_claim();
     let rcol = &ry[1..];
+    // Shared eq tables: the six matrix MLEs fold at TWO row points (bin,
+    // fld) and ONE column point — build the 2^log tables once instead of
+    // per matrix (the per-matrix rebuilds were the dominant VS verify term).
+    let er: [Vec<F256>; 2] = [mpoly::eq_table256(&rrow[0]), mpoly::eq_table256(&rrow[1])];
+    let ec = mpoly::eq_table256(&ry);
     let mut matf = F256::ZERO;
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
         let rt = t as usize;
         for (mi, which) in MATS.iter().enumerate() {
-            matf = matf + alpha[rt][mi] * rel.base.eval_m(*which, &rrow[rt], &ry);
+            matf = matf + alpha[rt][mi] * rel.base.mat(*which).eval256_with(&er[rt], &ec);
         }
     }
     // eq(1)-style reconstruction of z_fold(ry). x is uniform across the q

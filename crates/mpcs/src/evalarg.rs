@@ -416,7 +416,6 @@ pub fn verify(
     proof: &LigeritoProof,
     tr: &mut Transcript,
 ) -> bool {
-    let _tent = std::time::Instant::now();
     if params.validate().is_err() {
         return false;
     }
@@ -440,15 +439,10 @@ pub fn verify(
         tr.absorb_bytes(dom::PCS, &proof.roots[0]);
     }
     let s0 = query_count(params, 0);
-    let _tq = std::time::Instant::now();
     let q0 = match sample_queries_capped(tr, 4usize << mu0, s0) {
         Some(q) => q,
         None => return false,
     };
-    if std::env::var("MAGNETAR_TIMING").is_ok() {
-        eprintln!("[vprof]   lig L0 queries {:?}", _tq.elapsed());
-    }
-    let _tr0 = std::time::Instant::now();
     if proof.rows[0].len() != s0 || proof.paths[0].len() != s0 {
         return false;
     }
@@ -464,9 +458,6 @@ pub fn verify(
     }
     let alpha0 = tr.challenge_field256(dom::PCS);
     let lambda = tr.challenge_field256(dom::PCS);
-    if std::env::var("MAGNETAR_TIMING").is_ok() {
-        eprintln!("[vprof]   lig L0 rows+merkle {:?}", _tr0.elapsed());
-    }
 
     // The verifier's g-table is held IMPLICITLY: the eq part folds in
     // closed form (eq_points256 at the challenge point) and each level's
@@ -492,13 +483,9 @@ pub fn verify(
     let eqfold = eq_table256(&r[..nu0 as usize]);
     let enforced0 = enforced_from_rows(&proof.rows[0], &eqfold, alpha0);
     let mut claim = lambda.mul(v).add(enforced0);
-    if std::env::var("MAGNETAR_TIMING").is_ok() {
-        eprintln!("[vprof]   lig L0 setup (mu0={mu0} nq={}) {:?}", q0.len(), _tent.elapsed());
-    }
 
     let mut round_idx = 0usize;
     let mut challenges: Vec<F256> = Vec::new();
-    let _tlv = std::time::Instant::now();
     for i in 1..=rr {
         let (mui, nui) = dims[i];
         for _ in 0..nui {
@@ -571,23 +558,11 @@ pub fn verify(
         challenges.push(c);
         claim = round_eval(&rp, c);
     }
-    if std::env::var("MAGNETAR_TIMING").is_ok() {
-        eprintln!("[vprof]   lig level-loop+final {:?}", _tlv.elapsed());
-    }
     // Terminal: w * g == last round value at the last challenge, with the
     // verifier's g evaluated in closed form (no materialized 2^mu0 table).
     let mut g_final = lambda.mul(eq_points256(&r[nu0 as usize..], &challenges));
-    let _tgf = std::time::Instant::now();
     for lvl in &lag_levels {
-        let _t1 = std::time::Instant::now();
-        let s = lag_level_sum(lvl, &challenges[lvl.m..]);
-        if std::env::var("MAGNETAR_TIMING").is_ok() {
-            eprintln!("[vprof]   lig lag_level_sum k={} t={} {:?}", lvl.k, lvl.xs.len(), _t1.elapsed());
-        }
-        g_final = g_final.add(s);
-    }
-    if std::env::var("MAGNETAR_TIMING").is_ok() {
-        eprintln!("[vprof]   lig terminal total {:?}", _tgf.elapsed());
+        g_final = g_final.add(lag_level_sum(lvl, &challenges[lvl.m..]));
     }
     proof.w.mul(g_final) == claim
 }
@@ -673,18 +648,28 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
     let n_hi = build_numer(&a_hi);
     // Evaluate N_lo, N_hi, G on V_k: additive FFT when the coefficient
     // vector fits the domain, per-point Horner otherwise (tiny k edge).
+    // The three evaluations are independent pure functions — run them on
+    // their own threads (identical results for any thread count).
     let pts = crate::rs::pts_cached(lvl.k as u32);
-    let (nlo_vals, nhi_vals, g_vals): (Vec<K>, Vec<K>, Vec<K>);
     let clen = (s + 1).next_power_of_two().max(2);
+    let (nlo_vals, nhi_vals, g_vals): (Vec<K>, Vec<K>, Vec<K>);
     if clen <= (1usize << lvl.k) {
         let pad = |p: &[K]| -> Vec<K> {
             let mut v = vec![K::ZERO; clen];
             v[..p.len()].copy_from_slice(p);
             v
         };
-        g_vals = crate::rs::eval_subspace(&pad(&g_poly), lvl.k as u32);
-        nlo_vals = crate::rs::eval_subspace(&pad(&n_lo), lvl.k as u32);
-        nhi_vals = crate::rs::eval_subspace(&pad(&n_hi), lvl.k as u32);
+        let gp = pad(&g_poly);
+        let lp = pad(&n_lo);
+        let hp = pad(&n_hi);
+        let dom = lvl.k as u32;
+        let (a, b, c) = std::thread::scope(|sc| {
+            let hg = sc.spawn(|| crate::rs::eval_subspace(&gp, dom));
+            let hl = sc.spawn(|| crate::rs::eval_subspace(&lp, dom));
+            let hh = sc.spawn(|| crate::rs::eval_subspace(&hp, dom));
+            (hg.join().expect("fft G"), hl.join().expect("fft Nlo"), hh.join().expect("fft Nhi"))
+        });
+        (nlo_vals, nhi_vals, g_vals) = (b, c, a);
     } else {
         let horner = |p: &[K], x: K| -> K {
             let mut acc = K::ZERO;
@@ -711,23 +696,18 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
         ginv[b] = prods[b].mul(runinv);
         runinv = runinv.mul(g_vals[b]);
     }
-    // Sum eq(b, c) * Psi(p_b) over the level's cube.
-    let eqt = eq_table256(c);
-    let mut lo = K::ZERO;
-    let mut hi = K::ZERO;
-    for b in 0..eqt.len() {
-        let psi_lo = nlo_vals[b].mul(ginv[b]);
-        let psi_hi = nhi_vals[b].mul(ginv[b]);
-        let e = eqt[b];
-        // (e.lo + tau*e.hi) * (psi_lo + tau*psi_hi) with tau^2 = tau + MU.
-        let t0 = e.lo.mul(psi_lo);
-        let t3 = e.hi.mul(psi_hi);
-        let t1 = e.lo.mul(psi_hi);
-        let t2 = e.hi.mul(psi_lo);
-        lo = lo.add(t0).add(t3.mul(mfield::tower256::MU));
-        hi = hi.add(t1).add(t2).add(t3);
-    }
-    acc.add(F256 { lo, hi })
+    // Sum eq(b, c) * Psi(p_b) over the level's cube: build Psi as one F256
+    // table (lo | hi) and FOLD it at c (2^k F256 muls total) — cheaper than
+    // an explicit eq table plus per-entry products, and identical by the
+    // MLE definition.
+    let mut psi: Vec<F256> = g_vals
+        .iter()
+        .zip(nlo_vals.iter().zip(nhi_vals.iter()))
+        .zip(ginv.iter())
+        .map(|((&_gv, (&nl, &nh)), &gi)| F256 { lo: nl.mul(gi), hi: nh.mul(gi) })
+        .collect();
+    mpoly::mle_bind_all256(&mut psi, c);
+    acc.add(psi[0])
 }
 
 fn rows_to_bytes(row: &[K]) -> Vec<u8> {
