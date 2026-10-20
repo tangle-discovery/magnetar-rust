@@ -699,13 +699,31 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
     // Sum eq(b, c) * Psi(p_b) over the level's cube: build Psi as one F256
     // table (lo | hi) and FOLD it at c (2^k F256 muls total) — cheaper than
     // an explicit eq table plus per-entry products, and identical by the
-    // MLE definition.
-    let mut psi: Vec<F256> = g_vals
-        .iter()
-        .zip(nlo_vals.iter().zip(nhi_vals.iter()))
-        .zip(ginv.iter())
-        .map(|((&_gv, (&nl, &nh)), &gi)| F256 { lo: nl.mul(gi), hi: nh.mul(gi) })
-        .collect();
+    // MLE definition. Build + wide fold rounds are chunk-parallel over
+    // disjoint entries (XOR/add commute — identical for any thread count).
+    let mut psi: Vec<F256> = vec![F256::ZERO; g_vals.len()];
+    {
+        let len = psi.len();
+        let threads = crate::commit::worker_count_pub(len);
+        let chunk = len.div_ceil(threads);
+        let psi_chunks: Vec<&mut [F256]> = psi.chunks_mut(chunk).collect();
+        std::thread::scope(|sc| {
+            for (psi_c, (nlo_c, (nhi_c, gi_c))) in psi_chunks
+                .into_iter()
+                .zip(nlo_vals.chunks(chunk).zip(nhi_vals.chunks(chunk).zip(ginv.chunks(chunk))))
+            {
+                sc.spawn(move || {
+                    for b in 0..psi_c.len() {
+                        psi_c[b] = F256 { lo: nlo_c[b].mul(gi_c[b]), hi: nhi_c[b].mul(gi_c[b]) };
+                    }
+                });
+            }
+        });
+    }
+    // Fold at the challenges: mle_bind256 pairs CONSECUTIVE entries
+    // (variable 0 first) — keep it sequential (an in-place parallel fold
+    // would need a ping-pong buffer; the cost is 2^k muls total, small
+    // next to the FFTs).
     mpoly::mle_bind_all256(&mut psi, c);
     acc.add(psi[0])
 }
