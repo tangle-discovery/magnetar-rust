@@ -239,6 +239,20 @@ pub(crate) fn tmark_seq(label: &str, s: usize) {
     tmark(&format!("{label}[{s}]"));
 }
 
+/// Peak-RSS mark (this run's speed program): MAGNETAR_RSS=1 prints the
+/// process VmHWM at the call site. Zero cost when unset.
+pub(crate) fn rmark(label: &str) {
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let hwm = status
+            .lines()
+            .find(|l| l.starts_with("VmHWM:"))
+            .and_then(|l| l.split_whitespace().nth(1).map(|s| s.to_string()))
+            .unwrap_or_default();
+        eprintln!("[c3-rss] {:>16} VmHWM {} KiB", label, hwm);
+    }
+}
+
 /// Full proving pipeline over the real engine.
 pub fn prove_c3(
     prog: &mvm::elf::Program,

@@ -897,6 +897,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S1");
+        crate::c3::rmark("tp:S1");
     }
     // ---- S1c: CL is the carry chain of OFF + len over (u, i:5, i':5) ----
     // successor-deltas keep every factor public or committed:
@@ -930,6 +931,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S1");
+        crate::c3::rmark("tp:S1");
     }
     // ---- S1t: LF5 ties to the trace tape segment over (u, i:5, c:alloc) ----
     //   [c = 64+i]*(Tape(u,c) + LF5(u,i)) + [i>=4, c=0]*LF5(u,i) == 0
@@ -958,6 +960,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S1");
+        crate::c3::rmark("tp:S1");
     }
     // ---- S2a': coverage count — eq(q)·(Σ_{u,j} WPJ + valCNT(q)) = 0 over
     // (u,j,q,c:cbits). ALL-BASE: [eq_q, WPJ(u,j,q), d0(c)] +
@@ -1003,6 +1006,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S2");
+        crate::c3::rmark("tp:S2");
     }
     // ---- S2b': FCNT = want — eq(q)·(valCNT(q) + want(q)) = 0 over (q, c) —
     // ALL-BASE: [eq_q, pow2(c), CNT(q,c)] + [eq_q, d0(c), want(q)] — pins the
@@ -1036,6 +1040,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S2");
+        crate::c3::rmark("tp:S2");
     }
     // ---- S3: WPJ·(Q8 + PB8) = 0 over (u,j,q,b) ----
     {
@@ -1083,6 +1088,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S3");
+        crate::c3::rmark("tp:S3");
     }
     // ---- S4v: routing value identity over (u, j:3, q, i:5) ----
     //   eq_(u,j,q)*WPJ*(Field(q) + Field(j) + valOFF(u) + valCJ(u,j)) = 0
@@ -1139,6 +1145,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S4");
+        crate::c3::rmark("tp:S4");
     }
     // ---- S4c: CJ is the carry chain of OFF(u) + j over (u, j:3, i:5, i':5) ----
     // same successor-delta pattern as S1c with the 3-bit j operand public.
@@ -1172,6 +1179,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S4");
+        crate::c3::rmark("tp:S4");
     }
     // ---- S5: WPJ·(1 + LT(j, len_bits(u))) = 0 over (u,j,q,l) ----
     // len bits come from the W tape segment (cols 64..68 of the alloc).
@@ -1218,6 +1226,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S5");
+        crate::c3::rmark("tp:S5");
     }
     let _ = tape_alloc_vars;
     // ---- S6': LH boolean, one-hot, tied to LF5 over (u, l:4, i:5); eq over u ----
@@ -1256,6 +1265,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S6");
+        crate::c3::rmark("tp:S6");
     }
 
     // ---- S7: 64-bit wrapper ties over (u, i:6) — valOFFW = valOFF and
@@ -1291,6 +1301,7 @@ pub fn prove_tape(
         scs.push(scf);
         claims.extend(cls);
         crate::c3::tmark("tp:S7");
+        crate::c3::rmark("tp:S7");
     }
     // ---- D1: Q8 = public output at a random point ----
     {

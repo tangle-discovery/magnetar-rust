@@ -301,6 +301,7 @@ pub fn prove_compact(
     let tt: Vec<F256> = (0..=deg).map(|t| F256::from_k(K::from_u64(t as u64))).collect();
     let mut rounds: Vec<Vec<F256>> = Vec::with_capacity(num_vars);
     let nthreads = threads.max(1);
+    let round_marks = std::env::var("MAGNETAR_ROUND_TIMING").is_ok();
     for r in 0..num_vars {
         let half = 1usize << (num_vars - r - 1);
         let mut evals = vec![F256::ZERO; deg + 1];
@@ -308,6 +309,7 @@ pub fn prove_compact(
             // final round already consumed everything
             break;
         }
+        let rt0 = std::time::Instant::now();
         // fixed-boundary chunked partials, XOR-reduced in chunk order
         // (nchunks = 1 reproduces the serial order exactly)
         let nchunks = nthreads.min(half);
@@ -390,6 +392,12 @@ pub fn prove_compact(
         }
         let rp = vandermonde_pub(&evals);
         rounds.push(rp.clone());
+        if round_marks && half >= 1 << 14 {
+            eprintln!(
+                "[sc-round] r={r} half={half} {:.3}s",
+                rt0.elapsed().as_secs_f64()
+            );
+        }
         let c = ts.challenge_field256(dom);
         for p in products.iter_mut() {
             for f in p.iter_mut() {
