@@ -3,7 +3,8 @@
 //! witness W to per-segment virtual evaluation claims.
 
 use crate::r1cs::MATS;
-use crate::simd::{fold_instances_bits, SimdR1cs};
+use crate::simd::SimdR1cs;
+use crate::zbits::{fold_segment_w, materialize_z_rows, WitnessBits};
 use crate::{dom, ChallengeSource, ScBridge, SegmentLayout, SpartanError, VirtualClaim};
 use mfield::tower256::F256;
 use mfield::K;
@@ -80,12 +81,12 @@ pub struct VirtualProof {
 /// Outer-engine selector: the dense fused engine (default) or the
 /// sparse-outer engine (MAGNETAR_SPARSE_OUTER=1). Both produce
 /// bit-identical round polynomials and terminals.
-enum Eng {
+enum Eng<'a> {
     Dense(R1csEqCheck),
-    Sparse(crate::sparse_outer::SparseOuter),
+    Sparse(crate::sparse_outer::SparseOuter<'a>),
 }
 
-impl Eng {
+impl<'a> Eng<'a> {
     fn round_polynomial(&mut self) -> Vec<F256> {
         match self {
             Eng::Dense(e) => e.round_polynomial(),
@@ -110,8 +111,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     dual: &DualRelations,
     layout: &SegmentLayout,
     ts: &mut S,
-    w_rows: &[Vec<K>],
-    x_rows: &[Vec<K>],
+    w: &WitnessBits,
+    x: &[K],
 ) -> Result<VirtualProof, SpartanError> {
     let s = dual.log_q();
     let log_m = dual.log_m();
@@ -120,15 +121,23 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     if layout.log_cols() != log_m - 1 {
         return Err(SpartanError::BadLayout);
     }
-    // Prover memory envelope: the block-diagonal z-tables materialize
-    // 3 * q * m field elements; above log_q = 16 that exceeds this host's
-    // practical RAM for every landed layout. Clean error instead of an
-    // OOM abort (the layout-slimming work item is what lifts this).
-    if s > 16 {
+    // Prover memory envelope: the z view streams the bit-packed witness
+    // (q * w_vars BITS, not q * m K entries) with bounded per-round chunk
+    // scratch, so the old log_q <= 16 materialization cap is gone; 20
+    // keeps a sanity bound (2^20 * 2^13 bits = 512 MiB packed).
+    if s > 20 {
         return Err(SpartanError::BadShape);
     }
-    // Shared z_u = (w_u, 1, x_u): identical for both relations.
-    let z = dual.bin.z_tables(w_rows, x_rows)?;
+    if w.rows() != (1usize << s) || w.w_vars() != dual.bin.base.w_vars {
+        return Err(SpartanError::BadShape);
+    }
+    if x.len() != dual.bin.base.x_vars {
+        return Err(SpartanError::BadShape);
+    }
+    // Shared z suffix (1, x): uniform across the q instances (the protocol
+    // contract the verifier already relies on), so it is held ONCE and is
+    // a fixed point of every instance fold (char 2: pair(v, v) = v).
+    let suffix = dual.bin.base.one_x_table(x);
     crate::vs_tmark("vs:z_tables");
 
     // Step 1: two outer sum-checks in lockstep.
@@ -138,12 +147,13 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let tau_fld: Vec<F256> = (0..n)
         .map(|_| ts.challenge_field256(dom::VS_TAU_FLD))
         .collect();
-    let mut engines = Vec::new();
+    let mut engines: Vec<Eng> = Vec::new();
     let threads = crate::engine_threads();
-    // Sparse-outer engine DEFAULT (streams z only — ~1.2x prove_vs and
-    // ~6x less peak memory vs the dense block tables; bit-identical
-    // output, pinned by sparse_outer_matches_dense and byte-identical
-    // proofs e2e). MAGNETAR_SPARSE_OUTER=0 opts back to the dense engine.
+    // Sparse-outer engine DEFAULT (streams the lazy z view — no per-instance
+    // tables, ~6x less peak memory than the dense block tables; bit-identical
+    // output, pinned by sparse_outer_matches_dense / sparse_outer_lazy_matches_flat
+    // and byte-identical proofs e2e). MAGNETAR_SPARSE_OUTER=0 opts back to
+    // the dense engine (materializes the q*m z rows — reference path only).
     let sparse_outer = std::env::var("MAGNETAR_SPARSE_OUTER").ok().as_deref() != Some("0");
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
@@ -153,31 +163,9 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             tau_fld.clone()
         };
         if sparse_outer {
-            // parallel flatten over instance rows (fixed boundaries; the
-            // q*m K entries are a pure concatenation — deterministic)
-            let m_row = z.first().map(|r| r.len()).unwrap_or(0);
-            let mut z_flat = vec![K::ZERO; z.len() * m_row];
-            {
-                let threads = crate::engine_threads().min(z.len().max(1));
-                let clen = z.len().div_ceil(threads).max(1);
-                let blocks: Vec<&mut [K]> = z_flat.chunks_mut(clen * m_row).collect();
-                std::thread::scope(|sc| {
-                    let mut hs = Vec::new();
-                    for (bi, blk) in blocks.into_iter().enumerate() {
-                        let src = &z[bi * clen..(bi * clen + blk.len() / m_row.max(1))];
-                        hs.push(sc.spawn(move || {
-                            for (dst, row) in blk.chunks_mut(m_row).zip(src.iter()) {
-                                dst.copy_from_slice(&row[..]);
-                            }
-                        }));
-                    }
-                    for h in hs {
-                        let _ = h.join();
-                    }
-                });
-            }
-            let eng = crate::sparse_outer::SparseOuter::new(
-                z_flat,
+            let eng = crate::sparse_outer::SparseOuter::new_lazy(
+                w,
+                suffix.clone(),
                 &rel.base,
                 dual.log_q(),
                 tau,
@@ -185,7 +173,9 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             .with_threads(threads);
             engines.push(Eng::Sparse(eng));
         } else {
+            let z = materialize_z_rows(w, &suffix, &rel.base);
             let [az, bz, cz] = rel.block_tables(&z);
+            drop(z);
             // Fused R1CS outer engine: the eq factor is held virtually (its
             // bind collapses to a scalar) and each round is one chunked
             // streaming pass — bit-identical round polynomials to the
@@ -242,7 +232,26 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     }
     // Step 4: ONE inner sum-check over the base columns against the shared
     // folded z: h(y) = (sum_{t,M} alpha_{t,M} M_t(rrow_t, y)) * z_fold(rinst, y).
-    let z_fold = fold_instances_bits(&z, &rinst);
+    // z_fold comes from the engine's instance->row boundary cache (the
+    // eq(rinst)-fold of ALL instances over the bits; values identical to
+    // fold_instances_bits over materialized z rows — the suffix is a fold
+    // fixed point).
+    let z_fold = match &mut engines[0] {
+        Eng::Sparse(e) => e.take_folded_z(),
+        Eng::Dense(_) => None,
+    }
+    .unwrap_or_else(|| {
+        // dense path: fold the materialized z (fallback only; block tables
+        // already held it) — recompute from the view for shape parity.
+        let mut v = crate::zbits::ZLazy::new(w, suffix, s);
+        for &r in rinst.iter() {
+            v.bind(r);
+        }
+        v.folded_z()
+    });
+    if let Eng::Sparse(e) = &mut engines[1] {
+        let _ = e.take_folded_z(); // symmetric engine state (same value)
+    }
     let mut m_batch = vec![F256::ZERO; m];
     {
         // the six folded matrices, then the alpha combination parallel over
@@ -289,6 +298,11 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             }
         });
     }
+    // w part of z_fold (the eq(rinst)-fold of the witness bits) — take it
+    // before z_fold moves into the inner engine (it is the vW claim input).
+    let w_fold: Vec<F256> = (0..dual.bin.base.w_vars)
+        .map(|j| z_fold[2 * j])
+        .collect();
     let mut eng = SumcheckBuilder::new256(vec![vec![m_batch, z_fold]])
         .with_threads(threads);
     crate::vs_tmark("vs:minner_prep");
@@ -302,40 +316,37 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         ry.push(r);
     }
     let rcol = &ry[1..];
-    // vW = W_MLE(rinst, rcol).
-    let w_fold = fold_instances_bits(w_rows, &rinst);
+    // vW = W_MLE(rinst, rcol) from the pre-extracted w part of z_fold.
     let v_w = fold_table256(&w_fold, rcol);
     crate::vs_tmark("vs:vw");
-    // Step 6: per-segment values v_i = W_i_MLE(rinst, r_i).
+    // Step 6: per-segment values v_i = W_i_MLE(rinst, r_i), streamed from
+    // the bit-packed witness (each segment's columns are one contiguous
+    // bit window per instance; masked-XOR eq folds — deterministic).
     let q = 1usize << s;
     let mut v_seg = vec![F256::ZERO; layout.segments.len()];
     {
         // segments are independent — parallel over segments (disjoint
-        // outputs; each v_seg[i] is a pure function of w_rows)
+        // outputs; each v_seg[i] is a pure function of the witness bits)
         let segs: Vec<(usize, &crate::Segment)> = layout
             .segments
             .iter()
             .enumerate()
             .filter(|(_, seg)| !seg.padding)
             .collect();
+        let eqw = eq_table256(&rinst);
+        debug_assert_eq!(eqw.len(), q);
         let threads = crate::engine_threads().min(segs.len().max(1));
         let clen = segs.len().div_ceil(threads).max(1);
         let v_out = std::sync::Mutex::new(&mut v_seg);
-        let rinst_ref = &rinst;
         std::thread::scope(|sc| {
             let mut handles = Vec::new();
             for chunk in segs.chunks(clen) {
                 let v_out = &v_out;
+                let eqw = &eqw;
                 handles.push(sc.spawn(move || {
                     for (i, seg) in chunk {
-                        let mut local_rows: Vec<Vec<K>> = Vec::with_capacity(q);
-                        for u in 0..q {
-                            let row: Vec<K> = (0..(1usize << seg.log_len))
-                                .map(|l| w_rows[u][l | ((seg.suffix as usize) << seg.log_len)])
-                                .collect();
-                            local_rows.push(row);
-                        }
-                        let seg_fold = fold_instances_bits(&local_rows, rinst_ref);
+                        let col0 = layout.column(*i, 0);
+                        let seg_fold = fold_segment_w(w, eqw, seg.log_len, col0);
                         let v = fold_table256(&seg_fold, &rcol[..seg.log_len]);
                         v_out.lock().unwrap()[*i] = v;
                     }
@@ -672,7 +683,8 @@ mod tests {
             inner: XorShift::new(42),
             log: Vec::new(),
         };
-        let pf = virtual_spartan_prove(&dual, &layout, &mut rec, &w_rows, &x_rows).unwrap();
+        let w_bits = crate::WitnessBits::from_k_rows(&w_rows, dual.bin.base.w_vars);
+        let pf = virtual_spartan_prove(&dual, &layout, &mut rec, &w_bits, &x_rows[0]).unwrap();
         let mut ts2 = XorShift::new(42);
         let claims = virtual_spartan_verify(&dual, &layout, &mut ts2, &x_rows[0], &pf).unwrap();
         assert_eq!(claims.len(), 2);
@@ -731,7 +743,8 @@ mod tests {
     fn virtual_tamper() {
         let (dual, w_rows, x_rows, layout) = dual_system(2, 77);
         let mut ts = XorShift::new(5);
-        let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+        let w_bits = crate::WitnessBits::from_k_rows(&w_rows, dual.bin.base.w_vars);
+        let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_bits, &x_rows[0]).unwrap();
         let d = F256 {
             lo: F(0xabcd_ef01_2345_6789_fedc_ba98_7654_3210),
             hi: F(0x0123_4567_89ab_cdef_fedc_ba98_7654_3210),
@@ -790,7 +803,8 @@ mod tests {
         w_rows[1][70] = w_rows[1][70] + F::ONE;
         assert!(!dual.sat(&w_rows, &x_rows));
         let mut ts = XorShift::new(13);
-        let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+        let w_bits = crate::WitnessBits::from_k_rows(&w_rows, dual.bin.base.w_vars);
+        let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_bits, &x_rows[0]).unwrap();
         let mut ts = XorShift::new(13);
         assert!(virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows[0], &pf).is_err());
     }
@@ -816,8 +830,9 @@ mod tests {
         .unwrap();
         assert_eq!(bad.log_cols(), 7); // != log_m - 1 = 9
         let mut ts = XorShift::new(1);
+        let w_bits = crate::WitnessBits::from_k_rows(&w_rows, dual.bin.base.w_vars);
         assert_eq!(
-            virtual_spartan_prove(&dual, &bad, &mut ts, &w_rows, &x_rows).unwrap_err(),
+            virtual_spartan_prove(&dual, &bad, &mut ts, &w_bits, &x_rows[0]).unwrap_err(),
             SpartanError::BadLayout
         );
         let _ = rand_k(&mut XorShift::new(0));
@@ -844,7 +859,8 @@ mod prop_tests {
             assert!(dual.sat(&w_rows, &x_rows));
             let seed = 91 + it;
             let mut ts = XorShift::new(seed);
-            let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+            let w_bits = crate::WitnessBits::from_k_rows(&w_rows, dual.bin.base.w_vars);
+            let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_bits, &x_rows[0]).unwrap();
             let mut rng = XorShift::new(7000 + it);
             let delta = F256 {
                 lo: F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)) + F::ONE,

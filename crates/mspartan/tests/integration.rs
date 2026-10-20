@@ -302,7 +302,8 @@ fn virtual_public_roundtrip() {
     ])
     .unwrap();
     let mut ts = TsXor::new(3);
-    let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+    let w_bits = mspartan::WitnessBits::from_k_rows(&w_rows, dual.bin.base.w_vars);
+    let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_bits, &x_rows[0]).unwrap();
     let mut ts = TsXor::new(3);
     let claims = virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows[0], &pf).unwrap();
     assert_eq!(claims.len(), 5);

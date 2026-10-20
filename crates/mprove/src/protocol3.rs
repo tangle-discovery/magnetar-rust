@@ -448,19 +448,6 @@ pub fn segment_layout_from(layout: &Layout) -> Result<SegmentLayout, String> {
 }
 
 /// Trace bits -> K-valued witness rows (one per instance, padded to w_vars).
-fn witness_rows(w_bits: &[Vec<u8>], w_vars: usize) -> Vec<Vec<K>> {
-    w_bits
-        .iter()
-        .map(|r| {
-            let mut w = vec![K::ZERO; w_vars];
-            for (j, &b) in r.iter().enumerate() {
-                w[j] = K((b & 1) as u128);
-            }
-            w
-        })
-        .collect()
-}
-
 /// The public x row: 256 input bits, zero-padded to x_vars (= w_vars - 1).
 fn x_row(input32: &[u8; 32], x_vars: usize) -> Vec<K> {
     let mut x = vec![K::ZERO; x_vars];
@@ -508,11 +495,17 @@ pub fn build_dual_relation(a_rom: u32, log_t: u32) -> Result<(DualRelations, Seg
 }
 
 /// Everything the prover needs for the VS stage over a real execution.
+// [vs-ztables note] w_rows changed type Vec<Vec<K>> -> mspartan::WitnessBits
+// (bit-packed, 1 bit/column; the K-per-bit rows were 4-8 GiB at T=2^16) and
+// x_rows (q copies of ONE row) -> the single public row `x`. The field
+// NAME `w_rows` is kept: downstream consumers (c3/memstages/pcs/stage-bench)
+// use `sys.w_rows.iter().map(|r| r.iter().map(|k| (k.0 & 1) as u8))`, which
+// WitnessBits's row/entry iterators reproduce (K 0/1 per entry).
 pub struct VsSystem {
     pub dual: DualRelations,
     pub seg: SegmentLayout,
-    pub w_rows: Vec<Vec<K>>,
-    pub x_rows: Vec<Vec<K>>,
+    pub w_rows: mspartan::WitnessBits,
+    pub x: Vec<K>,
     pub log_t: u32,
     pub a_rom: u32,
     /// Honest stub markers carried into the ledger page: what this subset
@@ -534,14 +527,17 @@ pub fn build_vs(
     let log_t = dual_sys.log_t;
     let a_rom = dual_sys.layout.a_rom;
     let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;
-    let w_rows = witness_rows(&dual_sys.w_bits, w_vars as usize);
+    // Pack the trace bits once (u8/bit -> 1 bit) and drop the DualSystem:
+    // peak here was w_bits + K-valued w_rows + q copies of x (~8.7 GiB at
+    // T=2^16, m=8192); now it is the packed bits + one x row.
+    let w_rows = mspartan::WitnessBits::from_bits(&dual_sys.w_bits, w_vars as usize);
+    drop(dual_sys);
     let x = x_row(input, w_vars as usize - 1);
-    let x_rows = vec![x; 1usize << log_t];
     Ok(VsSystem {
         dual,
         seg,
         w_rows,
-        x_rows,
+        x,
         log_t,
         a_rom,
         stubs: VS_STUBS.iter().copied().collect(),
@@ -563,7 +559,7 @@ pub fn prove_vs(
     ts: &mut Transcript,
 ) -> Result<(VirtualProof, Vec<VirtualClaim>), String> {
     absorb_vs_statement(ts, sys.a_rom, sys.log_t, input32);
-    let proof = virtual_spartan_prove(&sys.dual, &sys.seg, ts, &sys.w_rows, &sys.x_rows)
+    let proof = virtual_spartan_prove(&sys.dual, &sys.seg, ts, &sys.w_rows, &sys.x)
         .map_err(|e| format!("vs prove: {e:?}"))?;
     let claims = sys_claims(&sys.seg, &proof);
     Ok((proof, claims))
