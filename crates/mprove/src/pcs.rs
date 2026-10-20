@@ -1142,3 +1142,53 @@ pub fn pcs_wire_len(
     sr.take(lig_len).map_err(|e| e.to_string())?;
     Ok(sr.pos)
 }
+
+#[cfg(test)]
+mod params_declaration_tests {
+    /// The manifest's declared parameters must equal the engine constants,
+    /// and the declared (queries, rate) must reach 120 provable bits by the
+    /// section 6.1 bound — the same computation the re-pinned check does
+    /// from magnetar.json.
+    #[test]
+    fn magnetar_json_parameters_match_engine() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../magnetar.json");
+        let txt = std::fs::read_to_string(&path).expect("magnetar.json readable");
+        // minimal extraction of the two numbers we pin
+        let q: usize = {
+            let i = txt.find("\"queries\":").expect("parameters.queries") + 11;
+            let rest = &txt[i..];
+            let j = rest.find(',').unwrap_or(rest.len());
+            rest[..j].trim().parse().expect("queries is an integer")
+        };
+        let rate: f64 = {
+            let i = txt.find("\"rate\":").expect("parameters.rate") + 8;
+            let rest = &txt[i..];
+            let j = rest.find(|c: char| c == '\n' || c == '}').unwrap_or(rest.len());
+            rest[..j].trim().trim_end_matches(',').parse().expect("rate is a number")
+        };
+        assert_eq!(
+            q,
+            mpcs::params::QUERIES,
+            "magnetar.json parameters.queries must equal the engine QUERIES"
+        );
+        let declared_inv_rate = 1.0 / rate;
+        assert!(
+            (declared_inv_rate - (1u64 << mpcs::params::LOG_INV_RATE) as f64).abs() < 1e-9,
+            "magnetar.json parameters.rate {rate} must equal the engine rate 2^-{}",
+            mpcs::params::LOG_INV_RATE
+        );
+        let bits = mpcs::params::provable_bits(q, mpcs::params::LOG_INV_RATE);
+        assert!(
+            bits >= 120.0,
+            "declared parameters give only {bits:.2} provable bits (< 120)"
+        );
+        // and the union over the 9-partial-level envelope clears 2^-120
+        let units = mpcs::params::rs_proximity_units(
+            mpcs::params::MAX_PARTIAL_LEVELS,
+            q,
+            mpcs::params::LOG_INV_RATE,
+        );
+        assert!(units <= 256.0, "row-15 union {units:.1} units of 2^-128 exceeds the budget");
+    }
+}

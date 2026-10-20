@@ -165,29 +165,44 @@ telescope, the M0 row-0 entry binding — pc = vk.entry_micro_pc, halted=0,
 retired=0, values from the vk —, D1–D4, scan telescoping) carry NO error
 term. RAM0/ROM openings ride the PCS rows against the preprocess keys.
 
-PCS stack (docs/SOUNDNESS.md "D6 pcs confirmation", independent recompute):
-MosaicPCS batch + ring switch + Ligerito evaluation argument at the worst
-registry size ≤ 277/2^256 ≈ 2^-247.9; the field-size-INDEPENDENT row
-(RS proximity/binding queries, (R+1)·4^-S + (R+1)·S·2^-128 at S=64, R≤1)
-gives the CR-only framing 2^-120.99 ≈ the total; ROM framing ~2^-126.9.
-FS multiplier (≤ N_ch ≲ 2^9 draws) multiplies only the field rows at the
-2^256 scale (absorbed); QROM loss is the standard additive constant.
+PCS stack (docs/SOUNDNESS.md "RC10 SECTION-6.1 RECOMPUTE" — the operator
+ruling of 2026-10-20 retired the flip-era (R+1)·4^-S form): MosaicPCS
+batch + ring switch + Ligerito evaluation argument ≤ 277/2^256 ≈ 2^-247.9
+(unchanged); the field-size-INDEPENDENT row — RS proximity queries at the
+paper §6.1 unique-decoding bound, per-query error (1+ρ)/2 — is now the
+binding term: per level ((1+ρ)/2)^S, unioned over the L partial levels of
+the whole proof (G + ROM + RAM0 openings; at most L = 9 at the n ≤ 33
+envelope, L = 3 at the deployed worst, fully-revealed levels contribute
+nothing). LANDED parameters (magnetar.json `parameters`): rate ρ = 1/8,
+S = 149 queries per level ⟹ 123.68 provable bits per level
+(S·log₂(2/(1+ρ)); the pre-rc10 S=64-at-1/4 carried 43.4 under this bound),
+9-level union 180.9·2^-128 = 2^-120.48, deployed worst 2^-120.70. Merkle
+binding in the declared ROM/QROM framing ≤ 2^-243.4 (digest-equation
+union). FS multiplier multiplies only the field rows at the 2^256 scale
+(absorbed); QROM loss is the standard additive constant. DECLARED GAP: the
+CR-only framing ((opened rows)·2^-128) clears 2^-120 only at L = 1
+(2^-120.58); at L = 3 it is 2^-119.82 — see the release notes.
 
-**Total for the C3 pipeline: ≤ 2^-120.98 (conservative CR-only framing).
-`security_bits = 120` from the flip commit onward.** The packed PCS
-geometry at T=2^20 sits inside the referee-tightened envelope (n=26 ≤ 33
-at R≤2) after the layout-v2 slimming (registry total_cols 2^13).
+**Total for the C3 pipeline: ≤ 2^-120.48 at the n ≤ 33 envelope corner
+(2^-120.70 at the deployed worst), ROM framing (the declared model).
+`security_bits = 120`, provable from the declared parameters.** The packed
+PCS geometry at T=2^20 sits inside the referee-tightened envelope
+(n=26 ≤ 33 at R≤2) after the layout-v2 slimming (registry total_cols
+2^13). The verifier DERIVES the bound from the vk-derived LigeritoParams
+and rejects any configuration under 120 provable bits (mprove/pcs.rs
+`check_derived_security`).
 
 ### 3.3 Succinctness and binding
 
 One MosaicPCS commitment (cm_G) and ONE Ligerito evaluation argument per
 proof, binding every segment claim to cm_G through the mosaic batch, the
 ring switch and the eval argument; cm_ROM/cm_RAM0 are preprocess
-commitments in the 155 B key and opened per proof. The verifier never
+commitments in the 155 B key and opened per proof (each opening carries
+its own query rows; three openings per proof in total). The verifier never
 sees the program: it re-derives every relation shape from (a_rom, log T)
 and the vk's machine-config hash, and checks the proof against the key,
 the public input, and the claimed public output. Measured (this run,
-fib at T=2^12): proof 342,924 B, vk 155 B, verify 0.41 s whole-process;
+fib at T=2^12, rate 1/8 S=149): proof 476,012 B, vk 155 B, verify ~35 ms;
 audit-engine growth ratios for reference (1.07× proof per 4× T, verify
 flat 2^12→2^20). C3's own verify scaling is NOT yet polylog — ~3.5× per
 4× T at the last measurement (§8 item 2, fix in flight); the proof-size
