@@ -23,20 +23,30 @@ cm_ROM/cm_RAM0 openings against the preprocess keys.
 `magnetar.json` declares `security_bits: 120` from the landed ledger (§3.2).
 
 Where the release train stands (this run, `magnetar-rust-20261020b`, tagged
-rc3 at 8eb3917, 2026-10-20): **all 15 public workloads preprocess, prove and
+rc6 at 87a7562, 2026-10-20): **all 15 public workloads preprocess, prove and
 verify at `--cycles 4096` inside the gate's 300 s per-prover budget** (root
-rehearsal: total 229.5 s prove, worst guest sha256-merkle-path 128.5 s;
-verify 0.14–0.31 s; selfcheck 13/13 including 17 single-byte flips, tampered
-output and cross-key rejections, proof growth 1.0×, verify time flat). The
-run's engine program landed byte-identically on top of the C3 engine: the
-router's fourth shift kind SRLW (see §3.1), the compact tape sum-check engine
-(pooled factors, sparse-support driver, lazy Tab8 byte tables, O(1) gathers,
-a materialized reference prover pinning bit-identity), lazy BinaryShout
-factors (no materialized per-round tables), a lazy Virtual-Spartan z view
-(bit-packed witness, z never materialized per instance), and a blockwise
-MosaicPCS batch (closed-form h per claim, per-component bound-G tables,
-streamed ring-switch s-vector). Every step was verified proof-byte-identical
-on the same lineage before merge.
+rehearsal: total 278 s prove under load, worst guest sha256-merkle-path
+129.4 s; verify 30–170 ms after the verify-time program; selfcheck 13/13
+including 17 single-byte flips, tampered output and cross-key rejections,
+proof growth 1.0×, verify time flat). The run's engine program landed on top
+of the C3 engine: the router's fourth shift kind SRLW (see §3.1), the
+compact tape sum-check engine (pooled factors, sparse-support driver, lazy
+Tab8 byte tables, O(1) gathers, a materialized reference prover pinning
+bit-identity), lazy BinaryShout factors (no materialized per-round tables),
+a lazy Virtual-Spartan z view (bit-packed witness, z never materialized per
+instance), a blockwise MosaicPCS batch (closed-form h per claim,
+per-component bound-G tables, streamed ring-switch s-vector), a 3.4–5×
+verify-time cut (Ligerito g-table closed form, embedded tower constants,
+tensor-fold MLE, shared eq tables), the vs:outer rate fix (18.9× at T=2^16,
+linear per-doubling restored: G-trick reassociation, bit-domain level-0
+matvecs, CSR union-row iteration), and FOUR fresh-ELF correctness fixes
+(SLTI signed-compare misproof, PASS-row taken-bit violation, halt-exactly-
+at-budget, a_rom=15 mosaic layout — §3.1). Every engine change was verified
+proof-byte-identical on the same lineage before merge (the SLTI fix
+legitimately changes witness bits on negative-immediate rows); sha2 0.11.1
+is vendored and adopted on a measured 1.5× win (§10). A 25-guest fresh-ELF
+battery with an independent RV64I reference model (guests/fresh/) runs
+green end-to-end on every candidate.
 
 Two disclosures the reader must have up front (unchanged from the prior
 lineage, still true):
@@ -98,7 +108,14 @@ prover+verifier side, no VK/mvm change, regression-tested per guest ELF in
 `shift_witness_prop`). The JAL-link constraint gap found and fixed
 2026-10-18 (the link value rides the ROM imm constant through s2's
 out-mux — exact, ROM-authenticated); disclosure history in
-docs/SOUNDNESS.md.
+docs/SOUNDNESS.md. Four further correctness fixes from the fresh-ELF battery
+(2026-10-20): SLTI with a negative immediate was MISPROVEN (the signed
+compare read the x0 register port instead of the sign-extended immediate —
+now uses the raw immediate, witness corrected, regression-gated); PASS rows
+(rd=0 register shifts, FENCE) never set the taken bit (sel.pass/sel.imm/
+taken.bind now satisfied); a guest halting exactly at the cycle budget now
+re-proves at the doubled budget; a_rom=15 programs' mosaic layout search
+now starts at the largest component.
 
 The prior engine (M1 execution audit, 8 Fiat–Shamir replayed cycles) is
 retained only for `flags=0` keys and is NOT shippable: three executed
