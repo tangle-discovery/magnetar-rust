@@ -1,0 +1,5 @@
+guest,point_log2_t,seed_a,cycles_flag,log2_t,retired,preprocess_ms,vk_bytes,prove_ms,prove_kcycles_per_s_padded,prove_kcycles_per_s_retired,proof_bytes,verify_ms_median,verify_ms_min,verify_ms_max,verify_peak_rss_kib,prove_peak_rss_kib,outcome
+verify-scale,12,656,4096,12,3963,12,155,9188,0.4,0.4,454236,43,43,43,14840,557792,ok
+verify-scale,14,2640,16384,14,15867,0,155,27939,0.6,0.6,486756,85,85,85,17452,2096072,ok
+verify-scale,16,10576,65536,16,63483,0,155,98691,0.7,0.6,518980,273,273,273,28216,8223972,ok
+sha256-merkle-path,15,0,4096,15,32651,56,155,123457,0.3,0.3,591888,222,222,222,29416,7005252,ok
