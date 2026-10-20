@@ -379,7 +379,9 @@ pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]
 /// the mhash merkle root.
 #[allow(non_snake_case)]
 pub fn encode_matrix(T: &[K], mu: u32, nu: u32) -> EncodedMatrix {
+    let pt0 = batch_round_t0();
     let columns = chop(T, mu, nu);
+    batch_round_mark(&pt0, "enc:chop");
     let rows_total = 4usize << mu;
     let n_cols = columns.len();
     let mut cols = vec![K::ZERO; n_cols * rows_total];
@@ -405,6 +407,7 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32) -> EncodedMatrix {
             }
         });
     }
+    batch_round_mark(&pt0, "enc:rs_extend");
     let mut leaves = vec![[0u8; 32]; rows_total];
     {
         let threads = worker_count(rows_total);
@@ -431,7 +434,9 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32) -> EncodedMatrix {
             }
         });
     }
+    batch_round_mark(&pt0, "enc:leaves");
     let root = digest_tree_root(&leaves);
+    batch_round_mark(&pt0, "enc:root");
     EncodedMatrix {
         mu,
         nu,
