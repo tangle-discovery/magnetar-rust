@@ -142,9 +142,7 @@ pub(crate) fn eval_subspace(c: &[K], dom: u32) -> Vec<K> {
 }
 
 /// Buffer-carrying core of `eval_subspace`; writes the 2^dom values into
-/// `out`, carving node-local storage from `scratch`. At wide levels the two
-/// recursive halves write disjoint output ranges, so they may run on their
-/// own threads (results identical for any thread count).
+/// `out`, carving node-local storage from `scratch`.
 fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
     let d = c.len().trailing_zeros();
     debug_assert_eq!(out.len(), 1usize << dom);
