@@ -33,7 +33,7 @@ use crate::pcs::{
     pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs, verify_bit_table_claims, verify_pcs,
     PcsProof,
 };
-use crate::protocol3::{build_vs, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
+use crate::protocol3::{build_vs_with_records, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
 use crate::wire::{
     put_u32, ProofReader, ProofWriter, PublicJson, SectionReader, Vk, SECTION_MOSAIC, SECTION_VS,
 };
@@ -105,6 +105,7 @@ fn assemble_claims(
     layout: &marith::layout::Layout,
     log_t: u32,
     a_rom: u32,
+    entry_micro_pc: u32,
     regs_claims: &[StageClaim],
     ram_claims: &[StageClaim],
     ram_proof: &TwistStageProof,
@@ -139,6 +140,34 @@ fn assemble_claims(
             inc_base + a_rom as u64 + *k as u64,
             state_rho,
             *val,
+        ));
+    }
+    // M0 INITIAL-STATE BINDING (EXACT — the designed M0 row of MMEM.md §2.4,
+    // implemented after referee finding 1 @ rc7): row 0 of the trace has
+    // pc = vk.entry_micro_pc, halted = 0, retired = 0. Verifier-folded unit
+    // claims on the StateIn segment at the row-0 cycle point e_0 = 0^log_t —
+    // the verifier derives every value from the vk (never from the proof),
+    // and the mosaic batch pins the committed G's row 0 to them with no
+    // error term (rides PCS rows 12–15). s1's state.bind_* ties StateIn to
+    // the row's own pc/flags segments and the fetch/D3 argument chains rows,
+    // so the execution itself — not just row 0 — starts at the entry point.
+    // This is what makes vk.entry_micro_pc live: any proof whose witness
+    // starts elsewhere (skip-to-halt, wrong/mid entry, computation-skipping
+    // re-entry) fails the batch's round-0 sum check.
+    let si_base = layout.col_base(marith::layout::SegId::StateIn);
+    let zero_pt = vec![0u128; log_t as usize];
+    for i in 0..(a_rom + 33) {
+        let v = if i < a_rom {
+            ((entry_micro_pc as u64 >> i) & 1) as u128
+        } else {
+            0u128 // halted = 0, retired = 0 at row 0
+        };
+        claims.push(col_claim(
+            layout,
+            marith::layout::SegId::StateIn,
+            si_base + i as u64,
+            &zero_pt,
+            v,
         ));
     }
     // shift: Y on ShiftOut; Rs1v direct (zero-source factor); 32 lanes.
@@ -267,9 +296,6 @@ pub fn prove_c3(
     input: &[u8; 32],
     budget: u64,
 ) -> Result<C3Proof, String> {
-    let mut sys = build_vs(prog, input, budget)?;
-    tmark("build_vs");
-    rmark("build_vs");
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     // Floor semantics shared with protocol3::run_guest: double the budget
     // (up to 2^24) until the guest halts; prove at the halting power of two.
@@ -278,6 +304,28 @@ pub fn prove_c3(
             .map_err(|e| format!("guest run: {e}"))?;
     tmark("guest_exec");
     rmark("guest_exec");
+    prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
+}
+
+/// Records-injectable proving core (shared by the honest path above and the
+/// forged-entry regression test). `entry_pc` feeds the M0 row-0 claims: the
+/// honest path passes `exp.entry_micro_pc`. Passing a decoy pc together with
+/// the records of a legal execution started there reproduces EXACTLY the
+/// referee's computation-skipping forgery class (scripts/referee/, finding 1
+/// @ rc7): the witness is internally consistent and proves, and the
+/// verifier must reject it against the honest vk (entry binding).
+#[allow(clippy::too_many_arguments)]
+pub fn prove_c3_with_records(
+    prog: &mvm::elf::Program,
+    exp: &mvm::virt::Expansion,
+    records: Vec<mvm::micro::StepRecord>,
+    out: Vec<u8>,
+    input: &[u8; 32],
+    entry_pc: u32,
+) -> Result<C3Proof, String> {
+    let mut sys = build_vs_with_records(prog, &records, input)?;
+    tmark("build_vs");
+    rmark("build_vs");
     let retired = records
         .iter()
         .find(|r| r.halted)
@@ -488,7 +536,7 @@ pub fn prove_c3(
     let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);
     tmark("store");
     // ---- STAGE 8: Shout ----
-    let rom = mvm::rom::Rom::build(&exp);
+    let rom = mvm::rom::Rom::build(exp);
     let pc_spec = layout
         .segs
         .iter()
@@ -530,6 +578,7 @@ pub fn prove_c3(
         &layout,
         sys.log_t,
         sys.a_rom,
+        entry_pc,
         &regs.claims,
         &ram.claims,
         &ram.proof,
@@ -749,6 +798,12 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     if vk.flags & 1 != 1 {
         return Err("vk is not a Construction 3 key".into());
     }
+    // Semantic vk gate BEFORE any layout/params construction (referee
+    // finding 3 @ rc7): every out-of-range vk field is a clean Err, never
+    // the layout.rs/params.rs asserts — corrupt keys cannot crash the
+    // jailed verifier. Also pins cols_rom/security_bits so those bytes are
+    // live in the key.
+    vk.check_c3()?;
     let p = c3_from_bytes(bytes)?;
     tmark("v_parse");
     if p.log2_t >= 32 || (1u64 << p.log2_t) < p.retired as u64 {
@@ -912,9 +967,9 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     tmark("v_shout");
     // ---- identical claim assembly ----
     let asm = assemble_claims(
-        &layout, log_t, a_rom, &regs_claims, &ram_claims, &ram_proof, log_words, &tape_claims,
-        &state_rho, &state_cols, &sh.r_o, &sh.r_j, &sh.rho, sh.y_claim, sh.rs1v_claim,
-        &sh.hlo_lanes, &sh.hhi_lanes, &st.rho, st.g_claim, st.x_claim, &st.lb,
+        &layout, log_t, a_rom, vk.entry_micro_pc, &regs_claims, &ram_claims, &ram_proof,
+        log_words, &tape_claims, &state_rho, &state_cols, &sh.r_o, &sh.r_j, &sh.rho, sh.y_claim,
+        sh.rs1v_claim, &sh.hlo_lanes, &sh.hhi_lanes, &st.rho, st.g_claim, st.x_claim, &st.lb,
     );
     let mut stage_claims = asm.claims.clone();
     stage_claims.extend(scan_claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
@@ -1053,6 +1108,232 @@ mod tests {
         let last = bad.len() - 3;
         bad[last] ^= 1;
         assert!(verify_c3(&vk, &input, &p.output, &bad).is_err());
+    }
+
+    /// FORGED-ENTRY REGRESSION (referee finding 1 @ rc7 — the demonstrated
+    /// CRITICAL hole; evidence scripts/referee/, report
+    /// pages/magnetar-rust/review/referee.md). The referee patched the
+    /// interpreter's start address in a workspace copy and ran the UNMODIFIED
+    /// C3 prover on fibonacci.elf: a computation-skipping witness starting at
+    /// the emit block (registers at the M0 image, output all zeros) proved
+    /// AND the pristine jailed verifier ACCEPTED it. In-tree equivalent: run
+    /// the same engine from a decoy start micro-pc via
+    /// `run_micro_trace_from` (the records are a fully legal execution of the
+    /// committed ROM from that pc), prove them, and assert the verifier
+    /// REJECTS every such proof against the honest vk — the M0 row-0 StateIn
+    /// claims (pc = vk.entry_micro_pc) now close the class. Variants: the
+    /// referee's emit-block re-entry, mid-entry (entry+1), wrong entry
+    /// (entry+4, the next block head), skip-to-halt (start AT the HALT row).
+    /// Control: the honest proof of the same program/input still verifies.
+    #[test]
+    fn forged_entry_rejected() {
+        let prog = load_fib();
+        let input = [7u8; 32];
+        let exp = mvm::virt::expand(&prog).unwrap();
+        let vk = vk_of(&prog);
+
+        // Control: honest entry proves and verifies.
+        let honest = prove_c3(&prog, &input, 1 << 13).expect("honest prove (control)");
+        let hb = c3_to_bytes(&honest);
+        verify_c3(&vk, &input, &honest.output, &hb).expect("honest verify (control)");
+
+        // The emit block: the referee's exact re-entry point class — the
+        // micro row that first writes the output tape.
+        let (honest_recs, honest_out) = crate::protocol3::run_guest_with_end(
+            &prog,
+            &exp,
+            input,
+            1 << 13,
+        )
+        .unwrap();
+
+        // Prove under catch_unwind: the prover's TEST-BUILD self-check
+        // (prove_pcs "FALSE claim") fires on claim/table mismatches — e.g.
+        // a skip-to-halt start whose row 0 is already halted (the M0 claim
+        // says halted=0). A panic there is also "no proof"; release builds
+        // prove on and the verifier rejects.
+        let prove_or_none = |records, out, entry| {
+            let prev_hook = std::panic::take_hook();
+            std::panic::set_hook(Box::new(|_| {}));
+            let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                prove_c3_with_records(&prog, &exp, records, out, &input, entry)
+            }));
+            std::panic::set_hook(prev_hook);
+            r.ok().and_then(|r| r.ok())
+        };
+
+        // Computation-skipping re-entry (the referee's demonstrated shape):
+        // scan honest micro-pcs from the END backwards for a decoy start
+        // that still halts and emits — an execution that skipped (part of)
+        // the computation and emits register-derived bytes. Prefer one
+        // whose output DIFFERS from the honest output (a proof of a false
+        // statement, like the referee's all-zeros fibonacci output).
+        let mut emit_skips: Vec<(u32, Vec<u8>)> = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        for rec in honest_recs.iter().rev() {
+            if emit_skips.len() >= 3 {
+                break;
+            }
+            if !seen.insert(rec.micro_pc) {
+                continue;
+            }
+            if let Ok((records, out)) =
+                crate::protocol3::run_guest_from_pc(&prog, &exp, input, 1 << 13, rec.micro_pc)
+            {
+                if !out.is_empty()
+                    && records.iter().any(|r| r.halted)
+                    && !emit_skips.iter().any(|(pc, _)| *pc == rec.micro_pc)
+                {
+                    emit_skips.push((rec.micro_pc, out));
+                }
+            }
+        }
+        let preferred = emit_skips
+            .iter()
+            .find(|(_, o)| *o != honest_out)
+            .or_else(|| emit_skips.first());
+        let (emit_pc, emit_out) = preferred
+            .map(|(pc, o)| (*pc, o.clone()))
+            .unwrap_or((honest_recs[honest_recs.len() - 1].micro_pc, honest_out.clone()));
+        eprintln!(
+            "forged_entry[emit-skip] start {emit_pc:#x}: {} emit-skip candidates found, output {} bytes (honest {})",
+            emit_skips.len(),
+            emit_out.len(),
+            honest_out.len()
+        );
+
+        let decoys: Vec<(&str, u32)> = vec![
+            ("emit-block", emit_pc),
+            ("mid-entry", exp.entry_micro_pc + 1),
+            ("wrong-entry", exp.entry_micro_pc + 4),
+            ("skip-to-halt", exp.halt_micro_pc()),
+        ];
+        let mut proved_and_rejected = 0usize;
+        for &(name, decoy) in &decoys {
+            let Ok((records, out)) =
+                crate::protocol3::run_guest_from_pc(&prog, &exp, input, 1 << 13, decoy)
+            else {
+                eprintln!("forged_entry[{name}]: decoy start {decoy:#x} faults; rejected at run");
+                continue;
+            };
+            // Fully consistent forged proof: the M0 claims carry the DECOY
+            // (the strongest forger — claims match the forged table). The
+            // verifier's vk-derived values differ => mosaic batch rejects.
+            match prove_or_none(records, out.clone(), decoy) {
+                None => eprintln!(
+                    "forged_entry[{name}] @{decoy:#x}: no proof produced (prover self-check) — rejected"
+                ),
+                Some(forged) => {
+                    let fb = c3_to_bytes(&forged);
+                    let v = verify_c3(&vk, &input, &forged.output, &fb);
+                    assert!(
+                        v.is_err(),
+                        "forged_entry[{name}] ({decoy:#x}) ACCEPTED: {v:?}"
+                    );
+                    proved_and_rejected += 1;
+                    eprintln!(
+                        "forged_entry[{name}] @{decoy:#x}: prove OK, verify REJECTED ({})",
+                        v.unwrap_err()
+                    );
+                }
+            }
+        }
+        assert!(
+            proved_and_rejected >= 2,
+            "expected at least mid-entry and wrong-entry to forge proofs and be rejected"
+        );
+        // The referee's exact configuration: claims derived from the HONEST
+        // entry over decoy-start records (their prover knew no entry
+        // binding). No accepting proof exists either way.
+        let Ok((records, out)) =
+            crate::protocol3::run_guest_from_pc(&prog, &exp, input, 1 << 13, emit_pc)
+        else {
+            panic!("emit-block decoy run failed");
+        };
+        match prove_or_none(records, out, exp.entry_micro_pc) {
+            None => eprintln!("forged_entry[honest-claims]: prover self-check caught the forgery"),
+            Some(forged) => {
+                let fb = c3_to_bytes(&forged);
+                assert!(
+                    verify_c3(&vk, &input, &forged.output, &fb).is_err(),
+                    "forged_entry[honest-claims] ACCEPTED"
+                );
+                eprintln!("forged_entry[honest-claims]: prove OK, verify REJECTED");
+            }
+        }
+    }
+
+    /// vk semantic gate (referee finding 3 @ rc7): the corrupt-key offsets
+    /// that used to PANIC the jailed verifier (bytes 75-78 log_rows_rom,
+    /// 115-118 log_words_ram — layout.rs:385 / params.rs:217 asserts) must
+    /// be clean Errs, and every vk mutation either parses to a key that
+    /// check_c3 rejects or leaves a still-consistent key.
+    #[test]
+    fn vk_mutations_never_panic_and_reject() {
+        let prog = load_fib();
+        let vk = vk_of(&prog);
+        let good = vk.to_bytes();
+        assert_eq!(vk.check_c3(), Ok(()));
+        // Field-level tamper: every out-of-range value is a clean Err.
+        let mut bad = vk.clone();
+        for v in [0u32, 31, 32, 100, u32::MAX] {
+            bad.log_rows_rom = v;
+            assert!(bad.check_c3().is_err(), "log_rows_rom {v}");
+            bad.log_words_ram = v;
+            assert!(bad.check_c3().is_err(), "log_words_ram {v}");
+        }
+        bad = vk.clone();
+        bad.log_words_ram = 7; // bottom of the RAM0 envelope: fine
+        assert!(bad.check_c3().is_ok());
+        bad.entry_micro_pc = 1u32 << 12;
+        assert!(bad.check_c3().is_err(), "entry must fit the micro-pc space");
+        bad = vk.clone();
+        bad.cols_rom += 1;
+        assert!(bad.check_c3().is_err(), "cols_rom must match the ROM width");
+        bad = vk.clone();
+        bad.security_bits = 119;
+        assert!(bad.check_c3().is_err());
+        bad = vk.clone();
+        bad.flags = 3;
+        assert!(bad.check_c3().is_err());
+        // Byte-level sweep over EVERY vk byte x 6 mutation values: parse
+        // never panics; any parse-Ok key must pass check_c3 un-panicked or
+        // be rejected by it (commitment bytes may legitimately parse).
+        let n = good.len();
+        let mut parsed_ok = 0usize;
+        let mut semantic_reject = 0usize;
+        for off in 0..n {
+            for m in [0x00u8, 0x01, 0x7f, 0x80, 0xfe, 0xff] {
+                let mut b = good.clone();
+                b[off] = m;
+                if let Ok(k) = Vk::from_bytes(&b) {
+                    parsed_ok += 1;
+                    match k.check_c3() {
+                        Ok(()) => {}
+                        Err(_) => semantic_reject += 1,
+                    }
+                }
+            }
+        }
+        eprintln!(
+            "vk byte sweep: {n} bytes x 6 values, {parsed_ok} parsed, {semantic_reject} rejected by check_c3"
+        );
+        assert!(parsed_ok > 0 && semantic_reject > 0);
+        // The referee's exact panic offsets now verify-reject cleanly.
+        let p = prove_c3(&prog, &[7u8; 32], 1 << 13).expect("prove");
+        let wire = c3_to_bytes(&p);
+        for off in [75usize, 76, 77, 78, 115, 116, 117, 118] {
+            for m in [0x00u8, 0xff, 0x2a] {
+                let mut b = good.clone();
+                if b[off] == m {
+                    continue; // not a mutation
+                }
+                b[off] = m;
+                let kv = Vk::from_bytes(&b).expect("length/magic intact");
+                let r = verify_c3(&kv, &[7u8; 32], &p.output, &wire);
+                assert!(r.is_err(), "corrupt vk byte {off}={m:#x} verified: {r:?}");
+            }
+        }
     }
 
     /// The FLIP BATTERY: full-pipeline c3 roundtrip + tamper sweeps over
