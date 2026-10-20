@@ -1251,7 +1251,8 @@ mod lz4_rowdiff {
         for j in 0..t {
             let mut wit = 0u64;
             for b in 0..64 {
-                let bit = (sys.w_rows[j][(base + b) as usize].0 & 1) as u64;
+                // [vs-ztables] w_rows is bit-packed now (WitnessBits)
+                let bit = sys.w_rows.bit(j, (base + b) as usize) as u64;
                 wit |= bit << b;
             }
             if wit != sim_wv[j] {
