@@ -481,9 +481,13 @@ pub fn rs_extend(vals: &[K]) -> Vec<K> {
 }
 
 /// Cached V_k point tables as static slices (tower::points returns a clone).
+/// [scale-memory] Levels are materialized LAZILY on first request (the old
+/// eager 0..=17 cache panicked on the mu=19 Lagrange rows the l=32 mosaic
+/// ringswitch needs at T=2^18; only requested levels ever allocate — the
+/// big top levels appear once per process, 16 B per point).
 pub(crate) fn pts_cached(k: u32) -> &'static [K] {
-    static PTS: OnceLock<Vec<Vec<K>>> = OnceLock::new();
-    &PTS.get_or_init(|| (0..=17u32).map(tower::points).collect())[k as usize]
+    static PTS: [OnceLock<Vec<K>>; 28] = [const { OnceLock::new() }; 28];
+    &PTS[k as usize].get_or_init(|| tower::points(k))
 }
 
 /// (L_b(x))_b for b in D_mu: L_b(x) = g_mu(x) / ((x + b) W_mu) for x outside
