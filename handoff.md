@@ -284,15 +284,37 @@ change. Measured 4.6× on prove_vs at T=128; packed PCS at T=2^20 sits at
 n=26 ≤ 33 inside the referee-tightened envelope. Full record: knowledge
 page `vm/layout-slimming.md`.
 
-## 10. Library choices (program in flight, fills before the next freeze)
+## 10. Library choices (executed 2026-10-20; full table in docs/library-choices.md)
 
 Directive (2026-10-19): reuse mature, audited, licence-compatible crates,
 vendored for the offline build; our code stays only where it beats the
-library we measured it against. Baseline: the workspace is std-only by
-construction (zero registry deps, offline locked build green from a fresh
-CARGO_HOME). The evaluation (binius / gf128 for the tower fields; sha2 /
-sha3 for hashing; RS/additive-FFT candidates; rayon; criterion — measured
-against ours, licence-checked, adopted only on ≥1.3× wins or audit-value
-parity, proofs byte-identical, fresh-CARGO_HOME offline build re-proven)
-lands in `docs/library-choices.md` and is summarized here before the run's
-freeze (2026-10-21 16:12Z).
+library we measured it against. Measured on this host (Ryzen AI MAX+ 395,
+sha_ni+pclmulqdq), rule "adopt on ≥1.3× wins or audit-value parity, proofs
+byte-identical":
+
+- **ADOPTED: sha2 0.11.1** (RustCrypto, MIT/Apache-2.0, RUSTSEC-clean at
+  0.11.1). Beat our hand-rolled portable+SHA-NI SHA-256 **1.53×** (64B
+  transcript-style) / **1.43×** (1 MiB streams). mhash::sha2 keeps its API
+  and delegates; digests (and proofs: fib/evm/keccak re-proved byte-identical)
+  unchanged. Release vendor tree: sha2, digest, crypto-common, block-buffer,
+  hybrid-array, typenum, cfg-if, cpufeatures, libc — sources are the exact
+  GitHub commits crates.io published (static.crates.io is egress-blocked in
+  the sandbox; provenance table in the doc). Fresh CARGO_HOME + fresh target:
+  `cargo build --release --offline --locked` green; tests 442/442.
+- **KEPT (measured, we win or parity with no audit edge):** F128 mul (ours
+  2.2× faster than polyval's comparable path; polyval's PCLMUL win is a
+  fixed-H UHF primitive in the reciprocal-polynomial encoding, not
+  drop-in), F256 tower (binius crates.io = empty reserved placeholders,
+  repo archived, different field basis), Merkle (no maintained audited
+  candidate), additive FFT/RS (basis/domain-specific), Keccak (crate 1.27×
+  on the permutation — under the bar, and Keccak is not on the host hot
+  path), parallelism (rayon 2.7× only at 2^12-size dispatches from our
+  spawn-per-call threads; parity within noise at engine sizes — migration
+  recorded as a later change, a std-only persistent pool is the cheap
+  equivalent), criterion (rejected: ~30-crate tree, no release-path
+  value), merlin (transcript format incompatible), gf128 (does not exist
+  on crates.io).
+
+Bench harness committed at `benches/libbench` (dev-only, detached
+workspace, builds offline against the same vendor tree); eval-only vendor
+entries carry the rejected candidates so the harness stays reproducible.
