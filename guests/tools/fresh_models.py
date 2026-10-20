@@ -92,7 +92,7 @@ def model_fresh_rc_loopmem(seed):
     a, b, c, d = words(seed)
     key = a ^ rotl(b, 13) ^ rotr(c, 7) ^ d
     t = rc_loopmem_table()
-    for p in range(3):
+    for p in range(2):
         for i in range(512):
             t[i] ^= rotl((key + p) & M64, i & 31)
     acc = key

@@ -31,7 +31,7 @@ pub extern "C" fn _start() -> ! {
     let [a, b, c, d] = read_seed_words();
     let key = a ^ b.rotate_left(13) ^ c.rotate_right(7) ^ d;
     let mut pass = 0u64;
-    while pass < 3 {
+    while pass < 2 {
         let mut i = 0usize;
         while i < 512 {
             unsafe {

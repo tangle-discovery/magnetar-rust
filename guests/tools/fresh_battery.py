@@ -763,13 +763,16 @@ def bigcode_filler(count):
     words = []
     seen = set()
 
-    def make(i, salt):
+    def make(i, n):
+        # full (rd, rs1, imm|shamt) enumeration from attempt index n —
+        # guaranteed to find a fresh word (the 27x27x{32,64} space per op is
+        # far larger than count/12; earlier salt-orbit schemes exhausted).
         k = i % 12
-        rd = 5 + ((i + salt * 11) % 27)
-        rs1 = 5 + ((i * 7 + 3 + salt * 5) % 27)
-        j = (i // 12 + salt * 4099) & 0xFFFF
-        imm = ((j * 13 + k * 37) % 4096) - 2048
-        sh = (j + k * 7) % 64
+        rd = 5 + (n % 27)
+        rs1 = 5 + ((n // 27) % 27)
+        v = n // 729
+        imm = ((v * 13 + k * 37 + i) % 4096) - 2048
+        sh = (v * 7 + k + i) % 64
         sh5 = sh % 32
         return [
             ADDI(rd, rs1, imm),
@@ -787,11 +790,11 @@ def bigcode_filler(count):
         ][k]
 
     for i in range(count):
+        n = 0
         w = make(i, 0)
-        salt = 0
         while w in seen:
-            salt += 1
-            w = make(i, salt)
+            n += 1
+            w = make(i, n)
         assert isinstance(w, int)
         seen.add(w)
         words.append(w)
@@ -827,6 +830,24 @@ def g_bigcode_run():
     emit64(a, T2)
     exit0(a)
     return build_elf(TEXT_BASE, [(TEXT_BASE, PF_X | PF_R, a.blob(), len(a.blob()))])
+
+
+@guest("fresh-bigcode15-dead", "a_rom=15 (>16k expansion rows, two past keccak's 13); tiny executed trace")
+def g_bigcode15_dead():
+    a = Asm(TEXT_BASE)
+    seed_words(a)
+    a.emit(XOR(S0, S0, S1), XOR(A4, A4, A5), XOR(S0, S0, A4))
+    for _ in range(6):
+        a.emit(SLLI(S0, S0, 5), XORI(S0, S0, 77), SRLI(S0, S0, 3), ADDI(S0, S0, 1))
+    emit64(a, S0)
+    emit64(a, A4)
+    exit0(a)
+    filler = bigcode_filler(17000)
+    segs = [
+        (TEXT_BASE, PF_X | PF_R, a.blob(), len(a.blob())),
+        (TEXT_BASE + 0x100000, PF_X | PF_R, words_blob(filler), 4 * len(filler)),
+    ]
+    return build_elf(TEXT_BASE, segs)
 
 
 # --- (b) initialized PT_LOAD DATA segments ---------------------------------
