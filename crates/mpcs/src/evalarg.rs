@@ -35,7 +35,7 @@
 use mfield::tower256::F256;
 use mfield::K;
 use mhash::{dom, Transcript};
-use mpoly::{eq_table256, mle_bind256, mle_eval256};
+use mpoly::{eq_points256, eq_table256, mle_bind256, mle_eval256};
 
 use crate::commit::{encode_matrix, verify_row, EncodedMatrix, LigeritoParams};
 use crate::ringswitch::absorb_f256s;
@@ -459,16 +459,27 @@ pub fn verify(
     let alpha0 = tr.challenge_field256(dom::PCS);
     let lambda = tr.challenge_field256(dom::PCS);
 
-    // Verifier g-table (built eagerly, same values as the prover's).
-    let mut g = eq_table256(&r[nu0 as usize..]);
-    for gb in g.iter_mut() {
-        *gb = lambda.mul(*gb);
-    }
+    // The verifier's g-table is held IMPLICITLY: the eq part folds in
+    // closed form (eq_points256 at the challenge point) and each level's
+    // Lagrange addition is a sum of at most `queries` rational rows
+    // g(k,x)*w^{-1}/(x+p_b) combined into ONE numerator/denominator pair of
+    // degree <= S and evaluated on the level's subspace by the additive
+    // FFT (see `lag_level_sum`). The materialized reference (O(S*2^mu)
+    // tables) is `g_terminal_materialized`, pinned equal by
+    // `g_closed_form_matches_materialized`.
+    let mut lag_levels: Vec<LagLevel> = Vec::with_capacity(rr + 1);
     let xs0: Vec<K> = q0
         .iter()
         .map(|&q| tower::point(mu0 + 2, q as u64))
         .collect();
-    add_lagrange_terms(&mut g, &xs0, alpha0, F256::ONE);
+    lag_levels.push(LagLevel {
+        k: mu0 as usize,
+        m: 0,
+        alpha: alpha0,
+        weight: F256::ONE,
+        xs: xs0,
+        qs: q0.iter().map(|&q| q as u64).collect(),
+    });
     let eqfold = eq_table256(&r[..nu0 as usize]);
     let enforced0 = enforced_from_rows(&proof.rows[0], &eqfold, alpha0);
     let mut claim = lambda.mul(v).add(enforced0);
@@ -487,7 +498,6 @@ pub fn verify(
             let c = tr.challenge_field256(dom::PCS);
             challenges.push(c);
             claim = round_eval(&rp, c);
-            mle_bind256(&mut g, c);
         }
 
         if i < rr {
@@ -523,7 +533,16 @@ pub fn verify(
             .iter()
             .map(|&q| tower::point(mui + 2, q as u64))
             .collect();
-        add_lagrange_terms(&mut g, &xs, alpha, beta);
+        // This level's Lagrange rows attach to the table AFTER this level's
+        // nu_i binds: k = mu_i remaining variables, m = binds consumed.
+        lag_levels.push(LagLevel {
+            k: mui as usize,
+            m: challenges.len(),
+            alpha,
+            weight: beta,
+            xs,
+            qs: qi.iter().map(|&q| q as u64).collect(),
+        });
         claim = claim.add(beta.mul(enforced));
     }
 
@@ -536,11 +555,154 @@ pub fn verify(
         }
         absorb_f256s(tr, dom::PCS, &rp);
         let c = tr.challenge_field256(dom::PCS);
+        challenges.push(c);
         claim = round_eval(&rp, c);
-        mle_bind256(&mut g, c);
     }
-    // Terminal: w * g == last round value at the last challenge.
-    proof.w.mul(g[0]) == claim
+    // Terminal: w * g == last round value at the last challenge, with the
+    // verifier's g evaluated in closed form (no materialized 2^mu0 table).
+    let mut g_final = lambda.mul(eq_points256(&r[nu0 as usize..], &challenges));
+    for lvl in &lag_levels {
+        g_final = g_final.add(lag_level_sum(lvl, &challenges[lvl.m..]));
+    }
+    proof.w.mul(g_final) == claim
+}
+
+/// One level's pending Lagrange addition (see `verify`).
+struct LagLevel {
+    /// log-len of the g-table at insertion (rows live on V_k).
+    k: usize,
+    /// Number of binds consumed before insertion; the added rows see the
+    /// challenges `[m..mu0)` in bind order.
+    m: usize,
+    alpha: F256,
+    /// beta_i at levels >= 1, ONE at level 0.
+    weight: F256,
+    /// Query points and their indices (delta detection).
+    xs: Vec<K>,
+    qs: Vec<u64>,
+}
+
+/// The level's contribution to the terminal g: sum_t weight*alpha^t *
+/// MLE(L_{x_t})(c), where L_x is the level's Lagrange row over V_k and c
+/// the challenges bound after insertion (bind order = cube variable order).
+///
+/// Non-delta rows (x outside V_k) are combined into the single rational
+/// Psi(y) = sum_t a_t/(x_t + y) with a_t = weight_t * g_k(x_t) * w_k^{-1},
+/// written as N(y)/G(y) of degree <= S, evaluated on V_k by the additive
+/// FFT (O(2^k * k) K-ops) and summed against the eq table at c. Delta rows
+/// (x = p_b0 in V_k, i.e. q < 2^k) contribute eq(bits(b0), c) directly.
+fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
+    debug_assert_eq!(c.len(), lvl.k);
+    let mut acc = F256::ZERO;
+    let mut poles: Vec<K> = Vec::with_capacity(lvl.xs.len());
+    let mut a_lo: Vec<K> = Vec::with_capacity(lvl.xs.len());
+    let mut a_hi: Vec<K> = Vec::with_capacity(lvl.xs.len());
+    let winv = tower::w_const(lvl.k as u32).inv();
+    let mut apow = lvl.weight;
+    for (&x, &q) in lvl.xs.iter().zip(lvl.qs.iter()) {
+        if (q >> lvl.k) == 0 {
+            // delta row e_{b0}: its MLE at c is eq(bits(b0), c).
+            let bits: Vec<F256> = (0..lvl.k)
+                .map(|i| if (q >> i) & 1 == 1 { F256::ONE } else { F256::ZERO })
+                .collect();
+            acc = acc.add(apow.mul(eq_points256(&bits, c)));
+        } else {
+            let cx = tower::g_eval(lvl.k as u32, x).mul(winv);
+            poles.push(x);
+            a_lo.push(apow.lo.mul(cx));
+            a_hi.push(apow.hi.mul(cx));
+        }
+        apow = apow.mul(lvl.alpha);
+    }
+    if poles.is_empty() {
+        return acc;
+    }
+    // G(y) = prod_t (y + x_t), coefficient form (ascending powers).
+    let s = poles.len();
+    let mut g_poly = vec![K::ZERO; s + 1];
+    g_poly[0] = K::ONE;
+    for (j, &x) in poles.iter().enumerate() {
+        // g *= (y + x): shift up by one, add x * g.
+        for i in (1..=j + 1).rev() {
+            g_poly[i] = g_poly[i - 1].add(x.mul(g_poly[i]));
+        }
+        g_poly[0] = x.mul(g_poly[0]);
+    }
+    // N(y) = sum_t a_t * G(y)/(y + x_t) via synthetic division per pole.
+    let build_numer = |a: &[K]| -> Vec<K> {
+        let mut n = vec![K::ZERO; s];
+        for (t, &x) in poles.iter().enumerate() {
+            // Q = G / (y + x): Q_{s-1} = G_s; Q_{j-1} = G_j + x*Q_j.
+            let mut q = vec![K::ZERO; s];
+            q[s - 1] = g_poly[s];
+            for j in (1..s).rev() {
+                q[j - 1] = g_poly[j].add(x.mul(q[j]));
+            }
+            for (nj, &qj) in n.iter_mut().zip(q.iter()) {
+                *nj = nj.add(a[t].mul(qj));
+            }
+        }
+        n
+    };
+    let n_lo = build_numer(&a_lo);
+    let n_hi = build_numer(&a_hi);
+    // Evaluate N_lo, N_hi, G on V_k: additive FFT when the coefficient
+    // vector fits the domain, per-point Horner otherwise (tiny k edge).
+    let pts = crate::rs::pts_cached(lvl.k as u32);
+    let (nlo_vals, nhi_vals, g_vals): (Vec<K>, Vec<K>, Vec<K>);
+    let clen = (s + 1).next_power_of_two().max(2);
+    if clen <= (1usize << lvl.k) {
+        let pad = |p: &[K]| -> Vec<K> {
+            let mut v = vec![K::ZERO; clen];
+            v[..p.len()].copy_from_slice(p);
+            v
+        };
+        g_vals = crate::rs::eval_subspace(&pad(&g_poly), lvl.k as u32);
+        nlo_vals = crate::rs::eval_subspace(&pad(&n_lo), lvl.k as u32);
+        nhi_vals = crate::rs::eval_subspace(&pad(&n_hi), lvl.k as u32);
+    } else {
+        let horner = |p: &[K], x: K| -> K {
+            let mut acc = K::ZERO;
+            for &c in p.iter().rev() {
+                acc = acc.mul(x).add(c);
+            }
+            acc
+        };
+        g_vals = pts.iter().map(|&p| horner(&g_poly, p)).collect();
+        nlo_vals = pts.iter().map(|&p| horner(&n_lo, p)).collect();
+        nhi_vals = pts.iter().map(|&p| horner(&n_hi, p)).collect();
+    }
+    // Batch-invert the G values (Montgomery trick).
+    let mut prods = vec![K::ONE; g_vals.len()];
+    let mut run = K::ONE;
+    for (p, &gv) in prods.iter_mut().zip(g_vals.iter()) {
+        *p = run;
+        run = run.mul(gv);
+    }
+    let runinv = run.inv();
+    let mut runinv = runinv;
+    let mut ginv = vec![K::ZERO; g_vals.len()];
+    for b in (0..g_vals.len()).rev() {
+        ginv[b] = prods[b].mul(runinv);
+        runinv = runinv.mul(g_vals[b]);
+    }
+    // Sum eq(b, c) * Psi(p_b) over the level's cube.
+    let eqt = eq_table256(c);
+    let mut lo = K::ZERO;
+    let mut hi = K::ZERO;
+    for b in 0..eqt.len() {
+        let psi_lo = nlo_vals[b].mul(ginv[b]);
+        let psi_hi = nhi_vals[b].mul(ginv[b]);
+        let e = eqt[b];
+        // (e.lo + tau*e.hi) * (psi_lo + tau*psi_hi) with tau^2 = tau + MU.
+        let t0 = e.lo.mul(psi_lo);
+        let t3 = e.hi.mul(psi_hi);
+        let t1 = e.lo.mul(psi_hi);
+        let t2 = e.hi.mul(psi_lo);
+        lo = lo.add(t0).add(t3.mul(mfield::tower256::MU));
+        hi = hi.add(t1).add(t2).add(t3);
+    }
+    acc.add(F256 { lo, hi })
 }
 
 fn rows_to_bytes(row: &[K]) -> Vec<u8> {
@@ -738,6 +900,94 @@ mod tests {
             assert!(
                 run_instance(0x1000 + n as u64, dims, 24),
                 "roundtrip failed at N={n}"
+            );
+        }
+    }
+
+    /// Reference g-terminal: the OLD materialized verifier path (eq table +
+    /// add_lagrange_terms + per-round binds), kept as the equivalence
+    /// reference for the closed-form evaluation in `verify`.
+    #[test]
+    fn g_closed_form_matches_materialized() {
+        for trial in 0..60u64 {
+            let mut s = 0xE0A5_0000u64 ^ trial.wrapping_mul(7919);
+            // schedule shapes incl. multi-level and mu_R = 0 edges
+            let dims: Vec<(u32, u32)> = match trial % 4 {
+                0 => vec![(6, 6)],
+                1 => vec![(8, 6), (4, 4)],
+                2 => vec![(9, 6), (5, 4), (1, 4)],
+                _ => vec![(5, 6), (0, 5)],
+            };
+            let mu0 = dims[0].0 as usize;
+            let lambda = rand_f256(&mut s);
+            let r_hi: Vec<F256> = (0..mu0).map(|_| rand_f256(&mut s)).collect();
+            // challenges: one per bind, mu0 total
+            let challenges: Vec<F256> = (0..mu0).map(|_| rand_f256(&mut s)).collect();
+            // build the LagLevel list exactly as `verify` does
+            let mut levels: Vec<LagLevel> = Vec::new();
+            let mut m = 0usize;
+            for (i, &(mui, _nui)) in dims.iter().enumerate() {
+                let (alpha, weight) = if i == 0 {
+                    (rand_f256(&mut s), F256::ONE)
+                } else {
+                    (rand_f256(&mut s), rand_f256(&mut s))
+                };
+                // queries: mix of in-subspace (delta) and outside points
+                let nq = 3 + (splitmix(&mut s) as usize % 4);
+                let qs: Vec<u64> = (0..nq)
+                    .map(|_| {
+                        let hi = splitmix(&mut s) & 1 == 1;
+                        let k = mui as u64;
+                        if hi {
+                            // outside V_mui (guaranteed by construction below)
+                            (1u64 << k) + (splitmix(&mut s) % (1u64 << k.min(30)))
+                        } else {
+                            splitmix(&mut s) % (1u64 << k.min(30))
+                        }
+                    })
+                    .collect();
+                let xs: Vec<K> = qs.iter().map(|&q| tower::point(mui + 2, q)).collect();
+                levels.push(LagLevel {
+                    k: mui as usize,
+                    m,
+                    alpha,
+                    weight,
+                    xs,
+                    qs,
+                });
+                if i + 1 < dims.len() {
+                    m += dims[i + 1].1 as usize;
+                }
+            }
+            assert_eq!(m + dims.last().unwrap().0 as usize, mu0);
+            // materialized reference
+            let mut g = eq_table256(&r_hi);
+            for gb in g.iter_mut() {
+                *gb = lambda.mul(*gb);
+            }
+            let mut binds = 0usize;
+            for (i, lvl) in levels.iter().enumerate() {
+                if i >= 1 {
+                    for _ in 0..dims[i].1 {
+                        mle_bind256(&mut g, challenges[binds]);
+                        binds += 1;
+                    }
+                }
+                add_lagrange_terms(&mut g, &lvl.xs, lvl.alpha, lvl.weight);
+            }
+            while binds < challenges.len() {
+                mle_bind256(&mut g, challenges[binds]);
+                binds += 1;
+            }
+            assert_eq!(g.len(), 1);
+            // closed form
+            let mut gcf = lambda.mul(eq_points256(&r_hi, &challenges));
+            for lvl in &levels {
+                gcf = gcf.add(lag_level_sum(lvl, &challenges[lvl.m..]));
+            }
+            assert_eq!(
+                g[0], gcf,
+                "terminal g mismatch at trial {trial} (dims {dims:?})"
             );
         }
     }
