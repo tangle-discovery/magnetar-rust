@@ -701,7 +701,7 @@ fn g_table(alpha: &[F256], r_high: &[F256]) -> Vec<F256> {
 
 /// A 256x256 bit matrix: 256 rows, each an F256 in the packing basis
 /// (limbs [lo, hi]).
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BitMatrix256 {
     pub rows: [[u128; 2]; F256_PACK_SIZE],
 }
@@ -715,7 +715,11 @@ impl BitMatrix256 {
 }
 
 /// Transpose a 256x256 bit matrix.
-pub fn transpose_bits256(m: &BitMatrix256) -> BitMatrix256 {
+///
+/// Bit-by-bit reference (kept for the equality pin below; it was the only
+/// implementation until the butterfly landed and its cost grows with the
+/// number of SET bits, which the ringswitch rounds densify).
+pub fn transpose_bits256_ref(m: &BitMatrix256) -> BitMatrix256 {
     let mut out = BitMatrix256::zero();
     for (u, row) in m.rows.iter().enumerate() {
         for (limb, &word) in row.iter().enumerate() {
@@ -727,6 +731,72 @@ pub fn transpose_bits256(m: &BitMatrix256) -> BitMatrix256 {
                 x &= x - 1;
             }
         }
+    }
+    out
+}
+
+/// In-place 64x64 bit transpose of one lane-column block (rows `base..`,
+/// u64 lane `lane`): plain-swap butterfly. Level j in {32..1} swaps, for
+/// every row pair (i, i|j), row i's HIGH j columns of each 2j column group
+/// with row i|j's LOW j columns (shifted across the group boundary) — the
+/// recursive block swap T([[P,Q],[R,S]]) = [[T(P),T(R)],[T(Q),T(S)]]
+/// unrolled bottom-up: Q moves from top-right to bottom-left block
+/// position, so its columns shift from high to low by j, and vice versa.
+fn transpose_block64(w: &mut [[u64; 4]; 256], base: usize, lane: usize) {
+    const MASKS: [u64; 6] = [
+        0xFFFF_FFFF_0000_0000,
+        0xFFFF_0000_FFFF_0000,
+        0xFF00_FF00_FF00_FF00,
+        0xF0F0_F0F0_F0F0_F0F0,
+        0xCCCC_CCCC_CCCC_CCCC,
+        0xAAAA_AAAA_AAAA_AAAA,
+    ];
+    for (lj, &j) in [32usize, 16, 8, 4, 2, 1].iter().enumerate() {
+        let mask = MASKS[lj];
+        for i in 0..64usize {
+            if i & j == 0 {
+                let a = w[base + i][lane];
+                let b = w[base + i + j][lane];
+                let q = a & mask;
+                let r = b & !mask;
+                w[base + i][lane] = (a & !mask) | (r << j);
+                w[base + i + j][lane] = (b & mask) | (q >> j);
+            }
+        }
+    }
+}
+
+/// Transpose a 256x256 bit matrix, constant-work: move the 4x4 grid of
+/// 64x64-bit blocks (word moves), then internally transpose each block
+/// (butterfly). Identical output to `transpose_bits256_ref`, pinned by test.
+pub fn transpose_bits256(m: &BitMatrix256) -> BitMatrix256 {
+    // unpack to u64 lanes
+    let mut w = [[0u64; 4]; 256];
+    for (r, row) in m.rows.iter().enumerate() {
+        w[r][0] = row[0] as u64;
+        w[r][1] = (row[0] >> 64) as u64;
+        w[r][2] = row[1] as u64;
+        w[r][3] = (row[1] >> 64) as u64;
+    }
+    // grid transpose: out block (p, q) := in block (q, p)
+    let mut t = [[0u64; 4]; 256];
+    for p in 0..4usize {
+        for q in 0..4usize {
+            for i in 0..64usize {
+                t[64 * p + i][q] = w[64 * q + i][p];
+            }
+        }
+    }
+    // internal 64x64 transpose of every block
+    for p in 0..4usize {
+        for q in 0..4usize {
+            transpose_block64(&mut t, 64 * p, q);
+        }
+    }
+    let mut out = BitMatrix256::zero();
+    for (r, row) in t.iter().enumerate() {
+        out.rows[r][0] = row[0] as u128 | ((row[1] as u128) << 64);
+        out.rows[r][1] = row[2] as u128 | ((row[3] as u128) << 64);
     }
     out
 }
@@ -960,6 +1030,7 @@ pub fn check_ringswitch(
             hi: K(s_bits.rows[u][1]),
         }));
     }
+    crate::prof::mark("rs:setup+alphas");
 
     let mut rho = Vec::with_capacity(lp);
     for (i, cmsg) in proof.rounds.iter().enumerate() {
@@ -977,6 +1048,7 @@ pub fn check_ringswitch(
 
     // step 5: g(rho) via the transposition algorithm; terminal check
     let a = a_rows_transposition(&rho, &r[F256_PACK_VARS..]);
+    crate::prof::mark("rs:rounds");
     let mut g_rho = F256::ZERO;
     for u in 0..F256_PACK_SIZE {
         g_rho = g_rho.add(alpha[u].mul(a[u]));
@@ -984,6 +1056,7 @@ pub fn check_ringswitch(
     if g_rho.mul(proof.final_value) != claim {
         return Err("ringswitch: final check failed".into());
     }
+    crate::prof::mark("rs:transpose");
     Ok(pair_fold_claim(&rho, proof.final_value))
 }
 
@@ -992,6 +1065,53 @@ mod tests {
     use mpoly::{eq_table256, mle_eval256};
 
     use super::*;
+
+    /// The butterfly transpose must equal the bit-by-bit reference on
+    /// sparse, dense, and random matrices (the ringswitch rounds densify,
+    /// so all three regimes occur).
+    #[test]
+    fn fast_transpose_matches_reference() {
+        let mut s = 0x7807_7655_0F11_EE55u64;
+        let mut nx = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
+        };
+        let mut mats = vec![BitMatrix256::zero()];
+        // single-bit matrices: every position class (row limb, column limb)
+        for u in [0usize, 1, 127, 128, 200, 255] {
+            for v in [0usize, 1, 63, 64, 128, 129, 191, 255] {
+                let mut m = BitMatrix256::zero();
+                m.rows[u][v / 128] |= 1u128 << (v % 128);
+                mats.push(m);
+            }
+        }
+        // random densities
+        for _ in 0..8 {
+            let mut m = BitMatrix256::zero();
+            for row in m.rows.iter_mut() {
+                let mut lo = 0u128;
+                let mut hi = 0u128;
+                for b in 0..128 {
+                    if nx() & 1 == 1 {
+                        lo |= 1 << b;
+                    }
+                    if nx() & 1 == 1 {
+                        hi |= 1 << b;
+                    }
+                }
+                *row = [lo, hi];
+            }
+            mats.push(m);
+        }
+        for (i, m) in mats.iter().enumerate() {
+            assert_eq!(transpose_bits256(m), transpose_bits256_ref(m), "matrix {i}");
+        }
+        // involution on a random matrix
+        let m = mats.last().unwrap();
+        assert_eq!(transpose_bits256(&transpose_bits256(m)), *m);
+    }
 
     fn splitmix(s: &mut u64) -> u64 {
         *s = s.wrapping_add(0x9E3779B97F4A7C15);
