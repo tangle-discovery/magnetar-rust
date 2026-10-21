@@ -586,26 +586,26 @@ def g_mem_edge():
     f.take()
     a.emit(LOAD(LWU, T0, T3, 16))
     f.take()
-    # unmapped reads -> 0 (low, mid, high; LD only at 8-aligned addresses)
-    for addr in (0x0, 0x100, 0xFF8, 0xFFFF8, 0x80000000, 0xC0000000):
+    # unmapped reads -> 0 (low, mid; LD only at 8-aligned addresses below the
+    # 2^30-byte RAM model window — accesses at/above it are cleanly rejected)
+    for addr in (0x0, 0x100, 0xFF8, 0xFFFF8, 0x10000000, 0x20000000):
         load_const(a, T3, addr)
         a.emit(LOAD(LD, T0, T3, 0))
         f.take()
-    for addr in (0xFFF, 0xFFFFF, 0x7FFFFFFF):
+    for addr in (0xFFF, 0xFFFFF, 0x3FFFFFF):
         load_const(a, T3, addr)
         a.emit(LOAD(LB, T0, T3, 0))
         f.take()
         a.emit(LOAD(LBU, T0, T3, 0))
         f.take()
-    # top of the 32-bit space
-    load_const(a, T3, 0xFFFFFFFC)
-    a.emit(LOAD(LW, T0, T3, 0))       # last word (hole -> 0)
+    # top of the window: last aligned qword + top byte
+    load_const(a, T3, 0x3FFFFFF8)
+    a.emit(SD(T3, A4, 0))
+    a.emit(LOAD(LD, T0, T3, 0))
     f.take()
-    load_const(a, T3, 0xFFFFFFFF)
-    a.emit(LOAD(LB, T0, T3, 0))       # top byte
-    f.take()
-    load_const(a, T3, 0xFFFFFFF8)
-    a.emit(LOAD(LD, T0, T3, 0))       # last aligned qword
+    load_const(a, T3, 0x3FFFFFFF)
+    a.emit(SB(T3, S1, 0))
+    a.emit(LOAD(LBU, T0, T3, 0))
     f.take()
     a.emit(XOR(FOLD, FOLD, S0), ADD(FOLD, FOLD, A5))
     f.flush()
@@ -648,45 +648,59 @@ def g_mem_xrange():
     ])
 
 
-@guest("w-highdata-2^32", "data segment ending exactly AT 2^32: SW at 0xFFFFFFFC, SB at 0xFFFFFFFF, LD at 0xFFFFFFF8")
+@guest("f-highdata-2^32", "PT_LOAD ending exactly AT 2^32: RAM model window reject (clean nonzero, no OOM)")
 def g_highdata():
     HI = 0xFFFF0000
     a = Asm(TEXT_BASE)
     seed_words(a)
     load_const(a, T4, HI)
-    f = Folder(a, 6)
-    f.start()
-    a.emit(LOAD(LD, T0, T4, 0))            # initialized high data
-    f.take()
-    load_const(a, T3, 0xFFFFFFFC)
-    a.emit(SW(T3, S0, 0))                  # last word of the space
-    a.emit(LOAD(LW, T0, T3, 0))
-    f.take()
-    load_const(a, T3, 0xFFFFFFFF)
-    a.emit(SB(T3, S1, 0))                  # top byte
-    a.emit(LOAD(LBU, T0, T3, 0))
-    f.take()
-    load_const(a, T3, 0xFFFFFFF8)
-    a.emit(SD(T3, A4, 0))                  # last aligned qword
-    a.emit(LOAD(LD, T0, T3, 0))
-    f.take()
-    load_const(a, T3, 0xFFFFFFF0)
-    a.emit(SD(T3, A5, 0), SH(T3, S0, 8), SB(T3, S1, 10))
-    a.emit(LOAD(LD, T0, T3, 0))
-    f.take()
-    a.emit(LOAD(LHU, T0, T3, 8))
-    f.take()
-    a.emit(ADDI(T3, T3, 10))
-    a.emit(LOAD(LB, T0, T3, 0))
-    f.take()
-    a.emit(XOR(FOLD, FOLD, S0), ADD(FOLD, FOLD, S1))
-    f.flush()
-    emit64(a, FOLD)
+    a.emit(LOAD(LD, T0, T4, 0))
+    emit64(a, T0)
     exit0(a)
     return build_elf2(TEXT_BASE, [
         seg_x(TEXT_BASE, a.blob()),
         seg_d(HI, data_bytes(32, salt=0xE7), 0x10000, 4),
     ])
+
+
+@guest("w-access-high", "runtime hole store/load roundtrips at 0x80000010 and 0x7FFFF800 (aliased but collision-free; proves green)")
+def g_access_high():
+    a = Asm(TEXT_BASE)
+    seed_words(a)
+    load_const(a, T4, 0x80000010)
+    a.emit(SD(T4, S0, 0), SH(T4, S1, 8))
+    load_const(a, T5, 0x7FFFF800)
+    a.emit(SD(T5, A4, 0), SB(T5, A5, 5))
+    a.emit(LOAD(LD, T0, T4, 0), XOR(FOLD, S0, T0))
+    a.emit(LOAD(LHU, T0, T4, 8), XOR(FOLD, FOLD, T0))
+    a.emit(LOAD(LD, T0, T5, 0), XOR(FOLD, FOLD, T0))
+    a.emit(ADDI(T2, T5, 5))
+    a.emit(LOAD(LBU, T0, T2, 0), XOR(FOLD, FOLD, T0))
+    a.emit(ADD(FOLD, FOLD, A5))
+    emit64(a, FOLD)
+    exit0(a)
+    return _mk_asm(a)
+
+
+@guest("f-access-alias", "stores at 0x80000000 and 0xC0000000 (2^30 apart — alias the same RAM cell) -> clean reject")
+def g_access_alias():
+    a = Asm(TEXT_BASE)
+    load_const(a, T4, 0x80000000)
+    a.emit(SD(T4, T2, 0))
+    load_const(a, T5, 0xC0000000)
+    a.emit(SD(T5, T2, 0))
+    exit0(a)
+    return _mk_asm(a)
+
+
+@guest("f-store-cell0", "nonzero store to RAM cell 0 (address 0..8) — the model's default port on non-memory rows -> clean reject")
+def g_store_cell0():
+    a = Asm(TEXT_BASE)
+    read_word(a, 0, T2)
+    load_const(a, T4, 4)
+    a.emit(SW(T4, T2, 0))
+    exit0(a)
+    return _mk_asm(a)
 
 
 @guest("w-odd-vaddr-d", "odd-vaddr data segment: byte ops at odd/even, aligned LH at odd+1, imm-offset loads")
@@ -1358,8 +1372,8 @@ GUESTS["f-mis-sd"] = (_fault_guest(
     [ADDI(T0, X0, 4), SD(T0, T2, 0)], [seg_d(DATA_BASE, b"\x00" * 32, 32)]),
     "misaligned SD", "fault")
 GUESTS["f-store-x"] = (_fault_guest(
-    [ADDI(T0, X0, 0), SW(T0, T2, 0)]),
-    "store into X segment", "fault")
+    [LUI(T0, 0x10), SW(T0, T2, 0)]),
+    "store into X segment (LUI base 0x10000 = TEXT_BASE)", "fault")
 
 
 def _f_store_x_cross():

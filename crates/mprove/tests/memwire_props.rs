@@ -147,7 +147,7 @@ fn fibonacci_witness_roundtrip() {
     let first_halt = records.iter().position(|r| r.halted).unwrap();
     let log_t = (first_halt + 1).next_power_of_two().trailing_zeros();
     let mut w = build_mem_witness(&records, log_t);
-    let words = mprove::preprocess::ram0_word_list(&prog);
+    let words = mprove::preprocess::ram0_word_list(&prog).expect("ram0 words");
     let log_words = words.len().trailing_zeros() as usize;
     attach_ram0(&mut w, &words, log_words);
     // regs
@@ -252,7 +252,7 @@ fn ram0_opening_binds_iota_claims() {
     )
     .expect("elf");
     let prog = mvm::elf::load(&bytes).expect("load");
-    let words = mprove::preprocess::ram0_word_list(&prog);
+    let words = mprove::preprocess::ram0_word_list(&prog).expect("ram0 words");
     let log_words = words.len().trailing_zeros() as usize;
     let bits = mprove::preprocess::ram0_bit_table(&words);
     let log_len = bits.len().trailing_zeros() as u32;
