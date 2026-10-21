@@ -22,5 +22,5 @@ pub mod transcript;
 
 pub use keccak::{keccak_f1600, sha3_256, Shake256};
 pub use merkle::{merkle_leaf, merkle_node, merkle_open, merkle_root, merkle_verify, Merkle};
-pub use sha2::{sha256, Sha256};
+pub use sha2::{sha256, LeafMidstate, Sha256};
 pub use transcript::Transcript;
