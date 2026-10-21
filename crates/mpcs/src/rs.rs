@@ -129,16 +129,70 @@ pub(crate) fn divide_g_into(c: &[K], a: &mut [K], b: &mut [K]) {
 
 /// Values of P (coefficients c, deg < 2^d with d = log2(c.len()), d <= dom)
 /// over the subspace V_dom, in V-index order.
+///
+/// Two shapes: when the poly fills the domain (d == dom) or the job is
+/// small, the sequential tree below. Otherwise the (dom - d) domain splits
+/// partition V_dom into 2^(dom-d) independent cosets of V_d — leaf b
+/// evaluates c(X + s_b) on V_d into out[b << d ..], with s_b the XOR of the
+/// split constants tau(d + i) over set bits i of b — and the leaves are
+/// chunk-parallel over disjoint output slices (identical values for any
+/// thread count; the leaf shift equals the tree's composed Taylor shifts,
+/// translations adding in characteristic two).
 pub(crate) fn eval_subspace(c: &[K], dom: u32) -> Vec<K> {
     assert!(c.len().is_power_of_two());
     let d = c.len().trailing_zeros();
     assert!(d <= dom, "degree bound exceeds domain");
-    let mut out = vec![K::ZERO; 1usize << dom];
-    // scratch: per g-split level 2x the poly size (a|b|cc + shift tmp),
-    // plus 2x per pure domain-split level; 2*(dom-d) + 4 poly sizes bound it.
-    let mut scratch = vec![K::ZERO; (2 * (dom - d) as usize + 4) * c.len()];
-    eval_into(c, dom, &mut out, &mut scratch);
+    let n = 1usize << dom;
+    let mut out = vec![K::ZERO; n];
+    let threads = eval_subspace_threads(c.len(), dom);
+    if threads <= 1 {
+        let mut scratch = vec![K::ZERO; (2 * (dom - d) as usize + 4) * c.len()];
+        eval_into(c, dom, &mut out, &mut scratch);
+        return out;
+    }
+    let leaf_len = c.len();
+    let leaves = n / leaf_len;
+    let taus: Vec<K> = (d..dom).map(tower::tau).collect();
+    let chunk = leaves.div_ceil(threads);
+    std::thread::scope(|sc| {
+        for (w, out_w) in out.chunks_mut(chunk * leaf_len).enumerate() {
+            let taus = &taus[..];
+            sc.spawn(move || {
+                let mut poly = vec![K::ZERO; leaf_len];
+                let mut stmp = vec![K::ZERO; leaf_len];
+                let mut scratch = vec![K::ZERO; 4 * leaf_len];
+                for (leaf, o) in out_w.chunks_mut(leaf_len).enumerate() {
+                    let b = w * chunk + leaf;
+                    let mut s = K::ZERO;
+                    for (i, &t) in taus.iter().enumerate() {
+                        if (b >> i) & 1 == 1 {
+                            s = s + t;
+                        }
+                    }
+                    poly.copy_from_slice(c);
+                    if b != 0 {
+                        shift_inplace(&mut poly, s, &mut stmp);
+                    }
+                    eval_into(&poly, d, o, &mut scratch);
+                }
+            });
+        }
+    });
     out
+}
+
+/// Worker count `eval_subspace` will use for a 2^d-coefficient poly on
+/// V_dom: the coset-leaf count, capped by the crate thread policy, with a
+/// floor that keeps tiny jobs (spawn overhead >= leaf work) sequential.
+pub(crate) fn eval_subspace_threads(c_len: usize, dom: u32) -> usize {
+    let d = c_len.trailing_zeros();
+    debug_assert!(d <= dom);
+    let n = 1usize << dom;
+    let leaves = n / c_len.max(1);
+    if leaves < 8 || n < (1 << 12) {
+        return 1;
+    }
+    crate::commit::worker_count_pub(leaves).min(leaves)
 }
 
 /// Buffer-carrying core of `eval_subspace`; writes the 2^dom values into
@@ -540,6 +594,37 @@ mod tests {
 
     fn rand_k(s: &mut u64) -> K {
         K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    /// The leaf-parallel `eval_subspace` must reproduce the sequential
+    /// domain-split tree bit-for-bit on every shape where the parallel
+    /// branch engages (leaves >= 8), and against naive Horner everywhere.
+    #[test]
+    fn eval_subspace_parallel_matches_tree() {
+        let mut seed = 0xE0E0_E0E0_1234_5678u64;
+        for &d in [1u32, 3, 8].iter() {
+            for dom in d..=(d + 9).min(17) {
+                let clen = 1usize << d;
+                let c: Vec<K> = (0..clen).map(|_| rand_k(&mut seed)).collect();
+                let threads = eval_subspace_threads(clen, dom);
+                let got = eval_subspace(&c, dom);
+                // sequential reference: the old single-threaded tree
+                let n = 1usize << dom;
+                let mut want = vec![K::ZERO; n];
+                let mut scratch = vec![K::ZERO; (2 * (dom - d) as usize + 4) * clen];
+                eval_into(&c, dom, &mut want, &mut scratch);
+                assert_eq!(got, want, "d={d} dom={dom} threads={threads}");
+                // and against Horner on a sample of points
+                let pts = pts_cached(dom);
+                for j in (0..n).step_by(1 + n / 8) {
+                    assert_eq!(got[j], naive_eval_poly(&c, pts[j]), "horner d={d} dom={dom} j={j}");
+                }
+            }
+        }
+        // the parallel branch must actually engage somewhere in that grid
+        assert!(eval_subspace_threads(256, 17) > 1, "big shapes must parallelize");
+        assert_eq!(eval_subspace_threads(256, 8), 1, "filled domain stays sequential");
+        assert_eq!(eval_subspace_threads(256, 10), 1, "tiny tables stay sequential");
     }
 
     fn naive_eval_poly(c: &[K], x: K) -> K {

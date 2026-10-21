@@ -38,6 +38,7 @@ pub mod commit;
 pub mod evalarg;
 pub mod mosaic;
 pub mod params;
+pub mod prof;
 pub mod preprocess;
 pub mod ringswitch;
 pub mod rs;

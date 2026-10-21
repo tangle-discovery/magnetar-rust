@@ -449,6 +449,7 @@ pub fn verify(
         Some(q) => q,
         None => return false,
     };
+    crate::prof::mark(&format!("lig0:queries s={s0}"));
     if proof.rows[0].len() != s0 || proof.paths[0].len() != s0 {
         return false;
     }
@@ -462,6 +463,7 @@ pub fn verify(
             return false;
         }
     }
+    crate::prof::mark("lig0:absorb+merkle");
     let alpha0 = tr.challenge_field256(dom::PCS);
     let lambda = tr.challenge_field256(dom::PCS);
 
@@ -489,6 +491,7 @@ pub fn verify(
     let eqfold = eq_table256(&r[..nu0 as usize]);
     let enforced0 = enforced_from_rows(&proof.rows[0], &eqfold, alpha0);
     let mut claim = lambda.mul(v).add(enforced0);
+    crate::prof::mark("lig0:enforced+eqfold");
 
     let mut round_idx = 0usize;
     let mut challenges: Vec<F256> = Vec::new();
@@ -524,6 +527,7 @@ pub fn verify(
         // E_i's root: level 1 opened against cm_1 = proof.roots[0]; level i
         // against proof.roots[i-1].
         let root = &proof.roots[i - 1];
+        crate::prof::mark(&format!("lig{i}:rounds+queries s={si}"));
         for (t, &q) in qi.iter().enumerate() {
             let rb = rows_to_bytes(&proof.rows[i][t]);
             tr.absorb_bytes(dom::PCS, &rb);
@@ -531,10 +535,12 @@ pub fn verify(
                 return false;
             }
         }
+        crate::prof::mark(&format!("lig{i}:absorb+merkle"));
         let alpha = tr.challenge_field256(dom::PCS);
         let beta = tr.challenge_field256(dom::PCS);
         let rsi = eq_table256(&challenges[challenges.len() - nui as usize..]);
         let enforced = enforced_from_rows_paired(&proof.rows[i], &rsi, alpha);
+        crate::prof::mark(&format!("lig{i}:enforced+eqfold"));
         let xs: Vec<K> = qi
             .iter()
             .map(|&q| tower::point(mui + params.log_inv_rate, q as u64))
@@ -566,11 +572,115 @@ pub fn verify(
     }
     // Terminal: w * g == last round value at the last challenge, with the
     // verifier's g evaluated in closed form (no materialized 2^mu0 table).
+    crate::prof::mark("lig:finalrounds");
     let mut g_final = lambda.mul(eq_points256(&r[nu0 as usize..], &challenges));
     for lvl in &lag_levels {
         g_final = g_final.add(lag_level_sum(lvl, &challenges[lvl.m..]));
+        crate::prof::mark(&format!("lig:lag_sum k={}", lvl.k));
     }
     proof.w.mul(g_final) == claim
+}
+
+/// Montgomery batch inversion: inv[i] = vals[i]^{-1} for every i, one field
+/// inversion total. Big tables run chunk-parallel over disjoint slices:
+/// inv[b] = (chunks before b's chunk) * local_prefix(b) * local_suffix(b+1..)
+/// * total^{-1} * (chunks after) — the sequential pass's
+/// prefix_global(b) * suffix_global(b+1..) * total^{-1} regrouped, the same
+/// field elements for any thread/chunk count (products are associative,
+/// inverses unique).
+pub(crate) fn batch_invert(vals: &[K]) -> Vec<K> {
+    let n = vals.len();
+    let mut out = vec![K::ZERO; n];
+    let threads = if n >= (1 << 15) {
+        crate::commit::worker_count_pub(n)
+    } else {
+        1
+    };
+    if threads <= 1 {
+        let mut prods = vec![K::ONE; n];
+        let mut run = K::ONE;
+        for (p, &v) in prods.iter_mut().zip(vals.iter()) {
+            *p = run;
+            run = run.mul(v);
+        }
+        let mut runinv = run.inv();
+        for b in (0..n).rev() {
+            out[b] = prods[b].mul(runinv);
+            runinv = runinv.mul(vals[b]);
+        }
+        return out;
+    }
+    let chunk = n.div_ceil(threads);
+    let nchunks = n.div_ceil(chunk);
+    let mut totals = vec![K::ONE; nchunks];
+    {
+        let totals = &mut totals[..];
+        std::thread::scope(|sc| {
+            for (t_slot, v) in totals.iter_mut().zip(vals.chunks(chunk)) {
+                sc.spawn(move || {
+                    let mut acc = K::ONE;
+                    for &x in v {
+                        acc = acc.mul(x);
+                    }
+                    *t_slot = acc;
+                });
+            }
+        });
+    }
+    let mut grand = totals[0];
+    for &t in totals.iter().skip(1) {
+        grand = grand.mul(t);
+    }
+    let mut runinv = grand.inv();
+    let mut chunk_inv = vec![K::ONE; nchunks];
+    for c in (0..nchunks).rev() {
+        chunk_inv[c] = runinv;
+        runinv = runinv.mul(totals[c]);
+    }
+    let mut chunk_pre = vec![K::ONE; nchunks];
+    let mut pre = K::ONE;
+    for c in 0..nchunks {
+        chunk_pre[c] = pre;
+        pre = pre.mul(totals[c]);
+    }
+    std::thread::scope(|sc| {
+        for (c, (v, o)) in vals.chunks(chunk).zip(out.chunks_mut(chunk)).enumerate() {
+            let ci = chunk_inv[c];
+            let cp = chunk_pre[c];
+            sc.spawn(move || {
+                let mut prods = vec![K::ONE; v.len()];
+                let mut run = K::ONE;
+                for (p, &x) in prods.iter_mut().zip(v.iter()) {
+                    *p = run;
+                    run = run.mul(x);
+                }
+                let mut rinv = ci;
+                for b in (0..v.len()).rev() {
+                    o[b] = cp.mul(prods[b]).mul(rinv);
+                    rinv = rinv.mul(v[b]);
+                }
+            });
+        }
+    });
+    out
+}
+
+/// In-place MLE fold of `t` at `point` (variable 0 first), the slice form
+/// of `mpoly::mle_bind_all256`: identical entries and order, halving each
+/// round, returning the surviving head. Used per contiguous block (see
+/// `lag_level_sum`); block folds compose into the full-table fold.
+fn fold_slice(t: &mut [F256], point: &[F256]) -> F256 {
+    let mut len = t.len();
+    for &r in point {
+        let half = len / 2;
+        for i in 0..half {
+            let a = t[2 * i];
+            let b = t[2 * i + 1];
+            t[i] = a.add(r.mul(a.add(b)));
+        }
+        len = half;
+    }
+    t[0]
 }
 
 /// One level's pending Lagrange addition (see `verify`).
@@ -652,6 +762,7 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
     };
     let n_lo = build_numer(&a_lo);
     let n_hi = build_numer(&a_hi);
+    crate::prof::mark(&format!("lag{}:polys s={s}", lvl.k));
     // Evaluate N_lo, N_hi, G on V_k: additive FFT when the coefficient
     // vector fits the domain, per-point Horner otherwise (tiny k edge).
     // The three evaluations are independent pure functions — run them on
@@ -669,13 +780,24 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
         let lp = pad(&n_lo);
         let hp = pad(&n_hi);
         let dom = lvl.k as u32;
-        let (a, b, c) = std::thread::scope(|sc| {
-            let hg = sc.spawn(|| crate::rs::eval_subspace(&gp, dom));
-            let hl = sc.spawn(|| crate::rs::eval_subspace(&lp, dom));
-            let hh = sc.spawn(|| crate::rs::eval_subspace(&hp, dom));
-            (hg.join().expect("fft G"), hl.join().expect("fft Nlo"), hh.join().expect("fft Nhi"))
-        });
-        (nlo_vals, nhi_vals, g_vals) = (b, c, a);
+        // Big domains parallelize INSIDE each FFT (coset leaves over
+        // disjoint output slices) — run the three sequentially so the
+        // pools do not stack; small domains keep the 3-way spawn (the
+        // inner eval stays single-threaded either way). Identical values
+        // for any thread count.
+        if crate::rs::eval_subspace_threads(clen, dom) > 1 {
+            g_vals = crate::rs::eval_subspace(&gp, dom);
+            nlo_vals = crate::rs::eval_subspace(&lp, dom);
+            nhi_vals = crate::rs::eval_subspace(&hp, dom);
+        } else {
+            let (a, b, c) = std::thread::scope(|sc| {
+                let hg = sc.spawn(|| crate::rs::eval_subspace(&gp, dom));
+                let hl = sc.spawn(|| crate::rs::eval_subspace(&lp, dom));
+                let hh = sc.spawn(|| crate::rs::eval_subspace(&hp, dom));
+                (hg.join().expect("fft G"), hl.join().expect("fft Nlo"), hh.join().expect("fft Nhi"))
+            });
+            (nlo_vals, nhi_vals, g_vals) = (b, c, a);
+        }
     } else {
         let horner = |p: &[K], x: K| -> K {
             let mut acc = K::ZERO;
@@ -688,49 +810,80 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
         nlo_vals = pts.iter().map(|&p| horner(&n_lo, p)).collect();
         nhi_vals = pts.iter().map(|&p| horner(&n_hi, p)).collect();
     }
-    // Batch-invert the G values (Montgomery trick).
-    let mut prods = vec![K::ONE; g_vals.len()];
-    let mut run = K::ONE;
-    for (p, &gv) in prods.iter_mut().zip(g_vals.iter()) {
-        *p = run;
-        run = run.mul(gv);
-    }
-    let runinv = run.inv();
-    let mut runinv = runinv;
-    let mut ginv = vec![K::ZERO; g_vals.len()];
-    for b in (0..g_vals.len()).rev() {
-        ginv[b] = prods[b].mul(runinv);
-        runinv = runinv.mul(g_vals[b]);
-    }
+    // Batch-invert the G values (Montgomery trick), chunk-parallel over
+    // disjoint slices for big tables (see `batch_invert`).
+    crate::prof::mark(&format!("lag{}:ffts clen={clen}", lvl.k));
+    let n = g_vals.len();
+    let ginv = batch_invert(&g_vals);
     // Sum eq(b, c) * Psi(p_b) over the level's cube: build Psi as one F256
     // table (lo | hi) and FOLD it at c (2^k F256 muls total) — cheaper than
     // an explicit eq table plus per-entry products, and identical by the
     // MLE definition. Build + wide fold rounds are chunk-parallel over
     // disjoint entries (XOR/add commute — identical for any thread count).
-    let mut psi: Vec<F256> = vec![F256::ZERO; g_vals.len()];
+    let mut psi: Vec<F256> = vec![F256::ZERO; n];
     {
         let len = psi.len();
-        let threads = crate::commit::worker_count_pub(len);
-        let chunk = len.div_ceil(threads);
-        let psi_chunks: Vec<&mut [F256]> = psi.chunks_mut(chunk).collect();
+        let threads = if len >= (1 << 15) {
+            crate::commit::worker_count_pub(len)
+        } else {
+            1
+        };
+        if threads <= 1 {
+            for b in 0..len {
+                psi[b] = F256 { lo: nlo_vals[b].mul(ginv[b]), hi: nhi_vals[b].mul(ginv[b]) };
+            }
+        } else {
+            let chunk = len.div_ceil(threads);
+            let psi_chunks: Vec<&mut [F256]> = psi.chunks_mut(chunk).collect();
+            std::thread::scope(|sc| {
+                for (psi_c, (nlo_c, (nhi_c, gi_c))) in psi_chunks
+                    .into_iter()
+                    .zip(nlo_vals.chunks(chunk).zip(nhi_vals.chunks(chunk).zip(ginv.chunks(chunk))))
+                {
+                    sc.spawn(move || {
+                        for b in 0..psi_c.len() {
+                            psi_c[b] = F256 { lo: nlo_c[b].mul(gi_c[b]), hi: nhi_c[b].mul(gi_c[b]) };
+                        }
+                    });
+                }
+            });
+        }
+    }
+    // Fold at the challenges: mle_bind256 pairs CONSECUTIVE entries
+    // (variable 0 first). The fold COMPOSES over contiguous blocks: a block
+    // of 2^m consecutive entries shares its high m index bits, so folding
+    // the block at c[..m] (its low variables) and then folding the 2^m
+    // block heads at c[m..] yields exactly the sequential full-table fold —
+    // block folds are independent, so big tables fold chunk-parallel with
+    // no barriers (identical values for any block count).
+    crate::prof::mark(&format!("lag{}:invert+psi", lvl.k));
+    let blocks = if n >= (1 << 15) {
+        crate::commit::worker_count_pub(n)
+            .next_power_of_two()
+            .min(n / 2)
+            .max(1)
+    } else {
+        1
+    };
+    if blocks > 1 && n % blocks == 0 {
+        let m = blocks.trailing_zeros() as usize; // HIGH vars folded over heads
+        let low = c.len() - m; // LOW vars folded within each block
+        let block_len = n / blocks;
+        let mut heads = vec![F256::ZERO; blocks];
         std::thread::scope(|sc| {
-            for (psi_c, (nlo_c, (nhi_c, gi_c))) in psi_chunks
-                .into_iter()
-                .zip(nlo_vals.chunks(chunk).zip(nhi_vals.chunks(chunk).zip(ginv.chunks(chunk))))
-            {
+            for (h, blk) in heads.iter_mut().zip(psi.chunks_mut(block_len)) {
+                let cc = &c[..low];
                 sc.spawn(move || {
-                    for b in 0..psi_c.len() {
-                        psi_c[b] = F256 { lo: nlo_c[b].mul(gi_c[b]), hi: nhi_c[b].mul(gi_c[b]) };
-                    }
+                    *h = fold_slice(blk, cc);
                 });
             }
         });
+        mpoly::mle_bind_all256(&mut heads, &c[low..]);
+        crate::prof::mark(&format!("lag{}:fold", lvl.k));
+        return acc.add(heads[0]);
     }
-    // Fold at the challenges: mle_bind256 pairs CONSECUTIVE entries
-    // (variable 0 first) — keep it sequential (an in-place parallel fold
-    // would need a ping-pong buffer; the cost is 2^k muls total, small
-    // next to the FFTs).
     mpoly::mle_bind_all256(&mut psi, c);
+    crate::prof::mark(&format!("lag{}:fold", lvl.k));
     acc.add(psi[0])
 }
 
@@ -864,6 +1017,23 @@ impl LigeritoProof {
 mod tests {
     use super::*;
     use crate::commit::{commit, set_encode_threads};
+
+    /// The chunk-parallel Montgomery inversion must produce exact inverses
+    /// on both code paths: a small table (sequential branch) and a 2^15+
+    /// table (chunked branch), spot-checked against per-element inversion.
+    #[test]
+    fn batch_invert_exact_on_both_branches() {
+        let mut seed = 0xAB15_0157_9E11_777Eu64;
+        for &n in [1usize, 2, 7, 100, 1 << 14, (1 << 15) + 3].iter() {
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut seed)).collect();
+            let invs = batch_invert(&vals);
+            for i in (0..n).step_by(1 + n / 64) {
+                assert_eq!(invs[i].mul(vals[i]), K::ONE, "n={n} i={i}");
+            }
+        }
+        // zeros are not invertible; every input here is a random nonzero
+        // draw with probability 1-2^-128 — a zero would fail the spot check.
+    }
 
     fn splitmix(s: &mut u64) -> u64 {
         *s = s.wrapping_add(0x9E3779B97F4A7C15);
