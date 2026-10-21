@@ -41,3 +41,18 @@ pub(crate) fn fill_threads() -> usize {
             .unwrap_or(1),
     }
 }
+
+/// [rc103 perf] One-time rayon pool for the sparse sum-check provers:
+/// same thread policy as the table fills, capped at the cgroup CPU quota
+/// (over-subscription past the quota only adds scheduler throttling).
+/// Called lazily by the twist stage; byte-identity across thread counts is
+/// pinned by the roundtrip tests + the A/B sha256 discipline in CHANGELOG.
+pub(crate) fn rayon_pool_init() {
+    static DONE: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+    DONE.get_or_init(|| {
+        let n = fill_threads().min(16);
+        let _ = rayon::ThreadPoolBuilder::new()
+            .num_threads(n)
+            .build_global();
+    });
+}

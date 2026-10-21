@@ -120,7 +120,7 @@ pub(crate) fn batch_round_mark(t0: &Option<std::time::Instant>, label: &str) {
     }
 }
 
-/// 0 = auto (available_parallelism).
+/// 0 = auto (MAGNETAR_THREADS env, else available_parallelism capped).
 static ENCODE_THREADS: AtomicUsize = AtomicUsize::new(0);
 
 /// Override the encode/hashing thread count (tests set 1 vs N to check
@@ -141,18 +141,58 @@ pub(crate) fn worker_count_pub(items: usize) -> usize {
     worker_count(items)
 }
 
-/// Automatic thread count: the available-parallelism quota capped at 12.
-/// Measured on the release box (16-logical-CPU cgroup quota, SMT): the encode
-/// stage is ~10% faster at 11-12 threads than at the full 16 because two
-/// workers per physical core contend; 12 is the sweet spot. Determinism is
-/// unaffected (fixed chunk order per element, disjoint writes).
+/// Automatic thread count: the cgroup CPU quota (this run's host: 16 CPUs
+/// for 24 affinitized logical / 16 physical cores), capped, overridable via
+/// MAGNETAR_THREADS for A/B measurement (read once; zero cost when unset).
+/// The pre-rc103 cap was 12, tuned on the previous 16-logical-CPU SMT box;
+/// this host has 16 PHYSICAL cores under the quota, so the cap is now the
+/// quota itself. Determinism is unaffected (fixed chunk order per element,
+/// disjoint writes; mosaic.rs pins 1-vs-N byte-identity in tests).
 pub(crate) fn auto_threads() -> usize {
-    const CAP: usize = 12;
-    std::thread::available_parallelism()
-        .map(|n| n.get())
-        .unwrap_or(1)
-        .min(CAP)
-        .max(1)
+    static ENV: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    let quota = *ENV.get_or_init(|| {
+        std::env::var("MAGNETAR_THREADS")
+            .ok()
+            .and_then(|s| s.parse::<usize>().ok())
+            .filter(|&n| n > 0)
+            .unwrap_or(0)
+    });
+    if quota > 0 {
+        return quota;
+    }
+    let cpu = cgroup_cpu_quota()
+        .or_else(|| std::thread::available_parallelism().ok().map(|n| n.get()))
+        .unwrap_or(1);
+    cpu.min(CAP).max(1)
+}
+
+/// Hard ceiling on automatic thread count.
+const CAP: usize = 16;
+
+/// cgroup v2/v1 CPU quota in whole CPUs (ceil), if readable.
+fn cgroup_cpu_quota() -> Option<usize> {
+    let clamp = |q: u64, p: u64| -> Option<usize> {
+        if q == 0 || p == 0 {
+            return None;
+        }
+        Some(((q + p - 1) / p) as usize)
+    };
+    if let Ok(s) = std::fs::read_to_string("/sys/fs/cgroup/cpu.max") {
+        let mut it = s.split_whitespace();
+        let q = it.next()?;
+        let p = it.next().unwrap_or("100000");
+        if q == "max" {
+            return None;
+        }
+        return clamp(q.parse().ok()?, p.parse().ok()?);
+    }
+    if let (Ok(q), Ok(p)) = (
+        std::fs::read_to_string("/sys/fs/cgroup/cpu/cpu.cfs_quota_us"),
+        std::fs::read_to_string("/sys/fs/cgroup/cpu/cpu.cfs_period_us"),
+    ) {
+        return clamp(q.trim().parse().ok()?, p.trim().parse().ok()?);
+    }
+    None
 }
 
 /// Run `f(start, end)` over fixed chunks covering 0..items, in order, on up to
