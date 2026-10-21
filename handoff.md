@@ -329,24 +329,37 @@ deterministic XOR-reduce in chunk order).
 ## 8. What remains, honestly
 
 1. The Lab gate's verdict: rc102 AND rc103 passed the full check (stage 6
-   of 6, 15/15, "the pass is held", 2026-10-21); later releases must keep
-   passing.
-2. Paper-scale metrics (2^20–2^22) are MEASURED but memory-blocked: the
-   committed benchmark (scripts/bench-scale2.sh over guests/scale/, run per
-   tag; results in benches/scale/rc103-scale2/) shows every true-trace
-   2^20/2^21/2^22 prove is OOM-killed under this host's 16 GiB cgroup —
-   prover RSS grows ~2.00x per trace doubling (fib 5.71→11.41 GiB from
-   2^17→2^18, ~44 KiB per cycle vs the paper's ~1.5 KiB budget at 2^22).
-   Largest green points: fibonacci-scale 2^18 (316.0 s, 823,076 B proof)
-   and sha256-scale 2^17 (579.9 s, 956,672 B). Prove wall per doubling:
-   fib 2.40x (near-linear), sha 7.18x — the `shout` stage is the sha whale
-   (8.3 s at 2^16 → 423.8 s at 2^17, 70% of the whole prove). Proof bytes
-   stay nearly flat in T (+7.2%/+2.3% per doubling) — the polylog
-   signature the paper claims. At the largest green points we stand at
-   1.34–1.56x the paper's proof size, 34–142x its verify time, and
-   0.003–0.01% of its proving rate. Declared gap: `paper-scale-prover-memory`
-   (gaps.json); the memory diet is the standing program; verify time 25–187
-   ms vs the paper's 11–13 ms stays open with it.
+   of 6, 15/15, "the pass is held", 2026-10-21) under the pre-amendment
+   ruler. Ruler v6 (Drew-approved 2026-10-21 07:55Z: coverage with >=3
+   programs per size class, REAL traces at every size point via the
+   retired-count rule, the recorded 20b crash program, crashes marked in
+   the score, a scored 2^22 fibonacci ladder) has rc107-rc111 NOT SOLVED
+   on its hidden probe with all public stages green (15/15) and our wide
+   battery 171/171 — the working theory (reproduced locally: fib-shaped
+   true-trace 2^20 proves are OOM-killed under the 16 GiB cgroup) is the
+   memory ceiling below; the memory diet is the critical path to it.
+2. Paper-scale metrics (2^20–2^22), post-diet standing at rc111: the
+   committed benchmark (scripts/bench-scale2.sh over guests/scale/, run
+   per tag; benches/scale/rc103-scale2/ = pre-diet rows, diet rows in the
+   per-step knowledge pages) — PRE-DIET every true-trace 2^20+ prove was
+   OOM-killed (RSS ~2.00x per trace doubling, ~44 KiB/cycle). LANDED
+   DIETS (all proof-byte-identical): memory wave 1 (kill the w_bits
+   unpacked copy and the byte-per-bit G table; commit chop eliminated)
+   took fib 2^18 to 9.38 GiB / 185.6 s (was 11.41 GiB / 316.0 s); the
+   sparse one-hot factor (CFactor::Sparse8) killed shout's dense
+   t x 2^a_rom table — sha 2^17 shout 736->13.1 s (56x), whole-prove
+   881.6->154.6 s, per-doubling 51x->1.6-2.6x, peak RSS -5.6 GiB; NEW
+   REACH sha256-scale 2^18 GREEN (325.2 s, 12.27 GiB, 1,011,600 B).
+   Standing ceiling: 2^19 completes shout then OOMs in pcs:commit at
+   ~14.4 GiB — the commit/open-leg diet (K-fold v_cur, drop e0 cols,
+   stream split_table) is in flight for M1 = fibonacci 2^20 green
+   (projected ~12-13 GiB). Proof bytes stay nearly flat in T (+7.2%/
+   +2.3% per doubling) — the polylog signature the paper claims. At the
+   largest green points we stand at 1.34–1.7x the paper's proof size and
+   0.003–0.01% of its proving rate. Declared gap:
+   `paper-scale-prover-memory` (gaps.json) until 2^22 runs; verify time
+   25–187 ms vs the paper's 11–13 ms (wave-1 cuts landed: smp@2^15
+   176->120 ms; the g-table terminal check dominates, Merkle paths ~2 ms).
 3. Library adoption (§10): measure mature crates against ours; vendor
    what wins; keep the offline build green and proofs byte-identical.
 4. aarch64: the FEAT_PMULL backend LANDED (mfield intrinsics/pmull_aarch64.rs:
