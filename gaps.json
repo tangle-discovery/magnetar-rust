@@ -1,0 +1,7 @@
+[
+  {
+    "id": "cr-only-merkle-framing",
+    "claims": ["outside-soundness-review"],
+    "evidence": "docs/SOUNDNESS.md row 15 and crates/mpcs/src/params.rs derive the full-proof 120-bit bound with the Merkle-binding step in the declared ROM/QROM framing (union over digest equations <= 2^-244.7; ledger target is knowledge error <= 2^-120 in the QROM, Fiat-Shamir via SHA-256). Under that declared model the row-15 union at the envelope corner is 9*((1+rho)/2)^149 = 2^-120.48 and the deployed worst shape is 2^-120.70, both clearing 2^-120. The strictly weaker CR-only framing ((opened rows)*2^-128) would give ~455*2^-128 = 2^-119.82 for multi-level proofs and clear 2^-120 only for single-partial-level proofs (fibonacci 169*2^-128 = 2^-120.58). The framing choice is exactly what an outside soundness reviewer weighs, so it is declared here against outside-soundness-review (non-required, anchor proposed); the computed security-bits claim is parameter-level (S=149, rate=1/8 -> 123.68 bits/level by the section 6.1 unique-decoding bound) and unaffected."
+  }
+]
