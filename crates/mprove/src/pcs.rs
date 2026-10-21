@@ -89,6 +89,28 @@ fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
         .collect()
 }
 
+/// A mosaic `extra` table's bytes. [w3-ohf] Usually a materialized byte
+/// table; the one-hot fetch factor arrives as its SPARSE support (t
+/// entries — see memstages::build_ohf_support) so the dense t·2^{a_rom}
+/// table is never allocated: the G block is filled by scatter (values
+/// identical to a copy of build_ohf's output — pinned by c3 tests).
+pub enum ExtraTab {
+    Bytes(Vec<u8>),
+    /// 1 at each support index, 0 elsewhere; `log_len` = log2 of the
+    /// implied table length (the component's committed geometry).
+    Ohf { sup: Vec<u64>, log_len: usize },
+}
+
+impl ExtraTab {
+    /// log2 of the implied table length (the extra-lens entry).
+    pub fn log_len(&self) -> usize {
+        match self {
+            ExtraTab::Bytes(b) => b.len().trailing_zeros() as usize,
+            ExtraTab::Ohf { log_len, .. } => *log_len,
+        }
+    }
+}
+
 /// Pack the per-segment witness bit tables from the marith trace, plus the
 /// tape aux bit tables when given. One component per segment subcube
 /// (registry v2): subcube columns `[start, start+2^k)`; intra-segment
@@ -104,7 +126,7 @@ pub fn build_g_direct(
     w_bits: &[Vec<u8>],
     a_rom: u32,
     log_t: u32,
-    mut extra: Vec<(u32, Vec<u8>)>,
+    mut extra: Vec<(u32, ExtraTab)>,
     ml: &mpcs::mosaic::MosaicLayout,
 ) -> Result<(Vec<u8>, Vec<u32>), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
@@ -141,13 +163,28 @@ pub fn build_g_direct(
         codes.push(sc.id.unwrap().code());
     }
     for (ci, (code, b)) in extra.drain(..).enumerate() {
-        if !b.len().is_power_of_two() || b.len() < 2 {
-            return Err(format!("extra table {code} len {} not pow2", b.len()));
-        }
-        debug_assert_eq!(ml.log_len(scs.len() + ci), b.len().trailing_zeros() as usize);
         let start = ml.block_start(scs.len() + ci);
-        let n = b.len();
-        g[start..start + n].copy_from_slice(&b);
+        debug_assert_eq!(ml.log_len(scs.len() + ci), b.log_len());
+        match b {
+            ExtraTab::Bytes(b) => {
+                if !b.len().is_power_of_two() || b.len() < 2 {
+                    return Err(format!("extra table {code} len {} not pow2", b.len()));
+                }
+                g[start..start + b.len()].copy_from_slice(&b);
+            }
+            ExtraTab::Ohf { sup, log_len } => {
+                let n = 1usize << log_len;
+                // block is zeroed already; scatter the t ones
+                for i in &sup {
+                    if *i as usize >= n {
+                        return Err(format!(
+                            "extra table {code} support {i} out of range (len 2^{log_len})"
+                        ));
+                    }
+                    g[start + *i as usize] = 1;
+                }
+            }
+        }
         codes.push(code);
     }
     Ok((g, codes))
@@ -157,7 +194,7 @@ pub fn g_components(
     w_bits: &[Vec<u8>],
     a_rom: u32,
     log_t: u32,
-    mut extra: Vec<(u32, Vec<u8>)>,
+    mut extra: Vec<(u32, ExtraTab)>,
 ) -> Result<(Vec<Vec<u8>>, Vec<u32>), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let q = 1usize << log_t;
@@ -184,10 +221,27 @@ pub fn g_components(
     }
     let mut codes: Vec<u32> = scs.iter().map(|sc| sc.id.unwrap().code()).collect();
     for (code, b) in extra.drain(..) {
-        if !b.len().is_power_of_two() || b.len() < 2 {
-            return Err(format!("extra table {code} len {} not pow2", b.len()));
-        }
-        comps.push(b);
+        let tab = match b {
+            ExtraTab::Bytes(b) => {
+                if !b.len().is_power_of_two() || b.len() < 2 {
+                    return Err(format!("extra table {code} len {} not pow2", b.len()));
+                }
+                b
+            }
+            ExtraTab::Ohf { sup, log_len } => {
+                let mut bytes = vec![0u8; 1usize << log_len];
+                for i in &sup {
+                    if *i as usize >= bytes.len() {
+                        return Err(format!(
+                            "extra table {code} support {i} out of range (len 2^{log_len})"
+                        ));
+                    }
+                    bytes[*i as usize] = 1;
+                }
+                bytes
+            }
+        };
+        comps.push(tab);
         codes.push(code);
     }
     Ok((comps, codes))
@@ -305,14 +359,14 @@ pub fn prove_pcs(
     w_bits: Vec<Vec<u8>>,
     a_rom: u32,
     log_t: u32,
-    extra: Vec<(u32, Vec<u8>)>,
+    extra: Vec<(u32, ExtraTab)>,
     vs_claims: &[mpoly::VirtualClaim],
     stage_claims: &[(u32, Vec<F256>, F256)],
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
     let lens: Vec<(u32, usize)> = extra
         .iter()
-        .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
+        .map(|(c, b)| (*c, b.log_len()))
         .collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
     let (g_bits, codes) = build_g_direct(&w_bits, a_rom, log_t, extra, &ml)?;

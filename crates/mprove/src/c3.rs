@@ -17,7 +17,7 @@
 //! transcript-bound here; the R1CS pinning is the vm lead's marith work.
 
 use crate::memstages::{
-    build_ohf, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
+    build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
     shout_stage_to_bytes, shout_witness_bits, tape_stage_from_bytes, tape_stage_to_bytes,
     verify_tape, ShoutStage, TapeStageProof,
 };
@@ -633,13 +633,16 @@ pub fn prove_c3_with_records(
         pc_spec.base as usize,
         fetch_spec.base as usize,
     );
-    let ohf = build_ohf(&pc_bits, sys.a_rom, sys.log_t);
+    // [w3-ohf] sparse one-hot support: the dense t×2^{a_rom} table is
+    // never materialized (sum-checks consume the support; the mosaic G
+    // block is scattered from the same list).
+    let ohf_sup = build_ohf_support(&pc_bits, sys.a_rom, sys.log_t);
     let rom_bits = rom_bit_table(&rom);
     let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(
         &shout_st,
         &fetch_bits,
         &pc_bits,
-        &ohf,
+        &ohf_sup,
         &rom_bits,
         marith::layout::SegId::Fetch.code(),
         fetch_spec.alloc.trailing_zeros() as usize,
@@ -678,23 +681,28 @@ pub fn prove_c3_with_records(
     // Tables are MOVED (no clones): tt.bits and the stage aux fields are not
     // read after this point.
     let lens = crate::memstages::tape_component_lens(sys.log_t, log_l2);
-    let mut extra: Vec<(u32, Vec<u8>)> = std::mem::take(&mut tt.bits)
+    let mut extra: Vec<(u32, crate::pcs::ExtraTab)> = std::mem::take(&mut tt.bits)
         .into_iter()
         .zip(lens.iter())
         .map(|(b, (c, _))| {
             (
                 *c,
-                std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
+                crate::pcs::ExtraTab::Bytes(
+                    std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
+                ),
             )
         })
         .collect();
-    extra.push((crate::memstages::AUX_OHF, ohf));
-    extra.extend(std::mem::take(&mut regs.aux));
-    extra.extend(std::mem::take(&mut ram.aux));
-    extra.extend(std::mem::take(&mut scan.aux));
+    extra.push((
+        crate::memstages::AUX_OHF,
+        crate::pcs::ExtraTab::Ohf { sup: ohf_sup, log_len: sys.log_t as usize + sys.a_rom as usize },
+    ));
+    extra.extend(std::mem::take(&mut regs.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
+    extra.extend(std::mem::take(&mut ram.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
+    extra.extend(std::mem::take(&mut scan.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
     let extra_lens: Vec<(u32, usize)> = extra
         .iter()
-        .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
+        .map(|(c, b)| (*c, b.log_len()))
         .collect();
     let mut stage_claims = asm.claims.clone();
     stage_claims.extend(scan.claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
