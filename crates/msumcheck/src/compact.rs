@@ -50,6 +50,27 @@ use mfield::tower256::F256;
 use mfield::K;
 use std::sync::Arc;
 
+/// [scale-memory] attribution mark (MAGNETAR_RSS=1): one stderr line with
+/// live VmRSS + VmHWM. Zero cost when the env is unset.
+pub fn rss_mark(label: &str) {
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let get = |key: &str| {
+            status
+                .lines()
+                .find(|l| l.starts_with(key))
+                .and_then(|l| l.split_whitespace().nth(1).map(|s| s.to_string()))
+                .unwrap_or_default()
+        };
+        eprintln!(
+            "[sc-rss] {:>28} VmRSS {} KiB VmHWM {} KiB",
+            label,
+            get("VmRSS:"),
+            get("VmHWM:")
+        );
+    }
+}
+
 /// LUT bit-width for Eq evaluation (2^12 F256 = 64 KiB per thread).
 const EQ_LB: usize = 12;
 
@@ -473,6 +494,11 @@ impl EF {
                         None => {
                             // dense: materialize the half-size F256 fold
                             // directly from the bytes
+                            rss_mark(&format!(
+                                "tab8-dense-mat n={} ({} MiB -> F256)",
+                                src.len(),
+                                src.len() / (1 << 20)
+                            ));
                             let step = 1usize << p;
                             let n = src.len();
                             let mut dst = Vec::with_capacity(n / 2);
@@ -844,7 +870,20 @@ pub fn prove_compact(
     let mut rounds: Vec<Vec<F256>> = Vec::with_capacity(num_vars);
     let nthreads = threads.max(1);
     let round_marks = std::env::var("MAGNETAR_ROUND_TIMING").is_ok();
+    // [scale-memory] attribution: per-round RSS marks for the big cubes only
+    // (default 22+, MAGNETAR_SC_RSS_MIN overrides) so small per-se sumchecks
+    // don't flood the log.
+    let sc_rss_min: usize = std::env::var("MAGNETAR_SC_RSS_MIN")
+        .ok()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(22);
+    if num_vars >= sc_rss_min {
+        rss_mark(&format!("sc-enter vars={num_vars} prods={}", prods.len()));
+    }
     for r in 0..num_vars {
+        if num_vars >= sc_rss_min && (r < 3 || r % 8 == 0 || num_vars - r <= 3) {
+            rss_mark(&format!("sc-round vars={num_vars} r={r}"));
+        }
         let half = 1usize << (num_vars - r - 1);
         let mut evals = vec![F256::ZERO; deg + 1];
         if half == 0 {
