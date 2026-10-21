@@ -38,6 +38,10 @@ use crate::sha2::sha256;
 pub struct Transcript {
     state: [u8; 32],
     counter: u32,
+    /// Reusable absorb/challenge staging buffer: absorb_raw hashes the SAME
+    /// framed bytes as before (framing is binding, unchanged); the buffer
+    /// only removes the per-call allocation on hot verify paths.
+    scratch: Vec<u8>,
 }
 
 impl Transcript {
@@ -46,9 +50,12 @@ impl Transcript {
         let mut buf = Vec::with_capacity(12 + domain.len());
         buf.extend_from_slice(b"MAGNETAR-TS");
         buf.extend_from_slice(domain.as_bytes());
+        let mut scratch = Vec::with_capacity(128);
+        scratch.resize(12 + 4 + 4 + 32 + 4, 0);
         Transcript {
             state: sha256(&buf),
             counter: 0,
+            scratch,
         }
     }
 
@@ -57,13 +64,13 @@ impl Transcript {
         // The framing's length field is u32; a longer absorb would silently
         // alias distinct inputs, which is a soundness hazard.
         assert!(data.len() <= u32::MAX as usize, "absorb length exceeds u32 framing");
-        let mut buf = Vec::with_capacity(12 + 4 + 4 + data.len() + 32);
-        buf.extend_from_slice(b"MAGNETAR-ABS");
-        buf.extend_from_slice(&dom.to_be_bytes());
-        buf.extend_from_slice(&(data.len() as u32).to_be_bytes());
-        buf.extend_from_slice(data);
-        buf.extend_from_slice(&self.state);
-        self.state = sha256(&buf);
+        self.scratch.clear();
+        self.scratch.extend_from_slice(b"MAGNETAR-ABS");
+        self.scratch.extend_from_slice(&dom.to_be_bytes());
+        self.scratch.extend_from_slice(&(data.len() as u32).to_be_bytes());
+        self.scratch.extend_from_slice(data);
+        self.scratch.extend_from_slice(&self.state);
+        self.state = sha256(&self.scratch);
     }
 
     pub fn absorb_bytes(&mut self, dom: u32, data: &[u8]) {
@@ -95,13 +102,13 @@ impl Transcript {
     /// SHA-256(tag || dom_4be || state || u32_be(counter)); burns one counter
     /// tick. Does not touch `state`.
     fn challenge_hash(&mut self, tag: &[u8], dom: u32) -> [u8; 32] {
-        let mut buf = Vec::with_capacity(tag.len() + 4 + 32 + 4);
-        buf.extend_from_slice(tag);
-        buf.extend_from_slice(&dom.to_be_bytes());
-        buf.extend_from_slice(&self.state);
-        buf.extend_from_slice(&self.counter.to_be_bytes());
+        self.scratch.clear();
+        self.scratch.extend_from_slice(tag);
+        self.scratch.extend_from_slice(&dom.to_be_bytes());
+        self.scratch.extend_from_slice(&self.state);
+        self.scratch.extend_from_slice(&self.counter.to_be_bytes());
         self.counter = self.counter.wrapping_add(1);
-        sha256(&buf)
+        sha256(&self.scratch)
     }
 
     /// Field challenge: u128 LE from first 16 bytes of

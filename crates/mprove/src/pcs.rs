@@ -607,6 +607,7 @@ pub fn verify_pcs(
     ts: &mut Transcript,
 ) -> Result<(), String> {
     let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
+    mpcs::prof::mark("vpcs:layout");
     let mut comp_lens = seg_comp_lens(a_rom, log_t);
     comp_lens.extend(extra.iter().map(|(_, len)| *len));
     debug_assert_eq!(codes.len(), comp_lens.len());
@@ -617,6 +618,7 @@ pub fn verify_pcs(
         claims.push((i, pt.clone(), v));
     }
     canonicalize(&mut claims);
+    mpcs::prof::mark("vpcs:claims_prep");
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         for (i, pt, v) in claims.iter() {
             eprintln!("VIDX {i} {} {:02x}", pt.len(), v.canonical_bytes()[0]);
@@ -639,6 +641,7 @@ pub fn verify_pcs(
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
     check_derived_security(&params)?;
+    mpcs::prof::mark("vpcs:params");
     ts.absorb_bytes(dom::PCS, &proof.cm_g);
     for (i, r_i, v_i) in &claims {
         ts.absorb_u32(dom::MOSAIC, *i as u32);
@@ -647,17 +650,21 @@ pub fn verify_pcs(
         }
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
+    mpcs::prof::mark("vpcs:claim_absorbs");
     let r_g_derived = mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
         .map_err(|e| format!("mosaic batch: {e}"))?;
+    mpcs::prof::mark("vpcs:mosaic_batch");
     if r_g_derived != proof.batch.r_G {
         return Err("mosaic: echoed r_G != redrawn round challenges".into());
     }
     let (r_eval, v_eval) =
         check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
             .map_err(|e| format!("ring switch: {e}"))?;
+    mpcs::prof::mark("vpcs:ringswitch");
     if !lig_verify(&params, &proof.cm_g, &r_eval, v_eval, &proof.lig, ts) {
         return Err("Ligerito eval argument rejected".into());
     }
+    mpcs::prof::mark("vpcs:ligerito");
     Ok(())
 }
 
