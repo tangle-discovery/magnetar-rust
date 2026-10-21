@@ -513,3 +513,142 @@ the CR-only Merkle framing no longer clears 2^−120 for multi-level proofs
 at S = 149 (2^−119.82 at L = 3); the ROM/QROM framing — the ledger's
 declared model since D6 — carries the claim at 2^−120.70 deployed /
 2^−120.48 envelope.
+
+## ENVELOPE EXTENSION TO n ≤ 36 (soundness engineer s9, 2026-10-21; row 15 + rows 12–14/16 recheck)
+
+Extends the proven envelope from n ≤ 33 (R ≤ 2) to n ≤ 36 (R ≤ 3 for
+34 ≤ n ≤ 36, R ≤ 2 frozen below) for the paper-scale tape-heavy shapes.
+**Parameters S = 149 and rate 1/8 are UNCHANGED** — the derivation below
+shows the row-15 union still clears 2^-120 at the extended corner, so no
+release-timing decision is triggered and every n ≤ 33 schedule (hence every
+landed proof byte) is untouched.
+
+### Geometry correction (which real shapes actually hit the corner)
+
+The commissioning note anchored the extension on "fibonacci 2^20 needs
+l = 34": that conflates the mosaic width l with the Ligerito index n = l − 7
+(PACK_VARS = 7, 128 bits packed per K element). The measured ladder
+(envelope_probe, crates/mprove/examples/envelope_probe.rs, run against the
+landed layout registry at rc111):
+
+| shape | l | G index n = l−7 | schedule | R |
+|---|---|---|---|---|
+| fib-scale 2^18 | 32 | 25 | [(19,6),(15,4)] | 1 |
+| fib-scale 2^19 | 33 | 26 | [(20,6),(15,5)] | 1 |
+| fib-scale 2^20 | 34 | 27 | [(21,6),(18,3),(15,3)] | 2 |
+| fib-scale 2^21 | 35 | 28 | [(22,6),(18,4),(15,3)] | 2 |
+| fib-scale 2^22 | 36 | 29 | [(23,6),(19,4),(15,4)] | 2 |
+| stream-copy-class 2^20 (output tape 2^17) | 41 | **34** | [(28,6),(23,5),(19,4),(15,4)] | **3** |
+| stream-copy-class 2^21 (output tape 2^18) | 42 | **35** | [(29,6),(24,5),(19,5),(15,4)] | **3** |
+| stream-copy-class 2^22 (output tape 2^19) | 43 | **36** | [(30,6),(25,5),(20,5),(15,5)] | **3** |
+
+So pure fibonacci traces sit INSIDE the rc111 envelope through 2^22 (the
+fib 2^20 blocker is memory, s8's half of the v6 gate). The n = 34/35/36
+corner is reached by the TAPE-heavy paper shapes — mosaic l is
+max(log_t + log_total_cols, widest aux component) and the output-tape aux
+tables (AUX_WPJ at t+3+log_l2, AUX_CNT) push l to log_t + 14 + (log_l2 − 3)
+once the output exceeds the fixed segments — and by big-ROM guests
+(a_rom = 15 at log_t ≥ 19 with log_l2 ≥ 18). Today `params_for_log_len`
+rejects n = 34 loudly ("outside the proven envelope") and those proves
+cannot start; this extension is the schedule half of the v6 gate.
+
+### Schedule family (UNCHANGED) and the R-window rule
+
+Family exactly as rc111: nu0 ∈ 6..=8, deeper nu ∈ 3..=5, stop at the first
+mu ≤ 15, minimize modeled bytes (lex tie-break). At n ∈ {34,35,36}:
+mu0 = n − nu0 ∈ {26,…,30}, and mu0 > 25 = 15 + 2·5, so TWO chops can never
+bottom out: **R ≥ 3 is forced**; three chops suffice (mu0 − 15 ≤ 15 = 3·5):
+**R = 3 is admitted**. The chosen schedules are the min-bytes ones listed
+above (B(34) = 923,040, B(35) = 1,008,960, B(36) = 1,099,648 bytes per G
+opening; S = 149, rate 1/8).
+
+Alternatives REJECTED (kept as record):
+- *Relax the bottom to mu ≤ 18* (R ≤ 2 at n = 34): the bottom level stays
+  partial (2^21 rows ≫ 149), so every query pays S·(mu+3)·32 path bytes for
+  a taller tree and saves nothing — strictly worse bytes per opening.
+- *Widen deeper nu to 6..=8* (one big chop, R = 2): level-1 opened rows
+  S·2^(nu+1)·16 balloon (nu = 8 at mu0 = 28 costs 149·512·16 ≈ 1.22 MiB vs
+  343 KiB for three small choppers) — the byte model prefers small choppers
+  and the derivation gains nothing (L is bounded either way).
+
+R-window rule (the `admissible_schedules` filter): **dims.len() ≤ 3 for
+n ≤ 33 (frozen — byte-identity of every landed shape), dims.len() ≤ 4 for
+34 ≤ n ≤ 36, n ≥ 37 rejected loudly.** Freezing below 34 is load-bearing:
+model enumeration shows a global len ≤ 4 filter would FLIP the chosen
+schedule at n = 30..33 (e.g. n = 33 gains [(27,6),(22,5),(17,5),(12,5)]),
+silently altering rc111 shapes' proof bytes. The freeze is a stability
+commitment, not a soundness claim — soundness below is derived for the
+WORST admissible proof in the whole window, R = 3 included.
+
+### Row 15 at the extended corner (S = 149, rho = 1/8 — UNCHANGED)
+
+Partial-level inventory of one proof, worst case admissible under the vk
+gates (Vk::check_c3: log_rows_rom ≤ 30, log_words_ram ≤ 34) and the
+schedule filter:
+
+- G: R + 1 ≤ 4 partial levels (every level has mu ≥ 15 ≫ log2(149) − 3,
+  so none is fully revealed);
+- ROM: rom n = a_rom + 1 ≤ 31 → R ≤ 2 → at most 3 partial levels;
+- RAM0: ram0 n = log_words_ram − 1 ≤ 33 → R ≤ 2 → at most 3 partial levels;
+- fully revealed levels (S = 149 ≥ 2^(mu+3) rows, i.e. mu ≤ 4 — e.g. RAM0
+  at n = 6) contribute NOTHING (verifier authenticates every leaf).
+
+  **N_LVL ≤ 4 + 3 + 3 = 10.**
+
+Union: 10·((1+rho)/2)^149 = 10·2^−123.681 = 200.9 units of 2^−128 =
+**2^−120.36 ≤ 2^−120** — clears with 0.36 bits of margin (200.9/256 =
+21.5% of the 2^−120 budget; the landed n ≤ 33 corner carries 180.9 units =
+2^−120.48). Real extended-corner proofs carry fewer partial levels
+(G 4 + ROM 1 + RAM0 0 = 5 → 2^−121.0 at the paper shapes).
+
+Margin judgment (the commissioning note asked for one): the note's anchors
+N_LVL = 10/11/12 at n = 34/35/36 (→ 2^−120.36/−120.20/−120.06) assumed R
+grows one per n; the family + filter pin R = 3 at EVERY n ≤ 36, so
+N_LVL = 10 everywhere in the window and the 0.06-bit case does not exist.
+0.36 bits ≥ the proposed 0.3-bit floor → **ships at S = 149 with NO
+per-shape S(n) floor** (an S(n) floor would cost 2^(nu0)·16 + Σ(mu_i+3)·32
+bytes per extra query — ~5.2 KiB/query at n = 36 — for margin the union
+already has). The honest guard going forward is not a typed floor but the
+VERIFIER-DERIVED union gate (below): it recomputes N_LVL from the vk and
+statement geometry of every proof and rejects any configuration whose
+union exceeds 2^−120 — a future L growth must re-derive this row first.
+
+### Rows 12–14 and 16 recheck at the extended corner (l = 43, l' = 35, mu0 = 30, R = 3, S = 149)
+
+Field terms, units of 2^−256 (D6: all challenges F256):
+- row 12 (mosaic batch, sharp linear-form): 2l + 1 = 87;
+- row 13 (ring switch, l' = l − 8): 2l' + 2 = 72;
+- row 14 (Ligerito eval arg): 2·mu0 + S(R+1) + R + 2 = 60 + 596 + 5 = 661;
+- **total 820 units of 2^−256 = 2^−246.4. NEGLIGIBLE.**
+- row 16 (FS multiplier): N_ch ≤ 3·mu0 + 128 + S(R+1) + 2(R+1) + l + l' + Nc
+  < 2^11 — multiplies only the field rows at the 2^−256 scale; absorbed
+  (D6 treatment note).
+
+### Merkle binding recheck at the extended corner
+
+Declared ROM framing: a forged row forces a uniform 256-bit digest match;
+union over ≤ S·Σ_partial(mu + e) digest equations across all three
+openings: 149·(102 + 69 + 69) = 35,760 ≈ 2^15.1 equations →
+**2^−240.9. NEGLIGIBLE.** (Arithmetic note: the rc10 paragraph's
+"37,548 ≤ 2^−243.4" exponent was a slip — 37,548 = 2^15.19, so that union
+is 2^−240.8; same conclusion, corrected here.)
+
+CR-only framing (the DECLARED GAP, not the model): the union over opened
+rows ≈ 124k ≈ 2^16.9 → 2^−111.1 at the corner — the gap WIDENS with the
+extension, as it already did from L = 1 to L = 3 at rc10. The declared
+model remains the ROM/QROM framing (ledger charter: QROM, Fiat–Shamir via
+SHA-256). Release notes carry the widened gap number.
+
+### Verifier derivation (no typed trust) — the extended gate
+
+`check_derived_security` keeps the per-level bar (provable_bits ≥ 120 from
+the params under verification). NEW `check_derived_proof_union` (called
+once per C3 verify): derives all THREE openings' params — G n from the
+statement geometry (mosaic_layout_for(a_rom, log_t, extra) → l − 7), ROM n
+from the vk (log_rows_rom, cols_rom → padded table log − 7), RAM0 n from
+the vk (log_words_ram − 1) — counts each opening's partial levels
+(queries < 2^(mu+log_inv_rate)) and rejects when
+`rs_proximity_units(N_LVL, S, rho) > 256` i.e. N_LVL·((1+rho)/2)^S > 2^−120.
+MAX_PARTIAL_LEVELS = 10 remains the prover-side budget constant (and the
+derivation bound above); the VERIFIER trusts no typed count — it derives
+N_LVL per proof.
