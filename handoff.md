@@ -1,4 +1,4 @@
-# MAGNETAR — handoff (C3 lineage, magnetar-rust-20261020b @ rc3)
+# MAGNETAR — handoff (C3 lineage, magnetar-rust-20261020b @ rc10)
 
 Clean-room Rust implementation of Magnetar (Setty, ePrint 2026/2423) from the
 paper text and cited works. This handoff is the account the commission
@@ -44,9 +44,7 @@ matvecs, CSR union-row iteration), and FOUR fresh-ELF correctness fixes
 at-budget, a_rom=15 mosaic layout — §3.1). Every engine change was verified
 proof-byte-identical on the same lineage before merge (the SLTI fix
 legitimately changes witness bits on negative-immediate rows); sha2 0.11.1
-is vendored and adopted on a measured 1.5× win (§10). A 25-guest fresh-ELF
-battery with an independent RV64I reference model (guests/fresh/) runs
-green end-to-end on every candidate.
+is vendored and adopted on a measured 1.5× win (§10). Fresh-ELF batteries run green end-to-end on every candidate: 23 generated guests with an independent RV64I reference model (guests/fresh/), 7 small-a_rom regressions, and the 171-guest wide fuzz (every RV64I form, immediate edges, load/store parity, ECALL edges, layout hostility, a_rom 2..16, halt sweep) — which found and fixed the JALR-immediate misproof, the 2^32-PT_LOAD preprocess OOM, and unprovable RAM-collision shapes (all closed at rc10).
 
 Two disclosures the reader must have up front (unchanged from the prior
 lineage, still true):
@@ -263,7 +261,7 @@ bash scripts/selfcheck.sh                  # offline build, jail-verify, tamper,
                                            # cross-key, growth, verify-time probes
 bash guests/build.sh                       # rebuilds all 15 guests + workload tests
 bash scripts/bench.sh --tag <name> --cycles "4096 1048576"   # per-workload metrics
-cargo test --release --offline --locked    # whole workspace (443 tests at this seed)
+cargo test --release --offline --locked    # whole workspace (464 tests at this seed)
 MAGNETAR_TIMING=1 target/release/magnetar-prove ...          # per-stage wall times
 ```
 
@@ -297,15 +295,20 @@ builds, matvecs and the Merkle/RS layers run chunk-parallel over 32 cores
   proved in ~0.7 s (1.4 M cycles/s), proofs 15 KiB, verify 1–2 ms.
 - Paper Table 2/3 targets at 2^22 on 12 M4-Max cores: 7.2–8.7 M cycles/s
   prove (opt 9.5–12.8), ~599 KiB proofs, 11–13 ms verify, ~6 GiB RSS.
-  Where we stand: proof size (309–619 KiB) and vk (155 B) are in the
-  paper's shape; verify 140–310 ms is ~20× off; proving rate at scale is
-  the open hillclimb (§8) — the committed benchmark (bench.sh) measures
-  2^20–2^22 next.
+  Where we stand at rc10 (rate 1/8, S=149): proofs 432 KiB–1.04 MiB and
+  vk 155 B in the paper's shape (the honest 120-bit parameters cost ~30%
+  proof size vs the 64-query setting); verify 30–70 ms at 4096-scale
+  (2.7 s at a true 2^18 proof — the level-0 Lagrange term, §8); proving
+  rate ~1,980 cyc/s at a real 2^18 trace (132.4 s inside 16 GiB) vs the
+  paper's ~1.9 M at 2^18 — the open hillclimb, whales documented
+  (pcs:commit rs_extend mul-bound, twist_ram+shout compact-engine rounds).
 
 ## 8. What remains, honestly
 
-1. The Lab gate's verdict on rc3 (hidden probes: fresh ELFs, tamper
-   variants) — pending as of this writing; the public stages are green.
+1. The Lab gate: SOLVED at rc6 (2026-10-20T18:00Z, public workloads 15/15);
+   rc7-rc10 then closed the referee's entry-point forgery, the honest
+   security parameters (operator ruling), and three more fresh-ELF
+   breakers — every later tag keeps the public stages green.
 2. Metrics at 2^20–2^22 against Tables 2/3 with the committed benchmark
    (bench.sh): proving rate is the main open hillclimb (per the brief:
    rate, proof size, verify time, parallelism, RSS; the paper's opt
