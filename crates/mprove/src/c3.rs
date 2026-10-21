@@ -29,9 +29,9 @@ use crate::memwire_stages::{
     ShiftStageProof, StateStageProof, StoreStageProof,
 };
 use crate::pcs::{
-    bit_table_opening_from_bytes, bit_table_opening_to_bytes, open_bit_table_claims,
-    pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs, verify_bit_table_claims, verify_pcs,
-    PcsProof,
+    bit_table_opening_from_bytes, bit_table_opening_to_bytes, check_derived_proof_union,
+    open_bit_table_claims, pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs,
+    verify_bit_table_claims, verify_pcs, PcsProof,
 };
 use crate::protocol3::{build_vs_with_records, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
 use crate::wire::{
@@ -1086,6 +1086,21 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .trailing_zeros() as u32;
     let rom_params_log = rom_log - 7;
     let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+    // Row-15 proof-union gate (envelope extension s9 2026-10-21; docs/
+    // SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): derive ALL THREE
+    // openings' Ligerito params — G from the statement geometry (l - 7),
+    // ROM from the vk's (log_rows_rom, cols_rom) padded table, RAM0 from
+    // the vk's log_words_ram — and reject when the union of the per-level
+    // section-6.1 query errors over every PARTIAL level of this proof
+    // exceeds 2^-120. No typed level count is trusted; this is the gate
+    // that keeps the extended envelope honest per proof.
+    {
+        let g_params = mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32);
+        let rom_params = mpcs::params::params_for_log_len(rom_params_log);
+        let ram0_params = mpcs::params::params_for_log_len(vk.log_words_ram - 1);
+        check_derived_proof_union(&[&g_params, &rom_params, &ram0_params])
+            .map_err(|e| format!("row-15 union: {e}"))?;
+    }
     let n_rounds = l;
     let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
         .map_err(|e| format!("pcs split: {e}"))?;
