@@ -153,9 +153,12 @@ fn enforced_from_rows_paired(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256
 
 /// g += weight * sum_t alpha^t * L_{x_t}(.), rows over D_{mu} (g.len() = 2^mu).
 /// The Lagrange row is K-valued (the RS domain is over K) and embeds into the
-/// F256 g-table. Rows are computed in parallel over the queries into
-/// per-query partials, then folded in fixed order — field addition is XOR, so
-/// the result is identical for any thread count.
+/// F256 g-table. [scale-memory] rows are built in a BOUNDED group (default
+/// 128 MiB of K rows) and folded into g in query order: the old path
+/// materialized every row at once as F256 — S * 2^mu * 32 B, 4.8 GiB at
+/// S = 149, mu = 20 — before folding. Rows are computed in parallel over
+/// disjoint slots, then folded in fixed order — field addition commutes, so
+/// the result is identical for any group width or thread count.
 fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256) {
     let mu = g.len().trailing_zeros();
     // apow[t] = alpha^t, sequential (cheap).
@@ -168,21 +171,26 @@ fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256) {
             cur
         })
         .collect();
-    let mut parts: Vec<Vec<F256>> = vec![Vec::new(); xs.len()];
-    {
-        let parts_slice = &mut parts[..];
-        let apows = &apows[..];
-        crate::commit::for_each_chunk_mut_parallel_min(parts_slice, 2, |start, end, slot| {
-            for (t, part) in (start..end).zip(slot.iter_mut()) {
-                let row = lagrange_row(xs[t], mu);
-                let w = weight.mul(apows[t]);
-                *part = row.iter().map(|&l| w.mul(F256::from_k(l))).collect();
+    const GROUP_BYTES: usize = 128 << 20;
+    let row_bytes = g.len() * std::mem::size_of::<K>();
+    let group = (GROUP_BYTES / row_bytes.max(1)).clamp(1, xs.len());
+    let mut rows: Vec<Vec<K>> = vec![Vec::new(); group];
+    for tbase in (0..xs.len()).step_by(group) {
+        let tend = (tbase + group).min(xs.len());
+        {
+            let slots = &mut rows[..tend - tbase];
+            let xs = xs;
+            crate::commit::for_each_chunk_mut_parallel_min(slots, 2, |start, _end, slot| {
+                for (i, row_slot) in (start..).zip(slot.iter_mut()) {
+                    *row_slot = lagrange_row(xs[tbase + i], mu);
+                }
+            });
+        }
+        for (t, row) in (tbase..tend).zip(rows[..tend - tbase].iter()) {
+            let w = weight.mul(apows[t]);
+            for (gb, &l) in g.iter_mut().zip(row.iter()) {
+                *gb = gb.add(w.mul(F256::from_k(l)));
             }
-        });
-    }
-    for part in &parts {
-        for (gb, lb) in g.iter_mut().zip(part.iter()) {
-            *gb = gb.add(*lb);
         }
     }
 }
@@ -245,17 +253,46 @@ impl LigeritoProver {
         assert_eq!(r.len(), n, "point length mismatch");
         let rr = params.r_levels();
 
-        // E_0 (the committed top matrix), cached across opens.
-        let e0 = self
+        // E_0 (the committed top matrix), cached across opens. A cached
+        // matrix shed by a previous open (codewords dropped after its query
+        // phase — see below) is re-encoded: the encoding is a pure function
+        // of the table, so the reopened proof is byte-identical.
+        let mut e0 = self
             .top
             .take()
             .unwrap_or_else(|| encode_matrix(&self.t, mu0, nu0, params.log_inv_rate));
+        if e0.is_shed() {
+            e0 = encode_matrix(&self.t, mu0, nu0, params.log_inv_rate);
+        }
 
-        // Level-0 fold at r[0..nu0): bind the LOW nu0 variables in order, at
-        // the F256 claim coordinates. The folded table is F256-valued.
-        let mut v_cur: Vec<F256> = self.t.iter().map(|&x| F256::from_k(x)).collect();
-        for j in 0..nu0 as usize {
-            mle_bind256(&mut v_cur, r[j]);
+        // Level-0 fold at r[0..nu0): bind the LOW nu0 variables at the F256
+        // claim coordinates. The folded table is F256-valued.
+        // [scale-memory] eq-fold DIRECTLY off the K table in one pass: the
+        // old path first materialized the whole table as F256 (2x t bytes —
+        // 2 GiB at 2^20) and then bound nu0 times. v_cur[b] =
+        // sum_c eq(r_low, c) * t[b*2^nu0 + c] is the SAME MLE fold (char-2
+        // tower: the order-free component sum equals the sequential bind
+        // chain exactly), and v_cur never exceeds 2^mu0 F256 entries.
+        // Since from_k(t[c]) has hi = 0, each product is component-wise K
+        // arithmetic. The debug fold-at-r identity below pins the equality
+        // against the reference evaluator on every debug run.
+        let eqfold = eq_table256(&r[..nu0 as usize]);
+        let stride = eqfold.len(); // 2^nu0
+        let mut v_cur: Vec<F256> = vec![F256::ZERO; 1usize << mu0];
+        {
+            let t = &self.t;
+            crate::commit::for_each_chunk_mut_parallel(&mut v_cur, |start, end, slot| {
+                for (b, out) in (start..end).zip(slot.iter_mut()) {
+                    let row = &t[b * stride..(b + 1) * stride];
+                    let mut lo = K::ZERO;
+                    let mut hi = K::ZERO;
+                    for (c, w) in row.iter().zip(eqfold.iter()) {
+                        lo = lo.add(c.mul(w.lo));
+                        hi = hi.add(c.mul(w.hi));
+                    }
+                    *out = F256 { lo, hi };
+                }
+            });
         }
         debug_assert_eq!(v_cur.len(), 1usize << mu0);
         debug_assert_eq!(mle_eval256(&self.t, r), v, "fold-at-r identity");
@@ -286,6 +323,12 @@ impl LigeritoProver {
         }
         rows_out.push(q0.iter().map(|&q| e0.row(q)).collect());
         paths_out.push(opened0.iter().map(|(_, p)| p.clone()).collect());
+        // [scale-memory] the top codewords (8x t bytes at rate 2^-3 — 8 GiB
+        // at 2^20) and the digest tree are dead once the level-0 rows and
+        // paths are extracted: shed before the sum-check rounds. The cached
+        // matrix is marked shed; a re-open re-encodes (production opens once
+        // and drops the prover right after).
+        e0.shed();
         let alpha0 = tr.challenge_field256(dom::PCS);
         let lambda = tr.challenge_field256(dom::PCS);
 
@@ -299,7 +342,6 @@ impl LigeritoProver {
             .map(|&q| tower::point(mu0 + params.log_inv_rate, q as u64))
             .collect();
         add_lagrange_terms(&mut g, &xs0, alpha0, F256::ONE);
-        let eqfold = eq_table256(&r[..nu0 as usize]);
         let enforced0 = enforced_from_rows(&rows_out[0], &eqfold, alpha0);
         let mut claim = lambda.mul(v).add(enforced0);
         #[cfg(debug_assertions)]

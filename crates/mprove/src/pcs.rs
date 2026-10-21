@@ -314,12 +314,13 @@ pub struct PcsProof {
 /// Prover side. `ts` must be the SAME transcript object the VS stage used
 /// (stage order binding); the statement (cm_G + claims) is absorbed here.
 /// The `extra` mosaic tables are MOVED in (callers keep only their lengths).
-/// [scale-memory] the witness stays BORROWED in its packed form
-/// (WitnessBits, 1 bit/col): the byte-per-bit copy of the old surface
-/// (8x the packed size — 2 GiB at T=2^18) no longer exists; G's bits are
-/// placed from the packed words, so every downstream byte is unchanged.
+/// [scale-memory] the witness is MOVED in (by value) and DROPPED right after
+/// `build_g_direct` — its packed bits are 2^(log_t + log_w_vars)/8 bytes
+/// (1 GiB at T=2^20, w_vars=2^13) that the commit/open leg no longer holds.
+/// The bits are placed from the packed words exactly as before, so every
+/// downstream byte is unchanged.
 pub fn prove_pcs(
-    w_bits: &mspartan::WitnessBits,
+    w_bits: mspartan::WitnessBits,
     a_rom: u32,
     log_t: u32,
     extra: Vec<(u32, Vec<u8>)>,
@@ -336,7 +337,11 @@ pub fn prove_pcs(
     // byte-per-bit table was 8x this): the commit input, the batch's and
     // ringswitch's read source, and the Ligerito prover's `t` — one
     // allocation end to end instead of byte-table + p_g + chop copies.
-    let (g, codes) = build_g_direct(w_bits, a_rom, log_t, extra, &ml)?;
+    let (g, codes) = build_g_direct(&w_bits, a_rom, log_t, extra, &ml)?;
+    // [scale-memory] the packed witness is dead once G is built: free it
+    // before the commit leg (1 GiB at T=2^20) instead of holding it through
+    // commit + batch + ringswitch + open like the old borrow did.
+    drop(w_bits);
     let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         // [scale-memory] debug-only byte views (unpacked from the packed G);
@@ -805,7 +810,7 @@ mod tests {
     fn fibonacci_vs_pcs_roundtrip_and_tamper() {
         let prog = load_fib();
         let input = [0u8; 32];
-        let sys = build_vs(&prog, &input, 1 << 13).expect("build_vs");
+        let mut sys = build_vs(&prog, &input, 1 << 13).expect("build_vs");
         let w_bits = sys_w_bits(&sys);
         let mut ts_p = Transcript::new("magnetar-m3");
         let (vs_proof, _claims) = prove_vs(&sys, &input, &mut ts_p).expect("prove_vs");
@@ -814,8 +819,16 @@ mod tests {
             verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("verify_vs")
         };
         let t0 = std::time::Instant::now();
-        let pcs = prove_pcs(&sys.w_rows, sys.a_rom, sys.log_t, Vec::new(), &claims, &[], &mut ts_p)
-            .expect("prove_pcs");
+        let pcs = prove_pcs(
+            std::mem::take(&mut sys.w_rows),
+            sys.a_rom,
+            sys.log_t,
+            Vec::new(),
+            &claims,
+            &[],
+            &mut ts_p,
+        )
+        .expect("prove_pcs");
         let t_pcs = t0.elapsed();
         let section = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &[]);
         let pcs2 = pcs_proof_from_bytes(&section, sys.log_t, sys.a_rom, &[]).expect("codec");

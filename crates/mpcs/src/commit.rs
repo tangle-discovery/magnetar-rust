@@ -15,9 +15,16 @@ use mhash::{merkle_leaf, merkle_node, merkle_verify};
 /// their last node. levels.last() = [root]. Levels with many nodes are hashed
 /// in parallel over fixed chunks (disjoint writes, deterministic).
 fn digest_tree_levels(digests: &[[u8; 32]]) -> Vec<Vec<[u8; 32]>> {
-    assert!(!digests.is_empty(), "merkle tree needs at least one leaf");
+    digest_tree_levels_from(digests.to_vec())
+}
+
+/// [scale-memory] owned-input variant: the leaf level is MOVED in as
+/// levels[0] (no copy of the leaf digests — 0.25 GiB at mu0=20 — and no
+/// re-walk of the tree per `open_rows` call, which previously rebuilt every
+/// level from the leaves each time it was opened).
+fn digest_tree_levels_from(mut cur: Vec<[u8; 32]>) -> Vec<Vec<[u8; 32]>> {
+    assert!(!cur.is_empty(), "merkle tree needs at least one leaf");
     let mut levels = Vec::new();
-    let mut cur = digests.to_vec();
     while cur.len() > 1 {
         let pairs = (cur.len() + 1) / 2;
         let mut next = vec![[0u8; 32]; pairs];
@@ -351,6 +358,11 @@ pub struct EncodedMatrix {
     cols: Vec<K>,
     rows_total: usize, // = 4 << mu
     leaves: Vec<[u8; 32]>,
+    /// [scale-memory] digest-tree node levels ABOVE the leaves, bottom-up;
+    /// the last entry is the [root] level. Cached at encode time (the tree
+    /// was already fully walked for the root) so `open_rows` walks paths
+    /// without rebuilding (and without copying the leaf level).
+    upper: Vec<Vec<[u8; 32]>>,
     root: [u8; 32],
 }
 
@@ -389,22 +401,55 @@ impl EncodedMatrix {
         &self.leaves
     }
 
+    /// [scale-memory] release the codewords and the digest tree after the
+    /// rows/paths of the only query phase that reads them have been
+    /// extracted. The root stays (already committed to the transcript).
+    /// `is_shed` marks the matrix; a later `open` re-encodes from the table.
+    pub fn shed(&mut self) {
+        self.cols = Vec::new();
+        self.leaves = Vec::new();
+        self.upper = Vec::new();
+    }
+
+    /// True after [`EncodedMatrix::shed`]: codewords and tree are gone.
+    pub fn is_shed(&self) -> bool {
+        self.cols.is_empty()
+    }
+
     /// Batched row opening: (row bytes, sibling path) per query index.
+    /// [scale-memory] paths walk the CACHED digest-tree levels (leaves +
+    /// `upper`): the old path rebuilt the whole tree per call — a full copy
+    /// of the leaf digests plus every node level (together ~0.75 GiB at
+    /// mu0 = 20, rate 1/8) allocated and dropped per `open_rows` call.
     pub fn open_rows(&self, queries: &[usize]) -> Vec<(Vec<u8>, Vec<[u8; 32]>)> {
-        let levels = digest_tree_levels(&self.leaves);
+        assert!(
+            !self.is_shed(),
+            "open_rows on a shed matrix: re-encode from the table first"
+        );
+        let sib_at = |level: &[[u8; 32]], idx: usize| -> [u8; 32] {
+            if idx % 2 == 0 {
+                if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
+            } else {
+                level[idx - 1]
+            }
+        };
         queries
             .iter()
             .map(|&q| {
                 let rb = self.row_bytes(q);
-                let mut path = Vec::with_capacity(levels.len() - 1);
+                // Sibling path bottom-up: leaf level first, then every node
+                // level above except the [root] level — the same walk the
+                // freshly built tree took (odd levels duplicate their last
+                // node, handled by the idx+1 < len test on the STORED level).
+                let mut path = Vec::with_capacity(self.upper.len());
+                if self.upper.is_empty() {
+                    return (rb, path); // single-leaf tree: no siblings
+                }
                 let mut idx = q;
-                for level in &levels[..levels.len() - 1] {
-                    let sib = if idx % 2 == 0 {
-                        if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
-                    } else {
-                        level[idx - 1]
-                    };
-                    path.push(sib);
+                path.push(sib_at(&self.leaves, idx));
+                idx /= 2;
+                for level in &self.upper[..self.upper.len() - 1] {
+                    path.push(sib_at(level, idx));
                     idx /= 2;
                 }
                 (rb, path)
@@ -521,7 +566,14 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMat
         });
     }
     batch_round_mark(&pt0, "enc:leaves");
-    let root = digest_tree_root(&leaves);
+    // [scale-memory] the tree walk keeps its levels: leaves (moved out of
+    // `levels[0]`, no copy) + the node levels above (last = [root]). The
+    // root is levels.last()[0] exactly as before; open_rows walks the cached
+    // levels instead of rebuilding the tree per call.
+    let mut levels = digest_tree_levels_from(leaves);
+    let root = levels.last().expect("nonempty")[0];
+    let leaves = levels.remove(0);
+    let upper = levels;
     batch_round_mark(&pt0, "enc:root");
     EncodedMatrix {
         mu,
@@ -529,6 +581,7 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMat
         cols,
         rows_total,
         leaves,
+        upper,
         root,
     }
 }
