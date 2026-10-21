@@ -111,3 +111,40 @@ crossbeam-utils 0.8.23 (crossbeam-rs/crossbeam @ 2920c9842902…), either
    reduction chain — algorithm port, not a library adoption.
 4. gf128/binius: re-check the ecosystem after it (re)publishes real crate
    contents.
+
+## Update 2026-10-21 (rc103 perf program): rayon ADOPTED for the sparse sum-check provers
+
+The 2026-10-20 row kept our std-only chunked pool for the *fill* shapes it
+measured. The proving-rate program reopened the question for a **different
+shape**: the twist/RAM sparse sum-check provers (`mprove::memwire` —
+`sparse_kv`, `sparse_i1`, `sparse_bitbind`) were fully SERIAL and are 8.2 s
+of the 46.9 s sha256-merkle-path prove wall at 4096 (profile-rc102). Their
+parallelism is *nested and fine-grained*: per-round row-block reductions
+(64 blocks/round × 27+15 rounds per prover × 3+ provers), a two-phase
+prefix-offset scan in `sparse_kv`, and column-parallel MLE folds — inside a
+pipeline that already runs std::thread regions in other stages. That is
+exactly the small-dispatch shape the 2026-10-20 row measured rayon winning
+2.7–2.8× (spawn-per-call overhead dominates our `thread::scope` at that
+granularity); a persistent work-stealing pool is the right tool, and
+re-deriving one in std duplicates rayon-core.
+
+- **Adopted**: `rayon` 1.12.0 (+ `rayon-core` 1.13.0, `crossbeam-deque`
+  0.8.8, `crossbeam-epoch` 0.9.21, `crossbeam-utils` 0.8.23, `either`
+  1.19.0) — all already vendored since the 2026-10-20 program (same
+  provenance table); `Cargo.lock` gained exactly those six entries,
+  nothing else.
+- **Licences verified**: `vendor/rayon/LICENSE-MIT` + `LICENSE-APACHE`
+  and `vendor/rayon-core/LICENSE-MIT` + `LICENSE-APACHE` present
+  (MIT OR Apache-2.0, matching the workspace `license` field); crossbeam
+  licences re-checked at the pinned versions in the provenance table.
+- **Determinism contract**: fixed block boundaries (pure function of row
+  count); every block writes its partials to its own slot via ordered
+  `collect`; partials combine sequentially in block order. Thread count
+  never changes which values are computed. Pinned end-to-end by the
+  A/B discipline: proof + public bytes sha256-identical pre/post adoption
+  on both headline guests, and across MAGNETAR_THREADS=8/12/16.
+- **Pool policy**: `mprove::rayon_pool_init()` — threads =
+  min(fill_threads, 16) (cgroup quota; MAGNETAR_THREADS override), built
+  once. mpcs keeps its std::thread chunked fills (they won at their shape).
+- **Gates**: cargo test 464/464, selfcheck 14/14, wide battery 30/30
+  (post-adoption run in the rc103 CHANGELOG).

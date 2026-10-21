@@ -2,6 +2,13 @@
 resolver = "2"
 members = ["crates/mfield", "crates/mhash", "crates/mpoly", "crates/msumcheck", "crates/mpcs", "crates/mspartan", "crates/mmem", "crates/mvm", "crates/marith", "crates/mprove", "guests/tools/normalize"]
 
+[workspace.dependencies]
+# vendored (vendor/rayon 1.12.0 + rayon-core 1.13.0 + crossbeam-deque/-epoch/-utils,
+# either, libc); adopted rc103 for the proving-rate program: work-stealing
+# row-block parallelism inside the (previously serial) sparse sum-check
+# provers — see docs/library-choices.md. MIT OR Apache-2.0.
+rayon = "1.12.0"
+
 [workspace.package]
 version = "0.1.0"
 edition = "2021"

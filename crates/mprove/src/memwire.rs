@@ -53,11 +53,57 @@ use mfield::K as FK;
 use mfield::tower256::F256;
 use mhash::{dom, Transcript};
 use mmem::dep::field::{add, inv, mul};
+use rayon::prelude::*;
 use mmem::dep::mle::{bind_leading, eq_table, eval_mle, lt_mle};
 use mmem::dep::sumcheck::{Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor};
 use mmem::onehot::Component;
 use mmem::twist::{self, ELL, TwistTrace};
 use mvm::micro::StepRecord;
+
+// ---------------- [rc103 perf] deterministic row-block parallelism --------
+//
+// The sparse twist sum-check provers below were the largest SERIAL share of
+// the prove wall (profile-rc102: 6.6 s of 46.9 s on sha256-merkle-path @
+// 4096). Round messages are now computed over FIXED row blocks on the rayon
+// pool: block boundaries depend only on the row count; every block writes
+// its partial accumulators to its own slot (ordered collect); partials
+// combine SEQUENTIALLY in block order afterwards. Field adds are XOR-limb
+// associative/commutative anyway, but the fixed-order combine keeps outputs
+// independent of the thread count by construction. Transcript
+// absorbs/challenges stay on the serial outer path.
+
+/// Fixed row blocks: boundaries are a pure function of the row count.
+fn row_blocks(n: usize) -> Vec<(usize, usize)> {
+    const TARGET_BLOCKS: usize = 64;
+    const MIN_BLOCK: usize = 256;
+    if n == 0 {
+        return Vec::new();
+    }
+    if n < MIN_BLOCK {
+        return vec![(0, n)];
+    }
+    let nb = TARGET_BLOCKS.min(n / MIN_BLOCK).max(1);
+    let chunk = n.div_ceil(nb);
+    (0..nb)
+        .map(|b| (b * chunk, ((b + 1) * chunk).min(n)))
+        .filter(|&(s, e)| s < e)
+        .collect()
+}
+
+/// Deterministic parallel map into a fresh Vec<K> (disjoint indexed writes).
+fn par_map_k<F>(n: usize, f: F) -> Vec<K>
+where
+    F: Fn(usize) -> K + Send + Sync,
+{
+    let mut out = vec![0u128; n];
+    out.par_chunks_mut(1024).enumerate().for_each(|(bi, chunk)| {
+        let base = bi * 1024;
+        for (i, o) in chunk.iter_mut().enumerate() {
+            *o = f(base + i);
+        }
+    });
+    out
+}
 
 pub(crate) type K = u128;
 
@@ -475,76 +521,139 @@ fn sparse_kv(
     // eq(rho_{<v}, addrs[j]_{<v}), wlo[j] = eq(rho_{<v}, wa[j]_{<v}).
     let mut rlo: Vec<K> = vec![1; t];
     let mut wlo: Vec<K> = vec![1; t];
+    // [rc103 perf] fixed row blocks: prefix-state offsets per block are
+    // computed by a cheap delta pass, then the round message is accumulated
+    // over blocks on the rayon pool with each block's query state seeded
+    // from its entry offset — the value every row sees (offset + in-block
+    // writes before j) is EXACTLY the serial state (all writes before j).
+    let blocks = row_blocks(t);
     for v in 0..a {
-        // kernel matrix: eh[b_r * w_n + b_w] = eq(u_{>v}, y_{>v})
+        // kernel matrix: eh[b_r * w_n + b_w] = eq(u_{>v}, y_{>v}) — rows
+        // filled in parallel (disjoint slices, deterministic values).
         let mut eh = vec![0u128; r_n * w_n];
-        for (bi, &u) in r_vals.iter().enumerate() {
-            for (bj, &y) in w_vals.iter().enumerate() {
-                eh[bi * w_n + bj] = eq_range(u, y, v + 1, a);
+        eh.par_chunks_mut(w_n).enumerate().for_each(|(bi, row)| {
+            let u = r_vals[bi];
+            for (bj, cell) in row.iter_mut().enumerate() {
+                *cell = eq_range(u, w_vals[bj], v + 1, a);
             }
-        }
+        });
         if std::env::var("MAGNETAR_KV_DEBUG").is_ok() {
             eprintln!("KVDBG a={a} n={n} v={v} r_n={r_n} w_n={w_n} pull={pull}");
         }
         let (iw0, iw1) = iota0_affine(iota0, &iow, &r_vals, &rho, v, a);
-        let mut p0 = vec![0u128; w_n];
-        let mut p1 = vec![0u128; w_n];
-        let mut pend0 = vec![0u128; r_n];
-        let mut pend1 = vec![0u128; r_n];
-        let mut c0: K = 0;
-        let mut c1: K = 0;
-        let mut c2: K = 0;
-        for j in 0..t {
-            // query: Vs(m_j, j) = Î0(m_j) ⊕ Σ_{j'<j} eq(m_j, wa[j'])·incw[j']
-            let b = r_bkt[j];
-            let (q0, q1) = if pull {
-                let mut a0: K = 0;
-                let mut a1: K = 0;
-                let row = &eh[b * w_n..b * w_n + w_n];
-                for bj in 0..w_n {
-                    if p0[bj] == 0 && p1[bj] == 0 {
+        let st_n = if pull { w_n } else { r_n };
+        // ---- phase A (parallel): per-block state deltas (writes only; a
+        // write with incw[j] == 0 contributes exact zeros and is skipped —
+        // same sums, same values) ----
+        let deltas: Vec<(Vec<K>, Vec<K>)> = blocks
+            .par_iter()
+            .map(|&(s, e)| {
+                let (mut d0, mut d1) = (vec![0u128; st_n], vec![0u128; st_n]);
+                for j in s..e {
+                    if incw[j] == 0 {
                         continue;
                     }
-                    a0 = add(a0, mul(row[bj], p0[bj]));
-                    a1 = add(a1, mul(row[bj], p1[bj]));
-                }
-                (a0, a1)
-            } else {
-                // push mode: pend[b] accumulates ALL inserts so far whose
-                // kernel against bucket b is nonzero — a prefix query must
-                // see every write before j, so it reads WITHOUT consuming.
-                (pend0[b], pend1[b])
-            };
-            let vs0 = add(iw0[b], q0);
-            let vs1 = add(iw1[b], q1);
-            let base = mul(eqj[j], rlo[j]);
-            let b0 = mul(base, add(1, ((addrs[j] >> v) & 1) as u128));
-            let b1 = base;
-            c0 = add(c0, mul(b0, vs0));
-            c1 = add(c1, add(mul(b0, vs1), mul(b1, vs0)));
-            c2 = add(c2, mul(b1, vs1));
-            if let Some(w2) = second {
-                c0 = add(c0, mul(b0, w2[j]));
-                c1 = add(c1, mul(b1, w2[j]));
-            }
-            // insert write j (feeds queries at rows > j only)
-            let yb = w_bkt[j];
-            let wbase = wlo[j];
-            let e0 = mul(wbase, mul(add(1, ((wa[j] >> v) & 1) as u128), incw[j]));
-            let e1 = mul(wbase, incw[j]);
-            if pull {
-                p0[yb] = add(p0[yb], e0);
-                p1[yb] = add(p1[yb], e1);
-            } else {
-                for bi in 0..r_n {
-                    let e = eh[bi * w_n + yb];
-                    if e == 0 {
-                        continue;
+                    let yb = w_bkt[j];
+                    let wbase = wlo[j];
+                    let e0 = mul(wbase, mul(add(1, ((wa[j] >> v) & 1) as u128), incw[j]));
+                    let e1 = mul(wbase, incw[j]);
+                    if pull {
+                        d0[yb] = add(d0[yb], e0);
+                        d1[yb] = add(d1[yb], e1);
+                    } else {
+                        for bi in 0..r_n {
+                            let e = eh[bi * w_n + yb];
+                            if e == 0 {
+                                continue;
+                            }
+                            d0[bi] = add(d0[bi], mul(e, e0));
+                            d1[bi] = add(d1[bi], mul(e, e1));
+                        }
                     }
-                    pend0[bi] = add(pend0[bi], mul(e, e0));
-                    pend1[bi] = add(pend1[bi], mul(e, e1));
                 }
+                (d0, d1)
+            })
+            .collect();
+        // ---- phase B (serial, cheap): running block-entry offsets ----
+        let mut offs: Vec<(Vec<K>, Vec<K>)> = Vec::with_capacity(blocks.len());
+        let (mut o0, mut o1) = (vec![0u128; st_n], vec![0u128; st_n]);
+        for (d0, d1) in &deltas {
+            offs.push((o0.clone(), o1.clone()));
+            for b in 0..st_n {
+                o0[b] = add(o0[b], d0[b]);
+                o1[b] = add(o1[b], d1[b]);
             }
+        }
+        // ---- phase C (parallel): round message over blocks ----
+        let parts: Vec<(K, K, K)> = blocks
+            .par_iter()
+            .enumerate()
+            .map(|(bi, &(s, e))| {
+                let (mut p0, mut p1) = offs[bi].clone();
+                let (mut c0, mut c1, mut c2) = (0u128, 0u128, 0u128);
+                for j in s..e {
+                    // query: Vs(m_j, j) = Î0(m_j) ⊕ Σ_{j'<j} eq(m_j, wa[j'])·incw[j']
+                    let b = r_bkt[j];
+                    let (q0, q1) = if pull {
+                        let mut a0: K = 0;
+                        let mut a1: K = 0;
+                        let row = &eh[b * w_n..b * w_n + w_n];
+                        for bj in 0..w_n {
+                            if p0[bj] == 0 && p1[bj] == 0 {
+                                continue;
+                            }
+                            a0 = add(a0, mul(row[bj], p0[bj]));
+                            a1 = add(a1, mul(row[bj], p1[bj]));
+                        }
+                        (a0, a1)
+                    } else {
+                        // push mode: pend[b] accumulates ALL inserts so far
+                        // whose kernel against bucket b is nonzero — a prefix
+                        // query must see every write before j, so it reads
+                        // WITHOUT consuming.
+                        (p0[b], p1[b])
+                    };
+                    let vs0 = add(iw0[b], q0);
+                    let vs1 = add(iw1[b], q1);
+                    let base = mul(eqj[j], rlo[j]);
+                    let b0 = mul(base, add(1, ((addrs[j] >> v) & 1) as u128));
+                    let b1 = base;
+                    c0 = add(c0, mul(b0, vs0));
+                    c1 = add(c1, add(mul(b0, vs1), mul(b1, vs0)));
+                    c2 = add(c2, mul(b1, vs1));
+                    if let Some(w2) = second {
+                        c0 = add(c0, mul(b0, w2[j]));
+                        c1 = add(c1, mul(b1, w2[j]));
+                    }
+                    // insert write j (feeds queries at rows > j only)
+                    if incw[j] != 0 {
+                        let yb = w_bkt[j];
+                        let wbase = wlo[j];
+                        let e0 = mul(wbase, mul(add(1, ((wa[j] >> v) & 1) as u128), incw[j]));
+                        let e1 = mul(wbase, incw[j]);
+                        if pull {
+                            p0[yb] = add(p0[yb], e0);
+                            p1[yb] = add(p1[yb], e1);
+                        } else {
+                            for bi2 in 0..r_n {
+                                let e = eh[bi2 * w_n + yb];
+                                if e == 0 {
+                                    continue;
+                                }
+                                p0[bi2] = add(p0[bi2], mul(e, e0));
+                                p1[bi2] = add(p1[bi2], mul(e, e1));
+                            }
+                        }
+                    }
+                }
+                (c0, c1, c2)
+            })
+            .collect();
+        let (mut c0, mut c1, mut c2) = (0u128, 0u128, 0u128);
+        for &(x0, x1, x2) in &parts {
+            c0 = add(c0, x0);
+            c1 = add(c1, x1);
+            c2 = add(c2, x2);
         }
         let mut ys = vec![0u128; deg_k + 1];
         for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
@@ -567,7 +676,7 @@ fn sparse_kv(
     let mut compf: Vec<Vec<K>> = (0..d)
         .map(|i| {
             let ch = &rho_k[i * w..(i + 1) * w];
-            (0..t).map(|j| eqv(ch, (addrs[j] >> (i * w)) & ((1 << w) - 1))).collect()
+            par_map_k(t, |j| eqv(ch, (addrs[j] >> (i * w)) & ((1 << w) - 1)))
         })
         .collect();
     // Vs at the fixed point rho_k is a plain prefix scan (m is
@@ -581,34 +690,49 @@ fn sparse_kv(
     }
     let mut w2f = second.map(|s| s.to_vec());
     for _ in 0..n {
-        let mut ys = vec![0u128; deg_j + 1];
         let half = eqf.len() / 2;
-        for e in 0..half {
-            let pairs1: Vec<(K, K)> = std::iter::once((eqf[2 * e], eqf[2 * e + 1]))
-                .chain(compf.iter().map(|c| (c[2 * e], c[2 * e + 1])))
-                .chain(std::iter::once((vsf[2 * e], vsf[2 * e + 1])))
-                .collect();
-            let pairs2: Vec<(K, K)> = if w2f.is_some() {
-                std::iter::once((eqf[2 * e], eqf[2 * e + 1]))
-                    .chain(compf.iter().map(|c| (c[2 * e], c[2 * e + 1])))
-                    .chain(w2f.iter().map(|c| (c[2 * e], c[2 * e + 1])))
-                    .collect()
-            } else {
-                Vec::new()
-            };
-            for (pi, &x) in pts.iter().enumerate().take(deg_j + 1) {
-                let ev = |pairs: &[(K, K)]| -> K {
-                    let mut acc: K = 1;
-                    for &(lo, hi) in pairs {
-                        acc = mul(acc, add(lo, mul(x, add(hi, lo))));
+        // [rc103 perf] round message over fixed e-blocks; per-block partial
+        // ys combined in block order (field adds are XOR-exact).
+        let eblocks = row_blocks(half);
+        let parts: Vec<Vec<K>> = eblocks
+            .par_iter()
+            .map(|&(s, e)| {
+                let mut ys = vec![0u128; deg_j + 1];
+                for e2 in s..e {
+                    let pairs1: Vec<(K, K)> = std::iter::once((eqf[2 * e2], eqf[2 * e2 + 1]))
+                        .chain(compf.iter().map(|c| (c[2 * e2], c[2 * e2 + 1])))
+                        .chain(std::iter::once((vsf[2 * e2], vsf[2 * e2 + 1])))
+                        .collect();
+                    let pairs2: Vec<(K, K)> = if w2f.is_some() {
+                        std::iter::once((eqf[2 * e2], eqf[2 * e2 + 1]))
+                            .chain(compf.iter().map(|c| (c[2 * e2], c[2 * e2 + 1])))
+                            .chain(w2f.iter().map(|c| (c[2 * e2], c[2 * e2 + 1])))
+                            .collect()
+                    } else {
+                        Vec::new()
+                    };
+                    for (pi, &x) in pts.iter().enumerate().take(deg_j + 1) {
+                        let ev = |pairs: &[(K, K)]| -> K {
+                            let mut acc: K = 1;
+                            for &(lo, hi) in pairs {
+                                acc = mul(acc, add(lo, mul(x, add(hi, lo))));
+                            }
+                            acc
+                        };
+                        let mut term = ev(&pairs1);
+                        if !pairs2.is_empty() {
+                            term = add(term, ev(&pairs2));
+                        }
+                        ys[pi] = add(ys[pi], term);
                     }
-                    acc
-                };
-                let mut term = ev(&pairs1);
-                if !pairs2.is_empty() {
-                    term = add(term, ev(&pairs2));
                 }
-                ys[pi] = add(ys[pi], term);
+                ys
+            })
+            .collect();
+        let mut ys = vec![0u128; deg_j + 1];
+        for p in &parts {
+            for z in 0..deg_j + 1 {
+                ys[z] = add(ys[z], p[z]);
             }
         }
         let msg = round_from_ys(&ys);
@@ -654,33 +778,46 @@ fn sparse_i1(
     let deg_k = d + 1;
     let deg_j = d + 2;
     let pts: Vec<K> = (0..=deg_k.max(deg_j)).map(sample_point).collect();
+    // [rc103 perf] fixed row blocks; every row's summand is independent
+    // (no prefix state in I1), so partials combine by field add.
+    let blocks = row_blocks(t);
     for v in 0..a {
-        let mut ys = vec![0u128; deg_k + 1];
         // j-independent bound-eq product for the first v coordinates.
         let mut bpre: K = 1;
         for t2 in 0..v {
             bpre = mul(bpre, add(add(1, r_k[t2]), rho[t2]));
         }
-        let mut c0: K = 0;
-        let mut c1: K = 0;
-        let mut c2: K = 0;
-        for j in 0..t {
-            let aj = wa[j];
-            // bound selectors, the BOUND eq-weight slots (1+r_t+ρ_t), and the
-            // UNBOUND coordinates' eq(r_k, ·) evaluation at the selected address.
-            let mut soft = eqv(&rho, aj);
-            for t2 in (v + 1)..a {
-                soft = mul(soft, add(add(1, r_k[t2]), ((aj >> t2) & 1) as u128));
-            }
-            let gw = mul(g[j], incw[j]);
-            let s = mul(mul(gw, soft), bpre);
-            // (1 + r_k[v] + X)·(1 + X + A_v) = α + X·β + X²
-            let a1 = add(1, r_k[v]);
-            let b1v = add(1, ((aj >> v) & 1) as u128);
-            c0 = add(c0, mul(s, mul(a1, b1v)));
-            c1 = add(c1, mul(s, add(a1, b1v)));
-            c2 = add(c2, s);
+        let parts: Vec<(K, K, K)> = blocks
+            .par_iter()
+            .map(|&(s, e)| {
+                let (mut c0, mut c1, mut c2) = (0u128, 0u128, 0u128);
+                for j in s..e {
+                    let aj = wa[j];
+                    // bound selectors, the BOUND eq-weight slots (1+r_t+ρ_t), and the
+                    // UNBOUND coordinates' eq(r_k, ·) evaluation at the selected address.
+                    let mut soft = eqv(&rho, aj);
+                    for t2 in (v + 1)..a {
+                        soft = mul(soft, add(add(1, r_k[t2]), ((aj >> t2) & 1) as u128));
+                    }
+                    let gw = mul(g[j], incw[j]);
+                    let s = mul(mul(gw, soft), bpre);
+                    // (1 + r_k[v] + X)·(1 + X + A_v) = α + X·β + X²
+                    let a1 = add(1, r_k[v]);
+                    let b1v = add(1, ((aj >> v) & 1) as u128);
+                    c0 = add(c0, mul(s, mul(a1, b1v)));
+                    c1 = add(c1, mul(s, add(a1, b1v)));
+                    c2 = add(c2, s);
+                }
+                (c0, c1, c2)
+            })
+            .collect();
+        let (mut c0, mut c1, mut c2) = (0u128, 0u128, 0u128);
+        for &(x0, x1, x2) in &parts {
+            c0 = add(c0, x0);
+            c1 = add(c1, x1);
+            c2 = add(c2, x2);
         }
+        let mut ys = vec![0u128; deg_k + 1];
         for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
             ys[pi] = add(add(c0, mul(x, c1)), mul(mul(x, x), c2));
         }
@@ -700,27 +837,41 @@ fn sparse_i1(
     let mut compf: Vec<Vec<K>> = (0..d)
         .map(|i| {
             let ch = &rho_k[i * w..(i + 1) * w];
-            (0..t).map(|j| eqv(ch, (wa[j] >> (i * w)) & ((1 << w) - 1))).collect()
+            par_map_k(t, |j| eqv(ch, (wa[j] >> (i * w)) & ((1 << w) - 1)))
         })
         .collect();
     let mut gf: Vec<K> = g.iter().map(| &x | mul(x, ceq)).collect();
     let mut incwf = incw.to_vec();
     for _ in 0..n {
-        let mut ys = vec![0u128; deg_j + 1];
         let half = gf.len() / 2;
-        for e in 0..half {
-            let pairs: Vec<(K, K)> = compf
-                .iter()
-                .map(|c| (c[2 * e], c[2 * e + 1]))
-                .chain(std::iter::once((gf[2 * e], gf[2 * e + 1])))
-                .chain(std::iter::once((incwf[2 * e], incwf[2 * e + 1])))
-                .collect();
-            for (pi, &x) in pts.iter().enumerate().take(deg_j + 1) {
-                let mut acc: K = 1;
-                for &(lo, hi) in &pairs {
-                    acc = mul(acc, add(lo, mul(x, add(hi, lo))));
+        // [rc103 perf] round message over fixed e-blocks (as in sparse_kv).
+        let eblocks = row_blocks(half);
+        let parts: Vec<Vec<K>> = eblocks
+            .par_iter()
+            .map(|&(s, e)| {
+                let mut ys = vec![0u128; deg_j + 1];
+                for e2 in s..e {
+                    let pairs: Vec<(K, K)> = compf
+                        .iter()
+                        .map(|c| (c[2 * e2], c[2 * e2 + 1]))
+                        .chain(std::iter::once((gf[2 * e2], gf[2 * e2 + 1])))
+                        .chain(std::iter::once((incwf[2 * e2], incwf[2 * e2 + 1])))
+                        .collect();
+                    for (pi, &x) in pts.iter().enumerate().take(deg_j + 1) {
+                        let mut acc: K = 1;
+                        for &(lo, hi) in &pairs {
+                            acc = mul(acc, add(lo, mul(x, add(hi, lo))));
+                        }
+                        ys[pi] = add(ys[pi], acc);
+                    }
                 }
-                ys[pi] = add(ys[pi], acc);
+                ys
+            })
+            .collect();
+        let mut ys = vec![0u128; deg_j + 1];
+        for p in &parts {
+            for z in 0..deg_j + 1 {
+                ys[z] = add(ys[z], p[z]);
             }
         }
         let msg = round_from_ys(&ys);
@@ -768,35 +919,47 @@ fn sparse_bitbind(
     let pts: Vec<K> = (0..=deg_k.max(deg_j)).map(sample_point).collect();
     let gpre: K = gamma.iter().fold(0, |acc, &g| acc); // placeholder unused
     let _ = gpre;
+    // [rc103 perf] fixed row blocks; rows are independent (no prefix state).
+    let blocks = row_blocks(t);
     for v in 0..a {
-        let mut ys = vec![0u128; deg_k + 1];
-        let mut c0: K = 0;
-        let mut c1: K = 0;
-        let mut c2: K = 0;
-        for j in 0..t {
-            let aj = addrs[j];
-            let soft = eqv(&rho, aj);
-            let base = mul(eqj[j], soft);
-            // Ŵ at the mixed point (rho, X, A_{>v}) = Σ_t γ_t·m_t is affine
-            // in X (only coordinate v carries X): P + X·γ_v.
-            let mut psum: K = 0;
-            for (t2, &g) in gamma.iter().enumerate() {
-                let m_bit = if t2 < v {
-                    rho[t2]
-                } else if t2 > v {
-                    ((aj >> t2) & 1) as u128
-                } else {
-                    0
-                };
-                psum = add(psum, mul(g, m_bit));
-            }
-            let gv = gamma[v];
-            let b0 = mul(base, add(1, ((aj >> v) & 1) as u128));
-            let b1 = base;
-            c0 = add(c0, mul(b0, psum));
-            c1 = add(c1, add(mul(b0, gv), mul(b1, psum)));
-            c2 = add(c2, mul(b1, gv));
+        let parts: Vec<(K, K, K)> = blocks
+            .par_iter()
+            .map(|&(s, e)| {
+                let (mut c0, mut c1, mut c2) = (0u128, 0u128, 0u128);
+                for j in s..e {
+                    let aj = addrs[j];
+                    let soft = eqv(&rho, aj);
+                    let base = mul(eqj[j], soft);
+                    // Ŵ at the mixed point (rho, X, A_{>v}) = Σ_t γ_t·m_t is affine
+                    // in X (only coordinate v carries X): P + X·γ_v.
+                    let mut psum: K = 0;
+                    for (t2, &g) in gamma.iter().enumerate() {
+                        let m_bit = if t2 < v {
+                            rho[t2]
+                        } else if t2 > v {
+                            ((aj >> t2) & 1) as u128
+                        } else {
+                            0
+                        };
+                        psum = add(psum, mul(g, m_bit));
+                    }
+                    let gv = gamma[v];
+                    let b0 = mul(base, add(1, ((aj >> v) & 1) as u128));
+                    let b1 = base;
+                    c0 = add(c0, mul(b0, psum));
+                    c1 = add(c1, add(mul(b0, gv), mul(b1, psum)));
+                    c2 = add(c2, mul(b1, gv));
+                }
+                (c0, c1, c2)
+            })
+            .collect();
+        let (mut c0, mut c1, mut c2) = (0u128, 0u128, 0u128);
+        for &(x0, x1, x2) in &parts {
+            c0 = add(c0, x0);
+            c1 = add(c1, x1);
+            c2 = add(c2, x2);
         }
+        let mut ys = vec![0u128; deg_k + 1];
         for (pi, &x) in pts.iter().enumerate().take(deg_k + 1) {
             ys[pi] = add(add(c0, mul(x, c1)), mul(mul(x, x), c2));
         }
@@ -813,22 +976,36 @@ fn sparse_bitbind(
     let mut compf: Vec<Vec<K>> = (0..d)
         .map(|i| {
             let ch = &rho_k[i * w..(i + 1) * w];
-            (0..t).map(|j| eqv(ch, (addrs[j] >> (i * w)) & ((1 << w) - 1))).collect()
+            par_map_k(t, |j| eqv(ch, (addrs[j] >> (i * w)) & ((1 << w) - 1)))
         })
         .collect();
     for _ in 0..n {
-        let mut ys = vec![0u128; deg_j + 1];
         let half = eqf.len() / 2;
-        for e in 0..half {
-            let pairs: Vec<(K, K)> = std::iter::once((eqf[2 * e], eqf[2 * e + 1]))
-                .chain(compf.iter().map(|c| (c[2 * e], c[2 * e + 1])))
-                .collect();
-            for (pi, &x) in pts.iter().enumerate().take(deg_j + 1) {
-                let mut acc: K = 1;
-                for &(lo, hi) in &pairs {
-                    acc = mul(acc, add(lo, mul(x, add(hi, lo))));
+        // [rc103 perf] round message over fixed e-blocks (as in sparse_kv).
+        let eblocks = row_blocks(half);
+        let parts: Vec<Vec<K>> = eblocks
+            .par_iter()
+            .map(|&(s, e)| {
+                let mut ys = vec![0u128; deg_j + 1];
+                for e2 in s..e {
+                    let pairs: Vec<(K, K)> = std::iter::once((eqf[2 * e2], eqf[2 * e2 + 1]))
+                        .chain(compf.iter().map(|c| (c[2 * e2], c[2 * e2 + 1])))
+                        .collect();
+                    for (pi, &x) in pts.iter().enumerate().take(deg_j + 1) {
+                        let mut acc: K = 1;
+                        for &(lo, hi) in &pairs {
+                            acc = mul(acc, add(lo, mul(x, add(hi, lo))));
+                        }
+                        ys[pi] = add(ys[pi], mul(wconst, acc));
+                    }
                 }
-                ys[pi] = add(ys[pi], mul(wconst, acc));
+                ys
+            })
+            .collect();
+        let mut ys = vec![0u128; deg_j + 1];
+        for p in &parts {
+            for z in 0..deg_j + 1 {
+                ys[z] = add(ys[z], p[z]);
             }
         }
         let msg = round_from_ys(&ys);
@@ -1182,6 +1359,7 @@ pub fn twist_stage_prove(
     ram_words: &[u64],
     prior_codes: Vec<u32>,
 ) -> TwistStageOut {
+    crate::rayon_pool_init();
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     let w = a / d;
@@ -1239,7 +1417,7 @@ pub fn twist_stage_prove(
         // eq6 weights over the 64 value bits, indexed by bit position.
         Iota0::Words { words: ram_words.to_vec(), r_o: q.clone(), wts: wts.clone() }
     };
-    let incw: Vec<K> = trace.incs.iter().map(|&v| compress(&wts, v)).collect();
+    let incw: Vec<K> = par_map_k(t, |j| compress(&wts, trace.incs[j]));
 
     let mut i2 = Vec::with_capacity(p);
     for s in 0..p {
@@ -1303,6 +1481,7 @@ pub fn twist_stage_prove(
     let mut incw_bits = Vec::with_capacity(incw_points.len());
     for (k, ptj) in incw_points.iter().enumerate() {
         let bits: Vec<K> = (0..64)
+            .into_par_iter()
             .map(|c| {
                 let col: Vec<K> = (0..t).map(|j| ((trace.incs[j] >> c) & 1) as u128).collect();
                 eval_mle(&col, ptj)
@@ -1323,6 +1502,7 @@ pub fn twist_stage_prove(
         let packed: Vec<K> = trace.incs.iter().map(|&v| v as K).collect();
         let v = eval_mle(&packed, &fj);
         let bits: Vec<K> = (0..64)
+            .into_par_iter()
             .map(|c| {
                 let col: Vec<K> = (0..t).map(|j| ((trace.incs[j] >> c) & 1) as u128).collect();
                 eval_mle(&col, &fj)
@@ -1357,6 +1537,7 @@ pub fn twist_stage_prove(
         let rho = challenge_vec(tr, dom::TWIST, n);
         crate::c3::tmark_seq("seq:nonempty", s);
         let bits: Vec<K> = (0..a)
+            .into_par_iter()
             .map(|tt| {
                 let col: Vec<K> = (0..t)
                     .map(|j| ((seqs[s][j] >> tt) & 1) as u128)

@@ -13,6 +13,7 @@ marith = { path = "../marith" }
 mpcs = { path = "../mpcs" }
 mspartan = { path = "../mspartan" }
 mmem = { path = "../mmem" }
+rayon = { workspace = true }
 
 [[bin]]
 name = "magnetar-preprocess"
