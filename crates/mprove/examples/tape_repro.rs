@@ -27,11 +27,6 @@ fn main() {
     let (vs_proof, _) = mprove::protocol3::prove_vs(&sys, &input, &mut ts).expect("prove_vs");
     ts.absorb_bytes(dom::VSO, &out);
 
-    let w_bits: Vec<Vec<u8>> = sys
-        .w_rows
-        .iter()
-        .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
-        .collect();
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
     let tape_spec = layout
         .segs
@@ -42,12 +37,12 @@ fn main() {
     let tape_base = tape_spec.base as usize;
     let tape_code = marith::layout::SegId::Tape.code();
     let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-    let tt = mprove::memstages::build_tape_tables(&w_bits, tape_base, &out, sys.log_t).unwrap();
+    let tt = mprove::memstages::build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t).unwrap();
     let log_l2 = tt.log_l2;
     let t = 1usize << sys.log_t;
     let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
         (0..(1usize << tape_alloc) * t)
-            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+            .map(|i| sys.w_rows.bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))))
             .collect(),
     );
     let (tape_proof, _claims) = mprove::memstages::prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)

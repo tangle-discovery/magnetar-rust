@@ -51,11 +51,6 @@ fn main() {
             }
         };
         let t2 = Instant::now();
-        let w_bits: Vec<Vec<u8>> = sys
-            .w_rows
-            .iter()
-            .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
-            .collect();
         let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
         let tape_spec = layout
             .segs
@@ -69,7 +64,7 @@ fn main() {
             Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
             _ => Vec::new(),
         };
-        let tt = match mprove::memstages::build_tape_tables(&w_bits, tape_base, &out, sys.log_t) {
+        let tt = match mprove::memstages::build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t) {
             Ok(t) => t,
             Err(e) => {
                 println!("tape\t{}\t{}\tERR\t{}", args[1], log, e);
@@ -78,7 +73,7 @@ fn main() {
         };
         let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
             (0..(1usize << tape_alloc) * (1usize << sys.log_t))
-                .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+                .map(|i| sys.w_rows.bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))))
                 .collect(),
         );
         let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
@@ -104,7 +99,7 @@ fn main() {
             .cloned()
             .unwrap();
         let (fb, pcb) = mprove::memstages::shout_witness_bits(
-            &w_bits,
+            &sys.w_rows,
             sys.a_rom,
             sys.log_t,
             pc_spec.base as usize,

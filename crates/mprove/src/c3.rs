@@ -421,14 +421,26 @@ pub fn prove_c3_with_records(
         }
     }
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
-    let mut w_bits: Vec<Vec<u8>> = sys
-        .w_rows
-        .iter()
-        .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
-        .collect();
+    // [scale-memory] the byte-per-bit w_bits copy (t x w_vars bytes = 2 GiB
+    // at T=2^18, 8 GiB at 2^20 — 8x the packed WitnessBits it derives from)
+    // is GONE: every stage below reads the packed bits in sys.w_rows
+    // directly (WitnessBits::bit / bit_padded). The unpacked form existed
+    // only as a convenience surface; values are identical, so all
+    // transcript draws and proof bytes are unchanged.
     let log_t = sys.log_t as usize;
     let t = 1usize << log_t;
     let a_rom = sys.a_rom as usize;
+    let wb = |u: usize, j: usize| sys.w_rows.bit_padded(u, j);
+    // [scale-memory] attribution probe: geometry + the packed witness size.
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let w_vars = sys.w_rows.w_vars();
+        eprintln!(
+            "[c3-geom] log_t={log_t} w_vars={w_vars} total_cols={} a_rom={a_rom} sizeof(StepRecord)={}",
+            w_vars.next_power_of_two(),
+            std::mem::size_of::<mvm::micro::StepRecord>()
+        );
+        rmark("packed_witness");
+    }
     // ---- STAGE 2: TwistRegs ----
     let mut w_mem = memwire::build_mem_witness(&records, sys.log_t);
     let regs_params = TwistStageParams {
@@ -479,17 +491,18 @@ pub fn prove_c3_with_records(
     let tape_base = tape_spec.base as usize;
     let tape_code = marith::layout::SegId::Tape.code();
     let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-    let mut tt = build_tape_tables(&w_bits, tape_base, &out, sys.log_t)?;
+    let mut tt = build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)?;
     rmark("tape_tables");
     let log_l2 = tt.log_l2;
     let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
         (0..(1usize << tape_alloc) * t)
-            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+            .map(|i| wb(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))))
             .collect(),
     );
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
     drop(tape_bits);
     tmark("tape");
+    rmark("tape");
     // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----
     // One synthetic cell: read at u sees m0 ^ incs[<u] = OFFS(u-1)
     // (telescoping), forced to equal the OFF(u) prior; the write value
@@ -526,21 +539,23 @@ pub fn prove_c3_with_records(
     ];
     let mut scan = memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
     tmark("scan");
+    rmark("scan");
 
     // ---- STAGE 5: TwistState ----
     let inc_base = layout.col_base(marith::layout::SegId::IncState) as usize;
     let state_bits: Vec<Vec<u8>> = (0..t)
-        .map(|j| (0..33).map(|k| w_bits[j][inc_base + a_rom + k]).collect())
+        .map(|j| (0..33).map(|k| wb(j, inc_base + a_rom + k)).collect())
         .collect();
     let state = state_stage_prove(&mut ts, &state_bits, retired as u32);
     tmark("state");
+    rmark("state");
     // ---- STAGE 6: RouterShift ----
     let rs1v_base = layout.col_base(marith::layout::SegId::Rs1v) as usize;
     let src_words: Vec<u64> = (0..t)
         .map(|j| {
             let mut v = 0u64;
             for b in 0..64 {
-                v |= (w_bits[j][rs1v_base + b] as u64) << b;
+                v |= (wb(j, rs1v_base + b) as u64) << b;
             }
             v
         })
@@ -551,13 +566,14 @@ pub fn prove_c3_with_records(
         .map(|j| {
             let mut v = 0u64;
             for b in 0..64 {
-                v |= (w_bits[j][so_base + b] as u64) << b;
+                v |= (wb(j, so_base + b) as u64) << b;
             }
             v
         })
         .collect();
     let shift = shift_stage_prove(&mut ts, &src_words, &shift_outs, &lanes, log_t);
     tmark("shift");
+    rmark("shift");
     // ---- STAGE 7: RouterStore ----
     // Witness columns read from the COMMITTED bits (the LowBits segment
     // carries the ALU sum's low bits + the ROM width field, and StoreCopy
@@ -568,7 +584,7 @@ pub fn prove_c3_with_records(
     let word = |j: usize, base: usize| -> u64 {
         let mut v = 0u64;
         for b in 0..64 {
-            v |= (w_bits[j][base + b] as u64) << b;
+            v |= (wb(j, base + b) as u64) << b;
         }
         v
     };
@@ -576,19 +592,19 @@ pub fn prove_c3_with_records(
     let srcw: Vec<u64> = (0..t).map(|j| word(j, sc_base + 64)).collect();
     let width: Vec<usize> = (0..t)
         .map(|j| {
-            (w_bits[j][lb_base2 + 3] as usize) | ((w_bits[j][lb_base2 + 4] as usize) << 1)
+            (wb(j, lb_base2 + 3) as usize) | ((wb(j, lb_base2 + 4) as usize) << 1)
         })
         .collect();
     let low3: Vec<[u8; 3]> = (0..t)
         .map(|j| {
             [
-                w_bits[j][lb_base2],
-                w_bits[j][lb_base2 + 1],
-                w_bits[j][lb_base2 + 2],
+                wb(j, lb_base2),
+                wb(j, lb_base2 + 1),
+                wb(j, lb_base2 + 2),
             ]
         })
         .collect();
-    let storen: Vec<bool> = (0..t).map(|j| w_bits[j][fl_base + 14] == 1).collect();
+    let storen: Vec<bool> = (0..t).map(|j| wb(j, fl_base + 14) == 1).collect();
     let (fq, fj) = ram
         .proof
         .fresh_pts
@@ -610,6 +626,7 @@ pub fn prove_c3_with_records(
     };
     let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);
     tmark("store");
+    rmark("store");
     // ---- STAGE 8: Shout ----
     let rom = mvm::rom::Rom::build(exp);
     let pc_spec = layout
@@ -627,7 +644,7 @@ pub fn prove_c3_with_records(
     let width = mvm::rom::RomRow::width_bits(sys.a_rom) as u32;
     let shout_st = ShoutStage::new(sys.log_t, sys.a_rom, width);
     let (fetch_bits, pc_bits) = shout_witness_bits(
-        &w_bits,
+        &sys.w_rows,
         sys.a_rom,
         sys.log_t,
         pc_spec.base as usize,
@@ -648,6 +665,7 @@ pub fn prove_c3_with_records(
         &mut ts,
     )?;
     tmark("shout");
+    rmark("shout");
     // ---- claim assembly + mosaic extras ----
     let asm = assemble_claims(
         &layout,
@@ -674,6 +692,7 @@ pub fn prove_c3_with_records(
         &store.proof.lb,
     );
     tmark("assemble");
+    rmark("assemble");
     // aux tables for the mosaic: tape components + regs/ram comp tables.
     // Tables are MOVED (no clones): tt.bits and the stage aux fields are not
     // read after this point.
@@ -714,14 +733,14 @@ pub fn prove_c3_with_records(
         );
     }
     // ---- STAGE 9: PCS + openings ----
-    // Free the heavy pre-PCS artifacts first: the guest records and the
-    // (bit-packed) witness storage are fully folded into the proof sections
-    // by now. [scale-memory] w_bits MOVES into prove_pcs (dropped there as
-    // soon as G is built); the old path held it through the whole batch.
+    // Free the guest records before the PCS leg (the bit-packed witness
+    // stays live: prove_pcs reads it directly while building G, and it is
+    // dropped with `sys` when the pipeline returns).
+    // [scale-memory] the old path moved a byte-per-bit w_bits copy in here
+    // and dropped it at G-build; readers now stream off the packed words.
     drop(records);
-    drop(sys.w_rows);
     let pcs = prove_pcs(
-        std::mem::take(&mut w_bits),
+        &sys.w_rows,
         sys.a_rom,
         sys.log_t,
         extra,
@@ -729,8 +748,8 @@ pub fn prove_c3_with_records(
         &stage_claims,
         &mut ts,
     )?;
-    drop(w_bits);
     tmark("pcs");
+    rmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
     let (rom_open, _cm) = crate::pcs::open_bit_table_claims(
         &rom_bits,
@@ -759,6 +778,7 @@ pub fn prove_c3_with_records(
     mosaic.extend_from_slice(&rom_open_bytes);
     mosaic.extend_from_slice(&ram0_open_bytes);
     tmark("serialize");
+    rmark("serialize");
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,

@@ -145,6 +145,19 @@ impl WitnessBits {
         ((self.words[u * self.row_words + j / 128] >> (j % 128)) & 1) as u8
     }
 
+    /// Padded read (out-of-range rows/columns read 0) — the semantics of
+    /// the old `Vec<Vec<u8>>` rows' `.get(col).unwrap_or(0)` consumers
+    /// ([scale-memory] the byte-per-bit copy no longer exists; readers
+    /// stream off the packed words).
+    #[inline]
+    pub fn bit_padded(&self, u: usize, j: usize) -> u8 {
+        if u < self.rows && j < self.w_vars {
+            self.bit(u, j)
+        } else {
+            0
+        }
+    }
+
     pub fn iter(&self) -> WitnessIter<'_> {
         WitnessIter { bits: self, u: 0 }
     }

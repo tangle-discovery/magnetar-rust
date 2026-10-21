@@ -98,10 +98,11 @@ fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
 /// witness bits and the (moved-in) extra tables DIRECTLY into the one G
 /// allocation. The intermediate per-component tables of `g_components` (a
 /// full second copy of the committed bytes) never exist; outputs (codes,
-/// placement) are identical. `w_bits` is only READ here — the caller drops
-/// it right after (its bytes live on in G alone).
+/// placement) are identical. The witness is READ from the packed
+/// WitnessBits (the byte-per-bit copy of the old `Vec<Vec<u8>>` surface no
+/// longer exists); bit values are identical so G's bytes are unchanged.
 pub fn build_g_direct(
-    w_bits: &[Vec<u8>],
+    w_bits: &mspartan::WitnessBits,
     a_rom: u32,
     log_t: u32,
     mut extra: Vec<(u32, Vec<u8>)>,
@@ -109,10 +110,10 @@ pub fn build_g_direct(
 ) -> Result<(Vec<u8>, Vec<u32>), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let q = 1usize << log_t;
-    if w_bits.len() != q {
+    if w_bits.rows() != q {
         return Err(format!(
             "trace has {} rows, expected q = 2^{log_t}",
-            w_bits.len()
+            w_bits.rows()
         ));
     }
     let scs = layout.seg_subcubes();
@@ -129,14 +130,16 @@ pub fn build_g_direct(
     for (ci, sc) in scs.iter().enumerate() {
         let log_len = sc.log_len as usize;
         let base = sc.start as usize;
+        if w_bits.w_vars() < base + (1usize << log_len) {
+            return Err("trace row narrower than segment subcube".into());
+        }
         debug_assert_eq!(ml.log_len(ci), log_t as usize + log_len);
         let start = ml.block_start(ci);
-        for (u, row) in w_bits.iter().enumerate() {
-            if row.len() < base + (1usize << log_len) {
-                return Err("trace row narrower than segment subcube".into());
+        for u in 0..q {
+            let dst = &mut g[start + (u << log_len)..start + ((u + 1) << log_len)];
+            for (i, d) in dst.iter_mut().enumerate() {
+                *d = w_bits.bit(u, base + i);
             }
-            g[start + (u << log_len)..start + ((u + 1) << log_len)]
-                .copy_from_slice(&row[base..base + (1usize << log_len)]);
         }
         codes.push(sc.id.unwrap().code());
     }
@@ -298,11 +301,12 @@ pub struct PcsProof {
 /// Prover side. `ts` must be the SAME transcript object the VS stage used
 /// (stage order binding); the statement (cm_G + claims) is absorbed here.
 /// The `extra` mosaic tables are MOVED in (callers keep only their lengths).
-/// [scale-memory] `w_bits` is moved in too and DROPPED as soon as its bits
-/// are placed in the single G allocation (the old path held the witness, the
-/// per-component copies AND G simultaneously — 3x the committed bytes).
+/// [scale-memory] the witness stays BORROWED in its packed form
+/// (WitnessBits, 1 bit/col): the byte-per-bit copy of the old surface
+/// (8x the packed size — 2 GiB at T=2^18) no longer exists; G's bits are
+/// placed from the packed words, so every downstream byte is unchanged.
 pub fn prove_pcs(
-    w_bits: Vec<Vec<u8>>,
+    w_bits: &mspartan::WitnessBits,
     a_rom: u32,
     log_t: u32,
     extra: Vec<(u32, Vec<u8>)>,
@@ -315,8 +319,7 @@ pub fn prove_pcs(
         .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
         .collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
-    let (g_bits, codes) = build_g_direct(&w_bits, a_rom, log_t, extra, &ml)?;
-    drop(w_bits); // the witness bytes now live only in g_bits
+    let (g_bits, codes) = build_g_direct(w_bits, a_rom, log_t, extra, &ml)?;
     let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
     // component byte views into g_bits (the old per-component tables)
     let comps: Vec<&[u8]> = (0..ml.n_components())
@@ -488,6 +491,7 @@ pub fn prove_pcs(
     // [scale-memory] G was built directly (build_g_direct) — no per-component
     // copies to fold or free.
     crate::c3::tmark("pcs:build_g");
+    crate::c3::rmark("pcs:build_g");
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         let mut hist = std::collections::BTreeMap::new();
         for i in 0..ml.n_components() {
@@ -507,12 +511,14 @@ pub fn prove_pcs(
     }
     let p_g = pack_bits(&g_bits);
     crate::c3::tmark("pcs:pack");
+    crate::c3::rmark("pcs:pack");
     if l < PACK_VARS + 1 {
         return Err(format!("packed table too small for ring switch (l={l})"));
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
     let (cm_g, matrix) = mpcs::commit::commit(&p_g, &params);
     crate::c3::tmark("pcs:commit");
+    crate::c3::rmark("pcs:commit");
     // Statement absorb (F256 framing: 32-byte lo||hi per field, D6).
     ts.absorb_bytes(dom::PCS, &cm_g);
     for (i, r_i, v_i) in &claims {
@@ -529,6 +535,7 @@ pub fn prove_pcs(
         prove_ringswitch_with_eval(ts, &g_bits, &batch.r_G, batch.v_G);
     drop(g_bits); // ringswitch was the last consumer of the bit table
     crate::c3::tmark("pcs:ringswitch");
+    crate::c3::rmark("pcs:ringswitch");
     let mut prover = LigeritoProver::with_matrix(params, p_g, matrix);
     let lig = prover.open(ts, &r_eval, v_eval);
     Ok(PcsProof {
@@ -778,7 +785,7 @@ mod tests {
             verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("verify_vs")
         };
         let t0 = std::time::Instant::now();
-        let pcs = prove_pcs(sys_w_bits(&sys), sys.a_rom, sys.log_t, Vec::new(), &claims, &[], &mut ts_p)
+        let pcs = prove_pcs(&sys.w_rows, sys.a_rom, sys.log_t, Vec::new(), &claims, &[], &mut ts_p)
             .expect("prove_pcs");
         let t_pcs = t0.elapsed();
         let section = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &[]);
