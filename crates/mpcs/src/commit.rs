@@ -79,7 +79,7 @@ fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
 }
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use crate::rs::rs_extend_rate;
+use crate::rs::rs_extend_rate_into;
 
 /// Crate-visible RSS mark (this run's speed program): MAGNETAR_RSS=1 prints
 /// VmRSS/VmHWM at the call site; zero cost when unset. For profiling the
@@ -431,18 +431,34 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMat
     let mut cols = vec![K::ZERO; n_cols * rows_total];
     {
         // Column chunks: each scoped thread owns disjoint output slices.
+        // [enc-buffers] Each thread allocates its interp/eval scratch ONCE
+        // and extends every column of its chunk in place into `cols`
+        // (rs_extend_rate_into): no per-column Vec churn (the pre-wave-2
+        // loop allocated ~21n K of zeroed buffers per column — ~22 GiB of
+        // page-faulting churn for the (20,6) top chop — plus a full
+        // codeword copy). Identical math and write order per column, so
+        // byte-identical output for any thread count.
         let threads = worker_count(n_cols);
         let chunk_cols = (n_cols + threads - 1) / threads;
+        let n_msg = rows_total >> log_inv_rate; // message column length 2^mu
         std::thread::scope(|scope| {
             let mut handles = Vec::new();
             for (t, slot) in cols.chunks_mut(chunk_cols * rows_total).enumerate() {
                 let base = t * chunk_cols;
                 let columns = &columns;
                 handles.push(scope.spawn(move || {
+                    let mut interp_buf = vec![K::ZERO; n_msg];
+                    let mut interp_scratch = vec![K::ZERO; 2 * n_msg];
+                    let mut eval_scratch = vec![K::ZERO; (2 * log_inv_rate as usize + 4) * n_msg];
                     for (i, out) in slot.chunks_mut(rows_total).enumerate() {
-                        let ext = rs_extend_rate(&columns[base + i], log_inv_rate);
-                        debug_assert_eq!(ext.len(), rows_total);
-                        out.copy_from_slice(&ext);
+                        rs_extend_rate_into(
+                            &columns[base + i],
+                            log_inv_rate,
+                            out,
+                            &mut interp_buf,
+                            &mut interp_scratch,
+                            &mut eval_scratch,
+                        );
                     }
                 }));
             }
@@ -534,7 +550,7 @@ mod tests {
 
     #[test]
     fn encode_rows_are_rs_codewords() {
-        use crate::rs::rs_extend_rate;
+use crate::rs::{rs_extend_rate, rs_extend_rate_into};
         let mut s = 2u64;
         let (mu, nu) = (3u32, 2u32);
         let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();

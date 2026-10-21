@@ -349,8 +349,22 @@ deterministic XOR-reduce in chunk order).
    ms vs the paper's 11–13 ms stays open with it.
 3. Library adoption (§10): measure mature crates against ours; vendor
    what wins; keep the offline build green and proofs byte-identical.
-4. aarch64: x86_64 has the PCLMULQDQ path; aarch64 currently falls to
-   the portable path (§10 audit in flight); NEON/PMULL is the fix.
+4. aarch64: the FEAT_PMULL backend LANDED (mfield intrinsics/pmull_aarch64.rs:
+   vmull_p64/vmull_high_p64 kernels, `is_aarch64_feature_detected!("pmull")`
+   OnceLock dispatch mirroring x86_64 — PMULL.1Q is crypto-extension, not
+   baseline NEON, so it stays runtime-detected with the portable fallback).
+   Validated: portable-mirror property test (PMULL decomposition ==
+   portable reference, 10k random + edge matrix, runs on any host) green on
+   x86_64; offline cross-compile of the shipped file via rust-src core +
+   --emit asm selects 4x pmull + veor/ext fold (scripts/aarch64-pmull-
+   crosscheck.sh; check-style only, RUSTC_BOOTSTRAP documented); x86_64
+   gates all green and proofs byte-identical. NOT validated on aarch64
+   silicon — no aarch64 target installs offline and no aarch64 host exists
+   here; the aarch64-gated unit tests in intrinsics.rs cover that on first
+   `cargo test` on real hardware. Projection (labelled): x86_64 PCLMULQDQ
+   beats the portable path 9.1–11.2x on K::mul (archbench, n=2^21) — PMULL
+   is the same primitive class, so a similar-order gain is plausible, not
+   measured.
 5. The M1 audit engine remains in-tree for `flags=0` keys only; its
    forgery classes are documented and closed by C3 (§3.1).
 
