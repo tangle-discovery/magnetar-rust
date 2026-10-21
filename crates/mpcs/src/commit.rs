@@ -79,7 +79,7 @@ fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
 }
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use crate::rs::rs_extend;
+use crate::rs::rs_extend_rate;
 
 /// Crate-visible RSS mark (this run's speed program): MAGNETAR_RSS=1 prints
 /// VmRSS/VmHWM at the call site; zero cost when unset. For profiling the
@@ -239,7 +239,8 @@ where
 }
 
 /// Ligerito parameters. dims[0] = (mu0, nu0) with mu0 + nu0 = N = log2 table
-/// length; mu_{i+1} + nu_{i+1} = mu_i; inv_rate fixed at 4 (log_inv_rate = 2).
+/// length; mu_{i+1} + nu_{i+1} = mu_i; RS rate 2^{-log_inv_rate} per column
+/// at EVERY level (log_inv_rate in 2..=4: rate 1/4, 1/8 or 1/16).
 #[derive(Clone, Debug)]
 pub struct LigeritoParams {
     pub dims: Vec<(u32, u32)>,
@@ -263,8 +264,11 @@ impl LigeritoParams {
         if self.queries == 0 {
             return Err("queries must be positive".into());
         }
-        if self.log_inv_rate != 2 {
-            return Err("log_inv_rate must be 2 (inv_rate 4)".into());
+        if !(2..=4).contains(&self.log_inv_rate) {
+            return Err(format!(
+                "log_inv_rate must be in 2..=4 (rate 1/4, 1/8 or 1/16; got {})",
+                self.log_inv_rate
+            ));
         }
         for i in 1..self.dims.len() {
             if self.dims[i].0 + self.dims[i].1 != self.dims[i - 1].0 {
@@ -374,15 +378,15 @@ pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]
     merkle_verify(root, q, row_bytes, path)
 }
 
-/// Encode the (mu, nu) chop of T: rs_extend every column (rate 1/4), parallel
-/// over columns in fixed chunk order, then hash all leaves (parallel) and take
-/// the mhash merkle root.
+/// Encode the (mu, nu) chop of T: rs_extend every column at rate
+/// 2^{-log_inv_rate}, parallel over columns in fixed chunk order, then hash
+/// all leaves (parallel) and take the mhash merkle root.
 #[allow(non_snake_case)]
-pub fn encode_matrix(T: &[K], mu: u32, nu: u32) -> EncodedMatrix {
+pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
     let pt0 = batch_round_t0();
     let columns = chop(T, mu, nu);
     batch_round_mark(&pt0, "enc:chop");
-    let rows_total = 4usize << mu;
+    let rows_total = (1usize << log_inv_rate) << mu;
     let n_cols = columns.len();
     let mut cols = vec![K::ZERO; n_cols * rows_total];
     {
@@ -396,7 +400,7 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32) -> EncodedMatrix {
                 let columns = &columns;
                 handles.push(scope.spawn(move || {
                     for (i, out) in slot.chunks_mut(rows_total).enumerate() {
-                        let ext = rs_extend(&columns[base + i]);
+                        let ext = rs_extend_rate(&columns[base + i], log_inv_rate);
                         debug_assert_eq!(ext.len(), rows_total);
                         out.copy_from_slice(&ext);
                     }
@@ -453,7 +457,7 @@ pub fn commit(T: &[K], params: &LigeritoParams) -> ([u8; 32], EncodedMatrix) {
     params.validate().expect("invalid LigeritoParams");
     let (mu0, nu0) = params.dims[0];
     assert_eq!(T.len(), 1usize << (mu0 + nu0), "table length mismatch");
-    let m = encode_matrix(T, mu0, nu0);
+    let m = encode_matrix(T, mu0, nu0, params.log_inv_rate);
     (m.root(), m)
 }
 
@@ -490,14 +494,14 @@ mod tests {
 
     #[test]
     fn encode_rows_are_rs_codewords() {
-        use crate::rs::rs_extend;
+        use crate::rs::rs_extend_rate;
         let mut s = 2u64;
         let (mu, nu) = (3u32, 2u32);
         let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
-        let m = encode_matrix(&T, mu, nu);
+        let m = encode_matrix(&T, mu, nu, 2);
         for c in 0..(1usize << nu) {
             let col: Vec<K> = (0..(1usize << mu)).map(|r| T[r * (1 << nu) + c]).collect();
-            let ext = rs_extend(&col);
+            let ext = rs_extend_rate(&col, 2);
             for q in 0..(4usize << mu) {
                 assert_eq!(m.row(q)[c], ext[q]);
             }
@@ -572,6 +576,10 @@ mod tests {
         assert!(LigeritoParams::new(vec![(4, 3)], 0).validate().is_err());
         let mut p = LigeritoParams::new(vec![(4, 3)], 4);
         p.log_inv_rate = 3;
+        assert!(p.validate().is_ok());
+        p.log_inv_rate = 5;
+        assert!(p.validate().is_err());
+        p.log_inv_rate = 1;
         assert!(p.validate().is_err());
     }
 }

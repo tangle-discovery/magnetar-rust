@@ -459,21 +459,27 @@ pub fn fft_interp(vals: &[K]) -> Vec<K> {
 
 // ---------------- RS extension and Lagrange ----------------
 
-/// Rate-1/4 RS extension: message as values over D_mu, codeword over D_{mu+2}.
-/// The message block of the codeword IS the message (positions preserved), so
-/// only the 3 nontrivial cosets are evaluated.
-pub fn rs_extend(vals: &[K]) -> Vec<K> {
+/// Rate-2^{-log_inv_rate} RS extension: message as values over D_mu,
+/// codeword over D_{mu+log_inv_rate} (log_inv_rate = 2 is rate 1/4).
+/// The message block of the codeword IS the message (positions preserved:
+/// D_mu is the first 2^mu points of D_{mu+e} for every e), so only the
+/// nontrivial cosets are new evaluations.
+pub fn rs_extend_rate(vals: &[K], log_inv_rate: u32) -> Vec<K> {
     let mu = vals.len().trailing_zeros();
-    // [rate-2e18] the codeword over D_{mu+2} IS the interpolated poly
-    // evaluated over the whole 4x domain: the subspace point table orders
-    // D_{mu+2} as [D_mu, tau_mu+D_mu, tau_{mu+1}+D_mu,
-    // (tau_mu+tau_{mu+1})+D_mu] — exactly the old mask-0..3 coset order
+    // [rate-2e18] the codeword over D_{mu+log_inv_rate} IS the interpolated
+    // poly evaluated over the whole domain: the subspace point table orders
+    // D_{mu+e} as [D_mu, tau_mu+D_mu, ...] — the mask-0..2^e coset order
     // (message block preserved) — so ONE domain-extended eval replaces
-    // interp + 3x(Taylor shift + eval). Same poly, same points, same
+    // interp + (2^e-1)x(Taylor shift + eval). Same poly, same points, same
     // positions: identical values (pinned by
     // rs_extend_matches_naive_lagrange_eval).
     let coeffs = fft_interp(vals);
-    eval_subspace(&coeffs, mu + 2)
+    eval_subspace(&coeffs, mu + log_inv_rate)
+}
+
+/// Rate-1/4 RS extension (rs_extend_rate with log_inv_rate = 2).
+pub fn rs_extend(vals: &[K]) -> Vec<K> {
+    rs_extend_rate(vals, 2)
 }
 
 /// Cached V_k point tables as static slices (tower::points returns a clone).
@@ -702,6 +708,44 @@ mod tests {
             // message positions preserved
             for b in 0..n {
                 assert_eq!(ext[b], msg[b]);
+            }
+        }
+    }
+
+    #[test]
+    fn rs_extend_rate_message_block_preserved_and_naive() {
+        // Every admissible log_inv_rate (2, 3, 4): codeword length
+        // 2^e * 2^mu, message block first, and the whole codeword is the
+        // naive Lagrange evaluation of the message polynomial over
+        // D_{mu+e}.
+        let mut s = 0xA5u64;
+        for e in [2u32, 3, 4] {
+            for mu in [2u32, 3, 5] {
+                let n = 1usize << mu;
+                let msg: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                let ext = rs_extend_rate(&msg, e);
+                assert_eq!(ext.len(), n << e, "e={e} mu={mu}");
+                for b in 0..n {
+                    assert_eq!(ext[b], msg[b], "message block e={e} mu={mu}");
+                }
+                let pts = tower::points(mu + e);
+                for j in 0..ext.len() {
+                    let mut acc = K::ZERO;
+                    for b in 0..n {
+                        let pb = tower::point(mu, b as u64);
+                        let mut num = K::ONE;
+                        let mut den = K::ONE;
+                        for b2 in 0..n {
+                            if b2 == b {
+                                continue;
+                            }
+                            num = num.mul(pts[j] + tower::point(mu, b2 as u64));
+                            den = den.mul(pb + tower::point(mu, b2 as u64));
+                        }
+                        acc = acc + msg[b].mul(num.mul(den.inv()));
+                    }
+                    assert_eq!(ext[j], acc, "e={e} mu={mu} j={j}");
+                }
             }
         }
     }

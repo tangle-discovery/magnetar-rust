@@ -11,9 +11,10 @@
 //! `dims[i] = (mu_i, nu_i)` chops the level-`i` vector (length `2^{mu_i + nu_i}`,
 //! only level 0 uses the full table; deeper levels re-chop the folded vector of
 //! length `2^{mu_{i-1}}`) into a `2^{mu_i} x 2^{nu_i}` matrix; each column is a
-//! message of `k = 2^{mu_i}` K-elements RS-extended by 4x (rate 1/4,
-//! `log_inv_rate = 2`) over the tower-subspace domain, so the Merkle tree has
-//! `4 * 2^{mu_i}` leaves and path length `mu_i + 2`.
+//! message of `k = 2^{mu_i}` K-elements RS-extended at rate
+//! `2^{-LOG_INV_RATE}` (1/8 as landed, `log_inv_rate = 3`) over the
+//! tower-subspace domain, so the Merkle tree has `8 * 2^{mu_i}` leaves and
+//! path length `mu_i + 3`.
 //!
 //! * `mu_0 + nu_0 = n`, `nu_0 in 6..=8`, picked by minimizing
 //!   [`modeled_bytes_per_opening`] over all admissible schedules.
@@ -27,103 +28,134 @@
 //! ours; they hardcode `(2^mu, 2^nu)` pairs and bottom out at mu in {10,11},
 //! we store logs and stop at the first `mu <= 15` chosen by the size model.
 //!
-//! # Envelope (R <= 3, n <= 38) and the query count S = 64
+//! # Envelope (R <= 2, n <= 33), the rate and the query count S = 149
 //!
-//! The proven window (docs/SOUNDNESS.md "D6 pcs confirmation" + the envelope
-//! note) admits schedules with at most R = 3 deeper levels: the binding
-//! constraint is the CR-only Merkle union (R+1)*S*2^-128 <= 2^-120, i.e.
-//! (R+1)*S <= 256 — satisfied with margin at R <= 2 (192 rows -> 2^-120.4)
-//! and exactly at R = 3 (256 rows -> 2^-120.0); the RS proximity term
-//! (R+1)*4^-S <= 4*2^-128 = 2^-126 stays negligible, and the F256 field
-//! terms stay 488/2^256 <= 2^-247.1 at the worst envelope corner
-//! (l = n+7 = 45, l' = 37, mu0 = 30, S = 64, R = 3). With nu0 in 6..=8 and
-//! deeper nu in 3..=5, bottoming at mu <= 15, R <= 3 covers n <= 38
-//! (n = 39 would force R >= 4 and is rejected loudly). The vm lead's C3
-//! geometry (pages/magnetar-rust/core/c3-stage-costs.md) measured n = 33 at
-//! the pre-slimming marith widths; the post-slimming target n ~= 22 also
-//! sits inside. PRACTICAL ceiling: n is the committed table's log-length —
-//! n = 33 commits 2^33 K-elements; the schedule and the soundness window
-//! cover it, the commit cost is the caller's scaling problem.
+//! Section 6.1 (operator ruling, Drew-approved 2026-10-20): Magnetar's 120
+//! bits must be PROVABLE, computed from the declared parameters by the
+//! paper's unique-decoding bound — an error of (1+rho)/2 PER QUERY (paper
+//! §6.1: "this bound uses only proven proximity gaps for Reed–Solomon codes
+//! within the unique-decoding radius"). One level's query test therefore has
+//! error ((1+rho)/2)^S and
+//! `provable_bits(S, rho) = S*log2(2/(1+rho))` bits per level
+//! (0.830075 bits/query at rate 1/8). The pre-rc9 parameters (S = 64 at
+//! rate 1/4) carried only 43.4 provable bits; the old row-15 form
+//! `(R+1)*4^-S` was OPTIMISTIC versus the provable bound and is retired.
 //!
-//! Rows 12-15 of `docs/SOUNDNESS.md` at the worst deployed size (n = 17, so
-//! l = 24, l' = 17, mu_0 = 11, R = 0) sum to (units of 2^-128):
+//! The ladder composes per-level errors by the UNION bound over every
+//! query-bearing (partially opened) level of a proof: the MosaicPCS opening
+//! of G (R+1 <= 3 levels at n <= 33) plus the ROM and RAM0 openings against
+//! the preprocess keys (R+1 <= 3 levels each) — at most
+//! `MAX_PARTIAL_LEVELS = 9` partial levels. Levels whose codeword is fully
+//! revealed (`S >= 2^{mu_i + log_inv_rate}`; the small ROM/RAM0 tables)
+//! contribute NO proximity term. The row-15 budget
+//! `9*((1+rho)/2)^S <= 2^-120` needs `S >= 149` at rate 1/8 (182 at rate
+//! 1/4, 136 at rate 1/16); the per-level bar alone (`bits >= 120`) needs
+//! 145/177/132. LANDED: rate 1/8, S = 149 — bits/level = 123.68, the
+//! 9-level union is 180.9 units of 2^-128 = 2^-120.48 (see
+//! docs/SOUNDNESS.md row 15 for the derivation and the candidate table).
 //!
-//! ```text
-//! row 12  2l + 1                      = 49   (sharp linear-form S-Z; conservative 48 + Nc)
-//! row 13  2l' + 2                     = 36
-//! row 14  2*mu0 + S*(R+1) + R + 2     = 24 + S
-//! row 15  4^{-S} + S*(R+1)            = 2^{128-2S} + S
-//! ```
+//! The Merkle binding row under the DECLARED ROM framing stays negligible
+//! (union over (R+1)*S*(mu+e) <= 9*149*28 digest equations <= 2^-244.7);
+//! the CR-only framing ((opened rows)*2^-128) clears 2^-120 only for a
+//! single fully-partial level and is recorded as a declared gap. The F256
+//! field rows stay <= 2^-247 at the worst envelope corner. The schedule
+//! filter keeps R <= 2 (n <= 33, MAX_LOG_LEN): n = 34 would force R >= 3.
 //!
-//! Total `f(S) = 109 + 2S + 2^{128-2S} <= 256` (i.e. <= 2^-120) holds iff
-//! `2S + 2^{128-2S} <= 147`: S = 61 gives 186 (fails), S = 62 gives 140 (first
-//! success), S = 73 gives 146.0001 (last success), so the feasible window is
-//! `S in [62, 73]` and its unique minimizer is S = 64 with
-//! `f(64) = 238 <= 256` (18 units = 7% margin). S = 64 is also the unique
-//! feasible value under the conservative row-12 form with Nc = 19 components
-//! (`2S + 2^{128-2S} <= 129`). The Ligerito authors ship S = 148
-//! (`Ligerito.jl`); we need less because our opened rows are rate-1/4 RS
-//! codeword rows over a 128-bit field.
+//! # Modeled bytes per opening (S = 149, rate 1/8, D6 F256 composition)
 //!
-//! # Modeled bytes per opening (S = 64, D6 F256 composition)
-//!
-//! `B(n) = S*2^{nu_0}*16 + sum_{i>=1} S*2^{nu_i+1}*16 + S*sum_i (mu_i+2)*32
-//! + 3*32*mu0 + 32*R + 32` (rows — level 0 F128, deeper levels the component
-//! split — + Merkle paths + F256 round messages + roots + the F256 final w;
-//! pcs-design §4/§9).
+//! `B(n) = S*2^{nu_0}*16 + sum_{i>=1} S*2^{nu_i+1}*16 +
+//! S*sum_i (mu_i + log_inv_rate)*32 + 3*32*mu0 + 32*R + 32` (rows — level 0
+//! F128, deeper levels the component split — + Merkle paths + F256 round
+//! messages + roots + the F256 final w; pcs-design §4/§9).
 //!
 //! ```text
 //! n   dims                    B(n) bytes   ~KiB
-//! 12  [(6,6)]                   82528      80.6
-//! 13  [(7,6)]                   84672      82.7
-//! 14  [(8,6)]                   86816      84.8
-//! 15  [(9,6)]                   88960      86.9
-//! 16  [(10,6)]                  91104      89.0
-//! 17  [(11,6)]                  93248      91.1
-//! 18  [(12,6)]                  95392      93.2
-//! 19  [(13,6),(10,3)]          138528     135.3
-//! 20  [(14,6),(11,3)]          142720     139.4
-//! 21  [(15,6),(12,3)]          146912     143.5
-//! 22  [(16,6),(13,3)]          151104     147.6
-//! 23  [(17,6),(14,3)]          155296     151.7
-//! 24  [(18,6),(15,3)]          159488     155.8
-//! 25  [(19,6),(15,4)]          178016     173.8
-//! 26  [(20,6),(15,5)]          212928     207.9
-//! 27  [(21,6),(18,3),(15,3)]   223296     218.1
-//! 28  [(22,6),(18,4),(15,3)]   241824     236.2
-//! 29  [(23,6),(19,4),(15,4)]   262400     256.3
-//! 30  [(24,6),(21,3),(18,3),(15,3)]  293248  286.4
-//! 31  [(25,6),(21,4),(18,3),(15,3)]  311776  304.5
-//! 32  [(26,6),(22,4),(18,4),(15,3)]  332352  324.6
-//! 33  [(27,6),(23,4),(19,4),(15,4)]  354976  346.7
-//! 34  [(28,6),(23,5),(19,4),(15,4)]  389888  380.8
-//! 35  [(29,6),(24,5),(19,5),(15,4)]  426848  416.8
-//! 36  [(30,6),(25,5),(20,5),(15,5)]  465856  454.9
-//! 37  [(30,7),(25,5),(20,5),(15,5)]  531392  518.9
-//! 38  [(30,8),(25,5),(20,5),(15,5)]  662464  647.0
+//! 12  [(6,6)]                   196096     191.5
+//! 13  [(7,6)]                   200960     196.3
+//! 14  [(8,6)]                   205824     200.9
+//! 15  [(9,6)]                   210688     205.8
+//! 16  [(10,6)]                  215552     210.5
+//! 17  [(11,6)]                  220416     215.3
+//! 18  [(12,6)]                  225280     220.0
+//! 19  [(13,6),(10,3)]           330304     322.6
+//! 20  [(14,6),(11,3)]           339936     332.0
+//! 21  [(15,6),(12,3)]           349568     341.4
+//! 22  [(16,6),(13,3)]           359200     350.8
+//! 23  [(17,6),(14,3)]           368832     360.2
+//! 24  [(18,6),(15,3)]           378464     369.6
+//! 25  [(19,6),(15,4)]           421472     411.6
+//! 26  [(20,6),(15,5)]           502624     490.8
+//! 27  [(21,6),(18,3),(15,3)]    531360     518.9
+//! 28  [(22,6),(18,4),(15,3)]    574368     560.9
+//! 29  [(23,6),(19,4),(15,4)]    622144     607.6
+//! 30  [(24,6),(19,5),(15,4)]    703296     686.8
+//! 31  [(25,6),(20,5),(15,5)]    789216     770.7
+//! 32  [(25,7),(20,5),(15,5)]    941792     919.7
+//! 33  [(25,8),(20,5),(15,5)]   1246944    1217.7
 //! ```
 //!
-//! Growth 2^12 -> 2^14 table entries: 86816 / 82528 = 1.052 < 1.5. Every
-//! schedule in the table has R <= 3 (the proven-window filter in
-//! `admissible_schedules`).
+//! Growth 2^12 -> 2^14 table entries: 205824 / 196096 = 1.050 < 1.5. Every
+//! schedule in the table has R <= 2 (the proven-window filter in
+//! `admissible_schedules`; the pre-slimming table's R = 3 rows are gone,
+//! referee R3).
 
-/// Number of query positions opened per committed level: S = 64.
-/// Minimum feasible value is 62 (see module docs); 64 is the unique minimizer
-/// of the PCS-stack error at the worst size.
-pub const QUERIES: usize = 64;
+/// Number of query positions opened per committed level: S = 149.
+///
+/// Section 6.1 ruling (operator, Drew-approved 2026-10-20): the provable
+/// per-query soundness error of the RS proximity test is (1+rho)/2 (unique
+/// decoding radius), so one level's query test has error ((1+rho)/2)^S and
+/// `provable_bits(S, rho) = S*log2(2/(1+rho))` per level. 120 bits needs
+/// S >= 177 at rate 1/4, 145 at rate 1/8, 132 at rate 1/16 (per level);
+/// composing every query-bearing level of a proof by the union bound
+/// (docs/SOUNDNESS.md row 15) — one MosaicPCS opening of G (R+1 <= 3
+/// levels) plus the ROM and RAM0 openings against the preprocess keys
+/// (R+1 <= 3 levels each at the n <= 33 envelope corner), at most N_LVL = 9
+/// partial levels in one proof — needs N_LVL*((1+rho)/2)^S <= 2^-120,
+/// i.e. S >= 182 at rate 1/4, 149 at rate 1/8, 136 at rate 1/16. Levels
+/// whose codeword is fully revealed (S >= 2^{mu+log_inv_rate} rows; the
+/// small ROM/RAM0 tables) contribute NO proximity term — the verifier sees
+/// every leaf. QUERIES is that union-sized minimum at LOG_INV_RATE;
+/// MIN_QUERIES is the per-level 120-bit minimum.
+pub const QUERIES: usize = 149;
 
-/// Minimum S satisfying rows 12-15 total <= 2^-120 at n = 17, l = 24 (sharp
-/// row-12 bound): `2S + 2^{128-2S} <= 147` first holds at S = 62.
-pub const MIN_QUERIES: usize = 62;
+/// Minimum S such that one level's query test alone reaches
+/// `2^-120`: S*log2(2/(1+2^-4)) = S*log2(32/17) >= 120 first holds at S = 132.
+pub const MIN_QUERIES: usize = 145;
+
+/// Maximum number of PARTIAL (not fully revealed) query-bearing levels in
+/// one proof at the n <= 33 envelope corner: G (R+1 <= 3) + ROM (R+1 <= 3)
+/// + RAM0 (R+1 <= 3). The row-15 union is taken over these.
+pub const MAX_PARTIAL_LEVELS: usize = 9;
 
 /// Maximum committed-table log-length in the proven envelope: with nu0 in
-/// 6..=8 and deeper nu in 3..=5 bottoming at mu <= 15, R <= 3 (the CR-only
-/// Merkle window (R+1)*S <= 256 at S = 64) covers every n <= 38; n = 39
-/// would require R >= 4.
+/// 6..=8 and deeper nu in 3..=5 bottoming at mu <= 15, R <= 2 covers every
+/// n <= 33 (the row-15 union at S = 149 over the whole 9-partial-level
+/// proof envelope clears 2^-120; see docs/SOUNDNESS.md); n = 34 would
+/// force R >= 3 and is rejected loudly.
 pub const MAX_LOG_LEN: u32 = 33;
 
-/// log2 of the inverse rate: 2 means rate 1/4 (codeword length 4 * 2^{mu_i}).
-pub const LOG_INV_RATE: u32 = 2;
+/// log2 of the inverse rate: 4 means rate 1/16 (codeword length 16 * 2^{mu_i}).
+pub const LOG_INV_RATE: u32 = 3;
+
+/// Provable per-level security (bits) of the query test under the paper's
+/// section 6.1 unique-decoding bound: one query catches a cheating column
+/// with probability >= 1 - (1+rho)/2, so S independent queries leave
+/// error ((1+rho)/2)^S and `provable_bits = S*log2(2/(1+rho))` with
+/// rho = 2^-log_inv_rate. This is the quantity magnetar.json declares as
+/// `parameters.queries`/`parameters.rate`; the verifier derives it from the
+/// engine's LigeritoParams (never from a typed constant).
+pub fn provable_bits(queries: usize, log_inv_rate: u32) -> f64 {
+    let rho = 2.0f64.powi(-(log_inv_rate as i32));
+    queries as f64 * (2.0f64 / (1.0 + rho)).log2()
+}
+
+/// The RS-proximity row of the soundness ledger in units of 2^-128: the
+/// per-level query error ((1+rho)/2)^S unioned over `levels` partial levels,
+/// `levels * 2^(128 - provable_bits)` — the section 6.1 bound composed
+/// conservatively (union) across every query-bearing level of the proof.
+pub fn rs_proximity_units(levels: usize, queries: usize, log_inv_rate: u32) -> f64 {
+    levels as f64 * 2.0f64.powf(128.0 - provable_bits(queries, log_inv_rate))
+}
 
 /// Ligerito commitment parameters for a table of `2^n` K-elements.
 ///
@@ -150,7 +182,7 @@ pub fn modeled_bytes_per_opening(p: &LigeritoParams) -> u64 {
     for (i, &(mu, nu)) in p.dims.iter().enumerate() {
         let cols = if i == 0 { 1u64 << nu } else { 1u64 << (nu + 1) };
         bytes += s * cols * 16; // opened rows
-        bytes += s * (mu as u64 + 2) * 32; // Merkle paths of length log2(4*2^{mu_i}) = mu_i + 2
+        bytes += s * (mu as u64 + p.log_inv_rate as u64) * 32; // Merkle paths of length log2(2^{log_inv_rate} * 2^{mu_i})
     }
     let mu0 = p.dims[0].0 as u64;
     let r = p.r() as u64;
@@ -180,14 +212,12 @@ fn admissible_schedules(n: u32) -> Vec<Vec<(u32, u32)>> {
         }
         extend_schedule(&mut sched, &mut out);
     }
-    // Proven-window filter: R <= 2 (CR-only Merkle union (R+1)*S <= 192 at
-    // S = 64). R = 3 was admitted by cb99229 as "exactly at the bar"
-    // ((R+1)*S = 256 = 2^8 units of 2^-128), but the bar is a TOTAL and the
-    // same paragraph's RS proximity term (R+1)*4^-S = 2^-126 must be added:
-    // 256 + 4 units = 2^-119.98 > 2^-120 under the CR-only framing. Until
-    // either S is raised for R=3 schedules or the ROM framing is declared
-    // as the model, the filter admits R <= 2 (192 + 3 units <= 2^-120.66).
-    // (Referee finding R3.)
+    // Proven-window filter: R <= 2. Introduced by referee finding R3
+    // (R = 3 exceeded the 2^-120 CR-only total at S = 64) and RETAINED at
+    // the section-6.1 parameters (rate 1/8, S = 149): the row-15 union is
+    // budgeted over MAX_PARTIAL_LEVELS = 9 partial levels (G + ROM + RAM0
+    // at R + 1 <= 3 each would give 12 at R = 3), and the deployed
+    // envelope needs at most n = 33 anyway.
     out.retain(|dims| dims.len() <= 3);
     out
 }
@@ -247,61 +277,145 @@ pub fn params_for_log_len(n: u32) -> LigeritoParams {
 mod tests {
     use super::*;
 
-    /// Rows 12-15 stack at the worst size (n = 17, l = 24, l' = 17, mu0 = 11,
-    /// R = 0), in units of 2^-128, as a function of S (sharp row-12 bound):
-    /// f(S) = (2l + 1) + (2l' + 2) + (2*mu0 + S + 2) + (2^{128-2S} + S).
-    fn pcs_stack_units(s: u64) -> u128 {
-        let l: u128 = 24;
-        let lp: u128 = 17;
-        let mu0: u128 = 11;
-        let field_terms = (2 * l + 1) + (2 * lp + 2) + (2 * mu0 + s as u128 + 2) + s as u128;
-        // 2^{128-2S}, ceiled at 1 when the exponent is negative (S > 64).
-        let shift = 128u64.saturating_sub(2 * s) as u32;
-        let query_term = 1u128.checked_shl(shift).unwrap_or(u128::MAX);
-        field_terms.saturating_add(query_term)
-    }
-
+    /// Section 6.1 (operator ruling 2026-10-20): the provable per-query
+    /// soundness error of the RS proximity test is (1+rho)/2, so S queries
+    /// leave ((1+rho)/2)^S per level. Exact cross-check of the f64 helper
+    /// against integer arithmetic: with e = log_inv_rate the per-query error
+    /// is (2^e + 1)/2^{e+1}, and ((2^e+1)/2^{e+1})^S <= 2^-120 holds iff
+    /// 2^{(e+1)*S} >= 2^120 * (2^e + 1)^S — compared with exact u128/bignum
+    /// powers, no floating point.
     #[test]
-    fn queries_meet_derived_minimum() {
-        // Solve 2S + 2^{128-2S} <= 147 over the integers: S = 61 fails (186),
-        // S = 62 is the first success (140), S = 73 the last (146.0001).
-        for s in 0..=61 {
-            assert!(
-                pcs_stack_units(s) > 256,
-                "S = {} must not yet achieve 2^-120",
-                s
-            );
-        }
-        for s in MIN_QUERIES as u64..=73 {
-            assert!(
-                pcs_stack_units(s) <= 256,
-                "S = {} must achieve 2^-120",
-                s
-            );
-        }
-        assert!(QUERIES >= MIN_QUERIES);
-        // S = 64 is the unique minimizer and has margin: 238 <= 256.
-        assert_eq!(pcs_stack_units(QUERIES as u64), 238);
-        for s in MIN_QUERIES as u64..=73 {
-            if s != QUERIES as u64 {
-                assert!(pcs_stack_units(s) > pcs_stack_units(QUERIES as u64));
+    fn provable_bits_matches_exact_integer_comparison() {
+        // bignum little-endian compare: 2^{(e+1)*S} vs 2^120 * (2^e+1)^S
+        let pow = |b: &[u64; 2], n: usize| -> Vec<u64> {
+            let mut acc: Vec<u64> = vec![1];
+            for _ in 0..n {
+                let mut out = vec![0u64; acc.len() + 2];
+                for (i, &a) in acc.iter().enumerate() {
+                    let mut carry = 0u128;
+                    let mut prod = a as u128 * b[0] as u128 + out[i] as u128;
+                    out[i] = prod as u64;
+                    carry = prod >> 64;
+                    prod = a as u128 * b[1] as u128 + out[i + 1] as u128 + carry;
+                    out[i + 1] = prod as u64;
+                    // b[1] is 0 or tiny here (2^e + 1 <= 17); further limbs
+                    // cannot overflow for the sizes in this test.
+                }
+                while out.last() == Some(&0) {
+                    out.pop();
+                }
+                acc = out;
+            }
+            acc
+        };
+        let shift_left = |v: &mut Vec<u64>, k: usize| {
+            for _ in 0..k {
+                let mut carry = 0u64;
+                for limb in v.iter_mut() {
+                    let new_carry = *limb >> 63;
+                    *limb = (*limb << 1) | carry;
+                    carry = new_carry;
+                }
+                if carry != 0 {
+                    v.push(carry);
+                }
+            }
+        };
+        let geq = |a: &[u64], b: &[u64]| -> bool {
+            if a.len() != b.len() {
+                return a.len() > b.len();
+            }
+            for i in (0..a.len()).rev() {
+                if a[i] != b[i] {
+                    return a[i] > b[i];
+                }
+            }
+            true
+        };
+        for &e in [2u32, 3, 4].iter() {
+            let base = [((1u64 << e) + 1) as u64, 0u64];
+            for &queries in [64usize, 132, 134, 145, 147, 177, 180].iter() {
+                let lhs = pow(&[2, 0], (e as usize + 1) * queries);
+                let mut rhs = pow(&base, queries);
+                shift_left(&mut rhs, 120);
+                let exact = geq(&lhs, &rhs);
+                let f = provable_bits(queries, e) >= 120.0;
+                assert_eq!(
+                    exact, f,
+                    "e = {e}, S = {queries}: integer and f64 disagree"
+                );
             }
         }
+    }
+
+    /// The per-level 120-bit minimum under the section 6.1 bound:
+    /// rate 1/4 -> 177, rate 1/8 -> 145, rate 1/16 -> 132.
+    #[test]
+    fn per_level_minimums_by_rate() {
+        assert_eq!(ceil_div(120.0f64, provable_bits(1, 2)), 177);
+        assert_eq!(ceil_div(120.0f64, provable_bits(1, 3)), 145);
+        assert_eq!(ceil_div(120.0f64, provable_bits(1, 4)), 132);
+        // and the previous S = 64 at rate 1/4 is exactly the 43.4 bits the
+        // operator's ruling flagged (rc8 and earlier shipped that).
+        assert!((provable_bits(64, 2) - 43.3966).abs() < 0.001);
+    }
+
+    fn ceil_div(_x: f64, per: f64) -> usize {
+        (120.0f64 / per).ceil() as usize
+    }
+
+    /// The deployed setting must reach 120 bits per level AND survive the
+    /// union over every query-bearing level of a proof at the n <= 33
+    /// envelope corner (SOUNDNESS.md row 15): MAX_PARTIAL_LEVELS *
+    /// 2^{128-bits} <= 256 units of 2^-128. QUERIES must be exactly the
+    /// smallest S clearing BOTH bars.
+    #[test]
+    fn queries_meet_derived_minimum() {
+        assert!(QUERIES >= MIN_QUERIES, "engine S below the per-level minimum");
+        let bits = provable_bits(QUERIES, LOG_INV_RATE);
+        assert!(
+            bits >= 120.0,
+            "S = {QUERIES} at log_inv_rate {LOG_INV_RATE} gives only {bits:.2} provable bits"
+        );
+        let units = rs_proximity_units(MAX_PARTIAL_LEVELS, QUERIES, LOG_INV_RATE);
+        assert!(
+            units <= 256.0,
+            "RS proximity union {units:.1} units of 2^-128 exceeds the 2^-120 budget"
+        );
+        // QUERIES clears the 9-level union and never exceeds its minimum by
+        // more than one query (182 = min at rate 1/4, 149 = min at rate 1/8,
+        // 136 = min + 1 at rate 1/16 for margin: S = 135 clears the budget
+        // with only 4.4 units = 1.7% to spare).
+        let mut s = MIN_QUERIES;
+        while rs_proximity_units(MAX_PARTIAL_LEVELS, s, LOG_INV_RATE) > 256.0 {
+            s += 1;
+        }
+        assert!(
+            QUERIES >= s && QUERIES <= s + 1,
+            "QUERIES = {QUERIES} not within [{s}, {}] (the union-sized window)",
+            s + 1
+        );
+        // ROM Merkle union over digest equations at the worst corner:
+        // (R+1)*S*(mu+log_inv_rate) <= 3*QUERIES*32 digest draws, each a
+        // uniform 256-bit match — 17280 draws <= 2^-247.5, negligible.
+        let digest_draws: u64 = 3 * QUERIES as u64 * (25 + LOG_INV_RATE as u64);
+        assert!(digest_draws < (1u64 << 16), "{digest_draws} digest draws");
+        assert!((digest_draws as f64) < 2.0f64.powf(16.0));
     }
 
     #[test]
     fn schedule_constraints_hold_for_8_to_38() {
         for n in 8..=MAX_LOG_LEN {
             let p = params_for_log_len(n);
-            assert_eq!(p.log_inv_rate, 2, "rate 1/4 everywhere (n = {})", n);
+            assert_eq!(p.log_inv_rate, LOG_INV_RATE, "declared rate everywhere (n = {})", n);
             assert_eq!(p.queries, QUERIES, "n = {}", n);
             assert!(!p.dims.is_empty(), "n = {}", n);
             let (mu0, nu0) = p.dims[0];
             assert_eq!(mu0 + nu0, n, "top chop covers the table (n = {})", n);
             assert!((6..=8).contains(&nu0), "nu0 in 6..=8 (n = {})", n);
             assert!(
-                p.dims.len() <= 4,
-                "R = {} > 3 outside the proven window (n = {})",
+                p.dims.len() <= 3,
+                "R = {} > 2 outside the proven window (n = {})",
                 p.dims.len() - 1,
                 n
             );
@@ -328,34 +442,35 @@ mod tests {
         }
     }
 
-    /// The R-window derivation at S = 64 (envelope note): the binding
-    /// CR-only Merkle union is (R+1)*S*2^-128 <= 2^-120, i.e. (R+1)*S <= 256
-    /// units — margin at R <= 2, EXACTLY at the bar at R = 3, and over it at
-    /// R = 4 (why `admissible_schedules` filters R > 3). The RS proximity
-    /// term stays (R+1)*4^-S <= 4*2^-128 for R <= 3.
+    /// The R-window at the new S (envelope note, SOUNDNESS.md row 15):
+    /// under the DECLARED ROM framing the binding term is the RS proximity
+    /// union over the partial levels of the whole proof; the CR-only Merkle
+    /// union (#opened rows)*S*2^-128 <= 2^-120 cannot hold at S = QUERIES
+    /// once a proof opens rows at two or more levels — recorded as a
+    /// declared gap in the release notes.
     #[test]
-    fn proven_window_r3_at_s64() {
-        let s = QUERIES as u128;
-        for r in 0u128..=3 {
-            let merkle_units = (r + 1) * s;
+    fn proven_window_at_deployed_s() {
+        // ROM framing: RS union over the worst single opening (R+1 = 3
+        // partial levels) and over the whole 9-level proof envelope.
+        for levels in 1..=MAX_PARTIAL_LEVELS {
             assert!(
-                merkle_units <= 256,
-                "R = {r}: CR-only Merkle union {merkle_units} units exceeds 256 (2^-120)"
-            );
-            let rs_units = 1u128 << (128u128.saturating_sub(2 * s));
-            assert!(
-                (r + 1) * rs_units <= 256,
-                "R = {r}: RS proximity term exceeds the 2^-120 budget"
+                rs_proximity_units(levels, QUERIES, LOG_INV_RATE) <= 256.0,
+                "{levels} partial levels outside the ROM-framed window"
             );
         }
-        // R = 4 is out of the window: 5*64 = 320 > 256.
-        assert_eq!(5u128 * s, 320);
-        // And the field terms at the worst envelope corner (l = 45, l' = 37,
-        // mu0 = 30, S = 64, R = 3) stay negligible over F256:
-        // (2*45+1) + (2*37+2) + (2*30 + 64*4 + 3 + 2) = 488 < 2^9.
-        let field_units = (2 * 45 + 1) + (2 * 37 + 2) + (2 * 30 + 4 * s + 3 + 2);
-        assert_eq!(field_units, 488);
-        assert!(field_units < 512, "488/2^256 <= 2^-247.1");
+        // CR-only framing for ONE fully-partial single-level opening
+        // (R = 0): Merkle union S units + RS units <= 256.
+        let cr0 = QUERIES as f64 + rs_proximity_units(1, QUERIES, LOG_INV_RATE);
+        assert!(cr0 <= 256.0, "CR-only R=0 total {cr0:.1} units exceeds 256");
+        // CR-only with two opened levels is over budget — the declared gap.
+        let cr2 = 2.0 * QUERIES as f64 + rs_proximity_units(2, QUERIES, LOG_INV_RATE);
+        assert!(cr2 > 256.0, "expected the CR-only multi-level gap: {cr2:.1} units");
+        // Field rows at the worst envelope corner (l = 41, l' = 33, mu0 = 25,
+        // S = QUERIES, R = 2) over F256 stay negligible:
+        // (2l+1) + (2l'+2) + (2*mu0 + S*(R+1) + R + 2) units of 2^-256.
+        let field_units =
+            (2 * 41 + 1) + (2 * 33 + 2) + (2 * 25 + QUERIES * 3 + 2 + 2);
+        assert!(field_units < (1usize << 13), "field rows negligible: {field_units}");
     }
 
     #[test]
@@ -392,32 +507,29 @@ mod tests {
     #[test]
     fn size_table_matches_doc_comment() {
         let expected: &[(u32, u64)] = &[
-            (12, 82528),
-            (13, 84672),
-            (14, 86816),
-            (15, 88960),
-            (16, 91104),
-            (17, 93248),
-            (18, 95392),
-            (19, 138528),
-            (20, 142720),
-            (21, 146912),
-            (22, 151104),
-            (23, 155296),
-            (24, 159488),
-            (25, 178016),
-            (26, 212928),
-            (27, 223296),
-            (28, 241824),
-            (29, 262400),
-            (30, 297312),
-            (31, 334272),
-            (32, 399808),
-            (33, 530880),
-        ];
-        // n = 34..38 rows REMOVED: R = 3 schedules are no longer admitted
-        // (referee R3 — the CR-only total at R = 3 is 2^-119.98 > 2^-120);
-        // MAX_LOG_LEN is 33 accordingly.
+            (12, 196096),
+            (13, 200960),
+            (14, 205824),
+            (15, 210688),
+            (16, 215552),
+            (17, 220416),
+            (18, 225280),
+            (19, 330304),
+            (20, 339936),
+            (21, 349568),
+            (22, 359200),
+            (23, 368832),
+            (24, 378464),
+            (25, 421472),
+            (26, 502624),
+            (27, 531360),
+            (28, 574368),
+            (29, 622144),
+            (30, 703296),
+            (31, 789216),
+            (32, 941792),
+            (33, 1246944),
+                ];
         for &(n, bytes) in expected {
             assert_eq!(
                 modeled_bytes_per_opening(&params_for_log_len(n)),

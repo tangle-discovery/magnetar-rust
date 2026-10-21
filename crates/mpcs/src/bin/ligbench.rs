@@ -1,5 +1,7 @@
 //! ligbench — time Ligerito commit/open/verify at N = 14, 16, 17
-//! (queries = 64), plus the preprocess commitments. Run with --release.
+//! (queries = 64 at the reference shapes; the W3 row prints the landed
+//! schedule with its own queries/rate), plus the preprocess commitments.
+//! Run with --release.
 
 use mpcs::bench::{bench_instance, bench_preprocess};
 
@@ -19,7 +21,7 @@ fn main() {
     let threads = std::thread::available_parallelism()
         .map(|n| n.get())
         .unwrap_or(1);
-    println!("ligbench: queries=64, inv_rate=4, encode threads={threads}");
+    println!("ligbench: ref-shape queries=64 rate=1/4; W3 row = engine params; threads={threads}");
     // Pure SHA-256 throughput reference (single thread).
     {
         let buf = vec![0x5au8; 1 << 20];

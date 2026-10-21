@@ -58,7 +58,13 @@ fn matrix_cols(params: &LigeritoParams, level: usize) -> usize {
 /// clamped to the row count when it is smaller.
 fn query_count(params: &LigeritoParams, level: usize) -> usize {
     let mu = params.dims[level].0 as usize;
-    params.queries.min(4usize << mu)
+    params.queries.min((1usize << params.log_inv_rate) << mu)
+}
+
+/// Codeword length (Merkle leaves) of level i: 2^{mu_i + log_inv_rate}.
+fn codeword_rows(params: &LigeritoParams, level: usize) -> usize {
+    let mu = params.dims[level].0 as usize;
+    (1usize << params.log_inv_rate) << mu
 }
 
 fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {
@@ -243,7 +249,7 @@ impl LigeritoProver {
         let e0 = self
             .top
             .take()
-            .unwrap_or_else(|| encode_matrix(&self.t, mu0, nu0));
+            .unwrap_or_else(|| encode_matrix(&self.t, mu0, nu0, params.log_inv_rate));
 
         // Level-0 fold at r[0..nu0): bind the LOW nu0 variables in order, at
         // the F256 claim coordinates. The folded table is F256-valued.
@@ -265,7 +271,7 @@ impl LigeritoProver {
         let mut mat: Option<EncodedMatrix> = None;
         if rr >= 1 {
             let (mu1, nu1) = dims[1];
-            let m = encode_matrix(&split_table(&v_cur), mu1, nu1 + 1);
+            let m = encode_matrix(&split_table(&v_cur), mu1, nu1 + 1, params.log_inv_rate);
             tr.absorb_bytes(dom::PCS, &m.root());
             roots.push(m.root());
             mat = Some(m);
@@ -290,7 +296,7 @@ impl LigeritoProver {
         }
         let xs0: Vec<K> = q0
             .iter()
-            .map(|&q| tower::point(mu0 + 2, q as u64))
+            .map(|&q| tower::point(mu0 + params.log_inv_rate, q as u64))
             .collect();
         add_lagrange_terms(&mut g, &xs0, alpha0, F256::ONE);
         let eqfold = eq_table256(&r[..nu0 as usize]);
@@ -325,7 +331,7 @@ impl LigeritoProver {
             let mut next_mat: Option<EncodedMatrix> = None;
             if i < rr {
                 let (mun, nun) = dims[i + 1];
-                let m = encode_matrix(&split_table(&v_cur), mun, nun + 1);
+                let m = encode_matrix(&split_table(&v_cur), mun, nun + 1, params.log_inv_rate);
                 tr.absorb_bytes(dom::PCS, &m.root());
                 roots.push(m.root());
                 next_mat = Some(m);
@@ -348,7 +354,7 @@ impl LigeritoProver {
             let enforced = enforced_from_rows_paired(&rows, &rsi, alpha);
             let xs: Vec<K> = qi
                 .iter()
-                .map(|&q| tower::point(mui + 2, q as u64))
+                .map(|&q| tower::point(mui + params.log_inv_rate, q as u64))
                 .collect();
             add_lagrange_terms(&mut g, &xs, alpha, beta);
             claim = claim.add(beta.mul(enforced));
@@ -439,7 +445,7 @@ pub fn verify(
         tr.absorb_bytes(dom::PCS, &proof.roots[0]);
     }
     let s0 = query_count(params, 0);
-    let q0 = match sample_queries_capped(tr, 4usize << mu0, s0) {
+    let q0 = match sample_queries_capped(tr, codeword_rows(params, 0), s0) {
         Some(q) => q,
         None => return false,
     };
@@ -470,7 +476,7 @@ pub fn verify(
     let mut lag_levels: Vec<LagLevel> = Vec::with_capacity(rr + 1);
     let xs0: Vec<K> = q0
         .iter()
-        .map(|&q| tower::point(mu0 + 2, q as u64))
+        .map(|&q| tower::point(mu0 + params.log_inv_rate, q as u64))
         .collect();
     lag_levels.push(LagLevel {
         k: mu0 as usize,
@@ -503,7 +509,7 @@ pub fn verify(
         if i < rr {
             tr.absorb_bytes(dom::PCS, &proof.roots[i]);
         }
-        let em_rows = 4usize << mui;
+        let em_rows = codeword_rows(params, i);
         let si = query_count(params, i);
         let qi = match sample_queries_capped(tr, em_rows, si) {
             Some(q) => q,
@@ -531,7 +537,7 @@ pub fn verify(
         let enforced = enforced_from_rows_paired(&proof.rows[i], &rsi, alpha);
         let xs: Vec<K> = qi
             .iter()
-            .map(|&q| tower::point(mui + 2, q as u64))
+            .map(|&q| tower::point(mui + params.log_inv_rate, q as u64))
             .collect();
         // This level's Lagrange rows attach to the table AFTER this level's
         // nu_i binds: k = mu_i remaining variables, m = binds consumed.
@@ -816,7 +822,7 @@ impl LigeritoProof {
         let mut paths = Vec::with_capacity(rr + 1);
         for (i, &(mu, _nu)) in dims.iter().enumerate() {
             let s = query_count(params, i);
-            let depth = (mu + 2) as usize;
+            let depth = (mu + params.log_inv_rate) as usize;
             let mut level = Vec::with_capacity(s);
             for _ in 0..s {
                 let mut qs = Vec::with_capacity(depth);
@@ -1123,7 +1129,7 @@ mod tests {
         let nu = 3u32; // fold width: split table 2^{mu+nu} F256 = 2^{mu+nu+1} K
         // commit the split of the UNfolded table and check the row identity
         let full: Vec<F256> = (0..(1usize << (mu + nu))).map(|_| rand_f256(&mut s2)).collect();
-        let m = encode_matrix(&split_table(&full), mu, nu + 1);
+        let m = encode_matrix(&split_table(&full), mu, nu + 1, 2);
         let mut vfold = full.clone();
         let rs: Vec<F256> = (0..nu).map(|_| rand_f256(&mut s2)).collect();
         for &c in &rs {

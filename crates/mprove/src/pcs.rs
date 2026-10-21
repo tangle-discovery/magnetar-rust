@@ -539,6 +539,26 @@ pub fn prove_pcs(
     })
 }
 
+/// Section 6.1 gate (operator ruling 2026-10-20): the verifier DERIVES the
+/// provable per-level security of the RS proximity query test from the
+/// parameters it is about to verify with — `(queries, log_inv_rate)` of the
+/// LigeritoParams reconstructed from the public geometry — and rejects any
+/// configuration whose derived bound
+/// `provable_bits = S*log2(2/(1+2^-log_inv_rate))` falls below the declared
+/// 120 bits. No typed constant is trusted; magnetar.json's
+/// `parameters.queries`/`parameters.rate` must match the engine constants
+/// (pinned by `magnetar_json_parameters_match_engine`).
+fn check_derived_security(params: &LigeritoParams) -> Result<(), String> {
+    let bits = mpcs::params::provable_bits(params.queries, params.log_inv_rate);
+    if bits < 120.0 {
+        return Err(format!(
+            "derived section-6.1 bound {bits:.2} bits < 120 at S = {}, rate 2^-{}",
+            params.queries, params.log_inv_rate
+        ));
+    }
+    Ok(())
+}
+
 /// Jailed verifier side: rebuild the layout, absorb the statement, replay
 /// and check EVERY round message down to the Ligerito argument.
 pub fn verify_pcs(
@@ -582,6 +602,7 @@ pub fn verify_pcs(
         ));
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
+    check_derived_security(&params)?;
     ts.absorb_bytes(dom::PCS, &proof.cm_g);
     for (i, r_i, v_i) in &claims {
         ts.absorb_u32(dom::MOSAIC, *i as u32);
@@ -916,6 +937,7 @@ pub fn verify_bit_table_claims(
     }
     let layout = MosaicLayout::with_log_len(&[log_len], log_len)
         .map_err(|e| format!("bit-table layout: {e}"))?;
+    check_derived_security(&params_for_log_len(params_log_len))?;
     let mclaims: Vec<(usize, Vec<F256>, F256)> = claims
         .iter()
         .map(|(p, v)| {
@@ -1136,4 +1158,54 @@ pub fn pcs_wire_len(
     let lig_len = sr.u32().map_err(|e| e.to_string())? as usize;
     sr.take(lig_len).map_err(|e| e.to_string())?;
     Ok(sr.pos)
+}
+
+#[cfg(test)]
+mod params_declaration_tests {
+    /// The manifest's declared parameters must equal the engine constants,
+    /// and the declared (queries, rate) must reach 120 provable bits by the
+    /// section 6.1 bound — the same computation the re-pinned check does
+    /// from magnetar.json.
+    #[test]
+    fn magnetar_json_parameters_match_engine() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../magnetar.json");
+        let txt = std::fs::read_to_string(&path).expect("magnetar.json readable");
+        // minimal extraction of the two numbers we pin
+        let q: usize = {
+            let i = txt.find("\"queries\":").expect("parameters.queries") + 11;
+            let rest = &txt[i..];
+            let j = rest.find(',').unwrap_or(rest.len());
+            rest[..j].trim().parse().expect("queries is an integer")
+        };
+        let rate: f64 = {
+            let i = txt.find("\"rate\":").expect("parameters.rate") + 8;
+            let rest = &txt[i..];
+            let j = rest.find(|c: char| c == '\n' || c == '}').unwrap_or(rest.len());
+            rest[..j].trim().trim_end_matches(',').parse().expect("rate is a number")
+        };
+        assert_eq!(
+            q,
+            mpcs::params::QUERIES,
+            "magnetar.json parameters.queries must equal the engine QUERIES"
+        );
+        let declared_inv_rate = 1.0 / rate;
+        assert!(
+            (declared_inv_rate - (1u64 << mpcs::params::LOG_INV_RATE) as f64).abs() < 1e-9,
+            "magnetar.json parameters.rate {rate} must equal the engine rate 2^-{}",
+            mpcs::params::LOG_INV_RATE
+        );
+        let bits = mpcs::params::provable_bits(q, mpcs::params::LOG_INV_RATE);
+        assert!(
+            bits >= 120.0,
+            "declared parameters give only {bits:.2} provable bits (< 120)"
+        );
+        // and the union over the 9-partial-level envelope clears 2^-120
+        let units = mpcs::params::rs_proximity_units(
+            mpcs::params::MAX_PARTIAL_LEVELS,
+            q,
+            mpcs::params::LOG_INV_RATE,
+        );
+        assert!(units <= 256.0, "row-15 union {units:.1} units of 2^-128 exceeds the budget");
+    }
 }
