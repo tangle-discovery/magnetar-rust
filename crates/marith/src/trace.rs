@@ -212,7 +212,17 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let rs2zg = rs2z & (cb(class::ALU) | cb(class::OPW));
         let jsel = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMMIT_SEL) as u64);
         let jsela = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMMIT_ADD) as u64);
-        let s_imm = cb(class::LOAD) | cb(class::STORE) | cb(class::AUIPC) | jsel | jsela | rs2zg;
+        // [wide-fuzz JALR-imm] The COMPUTE row's temp is rs1v + imm (the
+        // dynamic target), so its ALU B-operand is the IMMEDIATE — same mux
+        // position as LOAD/STORE/AUIPC/COMMIT rows. The old s_imm omitted
+        // it, so the trace/circuit computed (rs1v + rs2v) & !1 for the temp
+        // while the micro engine and register-file memory wrote
+        // (rs1v + imm) & !1 — every JALR with imm not in {0, -1} (the only
+        // values where the two agree for the reachable parities) broke the
+        // regs-memory Rdv binding and the mosaic batch's round-0 sum check.
+        let jcomp = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMPUTE) as u64);
+        let s_imm = cb(class::LOAD) | cb(class::STORE) | cb(class::AUIPC)
+            | jsel | jsela | jcomp | rs2zg;
         let raw = if s_imm != 0 { imm } else { rs2v };
         let neg =
             opoh(op::SUB) | opoh(op::SUBW) | opoh(op::SLT) | opoh(op::SLTU) | cb(class::BRANCH);
@@ -400,7 +410,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
 
         let takb = taken & (cb(class::BRANCH) | cb(class::JAL) | cb(class::ECALL));
         let wdel = if takb != 0 { (row.npc_t ^ row.npc_nt) as u64 } else { 0 };
-        let jcomp = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMPUTE) as u64);
         let dtgt1 = ((rec.micro_pc as u64) + 1) & ((1u64 << a) - 1);
         let dtgt2 = if c == class::JALR && row.jalr_sub != 0 as u8 {
             records.get(cycle + 1).map(|nx| nx.micro_pc as u64).unwrap_or(0)

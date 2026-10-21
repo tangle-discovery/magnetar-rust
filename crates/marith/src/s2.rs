@@ -70,15 +70,19 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
 
     // ---- B-operand mux ----
     // Σβ T1 = s_imm · Σβ IMM
+    // [wide-fuzz JALR-imm] JCOMP (class[JALR]·SUBOH[COMPUTE]) is an s_imm
+    // arm: the JALR-COMPUTE row's temp is rs1v + imm, so its B-operand is
+    // the immediate like any other immediate-form row.
     b.row(
         "bmux.t1",
-        "Σβ T1 = s_imm·Σβ IMM (s_imm = LOAD+STORE+AUIPC+JSEL+JSELA+RS2ZG)",
+        "Σβ T1 = s_imm·Σβ IMM (s_imm = LOAD+STORE+AUIPC+JSEL+JSELA+JCOMP+RS2ZG)",
         vec![
             (c.fclass(class::LOAD), 1),
             (c.fclass(class::STORE), 1),
             (c.fclass(class::AUIPC), 1),
             (c.a(ab::JSEL, 0), 1),
             (c.a(ab::JSELA, 0), 1),
+            (c.a(ab::JCOMP, 0), 1),
             (c.a(ab::RS2ZG, 0), 1),
         ],
         (0..64).map(|i| (c.fimm(i), beta(i))).collect(),
@@ -94,6 +98,7 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
             (c.fclass(class::AUIPC), 1),
             (c.a(ab::JSEL, 0), 1),
             (c.a(ab::JSELA, 0), 1),
+            (c.a(ab::JCOMP, 0), 1),
             (c.a(ab::RS2ZG, 0), 1),
         ],
         (0..64).map(|i| (c.rs2v as u32 + i, beta(i))).collect(),

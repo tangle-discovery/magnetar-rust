@@ -389,6 +389,23 @@ pub fn prove_pcs(
                 .filter(|(_, (&cc, &cl))| cc == code && cl == pt.len())
                 .map(|(gi, _)| gi)
                 .collect();
+            // [wide-fuzz] check EVERY stage claim against its component
+            // table (the honest-prover value must equal the table's MLE at
+            // the claimed point; a mismatch is exactly what breaks the
+            // batch's round-0 sum check).
+            if let Some(&gi) = group.first() {
+                let tab: Vec<K> =
+                    comps[gi].iter().map(|&b| K((b & 1) as u128)).collect();
+                let got = mpoly::mle_eval256(&tab, pt);
+                if got != v {
+                    eprintln!(
+                        "STAGECLAIMVAL code {code} comp {gi} len 2^{} claimed={} table={}",
+                        pt.len(),
+                        v.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>(),
+                        got.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>()
+                    );
+                }
+            }
             if group.len() > 1 {
                 let mapped = group[0];
                 let mut hits = Vec::new();

@@ -55,52 +55,67 @@ pub fn rom_table(rom: &Rom) -> Vec<K> {
 }
 
 /// Initial RAM word table from the program's data segments.
-pub fn ram0_table(prog: &Program) -> Vec<K> {
-    // Image over [0, max_end) of all dseg bytes; words are 8-byte LE.
-    let mut end = 0usize;
+/// The committable initial-image window. Initial dseg data must fit in a
+/// dense word table (next_pow2 of the span); beyond this the commitment
+/// itself becomes impractical and the ELF is rejected CLEANLY instead of
+/// the old behavior — a flat span-sized allocation (wide-fuzz: a PT_LOAD
+/// at 0xFFFF0000 ending at 2^32 used to allocate a 4 GiB image and get the
+/// prover OOM-killed). Runtime accesses above 2^30 (the stack at
+/// SP_INIT = 0xFFFFF000) are unaffected: they alias consistently inside
+/// the 2^27-word RAM model and their initial value there is zero, which is
+/// exactly what the model claims.
+pub const RAM0_MAX_WORDS: usize = 1 << 25;
+
+/// Sparse nonzero initial-image words by REAL word index (addr >> 3), plus
+/// the largest index. Shared by [`ram0_table`] and [`ram0_word_list`].
+fn ram0_sparse(prog: &Program) -> Result<(Vec<(usize, u64)>, usize), String> {
+    let mut words: std::collections::HashMap<usize, u64> = std::collections::HashMap::new();
+    let mut max_idx = 0usize;
     for &(base, ref bytes) in prog.dsegs.iter() {
-        end = end.max(base as usize + bytes.len());
+        for (i, &b) in bytes.iter().enumerate() {
+            if b == 0 {
+                continue;
+            }
+            let addr = base as usize + i;
+            let wi = addr >> 3;
+            if wi >= RAM0_MAX_WORDS {
+                return Err(format!(
+                    "data segment byte {addr:#x} lies above the committable initial-image \
+                     window (2^{} words); the RAM0 table cannot represent it",
+                    RAM0_MAX_WORDS.trailing_zeros()
+                ));
+            }
+            *words.entry(wi).or_insert(0) |= (b as u64) << (8 * (addr & 7));
+            max_idx = max_idx.max(wi);
+        }
     }
-    let words = end.div_ceil(8);
-    let mut image = vec![0u8; words * 8];
-    for &(base, ref bytes) in prog.dsegs.iter() {
-        image[base as usize..base as usize + bytes.len()].copy_from_slice(bytes);
+    let mut list: Vec<(usize, u64)> = words.into_iter().collect();
+    list.sort_unstable();
+    Ok((list, max_idx))
+}
+
+pub fn ram0_table(prog: &Program) -> Result<Vec<K>, String> {
+    let (sparse, max_idx) = ram0_sparse(prog)?;
+    // Dense committed table over [0, next_pow2(max_idx+1)) — same target as
+    // `ram0_word_list` (128-word floor AND a power-of-two length).
+    let target = (max_idx + 1).next_power_of_two().max(RAM0_MIN_WORDS);
+    let mut t = vec![K::ZERO; target];
+    for (wi, w) in sparse {
+        t[wi] = K::from_u64(w);
     }
-    let mut t: Vec<K> = image
-        .chunks(8)
-        .map(|w| K::from_u64(u64::from_le_bytes(w.try_into().unwrap())))
-        .collect();
-    // Same target as `ram0_word_list` (the committed bit table's word axis):
-    // the 128-word floor AND a power-of-two length — guests with dsegs
-    // larger than the floor produced non-pow2 bit tables and the RAM0
-    // opening rejected them ("bit table not a power-of-two length"; caught
-    // on stream-copy in the merged-tree battery).
-    let target = t.len().next_power_of_two().max(RAM0_MIN_WORDS);
-    t.resize(target, K::ZERO);
-    t
+    Ok(t)
 }
 
 /// Initial RAM word list (u64 view of the dseg image, zero-padded to the mpcs
 /// minimum word count 2^6 — the committed bit table's word axis).
-pub fn ram0_word_list(prog: &Program) -> Vec<u64> {
-    let mut end = 0usize;
-    for &(base, ref bytes) in prog.dsegs.iter() {
-        end = end.max(base as usize + bytes.len());
+pub fn ram0_word_list(prog: &Program) -> Result<Vec<u64>, String> {
+    let (sparse, max_idx) = ram0_sparse(prog)?;
+    let target = (max_idx + 1).next_power_of_two().max(RAM0_MIN_WORDS);
+    let mut t = vec![0u64; target];
+    for (wi, w) in sparse {
+        t[wi] = w;
     }
-    let words = end.div_ceil(8);
-    let mut image = vec![0u8; words * 8];
-    for &(base, ref bytes) in prog.dsegs.iter() {
-        image[base as usize..base as usize + bytes.len()].copy_from_slice(bytes);
-    }
-    let mut t: Vec<u64> = image
-        .chunks(8)
-        .map(|w| u64::from_le_bytes(w.try_into().unwrap()))
-        .collect();
-    // Same target as `ram0_table`: 128-word floor AND a power-of-two word
-    // count (the committed bit table must be a pow2 bit length).
-    let target = t.len().next_power_of_two().max(RAM0_MIN_WORDS);
-    t.resize(target, 0);
-    t
+    Ok(t)
 }
 
 /// RAM0 bit table: index = bit c + 64·k (c low 6 vars, k high) — the
@@ -125,7 +140,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
     rom.selfcheck().map_err(|e| format!("rom selfcheck: {e}"))?;
     let entry_micro_pc = exp.entry_micro_pc;
     let rtable = rom_table(&rom);
-    let atable = ram0_table(prog);
+    let atable = ram0_table(prog)?;
     // Pad both committed tables to the mpcs minimum (2^6 K-elements) with
     // zero elements. The vk fields describe the LOGICAL structures (a_rom
     // rows, width_bits cols; ram words); the committed table is the bitmap
@@ -149,7 +164,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
         &mpcs::ringswitch::pack_bits(&rom_bits),
         &mpcs::params::params_for_log_len(rom_log - 7),
     );
-    let ram0_words = ram0_word_list(prog);
+    let ram0_words = ram0_word_list(prog)?;
     let ram0_bits = ram0_bit_table(&ram0_words);
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
     let (cm_ram0, _mat) = mpcs::commit::commit(
@@ -224,7 +239,7 @@ mod tests {
             sha256: [0; 32],
             ximgs: vec![],
         };
-        let t = ram0_table(&prog);
+        let t = ram0_table(&prog).expect("ram0 table");
         assert!(t.len() >= 64);
         // Word at byte 0x2000 (= word index 0x400) is little-endian 1..8.
         assert_eq!(

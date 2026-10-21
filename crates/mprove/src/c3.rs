@@ -323,6 +323,81 @@ pub fn prove_c3_with_records(
     input: &[u8; 32],
     entry_pc: u32,
 ) -> Result<C3Proof, String> {
+    // [wide-fuzz RAM-alias] The TwistRam memory argument addresses 2^27
+    // words; a runtime access at ≥ 2^30 bytes (e.g. the stack at SP_INIT)
+    // aliases to its word index mod 2^27 — sound and green as long as NO
+    // OTHER access (or initial dseg word) maps to the same cell from a
+    // DIFFERENT real address, because the engine keeps distinct real
+    // addresses distinct. Detect any collision and reject cleanly (the
+    // guest is unprovable in this model, e.g. stores at 0x80000000 and
+    // 0xC0000000 both alias word 0).
+    {
+        use mvm::rom::class_lane::*;
+        const RAM_MASK: u64 = (1u64 << 27) - 1;
+        // cell word-index -> owning real word-index
+        let mut cell_real: std::collections::HashMap<u64, u64> =
+            std::collections::HashMap::new();
+        let mut claim = |cell_real: &mut std::collections::HashMap<u64, u64>,
+                         real: u64,
+                         what: &str|
+         -> Result<(), String> {
+            let m = real & RAM_MASK;
+            match cell_real.get(&m) {
+                Some(&prev) if prev != real => Err(format!(
+                    "{what} at real word {real:#x} aliases RAM cell {m:#x} already \
+                     held by real word {prev:#x} (addresses differing by a multiple \
+                     of 2^30 bytes cannot be distinguished by the memory argument)"
+                )),
+                _ => {
+                    cell_real.insert(m, real);
+                    Ok(())
+                }
+            }
+        };
+        for &(base, ref bytes) in prog.dsegs.iter() {
+            if bytes.is_empty() {
+                continue;
+            }
+            // RAM cell 0 is the proof model's default read/write port on
+            // non-memory rows (read/write address 0): the trace's RamR/
+            // RamWv are zero there, so a NONZERO initial word at cell 0
+            // can never be proven. Same for a store that makes cell 0
+            // nonzero (checked below).
+            if base == 0 && bytes.iter().any(|&b| b != 0) {
+                return Err(
+                    "nonzero initial data at address 0..8 occupies RAM cell 0, the \
+                     memory model's default port on non-memory rows (unprovable)"
+                        .into(),
+                );
+            }
+            let w0 = (base as u64) >> 3;
+            let w1 = ((base as u64 + bytes.len() as u64 - 1) >> 3) as u64;
+            for w in w0..=w1 {
+                claim(&mut cell_real, w, "initial data segment word")?;
+            }
+        }
+        for rec in records.iter() {
+            match rec.row.class {
+                STORE => {
+                    if rec.ram_wv != 0 && ((rec.ram_wa as u64) >> 3) & RAM_MASK == 0 {
+                        return Err(format!(
+                            "store at {:#x} makes RAM cell 0 nonzero; cell 0 is the \
+                             memory model's default port on non-memory rows (unprovable)",
+                            rec.ram_wa
+                        ));
+                    }
+                    let real = ((rec.ram_wa as u64) & !7) >> 3;
+                    claim(&mut cell_real, real, "store")?;
+                }
+                LOAD => {
+                    let addr = rec.rs1v.wrapping_add(rec.row.imm) & 0xFFFF_FFFF;
+                    let real = (addr & !7) >> 3;
+                    claim(&mut cell_real, real, "load")?;
+                }
+                _ => {}
+            }
+        }
+    }
     let mut sys = build_vs_with_records(prog, &records, input)?;
     tmark("build_vs");
     rmark("build_vs");
@@ -375,7 +450,7 @@ pub fn prove_c3_with_records(
     tmark("twist_regs");
     rmark("twist_regs");
     // ---- STAGE 3: TwistRam ----
-    let words = crate::preprocess::ram0_word_list(prog);
+    let words = crate::preprocess::ram0_word_list(prog)?;
     let log_words = words.len().trailing_zeros() as usize;
     memwire::attach_ram0(&mut w_mem, &words, log_words);
     let ram_params = TwistStageParams {
@@ -624,11 +699,6 @@ pub fn prove_c3_with_records(
     let mut stage_claims = asm.claims.clone();
     stage_claims.extend(scan.claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims.clone());
-    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
-        for (c, pt, v) in stage_claims.iter() {
-            eprintln!("PDUMP {c} {} {}", pt.len(), v.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
-        }
-    }
     // ledger (debug replay of producer/consumer edges)
     let mut ledger = crate::ledger::ClaimLedger::new();
     for (i, c) in stage_claims.iter().enumerate() {
