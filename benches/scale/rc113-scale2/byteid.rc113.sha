@@ -1,0 +1,68 @@
+# fibonacci
+e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392 fibonacci /tmp/opencode/byteid/fibonacci.vk.bin
+87a5fc91d7da3f6f4952af555d99aa6f138d75d88a896c0ea2215e29d1d2d8bd fibonacci /tmp/opencode/byteid/fibonacci.proof.bin
+fd9dbd583bf246cd0d106c6506c1ca77596aba7e22841d359d4e3b6cd5ee785a fibonacci /tmp/opencode/byteid/fibonacci.public.json
+# hot-cell-increment
+a38c147c294c11e91226eaf307fc5e6cd0f412487c95532daaa501e99e66d51f hot-cell-increment /tmp/opencode/byteid/hot-cell-increment.vk.bin
+d9633753cb459e5b0b8da9655e7bd95568d492503c35e9ece304e4fbe6de3db7 hot-cell-increment /tmp/opencode/byteid/hot-cell-increment.proof.bin
+b6d5a2eea194ce9e3931ef9f191ebcb8228851ea5f90ceb37bc554fea0688c4d hot-cell-increment /tmp/opencode/byteid/hot-cell-increment.public.json
+# stream-copy
+a039b5e78c5a665c5e914495376b01583158a682526c04370705ade748e84bae stream-copy /tmp/opencode/byteid/stream-copy.vk.bin
+ad3469d9c32836de524d5bd79912c40e78098739e23ba391ce5fb20ec916eee6 stream-copy /tmp/opencode/byteid/stream-copy.proof.bin
+772ebc3727cbd7fc77dc35a82960eea72ad33afa2597bad35b8b3fed106f1a07 stream-copy /tmp/opencode/byteid/stream-copy.public.json
+# pointer-chase
+ccf6927e6c5703982119ab6fac3ebc269244e47cbf7c857c14e4ab496e9bab35 pointer-chase /tmp/opencode/byteid/pointer-chase.vk.bin
+817349d4d4c0fd4dedc2c45f403ccbac026dd9c8798f68c93442eccf1e6f5e35 pointer-chase /tmp/opencode/byteid/pointer-chase.proof.bin
+af6242509d9440a32d88ddf121b0729e3cfdde305f28478a4f02b0a799b80179 pointer-chase /tmp/opencode/byteid/pointer-chase.public.json
+# binary-search
+eca04fe63e3fe51484d2a4510bc3de1aba7d9ba743d7dd77d7dec650da2af2ff binary-search /tmp/opencode/byteid/binary-search.vk.bin
+4be208cc03a19ad3317486960fa25a96f34dfca500fbc27230eff648a2ea15c8 binary-search /tmp/opencode/byteid/binary-search.proof.bin
+0cd23070bed9791cb3fc8a16b64c7e6c2093f0b961c1b5c7487522bd38f1ec58 binary-search /tmp/opencode/byteid/binary-search.public.json
+# radix-sort-u64
+760e949c56181f4dccfd30d4f314697a164bcccb35ab9f650e4d5e3c74971461 radix-sort-u64 /tmp/opencode/byteid/radix-sort-u64.vk.bin
+c85f31cfd23ca17ded983480a96258b23a5b28368fb40636044abcfb316217ae radix-sort-u64 /tmp/opencode/byteid/radix-sort-u64.proof.bin
+4211d278bf834ff37ee63dba057b7412b40b908c890705e0ec0dc9048f2289ea radix-sort-u64 /tmp/opencode/byteid/radix-sort-u64.public.json
+# lz4-decode
+49433605868c9b52917dfd2d3ca90cfed7e2e507dda684adeb5de15e6f7ceaa0 lz4-decode /tmp/opencode/byteid/lz4-decode.vk.bin
+d7d0187c94810715bd99a7053eb83e201fb1800c1a5cc09dff5829c845597a00 lz4-decode /tmp/opencode/byteid/lz4-decode.proof.bin
+d951285cbe041111e6ef2d240aea4d55f0a5c66da6d2d8bd75bd3fe133e04b1e lz4-decode /tmp/opencode/byteid/lz4-decode.public.json
+# varint-decode
+9daa35381fabfe49899cebbaef7937c43a6d6d009b9dd07880bb096087d4429c varint-decode /tmp/opencode/byteid/varint-decode.vk.bin
+a091c2430e05d41bc809ddacee5bbe6582bee9fd2f0f9cc6a1c9d348bc5bccd5 varint-decode /tmp/opencode/byteid/varint-decode.proof.bin
+b038961b8845b07f404c021410a1e17071707d1f42dc70fe0aef8f05dc05ebda varint-decode /tmp/opencode/byteid/varint-decode.public.json
+# sha256
+91a47a1b0a2f0345ded02ac9a6d41672b86cbdfde41063de7c4b616f31c6c95c sha256 /tmp/opencode/byteid/sha256.vk.bin
+fb778322ae5879896a168ab6a35b82f87dfa6e4907e49ac91983de40f8fbba37 sha256 /tmp/opencode/byteid/sha256.proof.bin
+3ea5ac7c10cc9a035a6e38c838048533fcf384aab8669e532b45f3d704d657fa sha256 /tmp/opencode/byteid/sha256.public.json
+# keccak-f1600
+3ebec86bf70df5cda62480431bbecdfde305064a9915d25da44aa002f188d006 keccak-f1600 /tmp/opencode/byteid/keccak-f1600.vk.bin
+35c7d42b5fdcb3149a12005608bcbe09f952b670d4b8c1f2f4f6623e9c39d5d4 keccak-f1600 /tmp/opencode/byteid/keccak-f1600.proof.bin
+8ab5194b26f1072e54d819b558cba49a554103caa6100421fd16e915717b0502 keccak-f1600 /tmp/opencode/byteid/keccak-f1600.public.json
+# sha256-merkle-path
+a39ace3f4ea402674f0d2c33ecaf3e185dffb74400948bc8037625dfe85060f2 sha256-merkle-path /tmp/opencode/byteid/sha256-merkle-path.vk.bin
+395ad6ee2ace5a037ad8b9b314ef8ec574390b026d8ac5ec2342736cc3a2e93f sha256-merkle-path /tmp/opencode/byteid/sha256-merkle-path.proof.bin
+82165dc7c62002ce9f46846fd2a8db172c09a794050827a5db0b2eb5a4c89b15 sha256-merkle-path /tmp/opencode/byteid/sha256-merkle-path.public.json
+# erc20-transfer
+4dfc225e8c4e11aa3c0582383ba9e82417fa7d7926c7f53c5a9d5dad2991ade1 erc20-transfer /tmp/opencode/byteid/erc20-transfer.vk.bin
+9be51f9bc835bcbdddd55cae549b392d1d9ac45fa09f2ba5f6bc85d857e67749 erc20-transfer /tmp/opencode/byteid/erc20-transfer.proof.bin
+1f114ed2038de82ab5855e2043c857df81d6fefc450065d36f49cff6a8133d12 erc20-transfer /tmp/opencode/byteid/erc20-transfer.public.json
+# erc20-transfer-from
+1f9b180416e3b8ff68da6d264046cce38cf42682d93135ef0c3f48476f453880 erc20-transfer-from /tmp/opencode/byteid/erc20-transfer-from.vk.bin
+ebaba13f78bf76576f1a2722e1c9e679068d0c38c9ae4c99724d897df01cafe8 erc20-transfer-from /tmp/opencode/byteid/erc20-transfer-from.proof.bin
+4a1c5ef5faf707ee5fae25d8d2c3ab97d9f211a414855a14327f0bc4b9100f33 erc20-transfer-from /tmp/opencode/byteid/erc20-transfer-from.public.json
+# erc20-mixed-block
+b635017883914698996bbc44e02f5c87c2654afd87077998f3c0935c9d08bf3e erc20-mixed-block /tmp/opencode/byteid/erc20-mixed-block.vk.bin
+6f9d8cb2f5f2a55f2f812eb8843b9e05b65f40f43ffd85fd47918a964856ede0 erc20-mixed-block /tmp/opencode/byteid/erc20-mixed-block.proof.bin
+110b2f1987d5f0ee1d33dfdd34e8f02b60190114f0844850cd8eb67ed4e39e7d erc20-mixed-block /tmp/opencode/byteid/erc20-mixed-block.public.json
+# evm-erc20-transfer
+0fa91dbd32f35fd0dd5d448011d5f66f2c9650337cfa3147c96b4bec2693af4e evm-erc20-transfer /tmp/opencode/byteid/evm-erc20-transfer.vk.bin
+e66fa16ff85162d3099e294795d8b08c9fd7ba757a768756418f2e4ecc0199aa evm-erc20-transfer /tmp/opencode/byteid/evm-erc20-transfer.proof.bin
+4550d8d33eb4b3897d10f2e02c38db4cda60233a274b5d13a5d07db57f25eea8 evm-erc20-transfer /tmp/opencode/byteid/evm-erc20-transfer.public.json
+# fibonacci-scale e12
+01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19 fibonacci-scale /tmp/opencode/byteid/fibonacci-scale.vk.bin
+67047f72e653ba50765d00f6f1bcb50f44df619457400e3f6c93441cdc02141f fibonacci-scale /tmp/opencode/byteid/fibonacci-scale.proof.bin
+3566521851557a1d776329bfeaae422b26fbeeb3ef6d2780fecf5c592309e82c fibonacci-scale /tmp/opencode/byteid/fibonacci-scale.public.json
+# sha256-scale e12
+91a47a1b0a2f0345ded02ac9a6d41672b86cbdfde41063de7c4b616f31c6c95c sha256-scale /tmp/opencode/byteid/sha256-scale.vk.bin
+fb778322ae5879896a168ab6a35b82f87dfa6e4907e49ac91983de40f8fbba37 sha256-scale /tmp/opencode/byteid/sha256-scale.proof.bin
+3ea5ac7c10cc9a035a6e38c838048533fcf384aab8669e532b45f3d704d657fa sha256-scale /tmp/opencode/byteid/sha256-scale.public.json
