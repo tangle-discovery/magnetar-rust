@@ -10,6 +10,7 @@
 //! unchanged; digests are FIPS 180-4 and therefore byte-identical to the
 //! previous implementation (KATs below).
 
+use sha2::block_api::compress256;
 use sha2::{Digest, Sha256 as InnerSha256};
 
 /// Incremental SHA-256 (FIPS 180-4).
@@ -45,6 +46,63 @@ pub fn sha256(data: &[u8]) -> [u8; 32] {
     let mut out = [0u8; 32];
     out.copy_from_slice(&d);
     out
+}
+
+/// Compact per-leaf SHA-256 midstate for COLUMN-STREAMED Merkle leaves
+/// ([scale-memory] the Ligerito top commitment at paper scale: the codeword
+/// matrix is 16 GiB at the fib-2^20 geometry and never materializes; leaves
+/// hash column-by-column instead). A leaf is
+///     SHA-256(0x00 || u64_be(index) || col0 || col1 || ... || col_{m-1})
+/// with every column contributing 16 bytes. Absorbing in groups of FOUR
+/// columns (64 B) keeps every leaf's pending bytes at exactly 9 after each
+/// group boundary (prefix 9 B; 9 + 4*16 = 73 = 64 + 9), so the whole
+/// per-leaf state is 8 u32 chaining words + 9 pending bytes = 44 B
+/// (vs ~112 B for a full incremental Sha256): 44 B * 2^24 leaves = 738 MiB
+/// at mu0 = 21. Digests are byte-identical to `merkle_leaf` (pinned by KAT).
+#[derive(Clone, Copy, Debug)]
+pub struct LeafMidstate {
+    h: [u32; 8],
+    pend: [u8; 9],
+}
+
+const SHA256_IV: [u32; 8] = [
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+];
+
+impl LeafMidstate {
+    /// Fresh state for `leaf(index, ...)` (prefix 0x00 || u64_be(index)).
+    pub fn new(index: u64) -> Self {
+        let mut pend = [0u8; 9];
+        pend[0] = 0x00;
+        pend[1..].copy_from_slice(&index.to_be_bytes());
+        LeafMidstate { h: SHA256_IV, pend }
+    }
+
+    /// Absorb one 4-column group (64 bytes, col-major concatenation) into
+    /// the stream: one full compression + a 9-byte pending rollover.
+    pub fn absorb_group(&mut self, group: &[u8; 64]) {
+        let mut block = [0u8; 64];
+        block[..9].copy_from_slice(&self.pend);
+        block[9..].copy_from_slice(&group[..55]);
+        compress256(&mut self.h, &[block]);
+        self.pend.copy_from_slice(&group[55..]);
+    }
+
+    /// Finish and produce the leaf digest (padding + BE bit length of the
+    /// 9 + 16*n_cols byte message).
+    pub fn finish(mut self, n_groups: usize) -> [u8; 32] {
+        let bits = (9 + 64 * n_groups) as u64 * 8;
+        let mut block = [0u8; 64];
+        block[..9].copy_from_slice(&self.pend);
+        block[9] = 0x80;
+        block[56..].copy_from_slice(&bits.to_be_bytes());
+        compress256(&mut self.h, &[block]);
+        let mut out = [0u8; 32];
+        for (i, w) in self.h.iter().enumerate() {
+            out[4 * i..4 * i + 4].copy_from_slice(&w.to_be_bytes());
+        }
+        out
+    }
 }
 
 #[cfg(test)]
@@ -134,6 +192,35 @@ pub(crate) mod tests {
                     prev = s;
                 }
                 assert_eq!(h.finalize(), want, "len={len} splits={splits:?}");
+            }
+        }
+    }
+
+    /// [scale-memory] the compact per-leaf midstate produces EXACTLY
+    /// `merkle_leaf(index, row)` for 4-divisible column counts (the
+    /// Ligerito matrix shapes): prefix || 4-column groups.
+    #[test]
+    fn leaf_midstate_matches_merkle_leaf() {
+        use crate::merkle::merkle_leaf;
+        let mut rng = Rng::new(0xC0FFEE);
+        for n_groups in [1usize, 2, 4, 16] {
+            for _case in 0..16 {
+                let index = rng.next_u64();
+                let mut m = LeafMidstate::new(index);
+                let mut row = Vec::new();
+                for _ in 0..n_groups {
+                    let mut group = [0u8; 64];
+                    for g in group.iter_mut() {
+                        *g = (rng.next_u64() >> 32) as u8;
+                    }
+                    row.extend_from_slice(&group);
+                    m.absorb_group(&group);
+                }
+                assert_eq!(
+                    m.finish(n_groups),
+                    merkle_leaf(index, &row),
+                    "n_groups={n_groups} index={index}"
+                );
             }
         }
     }

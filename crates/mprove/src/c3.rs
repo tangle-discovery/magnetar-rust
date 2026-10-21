@@ -741,16 +741,19 @@ pub fn prove_c3_with_records(
         );
     }
     // ---- STAGE 9: PCS + openings ----
-    // Free the guest records before the PCS leg (the bit-packed witness
-    // stays live: prove_pcs reads it directly while building G, and it is
-    // dropped with `sys` when the pipeline returns).
+    // Free the guest records AND the bit-packed witness before the PCS leg's
+    // commit/open phases: prove_pcs moves the witness in and drops it right
+    // after building G (the packed bits — 1 GiB at T=2^20 — are dead there;
+    // the caller keeps only sys.log_t/a_rom, which are Copy).
     // [scale-memory] the old path moved a byte-per-bit w_bits copy in here
     // and dropped it at G-build; readers now stream off the packed words.
     drop(records);
+    let log_t_sys = sys.log_t;
+    let a_rom_sys = sys.a_rom;
     let pcs = prove_pcs(
-        &sys.w_rows,
-        sys.a_rom,
-        sys.log_t,
+        std::mem::take(&mut sys.w_rows),
+        a_rom_sys,
+        log_t_sys,
         extra,
         &vs_claims,
         &stage_claims,

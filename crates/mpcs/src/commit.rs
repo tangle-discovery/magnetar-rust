@@ -8,16 +8,23 @@
 //! mhash merkle root.
 
 use mfield::K;
-use mhash::{merkle_leaf, merkle_node, merkle_verify};
+use mhash::{merkle_leaf, merkle_node, merkle_verify, LeafMidstate};
 
 /// All node levels of the digest tree, bottom-up: levels[0] = leaf digests,
 /// levels[i+1][j] = node(levels[i][2j], levels[i][2j+1]); odd levels duplicate
 /// their last node. levels.last() = [root]. Levels with many nodes are hashed
 /// in parallel over fixed chunks (disjoint writes, deterministic).
 fn digest_tree_levels(digests: &[[u8; 32]]) -> Vec<Vec<[u8; 32]>> {
-    assert!(!digests.is_empty(), "merkle tree needs at least one leaf");
+    digest_tree_levels_from(digests.to_vec())
+}
+
+/// [scale-memory] owned-input variant: the leaf level is MOVED in as
+/// levels[0] (no copy of the leaf digests — 0.25 GiB at mu0=20 — and no
+/// re-walk of the tree per `open_rows` call, which previously rebuilt every
+/// level from the leaves each time it was opened).
+fn digest_tree_levels_from(mut cur: Vec<[u8; 32]>) -> Vec<Vec<[u8; 32]>> {
+    assert!(!cur.is_empty(), "merkle tree needs at least one leaf");
     let mut levels = Vec::new();
-    let mut cur = digests.to_vec();
     while cur.len() > 1 {
         let pairs = (cur.len() + 1) / 2;
         let mut next = vec![[0u8; 32]; pairs];
@@ -347,11 +354,26 @@ pub struct EncodedMatrix {
     #[allow(dead_code)]
     mu: u32,
     nu: u32,
-    /// col-major: cols[c * rows_total + q] = E[c][q]
+    /// log_inv_rate the matrix was encoded at (row extraction re-extends).
+    lir: u32,
+    /// col-major: cols[c * rows_total + q] = E[c][q]. EMPTY for a virtual
+    /// (streaming-encoded) matrix — rows re-extend from the table on demand.
     cols: Vec<K>,
     rows_total: usize, // = 4 << mu
     leaves: Vec<[u8; 32]>,
+    /// [scale-memory] digest-tree node levels ABOVE the leaves, bottom-up;
+    /// the last entry is the [root] level. Cached at encode time (the tree
+    /// was already fully walked for the root) so `open_rows` walks paths
+    /// without rebuilding (and without copying the leaf level).
+    upper: Vec<Vec<[u8; 32]>>,
     root: [u8; 32],
+    /// [scale-memory] codewords were never materialized (streaming encode
+    /// for shapes whose codeword exceeds the budget): row extraction
+    /// re-extends columns from the committed table.
+    streamed: bool,
+    /// [scale-memory] codewords and tree released after the query rows and
+    /// paths were extracted (`shed`); a re-open re-encodes from the table.
+    shed: bool,
 }
 
 impl EncodedMatrix {
@@ -389,27 +411,154 @@ impl EncodedMatrix {
         &self.leaves
     }
 
-    /// Batched row opening: (row bytes, sibling path) per query index.
-    pub fn open_rows(&self, queries: &[usize]) -> Vec<(Vec<u8>, Vec<[u8; 32]>)> {
-        let levels = digest_tree_levels(&self.leaves);
+    /// [scale-memory] release the codewords and the digest tree after the
+    /// rows/paths of the only query phase that reads them have been
+    /// extracted. The root stays (already committed to the transcript).
+    /// `is_shed` marks the matrix; a later `open` re-encodes from the table.
+    pub fn shed(&mut self) {
+        self.cols = Vec::new();
+        self.leaves = Vec::new();
+        self.upper = Vec::new();
+        self.shed = true;
+    }
+
+    /// True after [`EncodedMatrix::shed`]: codewords and tree are gone.
+    pub fn is_shed(&self) -> bool {
+        self.shed
+    }
+
+    /// True for a streaming-encoded matrix: codewords were never held and
+    /// row extraction re-extends from the source table passed to
+    /// `open_rows` (callers must retain that table — for deeper Ligerito
+    /// levels it is the level's split table, not the committed root table).
+    pub fn is_streamed(&self) -> bool {
+        self.streamed
+    }
+
+    /// Batched row opening: (row, sibling path) per query index. The row is
+    /// returned as K values (serialize with `canonical_bytes` per element,
+    /// column-ascending — byte-identical to the old `row_bytes`).
+    /// [scale-memory] paths walk the CACHED digest-tree levels (leaves +
+    /// `upper`): the old path rebuilt the whole tree per call — a full copy
+    /// of the leaf digests plus every node level (together ~0.75 GiB at
+    /// mu0 = 20, rate 1/8) allocated and dropped per `open_rows` call.
+    /// [scale-memory] `T` is the committed table: a VIRTUAL (streamed)
+    /// matrix holds no codewords — its rows re-extend the queried columns
+    /// of T once (one pass, budget-capped threads), identical values to the
+    /// materialized codeword by construction.
+    pub fn open_rows(&self, queries: &[usize], T: &[K]) -> Vec<(Vec<K>, Vec<[u8; 32]>)> {
+        assert!(
+            !self.is_shed(),
+            "open_rows on a shed matrix: re-encode from the table first"
+        );
+        let sib_at = |level: &[[u8; 32]], idx: usize| -> [u8; 32] {
+            if idx % 2 == 0 {
+                if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
+            } else {
+                level[idx - 1]
+            }
+        };
+        let rows: Vec<Vec<K>> = if self.streamed {
+            self.virtual_rows(T, queries)
+        } else {
+            // Materialized: the codewords are resident; T is not consulted
+            // (deeper levels are encoded from their own split tables).
+            queries.iter().map(|&q| self.row(q)).collect()
+        };
         queries
             .iter()
-            .map(|&q| {
-                let rb = self.row_bytes(q);
-                let mut path = Vec::with_capacity(levels.len() - 1);
+            .zip(rows.into_iter())
+            .map(|(&q, row)| {
+                // Sibling path bottom-up: leaf level first, then every node
+                // level above except the [root] level — the same walk the
+                // freshly built tree took (odd levels duplicate their last
+                // node, handled by the idx+1 < len test on the STORED level).
+                let mut path = Vec::with_capacity(self.upper.len());
+                if self.upper.is_empty() {
+                    return (row, path); // single-leaf tree: no siblings
+                }
                 let mut idx = q;
-                for level in &levels[..levels.len() - 1] {
-                    let sib = if idx % 2 == 0 {
-                        if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
-                    } else {
-                        level[idx - 1]
-                    };
-                    path.push(sib);
+                path.push(sib_at(&self.leaves, idx));
+                idx /= 2;
+                for level in &self.upper[..self.upper.len() - 1] {
+                    path.push(sib_at(level, idx));
                     idx /= 2;
                 }
-                (rb, path)
+                (row, path)
             })
             .collect()
+    }
+
+    /// [scale-memory] rows of a virtual matrix: ONE re-extend pass over the
+    /// columns of the committed table (stride gather + rs_extend into a
+    /// per-thread codeword buffer, budget-capped thread count), scattering
+    /// the queried positions into row-major rows. Deterministic: the
+    /// extension is a pure function of the column, so every recomputed
+    /// value equals the materialized codeword entry bit for bit.
+    fn virtual_rows(&self, T: &[K], queries: &[usize]) -> Vec<Vec<K>> {
+        let n_cols = 1usize << self.nu;
+        let col_len = 1usize << self.mu;
+        let lir = self.lir;
+        assert_eq!(T.len(), n_cols * col_len, "table length must be 2^(mu+nu)");
+        assert!(
+            !queries.is_empty() && queries.iter().all(|&q| q < self.rows_total),
+            "query out of range"
+        );
+        let mut out = vec![vec![K::ZERO; n_cols]; queries.len()];
+        let rows_total = self.rows_total;
+        let per_thread_k = 14 * col_len + rows_total; // scratch + codeword buffer
+        let budget_k = encode_buf_budget() / 16;
+        let threads = worker_count(n_cols)
+            .min((budget_k / per_thread_k).max(1))
+            .min(n_cols)
+            .max(1);
+        let chunk_cols = n_cols.div_ceil(threads);
+        // Threads own COLUMN ranges (each re-extends its columns once) and
+        // report (row t, column c, value) findings; the scatter into the
+        // row-major rows is sequential over disjoint positions.
+        let mut found: Vec<Vec<(usize, usize, K)>> = vec![Vec::new(); threads];
+        {
+            let found_slice = &mut found[..];
+            std::thread::scope(|scope| {
+                let mut handles = Vec::new();
+                for (t, slot) in found_slice.iter_mut().enumerate() {
+                    let c0 = t * chunk_cols;
+                    let c1 = ((t + 1) * chunk_cols).min(n_cols);
+                    handles.push(scope.spawn(move || {
+                        let mut interp_buf = vec![K::ZERO; col_len];
+                        let mut interp_scratch = vec![K::ZERO; 2 * col_len];
+                        let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * col_len];
+                        let mut col = vec![K::ZERO; col_len];
+                        let mut cw = vec![K::ZERO; rows_total];
+                        for c in c0..c1 {
+                            for (r, dst) in col.iter_mut().enumerate() {
+                                *dst = T[r * n_cols + c];
+                            }
+                            rs_extend_rate_into(
+                                &col,
+                                lir,
+                                &mut cw,
+                                &mut interp_buf,
+                                &mut interp_scratch,
+                                &mut eval_scratch,
+                            );
+                            for (tq, &q) in queries.iter().enumerate() {
+                                slot.push((tq, c, cw[q]));
+                            }
+                        }
+                    }));
+                }
+                for h in handles {
+                    h.join().expect("virtual row worker panicked");
+                }
+            });
+        }
+        for slot in found {
+            for (t, c, v) in slot {
+                out[t][c] = v;
+            }
+        }
+        out
     }
 }
 
@@ -421,8 +570,176 @@ pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]
 /// Encode the (mu, nu) chop of T: rs_extend every column at rate
 /// 2^{-log_inv_rate}, parallel over columns in fixed chunk order, then hash
 /// all leaves (parallel) and take the mhash merkle root.
+/// [scale-memory] shapes whose codeword matrix exceeds the streaming
+/// threshold (default 6 GiB, MAGNETAR_STREAM_COLS_MB; the fib-2^20 Ligerito
+/// top is 16 GiB at dims (21,6), rate 1/8 — the whole cgroup) encode
+/// STREAMING via [`encode_matrix_streaming`]: identical leaves/root/rows,
+/// no codeword materialized.
 #[allow(non_snake_case)]
 pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
+    let n_cols = 1usize << nu;
+    let rows_total = (1usize << log_inv_rate) << mu;
+    if n_cols * rows_total * 16 > stream_cols_max() {
+        return encode_matrix_streaming(T, mu, nu, log_inv_rate);
+    }
+    encode_matrix_materialized(T, mu, nu, log_inv_rate)
+}
+
+/// Streaming-encode threshold: codeword byte sizes above this take the
+/// column-streamed virtual-matrix path. Default 6 GiB; the knob
+/// MAGNETAR_STREAM_COLS_MB overrides (tests force it low to exercise the
+/// path at small shapes). The override is THREAD-LOCAL: the dispatch runs
+/// on the caller's thread, so tests forcing the streaming path cannot
+/// perturb concurrent tests' dispatch.
+thread_local! {
+    static STREAM_COLS_MAX_OVERRIDE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+fn stream_cols_max() -> usize {
+    static DEFAULT: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    let o = STREAM_COLS_MAX_OVERRIDE.with(|c| c.get());
+    if o != 0 {
+        return o;
+    }
+    *DEFAULT.get_or_init(|| {
+        std::env::var("MAGNETAR_STREAM_COLS_MB")
+            .ok()
+            .and_then(|s| s.parse::<usize>().ok())
+            .unwrap_or(6144)
+            * (1 << 20)
+    })
+}
+
+/// Test hook (thread-local): force the streaming path below `bytes` of
+/// codeword (`0` restores the default env threshold; `usize::MAX` forces
+/// materialization).
+pub fn set_stream_cols_max_bytes(bytes: usize) {
+    STREAM_COLS_MAX_OVERRIDE.with(|c| c.set(bytes));
+}
+
+/// [scale-memory] streaming top-matrix encode: the codeword matrix
+/// (n_cols * rows_total * 16 B) is NEVER allocated. Columns are RS-extended
+/// four at a time into a bounded 4-column carousel (parallel, budget-capped
+/// threads) and absorbed into compact per-leaf SHA-256 midstates
+/// (`mhash::LeafMidstate`, 44 B/leaf — leaf = SHA256(0x00||q_be64||row),
+/// the same digest as `merkle_leaf` over the materialized row). Leaf
+/// digests, cached tree levels and the root are IDENTICAL to the
+/// materialized encode (pinned by test); rows re-extend on demand
+/// (`virtual_rows`).
+fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
+    let pt0 = batch_round_t0();
+    let n_cols = 1usize << nu;
+    let col_len = 1usize << mu;
+    let rows_total = (1usize << log_inv_rate) << mu;
+    assert_eq!(T.len(), n_cols * col_len, "table length must be 2^(mu+nu)");
+    assert!(n_cols % 4 == 0, "streaming encode needs 4-divisible column counts");
+    let n_groups = n_cols / 4;
+    batch_rmark(&format!("enc:m{mu}n{nu}:stream-enter"));
+    // Per-leaf midstates, parallel-init with each leaf's index prefix.
+    let mut mid: Vec<LeafMidstate> = vec![LeafMidstate::new(0); rows_total];
+    for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
+        for (q, m) in (start..end).zip(slot.iter_mut()) {
+            *m = LeafMidstate::new(q as u64);
+        }
+    });
+    // 4-column carousel + one scratch set per extender, allocated ONCE.
+    let mut carousel: Vec<Vec<K>> = (0..4).map(|_| vec![K::ZERO; rows_total]).collect();
+    let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
+    let budget_k = encode_buf_budget() / 16;
+    let extenders = worker_count(4)
+        .min((budget_k / per_thread_k).max(1))
+        .min(4)
+        .max(1);
+    let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..extenders)
+        .map(|_| {
+            (
+                vec![K::ZERO; col_len],
+                vec![K::ZERO; col_len],
+                vec![K::ZERO; 2 * col_len],
+                vec![K::ZERO; (2 * log_inv_rate as usize + 4) * col_len],
+            )
+        })
+        .collect();
+    for g in 0..n_groups {
+        // Extend carousel group g (columns 4g..4g+3), batched by the
+        // extender count so each concurrent thread owns its scratch.
+        {
+            let car = &mut carousel;
+            let scr = &mut scratch;
+            let mut k = 0usize;
+            while k < 4 {
+                let kend = (k + extenders).min(4);
+                std::thread::scope(|scope| {
+                    for (off, (cv, sv)) in car[k..kend]
+                        .iter_mut()
+                        .zip(scr.iter_mut().take(kend - k))
+                        .enumerate()
+                    {
+                        let c = g * 4 + k + off;
+                        scope.spawn(move || {
+                            let out = &mut cv[..];
+                            let (col, ib, is, es) =
+                                (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
+                            for (r, dst) in col.iter_mut().enumerate() {
+                                *dst = T[r * n_cols + c];
+                            }
+                            rs_extend_rate_into(col, log_inv_rate, out, ib, is, es);
+                        });
+                    }
+                });
+                k = kend;
+            }
+        }
+        // Absorb the group into every leaf's midstate (parallel over leaf
+        // ranges; disjoint state, identical digests for any thread count).
+        let a = &carousel[0];
+        let b = &carousel[1];
+        let cc = &carousel[2];
+        let d = &carousel[3];
+        for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
+            let mut group = [0u8; 64];
+            for (q, m) in (start..end).zip(slot.iter_mut()) {
+                group[0..16].copy_from_slice(&a[q].canonical_bytes());
+                group[16..32].copy_from_slice(&b[q].canonical_bytes());
+                group[32..48].copy_from_slice(&cc[q].canonical_bytes());
+                group[48..64].copy_from_slice(&d[q].canonical_bytes());
+                m.absorb_group(&group);
+            }
+        });
+        batch_round_mark(&pt0, &format!("enc:stream-g{g}"));
+    }
+    drop(carousel);
+    drop(scratch);
+    // Finalize the leaf digests (parallel over leaf ranges).
+    let mut leaves = vec![[0u8; 32]; rows_total];
+    for_each_chunk_mut_parallel(&mut leaves, |start, end, slot| {
+        for (q, l) in (start..end).zip(slot.iter_mut()) {
+            *l = mid[q].finish(n_groups);
+        }
+    });
+    drop(mid);
+    batch_rmark(&format!("enc:m{mu}n{nu}:stream-leaves"));
+    let mut levels = digest_tree_levels_from(leaves);
+    let root = levels.last().expect("nonempty")[0];
+    let leaves = levels.remove(0);
+    let upper = levels;
+    batch_round_mark(&pt0, "enc:root");
+    EncodedMatrix {
+        mu,
+        nu,
+        lir: log_inv_rate,
+        cols: Vec::new(),
+        rows_total,
+        leaves,
+        upper,
+        root,
+        streamed: true,
+        shed: false,
+    }
+}
+
+#[allow(non_snake_case)]
+fn encode_matrix_materialized(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
     let pt0 = batch_round_t0();
     // [scale-memory] chop() is GONE: it materialized the full column
     // transpose of T (a 2^N K copy — 256 MiB at T=2^18, 1 GiB at 2^20) just
@@ -434,6 +751,7 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMat
     debug_assert_eq!(T.len(), n_cols * col_len, "table length must be 2^(mu+nu)");
     let rows_total = (1usize << log_inv_rate) << mu;
     let mut cols = vec![K::ZERO; n_cols * rows_total];
+    batch_rmark(&format!("enc:m{mu}n{nu}:cols-alloc"));
     {
         // Column chunks: each scoped thread owns disjoint output slices.
         // [enc-buffers] Each thread allocates its interp/eval scratch ONCE
@@ -494,6 +812,7 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMat
         });
     }
     batch_round_mark(&pt0, "enc:rs_extend");
+    batch_rmark(&format!("enc:m{mu}n{nu}:rs-extend"));
     let mut leaves = vec![[0u8; 32]; rows_total];
     {
         let threads = worker_count(rows_total);
@@ -521,15 +840,26 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMat
         });
     }
     batch_round_mark(&pt0, "enc:leaves");
-    let root = digest_tree_root(&leaves);
+    // [scale-memory] the tree walk keeps its levels: leaves (moved out of
+    // `levels[0]`, no copy) + the node levels above (last = [root]). The
+    // root is levels.last()[0] exactly as before; open_rows walks the cached
+    // levels instead of rebuilding the tree per call.
+    let mut levels = digest_tree_levels_from(leaves);
+    let root = levels.last().expect("nonempty")[0];
+    let leaves = levels.remove(0);
+    let upper = levels;
     batch_round_mark(&pt0, "enc:root");
     EncodedMatrix {
         mu,
         nu,
+        lir: log_inv_rate,
         cols,
         rows_total,
         leaves,
+        upper,
         root,
+        streamed: false,
+        shed: false,
     }
 }
 
@@ -638,6 +968,14 @@ use crate::rs::{rs_extend_rate, rs_extend_rate_into};
         }
     }
 
+    fn row_bytes_of(row: &[K]) -> Vec<u8> {
+        let mut out = Vec::with_capacity(row.len() * 16);
+        for x in row {
+            out.extend_from_slice(&x.canonical_bytes());
+        }
+        out
+    }
+
     #[test]
     fn row_opening_and_verification() {
         let mut s = 5u64;
@@ -645,20 +983,21 @@ use crate::rs::{rs_extend_rate, rs_extend_rate_into};
         let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
         let (root, m) = commit(&T, &LigeritoParams::new(vec![(mu, nu)], 4));
         let queries = [0usize, 5, 17, 31];
-        let opened = m.open_rows(&queries);
+        let opened = m.open_rows(&queries, &T);
         for (t, &q) in queries.iter().enumerate() {
-            assert!(verify_row(&root, q, &opened[t].0, &opened[t].1));
+            let rb = row_bytes_of(&opened[t].0);
+            assert!(verify_row(&root, q, &rb, &opened[t].1));
             // tampered row fails
-            let mut bad = opened[t].0.clone();
+            let mut bad = rb.clone();
             bad[3] ^= 0x40;
             assert!(!verify_row(&root, q, &bad, &opened[t].1));
             // wrong index fails
-            assert!(!verify_row(&root, q ^ 1, &opened[t].0, &opened[t].1));
+            assert!(!verify_row(&root, q ^ 1, &rb, &opened[t].1));
             // tampered path fails
             if !opened[t].1.is_empty() {
                 let mut p = opened[t].1.clone();
                 p[0][0] ^= 1;
-                assert!(!verify_row(&root, q, &opened[t].0, &p));
+                assert!(!verify_row(&root, q, &rb, &p));
             }
         }
     }
@@ -676,5 +1015,40 @@ use crate::rs::{rs_extend_rate, rs_extend_rate_into};
         assert!(p.validate().is_err());
         p.log_inv_rate = 1;
         assert!(p.validate().is_err());
+    }
+
+    /// [scale-memory] the STREAMING encode (virtual matrix) is byte-identical
+    /// to the materialized encode: same root, same leaf digests, same opened
+    /// rows/paths — so the same commitment and proof for any table.
+    #[test]
+    fn streaming_encode_matches_materialized() {
+        let mut s = 7u64;
+        for &(mu, nu) in &[(5u32, 6u32), (6, 6), (4, 7)] {
+            let T: Vec<K> = (0..(1usize << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+            set_stream_cols_max_bytes(usize::MAX);
+            let m0 = encode_matrix(&T, mu, nu, 3);
+            set_stream_cols_max_bytes(1); // force the streaming path
+            let m1 = encode_matrix(&T, mu, nu, 3);
+            set_stream_cols_max_bytes(0);
+            assert_eq!(m1.root(), m0.root(), "root at ({mu},{nu})");
+            assert_eq!(m1.leaves(), m0.leaves(), "leaves at ({mu},{nu})");
+            assert_eq!(m1.rows_total, m0.rows_total);
+            let queries: Vec<usize> = (0..17).map(|i| i * 7919 % m0.rows_total).collect();
+            let o0 = m0.open_rows(&queries, &T);
+            let o1 = m1.open_rows(&queries, &T);
+            for (t, &q) in queries.iter().enumerate() {
+                assert_eq!(o0[t].0, o1[t].0, "row {q} at ({mu},{nu})");
+                assert_eq!(o0[t].1, o1[t].1, "path {q} at ({mu},{nu})");
+                // and the row matches the materialized codeword directly
+                assert_eq!(o0[t].0, m0.row(q), "row vs cols {q} at ({mu},{nu})");
+                let rb: Vec<u8> = o0[t]
+                    .0
+                    .iter()
+                    .flat_map(|k| k.canonical_bytes().to_vec())
+                    .collect();
+                assert!(verify_row(&m0.root(), q, &rb, &o0[t].1), "verify {q} at ({mu},{nu})");
+                assert!(verify_row(&m1.root(), q, &rb, &o1[t].1), "stream verify {q}");
+            }
+        }
     }
 }
