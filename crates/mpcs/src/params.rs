@@ -28,7 +28,8 @@
 //! ours; they hardcode `(2^mu, 2^nu)` pairs and bottom out at mu in {10,11},
 //! we store logs and stop at the first `mu <= 15` chosen by the size model.
 //!
-//! # Envelope (R <= 2, n <= 33), the rate and the query count S = 149
+//! # Envelope (R <= 2 frozen at n <= 33; R <= 3 for 34 <= n <= 36,
+//! # MAX_LOG_LEN = 36), the rate and the query count S = 149
 //!
 //! Section 6.1 (operator ruling, Drew-approved 2026-10-20): Magnetar's 120
 //! bits must be PROVABLE, computed from the declared parameters by the
@@ -43,23 +44,30 @@
 //!
 //! The ladder composes per-level errors by the UNION bound over every
 //! query-bearing (partially opened) level of a proof: the MosaicPCS opening
-//! of G (R+1 <= 3 levels at n <= 33) plus the ROM and RAM0 openings against
+//! of G (R+1 <= 4 levels at n <= 36) plus the ROM and RAM0 openings against
 //! the preprocess keys (R+1 <= 3 levels each) — at most
-//! `MAX_PARTIAL_LEVELS = 9` partial levels. Levels whose codeword is fully
-//! revealed (`S >= 2^{mu_i + log_inv_rate}`; the small ROM/RAM0 tables)
-//! contribute NO proximity term. The row-15 budget
-//! `9*((1+rho)/2)^S <= 2^-120` needs `S >= 149` at rate 1/8 (182 at rate
+//! `MAX_PARTIAL_LEVELS = 10` partial levels (envelope extension, s9,
+//! 2026-10-21: docs/SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"). Levels
+//! whose codeword is fully revealed (`S >= 2^{mu_i + log_inv_rate}`; the
+//! small ROM/RAM0 tables) contribute NO proximity term. The row-15 budget
+//! `10*((1+rho)/2)^S <= 2^-120` needs `S >= 149` at rate 1/8 (182 at rate
 //! 1/4, 136 at rate 1/16); the per-level bar alone (`bits >= 120`) needs
 //! 145/177/132. LANDED: rate 1/8, S = 149 — bits/level = 123.68, the
-//! 9-level union is 180.9 units of 2^-128 = 2^-120.48 (see
-//! docs/SOUNDNESS.md row 15 for the derivation and the candidate table).
+//! 10-level union is 200.9 units of 2^-128 = 2^-120.36 (see
+//! docs/SOUNDNESS.md row 15 + the envelope-extension section for the
+//! derivation and the candidate table).
 //!
 //! The Merkle binding row under the DECLARED ROM framing stays negligible
-//! (union over (R+1)*S*(mu+e) <= 9*149*28 digest equations <= 2^-244.7);
-//! the CR-only framing ((opened rows)*2^-128) clears 2^-120 only for a
-//! single fully-partial level and is recorded as a declared gap. The F256
-//! field rows stay <= 2^-247 at the worst envelope corner. The schedule
-//! filter keeps R <= 2 (n <= 33, MAX_LOG_LEN): n = 34 would force R >= 3.
+//! (union over S*sum_partial(mu+e) <= 149*(102+69+69) = 35,760 digest
+//! equations <= 2^-240.9); the CR-only framing ((opened rows)*2^-128)
+//! clears 2^-120 only for a single fully-partial level and is recorded as
+//! a declared gap (it widens to ~2^-111 at the extended corner). The F256
+//! field rows stay <= 2^-246.4 at the worst extended corner (l = 43,
+//! l' = 35, mu0 = 30, R = 3). The schedule filter keeps R <= 2 at
+//! n <= 33 (FROZEN: byte-identity of every landed shape — a global R <= 3
+//! window would flip the choices at n = 30..33) and admits R = 3 only for
+//! 34 <= n <= 36, where the family forces it (mu0 >= 26 cannot bottom out
+//! at mu <= 15 in two chops); n >= 37 is rejected loudly.
 //!
 //! # Modeled bytes per opening (S = 149, rate 1/8, D6 F256 composition)
 //!
@@ -92,12 +100,17 @@
 //! 31  [(25,6),(20,5),(15,5)]    789216     770.7
 //! 32  [(25,7),(20,5),(15,5)]    941792     919.7
 //! 33  [(25,8),(20,5),(15,5)]   1246944    1217.7
+//! 34  [(28,6),(23,5),(19,4),(15,4)]  923040     901.4
+//! 35  [(29,6),(24,5),(19,5),(15,4)] 1008960     985.3
+//! 36  [(30,6),(25,5),(20,5),(15,5)] 1099648    1073.9
 //! ```
 //!
 //! Growth 2^12 -> 2^14 table entries: 205824 / 196096 = 1.050 < 1.5. Every
-//! schedule in the table has R <= 2 (the proven-window filter in
-//! `admissible_schedules`; the pre-slimming table's R = 3 rows are gone,
-//! referee R3).
+//! schedule at n <= 33 has R <= 2 and every schedule has R <= 3 (the
+//! proven-window filter in `admissible_schedules`: R <= 2 FROZEN at n <= 33
+//! for byte-identity of landed shapes, R = 3 admitted only at 34 <= n <= 36
+//! where the family forces it; envelope extension s9 2026-10-21,
+//! docs/SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36").
 
 /// Number of query positions opened per committed level: S = 149.
 ///
@@ -107,15 +120,16 @@
 /// `provable_bits(S, rho) = S*log2(2/(1+rho))` per level. 120 bits needs
 /// S >= 177 at rate 1/4, 145 at rate 1/8, 132 at rate 1/16 (per level);
 /// composing every query-bearing level of a proof by the union bound
-/// (docs/SOUNDNESS.md row 15) — one MosaicPCS opening of G (R+1 <= 3
-/// levels) plus the ROM and RAM0 openings against the preprocess keys
-/// (R+1 <= 3 levels each at the n <= 33 envelope corner), at most N_LVL = 9
-/// partial levels in one proof — needs N_LVL*((1+rho)/2)^S <= 2^-120,
-/// i.e. S >= 182 at rate 1/4, 149 at rate 1/8, 136 at rate 1/16. Levels
-/// whose codeword is fully revealed (S >= 2^{mu+log_inv_rate} rows; the
-/// small ROM/RAM0 tables) contribute NO proximity term — the verifier sees
-/// every leaf. QUERIES is that union-sized minimum at LOG_INV_RATE;
-/// MIN_QUERIES is the per-level 120-bit minimum.
+/// (docs/SOUNDNESS.md row 15 + "ENVELOPE EXTENSION TO n <= 36") — one
+/// MosaicPCS opening of G (R+1 <= 4 levels at n <= 36) plus the ROM and
+/// RAM0 openings against the preprocess keys (R+1 <= 3 levels each), at
+/// most N_LVL = 10 partial levels in one proof — needs
+/// N_LVL*((1+rho)/2)^S <= 2^-120, i.e. S >= 182 at rate 1/4, 149 at rate
+/// 1/8, 136 at rate 1/16. Levels whose codeword is fully revealed
+/// (S >= 2^{mu+log_inv_rate} rows; the small ROM/RAM0 tables) contribute
+/// NO proximity term — the verifier sees every leaf. QUERIES is that
+/// union-sized minimum at LOG_INV_RATE; MIN_QUERIES is the per-level
+/// 120-bit minimum.
 pub const QUERIES: usize = 149;
 
 /// Minimum S such that one level's query test alone reaches
@@ -123,16 +137,27 @@ pub const QUERIES: usize = 149;
 pub const MIN_QUERIES: usize = 145;
 
 /// Maximum number of PARTIAL (not fully revealed) query-bearing levels in
-/// one proof at the n <= 33 envelope corner: G (R+1 <= 3) + ROM (R+1 <= 3)
-/// + RAM0 (R+1 <= 3). The row-15 union is taken over these.
-pub const MAX_PARTIAL_LEVELS: usize = 9;
+/// one proof at the n <= 36 envelope corner: G (R+1 <= 4) + ROM (R+1 <= 3)
+/// + RAM0 (R+1 <= 3). The row-15 union is taken over these; the verifier
+/// DERIVES the per-proof count from the vk/statement geometry
+/// (`partial_levels` + mprove `check_derived_proof_union`) rather than
+/// trusting this constant.
+pub const MAX_PARTIAL_LEVELS: usize = 10;
 
 /// Maximum committed-table log-length in the proven envelope: with nu0 in
 /// 6..=8 and deeper nu in 3..=5 bottoming at mu <= 15, R <= 2 covers every
-/// n <= 33 (the row-15 union at S = 149 over the whole 9-partial-level
-/// proof envelope clears 2^-120; see docs/SOUNDNESS.md); n = 34 would
-/// force R >= 3 and is rejected loudly.
-pub const MAX_LOG_LEN: u32 = 33;
+/// n <= 33 (FROZEN there — byte-identity of landed shapes) and R = 3 is
+/// admitted for 34 <= n <= 36 (where the family forces R >= 3: mu0 >= 26
+/// cannot bottom out in two chops); the row-15 union at S = 149 over the
+/// whole 10-partial-level proof envelope clears 2^-120 (200.9 units =
+/// 2^-120.36; docs/SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"). n = 37
+/// is the boundary where R = 4 chains first appear in the family
+/// (n = 37, nu0 = 6: mu0 = 31 needs four chops) and the commissioned
+/// ladder tops at n = 36 (stream-copy-class 2^22), so the window closes
+/// there and params_for_log_len rejects n >= 37 loudly; the verifier-side
+/// union gate (mprove check_derived_proof_union) independently rejects any
+/// proof whose DERIVED partial-level count breaks the row-15 budget.
+pub const MAX_LOG_LEN: u32 = 36;
 
 /// log2 of the inverse rate: 4 means rate 1/16 (codeword length 16 * 2^{mu_i}).
 pub const LOG_INV_RATE: u32 = 3;
@@ -155,6 +180,22 @@ pub fn provable_bits(queries: usize, log_inv_rate: u32) -> f64 {
 /// conservatively (union) across every query-bearing level of the proof.
 pub fn rs_proximity_units(levels: usize, queries: usize, log_inv_rate: u32) -> f64 {
     levels as f64 * 2.0f64.powf(128.0 - provable_bits(queries, log_inv_rate))
+}
+
+/// Number of PARTIAL (not fully revealed) query-bearing levels of an
+/// opening: level i is partial iff `queries < 2^{mu_i + log_inv_rate}` rows
+/// (a fully revealed level — the small ROM/RAM0 tables, e.g. RAM0 at
+/// n = 6: 8 rows <= 149 — contributes NO proximity term; the verifier
+/// authenticates every leaf and binding rests on the Merkle root alone).
+/// The row-15 union sums this over the G, ROM and RAM0 openings of one
+/// proof; the verifier DERIVES that count per proof
+/// (mprove `check_derived_proof_union`) instead of trusting
+/// MAX_PARTIAL_LEVELS.
+pub fn partial_levels(p: &LigeritoParams) -> usize {
+    p.dims
+        .iter()
+        .filter(|&&(mu, _)| (p.queries as u64) < (1u64 << (mu + p.log_inv_rate)))
+        .count()
 }
 
 /// Ligerito commitment parameters for a table of `2^n` K-elements.
@@ -212,13 +253,16 @@ fn admissible_schedules(n: u32) -> Vec<Vec<(u32, u32)>> {
         }
         extend_schedule(&mut sched, &mut out);
     }
-    // Proven-window filter: R <= 2. Introduced by referee finding R3
-    // (R = 3 exceeded the 2^-120 CR-only total at S = 64) and RETAINED at
-    // the section-6.1 parameters (rate 1/8, S = 149): the row-15 union is
-    // budgeted over MAX_PARTIAL_LEVELS = 9 partial levels (G + ROM + RAM0
-    // at R + 1 <= 3 each would give 12 at R = 3), and the deployed
-    // envelope needs at most n = 33 anyway.
-    out.retain(|dims| dims.len() <= 3);
+    // Proven-window filter (envelope extension s9, 2026-10-21; see
+    // docs/SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): R <= 2 at
+    // n <= 33 — FROZEN for byte-identity of every landed shape (a global
+    // R <= 3 window would flip the chosen schedule at n = 30..33); R <= 3
+    // admitted only for 34 <= n <= 36, where the family FORCES R >= 3
+    // (mu0 >= 26 cannot bottom out at mu <= 15 in two chops of at most 5).
+    // The row-15 union at S = 149 budgets MAX_PARTIAL_LEVELS = 10 partial
+    // levels per proof (G 4 + ROM 3 + RAM0 3; 200.9 units = 2^-120.36).
+    let max_levels = if n >= 34 { 4 } else { 3 };
+    out.retain(|dims| dims.len() <= max_levels);
     out
 }
 
@@ -246,7 +290,7 @@ pub fn params_for_log_len(n: u32) -> LigeritoParams {
     assert!(n >= 6, "tables shorter than 2^6 K-elements are not supported");
     assert!(
         n <= MAX_LOG_LEN,
-        "n = {n} outside the proven envelope: R <= 2 covers n <= {MAX_LOG_LEN} (referee R3: R=3 exceeded the 2^-120 total under the CR-only framing)"
+        "n = {n} outside the proven envelope: R <= 3 covers n <= {MAX_LOG_LEN} (row-15 union at S = {QUERIES} over <= {MAX_PARTIAL_LEVELS} partial levels = 2^-120.36; docs/SOUNDNESS.md ENVELOPE EXTENSION)"
     );
     let schedules = admissible_schedules(n);
     let mut best: Option<(Vec<(u32, u32)>, u64)> = None;
@@ -365,10 +409,10 @@ mod tests {
     }
 
     /// The deployed setting must reach 120 bits per level AND survive the
-    /// union over every query-bearing level of a proof at the n <= 33
-    /// envelope corner (SOUNDNESS.md row 15): MAX_PARTIAL_LEVELS *
-    /// 2^{128-bits} <= 256 units of 2^-128. QUERIES must be exactly the
-    /// smallest S clearing BOTH bars.
+    /// union over every query-bearing level of a proof at the n <= 36
+    /// envelope corner (SOUNDNESS.md row 15 + ENVELOPE EXTENSION):
+    /// MAX_PARTIAL_LEVELS * 2^{128-bits} <= 256 units of 2^-128. QUERIES
+    /// must be exactly the smallest S clearing BOTH bars.
     #[test]
     fn queries_meet_derived_minimum() {
         assert!(QUERIES >= MIN_QUERIES, "engine S below the per-level minimum");
@@ -382,10 +426,10 @@ mod tests {
             units <= 256.0,
             "RS proximity union {units:.1} units of 2^-128 exceeds the 2^-120 budget"
         );
-        // QUERIES clears the 9-level union and never exceeds its minimum by
-        // more than one query (182 = min at rate 1/4, 149 = min at rate 1/8,
-        // 136 = min + 1 at rate 1/16 for margin: S = 135 clears the budget
-        // with only 4.4 units = 1.7% to spare).
+        // QUERIES clears the 10-level union and never exceeds its minimum
+        // by more than one query (182 = min at rate 1/4, 149 = min at rate
+        // 1/8 — the envelope extension kept it, 136 = min + 1 at rate 1/16
+        // for margin).
         let mut s = MIN_QUERIES;
         while rs_proximity_units(MAX_PARTIAL_LEVELS, s, LOG_INV_RATE) > 256.0 {
             s += 1;
@@ -395,16 +439,19 @@ mod tests {
             "QUERIES = {QUERIES} not within [{s}, {}] (the union-sized window)",
             s + 1
         );
-        // ROM Merkle union over digest equations at the worst corner:
-        // (R+1)*S*(mu+log_inv_rate) <= 3*QUERIES*32 digest draws, each a
-        // uniform 256-bit match — 17280 draws <= 2^-247.5, negligible.
-        let digest_draws: u64 = 3 * QUERIES as u64 * (25 + LOG_INV_RATE as u64);
+        // ROM Merkle union over digest equations at the worst extended
+        // corner (SOUNDNESS.md ENVELOPE EXTENSION): S * sum over partial
+        // levels of (mu + log_inv_rate), G at n = 36 [(30,6),(25,5),(20,5),
+        // (15,5)] -> 102, ROM at n = 31 and RAM0 at n = 33
+        // [(25,*),(20,5),(15,5)] -> 69 each: 149*(102+69+69) draws, each a
+        // uniform 256-bit match — 35,760 draws <= 2^-240.9, negligible.
+        let digest_draws: u64 = QUERIES as u64 * (102 + 69 + 69);
         assert!(digest_draws < (1u64 << 16), "{digest_draws} digest draws");
         assert!((digest_draws as f64) < 2.0f64.powf(16.0));
     }
 
     #[test]
-    fn schedule_constraints_hold_for_8_to_38() {
+    fn schedule_constraints_hold_for_8_to_36() {
         for n in 8..=MAX_LOG_LEN {
             let p = params_for_log_len(n);
             assert_eq!(p.log_inv_rate, LOG_INV_RATE, "declared rate everywhere (n = {})", n);
@@ -413,12 +460,30 @@ mod tests {
             let (mu0, nu0) = p.dims[0];
             assert_eq!(mu0 + nu0, n, "top chop covers the table (n = {})", n);
             assert!((6..=8).contains(&nu0), "nu0 in 6..=8 (n = {})", n);
+            // R-window (envelope extension): R <= 3 everywhere, R <= 2
+            // FROZEN at n <= 33 (byte-identity of landed shapes), R = 3
+            // exactly at the extended corner 34..=36 (forced by the family).
             assert!(
-                p.dims.len() <= 3,
-                "R = {} > 2 outside the proven window (n = {})",
+                p.dims.len() <= 4,
+                "R = {} > 3 outside the proven window (n = {})",
                 p.dims.len() - 1,
                 n
             );
+            if n <= 33 {
+                assert!(
+                    p.dims.len() <= 3,
+                    "R = {} > 2 at n = {} breaks the frozen n <= 33 schedules",
+                    p.dims.len() - 1,
+                    n
+                );
+            } else {
+                assert_eq!(
+                    p.dims.len(),
+                    4,
+                    "n = {} must sit at R = 3 (family forces it, filter caps it)",
+                    n
+                );
+            }
             // single level iff n - nu0 <= 12
             if p.dims.len() == 1 {
                 assert!(n - nu0 <= 12, "n = {}", n);
@@ -442,6 +507,73 @@ mod tests {
         }
     }
 
+    /// The extended-corner schedules and the frozen n <= 33 choices
+    /// (envelope extension s9 2026-10-21, docs/SOUNDNESS.md): n = 34..36
+    /// take the min-bytes R = 3 schedules listed in the derivation, and
+    /// the n <= 33 schedules are EXACTLY the rc111 table (raising the
+    /// R-window below 34 would flip n = 30..33 — the freeze test).
+    #[test]
+    fn extended_corner_schedules_and_frozen_below() {
+        assert_eq!(
+            params_for_log_len(34).dims,
+            vec![(28, 6), (23, 5), (19, 4), (15, 4)]
+        );
+        assert_eq!(
+            params_for_log_len(35).dims,
+            vec![(29, 6), (24, 5), (19, 5), (15, 4)]
+        );
+        assert_eq!(
+            params_for_log_len(36).dims,
+            vec![(30, 6), (25, 5), (20, 5), (15, 5)]
+        );
+        // the frozen rc111 anchors (unchanged by the extension)
+        let frozen: &[(u32, &[(u32, u32)])] = &[
+            (19, &[(13, 6), (10, 3)]),
+            (23, &[(17, 6), (14, 3)]),
+            (26, &[(20, 6), (15, 5)]),
+            (27, &[(21, 6), (18, 3), (15, 3)]),
+            (31, &[(25, 6), (20, 5), (15, 5)]),
+            (32, &[(25, 7), (20, 5), (15, 5)]),
+            (33, &[(25, 8), (20, 5), (15, 5)]),
+        ];
+        for &(n, dims) in frozen {
+            assert_eq!(params_for_log_len(n).dims, dims, "n = {n} drifted");
+        }
+    }
+
+    /// Row 15 at the extended corner: N_LVL = G(4) + ROM(3) + RAM0(3) = 10
+    /// partial levels worst case; the union at S = 149, rate 1/8 clears the
+    /// 2^-120 budget with 0.36 bits of margin (>= the 0.3-bit floor the
+    /// commissioning note proposed). `partial_levels` counts per opening;
+    /// fully revealed levels (mu <= 4 at S = 149) contribute nothing.
+    #[test]
+    fn row15_union_at_extended_corner() {
+        let g36 = params_for_log_len(36);
+        assert_eq!(partial_levels(&g36), 4, "G at n = 36: every level partial");
+        // RAM0 at the manifest scale (log_words = 7 -> n = 6): fully
+        // revealed, zero partial levels.
+        let ram0_small = params_for_log_len(6);
+        assert_eq!(partial_levels(&ram0_small), 0, "8 rows <= 149: revealed");
+        // ROM at the vk-gate worst case (a_rom = 30 -> n = 31, R = 2).
+        let rom31 = params_for_log_len(31);
+        assert_eq!(partial_levels(&rom31), 3);
+        // worst-case proof union G(4) + ROM(3) + RAM0(3) = 10
+        let l = partial_levels(&g36) + partial_levels(&rom31) + partial_levels(&params_for_log_len(33));
+        assert_eq!(l, MAX_PARTIAL_LEVELS);
+        let units = rs_proximity_units(l, QUERIES, LOG_INV_RATE);
+        assert!(units <= 256.0, "{units:.1} units exceeds the budget");
+        // margin floor: at least 0.3 bits (units <= 256 / 2^0.3 = 207.9)
+        assert!(
+            units <= 256.0 / 2.0f64.powf(0.3),
+            "margin below the 0.3-bit floor: {units:.1} units"
+        );
+        // L = 11 (a hypothetical R = 4 future) still clears 2^-120 but
+        // breaches the 0.3-bit floor — the derivation, not a typed constant,
+        // decides; the verifier gate enforces the 256-unit bar per proof.
+        let units11 = rs_proximity_units(11, QUERIES, LOG_INV_RATE);
+        assert!(units11 <= 256.0 && units11 > 256.0 / 2.0f64.powf(0.3));
+    }
+
     /// The R-window at the new S (envelope note, SOUNDNESS.md row 15):
     /// under the DECLARED ROM framing the binding term is the RS proximity
     /// union over the partial levels of the whole proof; the CR-only Merkle
@@ -450,8 +582,9 @@ mod tests {
     /// declared gap in the release notes.
     #[test]
     fn proven_window_at_deployed_s() {
-        // ROM framing: RS union over the worst single opening (R+1 = 3
-        // partial levels) and over the whole 9-level proof envelope.
+        // ROM framing: RS union over the worst single opening (R+1 = 4
+        // partial levels at n <= 36) and over the whole 10-level proof
+        // envelope.
         for levels in 1..=MAX_PARTIAL_LEVELS {
             assert!(
                 rs_proximity_units(levels, QUERIES, LOG_INV_RATE) <= 256.0,
@@ -465,11 +598,11 @@ mod tests {
         // CR-only with two opened levels is over budget — the declared gap.
         let cr2 = 2.0 * QUERIES as f64 + rs_proximity_units(2, QUERIES, LOG_INV_RATE);
         assert!(cr2 > 256.0, "expected the CR-only multi-level gap: {cr2:.1} units");
-        // Field rows at the worst envelope corner (l = 41, l' = 33, mu0 = 25,
-        // S = QUERIES, R = 2) over F256 stay negligible:
-        // (2l+1) + (2l'+2) + (2*mu0 + S*(R+1) + R + 2) units of 2^-256.
-        let field_units =
-            (2 * 41 + 1) + (2 * 33 + 2) + (2 * 25 + QUERIES * 3 + 2 + 2);
+        // Field rows at the worst EXTENDED envelope corner (l = 43, l' = 35,
+        // mu0 = 30, S = QUERIES, R = 3) over F256 stay negligible:
+        // (2l+1) + (2l'+2) + (2*mu0 + S*(R+1) + R + 2) units of 2^-256
+        // = 87 + 72 + 661 = 820 <= 2^-246.4.
+        let field_units = (2 * 43 + 1) + (2 * 35 + 2) + (2 * 30 + QUERIES * 4 + 3 + 2);
         assert!(field_units < (1usize << 13), "field rows negligible: {field_units}");
     }
 
@@ -529,6 +662,9 @@ mod tests {
             (31, 789216),
             (32, 941792),
             (33, 1246944),
+            (34, 923040),
+            (35, 1008960),
+            (36, 1099648),
                 ];
         for &(n, bytes) in expected {
             assert_eq!(

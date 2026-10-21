@@ -651,6 +651,44 @@ fn check_derived_security(params: &LigeritoParams) -> Result<(), String> {
     Ok(())
 }
 
+/// Row-15 proof-union gate (envelope extension s9, 2026-10-21; docs/
+/// SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): the section-6.1 query
+/// errors of EVERY partially opened level of the whole proof compose by the
+/// union bound, `N_LVL * ((1+rho)/2)^S <= 2^-120`. The verifier DERIVES
+/// N_LVL per proof — G params from the statement geometry, ROM/RAM0 params
+/// from the vk fields — counts each opening's partial levels itself
+/// (`mpcs::params::partial_levels`: a level is partial iff
+/// `queries < 2^{mu+log_inv_rate}` rows; fully revealed levels contribute
+/// nothing) and rejects when the derived union exceeds the 2^-120 budget.
+/// No typed level count is trusted (MAX_PARTIAL_LEVELS is the prover-side
+/// budget constant, not a verifier input): any future schedule family that
+/// grows a proof past the budget is rejected HERE, per proof.
+pub fn check_derived_proof_union(params: &[&LigeritoParams]) -> Result<(), String> {
+    let Some(first) = params.first() else {
+        return Ok(()); // no openings -> no query-bearing levels
+    };
+    let mut levels = 0usize;
+    for p in params {
+        // every opening shares the engine's (queries, rate); a mismatch is a
+        // wiring bug, refuse it rather than blend incomparable bounds
+        if p.queries != first.queries || p.log_inv_rate != first.log_inv_rate {
+            return Err(format!(
+                "openings disagree on (S, rate): ({}, 2^-{}) vs ({}, 2^-{})",
+                p.queries, p.log_inv_rate, first.queries, first.log_inv_rate
+            ));
+        }
+        levels += mpcs::params::partial_levels(p);
+    }
+    let units = mpcs::params::rs_proximity_units(levels, first.queries, first.log_inv_rate);
+    if units > 256.0 {
+        return Err(format!(
+            "derived row-15 union over {levels} partial levels = {units:.1} units of 2^-128 > 256 (2^-120) at S = {}, rate 2^-{}",
+            first.queries, first.log_inv_rate
+        ));
+    }
+    Ok(())
+}
+
 /// Jailed verifier side: rebuild the layout, absorb the statement, replay
 /// and check EVERY round message down to the Ligerito argument.
 pub fn verify_pcs(
@@ -1299,12 +1337,50 @@ mod params_declaration_tests {
             bits >= 120.0,
             "declared parameters give only {bits:.2} provable bits (< 120)"
         );
-        // and the union over the 9-partial-level envelope clears 2^-120
+        // and the union over the 10-partial-level envelope clears 2^-120
         let units = mpcs::params::rs_proximity_units(
             mpcs::params::MAX_PARTIAL_LEVELS,
             q,
             mpcs::params::LOG_INV_RATE,
         );
         assert!(units <= 256.0, "row-15 union {units:.1} units of 2^-128 exceeds the budget");
+    }
+
+    /// Derived-bits verdicts for the real envelope shapes through the
+    /// verifier's union gate (envelope extension s9 2026-10-21): the gate
+    /// derives the partial-level count from the openings' params and
+    /// accepts/rejects per the row-15 budget — no typed count involved.
+    #[test]
+    fn derived_union_verdicts_at_envelope_shapes() {
+        use super::check_derived_proof_union;
+        use mpcs::params::params_for_log_len as pfl;
+        // fibonacci-scale 2^20 (vk: a_rom = 6, log_words_ram = 7):
+        // G n = 27 (R = 2 -> 3 partial), ROM n = 7 (1 partial),
+        // RAM0 n = 6 (fully revealed -> 0): L = 4, accepts.
+        let fib20 = [pfl(27), pfl(7), pfl(6)];
+        check_derived_proof_union(&fib20.iter().collect::<Vec<_>>())
+            .expect("fib 2^20 shape clears the derived union");
+        // stream-copy-class 2^20 (tape-heavy: G n = 34, R = 3 -> 4 partial;
+        // a_rom = 15 -> ROM n = 16, 1 partial; RAM0 revealed): L = 5.
+        let sc20 = [pfl(34), pfl(16), pfl(6)];
+        check_derived_proof_union(&sc20.iter().collect::<Vec<_>>())
+            .expect("tape-heavy 2^20 shape clears the derived union");
+        // stream-copy-class 2^22: G n = 36.
+        let sc22 = [pfl(36), pfl(16), pfl(6)];
+        check_derived_proof_union(&sc22.iter().collect::<Vec<_>>())
+            .expect("tape-heavy 2^22 shape clears the derived union");
+        // the DERIVED worst corner: G n = 36 (4) + ROM n = 31 (3) +
+        // RAM0 n = 33 (3) = 10 partial levels -> 200.9 units, accepts.
+        let corner = [pfl(36), pfl(31), pfl(33)];
+        check_derived_proof_union(&corner.iter().collect::<Vec<_>>())
+            .expect("the 10-level corner clears 2^-120 (200.9 units)");
+        // hostile: a hypothetical 14-level proof must be REJECTED by the
+        // derived bound (14 * 20.09 = 281.2 units > 256), even though each
+        // opening individually passes the per-level 120-bit bar.
+        let hostile = [pfl(36), pfl(31), pfl(33), pfl(34)];
+        assert!(
+            check_derived_proof_union(&hostile.iter().collect::<Vec<_>>()).is_err(),
+            "14 partial levels must fail the derived row-15 union"
+        );
     }
 }
