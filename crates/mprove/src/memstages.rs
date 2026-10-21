@@ -229,16 +229,18 @@ pub fn carry_residual(a: u64, b: u64) -> K {
 }
 
 pub fn build_tape_tables(
-    w_bits: &[Vec<u8>],
+    w_bits: &mspartan::WitnessBits,
     tape_base: usize,
     output: &[u8],
     log_t: u32,
 ) -> Result<TapeTables, String> {
     let t = 1usize << log_t;
-    if w_bits.len() != t {
-        return Err(format!("trace rows {} != T {t}", w_bits.len()));
+    if w_bits.rows() != t {
+        return Err(format!("trace rows {} != T {t}", w_bits.rows()));
     }
-    let wb = |u: usize, col: usize| -> u8 { (w_bits[u].get(col).copied().unwrap_or(0) & 1) as u8 };
+    // [scale-memory] packed-bit read with the old `.get(col).unwrap_or(0)`
+    // pad semantics (out-of-range columns read 0).
+    let wb = |u: usize, col: usize| -> u8 { w_bits.bit_padded(u, col) & 1 };
     let len = |u: usize| -> u64 {
         (0..4).map(|i| (wb(u, tape_base + 64 + i) as u64) << i).sum()
     };
@@ -2008,7 +2010,7 @@ fn tape_map_opt(
 mod tape_tests {
     use super::*;
 
-    fn fib_setup() -> (Vec<Vec<u8>>, usize, Vec<u8>, u32) {
+    fn fib_setup() -> (mspartan::WitnessBits, usize, Vec<u8>, u32) {
         let bytes = std::fs::read(
             std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
                 .join("../../guests/committed/fibonacci.elf"),
@@ -2017,11 +2019,7 @@ mod tape_tests {
         let prog = mvm::elf::load(&bytes).unwrap();
         let input = [3u8; 32];
         let sys = crate::protocol3::build_vs(&prog, &input, 1 << 13).unwrap();
-        let w_bits: Vec<Vec<u8>> = sys
-            .w_rows
-            .iter()
-            .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
-            .collect();
+        let w_bits = sys.w_rows.clone();
         let exp = mvm::virt::expand(&prog).unwrap();
         let end = mvm::micro::run_micro(&prog, &exp, input, 1 << 13).unwrap();
         let out = match end {
@@ -2050,7 +2048,7 @@ mod tape_tests {
         // Component layout: col low (idx = col + (u << alloc_vars)).
         let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
             (0..(1usize << tape_alloc) * t)
-                .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+                .map(|i| w_bits.bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))))
                 .collect(),
         );
         let tt = build_tape_tables(&w_bits, tape_base, &out, log_t).expect("tables");
@@ -2152,7 +2150,8 @@ mod tape_tests {
             // len(u) = 1: acc 0,1,2,3 — integer carries at rows 1 and 3.
             w_bits[u][64] = 1;
         }
-        let tt = build_tape_tables(&w_bits, tape_base, &out, log_t).expect("tables");
+        let wb_packed = mspartan::WitnessBits::from_bits(&w_bits, width);
+        let tt = build_tape_tables(&wb_packed, tape_base, &out, log_t).expect("tables");
         let mut raw = K::ZERO;
         for u in 0..t {
             raw = raw + tt.f_off[u] + tt.f_lf[u] + tt.f_offs[u];
@@ -2168,7 +2167,7 @@ mod tape_tests {
         let tape_alloc = 7usize;
         let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
             (0..(1usize << tape_alloc) * t)
-                .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+                .map(|i| wb_packed.bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))))
                 .collect(),
         );
         let mut ts = Transcript::new("magnetar-m3-tape");
@@ -2255,7 +2254,7 @@ pub fn rom_bit_table(rom: &mvm::rom::Rom) -> Vec<u8> {
 /// The witness-side fetch line per cycle: width_bits bits from the Fetch
 /// segment (cols [base, base+width)). Returns (fetch_bits, pc_bits).
 pub fn shout_witness_bits(
-    w_bits: &[Vec<u8>],
+    w_bits: &mspartan::WitnessBits,
     a_rom: u32,
     log_t: u32,
     pc_base: usize,
@@ -2269,10 +2268,10 @@ pub fn shout_witness_bits(
     let mut pb = vec![0u8; t * ap];
     for u in 0..t {
         for b in 0..w {
-            fb[u + (b << log_t as usize)] = w_bits[u].get(fetch_base + b).copied().unwrap_or(0) & 1;
+            fb[u + (b << log_t as usize)] = w_bits.bit_padded(u, fetch_base + b) & 1;
         }
         for m in 0..a_rom as usize {
-            pb[u + (m << log_t as usize)] = w_bits[u].get(pc_base + m).copied().unwrap_or(0) & 1;
+            pb[u + (m << log_t as usize)] = w_bits.bit_padded(u, pc_base + m) & 1;
         }
     }
     (fb, pb)
@@ -2816,7 +2815,7 @@ fn tape_sc_degs_shout(i: usize, _pcav: usize) -> usize {
 mod shout_tests {
     use super::*;
 
-    fn setup() -> (Vec<Vec<u8>>, mvm::rom::Rom, u32, usize, usize, usize, usize) {
+    fn setup() -> (mspartan::WitnessBits, mvm::rom::Rom, u32, usize, usize, usize, usize) {
         let bytes = std::fs::read(
             std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
                 .join("../../guests/committed/fibonacci.elf"),
@@ -2825,11 +2824,7 @@ mod shout_tests {
         let prog = mvm::elf::load(&bytes).unwrap();
         let input = [3u8; 32];
         let sys = crate::protocol3::build_vs(&prog, &input, 1 << 13).unwrap();
-        let w_bits: Vec<Vec<u8>> = sys
-            .w_rows
-            .iter()
-            .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
-            .collect();
+        let w_bits = sys.w_rows.clone();
         let exp = mvm::virt::expand(&prog).unwrap();
         let rom = mvm::rom::Rom::build(&exp);
         let layout = marith::layout::Layout::new(exp.a_rom, 30, sys.log_t);

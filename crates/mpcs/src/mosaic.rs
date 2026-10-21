@@ -442,11 +442,14 @@ fn blockwise_batch(
     t: &mut Transcript,
     dom_tag: u32,
     layout: &MosaicLayout,
-    g_bits: &[u8],
+    g: &[mfield::K],
     claims: &[(usize, Vec<F256>, F256)],
     alphas: &[F256],
     tab_cap_log: usize,
 ) -> (Vec<[F256; 3]>, Vec<F256>, F256) {
+    // [scale-memory] packed reads: g holds the committed bits 128-per-K;
+    // gb(i) == the old byte table's g_bits[i] & 1, bit for bit.
+    let gb = |i: usize| crate::ringswitch::pbit(g, i);
     use std::sync::Mutex;
 
     let l = layout.l();
@@ -483,7 +486,7 @@ fn blockwise_batch(
     // components of log-len 0 are exhausted from the start
     for i in 0..ncomp {
         if log_len(i) == 0 {
-            let g = bit_f256(g_bits[base(i)] as u64);
+            let g = bit_f256(gb(base(i)) as u64);
             ext_insert(&mut ext, suffix(i) as usize, g);
         }
     }
@@ -503,8 +506,8 @@ fn blockwise_batch(
                 let len = 1usize << (log_len(i) - k);
                 if w >= b && w < b + len {
                     v = match k {
-                        0 => bit_f256(g_bits[w] as u64),
-                        1 => bind2_bits(g_bits[2 * w], g_bits[2 * w + 1], &c0),
+                        0 => bit_f256(gb(w) as u64),
+                        1 => bind2_bits(gb(2 * w), gb(2 * w + 1), &c0),
                         _ => match tabs[i].as_ref() {
                             Some(tab) => tab[w - b],
                             None => {
@@ -512,7 +515,7 @@ fn blockwise_batch(
                                 let bi = base(i);
                                 let mut acc = F256::ZERO;
                                 for p in 0..(1usize << k) {
-                                    if g_bits[bi + (rel << k) + p] & 1 == 1 {
+                                    if gb(bi + (rel << k) + p) & 1 == 1 {
                                         acc = acc.add(eqk[p]);
                                     }
                                 }
@@ -647,8 +650,8 @@ fn blockwise_batch(
                             // G as bits: products are masked XORs (values exact)
                             for j in jstart..jend {
                                 let e = ef.lo[j];
-                                let gb0 = g_bits[b + 2 * j] & 1;
-                                let gb1 = g_bits[b + 2 * j + 1] & 1;
+                                let gb0 = gb(b + 2 * j) & 1;
+                                let gb1 = gb(b + 2 * j + 1) & 1;
                                 let m0 = 0u128.wrapping_sub(gb0 as u128);
                                 let m1 = 0u128.wrapping_sub(gb1 as u128);
                                 t0.0 ^= m0 & e.lo.0;
@@ -670,8 +673,8 @@ fn blockwise_batch(
                                 let yh = b + (h << (t + 1));
                                 let (mut a0, mut a1) = ((0u128, 0u128), (0u128, 0u128));
                                 for l in 0..lt {
-                                    let g0 = g_bits[yh + 2 * l] & 1;
-                                    let g1 = g_bits[yh + 2 * l + 1] & 1;
+                                    let g0 = gb(yh + 2 * l) & 1;
+                                    let g1 = gb(yh + 2 * l + 1) & 1;
                                     if g0 | g1 != 0 {
                                         let e = &ef.lo[l];
                                         if g0 == 1 {
@@ -707,10 +710,10 @@ fn blockwise_batch(
                                 let e = ef.lo[j];
                                 let u = c0v.mul(e);
                                 let y = b + 4 * j;
-                                let g0 = g_bits[y] & 1;
-                                let g1 = g_bits[y + 1] & 1;
-                                let g2 = g_bits[y + 2] & 1;
-                                let g3 = g_bits[y + 3] & 1;
+                                let g0 = gb(y) & 1;
+                                let g1 = gb(y + 1) & 1;
+                                let g2 = gb(y + 2) & 1;
+                                let g3 = gb(y + 3) & 1;
                                 let ms0 = 0u128.wrapping_sub(g0 as u128);
                                 let mt0 = 0u128.wrapping_sub((g0 ^ g1) as u128);
                                 let ms1 = 0u128.wrapping_sub(g2 as u128);
@@ -735,10 +738,10 @@ fn blockwise_batch(
                                 let (mut as1, mut at1) = ((0u128, 0u128), (0u128, 0u128));
                                 for l in 0..lt {
                                     let y = yh + 4 * l;
-                                    let g0 = g_bits[y] & 1;
-                                    let g1 = g_bits[y + 1] & 1;
-                                    let g2 = g_bits[y + 2] & 1;
-                                    let g3 = g_bits[y + 3] & 1;
+                                    let g0 = gb(y) & 1;
+                                    let g1 = gb(y + 1) & 1;
+                                    let g2 = gb(y + 2) & 1;
+                                    let g3 = gb(y + 3) & 1;
                                     if g0 | g1 | g2 | g3 != 0 {
                                         let e = &ef.lo[l];
                                         if g0 == 1 {
@@ -805,11 +808,11 @@ fn blockwise_batch(
                                 }
                                 let y0 = b + ((2 * j) << k);
                                 for p in 0..kp {
-                                    if g_bits[y0 + p] & 1 == 1 {
+                                    if gb(y0 + p) & 1 == 1 {
                                         acc0[p].0 ^= e.lo.0;
                                         acc0[p].1 ^= e.hi.0;
                                     }
-                                    if g_bits[y0 + kp + p] & 1 == 1 {
+                                    if gb(y0 + kp + p) & 1 == 1 {
                                         acc1[p].0 ^= e.lo.0;
                                         acc1[p].1 ^= e.hi.0;
                                     }
@@ -847,11 +850,11 @@ fn blockwise_batch(
                                     }
                                     let y0 = yh + (l << (k + 1));
                                     for p in 0..kp {
-                                        if g_bits[y0 + p] & 1 == 1 {
+                                        if gb(y0 + p) & 1 == 1 {
                                             acc0[p].0 ^= e.lo.0;
                                             acc0[p].1 ^= e.hi.0;
                                         }
-                                        if g_bits[y0 + kp + p] & 1 == 1 {
+                                        if gb(y0 + kp + p) & 1 == 1 {
                                             acc1[p].0 ^= e.lo.0;
                                             acc1[p].1 ^= e.hi.0;
                                         }
@@ -1037,7 +1040,7 @@ fn blockwise_batch(
                             let y0 = b + (w << k_mat);
                             let mut acc = F256::ZERO;
                             for p in 0..(1usize << k_mat) {
-                                if g_bits[y0 + p] & 1 == 1 {
+                                if gb(y0 + p) & 1 == 1 {
                                     acc = acc.add(eqm[p]);
                                 }
                             }
@@ -1057,10 +1060,10 @@ fn blockwise_batch(
                 // or the sparse ext list
                 let b = base(i);
                 let (g, pos) = match li {
-                    1 => (bind2_bits(g_bits[b], g_bits[b + 1], &r), suffix(i) as usize),
+                    1 => (bind2_bits(gb(b), gb(b + 1), &r), suffix(i) as usize),
                     2 => {
-                        let v1 = bind2_bits(g_bits[b], g_bits[b + 1], &c0v);
-                        let v2 = bind2_bits(g_bits[b + 2], g_bits[b + 3], &c0v);
+                        let v1 = bind2_bits(gb(b), gb(b + 1), &c0v);
+                        let v2 = bind2_bits(gb(b + 2), gb(b + 3), &c0v);
                         (v1.add(v2.add(v1).mul(r)), suffix(i) as usize)
                     }
                     _ => {
@@ -1076,7 +1079,7 @@ fn blockwise_batch(
                                 let eql = eq_table256(&chals[..li]);
                                 let mut acc = F256::ZERO;
                                 for p in 0..(1usize << li) {
-                                    if g_bits[b + p] & 1 == 1 {
+                                    if gb(b + p) & 1 == 1 {
                                         acc = acc.add(eql[p]);
                                     }
                                 }
@@ -1129,7 +1132,8 @@ pub struct BatchOutput {
 
 /// Batching prover: reduces the claims (i, r_i, v_i) to one claim Ghat(r_G) = v_G
 /// on the mosaic table. `g_bits` is the full G bit table (len 2^l). Continues
-/// `transcript`.
+/// `transcript`. Byte-table convenience wrapper (tests, small bit-table
+/// openings): packs once, then runs the packed core.
 pub fn prove_batch(
     transcript: &mut Transcript,
     layout: &MosaicLayout,
@@ -1137,6 +1141,17 @@ pub fn prove_batch(
     claims: &[(usize, Vec<F256>, F256)],
 ) -> BatchOutput {
     prove_batch_with_cap(transcript, layout, g_bits, claims, DEFAULT_TAB_CAP_LOG)
+}
+
+/// Packed-core [`prove_batch`]: `g` holds the same bits packed 128-per-K
+/// (len 2^(l-7)). Transcript-identical to the byte path.
+pub fn prove_batch_packed(
+    transcript: &mut Transcript,
+    layout: &MosaicLayout,
+    g: &[mfield::K],
+    claims: &[(usize, Vec<F256>, F256)],
+) -> BatchOutput {
+    prove_batch_with_cap_packed(transcript, layout, g, claims, DEFAULT_TAB_CAP_LOG)
 }
 
 /// [scale-memory] per-component bound-G tables are capped at
@@ -1153,7 +1168,19 @@ pub fn prove_batch_with_cap(
     claims: &[(usize, Vec<F256>, F256)],
     tab_cap_log: usize,
 ) -> BatchOutput {
-    assert_eq!(g_bits.len(), 1usize << layout.l(), "g table size");
+    let packed = crate::ringswitch::pack_bits(g_bits);
+    prove_batch_with_cap_packed(transcript, layout, &packed, claims, tab_cap_log)
+}
+
+/// Packed-core [`prove_batch_with_cap`].
+pub fn prove_batch_with_cap_packed(
+    transcript: &mut Transcript,
+    layout: &MosaicLayout,
+    g: &[mfield::K],
+    claims: &[(usize, Vec<F256>, F256)],
+    tab_cap_log: usize,
+) -> BatchOutput {
+    assert_eq!(g.len() * 128, 1usize << layout.l(), "g table size");
     validate_claims(layout, claims).expect("prover: malformed claims");
 
     let alphas: Vec<F256> = claims
@@ -1186,7 +1213,7 @@ pub fn prove_batch_with_cap(
         );
     }
     let (round_msgs, _chals, v_G) =
-        blockwise_batch(transcript, dom::MOSAIC, layout, g_bits, claims, &alphas, tab_cap_log);
+        blockwise_batch(transcript, dom::MOSAIC, layout, g, claims, &alphas, tab_cap_log);
     BatchOutput { r_G: _chals, v_G, round_msgs }
 }
 

@@ -424,10 +424,15 @@ pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]
 #[allow(non_snake_case)]
 pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
     let pt0 = batch_round_t0();
-    let columns = chop(T, mu, nu);
-    batch_round_mark(&pt0, "enc:chop");
+    // [scale-memory] chop() is GONE: it materialized the full column
+    // transpose of T (a 2^N K copy — 256 MiB at T=2^18, 1 GiB at 2^20) just
+    // so columns could be contiguous. Workers now gather their column by
+    // STRIDE out of T into a small reusable buffer: same elements, same
+    // order, no copy of the table.
+    let n_cols = 1usize << nu;
+    let col_len = 1usize << mu;
+    debug_assert_eq!(T.len(), n_cols * col_len, "table length must be 2^(mu+nu)");
     let rows_total = (1usize << log_inv_rate) << mu;
-    let n_cols = columns.len();
     let mut cols = vec![K::ZERO; n_cols * rows_total];
     {
         // Column chunks: each scoped thread owns disjoint output slices.
@@ -438,21 +443,42 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMat
         // page-faulting churn for the (20,6) top chop — plus a full
         // codeword copy). Identical math and write order per column, so
         // byte-identical output for any thread count.
-        let threads = worker_count(n_cols);
+        // [scale-memory] the thread count is additionally capped so the
+        // per-thread scratch (12 * column bytes: gather n + interp n +
+        // interp scratch 2n + eval scratch 8n) fits ENCODE_BUF_BUDGET
+        // (default 1.5 GiB, MAGNETAR_ENCODE_BUF_MB): at paper scale the top
+        // columns are 2^22 K (768 MiB/thread) and 16 hoisted threads would
+        // alone hold ~12 GiB. Determinism unaffected (disjoint columns in
+        // fixed chunk order). Wall tradeoff documented for s4 (perf).
+        let per_thread_bytes = 12usize * col_len * 16;
+        let budget = encode_buf_budget();
+        let threads = worker_count(n_cols)
+            .min((budget / per_thread_bytes).max(1))
+            .min(n_cols)
+            .max(1);
         let chunk_cols = (n_cols + threads - 1) / threads;
         let n_msg = rows_total >> log_inv_rate; // message column length 2^mu
         std::thread::scope(|scope| {
             let mut handles = Vec::new();
             for (t, slot) in cols.chunks_mut(chunk_cols * rows_total).enumerate() {
                 let base = t * chunk_cols;
-                let columns = &columns;
                 handles.push(scope.spawn(move || {
                     let mut interp_buf = vec![K::ZERO; n_msg];
                     let mut interp_scratch = vec![K::ZERO; 2 * n_msg];
                     let mut eval_scratch = vec![K::ZERO; (2 * log_inv_rate as usize + 4) * n_msg];
+                    // [scale-memory] stride gather (the old chop() copy):
+                    // column c = (T[r * n_cols + c])_{r<2^mu}
+                    let mut col = vec![K::ZERO; n_msg];
                     for (i, out) in slot.chunks_mut(rows_total).enumerate() {
+                        let c = base + i;
+                        if c >= n_cols {
+                            break;
+                        }
+                        for (r, dst) in col.iter_mut().enumerate() {
+                            *dst = T[r * n_cols + c];
+                        }
                         rs_extend_rate_into(
-                            &columns[base + i],
+                            &col,
                             log_inv_rate,
                             out,
                             &mut interp_buf,
@@ -505,6 +531,19 @@ pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMat
         leaves,
         root,
     }
+}
+
+/// Scratch budget for the encode workers (bytes). Default 1536 MiB;
+/// MAGNETAR_ENCODE_BUF_MB overrides (measured A/B knob).
+fn encode_buf_budget() -> usize {
+    static BUDGET: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *BUDGET.get_or_init(|| {
+        std::env::var("MAGNETAR_ENCODE_BUF_MB")
+            .ok()
+            .and_then(|s| s.parse::<usize>().ok())
+            .unwrap_or(1536)
+            * (1 << 20)
+    })
 }
 
 /// Top-level commitment: encode T at dims[0] and return (root, matrix).
