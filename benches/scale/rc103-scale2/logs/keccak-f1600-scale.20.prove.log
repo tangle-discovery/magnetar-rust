@@ -1,0 +1,8 @@
+PROVE_START_EPOCH 1792570803
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs    12.909 s
+[c3-timing]      vs:z_tables     start 
+PEAK_RSS_BYTES 9876844544
+WALL_MS 98276
+EXIT -9
+PROVE_END_EPOCH 1792570901

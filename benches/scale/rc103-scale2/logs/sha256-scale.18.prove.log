@@ -1,0 +1,75 @@
+PROVE_START_EPOCH 1792569118
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     6.098 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    29.600 s
+[c3-timing]   vs:minner_prep     0.008 s
+[c3-timing]            vs:vw     0.009 s
+[c3-timing]          vs:segs     0.156 s
+[c3-timing]         prove_vs    29.775 s
+[c3-timing]      ram:presims     2.483 s
+[c3-timing]       ram:priors     0.101 s
+[c3-timing]       ram:i1i2i3     4.842 s
+[c3-timing]         ram:incw     0.753 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     0.836 s
+[c3-timing]  seq:nonempty[0]     0.260 s
+[c3-timing]   seq:bitbind[0]     0.586 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.962 s
+[c3-timing]  seq:nonempty[1]     0.238 s
+[c3-timing]   seq:bitbind[1]     0.495 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.811 s
+[c3-timing]  seq:nonempty[2]     0.206 s
+[c3-timing]   seq:bitbind[2]     0.458 s
+[c3-timing]       twist_regs     0.009 s
+[c3-timing]      ram:presims     0.000 s
+[c3-timing]       ram:priors     0.024 s
+[c3-timing]       ram:i1i2i3    49.746 s
+[c3-timing]         ram:incw     0.653 s
+[c3-timing]     seq:comps[0]     0.226 s
+[c3-timing]    seq:onehot[0]     1.393 s
+[c3-timing]  seq:nonempty[0]     0.506 s
+[c3-timing]   seq:bitbind[0]     4.356 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     1.099 s
+[c3-timing]  seq:nonempty[1]     0.444 s
+[c3-timing]   seq:bitbind[1]     3.816 s
+[c3-timing]        twist_ram     0.170 s
+[c3-timing]            tp:S1     1.812 s
+[c3-timing]            tp:S1     0.056 s
+[c3-timing]            tp:S1     0.060 s
+[c3-timing]            tp:S2     0.194 s
+[c3-timing]            tp:S2     0.009 s
+[c3-timing]            tp:S3     0.059 s
+[c3-timing]            tp:S4     0.083 s
+[c3-timing]            tp:S4     1.725 s
+[c3-timing]            tp:S5     0.356 s
+[c3-timing]            tp:S6     8.362 s
+[c3-timing]            tp:S7     0.089 s
+[c3-timing]             tape     1.368 s
+[c3-timing]      ram:presims     0.001 s
+[c3-timing]       ram:priors     0.035 s
+[c3-timing]       ram:i1i2i3     1.387 s
+[c3-timing]         ram:incw     0.712 s
+[c3-timing]     seq:comps[0]     0.230 s
+[c3-timing]    seq:onehot[0]     0.482 s
+[c3-timing]  seq:nonempty[0]     0.097 s
+[c3-timing]   seq:bitbind[0]     0.393 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.440 s
+[c3-timing]  seq:nonempty[1]     0.331 s
+[c3-timing]   seq:bitbind[1]     0.211 s
+[c3-timing]             scan     0.007 s
+[c3-timing]            state     0.180 s
+[c3-timing]        shift:lohi     3.554 s
+[c3-timing]        shift:u_r     2.645 s
+[c3-timing]        shift:o_r     0.477 s
+[c3-timing]        shift:j_r     0.101 s
+[c3-timing]            shift     7.927 s
+[c3-timing]            store     4.192 s
+PEAK_RSS_BYTES 10317066240
+WALL_MS 300192
+EXIT -9
+PROVE_END_EPOCH 1792569418

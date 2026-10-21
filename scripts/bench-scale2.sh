@@ -100,7 +100,7 @@ if [ "$POLL" -eq 0 ]; then
 fi
 
 mkdir -p "$OUT/logs"
-[ -f "$CSV" ] || printf 'guest,log2T_actual,prove_wall_s,prove_peak_rss_gib,proof_bytes,verify_wall_ms,cycles_per_s,outcome,retired,cycles_per_s_retired\n' > "$CSV"
+[ -f "$CSV" ] || printf 'guest,point_log2t,log2T_actual,prove_wall_s,prove_peak_rss_gib,proof_bytes,verify_wall_ms,cycles_per_s,outcome,retired,cycles_per_s_retired\n' > "$CSV"
 
 GIT_REV="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unknown)"
 GIT_TAG="$(git -C "$ROOT" describe --tags --abbrev=0 2>/dev/null || echo untagged)"
@@ -218,7 +218,7 @@ wall_s = int(wall_ms)/1000.0
 gib = int(rss_b)/(2**30)
 cps = (2**int(log2t))/wall_s if int(log2t)>0 and wall_s>0 else 0.0
 cps_ret = int(ret)/wall_s if int(ret)>0 and wall_s>0 else 0.0
-open(csv,"a").write(f"{g},{log2t or 0},{wall_s:.3f},{gib:.3f},{pb},{vw},{cps:.0f},{outcome},{ret},{cps_ret:.0f}\n")
+open(csv,"a").write(f"{g},{k},{log2t or 0},{wall_s:.3f},{gib:.3f},{pb},{vw},{cps:.0f},{outcome},{ret},{cps_ret:.0f}\n")
 EOF
   if [ "$OUTCOME" = "ok" ]; then echo 0 > "$RD/.row_done"; else echo 2 > "$RD/.row_done"; fi
   echo "guest $G e$K: outcome=$OUTCOME log2T=$LOG2T retired=$RET prove=${WALL_MS}ms rss=${RSS_B}B proof=${PB}B verify_med=${VW}ms" >&2

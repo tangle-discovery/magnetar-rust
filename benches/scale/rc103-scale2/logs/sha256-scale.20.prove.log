@@ -1,0 +1,54 @@
+PROVE_START_EPOCH 1792567867
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs    17.938 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer   109.930 s
+[c3-timing]   vs:minner_prep     0.242 s
+[c3-timing]            vs:vw     0.018 s
+[c3-timing]          vs:segs     1.064 s
+[c3-timing]         prove_vs   111.261 s
+[c3-timing]      ram:presims     7.212 s
+[c3-timing]       ram:priors     0.414 s
+[c3-timing]       ram:i1i2i3    18.878 s
+[c3-timing]         ram:incw     2.765 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     3.267 s
+[c3-timing]  seq:nonempty[0]     0.800 s
+[c3-timing]   seq:bitbind[0]     2.291 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     3.790 s
+[c3-timing]  seq:nonempty[1]     0.910 s
+[c3-timing]   seq:bitbind[1]     1.752 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     3.436 s
+[c3-timing]  seq:nonempty[2]     0.944 s
+[c3-timing]   seq:bitbind[2]     2.022 s
+[c3-timing]       twist_regs     0.058 s
+[c3-timing]      ram:presims     0.001 s
+[c3-timing]       ram:priors     0.116 s
+[c3-timing]       ram:i1i2i3   207.792 s
+[c3-timing]         ram:incw     1.915 s
+[c3-timing]     seq:comps[0]     0.792 s
+[c3-timing]    seq:onehot[0]     5.051 s
+[c3-timing]  seq:nonempty[0]     1.718 s
+[c3-timing]   seq:bitbind[0]    14.430 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     5.489 s
+[c3-timing]  seq:nonempty[1]     1.844 s
+[c3-timing]   seq:bitbind[1]    15.631 s
+[c3-timing]        twist_ram     0.608 s
+[c3-timing]            tp:S1     5.583 s
+[c3-timing]            tp:S1     0.090 s
+[c3-timing]            tp:S1     0.118 s
+[c3-timing]            tp:S2     0.695 s
+[c3-timing]            tp:S2     0.016 s
+[c3-timing]            tp:S3     0.098 s
+[c3-timing]            tp:S4     0.175 s
+[c3-timing]            tp:S4     7.348 s
+[c3-timing]            tp:S5     0.961 s
+[c3-timing]            tp:S6    36.081 s
+[c3-timing]            tp:S7     0.267 s
+PEAK_RSS_BYTES 15698694144
+WALL_MS 488475
+EXIT -9
+PROVE_END_EPOCH 1792568357
