@@ -606,14 +606,20 @@ pub(crate) fn bind_var_bits0(bits: &[u8], j: usize, r: F256) -> Vec<F256> {
 /// (binding at r_high is exactly this eq-weighted sum), with O(256)
 /// memory instead of a 2^(l-1)-entry F256 fold chain.
 fn s_vector(g_bits: &[u8], r: &[F256]) -> Vec<F256> {
+    let packed = pack_bits(g_bits);
+    s_vector_packed(&packed, r)
+}
+
+/// [`s_vector`] over the packed table (128 bits per K).
+fn s_vector_packed(g: &[K], r: &[F256]) -> Vec<F256> {
     let l = r.len();
     assert!(l >= F256_PACK_VARS, "nothing to fold below the packing variables");
     if l == F256_PACK_VARS {
-        return lift_bits256(&g_bits[..F256_PACK_SIZE]);
+        return lift_bits256(&unpack_bits(&g[..2]));
     }
     let r_high = &r[F256_PACK_VARS..];
     let nw = 1usize << r_high.len();
-    assert_eq!(g_bits.len(), nw * F256_PACK_SIZE, "bit table length");
+    assert_eq!(g.len() * 128, nw * F256_PACK_SIZE, "packed table length");
     // eq(r_high, w) = lo[w & mask] * hi[w >> t]
     let t = r_high.len() / 2;
     let lo = if t == 0 {
@@ -649,7 +655,7 @@ fn s_vector(g_bits: &[u8], r: &[F256]) -> Vec<F256> {
                     };
                     let base = w * F256_PACK_SIZE;
                     for (v, slot) in acc.iter_mut().enumerate().take(F256_PACK_SIZE) {
-                        let bit = g_bits[base + v] as u128 & 1;
+                        let bit = pbit(g, base + v) as u128;
                         let m = 0u128.wrapping_sub(bit);
                         slot[0] ^= m & e.lo.0;
                         slot[1] ^= m & e.hi.0;
@@ -833,12 +839,34 @@ thread_local! {
         const { std::cell::RefCell::new(None) };
 }
 
+/// Packed-table bit read (the storage the prover's G path keeps): bit i of
+/// the table packed LSB-first 128-per-K ([scale-memory] the byte-per-bit
+/// form is 8x this size — 2 GiB vs 256 MiB at T=2^18 — and no longer
+/// exists on the G path).
+#[inline]
+pub fn pbit(g: &[K], i: usize) -> u8 {
+    ((g[i >> 7].0 >> (i & 127)) & 1) as u8
+}
+
 /// Prover side. `g_bits` is the full bit table of G (len 2^l), (r, v) the
 /// claim Ghat(r) = v (v only used for a debug consistency check). Continues
-/// `transcript`.
+/// `transcript`. Byte-table convenience wrapper (tests, small bit-table
+/// openings): packs once, then runs the packed core.
 pub fn prove_ringswitch(
     transcript: &mut Transcript,
     g_bits: &[u8],
+    r: &[F256],
+    v: F256,
+) -> RingSwitchProof {
+    let packed = pack_bits(g_bits);
+    prove_ringswitch_packed(transcript, &packed, r, v)
+}
+
+/// Packed core of [`prove_ringswitch`]: `g` is the table packed 128
+/// bits-per-K (len 2^(l-7)). Transcript-identical to the byte path.
+pub fn prove_ringswitch_packed(
+    transcript: &mut Transcript,
+    g: &[K],
     r: &[F256],
     v: F256,
 ) -> RingSwitchProof {
@@ -846,10 +874,10 @@ pub fn prove_ringswitch(
     let v = v;
     let l = r.len();
     assert!(l >= F256_PACK_VARS + 1, "ringswitch needs l >= 9 (l' >= 1)");
-    assert_eq!(g_bits.len(), 1usize << l, "bit table length must be 2^l");
+    assert_eq!(g.len(), 1usize << (l - 7), "packed table length must be 2^(l-7)");
     let lp = l - F256_PACK_VARS;
 
-    let s = s_vector(g_bits, r);
+    let s = s_vector_packed(g, r);
     #[cfg(debug_assertions)]
     {
         let eq_low = eq_table256(&r[..F256_PACK_VARS]);
@@ -867,7 +895,7 @@ pub fn prove_ringswitch(
         alpha[u] = transcript.challenge_field256(dom::PCS);
     }
 
-    let mut pg = pack_bits256(g_bits); // P~_G over w (len 2^lp)
+    let mut pg = pair_view(g); // P~_G over w (len 2^lp); == pack_bits256(bytes)
     let mut gtab = g_table(&alpha, &r[F256_PACK_VARS..]);
     let (rounds, rho) = sumcheck2_prove(transcript, dom::PCS, &mut pg, &mut gtab);
     debug_assert_eq!(rounds.len(), lp);
@@ -890,6 +918,18 @@ pub fn prove_ringswitch_with_eval(
     v: F256,
 ) -> (RingSwitchProof, Vec<F256>, F256) {
     let proof = prove_ringswitch(transcript, g_bits, r, v);
+    let (pt, val) = LAST_EVAL.with(|c| c.borrow().clone()).expect("eval recorded");
+    (proof, pt, val)
+}
+
+/// [`prove_ringswitch_with_eval`] over the packed core.
+pub fn prove_ringswitch_with_eval_packed(
+    transcript: &mut Transcript,
+    g: &[K],
+    r: &[F256],
+    v: F256,
+) -> (RingSwitchProof, Vec<F256>, F256) {
+    let proof = prove_ringswitch_packed(transcript, g, r, v);
     let (pt, val) = LAST_EVAL.with(|c| c.borrow().clone()).expect("eval recorded");
     (proof, pt, val)
 }

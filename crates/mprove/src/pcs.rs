@@ -22,12 +22,14 @@ use mhash::transcript::Transcript;
 use mpcs::commit::LigeritoParams;
 use mpcs::evalarg::{verify as lig_verify, LigeritoProof, LigeritoProver};
 use mpcs::mosaic::{
-    build_g, prove_batch as mosaic_prove_batch, verify_batch as mosaic_verify_batch, BatchOutput,
+    build_g, prove_batch as mosaic_prove_batch, prove_batch_packed as mosaic_prove_batch_packed,
+    verify_batch as mosaic_verify_batch, BatchOutput,
     MosaicLayout,
 };
 use mpcs::params::params_for_log_len;
 use mpcs::ringswitch::{
-    check_ringswitch, prove_ringswitch_with_eval, RingSwitchProof, PACK_VARS,
+    check_ringswitch, prove_ringswitch_with_eval, prove_ringswitch_with_eval_packed,
+    RingSwitchProof, PACK_VARS,
 };
 use mpoly::PolyId;
 
@@ -95,19 +97,19 @@ fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
 /// padding bits (pinned segments only) are zero in the trace rows.
 /// The `extra` tables are MOVED into the components (no clone).
 /// [scale-memory] Fused g_components + build_g: places the per-subcube
-/// witness bits and the (moved-in) extra tables DIRECTLY into the one G
-/// allocation. The intermediate per-component tables of `g_components` (a
-/// full second copy of the committed bytes) never exist; outputs (codes,
-/// placement) are identical. The witness is READ from the packed
-/// WitnessBits (the byte-per-bit copy of the old `Vec<Vec<u8>>` surface no
-/// longer exists); bit values are identical so G's bytes are unchanged.
+/// witness bits and the (moved-in) extra tables DIRECTLY into the ONE
+/// packed G allocation (Vec<K>, 128 bits per element — the byte-per-bit
+/// form was 8x this, 2 GiB at T=2^18 / 8 GiB at T=2^20). The packing is
+/// exactly `pack_bits` of the old byte table (LSB-first within each word),
+/// so the committed table and every downstream byte are unchanged; the
+/// packed table doubles as the Ligerito prover's `t` (no separate p_g).
 pub fn build_g_direct(
     w_bits: &mspartan::WitnessBits,
     a_rom: u32,
     log_t: u32,
     mut extra: Vec<(u32, Vec<u8>)>,
     ml: &mpcs::mosaic::MosaicLayout,
-) -> Result<(Vec<u8>, Vec<u32>), String> {
+) -> Result<(Vec<K>, Vec<u32>), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let q = 1usize << log_t;
     if w_bits.rows() != q {
@@ -116,6 +118,8 @@ pub fn build_g_direct(
             w_bits.rows()
         ));
     }
+    let l = ml.l();
+    assert!(l >= 7, "packed G needs at least one K word");
     let scs = layout.seg_subcubes();
     if ml.n_components() != scs.len() + extra.len() {
         return Err(format!(
@@ -125,7 +129,12 @@ pub fn build_g_direct(
             extra.len()
         ));
     }
-    let mut g = vec![0u8; 1usize << ml.l()];
+    let mut g = vec![K::ZERO; 1usize << (l - 7)];
+    // Disjoint bit positions (each index belongs to one component; OR is
+    // idempotent regardless) — set-only writes, LSB-first within the word.
+    let mut set = |g: &mut [K], i: usize| {
+        g[i >> 7].0 |= 1u128 << (i & 127);
+    };
     let mut codes: Vec<u32> = Vec::with_capacity(scs.len() + extra.len());
     for (ci, sc) in scs.iter().enumerate() {
         let log_len = sc.log_len as usize;
@@ -136,9 +145,10 @@ pub fn build_g_direct(
         debug_assert_eq!(ml.log_len(ci), log_t as usize + log_len);
         let start = ml.block_start(ci);
         for u in 0..q {
-            let dst = &mut g[start + (u << log_len)..start + ((u + 1) << log_len)];
-            for (i, d) in dst.iter_mut().enumerate() {
-                *d = w_bits.bit(u, base + i);
+            for i in 0..(1usize << log_len) {
+                if w_bits.bit(u, base + i) == 1 {
+                    set(&mut g, start + (u << log_len) + i);
+                }
             }
         }
         codes.push(sc.id.unwrap().code());
@@ -149,8 +159,11 @@ pub fn build_g_direct(
         }
         debug_assert_eq!(ml.log_len(scs.len() + ci), b.len().trailing_zeros() as usize);
         let start = ml.block_start(scs.len() + ci);
-        let n = b.len();
-        g[start..start + n].copy_from_slice(&b);
+        for (i, &byte) in b.iter().enumerate() {
+            if byte & 1 == 1 {
+                set(&mut g, start + i);
+            }
+        }
         codes.push(code);
     }
     Ok((g, codes))
@@ -319,14 +332,19 @@ pub fn prove_pcs(
         .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
         .collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
-    let (g_bits, codes) = build_g_direct(w_bits, a_rom, log_t, extra, &ml)?;
+    // [scale-memory] g IS the packed committed table (128 bits/K — the old
+    // byte-per-bit table was 8x this): the commit input, the batch's and
+    // ringswitch's read source, and the Ligerito prover's `t` — one
+    // allocation end to end instead of byte-table + p_g + chop copies.
+    let (g, codes) = build_g_direct(w_bits, a_rom, log_t, extra, &ml)?;
     let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
-    // component byte views into g_bits (the old per-component tables)
-    let comps: Vec<&[u8]> = (0..ml.n_components())
-        .map(|i| &g_bits[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))])
-        .collect();
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        // [scale-memory] debug-only byte views (unpacked from the packed G);
         // duplicate (code, rlen) pairs make code-based claim mapping ambiguous
+        let dbg_bytes = mpcs::ringswitch::unpack_bits(&g);
+        let comps: Vec<Vec<u8>> = (0..ml.n_components())
+            .map(|i| dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec())
+            .collect();
         for a in 0..codes.len() {
             for b2 in (a + 1)..codes.len() {
                 if codes[a] == codes[b2]
@@ -351,6 +369,11 @@ pub fn prove_pcs(
     let mut claims: Vec<(usize, Vec<F256>, F256)> =
         vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        // [scale-memory] debug-only byte views (unpacked from the packed G)
+        let dbg_bytes = mpcs::ringswitch::unpack_bits(&g);
+        let comps: Vec<Vec<u8>> = (0..ml.n_components())
+            .map(|i| dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec())
+            .collect();
         // DUP-DIAG: for VS + stage claims whose (code, log_len) group has
         // multiplicity > 1 (equal-length duplicate splits), report which
         // components' tables actually MATCH the claimed value at the cited
@@ -440,6 +463,11 @@ pub fn prove_pcs(
     }
     #[cfg(test)]
     {
+        // [scale-memory] test-only byte views (unpacked from the packed G)
+        let dbg_bytes = mpcs::ringswitch::unpack_bits(&g);
+        let comps: Vec<Vec<u8>> = (0..ml.n_components())
+            .map(|i| dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec())
+            .collect();
         for (i, pt, v) in vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)? {
             let tab: Vec<K> = comps[i].iter().map(|&b| K((b & 1) as u128)).collect();
             let got = mpoly::mle_eval256(&tab, &pt);
@@ -509,14 +537,15 @@ pub fn prove_pcs(
             hist
         );
     }
-    let p_g = pack_bits(&g_bits);
+    // [scale-memory] p_g == g (the packed build IS pack_bits of the byte
+    // table); no repack copy, no byte table.
     crate::c3::tmark("pcs:pack");
     crate::c3::rmark("pcs:pack");
     if l < PACK_VARS + 1 {
         return Err(format!("packed table too small for ring switch (l={l})"));
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
-    let (cm_g, matrix) = mpcs::commit::commit(&p_g, &params);
+    let (cm_g, matrix) = mpcs::commit::commit(&g, &params);
     crate::c3::tmark("pcs:commit");
     crate::c3::rmark("pcs:commit");
     // Statement absorb (F256 framing: 32-byte lo||hi per field, D6).
@@ -528,15 +557,15 @@ pub fn prove_pcs(
         }
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
-    let batch = mosaic_prove_batch(ts, &ml, &g_bits, &claims);
+    let batch = mosaic_prove_batch_packed(ts, &ml, &g, &claims);
     crate::c3::tmark("pcs:batch");
     crate::c3::rmark("pcs:batch");
     let (rs, r_eval, v_eval) =
-        prove_ringswitch_with_eval(ts, &g_bits, &batch.r_G, batch.v_G);
-    drop(g_bits); // ringswitch was the last consumer of the bit table
+        prove_ringswitch_with_eval_packed(ts, &g, &batch.r_G, batch.v_G);
     crate::c3::tmark("pcs:ringswitch");
     crate::c3::rmark("pcs:ringswitch");
-    let mut prover = LigeritoProver::with_matrix(params, p_g, matrix);
+    // the packed G moves into the Ligerito prover as its table `t`
+    let mut prover = LigeritoProver::with_matrix(params, g, matrix);
     let lig = prover.open(ts, &r_eval, v_eval);
     Ok(PcsProof {
         cm_g,
