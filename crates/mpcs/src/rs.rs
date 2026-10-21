@@ -222,8 +222,9 @@ pub(crate) fn interp_subspace(vals: &[K]) -> Vec<K> {
 }
 
 /// Buffer-carrying core of `interp_subspace`: coeffs into `out` (same length
-/// as `vals`).
-fn interp_into(vals: &[K], out: &mut [K], scratch: &mut [K]) {
+/// as `vals`). Allocation-free: node-local storage comes from `scratch`
+/// (>= 2*vals.len()).
+pub(crate) fn interp_into(vals: &[K], out: &mut [K], scratch: &mut [K]) {
     let n = vals.len();
     debug_assert_eq!(out.len(), n);
     if n == 1 {
@@ -475,6 +476,37 @@ pub fn rs_extend_rate(vals: &[K], log_inv_rate: u32) -> Vec<K> {
     // rs_extend_matches_naive_lagrange_eval).
     let coeffs = fft_interp(vals);
     eval_subspace(&coeffs, mu + log_inv_rate)
+}
+
+/// Buffer-carrying `rs_extend_rate` for callers that extend many columns and
+/// reuse one set of scratch buffers (the encoder's per-thread working set):
+/// writes the 2^{mu+log_inv_rate} codeword directly into `out`
+/// (mu = log2(vals.len())), never allocating. `interp_buf` (>= n) and
+/// `interp_scratch` (>= 2n) carry the interpolation; `eval_scratch`
+/// (>= (2*log_inv_rate + 4)*n) carries the domain-extended evaluation.
+/// Buffer contents on entry are arbitrary; identical inputs give identical
+/// `out` for any buffer history — the same cores `rs_extend_rate` runs.
+pub(crate) fn rs_extend_rate_into(
+    vals: &[K],
+    log_inv_rate: u32,
+    out: &mut [K],
+    interp_buf: &mut [K],
+    interp_scratch: &mut [K],
+    eval_scratch: &mut [K],
+) {
+    let mu = vals.len().trailing_zeros();
+    let n = vals.len();
+    debug_assert_eq!(out.len(), n << log_inv_rate);
+    debug_assert!(interp_buf.len() >= n);
+    debug_assert!(interp_scratch.len() >= 2 * n);
+    debug_assert!(eval_scratch.len() >= (2 * log_inv_rate as usize + 4) * n);
+    interp_into(vals, &mut interp_buf[..n], &mut interp_scratch[..2 * n]);
+    eval_into(
+        &interp_buf[..n],
+        mu + log_inv_rate,
+        out,
+        &mut eval_scratch[..(2 * log_inv_rate as usize + 4) * n],
+    );
 }
 
 /// Rate-1/4 RS extension (rs_extend_rate with log_inv_rate = 2).
@@ -746,6 +778,47 @@ mod tests {
                     }
                     assert_eq!(ext[j], acc, "e={e} mu={mu} j={j}");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn rs_extend_rate_into_matches_allocating_path_with_dirty_buffers() {
+        // [enc-buffers] The encoder's hoisted-buffer path must return exactly
+        // what rs_extend_rate returns, regardless of prior buffer contents
+        // (scratch is write-before-read) and across reuse (second call over
+        // the same buffers) and log_inv_rate 2..=4.
+        let mut s = 0xC0FFEEu64;
+        for &e in [2u32, 3, 4].iter() {
+            for &mu in [4u32, 6, 8].iter() {
+                let n = 1usize << mu;
+                let msg: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                let want = rs_extend_rate(&msg, e);
+                let mut out = vec![K::ZERO; n << e];
+                let mut interp_buf = vec![rand_k(&mut s); n];
+                let mut interp_scratch = vec![rand_k(&mut s); 2 * n];
+                let mut eval_scratch = vec![rand_k(&mut s); (2 * e as usize + 4) * n];
+                rs_extend_rate_into(
+                    &msg,
+                    e,
+                    &mut out,
+                    &mut interp_buf,
+                    &mut interp_scratch,
+                    &mut eval_scratch,
+                );
+                assert_eq!(out, want, "e={e} mu={mu}");
+                // reuse the same buffers for a different message
+                let msg2: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                let want2 = rs_extend_rate(&msg2, e);
+                rs_extend_rate_into(
+                    &msg2,
+                    e,
+                    &mut out,
+                    &mut interp_buf,
+                    &mut interp_scratch,
+                    &mut eval_scratch,
+                );
+                assert_eq!(out, want2, "reuse e={e} mu={mu}");
             }
         }
     }

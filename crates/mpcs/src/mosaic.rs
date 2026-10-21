@@ -858,38 +858,90 @@ fn blockwise_batch(
                                     }
                                 }
                                 let hv = ef.hi[h];
+                                // [w2-hfac] factor the constant hv OUT of the
+                                // p-sum (char-2 distributivity): hv*(x^y) =
+                                // hv*x ^ hv*y, so kp products collapse to
+                                // kp eqk[p]*acc + ONE hv*(sum) per side —
+                                // the same product multiset, identical limbs.
+                                let (mut s0, mut s1) = ((0u128, 0u128), (0u128, 0u128));
                                 for p in 0..kp {
-                                    let nz0 = acc0[p].0 | acc0[p].1 != 0;
-                                    let nz1 = acc1[p].0 | acc1[p].1 != 0;
-                                    if nz0 | nz1 {
-                                        let eh = eqk[p].mul(hv);
-                                        if nz0 {
-                                            let c = eh.mul(F256 { lo: mfield::K(acc0[p].0), hi: mfield::K(acc0[p].1) });
-                                            t0.0 ^= c.lo.0;
-                                            t0.1 ^= c.hi.0;
-                                        }
-                                        if nz1 {
-                                            let c = eh.mul(F256 { lo: mfield::K(acc1[p].0), hi: mfield::K(acc1[p].1) });
-                                            t1.0 ^= c.lo.0;
-                                            t1.1 ^= c.hi.0;
-                                        }
+                                    let eqp = eqk[p];
+                                    if acc0[p].0 | acc0[p].1 != 0 {
+                                        let c = eqp.mul(F256 { lo: mfield::K(acc0[p].0), hi: mfield::K(acc0[p].1) });
+                                        s0.0 ^= c.lo.0;
+                                        s0.1 ^= c.hi.0;
                                     }
+                                    if acc1[p].0 | acc1[p].1 != 0 {
+                                        let c = eqp.mul(F256 { lo: mfield::K(acc1[p].0), hi: mfield::K(acc1[p].1) });
+                                        s1.0 ^= c.lo.0;
+                                        s1.1 ^= c.hi.0;
+                                    }
+                                }
+                                if s0.0 | s0.1 != 0 {
+                                    let c = hv.mul(F256 { lo: mfield::K(s0.0), hi: mfield::K(s0.1) });
+                                    t0.0 ^= c.lo.0;
+                                    t0.1 ^= c.hi.0;
+                                }
+                                if s1.0 | s1.1 != 0 {
+                                    let c = hv.mul(F256 { lo: mfield::K(s1.0), hi: mfield::K(s1.1) });
+                                    t1.0 ^= c.lo.0;
+                                    t1.1 ^= c.hi.0;
                                 }
                             }
                         }
                     } else {
                         let tab = tabs[i].as_ref().expect("active table");
                         debug_assert_eq!(tab.len(), 2 * (1usize << (li - k - 1)));
-                        for j in jstart..jend {
-                            let a0 = tab[2 * j];
-                            let a1 = tab[2 * j + 1];
-                            let e = ef.at(j);
-                            let p0 = a0.mul(e);
-                            let p1 = a1.mul(e);
-                            t0.0 ^= p0.lo.0;
-                            t0.1 ^= p0.hi.0;
-                            t1.0 ^= p1.lo.0;
-                            t1.1 ^= p1.hi.0;
+                        if ef.hi.len() == 1 {
+                            for j in jstart..jend {
+                                let a0 = tab[2 * j];
+                                let a1 = tab[2 * j + 1];
+                                let e = ef.lo[j];
+                                let p0 = a0.mul(e);
+                                let p1 = a1.mul(e);
+                                t0.0 ^= p0.lo.0;
+                                t0.1 ^= p0.hi.0;
+                                t1.0 ^= p1.lo.0;
+                                t1.1 ^= p1.hi.0;
+                            }
+                        } else {
+                            // [w2-hfac] h-factorized tab rounds: hi[j>>t] is
+                            // constant per 2^t block of pair positions, so
+                            // t0 = XOR_h hi[h] * (XOR_l tab[2j]*lo[l]) — two
+                            // muls per pair plus one flush per block instead
+                            // of three per pair (ef.at's hi product per j).
+                            // Same product multiset regrouped by char-2
+                            // distributivity; XOR is order-free.
+                            let t = ef.t;
+                            let lt = 1usize << t;
+                            debug_assert!(t <= 19 && jstart % lt == 0 && jend % lt == 0);
+                            for h in (jstart >> t)..(jend >> t) {
+                                let (mut a0, mut a1) = ((0u128, 0u128), (0u128, 0u128));
+                                for l in 0..lt {
+                                    let e = ef.lo[l];
+                                    if e.lo.0 == 0 && e.hi.0 == 0 {
+                                        continue;
+                                    }
+                                    let j = (h << t) + l;
+                                    let p0 = tab[2 * j].mul(e);
+                                    let p1 = tab[2 * j + 1].mul(e);
+                                    a0.0 ^= p0.lo.0;
+                                    a0.1 ^= p0.hi.0;
+                                    a1.0 ^= p1.lo.0;
+                                    a1.1 ^= p1.hi.0;
+                                }
+                                let hv = ef.hi[h];
+                                if a0.0 | a0.1 != 0 {
+                                    let c = hv.mul(F256 { lo: mfield::K(a0.0), hi: mfield::K(a0.1) });
+                                    t0.0 ^= c.lo.0;
+                                    t0.1 ^= c.hi.0;
+                                }
+                                if a1.0 | a1.1 != 0 {
+                                    let c = hv.mul(F256 { lo: mfield::K(a1.0), hi: mfield::K(a1.1) });
+                                    t1.0 ^= c.lo.0;
+                                    t1.1 ^= c.hi.0;
+                                }
+                            }
                         }
                     }
                     let t2 = (t0.0 ^ t1.0, t0.1 ^ t1.1);

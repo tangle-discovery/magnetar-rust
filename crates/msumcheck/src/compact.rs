@@ -160,31 +160,115 @@ impl From<CFactor> for EF {
 /// Sorted support of a byte table (capped: `None` past [`SUP_CAP`] or
 /// when a quarter of the table is nonzero — either way a dense fold is
 /// the better representation). 0/1 weights.
-fn support_bytes(src: &[u8]) -> Option<Vec<(u64, F256)>> {
-    let mut sup = Vec::new();
+/// [w2-par] Large tables scan in fixed-boundary chunks on scoped threads
+/// and concatenate (chunks cover ascending index ranges, so the result is
+/// the same sorted list the serial scan produces, and the cap decision
+/// uses exact counts: a chunk stops collecting past SUP_CAP+1 — any chunk
+/// reaching that already proves the total exceeds SUP_CAP — so Some/None
+/// and the list are byte-identical for any thread count.
+fn support_bytes(src: &[u8], threads: usize) -> Option<Vec<(u64, F256)>> {
     let dense_cut = src.len() / 4;
-    for (i, &b) in src.iter().enumerate() {
-        if b & 1 == 1 {
-            sup.push((i as u64, F256::ONE));
-            if sup.len() > SUP_CAP || sup.len() > dense_cut {
-                return None;
+    if src.len() < (1 << 20) || threads <= 1 {
+        let mut sup = Vec::new();
+        for (i, &b) in src.iter().enumerate() {
+            if b & 1 == 1 {
+                sup.push((i as u64, F256::ONE));
+                if sup.len() > SUP_CAP || sup.len() > dense_cut {
+                    return None;
+                }
             }
         }
+        return Some(sup);
+    }
+    let n = src.len();
+    let nchunks = threads.min(n);
+    let clen = n.div_ceil(nchunks);
+    let mut chunks: Vec<Option<Vec<(u64, F256)>>> = Vec::with_capacity(nchunks);
+    std::thread::scope(|s| {
+        let mut handles = Vec::new();
+        for c in 0..nchunks {
+            let start = c * clen;
+            let end = ((c + 1) * clen).min(n);
+            handles.push(s.spawn(move || {
+                let mut sup = Vec::new();
+                if start < end {
+                    for (i, &b) in src[start..end].iter().enumerate() {
+                        if b & 1 == 1 {
+                            if sup.len() > SUP_CAP {
+                                break; // total > SUP_CAP regardless of the rest
+                            }
+                            sup.push(((start + i) as u64, F256::ONE));
+                        }
+                    }
+                }
+                sup
+            }));
+        }
+        for h in handles {
+            chunks.push(Some(h.join().expect("support scan worker panicked")));
+        }
+    });
+    let total: usize = chunks.iter().map(|c| c.as_ref().map(|v| v.len()).unwrap_or(SUP_CAP + 1)).sum();
+    if total > SUP_CAP || total > dense_cut {
+        return None;
+    }
+    let mut sup = Vec::with_capacity(total);
+    for c in chunks {
+        sup.append(&mut c.expect("chunk proved dense but total says sparse"));
     }
     Some(sup)
 }
 
 /// Sorted support of an F256 table (same cap policy as [`support_bytes`]).
-fn support_dense(src: &[F256]) -> Option<Vec<(u64, F256)>> {
-    let mut sup = Vec::new();
+fn support_dense(src: &[F256], threads: usize) -> Option<Vec<(u64, F256)>> {
     let dense_cut = src.len() / 4;
-    for (i, &v) in src.iter().enumerate() {
-        if !v.is_zero() {
-            sup.push((i as u64, v));
-            if sup.len() > SUP_CAP || sup.len() > dense_cut {
-                return None;
+    if src.len() < (1 << 18) || threads <= 1 {
+        let mut sup = Vec::new();
+        for (i, &v) in src.iter().enumerate() {
+            if !v.is_zero() {
+                sup.push((i as u64, v));
+                if sup.len() > SUP_CAP || sup.len() > dense_cut {
+                    return None;
+                }
             }
         }
+        return Some(sup);
+    }
+    let n = src.len();
+    let nchunks = threads.min(n);
+    let clen = n.div_ceil(nchunks);
+    let mut chunks: Vec<Vec<(u64, F256)>> = Vec::with_capacity(nchunks);
+    std::thread::scope(|s| {
+        let mut handles = Vec::new();
+        for c in 0..nchunks {
+            let start = c * clen;
+            let end = ((c + 1) * clen).min(n);
+            handles.push(s.spawn(move || {
+                let mut sup = Vec::new();
+                if start < end {
+                    for (i, &v) in src[start..end].iter().enumerate() {
+                        if !v.is_zero() {
+                            if sup.len() > SUP_CAP {
+                                break;
+                            }
+                            sup.push(((start + i) as u64, v));
+                        }
+                    }
+                }
+                sup
+            }));
+        }
+        for h in handles {
+            chunks.push(h.join().expect("support scan worker panicked"));
+        }
+    });
+    let total: usize = chunks.iter().map(|v| v.len()).sum();
+    if total > SUP_CAP || total > dense_cut {
+        return None;
+    }
+    let mut sup = Vec::with_capacity(total);
+    for mut c in chunks {
+        sup.append(&mut c);
     }
     Some(sup)
 }
@@ -317,16 +401,16 @@ impl EF {
 
     /// Compute and cache this factor's support (no-op when already known
     /// or not table-backed). Driver selection reads the cache afterwards.
-    fn prepare_support(&mut self) {
+    fn prepare_support(&mut self, threads: usize) {
         match self {
             EF::Dense { src, sup, .. } => {
                 if sup.is_none() {
-                    *sup = support_dense(src);
+                    *sup = support_dense(src, threads);
                 }
             }
             EF::Byte { src, sup, .. } => {
                 if sup.is_none() {
-                    *sup = support_bytes(src);
+                    *sup = support_bytes(src, threads);
                 }
             }
             _ => {}
@@ -346,7 +430,7 @@ impl EF {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     pos.remove(p);
                     if sup.is_none() {
-                        *sup = support_bytes(src);
+                        *sup = support_bytes(src, 1);
                     }
                     match sup.take() {
                         Some(s) => {
@@ -728,7 +812,7 @@ pub fn prove_compact(
         // cache every table's support once (scans abort at the cap, so
         // dense tables are cheap to reject)
         for ef in pool.iter_mut() {
-            ef.prepare_support();
+            ef.prepare_support(nthreads.max(1));
         }
         // ---- driver selection: cheapest (support × free-vars) sparse factor ----
         // plans[pi] = Some(driver pool idx) → enumerate support × free;
@@ -768,10 +852,6 @@ pub fn prove_compact(
         for (pi, plan) in plans.iter().enumerate() {
             let Some(drv) = plan else { continue };
             let dpos: Vec<usize> = pool[*drv].pos().to_vec();
-            let mut views: Vec<FactorView> = prods[pi]
-                .iter()
-                .map(|&fi| FactorView::new(&pool[fi], r))
-                .collect();
             let sup: Vec<(u64, F256)> = match &pool[*drv] {
                 EF::Dense { sup: Some(s), .. }
                 | EF::Byte { sup: Some(s), .. }
@@ -811,38 +891,96 @@ pub fn prove_compact(
                 .map(|v| v - r - 1)
                 .collect();
             let nfree = free_pos.len();
-            let d = views.len();
-            for &sidx in proj.iter() {
+            let d = prods[pi].len();
+            // [w2-par] flattened (sidx, fb) iteration space with fixed-
+            // boundary chunks and per-chunk accumulators XOR-combined.
+            // Every chunk runs exactly the serial loop's visits (same
+            // sidx order, same fb order), and char-2 additions commute,
+            // so the round coefficients are byte-identical for any
+            // thread count — the same contract the dense partials below
+            // already rely on.
+            let nfb = 1usize << nfree;
+            let total = (proj.len() as u64) * (nfb as u64);
+            let run_item = |sidx: u64,
+                            fb: usize,
+                            views: &mut [FactorView],
+                            ch: &mut [F256]| {
                 let mut base = 0usize;
                 for (k2, &off) in dscat.iter().enumerate() {
                     if (sidx >> k2) & 1 == 1 {
                         base |= 1usize << off;
                     }
                 }
-                for fb in 0..(1usize << nfree) {
-                    let mut i = base;
-                    for (k, &off) in free_pos.iter().enumerate() {
-                        if (fb >> k) & 1 == 1 {
-                            i |= 1usize << off;
+                let mut i = base;
+                for (k, &off) in free_pos.iter().enumerate() {
+                    if (fb >> k) & 1 == 1 {
+                        i |= 1usize << off;
+                    }
+                }
+                let e0 = i << 1;
+                let e1 = e0 | 1;
+                let mut u = [F256::ZERO; 5];
+                let mut v = [F256::ZERO; 5];
+                let mut dead = false;
+                for k in 0..d {
+                    u[k] = views[k].eval(e0);
+                    v[k] = views[k].eval(e1);
+                    if u[k].is_zero() && v[k].is_zero() {
+                        dead = true;
+                        break;
+                    }
+                }
+                if !dead {
+                    accum_product(ch, &tt, &u, &v, d);
+                }
+            };
+            if nthreads > 1 && total >= 4096 && total <= (1u64 << 32) {
+                let nitems = total as usize;
+                let nchunks = nthreads.min(nitems);
+                let clen = nitems.div_ceil(nchunks);
+                let mut spart = vec![F256::ZERO; (deg + 1) * nchunks];
+                {
+                    let pool = &pool;
+                    let prods = &prods;
+                    let proj = &proj[..];
+                    let blocks: Vec<&mut [F256]> = spart.chunks_mut(deg + 1).collect();
+                    std::thread::scope(|s| {
+                        for (ci, ch) in blocks.into_iter().enumerate() {
+                            let run_item = &run_item;
+                            s.spawn(move || {
+                                let start = ci * clen;
+                                let end = ((ci + 1) * clen).min(nitems);
+                                if start >= end {
+                                    return;
+                                }
+                                // per-chunk views over the product's factors
+                                let mut views: Vec<FactorView> = prods[pi]
+                                    .iter()
+                                    .map(|&fi| FactorView::new(&pool[fi], r))
+                                    .collect();
+                                for flat in start..end {
+                                    let sidx = proj[flat >> nfree];
+                                    let fb = flat & (nfb - 1);
+                                    run_item(sidx, fb, &mut views, ch);
+                                }
+                            });
                         }
+                    });
+                }
+                for t in 0..=deg {
+                    for c in 0..nchunks {
+                        sp_evals[t] = sp_evals[t].add(spart[c * (deg + 1) + t]);
                     }
-                    let e0 = i << 1;
-                    let e1 = e0 | 1;
-                    let mut u = [F256::ZERO; 5];
-                    let mut v = [F256::ZERO; 5];
-                    let mut dead = false;
-                    for k in 0..d {
-                        u[k] = views[k].eval(e0);
-                        v[k] = views[k].eval(e1);
-                        if u[k].is_zero() && v[k].is_zero() {
-                            dead = true;
-                            break;
-                        }
+                }
+            } else {
+                let mut views: Vec<FactorView> = prods[pi]
+                    .iter()
+                    .map(|&fi| FactorView::new(&pool[fi], r))
+                    .collect();
+                for &sidx in proj.iter() {
+                    for fb in 0..nfb {
+                        run_item(sidx, fb, &mut views, &mut sp_evals);
                     }
-                    if dead {
-                        continue;
-                    }
-                    accum_product(&mut sp_evals, &tt, &u, &v, d);
                 }
             }
         }
