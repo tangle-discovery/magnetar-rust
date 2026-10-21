@@ -328,14 +328,25 @@ deterministic XOR-reduce in chunk order).
 
 ## 8. What remains, honestly
 
-1. The Lab gate's verdict on rc102: the public stages held (15/15
-   workloads, stage 5 of 6, no contract failure, tag published); the hidden
-   probes' verdict stays with the requester.
-2. Metrics at 2^20–2^22 against Tables 2/3 (the rc102 flag-sweep table is
-   §7; the flag sweep is flat because T is trace-driven): proving rate is
-   the main open hillclimb — trace-driven rate 0.09–0.76 k cycles/s vs the
-   paper's 7.2–8.7 M cycles/s at 2^22, and no guest yet fills a 2^20–2^22
-   trace; verify time 25–187 ms vs the paper's 11–13 ms.
+1. The Lab gate's verdict: rc102 AND rc103 passed the full check (stage 6
+   of 6, 15/15, "the pass is held", 2026-10-21); later releases must keep
+   passing.
+2. Paper-scale metrics (2^20–2^22) are MEASURED but memory-blocked: the
+   committed benchmark (scripts/bench-scale2.sh over guests/scale/, run per
+   tag; results in benches/scale/rc103-scale2/) shows every true-trace
+   2^20/2^21/2^22 prove is OOM-killed under this host's 16 GiB cgroup —
+   prover RSS grows ~2.00x per trace doubling (fib 5.71→11.41 GiB from
+   2^17→2^18, ~44 KiB per cycle vs the paper's ~1.5 KiB budget at 2^22).
+   Largest green points: fibonacci-scale 2^18 (316.0 s, 823,076 B proof)
+   and sha256-scale 2^17 (579.9 s, 956,672 B). Prove wall per doubling:
+   fib 2.40x (near-linear), sha 7.18x — the `shout` stage is the sha whale
+   (8.3 s at 2^16 → 423.8 s at 2^17, 70% of the whole prove). Proof bytes
+   stay nearly flat in T (+7.2%/+2.3% per doubling) — the polylog
+   signature the paper claims. At the largest green points we stand at
+   1.34–1.56x the paper's proof size, 34–142x its verify time, and
+   0.003–0.01% of its proving rate. Declared gap: `paper-scale-prover-memory`
+   (gaps.json); the memory diet is the standing program; verify time 25–187
+   ms vs the paper's 11–13 ms stays open with it.
 3. Library adoption (§10): measure mature crates against ours; vendor
    what wins; keep the offline build green and proofs byte-identical.
 4. aarch64: x86_64 has the PCLMULQDQ path; aarch64 currently falls to
