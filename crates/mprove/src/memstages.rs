@@ -439,6 +439,13 @@ fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
         let v: mfield::K = match cf {
             CFactor::Tab { src, pos } => mfield::K(src[gather(pos, e)].lo.0 as u128),
             CFactor::Tab8 { src, pos } => mfield::K(src[gather(pos, e)] as u128),
+            CFactor::Sparse8 { sup, pos } => {
+                let idx = gather(pos, e) as u64;
+                match sup.binary_search_by_key(&idx, |(i, _)| *i) {
+                    Ok(k) => mfield::K(sup[k].1.lo.0 as u128),
+                    Err(_) => mfield::K::ZERO,
+                }
+            }
             CFactor::Eq { pt, pos, scalar } => {
                 let mut v = mfield::K(scalar.lo.0 as u128);
                 for (k, &p) in pos.iter().enumerate() {
@@ -637,6 +644,18 @@ pub fn sc_prove(
                                 f.write_all(&k.0.to_le_bytes()).unwrap();
                             }
                             put_f256(&mut f, *offset);
+                        }
+                        msumcheck::CFactor::Sparse8 { sup, pos } => {
+                            f.write_all(&[5u8]).unwrap();
+                            put_u64(&mut f, sup.len() as u64);
+                            for (i, w) in sup.iter() {
+                                put_u64(&mut f, *i);
+                                put_f256(&mut f, *w);
+                            }
+                            put_u64(&mut f, pos.len() as u64);
+                            for p in pos.iter() {
+                                put_u64(&mut f, *p as u64);
+                            }
                         }
                         msumcheck::CFactor::Const { v } => {
                             f.write_all(&[4u8]).unwrap();
@@ -2278,6 +2297,8 @@ pub fn shout_witness_bits(
 }
 
 /// One-hot fetch placement: OHF(u, m) = 1 iff pc(u) == m.
+/// Dense form (t·2^a_rom bytes) — tests/harnesses only; the prover uses
+/// [`build_ohf_support`] (the t nonzeros, [w3-ohf]).
 pub fn build_ohf(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u8> {
     let t = 1usize << log_t as usize;
     let a = a_rom as usize;
@@ -2290,6 +2311,26 @@ pub fn build_ohf(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u8> {
         ohf[u + (m << log_t as usize)] = 1;
     }
     ohf
+}
+
+/// [w3-ohf] The OHF table's NONZERO support (sparse source): exactly one
+/// entry per u — own index u + (pc(u) << lt) — ascending. Same function
+/// values as [`build_ohf`]'s dense table at O(t log t) time and 8·t bytes,
+/// with no 2^a_rom factor anywhere (the dense table is the sha-scale
+/// shout breaker: 51x/doubling, 2^29 B at the 2^17 point).
+pub fn build_ohf_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u64> {
+    let t = 1usize << log_t as usize;
+    let a = a_rom as usize;
+    let mut sup = Vec::with_capacity(t);
+    for u in 0..t {
+        let mut m = 0usize;
+        for i in 0..a {
+            m |= (pc_bits[u + (i << log_t as usize)] as usize) << i;
+        }
+        sup.push((u + (m << log_t as usize)) as u64);
+    }
+    sup.sort_unstable();
+    sup
 }
 
 /// The shout stage proof: H1..H6 sumchecks + the ROM-opening claims are
@@ -2335,14 +2376,17 @@ impl ShoutStage {
     }
 }
 
-/// Prover: `fetch_bits`/`pc_bits` from [`shout_witness_bits`], `ohf` from
-/// [`build_ohf`], `rom_bits` = [`rom_bit_table`]. Returns (wire proof,
-/// mosaic claims, ROM-opening claims on rom_bits).
+/// Prover: `fetch_bits`/`pc_bits` from [`shout_witness_bits`], `ohf_sup`
+/// = the sparse one-hot support from [`build_ohf_support`] ([w3-ohf]: the
+/// dense t×2^a_rom table is never materialized — a single dense row stays
+/// derivable on demand from pc_bits, and the committed mosaic block is
+/// scattered from this same support), `rom_bits` = [`rom_bit_table`].
+/// Returns (wire proof, mosaic claims, ROM-opening claims on rom_bits).
 pub fn prove_shout(
     st: &ShoutStage,
     fetch_bits: &[u8],
     pc_bits: &[u8],
-    ohf: &[u8],
+    ohf_sup: &[u64],
     rom_bits: &[u8],
     fetch_code: u32,   // SegId::Fetch mosaic component code
     fetch_alloc_vars: usize,
@@ -2390,10 +2434,15 @@ pub fn prove_shout(
         })
         .collect();
 
-    // OHF as a shared lazy byte table (one Arc copy; H1/H2/H4 pool it by
-    // source identity and fold it as a 0/1 byte source — never expanded to
-    // a 2^cube F256 table).
-    let ohf8 = msumcheck::CFactor::tab8(ohf, pref(st.c_um()));
+    // OHF as a shared SPARSE source ([w3-ohf]): the t nonzero support
+    // entries, one Arc copy shared by H1/H2/H4 — the dense t×2^{a_rom}
+    // byte table is never built (the sha-scale trace breaker). The
+    // engine folds it as EF::Sparse (support-first); values identical to
+    // the materialized table's, pinned by sparse8_matches_tab8_onehot.
+    let ohf8 = msumcheck::CFactor::sparse8s(
+        std::sync::Arc::new(ohf_sup.iter().map(|&i| (i, F256::ONE)).collect()),
+        pref(st.c_um()),
+    );
 
     // H1 (u, m): OHF boolean + one-hot; eq over u.
     {
@@ -2554,7 +2603,13 @@ pub fn prove_shout(
             // Segment claims carry [col, u] points; the local tables are
             // u-low — reorder before evaluating.
             let (tab, alloc): (Vec<K>, usize) = if *code == AUX_OHF {
-                (ohf.iter().map(|&b| K(b as u128)).collect(), 0)
+                // [w3-ohf] dense-on-demand FROM THE SUPPORT (test scale
+                // only): same values the sparse source folds.
+                let mut tab = vec![K::ZERO; 1usize << (lt + la)];
+                for &i in ohf_sup {
+                    tab[i as usize] = K::ONE;
+                }
+                (tab, 0)
             } else if *code == pc_code {
                 (
                     pc_bits.iter().map(|&b| K(b as u128)).collect(),
@@ -2854,7 +2909,17 @@ mod shout_tests {
         let width = mvm::rom::RomRow::width_bits(a_rom) as u32;
         let st = ShoutStage::new(log_t, a_rom, width);
         let (fetch_bits, pc_bits) = shout_witness_bits(&w_bits, a_rom, log_t, pc_base, fetch_base);
-        let ohf = build_ohf(&pc_bits, a_rom, log_t);
+        // [w3-ohf] sparse source; the dense form is kept only as the
+        // cross-check that the support IS the one-hot table.
+        let ohf_sup = build_ohf_support(&pc_bits, a_rom, log_t);
+        {
+            let dense = build_ohf(&pc_bits, a_rom, log_t);
+            for (i, &b) in dense.iter().enumerate() {
+                let in_sup = ohf_sup.binary_search(&(i as u64)).is_ok();
+                assert_eq!(b & 1, in_sup as u8, "support != dense at {i}");
+            }
+            assert_eq!(ohf_sup.len(), 1usize << log_t as usize, "one entry per u");
+        }
         let rom_bits = rom_bit_table(&rom);
         let fetch_code = marith::layout::SegId::Fetch.code();
         let pc_code = marith::layout::SegId::Pc.code();
@@ -2896,7 +2961,7 @@ mod shout_tests {
         let mut ts = Transcript::new("magnetar-m3-shout");
         let t0 = std::time::Instant::now();
         let (proof, claims_p, rom_claims_p) = prove_shout(
-            &st, &fetch_bits, &pc_bits, &ohf, &rom_bits, fetch_code, fetch_alloc, pc_code, pc_alloc, &mut ts,
+            &st, &fetch_bits, &pc_bits, &ohf_sup, &rom_bits, fetch_code, fetch_alloc, pc_code, pc_alloc, &mut ts,
         )
         .expect("prove_shout");
         let t_prove = t0.elapsed();

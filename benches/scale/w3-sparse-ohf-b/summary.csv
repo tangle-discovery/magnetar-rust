@@ -1,0 +1,2 @@
+guest,point_log2t,log2T_actual,prove_wall_s,prove_peak_rss_gib,proof_bytes,verify_wall_ms,cycles_per_s,outcome,retired,cycles_per_s_retired
+sha256-scale,16,16,89.413,3.219,935120,206,733,ok,61697,690

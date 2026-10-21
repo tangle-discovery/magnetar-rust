@@ -69,6 +69,15 @@ pub enum CFactor {
     /// materialize F256 only at their first bind (and then only half
     /// size). Values are identical to `Tab` of the embedded bytes.
     Tab8 { src: Arc<Vec<u8>>, pos: Vec<usize> },
+    /// Directly-sparse 0/1 source (the [w3-ohf] seam): the caller hands
+    /// in the table's NONZERO support (own index, weight), ascending,
+    /// instead of a dense byte table — the one-hot fetch factor is t
+    /// nonzeros of a t·2^a_rom table, so the dense form is never built.
+    /// Values are identical to `Tab8` of the materialized table; the
+    /// support is NOT subject to [`SUP_CAP`] (that cap governs support
+    /// TRACKING of dense tables only — a directly-sparse factor is a
+    /// driver by construction, whatever its size).
+    Sparse8 { sup: Arc<Vec<(u64, F256)>>, pos: Vec<usize> },
     /// scalar · Π_k (1 + pt[k] + bit_{pos[k]}), coordinates absorbed into
     /// `scalar` as they bind.
     Eq { pt: Vec<K>, pos: Vec<usize>, scalar: F256 },
@@ -113,6 +122,24 @@ impl CFactor {
         CFactor::Tab8 { src, pos }
     }
 
+    /// A directly-sparse 0/1 table: 1 at each index of `idx`, 0 elsewhere,
+    /// own index bit k = cube variable `pos[k]`. `idx` need not be sorted
+    /// (the constructor sorts); duplicates are a caller error (folding
+    /// assumes distinct indices). The implied dense table has
+    /// `1 << pos.len()` entries.
+    pub fn sparse8(idx: Vec<u64>, pos: Vec<usize>) -> CFactor {
+        let mut sup: Vec<(u64, F256)> = idx.into_iter().map(|i| (i, F256::ONE)).collect();
+        sup.sort_unstable_by_key(|(i, _)| *i);
+        CFactor::Sparse8 { sup: Arc::new(sup), pos }
+    }
+
+    /// [`CFactor::sparse8`] over an already-shared support list (no copy).
+    /// The list MUST be ascending with distinct indices (the constructor
+    /// [`CFactor::sparse8`] produces exactly that).
+    pub fn sparse8s(sup: Arc<Vec<(u64, F256)>>, pos: Vec<usize>) -> CFactor {
+        CFactor::Sparse8 { sup, pos }
+    }
+
     /// eq(pt, ·) over the given ascending cube positions.
     pub fn eq(pt: Vec<K>, pos: Vec<usize>) -> CFactor {
         CFactor::Eq { pt, pos, scalar: F256::ONE }
@@ -135,11 +162,14 @@ impl CFactor {
 
 /// Pooled mutable factor state. `sup` caches the nonzero support of the
 /// CURRENT table (own index space, ascending by index); `None` means
-/// unknown or too dense to track (never a driver candidate).
+/// unknown or too dense to track (never a driver candidate). The sparse
+/// state holds the support behind an Arc: the [w3-ohf] one-hot factor is
+/// handed in directly sparse (t entries, uncapped) and cloned into several
+/// sum-checks, so sharing must not copy 40·t bytes per pool entry.
 enum EF {
     Dense { src: Vec<F256>, pos: Vec<usize>, sup: Option<Vec<(u64, F256)>> },
     Byte { src: Arc<Vec<u8>>, pos: Vec<usize>, sup: Option<Vec<(u64, F256)>> },
-    Sparse { sup: Vec<(u64, F256)>, pos: Vec<usize> },
+    Sparse { sup: Arc<Vec<(u64, F256)>>, pos: Vec<usize> },
     Eq { pt: Vec<K>, pos: Vec<usize>, scalar: F256 },
     Bits { pos: Vec<usize>, weights: Vec<K>, offset: F256 },
     Const { v: F256 },
@@ -150,6 +180,7 @@ impl From<CFactor> for EF {
         match f {
             CFactor::Tab { src, pos } => EF::Dense { src: (*src).clone(), pos, sup: None },
             CFactor::Tab8 { src, pos } => EF::Byte { src, pos, sup: None },
+            CFactor::Sparse8 { sup, pos } => EF::Sparse { sup, pos },
             CFactor::Eq { pt, pos, scalar } => EF::Eq { pt, pos, scalar },
             CFactor::Bits { pos, weights, offset } => EF::Bits { pos, weights, offset },
             CFactor::Const { v } => EF::Const { v },
@@ -434,7 +465,10 @@ impl EF {
                     }
                     match sup.take() {
                         Some(s) => {
-                            *self = EF::Sparse { sup: fold_support(&s, p, c), pos: pos.clone() };
+                            *self = EF::Sparse {
+                                sup: Arc::new(fold_support(&s, p, c)),
+                                pos: pos.clone(),
+                            };
                         }
                         None => {
                             // dense: materialize the half-size F256 fold
@@ -467,7 +501,7 @@ impl EF {
             EF::Sparse { sup, pos } => {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     pos.remove(p);
-                    *sup = fold_support(sup, p, c);
+                    *sup = Arc::new(fold_support(sup, p, c));
                 }
             }
             EF::Eq { pt, pos, scalar } => {
@@ -739,6 +773,13 @@ pub fn prove_compact(
                     }
                     pos
                 }
+                CFactor::Sparse8 { sup, pos } => {
+                    // implied table len 2^pos.len(); indices must land in it
+                    if sup.iter().any(|(i, _)| *i as usize >= 1usize << pos.len()) {
+                        return Err(SumcheckError::BadShape);
+                    }
+                    pos
+                }
                 CFactor::Eq { pos, pt, .. } => {
                     if pt.len() != pos.len() {
                         return Err(SumcheckError::BadShape);
@@ -774,6 +815,9 @@ pub fn prove_compact(
                         }
                         CFactor::Tab8 { src, pos } => {
                             Some((Arc::as_ptr(src) as usize, src.len(), pos.clone()))
+                        }
+                        CFactor::Sparse8 { sup, pos } => {
+                            Some((Arc::as_ptr(sup) as usize, sup.len(), pos.clone()))
                         }
                         _ => None,
                     };
@@ -822,9 +866,8 @@ pub fn prove_compact(
             let mut best: Option<(u64, usize)> = None; // (cost, pool idx)
             for &fi in p {
                 let sup_len = match &pool[fi] {
-                    EF::Dense { sup: Some(s), .. }
-                    | EF::Byte { sup: Some(s), .. }
-                    | EF::Sparse { sup: s, .. } => s.len() as u64,
+                    EF::Dense { sup: Some(s), .. } | EF::Byte { sup: Some(s), .. } => s.len() as u64,
+                    EF::Sparse { sup: s, .. } => s.len() as u64,
                     _ => continue,
                 };
                 let pos_len = pool[fi].pos().len() as u64;
@@ -852,10 +895,14 @@ pub fn prove_compact(
         for (pi, plan) in plans.iter().enumerate() {
             let Some(drv) = plan else { continue };
             let dpos: Vec<usize> = pool[*drv].pos().to_vec();
-            let sup: Vec<(u64, F256)> = match &pool[*drv] {
-                EF::Dense { sup: Some(s), .. }
-                | EF::Byte { sup: Some(s), .. }
-                | EF::Sparse { sup: s, .. } => s.clone(),
+            // [w3-ohf] the plan holds the support behind an Arc: the
+            // directly-sparse one-hot factor is t entries (40 B each) and
+            // the plan only needs to read it — no per-round Vec copy.
+            let sup: Arc<Vec<(u64, F256)>> = match &pool[*drv] {
+                EF::Dense { sup: Some(s), .. } | EF::Byte { sup: Some(s), .. } => {
+                    Arc::new(s.clone())
+                }
+                EF::Sparse { sup: s, .. } => Arc::clone(s),
                 _ => unreachable!("driver selected without support"),
             };
             // Own-bit k of the driver's index sits at remaining-space
@@ -1382,6 +1429,87 @@ mod tests {
         }
     }
 
+    /// [w3-ohf] A DIRECTLY-SPARSE one-hot factor (Sparse8, the shout
+    /// stage's OHF shape: one nonzero per u-row over a (lt+la) cube) must
+    /// be bit-identical to Tab8 of the materialized dense table — round
+    /// polynomials, finals and the pooled/cloned-into-several-products
+    /// case — across thread counts. This pins the sparse-source seam the
+    /// shout engine now uses instead of build_ohf's t·2^a table.
+    #[test]
+    fn sparse8_matches_tab8_onehot() {
+        let mut s = 0x0BF5_2026u64;
+        // (17, 3): t = 2^17 > SUP_CAP — the Tab8 side is TOO SPARSE-DENSE
+        // to track (support tracking aborts at the cap, dense path runs)
+        // while Sparse8 drives uncapped: exactly the sha-2^17 geometry.
+        for (lt, la) in [(10usize, 4usize), (7usize, 5usize), (17usize, 3usize)] {
+            let cube = lt + la;
+            let t = 1usize << lt;
+            let pos: Vec<usize> = (0..cube).collect();
+            // one random pc per u — exactly the OHF witness shape
+            let pc: Vec<usize> = (0..t)
+                .map(|_| {
+                    s = s.wrapping_add(0x9E3779B97F4A7C15).wrapping_mul(0xc2b2ae3d27d4eb4f);
+                    ((s >> 33) as usize) % (1usize << la)
+                })
+                .collect();
+            let mut idx: Vec<u64> = pc
+                .iter()
+                .enumerate()
+                .map(|(u, &m)| (u + (m << lt)) as u64)
+                .collect();
+            idx.reverse(); // exercise the constructor's sort
+            let mut bytes = vec![0u8; t << la];
+            for (u, &m) in pc.iter().enumerate() {
+                bytes[u + (m << lt)] = 1;
+            }
+            let eqpt_u: Vec<K> = (0..lt).map(|_| rand_k(&mut s)).collect();
+            let eqpt_full: Vec<K> = (0..cube).map(|_| rand_k(&mut s)).collect();
+            let tab_u: Vec<K> = (0..t).map(|_| rand_k(&mut s)).collect();
+            let tab_m: Vec<K> = (0..(1usize << la)).map(|_| rand_k(&mut s)).collect();
+            let mk = |sparse: bool| -> Vec<Vec<CFactor>> {
+                let ohf = if sparse {
+                    CFactor::sparse8(idx.clone(), pos.clone())
+                } else {
+                    CFactor::tab8(&bytes, pos.clone())
+                };
+                vec![
+                    // H1 shape: [eq_u, ohf, ohf] and [eq_u, ohf]
+                    vec![
+                        CFactor::eq(eqpt_u.clone(), (0..lt).collect()),
+                        ohf.clone(),
+                        ohf.clone(),
+                    ],
+                    vec![CFactor::eq(eqpt_u.clone(), (0..lt).collect()), ohf.clone()],
+                    // H4 shape: [eq_full, ohf, fy(u)] + [eq_full, ohf, ry(m)]
+                    vec![
+                        CFactor::eq(eqpt_full.clone(), pos.clone()),
+                        ohf.clone(),
+                        CFactor::tab(tab_u.clone(), (0..lt).collect()),
+                    ],
+                    vec![
+                        CFactor::eq(eqpt_full.clone(), pos.clone()),
+                        ohf.clone(),
+                        CFactor::tab(tab_m.clone(), (lt..cube).collect()),
+                    ],
+                ]
+            };
+            for threads in [1usize, 3, 8] {
+                let mut ts1 = Ts;
+                let (r1, f1) = prove_compact(mk(false), cube, &mut ts1, 7, threads).unwrap();
+                let mut ts2 = Ts;
+                let (r2, f2) = prove_compact(mk(true), cube, &mut ts2, 7, threads).unwrap();
+                assert_eq!(
+                    r1, r2,
+                    "sparse8 rounds differ (lt={lt}, la={la}, threads={threads})"
+                );
+                assert_eq!(
+                    f1, f2,
+                    "sparse8 finals differ (lt={lt}, la={la}, threads={threads})"
+                );
+            }
+        }
+    }
+
     /// Tab8 (shared byte tables) must match Tab of the embedded bytes,
     /// including through binds (lazy materialization + support folds).
     #[test]
@@ -1446,6 +1574,13 @@ mod shape_tests {
                 CFactor::Tab { src, pos } => src[gather_ref(pos, e)],
                 CFactor::Tab8 { src, pos } => {
                     if src[gather_ref(pos, e)] & 1 == 1 { F256::ONE } else { F256::ZERO }
+                }
+                CFactor::Sparse8 { sup, pos } => {
+                    let idx = gather_ref(pos, e) as u64;
+                    match sup.binary_search_by_key(&idx, |(i, _)| *i) {
+                        Ok(k) => sup[k].1,
+                        Err(_) => F256::ZERO,
+                    }
                 }
                 CFactor::Eq { pt, pos, scalar } => {
                     let mut a = *scalar;

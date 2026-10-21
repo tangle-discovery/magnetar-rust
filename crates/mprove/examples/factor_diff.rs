@@ -84,6 +84,18 @@ fn load(path: &str) -> (usize, Vec<F256>, Vec<Vec<CFactor>>) {
                     let offset = rd_f256(&b, &mut o);
                     prod.push(CFactor::Bits { pos, weights, offset });
                 }
+                5 => {
+                    let n = rd_u64(&b, &mut o) as usize;
+                    let sup: Vec<(u64, F256)> = (0..n)
+                        .map(|_| {
+                            let i = rd_u64(&b, &mut o);
+                            (i, rd_f256(&b, &mut o))
+                        })
+                        .collect();
+                    let np2 = rd_u64(&b, &mut o) as usize;
+                    let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
+                    prod.push(CFactor::Sparse8 { sup: Arc::new(sup), pos });
+                }
                 _ => {
                     let v = rd_f256(&b, &mut o);
                     prod.push(CFactor::Const { v });
@@ -102,6 +114,13 @@ fn val(cf: &CFactor, e: usize) -> F256 {
         CFactor::Tab { src, pos } => src[gather(pos, e)],
         CFactor::Tab8 { src, pos } => {
             if src[gather(pos, e)] & 1 == 1 { F256::ONE } else { F256::ZERO }
+        }
+        CFactor::Sparse8 { sup, pos } => {
+            let idx = gather(pos, e) as u64;
+            match sup.binary_search_by_key(&idx, |(i, _)| *i) {
+                Ok(k) => sup[k].1,
+                Err(_) => F256::ZERO,
+            }
         }
         CFactor::Eq { pt, pos, scalar } => {
             let mut a = *scalar;
@@ -151,6 +170,9 @@ fn main() {
                 CFactor::Tab8 { src, pos } => {
                     let hot = src.iter().filter(|&&b| b & 1 == 1).count();
                     format!("Tab8(src:{} hot:{}, pos:{:?})", src.len(), hot, pos)
+                }
+                CFactor::Sparse8 { sup, pos } => {
+                    format!("Sparse8(sup:{}, pos:{:?})", sup.len(), pos)
                 }
                 CFactor::Bits { pos, .. } => format!("Bits(pos:{:?})", pos),
                 CFactor::Const { .. } => "Const".into(),

@@ -105,7 +105,7 @@ fn main() {
             pc_spec.base as usize,
             fetch_spec.base as usize,
         );
-        let ohf = mprove::memstages::build_ohf(&pcb, sys.a_rom, sys.log_t);
+        let ohf_sup = mprove::memstages::build_ohf_support(&pcb, sys.a_rom, sys.log_t);
         let rom = mvm::rom::Rom::build(&exp);
         let rom_bits = mprove::memstages::rom_bit_table(&rom);
         let width = mvm::rom::RomRow::width_bits(sys.a_rom) as u32;
@@ -115,7 +115,7 @@ fn main() {
             &st,
             &fb,
             &pcb,
-            &ohf,
+            &ohf_sup,
             &rom_bits,
             marith::layout::SegId::Fetch.code(),
             fetch_spec.alloc.trailing_zeros() as usize,

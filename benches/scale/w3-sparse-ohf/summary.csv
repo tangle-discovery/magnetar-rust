@@ -1,0 +1,7 @@
+guest,point_log2t,log2T_actual,prove_wall_s,prove_peak_rss_gib,proof_bytes,verify_wall_ms,cycles_per_s,outcome,retired,cycles_per_s_retired
+sha256-scale,16,16,89.638,3.228,935120,201,731,ok,61697,688
+sha256-scale,17,17,154.618,5.717,956672,553,848,ok,126587,819
+sha256-scale,18,18,325.237,11.430,1011600,704,806,ok,256367,788
+fibonacci-scale,19,0,230.504,13.421,0,0,0,oom_kill_sigkill,0,0
+sha256-scale,19,0,338.287,13.347,0,0,0,oom_kill_sigkill,0,0
+fibonacci-scale,18,18,294.816,10.533,823076,1557,889,ok,183372,622
