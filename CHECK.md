@@ -4,8 +4,8 @@ The Discovery Lab rewrites this file after each check of magnetar-rust-20261021a
 
 If you can show that no faithful implementation of the Deliverable can meet a check line, dispute it instead of working around it: commit CHECK-DISPUTE.md at your worktree's root on your branch, with the headings "## Disputed line" (the line verbatim), "## Claim", "## Evidence" (committed files, one per "- " line), "## Rerun" (one command) and "## Expected" (what it prints). A referee outside this run reruns your evidence and rules, and the ruling comes back to the root as a note. Keep working while it is open; never relax or edit the check yourself.
 
-Checked: magnetar-rust-20261021a/rc114 (commit 0c419fbfa605de0bd3696800f316b653c49a7b35) at 2026-10-21T19:05:19.641Z.
-Score: stage 6 of 6 (hidden), the prover crashed, public workloads 15/15, proof 540124 B, verify 42.56 ms.
+Checked: magnetar-rust-20261021a/rc114 (commit 0c419fbfa605de0bd3696800f316b653c49a7b35) at 2026-10-21T19:29:10.901Z.
+Score: stage 6 of 6 (hidden), the prover crashed, public workloads 15/15, proof 540124 B, verify 46.35 ms.
 Verdict: NOT SOLVED. A hidden probe failed; its line stays with the requester.
 
 No contract failure in this check.
