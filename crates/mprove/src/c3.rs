@@ -699,21 +699,25 @@ pub fn prove_c3_with_records(
     // aux tables for the mosaic: tape components + regs/ram comp tables.
     // Tables are MOVED (no clones): tt.bits and the stage aux fields are not
     // read after this point.
-    // [bit-sliced EQM routing, 2026-10-22] every tape component is a plain
-    // Bytes table — the WPJ one-hot slot (and its 2^(log_t+3+lq)-bit G
-    // block, scattered through ExtraTab::Ohf) is gone; the routing lives
-    // in the lq AUX_EQM+k components of log_len log_t+4 each.
     let lens = crate::memstages::tape_component_lens(sys.log_t, log_l2);
+    // [output-length crash fix, 2026-10-22] the WPJ slot scatters its
+    // one-hot SUPPORT through ExtraTab::Ohf — bit-identical to the dense
+    // Bytes scatter of the removed t*8*l2 table (quadratic in out_len).
+    let wpj_idx: Vec<u64> = tt.wpj_sup.iter().map(|(i, _)| *i).collect();
     let mut extra: Vec<(u32, crate::pcs::ExtraTab)> = std::mem::take(&mut tt.bits)
         .into_iter()
         .zip(lens.iter())
-        .map(|(b, (c, _log_len))| {
-            (
-                *c,
-                crate::pcs::ExtraTab::Bytes(
-                    std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
-                ),
-            )
+        .map(|(b, (c, log_len))| {
+            if *c == crate::memstages::AUX_WPJ {
+                (*c, crate::pcs::ExtraTab::Ohf { sup: wpj_idx.clone(), log_len: *log_len })
+            } else {
+                (
+                    *c,
+                    crate::pcs::ExtraTab::Bytes(
+                        std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
+                    ),
+                )
+            }
         })
         .collect();
     extra.push((

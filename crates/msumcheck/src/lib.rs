@@ -67,16 +67,6 @@ impl core::fmt::Display for SumcheckError {
 
 impl std::error::Error for SumcheckError {}
 
-/// Max factors per product (all factors multilinear, so this is also the
-/// max round-polynomial degree). [bit-sliced EQM routing, 2026-10-22] was
-/// 5; the tape S2n/S3n sum-checks cite lq eq-match factors in one product
-/// (docs/SOUNDNESS.md "TAPE BIT-SLICED EQM ROUTING" — worst case lq = 32
-/// by the ABI's k:5 slice width, +6 public factors → 38). The fold math
-/// is generic in the factor count: `deg` is dynamic (round polys deg+1),
-/// and the verifier takes max_deg as a parameter.
-pub const MAX_PRODUCT_FACTORS: usize = 40;
-
-
 /// Prover state: products of factor tables (embedded to F256), bound round
 /// by round.
 #[derive(Debug)]
@@ -97,9 +87,8 @@ fn validate_shape<T>(products: &[Vec<Vec<T>>]) -> Result<(), SumcheckError> {
         return Err(SumcheckError::BadShape);
     }
     for prod in products {
-        // 1..=MAX_PRODUCT_FACTORS factors per product: max_degree <=
-        // MAX_PRODUCT_FACTORS is the supported degree.
-        if prod.is_empty() || prod.len() > MAX_PRODUCT_FACTORS {
+        // 1..=5 factors per product: max_degree <= 5 is the supported degree.
+        if prod.is_empty() || prod.len() > 5 {
             return Err(SumcheckError::BadShape);
         }
         for f in prod {
@@ -130,7 +119,7 @@ impl SumcheckBuilder {
     pub fn new(products: Vec<Vec<Vec<K>>>) -> Self {
         match Self::try_new(products) {
             Ok(b) => b,
-            Err(_) => panic!("SumcheckBuilder::new: BadShape (products non-empty; 1..=MAX_PRODUCT_FACTORS factors each; all factor tables equal non-zero power-of-two length)"),
+            Err(_) => panic!("SumcheckBuilder::new: BadShape (products non-empty; 1..=5 factors each; all factor tables equal non-zero power-of-two length)"),
         }
     }
 
@@ -149,7 +138,7 @@ impl SumcheckBuilder {
     pub fn new256(products: Vec<Vec<Vec<F256>>>) -> Self {
         match Self::try_new256(products) {
             Ok(b) => b,
-            Err(_) => panic!("SumcheckBuilder::new256: BadShape (products non-empty; 1..=MAX_PRODUCT_FACTORS factors each; all factor tables equal non-zero power-of-two length)"),
+            Err(_) => panic!("SumcheckBuilder::new256: BadShape (products non-empty; 1..=5 factors each; all factor tables equal non-zero power-of-two length)"),
         }
     }
 
