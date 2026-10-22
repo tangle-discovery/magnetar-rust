@@ -90,6 +90,12 @@ pub enum CFactor {
     /// materialize F256 only at their first bind (and then only half
     /// size). Values are identical to `Tab` of the embedded bytes.
     Tab8 { src: Arc<Vec<u8>>, pos: Vec<usize> },
+    /// [scale-memory DIET#9] bit-packed twin of [`CFactor::Tab8`]: the
+    /// same 0/1 table one BIT per entry (1/8 the residency; the aux comp
+    /// tables at fib e21 were 8 GiB as bytes). Values are identical to
+    /// `Tab8` of the unpacked table for every index (pinned by
+    /// `tab8_packed_matches_flat`).
+    Tab8p { src: Arc<BitTab>, pos: Vec<usize> },
     /// Directly-sparse 0/1 source (the [w3-ohf] seam): the caller hands
     /// in the table's NONZERO support (own index, weight), ascending,
     /// instead of a dense byte table — the one-hot fetch factor is t
@@ -143,6 +149,11 @@ impl CFactor {
         CFactor::Tab8 { src, pos }
     }
 
+    /// [`CFactor::Tab8p`] over an already-shared packed table (no copy).
+    pub fn tab8p(src: Arc<BitTab>, pos: Vec<usize>) -> CFactor {
+        CFactor::Tab8p { src, pos }
+    }
+
     /// A directly-sparse 0/1 table: 1 at each index of `idx`, 0 elsewhere,
     /// own index bit k = cube variable `pos[k]`. `idx` need not be sorted
     /// (the constructor sorts); duplicates are a caller error (folding
@@ -181,6 +192,90 @@ impl CFactor {
 
 // ---------------- engine-side factor state ----------------
 
+/// [scale-memory DIET#9] a 0/1 table stored one BIT per entry (u128 words,
+/// bit i = `(words[i >> 7] >> (i & 127)) & 1`). The logical table length is
+/// `bits`. Values are identical to the byte-per-entry form.
+#[derive(Clone, Debug)]
+pub struct BitTab {
+    pub words: Vec<u128>,
+    pub bits: usize,
+}
+
+impl BitTab {
+    pub fn zeroed(bits: usize) -> Self {
+        BitTab { words: vec![0u128; bits.div_ceil(128)], bits }
+    }
+
+    #[inline]
+    pub fn len(&self) -> usize {
+        self.bits
+    }
+
+    #[inline]
+    pub fn is_empty(&self) -> bool {
+        self.bits == 0
+    }
+
+    #[inline]
+    pub fn bit(&self, i: usize) -> bool {
+        (self.words[i >> 7] >> (i & 127)) & 1 == 1
+    }
+
+    #[inline]
+    pub fn set_bit(&mut self, i: usize) {
+        self.words[i >> 7] |= 1u128 << (i & 127);
+    }
+
+    /// The byte-per-entry form (diagnostics/tests only).
+    pub fn to_bytes(&self) -> Vec<u8> {
+        (0..self.bits).map(|i| self.bit(i) as u8).collect()
+    }
+
+    /// Pack a 0/1 byte table (values masked to their low bit, exactly as
+    /// the byte factors read them).
+    pub fn from_bytes(src: &[u8]) -> Self {
+        let mut t = BitTab::zeroed(src.len());
+        for (i, &b) in src.iter().enumerate() {
+            if b & 1 == 1 {
+                t.set_bit(i);
+            }
+        }
+        t
+    }
+}
+
+/// Byte-table storage shared into an [`EF::Byte`] factor: flat bytes (the
+/// historical form) or [`BitTab`] packed bits. `bit(i)` and `len()` are the
+/// only accessors the engine uses, so both forms fold identically.
+#[derive(Clone)]
+pub enum ByteSrc {
+    Flat(Arc<Vec<u8>>),
+    Packed(Arc<BitTab>),
+}
+
+impl ByteSrc {
+    #[inline]
+    pub fn len(&self) -> usize {
+        match self {
+            ByteSrc::Flat(v) => v.len(),
+            ByteSrc::Packed(t) => t.bits,
+        }
+    }
+
+    #[inline]
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    #[inline]
+    pub fn bit(&self, i: usize) -> bool {
+        match self {
+            ByteSrc::Flat(v) => v[i] & 1 == 1,
+            ByteSrc::Packed(t) => t.bit(i),
+        }
+    }
+}
+
 /// Pooled mutable factor state. `sup` caches the nonzero support of the
 /// CURRENT table (own index space, ascending by index); `None` means
 /// unknown or too dense to track (never a driver candidate). The sparse
@@ -205,7 +300,7 @@ impl CFactor {
 enum EF {
     Dense { src: Vec<F256>, pos: Vec<usize>, sup: Option<Vec<(u64, F256)>> },
     Byte {
-        src: Arc<Vec<u8>>,
+        src: ByteSrc,
         pos: Vec<usize>,
         sup: Option<Vec<(u64, F256)>>,
         /// bound own-rank challenges (ascending rank), len m. Only used on
@@ -256,13 +351,83 @@ pub fn set_tab8_mat_cap(entries: usize) {
     TAB8_CAP_OVERRIDE.with(|c| c.set(entries));
 }
 
+/// [`support_bytes`] over either byte-table storage form. Same list, same
+/// Some/None decision for both forms (the packed scan mirrors the flat
+/// chunk boundaries exactly).
+fn support_src(src: &ByteSrc, threads: usize) -> Option<Vec<(u64, F256)>> {
+    match src {
+        ByteSrc::Flat(v) => support_bytes(v, threads),
+        ByteSrc::Packed(t) => support_packed(t, threads),
+    }
+}
+
+/// [`support_bytes`] for a packed table: identical chunking (ascending
+/// ranges, break at SUP_CAP per chunk, global total checks) so the list
+/// and the Some/None decision match the flat scan bit for bit.
+fn support_packed(tab: &BitTab, threads: usize) -> Option<Vec<(u64, F256)>> {
+    let dense_cut = tab.bits / 4;
+    if tab.bits < (1 << 20) || threads <= 1 {
+        let mut sup = Vec::new();
+        for i in 0..tab.bits {
+            if tab.bit(i) {
+                sup.push((i as u64, F256::ONE));
+                if sup.len() > SUP_CAP || sup.len() > dense_cut {
+                    return None;
+                }
+            }
+        }
+        return Some(sup);
+    }
+    let n = tab.bits;
+    let nchunks = threads.min(n);
+    let clen = n.div_ceil(nchunks);
+    let mut chunks: Vec<Option<Vec<(u64, F256)>>> = Vec::with_capacity(nchunks);
+    std::thread::scope(|s| {
+        let mut handles = Vec::new();
+        for c in 0..nchunks {
+            let start = c * clen;
+            let end = ((c + 1) * clen).min(n);
+            handles.push(s.spawn(move || {
+                let mut sup = Vec::new();
+                if start < end {
+                    for i in start..end {
+                        if tab.bit(i) {
+                            if sup.len() > SUP_CAP {
+                                break; // total > SUP_CAP regardless of the rest
+                            }
+                            sup.push((i as u64, F256::ONE));
+                        }
+                    }
+                }
+                sup
+            }));
+        }
+        for h in handles {
+            chunks.push(Some(h.join().expect("support scan worker panicked")));
+        }
+    });
+    let total: usize = chunks.iter().map(|c| c.as_ref().map(|v| v.len()).unwrap_or(SUP_CAP + 1)).sum();
+    if total > SUP_CAP || total > dense_cut {
+        return None;
+    }
+    let mut sup = Vec::with_capacity(total);
+    for c in chunks {
+        sup.append(&mut c.expect("chunk proved dense but total says sparse"));
+    }
+    Some(sup)
+}
+
 impl From<CFactor> for EF {
     fn from(f: CFactor) -> EF {
         match f {
             CFactor::Tab { src, pos } => EF::Dense { src: (*src).clone(), pos, sup: None },
             CFactor::Tab8 { src, pos } => {
                 let eager = !pos.is_sorted();
-                EF::Byte { src, pos, sup: None, bc: Vec::new(), eqk: vec![F256::ONE], eager }
+                EF::Byte { src: ByteSrc::Flat(src), pos, sup: None, bc: Vec::new(), eqk: vec![F256::ONE], eager }
+            }
+            CFactor::Tab8p { src, pos } => {
+                let eager = !pos.is_sorted();
+                EF::Byte { src: ByteSrc::Packed(src), pos, sup: None, bc: Vec::new(), eqk: vec![F256::ONE], eager }
             }
             CFactor::Sparse8 { sup, pos } => EF::Sparse { sup, pos },
             CFactor::Eq { pt, pos, scalar } => EF::Eq { pt, pos, scalar },
@@ -525,7 +690,7 @@ impl EF {
             }
             EF::Byte { src, sup, bc, .. } => {
                 if sup.is_none() && bc.is_empty() {
-                    *sup = support_bytes(src, threads);
+                    *sup = support_src(src, threads);
                 }
             }
             _ => {}
@@ -547,7 +712,7 @@ impl EF {
                     // support tracking only exists in the UNBOUND (rank-0)
                     // view; a pattern-bound factor is dense
                     if sup.is_none() && bc.is_empty() {
-                        *sup = support_bytes(src, 1);
+                        *sup = support_src(src, 1);
                     }
                     match sup.take() {
                         Some(s) => {
@@ -592,7 +757,7 @@ impl EF {
                                     let base = x << shift;
                                     let mut v = (0u128, 0u128);
                                     for (q, &w) in eqk.iter().enumerate() {
-                                        if src[base | q] & 1 == 1 {
+                                        if src.bit(base | q) {
                                             v.0 ^= w.lo.0;
                                             v.1 ^= w.hi.0;
                                         }
@@ -611,8 +776,8 @@ impl EF {
                             let mut folded_sup = Some(Vec::new());
                             for i in 0..n {
                                 if i & step == 0 {
-                                    let lo = if src[i] & 1 == 1 { F256::ONE } else { F256::ZERO };
-                                    let hi = if src[i | step] & 1 == 1 { F256::ONE } else { F256::ZERO };
+                                    let lo = if src.bit(i) { F256::ONE } else { F256::ZERO };
+                                    let hi = if src.bit(i | step) { F256::ONE } else { F256::ZERO };
                                     let v = lo.add(c.mul(lo.add(hi)));
                                     if let Some(s) = folded_sup.as_mut() {
                                         if !v.is_zero() {
@@ -666,7 +831,7 @@ impl EF {
             EF::Byte { src, bc, eqk, .. } => {
                 // bound pattern expansion at x = 0 (all own vars bound)
                 if bc.is_empty() {
-                    if src[0] & 1 == 1 {
+                    if src.bit(0) {
                         F256::ONE
                     } else {
                         F256::ZERO
@@ -674,7 +839,7 @@ impl EF {
                 } else {
                     let mut v = (0u128, 0u128);
                     for (q, &w) in eqk.iter().enumerate() {
-                        if src[q] & 1 == 1 {
+                        if src.bit(q) {
                             v.0 ^= w.lo.0;
                             v.1 ^= w.hi.0;
                         }
@@ -737,7 +902,7 @@ impl<'a> FactorView<'a> {
             EF::Byte { src, pos, bc, eqk, .. } => {
                 let x = self.gather(pos, e);
                 if bc.is_empty() {
-                    if src[x] & 1 == 1 {
+                    if src.bit(x) {
                         F256::ONE
                     } else {
                         F256::ZERO
@@ -750,7 +915,7 @@ impl<'a> FactorView<'a> {
                     let base = x << bc.len();
                     let mut v = (0u128, 0u128);
                     for (q, &w) in eqk.iter().enumerate() {
-                        if src[base | q] & 1 == 1 {
+                        if src.bit(base | q) {
                             v.0 ^= w.lo.0;
                             v.1 ^= w.hi.0;
                         }
@@ -956,6 +1121,12 @@ pub fn prove_compact_hinted(
                 }
                 pos
             }
+            CFactor::Tab8p { pos, src } => {
+                if src.bits != 1 << pos.len() {
+                    return Err(SumcheckError::BadShape);
+                }
+                pos
+            }
             CFactor::Sparse8 { sup, pos } => {
                 // implied table len 2^pos.len(); indices must land in it
                 if sup.iter().any(|(i, _)| *i as usize >= 1usize << pos.len()) {
@@ -999,6 +1170,7 @@ pub fn prove_compact_hinted(
         let key = match &f {
             CFactor::Tab { src, pos } => Some((Arc::as_ptr(src) as usize, src.len(), pos.clone())),
             CFactor::Tab8 { src, pos } => Some((Arc::as_ptr(src) as usize, src.len(), pos.clone())),
+            CFactor::Tab8p { src, pos } => Some((Arc::as_ptr(src) as usize, src.bits, pos.clone())),
             CFactor::Sparse8 { sup, pos } => Some((Arc::as_ptr(sup) as usize, sup.len(), pos.clone())),
             _ => None,
         };
@@ -1921,6 +2093,47 @@ mod tests {
         }
     }
 
+    /// [scale-memory DIET#9 pin] the bit-packed Tab8p twin must reproduce
+    /// the flat Tab8 rounds and finals BIT-IDENTICALLY — ascending pos
+    /// (lazy path, sparse and dense supports, through the materialization
+    /// cap) and scattered pos (eager path). BitTab::from_bytes/to_bytes
+    /// round-trip pinned alongside.
+    #[test]
+    fn tab8_packed_matches_flat() {
+        for cube in [10usize, 13] {
+            let pos: Vec<usize> = (0..cube).collect();
+            let bytes: Vec<u8> = (0..(1usize << cube))
+                .map(|i| ((i.wrapping_mul(40503) >> 9) & 1) as u8)
+                .collect();
+            let packed = Arc::new(BitTab::from_bytes(&bytes));
+            assert_eq!(packed.to_bytes(), bytes, "from_bytes/to_bytes round-trip");
+            assert_eq!(packed.bits, bytes.len());
+            let eqpt: Vec<K> = (0..cube).map(|i| K(0x9E3779B97F4A7C15u128.wrapping_mul(i as u128 + 13))).collect();
+            let mk = |f: CFactor| vec![vec![CFactor::eq(eqpt.clone(), (0..cube).collect()), f]];
+            let mut ts1 = Ts;
+            let (r1, f1) = prove_compact(mk(CFactor::tab8s(Arc::new(bytes.clone()), pos.clone())), cube, &mut ts1, 7, 3).unwrap();
+            let mut ts2 = Ts;
+            let (r2, f2) = prove_compact(mk(CFactor::tab8p(packed.clone(), pos)), cube, &mut ts2, 7, 3).unwrap();
+            assert_eq!(r1, r2, "tab8p rounds differ (cube={cube})");
+            assert_eq!(f1, f2, "tab8p finals differ (cube={cube})");
+        }
+        // scattered pos (eager half-size materialization path)
+        let cube = 12usize;
+        let pos: Vec<usize> = (0..6usize).chain([9usize]).collect();
+        let bytes: Vec<u8> = (0..(1usize << pos.len()))
+            .map(|i| ((i.wrapping_mul(2654435761) >> 7) & 1) as u8)
+            .collect();
+        let packed = Arc::new(BitTab::from_bytes(&bytes));
+        let eqpt: Vec<K> = (0..cube).map(|i| K(0x0123_4567_89ab_cdefu128.wrapping_add(i as u128))).collect();
+        let mk = |f: CFactor| vec![vec![CFactor::eq(eqpt.clone(), (0..cube).collect()), f]];
+        let mut ts1 = Ts;
+        let (r1, f1) = prove_compact(mk(CFactor::tab8s(Arc::new(bytes), pos.clone())), cube, &mut ts1, 7, 3).unwrap();
+        let mut ts2 = Ts;
+        let (r2, f2) = prove_compact(mk(CFactor::tab8p(packed, pos)), cube, &mut ts2, 7, 3).unwrap();
+        assert_eq!(r1, r2, "tab8p eager rounds differ");
+        assert_eq!(f1, f2, "tab8p eager finals differ");
+    }
+
     /// [tape EQM diet, 2026-10-22] External sparse-driver HINTS must
     /// reproduce the dense walk BIT-IDENTICALLY. The hint support must
     /// be PAIR-CLOSED: the walk visits support x free vars and omits a
@@ -2323,6 +2536,9 @@ mod shape_tests {
                 CFactor::Tab { src, pos } => src[gather_ref(pos, e)],
                 CFactor::Tab8 { src, pos } => {
                     if src[gather_ref(pos, e)] & 1 == 1 { F256::ONE } else { F256::ZERO }
+                }
+                CFactor::Tab8p { src, pos } => {
+                    if src.bit(gather_ref(pos, e)) { F256::ONE } else { F256::ZERO }
                 }
                 CFactor::Sparse8 { sup, pos } => {
                     let idx = gather_ref(pos, e) as u64;
