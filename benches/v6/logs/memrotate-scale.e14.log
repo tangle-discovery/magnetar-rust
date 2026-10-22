@@ -1,0 +1,2 @@
+== v6 memrotate-scale e14 (load-store-loop): retired=15832 (fresh input 42a698e9da49ed0e0b782a3fdb8af6de8fd020f38188250343f9e25775e1da26)
+v6: memrotate-scale e14 OK (retired=15832 out=8B prove=24.4s rss=1217MiB proof=703492B verify=152ms T=2^14)

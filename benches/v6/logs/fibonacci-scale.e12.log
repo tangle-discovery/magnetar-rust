@@ -1,0 +1,2 @@
+== v6 fibonacci-scale e12 (alu-loop): retired=3141 (fresh input 44ecd9c549d90a70fcf0e0cf1eb5e9728d93dd76e32501707dd2b39baca23c97)
+v6: fibonacci-scale e12 OK (retired=3141 out=8B prove=10.0s rss=544MiB proof=660092B verify=82ms T=2^12)
