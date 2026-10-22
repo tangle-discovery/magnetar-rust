@@ -1,0 +1,3 @@
+== v6 fibonacci-scale e18 (alu-loop): retired=183372 (fresh input 9c4562fefc03e11adbd8a4c4b834faef83f5990645984d89e691f026c04384b7)
+v6: fibonacci-scale e18 RAM-clear (no other RAM-heavy magnetar-prove); starting big prove
+v6: fibonacci-scale e18 OK (retired=183372 out=8B prove=172.3s rss=7622MiB proof=823076B verify=1149ms T=2^18)

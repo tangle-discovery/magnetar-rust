@@ -1,0 +1,3 @@
+== v6 branchy-scale e18 (branchy): retired=256636 (fresh input cd9c8447a4fdccbf2ab4250c7e53a7522636bc6113119fce4f561604b58f8d14)
+v6: branchy-scale e18 RAM-clear (no other RAM-heavy magnetar-prove); starting big prove
+v6: branchy-scale e18 OK (retired=256636 out=8B prove=179.2s rss=7634MiB proof=843380B verify=2514ms T=2^18)

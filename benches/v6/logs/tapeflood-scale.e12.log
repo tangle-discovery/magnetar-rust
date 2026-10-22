@@ -1,0 +1,2 @@
+== v6 tapeflood-scale e12 (output-heavy): retired=3997 (fresh input 3afc9b54c0d4b57f03fb63d39e273270c6ac15b3535256cceee27e5422b433a6)
+v6: tapeflood-scale e12 OK (retired=3997 out=2872B prove=13.2s rss=1393MiB proof=905536B verify=41ms T=2^12)

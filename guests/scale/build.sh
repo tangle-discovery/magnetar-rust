@@ -52,9 +52,9 @@ mkdir -p "$STAGE" guests/scale/bin
 echo "== building normalize + rvrun =="
 cargo build -p normalize --release --offline --locked
 
-compile_guest() { # src_dir out_elf iters
+compile_guest() { # src_dir out_elf iters  (extra rustc env via $GUEST_ENV)
   local SRC="$1" OUT="$2" ITERS="$3"
-  ( cd "$ROOT" && SCALE_ITERS="$ITERS" rustc --edition 2021 \
+  ( cd "$ROOT" && env ${GUEST_ENV:-} SCALE_ITERS="$ITERS" rustc --edition 2021 \
       -C opt-level=3 \
       -C target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb \
       -C panic=abort \
@@ -77,17 +77,36 @@ rv_cycles() { # elf -> prints retired cycles (stderr of rvrun)
 
 [ -f "$CALIB_CSV" ] || printf 'shape,log2t,iters,c0,c1,retired_rvrun,in_bucket\n' > "$CALIB_CSV"
 
-for SHAPE in $SHAPES; do
-  src="guests/scale/src/$SHAPE/main.rs"
-  [ -f "$src" ] || { echo "guests/scale: MISSING source $src" >&2; exit 1; }
-  # --- fresh two-point calibration (retired = c0 + c1 * ITERS) ---
+# tapeflood-scale (the OUTPUT-HEAVY battery shape): emitted words per class
+# — 8 B each at a measured 11.0 retired cycles/word (rvrun two-point fit,
+# 2026-10-22), so 2^12 -> 2864 B (lq 12 — the ABI caps class-2^12 output
+# at ~2.9 KiB: 8 B per 11 cycles means 4096 B cannot retire inside 2^12;
+# the honest max emission, disclosed in the battery results), 2^14 -> 8 KiB
+# (lq 13, the ruler's disclosed crash class), 2^16 -> 16 KiB (lq 14, the
+# known green ceiling row). Outputs > 32 KiB are OUT of scope (declared gap
+# tape-output-length-ceiling) and get no entry here.
+tapeflood_out_words() { # K -> words (empty = class not drawn)
+  case "$1" in
+    12) echo 358 ;;
+    13) echo 700 ;;
+    14) echo 1024 ;;
+    15) echo 1536 ;;
+    16) echo 2048 ;;
+    *) echo "" ;;
+  esac
+}
+
+GUEST_ENV=""
+
+calibrate_shape() { # -> C0/C1PIT (two-point fit at 64/192 iters)
   P1=64; P2=192
-  echo "== $SHAPE: calibrating (probes $P1/$P2 iterations) =="
+  echo "== $SHAPE: calibrating (probes $P1/$P2 iterations, env: ${GUEST_ENV:-none}) =="
   compile_guest "$src" "$STAGE/$SHAPE.probe1" "$P1"
   compile_guest "$src" "$STAGE/$SHAPE.probe2" "$P2"
-  C1=$(rv_cycles "$STAGE/$SHAPE.probe1.elf")
-  C2=$(rv_cycles "$STAGE/$SHAPE.probe2.elf")
-  read -r C0 C1PIT <<<$(python3 - "$C1" "$C2" "$P1" "$P2" <<'EOF'
+  local A B
+  A=$(rv_cycles "$STAGE/$SHAPE.probe1.elf")
+  B=$(rv_cycles "$STAGE/$SHAPE.probe2.elf")
+  read -r C0 C1PIT <<<$(python3 - "$A" "$B" "$P1" "$P2" <<'EOF'
 import sys
 c1, c2, p1, p2 = (int(x) for x in sys.argv[1:5])
 slope = (c2 - c1) / (p2 - p1)
@@ -95,10 +114,13 @@ inter = c1 - slope * p1
 print(int(inter), slope)
 EOF
 )
-  echo "   c0=$C0 c1=$C1PIT cycles/iter (rvrun probes: $C1 @ $P1, $C2 @ $P2)"
-  for K in $POINTS; do
-    # target ~98% of 2^K retired: safely inside the (2^(K-1), 2^K] bucket
-    ITERS=$(python3 - "$K" "$C0" "$C1PIT" <<'EOF'
+  echo "   c0=$C0 c1=$C1PIT cycles/iter (rvrun probes: $A @ $P1, $B @ $P2)"
+}
+
+build_point() { # SHAPE K CALIB_NAME -> compile + confirm in-bucket
+  local SHAPE="$1" K="$2" NAME="$3" ITERS RET IN
+  # target ~98% of 2^K retired: safely inside the (2^(K-1), 2^K] bucket
+  ITERS=$(python3 - "$K" "$C0" "$C1PIT" <<'EOF'
 import sys
 k, c0, c1 = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
 target = 0.98 * (2 ** k)
@@ -106,21 +128,46 @@ n = int((target - c0) / c1)
 print(max(1, n))
 EOF
 )
-    echo "== $SHAPE e$K: ITERS=$ITERS =="
-    compile_guest "$src" "guests/scale/bin/$SHAPE.e$K" "$ITERS"
-    RET=$(rv_cycles "guests/scale/bin/$SHAPE.e$K.elf")
-    IN=$(python3 - "$K" "$RET" <<'EOF'
+  echo "== $SHAPE e$K: ITERS=$ITERS ${GUEST_ENV:-}=="
+  compile_guest "$src" "guests/scale/bin/$SHAPE.e$K" "$ITERS"
+  RET=$(rv_cycles "guests/scale/bin/$SHAPE.e$K.elf")
+  IN=$(python3 - "$K" "$RET" <<'EOF'
 import sys
 k, ret = int(sys.argv[1]), int(sys.argv[2])
 print("yes" if 2**(k-1) < ret <= 2**k else "NO")
 EOF
 )
-    printf '%s,%s,%s,%s,%s,%s,%s\n' "$SHAPE" "$K" "$ITERS" "$C0" "$C1PIT" "$RET" "$IN" >> "$CALIB_CSV"
-    if [ "$IN" != "yes" ]; then
-      echo "guests/scale: $SHAPE e$K retired $RET NOT in (2^$((K-1)), 2^$K] — calibration drift" >&2
-      exit 1
-    fi
-    echo "   retired=$RET (bucket 2^$K: ok)"
+  printf '%s,%s,%s,%s,%s,%s,%s\n' "$NAME" "$K" "$ITERS" "$C0" "$C1PIT" "$RET" "$IN" >> "$CALIB_CSV"
+  if [ "$IN" != "yes" ]; then
+    echo "guests/scale: $SHAPE e$K retired $RET NOT in (2^$((K-1)), 2^$K] — calibration drift" >&2
+    exit 1
+  fi
+  echo "   retired=$RET (bucket 2^$K: ok)"
+}
+
+for SHAPE in $SHAPES; do
+  src="guests/scale/src/$SHAPE/main.rs"
+  [ -f "$src" ] || { echo "guests/scale: MISSING source $src" >&2; exit 1; }
+  if [ "$SHAPE" = "tapeflood-scale" ]; then
+    # OUTPUT-HEAVY: the emitted word count differs per class, so calibrate
+    # per (shape, class) point rather than once per shape.
+    for K in $POINTS; do
+      OW="$(tapeflood_out_words "$K")"
+      if [ -z "$OW" ]; then
+        echo "== tapeflood-scale: no output-size entry for 2^$K (out of scope) =="
+        continue
+      fi
+      GUEST_ENV="SCALE_OUT_WORDS=$OW"
+      calibrate_shape
+      build_point "$SHAPE" "$K" "tapeflood-scale-w$OW"
+      GUEST_ENV=""
+    done
+    continue
+  fi
+  # --- fresh two-point calibration (retired = c0 + c1 * ITERS) ---
+  calibrate_shape
+  for K in $POINTS; do
+    build_point "$SHAPE" "$K" "$SHAPE"
   done
 done
 
