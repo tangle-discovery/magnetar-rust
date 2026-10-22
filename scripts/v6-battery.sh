@@ -95,26 +95,38 @@ RVRUN="$BIN/rvrun"
 [ -x "$RVRUN" ] || { echo "v6-battery.sh: missing $RVRUN" >&2; exit 1; }
 
 # ---- shared-RAM discipline --------------------------------------------------
-# any_other_prove_running: scan /proc (ps is absent on this host) for a
-# magnetar-prove process that is not our own child (none is, when called).
-any_other_prove_running() {
-  local p c
+# any_big_prove_running: scan /proc (ps is absent on this host) for a
+# magnetar-prove whose RSS already exceeds 2 GiB (small guest proves peak
+# well under 1.5 GiB; a >6 GiB prove necessarily passes 2 GiB early). This
+# keeps the battery from serializing against tiny proves (e.g. its own wide
+# run) while still deferring to any RAM-heavy prove from any agent.
+any_big_prove_running() {
+  local p c rss dir
   for p in /proc/[0-9]*/cmdline; do
     c="$(tr '\0' ' ' < "$p" 2>/dev/null)" || continue
     case "$c" in
-      *magnetar-prove*) return 0 ;;
+      *magnetar-prove*)
+        dir="${p%/cmdline}"
+        rss="$(awk '/^VmRSS:/ {print $2}' "$dir/status" 2>/dev/null || echo 0)"
+        [ "${rss:-0}" -gt 2097152 ] && return 0
+        ;;
     esac
   done
   return 1
 }
 
-wait_proves_quiet() { # max_wait_s -> 0 quiet, 1 still busy
-  local MAXW="$1" T0=$(date +%s)
-  while any_other_prove_running; do
+wait_proves_quiet() { # max_wait_s -> 0 quiet (2 samples 15 s apart), 1 busy
+  local MAXW="$1" T0=$(date +%s) quiet=0
+  while :; do
+    if any_big_prove_running; then
+      quiet=0
+    else
+      quiet=$((quiet + 1))
+      [ "$quiet" -ge 2 ] && return 0
+    fi
     if [ $(( $(date +%s) - T0 )) -ge "$MAXW" ]; then return 1; fi
-    sleep 20
+    sleep 15
   done
-  return 0
 }
 
 # ---- per-point run ----------------------------------------------------------
@@ -217,7 +229,7 @@ EOF
     VW=$(( (T1 - T0) / 1000000 ))
     LOG2T="$(python3 -c "
 b=open('$RD/proof.bin','rb').read()
-print(int.from_bytes(b[8:12],'little') if b[:4]==b'MAGP' else 0")"
+print(int.from_bytes(b[8:12],'little') if b[:4]==b'MAGP' else 0)" || echo 0)"
     if [ "$VRC" -ne 0 ]; then
       OUTC="CRASH_verify_reject_rc_$VRC"; N_CRASH=$((N_CRASH+1))
       cp "$RD/vf.log" "$OUT/logs/$S.e$K.verify.crash.log" 2>/dev/null || true
