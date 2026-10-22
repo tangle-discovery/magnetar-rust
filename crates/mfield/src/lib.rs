@@ -433,3 +433,33 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod perf_probe {
+    use super::K;
+    #[test]
+    #[ignore]
+    fn mul_throughput() {
+        let mut a = K(0xDEAD_BEEF_CAFE_F00D_1234_5678_9ABC_DEF0u128);
+        let mut b = K(0x0F0E_0D0C_0B0A_0908_0706_0504_0302_0100u128);
+        let n = 10_000_000u64;
+        let t0 = std::time::Instant::now();
+        let mut acc = K::ZERO;
+        for i in 0..n {
+            acc = acc.add(a.mul(b));
+            a = a.add(K(1));
+            b = b.add(K(3));
+            if i % 7 == 0 {
+                a = a.mul(K(2));
+            }
+        }
+        let dt = t0.elapsed().as_secs_f64();
+        eprintln!(
+            "mfield mul: {} M muls in {:.3} s = {:.2} ns/mul (acc {:032x})",
+            n / 1_000_000,
+            dt,
+            dt / n as f64 * 1e9,
+            acc.0
+        );
+    }
+}
