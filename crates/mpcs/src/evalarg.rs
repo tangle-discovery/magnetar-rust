@@ -1180,6 +1180,7 @@ mod tests {
     /// for any encode thread count.
     #[test]
     fn streaming_open_proof_bytes_identical() {
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         for dims in [vec![(6, 6)], vec![(8, 6), (4, 4)], vec![(9, 6), (5, 4), (1, 4)]] {
             let params = LigeritoParams::new(dims.clone(), 24);
             let n = (params.dims[0].0 + params.dims[0].1) as usize;
@@ -1484,6 +1485,7 @@ mod tests {
 
     #[test]
     fn determinism_across_runs_and_threads() {
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let params = LigeritoParams::new(dims_for(10), 24);
         let n = 10usize;
         let mut s = 0x77u64;

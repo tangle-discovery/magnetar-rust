@@ -1346,6 +1346,7 @@ mod tests {
     #[test]
     fn blockwise_matches_materialized() {
         use crate::commit::set_encode_threads;
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut s = 0xB10C_5EED_u64;
         let mut done = 0;
         while done < 14 {
@@ -1434,6 +1435,7 @@ mod tests {
     #[test]
     fn blockwise_capped_tabs_match_eager() {
         use crate::commit::set_encode_threads;
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut s = 0x5EED_C0_u64;
         let comps = vec![8usize, 7, 5, 3, 0];
         let lay = MosaicLayout::with_log_len(&comps, 9).unwrap();
@@ -1511,6 +1513,7 @@ mod tests {
     #[test]
     fn blockwise_big_factorized_match_eager() {
         use crate::commit::set_encode_threads;
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut s = 0x5EED_B1_u64;
         let comps = vec![18usize, 12, 3];
         let lay = MosaicLayout::with_log_len(&comps, 20).unwrap();
@@ -1847,6 +1850,7 @@ mod tests {
     #[test]
     fn batch_and_ringswitch_deterministic_across_threads() {
         use crate::commit::set_encode_threads;
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let comps: Vec<usize> = vec![10, 10, 10, 10];
         let l = 12usize;
         let mut rng = 0xD11u64;

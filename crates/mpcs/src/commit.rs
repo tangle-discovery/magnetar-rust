@@ -86,7 +86,7 @@ fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
 }
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use crate::rs::rs_extend_rate_into;
+use crate::rs::{self, rs_extend_rate_into};
 
 /// Crate-visible RSS mark (this run's speed program): MAGNETAR_RSS=1 prints
 /// VmRSS/VmHWM at the call site; zero cost when unset. For profiling the
@@ -135,6 +135,13 @@ static ENCODE_THREADS: AtomicUsize = AtomicUsize::new(0);
 pub fn set_encode_threads(n: usize) {
     ENCODE_THREADS.store(n, Ordering::SeqCst);
 }
+
+/// [test-infra] ENCODE_THREADS is process-global and the default harness
+/// runs tests concurrently: tests that configure it (or assert on worker
+/// counts derived from it, e.g. rs's eval_subspace parallel-branch pin)
+/// must hold this lock so a neighboring test's override cannot leak in.
+#[cfg(test)]
+pub(crate) static ENCODE_THREADS_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 fn worker_count(items: usize) -> usize {
     let cfg = ENCODE_THREADS.load(Ordering::SeqCst);
@@ -506,15 +513,29 @@ impl EncodedMatrix {
         );
         let mut out = vec![vec![K::ZERO; n_cols]; queries.len()];
         let rows_total = self.rows_total;
-        let per_thread_k = 14 * col_len + rows_total; // scratch + codeword buffer
-        // [scale-memory] wave-budget parallelism: the encode's wave width is
-        // the honest cap for the re-extension too (each thread holds one
-        // codeword buffer + scratch)
+        // [scale-memory wall] outer x inner split, same policy as the
+        // streaming encode's wave: outer column threads, each extending
+        // with parallel-leaf eval threads; (outer x inner) under the thread
+        // budget and the whole set under the wave memory budget.
+        let per_col_k = 3 * col_len + rows_total; // interp buffers + codeword
+        let per_leaf_thread_k = 6 * col_len;
+        let t = auto_threads();
         let budget_k = enc_wave_budget() / 16;
-        let threads = worker_count(n_cols)
-            .min((budget_k / per_thread_k).max(1))
-            .min(n_cols)
-            .max(1);
+        let mut outer = 4usize;
+        let mut inner = 1usize;
+        'outer: for &w_try in [16usize, 12, 8, 4].iter() {
+            let w = w_try.min(n_cols);
+            let i_try = (t / w).max(1).min(8);
+            for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
+                let mem_k = w * per_col_k + w * i * per_leaf_thread_k;
+                if mem_k <= budget_k {
+                    outer = w;
+                    inner = i;
+                    break 'outer;
+                }
+            }
+        }
+        let threads = outer.min(n_cols).max(1);
         let chunk_cols = n_cols.div_ceil(threads);
         // Threads own COLUMN ranges (each re-extends its columns once) and
         // report (row t, column c, value) findings; the scatter into the
@@ -537,13 +558,14 @@ impl EncodedMatrix {
                             for (r, dst) in col.iter_mut().enumerate() {
                                 *dst = T[r * n_cols + c];
                             }
-                            rs_extend_rate_into(
+                            crate::rs::rs_extend_rate_into_par(
                                 &col,
                                 lir,
                                 &mut cw,
                                 &mut interp_buf,
                                 &mut interp_scratch,
                                 &mut eval_scratch,
+                                inner,
                             );
                             for (tq, &q) in queries.iter().enumerate() {
                                 slot.push((tq, c, cw[q]));
@@ -653,14 +675,37 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     // absorption still runs per 4-column group IN COLUMN ORDER, so the
     // per-leaf byte stream (and hence every digest/root/row) is identical
     // to the 4-column carousel for any wave width.
-    let per_col_k = rows_total + 14 * col_len;
+    // [scale-memory wall] outer x inner thread split: `wave` columns in
+    // flight (outer), each extending with `inner` parallel-leaf eval threads
+    // (rs_extend_rate_into_par), wave*inner <= the crate thread budget and
+    // the whole wave (codewords + scratch + per-leaf buffers) under
+    // MAGNETAR_ENC_WAVE_MB. The 4-column-outer sequential-eval wave was
+    // ~7x slower per column than the parallel-leaf eval (the wave-2 buffer
+    // diet had dropped eval_subspace's parallelism).
+    let per_col_k = rows_total + 3 * col_len; // codeword + interp buffers
+    let per_leaf_thread_k = 6 * col_len; // poly + shift tmp + eval scratch
+    let t = auto_threads();
     let wave_budget_k = enc_wave_budget() / 16;
-    let wave = (wave_budget_k / per_col_k.max(1))
-        .max(4)
-        .min(16)
-        .min(n_cols)
-        .next_multiple_of(4)
-        .min(n_cols);
+    // preference (measured at e18: 16x1 = 70.6s vs 4x4 = 113.8s commit —
+    // outer column threads scale better than inner leaf threads): LARGEST
+    // wave with inner 1 that fits the memory budget; inner rises only when
+    // the wave must shrink (e20: 8x1 -> falls back there)
+    let mut wave = 4usize;
+    let mut inner = 1usize;
+    'outer: for &w_try in [16usize, 12, 8, 4].iter() {
+        let w = w_try.min(n_cols);
+        let i_try = (t / w).max(1).min(8);
+        for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
+            let mem_k = w * per_col_k + w * i * per_leaf_thread_k;
+            if mem_k <= wave_budget_k {
+                wave = w;
+                inner = i;
+                break 'outer;
+            }
+        }
+    }
+    let wave = wave.min(n_cols);
+    let inner = inner.max(1);
     let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
     let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
     let extenders = wave;
@@ -677,9 +722,10 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     let n_waves = n_cols / wave;
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         eprintln!(
-            "[mpcs-timing] {:>24} wave={wave} of {n_cols} cols (per-col {} MiB)",
+            "[mpcs-timing] {:>24} wave={wave}x{inner} of {n_cols} cols (per-col {} MiB, per-leaf-thread {} MiB)",
             "enc:wave-geom",
-            per_col_k * 16 / (1 << 20)
+            per_col_k * 16 / (1 << 20),
+            per_leaf_thread_k * 16 / (1 << 20)
         );
     }
     let mut ext_us: u64 = 0;
@@ -704,7 +750,7 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
                         for (r, dst) in col.iter_mut().enumerate() {
                             *dst = T[r * n_cols + c];
                         }
-                        rs_extend_rate_into(col, log_inv_rate, out, ib, is, es);
+                        rs::rs_extend_rate_into_par(col, log_inv_rate, out, ib, is, es, inner);
                     });
                 }
             });
@@ -924,7 +970,7 @@ fn enc_wave_budget() -> usize {
         std::env::var("MAGNETAR_ENC_WAVE_MB")
             .ok()
             .and_then(|s| s.parse::<usize>().ok())
-            .unwrap_or(3072)
+            .unwrap_or(4608)
             * (1 << 20)
     })
 }
@@ -972,7 +1018,7 @@ mod tests {
 
     #[test]
     fn encode_rows_are_rs_codewords() {
-use crate::rs::{rs_extend_rate, rs_extend_rate_into};
+        use crate::rs::{rs_extend_rate, rs_extend_rate_into};
         let mut s = 2u64;
         let (mu, nu) = (3u32, 2u32);
         let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
@@ -1002,6 +1048,7 @@ use crate::rs::{rs_extend_rate, rs_extend_rate_into};
 
     #[test]
     fn commit_deterministic_across_thread_counts() {
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut s = 4u64;
         let (mu, nu) = (4u32, 4u32);
         let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
