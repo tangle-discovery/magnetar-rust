@@ -123,9 +123,10 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     }
     // Prover memory envelope: the z view streams the bit-packed witness
     // (q * w_vars BITS, not q * m K entries) with bounded per-round chunk
-    // scratch, so the old log_q <= 16 materialization cap is gone; 20
-    // keeps a sanity bound (2^20 * 2^13 bits = 512 MiB packed).
-    if s > 20 {
+    // scratch, so the old log_q <= 16 materialization cap is gone; 24
+    // matches SimdR1cs::new's bound (2^22 * 2^13 bits = 2 GiB packed at the
+    // 2^22 ladder rung — the streaming view holds it with bounded scratch).
+    if s > 24 {
         return Err(SpartanError::BadShape);
     }
     if w.rows() != (1usize << s) || w.w_vars() != dual.bin.base.w_vars {
