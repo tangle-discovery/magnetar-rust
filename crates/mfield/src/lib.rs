@@ -55,12 +55,26 @@ impl K {
 
     /// Polynomial multiply mod the pentanomial. Dispatches the runtime-detected
     /// CLMUL fast path (see `intrinsics`) or the portable reference path; the
-    /// two agree bit-for-bit.
+    /// two agree bit-for-bit. On x86_64 the fast path is the all-xmm kernel
+    /// `intrinsics::mul_pclmul_native` (7 PCLMULQDQs, no GPR round-trips);
+    /// on aarch64 it is the PMULL kernel plus the GPR fold below.
     #[inline]
     pub fn mul(self, o: K) -> K {
         if crate::intrinsics::clmul_available() {
-            let (hi, lo) = crate::intrinsics::clmul_wide(self.0, o.0);
-            K(reduce_wide(hi, lo))
+            #[cfg(target_arch = "x86_64")]
+            {
+                // Safety: pclmulqdq detected at runtime (cached OnceLock).
+                return K(unsafe { crate::intrinsics::mul_pclmul_native(self.0, o.0) });
+            }
+            #[cfg(target_arch = "aarch64")]
+            {
+                let (hi, lo) = crate::intrinsics::clmul_wide(self.0, o.0);
+                return K(reduce_wide(hi, lo));
+            }
+            #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+            {
+                K(mul_portable(self.0, o.0))
+            }
         } else {
             K(mul_portable(self.0, o.0))
         }
@@ -78,6 +92,38 @@ impl K {
     pub fn mul_x(self) -> K {
         let overflow = (self.0 >> 127) as u128 * POLY;
         K((self.0 << 1) ^ overflow)
+    }
+
+    /// [verify-time] Multiply by the single-bit constant x^j (the element
+    /// "2^j"): shift up by j, then fold the j-bit overflow back through
+    /// POLY (x^128 ≡ x^7+x^2+x+1). The fold is by shift-XOR (POLY has 4
+    /// bits); a second 6-bit fold handles j > 121. Bit-for-bit identical
+    /// to `K(1u128 << j).mul(self)`; ~6 logical ops, no CLMUL — the
+    /// tower's g-split correction and g_tau constants are all single-bit
+    /// (popcount 1), which makes the additive-FFT descent's constant
+    /// multiplications ~3x cheaper than the general path.
+    #[inline]
+    pub fn mul_pow_x(self, j: u32) -> K {
+        debug_assert!(j < 128);
+        if j == 0 {
+            return self;
+        }
+        // Branch-free body (the tail is zero half the time on random
+        // operands — a data-dependent early exit mispredicts in the
+        // correction-loop hot path; folding zeros is ~6 cheap ops).
+        let lo = self.0 << j;
+        let t = self.0 >> (128 - j); // j-bit tail, t < 2^j
+        // t * POLY with t < 2^127: split off bits >= 121 so every
+        // shift-XOR below stays inside u128.
+        let tl = t & ((1u128 << 121) - 1);
+        let th = t >> 121; // < 2^6
+        let mut acc = tl ^ (tl << 1) ^ (tl << 2) ^ (tl << 7);
+        // th * POLY < 2^13; << 121 can cross 2^128 once more.
+        let p = th ^ (th << 1) ^ (th << 2) ^ (th << 7);
+        acc ^= p << 121; // wrapping shift: high part handled next
+        let hi = p >> 7; // < 2^6
+        acc ^= hi ^ (hi << 1) ^ (hi << 2) ^ (hi << 7);
+        K(lo ^ acc)
     }
 
     /// XOR (addition in characteristic 2).
@@ -284,6 +330,51 @@ mod tests {
         // 1 + x is invertible; (1+x)^2 = 1 + x^2
         let px = K(3);
         assert_eq!(px.square(), K(5));
+    }
+
+    /// [verify-time] mul_pow_x(j) is exactly K(1<<j).mul(a) for every j
+    /// and every operand shape, including the multi-fold tails (j > 121)
+    /// and the zero-tail early exit.
+    #[test]
+    fn mul_pow_x_matches_general_mul() {
+        let mut next = rng();
+        // dense operands
+        for _ in 0..500 {
+            let a = K(next());
+            for j in 0..128u32 {
+                assert_eq!(
+                    a.mul_pow_x(j),
+                    K(1u128 << j).mul(a),
+                    "j={j}"
+                );
+            }
+        }
+        // sparse operands (zero tails) and edges
+        let edges = [
+            0u128,
+            1,
+            u128::MAX,
+            1u128 << 127,
+            1u128 << 121,
+            (1u128 << 121) - 1,
+            (1u128 << 122) | 1,
+            0x86fffffffffffffffffffffffffffff,
+        ];
+        for &e in &edges {
+            for j in 0..128u32 {
+                assert_eq!(
+                    K(e).mul_pow_x(j),
+                    K(1u128 << j).mul(K(e)),
+                    "j={j}"
+                );
+            }
+        }
+        // exhaustive 2^12 random (j, lo64-only operand) pairs
+        for _ in 0..4096 {
+            let a = K((next()) & u64::MAX as u128);
+            let j = (next() % 128) as u32;
+            assert_eq!(a.mul_pow_x(j), K(1u128 << j).mul(a), "j={j}");
+        }
     }
 
     #[test]

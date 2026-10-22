@@ -778,13 +778,28 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
         v[..p.len().min(clen)].copy_from_slice(&p[..p.len().min(clen)]);
         v
     };
-    let gp = pad(g_poly);
-    let lp = pad(n_lo);
-    let hp = pad(n_hi);
+    // Flat triple [N_lo | N_hi | G] — the interleaved kernel's layout; G
+    // lands in o2/vg so the post-step inverts it in place.
+    let mut base = vec![K::ZERO; 3 * clen];
+    base[..clen].copy_from_slice(&pad(n_lo));
+    base[clen..2 * clen].copy_from_slice(&pad(n_hi));
+    base[2 * clen..3 * clen].copy_from_slice(&pad(g_poly));
     let eq_lo: Vec<F256> = eq_table256(&c[..local]);
     let eq_hi: Vec<F256> = eq_table256(&c[local..]);
     let cosets = 1usize << hi;
-    let taus: Vec<K> = (local..k).map(|i| tower::tau(i as u32)).collect();
+    // [verify-time] Coset offsets precomputed once (shared read-only):
+    // gamma_i = XOR of tau(local + j) over set bits j of i.
+    let gammas: Vec<K> = (0..cosets)
+        .map(|i| {
+            let mut g = K::ZERO;
+            for j in 0..hi {
+                if (i >> j) & 1 == 1 {
+                    g = g + tower::tau((local + j) as u32);
+                }
+            }
+            g
+        })
+        .collect();
     let threads = crate::commit::worker_count_pub(cosets).min(cosets).max(1);
     let chunk = cosets.div_ceil(threads);
     let mut totals = vec![F256::ZERO; cosets.div_ceil(chunk)];
@@ -793,26 +808,19 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
             let range = (w * chunk)..((w + 1) * chunk).min(cosets);
             let eq_lo = &eq_lo[..];
             let eq_hi = &eq_hi[..];
-            let gp = &gp[..];
-            let lp = &lp[..];
-            let hp = &hp[..];
-            let taus = &taus[..];
+            let base = &base[..];
+            let gammas = &gammas[..];
             sc.spawn(move || {
-                // per-thread buffers: shifted polys, leaf outputs, invert
-                // scratch — sized to stay L2-resident (the fused kernel's
-                // whole point: no 2^k-sized tables, tight working set).
+                // per-thread buffers: the triple work buffer, its shift
+                // staging, three leaf outputs, invert scratch — sized to
+                // stay L2-resident (the fused kernel's whole point: no
+                // 2^k-sized tables, tight working set).
                 let olen = 1usize << local;
                 let d = clen.trailing_zeros() as usize;
-                let escr = (2 * (local - d) + 4) * clen;
-                let mut pl = vec![K::ZERO; clen];
-                let mut ph = vec![K::ZERO; clen];
-                let mut pg = vec![K::ZERO; clen];
-                let mut stmp = vec![K::ZERO; clen];
+                let escr = (2 * (local - d) + 6) * 3 * clen;
                 let mut vl = vec![K::ZERO; olen];
                 let mut vh = vec![K::ZERO; olen];
                 let mut vg = vec![K::ZERO; olen];
-                // eval_into scratch bound: (2*(dom-d)+4)*c.len(); the three
-                // evals run SEQUENTIALLY, so ONE scratch serves all three.
                 let mut scr = vec![K::ZERO; escr];
                 let mut ginv = vec![K::ZERO; olen];
                 let mut iprods = vec![K::ZERO; olen];
@@ -824,25 +832,16 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
                 let mut ncos = 0u64;
                 for gamma_idx in range {
                     let t0 = std::time::Instant::now();
-                    // gamma = XOR of tau(local + i) over set bits i
-                    let mut gamma = K::ZERO;
-                    for (i, &t) in taus.iter().enumerate() {
-                        if (gamma_idx >> i) & 1 == 1 {
-                            gamma = gamma + t;
-                        }
-                    }
-                    pl.copy_from_slice(lp);
-                    ph.copy_from_slice(hp);
-                    pg.copy_from_slice(gp);
-                    if gamma_idx != 0 {
-                        crate::rs::shift_inplace(&mut pl, gamma, &mut stmp);
-                        crate::rs::shift_inplace(&mut ph, gamma, &mut stmp);
-                        crate::rs::shift_inplace(&mut pg, gamma, &mut stmp);
-                    }
                     let t1 = std::time::Instant::now();
-                    crate::rs::eval_into(&pl, local as u32, &mut vl, &mut scr);
-                    crate::rs::eval_into(&ph, local as u32, &mut vh, &mut scr);
-                    crate::rs::eval_into(&pg, local as u32, &mut vg, &mut scr);
+                    crate::rs::eval3_into(
+                        base,
+                        local as u32,
+                        gammas[gamma_idx],
+                        &mut vl,
+                        &mut vh,
+                        &mut vg,
+                        &mut scr,
+                    );
                     let t2 = std::time::Instant::now();
                     ginv.copy_from_slice(&vg);
                     invert_slice(&mut ginv, &mut iprods);
@@ -880,7 +879,7 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
 /// In-place batch inversion of a slice (Montgomery trick, one field
 /// inversion): the sequential form of `batch_invert` for cache-resident
 /// per-coset buffers. `scratch` is at least as long as `vals`.
-fn invert_slice(vals: &mut [K], scratch: &mut [K]) {
+pub(crate) fn invert_slice(vals: &mut [K], scratch: &mut [K]) {
     let n = vals.len();
     let prods = &mut scratch[..n];
     let mut run = K::ONE;
