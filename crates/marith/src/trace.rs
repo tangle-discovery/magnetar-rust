@@ -53,9 +53,83 @@ impl AuxVectors {
     }
 }
 
+/// Bit-packed W bit-matrix: `rows` cycles x `w_vars` bits, LSB-first within
+/// each u128 word, `row_words` words per row — the SAME layout as
+/// mspartan's `WitnessBits` (and the packed G table's pack_bits), so the
+/// words move into the prover with zero repacking.
+/// [scale-memory DIET#6] the byte-per-bit trace (rows x total_cols BYTES —
+/// 4 GiB at fib 2^19, 16 GiB at 2^21, held as t separate ~8 KiB row Vecs
+/// that the arena never returns) is GONE: build_trace packs each row into
+/// this one flat buffer at emission (1/8 the bytes, a single allocation).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PackedBits {
+    words: Vec<u128>,
+    row_words: usize,
+    rows: usize,
+    w_vars: usize,
+}
+
+impl PackedBits {
+    pub fn new(rows: usize, w_vars: usize) -> Self {
+        let row_words = w_vars.div_ceil(128);
+        Self {
+            words: vec![0u128; rows * row_words],
+            row_words,
+            rows,
+            w_vars,
+        }
+    }
+
+    pub fn rows(&self) -> usize {
+        self.rows
+    }
+
+    pub fn w_vars(&self) -> usize {
+        self.w_vars
+    }
+
+    /// Bit (u, j) as 0/1 — the packed reading of the old `w_bits[u][j]`.
+    pub fn bit(&self, u: usize, j: usize) -> u8 {
+        debug_assert!(u < self.rows && j < self.w_vars);
+        ((self.words[u * self.row_words + j / 128] >> (j % 128)) & 1) as u8
+    }
+
+    /// Flip bit (u, j) (tamper tests).
+    pub fn xor_bit(&mut self, u: usize, j: usize) {
+        debug_assert!(u < self.rows && j < self.w_vars);
+        self.words[u * self.row_words + j / 128] ^= 1u128 << (j % 128);
+    }
+
+    /// Pack one byte-per-bit row (the emitter's scratch row) into row u.
+    /// Identical bits to `WitnessBits::from_bits` over the byte rows: bit j
+    /// set iff row[j] & 1.
+    pub fn pack_row(&mut self, u: usize, row: &[u8]) {
+        debug_assert_eq!(row.len(), self.w_vars);
+        let base = u * self.row_words;
+        for (j, &b) in row.iter().enumerate() {
+            if b & 1 == 1 {
+                self.words[base + j / 128] |= 1u128 << (j % 128);
+            }
+        }
+    }
+
+    /// Unpack row u to byte-per-bit form (tests / debug consumers).
+    pub fn to_row_bytes(&self, u: usize) -> Vec<u8> {
+        debug_assert!(u < self.rows);
+        (0..self.w_vars).map(|j| self.bit(u, j)).collect()
+    }
+
+    /// Move the packed words out (zero-copy handoff to the prover's
+    /// WitnessBits::from_packed).
+    pub fn into_parts(self) -> (Vec<u128>, usize, usize, usize) {
+        (self.words, self.row_words, self.rows, self.w_vars)
+    }
+}
+
 pub struct Trace {
-    /// row per virtual cycle: the W bit-matrix rows (len = total_cols).
-    pub w_bits: Vec<Vec<u8>>,
+    /// row per virtual cycle: the W bit-matrix, bit-packed at emission
+    /// ([scale-memory DIET#6]; `to_row_bytes(u)` reproduces the old byte row).
+    pub w_bits: PackedBits,
     pub aux: AuxVectors,
     pub layout: Layout,
 }
@@ -166,7 +240,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
     let t = records.len();
     assert!(a >= 1);
 
-    let mut w = Vec::with_capacity(t);
+    let mut w = PackedBits::new(t, total);
+    // [scale-memory DIET#6] the per-cycle scratch row (reused, zeroed each
+    // cycle; packed into `w` at the row's end).
+    let mut r = vec![0u8; total];
     // v2.1 state tape: state_out(j) = state(j+1); the final row self-loops
     // (it is either the halting ECALL's HALT-row successor or halted padding).
     // state_out(j) = the state ENTERED after row j:
@@ -439,7 +516,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let tape_len = rec.tape_len as u64;
 
         // ---------------- row bits ----------------
-        let mut r = vec![0u8; total];
+        // [scale-memory DIET#6] ONE scratch row, zeroed per cycle and packed
+        // into the flat PackedBits buffer at the row's end — the byte-per-bit
+        // row Vecs (t heap chunks the arena never returns) are gone.
+        r.fill(0);
         let put = |r: &mut Vec<u8>, col: u64, v: u64, width: u32| {
             for i in 0..width {
                 r[(col + i as u64) as usize] = ((v >> i) & 1) as u8;
@@ -837,7 +917,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             x
         });
 
-        w.push(r);
+        w.pack_row(cycle, &r);
 
         // ---------------- aux ----------------
         // CONVENTION (binding for the memory arguments, degenerate d=width
