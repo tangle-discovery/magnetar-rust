@@ -39,3 +39,6 @@ branchy-scale,14,14,488,1045.5078125,15126,yes
 branchy-scale,16,60,488,1045.5078125,63220,yes
 branchy-scale,18,245,488,1045.5078125,256639,yes
 branchy-scale,20,982,488,1045.5078125,1027170,yes
+tapeflood-scale-w358,12,5,3976,7.0,3997,yes
+tapeflood-scale-w1024,14,679,11302,7.0,16055,yes
+tapeflood-scale-w2048,16,5951,22567,7.0,64226,yes

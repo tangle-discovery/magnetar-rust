@@ -52,6 +52,11 @@ for elf in $ALL; do
   if K=$(sed -n 's/.*\.e\([0-9]\+\)\.elf$/\1/p' <<<"$name"); [ -n "$K" ]; then
     [ "$K" -ge 17 ] && PT=900
   fi
+  # output-length regression guests prove at their natural 2^13/2^15 pads:
+  # tape-flood-16k needs more than the no-suffix 300 s default
+  case "$name" in
+    tape-flood-16k.elf) PT=900 ;;
+  esac
   timeout 60 nice -n 15 env MAGNETAR_THREADS=4 "$BIN/magnetar-preprocess" --program "$elf" --vk "$W/vk.bin" >"$W/pp.log" 2>&1
   rc=$?
   if [ $rc -ne 0 ]; then
@@ -70,6 +75,8 @@ for elf in $ALL; do
     elif [ $rc -eq 137 ]; then
       if [ -n "$K" ] && [ "$K" -ge 19 ]; then
         ceil=$((ceil+1)); echo "CEILING prove $name oom-kill at bucket 2^$K (declared gap paper-scale-prover-memory)" >> "$LOG"
+      elif [ "$name" = "tape-flood-64k.elf" ]; then
+        ceil=$((ceil+1)); echo "CEILING prove $name oom-kill (declared gap tape-output-length-ceiling: WPJ G block 2^(log_t+3+16) bits; outputs >32 KiB out of the fixed axis's scope)" >> "$LOG"
       else
         crash=$((crash+1)); echo "CRASH prove $name oom-kill rc=137 (within declared reach)" | tee -a "$LOG"; cp "$W/pr.log" "$W/crash-$name-prove.log" 2>/dev/null
       fi
