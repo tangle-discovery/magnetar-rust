@@ -17,7 +17,9 @@
  },
  {
   "id": "tape-output-length-ceiling",
-  "claims": [],
-  "evidence": "The tape argument's one-hot WPJ component spans a (u:log_t, j:3, q:log2(out_len)) cube, so its mosaic G block is 2^(log_t+3+lq) BITS. Measured 2026-10-22 (root, rc115 code + output-length fix): outputs of 5,000 B at 2^14-class and 16,384 B at 2^16-class prove+verify GREEN (13m34s prove at 16 KiB, proof 1,076,304 B, verify <10 ms); a 65,536 B output at 2^18 is OOM-killed (exit 137) in pcs build_g \u2014 the 2^37-bit block alone is the whole 16 GiB cgroup. The dense t*8*l2 prover table is already gone (sparse support, commit 3a277f0); this is the COMMITTED GEOMETRY itself. Legal guest outputs reach 1 MiB per the ABI, so output-heavy hidden draws at >= 2^15 with > ~32 KiB output would still crash. Fix direction (protocol change, not byte-identical): reformulate the tape routing as a memory argument over the q-indexed byte table (Twist machinery, G grows ~(log_t+lq) bits) \u2014 owned by the scale-memory program."
+  "claims": [
+   "rv64i-harvard"
+  ],
+  "evidence": "The tape argument's one-hot WPJ component spans a (u:log_t, j:3, q:log2(out_len)) cube, so its mosaic G block is 2^(log_t+3+lq) BITS. Measured 2026-10-22 (root, rc115 code + output-length fix): outputs of 5,000 B at 2^14-class and 16,384 B at 2^16-class prove+verify GREEN (13m34s prove at 16 KiB, proof 1,076,304 B, verify <10 ms); a 65,536 B output at 2^18 is OOM-killed (exit 137) in pcs build_g \u2014 the 2^37-bit block alone is the whole 16 GiB cgroup. The dense t*8*l2 prover table is already gone (sparse support, commit 3a277f0); this is the COMMITTED GEOMETRY itself. Legal guest outputs reach 1 MiB per the ABI, so output-heavy hidden draws at >= 2^15 with > ~32 KiB output would still crash. Fix direction (protocol change, not byte-identical): reformulate the tape routing as a memory argument over the q-indexed byte table (Twist machinery, G grows ~(log_t+lq) bits) \u2014 owned by the scale-memory program. Claim mapping: rv64i-harvard's regime is 'every RV64I base instruction the check's generated programs use' \u2014 a generated program whose OUTPUT exceeds the ceiling is legal under the execution ABI (outputs to 1 MiB) and crashes the prover, so that claim's settlement stays open until the redesign lands (worker s2; fix = memory-argument tape routing, G grows ~(log_t+lq))."
  }
 ]
