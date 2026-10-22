@@ -16,7 +16,10 @@
 #   - panic (101), SIGABRT (134/-6), SIGSEGV (-11/139), SIGKILL-handled above,
 #     and any verify rejection stay CRASH at every size.
 # Optional args: name substrings filter the ELF set (e.g. `f- w-`), so the
-# small-guest portion can run alongside a serialized big prove.
+# small-guest portion can run alongside a serialized big prove; the literal
+# arg --small skips every .eK.elf with K >= 17 (the ladder benches own
+# those bins — scripts/bench-scale2.sh and scripts/v6-battery.sh prove them
+# for real, without a 900 s cap).
 set -u
 BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
 W=/tmp/opencode/crashhunt
@@ -24,12 +27,20 @@ mkdir -p "$W"
 LOG=/tmp/opencode/crashhunt.log
 : > "$LOG"
 [ -f "$W/seed.bin" ] || head -c 32 /dev/urandom > "$W/seed.bin"
-FILTER="${1:-}"
+FILTER=""
+SMALL=0
+for a in "$@"; do
+  [ "$a" = "--small" ] && SMALL=1 || FILTER="$FILTER $a"
+done
 n=0; crash=0; reject=0; ok=0; to=0; ceil=0
 ALL="$(ls guests/*.elf guests/scale/bin/*.elf 2>/dev/null | grep -v raw; ls guests/wide/*.elf 2>/dev/null)"
 for elf in $ALL; do
   name=$(basename "$elf")
   K=""
+  if KB=$(sed -n 's/.*\.e\([0-9]\+\)\.elf$/\1/p' <<<"$name"); [ -n "$KB" ]; then
+    K="$KB"
+    [ "$SMALL" -eq 1 ] && [ "$K" -ge 17 ] && continue
+  fi
   if [ -n "$FILTER" ]; then
     keep=0
     for f in $FILTER; do case "$name" in *$f*) keep=1;; esac; done
