@@ -126,13 +126,11 @@ fn gate_budget(name: &str, elf: Vec<u8>, budget: u64) {
     let s2 = build_s2(&cols, &cfg, &zc);
 
     let trace = build_trace(&records, &input32(), layout);
-    assert_eq!(trace.w_bits.len(), records.len());
+    assert_eq!(trace.w_bits.rows(), records.len());
 
     let x_bits = Layout::public_input_poly(&input32());
-    let zs: Vec<Vec<u8>> = trace
-        .w_bits
-        .iter()
-        .map(|w| build_z(w, &x_bits))
+    let zs: Vec<Vec<u8>> = (0..trace.w_bits.rows())
+        .map(|u| build_z(&trace.w_bits.to_row_bytes(u), &x_bits))
         .collect();
 
     let mut failures = 0usize;
@@ -487,10 +485,9 @@ fn gate_detects_tampering() {
     let t = build_trace(&recs, &input32(), layout);
     let x_bits = Layout::public_input_poly(&input32());
 
-    let count_failures = |w_bits: Vec<Vec<u8>>| -> usize {
-        let zs: Vec<Vec<u8>> = w_bits
-            .iter()
-            .map(|w| build_z(w, &x_bits))
+    let count_failures = |w_bits: marith::trace::PackedBits| -> usize {
+        let zs: Vec<Vec<u8>> = (0..w_bits.rows())
+            .map(|u| build_z(&w_bits.to_row_bytes(u), &x_bits))
             .collect();
         let mut f = 0;
         for (j, z) in zs.iter().enumerate() {
@@ -513,23 +510,23 @@ fn gate_detects_tampering() {
 
     let mut w = t.w_bits.clone();
     // flip SUM bit 0 on the a0=5 addi row (cycle 2)
-    w[2][(cols.a(alu_bits::SUM, 0) + 0) as usize] ^= 1;
+    w.xor_bit(2, (cols.a(alu_bits::SUM, 0) + 0) as usize);
     assert!(count_failures(w) > 0, "SUM tamper must be detected");
 
     let mut w = t.w_bits.clone();
     // flip halted on a padding row
-    let pad = w.len() - 1;
-    w[pad][cols.fl(marith::layout::flags_bits::HALTED) as usize] ^= 1;
+    let pad = w.rows() - 1;
+    w.xor_bit(pad, cols.fl(marith::layout::flags_bits::HALTED) as usize);
     assert!(count_failures(w) > 0, "halted tamper must be detected");
 
     let mut w = t.w_bits.clone();
     // flip a tape byte bit on the emit row (cycle 3)
-    w[3][cols.tape_byte(0, 0) as usize] ^= 1;
+    w.xor_bit(3, cols.tape_byte(0, 0) as usize);
     assert!(count_failures(w) > 0, "tape tamper must be detected");
 
     let mut w = t.w_bits.clone();
     // flip rdv bit on the write row (cycle 2)
-    w[2][cols.rdv as usize + 1] ^= 1;
+    w.xor_bit(2, cols.rdv as usize + 1);
     assert!(count_failures(w) > 0, "rdv tamper must be detected");
 }
 

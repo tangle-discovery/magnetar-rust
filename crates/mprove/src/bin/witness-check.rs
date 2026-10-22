@@ -95,8 +95,9 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
     // marith z = w | 1 | x(256); x from the public input poly
     let bits = marith::layout::Layout::public_input_poly(&seed);
     let total = dual.layout.total_cols() as usize;
-    let mut zs: Vec<Vec<u8>> = Vec::with_capacity(dual.w_bits.len());
-    for w in &dual.w_bits {
+    let mut zs: Vec<Vec<u8>> = Vec::with_capacity(dual.w_bits.rows());
+    for u in 0..dual.w_bits.rows() {
+        let w = dual.w_bits.to_row_bytes(u);
         let mut z = vec![0u8; total + 1 + 256];
         z[..w.len().min(total)].copy_from_slice(&w[..w.len().min(total)]);
         z[total] = 1; // the one

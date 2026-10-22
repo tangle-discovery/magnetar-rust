@@ -194,7 +194,7 @@ fn fibonacci_witness_roundtrip() {
                 .map(|j| {
                     let mut w = 0u128;
                     for c in 0..64 {
-                        if trace.w_bits[j][base + c] == 1 {
+                        if trace.w_bits.bit(j, base + c) == 1 {
                             w = mmem::dep::field::add(w, wts[c]);
                         }
                     }
@@ -223,7 +223,7 @@ fn fibonacci_witness_roundtrip() {
                 .map(|j| {
                     let mut w = 0u128;
                     for c in 0..64 {
-                        if trace.w_bits[j][base + c] == 1 {
+                        if trace.w_bits.bit(j, base + c) == 1 {
                             w = mmem::dep::field::add(w, wts2[c]);
                         }
                     }
