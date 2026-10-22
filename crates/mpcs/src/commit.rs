@@ -507,7 +507,10 @@ impl EncodedMatrix {
         let mut out = vec![vec![K::ZERO; n_cols]; queries.len()];
         let rows_total = self.rows_total;
         let per_thread_k = 14 * col_len + rows_total; // scratch + codeword buffer
-        let budget_k = encode_buf_budget() / 16;
+        // [scale-memory] wave-budget parallelism: the encode's wave width is
+        // the honest cap for the re-extension too (each thread holds one
+        // codeword buffer + scratch)
+        let budget_k = enc_wave_budget() / 16;
         let threads = worker_count(n_cols)
             .min((budget_k / per_thread_k).max(1))
             .min(n_cols)
@@ -605,7 +608,7 @@ fn stream_cols_max() -> usize {
         std::env::var("MAGNETAR_STREAM_COLS_MB")
             .ok()
             .and_then(|s| s.parse::<usize>().ok())
-            .unwrap_or(6144)
+            .unwrap_or(1536)
             * (1 << 20)
     })
 }
@@ -642,14 +645,25 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
             *m = LeafMidstate::new(q as u64);
         }
     });
-    // 4-column carousel + one scratch set per extender, allocated ONCE.
-    let mut carousel: Vec<Vec<K>> = (0..4).map(|_| vec![K::ZERO; rows_total]).collect();
+    // [scale-memory] WAVE of `wave` columns: one codeword buffer + one
+    // scratch set per extender (the 4-column carousel capped parallelism at
+    // 4 — at fib 2^20 that alone was 4x the encode wall). The wave width is
+    // a MEMORY budget over (rows_total + 14n) per column (MAGNETAR_ENC_WAVE_MB,
+    // default 3072 MiB), multiple of 4, at least 4, at most n_cols. The leaf
+    // absorption still runs per 4-column group IN COLUMN ORDER, so the
+    // per-leaf byte stream (and hence every digest/root/row) is identical
+    // to the 4-column carousel for any wave width.
+    let per_col_k = rows_total + 14 * col_len;
+    let wave_budget_k = enc_wave_budget() / 16;
+    let wave = (wave_budget_k / per_col_k.max(1))
+        .max(4)
+        .min(16)
+        .min(n_cols)
+        .next_multiple_of(4)
+        .min(n_cols);
+    let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
     let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
-    let budget_k = encode_buf_budget() / 16;
-    let extenders = worker_count(4)
-        .min((budget_k / per_thread_k).max(1))
-        .min(4)
-        .max(1);
+    let extenders = wave;
     let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..extenders)
         .map(|_| {
             (
@@ -660,59 +674,66 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
             )
         })
         .collect();
+    let n_waves = n_cols / wave;
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        eprintln!(
+            "[mpcs-timing] {:>24} wave={wave} of {n_cols} cols (per-col {} MiB)",
+            "enc:wave-geom",
+            per_col_k * 16 / (1 << 20)
+        );
+    }
     let mut ext_us: u64 = 0;
     let mut abs_us: u64 = 0;
-    for g in 0..n_groups {
-        // Extend carousel group g (columns 4g..4g+3), batched by the
-        // extender count so each concurrent thread owns its scratch.
+    for wv in 0..n_waves {
+        // Extend the wave's `wave` columns, one extender per column.
         let t_ext = std::time::Instant::now();
         {
             let car = &mut carousel;
             let scr = &mut scratch;
-            let mut k = 0usize;
-            while k < 4 {
-                let kend = (k + extenders).min(4);
-                std::thread::scope(|scope| {
-                    for (off, (cv, sv)) in car[k..kend]
-                        .iter_mut()
-                        .zip(scr.iter_mut().take(kend - k))
-                        .enumerate()
-                    {
-                        let c = g * 4 + k + off;
-                        scope.spawn(move || {
-                            let out = &mut cv[..];
-                            let (col, ib, is, es) =
-                                (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
-                            for (r, dst) in col.iter_mut().enumerate() {
-                                *dst = T[r * n_cols + c];
-                            }
-                            rs_extend_rate_into(col, log_inv_rate, out, ib, is, es);
-                        });
-                    }
-                });
-                k = kend;
-            }
+            std::thread::scope(|scope| {
+                for (off, (cv, sv)) in car
+                    .iter_mut()
+                    .zip(scr.iter_mut())
+                    .enumerate()
+                {
+                    let c = wv * wave + off;
+                    scope.spawn(move || {
+                        let out = &mut cv[..];
+                        let (col, ib, is, es) =
+                            (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
+                        for (r, dst) in col.iter_mut().enumerate() {
+                            *dst = T[r * n_cols + c];
+                        }
+                        rs_extend_rate_into(col, log_inv_rate, out, ib, is, es);
+                    });
+                }
+            });
         }
         // Absorb the group into every leaf's midstate (parallel over leaf
         // ranges; disjoint state, identical digests for any thread count).
         ext_us = ext_us.saturating_add(t_ext.elapsed().as_micros() as u64);
         let t_abs = std::time::Instant::now();
-        let a = &carousel[0];
-        let b = &carousel[1];
-        let cc = &carousel[2];
-        let d = &carousel[3];
-        for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
-            let mut group = [0u8; 64];
-            for (q, m) in (start..end).zip(slot.iter_mut()) {
-                group[0..16].copy_from_slice(&a[q].canonical_bytes());
-                group[16..32].copy_from_slice(&b[q].canonical_bytes());
-                group[32..48].copy_from_slice(&cc[q].canonical_bytes());
-                group[48..64].copy_from_slice(&d[q].canonical_bytes());
-                m.absorb_group(&group);
-            }
-        });
+        // Absorb the wave in 4-column groups, in column order — the SAME
+        // per-leaf byte stream as the 4-column carousel (leaf digest =
+        // SHA over the row's columns in order), whatever the wave width.
+        for g4 in 0..(wave / 4) {
+            let a = &carousel[4 * g4];
+            let b = &carousel[4 * g4 + 1];
+            let cc = &carousel[4 * g4 + 2];
+            let d = &carousel[4 * g4 + 3];
+            for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
+                let mut group = [0u8; 64];
+                for (q, m) in (start..end).zip(slot.iter_mut()) {
+                    group[0..16].copy_from_slice(&a[q].canonical_bytes());
+                    group[16..32].copy_from_slice(&b[q].canonical_bytes());
+                    group[32..48].copy_from_slice(&cc[q].canonical_bytes());
+                    group[48..64].copy_from_slice(&d[q].canonical_bytes());
+                    m.absorb_group(&group);
+                }
+            });
+        }
         abs_us = abs_us.saturating_add(t_abs.elapsed().as_micros() as u64);
-        batch_round_mark(&pt0, &format!("enc:stream-g{g}"));
+        batch_round_mark(&pt0, &format!("enc:stream-w{wv}"));
     }
     drop(carousel);
     drop(scratch);
@@ -890,6 +911,20 @@ fn encode_buf_budget() -> usize {
             .ok()
             .and_then(|s| s.parse::<usize>().ok())
             .unwrap_or(1536)
+            * (1 << 20)
+    })
+}
+
+/// [scale-memory] memory budget for the streaming encode's column wave
+/// (bytes, per-column codeword + scratch). Default 3072 MiB;
+/// MAGNETAR_ENC_WAVE_MB overrides (measured A/B knob).
+fn enc_wave_budget() -> usize {
+    static B: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *B.get_or_init(|| {
+        std::env::var("MAGNETAR_ENC_WAVE_MB")
+            .ok()
+            .and_then(|s| s.parse::<usize>().ok())
+            .unwrap_or(3072)
             * (1 << 20)
     })
 }
