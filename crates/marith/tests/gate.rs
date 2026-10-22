@@ -576,6 +576,8 @@ fn workload_budget(name: &str) -> u64 {
         // could never reach its halt (gate break since rc119).
         "tape-flood" => 65536,
         "tape-flood-16k" => 65536,
+        // 8192 xorshift LE64 words: ~13 retired/word incl. loop overhead.
+        "tape-flood-64k" => 262144,
         _ => 16384,
     }
 }
