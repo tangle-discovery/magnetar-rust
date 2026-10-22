@@ -489,10 +489,21 @@ impl<'a> Cpu<'a> {
                 }
             }
             VInst::Fault { pc } => return Err(Fault::Ebreak { pc }),
-            VInst::Pad | VInst::Halt => {
-                // Unreachable: PAD rows have no incoming npc and HALT only via
-                // the ECALL taken path (which sets `halted`).
-                unreachable!("PAD/HALT rows are never executed");
+            VInst::Pad => {
+                // Executing the canonical PAD row: control entered the
+                // trailing zero padding of an X segment (entry pointing at
+                // it, or a jump/fallthrough into it). virt.rs maps that run
+                // to this shared row precisely so execution lands HERE —
+                // fault decode-invalid exactly like the interpreter running
+                // a zero word, never a panic. Found by the v6 battery's
+                // tiny-ELF probe (guests/repro/pad-entry.elf, pad-jump.elf).
+                return Err(Fault::DecodeInvalid { pc: row.pc, word: 0 });
+            }
+            VInst::Halt => {
+                // Unreachable: the HALT row has no incoming npc except the
+                // ECALL-exit taken edge, which sets `halted` first and the
+                // executor never steps it.
+                unreachable!("HALT row is never executed");
             }
         }
 

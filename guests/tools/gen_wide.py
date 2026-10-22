@@ -1450,6 +1450,23 @@ GUESTS["f-load-straddle-xseg-end"] = (
         [seg_x(TEXT_BASE, words_blob(
             [ADDI(T0, X0, 10), JALR(X0, T0, 0), NOP, NOP]))]),
     "JALR into a gap between X segments (fetch outside)", "fault")
+# v6-battery tiny-ELF probe finds (2026-10-21): control flow entering the
+# TRAILING ZERO PADDING of an X segment. The expansion maps the trailing
+# all-zero run to one canonical PAD row; the micro executor used to
+# `unreachable!()` there and ABORT magnetar-prove. Minimizers committed at
+# guests/repro/pad-entry.elf (120 B) and guests/repro/pad-jump.elf (124 B).
+GUESTS["f-pad-entry"] = (
+    lambda: build_elf2(
+        TEXT_BASE,
+        [(PT_LOAD, TEXT_BASE, PF_X | PF_R, b"", 4, 4)]),
+    "entry executes the canonical PAD row (whole X segment = trailing zero "
+    "padding; prove must clean-reject, never panic)", "fault")
+GUESTS["f-pad-jump"] = (
+    lambda: build_elf2(
+        TEXT_BASE,
+        [(PT_LOAD, TEXT_BASE, PF_X | PF_R, words_blob([j_type(12, X0)]), 64, 4)]),
+    "live JAL jumps into the trailing zero padding of the X segment "
+    "(prove must clean-reject, never panic)", "fault")
 
 
 # ===========================================================================
