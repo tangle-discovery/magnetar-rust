@@ -127,6 +127,7 @@ dependencies = [
 name = "mprove"
 version = "0.1.0"
 dependencies = [
+ "libc",
  "marith",
  "mfield",
  "mhash",

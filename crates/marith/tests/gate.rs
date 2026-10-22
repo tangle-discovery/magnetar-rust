@@ -572,6 +572,8 @@ fn workload_budget(name: &str) -> u64 {
         // [output-length regression guests] 2048 xorshift LE64 words at
         // ~4.4 retired cycles/word (16 KiB needs ~26k; 64 KiB's 8192 words
         // need ~110k — the 64k ELF is not committed, only its source).
+        // tape-flood-16k retires in (2^15, 2^16] — the old 16384 default
+        // could never reach its halt (gate break since rc119).
         "tape-flood" => 65536,
         "tape-flood-16k" => 65536,
         _ => 16384,

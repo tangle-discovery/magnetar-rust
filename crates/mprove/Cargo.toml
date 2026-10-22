@@ -14,6 +14,7 @@ mpcs = { path = "../mpcs" }
 mspartan = { path = "../mspartan" }
 mmem = { path = "../mmem" }
 rayon = { workspace = true }
+libc = "0.2.191"
 
 [[bin]]
 name = "magnetar-preprocess"
