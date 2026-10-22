@@ -700,13 +700,25 @@ S6'/S7/D1–D4 and the tape-scan twist stage — are UNCHANGED):
 - S3 (routed byte: Q8(q(u,j),b) = PB8(u,8j+b) on support) → S3n: over
   (u, j:3, l:4, q:lq, b:3) at random (τ_uj, τ_q, τ_b),
     Σ eq(τ_uj)eq(τ_q)eq(τ_b)·LH·[j<l]·Q8(q,b)·Π_k EQM_k
-    + Σ eq(τ_uj)eq(τ_b)·δ_0(q)·LH·[j<l]·PB8(u,8j+b) = 0.
+    + Σ eq(τ_uj)eq(τ_q)eq(τ_b)·LH·[j<l]·Π_k EQM_k·PB8(u,8j+b) = 0.
   The eq collapse Σ_q eq(τ_q,q)·eq(q,x) = eq(τ_q,x) (boolean x; both
   factors multilinear) reduces the claim to
-    Σ_{u,j,b} eq(τ_uj)eq(τ_b)·E(u,j)·( eq(τ_q,qb(u,j))·Q8(qb(u,j),b)
-                                        + PB8(u,8j+b) ) = 0,
+    Σ_{u,j,b} eq(τ_uj)eq(τ_b)·E(u,j)·eq(τ_q,qb(u,j))·( Q8(qb(u,j),b)
+                                                + PB8(u,8j+b) ) = 0,
   and eq(τ_q,x) ≠ 0 for boolean x except with prob ≤ lq/|K| — the same
   routed-byte binding as S3, byte-for-byte.
+  [CORRECTION 2026-10-22, tape-route seat 3, before any code carrying the
+  row shipped: the first writing of this row gated the PB8 product with
+  δ_0(q) instead of eq(τ_q,q)·Π_k EQM_k. That form does NOT sum to zero
+  for the honest prover: the q-collapse leaves P1 carrying the factor
+  eq(τ_q,qb(u,j)) while the δ_0-gated P2 collapses to Σ E·PB8 without it,
+  so the claimed 0 is false (observed as verify RoundSumMismatch at the
+  S3n sum-check). The corrected P2 carries the same eq(τ_q,q)·Π_k EQM_k
+  q-router as P1 so both collapses share the factor; degree bound
+  unchanged (both products lq+6 factors), field terms unchanged, binding
+  unchanged. S2n's δ_0(u,j,l) form is correct as written — there BOTH
+  sides collapse through Σ_q eq(τ_q,q)·(regroup-by-q) and the δ_0 only
+  kills the (u,j,l) replication of the public want term.]
 - NEW S4b (the router's own pin, replacing nothing): over
   (u, j:3, qt:1, k:5) with public k-selectors δ_{k0} (Small) and
   [k < lq] (Small; the cube carries k:5 = the OFF/CJ slice width, lq ≤ 20
