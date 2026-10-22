@@ -111,8 +111,10 @@ impl F256 {
         let a0b0 = self.lo.mul(o.lo);
         let a1b1 = self.hi.mul(o.hi);
         let cross = K(self.lo.0 ^ self.hi.0).mul(K(o.lo.0 ^ o.hi.0));
+        // [verify-time] MU = x^121 is single-bit: the MU-product is a
+        // shift + one POLY fold (~6 ops) instead of a carry-less multiply.
         F256 {
-            lo: a0b0.add(MU.mul(a1b1)),
+            lo: a0b0.add(a1b1.mul_pow_x(121)),
             hi: cross.add(a0b0),
         }
     }

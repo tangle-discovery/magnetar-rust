@@ -67,6 +67,51 @@ fn clmul64_portable(a: u64, b: u64) -> u128 {
     acc
 }
 
+/// [verify-time] Full GF(2^128) product a*b in the xmm domain on x86_64:
+/// 4 PCLMULQDQs for the 128x128 carry-less product and 3 more for the
+/// two-step fold of the high half by POLY = x^7+x^2+x+1 (hi*x^128 =
+/// hi*(x^7+x^2+x+1); the h1*POLY lane's 7-bit overflow folds once more,
+/// its product with POLY is below 2^14 and terminates). Everything stays
+/// in xmm registers between the operand loads and the two final
+/// extractions — no GPR round-trip per product. Bit-for-bit equal to
+/// `reduce_wide(clmul_wide(a, b))` and to `mul_portable(a, b)` (pinned by
+/// `mul_native_matches_portable` and every field-axiom test).
+///
+/// Safety: requires PCLMULQDQ (guarded by `clmul_available()`).
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "pclmulqdq")]
+pub unsafe fn mul_pclmul_native(a: u128, b: u128) -> u128 {
+    use std::arch::x86_64::{
+        _mm_clmulepi64_si128, _mm_extract_epi64, _mm_set_epi64x, _mm_slli_si128, _mm_srli_si128,
+        _mm_xor_si128,
+    };
+    let za = _mm_set_epi64x((a >> 64) as i64, a as i64);
+    let zb = _mm_set_epi64x((b >> 64) as i64, b as i64);
+    // 128x128 carry-less product (hi128, lo128).
+    let p0 = _mm_clmulepi64_si128(za, zb, 0x00);
+    let ph = _mm_clmulepi64_si128(za, zb, 0x11);
+    let mid = _mm_xor_si128(
+        _mm_clmulepi64_si128(za, zb, 0x01),
+        _mm_clmulepi64_si128(za, zb, 0x10),
+    );
+    // A 64x64 product has degree <= 126, so the 8-byte lane splits are exact.
+    let lo128 = _mm_xor_si128(p0, _mm_slli_si128(mid, 8));
+    let hi128 = _mm_xor_si128(ph, _mm_srli_si128(mid, 8));
+    // Fold hi128 by POLY = 0x87, all in xmm.
+    let cst = _mm_set_epi64x(0, 0x87);
+    let f0 = _mm_clmulepi64_si128(hi128, cst, 0x00); // h0 * 0x87 (<= 71 bits)
+    let f1 = _mm_clmulepi64_si128(hi128, cst, 0x01); // h1 * 0x87 (<= 71 bits)
+    // (f1 << 64)'s overflow lane (<= 7 bits) folds once more.
+    let t1 = _mm_srli_si128(f1, 8); // lane0 = f1's high lane (<= 7 bits)
+    let g1 = _mm_clmulepi64_si128(t1, cst, 0x00); // <= 14 bits, terminal
+    let mut r = _mm_xor_si128(lo128, f0);
+    r = _mm_xor_si128(r, _mm_slli_si128(f1, 8));
+    r = _mm_xor_si128(r, g1);
+    let lo = unsafe { _mm_extract_epi64(r, 0) } as u64 as u128;
+    let hi = unsafe { _mm_extract_epi64(r, 1) } as u64 as u128;
+    lo | (hi << 64)
+}
+
 /// Portable mirror of the PMULL kernel decomposition
 /// (`pmull_aarch64::clmul_128x128`): identical operand split, product set
 /// and XOR/fold structure, with each `vmull_p64` replaced by
@@ -175,6 +220,64 @@ mod tests {
                 }
             }
             let _ = (a, b);
+        }
+    }
+
+    /// [verify-time] The all-xmm native kernel must equal the portable
+    /// product (and thus `K::mul` and `reduce_wide . clmul_wide`) on every
+    /// host that can execute it, including the multi-fold corner shapes
+    /// (dense high lanes, single-bit operands, all-ones).
+    #[test]
+    fn mul_native_matches_portable() {
+        let mut s = 0x9E37_79B9_7F4A_7C15u128;
+        let mut next = move || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
+        };
+        let mut check = |a: u128, b: u128| {
+            #[cfg(target_arch = "x86_64")]
+            if clmul_available() {
+                // Safety: pclmulqdq detected at runtime.
+                let got = unsafe { mul_pclmul_native(a, b) };
+                assert_eq!(
+                    got,
+                    crate::mul_portable(a, b),
+                    "a={a:032x} b={b:032x}"
+                );
+            }
+            #[cfg(not(target_arch = "x86_64"))]
+            let _ = (a, b);
+        };
+        for _ in 0..20_000 {
+            check(next(), next());
+        }
+        let edges = [
+            0u128,
+            1,
+            2,
+            0x87,
+            u128::MAX,
+            1u128 << 127,
+            (1u128 << 127) | 1,
+            0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
+            0x55555555555555555555555555555555,
+            0xffffffffffffffffu128 << 64,
+            (1u128 << 64) - 1,
+            0x7f,           // POLY minus top bit patterns
+            0x86 << 121,    // high-lane dense corners
+            (0x7fu128) << 121,
+        ];
+        for &a in &edges {
+            for &b in &edges {
+                check(a, b);
+            }
+        }
+        // exhaustive on one varying byte of the high lane (fold tails)
+        for hi in 0..=127u128 {
+            check((hi << 64) | 0x0123_4567_89ab_cdef, u128::MAX - hi);
+            check(u128::MAX, (hi << 64) | hi);
         }
     }
 
