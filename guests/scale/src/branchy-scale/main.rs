@@ -2,13 +2,13 @@
 // guests; lives under guests/scale/ only). The BRANCH-heavy shape: per
 // table element TWO data-dependent conditional branches whose arms are
 // single ALU ops on static accumulators (memory side effects), so the
-// branch cannot be if-converted away and stays a real BEQ/BNE — while the
-// retired count per element stays INPUT-INDEPENDENT (both arms cost
-// exactly one instruction, so branch outcomes change values, not the
-// trace length). SCALE_ITERS rounds over a 64-word seed-derived table;
-// trace length is a BUILD-TIME constant (env SCALE_ITERS at rustc time),
-// calibrated by guests/scale/build.sh so retired lands inside the
-// (2^(K-1), 2^K] bucket. No multiply/divide (plain RV64I).
+// branch cannot be if-converted away and stays a real BEQ/BNE. Retired
+// count is input-independent up to a tiny bounded skew (measured 3544-3562
+// at e12 across extreme seeds, ~0.3%), so the battery re-asserts the
+// (2^(K-1), 2^K] bucket membership with rvrun on every FRESH input (the
+// retired-count rule). SCALE_ITERS rounds over a 64-word seed-derived
+// table; trace length is a BUILD-TIME constant (env SCALE_ITERS at rustc
+// time), calibrated by guests/scale/build.sh. No multiply/divide (RV64I).
 #![no_std]
 #![no_main]
 
