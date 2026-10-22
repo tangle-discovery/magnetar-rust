@@ -14,13 +14,14 @@
 //!   S1a (u,i:32)       F_OFF  = Σ 2^i·OFF_bits     (binds the encoding)
 //!   S1b (u,i:32)       F_OFFS = Σ 2^i·OFFS_bits
 //!   S1c (u,i:4)        F_LF   = Σ 2^i·LF_bits
-//!   S2n (u,j,l,q)      eq(τ_q,q)·(Σ_{u,j,l} LH·[j<l]·Π_k EQM_k + want) = 0
+//!   S2n (q,j,u,l)      eq(τ_q,q)·(Σ_{u,j,l} LH·[j<l]·Π_k EQM_k + want) = 0
 //!                      [bit-sliced EQM routing, 2026-10-22: exactly-once
-//!                      coverage as VALUES against the public want table]
-//!   S3n (u,j,l,q,b)    eq·LH·[j<l]·(Q8(q,b)·Π_k EQM_k + PB8(u,8j+b)) = 0
+//!                      coverage as VALUES against the public want table;
+//!                      q-first cube order + prover-side router driver]
+//!   S3n (q,b,j,u,l)    eq·LH·[j<l]·(Q8(q,b)·Π_k EQM_k + PB8(u,8j+b)) = 0
 //!                      [the routed-byte claim: Q8 evaluated at the routed
 //!                      index via the eq collapse Σ_q eq(τ,q)·eq(q,x) =
-//!                      eq(τ,x)]
+//!                      eq(τ,x); q-first cube order + router driver]
 //!   S4b (u,j,qt,k)     Σ_k0<lq δ·(EQM_k0 + 1 + qt) + [k<lq]·(OFF_k + j_k
 //!                      + CJ_k) = 0 [pins EQM_k = 1 ⊕ qt ⊕ qb_k, qb_k =
 //!                      bit k of OFF(u)+j — the router's own consistency]
@@ -505,6 +506,13 @@ pub struct ScSpec {
     pub products: Vec<Vec<Factor>>,
     /// Public tables in flattened order (both sides build these).
     pub public_tabs: Vec<Vec<K>>,
+    /// PROVER-ONLY sparse driver hints, parallel to `products` (empty =
+    /// none): each Some is a factor whose support contains the product's
+    /// nonzero set, so the compact engine enumerates hint-support x free
+    /// vars instead of the dense cube. Rounds/finals are identical to the
+    /// dense walk (omitted points are zero); the verifier never sees
+    /// them ([bit-sliced EQM routing driver, 2026-10-22]).
+    pub drivers: Vec<Option<msumcheck::CFactor>>,
 }
 
 #[derive(Clone)]
@@ -540,7 +548,7 @@ pub fn sc_prove(
         dom: spec.domv,
     };
     let (rounds, finals) =
-        msumcheck::prove_compact(products, spec.num_vars, &mut rec, spec.domv, msumcheck::engine_threads())
+        msumcheck::prove_compact_hinted(products, &spec.drivers, spec.num_vars, &mut rec, spec.domv, msumcheck::engine_threads())
         .unwrap_or_else(|e| {
             panic!("sumcheck prove ({} vars): {e:?}", spec.num_vars)
         });
@@ -1199,6 +1207,7 @@ pub fn prove_tape(
                 vec![eq_u.clone(), pow2, fac(FacKind::Base(AUX_CL, pref(cube)), msumcheck::CFactor::tab8s(tt.bits[3].clone(), pref(cube)))],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1233,6 +1242,7 @@ pub fn prove_tape(
                 vec![eqt, d31.clone(), bexp(AUX_OFF, &tt.bits[0], &pos_ui, cube), bexp(AUX_CL, &tt.bits[3], &pos_ui, cube)],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1262,6 +1272,7 @@ pub fn prove_tape(
                 vec![eqt, dz4, bexp(AUX_LF5, &tt.bits[2], &pos_ui, cube)],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1269,23 +1280,57 @@ pub fn prove_tape(
         crate::c3::tmark("tp:S1");
         crate::c3::rmark("tp:S1");
     }
-    // ---- S2n: coverage (bit-sliced) — over (u, j:3, l:4, q:lq):
+    // ---- sparse ROUTER support (prover-only driver, [EQM driver 2026-10-22]) ----
+    // R(u,j,q) = [j < len(u)]·[q = OFF(u)+j]: the honest nonzero set of
+    // the S2n P1 / S3n routed products. LH(u,l)·[j<l] is nonzero only at
+    // l = len(u) with j < len(u) (emission rows), and Π_k EQM_k(u,j,q_k)
+    // = eq(q, qb(u,j)) is nonzero only at q = qb(u,j) = OFF(u)+j. The
+    // stages below bind q FIRST (cube order q, [b,] j, u, l), which
+    // makes R PAIR-CLOSED at every round: at q-rounds the needed pairs
+    // are exactly the R fibers, and once q is challenge-bound every
+    // folded eq/EQM factor is nonzero at both boolean values, so LH and
+    // [j<l] are the only zero sources and the R fibers still cover them
+    // (superset driver: extra visited entries contribute exact zero; a
+    // wrong hint shows up as a verifier-side round mismatch, never a
+    // silent value change). Router own-index: q | j<<lq | u<<(lq+3).
+    let mut router_idx: Vec<u64> = Vec::with_capacity(st.out_len);
+    for u in 0..(1usize << st.lt) {
+        let off = tt.f_off[u].0 as u64;
+        let len = tt.f_lf[u].0 as u64;
+        for j in 0..len {
+            let q = off + j;
+            debug_assert!(q < (1u64 << st.lq));
+            router_idx.push(q | (j << st.lq) | ((u as u64) << (st.lq + 3)));
+        }
+    }
+    debug_assert_eq!(router_idx.len(), st.out_len, "emission rows cover the output exactly once");
+    let mk_router = |jb: usize, ub: usize| -> msumcheck::CFactor {
+        // jb/ub = first cube position of the j / u lanes in the caller's
+        // stage layout (the S3n b lane shifts them).
+        msumcheck::CFactor::sparse8(
+            router_idx.clone(),
+            (0..st.lq).chain(jb..jb + 3).chain(ub..ub + st.lt).collect(),
+        )
+    };
+    // ---- S2n: coverage (bit-sliced) — cube (q: lq, j: 3, u: lt, l: 4):
     //   Σ_q eq(τ_q,q)·( Σ_{u,j,l} LH(u,l)·[j<l]·Π_k EQM_k(u,j,q_k)
     //                   + want(q)·δ_0(u,j,l) ) = 0
     // EQM_k is binary, so on the boolean cube Π_k EQM_k = eq(q, qb(u,j))
     // and the claim is the MLE identity (in q) of
     //   Σ_{u,j} E(u,j)·[qb(u,j) = q] = [q < out_len]  — exactly-once
-    // coverage as VALUES against the PUBLIC want table (replaces the
-    // S2a'+S2b'+CNT trio; the committed counter is gone). The δ_0 gate is
+    // coverage as VALUES against the PUBLIC want table. The δ_0 gate is
     // the eq-at-zero compact form (values-identical to a delta table).
+    // [EQM driver] q binds FIRST — see the router block above.
     {
         let cube = st.lt + 7 + st.lq;
+        let (jq, ju, jl) = (st.lq, st.lq + 3, st.lq + 3 + st.lt);
         let tq = fresh_point(st.lq, ts);
-        let qpos: Vec<usize> = (st.lt + 7..cube).collect();
+        let qpos: Vec<usize> = (0..st.lq).collect();
         let eq_q = fac_eq(FacKind::Public, tq, qpos.clone());
-        let dz_ujl = fac_eq(FacKind::Public, vec![K::ZERO; st.lt + 7], (0..st.lt + 7).collect());
-        let lh_pos: Vec<usize> = (0..st.lt).chain(st.lt + 3..st.lt + 7).collect();
-        let lt4 = fac_t(FacKind::Public, lt4_tab(), (st.lt..st.lt + 3).chain(st.lt + 3..st.lt + 7).collect());
+        // δ_0 over (j, u, l) — one contiguous lane range in this layout
+        let dz_ujl = fac_eq(FacKind::Public, vec![K::ZERO; st.lt + 7], (jq..cube).collect());
+        let lh_pos: Vec<usize> = (ju..ju + st.lt).chain(jl..cube).collect();
+        let lt4 = fac_t(FacKind::Public, lt4_tab(), (jq..jq + 3).chain(jl..cube).collect());
         let want = fac(
             FacKind::Public,
             msumcheck::CFactor::tab8(
@@ -1299,7 +1344,7 @@ pub fn prove_tape(
             lt4,
         ];
         for k in 0..st.lq {
-            let pos: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain([st.lt + 7 + k]).collect();
+            let pos: Vec<usize> = (ju..ju + st.lt).chain(jq..jq + 3).chain([k]).collect();
             p1.push(bexp(AUX_EQM + k as u32, &tt.bits[10 + k], &pos, cube));
         }
         let spec = ScSpec {
@@ -1311,6 +1356,8 @@ pub fn prove_tape(
                 vec![eq_q, dz_ujl, want],
             ],
             public_tabs: Vec::new(),
+            // [EQM driver] P1: router support; P2: origin point-gate.
+            drivers: vec![Some(mk_router(jq, ju)), Some(msumcheck::CFactor::sparse8(vec![0], (jq..cube).collect()))],
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1318,33 +1365,34 @@ pub fn prove_tape(
         crate::c3::tmark("tp:S2");
         crate::c3::rmark("tp:S2");
     }
-    // ---- S3n: routed byte (bit-sliced) — over (u, j:3, l:4, q:lq, b:3):
+    // ---- S3n: routed byte (bit-sliced) — cube (q: lq, b: 3, j: 3, u: lt, l: 4):
     //   Σ eq(τ_uj)eq(τ_q)eq(τ_b)·LH·[j<l]·Q8(q,b)·Π_k EQM_k(u,j,q_k)
     //   + Σ eq(τ_uj)eq(τ_q)eq(τ_b)·LH·[j<l]·Π_k EQM_k(u,j,q_k)·PB8(u,8j+b) = 0
     // The eq collapse Σ_q eq(τ_q,q)·eq(q,x) = eq(τ_q,x) (boolean x) makes
     // this Σ_{u,j,b} eq·eq·E·eq(τ_q,qb(u,j))·(Q8(qb(u,j),b) + PB8(u,8j+b)):
     // the output byte at the routed index equals the tape byte on the
     // emission support (eq(τ_q,x) ≠ 0 whp) — S3's binding, byte-for-byte.
+    // [EQM driver] q binds FIRST, then b; the router (q, j, u lanes; b
+    // and l free) is pair-closed at every round.
     {
         let cube = st.lt + 7 + st.lq + 3;
+        let (jb, jq, ju, jl) = (st.lq, st.lq + 3, st.lq + 6, st.lq + 6 + st.lt);
         let tuj = fresh_point(st.lt + 3, ts);
         let tq = fresh_point(st.lq, ts);
         let tb = fresh_point(3, ts);
-        let eq_uj = fac_eq(FacKind::Public, tuj, (0..st.lt + 3).collect());
-        let eq_q = fac_eq(FacKind::Public, tq, (st.lt + 7..st.lt + 7 + st.lq).collect());
-        let eq_b = fac_eq(FacKind::Public, tb, (st.lt + 7 + st.lq..cube).collect());
-        let lh_pos: Vec<usize> = (0..st.lt).chain(st.lt + 3..st.lt + 7).collect();
-        let lt4 = fac_t(FacKind::Public, lt4_tab(), (st.lt..st.lt + 3).chain(st.lt + 3..st.lt + 7).collect());
+        let eq_uj = fac_eq(FacKind::Public, tuj, (ju..ju + st.lt).chain(jq..jq + 3).collect());
+        let eq_q = fac_eq(FacKind::Public, tq, (0..st.lq).collect());
+        let eq_b = fac_eq(FacKind::Public, tb, (jb..jb + 3).collect());
+        let lh_pos: Vec<usize> = (ju..ju + st.lt).chain(jl..cube).collect();
+        let lt4 = fac_t(FacKind::Public, lt4_tab(), (jq..jq + 3).chain(jl..cube).collect());
         // Q8 own layout (q, b): q low.
-        let q8_pos: Vec<usize> = (st.lt + 7..st.lt + 7 + st.lq)
-            .chain(st.lt + 7 + st.lq..cube)
-            .collect();
+        let q8_pos: Vec<usize> = (0..st.lq).chain(jb..jb + 3).collect();
         // PB8 own layout (u, col=8j+b): col bits 0..2 = b, 3..5 = j (the
         // carried-additions fixture pins the j/b lane order — see the
         // pre-2026-10-18 map note this replaces).
-        let pb8_pos: Vec<usize> = (0..st.lt)
-            .chain(st.lt + 7 + st.lq..cube)
-            .chain(st.lt..st.lt + 3)
+        let pb8_pos: Vec<usize> = (ju..ju + st.lt)
+            .chain(jb..jb + 3)
+            .chain(jq..jq + 3)
             .collect();
         let mut p1: Vec<Factor> = vec![
             eq_uj.clone(),
@@ -1355,7 +1403,7 @@ pub fn prove_tape(
             bexp(AUX_Q8, &tt.bits[5], &q8_pos, cube),
         ];
         for k in 0..st.lq {
-            let pos: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain([st.lt + 7 + k]).collect();
+            let pos: Vec<usize> = (ju..ju + st.lt).chain(jq..jq + 3).chain([k]).collect();
             p1.push(bexp(AUX_EQM + k as u32, &tt.bits[10 + k], &pos, cube));
         }
         // [SOUNDNESS CORRECTION 2026-10-22, ledger 1e3b89f] P2 carries the
@@ -1373,15 +1421,19 @@ pub fn prove_tape(
             bexp(AUX_PB8, &tt.bits[4], &pb8_pos, cube),
         ];
         for k in 0..st.lq {
-            let pos: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain([st.lt + 7 + k]).collect();
+            let pos: Vec<usize> = (ju..ju + st.lt).chain(jq..jq + 3).chain([k]).collect();
             p2.push(bexp(AUX_EQM + k as u32, &tt.bits[10 + k], &pos, cube));
         }
+        let router = mk_router(jq, ju);
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![p1, p2],
             public_tabs: Vec::new(),
+            // [EQM driver] both products: router support (b and l swept
+            // free, (q,j,u) rides the support).
+            drivers: vec![Some(router.clone()), Some(router)],
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1433,6 +1485,7 @@ pub fn prove_tape(
             domv: dom::TWIST,
             products,
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1470,6 +1523,7 @@ pub fn prove_tape(
                 vec![eqt, d31, bexp(AUX_OFF, &tt.bits[0], &pos_off, cube), bexp(AUX_CJ, &tt.bits[7], &pos_cj, cube)],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1509,6 +1563,7 @@ pub fn prove_tape(
                 vec![eqt, dl, pow2, bexp(AUX_LF5, &tt.bits[2], &pos_lf5, cube)],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1545,6 +1600,7 @@ pub fn prove_tape(
                 vec![eqt, d32, bexp(AUX_OFFSW, &tt.bits[9], &pos_w, cube)],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars), ts);
         scs.push(scf);
@@ -1614,15 +1670,23 @@ fn tape_sc_kinds(st: &TapeStage, tape_alloc: usize, tape_code: u32) -> Vec<Vec<V
     let s4c_off: Vec<usize> = (0..st.lt).chain(ipos..ipos + 5).collect();
     let s4c_cj: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain(ipos..ipos + 5).collect();
     let s4c_cj2: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain(ipos + 5..ipos + 10).collect();
-    // shared position vectors for S2n/S3n
+    // shared position vectors for S2n/S3n — [EQM driver 2026-10-22] q
+    // binds FIRST: S2n cube (q: lq, j: 3, u: lt, l: 4); S3n cube
+    // (q: lq, b: 3, j: 3, u: lt, l: 4). Must mirror prove_tape.
     let s2n_cube = st.lt + 7 + st.lq;
     let s3n_cube = s2n_cube + 3;
-    let lh_ul: Vec<usize> = (0..st.lt).chain(st.lt + 3..st.lt + 7).collect();
-    let lt4_jl: Vec<usize> = (st.lt..st.lt + 3).chain(st.lt + 3..st.lt + 7).collect();
-    let q8_pos: Vec<usize> = (st.lt + 7..st.lt + 7 + st.lq).chain(st.lt + 7 + st.lq..s3n_cube).collect();
-    let pb8_pos: Vec<usize> = (0..st.lt)
-        .chain(st.lt + 7 + st.lq..s3n_cube)
-        .chain(st.lt..st.lt + 3)
+    let s2_jq = st.lq;
+    let s2_ju = st.lq + 3;
+    let s2_jl = st.lq + 3 + st.lt;
+    let lh_ul: Vec<usize> = (s2_ju..s2_ju + st.lt).chain(s2_jl..s2n_cube).collect();
+    // S3n u/l lanes shift past the b lane
+    let lh_ul3: Vec<usize> = (st.lq + 6..st.lq + 6 + st.lt).chain(st.lq + 6 + st.lt..s3n_cube).collect();
+    let lt4_jl3: Vec<usize> = (st.lq + 3..st.lq + 6).chain(st.lq + 6 + st.lt..s3n_cube).collect();
+    let lt4_jl: Vec<usize> = (s2_jq..s2_jq + 3).chain(s2_jl..s2n_cube).collect();
+    let q8_pos: Vec<usize> = (0..st.lq).chain(st.lq..st.lq + 3).collect();
+    let pb8_pos: Vec<usize> = (st.lq + 6..st.lq + 6 + st.lt)
+        .chain(st.lq..st.lq + 3)
+        .chain(st.lq + 3..st.lq + 6)
         .collect();
     // S4b positions
     let s4b_cube = st.lt + 9;
@@ -1645,7 +1709,7 @@ fn tape_sc_kinds(st: &TapeStage, tape_alloc: usize, tape_code: u32) -> Vec<Vec<V
         e(),
         e(),
         e(),
-        FacKind::Base(AUX_LH, lh_ul.clone()),
+        FacKind::Base(AUX_LH, lh_ul3.clone()),
         e(),
         FacKind::Base(AUX_Q8, q8_pos),
     ];
@@ -1655,15 +1719,21 @@ fn tape_sc_kinds(st: &TapeStage, tape_alloc: usize, tape_code: u32) -> Vec<Vec<V
         e(),
         e(),
         e(),
-        FacKind::Base(AUX_LH, lh_ul),
+        FacKind::Base(AUX_LH, lh_ul3),
         e(),
         FacKind::Base(AUX_PB8, pb8_pos),
     ];
     for k in 0..st.lq {
-        let pos: Vec<usize> = (0..st.lt).chain(st.lt..st.lt + 3).chain([st.lt + 7 + k]).collect();
-        s2n_p1.push(FacKind::Base(AUX_EQM + k as u32, pos.clone()));
-        s3n_p1.push(FacKind::Base(AUX_EQM + k as u32, pos.clone()));
-        s3n_p2.push(FacKind::Base(AUX_EQM + k as u32, pos));
+        // S2n EQM_k pos (u, j, q_k)
+        let pos2: Vec<usize> = (s2_ju..s2_ju + st.lt).chain(s2_jq..s2_jq + 3).chain([k]).collect();
+        s2n_p1.push(FacKind::Base(AUX_EQM + k as u32, pos2));
+        // S3n EQM_k pos (u, j, q_k) — u/j lanes shift past the b lane
+        let pos3: Vec<usize> = (st.lq + 6..st.lq + 6 + st.lt)
+            .chain(st.lq + 3..st.lq + 6)
+            .chain([k])
+            .collect();
+        s3n_p1.push(FacKind::Base(AUX_EQM + k as u32, pos3.clone()));
+        s3n_p2.push(FacKind::Base(AUX_EQM + k as u32, pos3));
     }
     vec![
         // S1v: value identity (u, i:5)
@@ -1806,20 +1876,22 @@ pub fn verify_tape(
                 tabs = vec![eq.clone(), ds.clone(), eq.clone(), ds, eq, dz];
             }
             3 => {
-                // S2n: P1 [eq_q, lt4] + P2 [eq_q, dz(u,j,l), want].
-                let e = PubTab::EqAt { point: pts[0].clone(), positions: (lt + 7..lt + 7 + lq).collect() };
-                let lt4 = PubTab::Small { vars: (lt..lt + 3).chain(lt + 3..lt + 7).collect(), table: lt4_tab() };
-                let want = PubTab::LessThan { from: lt + 7, to: lt + 7 + lq, bound: out_len };
-                tabs = vec![e.clone(), lt4, e, PubTab::DeltaZero { from: 0, to: lt + 7 }, want];
+                // S2n: P1 [eq_q, lt4] + P2 [eq_q, dz(u,j,l), want]. Cube
+                // (q: lq, j: 3, u: lt, l: 4) — q binds FIRST.
+                let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..lq).collect() };
+                let lt4 = PubTab::Small { vars: (lq..lq + 3).chain(lq + 3 + lt..lt + 7 + lq).collect(), table: lt4_tab() };
+                let want = PubTab::LessThan { from: 0, to: lq, bound: out_len };
+                tabs = vec![e.clone(), lt4, e, PubTab::DeltaZero { from: lq, to: lt + 7 + lq }, want];
             }
             4 => {
                 // S3n: P1 [eq_uj, eq_q, eq_b, lt4] + P2 [eq_uj, eq_q, eq_b,
                 // lt4] — P2's q-router is PUBLIC (eq(τ_q,q)); the Π EQM
-                // factors are Base on both sides (ledger 1e3b89f).
-                let euj = PubTab::EqAt { point: pts[0].clone(), positions: (0..lt + 3).collect() };
-                let eq_q = PubTab::EqAt { point: pts[1].clone(), positions: (lt + 7..lt + 7 + lq).collect() };
-                let eb = PubTab::EqAt { point: pts[2].clone(), positions: (lt + 7 + lq..s3n_cube).collect() };
-                let lt4 = PubTab::Small { vars: (lt..lt + 3).chain(lt + 3..lt + 7).collect(), table: lt4_tab() };
+                // factors are Base on both sides (ledger 1e3b89f). Cube
+                // (q: lq, b: 3, j: 3, u: lt, l: 4).
+                let euj = PubTab::EqAt { point: pts[0].clone(), positions: (lq + 6..lq + 6 + lt).chain(lq + 3..lq + 6).collect() };
+                let eq_q = PubTab::EqAt { point: pts[1].clone(), positions: (0..lq).collect() };
+                let eb = PubTab::EqAt { point: pts[2].clone(), positions: (lq..lq + 3).collect() };
+                let lt4 = PubTab::Small { vars: (lq + 3..lq + 6).chain(lq + 6 + lt..s3n_cube).collect(), table: lt4_tab() };
                 tabs = vec![
                     euj.clone(), eq_q.clone(), eb.clone(), lt4.clone(),
                     euj, eq_q, eb, lt4,
@@ -2280,6 +2352,7 @@ mod embed_tests {
                 fac(FacKind::Base(999, positions.clone()), tab),
             ]],
             public_tabs: vec![eqt],
+            drivers: Vec::new(),
         };
         let (proof, claims) = sc_prove(&spec, None, &mut ts);
         assert_eq!(claims.len(), 1);
@@ -2511,6 +2584,7 @@ pub fn prove_shout(
                 vec![eq_u.clone(), dm, ones_cf],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2535,6 +2609,7 @@ pub fn prove_shout(
                 vec![eq_u, dm, pf_rep],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2572,6 +2647,7 @@ pub fn prove_shout(
                 vec![eq_u, pcbits, pow2],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2595,6 +2671,7 @@ pub fn prove_shout(
                 vec![eqt, ohf_k, ry_rep],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2622,6 +2699,7 @@ pub fn prove_shout(
                 vec![eq_u, fbits, gb],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2646,6 +2724,7 @@ pub fn prove_shout(
                 vec![eq_m, rb, gb],
             ],
             public_tabs: Vec::new(),
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove_rom(&spec, &mut rom_claims, ts);
         scs.push(scf);
