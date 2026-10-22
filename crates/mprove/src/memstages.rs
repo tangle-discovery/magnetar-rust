@@ -96,6 +96,46 @@ pub fn as_k(bits: &[u8]) -> Vec<K> {
     bits.iter().map(|&b| kb(b)).collect()
 }
 
+/// [scale-memory DIET#7] MLE of a 0/1 byte-bit table at `point` WITHOUT
+/// materializing the K-valued table: `mle_eval(&as_k(t), pt)` held TWO full
+/// copies (as_k's Vec<K> + fold_table's to_vec — 16 B/entry each) — at fib
+/// 2^21's D4 that is ~4 GiB of transient per eval on a ~11 GiB resident
+/// base, the observed OOM crossing (VmHWM 12.4 GiB after tp:S7, kill in D4).
+///
+/// Streams the table as 2^(n-k) blocks over the low k vars: per block the
+/// inner dot sums eq_low[l] ONLY over set bits (one field add per set bit),
+/// then multiplies by eq_high[h]. Exact field arithmetic — the value equals
+/// mle_eval over as_k(table) for every point (pinned by
+/// mle_eval_bits_matches_mle_eval_as_k). Scratch: (2^k + 2^(n-k)) K entries.
+pub fn mle_eval_bits(table: &[u8], point: &[K]) -> K {
+    let n = point.len();
+    debug_assert_eq!(table.len(), 1usize << n);
+    if n == 0 {
+        return kb(table.first().copied().unwrap_or(0));
+    }
+    // Halve the cube so both eq tables stay tiny (<= 2^ceil(n/2) entries).
+    let k = n / 2;
+    let hi = n - k;
+    let eq_low = mpoly::eq_table(&point[..k]);
+    let eq_high = mpoly::eq_table(&point[k..]);
+    let lo_mask = (1usize << k) - 1;
+    let mut acc = K::ZERO;
+    for (h, &eh) in eq_high.iter().enumerate() {
+        if eh == K::ZERO {
+            continue;
+        }
+        let base = h << k;
+        let mut block = K::ZERO;
+        for l in 0..(1usize << k) {
+            if table[base | l] & 1 == 1 {
+                block = block + eq_low[l];
+            }
+        }
+        acc = acc + eh * block;
+    }
+    acc
+}
+
 /// Worker count for table fills (this run's speed program): available
 /// parallelism unless MAGNETAR_THREADS overrides. Fills write every output
 /// slot as a pure function of the input tables, chunked at FIXED
@@ -1626,14 +1666,16 @@ pub fn prove_tape(
     {
         // PB8 cube (u, col6): u low. Tape component cube (col_alloc, u): col low.
         let p = fresh_point(st.lt + 6, ts); // [u vars, col vars c0..c5]
-        let v = mle_eval(&as_k(&tt.bits[5]), &p);
+        // [DIET#7] streaming bit evals — the as_k+mle_eval path held ~4 GiB
+        // of transient per eval at 2^21 (the OOM crossing).
+        let v = mle_eval_bits(&tt.bits[5], &p);
         let mut pt_tape = Vec::with_capacity(st.lt + tape_alloc_vars);
         pt_tape.extend_from_slice(&p[st.lt..]); // col vars c0..c5 (low)
         for _ in 6..tape_alloc_vars {
             pt_tape.push(K::ZERO); // higher col bits
         }
         pt_tape.extend_from_slice(&p[..st.lt]); // u vars (high)
-        let v2 = mle_eval(&as_k(tape_bits.as_slice()), &pt_tape);
+        let v2 = mle_eval_bits(tape_bits.as_slice(), &pt_tape);
         assert_eq!(v, v2, "D4: PB8 copy must equal the tape segment bytes");
         claims.push((AUX_PB8, embed_point(&p), F256::from_k(v)));
         claims.push((tape_code, embed_point(&pt_tape), F256::from_k(v)));
@@ -3313,5 +3355,38 @@ mod pubtab_tests {
         let claims_v = verify_tape(log_t, tt.log_l2, tt.out_len, tape_code, tape_alloc, &out, &_proof, &mut tv)
             .expect("verify (pre-fix: PubTab::Small assert at lq=13)");
         assert_eq!(claims_p.len(), claims_v.len());
+    }
+}
+
+#[cfg(test)]
+mod diet7_eval_bits {
+    use super::*;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    fn rand_k(s: &mut u64) -> K {
+        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+    }
+
+    /// [DIET#7 pin] the streaming bit eval equals mle_eval over the
+    /// K-materialized table for random 0/1 tables and points, across widths
+    /// (odd/even n, n=0, the e21 D4 shapes 27/22 vars).
+    #[test]
+    fn mle_eval_bits_matches_mle_eval_as_k() {
+        let mut s = 0xD17E_u64;
+        for n in [0usize, 1, 2, 5, 8, 13, 14, 22, 27] {
+            let table: Vec<u8> = (0..(1usize << n)).map(|_| (splitmix(&mut s) & 1) as u8).collect();
+            for _ in 0..4 {
+                let pt: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                let expect = mle_eval(&as_k(&table), &pt);
+                let got = mle_eval_bits(&table, &pt);
+                assert_eq!(got, expect, "n={n}");
+            }
+        }
     }
 }
