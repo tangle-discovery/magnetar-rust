@@ -535,6 +535,20 @@ pub fn sc_prove(
         .unwrap_or_else(|e| {
             panic!("sumcheck prove ({} vars): {e:?}", spec.num_vars)
         });
+    if std::env::var("MAGNETAR_SC_HASH").is_ok() {
+        let mut acc: u128 = 0;
+        for r in &rounds {
+            for c in r {
+                acc ^= c.lo.0.rotate_left(7) ^ c.hi.0.rotate_right(11);
+            }
+        }
+        for f in &finals {
+            for c in f {
+                acc ^= c.lo.0 ^ c.hi.0;
+            }
+        }
+        eprintln!("[sc-hash] vars={} rounds={} fin={:032x}", spec.num_vars, rounds.len(), acc);
+    }
     let flat: Vec<F256> = finals.iter().flatten().copied().collect();
     let rho = rec.chal.clone();
     // Diagnostic diff harness (env-gated, off by default): replay the
@@ -2502,6 +2516,7 @@ pub fn prove_shout(
 
     // H1 (u, m): OHF boolean + one-hot; eq over u.
     {
+        crate::c3::rmark("shout:H1");
         let cube = st.c_um();
         let pu = fresh_point_shout(lt, ts);
         let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
@@ -2526,6 +2541,7 @@ pub fn prove_shout(
     }
     // H2 (u, m): value tie OHF*MF = PF; eq over u.
     {
+        crate::c3::rmark("shout:H2");
         let cube = st.c_um();
         let pu = fresh_point_shout(lt, ts);
         let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
@@ -2549,6 +2565,7 @@ pub fn prove_shout(
     }
     // H3 (u, i): PF encoding from the Pc segment bits (i = bit-index vars).
     {
+        crate::c3::rmark("shout:H3");
         let cube = lt + pc_alloc_vars;
         let pu = fresh_point_shout(lt, ts);
         #[cfg(test)]
@@ -2585,6 +2602,7 @@ pub fn prove_shout(
     }
     // H4 (u, m): OHF*(Fy + Ry) = 0 pointwise; eq over the full cube.
     {
+        crate::c3::rmark("shout:H4");
         let cube = st.c_um();
         let pt = fresh_point_shout(cube, ts);
         let eqt = fac_eq(FacKind::Public, pt, pref(cube));
@@ -2607,6 +2625,7 @@ pub fn prove_shout(
     }
     // H5 (u, b): Fy encoding from the Fetch segment bits (gamma batch).
     {
+        crate::c3::rmark("shout:H5");
         let cube = st.c_ub();
         let pu = fresh_point_shout(lt, ts);
         let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
@@ -2633,6 +2652,7 @@ pub fn prove_shout(
     }
     // H6 (m, b): Ry encoding from the ROM bits (claims -> cm_ROM opening).
     {
+        crate::c3::rmark("shout:H6");
         let cube = st.c_mb();
         let pm = fresh_point_shout(la, ts);
         let eq_m = fac_eq(FacKind::Public, pm, (0..la).collect());

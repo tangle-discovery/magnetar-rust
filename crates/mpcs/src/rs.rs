@@ -475,6 +475,63 @@ pub fn fft_eval(coeffs: &[K], in_deg_bound: u32, out_k: u32) -> Vec<K> {
 /// Reference divide & conquer interpolation (design §2 fallback), O(2^k k^2).
 /// Kept for cross-checking `fft_interp` (now the g-split inverse).
 #[cfg(test)]
+mod bench_ext {
+    use super::*;
+
+    #[test]
+    fn bench_extend_mu20_e3() {
+        if std::env::var("MAGNETAR_BENCH_EXT").is_err() {
+            return;
+        }
+        let mu = 20usize;
+        let n = 1usize << mu;
+        let mut seed = 0xBEEFu64;
+        let msg: Vec<K> = (0..n)
+            .map(|_| {
+                seed = seed.wrapping_mul(0x9E3779B97F4A7C15).wrapping_add(1);
+                K(seed as u128 | ((seed >> 32) as u128) << 64)
+            })
+            .collect();
+        let lir = 3u32;
+        let mut interp_buf = vec![K::ZERO; n];
+        let mut interp_scratch = vec![K::ZERO; 2 * n];
+        let t0 = std::time::Instant::now();
+        interp_into(&msg, &mut interp_buf, &mut interp_scratch);
+        let t_interp = t0.elapsed();
+        let mut out = vec![K::ZERO; n << lir];
+        let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * n];
+        let t1 = std::time::Instant::now();
+        eval_into(&interp_buf, mu as u32 + lir, &mut out, &mut eval_scratch);
+        let t_eval = t1.elapsed();
+        let t2 = std::time::Instant::now();
+        let mut cw = vec![K::ZERO; n << lir];
+        let (mut ib, mut is, mut es) = (
+            vec![K::ZERO; n],
+            vec![K::ZERO; 2 * n],
+            vec![K::ZERO; (2 * lir as usize + 4) * n],
+        );
+        rs_extend_rate_into(&msg, lir, &mut cw, &mut ib, &mut is, &mut es);
+        let t_full = t2.elapsed();
+        eprintln!(
+            "BENCH_EXT mu={mu} e={lir}: interp {:0.2}s eval {:0.2}s full {:0.2}s",
+            t_interp.as_secs_f64(),
+            t_eval.as_secs_f64(),
+            t_full.as_secs_f64()
+        );
+        // raw mul throughput
+        let nmul = 1usize << 22;
+        let xs: Vec<K> = (0..nmul).map(|i| K((i as u128).wrapping_mul(0x9E3779B97F4A7C15) | 1)).collect();
+        let ys: Vec<K> = (0..nmul).map(|i| K(((i as u128) ^ 0x1234_5678_9abc_def0) | 2)).collect();
+        let mut acc = K::ZERO;
+        let t3 = std::time::Instant::now();
+        for i in 0..nmul {
+            acc = acc.add(xs[i].mul(ys[i]));
+        }
+        eprintln!("BENCH_MUL {nmul} muls in {:0.3}s -> {:0.1} ns/mul (acc {:016x})", t3.elapsed().as_secs_f64(), t3.elapsed().as_secs_f64() / nmul as f64 * 1e9, acc.0 as u64);
+    }
+}
+
+#[cfg(test)]
 pub(crate) fn fft_interp_dc(vals: &[K]) -> Vec<K> {
     let n = vals.len();
     assert!(n.is_power_of_two(), "value count must be a power of two");
