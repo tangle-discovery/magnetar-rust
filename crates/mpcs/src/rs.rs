@@ -620,6 +620,90 @@ pub(crate) fn rs_extend_rate_into(
     );
 }
 
+/// [scale-memory wall] buffer-carrying PARALLEL-leaf variant of
+/// [`rs_extend_rate_into`]: the evaluation's (dom-d) coset leaves run on
+/// `inner` scoped threads (each owning poly/stmp/eval scratch; thread 0
+/// reuses `eval_scratch`), writing disjoint `out` slices. Identical values
+/// for any `inner` (same leaf shifts, same per-leaf sequential descent —
+/// the structure is `eval_subspace`'s; pinned against the sequential path
+/// by `rs_extend_rate_into_matches_allocating_path_with_dirty_buffers`).
+pub(crate) fn rs_extend_rate_into_par(
+    vals: &[K],
+    log_inv_rate: u32,
+    out: &mut [K],
+    interp_buf: &mut [K],
+    interp_scratch: &mut [K],
+    eval_scratch: &mut [K],
+    inner: usize,
+) {
+    let mu = vals.len().trailing_zeros();
+    let n = vals.len();
+    debug_assert_eq!(out.len(), n << log_inv_rate);
+    interp_into(vals, &mut interp_buf[..n], &mut interp_scratch[..2 * n]);
+    let dom = mu + log_inv_rate;
+    let leaves = 1usize << log_inv_rate;
+    let threads = inner.max(1).min(leaves);
+    if threads <= 1 {
+        eval_into(
+            &interp_buf[..n],
+            dom,
+            out,
+            &mut eval_scratch[..(2 * log_inv_rate as usize + 4) * n],
+        );
+        return;
+    }
+    let taus: Vec<K> = (mu..dom).map(tower::tau).collect();
+    let leaf_len = n;
+    let chunk = leaves.div_ceil(threads);
+    let c: &[K] = &interp_buf[..n];
+    std::thread::scope(|sc| {
+        for (w, out_w) in out.chunks_mut(chunk * leaf_len).enumerate() {
+            let taus = &taus[..];
+            if w == 0 {
+                // thread 0 reuses the caller's scratch (>= 4n for the leaf
+                // descent; the sequential buffer is (2e+4)n)
+                let es = &mut eval_scratch[..4 * n];
+                let mut poly = vec![K::ZERO; n];
+                let mut stmp = vec![K::ZERO; n];
+                for (leaf, o) in out_w.chunks_mut(leaf_len).enumerate() {
+                    let b = w * chunk + leaf;
+                    let mut sh = K::ZERO;
+                    for (i, &t) in taus.iter().enumerate() {
+                        if (b >> i) & 1 == 1 {
+                            sh = sh + t;
+                        }
+                    }
+                    poly.copy_from_slice(c);
+                    if b != 0 {
+                        shift_inplace(&mut poly, sh, &mut stmp);
+                    }
+                    eval_into(&poly, mu, o, es);
+                }
+            } else {
+                sc.spawn(move || {
+                    let mut poly = vec![K::ZERO; leaf_len];
+                    let mut stmp = vec![K::ZERO; leaf_len];
+                    let mut scratch = vec![K::ZERO; 4 * leaf_len];
+                    for (leaf, o) in out_w.chunks_mut(leaf_len).enumerate() {
+                        let b = w * chunk + leaf;
+                        let mut sh = K::ZERO;
+                        for (i, &t) in taus.iter().enumerate() {
+                            if (b >> i) & 1 == 1 {
+                                sh = sh + t;
+                            }
+                        }
+                        poly.copy_from_slice(c);
+                        if b != 0 {
+                            shift_inplace(&mut poly, sh, &mut stmp);
+                        }
+                        eval_into(&poly, mu, o, &mut scratch);
+                    }
+                });
+            }
+        }
+    });
+}
+
 /// Rate-1/4 RS extension (rs_extend_rate with log_inv_rate = 2).
 pub fn rs_extend(vals: &[K]) -> Vec<K> {
     rs_extend_rate(vals, 2)
@@ -690,6 +774,7 @@ mod tests {
     /// branch engages (leaves >= 8), and against naive Horner everywhere.
     #[test]
     fn eval_subspace_parallel_matches_tree() {
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut seed = 0xE0E0_E0E0_1234_5678u64;
         for &d in [1u32, 3, 8].iter() {
             for dom in d..=(d + 9).min(17) {
@@ -924,7 +1009,33 @@ mod tests {
         }
     }
 
+    /// [scale-memory wall] the parallel-leaf variant is bit-identical to the
+    /// sequential buffer path (and the allocating path) across inner counts.
     #[test]
+    fn rs_extend_rate_into_par_matches_sequential() {
+        let mut s = 0x51ED_2707u64;
+        let mut rk = || {
+            s = s.wrapping_add(0x9E3779B97F4A7C15);
+            let z = s;
+            K(((z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64 | z.wrapping_mul(0x94D049BB133111EB) as u128)
+        };
+        for &e in [2u32, 3, 4].iter() {
+            for &mu in [6u32, 8, 10].iter() {
+                let n = 1usize << mu;
+                let msg: Vec<K> = (0..n).map(|_| rk()).collect();
+                let want = rs_extend_rate(&msg, e);
+                for &inner in [1usize, 2, 4, 8].iter() {
+                    let mut out = vec![K::ZERO; n << e];
+                    let mut ib = vec![K::ZERO; n];
+                    let mut is = vec![K::ZERO; 2 * n];
+                    let mut es = vec![K::ZERO; (2 * e as usize + 4) * n];
+                    rs_extend_rate_into_par(&msg, e, &mut out, &mut ib, &mut is, &mut es, inner);
+                    assert_eq!(out, want, "e={e} mu={mu} inner={inner}");
+                }
+            }
+        }
+    }
+
     fn rs_extend_rate_into_matches_allocating_path_with_dirty_buffers() {
         // [enc-buffers] The encoder's hoisted-buffer path must return exactly
         // what rs_extend_rate returns, regardless of prior buffer contents
