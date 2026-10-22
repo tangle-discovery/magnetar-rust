@@ -1,0 +1,2 @@
+guest,point_log2t,log2T_actual,prove_wall_s,prove_peak_rss_gib,proof_bytes,verify_wall_ms,cycles_per_s,outcome,retired,cycles_per_s_retired
+fibonacci-scale,21,21,2341.398,13.977,1013796,653,896,ok,1465017,626
