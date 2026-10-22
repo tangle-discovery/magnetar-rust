@@ -490,9 +490,17 @@ impl<'a> Cpu<'a> {
             }
             VInst::Fault { pc } => return Err(Fault::Ebreak { pc }),
             VInst::Pad | VInst::Halt => {
-                // Unreachable: PAD rows have no incoming npc and HALT only via
-                // the ECALL taken path (which sets `halted`).
-                unreachable!("PAD/HALT rows are never executed");
+                // Adversarial control flow CAN land here: the wide fuzzers
+                // f-pad-entry/f-pad-jump (guests/repro/pad-{entry,jump}.elf,
+                // committed 2026-10-21) jump into an X segment's trailing
+                // zero padding, and a live jump at a HALT row is the same
+                // shape. The pad word is 0x00000000 — not a valid RV64I
+                // encoding — and a HALT row holds no executable insn, so
+                // both are fetch/decode faults: clean reject, never the
+                // abort this used to be. (Honest traces never reach here:
+                // pads have no incoming npc and HALT only enters via the
+                // ECALL-93 taken path, which sets `halted` instead.)
+                return Err(Fault::DecodeInvalid { pc: row.pc, word: 0 });
             }
         }
 

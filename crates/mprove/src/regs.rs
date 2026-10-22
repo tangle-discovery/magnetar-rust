@@ -248,6 +248,7 @@ pub fn prove_regs(
                 vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(code, seg_positions.clone()), segbits), fac(FacKind::Public, gb.clone())],
             ],
             public_tabs: vec![eq_u.clone(), eq_u, db, gb],
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -273,6 +274,7 @@ pub fn prove_regs(
                 vec![fac(FacKind::Public, eq_uj.clone()), fac(FacKind::Base(code, pref(cube)), bk), fac(FacKind::Public, gb.clone())],
             ],
             public_tabs: vec![eq_uj.clone(), eq_uj, db, gb],
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -297,6 +299,7 @@ pub fn prove_regs(
                 vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, du.clone()), fac(FacKind::Public, initv.clone())],
             ],
             public_tabs: vec![eqt.clone(), eqt, du.clone(), du, initv],
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -322,6 +325,7 @@ pub fn prove_regs(
                 vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Base(AUX_OHW, pref(cube)), wrk), fac(FacKind::Derived, rdg_rep)],
             ],
             public_tabs: vec![eqt.clone(), eqt.clone(), eqt.clone(), eqt],
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -346,6 +350,7 @@ pub fn prove_regs(
                 vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, dj.clone()), fac(FacKind::Derived, tab_rep)],
             ],
             public_tabs: vec![eq_u.clone(), eq_u, dj],
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -378,6 +383,7 @@ pub fn prove_regs(
                 vec![fac(FacKind::Public, e3.clone()), fac(FacKind::Public, dj.clone()), fac(FacKind::Public, ones(cube))],
             ],
             public_tabs: vec![e1.clone(), e2.clone(), e3, dj, ones(cube)],
+            drivers: Vec::new(),
         };
         let _ = sum_one;
         let (scf, cls) = sc_prove(&spec, None, ts);

@@ -875,22 +875,17 @@ impl<'a> EqLut<'a> {
 /// (u = even-half values, v = odd-half values), matching the dense
 /// engine's inner body term-for-term.
 #[inline]
-fn accum_product(ch: &mut [F256], tt: &[F256], u: &[F256; 5], v: &[F256; 5], d: usize) {
+fn accum_product(ch: &mut [F256], tt: &[F256], u: &[F256], v: &[F256], d: usize) {
     let mut p0 = F256::ONE;
     let mut p1 = F256::ONE;
+    let mut deltas = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
     for k in 0..d {
         p0 = p0.mul(u[k]);
         p1 = p1.mul(v[k]);
+        deltas[k] = u[k].add(v[k]);
     }
     ch[0] = ch[0].add(p0);
     ch[1] = ch[1].add(p1);
-    let deltas = [
-        u[0].add(v[0]),
-        u[1].add(v[1]),
-        u[2].add(v[2]),
-        u[3].add(v[3]),
-        u[4].add(v[4]),
-    ];
     for (t, &big_t) in tt.iter().enumerate().skip(2) {
         let tval = (big_t.lo.0 as u64) & 0xff;
         let mut prd = F256::ONE;
@@ -916,50 +911,109 @@ pub fn prove_compact(
     dom: u32,
     threads: usize,
 ) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
-    if products.is_empty() || products.iter().any(|p| p.is_empty() || p.len() > 5) {
+    prove_compact_hinted(products, &[], num_vars, ts, dom, threads)
+}
+
+/// [`prove_compact`] with per-product sparse DRIVER hints
+/// ([bit-sliced EQM routing, 2026-10-22] the tape S2n/S3n walk).
+///
+/// `drivers` is empty or parallel to `products`; each `Some` is a factor
+/// whose support must CONTAIN the product's nonzero set over the cube
+/// (caller invariant: product = 0 at every boolean point where the hint
+/// factor is 0). The hint is NOT part of the product — it never
+/// contributes a value, a final, or a degree — the engine only
+/// enumerates hint-support x free vars INSTEAD of the dense cube,
+/// evaluating the REAL factors at each (e0, e1) pair. Every omitted
+/// point contributes zero by the invariant, so the round polynomials
+/// and finals are IDENTICAL to the unhinted (dense) walk; a wrong hint
+/// shows up as a verifier-side round mismatch, never as a silent value
+/// change. Pool sharing applies (identical hints fold once).
+pub fn prove_compact_hinted(
+    products: Vec<Vec<CFactor>>,
+    drivers: &[Option<CFactor>],
+    num_vars: usize,
+    ts: &mut impl ChallengeSource,
+    dom: u32,
+    threads: usize,
+) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
+    if products.is_empty() || products.iter().any(|p| p.is_empty() || p.len() > crate::MAX_PRODUCT_FACTORS) {
         return Err(SumcheckError::BadShape);
     }
+    if !drivers.is_empty() && drivers.len() != products.len() {
+        return Err(SumcheckError::BadShape);
+    }
+    let check_shape = |f: &CFactor| -> Result<(), SumcheckError> {
+        let pos = match f {
+            CFactor::Tab { pos, src } => {
+                if src.len() != 1 << pos.len() {
+                    return Err(SumcheckError::BadShape);
+                }
+                pos
+            }
+            CFactor::Tab8 { pos, src } => {
+                if src.len() != 1 << pos.len() {
+                    return Err(SumcheckError::BadShape);
+                }
+                pos
+            }
+            CFactor::Sparse8 { sup, pos } => {
+                // implied table len 2^pos.len(); indices must land in it
+                if sup.iter().any(|(i, _)| *i as usize >= 1usize << pos.len()) {
+                    return Err(SumcheckError::BadShape);
+                }
+                pos
+            }
+            CFactor::Eq { pos, pt, .. } => {
+                if pt.len() != pos.len() {
+                    return Err(SumcheckError::BadShape);
+                }
+                pos
+            }
+            CFactor::Bits { pos, .. } => pos,
+            CFactor::Const { .. } => return Ok(()),
+        };
+        if pos.last().map_or(false, |&x| x >= num_vars) {
+            return Err(SumcheckError::BadShape);
+        }
+        Ok(())
+    };
     for p in &products {
         for f in p {
-            let pos = match f {
-                CFactor::Tab { pos, src } => {
-                    if src.len() != 1 << pos.len() {
-                        return Err(SumcheckError::BadShape);
-                    }
-                    pos
-                }
-                CFactor::Tab8 { pos, src } => {
-                    if src.len() != 1 << pos.len() {
-                        return Err(SumcheckError::BadShape);
-                    }
-                    pos
-                }
-                CFactor::Sparse8 { sup, pos } => {
-                    // implied table len 2^pos.len(); indices must land in it
-                    if sup.iter().any(|(i, _)| *i as usize >= 1usize << pos.len()) {
-                        return Err(SumcheckError::BadShape);
-                    }
-                    pos
-                }
-                CFactor::Eq { pos, pt, .. } => {
-                    if pt.len() != pos.len() {
-                        return Err(SumcheckError::BadShape);
-                    }
-                    pos
-                }
-                CFactor::Bits { pos, .. } => pos,
-                CFactor::Const { .. } => continue,
-            };
-            if pos.last().map_or(false, |&x| x >= num_vars) {
-                return Err(SumcheckError::BadShape);
-            }
+            check_shape(f)?;
         }
+    }
+    for h in drivers.iter().flatten() {
+        check_shape(h)?;
     }
     // ---- factor pool: identical (source, positions) factors are folded once ----
     // Dedupe on the incoming Arc identity (all clones of one table share
     // the allocation), so a factor cloned into several products is
     // allocated and bound ONCE. Identical factors receive identical
-    // binds; sharing cannot change any round message or final.
+    // binds; sharing cannot change any round message or final. Driver
+    // hints join the same pool (shared hints fold once too).
+    fn pool_add(
+        pool: &mut Vec<EF>,
+        keys: &mut Vec<(usize, usize, Vec<usize>, usize)>,
+        f: CFactor,
+    ) -> usize {
+        let key = match &f {
+            CFactor::Tab { src, pos } => Some((Arc::as_ptr(src) as usize, src.len(), pos.clone())),
+            CFactor::Tab8 { src, pos } => Some((Arc::as_ptr(src) as usize, src.len(), pos.clone())),
+            CFactor::Sparse8 { sup, pos } => Some((Arc::as_ptr(sup) as usize, sup.len(), pos.clone())),
+            _ => None,
+        };
+        if let Some(k) = key.as_ref() {
+            if let Some(e) = keys.iter().find(|e| (e.0, e.1, &e.2) == (k.0, k.1, &k.2)) {
+                return e.3;
+            }
+        }
+        let idx = pool.len();
+        pool.push(EF::from(f));
+        if let Some(k) = key {
+            keys.push((k.0, k.1, k.2, idx));
+        }
+        idx
+    }
     let mut pool: Vec<EF> = Vec::new();
     // keys carry their POOL index: factors without a key (Eq/Bits/Const)
     // occupy pool slots without key slots, so a bare position() would
@@ -967,39 +1021,26 @@ pub fn prove_compact(
     let mut keys: Vec<(usize, usize, Vec<usize>, usize)> = Vec::new();
     let prods: Vec<Vec<usize>> = products
         .into_iter()
-        .map(|p| {
-            p.into_iter()
-                .map(|f| {
-                    let key = match &f {
-                        CFactor::Tab { src, pos } => {
-                            Some((Arc::as_ptr(src) as usize, src.len(), pos.clone()))
-                        }
-                        CFactor::Tab8 { src, pos } => {
-                            Some((Arc::as_ptr(src) as usize, src.len(), pos.clone()))
-                        }
-                        CFactor::Sparse8 { sup, pos } => {
-                            Some((Arc::as_ptr(sup) as usize, sup.len(), pos.clone()))
-                        }
-                        _ => None,
-                    };
-                    if let Some(key) = key.as_ref() {
-                        if let Some(k) = keys
-                            .iter()
-                            .find(|k| (k.0, k.1, &k.2) == (key.0, key.1, &key.2))
-                        {
-                            return k.3;
-                        }
-                    }
-                    let idx = pool.len();
-                    pool.push(EF::from(f));
-                    if let Some(key) = key {
-                        keys.push((key.0, key.1, key.2, idx));
-                    }
-                    idx
-                })
-                .collect()
-        })
+        .map(|p| p.into_iter().map(|f| pool_add(&mut pool, &mut keys, f)).collect())
         .collect();
+    // Driver hints: pool indices only (never members of `prods`).
+    let hints: Vec<Option<usize>> = if drivers.is_empty() {
+        Vec::new()
+    } else {
+        drivers
+            .iter()
+            // An EMPTY support (degenerate stages, e.g. a zero-length
+            // output enumerates no emission rows) must NOT drive: its
+            // cost 0 always wins the selection and the walk would
+            // contribute zeros while the product's interior round terms
+            // are nonzero. Treat it as no hint.
+            .map(|h| {
+                h.as_ref()
+                    .filter(|f| !matches!(f, CFactor::Sparse8 { sup, .. } if sup.is_empty()))
+                    .map(|f| pool_add(&mut pool, &mut keys, f.clone()))
+            })
+            .collect()
+    };
     let deg = prods.iter().map(|p| p.len()).max().unwrap_or(0);
     let tt: Vec<F256> = (0..=deg).map(|t| F256::from_k(K::from_u64(t as u64))).collect();
     let mut rounds: Vec<Vec<F256>> = Vec::with_capacity(num_vars);
@@ -1034,11 +1075,15 @@ pub fn prove_compact(
         }
         // ---- driver selection: cheapest (support × free-vars) sparse factor ----
         // plans[pi] = Some(driver pool idx) → enumerate support × free;
-        // None → dense chunked scan.
+        // None → dense chunked scan. The product's optional HINT
+        // (out-of-band driver, not a product factor) competes under the
+        // same cost rule — its support is the enumeration basis instead
+        // of the dense cube.
         let mut plans: Vec<Option<usize>> = Vec::with_capacity(prods.len());
-        for p in &prods {
+        for (pi, p) in prods.iter().enumerate() {
             let mut best: Option<(u64, usize)> = None; // (cost, pool idx)
-            for &fi in p {
+            let hint = hints.get(pi).copied().flatten();
+            for &fi in p.iter().chain(hint.iter()) {
                 let sup_len = match &pool[fi] {
                     EF::Dense { sup: Some(s), .. } | EF::Byte { sup: Some(s), .. } => s.len() as u64,
                     EF::Sparse { sup: s, .. } => s.len() as u64,
@@ -1140,8 +1185,8 @@ pub fn prove_compact(
                 }
                 let e0 = i << 1;
                 let e1 = e0 | 1;
-                let mut u = [F256::ZERO; 5];
-                let mut v = [F256::ZERO; 5];
+                let mut u = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
+                let mut v = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                 let mut dead = false;
                 for k in 0..d {
                     u[k] = views[k].eval(e0);
@@ -1247,8 +1292,8 @@ pub fn prove_compact(
                                 let e1 = e0 + 1;
                                 for prod in views.iter_mut() {
                                     let d = prod.len();
-                                    let mut a = [F256::ZERO; 5];
-                                    let mut b = [F256::ZERO; 5];
+                                    let mut a = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
+                                    let mut b = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                                     for k in 0..d {
                                         a[k] = prod[k].eval(e0);
                                         b[k] = prod[k].eval(e1);
@@ -1876,6 +1921,365 @@ mod tests {
         }
     }
 
+    /// [tape EQM diet, 2026-10-22] External sparse-driver HINTS must
+    /// reproduce the dense walk BIT-IDENTICALLY. The hint support must
+    /// be PAIR-CLOSED: the walk visits support x free vars and omits a
+    /// half-index pair only when some product factor vanishes at BOTH
+    /// points of the pair — a pair where different factors vanish on
+    /// different sides (mixed-zero) contributes a NONZERO bound product
+    /// at interior t even though the product is zero at both boolean
+    /// points, so the plain boolean support is NOT sufficient (the
+    /// first two driver drafts both missed this; their fixtures are the
+    /// regression). This test brute-forces the exact pair-closed support
+    /// of a scattered half-dense fixture, checks exact / superset /
+    /// sub-cube-pos hints against the hint-less run for several thread
+    /// counts, and verifies that dropping a support point whose pair is
+    /// needed changes the round polynomials (not vacuous).
+    #[test]
+    fn hinted_drivers_match_dense_scattered() {
+        let cube = 12usize;
+        // half-dense byte tables over scattered pos (support > dense_cut,
+        // so no pooled driver exists)
+        let mkbytes = |n: usize, salt: u64| -> Arc<Vec<u8>> {
+            Arc::new(
+                (0..n)
+                    .map(|i: usize| ((((i as u64).wrapping_mul(salt)) >> 11) & 3) < 2)
+                    .map(|b| b as u8)
+                    .collect::<Vec<u8>>(),
+            )
+        };
+        let pos_a: Vec<usize> = (0..6usize).chain([8usize]).collect();
+        let pos_b: Vec<usize> = (2..8usize).chain([9usize]).collect();
+        let pos_c: Vec<usize> = (0..4usize).chain([10usize]).collect();
+        let pos_d: Vec<usize> = (3..7usize).chain([11usize]).collect();
+        let eqpt: Vec<K> = (0..cube)
+            .map(|i| K(0x0123_4567_89ab_cdefu128.wrapping_add(i as u128 * 7)))
+            .collect();
+        let tab_a = mkbytes(1 << pos_a.len(), 2654435761);
+        let tab_b = mkbytes(1 << pos_b.len(), 40503);
+        let tab_c = mkbytes(1 << pos_c.len(), 911);
+        let tab_d = mkbytes(1 << pos_d.len(), 99991);
+        let eval_byte = |src: &Arc<Vec<u8>>, pos: &[usize], e: usize| -> bool {
+            let mut idx = 0usize;
+            for (k, &p) in pos.iter().enumerate() {
+                idx |= ((e >> p) & 1) << k;
+            }
+            src[idx] & 1 == 1
+        };
+        let eq_nz = |e: usize| -> bool {
+            let mut v = K::ONE;
+            for (p, &ptk) in (0..cube).zip(eqpt.iter()) {
+                let bit = (e >> p) & 1;
+                v = v * if bit == 1 { ptk } else { K(1u128).add(ptk) };
+            }
+            !v.is_zero()
+        };
+        let facs_nz = |e: usize| -> [bool; 4] {
+            [
+                eval_byte(&tab_a, &pos_a, e),
+                eval_byte(&tab_b, &pos_b, e),
+                eval_byte(&tab_c, &pos_c, e),
+                eval_byte(&tab_d, &pos_d, e),
+            ]
+        };
+        // pair-closed support: for every needed pair (x, x^bit) — every
+        // factor nonzero on at least one side — keep at least one side
+        // (the eq factor is nonzero everywhere on the boolean cube).
+        // Greedy: add a side only when the pair is not yet covered, and
+        // remember the last SOLO cover (its pair has exactly one side in
+        // S, so dropping it must change the proof).
+        let mut in_sup = vec![false; 1 << cube];
+        let mut support: Vec<u64> = Vec::new();
+        let mut solo: Option<u64> = None;
+        for e in 0..(1usize << cube) {
+            let nz = facs_nz(e);
+            'outer: for b in 0..cube {
+                let en = facs_nz(e ^ (1 << b));
+                for k in 0..4 {
+                    if !nz[k] && !en[k] {
+                        continue 'outer;
+                    }
+                }
+                // needed pair (e, e^bit): covered only if a side is in S
+                if !in_sup[e] && !in_sup[e ^ (1 << b)] {
+                    in_sup[e] = true;
+                    support.push(e as u64);
+                    solo = Some(e as u64);
+                }
+                break;
+            }
+        }
+        let solo = solo.expect("fixture must need at least one pair");
+        let boolean_support: usize = (0..(1usize << cube))
+            .filter(|&e| eq_nz(e) && facs_nz(e).iter().all(|&x| x))
+            .count();
+        assert!(
+            boolean_support > 8 && boolean_support < (1usize << cube) / 8,
+            "fixture must be sparse-but-not-factorwise (boolean support {boolean_support})"
+        );
+        assert!(
+            support.len() > boolean_support,
+            "pair closure must be strictly larger ({} vs {boolean_support})",
+            support.len()
+        );
+        let mk_products = || -> Vec<Vec<CFactor>> {
+            vec![
+                vec![
+                    CFactor::eq(eqpt.clone(), (0..cube).collect()),
+                    CFactor::tab8s(tab_a.clone(), pos_a.clone()),
+                    CFactor::tab8s(tab_b.clone(), pos_b.clone()),
+                    CFactor::tab8s(tab_c.clone(), pos_c.clone()),
+                    CFactor::tab8s(tab_d.clone(), pos_d.clone()),
+                ],
+                vec![
+                    CFactor::eq(eqpt.clone(), (0..cube).collect()),
+                    CFactor::tab8s(tab_a.clone(), pos_a.clone()),
+                ],
+            ]
+        };
+        let full_pos: Vec<usize> = (0..cube).collect();
+        for threads in [1usize, 3, 8] {
+            let mut ts = Ts;
+            let dense = prove_compact(mk_products(), cube, &mut ts, 0xB2, threads).unwrap();
+            // (a) exact pair-closed support, all vars in pos
+            let mut ts = Ts;
+            let exact = prove_compact_hinted(
+                mk_products(),
+                &[
+                    Some(CFactor::sparse8(support.clone(), full_pos.clone())),
+                    None, // second product: hint-less (auto/dense path)
+                ],
+                cube,
+                &mut ts,
+                0xB2,
+                threads,
+            )
+            .unwrap();
+            assert_eq!(dense, exact, "pair-closed hint must be bit-identical (threads={threads})");
+            // (b) strict superset (deduped: sparse8 wants distinct entries)
+            let mut sup = support.clone();
+            sup.extend((0..(1u64 << cube)).step_by(97));
+            sup.sort_unstable();
+            sup.dedup();
+            let mut ts = Ts;
+            let superset = prove_compact_hinted(
+                mk_products(),
+                &[Some(CFactor::sparse8(sup, full_pos.clone())), None],
+                cube,
+                &mut ts,
+                0xB2,
+                threads,
+            )
+            .unwrap();
+            assert_eq!(dense, superset, "superset hint must be bit-identical (threads={threads})");
+            // (c) sub-cube pos: drop the q/lane suffix vars (free sweep)
+            let sub_pos: Vec<usize> = (0..6usize).collect();
+            let mut sub_idx: Vec<u64> = support.iter().map(|i| i & ((1u64 << 6) - 1)).collect();
+            sub_idx.sort_unstable();
+            sub_idx.dedup();
+            let mut ts = Ts;
+            let sub = prove_compact_hinted(
+                mk_products(),
+                &[Some(CFactor::sparse8(sub_idx, sub_pos)), None],
+                cube,
+                &mut ts,
+                0xB2,
+                threads,
+            )
+            .unwrap();
+            assert_eq!(dense, sub, "sub-cube hint must be bit-identical (threads={threads})");
+        }
+        // (d) non-vacuity: a DELIBERATELY WRONG hint (single point at
+        // the origin) covers almost no needed pair, so the proof must
+        // differ from the dense one (hints genuinely drive the walk).
+        let dropped: Vec<u64> = vec![0u64];
+        let mut ts = Ts;
+        let missing = prove_compact_hinted(
+            mk_products(),
+            &[Some(CFactor::sparse8(dropped, full_pos)), None],
+            cube,
+            &mut ts,
+            0xB2,
+            1,
+        )
+        .unwrap();
+        let mut dense1 = Ts;
+        let want = prove_compact(mk_products(), cube, &mut dense1, 0xB2, 1).unwrap();
+        assert_ne!(want, missing, "dropping a pair-needed support point must change the proof");
+    }
+
+    /// [tape EQM driver, new q-first order 2026-10-22] The tape S2n
+    /// geometry with the cube reordered to (q: lq, j: 3, u: lt, l: 4) —
+    /// q binds FIRST. P1 = eq_q·LH·[j<l]·Π_k EQM_k with HONEST tables,
+    /// P2 = eq_q·δ_0(u,j,l)·want(q). The router hint R = {(u, j<len(u),
+    /// q=OFF(u)+j)} over pos (q, j, u) — l free — must reproduce the
+    /// MATERIALIZED ground truth bit-identically at every thread count:
+    /// at q-rounds the needed pairs are exactly the R fibers, and once q
+    /// is challenge-bound every folded EQM/eq factor is nonzero at both
+    /// boolean values, so LH/[j<l] are the only zero sources and the R
+    /// fibers still cover them. A WRONG hint (support point dropped)
+    /// must change the round messages — omissions are detectable, never
+    /// a silent value change.
+    #[test]
+    fn hinted_driver_matches_dense_eqm_shape() {
+        let (lt, lq) = (4usize, 3usize);
+        let t = 1usize << lt;
+        let lens = [2u64, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0];
+        let out_len: usize = lens.iter().sum::<u64>() as usize;
+        let mut off = Vec::with_capacity(t);
+        let mut acc = 0u64;
+        for &l in lens.iter() {
+            off.push(acc);
+            acc += l;
+        }
+        // cube layout (q lq bits @0, j 3 bits @lq, u lt bits @lq+3, l 4 bits @lq+3+lt)
+        let cube = lq + 3 + lt + 4;
+        let (jq, ju, jl) = (lq, lq + 3, lq + 3 + lt);
+        let qpos: Vec<usize> = (0..lq).collect();
+        let lh_pos: Vec<usize> = (ju..ju + lt).chain(jl..jl + 4).collect();
+        let lt4_pos: Vec<usize> = (jq..jq + 3).chain(jl..jl + 4).collect();
+        let u_of = |e: usize| (e >> ju) & (t - 1);
+        let j_of = |e: usize| (e >> jq) & 7;
+        let l_of = |e: usize| (e >> jl) & 15;
+        let q_of = |e: usize| e & ((1usize << lq) - 1);
+        // honest EQM_k(u,j,q_k) = [q_k = qb_k(u,j)] over pos (u, j, q_k)
+        let eqm: Vec<Vec<u8>> = (0..lq)
+            .map(|k| {
+                let mut b = vec![0u8; t * 8 * 2];
+                for u in 0..t {
+                    for j in 0..8usize {
+                        let qb = ((off[u] + j as u64) >> k) & 1;
+                        b[u | (j << lt)] = (1 ^ qb) as u8;
+                        b[u | (j << lt) | (1 << (lt + 3))] = qb as u8;
+                    }
+                }
+                b
+            })
+            .collect();
+        // LH(u,l) = [l = len(u)] over pos (u, l)
+        let mut lh = vec![0u8; t * 16];
+        for u in 0..t {
+            for l in 0..16usize {
+                lh[u | (l << lt)] = (lens[u] as usize == l) as u8;
+            }
+        }
+        let tq: Vec<K> = (0..lq).map(|i| K(0x2545_F491_4F6C_dd1du128.wrapping_add(i as u128 * 11))).collect();
+        let mut p1: Vec<CFactor> = vec![
+            CFactor::eq(tq.clone(), qpos.clone()),
+            CFactor::tab8(&lh, lh_pos.clone()),
+            // [j < l] over pos (j, l) — own idx = j | l<<3
+            CFactor::tab(
+                (0..128usize).map(|x| K(((x & 7) < (x >> 3)) as u128)).collect::<Vec<K>>(),
+                lt4_pos.clone(),
+            ),
+        ];
+        for (k, e) in eqm.iter().enumerate() {
+            // EQM_k pos = (u, j, q_k)
+            p1.push(CFactor::tab8(
+                e,
+                (ju..ju + lt).chain(jq..jq + 3).chain([k]).collect(),
+            ));
+        }
+        let p2 = vec![
+            CFactor::eq(tq.clone(), qpos.clone()),
+            // δ_0(u,j,l) as an eq-at-zero over (u, j, l)
+            CFactor::eq(vec![K::ZERO; 3 + lt + 4], (ju..ju + lt).chain(jq..jq + 3).chain(jl..jl + 4).collect()),
+            CFactor::tab8(
+                &(0..(1usize << lq)).map(|q| (q < out_len) as u8).collect::<Vec<u8>>(),
+                qpos.clone(),
+            ),
+        ];
+        let prods = vec![p1.clone(), p2];
+        // router support over pos (q, j, u): idx = q | j<<lq | u<<(lq+3)
+        let mut ridx: Vec<u64> = Vec::new();
+        for u in 0..t {
+            for j in 0..lens[u] {
+                let q = off[u] + j;
+                ridx.push(q | (j << lq) | ((u as u64) << (lq + 3)));
+            }
+        }
+        let router_pos: Vec<usize> = (0..lq).chain(jq..jq + 3).chain(ju..ju + lt).collect();
+        let hints = vec![
+            Some(CFactor::sparse8(ridx.clone(), router_pos.clone())),
+            // P2: origin gate over (u, j, l) — q free
+            Some(CFactor::sparse8(
+                vec![0u64],
+                (ju..ju + lt).chain(jq..jq + 3).chain(jl..jl + 4).collect(),
+            )),
+        ];
+        // materialized ground truth
+        let eval_byte = |src: &[u8], pos: &[usize], e: usize| -> K {
+            let mut idx = 0usize;
+            for (k, &p) in pos.iter().enumerate() {
+                idx |= ((e >> p) & 1) << k;
+            }
+            K(src[idx] as u128)
+        };
+        let eval_tab = |src: &[K], pos: &[usize], e: usize| -> K {
+            let mut idx = 0usize;
+            for (k, &p) in pos.iter().enumerate() {
+                idx |= ((e >> p) & 1) << k;
+            }
+            src[idx]
+        };
+        let eval_eq = |pt: &[K], pos: &[usize], e: usize| -> K {
+            let mut v = K::ONE;
+            for (k, &p) in pos.iter().enumerate() {
+                let bit = (e >> p) & 1;
+                v = v * if bit == 1 { pt[k] } else { K(1u128) + pt[k] };
+            }
+            v
+        };
+        let mut mat: Vec<Vec<Vec<K>>> = Vec::new();
+        for p in [&prods[0], &prods[1]] {
+            let mut pm: Vec<Vec<K>> = Vec::new();
+            for f in p.iter() {
+                let tab: Vec<K> = match f {
+                    CFactor::Eq { pt, pos, .. } => (0..(1usize << cube)).map(|e| eval_eq(pt, pos, e)).collect(),
+                    CFactor::Tab8 { src, pos } => (0..(1usize << cube)).map(|e| eval_byte(src, pos, e)).collect(),
+                    CFactor::Tab { src, pos } => (0..(1usize << cube)).map(|e| eval_tab(&src.iter().map(|v| K(v.lo.0 as u128)).collect::<Vec<K>>(), pos, e)).collect(),
+                    _ => unreachable!(),
+                };
+                pm.push(tab);
+            }
+            mat.push(pm);
+        }
+        let mut ts0 = Ts;
+        let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+        let mut ref_rounds = Vec::new();
+        for _ in 0..cube {
+            ref_rounds.push(b.round_polynomial());
+            let c = ts0.challenge_field256(7);
+            b.bind(c);
+        }
+        let ref_finals = b.finish();
+        for threads in [1usize, 4] {
+            let mut ts1 = Ts;
+            let (r1, f1) = prove_compact(prods.clone(), cube, &mut ts1, 7, threads).unwrap();
+            let mut ts2 = Ts;
+            let (r2, f2) = prove_compact_hinted(prods.clone(), &hints, cube, &mut ts2, 7, threads).unwrap();
+            assert_eq!(r1, ref_rounds, "dense rounds differ from materialized (threads={threads})");
+            assert_eq!(r2, ref_rounds, "hinted rounds differ from materialized (threads={threads})");
+            assert_eq!(f1, ref_finals, "dense finals differ (threads={threads})");
+            assert_eq!(f2, ref_finals, "hinted finals differ (threads={threads})");
+        }
+        // A WRONG hint (support missing an emission row) must change the
+        // round messages: the omission is detectable, never a silent
+        // value change.
+        let mut bad_ridx = ridx.clone();
+        let victim = bad_ridx.pop().unwrap();
+        let _ = victim;
+        let bad = vec![
+            Some(CFactor::sparse8(bad_ridx, router_pos)),
+            hints[1].clone(),
+        ];
+        let mut ts3 = Ts;
+        let (rh, _) = prove_compact_hinted(prods.clone(), &hints, cube, &mut ts3, 7, 2).unwrap();
+        let mut ts4 = Ts;
+        let (rb, _) = prove_compact_hinted(prods.clone(), &bad, cube, &mut ts4, 7, 2).unwrap();
+        assert_ne!(rh[0], rb[0], "dropping a support entry must alter round 0");
+    }
+
     /// Bits (integer value of selected cube bits — the shout mf table
     /// K(idx >> lt)) must match the materialized value table through
     /// binds, with the bits at SUFFIX positions as the shout stage uses
@@ -2405,3 +2809,6 @@ mod shape_tests {
         }
     }
 }
+
+
+
