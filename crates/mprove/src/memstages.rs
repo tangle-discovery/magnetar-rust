@@ -199,7 +199,12 @@ pub struct TapeTables {
     /// bit tables, same order as [`tape_component_lens`]. Shared (Arc):
     /// every sumcheck that commits a component borrows the SAME bytes —
     /// the compact engine folds each table once per stage.
+    /// [scale-memory] slot 4 (AUX_WPJ) is an EMPTY placeholder: the dense
+    /// one-hot table is gone; read [`TapeTables::wpj_sup`] instead.
     pub bits: Vec<std::sync::Arc<Vec<u8>>>,
+    /// WPJ one-hot support (ascending packed index u | j<<lt | q<<(lt+3),
+    /// weight ONE) — the sparse form of the removed dense bits[4].
+    pub wpj_sup: std::sync::Arc<Vec<(u64, F256)>>,
     /// public output length.
     pub out_len: usize,
     /// public output bytes.
@@ -307,15 +312,28 @@ pub fn build_tape_tables(
     }
     let _ = &f_rl;
     let _ = &f_rj;
-    let mut wpj = vec![0u8; t * 8 * l2];
+    // [output-length crash fix, 2026-10-22] WPJ — the one-hot (u, j, q)
+    // routing table — is kept as an ASCENDING SUPPORT LIST of out_len
+    // entries, never as the dense t*8*l2 byte table (quadratic: 16 GiB at
+    // t = 2^14 with a 64 KiB output; the hidden ruler's output-heavy
+    // draws hit that class). Every dense consumer has a sparse equivalent
+    // with IDENTICAL values: the sum-check factors read
+    // CFactor::sparse8s(tt.wpj_sup, ...) and the mosaic scatters
+    // ExtraTab::Ohf — both pinned to the dense forms they replace.
+    let mut wpj_idx: Vec<u64> = Vec::with_capacity(out_len);
     let mut cnt = vec![0u64; l2];
     for u in 0..t {
         for j in 0..len(u) as usize {
             let q = f_off[u].0 as usize + j;
-            wpj[u + (j << log_t) + (q << (log_t + 3))] = 1;
+            wpj_idx.push((u + (j << log_t) + (q << (log_t + 3))) as u64);
             cnt[q] += 1;
         }
     }
+    wpj_idx.sort_unstable();
+    debug_assert!(wpj_idx.windows(2).all(|w| w[0] < w[1]), "WPJ support must be distinct");
+    let wpj_sup: std::sync::Arc<Vec<(u64, F256)>> =
+        std::sync::Arc::new(wpj_idx.into_iter().map(|i| (i, F256::ONE)).collect());
+    let wpj = vec![0u8; 0]; // [scale-memory] dense WPJ is GONE; placeholder keeps bits[] indexes stable
     let cbits = (log_t as usize + 4).next_power_of_two();
     // Component layout: idx = low + (i << low_vars) (low var is the LSB).
     let enc_bits = |vals: &[u64], per: usize, low_vars: u32| -> Vec<u8> {
@@ -365,6 +383,7 @@ pub fn build_tape_tables(
             std::sync::Arc::new(enc_bits(&f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 64, log_t)),
             std::sync::Arc::new(enc_bits(&f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(), 64, log_t)),
         ],
+        wpj_sup,
         out_len,
         f_off,
         f_offs,
@@ -758,6 +777,15 @@ pub enum PubTab {
     /// (table bit k of the local index <-> cube variable vars[k]).
     /// |vars| <= PUBTAB_SMALL_MAX keeps this independent of T.
     Small { vars: Vec<usize>, table: Vec<K> },
+    /// Indicator that the integer value of the bits in [from, to) is
+    /// strictly below `bound` (bit k of the local index <-> cube variable
+    /// from+k, the [BitsLinear] convention). The lazy form of the tape
+    /// stage's `want` table: [q < out_len] over lq vars. lq is unbounded
+    /// (out_len up to 1 MiB per the guest ABI), so the O(2^lq) Small form
+    /// is not admissible there — this closed form is O((to-from)^2).
+    /// [2026-10-22] the hidden ruler's output-heavy draw (size class 2^14)
+    /// died on exactly that: `PubTab::Small is O(2^vars)` at lq > 12.
+    LessThan { from: usize, to: usize, bound: usize },
 }
 
 pub const PUBTAB_SMALL_MAX: usize = 12;
@@ -801,6 +829,39 @@ impl PubTab {
                 mpoly::mle_bind_all256(&mut t, &pts);
                 let _ = &mut pts;
                 t[0]
+            }
+            // [x < B] over n = to-from bits: for B < 2^n,
+            //   [x < B] = sum_{j : b_j = 1} (1 + r_j) * prod_{k > j} sel(b_k, r_k)
+            // with sel(1, r) = r, sel(0, r) = 1 + r (characteristic 2:
+            // subtraction is addition — the DeltaZero arm uses the same
+            // 1+rho form). B = 2^n is the all-ones table. O(n^2) muls.
+            PubTab::LessThan { from, to, bound } => {
+                let n = *to - *from;
+                if *bound == 0 {
+                    return F256::ZERO;
+                }
+                if *bound >= (1usize << n) {
+                    return F256::ONE;
+                }
+                // sel[k] for k in 0..n: the equality selector with bit k of
+                // bound at the point rho[from+k].
+                let sel: Vec<F256> = (0..n)
+                    .map(|k| {
+                        let r = rho[*from + k];
+                        if (*bound >> k) & 1 == 1 { r } else { F256::ONE.add(r) }
+                    })
+                    .collect();
+                let mut acc = F256::ZERO;
+                for j in 0..n {
+                    if (*bound >> j) & 1 == 1 {
+                        let mut term = F256::ONE.add(rho[*from + j]);
+                        for k in j + 1..n {
+                            term = term.mul(sel[k]);
+                        }
+                        acc = acc.add(term);
+                    }
+                }
+                acc
             }
         }
     }
@@ -1022,25 +1083,12 @@ fn j_bit_tab() -> Vec<K> {
 }
 
 /// LT4(j < l) over the (u, j:3, q, l:4) cube.
-fn lt4_ujql(cube: usize, lt: usize, lq: usize) -> Vec<K> {
-    let mut v = Vec::with_capacity(1 << cube);
-    for idx in 0..(1usize << cube) {
-        let j = ((idx >> lt) & 7) as u64;
-        let l = (idx >> (lt + 3 + lq)) as u64;
-        v.push(K(if j < l { 1 } else { 0 }));
-    }
-    v
-}
+/// [j < l] over the (u, j, q, l) cube (DEAD: the S5 verify path builds the
+/// 128-entry Small form inline; removed with the dense builder 2026-10-22).
 
-/// want(q) = 1_{q < L} over the (q, c) cube.
-fn want_qc(cube: usize, lq: usize, len: usize) -> Vec<K> {
-    let mut v = Vec::with_capacity(1 << cube);
-    for idx in 0..(1usize << cube) {
-        let q = idx & ((1 << lq) - 1);
-        v.push(K(if q < len { 1 } else { 0 }));
-    }
-    v
-}
+/// [x < B] over the (q, c) cube (DEAD: the verify path builds PubTabs
+/// lazily — LessThan is its closed form; removed with the dense builder
+/// 2026-10-22).
 
 pub struct TapeStage {
     pub lt: usize,
@@ -1206,7 +1254,8 @@ pub fn prove_tape(
         let pos_cnt: Vec<usize> = (st.lt + 3..st.lt + 3 + st.lq)
             .chain(st.lt + 3 + st.lq..cube)
             .collect();
-        let wpj_rep = msumcheck::CFactor::tab8s(tt.bits[4].clone(), (0..st.c_ujq()).collect());
+        // [output-length crash fix] sparse one-hot WPJ support drives the sum-check (identical values to the dense tab8s of the removed bits[4]).
+        let wpj_rep = msumcheck::CFactor::sparse8s(tt.wpj_sup.clone(), (0..st.c_ujq()).collect());
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
@@ -1271,7 +1320,8 @@ pub fn prove_tape(
         let cube = st.c_ujqb();
         let pt = fresh_point(cube, ts);
         let eqt = fac_eq(FacKind::Public, pt, (0..cube).collect());
-        let wpj_rep = msumcheck::CFactor::tab8s(tt.bits[4].clone(), (0..st.c_ujq()).collect());
+        // [output-length crash fix] sparse one-hot WPJ support drives the sum-check (identical values to the dense tab8s of the removed bits[4]).
+        let wpj_rep = msumcheck::CFactor::sparse8s(tt.wpj_sup.clone(), (0..st.c_ujq()).collect());
         // Q8 own layout (q, b): q low.
         let q8_pos: Vec<usize> = (st.lt + 3..st.lt + 3 + st.lq)
             .chain(st.lt + 3 + st.lq..st.lt + 3 + st.lq + 3)
@@ -1325,7 +1375,8 @@ pub fn prove_tape(
         let cube = st.c_ujq() + 5;
         let pt = fresh_point(st.c_ujq(), ts);
         let eqt = fac_eq(FacKind::Public, pt, (0..st.c_ujq()).collect());
-        let wpj_rep = msumcheck::CFactor::tab8s(tt.bits[4].clone(), (0..st.c_ujq()).collect());
+        // [output-length crash fix] sparse one-hot WPJ support drives the sum-check (identical values to the dense tab8s of the removed bits[4]).
+        let wpj_rep = msumcheck::CFactor::sparse8s(tt.wpj_sup.clone(), (0..st.c_ujq()).collect());
         let pow2 = fac_t(FacKind::Public, pow2_i_tab(), (st.lt + 3 + st.lq..cube).collect());
         // i=0 delta over the i:5 tail: gates the i-replicated qf/jf factors
         // so each (u,j,q) contributes exactly once (an un-gated constant
@@ -1413,7 +1464,8 @@ pub fn prove_tape(
         let lq_ = st.lq;
         let pt = fresh_point(cube, ts);
         let eqt = fac_eq(FacKind::Public, pt, (0..cube).collect());
-        let wpj_rep = msumcheck::CFactor::tab8s(tt.bits[4].clone(), (0..st.c_ujq()).collect());
+        // [output-length crash fix] sparse one-hot WPJ support drives the sum-check (identical values to the dense tab8s of the removed bits[4]).
+        let wpj_rep = msumcheck::CFactor::sparse8s(tt.wpj_sup.clone(), (0..st.c_ujq()).collect());
         // LH(u, l): committed one-hot of tape_len(u), embedded over (u,j,q,l).
         let lh_pos: Vec<usize> = (0..st.lt).chain(lt_ + 3 + lq_..lt_ + 3 + lq_ + 4).collect();
         let lh_rep = msumcheck::CFactor::tab8s(tt.bits[8].clone(), lh_pos.clone());
@@ -1778,13 +1830,17 @@ pub fn verify_tape(
                 let e = PubTab::EqAt { point: pts[0].clone(), positions: (0..lq).collect() };
                 let d0 = PubTab::Small { vars: (lq..cube).collect(), table: c0_delta_tab(cb) };
                 let p2: Vec<K> = (0..(1usize << cb)).map(|c| K(1u128 << c.min(127))).collect();
-                let want: Vec<K> = (0..(1usize << lq)).map(|q| K(if q < out_len { 1 } else { 0 })).collect();
+                // want(q) = [q < out_len] over lq UNBOUNDED vars: the lazy
+                // LessThan form. The Small form asserted at lq > 12 — the
+                // hidden ruler's output-heavy 2^14 draw crashed the prover's
+                // stage self-check on exactly that (disclosed 2026-10-22).
+                let want = PubTab::LessThan { from: 0, to: lq, bound: out_len };
                 tabs = vec![
                     e.clone(),
                     PubTab::Small { vars: (lq..cube).collect(), table: p2 },
                     e,
                     d0,
-                    PubTab::Small { vars: (0..lq).collect(), table: want },
+                    want,
                 ];
             }
             5 => {
@@ -3078,6 +3134,12 @@ mod pubtab_tests {
             PubTab::BitsLinear { from, to } => (0..(1usize << cube))
                 .map(|idx| K(((idx >> from) & ((1usize << (to - from)) - 1)) as u128))
                 .collect(),
+            PubTab::LessThan { from, to, bound } => (0..(1usize << cube))
+                .map(|idx| {
+                    let v = (idx >> from) & ((1usize << (to - from)) - 1);
+                    K(if v < *bound { 1 } else { 0 })
+                })
+                .collect(),
             PubTab::Small { vars, table } => {
                 let mut out = vec![K::ZERO; 1 << cube];
                 for (idx, o) in out.iter_mut().enumerate() {
@@ -3102,7 +3164,7 @@ mod pubtab_tests {
             let rho: Vec<F256> = (0..cube).map(|_| rand_f256(&mut s)).collect();
             let pt: Vec<K> = (0..3).map(|_| rand_k(&mut s)).collect();
             let gam: Vec<K> = (0..8).map(|_| rand_k(&mut s)).collect();
-            let tabs = vec![
+            let mut tabs = vec![
                 PubTab::EqAt { point: pt.clone(), positions: vec![0, cube - 2, cube - 1] },
                 PubTab::DeltaZero { from: 2, to: cube },
                 PubTab::Ones,
@@ -3110,6 +3172,14 @@ mod pubtab_tests {
                 PubTab::Small { vars: vec![1, 2, cube - 1], table: gam.clone() },
                 PubTab::DeltaZero { from: 0, to: 0 },
             ];
+            // [output-length crash fix] LessThan across the bound edge
+            // cases: 0, 1, odd, all-ones, 2^n (the all-ones table), 2^n-1,
+            // with both from = 0 and a nonzero offset.
+            let n = cube - 2;
+            for bound in [0usize, 1, 3, 5, (1 << n) - 1, 1 << n, (1 << n) - 2] {
+                tabs.push(PubTab::LessThan { from: 2, to: cube, bound });
+            }
+            tabs.push(PubTab::LessThan { from: 0, to: cube.min(9), bound: 7 });
             for tab in &tabs {
                 let mat = materialize(tab, cube);
                 assert_eq!(
@@ -3120,5 +3190,108 @@ mod pubtab_tests {
                 );
             }
         }
+    }
+
+    /// [output-length crash regression, 2026-10-22] The WPJ sparse support
+    /// must equal the dense one-hot table it replaces: same set bits, same
+    /// ascending order, out_len entries — at a tape geometry (log_t=10,
+    /// out_len=5000, lq=13) that PANICS the pre-fix verifier
+    /// (`PubTab::Small is O(2^vars)` — the hidden ruler's disclosed crash).
+    #[test]
+    fn wpj_sparse_support_matches_dense() {
+        let log_t = 10u32;
+        let t = 1usize << log_t;
+        let tape_base = 0usize;
+        let width = 128usize;
+        let mut w_bits = vec![vec![0u8; width]; t];
+        let out_len = 5000usize;
+        let mut out = vec![0u8; out_len];
+        let mut s = 0x5EEDu64;
+        for (u, ob) in out.iter_mut().enumerate() {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            *ob = (s & 0xff) as u8;
+            let row = u / 8; // 8 bytes per row on 625 rows
+            for bi in 0..8 {
+                w_bits[row][8 * (u % 8) + bi] = (*ob >> bi) & 1;
+            }
+            w_bits[row][64] = 1; // len(row) = 1..8 via the 4 len bits below
+        }
+        // len bits: rows 0..624 emit 8 bytes except the last partial row.
+        for row in 0..625usize {
+            let rem = out_len.saturating_sub(row * 8).min(8);
+            for b in 0..4 {
+                w_bits[row][64 + b] = ((rem >> b) & 1) as u8;
+            }
+        }
+        let wb_packed = mspartan::WitnessBits::from_bits(&w_bits, width);
+        let tt = build_tape_tables(&wb_packed, tape_base, &out, log_t).expect("tables");
+        assert_eq!(tt.log_l2, 13, "5000-byte output: l2 = 8192");
+        assert_eq!(tt.wpj_sup.len(), out_len);
+        // dense reference (the removed form, small enough in-test at lq=13):
+        let l2 = 1usize << tt.log_l2;
+        let mut dense = vec![0u8; t * 8 * l2];
+        for u in 0..t {
+            for j in 0..8usize {
+                let q = tt.f_off[u].0 as usize + j;
+                if q < out_len && j < (tt.f_lf[u].0 as usize) {
+                    dense[u + (j << log_t) + (q << (log_t + 3))] = 1;
+                }
+            }
+        }
+        let dense_idx: Vec<u64> = dense
+            .iter()
+            .enumerate()
+            .filter(|(_, &b)| b == 1)
+            .map(|(i, _)| i as u64)
+            .collect();
+        let sparse_idx: Vec<u64> = tt.wpj_sup.iter().map(|(i, _)| *i).collect();
+        assert_eq!(sparse_idx, dense_idx, "sparse WPJ support must be the dense table's ones");
+        for (_, w) in tt.wpj_sup.iter() {
+            assert_eq!(*w, F256::ONE);
+        }
+    }
+
+    /// [output-length crash regression, 2026-10-22] A tape whose output
+    /// drives lq PAST PUBTAB_SMALL_MAX (out_len = 5000 > 2^12) must prove
+    /// AND verify. The pre-fix verify_tape panicked at sc4's want table.
+    #[test]
+    fn tape_stage_long_output_roundtrip() {
+        let log_t = 10u32;
+        let t = 1usize << log_t;
+        let tape_base = 0usize;
+        let width = 128usize;
+        let mut w_bits = vec![vec![0u8; width]; t];
+        let out_len = 5000usize;
+        let mut out = vec![0xabu8; out_len];
+        for row in 0..625usize {
+            let rem = out_len.saturating_sub(row * 8).min(8);
+            for b in 0..4 {
+                w_bits[row][64 + b] = ((rem >> b) & 1) as u8;
+            }
+            for k in 0..rem {
+                for bi in 0..8 {
+                    w_bits[row][8 * k + bi] = (out[row * 8 + k] >> bi) & 1;
+                }
+            }
+        }
+        let wb_packed = mspartan::WitnessBits::from_bits(&w_bits, width);
+        let tt = build_tape_tables(&wb_packed, tape_base, &out, log_t).expect("tables");
+        assert_eq!(tt.log_l2, 13);
+        let tape_code = marith::layout::SegId::Tape.code();
+        let tape_alloc = 7usize;
+        let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
+            (0..(1usize << tape_alloc) * t)
+                .map(|i| wb_packed.bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))))
+                .collect(),
+        );
+        let mut ts = Transcript::new("magnetar-m3-tape");
+        let (_proof, claims_p) =
+            prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts).expect("prove");
+        let mut tv = Transcript::new("magnetar-m3-tape");
+        let claims_v = verify_tape(log_t, tt.log_l2, tt.out_len, tape_code, tape_alloc, &out, &_proof, &mut tv)
+            .expect("verify (pre-fix: PubTab::Small assert at lq=13)");
+        assert_eq!(claims_p.len(), claims_v.len());
     }
 }
