@@ -36,7 +36,10 @@ pub(crate) fn poly_shift(c: &mut [K], s: K) {
 /// Allocation-free core of `poly_shift`: evens/odds are unshuffled into
 /// `tmp`, both halves are shifted recursively (using `c` as their scratch,
 /// which is dead after the unshuffle), then recombined into `c`.
-fn shift_inplace(c: &mut [K], s: K, tmp: &mut [K]) {
+/// [verify-time] pub(crate): the fused rational eq-fold kernel
+/// (evalarg::lag_level_sum) Taylor-shifts the small N/G polynomials per
+/// coset instead of materializing 2^k-sized tables.
+pub(crate) fn shift_inplace(c: &mut [K], s: K, tmp: &mut [K]) {
     let n = c.len();
     debug_assert!(tmp.len() >= n);
     if n <= 1 {
@@ -197,7 +200,9 @@ pub(crate) fn eval_subspace_threads(c_len: usize, dom: u32) -> usize {
 
 /// Buffer-carrying core of `eval_subspace`; writes the 2^dom values into
 /// `out`, carving node-local storage from `scratch`.
-fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
+/// [verify-time] pub(crate): used per coset by the fused rational eq-fold
+/// kernel in evalarg (same transform, cache-resident leaf buffers).
+pub(crate) fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
     let d = c.len().trailing_zeros();
     debug_assert_eq!(out.len(), 1usize << dom);
     debug_assert_eq!(scratch.len() >= (2 * (dom - d) as usize + 4) * c.len(), true);
