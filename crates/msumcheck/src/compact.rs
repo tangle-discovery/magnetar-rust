@@ -1029,7 +1029,16 @@ pub fn prove_compact_hinted(
     } else {
         drivers
             .iter()
-            .map(|h| h.as_ref().map(|f| pool_add(&mut pool, &mut keys, f.clone())))
+            // An EMPTY support (degenerate stages, e.g. a zero-length
+            // output enumerates no emission rows) must NOT drive: its
+            // cost 0 always wins the selection and the walk would
+            // contribute zeros while the product's interior round terms
+            // are nonzero. Treat it as no hint.
+            .map(|h| {
+                h.as_ref()
+                    .filter(|f| !matches!(f, CFactor::Sparse8 { sup, .. } if sup.is_empty()))
+                    .map(|f| pool_add(&mut pool, &mut keys, f.clone()))
+            })
             .collect()
     };
     let deg = prods.iter().map(|p| p.len()).max().unwrap_or(0);
