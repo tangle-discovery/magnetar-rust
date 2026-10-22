@@ -106,6 +106,17 @@ impl MosaicLayout {
 
         // Greedy suffix assignment: decreasing l_i, ties by input order; canonical
         // Boolean suffixes (first free in increasing order).
+        //
+        // [verify-time] First-free by interval merging, not enumeration: a
+        // candidate c for a block of suffix length sl conflicts with an
+        // assigned (s2, sl2) iff c lands in [s2<<(sl-sl2), (s2+1)<<(sl-sl2))
+        // (sl >= sl2) or c == s2>>(sl2-sl) (sl < sl2) — the same predicate as
+        // suffix_subcubes_overlap, so the smallest conflict-free c is the
+        // first integer gap of the merged conflict set. This replaces the
+        // old `for c in 0..(1<<sl)` scan, which was O(2^{l - l_i}) per
+        // component — ~O(2^l) across a nearly-full registry (seconds at the
+        // T=2^20 mosaic) — with O(n log n) per component, byte-identical
+        // placements (pinned by first_free_matches_brute_force).
         let n = log_lens.len();
         let mut order: Vec<usize> = (0..n).collect();
         order.sort_by(|&x, &y| log_lens[y].cmp(&log_lens[x]).then(x.cmp(&y)));
@@ -113,22 +124,38 @@ impl MosaicLayout {
         let mut assigned: Vec<(u64, usize)> = Vec::with_capacity(n);
         for &i in &order {
             let slen = l - log_lens[i];
-            let mut chosen: Option<u64> = None;
-            'cand: for c in 0..(1u64 << slen) {
-                for &(s2, slen2) in &assigned {
-                    if suffix_subcubes_overlap(c, slen, s2, slen2) {
-                        continue 'cand;
-                    }
+            // Conflict set as integer intervals over candidates [0, 2^slen):
+            // sl >= sl2: the whole dilation [s2<<(sl-sl2), (s2+1)<<(sl-sl2));
+            // sl < sl2: the single candidate s2>>(sl2-sl).
+            let mut ivs: Vec<(u64, u64)> = Vec::with_capacity(assigned.len());
+            for &(s2, slen2) in &assigned {
+                if slen >= slen2 {
+                    let lo = s2 << (slen - slen2);
+                    ivs.push((lo, lo + (1u64 << (slen - slen2))));
+                } else {
+                    let p = s2 >> (slen2 - slen);
+                    ivs.push((p, p + 1));
                 }
-                chosen = Some(c);
-                break;
             }
-            let c = chosen.ok_or_else(|| {
-                format!(
+            ivs.sort_unstable();
+            let mut c: u64 = 0;
+            let mut chosen: Option<u64> = None;
+            for &(lo, hi) in &ivs {
+                if c < lo {
+                    chosen = Some(c);
+                    break;
+                }
+                if hi > c {
+                    c = hi;
+                }
+            }
+            let c = chosen.unwrap_or(c);
+            if c >= (1u64 << slen) {
+                return Err(format!(
                     "mosaic: no free suffix for component {i} (log-len {})",
                     log_lens[i]
-                )
-            })?;
+                ));
+            }
             suffixes[i] = c;
             assigned.push((c, slen));
         }
@@ -1670,6 +1697,95 @@ mod tests {
         // component larger than l rejected
         assert!(MosaicLayout::with_log_len(&[5], 4).is_err());
         assert!(MosaicLayout::new(&[]).is_err());
+    }
+
+    /// [verify-time] The interval first-free assignment is EXACTLY the old
+    /// brute-force `for c in 0..(1<<slen)` scan: same greedy order, same
+    /// conflict predicate (suffix_subcubes_overlap), same smallest-free-c
+    /// choice — differential-pinned over near-full registries (the T=2^20
+    /// mosaic shape: many components, total filling the cube) and random
+    /// shapes, plus the no-fit failure parity.
+    #[test]
+    fn first_free_matches_brute_force() {
+        let brute = |comps: &[usize], l: usize| -> Result<Vec<u64>, String> {
+            let n = comps.len();
+            let mut order: Vec<usize> = (0..n).collect();
+            order.sort_by(|&x, &y| comps[y].cmp(&comps[x]).then(x.cmp(&y)));
+            let mut suffixes = vec![0u64; n];
+            let mut assigned: Vec<(u64, usize)> = Vec::new();
+            for &i in &order {
+                let slen = l - comps[i];
+                let mut chosen: Option<u64> = None;
+                'cand: for c in 0..(1u64 << slen) {
+                    for &(s2, slen2) in &assigned {
+                        if suffix_subcubes_overlap(c, slen, s2, slen2) {
+                            continue 'cand;
+                        }
+                    }
+                    chosen = Some(c);
+                    break;
+                }
+                let c = chosen.ok_or("no free suffix")?;
+                suffixes[i] = c;
+                assigned.push((c, slen));
+            }
+            Ok(suffixes)
+        };
+        // near-full registries (the mosaic shapes: total filling the cube)
+        // and random shapes. Brute-force sizes stay small (the reference
+        // scan is the O(2^slen) pathology this replaces); the interval
+        // logic is size-independent.
+        let mut s = 0xC0FFEEu64;
+        let mut nx = move || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
+        };
+        let mut shapes: Vec<(Vec<usize>, usize)> = Vec::new();
+        // dense mosaic-like: fill a cube of l with mixed sizes
+        for l in [4usize, 6, 8, 10, 12, 14] {
+            let mut comps = Vec::new();
+            let mut used = 0usize;
+            let cap = 1usize << l;
+            while used < cap {
+                let li = (nx() as usize) % (l / 2).max(1) + 1;
+                if used + (1 << li) > cap {
+                    if cap - used > 1 || used == cap {
+                        break;
+                    }
+                    comps.push(0);
+                    used += 1;
+                    continue;
+                }
+                comps.push(li);
+                used += 1 << li;
+            }
+            if !comps.is_empty() {
+                shapes.push((comps, l));
+            }
+        }
+        // random small shapes
+        for _ in 0..300 {
+            let l = 3 + (nx() as usize) % 10;
+            let ncomp = 1 + (nx() as usize) % 12;
+            let comps: Vec<usize> = (0..ncomp).map(|_| (nx() as usize) % l).collect();
+            shapes.push((comps, l));
+        }
+        let mut checked = 0usize;
+        for (comps, l) in shapes {
+            let fast = MosaicLayout::with_log_len(&comps, l);
+            let slow = brute(&comps, l);
+            match (fast, slow) {
+                (Ok(f), Ok(sl)) => {
+                    assert_eq!(f.suffixes, sl, "comps {comps:?} l {l}");
+                    checked += 1;
+                }
+                (Err(_), Err(_)) => checked += 1,
+                (f, sl) => panic!("outcome mismatch {comps:?} l {l}: {f:?} vs {sl:?}"),
+            }
+        }
+        assert!(checked > 300, "expected many differential cases, got {checked}");
     }
 
     /// build_g placement matches the registry bit-for-bit (and zero outside).
