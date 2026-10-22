@@ -263,6 +263,27 @@ pub(crate) fn tmark(label: &str) {
     *LAST.lock().unwrap() = Some(now);
 }
 
+/// Lightweight variant for sub-stage attribution (RSS lines only; the
+/// smaps/mallinfo dump stays on the coarse stage marks).
+pub(crate) fn rmark_lite(label: &str) {
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let get = |key: &str| {
+            status
+                .lines()
+                .find(|l| l.starts_with(key))
+                .and_then(|l| l.split_whitespace().nth(1).map(|s| s.to_string()))
+                .unwrap_or_default()
+        };
+        eprintln!(
+            "[c3-rss2] {:>16} VmRSS {} KiB VmHWM {} KiB",
+            label,
+            get("VmRSS:"),
+            get("VmHWM:")
+        );
+    }
+}
+
 /// Sequence-aware mark (labels the s-th sub-stage of a loop).
 pub(crate) fn tmark_seq(label: &str, s: usize) {
     tmark(&format!("{label}[{s}]"));
@@ -298,6 +319,72 @@ pub(crate) fn rmark(label: &str) {
             get("VmRSS:"),
             get("VmHWM:")
         );
+        // [DIET#8 attribution] live-vs-free heap split (mallinfo2): uordblks
+        // = bytes in allocated blocks, hblkhd = mmap-backed bytes. Scratch
+        // probe for the scale-memory seat; stays under MAGNETAR_RSS.
+        let mi = unsafe { libc::mallinfo2() };
+        eprintln!(
+            "[c3-mall] {:>16} arena {} MiB mmap {} MiB inuse {} MiB free {} MiB",
+            label,
+            mi.arena / 1048576,
+            mi.hblkhd / 1048576,
+            mi.uordblks / 1048576,
+            mi.fordblks / 1048576
+        );
+        // [DIET#8 attribution] top anonymous mappings by size — identifies
+        // live block owners at a glance (e.g. 2 GiB = packed witness).
+        {
+            let smaps =
+                std::fs::read_to_string("/proc/self/smaps").unwrap_or_default();
+            let mut sizes: Vec<u64> = Vec::new();
+            let mut anon_kb = 0u64;
+            let mut in_block = false;
+            for l in smaps.lines() {
+                let is_hdr = l.contains('-')
+                    && l.as_bytes()
+                        .first()
+                        .is_some_and(|b| b.is_ascii_hexdigit())
+                    && l.split_once('-')
+                        .is_some_and(|(a, b)| {
+                            a.len() <= 16
+                                && b.split_whitespace().next().is_some_and(|r| {
+                                    r.len() == a.len()
+                                        && r.bytes().all(|c| c.is_ascii_hexdigit())
+                                })
+                        });
+                if is_hdr {
+                    if in_block && anon_kb > 4096 {
+                        sizes.push(anon_kb * 1024);
+                    }
+                    in_block = true;
+                    anon_kb = 0;
+                } else if let Some(v) = l.strip_prefix("Anonymous:") {
+                    anon_kb = v
+                        .trim()
+                        .split_whitespace()
+                        .next()
+                        .and_then(|s| s.parse::<u64>().ok())
+                        .unwrap_or(0);
+                }
+            }
+            if in_block && anon_kb > 4096 {
+                sizes.push(anon_kb * 1024);
+            }
+            sizes.sort_unstable_by(|a, b| b.cmp(a));
+            let top: Vec<String> = sizes
+                .iter()
+                .take(10)
+                .map(|&s| format!("{}M", s / 1048576))
+                .collect();
+            let total: u64 = sizes.iter().sum();
+            eprintln!(
+                "[c3-top] {:>16} anon_regions {} total {} MiB top: {}",
+                label,
+                sizes.len(),
+                total / 1048576,
+                top.join(" ")
+            );
+        }
     }
 }
 
@@ -505,11 +592,14 @@ pub fn prove_c3_with_records(
     let mut tt = build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)?;
     rmark("tape_tables");
     let log_l2 = tt.log_l2;
-    let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
-        (0..(1usize << tape_alloc) * t)
-            .map(|i| wb(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))))
-            .collect(),
-    );
+    // [DIET#9] bit-packed tape segment table (byte-per-bit was 2^(lt+7) B).
+    let mut tape_tab = msumcheck::BitTab::zeroed((1usize << tape_alloc) * t);
+    for i in 0..tape_tab.bits {
+        if wb(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))) == 1 {
+            tape_tab.set_bit(i);
+        }
+    }
+    let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
     drop(tape_bits);
     tmark("tape");
@@ -721,7 +811,7 @@ pub fn prove_c3_with_records(
         .map(|(b, (c, _log_len))| {
             (
                 *c,
-                crate::pcs::ExtraTab::Bytes(
+                crate::pcs::ExtraTab::Packed(
                     std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
                 ),
             )
@@ -731,9 +821,9 @@ pub fn prove_c3_with_records(
         crate::memstages::AUX_OHF,
         crate::pcs::ExtraTab::Ohf { sup: ohf_sup, log_len: sys.log_t as usize + sys.a_rom as usize },
     ));
-    extra.extend(std::mem::take(&mut regs.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
-    extra.extend(std::mem::take(&mut ram.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
-    extra.extend(std::mem::take(&mut scan.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
+    extra.extend(std::mem::take(&mut regs.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
+    extra.extend(std::mem::take(&mut ram.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
+    extra.extend(std::mem::take(&mut scan.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
     let extra_lens: Vec<(u32, usize)> = extra
         .iter()
         .map(|(c, b)| (*c, b.log_len()))

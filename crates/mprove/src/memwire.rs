@@ -1318,7 +1318,9 @@ pub struct StageClaim {
 pub struct TwistStageOut {
     pub proof: TwistStageProof,
     /// (code, bit table) aux components for the mosaic.
-    pub aux: Vec<(u32, Vec<u8>)>,
+    /// [scale-memory DIET#9] packed one bit/entry (the byte-per-bit form
+    /// was 6x2^30 B = 6 GiB for the RAM comps alone at fib e21).
+    pub aux: Vec<(u32, msumcheck::BitTab)>,
     /// mosaic claims (priors on segments, components, increments, Î).
     pub claims: Vec<StageClaim>,
     /// segment codes of the prior claims (p reads then the write).
@@ -1326,20 +1328,23 @@ pub struct TwistStageOut {
 }
 
 /// Component bit table for sequence `addrs`, chunk i (j-high, chunk-low).
-fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> Vec<u8> {
-    let mut b = vec![0u8; 1usize << (w + n)];
+/// [DIET#9] bit-packed.
+fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> msumcheck::BitTab {
+    let mut b = msumcheck::BitTab::zeroed(1usize << (w + n));
     for (j, &a) in addrs.iter().enumerate() {
-        b[(j << w) | ((a >> (i * w)) & ((1 << w) - 1))] = 1;
+        b.set_bit((j << w) | ((a >> (i * w)) & ((1 << w) - 1)));
     }
     b
 }
 
-/// Increment word bit table ((c:6, j) with c low).
-fn inc_bits(incs: &[u64], n: usize) -> Vec<u8> {
-    let mut b = vec![0u8; 64usize << n];
+/// Increment word bit table ((c:6, j) with c low). [DIET#9] bit-packed.
+fn inc_bits(incs: &[u64], n: usize) -> msumcheck::BitTab {
+    let mut b = msumcheck::BitTab::zeroed(64usize << n);
     for (j, &v) in incs.iter().enumerate() {
         for c in 0..64 {
-            b[(j << 6) | c] = ((v >> c) & 1) as u8;
+            if (v >> c) & 1 == 1 {
+                b.set_bit((j << 6) | c);
+            }
         }
     }
     b
@@ -1372,6 +1377,7 @@ pub fn twist_stage_prove(
         .collect();
     let q = challenge_vec(tr, dom::TWIST, 6);
     crate::c3::tmark("ram:presims");
+    crate::c3::rmark_lite("ram:presims");
     let r_j = challenge_vec(tr, dom::TWIST, n);
     let wts = col_weights(&q);
 
@@ -1410,6 +1416,7 @@ pub fn twist_stage_prove(
     }
     absorb_flds(tr, dom::TWIST, &prior);
     crate::c3::tmark("ram:priors");
+    crate::c3::rmark_lite("ram:priors");
 
     let iota0 = if params.regs {
         Iota0::Regs { wts: wts.clone() }
@@ -1471,6 +1478,7 @@ pub fn twist_stage_prove(
     // mosaic claim on the increment word table at [q ‖ pt_j].
     let mut incw_points: Vec<Vec<K>> = vec![i3.rho[a..].to_vec()];
     crate::c3::tmark("ram:i1i2i3");
+    crate::c3::rmark_lite("ram:i1i2i3");
     for x in &i1 {
         incw_points.push(x.rho[a..].to_vec());
     }
@@ -1495,6 +1503,7 @@ pub fn twist_stage_prove(
 
     let mut fresh = None;
     crate::c3::tmark("ram:incw");
+    crate::c3::rmark_lite("ram:incw");
     let mut fresh_pts = None;
     if !params.regs {
         let fq = challenge_vec(tr, dom::TWIST, 6);
@@ -1523,12 +1532,14 @@ pub fn twist_stage_prove(
         // at T=2^18 on the RAM stage, the 2^20 OOM point — are gone;
         // outputs byte-identical (onehot_nonempty_sparse_matches_materialized).
         crate::c3::tmark_seq("seq:comps", s);
+        crate::c3::rmark_lite(&format!("seq:comps[{s}]"));
         let mut ohs = Vec::with_capacity(d);
         for c in 0..d {
             ohs.push(onehot_prove_at(tr, &seqs[s], c, w, n));
         }
         let mut nes = Vec::with_capacity(d);
         crate::c3::tmark_seq("seq:onehot", s);
+        crate::c3::rmark_lite(&format!("seq:onehot[{s}]"));
         for c in 0..d {
             nes.push(nonempty_prove_at(tr, &seqs[s], c, w, n));
         }
@@ -1536,6 +1547,7 @@ pub fn twist_stage_prove(
         nonempty.push(nes);
         let rho = challenge_vec(tr, dom::TWIST, n);
         crate::c3::tmark_seq("seq:nonempty", s);
+        crate::c3::rmark_lite(&format!("seq:nonempty[{s}]"));
         let bits: Vec<K> = (0..a)
             .into_par_iter()
             .map(|tt| {
@@ -1551,6 +1563,7 @@ pub fn twist_stage_prove(
         let sc = sparse_bitbind(tr, dom::TWIST, a, d, n, &seqs[s], &gamma, claim, &rho);
         bitbind.push(BitBindSp { sc, gamma, bits });
         crate::c3::tmark_seq("seq:bitbind", s);
+        crate::c3::rmark_lite(&format!("seq:bitbind[{s}]"));
     }
 
     let proof = TwistStageProof {
@@ -1570,7 +1583,7 @@ pub fn twist_stage_prove(
     };
 
     // ---- aux tables + mosaic claims ----
-    let mut aux: Vec<(u32, Vec<u8>)> = Vec::new();
+    let mut aux: Vec<(u32, msumcheck::BitTab)> = Vec::new();
     let mut claims: Vec<StageClaim> = Vec::new();
     // priors: one claim per prior on its segment at [q ‖ r_j] (segments:
     // column vars low) or [r_j ‖ q] (row-low aux tables — the scan's
@@ -1588,7 +1601,7 @@ pub fn twist_stage_prove(
     }
     // components per sequence (+inc word table) with all their claims.
     let comp_base = aux_code_base(params.regs);
-    let mut comp_reg: Vec<(u32, Vec<u8>)> = Vec::new();
+    let mut comp_reg: Vec<(u32, msumcheck::BitTab)> = Vec::new();
     for s in 0..=p {
         for i in 0..d {
             comp_reg.push((comp_base + (s * d + i) as u32, comp_bits(&seqs[s], i, w, n)));
