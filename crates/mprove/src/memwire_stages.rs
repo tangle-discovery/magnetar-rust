@@ -457,14 +457,44 @@ pub fn shift_stage_prove(
         })
         .collect();
     // Y claim on ShiftOut at [r_o ‖ r_j].
-    let outs: Vec<u64> = shift_outs.to_vec();
-    let ytab: Vec<K> = (0..nc)
-        .flat_map(|j| {
-            let oj = outs[j];
-            (0..64).map(move |o| ((oj >> o) & 1) as u128)
-        })
-        .collect();
-    let y_claim = eval_mle(&ytab, &[r_o.clone(), r_j.clone()].concat());
+    // [scale-memory DIET#10] the materialized bit table (nc x 64 K — 4 GiB
+    // at fib e22, plus eval_mle's full to_vec copy) is gone: the MLE at
+    // [r_o ‖ r_j] folds the o-vars per row (mle6_word of the row's own
+    // word) then eq(r_j)-weights the rows — the same unique multilinear
+    // value, XOR-combined over fixed thread chunks (char-2, order-free).
+    let y_claim = {
+        let nthreads = crate::fill_threads().min(nc.max(1));
+        let clen = nc.div_ceil(nthreads).max(1);
+        let mut partials = vec![0u128; nthreads];
+        {
+            let blocks: Vec<&mut [K]> = partials.chunks_mut(1).collect();
+            std::thread::scope(|s| {
+                let mut hs = Vec::new();
+                for (ci, ch) in blocks.into_iter().enumerate() {
+                    let eqj = &eqj;
+                    let outs = shift_outs;
+                    let r_o = &r_o;
+                    hs.push(s.spawn(move || {
+                        let start = ci * clen;
+                        let end = ((ci + 1) * clen).min(nc);
+                        let mut acc: K = 0;
+                        for j in start..end {
+                            acc = add(acc, mul(eqj[j], mle6_word(&r_o, outs[j])));
+                        }
+                        ch[0] = acc;
+                    }));
+                }
+                for h in hs {
+                    let _ = h.join();
+                }
+            });
+        }
+        let mut y: K = 0;
+        for p in &partials {
+            y = add(y, *p);
+        }
+        y
+    };
     absorb_fld(tr, dom::ROUTER, y_claim);
 
     let mut rho: Vec<K> = Vec::with_capacity(21 + n);
@@ -641,9 +671,15 @@ pub fn shift_stage_prove(
         .map(|j| mul(mul(eqj[j], qlo_s[j]), qhi_s[j]))
         .collect();
     // ---- u rounds: X mixed (per-j folded array); per-class R sums ----
-    let mut xfold: Vec<Vec<K>> = (0..nc)
-        .map(|j| (0..128).map(|u| if u < 64 { ((src_words[j] >> u) & 1) as u128 } else { 0 }).collect())
-        .collect();
+    // [scale-memory DIET#10] the per-j folded array xfold (nc x 128 K —
+    // 8 GiB at fib e22) is NEVER materialized. After tv binds at
+    // u_bnd[0..tv], the folded value at compressed index i is the XOR of
+    // eq(u_bnd[0..tv])[p] over the set source bits (i << tv) | p — the
+    // bind identity in char 2 (identical values to the materialized fold;
+    // the mosaic batch's streaming rounds rely on the same identity).
+    // Rounds walk the cycles in fixed thread chunks with per-thread [K; 3]
+    // partials, XOR-reduced in chunk order — bit-identical for any thread
+    // count.
     let mut u_bnd: Vec<K> = Vec::new();
     for tv in 0..7 {
         let nclass = 1usize << (6 - tv);
@@ -671,25 +707,81 @@ pub fn shift_stage_prove(
             }
             rsums.push(rsum);
         }
-        let mut ys = vec![0u128; 3];
-        for j in 0..nc {
-            for (pi, &x) in pts3.iter().enumerate() {
-                let mut s: K = 0;
-                for e in 0..nclass {
-                    let lo = xfold[j][2 * e];
-                    let hi = xfold[j][2 * e + 1];
-                    let xp = add(lo, mul(x, add(hi, lo)));
-                    s = add(s, mul(xp, rsums[pi][e]));
+        // eq over the bound u-bit patterns p < 2^tv (tv = 0: [1])
+        let eqk: Vec<K> = if tv == 0 { vec![1u128] } else { eq_table(&u_bnd[..tv]) };
+        let nthreads = crate::fill_threads().min(nc.max(1));
+        let clen = nc.div_ceil(nthreads).max(1);
+        let mut partials = vec![0u128; 3 * nthreads];
+        {
+            let blocks: Vec<&mut [K]> = partials.chunks_mut(3).collect();
+            std::thread::scope(|s| {
+                let mut hs = Vec::new();
+                for (ci, ch) in blocks.into_iter().enumerate() {
+                    let eqk = &eqk;
+                    let rsums = &rsums;
+                    let base = &base;
+                    let pts3 = &pts3;
+                    let src_words = src_words;
+                    hs.push(s.spawn(move || {
+                        let start = ci * clen;
+                        let end = ((ci + 1) * clen).min(nc);
+                        // this chunk's folded values, one row at a time
+                        // (flen = 2^(7-tv) entries; bits >= 64 fold to 0)
+                        let flen = nclass * 2;
+                        let mut fold: Vec<K> = vec![0u128; flen];
+                        for j in start..end {
+                            let w = src_words[j];
+                            for i in 0..flen {
+                                let sh = i << tv;
+                                if sh >= 64 {
+                                    break;
+                                }
+                                // only the low 2^tv source bits feed fold index i
+                                let mask: u64 = if tv >= 6 {
+                                    u64::MAX
+                                } else {
+                                    (1u64 << (1usize << tv)) - 1
+                                };
+                                let mut acc: K = 0;
+                                let mut sel = (w >> sh) & mask;
+                                let mut p = 0usize;
+                                while sel != 0 {
+                                    if sel & 1 == 1 {
+                                        acc = add(acc, eqk[p]);
+                                    }
+                                    sel >>= 1;
+                                    p += 1;
+                                }
+                                fold[i] = acc;
+                            }
+                            let bj = base[j];
+                            for (pi, &x) in pts3.iter().enumerate() {
+                                let mut s: K = 0;
+                                for e in 0..nclass {
+                                    let lo = fold[2 * e];
+                                    let hi = fold[2 * e + 1];
+                                    let xp = add(lo, mul(x, add(hi, lo)));
+                                    s = add(s, mul(xp, rsums[pi][e]));
+                                }
+                                ch[pi] = add(ch[pi], mul(bj, s));
+                            }
+                        }
+                    }));
                 }
-                ys[pi] = add(ys[pi], mul(base[j], s));
+                for h in hs {
+                    let _ = h.join();
+                }
+            });
+        }
+        let mut ys = vec![0u128; 3];
+        for c in 0..nthreads {
+            for t in 0..3 {
+                ys[t] = add(ys[t], partials[c * 3 + t]);
             }
         }
         let (msg, r) = add_round(tr, dom::ROUTER, &ys);
         rounds.push(RoundMsg(msg));
         rho.push(r);
-        for f in xfold.iter_mut() {
-            mmem::dep::mle::bind_leading(f, r);
-        }
         u_bnd.push(r);
     }
     let rho_u = u_bnd.clone();
@@ -1433,4 +1525,92 @@ pub fn store_stage_from_bytes(bytes: &[u8]) -> Result<StoreStageProof, String> {
         return Err("trailing bytes in store stage".into());
     }
     Ok(StoreStageProof { sc, lb })
+}
+
+#[cfg(test)]
+mod diet10_tests {
+    use super::*;
+
+    fn splitmix(s: &mut u64) -> u64 {
+        *s = s.wrapping_add(0x9E3779B97F4A7C15);
+        let z = *s;
+        let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+    }
+
+    /// [DIET#10 pin] the streamed u-round fold (XOR of eq(u_bnd[0..tv])[p]
+    /// over the set source bits (i << tv) | p) equals the materialized
+    /// xfold + bind_leading path, value for value, at every round.
+    #[test]
+    fn shift_fold_stream_matches_materialized() {
+        let mut s = 1u64;
+        let nc = 64usize;
+        let words: Vec<u64> = (0..nc).map(|_| splitmix(&mut s)).collect();
+        // materialized path (the pre-DIET#10 code)
+        let mut xfold: Vec<Vec<K>> = (0..nc)
+            .map(|j| {
+                (0..128)
+                    .map(|u| if u < 64 { ((words[j] >> u) & 1) as u128 } else { 0 })
+                    .collect()
+            })
+            .collect();
+        let mut u_bnd: Vec<K> = Vec::new();
+        for tv in 0..7 {
+            let nclass = 1usize << (6 - tv);
+            let eqk: Vec<K> = if tv == 0 { vec![1u128] } else { eq_table(&u_bnd[..tv]) };
+            let flen = nclass * 2;
+            for j in 0..nc {
+                let w = words[j];
+                for i in 0..flen {
+                    let sh = i << tv;
+                    let mut acc: K = 0;
+                    if sh < 64 {
+                        let mask: u64 = if tv >= 6 {
+                            u64::MAX
+                        } else {
+                            (1u64 << (1usize << tv)) - 1
+                        };
+                        let mut sel = (w >> sh) & mask;
+                        let mut p = 0usize;
+                        while sel != 0 {
+                            if sel & 1 == 1 {
+                                acc = add(acc, eqk[p]);
+                            }
+                            sel >>= 1;
+                            p += 1;
+                        }
+                    }
+                    assert_eq!(acc, xfold[j][i], "tv={tv} j={j} i={i}");
+                }
+            }
+            let r = splitmix(&mut s) as K;
+            for f in xfold.iter_mut() {
+                mmem::dep::mle::bind_leading(f, r);
+            }
+            u_bnd.push(r);
+        }
+    }
+
+    /// [DIET#10 pin] the streamed Y claim (XOR_j eq(r_j, j) *
+    /// mle6_word(r_o, out_j)) equals eval_mle of the materialized bit
+    /// table at [r_o ‖ r_j].
+    #[test]
+    fn shift_y_claim_stream_matches_eval_mle() {
+        let mut s = 2u64;
+        let n = 6usize;
+        let nc = 1usize << n;
+        let outs: Vec<u64> = (0..nc).map(|_| splitmix(&mut s)).collect();
+        let r_o: Vec<K> = (0..6).map(|_| splitmix(&mut s) as K).collect();
+        let r_j: Vec<K> = (0..n).map(|_| splitmix(&mut s) as K).collect();
+        let ytab: Vec<K> = (0..nc)
+            .flat_map(|j| {
+                let w = outs[j];
+                (0..64).map(move |o| ((w >> o) & 1) as u128)
+            })
+            .collect();
+        let want = eval_mle(&ytab, &[r_o.clone(), r_j.clone()].concat());
+        let eqj = eq_table(&r_j);
+        let got = (0..nc).fold(0u128, |a, j| add(a, mul(eqj[j], mle6_word(&r_o, outs[j]))));
+        assert_eq!(want, got);
+    }
 }

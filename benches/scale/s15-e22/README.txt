@@ -1,0 +1,1 @@
+# tag=s15-e22 git=b07ba242a873998b2c9e3c2599c28bcc703fa532 (magnetar-rust-20261021c/rc125) host=Linux 7.0.0-38-generic x86_64 cpu=AMD RYZEN AI MAX+ 395 w/ Radeon 8060S cores=24 cgroup_mem=17179869184 harness=scripts/bench-scale2.sh seed=cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2
