@@ -660,9 +660,12 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
             )
         })
         .collect();
+    let mut ext_us: u64 = 0;
+    let mut abs_us: u64 = 0;
     for g in 0..n_groups {
         // Extend carousel group g (columns 4g..4g+3), batched by the
         // extender count so each concurrent thread owns its scratch.
+        let t_ext = std::time::Instant::now();
         {
             let car = &mut carousel;
             let scr = &mut scratch;
@@ -692,6 +695,8 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
         }
         // Absorb the group into every leaf's midstate (parallel over leaf
         // ranges; disjoint state, identical digests for any thread count).
+        ext_us = ext_us.saturating_add(t_ext.elapsed().as_micros() as u64);
+        let t_abs = std::time::Instant::now();
         let a = &carousel[0];
         let b = &carousel[1];
         let cc = &carousel[2];
@@ -706,10 +711,23 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
                 m.absorb_group(&group);
             }
         });
+        abs_us = abs_us.saturating_add(t_abs.elapsed().as_micros() as u64);
         batch_round_mark(&pt0, &format!("enc:stream-g{g}"));
     }
     drop(carousel);
     drop(scratch);
+    // [scale-memory] wall attribution: extend vs absorb split of the
+    // streaming encode (MAGNETAR_TIMING prints it; the RSS marks stay
+    // env-gated as before)
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        eprintln!(
+            "[mpcs-timing] {:>24} {:>9.3} s (groups={n_groups} extend={ext_us}us absorb={abs_us}us)",
+            "enc:stream-split",
+            (ext_us + abs_us) as f64 / 1e6,
+            ext_us = ext_us,
+            abs_us = abs_us
+        );
+    }
     // Finalize the leaf digests (parallel over leaf ranges).
     let mut leaves = vec![[0u8; 32]; rows_total];
     for_each_chunk_mut_parallel(&mut leaves, |start, end, slot| {
