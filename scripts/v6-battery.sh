@@ -167,8 +167,9 @@ EOF
     echo "== v6 $S e$K ($KIND): retired=$RET (fresh input $SEED_HEX)" | tee -a "$LOG"
 
     # preprocess
-    if ! timeout 300 "$BIN/magnetar-preprocess" --program "$ELF" --vk "$RD/vk.bin" >"$RD/pp.log" 2>&1; then
-      RC=$?
+    timeout 300 "$BIN/magnetar-preprocess" --program "$ELF" --vk "$RD/vk.bin" >"$RD/pp.log" 2>&1
+    RC=$?
+    if [ "$RC" -ne 0 ]; then
       if [ "$RC" -ge 124 ] || grep -q 'panicked' "$RD/pp.log"; then
         echo "$K,$S,$KIND,$RET,yes,CRASH_preprocess_rc_$RC,0,0,0,0,$SEED_HEX,0" >> "$CSV"
         N_CRASH=$((N_CRASH+1)); echo "v6: $S e$K CRASH preprocess rc=$RC" | tee -a "$LOG"; cp "$RD/pp.log" "$OUT/logs/$S.e$K.pp.crash.log"; continue

@@ -52,17 +52,19 @@ for elf in $ALL; do
   if K=$(sed -n 's/.*\.e\([0-9]\+\)\.elf$/\1/p' <<<"$name"); [ -n "$K" ]; then
     [ "$K" -ge 17 ] && PT=900
   fi
-  if ! timeout 60 nice -n 15 env MAGNETAR_THREADS=4 "$BIN/magnetar-preprocess" --program "$elf" --vk "$W/vk.bin" >"$W/pp.log" 2>&1; then
-    rc=$?
+  timeout 60 nice -n 15 env MAGNETAR_THREADS=4 "$BIN/magnetar-preprocess" --program "$elf" --vk "$W/vk.bin" >"$W/pp.log" 2>&1
+  rc=$?
+  if [ $rc -ne 0 ]; then
     if [ $rc -ge 124 ] || grep -q 'panicked' "$W/pp.log"; then
       crash=$((crash+1)); echo "CRASH pp $name rc=$rc" | tee -a "$LOG"
     else reject=$((reject+1)); echo "REJECT pp $name rc=$rc" >> "$LOG"; fi
     continue
   fi
-  if ! timeout $PT nice -n 15 env MAGNETAR_THREADS=4 "$BIN/magnetar-prove" --program "$elf" --input "$W/seed.bin" --cycles 4096 --proof "$W/p.bin" --public "$W/pub.json" >"$W/pr.log" 2>&1; then
-    rc=$?
+  timeout $PT nice -n 15 env MAGNETAR_THREADS=4 "$BIN/magnetar-prove" --program "$elf" --input "$W/seed.bin" --cycles 4096 --proof "$W/p.bin" --public "$W/pub.json" >"$W/pr.log" 2>&1
+  rc=$?
+  if [ $rc -ne 0 ]; then
     if grep -q 'panicked' "$W/pr.log"; then
-      crash=$((crash+1)); echo "CRASH prove $name rc=$rc" | tee -a "$LOG"; cp "$W/pr.log" "$W/crash-$name-prove.log" 2>/dev/null
+      crash=$((crash+1)); echo "CRASH prove $name rc=$rc (panic)" | tee -a "$LOG"; cp "$W/pr.log" "$W/crash-$name-prove.log" 2>/dev/null
     elif [ $rc -eq 124 ]; then
       to=$((to+1)); echo "TIMEOUT prove $name after ${PT}s (harness bound; ladder owns the wall)" >> "$LOG"
     elif [ $rc -eq 137 ]; then
