@@ -98,6 +98,10 @@ fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
 /// identical to a copy of build_ohf's output — pinned by c3 tests).
 pub enum ExtraTab {
     Bytes(Vec<u8>),
+    /// [scale-memory DIET#9] bit-packed 0/1 table (same logical table as
+    /// `Bytes`, one bit per entry — the aux comps were 8 GiB as bytes at
+    /// fib e21).
+    Packed(msumcheck::BitTab),
     /// 1 at each support index, 0 elsewhere; `log_len` = log2 of the
     /// implied table length (the component's committed geometry).
     Ohf { sup: Vec<u64>, log_len: usize },
@@ -108,6 +112,7 @@ impl ExtraTab {
     pub fn log_len(&self) -> usize {
         match self {
             ExtraTab::Bytes(b) => b.len().trailing_zeros() as usize,
+            ExtraTab::Packed(t) => t.bits.trailing_zeros() as usize,
             ExtraTab::Ohf { log_len, .. } => *log_len,
         }
     }
@@ -189,6 +194,16 @@ pub fn build_g_direct(
                     }
                 }
             }
+            ExtraTab::Packed(t) => {
+                if !t.bits.is_power_of_two() || t.bits < 2 {
+                    return Err(format!("extra table {code} bits {} not pow2", t.bits));
+                }
+                for i in 0..t.bits {
+                    if t.bit(i) {
+                        set(&mut g, start + i);
+                    }
+                }
+            }
             ExtraTab::Ohf { sup, log_len } => {
                 let n = 1usize << log_len;
                 // block is zeroed already; scatter the t ones (packed: set-only
@@ -246,6 +261,7 @@ pub fn g_components(
                 }
                 b
             }
+            ExtraTab::Packed(t) => t.to_bytes(),
             ExtraTab::Ohf { sup, log_len } => {
                 let mut bytes = vec![0u8; 1usize << log_len];
                 for i in &sup {

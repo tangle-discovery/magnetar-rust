@@ -20,7 +20,7 @@ use mfield::K;
 pub mod compact;
 pub mod parallel;
 
-pub use compact::{prove_compact, prove_compact_hinted, CFactor};
+pub use compact::{prove_compact, prove_compact_hinted, BitTab, ByteSrc, CFactor};
 
 use parallel::{par_bind_chunks, par_fill};
 

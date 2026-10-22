@@ -115,6 +115,9 @@ fn val(cf: &CFactor, e: usize) -> F256 {
         CFactor::Tab8 { src, pos } => {
             if src[gather(pos, e)] & 1 == 1 { F256::ONE } else { F256::ZERO }
         }
+        CFactor::Tab8p { src, pos } => {
+            if src.bit(gather(pos, e)) { F256::ONE } else { F256::ZERO }
+        }
         CFactor::Sparse8 { sup, pos } => {
             let idx = gather(pos, e) as u64;
             match sup.binary_search_by_key(&idx, |(i, _)| *i) {
@@ -170,6 +173,10 @@ fn main() {
                 CFactor::Tab8 { src, pos } => {
                     let hot = src.iter().filter(|&&b| b & 1 == 1).count();
                     format!("Tab8(src:{} hot:{}, pos:{:?})", src.len(), hot, pos)
+                }
+                CFactor::Tab8p { src, pos } => {
+                    let hot = (0..src.bits).filter(|&i| src.bit(i)).count();
+                    format!("Tab8p(src:{} hot:{}, pos:{:?})", src.bits, hot, pos)
                 }
                 CFactor::Sparse8 { sup, pos } => {
                     format!("Sparse8(sup:{}, pos:{:?})", sup.len(), pos)

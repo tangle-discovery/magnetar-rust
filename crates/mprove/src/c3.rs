@@ -592,11 +592,14 @@ pub fn prove_c3_with_records(
     let mut tt = build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)?;
     rmark("tape_tables");
     let log_l2 = tt.log_l2;
-    let tape_bits: std::sync::Arc<Vec<u8>> = std::sync::Arc::new(
-        (0..(1usize << tape_alloc) * t)
-            .map(|i| wb(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))))
-            .collect(),
-    );
+    // [DIET#9] bit-packed tape segment table (byte-per-bit was 2^(lt+7) B).
+    let mut tape_tab = msumcheck::BitTab::zeroed((1usize << tape_alloc) * t);
+    for i in 0..tape_tab.bits {
+        if wb(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))) == 1 {
+            tape_tab.set_bit(i);
+        }
+    }
+    let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
     drop(tape_bits);
     tmark("tape");
@@ -808,7 +811,7 @@ pub fn prove_c3_with_records(
         .map(|(b, (c, _log_len))| {
             (
                 *c,
-                crate::pcs::ExtraTab::Bytes(
+                crate::pcs::ExtraTab::Packed(
                     std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
                 ),
             )
@@ -818,9 +821,9 @@ pub fn prove_c3_with_records(
         crate::memstages::AUX_OHF,
         crate::pcs::ExtraTab::Ohf { sup: ohf_sup, log_len: sys.log_t as usize + sys.a_rom as usize },
     ));
-    extra.extend(std::mem::take(&mut regs.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
-    extra.extend(std::mem::take(&mut ram.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
-    extra.extend(std::mem::take(&mut scan.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Bytes(b))));
+    extra.extend(std::mem::take(&mut regs.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
+    extra.extend(std::mem::take(&mut ram.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
+    extra.extend(std::mem::take(&mut scan.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
     let extra_lens: Vec<(u32, usize)> = extra
         .iter()
         .map(|(c, b)| (*c, b.log_len()))

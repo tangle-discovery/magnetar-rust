@@ -1318,7 +1318,9 @@ pub struct StageClaim {
 pub struct TwistStageOut {
     pub proof: TwistStageProof,
     /// (code, bit table) aux components for the mosaic.
-    pub aux: Vec<(u32, Vec<u8>)>,
+    /// [scale-memory DIET#9] packed one bit/entry (the byte-per-bit form
+    /// was 6x2^30 B = 6 GiB for the RAM comps alone at fib e21).
+    pub aux: Vec<(u32, msumcheck::BitTab)>,
     /// mosaic claims (priors on segments, components, increments, Î).
     pub claims: Vec<StageClaim>,
     /// segment codes of the prior claims (p reads then the write).
@@ -1326,20 +1328,23 @@ pub struct TwistStageOut {
 }
 
 /// Component bit table for sequence `addrs`, chunk i (j-high, chunk-low).
-fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> Vec<u8> {
-    let mut b = vec![0u8; 1usize << (w + n)];
+/// [DIET#9] bit-packed.
+fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> msumcheck::BitTab {
+    let mut b = msumcheck::BitTab::zeroed(1usize << (w + n));
     for (j, &a) in addrs.iter().enumerate() {
-        b[(j << w) | ((a >> (i * w)) & ((1 << w) - 1))] = 1;
+        b.set_bit((j << w) | ((a >> (i * w)) & ((1 << w) - 1)));
     }
     b
 }
 
-/// Increment word bit table ((c:6, j) with c low).
-fn inc_bits(incs: &[u64], n: usize) -> Vec<u8> {
-    let mut b = vec![0u8; 64usize << n];
+/// Increment word bit table ((c:6, j) with c low). [DIET#9] bit-packed.
+fn inc_bits(incs: &[u64], n: usize) -> msumcheck::BitTab {
+    let mut b = msumcheck::BitTab::zeroed(64usize << n);
     for (j, &v) in incs.iter().enumerate() {
         for c in 0..64 {
-            b[(j << 6) | c] = ((v >> c) & 1) as u8;
+            if (v >> c) & 1 == 1 {
+                b.set_bit((j << 6) | c);
+            }
         }
     }
     b
@@ -1578,7 +1583,7 @@ pub fn twist_stage_prove(
     };
 
     // ---- aux tables + mosaic claims ----
-    let mut aux: Vec<(u32, Vec<u8>)> = Vec::new();
+    let mut aux: Vec<(u32, msumcheck::BitTab)> = Vec::new();
     let mut claims: Vec<StageClaim> = Vec::new();
     // priors: one claim per prior on its segment at [q ‖ r_j] (segments:
     // column vars low) or [r_j ‖ q] (row-low aux tables — the scan's
@@ -1596,7 +1601,7 @@ pub fn twist_stage_prove(
     }
     // components per sequence (+inc word table) with all their claims.
     let comp_base = aux_code_base(params.regs);
-    let mut comp_reg: Vec<(u32, Vec<u8>)> = Vec::new();
+    let mut comp_reg: Vec<(u32, msumcheck::BitTab)> = Vec::new();
     for s in 0..=p {
         for i in 0..d {
             comp_reg.push((comp_base + (s * d + i) as u32, comp_bits(&seqs[s], i, w, n)));
