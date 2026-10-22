@@ -1,0 +1,12 @@
+class_log2t,shape,shape_kind,retired,in_bucket,outcome,prove_wall_s,prove_peak_rss_mib,proof_bytes,verify_ms,seed_hex,log2T_actual
+12,fibonacci-scale,alu-loop,3141,yes,ok,3.6,540,660092,49,8ff20435dd256c134d73d734d7431988c26ea597cb7b3ec7f7cb197ed1a4fe94,
+12,memrotate-scale,load-store-loop,3495,yes,ok,4.2,546,680396,54,afe366e544d447e0fa82216ff0f3f9837322a293812d7419d2a0291d1b4b5806,
+12,branchy-scale,branchy,3562,yes,ok,4.6,546,721180,62,916b24c46caa08f23040c7fbbae74fd0afd3d6d5e6f30632005645fa4ab8e9df,
+14,fibonacci-scale,alu-loop,11727,yes,ok,11.8,1217,703492,109,a47f0e9c37a09218bd0fb036284985bae57a3a5cc3a34fea644412d0a4aa6d96,
+14,memrotate-scale,load-store-loop,15832,yes,ok,15.0,1214,703492,119,f48bec945e84c0da155f6c041f2f88eb3d8f633c8044140dddcebeaefc4a22ce,
+14,branchy-scale,branchy,15126,yes,ok,14.9,1221,723796,139,a034ac7c171de7f3e4afaa022ca75d70c09f767a4f359b699fd3e3432a753f4a,
+16,fibonacci-scale,alu-loop,46057,yes,ok,43.1,2230,746596,319,7cc2efd3f135d4e5575ab12d7e6c8005b44dcf46698ead8a00b05da5a89ee13e,16
+16,memrotate-scale,load-store-loop,63820,yes,ok,39.2,2230,746596,425,72143c2adeceaf1cca884996be4d4e35cfe9b255288acabe3b47cca76ba0b1b8,16
+16,branchy-scale,branchy,63220,yes,ok,40.2,2232,766900,332,d60111b48d6c1c3ebc8b0afc8428cc9924fba369898213604f540afbd5e925c1,16
+18,fibonacci-scale,alu-loop,183372,yes,deferred_ram_contention,0,0,0,0,f4f272cbf84bf24d9f73a5f31ffa8e15a618dbdfd29a13613f53e80b1753a4da,0
+18,fibonacci-scale,alu-loop,183372,yes,ok,171.0,7584,823076,1500,49a029a94979861b8e28708f5a3f054a2de5193a0f0bf79c773994d203408545,18
