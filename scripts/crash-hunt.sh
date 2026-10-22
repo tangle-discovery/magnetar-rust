@@ -41,6 +41,9 @@ for elf in $ALL; do
     K="$KB"
     [ "$SMALL" -eq 1 ] && [ "$K" -ge 17 ] && continue
   fi
+  # the 16 KiB@2^16 output-heavy draw proves for ~13.5 min: the v6 battery
+  # owns that bin for real (the 300 s cap here would only record TIMEOUT)
+  [ "$name" = "tapeflood-scale.e16.elf" ] && { echo "SKIP $name (v6 battery proves the 16KiB@2^16 row for real)" >> "$LOG"; continue; }
   if [ -n "$FILTER" ]; then
     keep=0
     for f in $FILTER; do case "$name" in *$f*) keep=1;; esac; done
