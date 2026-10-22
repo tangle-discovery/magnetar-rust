@@ -535,6 +535,20 @@ pub fn sc_prove(
         .unwrap_or_else(|e| {
             panic!("sumcheck prove ({} vars): {e:?}", spec.num_vars)
         });
+    if std::env::var("MAGNETAR_SC_HASH").is_ok() {
+        let mut acc: u128 = 0;
+        for r in &rounds {
+            for c in r {
+                acc ^= c.lo.0.rotate_left(7) ^ c.hi.0.rotate_right(11);
+            }
+        }
+        for f in &finals {
+            for c in f {
+                acc ^= c.lo.0 ^ c.hi.0;
+            }
+        }
+        eprintln!("[sc-hash] vars={} rounds={} fin={:032x}", spec.num_vars, rounds.len(), acc);
+    }
     let flat: Vec<F256> = finals.iter().flatten().copied().collect();
     let rho = rec.chal.clone();
     // Diagnostic diff harness (env-gated, off by default): replay the

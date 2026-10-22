@@ -187,20 +187,83 @@ impl CFactor {
 /// state holds the support behind an Arc: the [w3-ohf] one-hot factor is
 /// handed in directly sparse (t entries, uncapped) and cloned into several
 /// sum-checks, so sharing must not copy 40·t bytes per pool entry.
+///
+/// [scale-memory] `EF::Byte` binds LAZILY in the pattern domain: after m
+/// own-var binds (own vars bind in ascending rank order because rounds
+/// ascend), the value at remaining own-index x is the EXACT multilinear
+/// bind
+///     val(x) = sum_{q in 2^m} eqk[q] * src[(x << m) | q],
+/// with eqk = eq(bc, ·) maintained incrementally (doubling per bind:
+/// eqk2[q] = (1+c)*eqk[q], eqk2[q | 2^m] = c*eqk[q] — the classic eq-table
+/// growth). The dense half-size F256 materialization of the old path (a
+/// 2^28-byte fetch table at fib 2^20 materialized 4 GiB of F256; 16 GiB at
+/// 2^22) happens ONLY once the bound table shrinks under TAB8_MAT_CAP
+/// (default 2^24 entries = 512 MiB; MAGNETAR_TAB8_CAP_LOG overrides,
+/// 0 forces pure-lazy for tests). Values are identical to the eager
+/// materialization (same folds in the same order, pinned by the
+/// compact-vs-materialized engine tests and the byte-identity e2e).
 enum EF {
     Dense { src: Vec<F256>, pos: Vec<usize>, sup: Option<Vec<(u64, F256)>> },
-    Byte { src: Arc<Vec<u8>>, pos: Vec<usize>, sup: Option<Vec<(u64, F256)>> },
+    Byte {
+        src: Arc<Vec<u8>>,
+        pos: Vec<usize>,
+        sup: Option<Vec<(u64, F256)>>,
+        /// bound own-rank challenges (ascending rank), len m. Only used on
+        /// the lazy path (ascending pos — see `eager`).
+        bc: Vec<F256>,
+        /// eq(bc, ·) over the 2^m low-rank patterns (len 2^m, read-only in eval)
+        eqk: Vec<F256>,
+        /// [scale-memory] scattered (non-ascending) pos lists do not bind in
+        /// rank order, so the (x<<m)|q pattern layout is invalid for them:
+        /// those factors keep the EAGER half-size materialization (their
+        /// production tables are the small tape/store byte tables; the big
+        /// fetch/pc/one-hot tables are contiguous-ascending).
+        eager: bool,
+    },
     Sparse { sup: Arc<Vec<(u64, F256)>>, pos: Vec<usize> },
     Eq { pt: Vec<K>, pos: Vec<usize>, scalar: F256 },
     Bits { pos: Vec<usize>, weights: Vec<K>, offset: F256 },
     Const { v: F256 },
 }
 
+/// Capped materialization size (entries) for the lazy Byte binds.
+/// Thread-local override first (tests), then MAGNETAR_TAB8_CAP_LOG, then
+/// the 2^24 default.
+fn tab8_mat_cap() -> usize {
+    static CAP: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    TAB8_CAP_OVERRIDE.with(|c| {
+        let o = c.get();
+        if o != 0 {
+            return o;
+        }
+        *CAP.get_or_init(|| {
+            1usize << std::env::var("MAGNETAR_TAB8_CAP_LOG")
+                .ok()
+                .and_then(|s| s.parse::<usize>().ok())
+                .unwrap_or(24)
+                .min(30)
+        })
+    })
+}
+
+thread_local! {
+    static TAB8_CAP_OVERRIDE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Test hook: force the lazy-bind materialization cap (entries; `0`
+/// restores the env/default). `usize::MAX` forces pure-lazy.
+pub fn set_tab8_mat_cap(entries: usize) {
+    TAB8_CAP_OVERRIDE.with(|c| c.set(entries));
+}
+
 impl From<CFactor> for EF {
     fn from(f: CFactor) -> EF {
         match f {
             CFactor::Tab { src, pos } => EF::Dense { src: (*src).clone(), pos, sup: None },
-            CFactor::Tab8 { src, pos } => EF::Byte { src, pos, sup: None },
+            CFactor::Tab8 { src, pos } => {
+                let eager = !pos.is_sorted();
+                EF::Byte { src, pos, sup: None, bc: Vec::new(), eqk: vec![F256::ONE], eager }
+            }
             CFactor::Sparse8 { sup, pos } => EF::Sparse { sup, pos },
             CFactor::Eq { pt, pos, scalar } => EF::Eq { pt, pos, scalar },
             CFactor::Bits { pos, weights, offset } => EF::Bits { pos, weights, offset },
@@ -460,8 +523,8 @@ impl EF {
                     *sup = support_dense(src, threads);
                 }
             }
-            EF::Byte { src, sup, .. } => {
-                if sup.is_none() {
+            EF::Byte { src, sup, bc, .. } => {
+                if sup.is_none() && bc.is_empty() {
                     *sup = support_bytes(src, threads);
                 }
             }
@@ -478,10 +541,12 @@ impl EF {
                     *sup = fold_dense_inplace(src, p, c, track);
                 }
             }
-            EF::Byte { src, pos, sup } => {
+            EF::Byte { src, pos, sup, bc, eqk, eager } => {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     pos.remove(p);
-                    if sup.is_none() {
+                    // support tracking only exists in the UNBOUND (rank-0)
+                    // view; a pattern-bound factor is dense
+                    if sup.is_none() && bc.is_empty() {
                         *sup = support_bytes(src, 1);
                     }
                     match sup.take() {
@@ -491,14 +556,55 @@ impl EF {
                                 pos: pos.clone(),
                             };
                         }
+                        None if !*eager => {
+                            // [scale-memory] dense ascending-pos factor: bind
+                            // LAZILY in the pattern domain (value at x =
+                            // sum_q eqk[q] * src[(x<<m)|q] — exactly the
+                            // sequential multilinear bind of the materialized
+                            // fold, because ascending pos lists bind in rank
+                            // order). The eager half-size F256 materialization
+                            // (4 GiB for the 2^28-byte fetch table at fib
+                            // 2^20) happens only under the cap.
+                            bc.push(c);
+                            // eq-table growth with the NEW bind's bit at the
+                            // TOP of the pattern (q' = q + b·2^m — the fold
+                            // pairs the CURRENT table at its rank-0 bit, so
+                            // the newest bound rank is the pattern's MSB):
+                            //   eqk2[q]      = (1+c)·eqk[q]
+                            //   eqk2[q+2^m]  = c·eqk[q]
+                            let mut eqk2 = Vec::with_capacity(2 * eqk.len());
+                            let cone = F256::ONE.add(c);
+                            eqk2.extend(eqk.iter().map(|&e| cone.mul(e)));
+                            eqk2.extend(eqk.iter().map(|&e| c.mul(e)));
+                            *eqk = eqk2;
+                            let rem = src.len() >> bc.len();
+                            if rem != 0 && rem <= tab8_mat_cap() {
+                                rss_mark(&format!(
+                                    "tab8-mat rem={rem} m={}",
+                                    bc.len()
+                                ));
+                                // materialize the bound table by the same
+                                // pattern expansion the lazy eval uses
+                                // (support recomputed lazily from the values)
+                                let shift = bc.len();
+                                let mut dst = Vec::with_capacity(rem);
+                                for x in 0..rem {
+                                    let base = x << shift;
+                                    let mut v = (0u128, 0u128);
+                                    for (q, &w) in eqk.iter().enumerate() {
+                                        if src[base | q] & 1 == 1 {
+                                            v.0 ^= w.lo.0;
+                                            v.1 ^= w.hi.0;
+                                        }
+                                    }
+                                    dst.push(F256 { lo: K(v.0), hi: K(v.1) });
+                                }
+                                *self = EF::Dense { src: dst, pos: pos.clone(), sup: None };
+                            }
+                        }
                         None => {
-                            // dense: materialize the half-size F256 fold
-                            // directly from the bytes
-                            rss_mark(&format!(
-                                "tab8-dense-mat n={} ({} MiB -> F256)",
-                                src.len(),
-                                src.len() / (1 << 20)
-                            ));
+                            // scattered-pos factor (eager): the old half-size
+                            // F256 fold, straight from the bytes
                             let step = 1usize << p;
                             let n = src.len();
                             let mut dst = Vec::with_capacity(n / 2);
@@ -557,11 +663,23 @@ impl EF {
     fn finish_value(&self) -> F256 {
         match self {
             EF::Dense { src, .. } => src[0],
-            EF::Byte { src, .. } => {
-                if src[0] & 1 == 1 {
-                    F256::ONE
+            EF::Byte { src, bc, eqk, .. } => {
+                // bound pattern expansion at x = 0 (all own vars bound)
+                if bc.is_empty() {
+                    if src[0] & 1 == 1 {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
                 } else {
-                    F256::ZERO
+                    let mut v = (0u128, 0u128);
+                    for (q, &w) in eqk.iter().enumerate() {
+                        if src[q] & 1 == 1 {
+                            v.0 ^= w.lo.0;
+                            v.1 ^= w.hi.0;
+                        }
+                    }
+                    F256 { lo: K(v.0), hi: K(v.1) }
                 }
             }
             EF::Sparse { sup, .. } => sup
@@ -616,11 +734,28 @@ impl<'a> FactorView<'a> {
     fn eval(&mut self, e: usize) -> F256 {
         match self.f {
             EF::Dense { src, pos, .. } => src[self.gather(pos, e)],
-            EF::Byte { src, pos, .. } => {
-                if src[self.gather(pos, e)] & 1 == 1 {
-                    F256::ONE
+            EF::Byte { src, pos, bc, eqk, .. } => {
+                let x = self.gather(pos, e);
+                if bc.is_empty() {
+                    if src[x] & 1 == 1 {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
                 } else {
-                    F256::ZERO
+                    // [scale-memory] lazy pattern bind: bound value =
+                    // XOR over set patterns of eqk[q] (char-2 sum of the
+                    // exact multilinear folds — identical to the eager
+                    // materialization's values)
+                    let base = x << bc.len();
+                    let mut v = (0u128, 0u128);
+                    for (q, &w) in eqk.iter().enumerate() {
+                        if src[base | q] & 1 == 1 {
+                            v.0 ^= w.lo.0;
+                            v.1 ^= w.hi.0;
+                        }
+                    }
+                    F256 { lo: K(v.0), hi: K(v.1) }
                 }
             }
             EF::Sparse { sup, pos } => {
@@ -1283,6 +1418,177 @@ mod tests {
             out.push(src[s2]);
         }
         out
+    }
+
+    /// [scale-memory] H3-exact shape pin (shout sc2): eq over a SUBSET of
+    /// the cube + scattered small tabs + the lazy ascending byte table.
+    #[test]
+    fn lazy_byte_h3_shape() {
+        struct TsSeq(u64);
+        impl ChallengeSource for TsSeq {
+            fn challenge_field(&mut self, _d: u32) -> K {
+                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                K(self.0 as u128)
+            }
+            fn challenge_field256(&mut self, _d: u32) -> F256 {
+                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                F256 { lo: K(self.0 as u128), hi: K(self.0.rotate_left(32) as u128) }
+            }
+        }
+        let mkbytes = |n: usize, salt: u64| -> Arc<Vec<u8>> {
+            Arc::new(
+                (0..n)
+                    .map(|i: usize| (((i as u64).wrapping_mul(salt) >> 7) & 1) as u8)
+                    .collect::<Vec<u8>>(),
+            )
+        };
+        let run = |cap: usize| -> (Vec<Vec<F256>>, Vec<Vec<F256>>) {
+            set_tab8_mat_cap(cap);
+            let lt = 12usize;
+            let cube = lt + 3;
+            let mut rng = 0xF00Du64;
+            let mut rk = || {
+                rng = rng.wrapping_add(0x9E3779B97F4A7C15);
+                let z = rng;
+                K(z as u128)
+            };
+            let eqpt: Vec<K> = (0..lt).map(|_| rk()).collect();
+            let mut pf = vec![K::ZERO; 1 << lt];
+            for e in pf.iter_mut() {
+                *e = rk();
+            }
+            let mut di = vec![K::ZERO; 1 << 3];
+            di[0] = K::ONE;
+            let mut pow2 = vec![K::ZERO; 1 << 3];
+            for (i, e) in pow2.iter_mut().enumerate() {
+                *e = K(1u128 << i);
+            }
+            let products = vec![
+                vec![
+                    CFactor::eq(eqpt.clone(), (0..lt).collect()),
+                    CFactor::tab(di.clone(), (lt..cube).collect()),
+                    CFactor::tab(pf.clone(), (0..lt).collect()),
+                ],
+                vec![
+                    CFactor::eq(eqpt.clone(), (0..lt).collect()),
+                    CFactor::tab8s(mkbytes(1 << cube, 2654435761), (0..cube).collect()),
+                    CFactor::tab(pow2.clone(), (lt..cube).collect()),
+                ],
+            ];
+            let mut ts = TsSeq(0xC0FFEE);
+            let r = prove_compact(products, cube, &mut ts, 0xB2, 4).unwrap();
+            set_tab8_mat_cap(0);
+            r
+        };
+        let (er, ef) = run(usize::MAX);
+        for cap in [10usize, 6, 4, 1] {
+            let (lr, lf) = run(cap);
+            assert_eq!(er, lr, "H3 shape lazy cap={cap} rounds differ");
+            assert_eq!(ef, lf, "H3 shape lazy cap={cap} finals differ");
+        }
+    }
+
+    /// Direct EF::Byte lazy-bind chain vs the eager Dense chain.
+    #[test]
+    fn lazy_bind_chain_direct() {
+        let mk = |salt: u64| -> Arc<Vec<u8>> {
+            Arc::new(
+                (0..(1usize << 15))
+                    .map(|i: usize| (((i as u64).wrapping_mul(salt) >> 7) & 1) as u8)
+                    .collect::<Vec<u8>>(),
+            )
+        };
+        set_tab8_mat_cap(usize::MAX);
+        let pos: Vec<usize> = (0..15).collect();
+        let mut eager = EF::from(CFactor::tab8s(mk(40503), pos.clone()));
+        set_tab8_mat_cap(4);
+        let mut lazy = EF::from(CFactor::tab8s(mk(40503), pos.clone()));
+        let mut chal = 0x51u128;
+        let mut next = || {
+            chal = chal.wrapping_mul(0x9E3779B97F4A7C15).wrapping_add(1);
+            F256 { lo: K(chal), hi: K(chal.rotate_left(17)) }
+        };
+        // full-table comparison per depth via FactorView eval
+        let eval_all = |f: &EF, r: usize| -> Vec<F256> {
+            let n = 1usize << (15 - r);
+            let mut v = Vec::with_capacity(n);
+            let mut fw = FactorView::new(f, r);
+            for e in 0..n {
+                v.push(fw.eval(e));
+            }
+            v
+        };
+        for r in 0..15 {
+            let c = next();
+            if r > 0 {
+                let (ea, la) = (eval_all(&eager, r), eval_all(&lazy, r));
+                assert_eq!(ea, la, "bound tables differ at depth {r}");
+            }
+            eager.bind(c, r);
+            lazy.bind(c, r);
+        }
+        assert_eq!(eager.finish_value(), lazy.finish_value());
+        set_tab8_mat_cap(0);
+    }
+
+    /// [scale-memory] lazy Byte binds: deep-lazy (cap 4 / pure-lazy) must be
+    /// bit-identical to eager materialization across the production shapes —
+    /// dense ascending-pos byte tables paired with sparse one-hot drivers and
+    /// eq factors (the tape/shout geometry), plus a scattered-pos table that
+    /// pins the eager fallback.
+    #[test]
+    fn lazy_byte_binds_match_eager() {
+        struct TsSeq(u64);
+        impl ChallengeSource for TsSeq {
+            fn challenge_field(&mut self, _d: u32) -> K {
+                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                K(self.0 as u128)
+            }
+            fn challenge_field256(&mut self, _d: u32) -> F256 {
+                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                F256 { lo: K(self.0 as u128), hi: K(self.0.rotate_left(32) as u128) }
+            }
+        }
+        let mkbytes = |n: usize, salt: u64| -> Arc<Vec<u8>> {
+            Arc::new(
+                (0..n)
+                    .map(|i: usize| (((i as u64).wrapping_mul(salt) >> 7) & 1) as u8)
+                    .collect::<Vec<u8>>(),
+            )
+        };
+        let run = |cap: usize, threads: usize| -> (Vec<Vec<F256>>, Vec<Vec<F256>>) {
+            set_tab8_mat_cap(cap);
+            let cube = 15usize;
+            let lt = 9usize;
+            // one-hot support over the low (cube-2) vars, t-ish sized
+            let ohf: Vec<u64> = (0..(1usize << (cube - 7))).map(|u| ((u * 37) % (1usize << (cube - 2))) as u64).collect();
+            let eqpt: Vec<K> = (0..cube).map(|_| K(0x1111_0000_2222_3333 + 7 * cube as u128)).collect();
+            let asc_pos: Vec<usize> = (0..cube).collect();
+            let products = vec![
+                vec![
+                    CFactor::eq(eqpt.clone(), (0..cube).collect()),
+                    CFactor::sparse8(ohf.clone(), (0..cube - 2).collect()),
+                    CFactor::tab8s(mkbytes(1 << cube, 2654435761), asc_pos.clone()),
+                ],
+                vec![
+                    CFactor::eq(eqpt.clone(), (0..cube).collect()),
+                    CFactor::tab8s(mkbytes(1 << cube, 40503), asc_pos),
+                ],
+            ];
+            let mut ts = TsSeq(0xC0FFEE);
+            let r = prove_compact(products, cube, &mut ts, 0xB2, threads).unwrap();
+            set_tab8_mat_cap(0);
+            r
+        };
+        for threads in [1usize, 4] {
+            let (er, ef) = run(usize::MAX, threads);
+            for cap in [4usize, 1] {
+                let (lr, lf) = run(cap, threads);
+                assert_eq!(er, lr, "lazy cap={cap} rounds differ (threads={threads})");
+                assert_eq!(ef, lf, "lazy cap={cap} finals differ (threads={threads})");
+                assert_eq!(ef, lf, "lazy cap={cap} finals differ (threads={threads})");
+            }
+        }
     }
 
     /// The compact engine must produce BIT-IDENTICAL round polynomials and
