@@ -1372,6 +1372,7 @@ pub fn twist_stage_prove(
         .collect();
     let q = challenge_vec(tr, dom::TWIST, 6);
     crate::c3::tmark("ram:presims");
+    crate::c3::rmark_lite("ram:presims");
     let r_j = challenge_vec(tr, dom::TWIST, n);
     let wts = col_weights(&q);
 
@@ -1410,6 +1411,7 @@ pub fn twist_stage_prove(
     }
     absorb_flds(tr, dom::TWIST, &prior);
     crate::c3::tmark("ram:priors");
+    crate::c3::rmark_lite("ram:priors");
 
     let iota0 = if params.regs {
         Iota0::Regs { wts: wts.clone() }
@@ -1471,6 +1473,7 @@ pub fn twist_stage_prove(
     // mosaic claim on the increment word table at [q ‖ pt_j].
     let mut incw_points: Vec<Vec<K>> = vec![i3.rho[a..].to_vec()];
     crate::c3::tmark("ram:i1i2i3");
+    crate::c3::rmark_lite("ram:i1i2i3");
     for x in &i1 {
         incw_points.push(x.rho[a..].to_vec());
     }
@@ -1495,6 +1498,7 @@ pub fn twist_stage_prove(
 
     let mut fresh = None;
     crate::c3::tmark("ram:incw");
+    crate::c3::rmark_lite("ram:incw");
     let mut fresh_pts = None;
     if !params.regs {
         let fq = challenge_vec(tr, dom::TWIST, 6);
@@ -1523,12 +1527,14 @@ pub fn twist_stage_prove(
         // at T=2^18 on the RAM stage, the 2^20 OOM point — are gone;
         // outputs byte-identical (onehot_nonempty_sparse_matches_materialized).
         crate::c3::tmark_seq("seq:comps", s);
+        crate::c3::rmark_lite(&format!("seq:comps[{s}]"));
         let mut ohs = Vec::with_capacity(d);
         for c in 0..d {
             ohs.push(onehot_prove_at(tr, &seqs[s], c, w, n));
         }
         let mut nes = Vec::with_capacity(d);
         crate::c3::tmark_seq("seq:onehot", s);
+        crate::c3::rmark_lite(&format!("seq:onehot[{s}]"));
         for c in 0..d {
             nes.push(nonempty_prove_at(tr, &seqs[s], c, w, n));
         }
@@ -1536,6 +1542,7 @@ pub fn twist_stage_prove(
         nonempty.push(nes);
         let rho = challenge_vec(tr, dom::TWIST, n);
         crate::c3::tmark_seq("seq:nonempty", s);
+        crate::c3::rmark_lite(&format!("seq:nonempty[{s}]"));
         let bits: Vec<K> = (0..a)
             .into_par_iter()
             .map(|tt| {
@@ -1551,6 +1558,7 @@ pub fn twist_stage_prove(
         let sc = sparse_bitbind(tr, dom::TWIST, a, d, n, &seqs[s], &gamma, claim, &rho);
         bitbind.push(BitBindSp { sc, gamma, bits });
         crate::c3::tmark_seq("seq:bitbind", s);
+        crate::c3::rmark_lite(&format!("seq:bitbind[{s}]"));
     }
 
     let proof = TwistStageProof {

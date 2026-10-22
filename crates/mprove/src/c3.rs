@@ -263,6 +263,27 @@ pub(crate) fn tmark(label: &str) {
     *LAST.lock().unwrap() = Some(now);
 }
 
+/// Lightweight variant for sub-stage attribution (RSS lines only; the
+/// smaps/mallinfo dump stays on the coarse stage marks).
+pub(crate) fn rmark_lite(label: &str) {
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let get = |key: &str| {
+            status
+                .lines()
+                .find(|l| l.starts_with(key))
+                .and_then(|l| l.split_whitespace().nth(1).map(|s| s.to_string()))
+                .unwrap_or_default()
+        };
+        eprintln!(
+            "[c3-rss2] {:>16} VmRSS {} KiB VmHWM {} KiB",
+            label,
+            get("VmRSS:"),
+            get("VmHWM:")
+        );
+    }
+}
+
 /// Sequence-aware mark (labels the s-th sub-stage of a loop).
 pub(crate) fn tmark_seq(label: &str, s: usize) {
     tmark(&format!("{label}[{s}]"));
@@ -298,6 +319,72 @@ pub(crate) fn rmark(label: &str) {
             get("VmRSS:"),
             get("VmHWM:")
         );
+        // [DIET#8 attribution] live-vs-free heap split (mallinfo2): uordblks
+        // = bytes in allocated blocks, hblkhd = mmap-backed bytes. Scratch
+        // probe for the scale-memory seat; stays under MAGNETAR_RSS.
+        let mi = unsafe { libc::mallinfo2() };
+        eprintln!(
+            "[c3-mall] {:>16} arena {} MiB mmap {} MiB inuse {} MiB free {} MiB",
+            label,
+            mi.arena / 1048576,
+            mi.hblkhd / 1048576,
+            mi.uordblks / 1048576,
+            mi.fordblks / 1048576
+        );
+        // [DIET#8 attribution] top anonymous mappings by size — identifies
+        // live block owners at a glance (e.g. 2 GiB = packed witness).
+        {
+            let smaps =
+                std::fs::read_to_string("/proc/self/smaps").unwrap_or_default();
+            let mut sizes: Vec<u64> = Vec::new();
+            let mut anon_kb = 0u64;
+            let mut in_block = false;
+            for l in smaps.lines() {
+                let is_hdr = l.contains('-')
+                    && l.as_bytes()
+                        .first()
+                        .is_some_and(|b| b.is_ascii_hexdigit())
+                    && l.split_once('-')
+                        .is_some_and(|(a, b)| {
+                            a.len() <= 16
+                                && b.split_whitespace().next().is_some_and(|r| {
+                                    r.len() == a.len()
+                                        && r.bytes().all(|c| c.is_ascii_hexdigit())
+                                })
+                        });
+                if is_hdr {
+                    if in_block && anon_kb > 4096 {
+                        sizes.push(anon_kb * 1024);
+                    }
+                    in_block = true;
+                    anon_kb = 0;
+                } else if let Some(v) = l.strip_prefix("Anonymous:") {
+                    anon_kb = v
+                        .trim()
+                        .split_whitespace()
+                        .next()
+                        .and_then(|s| s.parse::<u64>().ok())
+                        .unwrap_or(0);
+                }
+            }
+            if in_block && anon_kb > 4096 {
+                sizes.push(anon_kb * 1024);
+            }
+            sizes.sort_unstable_by(|a, b| b.cmp(a));
+            let top: Vec<String> = sizes
+                .iter()
+                .take(10)
+                .map(|&s| format!("{}M", s / 1048576))
+                .collect();
+            let total: u64 = sizes.iter().sum();
+            eprintln!(
+                "[c3-top] {:>16} anon_regions {} total {} MiB top: {}",
+                label,
+                sizes.len(),
+                total / 1048576,
+                top.join(" ")
+            );
+        }
     }
 }
 
