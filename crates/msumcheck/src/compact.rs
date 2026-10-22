@@ -875,22 +875,17 @@ impl<'a> EqLut<'a> {
 /// (u = even-half values, v = odd-half values), matching the dense
 /// engine's inner body term-for-term.
 #[inline]
-fn accum_product(ch: &mut [F256], tt: &[F256], u: &[F256; 5], v: &[F256; 5], d: usize) {
+fn accum_product(ch: &mut [F256], tt: &[F256], u: &[F256], v: &[F256], d: usize) {
     let mut p0 = F256::ONE;
     let mut p1 = F256::ONE;
+    let mut deltas = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
     for k in 0..d {
         p0 = p0.mul(u[k]);
         p1 = p1.mul(v[k]);
+        deltas[k] = u[k].add(v[k]);
     }
     ch[0] = ch[0].add(p0);
     ch[1] = ch[1].add(p1);
-    let deltas = [
-        u[0].add(v[0]),
-        u[1].add(v[1]),
-        u[2].add(v[2]),
-        u[3].add(v[3]),
-        u[4].add(v[4]),
-    ];
     for (t, &big_t) in tt.iter().enumerate().skip(2) {
         let tval = (big_t.lo.0 as u64) & 0xff;
         let mut prd = F256::ONE;
@@ -916,7 +911,7 @@ pub fn prove_compact(
     dom: u32,
     threads: usize,
 ) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
-    if products.is_empty() || products.iter().any(|p| p.is_empty() || p.len() > 5) {
+    if products.is_empty() || products.iter().any(|p| p.is_empty() || p.len() > crate::MAX_PRODUCT_FACTORS) {
         return Err(SumcheckError::BadShape);
     }
     for p in &products {
@@ -1140,8 +1135,8 @@ pub fn prove_compact(
                 }
                 let e0 = i << 1;
                 let e1 = e0 | 1;
-                let mut u = [F256::ZERO; 5];
-                let mut v = [F256::ZERO; 5];
+                let mut u = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
+                let mut v = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                 let mut dead = false;
                 for k in 0..d {
                     u[k] = views[k].eval(e0);
@@ -1247,8 +1242,8 @@ pub fn prove_compact(
                                 let e1 = e0 + 1;
                                 for prod in views.iter_mut() {
                                     let d = prod.len();
-                                    let mut a = [F256::ZERO; 5];
-                                    let mut b = [F256::ZERO; 5];
+                                    let mut a = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
+                                    let mut b = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                                     for k in 0..d {
                                         a[k] = prod[k].eval(e0);
                                         b[k] = prod[k].eval(e1);
