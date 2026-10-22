@@ -41,9 +41,15 @@ for elf in $ALL; do
     K="$KB"
     [ "$SMALL" -eq 1 ] && [ "$K" -ge 17 ] && continue
   fi
-  # the 16 KiB@2^16 output-heavy draw proves for ~13.5 min: the v6 battery
-  # owns that bin for real (the 300 s cap here would only record TIMEOUT)
-  [ "$name" = "tapeflood-scale.e16.elf" ] && { echo "SKIP $name (v6 battery proves the 16KiB@2^16 row for real)" >> "$LOG"; continue; }
+  # every tapeflood-scale.* draw belongs to the v6 battery: it proves the
+  # whole OUTPUT-HEAVY axis for real (2^14's 8 KiB draw peaks ~7 GiB and
+  # 2^16's 16 KiB ~8.8 GiB/13.5 min — the 300 s cap here only records
+  # TIMEOUT, and the double-digit-GiB RSS collides with the battery's
+  # serialized big proves under the shared 16 GiB cgroup)
+  case "$name" in
+    tapeflood-scale.e*.elf)
+      echo "SKIP $name (v6 battery proves the output-heavy axis for real)" >> "$LOG"; continue ;;
+  esac
   if [ -n "$FILTER" ]; then
     keep=0
     for f in $FILTER; do case "$name" in *$f*) keep=1;; esac; done
