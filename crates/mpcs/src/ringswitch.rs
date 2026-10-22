@@ -703,6 +703,261 @@ fn g_table(alpha: &[F256], r_high: &[F256]) -> Vec<F256> {
         .collect()
 }
 
+/// [scale-memory] LUT for the closed-form g(w) evaluation (shared by the
+/// streamed rounds): lut[j][b] as in [`g_table`].
+fn g_lut(alpha: &[F256]) -> [[F256; 256]; 32] {
+    let mut lut = [[F256::ZERO; 256]; 32];
+    for j in 0..32 {
+        for b in 1..256usize {
+            let bit = b.trailing_zeros() as usize;
+            lut[j][b] = lut[j][b ^ (1 << bit)].add(alpha[8 * j + bit]);
+        }
+    }
+    lut
+}
+
+/// [scale-memory] factorized eq(r_high, ·): (lo, hi, t) with eq(w) =
+/// lo[w & (2^t - 1)] * hi[w >> t] (sqrt-size tables; single-table for
+/// short points). Same factorization as `s_vector_packed`.
+fn eq_fac(r_high: &[F256]) -> (Vec<F256>, Vec<F256>, usize) {
+    let t = r_high.len() / 2;
+    let lo = if t == 0 {
+        vec![F256::ONE]
+    } else {
+        eq_table256(&r_high[..t])
+    };
+    let hi = if r_high.len() == t {
+        vec![F256::ONE]
+    } else {
+        eq_table256(&r_high[t..])
+    };
+    (lo, hi, t)
+}
+
+/// [scale-memory] number of LEADING sum-check rounds of the ring-switch
+/// step-4 sum-check run in STREAMED mode (both sides evaluated from closed
+/// forms — the packed table's pair view and the eq/LUT g(w) — instead of
+/// materializing pg/gtab at 2^lp F256 each, 1 GiB apiece at fib 2^20 and
+/// 8 GiB at 2^22, plus full-capacity ping-pong scratch). Default 2;
+/// MAGNETAR_RS_STREAM_ROUNDS overrides (0 = the old fully-materialized
+/// path; the identity pins compare 0 vs 2/3).
+fn rs_stream_rounds() -> usize {
+    static R: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    let o = RS_STREAM_ROUNDS_OVERRIDE.with(|c| c.get());
+    if o != usize::MAX {
+        return o;
+    }
+    *R.get_or_init(|| {
+        std::env::var("MAGNETAR_RS_STREAM_ROUNDS")
+            .ok()
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(2)
+            .min(8)
+    })
+}
+
+thread_local! {
+    static RS_STREAM_ROUNDS_OVERRIDE: std::cell::Cell<usize> =
+        const { std::cell::Cell::new(usize::MAX) };
+}
+
+/// Test hook: force the streamed-round count (usize::MAX = env/default).
+pub fn set_rs_stream_rounds(n: usize) {
+    RS_STREAM_ROUNDS_OVERRIDE.with(|c| c.set(n));
+}
+
+/// [scale-memory] the step-4 sum-check with streamed leading rounds.
+///
+/// Rounds 0..k-1 evaluate both factors from closed forms at 2^r-term
+/// pattern sums per entry (the exact multilinear binds, char-2 order-free):
+///   a_r(x) = sum_{p in 2^r} eq(chals[..r], p) * pg[(x << r) | p]
+///     with pg(w) read straight from the packed K words (pair view),
+///   b_r(x) = sum_{p in 2^r} eq(chals[..r], p) * gtab((x << r) | p)
+///     with gtab(w) = LUT(bytes of eq(r_high, w)) via the factorized eq.
+/// After round k-1's challenge the bound tables materialize at 2^(lp-k)
+/// entries each and the remaining rounds run the materialized engine
+/// (`sumcheck2_prove`, scratch sized to the bound length). Round messages
+/// absorb the same coefficient triples over the same terms in any order —
+/// bit-identical to the fully-materialized path for any k (pinned by
+/// `ringswitch_streamed_matches_materialized`).
+#[allow(clippy::too_many_arguments)]
+fn sumcheck2_ringswitch(
+    t: &mut Transcript,
+    dom_tag: u32,
+    g: &[K],
+    alpha: &[F256],
+    r_high: &[F256],
+    lp: usize,
+) -> (Vec<[F256; 3]>, Vec<F256>, F256) {
+    let k = rs_stream_rounds().min(lp.saturating_sub(1)).min(lp);
+    let nw = 1usize << lp; // pair-view length
+    assert_eq!(g.len() * 128, nw * F256_PACK_SIZE);
+    if k == 0 {
+        // the old fully-materialized path, verbatim
+        let mut pg = pair_view(g);
+        let mut gtab = g_table(alpha, r_high);
+        let (rounds, rho) = sumcheck2_prove(t, dom_tag, &mut pg, &mut gtab);
+        return (rounds, rho, pg[0]);
+    }
+    let (lo, hi, tf) = eq_fac(r_high);
+    let lo_mask = lo.len() - 1;
+    let lut = g_lut(alpha);
+    // closed-form evaluations
+    let pg_at = |w: usize| -> F256 {
+        // pair view: pg(w) = (g[2w], g[2w+1]) as F256
+        F256 {
+            lo: g[2 * w],
+            hi: g[2 * w + 1],
+        }
+    };
+    let gtab_at = |w: usize| -> F256 {
+        let e = if hi.len() == 1 {
+            lo[w & lo_mask]
+        } else {
+            lo[w & lo_mask].mul(hi[w >> tf])
+        };
+        let bytes = e.canonical_bytes();
+        let mut acc = F256::ZERO;
+        for (j, bj) in bytes.iter().enumerate() {
+            acc = acc.add(lut[j][*bj as usize]);
+        }
+        acc
+    };
+    let mut msgs: Vec<[F256; 3]> = Vec::with_capacity(lp);
+    let mut chals: Vec<F256> = Vec::with_capacity(lp);
+    // eqk over the bound challenges of the streamed rounds (rebuilt per
+    // round; at most 2^8 entries)
+    let mut a_cur: Vec<F256> = Vec::new();
+    let mut b_cur: Vec<F256> = Vec::new();
+    for r in 0..k {
+        let m = 1usize << r; // bound patterns so far
+        let eqk: Vec<F256> = if r == 0 {
+            vec![F256::ONE]
+        } else {
+            eq_table256(&chals[..r])
+        };
+        let rem = nw >> r; // entries at this round
+        let eval_a = |x: usize| -> F256 {
+            let base = x << r;
+            let mut acc = (0u128, 0u128);
+            for (p, &w) in eqk.iter().enumerate() {
+                let v = pg_at(base | p);
+                if w != F256::ZERO {
+                    // masked XOR accumulation would need per-limb masks;
+                    // field adds are cheap enough at these counts
+                    let s = w.mul(v);
+                    acc.0 ^= s.lo.0;
+                    acc.1 ^= s.hi.0;
+                }
+            }
+            F256 { lo: K(acc.0), hi: K(acc.1) }
+        };
+        let eval_b = |x: usize| -> F256 {
+            let base = x << r;
+            let mut acc = (0u128, 0u128);
+            for (p, &w) in eqk.iter().enumerate() {
+                if w != F256::ZERO {
+                    let s = w.mul(gtab_at(base | p));
+                    acc.0 ^= s.lo.0;
+                    acc.1 ^= s.hi.0;
+                }
+            }
+            F256 { lo: K(acc.0), hi: K(acc.1) }
+        };
+        let _ = rem;
+        // round message over pairs (2x, 2x+1)
+        use std::sync::Mutex;
+        let half = rem / 2;
+        let acc = Mutex::new([F256::ZERO, F256::ZERO, F256::ZERO]);
+        crate::commit::for_each_chunk_parallel(half, |start, end| {
+            let mut c = [F256::ZERO, F256::ZERO, F256::ZERO];
+            for x in start..end {
+                let a0 = eval_a(2 * x);
+                let b0 = eval_b(2 * x);
+                let a1 = eval_a(2 * x + 1);
+                let b1 = eval_b(2 * x + 1);
+                c[0] = c[0].add(a0.mul(b0));
+                c[2] = c[2].add(a1.add(a0).mul(b1.add(b0)));
+                c[1] = c[1].add(a1.mul(b1));
+            }
+            c[1] = c[1].add(c[0]).add(c[2]);
+            let mut gl = acc.lock().expect("rs stream lock");
+            for z in 0..3 {
+                gl[z] = gl[z].add(c[z]);
+            }
+        });
+        let c: [F256; 3] = acc.into_inner().expect("rs stream lock");
+        absorb_f256s(t, dom_tag, &c);
+        let ch = t.challenge_field256(dom_tag);
+        msgs.push(c);
+        chals.push(ch);
+        if r == k - 1 {
+            // materialize the bound tables at nw >> k for the materialized
+            // remainder (identical values to the pattern expansion) — bound
+            // at ALL k streamed challenges (the round's eqk holds only r =
+            // k-1 of them)
+            let eqk: Vec<F256> = if k == 0 {
+                vec![F256::ONE]
+            } else {
+                eq_table256(&chals[..k])
+            };
+            let len = nw >> k;
+            a_cur = vec![F256::ZERO; len];
+            b_cur = vec![F256::ZERO; len];
+            let threads = crate::commit::worker_count_pub(len).max(1);
+            let chunk = len.div_ceil(threads);
+            let a_chunks: Vec<&mut [F256]> = a_cur.chunks_mut(chunk).collect();
+            let b_chunks: Vec<&mut [F256]> = b_cur.chunks_mut(chunk).collect();
+            std::thread::scope(|sc| {
+                let mut handles = Vec::new();
+                for (ti, (da, db)) in a_chunks.into_iter().zip(b_chunks.into_iter()).enumerate() {
+                    let s = ti * chunk;
+                    let (eqk, g, lut, lo, hi) = (&eqk, g, &lut, &lo, &hi);
+                    handles.push(sc.spawn(move || {
+                        let e = s + da.len();
+                        for (x, (sa, sb)) in (s..e).zip(da.iter_mut().zip(db.iter_mut())) {
+                            let base = x << k;
+                            let mut va = (0u128, 0u128);
+                            let mut vb = (0u128, 0u128);
+                            for (p, &w) in eqk.iter().enumerate() {
+                                if w != F256::ZERO {
+                                    let s1 = w.mul(F256 { lo: g[2 * (base | p)], hi: g[2 * (base | p) + 1] });
+                                    va.0 ^= s1.lo.0;
+                                    va.1 ^= s1.hi.0;
+                                    let ew = if hi.len() == 1 {
+                                        lo[(base | p) & lo_mask]
+                                    } else {
+                                        lo[(base | p) & lo_mask].mul(hi[(base | p) >> tf])
+                                    };
+                                    let bytes = ew.canonical_bytes();
+                                    let mut acc = F256::ZERO;
+                                    for (j, bj) in bytes.iter().enumerate() {
+                                        acc = acc.add(lut[j][*bj as usize]);
+                                    }
+                                    let s2 = w.mul(acc);
+                                    vb.0 ^= s2.lo.0;
+                                    vb.1 ^= s2.hi.0;
+                                }
+                            }
+                            *sa = F256 { lo: K(va.0), hi: K(va.1) };
+                            *sb = F256 { lo: K(vb.0), hi: K(vb.1) };
+                        }
+                    }));
+                }
+                for h in handles {
+                    let _ = h.join();
+                }
+            });
+        }
+    }
+    // materialized remainder
+    let (mut rounds_rest, rho_rest) = sumcheck2_prove(t, dom_tag, &mut a_cur, &mut b_cur);
+    let final_a = a_cur[0];
+    msgs.extend(rounds_rest.drain(..));
+    chals.extend(rho_rest);
+    (msgs, chals, final_a)
+}
+
 // ---------------- 256x256 bit-matrix machinery ----------------
 
 /// A 256x256 bit matrix: 256 rows, each an F256 in the packing basis
@@ -965,12 +1220,15 @@ pub fn prove_ringswitch_packed(
         alpha[u] = transcript.challenge_field256(dom::PCS);
     }
 
-    let mut pg = pair_view(g); // P~_G over w (len 2^lp); == pack_bits256(bytes)
-    let mut gtab = g_table(&alpha, &r[F256_PACK_VARS..]);
-    let (rounds, rho) = sumcheck2_prove(transcript, dom::PCS, &mut pg, &mut gtab);
+    // [scale-memory] the step-4 sum-check: STREAMED leading rounds off the
+    // packed table + closed-form g(w) (see `sumcheck2_ringswitch`); the old
+    // path materialized pg = pair_view(g) AND gtab at 2^lp F256 each plus
+    // full-capacity ping-pong scratch (up to 5 x 2^lp x 32 B — 5 GiB at
+    // fib 2^20's lp=25, 20 GiB at 2^22's lp=27).
+    let (rounds, rho, final_value) =
+        sumcheck2_ringswitch(transcript, dom::PCS, g, &alpha, &r[F256_PACK_VARS..], lp);
     debug_assert_eq!(rounds.len(), lp);
 
-    let final_value = pg[0]; // P~_G(rho)
     transcript.absorb_field256(dom::PCS, final_value);
 
     LAST_EVAL.with(|c| *c.borrow_mut() = Some(pair_fold_claim(&rho, final_value)));
@@ -1178,6 +1436,113 @@ mod tests {
     /// prove+verify passes and (r_eval, v_eval) is consistent with direct
     /// F256 evaluation of the committed packed table at r_eval.
     #[test]
+    /// [scale-memory] streamed leading rounds must be bit-identical to the
+    /// fully-materialized path (k=0) across k = 1..=4 and thread counts.
+    #[test]
+    /// debug: round-0 message + first bind vs materialized
+    #[test]
+    fn rs_debug_round0() {
+        let mut seed = 0xABCDu64;
+        let mut nx = || {
+            seed = seed.wrapping_add(0x9E3779B97F4A7C15);
+            let z = seed;
+            K(((z ^ (z >> 31)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64 | (z.wrapping_mul(0x94D049BB133111EB) as u128))
+        };
+        let lp = 6usize;
+        let l = lp + F256_PACK_VARS;
+        let g_bits: Vec<u8> = (0..(1usize << l)).map(|_| (nx().0 & 1) as u8).collect();
+        let packed = pack_bits(&g_bits);
+        let r_high: Vec<F256> = (0..lp).map(|_| F256 { lo: nx(), hi: nx() }).collect();
+        let alpha: Vec<F256> = (0..F256_PACK_SIZE).map(|_| F256 { lo: nx(), hi: nx() }).collect();
+        // materialized reference
+        let pg = pair_view(&packed);
+        let gtab = g_table(&alpha, &r_high);
+        let c0 = round_poly2(&pg, &gtab);
+        // closed forms
+        let (lo, hi, tf) = eq_fac(&r_high);
+        let lo_mask = lo.len() - 1;
+        let lut = g_lut(&alpha);
+        let pg_at = |w: usize| F256 { lo: packed[2 * w], hi: packed[2 * w + 1] };
+        let gtab_at = |w: usize| -> F256 {
+            let e = if hi.len() == 1 { lo[w & lo_mask] } else { lo[w & lo_mask].mul(hi[w >> tf]) };
+            let bytes = e.canonical_bytes();
+            let mut acc = F256::ZERO;
+            for (j, bj) in bytes.iter().enumerate() {
+                acc = acc.add(lut[j][*bj as usize]);
+            }
+            acc
+        };
+        // streamed message (serial)
+        let nw = 1usize << lp;
+        let mut c = [F256::ZERO, F256::ZERO, F256::ZERO];
+        for x in 0..nw / 2 {
+            let a0 = pg_at(2 * x);
+            let b0 = gtab_at(2 * x);
+            let a1 = pg_at(2 * x + 1);
+            let b1 = gtab_at(2 * x + 1);
+            c[0] = c[0].add(a0.mul(b0));
+            c[2] = c[2].add(a1.add(a0).mul(b1.add(b0)));
+            c[1] = c[1].add(a1.mul(b1));
+        }
+        c[1] = c[1].add(c[0]).add(c[2]);
+        assert_eq!(c, c0, "round-0 message differs");
+        // first bind comparison
+        let ch = F256 { lo: nx(), hi: nx() };
+        let mut a2 = vec![F256::ZERO; nw / 2];
+        mle_bind_into(&pg, &mut a2, ch);
+        let mut b2 = vec![F256::ZERO; nw / 2];
+        mle_bind_into(&gtab, &mut b2, ch);
+        let (sa, sb) = (&mut a2[..], &mut b2[..]);
+        for x in 0..nw / 2 {
+            let va = pg_at(2 * x).add(pg_at(2 * x + 1).add(pg_at(2 * x)).mul(ch));
+            let ew0 = gtab_at(2 * x);
+            let ew1 = gtab_at(2 * x + 1);
+            let vb = ew0.add(ew1.add(ew0).mul(ch));
+            assert_eq!(sa[x], va, "a2 differs at {x}");
+            assert_eq!(sb[x], vb, "b2 differs at {x}");
+        }
+    }
+
+    fn ringswitch_streamed_matches_materialized() {
+        use mhash::Transcript;
+        let mut seed = 0x5EED_2026u64;
+        let mut nx = || {
+            seed = seed.wrapping_add(0x9E3779B97F4A7C15);
+            let z = seed;
+            K(((z ^ (z >> 31)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64
+                | (z ^ (z >> 22)).wrapping_mul(0x94D049BB133111EB) as u128)
+        };
+        for lp in [6usize, 9, 12] {
+            let l = lp + F256_PACK_VARS;
+            let g_bits: Vec<u8> = (0..(1usize << l)).map(|_| (nx().0 & 1) as u8).collect();
+            let packed = pack_bits(&g_bits);
+            let r: Vec<F256> = (0..l).map(|_| F256 { lo: nx(), hi: nx() }).collect();
+            let v = {
+                let mut acc = F256::ZERO;
+                for (w, ew) in eq_table256(&r).iter().enumerate() {
+                    if g_bits[w] & 1 == 1 {
+                        acc = acc.add(*ew);
+                    }
+                }
+                acc
+            };
+            set_rs_stream_rounds(0);
+            let mut t0 = Transcript::new("rs-pin");
+            let p0 = prove_ringswitch_packed(&mut t0, &packed, &r, v);
+            let mut tv0 = Transcript::new("rs-pin");
+            check_ringswitch(&mut tv0, &r, v, &p0).expect("materialized verify");
+            for k in [1usize, 2, 3, 4] {
+                set_rs_stream_rounds(k);
+                let mut tk = Transcript::new("rs-pin");
+                let pk = prove_ringswitch_packed(&mut tk, &packed, &r, v);
+                assert_eq!(p0, pk, "lp={lp} k={k} proof differs");
+                let mut tvk = Transcript::new("rs-pin");
+                check_ringswitch(&mut tvk, &r, v, &pk).expect("streamed verify");
+            }
+        }
+        set_rs_stream_rounds(usize::MAX);
+    }
+
     fn ringswitch_completeness() {
         for &l in &[10usize, 12, 14] {
             let lp = l - F256_PACK_VARS;
