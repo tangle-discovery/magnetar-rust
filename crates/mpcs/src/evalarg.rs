@@ -755,6 +755,147 @@ fn fold_slice(t: &mut [F256], point: &[F256]) -> F256 {
     t[0]
 }
 
+/// [verify-time] Fused rational eq-fold of `lag_level_sum`'s big levels
+/// (k >= 15): sum over b in V_k of eq(bits(b), c) * N(p_b)/G(p_b), with
+/// N = (n_lo, n_hi) the F256-split numerator and G the pole product, all
+/// of degree <= s. Splits V_k = (high) x V_local (local = min(8, k)); per
+/// coset gamma the polynomials are Taylor-shifted by gamma, evaluated on
+/// V_local by the additive FFT, batch-inverted, and dotted against the
+/// SAME eq_lo table, then weighted by eq_hi[gamma]. Every term
+/// eq(b,c)*Psi(p_b) is bit-identical to the materialize-and-fold path
+/// (field arithmetic is exact; addition commutes), so the returned F256 is
+/// too — pinned by `lag_fused_matches_materialized` — while the peak
+/// memory drops from ~4*2^k K-tables to O(clen) per thread.
+fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) -> F256 {
+    debug_assert_eq!(c.len(), k);
+    let s1 = g_poly.len();
+    let clen = s1.next_power_of_two().max(2);
+    debug_assert!(n_lo.len() == s1 - 1 && n_hi.len() == s1 - 1);
+    let local = 8.min(k);
+    let hi = k - local;
+    let pad = |p: &[K]| -> Vec<K> {
+        let mut v = vec![K::ZERO; clen];
+        v[..p.len().min(clen)].copy_from_slice(&p[..p.len().min(clen)]);
+        v
+    };
+    let gp = pad(g_poly);
+    let lp = pad(n_lo);
+    let hp = pad(n_hi);
+    let eq_lo: Vec<F256> = eq_table256(&c[..local]);
+    let eq_hi: Vec<F256> = eq_table256(&c[local..]);
+    let cosets = 1usize << hi;
+    let taus: Vec<K> = (local..k).map(|i| tower::tau(i as u32)).collect();
+    let threads = crate::commit::worker_count_pub(cosets).min(cosets).max(1);
+    let chunk = cosets.div_ceil(threads);
+    let mut totals = vec![F256::ZERO; cosets.div_ceil(chunk)];
+    std::thread::scope(|sc| {
+        for (w, tot) in totals.iter_mut().enumerate() {
+            let range = (w * chunk)..((w + 1) * chunk).min(cosets);
+            let eq_lo = &eq_lo[..];
+            let eq_hi = &eq_hi[..];
+            let gp = &gp[..];
+            let lp = &lp[..];
+            let hp = &hp[..];
+            let taus = &taus[..];
+            sc.spawn(move || {
+                // per-thread buffers: shifted polys, leaf outputs, invert
+                // scratch — sized to stay L2-resident (the fused kernel's
+                // whole point: no 2^k-sized tables, tight working set).
+                let olen = 1usize << local;
+                let d = clen.trailing_zeros() as usize;
+                let escr = (2 * (local - d) + 4) * clen;
+                let mut pl = vec![K::ZERO; clen];
+                let mut ph = vec![K::ZERO; clen];
+                let mut pg = vec![K::ZERO; clen];
+                let mut stmp = vec![K::ZERO; clen];
+                let mut vl = vec![K::ZERO; olen];
+                let mut vh = vec![K::ZERO; olen];
+                let mut vg = vec![K::ZERO; olen];
+                // eval_into scratch bound: (2*(dom-d)+4)*c.len(); the three
+                // evals run SEQUENTIALLY, so ONE scratch serves all three.
+                let mut scr = vec![K::ZERO; escr];
+                let mut ginv = vec![K::ZERO; olen];
+                let mut iprods = vec![K::ZERO; olen];
+                let timing = std::env::var("MAGNETAR_TIMING").is_ok();
+                let mut acc = F256::ZERO;
+                let mut t_shift = 0u64;
+                let mut t_eval = 0u64;
+                let mut t_post = 0u64;
+                let mut ncos = 0u64;
+                for gamma_idx in range {
+                    let t0 = std::time::Instant::now();
+                    // gamma = XOR of tau(local + i) over set bits i
+                    let mut gamma = K::ZERO;
+                    for (i, &t) in taus.iter().enumerate() {
+                        if (gamma_idx >> i) & 1 == 1 {
+                            gamma = gamma + t;
+                        }
+                    }
+                    pl.copy_from_slice(lp);
+                    ph.copy_from_slice(hp);
+                    pg.copy_from_slice(gp);
+                    if gamma_idx != 0 {
+                        crate::rs::shift_inplace(&mut pl, gamma, &mut stmp);
+                        crate::rs::shift_inplace(&mut ph, gamma, &mut stmp);
+                        crate::rs::shift_inplace(&mut pg, gamma, &mut stmp);
+                    }
+                    let t1 = std::time::Instant::now();
+                    crate::rs::eval_into(&pl, local as u32, &mut vl, &mut scr);
+                    crate::rs::eval_into(&ph, local as u32, &mut vh, &mut scr);
+                    crate::rs::eval_into(&pg, local as u32, &mut vg, &mut scr);
+                    let t2 = std::time::Instant::now();
+                    ginv.copy_from_slice(&vg);
+                    invert_slice(&mut ginv, &mut iprods);
+                    let mut dot = F256::ZERO;
+                    for v in 0..olen {
+                        let t = F256 { lo: vl[v].mul(ginv[v]), hi: vh[v].mul(ginv[v]) };
+                        dot = dot.add(eq_lo[v].mul(t));
+                    }
+                    acc = acc.add(eq_hi[gamma_idx].mul(dot));
+                    let t3 = std::time::Instant::now();
+                    t_shift += (t1 - t0).as_nanos() as u64;
+                    t_eval += (t2 - t1).as_nanos() as u64;
+                    t_post += (t3 - t2).as_nanos() as u64;
+                    ncos += 1;
+                }
+                if timing && ncos > 0 {
+                    eprintln!(
+                        "[lag-fused] cosets {ncos} shift {} ms eval {} ms post {} ms",
+                        t_shift / 1_000_000,
+                        t_eval / 1_000_000,
+                        t_post / 1_000_000
+                    );
+                }
+                *tot = acc;
+            });
+        }
+    });
+    let mut out = F256::ZERO;
+    for t in &totals {
+        out = out.add(*t);
+    }
+    out
+}
+
+/// In-place batch inversion of a slice (Montgomery trick, one field
+/// inversion): the sequential form of `batch_invert` for cache-resident
+/// per-coset buffers. `scratch` is at least as long as `vals`.
+fn invert_slice(vals: &mut [K], scratch: &mut [K]) {
+    let n = vals.len();
+    let prods = &mut scratch[..n];
+    let mut run = K::ONE;
+    for (p, &v) in prods.iter_mut().zip(vals.iter()) {
+        *p = run;
+        run = run.mul(v);
+    }
+    let mut runinv = run.inv();
+    for b in (0..n).rev() {
+        let old = vals[b];
+        vals[b] = prods[b].mul(runinv);
+        runinv = runinv.mul(old);
+    }
+}
+
 /// One level's pending Lagrange addition (see `verify`).
 struct LagLevel {
     /// log-len of the g-table at insertion (rows live on V_k).
@@ -835,6 +976,17 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
     let n_lo = build_numer(&a_lo);
     let n_hi = build_numer(&a_hi);
     crate::prof::mark(&format!("lag{}:polys s={s}", lvl.k));
+    // [verify-time] Big levels take the fused-coset kernel: identical field
+    // result (each term eq(b,c)*Psi(p_b) is the same field element; sums
+    // and products are exact in K), computed coset-by-coset in
+    // cache-resident buffers instead of materializing three 2^k K-tables
+    // plus a 2^k F256 psi table and folding them (the memory-bandwidth
+    // whale at mu_0 = 19..21).
+    if lvl.k >= 15 {
+        let out = lag_rational_eq_fold(&g_poly, &n_lo, &n_hi, lvl.k, c);
+        crate::prof::mark(&format!("lag{}:fused", lvl.k));
+        return acc.add(out);
+    }
     // Evaluate N_lo, N_hi, G on V_k: additive FFT when the coefficient
     // vector fits the domain, per-point Horner otherwise (tiny k edge).
     // The three evaluations are independent pure functions — run them on
@@ -1327,9 +1479,156 @@ mod tests {
         }
     }
 
+    /// [verify-time] The fused-coset rational eq-fold (k >= 15 branch of
+    /// `lag_level_sum`) equals the materialize-and-fold reference at
+    /// production sizes (mu_0 = 15..17), for any thread count, with delta
+    /// and non-delta query mixes — the exact F256 value, so acceptance
+     /// decisions are byte-identical.
+    #[test]
+    fn lag_fused_matches_naive() {
+        // One level, k = 15, poles outside V_k: fused vs the DIRECT sum
+        // sum_b eq(bits(b),c) * sum_t a_t/(p_b + x_t) evaluated naively at
+        // every point (Horner + one inverse each) — isolates the kernel.
+        let mut s = 0xBAD5_0001u64;
+        let k = 15usize;
+        let nq = 6usize;
+        let mut poles: Vec<K> = Vec::new();
+        while poles.len() < nq {
+            let x = rand_k(&mut s);
+            if tower::index_of(k as u32, x).is_none() {
+                poles.push(x);
+            }
+        }
+        let weight = rand_f256(&mut s);
+        let alpha = rand_f256(&mut s);
+        let c: Vec<F256> = (0..k).map(|_| rand_f256(&mut s)).collect();
+        // apow_t = weight * alpha^t
+        let apow: Vec<F256> = (0..nq)
+            .map(|t| {
+                let mut a = weight;
+                for _ in 0..t {
+                    a = a.mul(alpha);
+                }
+                a
+            })
+            .collect();
+        // g_poly = prod (y + x_t); n = sum a_t * g/(y+x_t), F256-split
+        let mut g_poly = vec![K::ONE];
+        for &x in &poles {
+            let mut ng = vec![K::ZERO; g_poly.len() + 1];
+            for i in (0..g_poly.len()).rev() {
+                ng[i + 1] = ng[i + 1] + g_poly[i];
+                ng[i] = ng[i] + x.mul(g_poly[i]);
+            }
+            g_poly = ng;
+        }
+        let build_numer = |a: &[K]| -> Vec<K> {
+            let sl = poles.len();
+            let mut n = vec![K::ZERO; sl];
+            for (t, &x) in poles.iter().enumerate() {
+                let mut q = vec![K::ZERO; sl];
+                q[sl - 1] = g_poly[sl];
+                for j in (1..sl).rev() {
+                    q[j - 1] = g_poly[j] + x.mul(q[j]);
+                }
+                for (nj, &qj) in n.iter_mut().zip(q.iter()) {
+                    *nj = *nj + a[t].mul(qj);
+                }
+            }
+            n
+        };
+        let n_lo = build_numer(&apow.iter().map(|&a| a.lo).collect::<Vec<_>>());
+        let n_hi = build_numer(&apow.iter().map(|&a| a.hi).collect::<Vec<_>>());
+        // naive: per point b, psi = sum_t a_t/(p_b + x_t)
+        let eq = eq_table256(&c);
+        let mut naive = F256::ZERO;
+        for b in 0..(1usize << k) {
+            let p = tower::point(k as u32, b as u64);
+            let mut psi = F256::ZERO;
+            for t in 0..nq {
+                let d = (p + poles[t]).inv();
+                psi = psi.add(apow[t].mul(F256::from_k(d)));
+            }
+            naive = naive.add(eq[b].mul(psi));
+        }
+        let fused = lag_rational_eq_fold(&g_poly, &n_lo, &n_hi, k, &c);
+        assert_eq!(fused, naive, "fused kernel != naive direct sum at k=15");
+    }
+
+    #[test]
+    fn lag_fused_matches_materialized() {
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        for &(threads, mu0) in &[(1usize, 15usize), (2, 16), (5, 16), (16, 17)] {
+            set_encode_threads(threads);
+            let mut s = 0xF00D_0000u64 ^ (mu0 as u64).wrapping_mul(104729) ^ (threads as u64) * 7;
+            // two levels: (mu0,6),(mu0-3,3) — challenges total nu_1 + mu_1
+            // = mu0; k=mu0 top level exercises the fused branch, the second
+            // level (k = mu0-3) exercises small-k coexistence.
+            let dims = vec![(mu0 as u32, 6u32), (mu0 as u32 - 3, 3)];
+            let lambda = rand_f256(&mut s);
+            let r_hi: Vec<F256> = (0..mu0).map(|_| rand_f256(&mut s)).collect();
+            let challenges: Vec<F256> = (0..mu0).map(|_| rand_f256(&mut s)).collect();
+            let mut levels: Vec<LagLevel> = Vec::new();
+            let mut m = 0usize;
+            for (i, &(mui, _nui)) in dims.iter().enumerate() {
+                let (alpha, weight) = if i == 0 {
+                    (rand_f256(&mut s), F256::ONE)
+                } else {
+                    (rand_f256(&mut s), rand_f256(&mut s))
+                };
+                let nq = 5 + (splitmix(&mut s) as usize % 4);
+                let qs: Vec<u64> = (0..nq)
+                    .map(|_| {
+                        let hi = splitmix(&mut s) & 1 == 1;
+                        let k = mui as u64;
+                        if hi {
+                            (1u64 << k) + (splitmix(&mut s) % (1u64 << k.min(30)))
+                        } else {
+                            splitmix(&mut s) % (1u64 << k.min(30))
+                        }
+                    })
+                    .collect();
+                let xs: Vec<K> = qs.iter().map(|&q| tower::point(mui + 2, q)).collect();
+                levels.push(LagLevel { k: mui as usize, m, alpha, weight, xs, qs });
+                if i + 1 < dims.len() {
+                    m += dims[i + 1].1 as usize;
+                }
+            }
+            assert_eq!(m + dims.last().unwrap().0 as usize, mu0);
+            // materialized reference (the pre-fused verifier path)
+            let mut g = eq_table256(&r_hi);
+            for gb in g.iter_mut() {
+                *gb = lambda.mul(*gb);
+            }
+            let mut binds = 0usize;
+            for (i, lvl) in levels.iter().enumerate() {
+                if i >= 1 {
+                    for _ in 0..dims[i].1 {
+                        mle_bind256(&mut g, challenges[binds]);
+                        binds += 1;
+                    }
+                }
+                add_lagrange_terms(&mut g, &lvl.xs, lvl.alpha, lvl.weight);
+            }
+            while binds < challenges.len() {
+                mle_bind256(&mut g, challenges[binds]);
+                binds += 1;
+            }
+            assert_eq!(g.len(), 1);
+            let mut gcf = lambda.mul(eq_points256(&r_hi, &challenges));
+            for lvl in &levels {
+                gcf = gcf.add(lag_level_sum(lvl, &challenges[lvl.m..]));
+            }
+            assert_eq!(
+                g[0], gcf,
+                "fused terminal g mismatch at mu0={mu0} threads={threads}"
+            );
+        }
+        set_encode_threads(0);
+    }
+
     #[test]
     fn roundtrip_single_level_and_edge_dims() {
-        // R = 0 (single level) and mu_R = 0 schedules.
         assert!(run_instance(7, vec![(3, 5)], 8));
         assert!(run_instance(8, vec![(2, 6)], 24)); // clamped to 16 queries
         assert!(run_instance(9, vec![(4, 6), (0, 4)], 24));
