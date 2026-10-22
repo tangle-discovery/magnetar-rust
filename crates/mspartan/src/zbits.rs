@@ -116,6 +116,21 @@ impl WitnessBits {
         out
     }
 
+    /// [scale-memory DIET#6] from an already-packed table (marith's
+    /// `PackedBits::into_parts`): the trace emitter packs at emission, so
+    /// the words move in with ZERO repacking. Layout must be the packing
+    /// `from_bits` produces (pinned by from_packed_matches_from_bits).
+    pub fn from_packed(words: Vec<u128>, row_words: usize, rows: usize, w_vars: usize) -> Self {
+        debug_assert_eq!(words.len(), rows * row_words);
+        debug_assert_eq!(row_words, w_vars.div_ceil(128));
+        Self {
+            words,
+            row_words,
+            rows,
+            w_vars,
+        }
+    }
+
     /// From K-valued rows (tests / reference paths): the low bit of each
     /// entry is the witness bit (z is bit-valued; see fold_instances_bits).
     pub fn from_k_rows(rows: &[Vec<K>], w_vars: usize) -> Self {
@@ -485,6 +500,42 @@ mod tests {
 
     fn rand_bits(rng: &mut XorShift, n: usize) -> Vec<u8> {
         (0..n).map(|_| (rng.next_u64() & 1) as u8).collect()
+    }
+
+    /// [scale-memory DIET#6 pin] the packed-at-emission handoff
+    /// (`from_packed` over marith `PackedBits` words) is BIT-IDENTICAL to
+    /// `from_bits` over the byte-per-bit rows for any shape (incl. widths
+    /// that are / aren't multiples of 128).
+    #[test]
+    fn from_packed_matches_from_bits() {
+        let mut rng = XorShift::new(0xD1E7);
+        for (rows, w_vars) in
+            [(5usize, 128usize), (7, 130), (4, 96), (9, 257), (1, 1), (16, 8192)]
+        {
+            let byte_rows: Vec<Vec<u8>> =
+                (0..rows).map(|_| rand_bits(&mut rng, w_vars)).collect();
+            let expect = WitnessBits::from_bits(&byte_rows, w_vars);
+            // marith's pack_row loop, verbatim (crate boundary: cannot
+            // construct marith::trace::PackedBits here; the layout contract
+            // is the words themselves).
+            let row_words = w_vars.div_ceil(128);
+            let mut words = vec![0u128; rows * row_words];
+            for (u, r) in byte_rows.iter().enumerate() {
+                for (j, &b) in r.iter().enumerate().take(w_vars) {
+                    if b & 1 == 1 {
+                        words[u * row_words + j / 128] |= 1u128 << (j % 128);
+                    }
+                }
+            }
+            let got = WitnessBits::from_packed(words, row_words, rows, w_vars);
+            assert_eq!(got.rows(), expect.rows(), "rows {rows}x{w_vars}");
+            assert_eq!(got.w_vars(), expect.w_vars(), "w_vars {rows}x{w_vars}");
+            for u in 0..rows {
+                for j in 0..w_vars {
+                    assert_eq!(got.bit(u, j), expect.bit(u, j), "bit {u},{j} of {rows}x{w_vars}");
+                }
+            }
+        }
     }
 
     /// The lazy fold equals a materialized bind chain: after every bind,

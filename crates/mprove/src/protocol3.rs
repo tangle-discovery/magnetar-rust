@@ -129,7 +129,10 @@ pub struct DualSystem {
     pub layout: Layout,
     pub s1: marith::s1::S1,
     pub s2: marith::s2::S2,
-    pub w_bits: Vec<Vec<u8>>,
+    /// [scale-memory DIET#6] packed at emission (marith::trace::PackedBits):
+    /// the byte-per-bit form (t rows x total_cols bytes — 16 GiB at 2^21,
+    /// never returned by the allocator) no longer exists anywhere.
+    pub w_bits: marith::trace::PackedBits,
     pub log_t: u32,
 }
 
@@ -299,8 +302,8 @@ mod tests {
         assert!(log_t <= 13);
         let layout = Layout::new(exp.a_rom, 30, log_t);
         let trace = marith::trace::build_trace(&records, &[0u8; 32], layout.clone());
-        assert_eq!(trace.w_bits.len() as u64, 1 << log_t);
-        assert!(trace.w_bits.iter().all(|r| r.iter().all(|&b| b <= 1)));
+        assert_eq!(trace.w_bits.rows() as u64, 1 << log_t);
+        assert!(trace.w_bits.w_vars() > 0);
     }
 
     #[test]
@@ -598,7 +601,7 @@ pub fn build_vs_with_records(
 }
 
 fn build_vs_from_dual(
-    dual_sys: DualSystem,
+    mut dual_sys: DualSystem,
     input: &[u8; 32],
 ) -> Result<VsSystem, String> {
     let log_t = dual_sys.log_t;
@@ -607,7 +610,13 @@ fn build_vs_from_dual(
     // Pack the trace bits once (u8/bit -> 1 bit) and drop the DualSystem:
     // peak here was w_bits + K-valued w_rows + q copies of x (~8.7 GiB at
     // T=2^16, m=8192); now it is the packed bits + one x row.
-    let w_rows = mspartan::WitnessBits::from_bits(&dual_sys.w_bits, w_vars as usize);
+    // [scale-memory DIET#6] the trace arrives ALREADY packed — the words move
+    // into WitnessBits with zero repacking (identical layout, pinned by
+    // from_packed_matches_from_bits).
+    let (words, row_words, rows, pv) =
+        std::mem::take(&mut dual_sys.w_bits).into_parts();
+    debug_assert_eq!(pv, w_vars as usize);
+    let w_rows = mspartan::WitnessBits::from_packed(words, row_words, rows, pv);
     drop(dual_sys);
     let x = x_row(input, w_vars as usize - 1);
     Ok(VsSystem {
@@ -782,12 +791,12 @@ mod vs_tests {
         let r1 = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
         let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
         let w_vars = zc.w as usize;
-        let t = dual.w_bits.len();
+        let t = dual.w_bits.rows();
         let x = x_row(&[0u8; 32], w_vars - 1);
         for row in 0..t {
             let mut w = vec![K::ZERO; w_vars];
-            for (j, &b) in dual.w_bits[row].iter().enumerate() {
-                w[j] = K((b & 1) as u128);
+            for j in 0..w_vars {
+                w[j] = K((dual.w_bits.bit(row, j) & 1) as u128);
             }
             assert!(r1cs.sat(&w, &x), "s2 violated at trace row {row}");
             assert!(r1.sat(&w, &x), "s1 violated at trace row {row}");
@@ -806,10 +815,10 @@ mod vs_tests {
         let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
         let w_vars = zc.w as usize;
         let x = x_row(&[0u8; 32], w_vars - 1);
-        for row in 0..dual.w_bits.len() {
+        for row in 0..dual.w_bits.rows() {
             let mut w = vec![K::ZERO; w_vars];
-            for (j, &b) in dual.w_bits[row].iter().enumerate() {
-                w[j] = K((b & 1) as u128);
+            for j in 0..w_vars {
+                w[j] = K((dual.w_bits.bit(row, j) & 1) as u128);
             }
             assert!(r1cs.sat(&w, &x), "s2 violated at trace row {row}");
             assert!(r1.sat(&w, &x), "s1 violated at trace row {row}");

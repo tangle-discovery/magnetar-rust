@@ -17,11 +17,12 @@ use marith::r1cs::{build_z, check_row, Scalar, SparseR1cs};
 fn check_all<T: Scalar>(
     which: &'static str,
     mats: &SparseR1cs<T>,
-    w_bits: &[Vec<u8>],
+    w_bits: &marith::trace::PackedBits,
     x_bits: &[u8],
 ) {
-    for (i, w) in w_bits.iter().enumerate() {
-        let z = build_z(w, x_bits);
+    for i in 0..w_bits.rows() {
+        let w = w_bits.to_row_bytes(i);
+        let z = build_z(&w, x_bits);
         for row in &mats.rows {
             if let Err(_) = check_row(row, &z, &z) {
                 panic!("{which} row id {} violated at instance {i}", row.id);

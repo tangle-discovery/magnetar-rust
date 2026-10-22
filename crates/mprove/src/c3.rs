@@ -272,6 +272,17 @@ pub(crate) fn tmark_seq(label: &str, s: usize) {
 /// process VmRSS (live) and VmHWM (peak) at the call site. Zero cost when
 /// unset.
 pub(crate) fn rmark(label: &str) {
+    // [scale-memory DIET#8] return freed arena pages to the OS at every
+    // stage boundary. The M_MMAP_THRESHOLD pin (DIET#5) only munmaps
+    // allocations >= the threshold; per-thread arena churn below it (the
+    // parallel engines' round scratch) stays resident after each stage
+    // returns, so RSS tracked the historical concurrent peak of ALL stages
+    // (~8 GiB dead-vs-live at fib e21: 14.5 GiB RSS at shout vs ~6.5 GiB
+    // live). malloc_trim(0) walks the arenas and releases their free tail
+    // pages; pure allocator policy — no value, byte, or ordering change.
+    unsafe {
+        libc::malloc_trim(0);
+    }
     if std::env::var("MAGNETAR_RSS").is_ok() {
         let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
         let get = |key: &str| {
