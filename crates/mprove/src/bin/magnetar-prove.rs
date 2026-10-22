@@ -8,6 +8,24 @@
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
+    // [scale-memory DIET#5] glibc's DYNAMIC mmap threshold ratchets toward
+    // 32 MiB as the stage transients are freed, so every later <=32 MiB
+    // allocation comes off the arena and freed churn stays resident for the
+    // whole prove: RSS tracks the historical CONCURRENT peak of ALL stages
+    // (~11 GiB dead-vs-live at fib e20), not live data. Pinning the
+    // threshold makes >= threshold allocations mmap-backed: drop == munmap,
+    // RSS ~= live. MAGNETAR_MMAP_KIB overrides (0 disables; default 1 MiB —
+    // below it the sum-check's churny round tables stay on-arena). Pure
+    // allocator policy: no value, byte, or ordering change.
+    let mmap_kib = std::env::var("MAGNETAR_MMAP_KIB")
+        .ok()
+        .and_then(|s| s.parse::<i32>().ok())
+        .unwrap_or(1024);
+    if mmap_kib > 0 {
+        unsafe {
+            libc::mallopt(libc::M_MMAP_THRESHOLD, mmap_kib);
+        }
+    }
     let mut program: Option<String> = None;
     let mut input: Option<String> = None;
     let mut cycles: Option<u32> = None;

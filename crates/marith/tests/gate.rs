@@ -569,6 +569,10 @@ fn workload_budget(name: &str) -> u64 {
         "keccak-f1600" => 262144,
         "sha256-merkle-path" => 131072,
         "sha256" | "radix-sort-u64" => 65536,
+        // 2^16-scale output-heavy guest added with the v6 battery (cb5cca0):
+        // retired lands in (2^15, 2^16], so the old 16384 default could never
+        // reach its halt (pre-existing gate break on main since rc119).
+        "tape-flood-16k" => 65536,
         _ => 16384,
     }
 }
