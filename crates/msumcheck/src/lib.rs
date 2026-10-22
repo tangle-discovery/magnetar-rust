@@ -20,7 +20,7 @@ use mfield::K;
 pub mod compact;
 pub mod parallel;
 
-pub use compact::{prove_compact, CFactor};
+pub use compact::{prove_compact, prove_compact_hinted, CFactor};
 
 use parallel::{par_bind_chunks, par_fill};
 
@@ -304,9 +304,9 @@ fn accumulate_round_contribs(
     let e = 2 * i;
     for prod in products {
         let d = prod.len();
-        debug_assert!(d <= 5);
-        let mut a = [F256::ZERO; 5];
-        let mut b = [F256::ZERO; 5];
+        debug_assert!(d <= MAX_PRODUCT_FACTORS);
+        let mut a = [F256::ZERO; MAX_PRODUCT_FACTORS];
+        let mut b = [F256::ZERO; MAX_PRODUCT_FACTORS];
         for k in 0..d {
             a[k] = prod[k][e];
             b[k] = prod[k][e + 1];
@@ -322,13 +322,10 @@ fn accumulate_round_contribs(
         acc[1] = acc[1].add(p1);
         // Small t (0..7 embedded) multiplies are shift+reduce (mul_small),
         // not carry-less multiplies: bounds a_k + t·(a_k+b_k) cost ~0 muls.
-        let deltas: [F256; 5] = [
-            a[0].add(b[0]),
-            a[1].add(b[1]),
-            a[2].add(b[2]),
-            a[3].add(b[3]),
-            a[4].add(b[4]),
-        ];
+        let mut deltas = [F256::ZERO; MAX_PRODUCT_FACTORS];
+        for k in 0..d {
+            deltas[k] = a[k].add(b[k]);
+        }
         for (t, &big_t) in tt.iter().enumerate().skip(2) {
             let tval = (big_t.lo.0 as u64) & 0xff;
             let mut prd = F256::ONE;
@@ -1329,9 +1326,9 @@ mod tests {
             SumcheckBuilder::try_new(vec![vec![]]).unwrap_err(),
             SumcheckError::BadShape
         );
-        // 6 factors -> degree 6 unsupported.
+        // MAX_PRODUCT_FACTORS+1 factors -> degree unsupported.
         assert_eq!(
-            SumcheckBuilder::try_new(vec![vec![t(); 6]]).unwrap_err(),
+            SumcheckBuilder::try_new(vec![vec![t(); MAX_PRODUCT_FACTORS + 1]]).unwrap_err(),
             SumcheckError::BadShape
         );
         // Mismatched lengths.
@@ -1347,7 +1344,7 @@ mod tests {
         // Native-F256 constructor enforces the same shape.
         let t256 = || vec![F256::ONE, F256::ZERO];
         assert_eq!(
-            SumcheckBuilder::try_new256(vec![vec![t256(); 6]]).unwrap_err(),
+            SumcheckBuilder::try_new256(vec![vec![t256(); MAX_PRODUCT_FACTORS + 1]]).unwrap_err(),
             SumcheckError::BadShape
         );
         assert_eq!(
