@@ -277,6 +277,7 @@ impl LigeritoProver {
         // arithmetic. The debug fold-at-r identity below pins the equality
         // against the reference evaluator on every debug run.
         crate::commit::batch_rmark(&format!("lig:m{mu0}n{nu0}:open-enter"));
+        crate::prof::mark(&format!("lig:m{mu0}n{nu0}:open-enter"));
         let eqfold = eq_table256(&r[..nu0 as usize]);
         let stride = eqfold.len(); // 2^nu0
         let mut v_cur: Vec<F256> = vec![F256::ZERO; 1usize << mu0];
@@ -298,6 +299,7 @@ impl LigeritoProver {
         debug_assert_eq!(v_cur.len(), 1usize << mu0);
         debug_assert_eq!(mle_eval256(&self.t, r), v, "fold-at-r identity");
         crate::commit::batch_rmark("lig:fold-done");
+        crate::prof::mark("lig:fold-done");
 
         let mut roots: Vec<[u8; 32]> = Vec::new();
         let mut rows_out: Vec<Vec<Vec<K>>> = Vec::new();
@@ -322,11 +324,13 @@ impl LigeritoProver {
             tr.absorb_bytes(dom::PCS, &m.root());
             roots.push(m.root());
             mat = Some(m);
+            crate::prof::mark("lig:cm1-encoded");
         }
 
         // Q_0 on E_0.
         let s0 = query_count(&params, 0);
         let q0 = sample_queries(tr, e0.rows_total(), s0);
+        crate::prof::mark(&format!("lig:q0-open s={s0}"));
         let opened0 = e0.open_rows(&q0, &self.t);
         for (row, _) in &opened0 {
             tr.absorb_bytes(dom::PCS, &rows_to_bytes(row));
