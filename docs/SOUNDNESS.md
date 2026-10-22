@@ -719,6 +719,26 @@ S6'/S7/D1–D4 and the tape-scan twist stage — are UNCHANGED):
   unchanged. S2n's δ_0(u,j,l) form is correct as written — there BOTH
   sides collapse through Σ_q eq(τ_q,q)·(regroup-by-q) and the δ_0 only
   kills the (u,j,l) replication of the public want term.]
+  [ORDERING + SPARSE DRIVER 2026-10-22, tape-route seat 6: the S2n cube
+  is (q: lq, j: 3, u: lt, l: 4) and S3n is (q: lq, b: 3, j: 3, u: lt,
+  l: 4) — q binds FIRST. The identities above are cube sums and are
+  invariant under variable reordering; only the factor pos and round
+  order change (proof bytes move, vk/public do not — byteid after shows
+  exactly the 17 tape-carrying guests' proof.bin move). Prover-side, the
+  S2n P1 / S3n P1+P2 walks carry an out-of-band sparse DRIVER hint
+  R = {(q, j, u) : j < len(u), q = OFF(u)+j} (one-hot per emission row).
+  The walk is exact because R is PAIR-CLOSED in this order: a round-r
+  half-index pair may be omitted only when some product factor vanishes
+  at BOTH of its points; at q-rounds the pairs where every factor is
+  side-nonzero are exactly the R fibers (EQM_k, k≠r, forces q_k = qb_k
+  on both sides), and once q is challenge-bound every folded eq/EQM
+  factor is nonzero at both boolean values (eq(τ,0) = 1+τ, eq(τ,1) = τ),
+  so LH/[j<l] are the only zero sources and the R fibers cover their
+  side-nonzero pairs through the j/u/l rounds (l/b sweep free). A wrong
+  hint can only change round polynomials — detected by the verifier's
+  round-sum check, never a silent value change; empty-support hints are
+  ignored (degenerate zero-output stages). Verified bit-identical to the
+  materialized builder in msumcheck tests and via MAGNETAR_DIFF_REF.]
 - NEW S4b (the router's own pin, replacing nothing): over
   (u, j:3, qt:1, k:5) with public k-selectors δ_{k0} (Small) and
   [k < lq] (Small; the cube carries k:5 = the OFF/CJ slice width, lq ≤ 20
