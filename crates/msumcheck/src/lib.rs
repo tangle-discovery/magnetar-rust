@@ -1318,11 +1318,9 @@ mod tests {
             SumcheckBuilder::try_new(vec![vec![]]).unwrap_err(),
             SumcheckError::BadShape
         );
-        // MAX_PRODUCT_FACTORS+1 factors -> degree unsupported.
-        // [bit-sliced EQM routing, 2026-10-22] the cap moved 5 -> 40 (tape
-        // S2n/S3n cite lq eq-match factors in one product; deg is dynamic).
+        // 6 factors -> degree 6 unsupported.
         assert_eq!(
-            SumcheckBuilder::try_new(vec![vec![t(); MAX_PRODUCT_FACTORS + 1]]).unwrap_err(),
+            SumcheckBuilder::try_new(vec![vec![t(); 6]]).unwrap_err(),
             SumcheckError::BadShape
         );
         // Mismatched lengths.
@@ -1338,7 +1336,7 @@ mod tests {
         // Native-F256 constructor enforces the same shape.
         let t256 = || vec![F256::ONE, F256::ZERO];
         assert_eq!(
-            SumcheckBuilder::try_new256(vec![vec![t256(); MAX_PRODUCT_FACTORS + 1]]).unwrap_err(),
+            SumcheckBuilder::try_new256(vec![vec![t256(); 6]]).unwrap_err(),
             SumcheckError::BadShape
         );
         assert_eq!(
