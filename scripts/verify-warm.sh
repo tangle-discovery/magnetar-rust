@@ -84,6 +84,7 @@ fi
 
 echo "shape,point,runs_ms"
 BADRUNGS=0
+COMP_LINES=""
 for RUNG in "${RUNGS[@]}"; do
   SHAPE="${RUNG%%/*}"; K="${RUNG##*/e}"
   # artifact dir: shape subdir (new layout) with flat fallback (s2's
@@ -119,6 +120,27 @@ for RUNG in "${RUNGS[@]}"; do
     > "$D/verify-warm-timing.log" 2>&1 || { echo "$RUNG timing verify rc!=0" >&2; BADRUNGS=1; continue; }
   grep -q 'ACCEPT$' "$D/verify-warm-timing.log" || { echo "$RUNG timing verify did not ACCEPT" >&2; BADRUNGS=1; continue; }
   echo "  attribution [$QFLAG2]: $(awk '/run 1\//{buf=""} /^(.*lag[0-9]+:fused|\[lag-fused\])/{buf=buf $0 " | "} END{print buf}' "$D/verify-warm-timing.log")"
+  # COMPUTE-ONLY growth input: sum of the run-2 stage marks (the marks are
+  # consecutive deltas, so their sum is the tracked compute span), plus the
+  # fold's worker width ([lag-fused] thread lines for the biggest level).
+  COMP_MS=$(awk '/run 1\//{s=0} match($0, /[0-9]+\.[0-9]+ s/) {s+=substr($0,RSTART,RLENGTH-2)+0} END{printf "%.1f", s*1000}' "$D/verify-warm-timing.log")
+  WORKERS=$(awk '/run 1\//{n=0} /\[lag-fused\]/{n++} END{print n}' "$D/verify-warm-timing.log")
+  QUOTA="$(cat /sys/fs/cgroup/cpu.max 2>/dev/null | awk '{print $1}' || echo '?')"
+  echo "$SHAPE,$K,compute_ms=$COMP_MS"
+  evidence "compute-only $SHAPE e$K [$QFLAG2]: stage-mark sum run2 = ${COMP_MS} ms (fold workers~$WORKERS, quota=$QUOTA, nproc=$(nproc))"
+  COMP_LINES="$COMP_LINES
+$SHAPE,$K,$COMP_MS"
 done
+# compute-only growth ratios per shape (needs >= 2 rungs of that shape)
+if [ -n "${COMP_LINES:-}" ]; then
+  echo "=== compute-only growth (stage-mark sums, warm run 2)"
+  echo "$COMP_LINES" | grep -v '^$' | awk -F, '{v[$1"_"$2]=$3+0; sh[$1]=1}
+    END{
+      for (s in sh) { lo=1e9; hi=0; lok=""; hik="";
+        for (k in v) { split(k,p,"_"); if (p[1]==s) { e=p[2]+0; if (e<lo){lo=e;lok=e}; if (e>hi){hi=e;hik=e} } }
+        if (lok!="" && lo>0) printf "COMPUTE_GROWTH %s e%d->e%d = %.2fx\n", s, lo, hi, v[s"_"hik]/v[s"_"lok]
+      }
+    }'
+fi
 [ "$BADRUNGS" = 0 ] || fail "one or more rungs failed (see stderr above)"
 echo "=== verify-warm: done (all rungs green)"
