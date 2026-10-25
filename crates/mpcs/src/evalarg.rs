@@ -806,15 +806,27 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
         })
         .collect();
     let threads = crate::commit::worker_count_pub(cosets).min(cosets).max(1);
-    let chunk = cosets.div_ceil(threads);
-    let mut totals = vec![F256::ZERO; cosets.div_ceil(chunk)];
+    // [verify-scale] DYNAMIC coset cursor instead of static equal chunks:
+    // under host contention the fleet starves later threads (measured
+    // per-thread eval gradient 32->79 ms for equal 683-coset chunks) and
+    // the wall is gated by the most-starved thread; work-stealing by
+    // atomic index makes the wall track the AVERAGE thread (~2x on the
+    // measured gradient). The result is unchanged: each coset's
+    // contribution is folded by XOR-accumulation, which is order-free in
+    // char 2, and the per-thread partials still sum in fixed thread order.
+    let cursor = std::sync::atomic::AtomicUsize::new(0);
+    let mut totals = vec![F256::ZERO; threads];
     std::thread::scope(|sc| {
         for (w, tot) in totals.iter_mut().enumerate() {
-            let range = (w * chunk)..((w + 1) * chunk).min(cosets);
+            if w > 0 && w >= cosets {
+                // more workers than cosets: the extra threads exit at once
+                continue;
+            }
             let eq_lo = &eq_lo[..];
             let eq_hi = &eq_hi[..];
             let base = &base[..];
             let gammas = &gammas[..];
+            let cursor = &cursor;
             sc.spawn(move || {
                 // per-thread buffers: the triple work buffer, its shift
                 // staging, three leaf outputs, invert scratch — sized to
@@ -834,7 +846,11 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
                 let mut t_eval = 0u64;
                 let mut t_post = 0u64;
                 let mut ncos = 0u64;
-                for gamma_idx in range {
+                loop {
+                    let gamma_idx = cursor.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    if gamma_idx >= cosets {
+                        break;
+                    }
                     let t1 = std::time::Instant::now();
                     crate::rs::eval3_into(
                         base,
