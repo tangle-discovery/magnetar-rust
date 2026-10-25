@@ -458,13 +458,15 @@ pub fn shift_stage_prove(
         .collect();
     // Y claim on ShiftOut at [r_o ‖ r_j].
     let outs: Vec<u64> = shift_outs.to_vec();
-    let ytab: Vec<K> = (0..nc)
-        .flat_map(|j| {
-            let oj = outs[j];
-            (0..64).map(move |o| ((oj >> o) & 1) as u128)
-        })
-        .collect();
-    let y_claim = eval_mle(&ytab, &[r_o.clone(), r_j.clone()].concat());
+    // [DIET#13] the ytab materialization (nc x 64 K entries — ONE FIELD
+    // ELEMENT PER OUTPUT BIT, 2 GiB at T=2^21) is GONE: eval_mle over
+    // [r_o ‖ r_j] binds the six o-vars of each 64-block first, collapsing
+    // block j to mle6_word(r_o, outs[j]) exactly, and the remaining j-fold
+    // is Sum_j eq(r_j, j) * block_j. Identical value by the char-2
+    // component-sum rearrangement (the same mle6_word the X claim uses).
+    let y_claim: K = (0..nc)
+        .map(|j| mul(eqj[j], mle6_word(&r_o, outs[j])))
+        .fold(0, add);
     absorb_fld(tr, dom::ROUTER, y_claim);
 
     let mut rho: Vec<K> = Vec::with_capacity(21 + n);
@@ -641,12 +643,30 @@ pub fn shift_stage_prove(
         .map(|j| mul(mul(eqj[j], qlo_s[j]), qhi_s[j]))
         .collect();
     // ---- u rounds: X mixed (per-j folded array); per-class R sums ----
-    let mut xfold: Vec<Vec<K>> = (0..nc)
-        .map(|j| (0..128).map(|u| if u < 64 { ((src_words[j] >> u) & 1) as u128 } else { 0 }).collect())
-        .collect();
+    // [DIET#13] the xfold materialization (nc x 128 K entries — 4 GiB at
+    // T=2^21, the shift stage's transient peak) is GONE. Entry i after tv
+    // bindings is EXACTLY Sum_{low < 2^tv} eqw(low) * bit_u(src_words[j])
+    // over u = (i << tv) | low (the bind chain folds the low u-bits at the
+    // bound challenges; bits u >= 64 of the zero-extended word are 0), so
+    // each round re-derives the two class entries it needs straight from
+    // the source word — identical values, no table, no bind pass. The j
+    // walk is chunk-parallel with ordered XOR reduction (the lo/hi rounds'
+    // pattern; char-2 addition commutes), byte-identical for any thread
+    // count.
     let mut u_bnd: Vec<K> = Vec::new();
     for tv in 0..7 {
         let nclass = 1usize << (6 - tv);
+        // eqw[low] = Prod_{tp < tv} (1 + u_bnd[tp] + bit_tp(low)) — the
+        // fold weights of the already-bound low u-bits.
+        let eqw: Vec<K> = (0..(1usize << tv))
+            .map(|low| {
+                let mut w: K = 1;
+                for tp in 0..tv {
+                    w = mul(w, add(add(1, u_bnd[tp]), ((low >> tp) & 1) as u128));
+                }
+                w
+            })
+            .collect();
         let mut rsums: Vec<Vec<K>> = Vec::with_capacity(3);
         for &x in pts3.iter() {
             let mut rsum = vec![0u128; nclass];
@@ -671,25 +691,65 @@ pub fn shift_stage_prove(
             }
             rsums.push(rsum);
         }
-        let mut ys = vec![0u128; 3];
-        for j in 0..nc {
-            for (pi, &x) in pts3.iter().enumerate() {
-                let mut s: K = 0;
-                for e in 0..nclass {
-                    let lo = xfold[j][2 * e];
-                    let hi = xfold[j][2 * e + 1];
-                    let xp = add(lo, mul(x, add(hi, lo)));
-                    s = add(s, mul(xp, rsums[pi][e]));
+        // per-j folded class values, streamed from src_words: val(i) for
+        // i < 2^(7-tv) as defined above (only the (2e, 2e+1) pairs are
+        // consumed, e < nclass).
+        let val = |j: usize, i: usize| -> K {
+            let mut v: K = 0;
+            let ubase = i << tv;
+            for (low, &w) in eqw.iter().enumerate() {
+                let u = ubase | low;
+                // u >= 64 is the ZERO extension of the 64-bit source word
+                // (the old table stored explicit zeros there)
+                if u < 64 {
+                    v = add(v, mul(w, ((src_words[j] >> u) & 1) as u128));
                 }
-                ys[pi] = add(ys[pi], mul(base[j], s));
+            }
+            v
+        };
+        let nthreads = crate::fill_threads().min(nc.max(1));
+        let clen = nc.div_ceil(nthreads).max(1);
+        let mut partials = vec![0u128; 3 * nthreads];
+        {
+            let blocks: Vec<&mut [K]> = partials.chunks_mut(3).collect();
+            let base = &base;
+            let rsums = &rsums;
+            let eqw_val = &val;
+            let pts3 = &pts3;
+            std::thread::scope(|s| {
+                let mut hs = Vec::new();
+                for (ci, ch) in blocks.into_iter().enumerate() {
+                    let start = ci * clen;
+                    let end = ((ci + 1) * clen).min(nc);
+                    hs.push(s.spawn(move || {
+                        for j in start..end {
+                            for (pi, &x) in pts3.iter().enumerate() {
+                                let mut s_acc: K = 0;
+                                for e in 0..nclass {
+                                    let lo = eqw_val(j, 2 * e);
+                                    let hi = eqw_val(j, 2 * e + 1);
+                                    let xp = add(lo, mul(x, add(hi, lo)));
+                                    s_acc = add(s_acc, mul(xp, rsums[pi][e]));
+                                }
+                                ch[pi] = add(ch[pi], mul(base[j], s_acc));
+                            }
+                        }
+                    }));
+                }
+                for h in hs {
+                    let _ = h.join();
+                }
+            });
+        }
+        let mut ys = vec![0u128; 3];
+        for c in 0..nthreads {
+            for t in 0..3 {
+                ys[t] = add(ys[t], partials[c * 3 + t]);
             }
         }
         let (msg, r) = add_round(tr, dom::ROUTER, &ys);
         rounds.push(RoundMsg(msg));
         rho.push(r);
-        for f in xfold.iter_mut() {
-            mmem::dep::mle::bind_leading(f, r);
-        }
         u_bnd.push(r);
     }
     let rho_u = u_bnd.clone();
