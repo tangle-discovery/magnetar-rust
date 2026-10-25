@@ -46,7 +46,7 @@ if [ "$BIDN_ROWS" -ge 50 ]; then note_pass "byteid head rows>=50 (rc=$BIDN advis
 if cmp -s /tmp/acg-byteid-base.sha /tmp/acg-byteid-new.sha; then
   note_pass "byteid IDENTICAL vs $MAIN_REF (real isolated binaries, $BIDB_ROWS=$BIDN_ROWS rows)"
 else
-  diff /tmp/acg-byteid-base.sha /tmp/acg-byteid-new.log | head -20 || true
+   diff /tmp/acg-byteid-base.sha /tmp/acg-byteid-new.sha | head -20 || true
   note_fail "byteid IDENTICAL vs $MAIN_REF"
 fi
 
