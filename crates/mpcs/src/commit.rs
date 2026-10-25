@@ -90,7 +90,7 @@ fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
 }
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use crate::rs::{self, rs_extend_rate_into};
+use crate::rs::{self, rs_extend_rate_into, PcsBasis};
 
 /// Crate-visible RSS mark (this run's speed program): MAGNETAR_RSS=1 prints
 /// VmRSS/VmHWM at the call site; zero cost when unset. For profiling the
@@ -302,12 +302,17 @@ where
 
 /// Ligerito parameters. dims[0] = (mu0, nu0) with mu0 + nu0 = N = log2 table
 /// length; mu_{i+1} + nu_{i+1} = mu_i; RS rate 2^{-log_inv_rate} per column
-/// at EVERY level (log_inv_rate in 2..=4: rate 1/4, 1/8 or 1/16).
+/// at EVERY level (log_inv_rate in 2..=4: rate 1/4, 1/8 or 1/16). `basis`
+/// selects the encoder's message basis (route A; both bases span the same
+/// RS code space — see rs::PcsBasis): Tensor (the paper's, default for
+/// prove-time commitments) or Lagrange (the preprocess ROM/RAM0 bit-table
+/// commitments, so vk bytes do not move).
 #[derive(Clone, Debug)]
 pub struct LigeritoParams {
     pub dims: Vec<(u32, u32)>,
     pub queries: usize,
     pub log_inv_rate: u32,
+    pub basis: PcsBasis,
 }
 
 impl LigeritoParams {
@@ -316,7 +321,21 @@ impl LigeritoParams {
             dims,
             queries,
             log_inv_rate: 2,
+            basis: PcsBasis::Tensor,
         }
+    }
+
+    /// Builder: the subspace-Lagrange basis (the preprocess bit-table
+    /// commitments).
+    pub fn lagrange(mut self) -> Self {
+        self.basis = PcsBasis::Lagrange;
+        self
+    }
+
+    /// Builder: explicit basis.
+    pub fn with_basis(mut self, basis: PcsBasis) -> Self {
+        self.basis = basis;
+        self
     }
 
     pub fn validate(&self) -> Result<(), String> {
@@ -374,6 +393,9 @@ pub struct EncodedMatrix {
     nu: u32,
     /// log_inv_rate the matrix was encoded at (row extraction re-extends).
     lir: u32,
+    /// Message basis the matrix was encoded in (virtual rows re-extend
+    /// with the same basis).
+    basis: PcsBasis,
     /// col-major: cols[c * rows_total + q] = E[c][q]. EMPTY for a virtual
     /// (streaming-encoded) matrix — rows re-extend from the table on demand.
     cols: Vec<K>,
@@ -575,7 +597,17 @@ impl EncodedMatrix {
                             for (r, dst) in col.iter_mut().enumerate() {
                                 *dst = T[r * n_cols + c];
                             }
-                            crate::rs::interp_into(&col, &mut interp_buf, &mut interp_scratch);
+                            match self.basis {
+                                PcsBasis::Lagrange => crate::rs::interp_into(
+                                    &col,
+                                    &mut interp_buf,
+                                    &mut interp_scratch,
+                                ),
+                                PcsBasis::Tensor => {
+                                    let (bt, _) = interp_scratch.split_at_mut(col_len / 2);
+                                    crate::rs::tensor_basis_into(&col, &mut interp_buf, bt);
+                                }
+                            }
                             crate::rs::eval_positions(
                                 &interp_buf,
                                 dom,
@@ -618,12 +650,27 @@ pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]
 /// no codeword materialized.
 #[allow(non_snake_case)]
 pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
+    encode_matrix_basis(T, mu, nu, log_inv_rate, PcsBasis::Tensor)
+}
+
+/// Basis-selecting `encode_matrix` (route A): every column of the (mu, nu)
+/// chop of T is RS-extended on `basis`; leaves/root/rows are the encoder's
+/// pure function of (T, basis). The preprocess ROM/RAM0 path calls this
+/// with Lagrange (vk-stable roots); prove-time commitments use Tensor.
+#[allow(non_snake_case)]
+pub fn encode_matrix_basis(
+    T: &[K],
+    mu: u32,
+    nu: u32,
+    log_inv_rate: u32,
+    basis: PcsBasis,
+) -> EncodedMatrix {
     let n_cols = 1usize << nu;
     let rows_total = (1usize << log_inv_rate) << mu;
     if n_cols * rows_total * 16 > stream_cols_max() {
-        return encode_matrix_streaming(T, mu, nu, log_inv_rate);
+        return encode_matrix_streaming(T, mu, nu, log_inv_rate, basis);
     }
-    encode_matrix_materialized(T, mu, nu, log_inv_rate)
+    encode_matrix_materialized(T, mu, nu, log_inv_rate, basis)
 }
 
 /// Streaming-encode threshold: codeword byte sizes above this take the
@@ -667,7 +714,13 @@ pub fn set_stream_cols_max_bytes(bytes: usize) {
 /// digests, cached tree levels and the root are IDENTICAL to the
 /// materialized encode (pinned by test); rows re-extend on demand
 /// (`virtual_rows`).
-fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
+fn encode_matrix_streaming(
+    T: &[K],
+    mu: u32,
+    nu: u32,
+    log_inv_rate: u32,
+    basis: PcsBasis,
+) -> EncodedMatrix {
     let pt0 = batch_round_t0();
     let n_cols = 1usize << nu;
     let col_len = 1usize << mu;
@@ -778,7 +831,16 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
                         for (r, dst) in col.iter_mut().enumerate() {
                             *dst = T[r * n_cols + c];
                         }
-                        rs::rs_extend_rate_into_par(col, log_inv_rate, out, ib, is, es, inner);
+                        rs::rs_extend_rate_into_par(
+                            col,
+                            log_inv_rate,
+                            basis,
+                            out,
+                            ib,
+                            is,
+                            es,
+                            inner,
+                        );
                     });
                 }
             });
@@ -841,6 +903,7 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
         mu,
         nu,
         lir: log_inv_rate,
+        basis,
         cols: Vec::new(),
         rows_total,
         leaves,
@@ -852,7 +915,13 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
 }
 
 #[allow(non_snake_case)]
-fn encode_matrix_materialized(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
+fn encode_matrix_materialized(
+    T: &[K],
+    mu: u32,
+    nu: u32,
+    log_inv_rate: u32,
+    basis: PcsBasis,
+) -> EncodedMatrix {
     let pt0 = batch_round_t0();
     // [scale-memory] chop() is GONE: it materialized the full column
     // transpose of T (a 2^N K copy — 256 MiB at T=2^18, 1 GiB at 2^20) just
@@ -911,6 +980,7 @@ fn encode_matrix_materialized(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> E
                         rs_extend_rate_into(
                             &col,
                             log_inv_rate,
+                            basis,
                             out,
                             &mut interp_buf,
                             &mut interp_scratch,
@@ -966,6 +1036,7 @@ fn encode_matrix_materialized(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> E
         mu,
         nu,
         lir: log_inv_rate,
+        basis,
         cols,
         rows_total,
         leaves,
@@ -1071,7 +1142,7 @@ pub fn commit(T: &[K], params: &LigeritoParams) -> ([u8; 32], EncodedMatrix) {
     params.validate().expect("invalid LigeritoParams");
     let (mu0, nu0) = params.dims[0];
     assert_eq!(T.len(), 1usize << (mu0 + nu0), "table length mismatch");
-    let m = encode_matrix(T, mu0, nu0, params.log_inv_rate);
+    let m = encode_matrix_basis(T, mu0, nu0, params.log_inv_rate, params.basis);
     (m.root(), m)
 }
 
@@ -1108,22 +1179,24 @@ mod tests {
 
     #[test]
     fn encode_rows_are_rs_codewords() {
-        use crate::rs::{rs_extend_rate, rs_extend_rate_into};
+        use crate::rs::{rs_extend_rate_basis, PcsBasis};
         let mut s = 2u64;
         let (mu, nu) = (3u32, 2u32);
         let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
-        let m = encode_matrix(&T, mu, nu, 2);
-        for c in 0..(1usize << nu) {
-            let col: Vec<K> = (0..(1usize << mu)).map(|r| T[r * (1 << nu) + c]).collect();
-            let ext = rs_extend_rate(&col, 2);
-            for q in 0..(4usize << mu) {
-                assert_eq!(m.row(q)[c], ext[q]);
+        for basis in [PcsBasis::Lagrange, PcsBasis::Tensor] {
+            let m = encode_matrix_basis(&T, mu, nu, 2, basis);
+            for c in 0..(1usize << nu) {
+                let col: Vec<K> = (0..(1usize << mu)).map(|r| T[r * (1 << nu) + c]).collect();
+                let ext = rs_extend_rate_basis(&col, 2, basis);
+                for q in 0..(4usize << mu) {
+                    assert_eq!(m.row(q)[c], ext[q], "basis={basis:?} c={c} q={q}");
+                }
             }
+            // row bytes are 16B LE per element
+            let rb = m.row_bytes(5);
+            assert_eq!(rb.len(), (1usize << nu) * 16);
+            assert_eq!(rb[..16], m.row(5)[0].canonical_bytes());
         }
-        // row bytes are 16B LE per element
-        let rb = m.row_bytes(5);
-        assert_eq!(rb.len(), (1usize << nu) * 16);
-        assert_eq!(rb[..16], m.row(5)[0].canonical_bytes());
     }
 
     #[test]

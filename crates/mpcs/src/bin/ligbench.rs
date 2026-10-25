@@ -48,6 +48,7 @@ fn main() {
             dims: p.dims.clone(),
             queries: p.queries,
             log_inv_rate: p.log_inv_rate,
+            basis: p.basis,
         };
         let dims = my.dims.clone();
         let queries = my.queries;
