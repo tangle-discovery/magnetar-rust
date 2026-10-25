@@ -1,0 +1,187 @@
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-2zg65xpm/frontend.json
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-2zg65xpm/frontend.json
+ssh: connect to host 100.98.195.7 port 22: Connection timed out
+beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
+beelink-gate: normal FIFO place reserved on beelink2 only
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: auto chose beelink2 after 0s (beelink1: unreachable; beelink2: host=beelink2 state=free cache=warm slots=0 load=51.79 limit=55.0 host_cpu=51.79 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1792938019.0095263,"some_avg10":51.79,"limit":55.0,"held":false,"reason":"host_psi"} reason=)
+beelink-gate: probe diagnostic host=beelink2 attempt=0 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: gate_id=beelink2-9a956c707ac4e9fb362625504f01e41d; reconnect with beelink-gate --attach beelink2-9a956c707ac4e9fb362625504f01e41d
+Running as unit: beelink-gate-beelink2-9a956c707ac4e9fb362625504f01e41d.service; invocation ID: 4fcb0c50c7ef4cb592fc9085f3866c0c
+beelink-gate: submitted gate_id=beelink2-9a956c707ac4e9fb362625504f01e41d
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938024.2682097,"some_avg10":47.75,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938025.7724917,"some_avg10":48.88,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: waiting for a host gate slot (6 running)
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: not admitted on beelink2 within 60s (no free host slot); placing the gate again
+beelink-gate: placement 1 on beelink2 gave the host back after waiting; probing both again
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: auto chose beelink2 after 0s (beelink1: unreachable; beelink2: host=beelink2 state=free cache=warm slots=0 load=26.03 limit=55.0 host_cpu=26.03 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1792938087.0932393,"some_avg10":26.03,"limit":55.0,"held":false,"reason":"host_psi"} reason=)
+beelink-gate: probe diagnostic host=beelink2 attempt=0 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: gate_id=beelink2-834802ee9a305743e21480425dfb36a5; reconnect with beelink-gate --attach beelink2-834802ee9a305743e21480425dfb36a5
+Running as unit: beelink-gate-beelink2-834802ee9a305743e21480425dfb36a5.service; invocation ID: 90cfdce7368a44cc94b7bb43807b9599
+beelink-gate: submitted gate_id=beelink2-834802ee9a305743e21480425dfb36a5
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938092.3709533,"some_avg10":24.63,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938093.4604976,"some_avg10":25.6,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: waiting for a host gate slot (6 running)
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: not admitted on beelink2 within 60s (no free host slot); placing the gate again
+beelink-gate: placement 2 on beelink2 gave the host back after waiting; probing both again
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: no beelink is both free for this repo and under its load limit after 0s; waiting (beelink1: unreachable; beelink2: host=beelink2 state=busy cache=warm slots=0 load=64.33 limit=55.0 host_cpu=64.33 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1792938156.5397213,"some_avg10":64.33,"limit":55.0,"held":true,"reason":"host_psi"} reason=host PSI some avg10 admission held)
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: auto chose beelink2 after 68s (beelink1: unreachable; beelink2: host=beelink2 state=free cache=warm slots=2 load=52.64 limit=55.0 host_cpu=52.64 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1792938224.435488,"some_avg10":52.64,"limit":55.0,"held":false,"reason":"host_psi"} reason=)
+beelink-gate: probe diagnostic host=beelink2 attempt=0 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: gate_id=beelink2-7658fef2819e3e0383c21addd9afc9b4; reconnect with beelink-gate --attach beelink2-7658fef2819e3e0383c21addd9afc9b4
+Running as unit: beelink-gate-beelink2-7658fef2819e3e0383c21addd9afc9b4.service; invocation ID: a0d6c613218043928bf5064b11359d01
+beelink-gate: submitted gate_id=beelink2-7658fef2819e3e0383c21addd9afc9b4
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938230.571995,"some_avg10":52.4,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938231.7744892,"some_avg10":54.68,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938233.6213026,"some_avg10":54.19,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: lock, host slot and admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938233.6213026,"some_avg10":54.19,"limit":55.0,"held":false,"reason":"host_psi"} admitted on beelink2 after 209s gate_id=beelink2-7658fef2819e3e0383c21addd9afc9b4
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: waiting 7s of 1800s: host CPU PSI some avg10 holds admission: {"mode":"host_psi","metric":"some_avg10","observed_at":1792938236.6248457,"some_avg10":55.61,"limit":55.0,"held":true,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938252.038281,"some_avg10":49.52,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: fetching fceb1862f6b66bb7402f7e37e8f7021263954057 and 2 tracking branch(es) into /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792938262.8015072,"some_avg10":52.3,"limit":55.0,"held":false,"reason":"host_psi"}
+From github.com:tangle-discovery/magnetar-rust
+ * branch            fceb1862f6b66bb7402f7e37e8f7021263954057 -> FETCH_HEAD
+   c934a28..fceb186  runs/magnetar-rust-20261022a/supervised-manager-2330d1b39d6f -> origin/runs/magnetar-rust-20261022a/supervised-manager-2330d1b39d6f
+Removing benches/verify-scale/e12/verify-warm-timing.log
+Removing benches/verify-scale/e12/verify-warm.log
+Removing benches/verify-scale/e16/verify-warm-timing.log
+Removing benches/verify-scale/e16/verify-warm.log
+Removing benches/verify-scale/e18/verify-warm-timing.log
+Removing benches/verify-scale/e18/verify-warm.log
+Removing benches/verify-scale/e20/verify-warm-timing.log
+Removing benches/verify-scale/e20/verify-warm.log
+Previous HEAD position was d683eab verify-scale: warm-ladder flat-path fallback for s2's committed fib artifacts
+HEAD is now at fceb186 gate-logs: preserve all raw attack-commit gate logs (audit evidence)
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: skipping dependency install for this check
+==ACG-S1 build HEAD
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: placement handoff gate_id=beelink2-7658fef2819e3e0383c21addd9afc9b4
+beelink-gate: running bash scripts/attackcommit-gates.sh
+ASSERT-PASS build-head
+==ACG-S2 full cargo test (captured, asserted)
+EVIDENCE cargo-test rc=0 ok_lines=57 bad_lines=0
+ASSERT-PASS cargo-test green
+==ACG-S3 byteid A/B vs 15903c1 (worktree lifecycle)
+ASSERT-PASS worktree-add 15903c1
+ASSERT-PASS base build
+ASSERT-FAIL byteid base rc=0 (rc=1)
+ASSERT-FAIL byteid head rc=0 (rc=1)
+ASSERT-PASS byteid IDENTICAL vs 15903c1
+==ACG-S4 selfcheck (asserted 14/14)
+EVIDENCE selfcheck rc=0 result='PASS=14 FAIL=0 SKIP=0'
+ASSERT-PASS selfcheck 14/14
+==ACG-S5 A/B measurements (readings; outputs retained)
+-- BASE (c934a28) commit-bench extend+leg:
+base bench rc=127
+(no base lines)
+-- HEAD commit-bench extend+leg:
+cb: ext:mu17            interp    0.021 s  eval    0.210 s  full    0.206 s  |  ns/out-el interp    20.4 eval   200.4 full   196.9 (out=1048576)
+cb: ext:mu19            interp    0.089 s  eval    0.860 s  full    0.907 s  |  ns/out-el interp    21.3 eval   205.1 full   216.1 (out=4194304)
+cb: leg:commit              3.30 s wall  cpu/wall  5.53  streamed=false  root d031262eefac5a3143d6bfd5f8bd7d12c614cbb66183f4491d5d29d678655300
+cb: leg:commit-volume   rows_total 1048576 row_width 64 codeword 1024 MiB (310.5295393944515 per thread-sec total)
+cb: leg:open_rows           0.00 s wall  cpu/wall  0.00  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+cb: leg:commit             18.96 s wall  cpu/wall  4.80  streamed=true  root 97c84481798777cd7739e35fdb0e510bc0f6c7572f85f7317592fb03be52a7a5
+cb: leg:commit-volume   rows_total 4194304 row_width 64 codeword 4096 MiB (216.05076408717096 per thread-sec total)
+cb: leg:open_rows           9.96 s wall  cpu/wall  5.12  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+EVIDENCE e18-root base='UNKNOWN' head='root 97c84481798777cd7739e35fdb0e510bc0f6c7572f85f7317592fb03be52a7a5'
+ASSERT-FAIL e18 root cross-check
+==ACG-S6 worktree cleanup (explicit outcome)
+ASSERT-PASS worktree cleanup verified
+==ACG-RESULT fails=3
+BATTERY-RED
+beelink-gate receipt: sha=fceb1862f6b66bb7402f7e37e8f7021263954057 install=no-install command=bash scripts/attackcommit-gates.sh exit=1 duration=1592s waited=209s host=beelink2 timed_out=0 watchdog=0 load=46.41 preview=none class=normal cpu_s=1911.1 node=v24.22.1 via node rebuild=none cpu_pressure=52.3 starved=0 cgroup=/beelinkgate.slice/beelinkgate-normal.slice/beelink-gate-beelink2-7658fef2819e3e0383c21addd9afc9b4.service cache=ok sparse=none checkout=warm workers=2 reaped=0 bundle=none host_cpu=52.3 gate_id=beelink2-7658fef2819e3e0383c21addd9afc9b4
+beelink-gate timing: {"admission_wait": {"active_stage": null, "began_at": "2026-10-25T14:23:49.134029+00:00", "boundary": "lock_slot_admitted", "class": "normal", "clock_scope": "one native placement CLOCK_MONOTONIC; UTC is selection context only", "coverage": "complete", "early_remote_s": 2.226273, "exit": 1, "gate_id": "beelink2-7658fef2819e3e0383c21addd9afc9b4", "host": "beelink2", "legacy_local_window_s": 2.435858, "observed_s": 4.662131, "outcome": "admitted", "placed_wait_s": 207, "reason": "", "remote_start_to_lock_slot_admitted_s": 4.662131, "repo": "github.com/tangle-discovery/magnetar-rust", "scope": "elapsed sequential stages include checks/probe and instrumentation overhead; not exclusive causal CPU attribution; carried launcher wait is unattributed", "sha": "fceb1862f6b66bb7402f7e37e8f7021263954057", "source": "native_admission_monotonic", "stages_s": {"capacity_lock": 0.1353, "capacity_writer": 0.0, "checkout_lock": 0.0, "checks": 4.526831, "fifo": 0.0, "host_psi": 0.0, "host_slot": 0.0, "unknown": 0.0}, "tainted": false, "terminal_outcome": "admitted", "terminal_reason": "", "unknown_tail": false, "updated_at": "2026-10-25T14:50:25.583098+00:00"}, "cache_lock_wait_ms": {"cleanup": 0, "precheck": 0}, "cache_prune_work_ms": {"cleanup": 4791, "precheck": 7257}, "cache_size_scans": {"cleanup": 1, "precheck": 1}, "canonical_typecheck_s": null, "capacity_claim_wait_ms": 562, "cleanup_s": 10, "command_s": 1550, "fetch_s": 2, "install_s": 0, "pre_command_s": 32, "prerequisite_build_s": null, "tests_s": null, "turbo_cache": {"location_source": "gate_environment", "requested_dir": "/home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust/.git/beelink-gate-turbo/v24.22.1", "runs": [], "source": "turbo_run_summary", "unreadable": 0}, "typecheck_s": null}
