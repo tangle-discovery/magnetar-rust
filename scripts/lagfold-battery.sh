@@ -53,7 +53,8 @@ fi
 PINS="lag_tensor_identity_holds_for_rank1_rows lag_obstruction_our_rows_are_not_rank1 lag_fused_matches_naive lag_fused_matches_materialized g_closed_form_matches_materialized shift3_matches_single eval3_matches_single rs_extend_matches_naive_lagrange_eval"
 if cargo test --release --offline --locked -p mpcs lag_ >"$LOGDIR/pins.log" 2>&1 \
   && cargo test --release --offline --locked -p mpcs matches_single >>"$LOGDIR/pins.log" 2>&1 \
-  && cargo test --release --offline --locked -p mpcs rs_extend_matches_naive >>"$LOGDIR/pins.log" 2>&1; then
+  && cargo test --release --offline --locked -p mpcs rs_extend_matches_naive >>"$LOGDIR/pins.log" 2>&1 \
+  && cargo test --release --offline --locked -p mpcs g_closed_form >>"$LOGDIR/pins.log" 2>&1; then
   pins_rc=0
 else
   pins_rc=$?
