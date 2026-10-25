@@ -108,6 +108,9 @@ EOF
   grep -E "^\[mpcs-round\]" "$OUT/logs/$GUEST.e$K.prove.log" | head -45 \
     >> "$OUT/logs/$GUEST.e$K.distilled.log"
   [ $RC -eq 0 ] && [ -f "$RD/proof.bin" ] || { echo "prove FAILED rc=$RC" >&2; exit 1; }
+  echo "--- vsr + round walls (full):"
+  grep -E "^\[vsr\]" "$OUT/logs/$GUEST.e$K.prove.log"
+  grep -E "^\[mpcs-round\]" "$OUT/logs/$GUEST.e$K.prove.log"
   echo "=== verify e$K (sanity)"
   "$BIN/magnetar-verify" --vk "$RD/vk.bin" --cycles "$((1 << K))" \
     --proof "$RD/proof.bin" --public "$RD/public.json" \
