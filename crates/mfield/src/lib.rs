@@ -113,8 +113,8 @@ impl K {
         // correction-loop hot path; folding zeros is ~6 cheap ops).
         let lo = self.0 << j;
         let t = self.0 >> (128 - j); // j-bit tail, t < 2^j
-        // t * POLY with t < 2^127: split off bits >= 121 so every
-        // shift-XOR below stays inside u128.
+                                     // t * POLY with t < 2^127: split off bits >= 121 so every
+                                     // shift-XOR below stays inside u128.
         let tl = t & ((1u128 << 121) - 1);
         let th = t >> 121; // < 2^6
         let mut acc = tl ^ (tl << 1) ^ (tl << 2) ^ (tl << 7);
@@ -130,6 +130,34 @@ impl K {
     #[inline]
     pub fn add(self, o: K) -> K {
         K(self.0 ^ o.0)
+    }
+
+    /// [commit-rate K2] Batched `dst[i] = dst[i] + s * src[i]` over the
+    /// whole slice — the additive-FFT butterfly's inner op, one runtime
+    /// dispatch per slice so the carry-less chains inline and pipeline
+    /// (with VPCLMULQDQ, two independent products per iteration). Equals
+    /// the elementwise `dst[i] = dst[i].add(s.mul(src[i]))` loop
+    /// bit-for-bit (pinned by `addmul_slice_matches_elementwise`).
+    /// `src` and `dst` must be non-overlapping.
+    pub fn addmul_slice(s: K, src: &[K], dst: &mut [K]) {
+        assert_eq!(src.len(), dst.len(), "addmul_slice: length mismatch");
+        let n = src.len();
+        if n == 0 || s.0 == 0 {
+            return;
+        }
+        #[cfg(target_arch = "x86_64")]
+        {
+            if crate::intrinsics::clmul_available() {
+                // Safety: pclmulqdq detected at runtime; the slices are
+                // valid for `n` elements and non-overlapping per contract
+                // (the butterfly passes split halves of one buffer).
+                unsafe { crate::intrinsics::addmul_slice_x86(s.0, src, dst) };
+                return;
+            }
+        }
+        for i in 0..n {
+            dst[i] = dst[i].add(s.mul(src[i]));
+        }
     }
 
     #[inline]
@@ -332,6 +360,28 @@ mod tests {
         assert_eq!(px.square(), K(5));
     }
 
+    /// [commit-rate K2] The batched add-multiply equals the elementwise
+    /// loop on every length shape (odd, pair-aligned, large), every
+    /// constant shape (zero, unit, single-bit, dense) — exercising the
+    /// VPCLMULQDQ pair loop, its odd tail and the scalar fallbacks.
+    #[test]
+    fn addmul_slice_matches_elementwise() {
+        let mut next = rng();
+        for &n in [1usize, 2, 3, 5, 16, 17, 64, 255, 256, 257].iter() {
+            let src: Vec<K> = (0..n).map(|_| K(next())).collect();
+            let dst0: Vec<K> = (0..n).map(|_| K(next())).collect();
+            for s in [K::ZERO, K::ONE, K(1u128 << 77), K(next()), K(u128::MAX)] {
+                let mut got = dst0.clone();
+                K::addmul_slice(s, &src, &mut got);
+                let mut want = dst0.clone();
+                for i in 0..n {
+                    want[i] = want[i].add(s.mul(src[i]));
+                }
+                assert_eq!(got, want, "n={n} s={s:032x}");
+            }
+        }
+    }
+
     /// [verify-time] mul_pow_x(j) is exactly K(1<<j).mul(a) for every j
     /// and every operand shape, including the multi-fold tails (j > 121)
     /// and the zero-tail early exit.
@@ -342,11 +392,7 @@ mod tests {
         for _ in 0..500 {
             let a = K(next());
             for j in 0..128u32 {
-                assert_eq!(
-                    a.mul_pow_x(j),
-                    K(1u128 << j).mul(a),
-                    "j={j}"
-                );
+                assert_eq!(a.mul_pow_x(j), K(1u128 << j).mul(a), "j={j}");
             }
         }
         // sparse operands (zero tails) and edges
@@ -362,11 +408,7 @@ mod tests {
         ];
         for &e in &edges {
             for j in 0..128u32 {
-                assert_eq!(
-                    K(e).mul_pow_x(j),
-                    K(1u128 << j).mul(K(e)),
-                    "j={j}"
-                );
+                assert_eq!(K(e).mul_pow_x(j), K(1u128 << j).mul(K(e)), "j={j}");
             }
         }
         // exhaustive 2^12 random (j, lo64-only operand) pairs

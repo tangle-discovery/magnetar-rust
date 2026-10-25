@@ -156,11 +156,21 @@ fn shift_butterfly(c: &mut [K], s: K) {
     for lvl in 0..k {
         let cst = consts[lvl];
         let two_stride = stride << 1;
-        for blk in 0..(n / two_stride) {
-            let base = blk * two_stride;
-            for j in 0..stride {
-                let y = c[base + j + stride];
-                c[base + j] = c[base + j].add(cst.mul(y));
+        if stride >= 16 {
+            // [commit-rate K2] batched butterflies: one dispatch per block,
+            // two VPCLMULQDQ products per iteration inside.
+            for blk in 0..(n / two_stride) {
+                let base = blk * two_stride;
+                let (lo, hi) = c.split_at_mut(base + stride);
+                mfield::K::addmul_slice(cst, &hi[..stride], &mut lo[base..]);
+            }
+        } else {
+            for blk in 0..(n / two_stride) {
+                let base = blk * two_stride;
+                for j in 0..stride {
+                    let y = c[base + j + stride];
+                    c[base + j] = c[base + j].add(cst.mul(y));
+                }
             }
         }
         stride >>= 1;

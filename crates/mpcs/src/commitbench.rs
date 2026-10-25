@@ -149,6 +149,29 @@ fn section_kernels() {
         acc.0 as u64
     );
 
+    // K2: batched dst ^= s*src (the butterfly inner op; VPCLMULQDQ pairs).
+    {
+        let half = n / 2;
+        let ks = K(0x00FF_EEDD_C0AA_1234_5678_9ABC_DEF0_1111u128);
+        let mut kdst = vec![K::ZERO; half];
+        let mut sink = K::ZERO;
+        let s = best_of(
+            || {
+                K::addmul_slice(ks, &ys[..half], &mut kdst);
+            },
+            3,
+        );
+        for v in kdst.iter().take(64) {
+            sink = sink.add(*v);
+        }
+        println!(
+            "cb: kern:addmul        {:>9.2} ns/mul  {:>7.1} Mmul/s (sink {:016x})",
+            s / half as f64 * 1e9,
+            half as f64 / s / 1e6,
+            sink.0 as u64
+        );
+    }
+
     // mul_pow_x + add: the XOR-class butterfly ops.
     let mut acc2 = K::ZERO;
     let s = best_of(

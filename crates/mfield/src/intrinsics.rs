@@ -21,6 +21,19 @@ use std::arch::x86_64::{_mm_clmulepi64_si128, _mm_extract_epi64, _mm_set_epi64x}
 mod pmull_aarch64;
 
 static CLMUL_DETECTED: OnceLock<bool> = OnceLock::new();
+static VPCLMUL_DETECTED: OnceLock<bool> = OnceLock::new();
+
+/// True once runtime detection has confirmed 256-bit VPCLMULQDQ support
+/// (x86_64; Zen4-class and later expose it without AVX-512).
+#[cfg(target_arch = "x86_64")]
+pub fn vpclmulqdq_available() -> bool {
+    *VPCLMUL_DETECTED.get_or_init(|| std::arch::is_x86_feature_detected!("vpclmulqdq"))
+}
+
+#[cfg(not(target_arch = "x86_64"))]
+pub fn vpclmulqdq_available() -> bool {
+    false
+}
 
 /// True once runtime detection has confirmed PCLMULQDQ (x86_64) or
 /// FEAT_PMULL (aarch64) support.
@@ -101,7 +114,7 @@ pub unsafe fn mul_pclmul_native(a: u128, b: u128) -> u128 {
     let cst = _mm_set_epi64x(0, 0x87);
     let f0 = _mm_clmulepi64_si128(hi128, cst, 0x00); // h0 * 0x87 (<= 71 bits)
     let f1 = _mm_clmulepi64_si128(hi128, cst, 0x01); // h1 * 0x87 (<= 71 bits)
-    // (f1 << 64)'s overflow lane (<= 7 bits) folds once more.
+                                                     // (f1 << 64)'s overflow lane (<= 7 bits) folds once more.
     let t1 = _mm_srli_si128(f1, 8); // lane0 = f1's high lane (<= 7 bits)
     let g1 = _mm_clmulepi64_si128(t1, cst, 0x00); // <= 14 bits, terminal
     let mut r = _mm_xor_si128(lo128, f0);
@@ -110,6 +123,82 @@ pub unsafe fn mul_pclmul_native(a: u128, b: u128) -> u128 {
     let lo = unsafe { _mm_extract_epi64(r, 0) } as u64 as u128;
     let hi = unsafe { _mm_extract_epi64(r, 1) } as u64 as u128;
     lo | (hi << 64)
+}
+
+/// [commit-rate K2] Batched `dst[i] ^= s * src[i]` for the whole slice,
+/// ONE target_feature dispatch per slice (the per-element mul then
+/// inlines, unrolls and pipelines inside the feature boundary). With
+/// 256-bit VPCLMULQDQ (runtime-detected) the loop computes TWO
+/// independent products per iteration — 7 vector clmuls per PAIR versus
+/// 7 scalar clmuls per element — halving the clmul work on the
+/// mul-count-bound additive-FFT butterflies.
+/// Safety: requires PCLMULQDQ (`clmul_available()`); `src` and `dst` must
+/// not overlap.
+#[cfg(target_arch = "x86_64")]
+pub unsafe fn addmul_slice_x86(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    debug_assert_eq!(src.len(), dst.len());
+    if vpclmulqdq_available() {
+        // Safety: vpclmulqdq detected at runtime; slices are valid and
+        // non-overlapping per the contract above.
+        unsafe { addmul_slice_vpcl(s, src, dst) }
+    } else {
+        // Safety: pclmulqdq detected by the caller's `clmul_available`.
+        unsafe { addmul_slice_pcl(s, src, dst) }
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "pclmulqdq")]
+unsafe fn addmul_slice_pcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    for i in 0..src.len() {
+        // Safety: inside the pclmulqdq feature boundary.
+        dst[i] = crate::K(dst[i].0 ^ unsafe { mul_pclmul_native(s, src[i].0) });
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "vpclmulqdq")]
+unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    use std::arch::x86_64::{
+        __m256i, _mm256_clmulepi64_epi128, _mm256_loadu_si256, _mm256_set1_epi64x,
+        _mm256_set_epi64x, _mm256_slli_si256, _mm256_srli_si256, _mm256_storeu_si256,
+        _mm256_xor_si256,
+    };
+    let n = src.len();
+    unsafe {
+        let slo = _mm256_set1_epi64x(s as i64);
+        let shi = _mm256_set1_epi64x((s >> 64) as i64);
+        let cst = _mm256_set_epi64x(0, 0x87, 0, 0x87);
+        let sptr = src.as_ptr() as *const __m256i;
+        let dptr = dst.as_mut_ptr() as *mut __m256i;
+        let pairs = n / 2;
+        for i in 0..pairs {
+            let x = _mm256_loadu_si256(sptr.add(i));
+            // Per 128-bit lane: the two products of x's halves with s's halves.
+            let p_ll = _mm256_clmulepi64_epi128(x, slo, 0x00);
+            let p_hl = _mm256_clmulepi64_epi128(x, slo, 0x01);
+            let p_lh = _mm256_clmulepi64_epi128(x, shi, 0x10);
+            let p_hh = _mm256_clmulepi64_epi128(x, shi, 0x11);
+            let mid = _mm256_xor_si256(p_lh, p_hl);
+            let lo = _mm256_xor_si256(p_ll, _mm256_slli_si256(mid, 8));
+            let hi = _mm256_xor_si256(p_hh, _mm256_srli_si256(mid, 8));
+            // Fold hi by POLY = 0x87, per lane, same shape as the scalar kernel.
+            let f0 = _mm256_clmulepi64_epi128(hi, cst, 0x00);
+            let f1 = _mm256_clmulepi64_epi128(hi, cst, 0x01);
+            let t1 = _mm256_srli_si256(f1, 8);
+            let g1 = _mm256_clmulepi64_epi128(t1, cst, 0x00);
+            let mut r = _mm256_xor_si256(lo, f0);
+            r = _mm256_xor_si256(r, _mm256_slli_si256(f1, 8));
+            r = _mm256_xor_si256(r, g1);
+            let cur = _mm256_loadu_si256(dptr.add(i));
+            _mm256_storeu_si256(dptr.add(i), _mm256_xor_si256(cur, r));
+        }
+        if n % 2 == 1 {
+            let i = n - 1;
+            // Safety: vpclmulqdq implies pclmulqdq.
+            dst[i] = crate::K(dst[i].0 ^ mul_pclmul_native(s, src[i].0));
+        }
+    }
 }
 
 /// Portable mirror of the PMULL kernel decomposition
@@ -241,11 +330,7 @@ mod tests {
             if clmul_available() {
                 // Safety: pclmulqdq detected at runtime.
                 let got = unsafe { mul_pclmul_native(a, b) };
-                assert_eq!(
-                    got,
-                    crate::mul_portable(a, b),
-                    "a={a:032x} b={b:032x}"
-                );
+                assert_eq!(got, crate::mul_portable(a, b), "a={a:032x} b={b:032x}");
             }
             #[cfg(not(target_arch = "x86_64"))]
             let _ = (a, b);
@@ -265,8 +350,8 @@ mod tests {
             0x55555555555555555555555555555555,
             0xffffffffffffffffu128 << 64,
             (1u128 << 64) - 1,
-            0x7f,           // POLY minus top bit patterns
-            0x86 << 121,    // high-lane dense corners
+            0x7f,        // POLY minus top bit patterns
+            0x86 << 121, // high-lane dense corners
             (0x7fu128) << 121,
         ];
         for &a in &edges {
@@ -296,12 +381,7 @@ mod tests {
             s
         };
         for _ in 0..10_000 {
-            let (a0, a1, b0, b1) = (
-                next() as u64,
-                next() as u64,
-                next() as u64,
-                next() as u64,
-            );
+            let (a0, a1, b0, b1) = (next() as u64, next() as u64, next() as u64, next() as u64);
             let (hi, lo) = clmul_wide_pmull_shape_portable(a0, a1, b0, b1);
             // Reference decomposition (the one mul_portable performs).
             let p0 = clmul64_portable(a0, b0);
