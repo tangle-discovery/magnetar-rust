@@ -517,13 +517,16 @@ impl EncodedMatrix {
         // streaming encode's wave: outer column threads, each extending
         // with parallel-leaf eval threads; (outer x inner) under the thread
         // budget and the whole set under the wave memory budget.
-        let per_col_k = 3 * col_len + rows_total; // interp buffers + codeword
+        // [DIET#10] honest per-thread footprint (was rows_total + 3n):
+        // codeword rows_total + col 1n + interp 1n + interp-scratch 2n +
+        // eval-scratch (2*lir+4)n = rows_total + (8 + 2*lir)*n K.
+        let per_col_k = rows_total + (8 + 2 * lir as usize) * col_len;
         let per_leaf_thread_k = 6 * col_len;
         let t = auto_threads();
         let budget_k = enc_wave_budget() / 16;
         let mut outer = 4usize;
         let mut inner = 1usize;
-        'outer: for &w_try in [16usize, 12, 8, 4].iter() {
+        'outer: for &w_try in [32usize, 16, 8, 4].iter() {
             let w = w_try.min(n_cols);
             let i_try = (t / w).max(1).min(8);
             for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
@@ -682,18 +685,32 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     // MAGNETAR_ENC_WAVE_MB. The 4-column-outer sequential-eval wave was
     // ~7x slower per column than the parallel-leaf eval (the wave-2 buffer
     // diet had dropped eval_subspace's parallelism).
-    let per_col_k = rows_total + 3 * col_len; // codeword + interp buffers
+    // [DIET#10] honest per-extender footprint: carousel rows_total K
+    // (codeword) + the scratch tuple (col 1n + interp 1n + interp-scratch
+    // 2n + eval-scratch (2*lir+4)n) = rows_total + (8 + 2*lir)*n K. The
+    // old model counted rows_total + 3n and missed the scratch tuple
+    // entirely, so the budget check over-admitted columns.
+    let per_col_k = rows_total + (8 + 2 * log_inv_rate as usize) * col_len;
     let per_leaf_thread_k = 6 * col_len; // poly + shift tmp + eval scratch
     let t = auto_threads();
-    let wave_budget_k = enc_wave_budget() / 16;
+    // [DIET#10] the digest tree materializes AFTER the waves (leaves +
+    // upper levels ~64 B per row = 4 K-units/row); reserve it before the
+    // wave budget spends the same bytes.
+    let tree_k = 4 * rows_total;
+    let wave_budget_k = (enc_wave_budget() / 16).saturating_sub(tree_k);
     // preference (measured at e18: 16x1 = 70.6s vs 4x4 = 113.8s commit —
     // outer column threads scale better than inner leaf threads): LARGEST
     // wave with inner 1 that fits the memory budget; inner rises only when
-    // the wave must shrink (e20: 8x1 -> falls back there)
+    // the wave must shrink
+    // [DIET#10] wave widths are POWERS OF TWO only: n_waves = n_cols/wave
+    // must divide exactly (a non-divisor wave would silently skip the tail
+    // columns) and the absorb groups by 4; every real n_cols is a power of
+    // two >= 4, so power-of-two waves are always exact divisors.
     let mut wave = 4usize;
     let mut inner = 1usize;
-    'outer: for &w_try in [16usize, 12, 8, 4].iter() {
+    'outer: for &w_try in [32usize, 16, 8, 4].iter() {
         let w = w_try.min(n_cols);
+        debug_assert!(n_cols % w == 0, "wave must divide n_cols exactly");
         let i_try = (t / w).max(1).min(8);
         for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
             let mem_k = w * per_col_k + w * i * per_leaf_thread_k;
@@ -961,18 +978,80 @@ fn encode_buf_budget() -> usize {
     })
 }
 
+thread_local! {
+    static WAVE_BUDGET_OVERRIDE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Test hook (thread-local): force the streaming-encode wave budget to
+/// `bytes` (`0` restores the default adaptive/env policy).
+pub fn set_wave_budget_bytes(bytes: usize) {
+    WAVE_BUDGET_OVERRIDE.with(|c| c.set(bytes));
+}
+
 /// [scale-memory] memory budget for the streaming encode's column wave
-/// (bytes, per-column codeword + scratch). Default 3072 MiB;
-/// MAGNETAR_ENC_WAVE_MB overrides (measured A/B knob).
+/// (bytes, per-column codeword + scratch). MAGNETAR_ENC_WAVE_MB overrides
+/// (measured A/B knob). Default (prove-scale DIET#10): ADAPTIVE — spend the
+/// memory the process actually has left (cgroup limit minus current VmRSS,
+/// minus the digest tree the encode is about to materialize, minus a
+/// headroom), clamped to [2 GiB, 10 GiB]. The fixed 4608 MiB default held
+/// the fib-e21 top chop (mu=22, nu=6: per-column carousel 8n + extender
+/// set 14n = 1.4 GiB) to a 4-column wave — 4 of 16 threads for 499 s of
+/// extend — while the box had ~7 GiB free; at e20/e18 the adaptive budget
+/// widens the wave to 12-32 columns. Wave width never affects output
+/// (absorb runs per 4-column group in column order; pinned by
+/// commit_deterministic_across_thread_counts and the new
+/// wave_width_byte_identical pin).
 fn enc_wave_budget() -> usize {
-    static B: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-    *B.get_or_init(|| {
-        std::env::var("MAGNETAR_ENC_WAVE_MB")
-            .ok()
-            .and_then(|s| s.parse::<usize>().ok())
-            .unwrap_or(4608)
-            * (1 << 20)
-    })
+    // [DIET#10 test hook] force a wave budget (0 restores the default
+    // policy); used by wave_width_byte_identical to pin that the wave
+    // width never changes a byte of the commitment.
+    let o = WAVE_BUDGET_OVERRIDE.with(|c| c.get());
+    if o != 0 {
+        return o;
+    }
+    // env override read per call (called a handful of times per prove; the
+    // adaptive path must see the CURRENT VmRSS, so nothing is cached)
+    if let Some(mb) = std::env::var("MAGNETAR_ENC_WAVE_MB")
+        .ok()
+        .and_then(|s| s.parse::<usize>().ok())
+    {
+        return mb * (1 << 20);
+    }
+    const MIN_B: usize = 2 << 30;
+    const MAX_B: usize = 10 << 30;
+    const HEADROOM_B: usize = 1 << 30;
+    let rss = std::fs::read_to_string("/proc/self/status")
+        .ok()
+        .and_then(|s| {
+            s.lines()
+                .find(|l| l.starts_with("VmRSS:"))
+                .and_then(|l| l.split_whitespace().nth(1))
+                .and_then(|v| v.parse::<usize>().ok())
+                .map(|kb| kb * 1024)
+        })
+        .unwrap_or(0);
+    let limit = cgroup_mem_limit().unwrap_or(usize::MAX);
+    let avail = limit.saturating_sub(rss).saturating_sub(HEADROOM_B);
+    avail.clamp(MIN_B, MAX_B)
+}
+
+/// cgroup v2/v1 memory limit in bytes, if readable and finite.
+fn cgroup_mem_limit() -> Option<usize> {
+    if let Ok(s) = std::fs::read_to_string("/sys/fs/cgroup/memory.max") {
+        let s = s.trim();
+        if s != "max" {
+            return s.parse::<usize>().ok();
+        }
+        return None;
+    }
+    if let Ok(s) = std::fs::read_to_string("/sys/fs/cgroup/memory/memory.limit_in_bytes") {
+        let v = s.trim().parse::<usize>().ok()?;
+        // v1 reports ULONG_MAX-ish on unlimited; treat >= 1 TiB as none
+        if v < (1usize << 40) {
+            return Some(v);
+        }
+    }
+    None
 }
 
 /// Top-level commitment: encode T at dims[0] and return (root, matrix).
@@ -1150,5 +1229,53 @@ mod tests {
                 assert!(verify_row(&m1.root(), q, &rb, &o1[t].1), "stream verify {q}");
             }
         }
+    }
+
+    /// [DIET#10 pin] the streaming encode's WAVE WIDTH never changes a byte:
+    /// at forced budgets selecting different waves (4/8/16/32 columns in
+    /// flight), the root, leaf digests and opened rows are identical — the
+    /// adaptive budget is a pure wall/RSS knob.
+    #[test]
+    fn wave_width_byte_identical() {
+        let mut s = 11u64;
+        let (mu, nu) = (6u32, 6u32); // 64 columns: waves 4/8/16/32 all divide
+        let T: Vec<K> = (0..(1usize << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+        set_stream_cols_max_bytes(1); // force streaming
+        let queries: Vec<usize> = (0..13).map(|i| i * 4801 % (8usize << mu)).collect();
+        let mut ref_root = None;
+        // per-column footprint at lir=3: rows_total + 14n = (8+14)*2^6 K
+        // entries -> force budgets that select each width in turn
+        let per_col_k = (8 + 14) * (1usize << mu);
+        for &w in &[4usize, 8, 16, 32] {
+            // budget that admits exactly width w (wave w and below fit;
+            // anything wider misses): w*per_col + w*1*6n fits, 2w does not
+            let budget_bytes = (w * per_col_k + w * 6 * (1usize << mu)) * 16;
+            set_wave_budget_bytes(budget_bytes);
+            let m = encode_matrix(&T, mu, nu, 3);
+            let root = m.root();
+            match ref_root {
+                None => {
+                    ref_root = Some((root, m.leaves().to_vec()));
+                }
+                Some((r0, ref leaves0)) => {
+                    assert_eq!(root, r0, "root differs at forced wave {w}");
+                    assert_eq!(m.leaves(), &leaves0[..], "leaves differ at forced wave {w}");
+                }
+            }
+            let opened = m.open_rows(&queries, &T);
+            for (t, &q) in queries.iter().enumerate() {
+                let rb: Vec<u8> = opened[t]
+                    .0
+                    .iter()
+                    .flat_map(|k| k.canonical_bytes().to_vec())
+                    .collect();
+                assert!(
+                    verify_row(&root, q, &rb, &opened[t].1),
+                    "row verify fails at forced wave {w}"
+                );
+            }
+        }
+        set_wave_budget_bytes(0);
+        set_stream_cols_max_bytes(0);
     }
 }
