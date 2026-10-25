@@ -61,7 +61,7 @@ fi
 grep -E "^test result:" "$LOGDIR/pins.log" | sed 's/^/  /'
 [ "$pins_rc" = 0 ] || fail "LF-S2 cargo test rc=$pins_rc (log $LOGDIR/pins.log)"
 for p in $PINS; do
-  if grep -qE "^test +${p} \.\.\. ok$" "$LOGDIR/pins.log"; then
+  if grep -qE "^test .*\b${p} \.\.\. ok$" "$LOGDIR/pins.log"; then
     evidence "LF-S2 pin $p ok"
   else
     fail "LF-S2 pin $p MISSING or not ok (log $LOGDIR/pins.log)"
