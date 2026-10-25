@@ -559,7 +559,9 @@ pub(crate) fn eval_positions(
         }
         return;
     }
-    // d == dom: g-split descent (same node structure as eval_into).
+    // d == dom: g-split descent (same node structure as eval_into). BOTH
+    // split kinds partition outputs by bit (dom-1), so the hi child's
+    // targets are re-based by `half` exactly as in the domain split.
     let tau = tower::tau(dom - 1);
     let (gtv, _) = gtau_tables()[dom as usize - 1];
     let m = c.len();
@@ -586,7 +588,8 @@ pub(crate) fn eval_positions(
         eval_positions(buf_a, dom - 1, lo_t, lo_v, rest);
     }
     if !hi_t.is_empty() {
-        eval_positions(buf_cc, dom - 1, hi_t, hi_v, rest);
+        let hi_mapped: Vec<usize> = hi_t.iter().map(|&q| q - half).collect();
+        eval_positions(buf_cc, dom - 1, &hi_mapped, hi_v, rest);
     }
 }
 
