@@ -66,7 +66,7 @@ for RUNG in "${RUNGS[@]}"; do
   wait_quiet "$RUNG" || true
   CYC=$((1 << K))
   LOG="$D/verify-warm.log"
-  MAGNETAR_TIMING= MAGNETAR_VERIFY_REPEAT="$REPS" "$BIN/magnetar-verify" \
+  env -u MAGNETAR_TIMING MAGNETAR_VERIFY_REPEAT="$REPS" "$BIN/magnetar-verify" \
     --vk "$D/vk.bin" --cycles "$CYC" --proof "$D/proof.bin" --public "$D/public.json" \
     > "$LOG" 2>&1 || { echo "$RUNG verify FAILED" >&2; tail -3 "$LOG" >&2; exit 2; }
   RUNS=$(grep -oP '\[verify-warm\] run \d+/\d+ \K[0-9.]+' "$LOG" | tr '\n' ',' | sed 's/,$//')
