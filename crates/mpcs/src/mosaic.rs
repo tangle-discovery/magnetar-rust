@@ -674,17 +674,38 @@ fn blockwise_batch(
                     let (mut t0, mut t1) = ((0u128, 0u128), (0u128, 0u128));
                     if k == 0 {
                         if ef.hi.len() == 1 {
-                            // G as bits: products are masked XORs (values exact)
-                            for j in jstart..jend {
-                                let e = ef.lo[j];
-                                let gb0 = gb(b + 2 * j) & 1;
-                                let gb1 = gb(b + 2 * j + 1) & 1;
-                                let m0 = 0u128.wrapping_sub(gb0 as u128);
-                                let m1 = 0u128.wrapping_sub(gb1 as u128);
-                                t0.0 ^= m0 & e.lo.0;
-                                t0.1 ^= m0 & e.hi.0;
-                                t1.0 ^= m1 & e.lo.0;
-                                t1.1 ^= m1 & e.hi.0;
+                            // G as bits: products are masked XORs (values
+                            // exact). [attack-sumcheck W1] word-driven
+                            // set-bit pass over the contiguous pair range:
+                            // bit y -> j = (y-b)>>1, side = (y-b)&1 — the
+                            // same XOR set as the per-pair masked form.
+                            let y_lo = b + 2 * jstart;
+                            let y_hi = b + 2 * jend;
+                            let wi0 = y_lo >> 7;
+                            let wi1 = y_hi.div_ceil(128);
+                            for wi in wi0..wi1 {
+                                let mut word = g[wi].0;
+                                if word == 0 {
+                                    continue;
+                                }
+                                let wbase = (wi << 7) as usize;
+                                while word != 0 {
+                                    let bit = word.trailing_zeros() as usize;
+                                    word &= word - 1;
+                                    let y = wbase + bit;
+                                    if y < y_lo || y >= y_hi {
+                                        continue;
+                                    }
+                                    let rel = y - b;
+                                    let e = &ef.lo[rel >> 1];
+                                    if rel & 1 == 0 {
+                                        t0.0 ^= e.lo.0;
+                                        t0.1 ^= e.hi.0;
+                                    } else {
+                                        t1.0 ^= e.lo.0;
+                                        t1.1 ^= e.hi.0;
+                                    }
+                                }
                             }
                         } else {
                             // [rate-2e18] h-factorized round 0:
@@ -699,16 +720,32 @@ fn blockwise_batch(
                             for h in (jstart >> t)..(jend >> t) {
                                 let yh = b + (h << (t + 1));
                                 let (mut a0, mut a1) = ((0u128, 0u128), (0u128, 0u128));
-                                for l in 0..lt {
-                                    let g0 = gb(yh + 2 * l) & 1;
-                                    let g1 = gb(yh + 2 * l + 1) & 1;
-                                    if g0 | g1 != 0 {
-                                        let e = &ef.lo[l];
-                                        if g0 == 1 {
+                                // [attack-sumcheck W1] word-driven set-bit
+                                // pass: bit y -> l = (y-yh)>>1, side =
+                                // (y-yh)&1 (the old loop read both bits of
+                                // every pair via `pbit`; same XOR set).
+                                let blk_bits = lt << 1;
+                                let wi0 = yh >> 7;
+                                let wi1 = (yh + blk_bits).div_ceil(128);
+                                for wi in wi0..wi1 {
+                                    let mut word = g[wi].0;
+                                    if word == 0 {
+                                        continue;
+                                    }
+                                    let wbase = (wi << 7) as usize;
+                                    while word != 0 {
+                                        let bit = word.trailing_zeros() as usize;
+                                        word &= word - 1;
+                                        let y = wbase + bit;
+                                        if y < yh || y >= yh + blk_bits {
+                                            continue;
+                                        }
+                                        let rel = y - yh;
+                                        let e = &ef.lo[rel >> 1];
+                                        if rel & 1 == 0 {
                                             a0.0 ^= e.lo.0;
                                             a0.1 ^= e.hi.0;
-                                        }
-                                        if g1 == 1 {
+                                        } else {
                                             a1.0 ^= e.lo.0;
                                             a1.1 ^= e.hi.0;
                                         }
@@ -733,22 +770,83 @@ fn blockwise_batch(
                         // expanded), so a0*e = (s0?e:0) ^ (t0?(c0*e):0) —
                         // masked products are exact (0*x = 0, 1*x = x).
                         if ef.hi.len() == 1 {
-                            for j in jstart..jend {
-                                let e = ef.lo[j];
-                                let u = c0v.mul(e);
-                                let y = b + 4 * j;
-                                let g0 = gb(y) & 1;
-                                let g1 = gb(y + 1) & 1;
-                                let g2 = gb(y + 2) & 1;
-                                let g3 = gb(y + 3) & 1;
-                                let ms0 = 0u128.wrapping_sub(g0 as u128);
-                                let mt0 = 0u128.wrapping_sub((g0 ^ g1) as u128);
-                                let ms1 = 0u128.wrapping_sub(g2 as u128);
-                                let mt1 = 0u128.wrapping_sub((g2 ^ g3) as u128);
-                                t0.0 ^= (ms0 & e.lo.0) ^ (mt0 & u.lo.0);
-                                t0.1 ^= (ms0 & e.hi.0) ^ (mt0 & u.hi.0);
-                                t1.0 ^= (ms1 & e.lo.0) ^ (mt1 & u.lo.0);
-                                t1.1 ^= (ms1 & e.hi.0) ^ (mt1 & u.hi.0);
+                            if b & 3 == 0 {
+                                // [attack-sumcheck W1] word-driven quad pass:
+                                // quads are 4-aligned in the word stream
+                                // (production bases are >= 2^6; a misaligned
+                                // base falls back to the per-pair loop
+                                // below), one u128 load covers 32 pairs.
+                                // Per quad v: g0..g3 = v&1, v>>1&1, v>>2&1,
+                                // v>>3&1; contributions g0:e, g0^g1:u to t0
+                                // and g2:e, g2^g3:u to t1 — the same XOR set
+                                // as the masked per-pair form; u is built
+                                // lazily (only both-parities-even quads skip
+                                // it).
+                                let y_lo = b + 4 * jstart;
+                                let y_hi = b + 4 * jend;
+                                let wi0 = y_lo >> 7;
+                                let wi1 = y_hi.div_ceil(128);
+                                for wi in wi0..wi1 {
+                                    let mut word = g[wi].0;
+                                    if word == 0 {
+                                        continue;
+                                    }
+                                    let wbase = (wi << 7) as usize;
+                                    while word != 0 {
+                                        let bit = word.trailing_zeros() as usize;
+                                        let v = ((word >> (bit & !3)) & 0xF) as usize;
+                                        word &= !((0xFu128) << (bit & !3));
+                                        let qy = wbase + (bit & !3);
+                                        if qy < y_lo || qy >= y_hi {
+                                            continue;
+                                        }
+                                        let j = (qy - b) >> 2;
+                                        let e = &ef.lo[j];
+                                        if e.lo.0 == 0 && e.hi.0 == 0 {
+                                            continue;
+                                        }
+                                        let g0 = v & 1;
+                                        let g1 = (v >> 1) & 1;
+                                        let g2 = (v >> 2) & 1;
+                                        let g3 = (v >> 3) & 1;
+                                        let need_u = ((g0 ^ g1) | (g2 ^ g3)) == 1;
+                                        let u = if need_u { c0v.mul(*e) } else { F256::ZERO };
+                                        if g0 == 1 {
+                                            t0.0 ^= e.lo.0;
+                                            t0.1 ^= e.hi.0;
+                                        }
+                                        if g0 ^ g1 == 1 {
+                                            t0.0 ^= u.lo.0;
+                                            t0.1 ^= u.hi.0;
+                                        }
+                                        if g2 == 1 {
+                                            t1.0 ^= e.lo.0;
+                                            t1.1 ^= e.hi.0;
+                                        }
+                                        if g2 ^ g3 == 1 {
+                                            t1.0 ^= u.lo.0;
+                                            t1.1 ^= u.hi.0;
+                                        }
+                                    }
+                                }
+                            } else {
+                                for j in jstart..jend {
+                                    let e = ef.lo[j];
+                                    let u = c0v.mul(e);
+                                    let y = b + 4 * j;
+                                    let g0 = gb(y) & 1;
+                                    let g1 = gb(y + 1) & 1;
+                                    let g2 = gb(y + 2) & 1;
+                                    let g3 = gb(y + 3) & 1;
+                                    let ms0 = 0u128.wrapping_sub(g0 as u128);
+                                    let mt0 = 0u128.wrapping_sub((g0 ^ g1) as u128);
+                                    let ms1 = 0u128.wrapping_sub(g2 as u128);
+                                    let mt1 = 0u128.wrapping_sub((g2 ^ g3) as u128);
+                                    t0.0 ^= (ms0 & e.lo.0) ^ (mt0 & u.lo.0);
+                                    t0.1 ^= (ms0 & e.hi.0) ^ (mt0 & u.hi.0);
+                                    t1.0 ^= (ms1 & e.lo.0) ^ (mt1 & u.lo.0);
+                                    t1.1 ^= (ms1 & e.hi.0) ^ (mt1 & u.hi.0);
+                                }
                             }
                         } else {
                             // [rate-2e18] h-factorized round 1:
@@ -763,32 +861,82 @@ fn blockwise_batch(
                                 let yh = b + (h << (t + 2));
                                 let (mut as0, mut at0) = ((0u128, 0u128), (0u128, 0u128));
                                 let (mut as1, mut at1) = ((0u128, 0u128), (0u128, 0u128));
-                                for l in 0..lt {
-                                    let y = yh + 4 * l;
-                                    let g0 = gb(y) & 1;
-                                    let g1 = gb(y + 1) & 1;
-                                    let g2 = gb(y + 2) & 1;
-                                    let g3 = gb(y + 3) & 1;
-                                    if g0 | g1 | g2 | g3 != 0 {
-                                        let e = &ef.lo[l];
-                                        if g0 == 1 {
-                                            as0.0 ^= e.lo.0;
-                                            as0.1 ^= e.hi.0;
+                                if b & 3 == 0 {
+                                    // [attack-sumcheck W1] word-driven quad
+                                    // pass (quads 4-aligned; each quad
+                                    // processed once — all four of its bits
+                                    // cleared together): v -> g0..g3; g0:e,
+                                    // g0^g1:e into at0, g2:e, g2^g3:e into
+                                    // at1 — the same conditional XORs as the
+                                    // per-l masked form (misaligned bases
+                                    // take the per-l loop below).
+                                    let blk_bits = lt << 2;
+                                    let wi0 = yh >> 7;
+                                    let wi1 = (yh + blk_bits).div_ceil(128);
+                                    for wi in wi0..wi1 {
+                                        let mut word = g[wi].0;
+                                        if word == 0 {
+                                            continue;
                                         }
-                                        if (g0 ^ g1) == 1 {
-                                            at0.0 ^= e.lo.0;
-                                            at0.1 ^= e.hi.0;
+                                        let wbase = (wi << 7) as usize;
+                                        while word != 0 {
+                                            let bit = word.trailing_zeros() as usize;
+                                            let v = ((word >> (bit & !3)) & 0xF) as usize;
+                                            word &= !((0xFu128) << (bit & !3));
+                                            let qy = wbase + (bit & !3);
+                                            if qy < yh || qy >= yh + blk_bits {
+                                                continue;
+                                            }
+                                            let l = (qy - yh) >> 2;
+                                            let e = &ef.lo[l];
+                                            let par = (v ^ (v >> 1)) & 0x5; // g0^g1 | g2^g3<<2
+                                            if v & 1 != 0 {
+                                                as0.0 ^= e.lo.0;
+                                                as0.1 ^= e.hi.0;
+                                            }
+                                            if par & 1 != 0 {
+                                                at0.0 ^= e.lo.0;
+                                                at0.1 ^= e.hi.0;
+                                            }
+                                            if (v >> 2) & 1 != 0 {
+                                                as1.0 ^= e.lo.0;
+                                                as1.1 ^= e.hi.0;
+                                            }
+                                            if par & 4 != 0 {
+                                                at1.0 ^= e.lo.0;
+                                                at1.1 ^= e.hi.0;
+                                            }
                                         }
-                                        if g2 == 1 {
-                                            as1.0 ^= e.lo.0;
-                                            as1.1 ^= e.hi.0;
-                                        }
-                                        if (g2 ^ g3) == 1 {
-                                            at1.0 ^= e.lo.0;
-                                            at1.1 ^= e.hi.0;
+                                    }
+                                } else {
+                                    for l in 0..lt {
+                                        let y = yh + 4 * l;
+                                        let g0 = gb(y) & 1;
+                                        let g1 = gb(y + 1) & 1;
+                                        let g2 = gb(y + 2) & 1;
+                                        let g3 = gb(y + 3) & 1;
+                                        if g0 | g1 | g2 | g3 != 0 {
+                                            let e = &ef.lo[l];
+                                            if g0 == 1 {
+                                                as0.0 ^= e.lo.0;
+                                                as0.1 ^= e.hi.0;
+                                            }
+                                            if (g0 ^ g1) == 1 {
+                                                at0.0 ^= e.lo.0;
+                                                at0.1 ^= e.hi.0;
+                                            }
+                                            if g2 == 1 {
+                                                as1.0 ^= e.lo.0;
+                                                as1.1 ^= e.hi.0;
+                                            }
+                                            if (g2 ^ g3) == 1 {
+                                                at1.0 ^= e.lo.0;
+                                                at1.1 ^= e.hi.0;
+                                            }
                                         }
                                     }
                                 }
+
                                 let hv = ef.hi[h];
                                 let ch = c0v.mul(hv);
                                 if as0.0 | as0.1 != 0 {
@@ -828,18 +976,38 @@ fn blockwise_batch(
                         if ef.hi.len() == 1 {
                             let mut acc0 = vec![(0u128, 0u128); kp];
                             let mut acc1 = vec![(0u128, 0u128); kp];
-                            for j in jstart..jend {
-                                let e = ef.lo[j];
-                                if e.lo.0 == 0 && e.hi.0 == 0 {
+                            // [attack-sumcheck W1] word-driven set-bit pass
+                            // over the work item's contiguous bit range:
+                            // bit y -> j = (y-b)>>(k+1), side = (y-b)>>k & 1,
+                            // p = (y-b) & (kp-1); same XOR set as the per-bit
+                            // `pbit` loop (zero e lanes skipped as before).
+                            let y_lo = b + (jstart << (k + 1));
+                            let y_hi = b + (jend << (k + 1));
+                            let wi0 = y_lo >> 7;
+                            let wi1 = y_hi.div_ceil(128);
+                            for wi in wi0..wi1 {
+                                let mut word = g[wi].0;
+                                if word == 0 {
                                     continue;
                                 }
-                                let y0 = b + ((2 * j) << k);
-                                for p in 0..kp {
-                                    if gb(y0 + p) & 1 == 1 {
+                                let wbase = (wi << 7) as usize;
+                                while word != 0 {
+                                    let bit = word.trailing_zeros() as usize;
+                                    word &= word - 1;
+                                    let y = wbase + bit;
+                                    if y < y_lo || y >= y_hi {
+                                        continue;
+                                    }
+                                    let rel = y - b;
+                                    let e = &ef.lo[rel >> (k + 1)];
+                                    if e.lo.0 == 0 && e.hi.0 == 0 {
+                                        continue;
+                                    }
+                                    let p = rel & (kp - 1);
+                                    if (rel >> k) & 1 == 0 {
                                         acc0[p].0 ^= e.lo.0;
                                         acc0[p].1 ^= e.hi.0;
-                                    }
-                                    if gb(y0 + kp + p) & 1 == 1 {
+                                    } else {
                                         acc1[p].0 ^= e.lo.0;
                                         acc1[p].1 ^= e.hi.0;
                                     }
@@ -859,34 +1027,55 @@ fn blockwise_batch(
                                 }
                             }
                         } else {
-                            let t = ef.t;
-                            let lt = 1usize << t;
-                            debug_assert!(t <= 19 && jstart % lt == 0 && jend % lt == 0);
-                            let mut acc0 = vec![(0u128, 0u128); kp];
-                            let mut acc1 = vec![(0u128, 0u128); kp];
-                            for h in (jstart >> t)..(jend >> t) {
-                                let yh = b + ((h << t) << (k + 1));
-                                for p in 0..kp {
-                                    acc0[p] = (0, 0);
-                                    acc1[p] = (0, 0);
+                        let t = ef.t;
+                        let lt = 1usize << t;
+                        debug_assert!(t <= 19 && jstart % lt == 0 && jend % lt == 0);
+                        let mut acc0 = vec![(0u128, 0u128); kp];
+                        let mut acc1 = vec![(0u128, 0u128); kp];
+                        for h in (jstart >> t)..(jend >> t) {
+                            let yh = b + ((h << t) << (k + 1));
+                            for p in 0..kp {
+                                acc0[p] = (0, 0);
+                                acc1[p] = (0, 0);
+                            }
+                            // [attack-sumcheck W1] word-driven set-bit pass
+                            // over the h-block's contiguous bit range (the
+                            // old loop read every (l, p) bit via a `pbit`
+                            // call per bit): bit y maps to
+                            // l = (y-yh)>>(k+1), side = (y-yh)>>k & 1,
+                            // p = (y-yh) & (kp-1); zero e-lanes skipped as
+                            // before — the same XOR set per (side, p).
+                            let blk_bits = lt << (k + 1);
+                            let wi0 = yh >> 7;
+                            let wi1 = (yh + blk_bits).div_ceil(128);
+                            for wi in wi0..wi1 {
+                                let mut word = g[wi].0;
+                                if word == 0 {
+                                    continue;
                                 }
-                                for l in 0..lt {
-                                    let e = &ef.lo[l];
+                                let wbase = (wi << 7) as usize;
+                                while word != 0 {
+                                    let bit = word.trailing_zeros() as usize;
+                                    word &= word - 1;
+                                    let y = wbase + bit;
+                                    if y < yh || y >= yh + blk_bits {
+                                        continue;
+                                    }
+                                    let rel = y - yh;
+                                    let e = &ef.lo[rel >> (k + 1)];
                                     if e.lo.0 == 0 && e.hi.0 == 0 {
                                         continue;
                                     }
-                                    let y0 = yh + (l << (k + 1));
-                                    for p in 0..kp {
-                                        if gb(y0 + p) & 1 == 1 {
-                                            acc0[p].0 ^= e.lo.0;
-                                            acc0[p].1 ^= e.hi.0;
-                                        }
-                                        if gb(y0 + kp + p) & 1 == 1 {
-                                            acc1[p].0 ^= e.lo.0;
-                                            acc1[p].1 ^= e.hi.0;
-                                        }
+                                    let p = rel & (kp - 1);
+                                    if (rel >> k) & 1 == 0 {
+                                        acc0[p].0 ^= e.lo.0;
+                                        acc0[p].1 ^= e.hi.0;
+                                    } else {
+                                        acc1[p].0 ^= e.lo.0;
+                                        acc1[p].1 ^= e.hi.0;
                                     }
                                 }
+                            }
                                 let hv = ef.hi[h];
                                 // [w2-hfac] factor the constant hv OUT of the
                                 // p-sum (char-2 distributivity): hv*(x^y) =
@@ -1058,20 +1247,38 @@ fn blockwise_batch(
                     // eq(p, chals[0..k_mat]) over the set source bits
                     // (w<<k_mat)|p (masked XOR, no field muls — the same
                     // values as the old bind2 composition at k_mat == 2).
+                    // [attack-sumcheck W1] word-driven set-bit iteration:
+                    // one u128 load covers 128 source bits (zero words
+                    // skipped whole); same XOR set as the per-bit `pbit`
+                    // loop, which cost a call + shift per bit over the
+                    // whole component (~8 s of e16 wall on this one loop).
                     let b = base(i);
                     let n = 1usize << (li - k_mat);
                     let eqm = eq_table256(&chals[..k_mat]);
+                    let kp = 1usize << k_mat;
                     let mut tab = vec![F256::ZERO; n];
                     crate::commit::for_each_chunk_mut_parallel(&mut tab, |start, end, out| {
-                        for (w, slot) in (start..end).zip(out.iter_mut()) {
-                            let y0 = b + (w << k_mat);
-                            let mut acc = F256::ZERO;
-                            for p in 0..(1usize << k_mat) {
-                                if gb(y0 + p) & 1 == 1 {
-                                    acc = acc.add(eqm[p]);
-                                }
+                        let y_lo = b + (start << k_mat);
+                        let y_hi = b + (end << k_mat);
+                        let wi0 = y_lo >> 7;
+                        let wi1 = y_hi.div_ceil(128);
+                        for wi in wi0..wi1 {
+                            let mut word = g[wi].0;
+                            if word == 0 {
+                                continue;
                             }
-                            *slot = acc;
+                            let wbase = (wi << 7) as usize;
+                            while word != 0 {
+                                let bit = word.trailing_zeros() as usize;
+                                word &= word - 1;
+                                let y = wbase + bit;
+                                if y < y_lo || y >= y_hi {
+                                    continue;
+                                }
+                                let w = (y - b) >> k_mat;
+                                let slot = &mut out[w - start];
+                                *slot = slot.add(eqm[(y - b) & (kp - 1)]);
+                            }
                         }
                     });
                     tabs[i] = Some(tab);
