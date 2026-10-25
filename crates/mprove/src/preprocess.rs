@@ -162,14 +162,17 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
     let rom_log = rom_bits.len().trailing_zeros() as u32;
     let (cm_rom, _mat) = mpcs::commit::commit(
         &mpcs::ringswitch::pack_bits(&rom_bits),
-        &mpcs::params::params_for_log_len(rom_log - 7),
+        // [route A] the preprocess bit-table commitments keep the
+        // subspace-Lagrange encoder: cm_ROM/cm_RAM0 are IN THE VK, and the
+        // vk bytes must not move across the tensor landing.
+        &mpcs::params::params_for_log_len_lagrange(rom_log - 7),
     );
     let ram0_words = ram0_word_list(prog)?;
     let ram0_bits = ram0_bit_table(&ram0_words);
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
     let (cm_ram0, _mat) = mpcs::commit::commit(
         &mpcs::ringswitch::pack_bits(&ram0_bits),
-        &mpcs::params::params_for_log_len(ram0_log - 7),
+        &mpcs::params::params_for_log_len_lagrange(ram0_log - 7),
     );
     let width_bits = mvm::rom::RomRow::width_bits(rom.a_rom);
     Ok(Preprocessed {

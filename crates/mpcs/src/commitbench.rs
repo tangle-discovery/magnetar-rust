@@ -309,6 +309,7 @@ fn section_extend(mus: &[u32]) {
                 rs_extend_rate_into(
                     &vals,
                     lir,
+                    crate::rs::PcsBasis::Tensor,
                     &mut cw,
                     &mut interp_buf,
                     &mut interp_scratch,

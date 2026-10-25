@@ -151,11 +151,12 @@ pub fn bench_preprocess() -> PreprocessBench {
     let columns: Vec<Vec<u8>> = (0..w as usize)
         .map(|_c| (0..(1usize << a)).map(|_| ((splitmix(&mut s) >> 33) & 1) as u8).collect())
         .collect();
-    let p_rom = crate::params::params_for_log_len(shape.log_len());
+    let p_rom = crate::params::params_for_log_len_lagrange(shape.log_len());
     let params_rom = LigeritoParams {
         dims: p_rom.dims.clone(),
         queries: p_rom.queries,
         log_inv_rate: p_rom.log_inv_rate,
+        basis: p_rom.basis,
     };
     let t0 = Instant::now();
     let (vk_rom, table_rom, matrix_rom) = commit_rom(&shape, &columns, &params_rom);
@@ -165,11 +166,12 @@ pub fn bench_preprocess() -> PreprocessBench {
     let words: Vec<u64> = (0..(1usize << 14))
         .map(|i| (i as u64).wrapping_mul(0x9E3779B97F4A7C15))
         .collect();
-    let p_ram = crate::params::params_for_log_len(13);
+    let p_ram = crate::params::params_for_log_len_lagrange(13);
     let params_ram = LigeritoParams {
         dims: p_ram.dims.clone(),
         queries: p_ram.queries,
         log_inv_rate: p_ram.log_inv_rate,
+        basis: p_ram.basis,
     };
     let t0 = Instant::now();
     let (_vk_ram, _table_ram, _m_ram) = commit_ram0(&words, &params_ram);

@@ -299,6 +299,7 @@ pub fn params_for_log_len(n: u32) -> LigeritoParams {
             dims: dims.clone(),
             queries: QUERIES,
             log_inv_rate: LOG_INV_RATE,
+            basis: crate::rs::PcsBasis::Tensor,
         };
         let bytes = modeled_bytes_per_opening(&candidate);
         let better = match &best {
@@ -314,7 +315,16 @@ pub fn params_for_log_len(n: u32) -> LigeritoParams {
         dims,
         queries: QUERIES,
         log_inv_rate: LOG_INV_RATE,
+        basis: crate::rs::PcsBasis::Tensor,
     }
+}
+
+/// The subspace-LAGRANGE variant of [`params_for_log_len`] (route A:
+/// same dims/rate/S schedule, Lagrange message basis). Used by the
+/// preprocess ROM/RAM0 bit-table commitments and their openings, so the
+/// vk's cm_ROM/cm_RAM0 roots are byte-stable across the tensor landing.
+pub fn params_for_log_len_lagrange(n: u32) -> LigeritoParams {
+    params_for_log_len(n).lagrange()
 }
 
 #[cfg(test)]
@@ -623,6 +633,7 @@ mod tests {
                     dims,
                     queries: QUERIES,
                     log_inv_rate: LOG_INV_RATE,
+                    basis: crate::rs::PcsBasis::Tensor,
                 };
                 let b = modeled_bytes_per_opening(&other);
                 assert!(
