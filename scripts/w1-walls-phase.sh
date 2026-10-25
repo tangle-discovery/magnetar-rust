@@ -38,7 +38,7 @@ git worktree add --detach "$WT" "$BASE_SHA" >/dev/null 2>&1 || die "worktree add
     && cargo build --release --offline --locked >"$WT/build.log" 2>&1 ) \
   || { tail -5 "$WT/build.log" 2>/dev/null; die "base build"; }
 cp scripts/sumcheck-baseline.sh "$WT/scripts/" || die "copy baseline script"
-( cd "$WT" && CARGO_TARGET_DIR="$WT/target" QUIET_MAX_S=600 \
+( cd "$WT" && CARGO_TARGET_DIR="$WT/target" QUIET_MAX_S=60 \
     bash scripts/sumcheck-baseline.sh --points "$STAGES" --tag w1-p2-base \
     > /tmp/w1b-p2-base.log 2>&1 ) || die "base walls harness rc"
 EX=$(grep -c '^RUSAGE_EXIT 0' /tmp/w1b-p2-base.log)
@@ -51,7 +51,7 @@ cleanup_worktree "$WT"
 echo "==P2[2/4] head walls (e16+e18)"
 export CARGO_TARGET_DIR="$PWD/target"
 cargo build --release --offline --locked >/dev/null 2>&1 || die "head build"
-QUIET_MAX_S=600 bash scripts/sumcheck-baseline.sh --points "$STAGES" --tag w1-p2-head \
+QUIET_MAX_S=60 bash scripts/sumcheck-baseline.sh --points "$STAGES" --tag w1-p2-head \
   > /tmp/w1b-p2-head.log 2>&1 || die "head walls harness rc"
 EX=$(grep -c '^RUSAGE_EXIT 0' /tmp/w1b-p2-head.log)
 [ "$EX" -eq 2 ] || { grep -E '^RUSAGE_EXIT|FAILED|REJECT' /tmp/w1b-p2-head.log; die "head walls $EX/2"; }
