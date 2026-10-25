@@ -82,7 +82,10 @@ fn round_poly(vt: &[F256], gt: &[F256]) -> [F256; 3] {
     assert_eq!(vt.len(), gt.len());
     assert!(vt.len() >= 2);
     let mut s = [F256::ZERO, F256::ZERO, F256::ZERO];
-    for (xk, slot) in [F256::ZERO, F256::ONE, F256::from_k(K(2u128))].iter().zip(s.iter_mut()) {
+    for (xk, slot) in [F256::ZERO, F256::ONE, F256::from_k(K(2u128))]
+        .iter()
+        .zip(s.iter_mut())
+    {
         let mut acc = F256::ZERO;
         for i in 0..vt.len() / 2 {
             let va = vt[2 * i];
@@ -592,7 +595,9 @@ pub fn verify(
         };
         if proof.rows[i].len() != si
             || proof.paths[i].len() != si
-            || proof.rows[i].iter().any(|row| row.len() != matrix_cols(params, i))
+            || proof.rows[i]
+                .iter()
+                .any(|row| row.len() != matrix_cols(params, i))
         {
             return false;
         }
@@ -801,15 +806,27 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
         })
         .collect();
     let threads = crate::commit::worker_count_pub(cosets).min(cosets).max(1);
-    let chunk = cosets.div_ceil(threads);
-    let mut totals = vec![F256::ZERO; cosets.div_ceil(chunk)];
+    // [verify-scale] DYNAMIC coset cursor instead of static equal chunks:
+    // under host contention the fleet starves later threads (measured
+    // per-thread eval gradient 32->79 ms for equal 683-coset chunks) and
+    // the wall is gated by the most-starved thread; work-stealing by
+    // atomic index makes the wall track the AVERAGE thread (~2x on the
+    // measured gradient). The result is unchanged: each coset's
+    // contribution is folded by XOR-accumulation, which is order-free in
+    // char 2, and the per-thread partials still sum in fixed thread order.
+    let cursor = std::sync::atomic::AtomicUsize::new(0);
+    let mut totals = vec![F256::ZERO; threads];
     std::thread::scope(|sc| {
         for (w, tot) in totals.iter_mut().enumerate() {
-            let range = (w * chunk)..((w + 1) * chunk).min(cosets);
+            if w > 0 && w >= cosets {
+                // more workers than cosets: the extra threads exit at once
+                continue;
+            }
             let eq_lo = &eq_lo[..];
             let eq_hi = &eq_hi[..];
             let base = &base[..];
             let gammas = &gammas[..];
+            let cursor = &cursor;
             sc.spawn(move || {
                 // per-thread buffers: the triple work buffer, its shift
                 // staging, three leaf outputs, invert scratch — sized to
@@ -826,12 +843,14 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
                 let mut iprods = vec![K::ZERO; olen];
                 let timing = std::env::var("MAGNETAR_TIMING").is_ok();
                 let mut acc = F256::ZERO;
-                let mut t_shift = 0u64;
                 let mut t_eval = 0u64;
                 let mut t_post = 0u64;
                 let mut ncos = 0u64;
-                for gamma_idx in range {
-                    let t0 = std::time::Instant::now();
+                loop {
+                    let gamma_idx = cursor.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    if gamma_idx >= cosets {
+                        break;
+                    }
                     let t1 = std::time::Instant::now();
                     crate::rs::eval3_into(
                         base,
@@ -845,24 +864,60 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
                     let t2 = std::time::Instant::now();
                     ginv.copy_from_slice(&vg);
                     invert_slice(&mut ginv, &mut iprods);
-                    let mut dot = F256::ZERO;
-                    for v in 0..olen {
-                        let t = F256 { lo: vl[v].mul(ginv[v]), hi: vh[v].mul(ginv[v]) };
+                    // [verify-scale] Four independent dot accumulators:
+                    // the single-chain form serializes on F256-mul latency
+                    // (~10.5 ns chained vs ~4.9 ns independent per K-mul
+                    // on the fleet silicon); char-2 addition commutes, so
+                    // the partial sums fold to the SAME total (pinned by
+                    // the lag_fused exactness tests).
+                    let mut d0 = F256::ZERO;
+                    let mut d1 = F256::ZERO;
+                    let mut d2 = F256::ZERO;
+                    let mut d3 = F256::ZERO;
+                    let mut v = 0usize;
+                    while v + 4 <= olen {
+                        let t0f = F256 {
+                            lo: vl[v].mul(ginv[v]),
+                            hi: vh[v].mul(ginv[v]),
+                        };
+                        let t1f = F256 {
+                            lo: vl[v + 1].mul(ginv[v + 1]),
+                            hi: vh[v + 1].mul(ginv[v + 1]),
+                        };
+                        let t2f = F256 {
+                            lo: vl[v + 2].mul(ginv[v + 2]),
+                            hi: vh[v + 2].mul(ginv[v + 2]),
+                        };
+                        let t3f = F256 {
+                            lo: vl[v + 3].mul(ginv[v + 3]),
+                            hi: vh[v + 3].mul(ginv[v + 3]),
+                        };
+                        d0 = d0.add(eq_lo[v].mul(t0f));
+                        d1 = d1.add(eq_lo[v + 1].mul(t1f));
+                        d2 = d2.add(eq_lo[v + 2].mul(t2f));
+                        d3 = d3.add(eq_lo[v + 3].mul(t3f));
+                        v += 4;
+                    }
+                    let mut dot = d0.add(d1).add(d2).add(d3);
+                    while v < olen {
+                        let t = F256 {
+                            lo: vl[v].mul(ginv[v]),
+                            hi: vh[v].mul(ginv[v]),
+                        };
                         dot = dot.add(eq_lo[v].mul(t));
+                        v += 1;
                     }
                     acc = acc.add(eq_hi[gamma_idx].mul(dot));
                     let t3 = std::time::Instant::now();
-                    t_shift += (t1 - t0).as_nanos() as u64;
                     t_eval += (t2 - t1).as_nanos() as u64;
                     t_post += (t3 - t2).as_nanos() as u64;
                     ncos += 1;
                 }
                 if timing && ncos > 0 {
                     eprintln!(
-                        "[lag-fused] cosets {ncos} shift {} ms eval {} ms post {} ms",
-                        t_shift / 1_000_000,
+                        "[lag-fused] cosets {ncos} eval {} ms post {} ms",
                         t_eval / 1_000_000,
-                        t_post / 1_000_000
+                        t_post / 1_000_000,
                     );
                 }
                 *tot = acc;
@@ -877,21 +932,87 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
 }
 
 /// In-place batch inversion of a slice (Montgomery trick, one field
-/// inversion): the sequential form of `batch_invert` for cache-resident
-/// per-coset buffers. `scratch` is at least as long as `vals`.
+/// inversion): chunked-serial form of `batch_invert` for cache-resident
+/// per-coset buffers. [verify-scale] The classic two-pass Montgomery
+/// structure chains 2n DEPENDENT multiplications (prefix products), which
+/// on the fleet silicon runs at the ~10.5 ns dependent-mul latency
+/// (~5 us of pure serial latency at olen=256); splitting the slice into
+/// CHUNKS independent Montgomery groups (chunk-total products chained
+/// separately, 3-4 extra dependent muls) hides (CHUNKS-1)/CHUNKS of that
+/// latency behind independent chains. Inverses are unique, so the output
+/// is bit-identical for any chunk count. `scratch` is at least as long as
+/// `vals`.
 pub(crate) fn invert_slice(vals: &mut [K], scratch: &mut [K]) {
+    const CHUNKS: usize = 4;
     let n = vals.len();
     let prods = &mut scratch[..n];
-    let mut run = K::ONE;
-    for (p, &v) in prods.iter_mut().zip(vals.iter()) {
-        *p = run;
-        run = run.mul(v);
+    // Forward pass: per-chunk prefix products into `prods`, chunk totals
+    // chained in `totals` (the only dependent chain across chunks).
+    let mut totals = [K::ONE; CHUNKS];
+    let mut chunk = n / CHUNKS; // last chunk absorbs the remainder
+    if chunk == 0 {
+        chunk = n;
     }
-    let mut runinv = run.inv();
-    for b in (0..n).rev() {
-        let old = vals[b];
-        vals[b] = prods[b].mul(runinv);
-        runinv = runinv.mul(old);
+    let mut start = 0usize;
+    for c in 0..CHUNKS {
+        let end = if c + 1 == CHUNKS {
+            n
+        } else {
+            ((c + 1) * chunk).min(n)
+        };
+        if start >= end {
+            break;
+        }
+        let mut run = K::ONE;
+        for i in start..end {
+            prods[i] = run;
+            run = run.mul(vals[i]);
+        }
+        totals[c] = run;
+        start = end;
+    }
+    // Chunk offsets: the Montgomery walk of chunk c (local prefixes L_i,
+    // start value R) produces L_i * R * prod_{k>i in chunk} v_k = v_i^{-1}
+    // iff R = (prod_{k in chunk} v_k)^{-1} = T_c^{-1} — the LOCAL total's
+    // inverse alone. Computed from ONE global inversion as
+    // chunk_inv[c] = grand^{-1} * pre[c] * suf[c] with pre/suf the
+    // strict prefix/suffix products of the chunk totals (grand^{-1}·pre·suf
+    // = (T_c·pre·suf)^{-1}·pre·suf = T_c^{-1}, since grand = T_c·pre·suf).
+    let mut pre = [K::ONE; CHUNKS];
+    let mut suf = [K::ONE; CHUNKS];
+    for c in 1..CHUNKS {
+        pre[c] = pre[c - 1].mul(totals[c - 1]);
+    }
+    for c in (0..CHUNKS - 1).rev() {
+        suf[c] = suf[c + 1].mul(totals[c + 1]);
+    }
+    let mut grand = K::ONE;
+    for c in 0..CHUNKS {
+        grand = grand.mul(totals[c]);
+    }
+    let grand_inv = grand.inv();
+    let mut chunk_inv = [K::ONE; CHUNKS];
+    for c in 0..CHUNKS {
+        chunk_inv[c] = grand_inv.mul(pre[c]).mul(suf[c]);
+    }
+    // Backward pass: per-chunk Montgomery walk (independent per chunk).
+    let mut start = 0usize;
+    for c in 0..CHUNKS {
+        let end = if c + 1 == CHUNKS {
+            n
+        } else {
+            ((c + 1) * chunk).min(n)
+        };
+        if start >= end {
+            break;
+        }
+        let mut rinv = chunk_inv[c];
+        for i in (start..end).rev() {
+            let old = vals[i];
+            vals[i] = prods[i].mul(rinv);
+            rinv = rinv.mul(old);
+        }
+        start = end;
     }
 }
 
@@ -931,7 +1052,13 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
         if (q >> lvl.k) == 0 {
             // delta row e_{b0}: its MLE at c is eq(bits(b0), c).
             let bits: Vec<F256> = (0..lvl.k)
-                .map(|i| if (q >> i) & 1 == 1 { F256::ONE } else { F256::ZERO })
+                .map(|i| {
+                    if (q >> i) & 1 == 1 {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
+                })
                 .collect();
             acc = acc.add(apow.mul(eq_points256(&bits, c)));
         } else {
@@ -1017,7 +1144,11 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
                 let hg = sc.spawn(|| crate::rs::eval_subspace(&gp, dom));
                 let hl = sc.spawn(|| crate::rs::eval_subspace(&lp, dom));
                 let hh = sc.spawn(|| crate::rs::eval_subspace(&hp, dom));
-                (hg.join().expect("fft G"), hl.join().expect("fft Nlo"), hh.join().expect("fft Nhi"))
+                (
+                    hg.join().expect("fft G"),
+                    hl.join().expect("fft Nlo"),
+                    hh.join().expect("fft Nhi"),
+                )
             });
             (nlo_vals, nhi_vals, g_vals) = (b, c, a);
         }
@@ -1053,19 +1184,26 @@ fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
         };
         if threads <= 1 {
             for b in 0..len {
-                psi[b] = F256 { lo: nlo_vals[b].mul(ginv[b]), hi: nhi_vals[b].mul(ginv[b]) };
+                psi[b] = F256 {
+                    lo: nlo_vals[b].mul(ginv[b]),
+                    hi: nhi_vals[b].mul(ginv[b]),
+                };
             }
         } else {
             let chunk = len.div_ceil(threads);
             let psi_chunks: Vec<&mut [F256]> = psi.chunks_mut(chunk).collect();
             std::thread::scope(|sc| {
-                for (psi_c, (nlo_c, (nhi_c, gi_c))) in psi_chunks
-                    .into_iter()
-                    .zip(nlo_vals.chunks(chunk).zip(nhi_vals.chunks(chunk).zip(ginv.chunks(chunk))))
-                {
+                for (psi_c, (nlo_c, (nhi_c, gi_c))) in psi_chunks.into_iter().zip(
+                    nlo_vals
+                        .chunks(chunk)
+                        .zip(nhi_vals.chunks(chunk).zip(ginv.chunks(chunk))),
+                ) {
                     sc.spawn(move || {
                         for b in 0..psi_c.len() {
-                            psi_c[b] = F256 { lo: nlo_c[b].mul(gi_c[b]), hi: nhi_c[b].mul(gi_c[b]) };
+                            psi_c[b] = F256 {
+                                lo: nlo_c[b].mul(gi_c[b]),
+                                hi: nhi_c[b].mul(gi_c[b]),
+                            };
                         }
                     });
                 }
@@ -1331,8 +1469,14 @@ mod tests {
     /// for any encode thread count.
     #[test]
     fn streaming_open_proof_bytes_identical() {
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        for dims in [vec![(6, 6)], vec![(8, 6), (4, 4)], vec![(9, 6), (5, 4), (1, 4)]] {
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        for dims in [
+            vec![(6, 6)],
+            vec![(8, 6), (4, 4)],
+            vec![(9, 6), (5, 4), (1, 4)],
+        ] {
             let params = LigeritoParams::new(dims.clone(), 24);
             let n = (params.dims[0].0 + params.dims[0].1) as usize;
             let mut s = 0x5EEDu64;
@@ -1373,10 +1517,9 @@ mod tests {
                 } else {
                     match &mut mat_ref {
                         None => mat_ref = Some(b),
-                        Some(prev) => assert_eq!(
-                            *prev, b,
-                            "materialized bytes unstable at dims {dims:?}"
-                        ),
+                        Some(prev) => {
+                            assert_eq!(*prev, b, "materialized bytes unstable at dims {dims:?}")
+                        }
                     }
                 }
             }
@@ -1478,11 +1621,130 @@ mod tests {
         }
     }
 
+    /// [verify-scale] The chunked (4-chain) `invert_slice` is exact for
+    /// every length — inverses are unique, so this pins the chunk
+    /// boundary arithmetic (incl. lengths below/around/above CHUNKS and
+    /// the remainder-carrying last chunk).
+    #[test]
+    fn invert_slice_chunked_exact() {
+        let mut s = 0x1A2B_3C4D_5E6F_7081u64;
+        for &n in [
+            0usize, 1, 2, 3, 4, 5, 7, 8, 63, 64, 65, 254, 255, 256, 257, 1000,
+        ]
+        .iter()
+        {
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let mut got = vals.clone();
+            let mut scratch = vec![K::ZERO; n.max(1)];
+            invert_slice(&mut got, &mut scratch);
+            for i in 0..n {
+                assert_eq!(got[i].mul(vals[i]), K::ONE, "n={n} i={i}");
+            }
+            // and equals the plain per-element inverse
+            for i in 0..n {
+                assert_eq!(got[i], vals[i].inv(), "n={n} i={i} vs inv()");
+            }
+        }
+    }
+
+    /// [lagfold-math] The FLAT-VERIFIER identity (why the paper's
+    /// Ligerito verifier is O(S*(R+1)*polylog)): for a TENSORABLE row
+    /// family — R_x(b) = prod_{i: b_i=1} u_i(x), rank-1 in the cube bits,
+    /// which is exactly the paper's subspace-monomial encoder basis
+    /// (Ligerito.jl utils.jl `expand_basis`: basis[j] =
+    /// prod_{i in bits(j)} s_i(x)) — the eq-weighted domain sum factors
+    /// into per-variable two-term dots:
+    ///     sum_{b in {0,1}^k} eq(b,c) R_x(b) = prod_i [(1+c_i) + u_i(x)c_i],
+    /// O(k) products per pole instead of O(2^k). Pinned against the naive
+    /// sum on random instances.
+    #[test]
+    fn lag_tensor_identity_holds_for_rank1_rows() {
+        let mut s = 0x7E11_0D5E_1001u64;
+        for k in [3usize, 5, 8] {
+            for _ in 0..3 {
+                // random rank-1 row family: u_i(x) fixed per variable
+                let u: Vec<K> = (0..k).map(|_| rand_k(&mut s)).collect();
+                let c: Vec<F256> = (0..k).map(|_| rand_f256(&mut s)).collect();
+                // naive: sum_b eq(b,c) * prod_{i in bits(b)} u_i
+                let eq = eq_table256(&c);
+                let mut naive = F256::ZERO;
+                for b in 0..(1usize << k) {
+                    let mut r = K::ONE;
+                    for i in 0..k {
+                        if (b >> i) & 1 == 1 {
+                            r = r.mul(u[i]);
+                        }
+                    }
+                    naive = naive.add(eq[b].mul(F256::from_k(r)));
+                }
+                // product form: prod_i [(1+c_i) + u_i c_i]
+                let one = F256::ONE;
+                let mut prod = one;
+                for i in 0..k {
+                    let t = F256::from_k(u[i]);
+                    prod = prod.mul(one.add(c[i]).add(t.mul(c[i])));
+                }
+                assert_eq!(naive, prod, "tensor identity k={k}");
+            }
+        }
+    }
+
+    /// [lagfold-math] THE OBSTRUCTION (why OUR verifier cannot be flat
+    /// byte-identically): the committed code's dual rows are the
+    /// subspace-Lagrange family L_x(b) = g_k(x)/((x+p_b) W_k) (rs.rs
+    /// `lagrange_row`; the values `lag_level_sum` folds). A family on the
+    /// cube is a product of per-coordinate factors (rank-1) iff every 2x2
+    /// minor R(00)R(11) + R(10)R(01) vanishes. For ours the minor on any
+    /// coordinate pair (i,j) is EXACTLY
+    ///     g_k(x)^2/W_k^2 * tau_i*tau_j / prod_{d in <tau_i,tau_j>} (x+d)
+    /// — tau_0*tau_1 = 1*tau_1 != 0 and x is outside the domain, so the
+    /// defect is a provably NONZERO constant multiple for EVERY pole x:
+    /// no rank-1 form exists, hence no O(polylog) per-pole MLE, and the
+    /// per-level verifier cost for THIS code is Theta(2^k) field
+    /// operations (the fused-coset kernel implements exactly that). The
+    /// paper's flat verifier pays O(k) only because its encoder commits
+    /// the TENSOR basis — different codewords for the same message, so
+    /// not byte-identical to ours (byteid would fail).
+    #[test]
+    fn lag_obstruction_our_rows_are_not_rank1() {
+        let mut s = 0x0B57_8C71_0Du64;
+        let t0 = tower::tau(0);
+        let t1 = tower::tau(1);
+        for _ in 0..8 {
+            // random pole outside D_2 = V_2 (+ cosets at rate 1/4... take
+            // x outside V_4 entirely to be safe for the k=2 family)
+            let x = loop {
+                let c = rand_k(&mut s);
+                if tower::index_of(4, c).is_none() {
+                    break c;
+                }
+            };
+            let cx = tower::g_eval(2, x).mul(tower::w_const(2).inv());
+            let row = crate::rs::lagrange_row(x, 2);
+            // the k=2 family values (cross-check the direct formula)
+            let r00 = cx.mul(x.inv());
+            assert_eq!(row[0], r00, "direct formula vs lagrange_row");
+            let r10 = cx.mul((x + t0).inv());
+            let r01 = cx.mul((x + t1).inv());
+            let r11 = cx.mul((x + t0 + t1).inv());
+            assert_eq!(row[1], r10);
+            assert_eq!(row[2], r01);
+            assert_eq!(row[3], r11);
+            // the 2x2 minor: exact defect identity (never flakes)
+            let minor = r00.mul(r11).add(r10.mul(r01));
+            let denom = x.mul(x.add(t0)).mul(x.add(t1)).mul(x.add(t0).add(t1));
+            let want = cx.mul(cx).mul(t0.mul(t1)).mul(denom.inv());
+            assert_eq!(minor, want, "minor defect identity");
+            // and it is nonzero: our rows are NOT rank-1, structurally
+            assert!(!minor.is_zero(), "rank-1 defect must be nonzero");
+        }
+    }
+
     /// [verify-time] The fused-coset rational eq-fold (k >= 15 branch of
     /// `lag_level_sum`) equals the materialize-and-fold reference at
     /// production sizes (mu_0 = 15..17), for any thread count, with delta
     /// and non-delta query mixes — the exact F256 value, so acceptance
-     /// decisions are byte-identical.
+    /// decisions are byte-identical.
     #[test]
     fn lag_fused_matches_naive() {
         // One level, k = 15, poles outside V_k: fused vs the DIRECT sum
@@ -1556,7 +1818,9 @@ mod tests {
 
     #[test]
     fn lag_fused_matches_materialized() {
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         for &(threads, mu0) in &[(1usize, 15usize), (2, 16), (5, 16), (16, 17)] {
             set_encode_threads(threads);
             let mut s = 0xF00D_0000u64 ^ (mu0 as u64).wrapping_mul(104729) ^ (threads as u64) * 7;
@@ -1588,7 +1852,14 @@ mod tests {
                     })
                     .collect();
                 let xs: Vec<K> = qs.iter().map(|&q| tower::point(mui + 2, q)).collect();
-                levels.push(LagLevel { k: mui as usize, m, alpha, weight, xs, qs });
+                levels.push(LagLevel {
+                    k: mui as usize,
+                    m,
+                    alpha,
+                    weight,
+                    xs,
+                    qs,
+                });
                 if i + 1 < dims.len() {
                     m += dims[i + 1].1 as usize;
                 }
@@ -1718,7 +1989,11 @@ mod tests {
         for q in [0usize, 1, 7, 20, 63] {
             let row = m.row(q);
             let dot = enforced_from_rows(&[row], &eqf, F256::ONE);
-            assert_eq!(dot, F256::from_k(ext[q]), "row fold identity (K image) at q={q}");
+            assert_eq!(
+                dot,
+                F256::from_k(ext[q]),
+                "row fold identity (K image) at q={q}"
+            );
         }
     }
 
@@ -1731,8 +2006,10 @@ mod tests {
         let mut s2 = 0x600Du64;
         let mu = 4u32; // folded vector length 2^mu
         let nu = 3u32; // fold width: split table 2^{mu+nu} F256 = 2^{mu+nu+1} K
-        // commit the split of the UNfolded table and check the row identity
-        let full: Vec<F256> = (0..(1usize << (mu + nu))).map(|_| rand_f256(&mut s2)).collect();
+                       // commit the split of the UNfolded table and check the row identity
+        let full: Vec<F256> = (0..(1usize << (mu + nu)))
+            .map(|_| rand_f256(&mut s2))
+            .collect();
         let m = encode_matrix(&split_table(&full), mu, nu + 1, 2);
         let mut vfold = full.clone();
         let rs: Vec<F256> = (0..nu).map(|_| rand_f256(&mut s2)).collect();
@@ -1773,7 +2050,14 @@ mod tests {
         let proof = prover.open(&mut tr, &r, v);
 
         let mut vtr = stmt_transcript(&cm, &r, v.add(F256::ONE));
-        assert!(!verify(&params, &cm, &r, v.add(F256::ONE), &proof, &mut vtr));
+        assert!(!verify(
+            &params,
+            &cm,
+            &r,
+            v.add(F256::ONE),
+            &proof,
+            &mut vtr
+        ));
 
         let mut r2 = r.clone();
         r2[3] = r2[3].add(F256::ONE);
@@ -1783,7 +2067,9 @@ mod tests {
 
     #[test]
     fn determinism_across_runs_and_threads() {
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let params = LigeritoParams::new(dims_for(10), 24);
         let n = 10usize;
         let mut s = 0x77u64;
@@ -1814,7 +2100,14 @@ mod tests {
         assert_eq!(b1, b2, "same input must give byte-identical proof");
         // and the proof verifies
         let mut vtr = stmt_transcript(&cm, &r, v);
-        assert!(verify(&params, &cm, &r, v, &p1_last(&b1, &params), &mut vtr));
+        assert!(verify(
+            &params,
+            &cm,
+            &r,
+            v,
+            &p1_last(&b1, &params),
+            &mut vtr
+        ));
     }
 
     fn p1_last(bytes: &[u8], params: &LigeritoParams) -> LigeritoProof {
@@ -1852,7 +2145,6 @@ mod tests {
         }
     }
 }
-
 
 #[cfg(test)]
 mod more_tests {
@@ -1915,9 +2207,16 @@ mod more_tests {
             // determinism per statement: reopen with a fresh transcript
             let mut tr2 = stmt(&cm, &rs[k], vs[k]);
             let proof2 = prover.open(&mut tr2, &rs[k], vs[k]);
-            assert_eq!(bytes, proof2.to_bytes(&params), "statement {k} not deterministic");
+            assert_eq!(
+                bytes,
+                proof2.to_bytes(&params),
+                "statement {k} not deterministic"
+            );
             let mut vtr = stmt(&cm, &rs[k], vs[k]);
-            assert!(verify(&params, &cm, &rs[k], vs[k], &proof, &mut vtr), "statement {k}");
+            assert!(
+                verify(&params, &cm, &rs[k], vs[k], &proof, &mut vtr),
+                "statement {k}"
+            );
             proofs.push(bytes);
         }
         assert_ne!(proofs[0], proofs[1]);
@@ -1944,7 +2243,6 @@ mod more_tests {
         assert!(!verify(&params, &cm, &r2, v2, &proof, &mut vtr));
     }
 }
-
 
 #[cfg(test)]
 mod w3_schedule_tests {
@@ -2066,13 +2364,19 @@ mod mosaic_end_to_end {
         }
     }
 
-#[test]
+    #[test]
     fn mosaic_batch_then_single_ligerito_open() {
         let mut s = 0x5EEDu64;
         let comp_lens = [8usize, 7, 5];
         let layout = MosaicLayout::new(&comp_lens).expect("layout");
-        let comps: Vec<Vec<u8>> = comp_lens.iter().map(|&n| rand_bits(&mut s, 1 << n)).collect();
-        let g_bits = build_g(&layout, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
+        let comps: Vec<Vec<u8>> = comp_lens
+            .iter()
+            .map(|&n| rand_bits(&mut s, 1 << n))
+            .collect();
+        let g_bits = build_g(
+            &layout,
+            &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
+        );
         let packed = pack_bits(&g_bits); // P_G (committed F128 packing)
         let l_prime = packed.len().trailing_zeros();
 
@@ -2110,14 +2414,8 @@ mod mosaic_end_to_end {
             absorb_f256s(&mut vt, dom::MOSAIC, r_i);
             vt.absorb_field256(dom::MOSAIC, *v_i);
         }
-        verify_batch(
-            &mut vt,
-            &layout,
-            &claims,
-            &batch.round_msgs,
-            batch.v_G,
-        )
-        .expect("mosaic batch verifies");
+        verify_batch(&mut vt, &layout, &claims, &batch.round_msgs, batch.v_G)
+            .expect("mosaic batch verifies");
 
         // ring switch reduces to the single P_G claim; ONE Ligerito open
         let (rs, r_eval, v_eval) =
@@ -2131,14 +2429,7 @@ mod mosaic_end_to_end {
             check_ringswitch(&mut vt, &batch.r_G, batch.v_G, &rs).expect("ringswitch verify");
         assert_eq!(r_eval_v, r_eval);
         assert_eq!(v_eval_v, v_eval);
-        assert!(verify(
-            &params,
-            &cm,
-            &r_eval,
-            v_eval,
-            &proof,
-            &mut vt
-        ));
+        assert!(verify(&params, &cm, &r_eval, v_eval, &proof, &mut vt));
 
         // wrong terminal claim rejected
         let mut tr2 = Transcript::new("mpcs-mosaic-e2e");
@@ -2196,7 +2487,11 @@ mod size_and_ser_tests {
     }
 
     #[allow(clippy::type_complexity)]
-    fn make_proof(seed: u64, dims: Vec<(u32, u32)>, queries: usize) -> (MyParams, [u8; 32], Vec<F256>, F256, LigeritoProof) {
+    fn make_proof(
+        seed: u64,
+        dims: Vec<(u32, u32)>,
+        queries: usize,
+    ) -> (MyParams, [u8; 32], Vec<F256>, F256, LigeritoProof) {
         let params = MyParams::new(dims, queries);
         let n = (params.dims[0].0 + params.dims[0].1) as usize;
         let mut s = seed;
@@ -2224,7 +2519,11 @@ mod size_and_ser_tests {
         let mut model = 0usize;
         for (i, &(mu, nu)) in dims.iter().enumerate() {
             let s = queries.min(4usize << mu);
-            let cols = if i == 0 { 1usize << nu } else { 1usize << (nu + 1) };
+            let cols = if i == 0 {
+                1usize << nu
+            } else {
+                1usize << (nu + 1)
+            };
             model += s * cols * 16; // rows
             model += s * (mu as usize + 2) * 32; // merkle paths
         }
@@ -2311,7 +2610,14 @@ mod deep_schedule_tests {
         // wrong value rejected
         let mut vtr2 = Transcript::new("mpcs-r3-deep");
         vtr2.absorb_bytes(dom::PCS, &cm);
-        assert!(!verify(&params, &cm, &r, v.add(F256::ONE), &proof, &mut vtr2));
+        assert!(!verify(
+            &params,
+            &cm,
+            &r,
+            v.add(F256::ONE),
+            &proof,
+            &mut vtr2
+        ));
         // and every serialization byte tamper rejects
         let bytes = proof.to_bytes(&params);
         for i in 0..bytes.len() {
@@ -2336,7 +2642,11 @@ mod deep_schedule_tests {
             assert!(p.dims.len() <= 4, "n = {n} chose R = {}", p.dims.len() - 1);
         }
         let p33 = params_for_log_len(33);
-        assert_eq!(p33.dims.len() - 1, 2, "n = 33 sits at R = 2 (R=3 removed by referee R3)");
+        assert_eq!(
+            p33.dims.len() - 1,
+            2,
+            "n = 33 sits at R = 2 (R=3 removed by referee R3)"
+        );
     }
 }
 

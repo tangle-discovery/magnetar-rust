@@ -89,7 +89,39 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
                 .ok_or("public input must be exactly 64 lowercase hex chars")?;
             let output = mprove::audit::decode_hex(&public.output_hex)
                 .ok_or("public output must be lowercase hex")?;
-            mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes)
+            // [verify-scale] WARM repeat mode, env-gated (the flag surface
+            // is binding, ARCHITECTURE.md §1 — no new flag): run the SAME
+            // verify N times in one process, per-run wall ms on stderr.
+            // Run 1 pays process/page-cache warmup; runs >= 2 are the
+            // base-excluded COMPUTE the growth clause measures. Default
+            // (unset / 1): single run, byte-identical behavior.
+            let reps = std::env::var("MAGNETAR_VERIFY_REPEAT")
+                .ok()
+                .and_then(|v| v.parse::<usize>().ok())
+                .filter(|&n| n >= 1)
+                .unwrap_or(1);
+            let mut last_err = None;
+            for i in 1..=reps {
+                let t0 = std::time::Instant::now();
+                let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes);
+                let ms = t0.elapsed().as_secs_f64() * 1e3;
+                match res {
+                    Ok(()) => eprintln!("[verify-warm] run {i}/{reps} {ms:.2} ms ACCEPT"),
+                    Err(ref e) => {
+                        eprintln!("[verify-warm] run {i}/{reps} {ms:.2} ms REJECT");
+                        last_err = Some(e.clone());
+                    }
+                }
+                if i == 1 && reps > 1 {
+                    // reset the profiling clock so run 2+ marks are
+                    // attributable to that run alone
+                    mpcs::prof::reset();
+                }
+            }
+            if let Some(e) = last_err {
+                return Err(e);
+            }
+            return Ok(());
         }
     }
 }
