@@ -43,6 +43,13 @@ wait_quiet() {
 echo "=== verify-warm: build (release, offline, locked)"
 cargo build --release --offline --locked --manifest-path "$ROOT/Cargo.toml" || exit 1
 
+echo "=== verify-warm: host probe"
+grep -m1 'model name' /proc/cpuinfo || true
+for f in pclmulqdq vpclmulqdq avx512f gfni; do
+  if grep -qm1 "$f" /proc/cpuinfo; then echo "cpuflag $f yes"; else echo "cpuflag $f no"; fi
+done
+nproc; rustc --version || true; awk '/^some avg10/{print "psi", $0}' /proc/pressure/cpu 2>/dev/null || true
+
 if [ "$DO_LAGBENCH" = 1 ]; then
   echo "=== verify-warm: lagbench kernel attribution"
   wait_quiet lagbench || true
