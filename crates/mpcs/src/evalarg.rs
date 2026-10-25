@@ -826,12 +826,10 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
                 let mut iprods = vec![K::ZERO; olen];
                 let timing = std::env::var("MAGNETAR_TIMING").is_ok();
                 let mut acc = F256::ZERO;
-                let mut t_shift = 0u64;
                 let mut t_eval = 0u64;
                 let mut t_post = 0u64;
                 let mut ncos = 0u64;
                 for gamma_idx in range {
-                    let t0 = std::time::Instant::now();
                     let t1 = std::time::Instant::now();
                     crate::rs::eval3_into(
                         base,
@@ -852,17 +850,15 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
                     }
                     acc = acc.add(eq_hi[gamma_idx].mul(dot));
                     let t3 = std::time::Instant::now();
-                    t_shift += (t1 - t0).as_nanos() as u64;
                     t_eval += (t2 - t1).as_nanos() as u64;
                     t_post += (t3 - t2).as_nanos() as u64;
                     ncos += 1;
                 }
                 if timing && ncos > 0 {
                     eprintln!(
-                        "[lag-fused] cosets {ncos} shift {} ms eval {} ms post {} ms",
-                        t_shift / 1_000_000,
+                        "[lag-fused] cosets {ncos} eval {} ms post {} ms",
                         t_eval / 1_000_000,
-                        t_post / 1_000_000
+                        t_post / 1_000_000,
                     );
                 }
                 *tot = acc;
@@ -1475,6 +1471,105 @@ mod tests {
                 g[0], gcf,
                 "terminal g mismatch at trial {trial} (dims {dims:?})"
             );
+        }
+    }
+
+    /// [lagfold-math] The FLAT-VERIFIER identity (why the paper's
+    /// Ligerito verifier is O(S*(R+1)*polylog)): for a TENSORABLE row
+    /// family — R_x(b) = prod_{i: b_i=1} u_i(x), rank-1 in the cube bits,
+    /// which is exactly the paper's subspace-monomial encoder basis
+    /// (Ligerito.jl utils.jl `expand_basis`: basis[j] =
+    /// prod_{i in bits(j)} s_i(x)) — the eq-weighted domain sum factors
+    /// into per-variable two-term dots:
+    ///     sum_{b in {0,1}^k} eq(b,c) R_x(b) = prod_i [(1+c_i) + u_i(x)c_i],
+    /// O(k) products per pole instead of O(2^k). Pinned against the naive
+    /// sum on random instances.
+    #[test]
+    fn lag_tensor_identity_holds_for_rank1_rows() {
+        let mut s = 0x7E11_0D5E_1001u64;
+        for k in [3usize, 5, 8] {
+            for _ in 0..3 {
+                // random rank-1 row family: u_i(x) fixed per variable
+                let u: Vec<K> = (0..k).map(|_| rand_k(&mut s)).collect();
+                let c: Vec<F256> = (0..k).map(|_| rand_f256(&mut s)).collect();
+                // naive: sum_b eq(b,c) * prod_{i in bits(b)} u_i
+                let eq = eq_table256(&c);
+                let mut naive = F256::ZERO;
+                for b in 0..(1usize << k) {
+                    let mut r = K::ONE;
+                    for i in 0..k {
+                        if (b >> i) & 1 == 1 {
+                            r = r.mul(u[i]);
+                        }
+                    }
+                    naive = naive.add(eq[b].mul(F256::from_k(r)));
+                }
+                // product form: prod_i [(1+c_i) + u_i c_i]
+                let one = F256::ONE;
+                let mut prod = one;
+                for i in 0..k {
+                    let t = F256::from_k(u[i]);
+                    prod = prod.mul(one.add(c[i]).add(t.mul(c[i])));
+                }
+                assert_eq!(naive, prod, "tensor identity k={k}");
+            }
+        }
+    }
+
+    /// [lagfold-math] THE OBSTRUCTION (why OUR verifier cannot be flat
+    /// byte-identically): the committed code's dual rows are the
+    /// subspace-Lagrange family L_x(b) = g_k(x)/((x+p_b) W_k) (rs.rs
+    /// `lagrange_row`; the values `lag_level_sum` folds). A family on the
+    /// cube is a product of per-coordinate factors (rank-1) iff every 2x2
+    /// minor R(00)R(11) + R(10)R(01) vanishes. For ours the minor on any
+    /// coordinate pair (i,j) is EXACTLY
+    ///     g_k(x)^2/W_k^2 * tau_i*tau_j / prod_{d in <tau_i,tau_j>} (x+d)
+    /// — tau_0*tau_1 = 1*tau_1 != 0 and x is outside the domain, so the
+    /// defect is a provably NONZERO constant multiple for EVERY pole x:
+    /// no rank-1 form exists, hence no O(polylog) per-pole MLE, and the
+    /// per-level verifier cost for THIS code is Theta(2^k) field
+    /// operations (the fused-coset kernel implements exactly that). The
+    /// paper's flat verifier pays O(k) only because its encoder commits
+    /// the TENSOR basis — different codewords for the same message, so
+    /// not byte-identical to ours (byteid would fail).
+    #[test]
+    fn lag_obstruction_our_rows_are_not_rank1() {
+        let mut s = 0x0B57_8C71_0Du64;
+        let t0 = tower::tau(0);
+        let t1 = tower::tau(1);
+        for _ in 0..8 {
+            // random pole outside D_2 = V_2 (+ cosets at rate 1/4... take
+            // x outside V_4 entirely to be safe for the k=2 family)
+            let x = loop {
+                let c = rand_k(&mut s);
+                if tower::index_of(4, c).is_none() {
+                    break c;
+                }
+            };
+            let cx = tower::g_eval(2, x).mul(tower::w_const(2).inv());
+            let row = crate::rs::lagrange_row(x, 2);
+            // the k=2 family values (cross-check the direct formula)
+            let r00 = cx.mul(x.inv());
+            assert_eq!(row[0], r00, "direct formula vs lagrange_row");
+            let r10 = cx.mul((x + t0).inv());
+            let r01 = cx.mul((x + t1).inv());
+            let r11 = cx.mul((x + t0 + t1).inv());
+            assert_eq!(row[1], r10);
+            assert_eq!(row[2], r01);
+            assert_eq!(row[3], r11);
+            // the 2x2 minor: exact defect identity (never flakes)
+            let minor = r00.mul(r11).add(r10.mul(r01));
+            let denom = x
+                .mul(x.add(t0))
+                .mul(x.add(t1))
+                .mul(x.add(t0).add(t1));
+            let want = cx
+                .mul(cx)
+                .mul(t0.mul(t1))
+                .mul(denom.inv());
+            assert_eq!(minor, want, "minor defect identity");
+            // and it is nonzero: our rows are NOT rank-1, structurally
+            assert!(!minor.is_zero(), "rank-1 defect must be nonzero");
         }
     }
 

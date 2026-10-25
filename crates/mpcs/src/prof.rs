@@ -38,3 +38,10 @@ pub fn mark(label: &str) {
     }
     *g = Some(now);
 }
+
+/// Reset the shared mark clock to "no previous mark" — used by the
+/// verifier's warm-repeat mode so each repeat's marks start fresh.
+pub fn reset() {
+    let mut g = LAST.lock().unwrap();
+    *g = None;
+}
