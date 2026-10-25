@@ -1,0 +1,52 @@
+# prove-scale plan — DIET#10+ program (reconstructed 2026-10-25)
+
+Text-only mirror of the Knowledge page
+`work/prove-scale/diet10-program-reconstruction.md` (computed from
+committed logs at 2cad812/fb9b63b + source reading; no new runs).
+
+## e21 wall attribution (post-DIET#9, 2341.4 s wall, committed log)
+
+| block | s | % wall |
+|---|---|---|
+| pcs:commit (64-col RS extend, wave=4x1 of 16 threads) | 508.8 | 21.7% |
+| lig open q0 (the SAME extend redone for 149 row queries) | ~527 | 22.5% |
+| pcs:batch (mosaic blockwise sum-check) | 369.2 | 15.8% |
+| vs:outer (two lockstep sparse-outer sum-checks) | 360.6 | 15.4% |
+| tape tp:S1..S7 | 191.7 | 8.2% |
+| shout | 93.4 | 4.0% |
+| twist_ram/twist_regs subs | 97.4 | 4.1% |
+| shift/store | 53.2 | 2.3% |
+| build_g/ringswitch/folds | ~80 | 3.4% |
+| guest_exec+build_vs+startup | ~130 | 5.5% |
+
+PCS leg = 1497 s = 64% of wall; the two full-width RS extends = 44%.
+
+## e21 RSS attribution (peak 13.98 GiB)
+
+live 2.3G packed W after build_vs; +1G tape bits; +0.9G shout tables;
+shift TRANSIENT +6.45 GiB (hwm 10.09 at 3.64 live); G = 4 GiB; commit
+wave +2.7G (hwm 12.02); open q0 second wave -> peak 13.97.
+
+## DIET program (all byte-identical; gates: cargo test, byteid.sh
+IDENTICAL, selfcheck.sh 14/14)
+
+- DIET#10 PCS extend parallelism: right-size es scratch 10n->6n
+  (leaf-parallel path) + recursive sub-leaf decomposition (<=1.5n
+  buffers/task, 16 wide). Projected e21: both extends 1032 -> ~350 s;
+  commit peak RSS falls too.
+- DIET#11 kill the second extend: partial-eval the 149 query rows per
+  column (sub-cubes containing queried points only) instead of a full
+  8n codeword eval. 527 -> <100 s. After #10.
+- DIET#12 vs:outer fused twin engines: one shared z walk per round for
+  both relations (round messages unchanged). 361 -> ~200-240 s.
+- DIET#13 shift transient: bound the router-shift round scratch (would
+  be ~13 GiB at e22 — blocks T3 regardless of wall).
+- DIET#14 pcs:batch half-table reuse per block per round.
+- DIET#15 tape tp:S7/S4 + shout residuals via the rc123 EQM sparse-driver
+  template.
+
+## Measurement queue (beelink-gate only; commit before each)
+
+1. build at HEAD; 2. fib e14/e16 stage table (re-rank at rc125 code);
+3. fib e18 stage/RSS profile (FIRST DELIVERABLE); 4. e20 re-baseline
+(sets T1 verdict; verify-scale reuses the artifacts).
