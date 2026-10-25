@@ -25,29 +25,29 @@
 [mpcs-timing] lig1:rounds+queries s=149     0.000 s
 [mpcs-timing]       lig1:absorb+merkle     0.000 s
 [mpcs-timing]     lig1:enforced+eqfold     0.000 s
-[mpcs-timing]          lig:finalrounds     0.004 s
+[mpcs-timing]          lig:finalrounds     0.005 s
 [mpcs-timing]        lag17:polys s=136     0.003 s
+[lag-fused] cosets 43 shift 0 ms eval 1 ms post 0 ms
+[lag-fused] cosets 43 shift 0 ms eval 1 ms post 0 ms
 [lag-fused] cosets 43 shift 0 ms eval 2 ms post 0 ms
 [lag-fused] cosets 43 shift 0 ms eval 2 ms post 0 ms
-[lag-fused] cosets 43 shift 0 ms eval 3 ms post 0 ms
+[lag-fused] cosets 43 shift 0 ms eval 2 ms post 0 ms
 [lag-fused] cosets 43 shift 0 ms eval 3 ms post 0 ms
 [lag-fused] cosets 43 shift 0 ms eval 3 ms post 0 ms
 [lag-fused] cosets 43 shift 0 ms eval 3 ms post 0 ms
 [lag-fused] cosets 43 shift 0 ms eval 2 ms post 0 ms
-[lag-fused] cosets 39 shift 0 ms eval 2 ms post 0 ms
-[lag-fused] cosets 43 shift 0 ms eval 3 ms post 0 ms
-[lag-fused] cosets 43 shift 0 ms eval 3 ms post 0 ms
-[lag-fused] cosets 43 shift 0 ms eval 3 ms post 0 ms
-[lag-fused] cosets 43 shift 0 ms eval 3 ms post 0 ms
-[mpcs-timing]              lag17:fused     0.012 s
+[lag-fused] cosets 39 shift 0 ms eval 3 ms post 0 ms
+[lag-fused] cosets 43 shift 0 ms eval 10 ms post 0 ms
+[lag-fused] cosets 43 shift 0 ms eval 17 ms post 0 ms
+[mpcs-timing]              lag17:fused     0.019 s
 [mpcs-timing]         lig:lag_sum k=17     0.000 s
 [mpcs-timing]        lag14:polys s=133     0.001 s
-[mpcs-timing]      lag14:ffts clen=256     0.003 s
+[mpcs-timing]      lag14:ffts clen=256     0.006 s
 [mpcs-timing]         lag14:invert+psi     0.001 s
 [mpcs-timing]               lag14:fold     0.000 s
 [mpcs-timing]         lig:lag_sum k=14     0.000 s
 [mpcs-timing]            vpcs:ligerito     0.000 s
-[c3-timing]            v_pcs     0.031 s
+[c3-timing]            v_pcs     0.042 s
 [mpcs-timing]          rs:setup+alphas     0.000 s
 [mpcs-timing]                rs:rounds     0.000 s
 [mpcs-timing]             rs:transpose     0.000 s
