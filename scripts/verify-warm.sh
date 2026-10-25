@@ -118,7 +118,7 @@ for RUNG in "${RUNGS[@]}"; do
     --vk "$D/vk.bin" --cycles "$CYC" --proof "$D/proof.bin" --public "$D/public.json" \
     > "$D/verify-warm-timing.log" 2>&1 || { echo "$RUNG timing verify rc!=0" >&2; BADRUNGS=1; continue; }
   grep -q 'ACCEPT$' "$D/verify-warm-timing.log" || { echo "$RUNG timing verify did not ACCEPT" >&2; BADRUNGS=1; continue; }
-  echo "  attribution [$QFLAG2]: $(awk '/run 2/{seen=1} seen && /lag[0-9]+:fused/{print; n++} n>3{exit}' "$D/verify-warm-timing.log" | tr '\n' ' ')"
+  echo "  attribution [$QFLAG2]: $(awk '/run 1\//{buf=""} /^(.*lag[0-9]+:fused|\[lag-fused\])/{buf=buf $0 " | "} END{print buf}' "$D/verify-warm-timing.log")"
 done
 [ "$BADRUNGS" = 0 ] || fail "one or more rungs failed (see stderr above)"
 echo "=== verify-warm: done (all rungs green)"
