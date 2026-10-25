@@ -99,7 +99,7 @@ impl<'a> Eng<'a> {
     /// walks — bit-identical values, pinned by sparse_outer_fused_matches_
     /// separate); otherwise falls back to the separate rounds.
     fn round_polynomial_pair(&mut self, other: &mut Eng<'a>) -> (Vec<F256>, Vec<F256>) {
-        if let (Eng::Sparse(a), Eng::Sparse(b)) = (self, other) {
+        if let (Eng::Sparse(a), Eng::Sparse(b)) = (&mut *self, &mut *other) {
             a.round_polynomial_pair(b)
         } else {
             (self.round_polynomial(), other.round_polynomial())
