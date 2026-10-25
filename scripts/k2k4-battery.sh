@@ -6,7 +6,7 @@ set +e
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 export CARGO_TARGET_DIR=$PWD/target
 T=$CARGO_TARGET_DIR/release
-echo "==KK-S1 build"; cargo build --release --offline --locked 2>&1 | tail -2; echo "RC_build=$?"
+echo "==KK-S1 build"; cargo build --release --offline --locked >/tmp/kk-build.log 2>&1; echo "RC_build=$?"; tail -2 /tmp/kk-build.log
 echo "==KK-S2 full cargo test (captured)"
 cargo test --release --offline --locked >/tmp/kk-test.log 2>&1; echo "RC_testall=$?"
 echo "ok_lines=$(grep -cE '^test result: ok' /tmp/kk-test.log)"

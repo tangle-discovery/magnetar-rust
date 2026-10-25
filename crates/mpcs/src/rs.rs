@@ -516,8 +516,7 @@ pub(crate) fn eval_positions(
     let half = 1usize << (dom - 1);
     let pp = targets.partition_point(|&q| q < half);
     let (lo_t, hi_t) = targets.split_at(pp);
-    let lo_v = &mut vals[..pp];
-    let hi_v = &mut vals[pp..];
+    let (lo_v, hi_v) = vals.split_at_mut(pp);
     if c.len() == 1 {
         lo_v.fill(c[0]);
         hi_v.fill(c[0]);
