@@ -95,14 +95,16 @@ fn warm_tables() {
 fn section_kernels() {
     println!("== kernels (single thread) ==");
     // CPU features + cgroup — the physical context every rate below sits in.
-    let feat = |n: &str| {
-        if std::arch::is_x86_feature_detected!(n) {
-            "yes"
-        } else {
-            "no"
-        }
-    };
-    for f in [
+    macro_rules! feat_row {
+        ($($f:literal),* $(,)?) => {$(
+            println!(
+                "cb: cpu:{:<12} {}",
+                $f,
+                if std::arch::is_x86_feature_detected!($f) { "yes" } else { "no" }
+            );
+        )*};
+    }
+    feat_row!(
         "pclmulqdq",
         "avx2",
         "ssse3",
@@ -112,10 +114,8 @@ fn section_kernels() {
         "vpclmulqdq",
         "sha",
         "aes",
-        "bmi2",
-    ] {
-        println!("cb: cpu:{f:<12} {}", feat(f));
-    }
+        "bmi2"
+    );
     for (n, p) in [
         ("/sys/fs/cgroup/cpu.max", "cgroup:cpu.max"),
         ("/sys/fs/cgroup/memory.max", "cgroup:mem.max"),
