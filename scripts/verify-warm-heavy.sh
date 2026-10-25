@@ -9,7 +9,7 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
 OUT="$ROOT/benches/verify-scale"
-SEED_HEX="${SEED_HEX:-a11ce5eed0fdb9a64c2e8b7d5f3a1902c4b6d8e0f2a4c6b8d0f2e4c6a8b0d2f4e}"
+SEED_HEX="${SEED_HEX:-c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222}"
 
 echo "=== verify-warm-heavy: build (release, offline, locked)"
 cargo build --release --offline --locked --manifest-path "$ROOT/Cargo.toml" || exit 1
@@ -25,7 +25,7 @@ for RUNG in $RUNGS; do
   [ -f "$ELF" ] || { echo "missing $ELF; skip" >&2; continue; }
   D="$OUT/$G/e$K"
   mkdir -p "$D"
-  printf '%s' "$SEED_HEX" | python3 -c 'import sys; open(sys.argv[1],"wb").write(bytes.fromhex(sys.stdin.read().strip()))' "$D/seed.bin"
+  printf '%s' "$SEED_HEX" | python3 -c 'import sys; h=sys.stdin.read().strip(); assert len(h)==64 and all(c in "0123456789abcdef" for c in h), "bad seed hex"; open(sys.argv[1],"wb").write(bytes.fromhex(h))' "$D/seed.bin" || { echo "seed write FAILED for $G e$K" >&2; exit 2; }
   if [ -f "$D/proof.bin" ] && [ -f "$D/vk.bin" ] && [ -f "$D/public.json" ]; then
     echo "=== $G e$K: artifacts exist, skip prove"
     continue
