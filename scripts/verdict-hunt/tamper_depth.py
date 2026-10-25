@@ -176,7 +176,8 @@ def json_mutants(base_pub):
     yield mk("file-invalid-json", "RAW:not json at all {{{")
     yield mk("file-array-root", "RAW:[1,2,3]")
     big = dict(d); big["pad"] = "11" * (8 << 20)
-    yield mk("file-8MiB-pad", big)
+    yield mk("file-8MiB-pad", big, must="either")  # extra JSON surface is
+    # ignorable per the committed tamper-matrix rule; ACCEPT is legal
 
 
 def main():

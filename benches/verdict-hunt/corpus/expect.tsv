@@ -85,7 +85,7 @@ flt-ecall93-bad	fault	264	-	-	ECALL 93 with a0=7
 flt-ebreak	fault	256	-	-	EBREAK
 flt-badword	fault	256	-	-	undecodable word
 flt-mul	fault	256	-	-	M-ext MUL executed
-flt-ld-negaddr	fault	260	-	-	LD at 0xFFFFFFFFFFFFF000 (LUI sign-extends; far above 2^32)
+prv-ld-negaddr	prove	140	5		LD at 0xFFFFFFFFFFFFF000 — legal (window-wrap), proves
 flt-jal-back-below	fault	256	-	-	JAL to entry-8 (fetch below the X segment)
 flt-ecall2-hugeoff	fault	264	-	-	ECALL 2 with offset ~0xFFFFF000 (input window is 32 B)
 flt-pad-entry	fault	184	-	-	entry executes the PAD row

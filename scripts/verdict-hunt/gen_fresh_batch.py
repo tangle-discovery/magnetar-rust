@@ -225,9 +225,16 @@ def gen_faults(outdir, rows, rng):
     fault("flt-badword", [0xFFFFFFFF], "undecodable word")
     fault("flt-mul", [r_type(0x33, 0, 1, T0, T0, T1)], "M-ext MUL executed")
     # fresh edges (2026-10-25 gate-crunch extension)
-    fault("flt-ld-negaddr",
-          [LUI(T0, 0xFFFFF), i_type(0x03, 3, 0, T1, T0)],
-          "LD at 0xFFFFFFFFFFFFF000 (LUI sign-extends; far above 2^32)")
+    # ld at a huge (LUI sign-extended) address is LEGAL per both the model
+    # and the engine (window-wrap read; sweep B1 measured it proving at
+    # gate 1792920652) — so it is a prove-class draw, kept as such:
+    ld_neg = words(LUI(T0, 0xFFFFF), i_type(0x03, 3, 0, T1, T0)) + HALT
+    elf = build_elf2(TB, [seg_x(TB, ld_neg)])
+    with open(f"{outdir}/prv-ld-negaddr.elf", "wb") as fh:
+        fh.write(elf)
+    out, retired = VM(elf, bytes.fromhex(SEED_HEX)).run()
+    rows.append(("prv-ld-negaddr", "prove", len(elf), retired, out.hex(),
+                 "LD at 0xFFFFFFFFFFFFF000 — legal (window-wrap), proves"))
     fault("flt-jal-back-below",
           [j_type(-8, X0)], "JAL to entry-8 (fetch below the X segment)")
     fault("flt-ecall2-hugeoff",
