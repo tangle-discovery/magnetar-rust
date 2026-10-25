@@ -53,27 +53,61 @@ fn zbit_at(view: &ZLazy<'_>, suffix_k: &[K], u: usize, c: usize) -> u8 {
     }
 }
 
-/// One matvec value at a row in K: sum of val·zbit over the row's entries
-/// (z is bit-valued at level 0, so products are val or 0 — exact
-/// conditional adds, identical to the materialized matvec).
+/// [attack-sumcheck W2] TWO matvec values (instances u0, u1) at a row in
+/// ONE pass: one entry load + branch serves both bit tests (the previous
+/// form re-walked the entry range per instance). z is bit-valued at
+/// level 0, so products are val or 0 — exact conditional adds.
 #[inline]
-fn lin_row_k(
+fn lin_row_k2(
     ents: &[(u32, u32, K)],
     from: usize,
     to: usize,
-    u: usize,
+    u0: usize,
+    u1: usize,
     view: &ZLazy<'_>,
     suffix_k: &[K],
-) -> K {
-    let mut acc = K::ZERO;
+) -> (K, K) {
+    let (mut a0, mut a1) = (K::ZERO, K::ZERO);
     for idx in from..to {
         let &(_, c, val) = &ents[idx];
-        if zbit_at(view, suffix_k, u, c as usize) == 1 {
-            acc = acc + val;
+        if zbit_at(view, suffix_k, u0, c as usize) == 1 {
+            a0 = a0 + val;
+        }
+        if zbit_at(view, suffix_k, u1, c as usize) == 1 {
+            a1 = a1 + val;
         }
     }
-    acc
+    (a0, a1)
 }
+
+/// [attack-sumcheck W2] TWO bit-matvec values (instances u0, u1) at a row
+/// in one pass (one entry load/branch, two bit tests + parity XORs).
+/// Values identical to calling the level-0 bool walk twice.
+#[inline]
+fn lin_bit2(
+    ents: &[(u32, u32, K)],
+    from: usize,
+    to: usize,
+    u0: usize,
+    u1: usize,
+    view: &ZLazy<'_>,
+    suffix_k: &[K],
+) -> (u8, u8) {
+    let (mut b0, mut b1) = (0u8, 0u8);
+    for idx in from..to {
+        let &(_, c, val) = &ents[idx];
+        if val.0 & 1 == 1 {
+            if zbit_at(view, suffix_k, u0, c as usize) == 1 {
+                b0 ^= 1;
+            }
+            if zbit_at(view, suffix_k, u1, c as usize) == 1 {
+                b1 ^= 1;
+            }
+        }
+    }
+    (b0, b1)
+}
+
 
 /// One matvec value at a row over a folded F256 row: bool matrices add
 /// the touched z entries; otherwise val (embedded K) times z — the generic
@@ -122,6 +156,133 @@ fn pair_scaled_from_g(partials: &mut [F256], e0u: F256, e1u: F256, g0: F256, g1:
     partials[1] = partials[1].add(e1u.mul(g0.add(g1).add(g2)));
     partials[2] = partials[2].add(e2.mul(g0.add(g1.mul_small(2)).add(g2.mul_small(4))));
     partials[3] = partials[3].add(e3.mul(g0.add(g1.mul_small(3)).add(g2.mul_small(5))));
+}
+
+/// [attack-sumcheck W2] Per-engine walk parameters for the fused round:
+/// one engine's matrices, CSR row starts, union rows, bool flags, and its
+/// tau-derived eq tables (erho over rho, eu over the remaining instance
+/// coords). Values produced are exactly the separate round's.
+struct EngWalk<'a> {
+    mats: [&'a [(u32, u32, K)]; 3],
+    row_start: &'a [Vec<u32>; 3],
+    union: &'a [u32],
+    bool_mats: &'a [bool; 3],
+    erho: &'a [F256],
+    eu: &'a [F256],
+}
+
+/// [attack-sumcheck W2] eq-weighted fold of one block's instances into
+/// `row` (the `accum` of the separate round, shared by both engines):
+/// zero the row, then xor_row_into each of the block's 2^level instances
+/// with its eq weight (zero weights skipped — values identical).
+fn accum_blocks(
+    view: &ZLazy<'_>,
+    eqw: &[F256],
+    level: usize,
+    b0: usize,
+    b1: usize,
+    ra: &mut [F256],
+    rb: &mut [F256],
+) {
+    let bs = 1usize << level;
+    for (block, row) in [(b0, ra), (b1, rb)] {
+        for slot in row.iter_mut() {
+            *slot = F256::ZERO;
+        }
+        let u0 = block * bs;
+        for i in 0..bs {
+            let wgt = &eqw[i];
+            if wgt.is_zero() {
+                continue;
+            }
+            view.xor_row_into(u0 + i, wgt, row);
+        }
+    }
+}
+
+/// [attack-sumcheck W2] FUSED level-0 pair contribution for ONE engine:
+/// single-pass u0/u1 bit walks (`lin_bit2` when every coefficient is 0/1,
+/// `lin_row_k2` otherwise — same values as the separate engine's level-0
+/// loop), then the same masked eq-weighted accumulation and pair scaling.
+fn fused_pair_level0(
+    partials: &mut [F256],
+    w: &EngWalk<'_>,
+    u0: usize,
+    u1: usize,
+    view: &ZLazy<'_>,
+    suffix_k: &[K],
+) {
+    let all_bool = w.bool_mats.iter().all(|&b| b);
+    let (mut g0, mut g1, mut g2) = (F256::ZERO, F256::ZERO, F256::ZERO);
+    for &rho in w.union.iter() {
+        let r = rho as usize;
+        if all_bool {
+            let (a0, a1) = lin_bit2(w.mats[0], w.row_start[0][r] as usize, w.row_start[0][r + 1] as usize, u0, u1, view, suffix_k);
+            let (b0, b1) = lin_bit2(w.mats[1], w.row_start[1][r] as usize, w.row_start[1][r + 1] as usize, u0, u1, view, suffix_k);
+            let (c0, c1) = lin_bit2(w.mats[2], w.row_start[2][r] as usize, w.row_start[2][r + 1] as usize, u0, u1, view, suffix_k);
+            let cx = (a0 ^ a1) & (b0 ^ b1);
+            let h0 = (a0 & b0) ^ c0;
+            let h1 = cx ^ (a0 & b0) ^ (a1 & b1) ^ c0 ^ c1;
+            let h2 = cx;
+            let er = w.erho[r];
+            let m0 = 0u128.wrapping_sub(h0 as u128);
+            let m1 = 0u128.wrapping_sub(h1 as u128);
+            let m2 = 0u128.wrapping_sub(h2 as u128);
+            g0 = F256 { lo: K(g0.lo.0 ^ (er.lo.0 & m0)), hi: K(g0.hi.0 ^ (er.hi.0 & m0)) };
+            g1 = F256 { lo: K(g1.lo.0 ^ (er.lo.0 & m1)), hi: K(g1.hi.0 ^ (er.hi.0 & m1)) };
+            g2 = F256 { lo: K(g2.lo.0 ^ (er.lo.0 & m2)), hi: K(g2.hi.0 ^ (er.hi.0 & m2)) };
+        } else {
+            let (a0, a1) = lin_row_k2(w.mats[0], w.row_start[0][r] as usize, w.row_start[0][r + 1] as usize, u0, u1, view, suffix_k);
+            let (b0, b1) = lin_row_k2(w.mats[1], w.row_start[1][r] as usize, w.row_start[1][r + 1] as usize, u0, u1, view, suffix_k);
+            let (c0, c1) = lin_row_k2(w.mats[2], w.row_start[2][r] as usize, w.row_start[2][r + 1] as usize, u0, u1, view, suffix_k);
+            let p0 = a0.mul(b0);
+            let p1 = a1.mul(b1);
+            let cx = a0.add(a1).mul(b0.add(b1));
+            let h0 = p0.add(c0);
+            let h1 = cx.add(p0).add(p1).add(c0).add(c1);
+            let h2 = cx;
+            let er = w.erho[r];
+            g0 = F256 { lo: g0.lo.add(er.lo.mul(h0)), hi: g0.hi.add(er.hi.mul(h0)) };
+            g1 = F256 { lo: g1.lo.add(er.lo.mul(h1)), hi: g1.hi.add(er.hi.mul(h1)) };
+            g2 = F256 { lo: g2.lo.add(er.lo.mul(h2)), hi: g2.hi.add(er.hi.mul(h2)) };
+        }
+    }
+    pair_scaled_from_g(partials, w.eu[2 * (u0 >> 1)], w.eu[2 * (u0 >> 1) + 1], g0, g1, g2);
+}
+
+/// [attack-sumcheck W2] FUSED level>=1 pair contribution for ONE engine
+/// over the SHARED materialized rows ra/rb: 6 `lin_row_f` walks +
+/// Karatsuba + erho scaling per union row — the same values as the
+/// separate engine's level>=1 loop on its own accum.
+fn fused_pair_rows(
+    partials: &mut [F256],
+    w: &EngWalk<'_>,
+    ra: &[F256],
+    rb: &[F256],
+    suffix_f: &[F256],
+    u2: usize,
+) {
+    let (mut g0, mut g1, mut g2) = (F256::ZERO, F256::ZERO, F256::ZERO);
+    for &rho in w.union.iter() {
+        let r = rho as usize;
+        let a0 = lin_row_f(w.mats[0], w.row_start[0][r] as usize, w.row_start[0][r + 1] as usize, ra, suffix_f, w.bool_mats[0]);
+        let b0 = lin_row_f(w.mats[1], w.row_start[1][r] as usize, w.row_start[1][r + 1] as usize, ra, suffix_f, w.bool_mats[1]);
+        let c0 = lin_row_f(w.mats[2], w.row_start[2][r] as usize, w.row_start[2][r + 1] as usize, ra, suffix_f, w.bool_mats[2]);
+        let a1 = lin_row_f(w.mats[0], w.row_start[0][r] as usize, w.row_start[0][r + 1] as usize, rb, suffix_f, w.bool_mats[0]);
+        let b1 = lin_row_f(w.mats[1], w.row_start[1][r] as usize, w.row_start[1][r + 1] as usize, rb, suffix_f, w.bool_mats[1]);
+        let c1 = lin_row_f(w.mats[2], w.row_start[2][r] as usize, w.row_start[2][r + 1] as usize, rb, suffix_f, w.bool_mats[2]);
+        let p0 = a0.mul(b0);
+        let p1 = a1.mul(b1);
+        let cx = a0.add(a1).mul(b0.add(b1));
+        let h0 = p0.add(c0);
+        let h1 = cx.add(p0).add(p1).add(c0).add(c1);
+        let h2 = cx;
+        let er = w.erho[r];
+        g0 = g0.add(er.mul(h0));
+        g1 = g1.add(er.mul(h1));
+        g2 = g2.add(er.mul(h2));
+    }
+    pair_scaled_from_g(partials, w.eu[2 * u2], w.eu[2 * u2 + 1], g0, g1, g2);
 }
 
 /// Per-pair round-polynomial contribution, Karatsuba form (see
@@ -372,6 +533,147 @@ impl<'a> SparseOuter<'a> {
             r
         };
         vandermonde_pub(&evals)
+    }
+
+    /// [attack-sumcheck W2] FUSED instance round for the two lockstep
+    /// outer engines (Virtual Spartan drives Rel::Bin and Rel::Fld with
+    /// the SAME instance challenges over the SAME witness): the per-pair z
+    /// materialization (`accum` — the eq-weighted fold of the block's
+    /// 2^level instances, the dominant instance-phase cost at level >= 1)
+    /// is computed ONCE from THIS engine's view and consumed by both
+    /// engines' matvec walks. Byte-identical to running each engine's
+    /// `round_polynomial` separately: the two engines' views are equal by
+    /// construction (same witness, same recorded binds — pinned by
+    /// `sparse_outer_fused_matches_separate`), and every per-engine value
+    /// here is the same pure function of (ra, rb, that engine's mats,
+    /// that engine's tau-derived eu/erho) the separate round computes.
+    /// Level-0 walks use the single-pass `lin_bit2`/`lin_row_k2` (one
+    /// entry walk per matrix for BOTH instances). Falls back to separate
+    /// rounds unless both engines are lazy, in the instance phase, at the
+    /// same remaining cube length.
+    pub fn round_polynomial_pair(
+        &mut self,
+        other: &mut SparseOuter<'_>,
+    ) -> (Vec<F256>, Vec<F256>) {
+        let len = self.cur_len();
+        let m = self.base.m();
+        let fusable = len > m
+            && self.row.is_none()
+            && other.row.is_none()
+            && other.cur_len() == len
+            && other.base.m() == m
+            && matches!(&self.src, Src::Lazy(_))
+            && matches!(&other.src, Src::Lazy(_));
+        if !fusable {
+            let a = self.round_polynomial();
+            let b = other.round_polynomial();
+            return (a, b);
+        }
+        let t0 = std::time::Instant::now();
+        let view = match &self.src {
+            Src::Lazy(v) => v,
+            _ => unreachable!("checked above"),
+        };
+        let q_rem = len / m;
+        let uk = view.log_q() - view.level();
+        debug_assert_eq!(uk, q_rem.trailing_zeros() as usize);
+        let erho_a = self.eq_rho_table(uk, m);
+        let erho_b = other.eq_rho_table(uk, m);
+        // eq over the remaining u coordinates is PER ENGINE (tau_bin and
+        // tau_fld differ in the instance coords).
+        let eu_scan = |tau: &[F256]| -> Vec<F256> {
+            let mut eu = vec![F256::ZERO; q_rem];
+            eu[0] = F256::ONE;
+            let mut l = 1usize;
+            for j in 0..uk {
+                let tj = tau[j];
+                for q in 0..l {
+                    let h = eu[q].mul(tj);
+                    eu[q + l] = h;
+                    eu[q] = eu[q].add(h);
+                }
+                l *= 2;
+            }
+            eu
+        };
+        let eu_a = eu_scan(&self.tau);
+        let eu_b = eu_scan(&other.tau);
+        let pairs = q_rem / 2;
+        let threads = self.threads.min(other.threads).min(pairs.max(1));
+        let level = view.level();
+        let eqw = view.eq_weights();
+        let suffix_f: Vec<F256> = view.suffix().iter().map(|&k| F256::from_k(k)).collect();
+        let suffix_k: &[K] = view.suffix();
+        let w_vars = self.base.w_vars;
+        debug_assert_eq!(other.base.w_vars, w_vars);
+        // per-engine walk parameters
+        let pa = EngWalk {
+            mats: [&self.base.a.entries, &self.base.b.entries, &self.base.c.entries],
+            row_start: &self.row_start,
+            union: &self.union_rows,
+            bool_mats: &self.bool_mats,
+            erho: &erho_a,
+            eu: &eu_a,
+        };
+        let pb = EngWalk {
+            mats: [&other.base.a.entries, &other.base.b.entries, &other.base.c.entries],
+            row_start: &other.row_start,
+            union: &other.union_rows,
+            bool_mats: &other.bool_mats,
+            erho: &erho_b,
+            eu: &eu_b,
+        };
+        let mut partials = vec![F256::ZERO; 4 * threads * 2];
+        let clen = pairs.div_ceil(threads).max(1);
+        {
+            let blocks: Vec<&mut [F256]> = partials.chunks_mut(4 * 2).collect();
+            let (pa, pb) = (&pa, &pb);
+            let eqw = &eqw;
+            let suffix_f = &suffix_f;
+            std::thread::scope(|s| {
+                let mut handles = Vec::new();
+                for (c, chunk) in blocks.into_iter().enumerate() {
+                    handles.push(s.spawn(move || {
+                        let start = c * clen;
+                        let end = ((c + 1) * clen).min(pairs);
+                        if start >= end {
+                            return;
+                        }
+                        let (mut ra, mut rb) = (vec![F256::ZERO; w_vars], vec![F256::ZERO; w_vars]);
+                        for u2 in start..end {
+                            let (ha, hb) = chunk.split_at_mut(4);
+                            if level == 0 {
+                                fused_pair_level0(ha, &pa, 2 * u2, 2 * u2 + 1, view, suffix_k);
+                                fused_pair_level0(hb, &pb, 2 * u2, 2 * u2 + 1, view, suffix_k);
+                            } else {
+                                accum_blocks(view, &eqw, level, 2 * u2, 2 * u2 + 1, &mut ra, &mut rb);
+                                fused_pair_rows(ha, &pa, &ra, &rb, suffix_f, u2);
+                                fused_pair_rows(hb, &pb, &ra, &rb, suffix_f, u2);
+                            }
+                        }
+                    }));
+                }
+                for h in handles {
+                    let _ = h.join();
+                }
+            });
+        }
+        let mut ea = [F256::ZERO; 4];
+        let mut eb = [F256::ZERO; 4];
+        for c in 0..threads {
+            for t in 0..4 {
+                ea[t] = ea[t].add(partials[c * 8 + t]);
+                eb[t] = eb[t].add(partials[c * 8 + 4 + t]);
+            }
+        }
+        if vsr_enabled() {
+            eprintln!(
+                "[vsr] instance  {:>9} {:>9.3} s (fused)",
+                len,
+                t0.elapsed().as_secs_f64()
+            );
+        }
+        (vandermonde_pub(&ea), vandermonde_pub(&eb))
     }
 
     /// Terminal (vA, vB, vC) after every round is bound.
@@ -683,30 +985,26 @@ impl<'a> SparseOuter<'a> {
                             // All-boolean coefficients over bit z: every
                             // matvec value IS a bit. h0/h1/h2 as bits, the
                             // eq-weighted sums as branchless masked XORs.
-                            let mut lin_bit = |k: usize, r: usize, u: usize| -> u8 {
-                                let ents = mats[k];
-                                let mut b = 0u8;
-                                for idx in row_start[k][r] as usize..row_start[k][r + 1] as usize {
-                                    let &(_, c, val) = &ents[idx];
-                                    if val.0 & 1 == 1
-                                        && zbit_at(view, suffix_k, u, c as usize) == 1
-                                    {
-                                        b ^= 1;
-                                    }
-                                }
-                                b
-                            };
+                            // [attack-sumcheck W2] single-pass u0/u1: one
+                            // entry walk per matrix computes BOTH instances'
+                            // bits (was 6 walks per (pair, row)).
                             for u2 in start..end {
                                 let (u0, u1) = (2 * u2, 2 * u2 + 1);
                                 let (mut g0, mut g1, mut g2) = (F256::ZERO, F256::ZERO, F256::ZERO);
                                 for &rho in union.iter() {
                                     let r = rho as usize;
-                                    let a0 = lin_bit(0, r, u0);
-                                    let b0 = lin_bit(1, r, u0);
-                                    let c0 = lin_bit(2, r, u0);
-                                    let a1 = lin_bit(0, r, u1);
-                                    let b1 = lin_bit(1, r, u1);
-                                    let c1 = lin_bit(2, r, u1);
+                                    let (a0, a1) = lin_bit2(
+                                        mats[0], row_start[0][r] as usize, row_start[0][r + 1] as usize,
+                                        u0, u1, view, suffix_k,
+                                    );
+                                    let (b0, b1) = lin_bit2(
+                                        mats[1], row_start[1][r] as usize, row_start[1][r + 1] as usize,
+                                        u0, u1, view, suffix_k,
+                                    );
+                                    let (c0, c1) = lin_bit2(
+                                        mats[2], row_start[2][r] as usize, row_start[2][r + 1] as usize,
+                                        u0, u1, view, suffix_k,
+                                    );
                                     let cx = (a0 ^ a1) & (b0 ^ b1);
                                     let h0 = (a0 & b0) ^ c0;
                                     let h1 = cx ^ (a0 & b0) ^ (a1 & b1) ^ c0 ^ c1;
@@ -742,34 +1040,23 @@ impl<'a> SparseOuter<'a> {
                             // K — Karatsuba is 3 K-muls per rho, and each
                             // eq-scaling er·(h,0) is 2 K-muls (values
                             // identical to the embedded-F256 products).
+                            // [attack-sumcheck W2] single-pass u0/u1.
                             for u2 in start..end {
                                 let (u0, u1) = (2 * u2, 2 * u2 + 1);
                                 let (mut g0, mut g1, mut g2) = (F256::ZERO, F256::ZERO, F256::ZERO);
                                 for &rho in union.iter() {
                                     let r = rho as usize;
-                                    let a0 = lin_row_k(
+                                    let (a0, a1) = lin_row_k2(
                                         mats[0], row_start[0][r] as usize, row_start[0][r + 1] as usize,
-                                        u0, view, suffix_k,
+                                        u0, u1, view, suffix_k,
                                     );
-                                    let b0 = lin_row_k(
+                                    let (b0, b1) = lin_row_k2(
                                         mats[1], row_start[1][r] as usize, row_start[1][r + 1] as usize,
-                                        u0, view, suffix_k,
+                                        u0, u1, view, suffix_k,
                                     );
-                                    let c0 = lin_row_k(
+                                    let (c0, c1) = lin_row_k2(
                                         mats[2], row_start[2][r] as usize, row_start[2][r + 1] as usize,
-                                        u0, view, suffix_k,
-                                    );
-                                    let a1 = lin_row_k(
-                                        mats[0], row_start[0][r] as usize, row_start[0][r + 1] as usize,
-                                        u1, view, suffix_k,
-                                    );
-                                    let b1 = lin_row_k(
-                                        mats[1], row_start[1][r] as usize, row_start[1][r + 1] as usize,
-                                        u1, view, suffix_k,
-                                    );
-                                    let c1 = lin_row_k(
-                                        mats[2], row_start[2][r] as usize, row_start[2][r + 1] as usize,
-                                        u1, view, suffix_k,
+                                        u0, u1, view, suffix_k,
                                     );
                                     let p0 = a0.mul(b0);
                                     let p1 = a1.mul(b1);
@@ -1298,6 +1585,91 @@ mod tests {
             assert_eq!(flat.finish(), lazy.finish(), "terminals");
             // folded z: flat's boundary z vs lazy's cache (bit-identical).
             assert_eq!(flat.take_folded_z(), lazy.take_folded_z(), "folded z");
+        }
+    }
+
+    /// [attack-sumcheck W2] The FUSED lockstep round (one shared accum +
+    /// single-pass u0/u1 level-0 walks, both engines' polynomials from one
+    /// pass) must produce BIT-IDENTICAL round polynomials, terminals and
+    /// eq scalars to running the two lazy engines separately — the
+    /// production path's byte-identity pin for the fused driver. One
+    /// engine all-bool (the Bin relation's shape), one general (Fld).
+    #[test]
+    fn sparse_outer_fused_matches_separate() {
+        let mut s = 0xF05E_2026u64;
+        for (log_q, log_m) in [(1usize, 4usize), (2, 5), (3, 6), (5, 8), (6, 10)] {
+            let q = 1usize << log_q;
+            let m = 1usize << log_m;
+            let w_vars = m / 2;
+            let mk = |s: &mut u64, force_bool: bool| -> SparseMat {
+                let mut ents = Vec::new();
+                for row in 0..m as u32 {
+                    for _ in 0..2 {
+                        let col = (splitmix(s) % m as u64) as u32;
+                        let v = if force_bool || splitmix(s) & 1 == 1 {
+                            K(splitmix(s) as u128 & 1)
+                        } else {
+                            rand_k(s)
+                        };
+                        if v != K::ZERO {
+                            ents.push((row, col, v));
+                        }
+                    }
+                }
+                ents.sort_by_key(|&(r, c, _)| (r, c));
+                ents.dedup_by_key(|&mut (r, c, _)| (r, c));
+                SparseMat::from_entries(m, m, ents)
+            };
+            let base_bool = R1cs::new(
+                mk(&mut s, true),
+                mk(&mut s, true),
+                mk(&mut s, true),
+                w_vars,
+                w_vars - 1,
+            )
+            .unwrap();
+            let base_gen = R1cs::new(
+                mk(&mut s, false),
+                mk(&mut s, false),
+                mk(&mut s, false),
+                w_vars,
+                w_vars - 1,
+            )
+            .unwrap();
+            let w_rows: Vec<Vec<K>> = (0..q)
+                .map(|_| (0..w_vars).map(|_| K(splitmix(&mut s) as u128 & 1)).collect())
+                .collect();
+            let suffix: Vec<K> = (0..w_vars)
+                .map(|_| K(splitmix(&mut s) as u128 & 1))
+                .collect();
+            let w_bits = WitnessBits::from_k_rows(&w_rows, w_vars);
+            let n = log_q + log_m;
+            let tau_bin: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+            let tau_fld: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+            let chals: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+
+            // Separate run.
+            let mut sa = SparseOuter::new_lazy(&w_bits, suffix.clone(), &base_bool, log_q, tau_bin.clone());
+            let mut sb = SparseOuter::new_lazy(&w_bits, suffix.clone(), &base_gen, log_q, tau_fld.clone());
+            // Fused run.
+            let mut fa = SparseOuter::new_lazy(&w_bits, suffix.clone(), &base_bool, log_q, tau_bin.clone());
+            let mut fb = SparseOuter::new_lazy(&w_bits, suffix, &base_gen, log_q, tau_fld.clone());
+            for (r, &ch) in chals.iter().enumerate() {
+                let pa = sa.round_polynomial();
+                let pb = sb.round_polynomial();
+                let (qa, qb) = fa.round_polynomial_pair(&mut fb);
+                assert_eq!(pa, qa, "engine A round {r} (log_q {log_q}, log_m {log_m})");
+                assert_eq!(pb, qb, "engine B round {r} (log_q {log_q}, log_m {log_m})");
+                sa.bind(ch);
+                sb.bind(ch);
+                fa.bind(ch);
+                fb.bind(ch);
+            }
+            assert_eq!(sa.eq_scalar(), fa.eq_scalar(), "eq scalar A");
+            assert_eq!(sb.eq_scalar(), fb.eq_scalar(), "eq scalar B");
+            assert_eq!(sa.finish(), fa.finish(), "terminals A");
+            assert_eq!(sb.finish(), fb.finish(), "terminals B");
+            assert_eq!(sa.take_folded_z(), fa.take_folded_z(), "folded z A");
         }
     }
 

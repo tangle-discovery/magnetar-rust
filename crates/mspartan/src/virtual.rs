@@ -93,6 +93,18 @@ impl<'a> Eng<'a> {
             Eng::Sparse(e) => e.round_polynomial(),
         }
     }
+    /// [attack-sumcheck W2] lockstep round for the two outer engines: when
+    /// both are sparse, ONE fused pass computes both round polynomials
+    /// (shared per-pair z materialization + single-pass u0/u1 level-0
+    /// walks — bit-identical values, pinned by sparse_outer_fused_matches_
+    /// separate); otherwise falls back to the separate rounds.
+    fn round_polynomial_pair(&mut self, other: &mut Eng<'a>) -> (Vec<F256>, Vec<F256>) {
+        if let (Eng::Sparse(a), Eng::Sparse(b)) = (self, other) {
+            a.round_polynomial_pair(b)
+        } else {
+            (self.round_polynomial(), other.round_polynomial())
+        }
+    }
     fn bind(&mut self, c: F256) {
         match self {
             Eng::Dense(e) => e.bind(c),
@@ -190,8 +202,13 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let mut rinst: Vec<F256> = Vec::with_capacity(s);
     let mut rrow: [Vec<F256>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
     for i in 0..n {
-        let p0 = engines[0].round_polynomial();
-        let p1 = engines[1].round_polynomial();
+        // [attack-sumcheck W2] fused lockstep round: both engines' instance
+        // phases share the z materialization; row rounds and mixed/dense
+        // shapes fall back inside round_polynomial_pair.
+        let (p0, p1) = {
+            let (e0, e1) = engines.split_at_mut(1);
+            e0[0].round_polynomial_pair(&mut e1[0])
+        };
         outer[0].push(p0.clone());
         outer[1].push(p1.clone());
         if i < s {
