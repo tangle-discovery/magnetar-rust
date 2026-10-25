@@ -12,16 +12,36 @@ verify_med 264 ms, retired 11,727.
 fibonacci-scale e16: prove 102,802 ms, RSS 2,106,007,552 B, proof 748,360 B,
 verify_med 159 ms, retired 46,057.
 
-## Interim (gate 1792906611/1792907109, quieter slices)
+## LANDED 2026-10-25: DIET#10 (1bee3b6) + DIET#13 (00a3770), gates at 57233a0
+
+Landing battery (gate 1792908018, one request, exit 0, load ~24, 1768 s):
+- e18 wave A/B at dieted code: MAGNETAR_ENC_WAVE_MB=4608 (wave16) vs
+  999999 (wave32) — proofs byte-identical to each other AND to the
+  fa23612 baseline-worktree e18 (824,960 B, sha 6806089e3bad4005). The
+  committed 823,076 B e18 ladder row is rc124-era; DIET#9 moved e18 bytes;
+  rc125 truth is 824,960 B and the diets are byte-identical to it.
+- scripts/byteid.sh A/B (baseline worktree vs dieted): IDENTICAL (17
+  guests x vk/proof/public).
+- cargo test --release --offline --locked: RC=0, 56 "test result: ok".
+- scripts/selfcheck.sh: RC=0 (14/14).
+- e18 (dieted): 112.4 s / 6.58 GiB / 824,960 B, wave=32x1 (old: 16x1),
+  enc extend 18.8 s (gate 1792907109, load ~21).
+- fresh e14/e16 at dieted HEAD (same battery): e14 30.7 s / e16 29.9 s,
+  RSS 1.047/1.961 GiB, proofs 705,136/748,360 B = baseline bytes.
+- The e14/e16 walls are Beelink-class numbers under varying contention;
+  the rc1 baseline rows (71.0/102.8 s) ran at host_psi ~54 — treat wall
+  ratios across batches as indicative; RSS and proof bytes are exact.
+
+
+## Interim notes (superseded by the landing battery above)
 
 - DIET#10 (1bee3b6): e14/e16 proofs byte-IDENTICAL to baseline; walls
   noise-dominated (those sizes materialize the top chop; the streaming
   wave only starts at e18).
 - DIET#10+13 (00a3770): e18 GREEN 112.4 s / 6.58 GiB / 824,960 B with
-  wave=32x1 (old code: wave=16x1); enc extend 18.8 s. PROOF SIZE
-  824,960 vs the committed rc124-era e18 ladder row 823,076 — OPEN
-  BYTE QUESTION being bisected (wave A/B + baseline-worktree e18) in the
-  landing battery before any landing claim.
+  wave=32x1 (old code: 16x1); enc extend 18.8 s. The 824,960 vs 823,076
+  byte question was RESOLVED by the landing battery: 824,960 is the
+  rc125 truth (the 823,076 row is rc124-era).
 
 
 ## e21 wall attribution (post-DIET#9, 2341.4 s wall, committed log)
