@@ -126,7 +126,11 @@ mod tests {
                 );
             }
             assert_eq!(na.square().to_u128(), K(a).square().0, "square a={a:#x}");
-            assert_eq!(na.square().square().to_u128(), K(a).frob(2).0, "frob2 a={a:#x}");
+            assert_eq!(
+                na.square().square().to_u128(),
+                K(a).frob(2).0,
+                "frob2 a={a:#x}"
+            );
             if a != 0 {
                 assert_eq!(
                     na.inv().to_u128(),

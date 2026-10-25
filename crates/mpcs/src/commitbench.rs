@@ -1,0 +1,482 @@
+//! mpcs::commitbench — commit-wave microbenchmark (attack-commit baseline,
+//! opened 2026-10-25 on the operator proving-rate escalation).
+//!
+//! Measures the COMMIT LEG in isolation — the Ligerito RS extend + Merkle
+//! commit over the encoded matrix — at the exact top-chop shapes the prove
+//! path uses (fibonacci-scale e16/e18/e20 → `params_for_log_len` dims),
+//! plus the raw kernel ceilings every later claim is judged against:
+//! GF(2^128) mul/mul_pow_x/square single-core rates, SHA-256 (SHA-NI)
+//! bytes/s, stride-gather bandwidth, and the single-thread extend kernel
+//! (interp/eval split, ns per codeword element).
+//!
+//! Drive via `cargo run --release -p mpcs --bin commit-bench [--kernels]
+//! [--extend] [--leg] [--mu 17 19 21] [--sanity]` (default: all sections
+//! at mu 17 19; `--leg` alone runs only the leg). Purely additive bench
+//! code: no engine path is touched, so proof bytes are unaffected.
+
+use std::time::Instant;
+
+use mfield::K;
+
+use crate::commit::{commit, verify_row, LigeritoParams};
+use crate::params::params_for_log_len;
+use crate::rs::{eval_into, interp_into, rs_extend_rate_into};
+
+fn splitmix(s: &mut u64) -> u64 {
+    *s = s.wrapping_add(0x9E3779B97F4A7C15);
+    let z = *s;
+    let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+    (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+}
+
+fn rand_k(s: &mut u64) -> K {
+    K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+}
+
+/// user+system CPU seconds of this process (Linux /proc).
+fn cpu_seconds() -> f64 {
+    let Ok(stat) = std::fs::read_to_string("/proc/self/stat") else {
+        return 0.0;
+    };
+    let after = &stat[stat.rfind(')').map(|i| i + 2).unwrap_or(0)..];
+    let ticks: Vec<&str> = after.split_whitespace().collect();
+    let get = |i: usize| -> f64 {
+        ticks
+            .get(i)
+            .and_then(|t| t.parse::<u64>().ok())
+            .map(|v| v as f64)
+            .unwrap_or(0.0)
+    };
+    (get(11) + get(12)) / 100.0
+}
+
+fn rss_kib() -> (u64, u64) {
+    let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+    let get = |key: &str| -> u64 {
+        status
+            .lines()
+            .find(|l| l.starts_with(key))
+            .and_then(|l| l.split_whitespace().nth(1))
+            .and_then(|v| v.parse::<u64>().ok())
+            .unwrap_or(0)
+    };
+    (get("VmRSS:"), get("VmHWM:"))
+}
+
+fn print_rss(label: &str) {
+    let (rss, hwm) = rss_kib();
+    println!("cb: {label:<28} rss {rss:>10} KiB hwm {hwm:>10} KiB");
+}
+
+fn best_of<F: FnMut()>(mut f: F, reps: usize) -> f64 {
+    let mut best = f64::INFINITY;
+    for _ in 0..reps {
+        let t = Instant::now();
+        f();
+        let e = t.elapsed().as_secs_f64();
+        if e < best {
+            best = e;
+        }
+    }
+    best
+}
+
+/// Warm the lazy tower/point tables so timed regions exclude one-time setup.
+fn warm_tables() {
+    let warm: Vec<K> = (1..=64u128).map(K).collect();
+    let _ = crate::rs::rs_extend(&warm);
+    let _ = crate::rs::fft_eval(&warm, 6, 8);
+    let _ = crate::tower::points(10);
+    let _ = crate::tower::points(24);
+}
+
+// ---------------- section: kernels ----------------
+
+fn section_kernels() {
+    println!("== kernels (single thread) ==");
+    // CPU features + cgroup — the physical context every rate below sits in.
+    // (is_x86_feature_detected! requires a literal argument, so these are
+    // spelled out; keep the list in sync with the kernel dispatch notes.)
+    let mut feat =
+        |name: &str, on: bool| println!("cb: cpu:{name:<12} {}", if on { "yes" } else { "no" });
+    feat(
+        "pclmulqdq",
+        std::arch::is_x86_feature_detected!("pclmulqdq"),
+    );
+    feat("avx2", std::arch::is_x86_feature_detected!("avx2"));
+    feat("ssse3", std::arch::is_x86_feature_detected!("ssse3"));
+    feat("sse4.1", std::arch::is_x86_feature_detected!("sse4.1"));
+    feat("avx512f", std::arch::is_x86_feature_detected!("avx512f"));
+    feat("avx512vl", std::arch::is_x86_feature_detected!("avx512vl"));
+    feat(
+        "vpclmulqdq",
+        std::arch::is_x86_feature_detected!("vpclmulqdq"),
+    );
+    feat("sha", std::arch::is_x86_feature_detected!("sha"));
+    feat("aes", std::arch::is_x86_feature_detected!("aes"));
+    feat("bmi2", std::arch::is_x86_feature_detected!("bmi2"));
+    drop(feat);
+    for (n, p) in [
+        ("/sys/fs/cgroup/cpu.max", "cgroup:cpu.max"),
+        ("/sys/fs/cgroup/memory.max", "cgroup:mem.max"),
+    ] {
+        if let Ok(s) = std::fs::read_to_string(n) {
+            println!("cb: {p:<14} {}", s.trim());
+        }
+    }
+
+    // GF(2^128) mul: independent operand pairs, XOR-accumulated (no DCE).
+    let n = 1usize << 22;
+    let xs: Vec<K> = (0..n)
+        .map(|i| K((i as u128).wrapping_mul(0x9E3779B97F4A7C15) | 1))
+        .collect();
+    let ys: Vec<K> = (0..n)
+        .map(|i| K(((i as u128) ^ 0x1234_5678_9abc_def0) | 2))
+        .collect();
+    let mut acc = K::ZERO;
+    let s = best_of(
+        || {
+            for i in 0..n {
+                acc = acc.add(xs[i].mul(ys[i]));
+            }
+        },
+        3,
+    );
+    println!(
+        "cb: kern:mul            {:>9.2} ns/mul  {:>7.1} Mmul/s (acc {:016x})",
+        s / n as f64 * 1e9,
+        n as f64 / s / 1e6,
+        acc.0 as u64
+    );
+
+    // K2: batched dst ^= s*src (the butterfly inner op; VPCLMULQDQ pairs).
+    {
+        let half = n / 2;
+        let ks = K(0x00FF_EEDD_C0AA_1234_5678_9ABC_DEF0_1111u128);
+        let mut kdst = vec![K::ZERO; half];
+        let mut sink = K::ZERO;
+        let s = best_of(
+            || {
+                K::addmul_slice(ks, &ys[..half], &mut kdst);
+            },
+            3,
+        );
+        for v in kdst.iter().take(64) {
+            sink = sink.add(*v);
+        }
+        println!(
+            "cb: kern:addmul        {:>9.2} ns/mul  {:>7.1} Mmul/s (sink {:016x})",
+            s / half as f64 * 1e9,
+            half as f64 / s / 1e6,
+            sink.0 as u64
+        );
+    }
+
+    // mul_pow_x + add: the XOR-class butterfly ops.
+    let mut acc2 = K::ZERO;
+    let s = best_of(
+        || {
+            for i in 0..n {
+                acc2 = acc2.add(xs[i].mul_pow_x(7)).add(ys[i]);
+            }
+        },
+        3,
+    );
+    println!(
+        "cb: kern:mul_pow_x+add  {:>9.2} ns/op   {:>7.1} Mop/s (acc {:016x})",
+        s / n as f64 * 1e9,
+        n as f64 / s / 1e6,
+        acc2.0 as u64
+    );
+
+    // Frobenius square (LUT pass).
+    let mut acc3 = K::ZERO;
+    let s = best_of(
+        || {
+            for i in 0..n {
+                acc3 = acc3.add(xs[i].square());
+            }
+        },
+        3,
+    );
+    println!(
+        "cb: kern:square         {:>9.2} ns/op   {:>7.1} Mop/s (acc {:016x})",
+        s / n as f64 * 1e9,
+        n as f64 / s / 1e6,
+        acc3.0 as u64
+    );
+
+    // SHA-256 streaming throughput (SHA-NI path if present).
+    let buf = vec![0x5au8; 1 << 20];
+    let s = best_of(
+        || {
+            for _ in 0..16 {
+                let _ = mhash::sha256(&buf);
+            }
+        },
+        3,
+    );
+    println!("cb: kern:sha256_1mib    {:>9.1} MiB/s", 16.0 / s);
+
+    // Merkle node (64B -> 32B pair hash): the tree-level wave op.
+    let leaves: Vec<[u8; 32]> = (0..(1u32 << 20))
+        .map(|i| mhash::sha256(&i.to_le_bytes()))
+        .collect();
+    let mut sink = [0u8; 32];
+    let s = best_of(
+        || {
+            for i in 0..leaves.len() / 2 {
+                sink = mhash::merkle_node(&leaves[2 * i], &leaves[2 * i + 1]);
+            }
+        },
+        3,
+    );
+    println!(
+        "cb: kern:merkle_node    {:>9.1} Mnode/s  {:>7.1} MiB/s (sink {:02x})",
+        (leaves.len() / 2) as f64 / s / 1e6,
+        (leaves.len() / 2) as f64 * 64.0 / s / (1 << 20) as f64,
+        sink[0]
+    );
+
+    // Leaf wave at commit geometry: 64-column row = 1024 B per leaf.
+    let row = vec![0xa5u8; 1024];
+    let s = best_of(
+        || {
+            for i in 0..(1u32 << 18) {
+                sink = mhash::merkle_leaf(i as u64, &row);
+            }
+        },
+        3,
+    );
+    println!(
+        "cb: kern:merkle_leaf1k  {:>9.1} Mleaf/s  {:>7.1} MiB/s (sink {:02x})",
+        (1u32 << 18) as f64 / s / 1e6,
+        (1u32 << 18) as f64 * 1024.0 / s / (1 << 20) as f64,
+        sink[0]
+    );
+
+    // Stride gather: column extraction from a row-major table (16B stride
+    // through 1 GiB) — the encode's entry pass and the re-extend's entry.
+    let ntab = 1usize << 26; // 64 MiB elements = 1 GiB
+    let tab: Vec<K> = (0..ntab).map(|i| K(i as u128)).collect();
+    let stride = 64usize;
+    let rows = ntab / stride;
+    let mut col = vec![K::ZERO; rows];
+    let s = best_of(
+        || {
+            for r in 0..rows {
+                col[r] = tab[r * stride];
+            }
+        },
+        3,
+    );
+    println!(
+        "cb: kern:gather_stride16b {:>7.2} ns/el  {:>7.1} Mel/s (col {:016x})",
+        s / rows as f64 * 1e9,
+        rows as f64 / s / 1e6,
+        col[rows - 1].0 as u64
+    );
+}
+
+// ---------------- section: single-thread extend ----------------
+
+fn section_extend(mus: &[u32]) {
+    println!("== extend kernel (1 thread, lir=3 rate 1/8, reused buffers) ==");
+    for &mu in mus {
+        let n = 1usize << mu;
+        let lir = 3u32;
+        let dom = mu + lir;
+        let out_n = 1usize << dom;
+        let mut s = 0xC0FFEEu64 ^ (mu as u64);
+        let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let mut interp_buf = vec![K::ZERO; n];
+        let mut interp_scratch = vec![K::ZERO; 2 * n];
+        let mut out = vec![K::ZERO; out_n];
+        let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * n];
+
+        let t_interp = best_of(
+            || interp_into(&vals, &mut interp_buf, &mut interp_scratch),
+            2,
+        );
+        let t_eval = best_of(
+            || eval_into(&interp_buf, dom, &mut out, &mut eval_scratch),
+            2,
+        );
+        // full pipeline, distinct buffers (what the encoder runs per column)
+        let mut cw = vec![K::ZERO; out_n];
+        let t_full = best_of(
+            || {
+                rs_extend_rate_into(
+                    &vals,
+                    lir,
+                    &mut cw,
+                    &mut interp_buf,
+                    &mut interp_scratch,
+                    &mut eval_scratch,
+                )
+            },
+            2,
+        );
+        println!(
+            "cb: ext:mu{mu:<2}            interp {:>8.3} s  eval {:>8.3} s  full {:>8.3} s  |  ns/out-el interp {:>7.1} eval {:>7.1} full {:>7.1} (out={out_n})",
+            t_interp,
+            t_eval,
+            t_full,
+            t_interp / out_n as f64 * 1e9,
+            t_eval / out_n as f64 * 1e9,
+            t_full / out_n as f64 * 1e9,
+        );
+    }
+}
+
+// ---------------- section: the commit leg ----------------
+
+/// One leg shape: n_index = log2(table length in K elements) — the prove
+/// path's top chop comes from `params_for_log_len`.
+fn leg_shape(n_index: u32, seed: u64) {
+    let params: LigeritoParams = params_for_log_len(n_index);
+    println!(
+        "== leg n_index={n_index} dims {:?} queries {} lir {} ==",
+        params.dims, params.queries, params.log_inv_rate
+    );
+    warm_tables();
+    let t_len = 1usize << n_index;
+    let mut s = seed;
+    let mut t0 = Instant::now();
+    let t: Vec<K> = (0..t_len).map(|_| rand_k(&mut s)).collect();
+    let gen = t0.elapsed().as_secs_f64();
+    let (mu0, nu0) = params.dims[0];
+    println!(
+        "cb: leg:table           {:>8.2} s gen  ({} K el = {} MiB; top chop mu={mu0} nu={nu0})",
+        gen,
+        t_len,
+        t_len * 16 / (1 << 20),
+    );
+    print_rss("after table");
+
+    let cpu0 = cpu_seconds();
+    t0 = Instant::now();
+    let (root, matrix) = commit(&t, &params);
+    let commit_s = t0.elapsed().as_secs_f64();
+    let commit_cpu = (cpu_seconds() - cpu0) / commit_s.max(1e-9);
+    let rows_total = matrix.rows_total();
+    let row_w = matrix.row_width();
+    let codeword_bytes = rows_total * row_w * 16;
+    let hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+    println!(
+        "cb: leg:commit          {:>8.2} s wall  cpu/wall {:>5.2}  streamed={}  root {}",
+        commit_s,
+        commit_cpu,
+        matrix.is_streamed(),
+        hex(&root),
+    );
+    println!(
+        "cb: leg:commit-volume   rows_total {rows_total} row_width {row_w} codeword {} MiB ({} per thread-sec total)",
+        codeword_bytes / (1 << 20),
+        codeword_bytes as f64 / commit_s / (1 << 20) as f64,
+    );
+    print_rss("after commit");
+
+    // Open leg: the engine's 149 row queries against the (possibly virtual)
+    // matrix — the re-extend when streamed.
+    let qn = params.queries;
+    let mut qs = seed ^ 0x5151_5151_5151_5151u64;
+    let queries: Vec<usize> = (0..qn)
+        .map(|_| (splitmix(&mut qs) as usize) % rows_total)
+        .collect();
+    let cpu1 = cpu_seconds();
+    t0 = Instant::now();
+    let opened = matrix.open_rows(&queries, &t);
+    let open_s = t0.elapsed().as_secs_f64();
+    let open_cpu = (cpu_seconds() - cpu1) / open_s.max(1e-9);
+    println!(
+        "cb: leg:open_rows       {:>8.2} s wall  cpu/wall {:>5.2}  queries {qn}",
+        open_s, open_cpu,
+    );
+    // sanity: every opened row verifies against the root
+    let mut ok = 0usize;
+    for (i, &q) in queries.iter().enumerate() {
+        let rb: Vec<u8> = opened[i]
+            .0
+            .iter()
+            .flat_map(|k| k.canonical_bytes().to_vec())
+            .collect();
+        if verify_row(&root, q, &rb, &opened[i].1) {
+            ok += 1;
+        }
+    }
+    println!("cb: leg:open_verify     {ok}/{qn} rows verify vs root");
+    print_rss("after open");
+}
+
+/// Ruler sanity: small shape, commit twice — same root; determinism of the
+/// thing being measured before any number from it is trusted.
+fn section_sanity() {
+    println!("== sanity (n_index=14, commit determinism + verify) ==");
+    let params = params_for_log_len(14);
+    let mut s = 0xBEEFu64;
+    let t: Vec<K> = (0..(1usize << 14)).map(|_| rand_k(&mut s)).collect();
+    let (r1, m1) = commit(&t, &params);
+    let (r2, m2) = commit(&t, &params);
+    assert_eq!(r1, r2, "commit must be deterministic");
+    let q: Vec<usize> = (0..params.queries)
+        .map(|i| (i * 7919) % m1.rows_total())
+        .collect();
+    let o1 = m1.open_rows(&q, &t);
+    let o2 = m2.open_rows(&q, &t);
+    for i in 0..q.len() {
+        assert_eq!(o1[i].0, o2[i].0, "rows deterministic");
+        let rb: Vec<u8> = o1[i]
+            .0
+            .iter()
+            .flat_map(|k| k.canonical_bytes().to_vec())
+            .collect();
+        assert!(verify_row(&r1, q[i], &rb, &o1[i].1), "path verifies");
+    }
+    println!(
+        "cb: sanity              OK (root deterministic, {}/{} verify)",
+        q.len(),
+        q.len()
+    );
+}
+
+// ---------------- driver ----------------
+
+pub fn run() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let has = |n: &str| args.iter().any(|a| a == n);
+    let mus: Vec<u32> = if let Some(i) = args.iter().position(|a| a == "--mu") {
+        args[i + 1..]
+            .iter()
+            .filter_map(|a| a.parse::<u32>().ok())
+            .collect()
+    } else {
+        vec![17, 19]
+    };
+    let any_section = has("--kernels") || has("--extend") || has("--leg") || has("--sanity");
+    println!(
+        "commit-bench: args {:?} sections {}",
+        args,
+        if any_section {
+            "explicit"
+        } else {
+            "all-default"
+        }
+    );
+    if has("--sanity") || !any_section {
+        section_sanity();
+    }
+    if has("--kernels") || !any_section {
+        section_kernels();
+    }
+    if has("--extend") || !any_section {
+        section_extend(&mus);
+    }
+    if has("--leg") || !any_section {
+        for &n in &mus {
+            let n_index = n + 6; // mu -> table log-length in K elements
+            leg_shape(n_index, 0x8E4C_0000u64 ^ (n_index as u64));
+        }
+    }
+    println!("commit-bench: done");
+}

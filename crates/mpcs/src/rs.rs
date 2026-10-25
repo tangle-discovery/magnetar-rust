@@ -98,10 +98,21 @@ pub(crate) fn shift_inplace(c: &mut [K], s: K, tmp: &mut [K]) {
     if n <= 1 {
         return;
     }
+    shift_butterfly(c, s);
+}
+
+/// The recursive reference form of the Taylor shift (unshuffle evens/odds
+/// into scratch, shift both halves by s^2, recombine c[2j] = e_j + s*o_j).
+/// Kept as the semantic reference for the butterfly pin test; the engine
+/// path uses the copy-free iterative form below.
+#[cfg(test)]
+fn shift_inplace_rec(c: &mut [K], s: K, tmp: &mut [K]) {
+    let n = c.len();
+    debug_assert!(tmp.len() >= n);
+    if n <= 1 {
+        return;
+    }
     let h = n / 2;
-    // [verify-time] s^2 is a Frobenius square (LUT pass, ~free) — the
-    // old s.mul(s) burned a full carry-less multiply per node, ~25% of
-    // every Taylor shift (prover and verifier alike).
     let s2 = s.square();
     for j in 0..h {
         tmp[j] = c[2 * j];
@@ -109,13 +120,60 @@ pub(crate) fn shift_inplace(c: &mut [K], s: K, tmp: &mut [K]) {
     }
     let (lo, hi) = tmp.split_at_mut(h);
     let (slo, shi) = c.split_at_mut(h);
-    shift_inplace(lo, s2, slo);
-    shift_inplace(hi, s2, shi);
+    shift_inplace_rec(lo, s2, slo);
+    shift_inplace_rec(hi, s2, shi);
     for j in 0..h {
         // P(X+s) = (Q_s + s*R_s)(X^2) + X * R_s(X^2).
         let rs = tmp[h + j];
         c[2 * j] = tmp[j] + s.mul(rs);
         c[2 * j + 1] = rs;
+    }
+}
+
+/// [commit-rate K1] iterative in-place Taylor shift (butterfly form).
+/// Unrolling the recursion bottom-up: level `lvl` (0 = bottom, stride
+/// n/2 halving up to 1) pairs `j` and `j + stride` inside every
+/// `2*stride` block with the constant s^(2^{k-1-lvl}) — the child levels
+/// have already absorbed the deeper Frobenius powers. Same multiplication
+/// count as the recursion (n/2 per level, k levels), identical result in
+/// the original order, but ZERO scratch copies: the recursive form moved
+/// every element through `tmp` twice per level (~2/3 of its memory
+/// traffic). Pinned bit-for-bit against `shift_inplace_rec` by
+/// `shift_butterfly_matches_rec`.
+fn shift_butterfly(c: &mut [K], s: K) {
+    let n = c.len();
+    debug_assert!(n.is_power_of_two() && n >= 2);
+    let k = n.trailing_zeros() as usize;
+    debug_assert!(k <= 34, "shift_butterfly supports 2^34 elements max");
+    // Per-level constants, bottom first: consts[0] = s^(2^{k-1}) ... consts[k-1] = s.
+    // (Iterated Frobenius squares; s.square() is the LUT pass, exact.)
+    let mut consts = [K::ZERO; 35];
+    consts[k - 1] = s;
+    for i in (1..k).rev() {
+        consts[i - 1] = consts[i].square();
+    }
+    let mut stride = n >> 1;
+    for lvl in 0..k {
+        let cst = consts[lvl];
+        let two_stride = stride << 1;
+        if stride >= 16 {
+            // [commit-rate K2] batched butterflies: one dispatch per block,
+            // two VPCLMULQDQ products per iteration inside.
+            for blk in 0..(n / two_stride) {
+                let base = blk * two_stride;
+                let (lo, hi) = c.split_at_mut(base + stride);
+                mfield::K::addmul_slice(cst, &hi[..stride], &mut lo[base..]);
+            }
+        } else {
+            for blk in 0..(n / two_stride) {
+                let base = blk * two_stride;
+                for j in 0..stride {
+                    let y = c[base + j + stride];
+                    c[base + j] = c[base + j].add(cst.mul(y));
+                }
+            }
+        }
+        stride >>= 1;
     }
 }
 
@@ -191,13 +249,20 @@ fn gtau_tables() -> &'static Vec<(K, K)> {
 /// inversions, no allocations.
 pub(crate) fn divide_g_into(c: &[K], a: &mut [K], b: &mut [K]) {
     let n = c.len();
-    assert!(n.is_power_of_two() && n >= 2, "divide_g needs a power-of-two length");
+    assert!(
+        n.is_power_of_two() && n >= 2,
+        "divide_g needs a power-of-two length"
+    );
     let d = n.trailing_zeros() as usize;
     let h = n / 2;
     debug_assert_eq!(a.len(), h);
     debug_assert_eq!(b.len(), h);
     let g = tower::g_sparse(d as u32 - 1);
-    debug_assert_eq!(g.last().map(|&(j, _)| j + 1), Some(d as u32), "g must be monic");
+    debug_assert_eq!(
+        g.last().map(|&(j, _)| j + 1),
+        Some(d as u32),
+        "g must be monic"
+    );
     // Top block: P[h + t] = B[t] (gamma = 1, j = d-1) + sum_{2^j > t}
     // gamma_j * B[h + t - 2^j] — a descending triangular solve. Split into
     // per-j passes over contiguous ranges (branch-free inner loops; the
@@ -338,9 +403,13 @@ pub(crate) fn eval_subspace_threads(c_len: usize, dom: u32) -> usize {
 /// `out`, carving node-local storage from `scratch`.
 /// [verify-time] pub(crate): used per coset by the fused rational eq-fold
 /// kernel in evalarg (same transform, cache-resident leaf buffers).
-pub(crate) fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {    let d = c.len().trailing_zeros();
+pub(crate) fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
+    let d = c.len().trailing_zeros();
     debug_assert_eq!(out.len(), 1usize << dom);
-    debug_assert_eq!(scratch.len() >= (2 * (dom - d) as usize + 4) * c.len(), true);
+    debug_assert_eq!(
+        scratch.len() >= (2 * (dom - d) as usize + 4) * c.len(),
+        true
+    );
     if c.len() == 1 {
         out.fill(c[0]);
         return;
@@ -418,6 +487,112 @@ pub(crate) fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {  
     eval_into(buf_cc, dom - 1, hi, rest);
 }
 
+/// [commit-rate K4] Evaluate P (coefficients `c`, len 2^d, d <= dom) at
+/// ONLY the target domain points {point(dom, q) : q in `targets`}: a pruned
+/// descent of `eval_into` with identical values on the live paths (dead
+/// subtrees are never computed, and a target's value depends only on its
+/// own path). `targets` must be sorted ascending and deduped, every
+/// q < 2^dom; `vals[i]` receives P(point(dom, targets[i])). `scratch` uses
+/// the same `(2*(dom - d) + 4) * c.len()` budget as `eval_into`.
+///
+/// Cost shape (why this exists): the open leg's virtual rows currently run
+/// a FULL rate-1/8 extension per column to answer 149 queries. This walk
+/// keeps the head levels that contain targets and prunes everything else:
+/// at mu=19/dom=22 with 149 spread targets the model is ~2.2x fewer muls
+/// than the full eval, and every kernel win (K1/K2) applies underneath.
+pub(crate) fn eval_positions(
+    c: &[K],
+    dom: u32,
+    targets: &[usize],
+    vals: &mut [K],
+    scratch: &mut [K],
+) {
+    debug_assert!(c.len().is_power_of_two());
+    let d = c.len().trailing_zeros();
+    debug_assert!(d <= dom);
+    debug_assert_eq!(vals.len(), targets.len());
+    // Split targets by bit (dom-1): lo keeps it 0, hi (with the bit) maps
+    // to child index q - 2^(dom-1). Sorted input => a partition point.
+    let half = 1usize << (dom - 1);
+    let pp = targets.partition_point(|&q| q < half);
+    let (lo_t, hi_t) = targets.split_at(pp);
+    let (lo_v, hi_v) = vals.split_at_mut(pp);
+    if c.len() == 1 {
+        lo_v.fill(c[0]);
+        hi_v.fill(c[0]);
+        return;
+    }
+    if c.len() == 2 {
+        // P = c0 + c1*X: one point product per target.
+        if dom <= 27 {
+            let pts = pts_cached(dom);
+            for (i, &q) in lo_t.iter().enumerate() {
+                lo_v[i] = c[0].add(c[1].mul(pts[q]));
+            }
+            for (i, &q) in hi_t.iter().enumerate() {
+                hi_v[i] = c[0].add(c[1].mul(pts[q]));
+            }
+        } else {
+            for (i, &q) in lo_t.iter().enumerate() {
+                lo_v[i] = c[0].add(c[1].mul(tower::point(dom, q as u64)));
+            }
+            for (i, &q) in hi_t.iter().enumerate() {
+                hi_v[i] = c[0].add(c[1].mul(tower::point(dom, q as u64)));
+            }
+        }
+        return;
+    }
+    if d < dom {
+        // Pure domain split: the coset half evaluates the Taylor shift of
+        // the SAME poly by tau(dom-1).
+        let m = c.len();
+        let (shifted, rest) = scratch.split_at_mut(m);
+        let (stmp, rest) = rest.split_at_mut(m);
+        shifted.copy_from_slice(c);
+        shift_inplace(shifted, tower::tau(dom - 1), stmp);
+        let hi_mapped: Vec<usize> = hi_t.iter().map(|&q| q - half).collect();
+        if !lo_t.is_empty() {
+            eval_positions(c, dom - 1, lo_t, lo_v, rest);
+        }
+        if !hi_t.is_empty() {
+            eval_positions(shifted, dom - 1, &hi_mapped, hi_v, rest);
+        }
+        return;
+    }
+    // d == dom: g-split descent (same node structure as eval_into). BOTH
+    // split kinds partition outputs by bit (dom-1), so the hi child's
+    // targets are re-based by `half` exactly as in the domain split.
+    let tau = tower::tau(dom - 1);
+    let (gtv, _) = gtau_tables()[dom as usize - 1];
+    let m = c.len();
+    let (buf_a, rest) = scratch.split_at_mut(m / 2);
+    let (buf_b, rest) = rest.split_at_mut(m / 2);
+    let (buf_cc, rest) = rest.split_at_mut(m / 2);
+    let (stmp, rest) = rest.split_at_mut(m / 2);
+    divide_g_into(c, buf_a, buf_b);
+    if gtv.0.is_power_of_two() {
+        let e = gtv.0.trailing_zeros() as u32;
+        for (cc, (aa, bb)) in buf_cc.iter_mut().zip(buf_a.iter().zip(buf_b.iter())) {
+            *cc = *aa + bb.mul_pow_x(e);
+        }
+    } else {
+        for (cc, bb) in buf_cc.iter_mut().zip(buf_b.iter()) {
+            *cc = gtv.mul(*bb);
+        }
+        for (cc, aa) in buf_cc.iter_mut().zip(buf_a.iter()) {
+            *cc = *cc + *aa;
+        }
+    }
+    shift_inplace(buf_cc, tau, stmp);
+    if !lo_t.is_empty() {
+        eval_positions(buf_a, dom - 1, lo_t, lo_v, rest);
+    }
+    if !hi_t.is_empty() {
+        let hi_mapped: Vec<usize> = hi_t.iter().map(|&q| q - half).collect();
+        eval_positions(buf_cc, dom - 1, &hi_mapped, hi_v, rest);
+    }
+}
+
 /// [verify-time] THREE-polynomial additive-FFT eval over the COSET
 /// `coset + V_dom`, interleaved: `c` holds [P0 | P1 | P2] (each of 2^d <=
 /// 2^dom coefficients, immutable), writing each poly's 2^dom values into
@@ -448,8 +623,7 @@ pub(crate) fn eval3_into(
     debug_assert_eq!(o0.len(), 1usize << dom);
     debug_assert_eq!(o1.len(), 1usize << dom);
     debug_assert_eq!(o2.len(), 1usize << dom);
-    let need = (2 * (dom - d) as usize + 4) * n3
-        + if coset.0 != 0 && m > 2 { 2 * n3 } else { 0 };
+    let need = (2 * (dom - d) as usize + 4) * n3 + if coset.0 != 0 && m > 2 { 2 * n3 } else { 0 };
     debug_assert!(scratch.len() >= need);
     // Absorb a nonzero coset ONCE here: the g-split descent needs the
     // translated polynomial (g(X + gamma) != g(X), so the offset cannot
@@ -507,7 +681,15 @@ pub(crate) fn eval3_into(
         let (stmp, rest) = rest.split_at_mut(n3);
         shifted.copy_from_slice(c);
         shift3_inplace(shifted, tower::tau(dom - 1), stmp);
-        eval3_into(c, dom - 1, K::ZERO, &mut o0[..half], &mut o1[..half], &mut o2[..half], rest);
+        eval3_into(
+            c,
+            dom - 1,
+            K::ZERO,
+            &mut o0[..half],
+            &mut o1[..half],
+            &mut o2[..half],
+            rest,
+        );
         eval3_into(
             shifted,
             dom - 1,
@@ -529,7 +711,11 @@ pub(crate) fn eval3_into(
     let (cblk, rest) = rest.split_at_mut(3 * h);
     let (stmp, rest) = rest.split_at_mut(3 * h);
     for p in 0..3 {
-        divide_g_into(&c[p * m..(p + 1) * m], &mut ablk[p * h..(p + 1) * h], &mut bblk[p * h..(p + 1) * h]);
+        divide_g_into(
+            &c[p * m..(p + 1) * m],
+            &mut ablk[p * h..(p + 1) * h],
+            &mut bblk[p * h..(p + 1) * h],
+        );
     }
     // C_p = A_p + gtv * B_p, one fused pass (single-bit constant, hoisted).
     if gtv.0.is_power_of_two() {
@@ -544,15 +730,33 @@ pub(crate) fn eval3_into(
     }
     shift3_inplace(cblk, tau, stmp);
     let half = o0.len() / 2;
-    eval3_into(ablk, dom - 1, K::ZERO, &mut o0[..half], &mut o1[..half], &mut o2[..half], rest);
-    eval3_into(cblk, dom - 1, K::ZERO, &mut o0[half..], &mut o1[half..], &mut o2[half..], rest);
+    eval3_into(
+        ablk,
+        dom - 1,
+        K::ZERO,
+        &mut o0[..half],
+        &mut o1[..half],
+        &mut o2[..half],
+        rest,
+    );
+    eval3_into(
+        cblk,
+        dom - 1,
+        K::ZERO,
+        &mut o0[half..],
+        &mut o1[half..],
+        &mut o2[half..],
+        rest,
+    );
 }
-
 
 /// Coefficients of the unique poly of deg < 2^k taking values `vals` over
 /// V_k — the inverse of `eval_subspace(vals.len() bits, k)`.
 pub(crate) fn interp_subspace(vals: &[K]) -> Vec<K> {
-    assert!(vals.len().is_power_of_two(), "value count must be a power of two");
+    assert!(
+        vals.len().is_power_of_two(),
+        "value count must be a power of two"
+    );
     let mut out = vals.to_vec();
     if out.len() > 1 {
         // scratch: at + shift tmp at the widest level, halving down: 2n bound.
@@ -822,14 +1026,23 @@ mod bench_ext {
         );
         // raw mul throughput
         let nmul = 1usize << 22;
-        let xs: Vec<K> = (0..nmul).map(|i| K((i as u128).wrapping_mul(0x9E3779B97F4A7C15) | 1)).collect();
-        let ys: Vec<K> = (0..nmul).map(|i| K(((i as u128) ^ 0x1234_5678_9abc_def0) | 2)).collect();
+        let xs: Vec<K> = (0..nmul)
+            .map(|i| K((i as u128).wrapping_mul(0x9E3779B97F4A7C15) | 1))
+            .collect();
+        let ys: Vec<K> = (0..nmul)
+            .map(|i| K(((i as u128) ^ 0x1234_5678_9abc_def0) | 2))
+            .collect();
         let mut acc = K::ZERO;
         let t3 = std::time::Instant::now();
         for i in 0..nmul {
             acc = acc.add(xs[i].mul(ys[i]));
         }
-        eprintln!("BENCH_MUL {nmul} muls in {:0.3}s -> {:0.1} ns/mul (acc {:016x})", t3.elapsed().as_secs_f64(), t3.elapsed().as_secs_f64() / nmul as f64 * 1e9, acc.0 as u64);
+        eprintln!(
+            "BENCH_MUL {nmul} muls in {:0.3}s -> {:0.1} ns/mul (acc {:016x})",
+            t3.elapsed().as_secs_f64(),
+            t3.elapsed().as_secs_f64() / nmul as f64 * 1e9,
+            acc.0 as u64
+        );
     }
 }
 
@@ -847,13 +1060,11 @@ pub(crate) fn fft_interp_dc(vals: &[K]) -> Vec<K> {
     let a_cos = eval_coset(&a, w); // A on the coset w + V_{k-1}
     let g = tower::g_eval(k - 1, w); // = W_k / W_{k-1}, nonzero
     let ginv = g.inv();
-    let dvals: Vec<K> = (0..h)
-        .map(|i| (vals[h + i] + a_cos[i]).mul(ginv))
-        .collect();
+    let dvals: Vec<K> = (0..h).map(|i| (vals[h + i] + a_cos[i]).mul(ginv)).collect();
     let d_hat = fft_interp_dc(&dvals); // coeffs of D(X + w)
     let mut d = d_hat;
     poly_shift(&mut d, w); // coeffs of D (involution)
-    // P = A + g_{k-1} * D with g_{k-1} linearized (sparse).
+                           // P = A + g_{k-1} * D with g_{k-1} linearized (sparse).
     let mut out = vec![K::ZERO; n];
     out[..h].copy_from_slice(&a);
     for &(j, gamma) in tower::g_sparse(k - 1) {
@@ -1050,9 +1261,7 @@ pub fn lagrange_row(x: K, mu: u32) -> Vec<K> {
         invs[b] = if b == 0 { run } else { prods[b - 1].mul(run) };
         run = run.mul(denom);
     }
-    invs.iter()
-        .map(|&iv| gw.mul(iv))
-        .collect()
+    invs.iter().map(|&iv| gw.mul(iv)).collect()
 }
 
 #[cfg(test)]
@@ -1076,7 +1285,9 @@ mod tests {
     /// branch engages (leaves >= 8), and against naive Horner everywhere.
     #[test]
     fn eval_subspace_parallel_matches_tree() {
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut seed = 0xE0E0_E0E0_1234_5678u64;
         for &d in [1u32, 3, 8].iter() {
             for dom in d..=(d + 9).min(17) {
@@ -1093,14 +1304,29 @@ mod tests {
                 // and against Horner on a sample of points
                 let pts = pts_cached(dom);
                 for j in (0..n).step_by(1 + n / 8) {
-                    assert_eq!(got[j], naive_eval_poly(&c, pts[j]), "horner d={d} dom={dom} j={j}");
+                    assert_eq!(
+                        got[j],
+                        naive_eval_poly(&c, pts[j]),
+                        "horner d={d} dom={dom} j={j}"
+                    );
                 }
             }
         }
         // the parallel branch must actually engage somewhere in that grid
-        assert!(eval_subspace_threads(256, 17) > 1, "big shapes must parallelize");
-        assert_eq!(eval_subspace_threads(256, 8), 1, "filled domain stays sequential");
-        assert_eq!(eval_subspace_threads(256, 10), 1, "tiny tables stay sequential");
+        assert!(
+            eval_subspace_threads(256, 17) > 1,
+            "big shapes must parallelize"
+        );
+        assert_eq!(
+            eval_subspace_threads(256, 8),
+            1,
+            "filled domain stays sequential"
+        );
+        assert_eq!(
+            eval_subspace_threads(256, 10),
+            1,
+            "tiny tables stay sequential"
+        );
     }
 
     fn naive_eval_poly(c: &[K], x: K) -> K {
@@ -1214,11 +1440,7 @@ mod tests {
             // eval over V_k and over V_{k+2} (short-coeff subspace case) vs
             // the Gao-Mateer-style descent.
             let c = fft_interp(&vals);
-            assert_eq!(
-                fft_eval(&c, k, k),
-                eval_deg(&c, K::ZERO, k),
-                "eval k={k}"
-            );
+            assert_eq!(fft_eval(&c, k, k), eval_deg(&c, K::ZERO, k), "eval k={k}");
             assert_eq!(
                 fft_eval(&c, k, k + 2),
                 eval_deg(&c, K::ZERO, k + 2),
@@ -1236,6 +1458,64 @@ mod tests {
             let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
             let back = fft_eval(&fft_interp(&vals), k, k);
             assert_eq!(back, vals, "k={k}");
+        }
+    }
+
+    /// [commit-rate K1] The iterative butterfly Taylor shift equals the
+    /// recursive reference bit-for-bit, for every size and shift shape the
+    /// engine uses (tower taus, unit, random).
+    #[test]
+    fn shift_butterfly_matches_rec() {
+        let mut s = 0xD1CEB0BAu64;
+        for e in [1u32, 2, 3, 5, 8, 10, 12] {
+            let n = 1usize << e;
+            let base: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            for &sh in [
+                tower::tau(20),
+                tower::tau(8),
+                tower::tau(0),
+                rand_k(&mut s),
+                K::ZERO,
+                K::ONE,
+            ]
+            .iter()
+            {
+                let mut got = base.clone();
+                shift_butterfly(&mut got, sh);
+                let mut want = base.clone();
+                let mut tmp = vec![K::ZERO; n];
+                shift_inplace_rec(&mut want, sh, &mut tmp);
+                assert_eq!(got, want, "e={e} sh={:032x}", sh.0);
+            }
+        }
+    }
+
+    /// [commit-rate K4] The pruned target-set descent equals the full
+    /// `eval_into` at every target, for every (d, dom) shape and random
+    /// sorted target subsets.
+    #[test]
+    fn eval_positions_matches_eval_into() {
+        let mut s = 0x5EED_2026u64;
+        for &d in [3u32, 5, 7].iter() {
+            for &dom_off in [0u32, 1, 3].iter() {
+                let dom = d + dom_off;
+                let clen = 1usize << d;
+                let c: Vec<K> = (0..clen).map(|_| rand_k(&mut s)).collect();
+                let n = 1usize << dom;
+                let mut full = vec![K::ZERO; n];
+                let mut scratch = vec![K::ZERO; (2 * dom_off as usize + 4) * clen];
+                eval_into(&c, dom, &mut full, &mut scratch);
+                let mut targets: Vec<usize> =
+                    (0..37).map(|_| (splitmix(&mut s) as usize) % n).collect();
+                targets.sort_unstable();
+                targets.dedup();
+                let mut vals = vec![K::ZERO; targets.len()];
+                let mut pscratch = vec![K::ZERO; (2 * dom_off as usize + 4) * clen];
+                eval_positions(&c, dom, &targets, &mut vals, &mut pscratch);
+                for (i, &q) in targets.iter().enumerate() {
+                    assert_eq!(vals[i], full[q], "d={d} dom={dom} q={q}");
+                }
+            }
         }
     }
 
@@ -1265,11 +1545,7 @@ mod tests {
                     let mut one = base[p * n..(p + 1) * n].to_vec();
                     let mut t1 = vec![K::ZERO; n];
                     shift_inplace(&mut one, sh, &mut t1);
-                    assert_eq!(
-                        &got[p * n..(p + 1) * n][..],
-                        &one[..],
-                        "e={e} p={p}"
-                    );
+                    assert_eq!(&got[p * n..(p + 1) * n][..], &one[..], "e={e} p={p}");
                 }
             }
         }
@@ -1392,7 +1668,10 @@ mod tests {
         let mut rk = || {
             s = s.wrapping_add(0x9E3779B97F4A7C15);
             let z = s;
-            K(((z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64 | z.wrapping_mul(0x94D049BB133111EB) as u128)
+            K(
+                ((z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64
+                    | z.wrapping_mul(0x94D049BB133111EB) as u128,
+            )
         };
         for &e in [2u32, 3, 4].iter() {
             for &mu in [6u32, 8, 10].iter() {

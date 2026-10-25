@@ -1,0 +1,102 @@
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-zgsmcnqz/frontend.json
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-zgsmcnqz/frontend.json
+ssh: connect to host 100.98.195.7 port 22: Connection timed out
+beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
+beelink-gate: normal FIFO place reserved on beelink2 only
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: auto chose beelink2 after 0s (beelink1: unreachable; beelink2: host=beelink2 state=free cache=warm slots=5 load=3.62 limit=55.0 host_cpu=3.62 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1792940352.1687126,"some_avg10":3.62,"limit":55.0,"held":false,"reason":"host_psi"} reason=)
+beelink-gate: probe diagnostic host=beelink2 attempt=0 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: gate_id=beelink2-bc6d998de8287235a41b6a519e4c33fb; reconnect with beelink-gate --attach beelink2-bc6d998de8287235a41b6a519e4c33fb
+Running as unit: beelink-gate-beelink2-bc6d998de8287235a41b6a519e4c33fb.service; invocation ID: 807194ce204e45e78304d907348cdd48
+beelink-gate: submitted gate_id=beelink2-bc6d998de8287235a41b6a519e4c33fb
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792940354.7263756,"some_avg10":6.94,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792940355.1609852,"some_avg10":6.94,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792940355.812784,"some_avg10":6.94,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: lock, host slot and admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792940355.812784,"some_avg10":6.94,"limit":55.0,"held":false,"reason":"host_psi"} admitted on beelink2 after 3s gate_id=beelink2-bc6d998de8287235a41b6a519e4c33fb
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792940356.6557927,"some_avg10":6.59,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: fetching 479d9a01e7bae209802bdde5e9c9710c015613cb and 2 tracking branch(es) into /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792940362.823343,"some_avg10":3.74,"limit":55.0,"held":false,"reason":"host_psi"}
+From github.com:tangle-discovery/magnetar-rust
+ * branch            479d9a01e7bae209802bdde5e9c9710c015613cb -> FETCH_HEAD
+   fceb186..479d9a0  runs/magnetar-rust-20261022a/supervised-manager-2330d1b39d6f -> origin/runs/magnetar-rust-20261022a/supervised-manager-2330d1b39d6f
+Warning: you are leaving 3 commits behind, not connected to
+any of your branches:
+
+  68bbe96 verify-scale: chunked Montgomery invert_slice (4 independent chains hide dependent-mul latency; inverses unique -> bit-identical)
+  024fcc8 verify-scale: tape-heavy verify artifacts (stream-copy e12/e20, tapeflood e12/e14/e16; deterministic seed c8b59506; proved+verified on gate 1792935065; same lag21/18/15 structure as fib e20)
+  6386617 verify-scale: 4-accumulator dot in the fused lag kernel (F256-mul latency chains -> independent partials, XOR-commute exact; pinned by lag_fused tests)
+
+If you want to keep them by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 68bbe96
+
+HEAD is now at 479d9a0 acg v2: byteid worktree isolation (env -u CARGO_TARGET_DIR — earlier in-worktree byteids were vacuous) + row-count asserts + base leg-only + failure tails
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: skipping dependency install for this check
+==ACG-S1 build HEAD
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: placement handoff gate_id=beelink2-bc6d998de8287235a41b6a519e4c33fb
+beelink-gate: running bash scripts/attackcommit-gates.sh
+ASSERT-PASS build-head
+==ACG-S2 full cargo test (captured, asserted)
+EVIDENCE cargo-test rc=0 ok_lines=57 bad_lines=0
+ASSERT-PASS cargo-test green
+==ACG-S3 byteid A/B vs 15903c1 (worktree lifecycle)
+ASSERT-PASS worktree-add 15903c1
+ASSERT-PASS base build
+EVIDENCE byteid-base rc=1 rows=51
+byteid rows: 51
+ASSERT-FAIL byteid base (rc=1 rows=51)
+EVIDENCE byteid-head rc=1 rows=51
+byteid rows: 51
+ASSERT-FAIL byteid head (rc=1 rows=51)
+ASSERT-PASS byteid IDENTICAL vs 15903c1
+==ACG-S4 selfcheck (asserted 14/14)
+EVIDENCE selfcheck rc=0 result='PASS=14 FAIL=0 SKIP=0'
+ASSERT-PASS selfcheck 14/14
+==ACG-S5 A/B measurements (readings; outputs retained)
+-- BASE (c934a28) commit-bench leg:
+base bench rc=127
+(no base leg lines; tail:)
+env: ‘/tmp/acg-base/target/release/commit-bench’: No such file or directory
+-- HEAD commit-bench extend+leg:
+cb: ext:mu17            interp    0.017 s  eval    0.159 s  full    0.168 s  |  ns/out-el interp    16.4 eval   151.6 full   160.6 (out=1048576)
+cb: ext:mu19            interp    0.071 s  eval    0.746 s  full    0.794 s  |  ns/out-el interp    17.0 eval   177.7 full   189.3 (out=4194304)
+cb: leg:commit              2.40 s wall  cpu/wall  7.43  streamed=false  root d031262eefac5a3143d6bfd5f8bd7d12c614cbb66183f4491d5d29d678655300
+cb: leg:commit-volume   rows_total 1048576 row_width 64 codeword 1024 MiB (427.01404152190963 per thread-sec total)
+cb: leg:open_rows           0.00 s wall  cpu/wall  0.00  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+cb: leg:commit             11.89 s wall  cpu/wall  7.85  streamed=true  root 97c84481798777cd7739e35fdb0e510bc0f6c7572f85f7317592fb03be52a7a5
+cb: leg:commit-volume   rows_total 4194304 row_width 64 codeword 4096 MiB (344.60868000085736 per thread-sec total)
+cb: leg:open_rows           7.34 s wall  cpu/wall  7.00  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+EVIDENCE e18-root base='UNKNOWN' head='root 97c84481798777cd7739e35fdb0e510bc0f6c7572f85f7317592fb03be52a7a5'
+ASSERT-FAIL e18 root cross-check
+==ACG-S6 worktree cleanup (explicit outcome)
+ASSERT-PASS worktree cleanup verified
+==ACG-RESULT fails=3
+BATTERY-RED
+beelink-gate receipt: sha=479d9a01e7bae209802bdde5e9c9710c015613cb install=no-install command=bash scripts/attackcommit-gates.sh exit=1 duration=544s waited=3s host=beelink2 timed_out=0 watchdog=0 load=10.48 preview=none class=normal cpu_s=1835.8 node=v24.22.1 via node rebuild=none cpu_pressure=3.74 starved=0 cgroup=/beelinkgate.slice/beelinkgate-normal.slice/beelink-gate-beelink2-bc6d998de8287235a41b6a519e4c33fb.service cache=ok sparse=none checkout=warm workers=8 reaped=0 bundle=none host_cpu=3.74 gate_id=beelink2-bc6d998de8287235a41b6a519e4c33fb
+beelink-gate timing: {"admission_wait": {"active_stage": null, "began_at": "2026-10-25T14:59:14.368927+00:00", "boundary": "lock_slot_admitted", "class": "normal", "clock_scope": "one native placement CLOCK_MONOTONIC; UTC is selection context only", "coverage": "complete", "early_remote_s": 0.589413, "exit": 1, "gate_id": "beelink2-bc6d998de8287235a41b6a519e4c33fb", "host": "beelink2", "legacy_local_window_s": 0.940339, "observed_s": 1.529752, "outcome": "admitted", "placed_wait_s": 2, "reason": "", "remote_start_to_lock_slot_admitted_s": 1.529752, "repo": "github.com/tangle-discovery/magnetar-rust", "scope": "elapsed sequential stages include checks/probe and instrumentation overhead; not exclusive causal CPU attribution; carried launcher wait is unattributed", "sha": "479d9a01e7bae209802bdde5e9c9710c015613cb", "source": "native_admission_monotonic", "stages_s": {"capacity_lock": 0.04329, "capacity_writer": 0.0, "checkout_lock": 0.0, "checks": 1.486462, "fifo": 0.0, "host_psi": 0.0, "host_slot": 0.0, "unknown": 0.0}, "tainted": false, "terminal_outcome": "admitted", "terminal_reason": "", "unknown_tail": false, "updated_at": "2026-10-25T15:08:19.608630+00:00"}, "cache_lock_wait_ms": {"cleanup": 0, "precheck": 0}, "cache_prune_work_ms": {"cleanup": 3707, "precheck": 2828}, "cache_size_scans": {"cleanup": 1, "precheck": 1}, "canonical_typecheck_s": null, "capacity_claim_wait_ms": 157, "cleanup_s": 6, "command_s": 527, "fetch_s": 3, "install_s": 0, "pre_command_s": 11, "prerequisite_build_s": null, "tests_s": null, "turbo_cache": {"location_source": "gate_environment", "requested_dir": "/home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust/.git/beelink-gate-turbo/v24.22.1", "runs": [], "source": "turbo_run_summary", "unreadable": 0}, "typecheck_s": null}

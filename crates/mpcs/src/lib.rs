@@ -35,6 +35,7 @@
 
 pub mod bench;
 pub mod commit;
+pub mod commitbench;
 pub mod evalarg;
 pub mod mosaic;
 pub mod params;
