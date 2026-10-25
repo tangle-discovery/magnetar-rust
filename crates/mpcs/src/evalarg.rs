@@ -916,21 +916,76 @@ fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F25
 }
 
 /// In-place batch inversion of a slice (Montgomery trick, one field
-/// inversion): the sequential form of `batch_invert` for cache-resident
-/// per-coset buffers. `scratch` is at least as long as `vals`.
+/// inversion): chunked-serial form of `batch_invert` for cache-resident
+/// per-coset buffers. [verify-scale] The classic two-pass Montgomery
+/// structure chains 2n DEPENDENT multiplications (prefix products), which
+/// on the fleet silicon runs at the ~10.5 ns dependent-mul latency
+/// (~5 us of pure serial latency at olen=256); splitting the slice into
+/// CHUNKS independent Montgomery groups (chunk-total products chained
+/// separately, 3-4 extra dependent muls) hides (CHUNKS-1)/CHUNKS of that
+/// latency behind independent chains. Inverses are unique, so the output
+/// is bit-identical for any chunk count. `scratch` is at least as long as
+/// `vals`.
 pub(crate) fn invert_slice(vals: &mut [K], scratch: &mut [K]) {
+    const CHUNKS: usize = 4;
     let n = vals.len();
     let prods = &mut scratch[..n];
-    let mut run = K::ONE;
-    for (p, &v) in prods.iter_mut().zip(vals.iter()) {
-        *p = run;
-        run = run.mul(v);
+    // Forward pass: per-chunk prefix products into `prods`, chunk totals
+    // chained in `totals` (the only dependent chain across chunks).
+    let mut totals = [K::ONE; CHUNKS];
+    let mut chunk = n / CHUNKS; // last chunk absorbs the remainder
+    if chunk == 0 {
+        chunk = n;
     }
-    let mut runinv = run.inv();
-    for b in (0..n).rev() {
-        let old = vals[b];
-        vals[b] = prods[b].mul(runinv);
-        runinv = runinv.mul(old);
+    let mut start = 0usize;
+    for c in 0..CHUNKS {
+        let end = if c + 1 == CHUNKS {
+            n
+        } else {
+            ((c + 1) * chunk).min(n)
+        };
+        if start >= end {
+            break;
+        }
+        let mut run = K::ONE;
+        for i in start..end {
+            prods[i] = run;
+            run = run.mul(vals[i]);
+        }
+        totals[c] = run;
+        start = end;
+    }
+    // Chain the chunk totals: total_inv for chunk c = (prod of later
+    // chunks)^-1 * ... — computed by one inversion of the grand product
+    // and a short backward chain over CHUNKS elements.
+    let mut grand = K::ONE;
+    for c in 0..CHUNKS {
+        grand = grand.mul(totals[c]);
+    }
+    let mut runinv = grand.inv();
+    let mut chunk_inv = [K::ONE; CHUNKS];
+    for c in (0..CHUNKS).rev() {
+        chunk_inv[c] = runinv;
+        runinv = runinv.mul(totals[c]);
+    }
+    // Backward pass: per-chunk Montgomery walk (independent per chunk).
+    let mut start = 0usize;
+    for c in 0..CHUNKS {
+        let end = if c + 1 == CHUNKS {
+            n
+        } else {
+            ((c + 1) * chunk).min(n)
+        };
+        if start >= end {
+            break;
+        }
+        let mut rinv = chunk_inv[c];
+        for i in (start..end).rev() {
+            let old = vals[i];
+            vals[i] = prods[i].mul(rinv);
+            rinv = rinv.mul(old);
+        }
+        start = end;
     }
 }
 
