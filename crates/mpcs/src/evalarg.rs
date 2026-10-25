@@ -955,18 +955,18 @@ pub(crate) fn invert_slice(vals: &mut [K], scratch: &mut [K]) {
         totals[c] = run;
         start = end;
     }
-    // Chain the chunk totals: total_inv for chunk c = (prod of later
-    // chunks)^-1 * ... — computed by one inversion of the grand product
-    // and a short backward chain over CHUNKS elements.
+    // Chunk offsets: chunk c's Montgomery walk must start at the inverse
+    // of every OTHER chunk's total, (prod_{j != c} T_j)^{-1}, which equals
+    // grand^{-1} * T_c (the T_c factors cancel against grand). One
+    // multiplication per chunk; no cross-chunk chain needed.
     let mut grand = K::ONE;
     for c in 0..CHUNKS {
         grand = grand.mul(totals[c]);
     }
-    let mut runinv = grand.inv();
+    let grand_inv = grand.inv();
     let mut chunk_inv = [K::ONE; CHUNKS];
-    for c in (0..CHUNKS).rev() {
-        chunk_inv[c] = runinv;
-        runinv = runinv.mul(totals[c]);
+    for c in 0..CHUNKS {
+        chunk_inv[c] = grand_inv.mul(totals[c]);
     }
     // Backward pass: per-chunk Montgomery walk (independent per chunk).
     let mut start = 0usize;
