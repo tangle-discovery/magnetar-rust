@@ -1,0 +1,93 @@
+name	kind	elf_bytes	retired	model_output	note
+chaos-101	prove	11380	237	f1fbffff00000000000000010001000000000000f1fbffffffff000000f1fb0000000001000000e7dd072b1c14e83de7dd072b1c14e83d	-
+chaos-102	prove	12740	315	360000000000000100000000abdb0100003600360000360005f391cf504392e105f391cf504392	-
+chaos-103	prove	1504	187	000000000000000048185660a188549c4818	-
+chaos-104	prove	4192	265	d178fc26f5b9143d5f400000000000003bd2f51908f22acc000000000000ffd948c6602d4aebffd948c6602d4a	-
+chaos-105	prove	13220	487	007ce2dfb09ada72b89d2200ae0702000000000000000000ae07020001000000710100000000d28700fa73067c1ad28700fa7306	-
+chaos-106	prove	2924	195	00000000000000000000000000005ceca91fa088549c5cec	-
+chaos-107	prove	13820	398	000000000000003d000000000000000000000052f1690000000000000000000000000052f169000000008649b7680a8c1ffe86	-
+chaos-108	prove	2736	195	f5b9143d00000000f5b9f5feffffff000000007764ec2da28df5a27764	-
+chaos-109	prove	2096	350	ff7803010000003a68b4464144eae23a68b4464144ea	-
+chaos-110	prove	4148	377	0000000000000000000000800c83ed6890d7c0d50c	-
+chaos-111	prove	2456	441	010000f5b9143d5f0000000000000001000091a5030100000004010000002aa126930223cdd62aa126930223cd	-
+chaos-112	prove	1744	248	64257a02000071faffff010001005265494b253279e85265	-
+chaos-113	prove	19624	410	7ef3695dfcff3eded3ba9f1c040104fbfe010000000000000085ea22bfcb60293a85ea	-
+chaos-114	prove	1760	241	007f0277b66886398c7f0277b66886	-
+chaos-115	prove	856	114	2f4a3c020f11dba02f4a3c020f11dba0	-
+chaos-116	prove	1128	198	f5b914f5b90003d7faff3b02000000000000d7ea1756605f77ab63ea1756605f77ab	-
+chaos-117	prove	9948	169	78feffff6d6d8649b7680a8c1f7e86	-
+chaos-118	prove	15140	384	f5b9143d5f401f2a072a0702de00000001000000000000ab010600000000db2cc036ec58f9b8db2cc036ec	-
+chaos-119	prove	2724	353	30f906000000000000000000000171b150c6fe51ae0171b150c6fe	-
+chaos-120	prove	19336	230	7c15eaa9ff5f77ab6315eaa9ff5f77ab63	-
+chaos-121	prove	1764	256	2c175ae05f77ab632c175ae0	-
+chaos-122	prove	2268	353	00000100000000005b050000000000000d9d8ac393a88b490d9d8ac393a88b49	-
+chaos-123	prove	16668	418	000000eeffffffff0000000000633888c5e15d6658633888c5	-
+chaos-124	prove	2360	404	3bd2f51908f22a0000000000000000f5b9143d5f40b6000000010000ffffffffff00000000000009bcfcfabff5612209bcfcfabff561	-
+chaos-125	prove	10196	241	3bd2f51908f22a00a3f7026be2371d81a3f7026b	-
+chaos-126	prove	3768	409	f5b93e0607b2aa044be2379fd600020c07b2814b3dee006c07000000f9ffff752a4d2892dc1ed7752a4d2892	-
+chaos-127	prove	11788	193	000000a4fb0e74601a576aa4	-
+chaos-128	prove	1904	276	d68059ffffdc5e340a0d60c974dc5e340a0d60	-
+chaos-129	prove	10416	149	57cd2384e8fb81d157cd23	-
+chaos-130	prove	1448	281	1f8303d9f54e94f0fd971782594e94f0	-
+chaos-131	prove	1840	174	ef72de81f86c187cef72de	-
+chaos-132	prove	18188	138	3bd23bd2f51908f22accf50000000000aefeffffffffffffc0a5b3ebab1fa088549cb3ebab1fa088549c	-
+chaos-133	prove	20724	364	ff06001bfb91a3111d0268e87da6a311	-
+chaos-134	prove	12160	301	3bd2f51908f8f8ffff0000008413b7c408c5374d84	-
+chaos-135	prove	2208	353	0000000000005155f7c0c85734bb5155f7c0c857	-
+chaos-136	prove	22236	500	0000000000000090ffffffffffff00b30100b3010000000026f2634a20a8c54526f2634a20	-
+chaos-137	prove	2596	255	0000000000000000000c0000000000fc0d4ae05f77ab63fc0d	-
+chaos-138	prove	1840	365	00010000000000000000000000f907017344817df995c25e7344	-
+chaos-139	prove	2268	189	1f8303d90100000000fb908801f70dd533fb	-
+chaos-140	prove	12864	251	aa044be2376639a3f96bdf602766	-
+nh-spin	nonhalt	124	-	-	clean-reject expected (budget cap)
+nh-emit-spin	nonhalt	140	-	-	clean-reject expected (budget cap)
+nh-loop	nonhalt	136	-	-	clean-reject expected (budget cap)
+nh-jalr-spin	nonhalt	144	-	-	clean-reject expected (budget cap)
+mal-trunc-0	reject-file	0	-	-	truncated to 0 of 132 bytes
+mal-trunc-4	reject-file	4	-	-	truncated to 4 of 132 bytes
+mal-trunc-32	reject-file	32	-	-	truncated to 32 of 132 bytes
+mal-trunc-52	reject-file	52	-	-	truncated to 52 of 132 bytes
+mal-trunc-63	reject-file	63	-	-	truncated to 63 of 132 bytes
+mal-trunc-64	reject-file	64	-	-	truncated to 64 of 132 bytes
+mal-trunc-80	reject-file	80	-	-	truncated to 80 of 132 bytes
+mal-trunc-131	reject-file	131	-	-	truncated to 131 of 132 bytes
+mal-badmagic	reject-file	132	-	-	no ELF magic
+mal-elf32	reject-file	132	-	-	ELFCLASS32
+mal-etdyn	reject-file	132	-	-	ET_DYN not ET_EXEC
+mal-machine242	reject-file	132	-	-	e_machine 242 (not 243)
+mal-flags1	reject-file	132	-	-	nonzero e_flags
+mal-phnum0	reject-file	132	-	-	zero program headers
+mal-phoff-oob	reject-file	132	-	-	e_phoff far past EOF
+mal-phentsize0	reject-file	132	-	-	e_phentsize 0
+mal-entry-huge	reject-file	132	-	-	e_entry at 2^40
+mal-filesz-huge	reject-file	132	-	-	p_filesz 2^30 past EOF
+mal-memsz-huge	reject-file	132	-	-	p_memsz ~2^48
+mal-align3	reject-file	132	-	-	p_align 3 (non pow2)
+mal-phnum64-lie	reject-file	132	-	-	e_phnum 64, file holds 1
+mal-overlap-segs	reject-file	188	-	-	two PT_LOADs overlapping in memsz
+mal-offset-oob	reject-file	132	-	-	p_offset 2^28 past EOF
+mal-entry-in-dseg	reject-file	132	-	-	e_entry inside the D segment
+mal-entry-at-xend	reject-file	132	-	-	e_entry == X segment end
+mal-load-size0	reject-file	132	-	-	PT_LOAD with filesz=memsz=0
+mal-xseg-nox	reject-file	132	-	-	executed segment lacks PF_X
+mal-zero-1mib	reject-file	1048576	-	-	1 MiB of zeros
+mal-text	reject-file	26	-	-	non-ELF text file
+mal-empty	reject-file	0	-	-	empty file
+flt-mis-ld-5	fault	264	-	-	misaligned LD at +5
+flt-mis-sd	fault	264	-	-	misaligned SD at +1
+flt-store-x	fault	260	-	-	SW into the X segment
+flt-jalr-mis	fault	264	-	-	JALR to pc%4==2
+flt-branch-unaligned	fault	256	-	-	BEQ to pc+6 (odd-word)
+flt-ecall-a7-bad	fault	260	-	-	ECALL with undocumented a7
+flt-ecall3-len0	fault	264	-	-	ECALL 3 with len 0
+flt-ecall3-len9	fault	264	-	-	ECALL 3 with len 9
+flt-ecall93-bad	fault	264	-	-	ECALL 93 with a0=7
+flt-ebreak	fault	256	-	-	EBREAK
+flt-badword	fault	256	-	-	undecodable word
+flt-mul	fault	256	-	-	M-ext MUL executed
+prv-ld-negaddr	prove	140	5		LD at 0xFFFFFFFFFFFFF000 — legal (window-wrap), proves
+flt-jal-back-below	fault	256	-	-	JAL to entry-8 (fetch below the X segment)
+flt-ecall2-hugeoff	fault	264	-	-	ECALL 2 with offset ~0xFFFFF000 (input window is 32 B)
+flt-pad-entry	fault	184	-	-	entry executes the PAD row
+flt-pad-jump	fault	184	-	-	live JAL into trailing zero pad
+flt-fetch-oob	fault	152	-	-	runs off the X segment end
