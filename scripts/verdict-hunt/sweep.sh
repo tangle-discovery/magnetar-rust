@@ -63,10 +63,10 @@ while IFS=$'\t' read -r name kind bytes retired modelout note; do
     nonhalt)   PT=${NONHALT_TIMEOUT_S:-1800} ;;
     prove)     PT=300 ;;
   esac
-  read -r wall rss prc < <(timeout $PT python3 "$ROOT/scripts/peak_rss.py" env MAGNETAR_THREADS=4 \
+  timeout $PT python3 "$ROOT/scripts/peak_rss.py" env MAGNETAR_THREADS=4 \
       "$BIN/magnetar-prove" --program "$elf" --input "$W/seed.bin" --cycles 4096 \
-      --proof "$W/p.bin" --public "$W/pub.json" >"$W/pr.log" 2>&1 \
-    | awk '/^WALL_MS/{w=$2}/^PEAK_RSS_BYTES/{r=$2}/^EXIT/{e=$2}END{printf "%.1f %.1f %d", w/1000, r/1048576, e}')
+      --proof "$W/p.bin" --public "$W/pub.json" >"$W/rss.txt" 2>"$W/pr.log"
+  read -r wall rss prc < <(awk '/^WALL_MS/{w=$2}/^PEAK_RSS_BYTES/{r=$2}/^EXIT/{e=$2}END{printf "%.1f %.1f %d", w/1000, r/1048576, e}' "$W/rss.txt")
   [ -n "${prc:-}" ] || { wall=0; rss=0; prc=124; }
   pcls=$(classify_rc $prc "$W/pr.log")
   pv="$pcls($prc)"

@@ -76,10 +76,11 @@ EOF
   [ "$IN" = "yes" ] || { echo "e$K calibration FAILED (retired $RET)"; continue; }
 
   env MAGNETAR_THREADS=4 "$BIN/magnetar-preprocess" --program "$elf" --vk "$W/vk.bin" >/dev/null
-  read -r wall rss prc < <(timeout $PTIME python3 scripts/peak_rss.py env MAGNETAR_THREADS=4 \
+  timeout $PTIME python3 scripts/peak_rss.py env MAGNETAR_THREADS=4 \
       "$BIN/magnetar-prove" --program "$elf" --input "$W/seed.bin" \
-      --cycles $((1 << K)) --proof "$W/p.bin" --public "$W/pub.json" >"$W/pr.log" 2>&1 \
-    | awk '/^WALL_MS/{w=$2}/^PEAK_RSS_BYTES/{r=$2}/^EXIT/{e=$2}END{printf "%.1f %.1f %d", w/1000, r/1048576, e}')
+      --cycles $((1 << K)) --proof "$W/p.bin" --public "$W/pub.json" >"$W/rss.txt" 2>"$W/pr.log"
+  read -r wall rss prc < <(awk '/^WALL_MS/{w=$2}/^PEAK_RSS_BYTES/{r=$2}/^EXIT/{e=$2}END{printf "%.1f %.1f %d", w/1000, r/1048576, e}' "$W/rss.txt")
+  [ -n "${prc:-}" ] || { wall=0; rss=0; prc=124; }
   PB=$(stat -c%s "$W/p.bin" 2>/dev/null || echo 0)
   t0=$(date +%s.%N)
   VRC=skip
