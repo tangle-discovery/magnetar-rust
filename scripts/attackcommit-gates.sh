@@ -30,10 +30,18 @@ echo "==ACG-S3 byteid A/B vs $MAIN_REF (worktree lifecycle)"
 git worktree remove "$WT" >/dev/null 2>&1 || git worktree prune >/dev/null 2>&1 || true
 if git worktree add "$WT" "$MAIN_REF" >/tmp/acg-wt.log 2>&1; then note_pass "worktree-add $MAIN_REF"; else cat /tmp/acg-wt.log; note_fail "worktree-add $MAIN_REF"; fi
 if (cd "$WT" && CARGO_TARGET_DIR=$PWD/target cargo build --release --offline --locked >/tmp/acg-base-build.log 2>&1); then note_pass "base build"; else tail -5 /tmp/acg-base-build.log; note_fail "base build"; fi
-BIDB=1; (cd "$WT" && bash scripts/byteid.sh /tmp/acg-byteid-base.sha >/tmp/acg-byteid-base.log 2>&1) || BIDB=$?
-[ "$BIDB" = 0 ] && note_pass "byteid base rc=0" || note_fail "byteid base rc=0 (rc=$BIDB)"
-BIDN=1; bash scripts/byteid.sh /tmp/acg-byteid-new.sha >/tmp/acg-byteid-new.log 2>&1 || BIDN=$?
-[ "$BIDN" = 0 ] && note_pass "byteid head rc=0" || note_fail "byteid head rc=0 (rc=$BIDN)"
+# NOTE (audit finding 2): byteid.sh resolves BIN from CARGO_TARGET_DIR if
+# set — the base side MUST run with the OUTER env var UNSET so it uses the
+# worktree's own target/release (all earlier in-worktree byteids inherited
+# the outer var and were therefore VACUOUS — see 03-audit-hardening.md).
+BIDB=1; (cd "$WT" && env -u CARGO_TARGET_DIR bash scripts/byteid.sh /tmp/acg-byteid-base.sha) >/tmp/acg-byteid-base.log 2>&1 || BIDB=$?
+BIDB_ROWS=$(grep -c '^[0-9a-f]' /tmp/acg-byteid-base.sha); BIDB_ROWS=${BIDB_ROWS:-0}
+echo "EVIDENCE byteid-base rc=$BIDB rows=$BIDB_ROWS"
+if [ "$BIDB" = 0 ] && [ "$BIDB_ROWS" -ge 50 ]; then note_pass "byteid base rc=0 rows>=50"; else tail -6 /tmp/acg-byteid-base.log || true; note_fail "byteid base (rc=$BIDB rows=$BIDB_ROWS)"; fi
+BIDN=1; env CARGO_TARGET_DIR="$PWD/target" bash scripts/byteid.sh /tmp/acg-byteid-new.sha >/tmp/acg-byteid-new.log 2>&1 || BIDN=$?
+BIDN_ROWS=$(grep -c '^[0-9a-f]' /tmp/acg-byteid-new.sha); BIDN_ROWS=${BIDN_ROWS:-0}
+echo "EVIDENCE byteid-head rc=$BIDN rows=$BIDN_ROWS"
+if [ "$BIDN" = 0 ] && [ "$BIDN_ROWS" -ge 50 ]; then note_pass "byteid head rc=0 rows>=50"; else tail -6 /tmp/acg-byteid-new.log || true; note_fail "byteid head (rc=$BIDN rows=$BIDN_ROWS)"; fi
 if diff /tmp/acg-byteid-base.sha /tmp/acg-byteid-new.sha >/tmp/acg-byteid.diff 2>&1; then
   note_pass "byteid IDENTICAL vs $MAIN_REF"
 else
@@ -48,9 +56,9 @@ echo "EVIDENCE selfcheck rc=$SC_RC result='$SC_RESULT'"
 if [ "$SC_RC" = 0 ] && echo "$SC_RESULT" | grep -q 'PASS=14 FAIL=0'; then note_pass "selfcheck 14/14"; else note_fail "selfcheck 14/14"; fi
 
 echo "==ACG-S5 A/B measurements (readings; outputs retained)"
-echo "-- BASE ($BASE_REF) commit-bench extend+leg:"
-(cd "$WT" && env MAGNETAR_TIMING=1 "$WT/target/release/commit-bench" --extend --leg) >/tmp/acg-base-bench.log 2>&1 || echo "base bench rc=$?"
-grep -E '^cb: (ext|leg:(commit|open))' /tmp/acg-base-bench.log || echo "(no base lines)"
+echo "-- BASE ($BASE_REF) commit-bench leg:"
+(cd "$WT" && env MAGNETAR_TIMING=1 "$WT/target/release/commit-bench" --leg) >/tmp/acg-base-bench.log 2>&1 || echo "base bench rc=$?"
+grep -E '^cb: leg:(commit|open)' /tmp/acg-base-bench.log || { echo "(no base leg lines; tail:)"; tail -8 /tmp/acg-base-bench.log || true; }
 echo "-- HEAD commit-bench extend+leg:"
 env MAGNETAR_TIMING=1 "$T/commit-bench" --extend --leg >/tmp/acg-head-bench.log 2>&1 || echo "head bench rc=$?"
 grep -E '^cb: (ext|leg:(commit|open))' /tmp/acg-head-bench.log || echo "(no head lines)"
