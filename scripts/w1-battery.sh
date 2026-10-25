@@ -22,8 +22,10 @@ echo "==W1-S4 base worktree ($BASE_REF, pre-W1): byteid + e18 stage walls"
 git worktree add /tmp/w1-base-wt "$BASE_REF" >/dev/null 2>&1; echo "RC_wt=$?"
 (cd /tmp/w1-base-wt && export CARGO_TARGET_DIR=$PWD/target
  cargo build --release --offline --locked >/dev/null 2>&1; echo "RC_base_build=$?"
- bash scripts/byteid.sh /tmp/w1-byteid-base.sha >/dev/null 2>&1; echo "RC_byteid_base=$?"
- QUIET_MAX_S=900 bash scripts/sumcheck-baseline.sh --points "18" --tag w1-base 2>&1 | grep -E "^\[c3-timing\] +(vs:outer|pcs:batch|prove_vs)|^RUSAGE_|PBATCH geom|verify OK")
+ bash scripts/byteid.sh /tmp/w1-byteid-base.sha >/dev/null 2>&1; echo "RC_byteid_base=$?")
+(cd /tmp/w1-base-wt && export CARGO_TARGET_DIR=$PWD/target
+ cp "$OLDPWD/scripts/sumcheck-baseline.sh" scripts/ 2>/dev/null
+ bash scripts/sumcheck-baseline.sh --points "18" --tag w1-base 2>&1 | grep -E "^\[c3-timing\] +(vs:outer|pcs:batch|prove_vs)|^RUSAGE_|PBATCH geom|verify OK")
 
 echo "==W1-S4b byteid A/B ($BASE_REF vs HEAD)"
 bash scripts/byteid.sh /tmp/w1-byteid-new.sha >/dev/null 2>&1; echo "RC_byteid_new=$?"
