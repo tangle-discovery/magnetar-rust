@@ -7,7 +7,9 @@
 #   MAGNETAR_TIMING=1        [c3-timing] stage walls (pcs:batch, vs:outer, ...)
 #   MAGNETAR_VSR=1           [vsr] per-round vs:outer walls (instance/row/level)
 #   MAGNETAR_ROUND_TIMING=1  [mpcs-round] per-round pcs:batch walls (bw:rK)
-#   MAGNETAR_MOSAIC_DEBUG=1  PBATCH geometry (l, comps, claims, claim_weight)
+#   MAGNETAR_MOSAIC_DEBUG=1  PBATCH geometry (l, comps, claims, claim_weight;
+#                            =2 additionally runs the heavy DUP-DIAG/STAGECLAIMVAL
+#                            MLE scans — minutes at scale, do not use for timing)
 #   MAGNETAR_RSS=1           VmRSS/VmHWM at stage boundaries
 #
 # Each prove runs under a getrusage wrapper (wall + CPU-seconds + VmHWM),

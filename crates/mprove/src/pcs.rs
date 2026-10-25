@@ -415,7 +415,12 @@ pub fn prove_pcs(
     // commit + batch + ringswitch + open like the old borrow did.
     drop(w_bits);
     let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
-    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+    // [attack-sumcheck] heavy diagnostics (unpack G + MLE-eval whole
+    // component tables for DUP-DIAG/STAGECLAIMVAL — minutes at scale, they
+    // polluted the pcs:build_g stage wall) moved behind =2; =1 keeps the
+    // cheap PBATCH/GDBG geometry prints only.
+    let deep_dbg = std::env::var("MAGNETAR_MOSAIC_DEBUG").as_deref() == Ok("2");
+    if deep_dbg {
         // [scale-memory] debug-only byte views (unpacked from the packed G);
         // duplicate (code, rlen) pairs make code-based claim mapping ambiguous
         let dbg_bytes = mpcs::ringswitch::unpack_bits(&g);
@@ -445,7 +450,7 @@ pub fn prove_pcs(
     debug_assert_eq!(codes, codes2);
     let mut claims: Vec<(usize, Vec<F256>, F256)> =
         vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
-    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+    if deep_dbg {
         // [scale-memory] debug-only byte views (unpacked from the packed G)
         let dbg_bytes = mpcs::ringswitch::unpack_bits(&g);
         let comps: Vec<Vec<u8>> = (0..ml.n_components())
