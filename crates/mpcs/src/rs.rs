@@ -487,6 +487,110 @@ pub(crate) fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {
     eval_into(buf_cc, dom - 1, hi, rest);
 }
 
+/// [commit-rate K4] Evaluate P (coefficients `c`, len 2^d, d <= dom) at
+/// ONLY the target domain points {point(dom, q) : q in `targets`}: a pruned
+/// descent of `eval_into` with identical values on the live paths (dead
+/// subtrees are never computed, and a target's value depends only on its
+/// own path). `targets` must be sorted ascending and deduped, every
+/// q < 2^dom; `vals[i]` receives P(point(dom, targets[i])). `scratch` uses
+/// the same `(2*(dom - d) + 4) * c.len()` budget as `eval_into`.
+///
+/// Cost shape (why this exists): the open leg's virtual rows currently run
+/// a FULL rate-1/8 extension per column to answer 149 queries. This walk
+/// keeps the head levels that contain targets and prunes everything else:
+/// at mu=19/dom=22 with 149 spread targets the model is ~2.2x fewer muls
+/// than the full eval, and every kernel win (K1/K2) applies underneath.
+pub(crate) fn eval_positions(
+    c: &[K],
+    dom: u32,
+    targets: &[usize],
+    vals: &mut [K],
+    scratch: &mut [K],
+) {
+    debug_assert!(c.len().is_power_of_two());
+    let d = c.len().trailing_zeros();
+    debug_assert!(d <= dom);
+    debug_assert_eq!(vals.len(), targets.len());
+    // Split targets by bit (dom-1): lo keeps it 0, hi (with the bit) maps
+    // to child index q - 2^(dom-1). Sorted input => a partition point.
+    let half = 1usize << (dom - 1);
+    let pp = targets.partition_point(|&q| q < half);
+    let (lo_t, hi_t) = targets.split_at(pp);
+    let lo_v = &mut vals[..pp];
+    let hi_v = &mut vals[pp..];
+    if c.len() == 1 {
+        lo_v.fill(c[0]);
+        hi_v.fill(c[0]);
+        return;
+    }
+    if c.len() == 2 {
+        // P = c0 + c1*X: one point product per target.
+        if dom <= 27 {
+            let pts = pts_cached(dom);
+            for (i, &q) in lo_t.iter().enumerate() {
+                lo_v[i] = c[0].add(c[1].mul(pts[q]));
+            }
+            for (i, &q) in hi_t.iter().enumerate() {
+                hi_v[i] = c[0].add(c[1].mul(pts[q]));
+            }
+        } else {
+            for (i, &q) in lo_t.iter().enumerate() {
+                lo_v[i] = c[0].add(c[1].mul(tower::point(dom, q as u64)));
+            }
+            for (i, &q) in hi_t.iter().enumerate() {
+                hi_v[i] = c[0].add(c[1].mul(tower::point(dom, q as u64)));
+            }
+        }
+        return;
+    }
+    if d < dom {
+        // Pure domain split: the coset half evaluates the Taylor shift of
+        // the SAME poly by tau(dom-1).
+        let m = c.len();
+        let (shifted, rest) = scratch.split_at_mut(m);
+        let (stmp, rest) = rest.split_at_mut(m);
+        shifted.copy_from_slice(c);
+        shift_inplace(shifted, tower::tau(dom - 1), stmp);
+        let hi_mapped: Vec<usize> = hi_t.iter().map(|&q| q - half).collect();
+        if !lo_t.is_empty() {
+            eval_positions(c, dom - 1, lo_t, lo_v, rest);
+        }
+        if !hi_t.is_empty() {
+            eval_positions(shifted, dom - 1, &hi_mapped, hi_v, rest);
+        }
+        return;
+    }
+    // d == dom: g-split descent (same node structure as eval_into).
+    let tau = tower::tau(dom - 1);
+    let (gtv, _) = gtau_tables()[dom as usize - 1];
+    let m = c.len();
+    let (buf_a, rest) = scratch.split_at_mut(m / 2);
+    let (buf_b, rest) = rest.split_at_mut(m / 2);
+    let (buf_cc, rest) = rest.split_at_mut(m / 2);
+    let (stmp, rest) = rest.split_at_mut(m / 2);
+    divide_g_into(c, buf_a, buf_b);
+    if gtv.0.is_power_of_two() {
+        let e = gtv.0.trailing_zeros() as u32;
+        for (cc, (aa, bb)) in buf_cc.iter_mut().zip(buf_a.iter().zip(buf_b.iter())) {
+            *cc = *aa + bb.mul_pow_x(e);
+        }
+    } else {
+        for (cc, bb) in buf_cc.iter_mut().zip(buf_b.iter()) {
+            *cc = gtv.mul(*bb);
+        }
+        for (cc, aa) in buf_cc.iter_mut().zip(buf_a.iter()) {
+            *cc = *cc + *aa;
+        }
+    }
+    shift_inplace(buf_cc, tau, stmp);
+    if !lo_t.is_empty() {
+        eval_positions(buf_a, dom - 1, lo_t, lo_v, rest);
+    }
+    if !hi_t.is_empty() {
+        eval_positions(buf_cc, dom - 1, hi_t, hi_v, rest);
+    }
+}
+
 /// [verify-time] THREE-polynomial additive-FFT eval over the COSET
 /// `coset + V_dom`, interleaved: `c` holds [P0 | P1 | P2] (each of 2^d <=
 /// 2^dom coefficients, immutable), writing each poly's 2^dom values into
@@ -1380,6 +1484,35 @@ mod tests {
                 let mut tmp = vec![K::ZERO; n];
                 shift_inplace_rec(&mut want, sh, &mut tmp);
                 assert_eq!(got, want, "e={e} sh={sh:032x}");
+            }
+        }
+    }
+
+    /// [commit-rate K4] The pruned target-set descent equals the full
+    /// `eval_into` at every target, for every (d, dom) shape and random
+    /// sorted target subsets.
+    #[test]
+    fn eval_positions_matches_eval_into() {
+        let mut s = 0x5EED_2026u64;
+        for &d in [3u32, 5, 7].iter() {
+            for &dom_off in [0u32, 1, 3].iter() {
+                let dom = d + dom_off;
+                let clen = 1usize << d;
+                let c: Vec<K> = (0..clen).map(|_| rand_k(&mut s)).collect();
+                let n = 1usize << dom;
+                let mut full = vec![K::ZERO; n];
+                let mut scratch = vec![K::ZERO; (2 * dom_off as usize + 4) * clen];
+                eval_into(&c, dom, &mut full, &mut scratch);
+                let mut targets: Vec<usize> =
+                    (0..37).map(|_| (splitmix(&mut s) as usize) % n).collect();
+                targets.sort_unstable();
+                targets.dedup();
+                let mut vals = vec![K::ZERO; targets.len()];
+                let mut pscratch = vec![K::ZERO; (2 * dom_off as usize + 4) * clen];
+                eval_positions(&c, dom, &targets, &mut vals, &mut pscratch);
+                for (i, &q) in targets.iter().enumerate() {
+                    assert_eq!(vals[i], full[q], "d={d} dom={dom} q={q}");
+                }
             }
         }
     }

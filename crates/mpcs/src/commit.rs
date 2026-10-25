@@ -75,7 +75,11 @@ fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
     let mut idx = index;
     for level in &levels[..levels.len() - 1] {
         let sib = if idx % 2 == 0 {
-            if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
+            if idx + 1 < level.len() {
+                level[idx + 1]
+            } else {
+                level[idx]
+            }
         } else {
             level[idx - 1]
         };
@@ -123,7 +127,11 @@ pub(crate) fn batch_round_t0() -> Option<std::time::Instant> {
 
 pub(crate) fn batch_round_mark(t0: &Option<std::time::Instant>, label: &str) {
     if let Some(t0) = t0 {
-        eprintln!("[mpcs-round] {:>10} {:>9.3} s", label, t0.elapsed().as_secs_f64());
+        eprintln!(
+            "[mpcs-round] {:>10} {:>9.3} s",
+            label,
+            t0.elapsed().as_secs_f64()
+        );
     }
 }
 
@@ -328,7 +336,10 @@ impl LigeritoParams {
             if self.dims[i].0 + self.dims[i].1 != self.dims[i - 1].0 {
                 return Err(format!(
                     "dims[{i}] must sum to dims[{}].0 (got {}+{} != {})",
-                    i - 1, self.dims[i].0, self.dims[i].1, self.dims[i - 1].0
+                    i - 1,
+                    self.dims[i].0,
+                    self.dims[i].1,
+                    self.dims[i - 1].0
                 ));
             }
             if self.dims[i].1 == 0 {
@@ -460,7 +471,11 @@ impl EncodedMatrix {
         );
         let sib_at = |level: &[[u8; 32]], idx: usize| -> [u8; 32] {
             if idx % 2 == 0 {
-                if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
+                if idx + 1 < level.len() {
+                    level[idx + 1]
+                } else {
+                    level[idx]
+                }
             } else {
                 level[idx - 1]
             }
@@ -496,12 +511,14 @@ impl EncodedMatrix {
             .collect()
     }
 
-    /// [scale-memory] rows of a virtual matrix: ONE re-extend pass over the
-    /// columns of the committed table (stride gather + rs_extend into a
-    /// per-thread codeword buffer, budget-capped thread count), scattering
-    /// the queried positions into row-major rows. Deterministic: the
-    /// extension is a pure function of the column, so every recomputed
-    /// value equals the materialized codeword entry bit for bit.
+    /// [scale-memory] rows of a virtual matrix: ONE pass over the columns
+    /// of the committed table, answering ONLY the queried positions —
+    /// [commit-rate K4] interp once per column, then `eval_positions`, a
+    /// pruned descent that never evaluates dead subtrees (the old path ran
+    /// a FULL second rate-1/8 extension per column to harvest 149 rows;
+    /// identical values by the same tree, pinned by
+    /// `eval_positions_matches_eval_into` + `streaming_encode_matches_
+    /// materialized`). Threads own COLUMN ranges (deterministic scatter).
     fn virtual_rows(&self, T: &[K], queries: &[usize]) -> Vec<Vec<K>> {
         let n_cols = 1usize << self.nu;
         let col_len = 1usize << self.mu;
@@ -512,66 +529,62 @@ impl EncodedMatrix {
             "query out of range"
         );
         let mut out = vec![vec![K::ZERO; n_cols]; queries.len()];
-        let rows_total = self.rows_total;
-        // [scale-memory wall] outer x inner split, same policy as the
-        // streaming encode's wave: outer column threads, each extending
-        // with parallel-leaf eval threads; (outer x inner) under the thread
-        // budget and the whole set under the wave memory budget.
-        // [DIET#10] honest per-thread footprint (was rows_total + 3n):
-        // codeword rows_total + col 1n + interp 1n + interp-scratch 2n +
-        // eval-scratch (2*lir+4)n = rows_total + (8 + 2*lir)*n K.
-        let per_col_k = rows_total + (8 + 2 * lir as usize) * col_len;
-        let per_leaf_thread_k = 6 * col_len;
+        // Sorted/deduped target set + per-occurrence index into it.
+        let mut qtgt: Vec<usize> = queries.to_vec();
+        qtgt.sort_unstable();
+        qtgt.dedup();
+        let qidx: Vec<usize> = queries
+            .iter()
+            .map(|&q| {
+                qtgt.binary_search(&q)
+                    .expect("every query is in the target set")
+            })
+            .collect();
+        // Per-column footprint: gather n + interp (n + 2n) +
+        // eval_positions scratch (2*lir+4)n — the per-thread codeword
+        // buffer (rows_total) is GONE (K4 evaluates only the targets).
+        let per_col_k = (8 + 2 * lir as usize) * col_len;
         let t = auto_threads();
         let budget_k = enc_wave_budget() / 16;
-        let mut outer = 4usize;
-        let mut inner = 1usize;
-        'outer: for &w_try in [32usize, 16, 8, 4].iter() {
-            let w = w_try.min(n_cols);
-            let i_try = (t / w).max(1).min(8);
-            for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
-                let mem_k = w * per_col_k + w * i * per_leaf_thread_k;
-                if mem_k <= budget_k {
-                    outer = w;
-                    inner = i;
-                    break 'outer;
-                }
-            }
+        let mut threads = t.min(n_cols).max(1);
+        while threads > 1 && threads * per_col_k > budget_k {
+            threads /= 2;
         }
-        let threads = outer.min(n_cols).max(1);
         let chunk_cols = n_cols.div_ceil(threads);
-        // Threads own COLUMN ranges (each re-extends its columns once) and
-        // report (row t, column c, value) findings; the scatter into the
-        // row-major rows is sequential over disjoint positions.
+        let dom = self.mu + lir;
         let mut found: Vec<Vec<(usize, usize, K)>> = vec![Vec::new(); threads];
         {
             let found_slice = &mut found[..];
+            let qtgt = &qtgt[..];
+            let qidx = &qidx[..];
             std::thread::scope(|scope| {
                 let mut handles = Vec::new();
-                for (t, slot) in found_slice.iter_mut().enumerate() {
-                    let c0 = t * chunk_cols;
-                    let c1 = ((t + 1) * chunk_cols).min(n_cols);
+                for (w, slot) in found_slice.iter_mut().enumerate() {
+                    let c0 = w * chunk_cols;
+                    let c1 = ((w + 1) * chunk_cols).min(n_cols);
+                    if c0 >= c1 {
+                        continue;
+                    }
                     handles.push(scope.spawn(move || {
                         let mut interp_buf = vec![K::ZERO; col_len];
                         let mut interp_scratch = vec![K::ZERO; 2 * col_len];
                         let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * col_len];
+                        let mut qvals = vec![K::ZERO; qtgt.len()];
                         let mut col = vec![K::ZERO; col_len];
-                        let mut cw = vec![K::ZERO; rows_total];
                         for c in c0..c1 {
                             for (r, dst) in col.iter_mut().enumerate() {
                                 *dst = T[r * n_cols + c];
                             }
-                            crate::rs::rs_extend_rate_into_par(
-                                &col,
-                                lir,
-                                &mut cw,
-                                &mut interp_buf,
-                                &mut interp_scratch,
+                            crate::rs::interp_into(&col, &mut interp_buf, &mut interp_scratch);
+                            crate::rs::eval_positions(
+                                &interp_buf,
+                                dom,
+                                qtgt,
+                                &mut qvals,
                                 &mut eval_scratch,
-                                inner,
                             );
-                            for (tq, &q) in queries.iter().enumerate() {
-                                slot.push((tq, c, cw[q]));
+                            for (tq, &qi) in qidx.iter().enumerate() {
+                                slot.push((tq, c, qvals[qi]));
                             }
                         }
                     }));
@@ -660,7 +673,10 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     let col_len = 1usize << mu;
     let rows_total = (1usize << log_inv_rate) << mu;
     assert_eq!(T.len(), n_cols * col_len, "table length must be 2^(mu+nu)");
-    assert!(n_cols % 4 == 0, "streaming encode needs 4-divisible column counts");
+    assert!(
+        n_cols % 4 == 0,
+        "streaming encode needs 4-divisible column counts"
+    );
     let n_groups = n_cols / 4;
     batch_rmark(&format!("enc:m{mu}n{nu}:stream-enter"));
     // Per-leaf midstates, parallel-init with each leaf's index prefix.
@@ -754,16 +770,11 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
             let car = &mut carousel;
             let scr = &mut scratch;
             std::thread::scope(|scope| {
-                for (off, (cv, sv)) in car
-                    .iter_mut()
-                    .zip(scr.iter_mut())
-                    .enumerate()
-                {
+                for (off, (cv, sv)) in car.iter_mut().zip(scr.iter_mut()).enumerate() {
                     let c = wv * wave + off;
                     scope.spawn(move || {
                         let out = &mut cv[..];
-                        let (col, ib, is, es) =
-                            (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
+                        let (col, ib, is, es) = (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
                         for (r, dst) in col.iter_mut().enumerate() {
                             *dst = T[r * n_cols + c];
                         }
@@ -1127,7 +1138,9 @@ mod tests {
 
     #[test]
     fn commit_deterministic_across_thread_counts() {
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut s = 4u64;
         let (mu, nu) = (4u32, 4u32);
         let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
@@ -1183,8 +1196,12 @@ mod tests {
 
     #[test]
     fn params_validation() {
-        assert!(LigeritoParams::new(vec![(4, 3), (2, 2)], 4).validate().is_ok());
-        assert!(LigeritoParams::new(vec![(4, 3), (3, 2)], 4).validate().is_err());
+        assert!(LigeritoParams::new(vec![(4, 3), (2, 2)], 4)
+            .validate()
+            .is_ok());
+        assert!(LigeritoParams::new(vec![(4, 3), (3, 2)], 4)
+            .validate()
+            .is_err());
         assert!(LigeritoParams::new(vec![], 4).validate().is_err());
         assert!(LigeritoParams::new(vec![(4, 3)], 0).validate().is_err());
         let mut p = LigeritoParams::new(vec![(4, 3)], 4);
@@ -1225,8 +1242,14 @@ mod tests {
                     .iter()
                     .flat_map(|k| k.canonical_bytes().to_vec())
                     .collect();
-                assert!(verify_row(&m0.root(), q, &rb, &o0[t].1), "verify {q} at ({mu},{nu})");
-                assert!(verify_row(&m1.root(), q, &rb, &o1[t].1), "stream verify {q}");
+                assert!(
+                    verify_row(&m0.root(), q, &rb, &o0[t].1),
+                    "verify {q} at ({mu},{nu})"
+                );
+                assert!(
+                    verify_row(&m1.root(), q, &rb, &o1[t].1),
+                    "stream verify {q}"
+                );
             }
         }
     }
