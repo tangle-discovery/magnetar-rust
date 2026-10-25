@@ -519,8 +519,8 @@ impl EncodedMatrix {
         // budget and the whole set under the wave memory budget.
         // [DIET#10] honest per-thread footprint (was rows_total + 3n):
         // codeword rows_total + col 1n + interp 1n + interp-scratch 2n +
-        // eval-scratch (2*lir+4)n = rows_total + (8 + 2*lir)*n K.
-        let per_col_k = rows_total + (8 + 2 * lir as usize) * col_len;
+        // eval-scratch 4n (DIET#16) = rows_total + 8n K.
+        let per_col_k = rows_total + 8 * col_len;
         let per_leaf_thread_k = 6 * col_len;
         let t = auto_threads();
         let budget_k = enc_wave_budget() / 16;
@@ -554,7 +554,8 @@ impl EncodedMatrix {
                     handles.push(scope.spawn(move || {
                         let mut interp_buf = vec![K::ZERO; col_len];
                         let mut interp_scratch = vec![K::ZERO; 2 * col_len];
-                        let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * col_len];
+                        // [DIET#16] 4n eval scratch (rs_extend_rate_into_par's leaf loop)
+                        let mut eval_scratch = vec![K::ZERO; 4 * col_len];
                         let mut col = vec![K::ZERO; col_len];
                         let mut cw = vec![K::ZERO; rows_total];
                         for c in c0..c1 {
@@ -687,10 +688,10 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     // diet had dropped eval_subspace's parallelism).
     // [DIET#10] honest per-extender footprint: carousel rows_total K
     // (codeword) + the scratch tuple (col 1n + interp 1n + interp-scratch
-    // 2n + eval-scratch (2*lir+4)n) = rows_total + (8 + 2*lir)*n K. The
-    // old model counted rows_total + 3n and missed the scratch tuple
-    // entirely, so the budget check over-admitted columns.
-    let per_col_k = rows_total + (8 + 2 * log_inv_rate as usize) * col_len;
+    // 2n + eval-scratch 4n after DIET#16's 8-leaf sequential path) =
+    // rows_total + 8n K. The old model counted rows_total + 3n and missed
+    // the scratch tuple entirely, so the budget check over-admitted columns.
+    let per_col_k = rows_total + 8 * col_len;
     let per_leaf_thread_k = 6 * col_len; // poly + shift tmp + eval scratch
     let t = auto_threads();
     // [DIET#10] the digest tree materializes AFTER the waves (leaves +
@@ -724,7 +725,7 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     let wave = wave.min(n_cols);
     let inner = inner.max(1);
     let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
-    let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
+    let per_thread_k = 8 * col_len; // [DIET#16] poly/stmp/es via the dead interp scratch + 4n eval scratch
     let extenders = wave;
     let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..extenders)
         .map(|_| {
@@ -732,7 +733,7 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
                 vec![K::ZERO; col_len],
                 vec![K::ZERO; col_len],
                 vec![K::ZERO; 2 * col_len],
-                vec![K::ZERO; (2 * log_inv_rate as usize + 4) * col_len],
+                vec![K::ZERO; 4 * col_len],
             )
         })
         .collect();
@@ -1243,9 +1244,9 @@ mod tests {
         set_stream_cols_max_bytes(1); // force streaming
         let queries: Vec<usize> = (0..13).map(|i| i * 4801 % (8usize << mu)).collect();
         let mut ref_root = None;
-        // per-column footprint at lir=3: rows_total + 14n = (8+14)*2^6 K
-        // entries -> force budgets that select each width in turn
-        let per_col_k = (8 + 14) * (1usize << mu);
+        // per-column footprint at lir=3 (post-DIET#16): rows_total + 8n
+        // = (8+8)*2^6 K entries -> force budgets that select each width
+        let per_col_k = (8 + 8) * (1usize << mu);
         for &w in &[4usize, 8, 16, 32] {
             // budget that admits exactly width w (wave w and below fit;
             // anything wider misses): w*per_col + w*1*6n fits, 2w does not
