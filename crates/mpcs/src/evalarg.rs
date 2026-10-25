@@ -955,10 +955,21 @@ pub(crate) fn invert_slice(vals: &mut [K], scratch: &mut [K]) {
         totals[c] = run;
         start = end;
     }
-    // Chunk offsets: chunk c's Montgomery walk must start at the inverse
-    // of every OTHER chunk's total, (prod_{j != c} T_j)^{-1}, which equals
-    // grand^{-1} * T_c (the T_c factors cancel against grand). One
-    // multiplication per chunk; no cross-chunk chain needed.
+    // Chunk offsets: the Montgomery walk of chunk c (local prefixes L_i,
+    // start value R) produces L_i * R * prod_{k>i in chunk} v_k = v_i^{-1}
+    // iff R = (prod_{k in chunk} v_k)^{-1} = T_c^{-1} — the LOCAL total's
+    // inverse alone. Computed from ONE global inversion as
+    // chunk_inv[c] = grand^{-1} * pre[c] * suf[c] with pre/suf the
+    // strict prefix/suffix products of the chunk totals (grand^{-1}·pre·suf
+    // = (T_c·pre·suf)^{-1}·pre·suf = T_c^{-1}, since grand = T_c·pre·suf).
+    let mut pre = [K::ONE; CHUNKS];
+    let mut suf = [K::ONE; CHUNKS];
+    for c in 1..CHUNKS {
+        pre[c] = pre[c - 1].mul(totals[c - 1]);
+    }
+    for c in (0..CHUNKS - 1).rev() {
+        suf[c] = suf[c + 1].mul(totals[c + 1]);
+    }
     let mut grand = K::ONE;
     for c in 0..CHUNKS {
         grand = grand.mul(totals[c]);
@@ -966,7 +977,7 @@ pub(crate) fn invert_slice(vals: &mut [K], scratch: &mut [K]) {
     let grand_inv = grand.inv();
     let mut chunk_inv = [K::ONE; CHUNKS];
     for c in 0..CHUNKS {
-        chunk_inv[c] = grand_inv.mul(totals[c]);
+        chunk_inv[c] = grand_inv.mul(pre[c]).mul(suf[c]);
     }
     // Backward pass: per-chunk Montgomery walk (independent per chunk).
     let mut start = 0usize;
