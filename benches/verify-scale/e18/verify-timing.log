@@ -1,0 +1,86 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.006 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.001 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[mpcs-timing]              vpcs:layout     start
+[mpcs-timing]         vpcs:claims_prep     0.000 s
+[mpcs-timing]              vpcs:params     0.000 s
+[mpcs-timing]       vpcs:claim_absorbs     0.001 s
+[mpcs-timing]        vpcs:mosaic_batch     0.000 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.001 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]          vpcs:ringswitch     0.005 s
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing] lig1:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig1:absorb+merkle     0.000 s
+[mpcs-timing]     lig1:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]        lag19:polys s=132     0.004 s
+[lag-fused] cosets 171 shift 0 ms eval 20 ms post 1 ms
+[lag-fused] cosets 171 shift 0 ms eval 22 ms post 1 ms
+[lag-fused] cosets 171 shift 0 ms eval 15 ms post 5 ms
+[lag-fused] cosets 171 shift 0 ms eval 17 ms post 1 ms
+[lag-fused] cosets 171 shift 0 ms eval 17 ms post 5 ms
+[lag-fused] cosets 171 shift 0 ms eval 33 ms post 2 ms
+[lag-fused] cosets 171 shift 0 ms eval 16 ms post 4 ms
+[lag-fused] cosets 171 shift 0 ms eval 21 ms post 13 ms
+[lag-fused] cosets 171 shift 0 ms eval 24 ms post 3 ms
+[lag-fused] cosets 171 shift 0 ms eval 50 ms post 2 ms
+[lag-fused] cosets 171 shift 0 ms eval 158 ms post 2 ms
+[lag-fused] cosets 167 shift 0 ms eval 212 ms post 22 ms
+[mpcs-timing]              lag19:fused     0.253 s
+[mpcs-timing]         lig:lag_sum k=19     0.000 s
+[mpcs-timing]        lag15:polys s=132     0.001 s
+[lag-fused] cosets 7 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 2 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 1 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 1 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 1 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 2 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 14 ms post 0 ms
+[mpcs-timing]              lag15:fused     0.026 s
+[mpcs-timing]         lig:lag_sum k=15     0.000 s
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[c3-timing]            v_pcs     0.291 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]        lig0:queries s=16     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.110 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]          lag1:polys s=14     0.000 s
+[mpcs-timing]        lag1:ffts clen=16     0.000 s
+[mpcs-timing]          lag1:invert+psi     0.000 s
+[mpcs-timing]                lag1:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=1     0.000 s
+[c3-timing]       v_rom_open     0.110 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[mpcs-timing]                lag0:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
