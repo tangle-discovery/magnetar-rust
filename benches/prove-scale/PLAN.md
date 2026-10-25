@@ -44,6 +44,17 @@ Landing battery (gate 1792908018, one request, exit 0, load ~24, 1768 s):
   rc125 truth (the 823,076 row is rc124-era).
 
 
+## T1 MET (gate 1792910461 at 15903c1, 2-worker beelink1 slice, load ~27)
+
+fibonacci-scale e20: prove 1,127.955 s (bar 1,800) / peak RSS 9.834 GiB
+(bar 10) / proof 958,808 B / verify 325 ms / retired 732,652 — outcome ok.
+rc124-era standing row: 2,821 s / 10.20 GiB (different host class).
+Stage evidence: wave=8x1 of 64 (per-col 704 MiB honest footprint), enc
+extend 191.3 s; shift VmHWM FLAT at 3.92 GiB through shift/store (the
+DIET#13 transient is gone); shift 9.2 s, store 15.4 s, tape ~183 s.
+Proof bytes = rc125 truth (byteid battery proved identity; the 956,804
+row is rc124-era). e21 rung (T2) queued as 1792912351.
+
 ## e21 wall attribution (post-DIET#9, 2341.4 s wall, committed log)
 
 | block | s | % wall |
