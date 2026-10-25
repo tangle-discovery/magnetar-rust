@@ -16,9 +16,16 @@ cleanup_worktree() {
     local BYTES; BYTES="$(du -sb "$W" 2>/dev/null | cut -f1)"
     rm -rf "$W/target" || die "cleanup $W: rm target rc=$?"
     [ ! -e "$W/target" ] || die "cleanup $W: target still present"
-    git worktree remove --force "$W" >/dev/null 2>&1 || die "cleanup $W: worktree remove rc=$?"
+    if git worktree remove --force "$W" >/dev/null 2>&1; then
+      echo "W1AB-CLEANUP_OK $W removed_bytes=${BYTES:-measured-UNKNOWN} mode=git-worktree"
+    else
+      # stale/foreign registration (e.g. created by a different gate
+      # checkout before a preemption): rm the path and prune records.
+      git worktree prune >/dev/null 2>&1 || true
+      rm -rf "$W" || die "cleanup $W: rm rc=$?"
+      echo "W1AB-CLEANUP_OK $W removed_bytes=${BYTES:-measured-UNKNOWN} mode=rm+prune"
+    fi
     [ ! -e "$W" ] || die "cleanup $W: path still present"
-    echo "W1AB-CLEANUP_OK $W removed_bytes=${BYTES:-measured-UNKNOWN}"
   else
     echo "W1AB-CLEANUP_OK $W already-absent removed_bytes=0"
   fi
