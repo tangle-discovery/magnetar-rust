@@ -95,27 +95,27 @@ fn warm_tables() {
 fn section_kernels() {
     println!("== kernels (single thread) ==");
     // CPU features + cgroup — the physical context every rate below sits in.
-    macro_rules! feat_row {
-        ($($f:literal),* $(,)?) => {$(
-            println!(
-                "cb: cpu:{:<12} {}",
-                $f,
-                if std::arch::is_x86_feature_detected!($f) { "yes" } else { "no" }
-            );
-        )*};
-    }
-    feat_row!(
+    // (is_x86_feature_detected! requires a literal argument, so these are
+    // spelled out; keep the list in sync with the kernel dispatch notes.)
+    let mut feat =
+        |name: &str, on: bool| println!("cb: cpu:{name:<12} {}", if on { "yes" } else { "no" });
+    feat(
         "pclmulqdq",
-        "avx2",
-        "ssse3",
-        "sse4.1",
-        "avx512f",
-        "avx512vl",
-        "vpclmulqdq",
-        "sha",
-        "aes",
-        "bmi2"
+        std::arch::is_x86_feature_detected!("pclmulqdq"),
     );
+    feat("avx2", std::arch::is_x86_feature_detected!("avx2"));
+    feat("ssse3", std::arch::is_x86_feature_detected!("ssse3"));
+    feat("sse4.1", std::arch::is_x86_feature_detected!("sse4.1"));
+    feat("avx512f", std::arch::is_x86_feature_detected!("avx512f"));
+    feat("avx512vl", std::arch::is_x86_feature_detected!("avx512vl"));
+    feat(
+        "vpclmulqdq",
+        std::arch::is_x86_feature_detected!("vpclmulqdq"),
+    );
+    feat("sha", std::arch::is_x86_feature_detected!("sha"));
+    feat("aes", std::arch::is_x86_feature_detected!("aes"));
+    feat("bmi2", std::arch::is_x86_feature_detected!("bmi2"));
+    drop(feat);
     for (n, p) in [
         ("/sys/fs/cgroup/cpu.max", "cgroup:cpu.max"),
         ("/sys/fs/cgroup/memory.max", "cgroup:mem.max"),
