@@ -1,8 +1,28 @@
 # prove-scale plan — DIET#10+ program (reconstructed 2026-10-25)
 
-Text-only mirror of the Knowledge page
-`work/prove-scale/diet10-program-reconstruction.md` (computed from
-committed logs at 2cad812/fb9b63b + source reading; no new runs).
+Text-only mirror of the Knowledge pages under work/prove-scale/
+(diet10-program-reconstruction.md = the analysis; beelink-baseline-and-
+gate-lessons.md = the measured rows below; diet10-13-interim.md = state).
+
+## rc1 baseline rows (gate 1792903452, contended beelink2, host_psi ~54;
+## walls are contended upper bounds; RSS/proof bytes exact)
+
+fibonacci-scale e14: prove 71,041 ms, RSS 1,124,048,896 B, proof 705,136 B,
+verify_med 264 ms, retired 11,727.
+fibonacci-scale e16: prove 102,802 ms, RSS 2,106,007,552 B, proof 748,360 B,
+verify_med 159 ms, retired 46,057.
+
+## Interim (gate 1792906611/1792907109, quieter slices)
+
+- DIET#10 (1bee3b6): e14/e16 proofs byte-IDENTICAL to baseline; walls
+  noise-dominated (those sizes materialize the top chop; the streaming
+  wave only starts at e18).
+- DIET#10+13 (00a3770): e18 GREEN 112.4 s / 6.58 GiB / 824,960 B with
+  wave=32x1 (old code: wave=16x1); enc extend 18.8 s. PROOF SIZE
+  824,960 vs the committed rc124-era e18 ladder row 823,076 — OPEN
+  BYTE QUESTION being bisected (wave A/B + baseline-worktree e18) in the
+  landing battery before any landing claim.
+
 
 ## e21 wall attribution (post-DIET#9, 2341.4 s wall, committed log)
 
