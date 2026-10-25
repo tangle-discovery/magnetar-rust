@@ -378,6 +378,15 @@ mod tests {
                     want[i] = want[i].add(s.mul(src[i]));
                 }
                 assert_eq!(got, want, "n={n} s={:032x}", s.0);
+                // The vector kernel is off the default dispatch (measured
+                // slower on this class of CPU) but stays pinned.
+                #[cfg(target_arch = "x86_64")]
+                if crate::intrinsics::vpclmulqdq_available() {
+                    let mut vgot = dst0.clone();
+                    // Safety: vpclmulqdq detected above; disjoint halves.
+                    unsafe { crate::intrinsics::addmul_slice_vpcl(s.0, &src, &mut vgot) };
+                    assert_eq!(vgot, want, "vpcl n={n} s={:032x}", s.0);
+                }
             }
         }
     }

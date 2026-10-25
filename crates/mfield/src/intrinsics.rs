@@ -134,17 +134,18 @@ pub unsafe fn mul_pclmul_native(a: u128, b: u128) -> u128 {
 /// mul-count-bound additive-FFT butterflies.
 /// Safety: requires PCLMULQDQ (`clmul_available()`); `src` and `dst` must
 /// not overlap.
+///
+/// Dispatch note (measured, beelink2 Zen5-class, 2026-10-25): the 256-bit
+/// VPCLMULQDQ pair kernel runs ~1.56x SLOWER per mul than the scalar
+/// batched loop (6.73 vs 4.31 ns/mul; each _mm256_clmulepi64_epi128 is a
+/// double-pumped 2-uop on this 128-bit-clmul datapath and the fold chain
+/// adds serial latency) — so the scalar-batched path is the default and
+/// the vector kernel is kept (pub(crate)) for A/B and future cores.
 #[cfg(target_arch = "x86_64")]
 pub unsafe fn addmul_slice_x86(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
     debug_assert_eq!(src.len(), dst.len());
-    if vpclmulqdq_available() {
-        // Safety: vpclmulqdq detected at runtime; slices are valid and
-        // non-overlapping per the contract above.
-        unsafe { addmul_slice_vpcl(s, src, dst) }
-    } else {
-        // Safety: pclmulqdq detected by the caller's `clmul_available`.
-        unsafe { addmul_slice_pcl(s, src, dst) }
-    }
+    // Safety: pclmulqdq detected by the caller's `clmul_available`.
+    unsafe { addmul_slice_pcl(s, src, dst) }
 }
 
 #[cfg(target_arch = "x86_64")]
@@ -158,7 +159,7 @@ unsafe fn addmul_slice_pcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
 
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "vpclmulqdq")]
-unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
     use std::arch::x86_64::{
         __m256i, _mm256_clmulepi64_epi128, _mm256_loadu_si256, _mm256_set1_epi64x,
         _mm256_set_epi64x, _mm256_slli_si256, _mm256_srli_si256, _mm256_storeu_si256,
