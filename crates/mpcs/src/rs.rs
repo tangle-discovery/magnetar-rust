@@ -1483,7 +1483,7 @@ mod tests {
                 let mut want = base.clone();
                 let mut tmp = vec![K::ZERO; n];
                 shift_inplace_rec(&mut want, sh, &mut tmp);
-                assert_eq!(got, want, "e={e} sh={sh:032x}");
+                assert_eq!(got, want, "e={e} sh={:032x}", sh.0);
             }
         }
     }

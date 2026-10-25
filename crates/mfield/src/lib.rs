@@ -377,7 +377,7 @@ mod tests {
                 for i in 0..n {
                     want[i] = want[i].add(s.mul(src[i]));
                 }
-                assert_eq!(got, want, "n={n} s={s:032x}");
+                assert_eq!(got, want, "n={n} s={:032x}", s.0);
             }
         }
     }
