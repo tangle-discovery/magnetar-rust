@@ -86,7 +86,12 @@ echo "shape,point,runs_ms"
 BADRUNGS=0
 for RUNG in "${RUNGS[@]}"; do
   SHAPE="${RUNG%%/*}"; K="${RUNG##*/e}"
+  # artifact dir: shape subdir (new layout) with flat fallback (s2's
+  # committed fibonacci ladder lives at benches/verify-scale/e<k>/)
   D="$OUT/$SHAPE/e$K"
+  if [ ! -f "$D/proof.bin" ] && [ -f "$OUT/e$K/proof.bin" ]; then
+    D="$OUT/e$K"
+  fi
   for f in vk.bin proof.bin public.json; do
     [ -f "$D/$f" ] || { echo "missing $D/$f — SKIPPING rung (not a failure)" >&2; continue 2; }
   done
