@@ -148,6 +148,36 @@ def gen_malformed(outdir, rows):
     put("mal-memsz-huge", bytes(b), "p_memsz ~2^48")
     b = bytearray(base); struct.pack_into("<Q", b, 112, 3)
     put("mal-align3", bytes(b), "p_align 3 (non pow2)")
+    # phdr-table lies: claim 64 phdrs (file holds 1)
+    b = bytearray(base); struct.pack_into("<H", b, 56, 64)
+    put("mal-phnum64-lie", bytes(b), "e_phnum 64, file holds 1")
+    # two PT_LOADs overlapping in memsz (elf.rs Overlap)
+    ov = bytearray(base)
+    extra = bytearray(56)
+    struct.pack_into("<II", extra, 0, 1, 6)
+    struct.pack_into("<QQQ", extra, 8, 120, DATA_BASE + 8, DATA_BASE + 8)
+    struct.pack_into("<QQ", extra, 32, 0, 32)
+    struct.pack_into("<Q", extra, 48, 4)
+    ov[64 + 56:64 + 56] = extra  # second phdr after the first
+    struct.pack_into("<H", ov, 56, 2)  # phnum 2
+    struct.pack_into("<Q", ov, 96 + 56 + 8, 120)  # fix p_offset of 2nd
+    put("mal-overlap-segs", bytes(ov), "two PT_LOADs overlapping in memsz")
+    # p_offset far past EOF with tiny filesz
+    b = bytearray(base); struct.pack_into("<Q", b, 72, 1 << 28)
+    put("mal-offset-oob", bytes(b), "p_offset 2^28 past EOF")
+    # entry inside a D segment (no X)
+    b = bytearray(base); struct.pack_into("<Q", b, 24, DATA_BASE)
+    put("mal-entry-in-dseg", bytes(b), "e_entry inside the D segment")
+    # entry EXACTLY at X-segment end (one past the last byte)
+    b = bytearray(base); struct.pack_into("<Q", b, 24, TEXT_BASE + 12)
+    put("mal-entry-at-xend", bytes(b), "e_entry == X segment end")
+    # zero-size PT_LOAD (memsz 0 filesz 0)
+    b = bytearray(base); struct.pack_into("<Q", b, 96, 0)
+    struct.pack_into("<Q", b, 104, 0)
+    put("mal-load-size0", bytes(b), "PT_LOAD with filesz=memsz=0")
+    # X segment without PF_X executed
+    b = bytearray(base); struct.pack_into("<I", b, 64 + 4, 4)
+    put("mal-xseg-nox", bytes(b), "executed segment lacks PF_X")
     put("mal-zero-1mib", b"\x00" * (1 << 20), "1 MiB of zeros")
     put("mal-text", b"#!/bin/sh\necho not an elf\n", "non-ELF text file")
     put("mal-empty", b"", "empty file")
@@ -194,6 +224,15 @@ def gen_faults(outdir, rows, rng):
     fault("flt-ebreak", [0x00100073], "EBREAK")
     fault("flt-badword", [0xFFFFFFFF], "undecodable word")
     fault("flt-mul", [r_type(0x33, 0, 1, T0, T0, T1)], "M-ext MUL executed")
+    # fresh edges (2026-10-25 gate-crunch extension)
+    fault("flt-ld-negaddr",
+          [LUI(T0, 0xFFFFF), i_type(0x03, 3, 0, T1, T0)],
+          "LD at 0xFFFFFFFFFFFFF000 (LUI sign-extends; far above 2^32)")
+    fault("flt-jal-back-below",
+          [j_type(-8, X0)], "JAL to entry-8 (fetch below the X segment)")
+    fault("flt-ecall2-hugeoff",
+          [LUI(A0, 0xFFFFF), ADDI(A7, X0, 2), ECALL],
+          "ECALL 2 with offset ~0xFFFFF000 (input window is 32 B)")
     # pad-entry class at a fresh size: whole X segment is trailing zeros
     with open(f"{outdir}/flt-pad-entry.elf", "wb") as fh:
         fh.write(build_elf2(TB, [(1, TB, 5, b"", rng.choice([4, 16, 64]), 4)]))
