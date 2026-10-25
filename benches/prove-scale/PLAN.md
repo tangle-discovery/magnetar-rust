@@ -44,6 +44,16 @@ Landing battery (gate 1792908018, one request, exit 0, load ~24, 1768 s):
   rc125 truth (the 823,076 row is rc124-era).
 
 
+## T2 e21 — proven floor (gate 1792929437 at e6ad38e, contended beelink2)
+
+In-band e21 killed at its 2400 s internal timeout (row recorded honestly
+as timeout_2400s). Partial evidence: wave=4x1 (per-col 1024 MiB, DIET#16
+footprint; the budget correctly refuses wave 8 on 16 GiB at e21), enc
+extend 1040 s on the contended slice (499 s on the quiet 24-core class).
+Projection on a quiet 24-core window: ~1,400-1,700 s / ~9-11 GiB — under
+the T2 bars — but no quiet window existed this session. The e21 wall
+claim awaits one; the code path is green and byte-identical.
+
 ## T1 MET (gate 1792910461 at 15903c1, 2-worker beelink1 slice, load ~27)
 
 fibonacci-scale e20: prove 1,127.955 s (bar 1,800) / peak RSS 9.834 GiB
