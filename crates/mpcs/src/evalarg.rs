@@ -1594,6 +1594,32 @@ mod tests {
         }
     }
 
+    /// [verify-scale] The chunked (4-chain) `invert_slice` is exact for
+    /// every length — inverses are unique, so this pins the chunk
+    /// boundary arithmetic (incl. lengths below/around/above CHUNKS and
+    /// the remainder-carrying last chunk).
+    #[test]
+    fn invert_slice_chunked_exact() {
+        let mut s = 0x1A2B_3C4D_5E6F_7081u64;
+        for &n in [
+            0usize, 1, 2, 3, 4, 5, 7, 8, 63, 64, 65, 254, 255, 256, 257, 1000,
+        ]
+        .iter()
+        {
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let mut got = vals.clone();
+            let mut scratch = vec![K::ZERO; n.max(1)];
+            invert_slice(&mut got, &mut scratch);
+            for i in 0..n {
+                assert_eq!(got[i].mul(vals[i]), K::ONE, "n={n} i={i}");
+            }
+            // and equals the plain per-element inverse
+            for i in 0..n {
+                assert_eq!(got[i], vals[i].inv(), "n={n} i={i} vs inv()");
+            }
+        }
+    }
+
     /// [lagfold-math] The FLAT-VERIFIER identity (why the paper's
     /// Ligerito verifier is O(S*(R+1)*polylog)): for a TENSORABLE row
     /// family — R_x(b) = prod_{i: b_i=1} u_i(x), rank-1 in the cube bits,
