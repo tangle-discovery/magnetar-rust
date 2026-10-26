@@ -54,7 +54,8 @@ prove_one() { # <bin> <tag> <outdir>
 }
 verify_one() { # <bin> <vk> <dir>
   local BIN="$1" VK="$2" D="$3"
-  env MAGNETAR_TIMING=1 "$BIN/magnetar-verify" --vk "$VK" --cycles "$CYCLES" \
+  env MAGNETAR_TIMING=1 python3 "$ROOT/scripts/peak_rss.py" \
+    "$BIN/magnetar-verify" --vk "$VK" --cycles "$CYCLES" \
     --proof "$D/proof.bin" --public "$D/public.json" > "$D/verify.log" 2>&1
   grep -q 'ACCEPT' "$D/verify.log" || { echo "DIET1-AB FAIL verify $D" >&2; exit 1; }
   echo "VERIFY $D wall_ms=$(grep '^WALL_MS' "$D/verify.log" | tail -1 | cut -d' ' -f2)"
@@ -77,13 +78,14 @@ python3 - "$W" "$K" <<'EOF'
 import sys, glob, statistics, json
 w = sys.argv[1]; k = sys.argv[2]
 def nums(side):
-    walls, rss, pbytes = [], [], []
+    walls, rsses, pbytes = [], [], []
     for d in sorted(glob.glob(f"{w}/{side}/run*")):
         log = open(f"{d}/prove.log").read()
         wall = int(log.split("WALL_MS ")[1].split("\n")[0]) if "WALL_MS " in log else None
         rss = int(log.split("PEAK_RSS_BYTES ")[1].split("\n")[0])
-        walls.append(wall); pbytes.append(len(open(f"{d}/proof.bin","rb").read()))
-    return walls, rss, pbytes
+        walls.append(wall); rsses.append(rss)
+        pbytes.append(len(open(f"{d}/proof.bin","rb").read()))
+    return walls, rsses, pbytes
 for side in ("base", "head"):
     walls, rss, pb = nums(side)
     med = statistics.median(walls)
@@ -91,5 +93,8 @@ for side in ("base", "head"):
 bw, _, _ = nums("base"); hw, _, _ = nums("head")
 print(f"SPEEDUP diet1-vs-rc5 e{k}: {statistics.median(bw)/statistics.median(hw):.3f}x")
 EOF
+echo "== stage tables (last run per side; [c3-timing] seconds)"
+echo "-- A-base:"; grep '\[c3-timing\]' "$W/base/run$ITERS/prove.log" || true
+echo "-- B-diet:"; grep '\[c3-timing\]' "$W/head/run$ITERS/prove.log" || true
 git -C "$ROOT" worktree remove --force "$W/base" >/dev/null 2>&1 || true
 echo "DIET1-AB: DONE"
