@@ -392,17 +392,21 @@ pub(crate) fn rows_shift_combine(c: &mut [K], a: &[K], b: &[K], s: K) {
         // Safety: ymm_rows() confirmed avx2+vpclmulqdq at runtime.
         unsafe {
             let sv = bcast(s);
-            let pairs = a.len() / 2; // 32-byte units per row set
+            // One ELEMENT = 4 x 32-byte units; its even output element is
+            // 4 units at c[8k..8k+4], its odd element 4 units at
+            // c[8k+4..8k+8].
+            let elems = a.len() / 8;
             let pa = a.as_ptr() as *const __m256i;
             let pb = b.as_ptr() as *const __m256i;
             let pc = c.as_mut_ptr() as *mut __m256i;
-            for j in 0..pairs {
-                let x = _mm256_loadu_si256(pa.add(j));
-                let y = _mm256_loadu_si256(pb.add(j));
-                // even 32-byte unit = columns (2k,2k+1) of element j
-                _mm256_storeu_si256(pc.add(2 * j), _mm256_xor_si256(x, mul2_const(y, sv)));
-                // odd unit = the same columns of b (unmultiplied)
-                _mm256_storeu_si256(pc.add(2 * j + 1), y);
+            for k in 0..elems {
+                for u in 0..4 {
+                    let idx = 4 * k + u;
+                    let x = _mm256_loadu_si256(pa.add(idx));
+                    let y = _mm256_loadu_si256(pb.add(idx));
+                    _mm256_storeu_si256(pc.add(8 * k + u), _mm256_xor_si256(x, mul2_const(y, sv)));
+                    _mm256_storeu_si256(pc.add(8 * k + 4 + u), y);
+                }
             }
         }
         return;
@@ -796,13 +800,19 @@ mod tests {
                     assert_eq!(dst[j], b[j].add(a[j].mul_pow_x(e)), "e={e} j={j}");
                 }
             }
-            // shift combine (the fused Taylor recombine)
+            // shift combine (the fused Taylor recombine) — element-major
+            // interleave: element 2e = a-elem ^ s*(b-elem), 2e+1 = b-elem
             let sc = rand_k(&mut s);
             let mut c = vec![K::ZERO; 2 * n];
             rows_shift_combine(&mut c, &a, &b, sc);
-            for j in 0..n {
-                assert_eq!(c[2 * j], a[j].add(sc.mul(b[j])));
-                assert_eq!(c[2 * j + 1], b[j]);
+            for e in 0..rows {
+                for c2 in 0..B {
+                    assert_eq!(
+                        c[(2 * e) * B + c2],
+                        a[e * B + c2].add(sc.mul(b[e * B + c2]))
+                    );
+                    assert_eq!(c[(2 * e + 1) * B + c2], b[e * B + c2]);
+                }
             }
         }
     }

@@ -821,6 +821,11 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     }
     let wave = wave.min(n_cols);
     let inner = inner.max(1);
+    // FINAL blocked decision: a forced-small wave (budget, tiny n_cols)
+    // may not be 8-divisible — the per-column path takes those, so any
+    // wave width the budget can produce stays valid.
+    let blk = blk && wave % crate::rs_blocked::B == 0;
+    let group = if blk { crate::rs_blocked::B } else { 1 };
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         eprintln!(
             "[mpcs-timing] {:>24} wave={wave}x{inner}{} of {n_cols} cols ({})",
