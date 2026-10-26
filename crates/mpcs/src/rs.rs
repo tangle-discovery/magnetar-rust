@@ -1016,7 +1016,15 @@ mod bench_ext {
             vec![K::ZERO; 2 * n],
             vec![K::ZERO; (2 * lir as usize + 4) * n],
         );
-        rs_extend_rate_into(&msg, lir, &mut cw, &mut ib, &mut is, &mut es);
+        rs_extend_rate_into(
+            &msg,
+            lir,
+            PcsBasis::Tensor,
+            &mut cw,
+            &mut ib,
+            &mut is,
+            &mut es,
+        );
         let t_full = t2.elapsed();
         eprintln!(
             "BENCH_EXT mu={mu} e={lir}: interp {:0.2}s eval {:0.2}s full {:0.2}s",
@@ -1090,6 +1098,16 @@ pub fn fft_interp(vals: &[K]) -> Vec<K> {
 /// D_mu is the first 2^mu points of D_{mu+e} for every e), so only the
 /// nontrivial cosets are new evaluations.
 pub fn rs_extend_rate(vals: &[K], log_inv_rate: u32) -> Vec<K> {
+    rs_extend_rate_basis(vals, log_inv_rate, PcsBasis::Lagrange)
+}
+
+/// Basis-selecting `rs_extend_rate` (route A): Lagrange interpolates the
+/// message-as-values (`fft_interp`); Tensor reads the message as tensor
+/// coefficients (`tensor_basis_into`). BOTH produce evaluations of the
+/// degree-<2^mu polynomial determined by the message on the SAME domain
+/// D_{mu+e} — the same RS code space, different codewords for the same
+/// message vector.
+pub fn rs_extend_rate_basis(vals: &[K], log_inv_rate: u32, basis: PcsBasis) -> Vec<K> {
     let mu = vals.len().trailing_zeros();
     // [rate-2e18] the codeword over D_{mu+log_inv_rate} IS the interpolated
     // poly evaluated over the whole domain: the subspace point table orders
@@ -1098,7 +1116,16 @@ pub fn rs_extend_rate(vals: &[K], log_inv_rate: u32) -> Vec<K> {
     // interp + (2^e-1)x(Taylor shift + eval). Same poly, same points, same
     // positions: identical values (pinned by
     // rs_extend_matches_naive_lagrange_eval).
-    let coeffs = fft_interp(vals);
+    let coeffs = match basis {
+        PcsBasis::Lagrange => fft_interp(vals),
+        PcsBasis::Tensor => {
+            let n = vals.len();
+            let mut out = vec![K::ZERO; n];
+            let mut scratch = vec![K::ZERO; n / 2 + 1];
+            tensor_basis_into(vals, &mut out, &mut scratch);
+            out
+        }
+    };
     eval_subspace(&coeffs, mu + log_inv_rate)
 }
 
@@ -1106,13 +1133,15 @@ pub fn rs_extend_rate(vals: &[K], log_inv_rate: u32) -> Vec<K> {
 /// reuse one set of scratch buffers (the encoder's per-thread working set):
 /// writes the 2^{mu+log_inv_rate} codeword directly into `out`
 /// (mu = log2(vals.len())), never allocating. `interp_buf` (>= n) and
-/// `interp_scratch` (>= 2n) carry the interpolation; `eval_scratch`
+/// `interp_scratch` (>= 2n) carry the interpolation (Lagrange) or the
+/// tensor staging (>= n/2, Tensor — the same buffer); `eval_scratch`
 /// (>= (2*log_inv_rate + 4)*n) carries the domain-extended evaluation.
 /// Buffer contents on entry are arbitrary; identical inputs give identical
 /// `out` for any buffer history — the same cores `rs_extend_rate` runs.
 pub(crate) fn rs_extend_rate_into(
     vals: &[K],
     log_inv_rate: u32,
+    basis: PcsBasis,
     out: &mut [K],
     interp_buf: &mut [K],
     interp_scratch: &mut [K],
@@ -1124,7 +1153,15 @@ pub(crate) fn rs_extend_rate_into(
     debug_assert!(interp_buf.len() >= n);
     debug_assert!(interp_scratch.len() >= 2 * n);
     debug_assert!(eval_scratch.len() >= (2 * log_inv_rate as usize + 4) * n);
-    interp_into(vals, &mut interp_buf[..n], &mut interp_scratch[..2 * n]);
+    match basis {
+        PcsBasis::Lagrange => {
+            interp_into(vals, &mut interp_buf[..n], &mut interp_scratch[..2 * n]);
+        }
+        PcsBasis::Tensor => {
+            let (bt, _) = interp_scratch.split_at_mut(n / 2);
+            tensor_basis_into(vals, &mut interp_buf[..n], bt);
+        }
+    }
     eval_into(
         &interp_buf[..n],
         mu + log_inv_rate,
@@ -1143,6 +1180,7 @@ pub(crate) fn rs_extend_rate_into(
 pub(crate) fn rs_extend_rate_into_par(
     vals: &[K],
     log_inv_rate: u32,
+    basis: PcsBasis,
     out: &mut [K],
     interp_buf: &mut [K],
     interp_scratch: &mut [K],
@@ -1152,7 +1190,15 @@ pub(crate) fn rs_extend_rate_into_par(
     let mu = vals.len().trailing_zeros();
     let n = vals.len();
     debug_assert_eq!(out.len(), n << log_inv_rate);
-    interp_into(vals, &mut interp_buf[..n], &mut interp_scratch[..2 * n]);
+    match basis {
+        PcsBasis::Lagrange => {
+            interp_into(vals, &mut interp_buf[..n], &mut interp_scratch[..2 * n]);
+        }
+        PcsBasis::Tensor => {
+            let (bt, _) = interp_scratch.split_at_mut(n / 2);
+            tensor_basis_into(vals, &mut interp_buf[..n], bt);
+        }
+    }
     let dom = mu + log_inv_rate;
     let leaves = 1usize << log_inv_rate;
     let threads = inner.max(1).min(leaves);
@@ -1262,6 +1308,136 @@ pub fn lagrange_row(x: K, mu: u32) -> Vec<K> {
         run = run.mul(denom);
     }
     invs.iter().map(|&iv| gw.mul(iv)).collect()
+}
+
+// ---------------- tensor (subspace-monomial) basis ----------------
+// Route A (root sign-off 2026-10-25, pages/magnetar-rust/work/verify-scale/
+// lagfold/route-a-spec.md): the paper's Ligerito encoder commits the message
+// on the TENSOR basis — message value v_b (b in {0,1}^mu, cube order, bit i
+// of b selects g_i) rides TensorPoly_b(X) = prod_{i in bits(b)} g_i(X).
+// The TensorPolys are unitriangular in the monomial basis (leading degree
+// X^b), so they span the SAME degree-<2^mu space: identical code, distance,
+// proof sizes, query counts and soundness rows — only codeword VALUES move.
+// The dual row at a query x is L_x(b) = prod_{i in bits(b)} g_i(x) — RANK-1
+// in the cube bits — so the eq-weighted row-MLE factors (the verifier's lag
+// term becomes O(S(R+1)mu) products instead of Theta(2^mu)).
+
+/// Message basis of the RS encoder. Both bases generate the SAME
+/// [2^e * 2^mu, 2^mu] Reed–Solomon code (degree < 2^mu polynomials
+/// evaluated on D_{mu+e}); the choice fixes only WHICH codeword encodes a
+/// given message — the generator matrix — so every soundness row is
+/// basis-independent.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PcsBasis {
+    /// Subspace-Lagrange: the message is the polynomial's VALUES over
+    /// D_mu (Gao–Mateer interp); codeword positions 0..2^mu carry the
+    /// message. The pre-route-A encoder; retained for the preprocess
+    /// ROM/RAM0 bit-table commitments (vk bytes must not move).
+    Lagrange,
+    /// The paper's subspace-monomial (tensor) basis. Default for every
+    /// prove-time commitment.
+    Tensor,
+}
+
+impl Default for PcsBasis {
+    fn default() -> Self {
+        PcsBasis::Tensor
+    }
+}
+
+/// Cached subspace-polynomial chain constants sks_i = g_i(tau_i) for
+/// i < 36 (the tower's own w-chain quotients w_{i+1}/w_i): the tensor
+/// chain is g_{i+1}(X) = g_i(X)^2 + sks_i * g_i(X) (Ligerito.jl
+/// `eval_sk_at_vks`).
+pub(crate) fn sks_consts() -> &'static [K] {
+    static SKS: OnceLock<Vec<K>> = OnceLock::new();
+    SKS.get_or_init(|| {
+        (0..36u32)
+            .map(|i| tower::g_eval(i, tower::tau(i)))
+            .collect()
+    })
+}
+
+/// Tensor-basis message -> MONOMIAL coefficients: `out` (len n = 2^mu)
+/// receives the coefficients of P(X) = sum_b v_b * prod_{i in bits(b)}
+/// g_i(X) (deg P < n). Bottom-up over levels m = 1..mu: a level-m block
+/// holds coeffs_m(v) = coeffs_{m-1}(v_lo) + g_{m-1} * coeffs_{m-1}(v_hi)
+/// once processed (g linearized: the product scatters as
+/// sum_j gamma_j X^{2^j} B within the block). In-place: B is staged in
+/// `scratch` (>= n/2), the block's high half is zeroed, and the shifted
+/// copies accumulate — char-2 sums, exact for any layout. Same cost
+/// shape as `interp_into` (which it replaces on the tensor path).
+/// Pinned against the naive basis build by
+/// `tensor_basis_matches_naive_monomial`.
+pub(crate) fn tensor_basis_into(vals: &[K], out: &mut [K], scratch: &mut [K]) {
+    let n = vals.len();
+    debug_assert_eq!(out.len(), n);
+    debug_assert!(n.is_power_of_two());
+    out[..n].copy_from_slice(vals);
+    if n <= 1 {
+        return;
+    }
+    let mu = n.trailing_zeros() as usize;
+    debug_assert!(scratch.len() >= n / 2, "tensor staging wants n/2");
+    for m in 1..=mu {
+        let h = 1usize << (m - 1);
+        let bm = 1usize << m;
+        let (bt, _) = scratch.split_at_mut(h);
+        for blk in (0..n).step_by(bm) {
+            bt.copy_from_slice(&out[blk + h..blk + bm]);
+            for x in &mut out[blk + h..blk + bm] {
+                *x = K::ZERO;
+            }
+            for &(j, gamma) in tower::g_sparse((m - 1) as u32) {
+                let base = blk + (1usize << j);
+                match const_kind(gamma) {
+                    ConstKind::Zero => {}
+                    ConstKind::One => {
+                        for t in 0..h {
+                            out[base + t] = out[base + t] + bt[t];
+                        }
+                    }
+                    ConstKind::PowX(e) => {
+                        for t in 0..h {
+                            out[base + t] = out[base + t] + bt[t].mul_pow_x(e);
+                        }
+                    }
+                    ConstKind::General(gv) => {
+                        for t in 0..h {
+                            out[base + t] = out[base + t] + gv.mul(bt[t]);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// The TENSOR basis dual row at x: L_x(b) = prod_{i in bits(b)} g_i(x),
+/// with the g_i(x) from ONE Frobenius-square chain (u_0 = x,
+/// u_{i+1} = u_i^2 + sks_i u_i) and the row built by the rank-1 cube DP
+/// (row[b] = row[b - 2^i] * u_i on [2^i, 2^{i+1}), i ascending — b - 2^i
+/// < 2^i is final): 2^mu - 1 muls, NO inversions (the Lagrange row's
+/// batch invert disappears). Pinned against the encoder by
+/// `tensor_row_matches_encoder`.
+pub fn tensor_row(x: K, mu: u32) -> Vec<K> {
+    let m = 1usize << mu;
+    let sks = sks_consts();
+    let mut u = vec![K::ZERO; mu as usize];
+    let mut cur = x;
+    for (i, slot) in u.iter_mut().enumerate() {
+        *slot = cur;
+        cur = cur.square().add(sks[i].mul(cur));
+    }
+    let mut row = vec![K::ZERO; m];
+    row[0] = K::ONE;
+    for i in 0..mu as usize {
+        let half = 1usize << i;
+        for b in half..(half << 1) {
+            row[b] = row[b - half].mul(u[i]);
+        }
+    }
+    row
 }
 
 #[cfg(test)]
@@ -1683,8 +1859,37 @@ mod tests {
                     let mut ib = vec![K::ZERO; n];
                     let mut is = vec![K::ZERO; 2 * n];
                     let mut es = vec![K::ZERO; (2 * e as usize + 4) * n];
-                    rs_extend_rate_into_par(&msg, e, &mut out, &mut ib, &mut is, &mut es, inner);
+                    rs_extend_rate_into_par(
+                        &msg,
+                        e,
+                        PcsBasis::Lagrange,
+                        &mut out,
+                        &mut ib,
+                        &mut is,
+                        &mut es,
+                        inner,
+                    );
                     assert_eq!(out, want, "e={e} mu={mu} inner={inner}");
+                }
+                // [route A] the tensor basis rides the same parallel-leaf
+                // eval unchanged after the basis change
+                let want_t = rs_extend_rate_basis(&msg, e, PcsBasis::Tensor);
+                for &inner in [1usize, 2, 4, 8].iter() {
+                    let mut out = vec![K::ZERO; n << e];
+                    let mut ib = vec![K::ZERO; n];
+                    let mut is = vec![K::ZERO; 2 * n];
+                    let mut es = vec![K::ZERO; (2 * e as usize + 4) * n];
+                    rs_extend_rate_into_par(
+                        &msg,
+                        e,
+                        PcsBasis::Tensor,
+                        &mut out,
+                        &mut ib,
+                        &mut is,
+                        &mut es,
+                        inner,
+                    );
+                    assert_eq!(out, want_t, "tensor e={e} mu={mu} inner={inner}");
                 }
             }
         }
@@ -1708,24 +1913,57 @@ mod tests {
                 rs_extend_rate_into(
                     &msg,
                     e,
+                    PcsBasis::Lagrange,
                     &mut out,
                     &mut interp_buf,
                     &mut interp_scratch,
                     &mut eval_scratch,
                 );
                 assert_eq!(out, want, "e={e} mu={mu}");
+                // [route A] the tensor basis through the same dirty/reused
+                // buffers equals the allocating tensor encoder
+                let mut out_t = vec![K::ZERO; n << e];
+                rs_extend_rate_into(
+                    &msg,
+                    e,
+                    PcsBasis::Tensor,
+                    &mut out_t,
+                    &mut interp_buf,
+                    &mut interp_scratch,
+                    &mut eval_scratch,
+                );
+                assert_eq!(
+                    out_t,
+                    rs_extend_rate_basis(&msg, e, PcsBasis::Tensor),
+                    "tensor e={e} mu={mu}"
+                );
                 // reuse the same buffers for a different message
                 let msg2: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
                 let want2 = rs_extend_rate(&msg2, e);
                 rs_extend_rate_into(
                     &msg2,
                     e,
+                    PcsBasis::Lagrange,
                     &mut out,
                     &mut interp_buf,
                     &mut interp_scratch,
                     &mut eval_scratch,
                 );
                 assert_eq!(out, want2, "reuse e={e} mu={mu}");
+                rs_extend_rate_into(
+                    &msg2,
+                    e,
+                    PcsBasis::Tensor,
+                    &mut out_t,
+                    &mut interp_buf,
+                    &mut interp_scratch,
+                    &mut eval_scratch,
+                );
+                assert_eq!(
+                    out_t,
+                    rs_extend_rate_basis(&msg2, e, PcsBasis::Tensor),
+                    "tensor reuse e={e} mu={mu}"
+                );
             }
         }
     }
@@ -1852,6 +2090,133 @@ mod tests {
             let pts = tower::points(k);
             for (j, &p) in pts.iter().enumerate() {
                 assert_eq!(pts[tower::pi(k)[j] as usize], K(frob1(p.0)));
+            }
+        }
+    }
+
+    // ---------------- tensor (subspace-monomial) basis pins (route A) ----
+
+    /// Naive monomial coefficients of P = sum_b v_b prod_{i in bits(b)}
+    /// g_i(X), built from the tower's sparse linearized g_i (an
+    /// INDEPENDENT representation: dense poly multiply, no descent).
+    fn naive_tensor_monomials(vals: &[K]) -> Vec<K> {
+        let n = vals.len();
+        let mu = n.trailing_zeros() as u32;
+        let mut poly = vec![K::ZERO; n];
+        for b in 0..n {
+            if vals[b] == K::ZERO {
+                continue;
+            }
+            let mut tp = vec![K::ONE];
+            for i in 0..mu {
+                if (b >> i) & 1 == 1 {
+                    // tp *= g_i: g_i = sum_j gamma_j X^{2^j}
+                    let mut next = vec![K::ZERO; tp.len() + (1usize << i)];
+                    for (d, &c) in tp.iter().enumerate() {
+                        if c == K::ZERO {
+                            continue;
+                        }
+                        for &(j, gamma) in tower::g_sparse(i) {
+                            next[d + (1usize << j)] = next[d + (1usize << j)] + gamma.mul(c);
+                        }
+                    }
+                    tp = next;
+                }
+            }
+            assert!(tp.len() <= n, "TensorPoly_b degree < 2^mu");
+            for (d, &c) in tp.iter().enumerate() {
+                poly[d] = poly[d] + vals[b].mul(c);
+            }
+        }
+        poly
+    }
+
+    fn naive_horner(poly: &[K], x: K) -> K {
+        let mut acc = K::ZERO;
+        for &c in poly.iter().rev() {
+            acc = acc.mul(x).add(c);
+        }
+        acc
+    }
+
+    /// tensor_basis_into == the naive dense basis build (independent
+    /// representation of every g_i, schoolbook products).
+    #[test]
+    fn tensor_basis_matches_naive_monomial() {
+        let mut s = 0x7E11_0D5Eu64;
+        for mu in [1u32, 2, 3, 5, 6] {
+            let n = 1usize << mu;
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let mut out = vec![K::ZERO; n];
+            let mut scratch = vec![K::ZERO; n / 2 + 1];
+            tensor_basis_into(&vals, &mut out, &mut scratch);
+            assert_eq!(out, naive_tensor_monomials(&vals), "mu={mu}");
+        }
+    }
+
+    /// The tensor encoder equals naive evaluation of the SAME polynomial
+    /// on D_{mu+e}, at both landed rates — and does NOT preserve the
+    /// message block (positions 0..2^mu carry evals, not the message).
+    #[test]
+    fn tensor_encode_matches_naive_eval() {
+        let mut s = 0x0B57_8C71u64;
+        for mu in [1u32, 2, 3, 5] {
+            for lir in [2u32, 3] {
+                let n = 1usize << mu;
+                let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                let ext = rs_extend_rate_basis(&vals, lir, PcsBasis::Tensor);
+                let poly = naive_tensor_monomials(&vals);
+                let pts = tower::points(mu + lir);
+                assert_eq!(ext.len(), pts.len());
+                for (j, &p) in pts.iter().enumerate() {
+                    assert_eq!(ext[j], naive_horner(&poly, p), "mu={mu} lir={lir} j={j}");
+                }
+            }
+        }
+    }
+
+    /// THE dual-row pin (the argument's load-bearing identity under the
+    /// tensor basis): <tensor_row(x), v> == P(x) for arbitrary x — inside
+    /// the domain, outside it, and on coset leaders — where P is the
+    /// naive tensor polynomial of v. This is exactly what ties the
+    /// verifier's factored lag term to the committed codeword.
+    #[test]
+    fn tensor_row_matches_encoder() {
+        let mut s = 0xBAD5_0002u64;
+        for mu in [1u32, 2, 3, 5] {
+            let n = 1usize << mu;
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let poly = naive_tensor_monomials(&vals);
+            for x in std::iter::once(K::ZERO)
+                .chain((0..mu).map(tower::tau))
+                .chain(tower::points(mu + 2).iter().copied())
+                .chain((0..5).map(|_| rand_k(&mut s)))
+            {
+                let row = tensor_row(x, mu);
+                let mut dot = K::ZERO;
+                for b in 0..n {
+                    dot = dot.add(row[b].mul(vals[b]));
+                }
+                assert_eq!(dot, naive_horner(&poly, x), "mu={mu} x={:032x}", x.0);
+            }
+        }
+    }
+
+    /// Cross-basis tie (same code space, concretely): the tensor codeword
+    /// of v, read on D_mu, is the Lagrange MESSAGE of the SAME polynomial;
+    /// extending that message with the Lagrange encoder reproduces the
+    /// tensor codeword exactly.
+    #[test]
+    fn tensor_same_code_as_lagrange() {
+        let mut s = 0x5EED_0002u64;
+        for mu in [2u32, 3, 5] {
+            for lir in [2u32, 3] {
+                let n = 1usize << mu;
+                let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                let ext = rs_extend_rate_basis(&vals, lir, PcsBasis::Tensor);
+                let msg: Vec<K> = ext[..n].to_vec();
+                let ext2 = rs_extend_rate_basis(&msg, lir, PcsBasis::Lagrange);
+                assert_eq!(ext, ext2, "mu={mu} lir={lir}");
             }
         }
     }

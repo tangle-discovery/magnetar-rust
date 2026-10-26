@@ -37,9 +37,9 @@ use mfield::K;
 use mhash::{dom, Transcript};
 use mpoly::{eq_points256, eq_table256, mle_bind256, mle_eval256};
 
-use crate::commit::{encode_matrix, verify_row, EncodedMatrix, LigeritoParams};
+use crate::commit::{encode_matrix_basis, verify_row, EncodedMatrix, LigeritoParams};
 use crate::ringswitch::absorb_f256s;
-use crate::rs::lagrange_row;
+use crate::rs::{lagrange_row, tensor_row, PcsBasis};
 use crate::tower;
 
 /// The column count of level i's committed matrix: level 0 commits the F128
@@ -154,16 +154,24 @@ fn enforced_from_rows_paired(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256
     acc
 }
 
-/// g += weight * sum_t alpha^t * L_{x_t}(.), rows over D_{mu} (g.len() = 2^mu).
-/// The Lagrange row is K-valued (the RS domain is over K) and embeds into the
-/// F256 g-table. [scale-memory] rows are built in a BOUNDED group (default
+/// g += weight * sum_t alpha^t * L_{x_t}(.), rows over the cube b in
+/// {0,1}^mu (g.len() = 2^mu), L the dual row of the level's basis at x_t
+/// (Lagrange: g_mu(x)/((x+p_b)W_k) via `lagrange_row`; Tensor: the rank-1
+/// row prod_{i in bits(b)} g_i(x) via `tensor_row` — no inversions, the
+/// build is 2^mu - 1 muls of a Frobenius-square chain). The row is
+/// K-valued (the RS domain is over K) and embeds into the F256 g-table.
+/// [scale-memory] rows are built in a BOUNDED group (default
 /// 128 MiB of K rows) and folded into g in query order: the old path
 /// materialized every row at once as F256 — S * 2^mu * 32 B, 4.8 GiB at
 /// S = 149, mu = 20 — before folding. Rows are computed in parallel over
 /// disjoint slots, then folded in fixed order — field addition commutes, so
 /// the result is identical for any group width or thread count.
-fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256) {
+fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256, basis: PcsBasis) {
     let mu = g.len().trailing_zeros();
+    let build_row = |x: K| match basis {
+        PcsBasis::Lagrange => lagrange_row(x, mu),
+        PcsBasis::Tensor => tensor_row(x, mu),
+    };
     // apow[t] = alpha^t, sequential (cheap).
     let mut apow = F256::ONE;
     let apows: Vec<F256> = xs
@@ -185,7 +193,7 @@ fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256) {
             let xs = xs;
             crate::commit::for_each_chunk_mut_parallel_min(slots, 2, |start, _end, slot| {
                 for (i, row_slot) in (start..).zip(slot.iter_mut()) {
-                    *row_slot = lagrange_row(xs[tbase + i], mu);
+                    *row_slot = build_row(xs[tbase + i]);
                 }
             });
         }
@@ -260,12 +268,11 @@ impl LigeritoProver {
         // matrix shed by a previous open (codewords dropped after its query
         // phase — see below) is re-encoded: the encoding is a pure function
         // of the table, so the reopened proof is byte-identical.
-        let mut e0 = self
-            .top
-            .take()
-            .unwrap_or_else(|| encode_matrix(&self.t, mu0, nu0, params.log_inv_rate));
+        let mut e0 = self.top.take().unwrap_or_else(|| {
+            encode_matrix_basis(&self.t, mu0, nu0, params.log_inv_rate, params.basis)
+        });
         if e0.is_shed() {
-            e0 = encode_matrix(&self.t, mu0, nu0, params.log_inv_rate);
+            e0 = encode_matrix_basis(&self.t, mu0, nu0, params.log_inv_rate, params.basis);
         }
 
         // Level-0 fold at r[0..nu0): bind the LOW nu0 variables at the F256
@@ -320,7 +327,7 @@ impl LigeritoProver {
         if rr >= 1 {
             let (mu1, nu1) = dims[1];
             let split = split_table(&v_cur);
-            let m = encode_matrix(&split, mu1, nu1 + 1, params.log_inv_rate);
+            let m = encode_matrix_basis(&split, mu1, nu1 + 1, params.log_inv_rate, params.basis);
             if m.is_streamed() {
                 mat_src = Some(split);
             }
@@ -359,7 +366,7 @@ impl LigeritoProver {
             .iter()
             .map(|&q| tower::point(mu0 + params.log_inv_rate, q as u64))
             .collect();
-        add_lagrange_terms(&mut g, &xs0, alpha0, F256::ONE);
+        add_lagrange_terms(&mut g, &xs0, alpha0, F256::ONE, params.basis);
         crate::commit::batch_rmark("lig:lag0-done");
         let enforced0 = enforced_from_rows(&rows_out[0], &eqfold, alpha0);
         let mut claim = lambda.mul(v).add(enforced0);
@@ -394,7 +401,8 @@ impl LigeritoProver {
             if i < rr {
                 let (mun, nun) = dims[i + 1];
                 let split = split_table(&v_cur);
-                let m = encode_matrix(&split, mun, nun + 1, params.log_inv_rate);
+                let m =
+                    encode_matrix_basis(&split, mun, nun + 1, params.log_inv_rate, params.basis);
                 if m.is_streamed() {
                     next_src = Some(split);
                 }
@@ -426,7 +434,7 @@ impl LigeritoProver {
                 .iter()
                 .map(|&q| tower::point(mui + params.log_inv_rate, q as u64))
                 .collect();
-            add_lagrange_terms(&mut g, &xs, alpha, beta);
+            add_lagrange_terms(&mut g, &xs, alpha, beta, params.basis);
             claim = claim.add(beta.mul(enforced));
             #[cfg(debug_assertions)]
             {
@@ -562,6 +570,7 @@ pub fn verify(
         weight: F256::ONE,
         xs: xs0,
         qs: q0.iter().map(|&q| q as u64).collect(),
+        basis: params.basis,
     });
     let eqfold = eq_table256(&r[..nu0 as usize]);
     let enforced0 = enforced_from_rows(&proof.rows[0], &eqfold, alpha0);
@@ -631,6 +640,7 @@ pub fn verify(
             weight: beta,
             xs,
             qs: qi.iter().map(|&q| q as u64).collect(),
+            basis: params.basis,
         });
         claim = claim.add(beta.mul(enforced));
     }
@@ -1029,18 +1039,71 @@ struct LagLevel {
     /// Query points and their indices (delta detection).
     xs: Vec<K>,
     qs: Vec<u64>,
+    /// Message basis of the level's commitment (route A): picks the dual
+    /// row family the level's rows come from.
+    basis: PcsBasis,
+}
+
+/// [route A] The level's contribution to the terminal g on the TENSOR
+/// basis: sum_t weight*alpha^t * MLE(L_{x_t})(c) with the rank-1 dual row
+/// L_x(b) = prod_{i in bits(b)} g_i(x). The eq-weighted MLE of a rank-1
+/// family factors per variable,
+///     sum_b eq(b,c) prod_{i in bits(b)} u_i = prod_i [(1+c_i) + c_i u_i],
+/// so the whole level is S products of k two-term factors — O(S*k)
+/// field ops, replacing the Theta(2^k) rational fold of the Lagrange
+/// basis (whose rows are provably NOT rank-1:
+/// `lag_obstruction_our_rows_are_not_rank1`). The u_i = g_i(x) chain is
+/// one Frobenius square + one mul per level (u_0 = x,
+/// u_{i+1} = u_i^2 + sks_i*u_i). Queries inside V_k need NO special
+/// case: unlike the Lagrange row (a delta with a pole in the rational
+/// form), the tensor row at x in V_k is an ordinary rank-1 family
+/// (g_i(x) = 0 zeroes some factors), and the SAME product formula
+/// computes its MLE — the rank-1 identity holds for every x.
+/// Pinned against the materialized reference by
+/// `g_closed_form_matches_materialized` (tensor trials).
+fn lag_level_sum_tensor(lvl: &LagLevel, c: &[F256]) -> F256 {
+    debug_assert_eq!(c.len(), lvl.k);
+    let k = lvl.k;
+    let sks = crate::rs::sks_consts();
+    let one = F256::ONE;
+    let mut apow = lvl.weight;
+    let mut acc = F256::ZERO;
+    for &x in &lvl.xs {
+        // u-chain: u_i = g_i(x) for i = 0..k-1 (factor i consumes u_i
+        // BEFORE the step to g_{i+1}).
+        let mut u = x;
+        let mut term = one;
+        for i in 0..k {
+            let t = F256::from_k(u);
+            term = term.mul(one.add(c[i]).add(t.mul(c[i])));
+            u = u.square().add(sks[i].mul(u));
+        }
+        acc = acc.add(apow.mul(term));
+        apow = apow.mul(lvl.alpha);
+    }
+    acc
 }
 
 /// The level's contribution to the terminal g: sum_t weight*alpha^t *
 /// MLE(L_{x_t})(c), where L_x is the level's Lagrange row over V_k and c
 /// the challenges bound after insertion (bind order = cube variable order).
 ///
+/// Dispatch on the level's basis: Tensor takes the factored product form
+/// (`lag_level_sum_tensor`); Lagrange keeps the rational-fold machinery
+/// below (the preprocess bit-table commitments).
+fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
+    match lvl.basis {
+        PcsBasis::Tensor => lag_level_sum_tensor(lvl, c),
+        PcsBasis::Lagrange => lag_level_sum_lagrange(lvl, c),
+    }
+}
+
 /// Non-delta rows (x outside V_k) are combined into the single rational
 /// Psi(y) = sum_t a_t/(x_t + y) with a_t = weight_t * g_k(x_t) * w_k^{-1},
 /// written as N(y)/G(y) of degree <= S, evaluated on V_k by the additive
 /// FFT (O(2^k * k) K-ops) and summed against the eq table at c. Delta rows
 /// (x = p_b0 in V_k, i.e. q < 2^k) contribute eq(bits(b0), c) directly.
-fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
+fn lag_level_sum_lagrange(lvl: &LagLevel, c: &[F256]) -> F256 {
     debug_assert_eq!(c.len(), lvl.k);
     let mut acc = F256::ZERO;
     let mut poles: Vec<K> = Vec::with_capacity(lvl.xs.len());
@@ -1535,7 +1598,9 @@ mod tests {
 
     /// Reference g-terminal: the OLD materialized verifier path (eq table +
     /// add_lagrange_terms + per-round binds), kept as the equivalence
-    /// reference for the closed-form evaluation in `verify`.
+    /// reference for the closed-form evaluation in `verify` — on BOTH
+    /// bases (route A: the tensor trials pin the factored product form
+    /// `lag_level_sum_tensor` against the materialized rank-1 row fold).
     #[test]
     fn g_closed_form_matches_materialized() {
         for trial in 0..60u64 {
@@ -1546,6 +1611,11 @@ mod tests {
                 1 => vec![(8, 6), (4, 4)],
                 2 => vec![(9, 6), (5, 4), (1, 4)],
                 _ => vec![(5, 6), (0, 5)],
+            };
+            let basis = if (trial / 4) % 2 == 0 {
+                PcsBasis::Lagrange
+            } else {
+                PcsBasis::Tensor
             };
             let mu0 = dims[0].0 as usize;
             let lambda = rand_f256(&mut s);
@@ -1583,6 +1653,7 @@ mod tests {
                     weight,
                     xs,
                     qs,
+                    basis,
                 });
                 if i + 1 < dims.len() {
                     m += dims[i + 1].1 as usize;
@@ -1602,7 +1673,7 @@ mod tests {
                         binds += 1;
                     }
                 }
-                add_lagrange_terms(&mut g, &lvl.xs, lvl.alpha, lvl.weight);
+                add_lagrange_terms(&mut g, &lvl.xs, lvl.alpha, lvl.weight, basis);
             }
             while binds < challenges.len() {
                 mle_bind256(&mut g, challenges[binds]);
@@ -1859,6 +1930,7 @@ mod tests {
                     weight,
                     xs,
                     qs,
+                    basis: PcsBasis::Lagrange,
                 });
                 if i + 1 < dims.len() {
                     m += dims[i + 1].1 as usize;
@@ -1878,7 +1950,7 @@ mod tests {
                         binds += 1;
                     }
                 }
-                add_lagrange_terms(&mut g, &lvl.xs, lvl.alpha, lvl.weight);
+                add_lagrange_terms(&mut g, &lvl.xs, lvl.alpha, lvl.weight, PcsBasis::Lagrange);
             }
             while binds < challenges.len() {
                 mle_bind256(&mut g, challenges[binds]);
@@ -1950,89 +2022,114 @@ mod tests {
     fn identity_level0_row_fold_and_sum() {
         // sum_b V1(b) L_x(b) == <row_x, eq256(r_low, .)> over F256 for fully
         // random fold coordinates, and == rs_extend(K fold) when the fold
-        // coordinates are in the K image.
-        use crate::rs::rs_extend;
-        let mut s = 0xABCDu64;
-        let (mu0, nu0) = (4u32, 3u32);
-        let n = (mu0 + nu0) as usize;
-        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
-        // fully F256 fold coordinates: exercise the generic path
-        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
-        let mut v1: Vec<F256> = t.iter().map(|&x| F256::from_k(x)).collect();
-        for j in 0..nu0 {
-            mle_bind256(&mut v1, r[j as usize]);
-        }
-        let (_, m) = commit(&t, &LigeritoParams::new(vec![(mu0, nu0)], 4));
-        let eqf = eq_table256(&r[..nu0 as usize]);
-        for q in [0usize, 1, 7, 20, 63] {
-            let row = m.row(q);
-            let dot = enforced_from_rows(&[row], &eqf, F256::ONE);
-            let x = tower::point(mu0 + 2, q as u64);
-            let lrow = lagrange_row(x, mu0);
-            let mut acc = F256::ZERO;
-            for b in 0..(1usize << mu0) {
-                acc = acc.add(v1[b].mul(F256::from_k(lrow[b])));
+        // coordinates are in the K image — on BOTH encoder bases (the
+        // dual row and the encoder prediction follow the basis).
+        use crate::rs::{rs_extend_rate_basis, PcsBasis};
+        let dual_row = |x: K, mu: u32, basis: PcsBasis| match basis {
+            PcsBasis::Lagrange => lagrange_row(x, mu),
+            PcsBasis::Tensor => crate::rs::tensor_row(x, mu),
+        };
+        for basis in [PcsBasis::Lagrange, PcsBasis::Tensor] {
+            let mut s = 0xABCDu64;
+            let (mu0, nu0) = (4u32, 3u32);
+            let n = (mu0 + nu0) as usize;
+            let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+            // fully F256 fold coordinates: exercise the generic path
+            let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+            let mut v1: Vec<F256> = t.iter().map(|&x| F256::from_k(x)).collect();
+            for j in 0..nu0 {
+                mle_bind256(&mut v1, r[j as usize]);
             }
-            assert_eq!(dot, acc, "row fold identity (F256) at q={q}");
-        }
-        // K-image fold coordinates: the F256 identity collapses to the
-        // K-valued rs_extend of the folded vector
-        let r: Vec<F256> = (0..n).map(|_| F256::from_k(rand_k(&mut s))).collect();
-        let mut v1: Vec<F256> = t.iter().map(|&x| F256::from_k(x)).collect();
-        let mut v1_k = t.clone();
-        for j in 0..nu0 {
-            mle_bind256(&mut v1, r[j as usize]);
-            mpoly::mle_bind(&mut v1_k, r[j as usize].to_k().unwrap());
-        }
-        let eqf = eq_table256(&r[..nu0 as usize]);
-        let ext = rs_extend(&v1_k);
-        for q in [0usize, 1, 7, 20, 63] {
-            let row = m.row(q);
-            let dot = enforced_from_rows(&[row], &eqf, F256::ONE);
-            assert_eq!(
-                dot,
-                F256::from_k(ext[q]),
-                "row fold identity (K image) at q={q}"
+            let (_, m) = commit(
+                &t,
+                &LigeritoParams::new(vec![(mu0, nu0)], 4).with_basis(basis),
             );
+            let eqf = eq_table256(&r[..nu0 as usize]);
+            for q in [0usize, 1, 7, 20, 63] {
+                let row = m.row(q);
+                let dot = enforced_from_rows(&[row], &eqf, F256::ONE);
+                let x = tower::point(mu0 + 2, q as u64);
+                let lrow = dual_row(x, mu0, basis);
+                let mut acc = F256::ZERO;
+                for b in 0..(1usize << mu0) {
+                    acc = acc.add(v1[b].mul(F256::from_k(lrow[b])));
+                }
+                assert_eq!(dot, acc, "row fold identity (F256) at q={q}");
+            }
+            // K-image fold coordinates: the F256 identity collapses to the
+            // K-valued rs_extend of the folded vector (basis-selected)
+            let r: Vec<F256> = (0..n).map(|_| F256::from_k(rand_k(&mut s))).collect();
+            let mut v1: Vec<F256> = t.iter().map(|&x| F256::from_k(x)).collect();
+            let mut v1_k = t.clone();
+            for j in 0..nu0 {
+                mle_bind256(&mut v1, r[j as usize]);
+                mpoly::mle_bind(&mut v1_k, r[j as usize].to_k().unwrap());
+            }
+            let eqf = eq_table256(&r[..nu0 as usize]);
+            let ext = rs_extend_rate_basis(&v1_k, 2, basis);
+            for q in [0usize, 1, 7, 20, 63] {
+                let row = m.row(q);
+                let dot = enforced_from_rows(&[row], &eqf, F256::ONE);
+                assert_eq!(
+                    dot,
+                    F256::from_k(ext[q]),
+                    "row fold identity (K image) at q={q}"
+                );
+            }
         }
     }
 
     /// Levels >= 1 identity: the paired fold of a committed split row equals
     /// the F256-interpolation of the folded vector at the query point, and its
-    /// lo/hi components are the K rs_extend of the component vectors.
+    /// lo/hi components are the K rs_extend of the component vectors — on
+    /// both bases.
     #[test]
     fn identity_paired_row_fold_levels_ge_1() {
-        use crate::rs::rs_extend;
-        let mut s2 = 0x600Du64;
-        let mu = 4u32; // folded vector length 2^mu
-        let nu = 3u32; // fold width: split table 2^{mu+nu} F256 = 2^{mu+nu+1} K
-                       // commit the split of the UNfolded table and check the row identity
-        let full: Vec<F256> = (0..(1usize << (mu + nu)))
-            .map(|_| rand_f256(&mut s2))
-            .collect();
-        let m = encode_matrix(&split_table(&full), mu, nu + 1, 2);
-        let mut vfold = full.clone();
-        let rs: Vec<F256> = (0..nu).map(|_| rand_f256(&mut s2)).collect();
-        for &c in &rs {
-            mle_bind256(&mut vfold, c);
-        }
-        assert_eq!(vfold.len(), 1usize << mu);
-        let eqf = eq_table256(&rs);
-        for q in [0usize, 3, 33, 63] {
-            let row = m.row(q);
-            let dot = enforced_from_rows_paired(&[row], &eqf, F256::ONE);
-            let x = tower::point(mu + 2, q as u64);
-            let lrow = lagrange_row(x, mu);
-            let mut acc = F256::ZERO;
-            for b in 0..(1usize << mu) {
-                acc = acc.add(vfold[b].mul(F256::from_k(lrow[b])));
+        use crate::rs::{rs_extend_rate_basis, PcsBasis};
+        let dual_row = |x: K, mu: u32, basis: PcsBasis| match basis {
+            PcsBasis::Lagrange => lagrange_row(x, mu),
+            PcsBasis::Tensor => crate::rs::tensor_row(x, mu),
+        };
+        for basis in [PcsBasis::Lagrange, PcsBasis::Tensor] {
+            let mut s2 = 0x600Du64;
+            let mu = 4u32; // folded vector length 2^mu
+            let nu = 3u32; // fold width: split table 2^{mu+nu} F256 = 2^{mu+nu+1} K
+                           // commit the split of the UNfolded table and check the row identity
+            let full: Vec<F256> = (0..(1usize << (mu + nu)))
+                .map(|_| rand_f256(&mut s2))
+                .collect();
+            let m = encode_matrix_basis(&split_table(&full), mu, nu + 1, 2, basis);
+            let mut vfold = full.clone();
+            let rs: Vec<F256> = (0..nu).map(|_| rand_f256(&mut s2)).collect();
+            for &c in &rs {
+                mle_bind256(&mut vfold, c);
             }
-            assert_eq!(dot, acc, "paired row fold identity at q={q}");
-            // component view: lo of the dot == rs_extend(lo(vfold))[q]
-            let lo_comp: Vec<K> = vfold.iter().map(|&c| c.lo).collect();
-            let hi_comp: Vec<K> = vfold.iter().map(|&c| c.hi).collect();
-            assert_eq!(dot.lo, rs_extend(&lo_comp)[q], "lo component at q={q}");
-            assert_eq!(dot.hi, rs_extend(&hi_comp)[q], "hi component at q={q}");
+            assert_eq!(vfold.len(), 1usize << mu);
+            let eqf = eq_table256(&rs);
+            for q in [0usize, 3, 33, 63] {
+                let row = m.row(q);
+                let dot = enforced_from_rows_paired(&[row], &eqf, F256::ONE);
+                let x = tower::point(mu + 2, q as u64);
+                let lrow = dual_row(x, mu, basis);
+                let mut acc = F256::ZERO;
+                for b in 0..(1usize << mu) {
+                    acc = acc.add(vfold[b].mul(F256::from_k(lrow[b])));
+                }
+                assert_eq!(dot, acc, "paired row fold identity at q={q}");
+                // component view: lo of the dot == rs_extend(lo(vfold))[q]
+                let lo_comp: Vec<K> = vfold.iter().map(|&c| c.lo).collect();
+                let hi_comp: Vec<K> = vfold.iter().map(|&c| c.hi).collect();
+                assert_eq!(
+                    dot.lo,
+                    rs_extend_rate_basis(&lo_comp, 2, basis)[q],
+                    "lo component at q={q}"
+                );
+                assert_eq!(
+                    dot.hi,
+                    rs_extend_rate_basis(&hi_comp, 2, basis)[q],
+                    "hi component at q={q}"
+                );
+            }
         }
     }
 
@@ -2277,6 +2374,7 @@ mod w3_schedule_tests {
                 dims: p.dims.clone(),
                 queries: p.queries,
                 log_inv_rate: p.log_inv_rate,
+                basis: p.basis,
             };
             let nvars = n as usize;
             let mut s = seed.wrapping_mul(0x1DEA_0000_0000_0001);
@@ -2536,6 +2634,7 @@ mod size_and_ser_tests {
             dims: dims.clone(),
             queries,
             log_inv_rate: 2,
+            basis: PcsBasis::Tensor,
         };
         assert_eq!(bytes.len() as u64, w3::modeled_bytes_per_opening(&w3p));
     }
@@ -2738,7 +2837,7 @@ mod gtable_scaling {
             let s = 64usize;
             let xs: Vec<K> = (0..s).map(|_| K(nx() as u128)).collect();
             let t1 = std::time::Instant::now();
-            add_lagrange_terms(&mut g, &xs, F256::ONE, F256::ONE);
+            add_lagrange_terms(&mut g, &xs, F256::ONE, F256::ONE, PcsBasis::Tensor);
             let t_lag = t1.elapsed();
             let t2 = std::time::Instant::now();
             for _ in 0..mu {

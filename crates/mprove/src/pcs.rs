@@ -26,7 +26,7 @@ use mpcs::mosaic::{
     verify_batch as mosaic_verify_batch, BatchOutput,
     MosaicLayout,
 };
-use mpcs::params::params_for_log_len;
+use mpcs::params::{params_for_log_len, params_for_log_len_lagrange};
 use mpcs::ringswitch::{
     check_ringswitch, prove_ringswitch_with_eval, prove_ringswitch_with_eval_packed,
     RingSwitchProof, PACK_VARS,
@@ -1051,10 +1051,11 @@ pub fn open_bit_table_claims(
         })
         .collect::<Result<_, String>>()?;
     let packed = mpcs::ringswitch::pack_bits(bits);
-    let (cm, matrix) = mpcs::commit::commit(
-        &packed,
-        &params_for_log_len((log_len - PACK_VARS) as u32),
-    );
+    // [route A] bit-table commitments (ROM/RAM0 openings against the
+    // preprocess vk roots) stay on the subspace-Lagrange encoder: their
+    // roots are in the vk, which must not move across the tensor landing.
+    let lig_params = params_for_log_len_lagrange((log_len - PACK_VARS) as u32);
+    let (cm, matrix) = mpcs::commit::commit(&packed, &lig_params);
     ts.absorb_bytes(dom::PCS, &cm);
     for (p, v) in claims {
         for &r in p.iter() {
@@ -1065,11 +1066,7 @@ pub fn open_bit_table_claims(
     let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);
     let (rs, r_eval, v_eval) =
         prove_ringswitch_with_eval(ts, bits, &batch.r_G, batch.v_G);
-    let mut prover = LigeritoProver::with_matrix(
-        params_for_log_len((log_len - PACK_VARS) as u32),
-        packed,
-        matrix,
-    );
+    let mut prover = LigeritoProver::with_matrix(lig_params, packed, matrix);
     let lig = prover.open(ts, &r_eval, v_eval);
     Ok((
         BitTableOpening { batch, rs, lig },
@@ -1128,7 +1125,7 @@ pub fn verify_bit_table_claims(
         check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
             .map_err(|e| format!("bit-table ring switch: {e}"))?;
     let ok = lig_verify(
-        &params_for_log_len(params_log_len),
+        &params_for_log_len_lagrange(params_log_len),
         cm,
         &r_eval,
         v_eval,
@@ -1261,7 +1258,9 @@ pub fn bit_table_opening_from_bytes(
     params_log_len: u32,
     log_len: usize,
 ) -> Result<BitTableOpening, String> {
-    let params = params_for_log_len(params_log_len);
+    // [route A] bit-table openings verify against the preprocess (vk)
+    // roots: Lagrange basis, matching open_bit_table_claims.
+    let params = params_for_log_len_lagrange(params_log_len);
     let mut sr = SectionReader::new(bytes);
     let r_g = sr.fields256(log_len).map_err(|e| e.to_string())?;
     let v_g = sr.field256().map_err(|e| e.to_string())?;

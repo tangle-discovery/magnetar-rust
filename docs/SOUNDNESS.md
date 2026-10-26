@@ -769,3 +769,28 @@ NEGLIGIBLE, verdict unchanged. Verifier cost: every S2n/S3n public factor
 is a closed form (EqAt/DeltaZero/Small ≤ 7 vars/LessThan O(lq²)); the
 verifier never touches 2^lq or 2^log_t material — no work grows with
 out_len beyond the output bytes themselves (D1 folds them).
+
+## ROUTE A ENCODER-BASIS NOTE (tensor/subspace-monomial, 2026-10-26, s10 route-a; root sign-off review/route-a-signoff.md)
+
+On 2026-10-26 the RS encoder's message basis moved from subspace-LAGRANGE
+(Gao–Mateer interp over D_mu) to the paper's SUBSPACE-MONOMIAL tensor
+basis (message value v_b rides TensorPoly_b = prod_{i in bits(b)} g_i,
+g_0 = X, g_{i+1} = g_i^2 + g_i(tau_i) g_i — Ligerito.jl expand_basis).
+The TensorPolys are unitriangular in the monomial basis (leading degree
+X^b < X^{2^mu}), so they span the SAME degree-<2^mu space over the SAME
+domain D_{mu+3}: the committed object is the SAME [8*2^mu, 2^mu] RS code
+(rate 1/8, S=149 per level) with a different GENERATOR MATRIX. Rows
+12–16 re-checked, UNCHANGED IN SUBSTANCE: row 12 counts opened linear
+equations (unchanged counts), row 13 is the field-composition argument
+(basis-orthogonal), row 14's (2mu0 + S(R+1) + R + 2) bound is the
+g-sumcheck degree/query structure over the same cube (the tensor rows
+are a basis change of the same function space, pinned in-tree by
+tensor_row_matches_encoder and g_closed_form_matches_materialized on
+both bases), row 15's distance/proximity ((1+rho)/2 per query,
+unique-decoding radius) is a property of the code, not the generator
+matrix, and row 16's challenge-draw count is unchanged (identical
+transcript structure). What moves BY DESIGN: codeword VALUES, hence all
+prove-time commitment roots and proof bytes (fresh byteid baseline
+recorded with this landing). What must NOT move: vk bytes (cm_ROM/
+cm_RAM0 preprocess commitments stay Lagrange-basis) and the public json —
+both asserted byte-identical across the landing battery.
