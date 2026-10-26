@@ -761,10 +761,10 @@ fn fold_slice(t: &mut [F256], point: &[F256]) -> F256 {
 }
 
 /// [verify-time] Fused rational eq-fold of `lag_level_sum`'s big levels
-/// (k >= 15): dispatches to the level-synchronous SIMD sweep
-/// (`lag_simd::sweep`) on avx2+vpclmulqdq hosts — the identical F256
-/// value with per-level shared-constant 2-lane kernels — and to the
-/// fused-coset kernel below everywhere else (or MAGNETAR_LAG_SIMD=0).
+/// (k >= 15): dispatches to the level-synchronous sweep (`lag_simd::sweep`)
+/// — the identical F256 value with a batched, copy-free schedule; scalar
+/// multiplies by default (the 2-lane ymm body is opt-in there) — and to
+/// the fused-coset kernel below under MAGNETAR_LAG_SIMD=0.
 fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) -> F256 {
     if crate::lag_simd::active(k) {
         let out = crate::lag_simd::sweep(g_poly, n_lo, n_hi, k, c);

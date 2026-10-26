@@ -1,4 +1,4 @@
-//! mpcs::lag_simd — [verify-time] level-synchronous SIMD terminal sweep for
+//! mpcs::lag_simd — [verify-time] level-synchronous terminal sweep for
 //! `evalarg::lag_rational_eq_fold` (the k >= 15 branch of `lag_level_sum`).
 //!
 //! Same value, different schedule. The fused-coset kernel walks cosets one
@@ -6,14 +6,9 @@
 //! coset offset gamma (a GENERAL constant), runs the interleaved additive
 //! descent, batch-inverts 2^local poles and dots against eq_lo. The sweep
 //! here re-expresses the identical field arithmetic over the WHOLE domain
-//! with a schedule in which every carry-less multiplication is by a
-//! per-LEVEL shared tower constant, so the inner loops run as column-blocked
-//! 2-lane ymm kernels (VPCLMULQDQ, two independent K-products per call,
-//! in-register 0x87 fold — the kernel shape proven in this run by the
-//! rs-blocked lineage, peer 2's `crates/mpcs/src/rs_blocked.rs` on branch
-//! supervised-manager-4af2dcb8698d; adapted here with credit).
-//!
-//! Structure (all constants shared per level, exact arithmetic throughout):
+//! with a schedule in which the butterflies run level-major over coset
+//! blocks with ZERO unshuffle copies, and the serial Montgomery chain
+//! amortizes over whole groups:
 //!
 //! - expansion: V_k = (cosets by bits d..k-1) x V_d with d = log2(clen).
 //!   The per-coset "shift by gamma" decomposes as shifts by the INDIVIDUAL
@@ -24,12 +19,13 @@
 //!   form proven bit-for-bit against the recursive shift by this run's
 //!   attack-commit lineage, commit 2f3468b): level l pairs (j, j+stride)
 //!   with the constant s^(2^(D-1-l)) — SHARED by every block at that
-//!   butterfly level, so `axc_slice` multiplies contiguous hi-halves by one
-//!   broadcast constant: lo ^= cst * hi, two K-products per ymm.
+//!   butterfly level, so `axc_slice` is one contiguous lo ^= cst * hi
+//!   pass per window.
 //! - descent: per block, the g-split additive FFT `rs::eval_into` on V_d
 //!   (the existing, pinned transform) into per-component value arrays.
 //! - inversion: one Montgomery batch over each group's whole G run
-//!   (`invert_slice`), amortising the serial chain across 2^g * clen values.
+//!   (`invert_slice`), amortising the serial chain and its field
+//!   inversion across 2^g * clen values.
 //! - dot: eq(b,c) = eq_lo[b_lo] * eq_hi[b_hi] factors, so the terminal sum
 //!   reduces to a per-block dot against eq_lo weighted by eq_hi — scalar
 //!   F256 ops (5 K-muls per point, noise next to the sweep).
@@ -43,18 +39,32 @@
 //! the verifier never materializes the 2^k tables (same peak-memory class
 //! as the fused kernel).
 //!
+//! Multiply kernel: SCALAR K::mul by default. The 2-lane ymm body
+//! (VPCLMULQDQ schoolbook + in-register 0x87 fold — the kernel shape from
+//! this run's rs-blocked lineage, peer 2's `crates/mpcs/src/rs_blocked.rs`
+//! on branch supervised-manager-4af2dcb8698d; adapted with credit) is
+//! OPT-IN via MAGNETAR_LAG_YMM=1: on this run's beelinks (both Intel
+//! Ultra 9 285H, no avx512f) peer 2 measured it at ~0.57x the tuned
+//! scalar path (blocked layout alone = 0.98x parity), so the sweep rides
+//! its schedule, not the 2-lane kernel; the body stays for A/B and a
+//! future zmm/NEON twin.
+//!
 //! Byte-identity: every path computes exact field elements; sums and
 //! products are exact in K, addition commutes, so the returned F256 equals
 //! the fused-coset kernel's for any group/thread geometry — pinned by
-//! `sweep_matches_fused` at k = 15..17 across clen shapes and thread
+//! `sweep_matches_fused` at k = 15..16 across clen shapes and thread
 //! counts, `butterfly_batch_matches_shift_inplace` for the shift core, and
-//! `axc_slice_matches_scalar` for the 2-lane primitive (plus the whole-
-//! pipeline byteid/selfcheck gates on real proofs).
+//! `axc_slice_matches_scalar` for the elementwise primitive (plus the
+//! whole-pipeline byteid/selfcheck gates on real proofs). The schedule
+//! itself is additionally validated by `scripts/lag-sweep-debug.py`
+//! (pure-python replica of both arms: per-coset values identical at
+//! k = 10, clen = 16, geometries (g, top) = (2,4) and (3,3)) — the
+//! replica that localized this chunk's one real bug (a doubling batch that
+//! covered only the first third of the triple).
 //!
-//! Platforms: x86_64 with avx2+vpclmulqdq (runtime-detected, cached);
-//! every other host and MAGNETAR_LAG_SIMD=0 take the fused-coset kernel
-//! unchanged. aarch64: the seam is deliberately narrow (`axc_slice` and
-//! `mul2` are the only arch spots) so a PMULL twin drops in later.
+//! Kill-switches: MAGNETAR_LAG_SIMD=0 restores the fused-coset kernel;
+//! MAGNETAR_LAG_G overrides the group geometry; MAGNETAR_LAG_YMM=1 opts
+//! into the ymm multiply body where the host allows it.
 
 use mfield::tower256::F256;
 use mfield::K;
@@ -65,34 +75,46 @@ use crate::tower;
 
 // ---------------- runtime detection ----------------
 
-/// ymm (avx2 + vpclmulqdq) availability, cached; kill-switch
-/// MAGNETAR_LAG_SIMD=0 forces the fused-coset kernel. Non-x86_64 hosts
-/// always report false (scalar fallback paths are exact, just slower).
-fn ymm_ok() -> bool {
-    #[cfg(target_arch = "x86_64")]
-    {
-        use std::sync::OnceLock;
-        static OK: OnceLock<bool> = OnceLock::new();
-        *OK.get_or_init(|| {
-            if let Some(v) = std::env::var_os("MAGNETAR_LAG_SIMD") {
-                if v == "0" {
-                    return false;
-                }
-            }
-            std::arch::is_x86_feature_detected!("avx2")
-                && std::arch::is_x86_feature_detected!("vpclmulqdq")
-        })
+/// The sweep's own kill-switch: MAGNETAR_LAG_SIMD=0 restores the
+/// fused-coset kernel everywhere. The sweep's arithmetic is portable
+/// (scalar butterflies are exact on every host), so no CPU gate here.
+fn sweep_enabled() -> bool {
+    if let Some(v) = std::env::var_os("MAGNETAR_LAG_SIMD") {
+        if v == "0" {
+            return false;
+        }
     }
-    #[cfg(not(target_arch = "x86_64"))]
-    {
-        false
-    }
+    true
 }
 
-/// Whether `lag_rational_eq_fold` dispatches to the SIMD sweep for a level
-/// of log-size k. Mirrors the fused kernel's own k >= 15 gate.
+/// Whether `lag_rational_eq_fold` dispatches to the sweep for a level of
+/// log-size k. Mirrors the fused kernel's own k >= 15 gate.
 pub(crate) fn active(k: usize) -> bool {
-    k >= 15 && ymm_ok()
+    k >= 15 && sweep_enabled()
+}
+
+/// The 2-lane ymm multiply kernel is OPT-IN (MAGNETAR_LAG_YMM=1) on
+/// avx2+vpclmulqdq hosts: on this run's beelinks (both Intel Ultra 9 285H,
+/// Arrow Lake-H, no avx512f) peer 2's isolation measured the VPCLMULQDQ
+/// ymm constant-mul at ~0.57x the tuned scalar 7xPCLMULQDQ path (gate
+/// beelink1-9110a67757f10fa9abd3ccb48ff0b814; blocked layout alone =
+/// 0.98x parity), and that measurement transfers to these butterflies
+/// (same shared-constant math). Scalar K::mul is the default; the ymm
+/// kernel stays for A/B and for a future zmm/NEON twin.
+#[cfg(target_arch = "x86_64")]
+fn ymm_axc_forced() -> bool {
+    use std::sync::OnceLock;
+    static OK: OnceLock<bool> = OnceLock::new();
+    *OK.get_or_init(|| {
+        std::env::var_os("MAGNETAR_LAG_YMM").map_or(false, |v| v == "1")
+            && std::arch::is_x86_feature_detected!("avx2")
+            && std::arch::is_x86_feature_detected!("vpclmulqdq")
+    })
+}
+
+#[cfg(not(target_arch = "x86_64"))]
+fn ymm_axc_forced() -> bool {
+    false
 }
 
 // ---------------- 2-lane ymm primitives ----------------
@@ -160,28 +182,47 @@ mod ymm {
 }
 
 /// dst ^= cst * src elementwise over a contiguous slice (any length);
-/// exact in every path (the ymm kernel is pinned to the scalar K product
-/// by `axc_slice_matches_scalar`; cst == 0 short-circuits to a no-op).
+/// exact in every path. Default: the scalar K product (measured faster
+/// than the 2-lane ymm kernel on this run's hosts — see `ymm_axc_forced`);
+/// the ymm body runs only under MAGNETAR_LAG_YMM=1 (pinned to the scalar
+/// product by `axc_slice_matches_scalar`; cst == 0 short-circuits).
 fn axc_slice(dst: &mut [K], src: &[K], cst: K) {
     debug_assert_eq!(dst.len(), src.len());
     if cst.0 == 0 {
         return;
     }
-    if ymm_ok() && dst.len() >= 2 {
-        // Safety: ymm_ok() confirmed avx2+vpclmulqdq at runtime.
-        unsafe {
-            let s = ymm::bcast(cst);
-            ymm::axc_run(dst.as_mut_ptr(), src.as_ptr(), s, dst.len() / 2 * 2);
+    #[cfg(target_arch = "x86_64")]
+    {
+        if ymm_axc_forced() && dst.len() >= 2 {
+            // Safety: ymm_axc_forced() confirmed avx2+vpclmulqdq at runtime.
+            unsafe {
+                let s = ymm::bcast(cst);
+                ymm::axc_run(dst.as_mut_ptr(), src.as_ptr(), s, dst.len() / 2 * 2);
+            }
+            if dst.len() % 2 == 1 {
+                let n = dst.len() - 1;
+                dst[n] = dst[n].add(cst.mul(src[n]));
+            }
+            return;
         }
-        if dst.len() % 2 == 1 {
-            let n = dst.len() - 1;
-            dst[n] = dst[n].add(cst.mul(src[n]));
-        }
-        return;
     }
     for (d, &x) in dst.iter_mut().zip(src.iter()) {
         *d = d.add(cst.mul(x));
     }
+}
+
+/// The ymm body of `axc_slice` on even-length slices. Safety: caller
+/// guarantees avx2+vpclmulqdq (the test gate detects; production callers
+/// go through `axc_slice`'s runtime check).
+#[cfg(target_arch = "x86_64")]
+unsafe fn axc_slice_ymm_forced(dst: &mut [K], src: &[K], cst: K) {
+    debug_assert_eq!(dst.len(), src.len());
+    debug_assert!(dst.len() >= 2 && dst.len() % 2 == 0);
+    if cst.0 == 0 {
+        return;
+    }
+    let s = ymm::bcast(cst);
+    ymm::axc_run(dst.as_mut_ptr(), src.as_ptr(), s, dst.len());
 }
 
 // ---------------- Taylor-shift butterfly ----------------
@@ -332,13 +373,16 @@ pub(crate) fn sweep(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) 
                     }
                     // Expansion doubling: level m copies [0..2^m) blocks to
                     // [2^m..2^(m+1)) and shifts the copies by tau(d+m).
+                    // Each "block" below is ONE polynomial: the region holds
+                    // the whole triple (3 polys per coset block), so the
+                    // batch covers 3*cur polynomials.
                     for m in 0..g {
                         let cur = 1usize << m;
                         let half = cur * 3 * clen;
                         let grown = &mut buf[..2 * half];
                         let (lo_half, hi_half) = grown.split_at_mut(half);
                         hi_half.copy_from_slice(lo_half);
-                        shift_butterfly_batch(hi_half, cur, clen, &tau_consts[m]);
+                        shift_butterfly_batch(hi_half, 3 * cur, clen, &tau_consts[m]);
                     }
                     let t2 = std::time::Instant::now();
                     // Descent: each block's three polynomials on V_d.
@@ -428,8 +472,9 @@ mod tests {
         }
     }
 
-    /// The 2-lane primitive equals the scalar K product elementwise (the
-    /// ymm path only exists where ymm_ok(); the scalar twin runs everywhere).
+    /// The elementwise primitive equals the scalar K product on every
+    /// path it can take: the default scalar body always, and the 2-lane
+    /// ymm body wherever the host can execute it (forced + feature-gated).
     #[test]
     fn axc_slice_matches_scalar() {
         let mut s = 0xA5A5_1234u64;
@@ -448,6 +493,27 @@ mod tests {
                     *d = d.add(cst.mul(x));
                 }
                 assert!(simd == scal, "axc mismatch len {len}");
+            }
+        }
+        #[cfg(target_arch = "x86_64")]
+        {
+            if std::arch::is_x86_feature_detected!("avx2")
+                && std::arch::is_x86_feature_detected!("vpclmulqdq")
+            {
+                for len in [2usize, 4, 8, 16, 32, 64] {
+                    for &cst in &csts {
+                        let a: Vec<K> = (0..len).map(|_| rand_k(&mut s)).collect();
+                        let b: Vec<K> = (0..len).map(|_| rand_k(&mut s)).collect();
+                        let mut ymm = a.clone();
+                        // Safety: features detected above.
+                        unsafe { axc_slice_ymm_forced(&mut ymm, &b, cst) };
+                        let mut scal = a;
+                        for (d, &x) in scal.iter_mut().zip(b.iter()) {
+                            *d = d.add(cst.mul(x));
+                        }
+                        assert!(ymm == scal, "axc ymm mismatch len {len}");
+                    }
+                }
             }
         }
     }
