@@ -51,19 +51,31 @@ pub(crate) enum BlockedMode {
     BlockedScalar,
 }
 
-/// Resolve MAGNETAR_RS_BLOCKED (unset means Blocked on x86_64, Off
-/// elsewhere; "0" always Off; "scalar" forces the blocked-scalar twin).
+/// Resolve MAGNETAR_RS_BLOCKED. DEFAULT OFF everywhere (measured
+/// 2026-10-26, gate beelink1-9110a67757f10fa9abd3ccb48ff0b814 at e16:
+/// blocked layout + scalar row kernels = 0.98x parity, but the ymm
+/// mul2_const kernel = 0.57x — VPCLMULQDQ(ymm) 2-lane constant products
+/// LOSE ~2.4x to the tuned scalar 7xPCLMULQDQ path on Arrow Lake-H class
+/// hosts (no AVX-512), so enabling it by default would regress every
+/// prove's extend leg). Opt-in: "1"/"on"/"ymm" = blocked with ymm rows
+/// where the CPU has them (AVX-512 hosts are untested — re-bench first);
+/// "scalar" = blocked layout with scalar rows (parity, structure test).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum BlockedMode {
+    /// Original per-column scalar path (the default; MAGNETAR_RS_BLOCKED
+    /// unset or "0"/"off"/"no").
+    Off,
+    /// Blocked layout; ymm row kernels where the CPU has them.
+    Blocked,
+    /// Blocked layout with scalar row kernels regardless of CPU.
+    BlockedScalar,
+}
+
 pub(crate) fn blocked_mode() -> BlockedMode {
     match std::env::var("MAGNETAR_RS_BLOCKED").as_deref() {
-        Ok("0") | Ok("off") | Ok("no") => BlockedMode::Off,
+        Ok("1") | Ok("on") | Ok("ymm") => BlockedMode::Blocked,
         Ok("scalar") => BlockedMode::BlockedScalar,
-        _ => {
-            if cfg!(target_arch = "x86_64") {
-                BlockedMode::Blocked
-            } else {
-                BlockedMode::Off
-            }
-        }
+        _ => BlockedMode::Off,
     }
 }
 

@@ -488,25 +488,28 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
             .map(|b| format!("{b:02x}"))
             .collect::<String>()
     );
-    let encode_root: [u8; 32] = encoded.root();
-    drop(encoded);
-    // A/B against the forced-original path on the SAME host and binary:
-    // the kill-(b) measurement on the integrated encode leg, and a root
-    // equality pin at bench scale.
-    if std::env::var("MAGNETAR_RS_BLOCKED").as_deref() != Ok("0") {
-        std::env::set_var("MAGNETAR_RS_BLOCKED", "0");
-        let t0 = Instant::now();
-        let enc_scalar = encode_matrix(&t_src, mu, nu, lir);
-        let scalar_wall = t0.elapsed().as_secs_f64();
-        let root_scalar: [u8; 32] = enc_scalar.root();
-        drop(enc_scalar);
-        std::env::remove_var("MAGNETAR_RS_BLOCKED");
-        println!(
-            "  encode A/B: blocked {encode_wall_s:.3} s  scalar {scalar_wall:.3} s  => whole-encode gain {:>5.2}x  roots {}",
-            encode_wall_s / scalar_wall.max(1e-12),
-            if encode_root == root_scalar { "IDENTICAL" } else { "MISMATCH" }
-        );
-    }
+    // A/B on the SAME host and binary: blocked (ymm where present) vs the
+    // original per-column path, with a root equality pin at bench scale.
+    // The default is OFF (measured regression on non-AVX-512 hosts), so
+    // the blocked leg is forced on here.
+    std::env::set_var("MAGNETAR_RS_BLOCKED", "1");
+    let t0 = Instant::now();
+    let enc_blk = encode_matrix(&t_src, mu, nu, lir);
+    let blocked_wall = t0.elapsed().as_secs_f64();
+    let root_blk: [u8; 32] = enc_blk.root();
+    drop(enc_blk);
+    std::env::set_var("MAGNETAR_RS_BLOCKED", "0");
+    let t0 = Instant::now();
+    let enc_scalar = encode_matrix(&t_src, mu, nu, lir);
+    let scalar_wall = t0.elapsed().as_secs_f64();
+    let root_scalar: [u8; 32] = enc_scalar.root();
+    drop(enc_scalar);
+    std::env::remove_var("MAGNETAR_RS_BLOCKED");
+    println!(
+        "  encode A/B: blocked {blocked_wall:.3} s  scalar {scalar_wall:.3} s  => blocked/scalar {:>5.2}x  roots {}",
+        blocked_wall / scalar_wall.max(1e-12),
+        if root_blk == root_scalar { "IDENTICAL" } else { "MISMATCH" }
+    );
     drop(t_src);
 
     // --- machine ceilings -------------------------------------------------
