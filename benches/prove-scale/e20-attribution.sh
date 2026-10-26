@@ -12,15 +12,17 @@
 # Usage (from the repo root): bash benches/prove-scale/e20-attribution.sh
 set -euo pipefail
 ROOT="$(pwd)"
-BIN="$ROOT/target/release"
+BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
 
 echo "HEAD $(git -C "$ROOT" rev-parse HEAD)"
+echo "BIN_DIR $BIN"
 echo "DATE $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 echo "NPROC $(nproc)"
 echo "CPU_MAX $(cat /sys/fs/cgroup/cpu.max 2>/dev/null || echo unknown)"
 echo "MEM_MAX $(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo unknown)"
 
 cargo build --release --offline --locked
+ls -la "$BIN/magnetar-prove" "$BIN/magnetar-preprocess" "$BIN/magnetar-verify"
 
 W="$(mktemp -d /tmp/e20attr.XXXXXX)"
 trap 'rm -rf "$W"' EXIT
