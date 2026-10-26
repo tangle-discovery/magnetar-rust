@@ -41,7 +41,11 @@ else
 fi
 
 echo "== phase A: test gate =="
-cargo test --release --offline --locked -q 2>&1 | tail -5
+cargo test --release --offline --locked -q > "$OUT/test-gate.log" 2>&1
+rc=$?
+tail -5 "$OUT/test-gate.log"
+echo "TEST GATE RC=$rc"
+GATE_RC=$rc
 fi
 
 if [[ "$PHASE" == *b* ]]; then
@@ -62,3 +66,4 @@ for spec in "sha256-scale e16 e17 e18" "fibonacci-scale e16 e18"; do
 done
 fi
 echo "== done; artifacts in $OUT =="
+exit "${GATE_RC:-0}"
