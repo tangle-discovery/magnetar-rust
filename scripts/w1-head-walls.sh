@@ -21,7 +21,14 @@ for K in $POINTS; do
     || echo "HEAD_PROOF_SHA e$K MISSING"
 done
 grep -E "=== prove|^\[c3-timing\] +(vs:outer|pcs:batch|prove_vs)|^RUSAGE_(WALL|CPU)|verify OK" /tmp/w1c-head.log
-echo "--- per-round e16 (bw:rK / vsr):"
+echo "--- per-round (bw:rK / vsr):"
 grep -E "^\[mpcs-round\] +bw:r[0-9] +[0-9]|^\[vsr\] (instance|row)" /tmp/w1c-head.log | head -70
-ok "head walls 2/2"
+echo "--- WALLS-SUMMARY-HEAD (final compact block):"
+grep -E "^\[c3-timing\] +(vs:outer|pcs:batch|prove_vs)|^RUSAGE_(WALL|CPU)|^PBATCH |proof bytes" /tmp/w1c-head.log
+for K in $POINTS; do
+  P="benches/prove-rate/attack-sumcheck/w1-head-walls/run/fibonacci-scale.e$K/proof.bin"
+  [ -f "$P" ] && echo "HEAD_PROOF_SHA e$K $(sha256sum "$P" | cut -c1-64)" \
+    || echo "HEAD_PROOF_SHA e$K MISSING"
+done
+ok "head walls $EX/$NPTS"
 echo "W1AB-HEAD-WALLS-PASS"

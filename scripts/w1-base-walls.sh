@@ -37,18 +37,22 @@ cp scripts/sumcheck-baseline.sh "$WT/scripts/" || die "copy script"
 ( cd "$WT" && CARGO_TARGET_DIR="$WT/target" QUIET_MAX_S=90 \
     bash scripts/sumcheck-baseline.sh --points "$POINTS" --tag w1-base-walls \
     > /tmp/w1c-base.log 2>&1 ) || { cleanup_worktree "$WT"; die "base walls harness rc"; }
-# scale-level byte-identity evidence: print proof shas BEFORE cleanup
+# scale-level byte-identity evidence: capture proof shas BEFORE cleanup
 NPTS=$(echo $POINTS | wc -w)
+: > /tmp/w1c-base-shas.txt
 for K in $POINTS; do
   P="$WT/benches/prove-rate/attack-sumcheck/w1-base-walls/run/fibonacci-scale.e$K/proof.bin"
-  [ -f "$P" ] && echo "BASE_PROOF_SHA e$K $(sha256sum "$P" | cut -c1-64)" \
-    || echo "BASE_PROOF_SHA e$K MISSING"
+  [ -f "$P" ] && echo "BASE_PROOF_SHA e$K $(sha256sum "$P" | cut -c1-64)" | tee -a /tmp/w1c-base-shas.txt \
+    || echo "BASE_PROOF_SHA e$K MISSING" | tee -a /tmp/w1c-base-shas.txt
 done
 cleanup_worktree "$WT"
 EX=$(grep -c '^RUSAGE_EXIT 0' /tmp/w1c-base.log)
-{ NPTS=$(echo $POINTS | wc -w); [ "$EX" -eq "$NPTS" ]; } || { grep -E '^RUSAGE_EXIT|FAILED|REJECT' /tmp/w1c-base.log; die "base walls $EX/$NPTS"; }
+{ [ "$EX" -eq "$NPTS" ]; } || { grep -E '^RUSAGE_EXIT|FAILED|REJECT' /tmp/w1c-base.log; die "base walls $EX/$NPTS"; }
 grep -E "=== prove|^\[c3-timing\] +(vs:outer|pcs:batch|prove_vs)|^RUSAGE_(WALL|CPU)|verify OK" /tmp/w1c-base.log
-echo "--- per-round e16 (bw:rK / vsr):"
+echo "--- per-round (bw:rK / vsr):"
 grep -E "^\[mpcs-round\] +bw:r[0-9] +[0-9]|^\[vsr\] (instance|row)" /tmp/w1c-base.log | head -70
-ok "base walls 2/2"
+echo "--- WALLS-SUMMARY-BASE (final compact block):"
+grep -E "^\[c3-timing\] +(vs:outer|pcs:batch|prove_vs)|^RUSAGE_(WALL|CPU)|^PBATCH |proof bytes" /tmp/w1c-base.log
+cat /tmp/w1c-base-shas.txt
+ok "base walls $EX/$NPTS"
 echo "W1AB-BASE-WALLS-PASS"
