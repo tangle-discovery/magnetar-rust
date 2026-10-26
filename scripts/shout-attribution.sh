@@ -51,6 +51,7 @@ fi
 if [[ "$PHASE" == *b* ]]; then
 echo "== phase B: build =="
 cargo build --release --offline --locked -q || { echo "HEAD BUILD FAIL"; exit 2; }
+BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
 for spec in "sha256-scale e16 e17 e18" "fibonacci-scale e16 e18"; do
   set -- $spec; g="$1"; shift
   for e in "$@"; do
@@ -59,9 +60,12 @@ for spec in "sha256-scale e16 e17 e18" "fibonacci-scale e16 e18"; do
     echo "-- $g $e"
     MAGNETAR_SHOUT_TIME=1 MAGNETAR_SC_WORK=2 MAGNETAR_ROUND_TIMING=1 \
     MAGNETAR_THREADS=6 \
-      ./target/release/magnetar-stage-bench "$elf" "$log" \
+      "$BIN/magnetar-stage-bench" "$elf" "$log" \
       > "$OUT/$g-$e.out" 2> "$OUT/$g-$e.err" || echo "STAGE BENCH FAIL $g $e"
-    grep -E '^stage' "$OUT/$g-$e.out" || true
+    grep -E '^(stage|build_vs|prove_vs|prove_tape|prove_shout)' "$OUT/$g-$e.out" || true
+    grep -E '^\[shout-time\]' "$OUT/$g-$e.err" || true
+    grep -E '^\[sc-work\] ' "$OUT/$g-$e.err" | grep -v 'sc-work-r' || true
+    tail -3 "$OUT/$g-$e.err" || true
   done
 done
 fi
