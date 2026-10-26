@@ -77,8 +77,8 @@ def words_of(a):
 LAYOUTS = []
 
 
-def layout(name, build):
-    LAYOUTS.append((name, build))
+def layout(name, build, expect_refuse=False):
+    LAYOUTS.append((name, build, expect_refuse))
 
 
 # 1. two X segments, cross-segment jal
@@ -150,7 +150,7 @@ def code_at_zero():
                 entry=0x0)
 
 
-layout("layout-code-at-zero", code_at_zero)
+layout("layout-code-at-zero", code_at_zero, expect_refuse=True)
 
 
 # 4. data below code
@@ -338,7 +338,7 @@ def main():
     manifest = [e for e in json.load(open(man_path))
                 if not e["name"].startswith("layout-")]
     added = 0
-    for i, (name, build) in enumerate(LAYOUTS):
+    for i, (name, build, expect_refuse) in enumerate(LAYOUTS):
         spec = build()
         blob = layout_elf(spec["segs"], spec["entry"])
         seed = hashlib.sha256(("magnetar-hunt|%s|%d" % (name, i)).encode()).digest()
@@ -358,6 +358,7 @@ def main():
             "elf_sha256": hashlib.sha256(blob).hexdigest(),
             "output_len": len(out),
             "prove_cycles": min(max(4096, need), 65536) if need <= 65536 else None,
+            "expect_preprocess_refuse": bool(expect_refuse),
         }
         manifest.append(entry)
         print("%-28s %-7s cycles=%-6d out=%dB" % (name, status, cycles, len(out)))

@@ -47,23 +47,27 @@ const PH_SIZE: usize = 56;
 ///
 /// `ximgs` holds, in the same order as `xsegs`, the zero-padded file image of
 /// each PF_X segment: this is the IMEM byte read model used by
-/// [`Program::instruction_word`].
+/// [`Program::instruction_word`]. The same bytes also seed DMEM (see
+/// `dsegs`), matching the guest execution ABI.
 #[derive(Clone, Debug)]
 pub struct Program {
     /// `(base, len)` of each PF_X segment; `len` covers the full memsz range.
     /// The union of these ranges is IMEM.
     pub xsegs: Vec<(u32, u32)>,
-    /// `(base, contents)` of each non-X PT_LOAD segment; contents are file
-    /// bytes zero-padded to `p_memsz`. Their union seeds DMEM; every other
-    /// DMEM byte below 2^32 reads (and, in the interpreter, writes) as
-    /// zero-initialized memory.
+    /// `(base, contents)` of every PT_LOAD segment (PF_X segments included,
+    /// in program-header order); contents are file bytes zero-padded to
+    /// `p_memsz`. Their union seeds DMEM — loads from PF_X ranges read the
+    /// segment's initial bytes — while stores into PF_X ranges fault (the
+    /// ranges are immutable per the ABI); every other DMEM byte below 2^32
+    /// reads (and, in the interpreter, writes) as zero-initialized memory.
     pub dsegs: Vec<(u32, Vec<u8>)>,
     /// Entry point (`e_entry`), the initial pc.
     pub entry: u32,
     /// SHA-256 of the whole ELF file.
     pub sha256: [u8; 32],
     /// Same order as `xsegs`: `(base, bytes)` with bytes zero-padded to the
-    /// segment's full `len`. IMEM byte source; not part of DMEM.
+    /// segment's full `len`. IMEM byte source; the same image also seeds
+    /// DMEM via `dsegs`.
     pub ximgs: Vec<(u32, Vec<u8>)>,
 }
 
@@ -332,6 +336,13 @@ pub fn load(bytes: &[u8]) -> Result<Program, ElfError> {
             .copy_from_slice(&bytes[off..off + s.filesz as usize]);
         if s.flags & PF_X != 0 {
             prog.xsegs.push((base, s.memsz as u32));
+            // The guest execution ABI seeds data memory with "the segment
+            // contents" of every PT_LOAD — PF_X segments included; PF_X
+            // ranges are only IMMUTABLE (stores into them fault). Loads
+            // from an X range read its initial bytes (hidden-probe-hunt
+            // divergence class, fixed 2026-10-26: literal pools / data
+            // embedded in .text), so the X image seeds DMEM as well.
+            prog.dsegs.push((base, contents.clone()));
             prog.ximgs.push((base, contents));
         } else {
             prog.dsegs.push((base, contents));
@@ -498,7 +509,10 @@ mod tests {
         let p = load(&elf).unwrap();
         assert_eq!(p.entry, 0x1000);
         assert_eq!(p.xsegs, vec![(0x1000, 8)]);
-        assert_eq!(p.dsegs, vec![(0x2000, d)]);
+        // dsegs now seeds from EVERY PT_LOAD, PF_X contents included (the
+        // ABI's "data memory is initially the segment contents"; X ranges
+        // are immutable against stores only).
+        assert_eq!(p.dsegs, vec![(0x1000, x.clone()), (0x2000, d)]);
         assert_eq!(p.instruction_word(0x1000), Some(0x13));
         assert_eq!(p.instruction_word(0x1004), Some(0x13));
         assert_eq!(p.instruction_word(0x1008), None); // past end
@@ -507,7 +521,11 @@ mod tests {
         assert!(p.in_xseg(0x1007));
         assert_eq!(p.dmem_byte(0x2000), 1);
         assert_eq!(p.dmem_byte(0x2008), 0); // zero fill
-        assert_eq!(p.dmem_byte(0x1000), 0); // Harvard: no IMEM bytes
+        // Loads from an X range read its initial bytes (regression for the
+        // hidden-probe-hunt divergence: literal pools in .text).
+        assert_eq!(p.dmem_byte(0x1000), 0x13);
+        assert_eq!(p.dmem_byte(0x1001), 0x00);
+        assert_eq!(p.dmem_byte(0x1007), 0x00);
         assert!(p.x_intersect(0xffe, 4)); // store straddling X start
         assert!(!p.x_intersect(0x2000, 8));
         assert_eq!(p.sha256, crate::sha256::sha256(&elf));

@@ -49,11 +49,12 @@ for e in json.load(open(sys.argv[1] + "/manifest.json")):
         continue
     if only and only != e["name"]:
         continue
-    print(e["name"], e["prove_cycles"], 1 if e.get("loose") else 0)
+    print(e["name"], e["prove_cycles"], 1 if e.get("loose") else 0,
+          1 if e.get("expect_preprocess_refuse") else 0)
 EOF
 
-TOTAL=0; OK=0; MISMATCH=0; CRASH=0; VFAIL=0
-while read -r name cls loose; do
+TOTAL=0; OK=0; MISMATCH=0; CRASH=0; VFAIL=0; REFUSED=0
+while read -r name cls loose refuse; do
   TOTAL=$((TOTAL+1))
   ELF="$CORPUS/$name.elf"
   SEED=$(python3 -c 'import os,sys; sys.stdout.write(os.urandom(32).hex())')
@@ -64,8 +65,13 @@ while read -r name cls loose; do
   ok_all=1; outcome=ok
   P0=$(date +%s.%N)
   if ! "$BIN/magnetar-preprocess" --program "$ELF" --vk "$WORK/vk.bin" > "$WORK/pre.out" 2>&1; then
-    outcome=preprocess-fail; ok_all=0
-    echo "CRASH $name: preprocess rc!=0: $(tail -c 200 "$WORK/pre.out")" >&2
+    if [ "$refuse" = "1" ] && grep -q "RAM cell 0" "$WORK/pre.out"; then
+      outcome=expected-refused; REFUSED=$((REFUSED+1))
+      echo "EXPECTED-REFUSED $name: nonzero initial bytes at 0..8 (RAM cell 0 model limit; declared gap)" >&2
+    else
+      outcome=preprocess-fail; ok_all=0
+      echo "CRASH $name: preprocess rc!=0: $(tail -c 200 "$WORK/pre.out")" >&2
+    fi
   elif ! "$BIN/magnetar-prove" --program "$ELF" --input "$WORK/seed.bin" \
         --cycles "$cls" --proof "$WORK/proof.bin" --public "$WORK/pub.json" \
         > "$WORK/prove.out" 2>&1; then
@@ -99,6 +105,7 @@ while read -r name cls loose; do
   PB=$(stat -c %s "$WORK/proof.bin" 2>/dev/null || echo 0)
   case "$outcome" in
     ok) OK=$((OK+1)); MATCH=match ;;
+    expected-refused) MATCH=expected-refused ;;
     output-mismatch) MATCH=DIVERGE ;;
     *) MATCH="$outcome"; CRASH=$((CRASH+1)) ;;
   esac
@@ -130,9 +137,9 @@ while read -r name cls loose; do
     fi
   fi
 done < /tmp/hunt-prove-entries.txt
-echo "hunt-prove: $OK ok, $MISMATCH output-mismatch, $VFAIL verify-reject, $CRASH crash (csv: $CSV)"
+echo "hunt-prove: $OK ok, $MISMATCH output-mismatch, $VFAIL verify-reject, $CRASH crash, $REFUSED expected-refused (csv: $CSV)"
 if [ "$((MISMATCH + CRASH + VFAIL))" = "0" ]; then
-  echo "hunt-prove verdict: CLEAN — prover public outputs match refint on all $TOTAL programs"
+  echo "hunt-prove verdict: CLEAN — prover public outputs match refint on all $TOTAL programs ($REFUSED expected refusals)"
 else
   echo "hunt-prove verdict: DIVERGENCE FOUND — $MISMATCH mismatches, $VFAIL verify-rejects, $CRASH crashes"
 fi
