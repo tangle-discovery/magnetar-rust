@@ -48,7 +48,7 @@ EOF
   sleep 3
   echo "P3RP-STATUS-AFTER-3S"
   systemctl --user status "$UNIT" --no-pager 2>&1 | head -12
-  pgrep -af p3rp 2>/dev/null || echo "P3RP-NO-PGREP-MATCH"
+  pgrep -af 'p3-probe/beat.sh' 2>/dev/null || echo "P3RP-NO-PGREP-MATCH"
   echo "P3RP-LAUNCH-DONE unit=$UNIT host=$(hostname)"
   exit 0
 fi
@@ -56,22 +56,24 @@ fi
 if [ "$MODE" = "check" ]; then
   echo "P3RP-MODE check"
   echo "P3RP-HOST $(hostname)"
-  UNIT=$(cat "$BASE/unit.txt" 2>/dev/null) || UNIT=""
+  UNIT=${2:-$(cat "$BASE/unit.txt" 2>/dev/null)}
   LAUNCHHOST=$(cat "$BASE/host.txt" 2>/dev/null) || LAUNCHHOST=""
   echo "P3RP-UNIT ${UNIT:-missing}"
   echo "P3RP-LAUNCHHOST ${LAUNCHHOST:-missing}"
-  if [ -z "$UNIT" ] || [ -z "$LAUNCHHOST" ]; then
+  if [ -z "$UNIT" ]; then
     echo "P3RP-VERDICT NO-LAUNCH-MARKER (base not shared or launch never ran)"
     exit 0
   fi
-  if [ "$(hostname)" != "$LAUNCHHOST" ]; then
+  if [ -n "$LAUNCHHOST" ] && [ "$(hostname)" != "$LAUNCHHOST" ]; then
     echo "P3RP-VERDICT HOST-SKEW (unit lives on $LAUNCHHOST; retry the pair)"
     exit 0
   fi
   echo "P3RP-STATUS-NOW"
   systemctl --user status "$UNIT" --no-pager 2>&1 | head -15
-  if pgrep -af p3rp >/dev/null 2>&1; then
-    pgrep -af p3rp
+  ISACTIVE=$(systemctl --user is-active "$UNIT" 2>/dev/null)
+  echo "P3RP-IS-ACTIVE $ISACTIVE"
+  if [ "$ISACTIVE" = "active" ] || pgrep -af 'p3-probe/beat.sh' >/dev/null 2>&1; then
+    pgrep -af 'p3-probe/beat.sh' || echo "P3RP-PGREP-NO-MATCH (is-active carried the verdict)"
     echo "P3RP-VERDICT ESCAPED (process alive after launching job ended+reaped)"
     systemctl --user stop "$UNIT" 2>&1 || true
     echo "P3RP-CLEANUP stopped unit"
