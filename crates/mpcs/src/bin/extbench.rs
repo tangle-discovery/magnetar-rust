@@ -79,7 +79,8 @@ fn main() {
     let mut inner: usize = 4;
     let mut cols: usize = 64;
     let mut wave: usize = 16;
-    let mut args = std::env::args().skip(1);
+    let mut args = std::env::args();
+    let _ = args.next();
     while let Some(a) = args.next() {
         let val = |args: &mut std::env::Args| args.next().expect("missing arg value");
         match a.as_str() {

@@ -31,10 +31,16 @@ echo "KARATSUBA_GATE mu=$MU r_small=$R_SMALL r_whole=$R_WHOLE inner=$INNER cols=
 echo "DATE $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 echo "=== [1/5] mfield axiom battery + karatsuba bit-identity pins (HEAD) ==="
-cargo test --release --offline --locked -p mfield 2>&1 | tail -5
+# Full battery log tee'd (diet-gate lesson: tail -N hides panic bodies and
+# per-target results; set -e/pipefail aborts on any cargo-test failure).
+cargo test --release --offline --locked -p mfield 2>&1 | tee "$ROOT/karatsuba-stage1.log" | grep -E "^test |test result|panicked|error" || true
+if grep -qE "test result: FAILED|^error(\[|:)" "$ROOT/karatsuba-stage1.log"; then
+  echo "KARATSUBA_GATE verdict=kill stage1_failed_test"
+  exit 1
+fi
 
 echo "=== [2/5] build extbench at HEAD (arm=new) ==="
-cargo build --release --offline --locked --bin extbench 2>&1 | tail -2
+cargo build --release --offline --locked --bin extbench 2>&1 | tee "$ROOT/karatsuba-stage2.log" | tail -2
 NEW_BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release/extbench"
 [ -x "$NEW_BIN" ] || { echo "missing $NEW_BIN"; exit 1; }
 
