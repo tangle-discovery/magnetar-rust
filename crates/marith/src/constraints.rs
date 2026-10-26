@@ -30,7 +30,10 @@
 //! # Family overview (s2, K packed)
 //!
 //! bmux.t1/t2/raw/neg, amux.d1/a, pc.wdel, rd.weff, rsel.select,
-//! store.old/src/wa/wa0, tape.bytes, outmux.selt×16, outmux.out.
+//! store.old/src/wa/wa0, outmux.seleq×16, outmux.zero. [DIET#1] the
+//! select-product families (load.selpt/kindpt, ecall.offp, tape.tapep,
+//! outmux.selt, tape.bytes) are select-equality rows now — same row counts
+//! per anchor, no product columns.
 
 /// Base of the s1 (F2 relation) id space.
 pub const S1_ID_BASE: u32 = 1_000_000;

@@ -183,7 +183,9 @@ impl FetchOfs {
 /// | KINDZ | 56 | a7 high-zero tree (rs1v[7..64] all zero) |
 /// | KINDEQ | 28 | eq(low7 rs1v, k) trees for k ∈ {1,2,3,93}: 4×7 |
 /// | OFFZ | 63 | input-offset high-zero tree (rs2v[6..64] all zero) |
-/// | OFFOH | 64 | one-hot decode of rs2v low 6 bits (input read) |
+/// | OFFP/TAPEP/LDSELPT/LDPT/SELT | (removed) | [DIET#1] the one-hot×word
+/// select products are no longer witness columns; select-equality rows in
+/// s1/s2 bind the anchors (ECIN, TAPE.BYTES, LSELB, LDEXT, OUT) directly |
 /// | ECIN | 64 | ecall kind-2 input-read result word |
 pub mod alu_bits {
     pub const A: u32 = 0; // 64
@@ -240,28 +242,30 @@ pub mod alu_bits {
     pub const OH32_TREE: u32 = 1483; // 128
     pub const OH32: u32 = 1611; // 32
     pub const OHR: u32 = 1643; // 32
-    pub const OFFP: u32 = 1675; // 2048 (64 output bits × 32 products)
-    pub const ECIN: u32 = 3723; // 64
-    pub const EC_A1: u32 = 3787; // 64 (ecall a1 third port, pending rs3v)
-    pub const TAPEOH_TREE: u32 = 3851; // 24
-    pub const TAPEOH: u32 = 3875; // 8 (one-hot of LEN value 1..=8)
-    pub const TAPEP: u32 = 3883; // 64 (tape byte products)
-    pub const WEFFP: u32 = 3947; // 3
-    pub const LDSELPT: u32 = 3950; // 512 (64 bits × 8 byte-position products)
-    pub const LDWD: u32 = 4462; // 64 (the selected 8-byte window)
-    pub const LDPT: u32 = 4526; // 448 (64 bits × 7 kind products)
-    pub const SELT: u32 = 4974; // 1024 (16 out-mux packed select temps)
-    pub const OUT: u32 = 5998; // 64 (final out-mux output word)
-    pub const JSEQ: u32 = 6062; // 32 (sequential npc gated by ¬class[JALR])
-    pub const DTGT1: u32 = 6094; // 32 (pc+1 increment result, a_rom bits used)
-    pub const DTGT2: u32 = 6126; // 32 (dynamic JALR target micro-pc; Shout Q2 binds it)
-    pub const JPCM: u32 = 6158; // 32 ((JSEL∨JSELA)·DTGT2)
-    pub const PCINC: u32 = 6190; // 32 (pc+1 carries)
-    pub const JCOMP: u32 = 6222; // 1 (class[JALR]·SUBOH[COMPUTE])
-    pub const INC: u32 = 6223; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
-    pub const RETNE: u32 = 6255; // 1 ((1⊕class[JALR])·RETIRE)
-    pub const INCG: u32 = 6256; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    pub const WIDTH: u32 = 6257;
+    // [witness-diet DIET#1, s13 2026-10-26] OFFP (2048), TAPEP (64),
+    // LDSELPT (512), LDPT (448), SELT (1024) are GONE: the five one-hot
+    // select-product families were replaced by select-equality constraints
+    // (s1 load.window/kindext/ecall.window/ecall.zero/tape.byte/tape.zero,
+    // s2 outmux.seleq/outmux.zero) that force the anchor (LSELB/LDEXT/ECIN/
+    // TAPE.BYTES/OUT) to equal the selected source without materializing
+    // the products as witness columns. 4,096 bits/row leave the committed G.
+    pub const ECIN: u32 = 1675; // 64
+    pub const EC_A1: u32 = 1739; // 64 (ecall a1 third port, pending rs3v)
+    pub const TAPEOH_TREE: u32 = 1803; // 24
+    pub const TAPEOH: u32 = 1827; // 8 (one-hot of LEN value 1..=8)
+    pub const WEFFP: u32 = 1835; // 3
+    pub const LDWD: u32 = 1838; // 64 (the selected 8-byte window)
+    pub const OUT: u32 = 1902; // 64 (final out-mux output word)
+    pub const JSEQ: u32 = 1966; // 32 (sequential npc gated by ¬class[JALR])
+    pub const DTGT1: u32 = 1998; // 32 (pc+1 increment result, a_rom bits used)
+    pub const DTGT2: u32 = 2030; // 32 (dynamic JALR target micro-pc; Shout Q2 binds it)
+    pub const JPCM: u32 = 2062; // 32 ((JSEL∨JSELA)·DTGT2)
+    pub const PCINC: u32 = 2094; // 32 (pc+1 carries)
+    pub const JCOMP: u32 = 2126; // 1 (class[JALR]·SUBOH[COMPUTE])
+    pub const INC: u32 = 2127; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
+    pub const RETNE: u32 = 2159; // 1 ((1⊕class[JALR])·RETIRE)
+    pub const INCG: u32 = 2160; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
+    pub const WIDTH: u32 = 2161;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -411,17 +415,12 @@ mod tests {
             (OH32_TREE, 128),
             (OH32, 32),
             (OHR, 32),
-            (OFFP, 2048),
             (ECIN, 64),
             (EC_A1, 64),
             (TAPEOH_TREE, 24),
             (TAPEOH, 8),
-            (TAPEP, 64),
             (WEFFP, 3),
-            (LDSELPT, 512),
             (LDWD, 64),
-            (LDPT, 448),
-            (SELT, 1024),
             (OUT, 64),
             (JSEQ, 32),
             (DTGT1, 32),

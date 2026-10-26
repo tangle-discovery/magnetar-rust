@@ -28,6 +28,39 @@ equals the achieved total; if < 120, say so there and here.
 | 16 | Fiat–Shamir (QROM) multiplier | — | ≤ N_ch draws | — | multiplier ≤ N_ch ≤ 3μ0+128+S(R+1) = 225 at n=17 | pcs-design §4 (count below) |
 
 
+## Dated note — witness-diet DIET#1 (s13, 2026-10-26): select-equality rows, m and ℓ shrink
+
+DIET#1 removed the five one-hot select-product witness families (OFFP 2048,
+SELT 1024, LDSELPT 512, LDPT 448, TAPEP 64; 4,096 bits/row) from the
+committed G. The R1CS reshapes them as select-equality rows
+(sel·(x⊕anchor)=0 plus the (1⊕Σsel)·anchor=0 zero case); the s1/s2 matrices
+change (machine_constraint_hash moves — vk moves by design), but the row
+STRUCTURE of the ledger is unchanged and every geometry-dependent price
+moves DOWN:
+
+- Rows 1–3 (VS): m = 2·2^12 = 8,192 → 2·2^11 = 4,096 (z width halves,
+  w_vars 8,192 → 4,096; q unchanged). Rounds 33 → 32 (outer), 13 → 12
+  (inner); errors 3·33/2^128 → 3·32/2^128 and 2·13/2^128 → 2·12/2^128.
+- Rows 12–13 (mosaic batch, ring switch): ℓ = log_t+14 → log_t+13 (e20:
+  34 → 33); ℓ′ = ℓ−8 follows.
+- Row 14: μ0 from params_for_log_len(ℓ−8) one step smaller; S, rate
+  unchanged.
+- Row 15: same S/rate unique-decoding bound; the derived N_LVL per proof
+  recomputes from the smaller table (equal or fewer partial levels).
+- Row 16: N_ch ≤ 3μ0+128+S(R+1) shrinks with μ0.
+- Rows 4–11 (all memory arguments): UNTOUCHED — aux geometry, instance
+  counts, rounds, degrees identical.
+
+Same-language argument (why the reshape is not a new reduction): each
+family's selector is one-hot-or-zero on the enforced domain (OPOH eq4,
+LDSEL eq3, LDKOH eq3, OH32 eq5 + OFFLO gate, TAPEOH eq4 + emit3 gate,
+SELS = products/lines of the Shout-bound one-hot class lanes and OPOH);
+on that domain sel·(x⊕a)=0 ∧ (1⊕Σsel)·a=0 forces a = Σ sel·x exactly, and
+off the domain the new form accepts a SUBSET (multi-hot selectors with
+unequal sources become unsatisfiable). Committed values are unchanged
+bit-for-bit on every surviving column (pinned by the marith gate suite);
+only the four anchors' constraint plumbing changed.
+
 Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
 - Rows 4–6 counts are exact for the wired instances (regs a=5/d=1/p=2; RAM
   a=24/d=4/p=1; tape a_t=17/d=2) at n=20: I2/I3/I1 each a+n rounds; the value

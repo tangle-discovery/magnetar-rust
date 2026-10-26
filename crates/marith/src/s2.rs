@@ -220,17 +220,16 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         vec![],
     );
 
-    // ---- tape emission linear checks ----
-    // Σβ(TAPE.BYTES ⊕ TAPEP) = 0 (bytes = hasbyte-masked rs2v, s1 computes
-    // TAPEP; the packed bind lives here).
-    b.plin(
-        "tape.bytes",
-        "Σβ(TAPE.BYTES ⊕ TAPEP) = 0",
-        pk(c.tape_byte(0, 0)).into_iter().chain(pk(c.a(ab::TAPEP, 0))).collect(),
-        vec![],
-    );
+    // ---- tape emission ----
+    // [witness-diet DIET#1] TAPEP is gone: s1's tape.byte/tape.zero
+    // select-equality rows bind TAPE.BYTES to the hasbyte-masked rs2v
+    // directly (bit-level over F2); the packed bind is no longer needed.
 
-    // ---- packed out-mux: SELT[s] = SELS[s]·W_s, Σβ OUT = Σ_s Σβ SELT[s] ----
+    // ---- packed out-mux (select-equality): SELS[s]·(W_s ⊕ OUT) = 0,
+    // (1 ⊕ Σ_s SELS[s])·OUT = 0. [witness-diet DIET#1] No SELT columns:
+    // SELS is one-hot-or-zero on the enforced domain (products/lines of the
+    // Shout-bound one-hot class lanes and the eq4-bound OPOH), so the
+    // equality rows force OUT to the selected source word (or 0).
     let src: [Vec<(u32, u128)>; 16] = {
         let mut s0 = Vec::new();
         for i in 0..64 {
@@ -275,20 +274,30 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         [s0, s1w, s2w, s3w, s4w, s5w, s6w, s7w, s8w, s9w, s10w, s11w, s12w, s13w, s14w, s15w]
     };
     for (s, w) in src.iter().enumerate() {
+        let mut bside = w.clone();
+        for i in 0..64 {
+            bside.push((c.a(ab::OUT, i), beta(i)));
+        }
         b.row(
-            "outmux.selt",
-            "Σβ SELT[s] = SELS[s]·W_s",
+            "outmux.seleq",
+            "SELS[s]·(Σβ W_s + Σβ OUT) = 0",
             vec![(c.a(ab::SELS, s as u32), 1)],
-            w.clone(),
-            (0..64).map(|i| (c.a(ab::SELT, s as u32 * 64 + i), beta(i))).collect(),
+            bside,
+            vec![],
         );
     }
     {
-        let mut a = pk(c.a(ab::OUT, 0));
+        let mut aside = vec![(one, 1u128)];
         for s in 0..16u32 {
-            a.extend(pk(c.a(ab::SELT, s * 64)));
+            aside.push((c.a(ab::SELS, s), 1));
         }
-        b.plin("outmux.out", "Σβ OUT = Σ_s Σβ SELT[s]", a, vec![]);
+        b.row(
+            "outmux.zero",
+            "(1 + Σ_s SELS[s])·Σβ OUT = 0",
+            aside,
+            (0..64).map(|i| (c.a(ab::OUT, i), beta(i))).collect(),
+            vec![],
+        );
     }
 
     S2 { mats: SparseR1cs { rows: b.rows, next_rows: Vec::new() }, reg }
