@@ -1,0 +1,12 @@
+== G5 selfcheck at HEAD (corrected assert)
+beelink-gate: running bash scripts/diet16v2-g56.sh
+PASS verify time 42ms -> 35ms (<=8x)
+=== RESULT
+PASS=14 FAIL=0 SKIP=0
+== G6 disclosure: e18 HEAD prove wave-geom (width MAY change; identity gated in G3)
+[mpcs-timing]            enc:wave-geom wave=32x1 of 64 cols (per-col 128 MiB, per-leaf-thread 48 MiB)
+[mpcs-timing]         enc:stream-split    16.287 s (groups=16 extend=14794589us absorb=1492123us)
+PEAK_RSS_BYTES 5185454080
+WALL_MS 146194
+EXIT 0
+diet16v2-g56: G5+G6 GREEN

@@ -1,0 +1,17 @@
+== G2 build HEAD (DIET#16v2)
+beelink-gate: skipping dependency install for this check
+beelink-gate: placement handoff gate_id=beelink1-efba8fa90cce561eaa2b353734478202
+beelink-gate: running bash scripts/diet16v2-battery.sh
+    Finished `release` profile [optimized] target(s) in 26.27s
+== G1 base worktree d8fce12 + build (isolated target)
+    Finished `release` profile [optimized] target(s) in 26.00s
+== G3 byteid both sides (fixed seed; each side its own binaries)
+byteid rows: 51
+G3 BYTEID_IDENTICAL vs d8fce12
+== G4 cargo test at HEAD
+G4 test rc=0 ok-lines=57
+== G5 selfcheck at HEAD
+PASS verify time 30ms -> 30ms (<=8x)
+=== RESULT
+PASS=14 FAIL=0 SKIP=0
+diet16v2-battery: FAIL at G5 selfcheck FAIL>0
