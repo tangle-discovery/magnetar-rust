@@ -32,8 +32,8 @@ else
   echo "BYTEID DIFFERS"; diff /tmp/par-ab-base.sha /tmp/par-ab-new.sha | head -20; exit 2
 fi
 
-# 2. tests + selfcheck at patched HEAD
-cargo test --release --offline --locked 2>&1 | tail -5
+# 2. selfcheck at patched HEAD (cargo test --release runs in its own gate
+#    job — the ~2780 s command budget cannot hold both here)
 bash "$ROOT/scripts/selfcheck.sh" 2>&1 | tail -3
 
 # 3. e18 true-trace A/B, fixed input, back-to-back on this host
