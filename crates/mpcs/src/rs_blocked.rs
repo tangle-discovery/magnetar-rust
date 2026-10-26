@@ -265,12 +265,11 @@ pub(crate) fn rows_mul_pow_x(v: &mut [K], e: u32) {
         }
         return;
     }
-    if e <= 57 {
-        for x in v.iter_mut() {
-            *x = x.mul_pow_x(e);
-        }
-    } else {
-        rows_scale_ip(v, K(1u128 << e));
+    // e > 57 (and the scalar fallback path): the scalar two-round fold is
+    // clmul-free (~6 logical ops) — cheaper than any full-product route,
+    // bit-identical for every e < 128.
+    for x in v.iter_mut() {
+        *x = x.mul_pow_x(e);
     }
 }
 
@@ -368,14 +367,12 @@ pub(crate) fn rows_axpx(dst: &mut [K], a: &[K], e: u32) {
         }
         return;
     }
-    if e <= 57 {
-        for j in (0..a.len()).step_by(B) {
-            for c in 0..B {
-                dst[j + c] = dst[j + c].add(a[j + c].mul_pow_x(e));
-            }
+    // Scalar fallback, and e > 57: the clmul-free two-round fold per
+    // element (bit-identical to K::mul_pow_x for every e < 128).
+    for j in (0..a.len()).step_by(B) {
+        for c in 0..B {
+            dst[j + c] = dst[j + c].add(a[j + c].mul_pow_x(e));
         }
-    } else {
-        rows_axc(dst, a, K(1u128 << e));
     }
 }
 
@@ -486,9 +483,10 @@ pub(crate) fn divide_g_blk_into(c: &[K], a: &mut [K], b: &mut [K]) {
     }
     // Correction terms: every shift 2^j <= he/2 (j <= d-2), so the solve
     // writes only low-half rows and reads only already-final high-half
-    // rows — one split separates them and the per-term passes stay
-    // row-wise (the scalar descending loop has no carried dependency for
-    // the same reason: read rows >= he/2 > write rows).
+    // rows, BOTH CONTIGUOUSLY (write rows [0, tmax), read rows
+    // [he-shift, he-shift+tmax)) — one whole-range row-op call per term,
+    // no per-row dispatch (the scalar descending loop has no carried
+    // dependency for the same reason).
     {
         let half = (he / 2) * B;
         let (blo, bhi) = b.split_at_mut(half);
@@ -498,33 +496,19 @@ pub(crate) fn divide_g_blk_into(c: &[K], a: &mut [K], b: &mut [K]) {
                 continue; // leading term, already accounted
             }
             let shift = 1usize << j; // element units
-            let tmax = shift.min(he);
-            let src_row = |t: usize| (he + t - shift - he / 2) * B; // in bhi
+            let tmax = shift.min(he); // shift <= he/2 always
+            let n_k = tmax * B;
+            let src = (he - shift - he / 2) * B; // first read row, in bhi
             match const_kind(gamma) {
                 ConstKind::Zero => {}
-                ConstKind::One => {
-                    for t in 0..tmax {
-                        let src = src_row(t);
-                        rows_xor_acc(&mut blo[t * B..(t + 1) * B], &bhi[src..src + B]);
-                    }
-                }
-                ConstKind::PowX(e) => {
-                    for t in 0..tmax {
-                        let src = src_row(t);
-                        rows_axpx(&mut blo[t * B..(t + 1) * B], &bhi[src..src + B], e);
-                    }
-                }
-                ConstKind::General(gv) => {
-                    for t in 0..tmax {
-                        let src = src_row(t);
-                        rows_axc(&mut blo[t * B..(t + 1) * B], &bhi[src..src + B], gv);
-                    }
-                }
+                ConstKind::One => rows_xor_acc(&mut blo[..n_k], &bhi[src..src + n_k]),
+                ConstKind::PowX(e) => rows_axpx(&mut blo[..n_k], &bhi[src..src + n_k], e),
+                ConstKind::General(gv) => rows_axc(&mut blo[..n_k], &bhi[src..src + n_k], gv),
             }
         }
     }
-    // Low block: a rows = c rows [0..he); corrections read b (final, a
-    // different buffer — no alias split needed).
+    // Low block: a rows = c rows [0..he); corrections read CONTIGUOUS
+    // b ranges (b final, a different buffer — no alias split needed).
     for i in 0..he {
         a[i * B..(i + 1) * B].copy_from_slice(&c[i * B..(i + 1) * B]);
     }
@@ -533,26 +517,12 @@ pub(crate) fn divide_g_blk_into(c: &[K], a: &mut [K], b: &mut [K]) {
         if shift >= he {
             continue;
         }
+        let n_k = (he - shift) * B;
         match const_kind(gamma) {
             ConstKind::Zero => {}
-            ConstKind::One => {
-                for i in shift..he {
-                    let src = (i - shift) * B;
-                    rows_xor_acc(&mut a[i * B..(i + 1) * B], &b[src..src + B]);
-                }
-            }
-            ConstKind::PowX(e) => {
-                for i in shift..he {
-                    let src = (i - shift) * B;
-                    rows_axpx(&mut a[i * B..(i + 1) * B], &b[src..src + B], e);
-                }
-            }
-            ConstKind::General(gv) => {
-                for i in shift..he {
-                    let src = (i - shift) * B;
-                    rows_axc(&mut a[i * B..(i + 1) * B], &b[src..src + B], gv);
-                }
-            }
+            ConstKind::One => rows_xor_acc(&mut a[shift * B..shift * B + n_k], &b[..n_k]),
+            ConstKind::PowX(e) => rows_axpx(&mut a[shift * B..shift * B + n_k], &b[..n_k], e),
+            ConstKind::General(gv) => rows_axc(&mut a[shift * B..shift * B + n_k], &b[..n_k], gv),
         }
     }
 }
