@@ -23,8 +23,8 @@ use mfield::tower256::F256;
 use mfield::K;
 
 pub mod r1cs;
-pub mod sparse_outer;
 pub mod simd;
+pub mod sparse_outer;
 // Bit-packed witness storage + the lazy z view streamed by the sparse-outer
 // engine (the z_tables materialization collapse).
 mod zbits;
@@ -428,7 +428,11 @@ pub(crate) fn vs_tmark(label: &str) {
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         let mut g = LAST.lock().unwrap();
         match *g {
-            Some(t) => eprintln!("[c3-timing] {:>16} {:>9.3} s", label, now.duration_since(t).as_secs_f64()),
+            Some(t) => eprintln!(
+                "[c3-timing] {:>16} {:>9.3} s",
+                label,
+                now.duration_since(t).as_secs_f64()
+            ),
             None => eprintln!("[c3-timing] {:>16} {:>9} ", label, "start"),
         }
         *g = Some(now);

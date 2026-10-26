@@ -203,8 +203,8 @@ mod sealed {
 mod tests {
     use super::{AsArrayMut, AsArrayRef, SliceExt};
     use crate::{
-        Array,
         sizes::{U2, U3},
+        Array,
     };
 
     type A = Array<u8, U2>;

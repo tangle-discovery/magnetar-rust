@@ -5,8 +5,8 @@
 use crate::{dom, ChallengeSource, ScBridge, SpartanError};
 use mfield::tower256::F256;
 use mfield::K;
-use msumcheck::{SumcheckBuilder, SumcheckVerifier};
 use mpoly::{embed_table, eq_points256, eq_table256, mle_eval256};
+use msumcheck::{SumcheckBuilder, SumcheckVerifier};
 
 /// Which constraint matrix.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -292,8 +292,8 @@ impl R1cs {
 mod tests {
     use super::*;
     use crate::XorShift;
-    use mfield::K as F;
     use mfield::tower256::F256;
+    use mfield::K as F;
 
     /// Recording wrapper so tests can inspect the F256 challenge stream.
     struct Rec<S> {
@@ -571,7 +571,9 @@ mod tests {
         assert_round_msg(&pf.inner[0], &inner_evals, "inner round 1");
         // Inner total equals c = vA + r*vB + r^2*vC by direct cube sum.
         let c_expect = pf.v[0] + rbatch * pf.v[1] + rbatch.square() * pf.v[2];
-        let inner_total: F256 = (0..n).map(|i| m_fold[i] * z_e[i]).fold(F256::ZERO, |s, v| s + v);
+        let inner_total: F256 = (0..n)
+            .map(|i| m_fold[i] * z_e[i])
+            .fold(F256::ZERO, |s, v| s + v);
         assert_eq!(inner_total, c_expect);
         // Witness claim.
         assert_eq!(pf.v_w, mle_eval256(&w, &ry[1..]));
@@ -644,8 +646,8 @@ mod tests {
 mod prop_tests {
     use super::*;
     use crate::XorShift;
-    use mfield::K as F;
     use mfield::tower256::F256;
+    use mfield::K as F;
 
     fn rand_k(rng: &mut XorShift) -> F {
         F((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64))

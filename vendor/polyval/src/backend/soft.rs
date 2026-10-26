@@ -3,7 +3,7 @@
 //! This implementation is deliberately compact and simple, avoiding a large powers-of-H key state
 //! in favor of reducing the memory footprint.
 
-use crate::{Block, Key, ParBlocks, Tag, field_element::FieldElement};
+use crate::{field_element::FieldElement, Block, Key, ParBlocks, Tag};
 
 /// State of a POLYVAL hash operation.
 #[derive(Clone)]

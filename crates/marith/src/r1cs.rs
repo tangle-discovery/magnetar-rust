@@ -186,11 +186,7 @@ pub fn eval_row<T: Scalar>(row: &R1csRow<T>, z: &[u8], z_next: &[u8]) -> (T, T, 
 }
 
 /// Check one row: (Az)·(Bz) == Cz. Returns Ok(()) or Err((az, bz, cz)).
-pub fn check_row<T: Scalar>(
-    row: &R1csRow<T>,
-    z: &[u8],
-    z_next: &[u8],
-) -> Result<(), (T, T, T)> {
+pub fn check_row<T: Scalar>(row: &R1csRow<T>, z: &[u8], z_next: &[u8]) -> Result<(), (T, T, T)> {
     let (az, bz, cz) = eval_row(row, z, z_next);
     if T::mul(az, bz) == cz {
         Ok(())
@@ -213,7 +209,10 @@ mod tests {
             b: vec![(1, 1u8)],
             c: vec![(2, 1u8)],
         };
-        let mut r = SparseR1cs { rows: vec![row], next_rows: vec![] };
+        let mut r = SparseR1cs {
+            rows: vec![row],
+            next_rows: vec![],
+        };
         r.rows[0].id = 1;
         let z_ok = [1u8, 1, 1, 1];
         assert!(check_row(&r.rows[0], &z_ok, &z_ok).is_ok());
@@ -234,7 +233,12 @@ mod tests {
             a.push((i, beta(i)));
             c.push((128 + i, beta(i)));
         }
-        let row = R1csRow { id: 2_000_000, a, b: vec![(256, 1u128)], c };
+        let row = R1csRow {
+            id: 2_000_000,
+            a,
+            b: vec![(256, 1u128)],
+            c,
+        };
         let mut z = vec![0u8; 257];
         for i in 0..128 {
             z[i] = (i % 3 == 0) as u8; // arbitrary x pattern

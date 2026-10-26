@@ -38,11 +38,11 @@
 
 use mfield::tower256::F256;
 use mhash::{dom, Transcript};
-use mpoly::{eq_points256, eq_table256};
 #[cfg(test)]
 use mpoly::mle_bind_all256;
 #[cfg(test)]
 use mpoly::mle_eval256;
+use mpoly::{eq_points256, eq_table256};
 
 use crate::ringswitch::poly2_eval;
 
@@ -93,9 +93,7 @@ impl MosaicLayout {
         let mut log_lens = Vec::with_capacity(components.len());
         for &li in components {
             if li > l {
-                return Err(format!(
-                    "mosaic: component log-len {li} exceeds l = {l}"
-                ));
+                return Err(format!("mosaic: component log-len {li} exceeds l = {l}"));
             }
             log_lens.push(li);
         }
@@ -175,7 +173,11 @@ impl MosaicLayout {
                 }
             }
         }
-        Ok(MosaicLayout { log_lens, l, suffixes })
+        Ok(MosaicLayout {
+            log_lens,
+            l,
+            suffixes,
+        })
     }
 
     pub fn l(&self) -> usize {
@@ -524,8 +526,13 @@ fn blockwise_batch(
     // exist yet: the bound value is recomputed from the source bits (a
     // 2^k-term XOR of eq(p, chals[0..k]) — identical value by the bind
     // definition).
-    let query_dense =
-        |k: usize, w: usize, tabs: &Vec<Option<Vec<F256>>>, ext: &Vec<ExtVal>, c0: F256, eqk: &[F256]| -> F256 {
+    let query_dense = |k: usize,
+                       w: usize,
+                       tabs: &Vec<Option<Vec<F256>>>,
+                       ext: &Vec<ExtVal>,
+                       c0: F256,
+                       eqk: &[F256]|
+     -> F256 {
         let mut v = F256::ZERO;
         for i in 0..ncomp {
             if log_len(i) > k {
@@ -582,8 +589,7 @@ fn blockwise_batch(
     // stages). Unlike commit::for_each_chunk_parallel this has no
     // small-count inline guard: the batch's work list is a few hundred
     // sub-chunks of heavy work, which MUST split.
-    let par_pairs =
-        |nsub: usize, f: &(dyn Fn(usize, usize, &mut [F256; 3]) + Sync)| -> [F256; 3] {
+    let par_pairs = |nsub: usize, f: &(dyn Fn(usize, usize, &mut [F256; 3]) + Sync)| -> [F256; 3] {
         let threads = crate::commit::worker_count_pub(nsub);
         if threads <= 1 || nsub == 0 {
             let mut local = [F256::ZERO, F256::ZERO, F256::ZERO];
@@ -716,12 +722,18 @@ fn blockwise_batch(
                                 }
                                 let hv = ef.hi[h];
                                 if a0.0 | a0.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(a0.0), hi: mfield::K(a0.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(a0.0),
+                                        hi: mfield::K(a0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if a1.0 | a1.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(a1.0), hi: mfield::K(a1.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(a1.0),
+                                        hi: mfield::K(a1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -792,22 +804,34 @@ fn blockwise_batch(
                                 let hv = ef.hi[h];
                                 let ch = c0v.mul(hv);
                                 if as0.0 | as0.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(as0.0), hi: mfield::K(as0.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(as0.0),
+                                        hi: mfield::K(as0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if at0.0 | at0.1 != 0 {
-                                    let c = ch.mul(F256 { lo: mfield::K(at0.0), hi: mfield::K(at0.1) });
+                                    let c = ch.mul(F256 {
+                                        lo: mfield::K(at0.0),
+                                        hi: mfield::K(at0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if as1.0 | as1.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(as1.0), hi: mfield::K(as1.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(as1.0),
+                                        hi: mfield::K(as1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
                                 if at1.0 | at1.1 != 0 {
-                                    let c = ch.mul(F256 { lo: mfield::K(at1.0), hi: mfield::K(at1.1) });
+                                    let c = ch.mul(F256 {
+                                        lo: mfield::K(at1.0),
+                                        hi: mfield::K(at1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -848,12 +872,18 @@ fn blockwise_batch(
                             for p in 0..kp {
                                 let ep = eqk[p];
                                 if acc0[p].0 | acc0[p].1 != 0 {
-                                    let c = ep.mul(F256 { lo: mfield::K(acc0[p].0), hi: mfield::K(acc0[p].1) });
+                                    let c = ep.mul(F256 {
+                                        lo: mfield::K(acc0[p].0),
+                                        hi: mfield::K(acc0[p].1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if acc1[p].0 | acc1[p].1 != 0 {
-                                    let c = ep.mul(F256 { lo: mfield::K(acc1[p].0), hi: mfield::K(acc1[p].1) });
+                                    let c = ep.mul(F256 {
+                                        lo: mfield::K(acc1[p].0),
+                                        hi: mfield::K(acc1[p].1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -897,23 +927,35 @@ fn blockwise_batch(
                                 for p in 0..kp {
                                     let eqp = eqk[p];
                                     if acc0[p].0 | acc0[p].1 != 0 {
-                                        let c = eqp.mul(F256 { lo: mfield::K(acc0[p].0), hi: mfield::K(acc0[p].1) });
+                                        let c = eqp.mul(F256 {
+                                            lo: mfield::K(acc0[p].0),
+                                            hi: mfield::K(acc0[p].1),
+                                        });
                                         s0.0 ^= c.lo.0;
                                         s0.1 ^= c.hi.0;
                                     }
                                     if acc1[p].0 | acc1[p].1 != 0 {
-                                        let c = eqp.mul(F256 { lo: mfield::K(acc1[p].0), hi: mfield::K(acc1[p].1) });
+                                        let c = eqp.mul(F256 {
+                                            lo: mfield::K(acc1[p].0),
+                                            hi: mfield::K(acc1[p].1),
+                                        });
                                         s1.0 ^= c.lo.0;
                                         s1.1 ^= c.hi.0;
                                     }
                                 }
                                 if s0.0 | s0.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(s0.0), hi: mfield::K(s0.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(s0.0),
+                                        hi: mfield::K(s0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if s1.0 | s1.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(s1.0), hi: mfield::K(s1.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(s1.0),
+                                        hi: mfield::K(s1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -962,12 +1004,18 @@ fn blockwise_batch(
                                 }
                                 let hv = ef.hi[h];
                                 if a0.0 | a0.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(a0.0), hi: mfield::K(a0.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(a0.0),
+                                        hi: mfield::K(a0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if a1.0 | a1.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(a1.0), hi: mfield::K(a1.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(a1.0),
+                                        hi: mfield::K(a1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -1221,14 +1269,23 @@ pub fn prove_batch_with_cap_packed(
             cl = cl.add(a.mul(*v));
         }
         let cb = cl.canonical_bytes();
-        eprintln!("PBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}", claims.len(), cb[0], cb[1], cb[2], cb[3]);
+        eprintln!(
+            "PBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}",
+            claims.len(),
+            cb[0],
+            cb[1],
+            cb[2],
+            cb[3]
+        );
         let mut per_comp = vec![0usize; layout.n_components()];
         let mut claim_weight: u128 = 0;
         for &(i, _, _) in claims.iter() {
             per_comp[i] += 1;
             claim_weight += 1u128 << layout.log_len(i);
         }
-        let tot: u128 = (0..layout.n_components()).map(|i| 1u128 << layout.log_len(i)).sum();
+        let tot: u128 = (0..layout.n_components())
+            .map(|i| 1u128 << layout.log_len(i))
+            .sum();
         eprintln!(
             "PBATCH geom l={} comps={} sum_2^li={} claims_weight={} claims_per_comp(max/sum)={}/{}",
             layout.l(),
@@ -1239,9 +1296,20 @@ pub fn prove_batch_with_cap_packed(
             claims.len()
         );
     }
-    let (round_msgs, _chals, v_G) =
-        blockwise_batch(transcript, dom::MOSAIC, layout, g, claims, &alphas, tab_cap_log);
-    BatchOutput { r_G: _chals, v_G, round_msgs }
+    let (round_msgs, _chals, v_G) = blockwise_batch(
+        transcript,
+        dom::MOSAIC,
+        layout,
+        g,
+        claims,
+        &alphas,
+        tab_cap_log,
+    );
+    BatchOutput {
+        r_G: _chals,
+        v_G,
+        round_msgs,
+    }
 }
 
 /// Batching verifier: checks the rounds and the terminal identity
@@ -1279,7 +1347,14 @@ pub fn verify_batch(
             cl = cl.add(a.mul(*v));
         }
         let cb = cl.canonical_bytes();
-        eprintln!("VBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}", claims.len(), cb[0], cb[1], cb[2], cb[3]);
+        eprintln!(
+            "VBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}",
+            claims.len(),
+            cb[0],
+            cb[1],
+            cb[2],
+            cb[3]
+        );
     }
     let mut r_G = Vec::with_capacity(layout.l());
     for (ri, cmsg) in round_msgs.iter().enumerate() {
@@ -1317,7 +1392,13 @@ pub fn verify_batch(
         if suf_len > 0 {
             let suffix = layout.suffix(*i);
             let suf_bits: Vec<F256> = (0..suf_len)
-                .map(|k| if (suffix >> k) & 1 == 1 { F256::ONE } else { F256::ZERO })
+                .map(|k| {
+                    if (suffix >> k) & 1 == 1 {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
+                })
                 .collect();
             term = term.mul(eq_points256(&suf_bits, &r_G[ll..]));
         }
@@ -1335,9 +1416,7 @@ pub fn verify_batch(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ringswitch::{
-        check_ringswitch, pack_bits, prove_ringswitch, F256_PACK_VARS,
-    };
+    use crate::ringswitch::{check_ringswitch, pack_bits, prove_ringswitch, F256_PACK_VARS};
     use mfield::K;
 
     fn splitmix(s: &mut u64) -> u64 {
@@ -1350,7 +1429,10 @@ mod tests {
     fn rand_f256(s: &mut u64) -> F256 {
         let lo = splitmix(s) as u128;
         let hi = splitmix(s) as u128;
-        F256 { lo: K(lo), hi: K(hi) }
+        F256 {
+            lo: K(lo),
+            hi: K(hi),
+        }
     }
 
     fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {
@@ -1373,7 +1455,9 @@ mod tests {
     #[test]
     fn blockwise_matches_materialized() {
         use crate::commit::set_encode_threads;
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut s = 0xB10C_5EED_u64;
         let mut done = 0;
         while done < 14 {
@@ -1435,7 +1519,10 @@ mod tests {
                 let mut h = h_table(&lay, &claims, &alphas);
                 let (msgs, chals, v_G) =
                     crate::ringswitch::sumcheck2_prove_bits_a(&mut tr, dom::MOSAIC, &g, &mut h);
-                assert_eq!(out_new.round_msgs, msgs, "msgs inst {done} threads {nthreads}");
+                assert_eq!(
+                    out_new.round_msgs, msgs,
+                    "msgs inst {done} threads {nthreads}"
+                );
                 assert_eq!(out_new.r_G, chals, "chals inst {done} threads {nthreads}");
                 assert_eq!(out_new.v_G, v_G, "v_G inst {done} threads {nthreads}");
 
@@ -1462,7 +1549,9 @@ mod tests {
     #[test]
     fn blockwise_capped_tabs_match_eager() {
         use crate::commit::set_encode_threads;
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut s = 0x5EED_C0_u64;
         let comps = vec![8usize, 7, 5, 3, 0];
         let lay = MosaicLayout::with_log_len(&comps, 9).unwrap();
@@ -1501,7 +1590,10 @@ mod tests {
                 let mut tc = Transcript::new("bw-cap");
                 absorb_statement(&mut tc, &claims);
                 let capped = prove_batch_with_cap(&mut tc, &lay, &g, &claims, cap);
-                assert_eq!(eager.round_msgs, capped.round_msgs, "msgs cap={cap} thr={nthreads}");
+                assert_eq!(
+                    eager.round_msgs, capped.round_msgs,
+                    "msgs cap={cap} thr={nthreads}"
+                );
                 assert_eq!(eager.r_G, capped.r_G, "chals cap={cap} thr={nthreads}");
                 assert_eq!(eager.v_G, capped.v_G, "v_G cap={cap} thr={nthreads}");
                 let mut tv = Transcript::new("bw-cap");
@@ -1540,7 +1632,9 @@ mod tests {
     #[test]
     fn blockwise_big_factorized_match_eager() {
         use crate::commit::set_encode_threads;
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut s = 0x5EED_B1_u64;
         let comps = vec![18usize, 12, 3];
         let lay = MosaicLayout::with_log_len(&comps, 20).unwrap();
@@ -1569,7 +1663,10 @@ mod tests {
                 let mut tc = Transcript::new("bw-big");
                 absorb_statement(&mut tc, &claims);
                 let capped = prove_batch_with_cap(&mut tc, &lay, &g, &claims, cap);
-                assert_eq!(eager.round_msgs, capped.round_msgs, "msgs cap={cap} thr={nthreads}");
+                assert_eq!(
+                    eager.round_msgs, capped.round_msgs,
+                    "msgs cap={cap} thr={nthreads}"
+                );
                 assert_eq!(eager.r_G, capped.r_G, "chals cap={cap} thr={nthreads}");
                 assert_eq!(eager.v_G, capped.v_G, "v_G cap={cap} thr={nthreads}");
                 let mut tv = Transcript::new("bw-big");
@@ -1613,7 +1710,13 @@ mod tests {
             let mut j = 0usize;
             while j < n {
                 let jbits: Vec<F256> = (0..m)
-                    .map(|b| if (j >> b) & 1 == 1 { F256::ONE } else { F256::ZERO })
+                    .map(|b| {
+                        if (j >> b) & 1 == 1 {
+                            F256::ONE
+                        } else {
+                            F256::ZERO
+                        }
+                    })
                     .collect();
                 assert_eq!(ef.at(j), mpoly::eq_points256(&pt, &jbits), "m={m} j={j}");
                 j += stride;
@@ -1785,7 +1888,10 @@ mod tests {
                 (f, sl) => panic!("outcome mismatch {comps:?} l {l}: {f:?} vs {sl:?}"),
             }
         }
-        assert!(checked > 300, "expected many differential cases, got {checked}");
+        assert!(
+            checked > 300,
+            "expected many differential cases, got {checked}"
+        );
     }
 
     /// build_g placement matches the registry bit-for-bit (and zero outside).
@@ -1825,7 +1931,9 @@ mod tests {
         for inst in 0..100u64 {
             let mut rng = s.wrapping_add(inst.wrapping_mul(0x9E37));
             let ncomp = 2 + (splitmix(&mut rng) as usize % 4);
-            let comps: Vec<usize> = (0..ncomp).map(|_| 2 + (splitmix(&mut rng) as usize % 4)).collect();
+            let comps: Vec<usize> = (0..ncomp)
+                .map(|_| 2 + (splitmix(&mut rng) as usize % 4))
+                .collect();
             let lay = MosaicLayout::with_log_len(&comps, 8).unwrap();
             let l = lay.l();
             let tables: Vec<Vec<u8>> = comps
@@ -1887,8 +1995,7 @@ mod tests {
         // materialized h_table folded at r_G — random-point equivalence.
         {
             let mut rng2 = rng.wrapping_mul(0x1234567) | 1;
-            let alphas: Vec<F256> =
-                (0..claims.len()).map(|_| rand_f256(&mut rng2)).collect();
+            let alphas: Vec<F256> = (0..claims.len()).map(|_| rand_f256(&mut rng2)).collect();
             let mut h = h_table(&lay, &claims, &alphas);
             mle_bind_all256(&mut h, &out.r_G);
             let mut direct = F256::ZERO;
@@ -1917,10 +2024,14 @@ mod tests {
         // wrong v_G rejected
         let mut tv = Transcript::new("mosaic-test");
         absorb_statement(&mut tv, &claims);
-        assert!(
-            verify_batch(&mut tv, &lay, &claims, &out.round_msgs, out.v_G.add(F256::ONE))
-                .is_err()
-        );
+        assert!(verify_batch(
+            &mut tv,
+            &lay,
+            &claims,
+            &out.round_msgs,
+            out.v_G.add(F256::ONE)
+        )
+        .is_err());
 
         // tamper: flip one bit of any component; dishonest transcript rejected
         for k in 0..comps.len() {
@@ -1966,7 +2077,9 @@ mod tests {
     #[test]
     fn batch_and_ringswitch_deterministic_across_threads() {
         use crate::commit::set_encode_threads;
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let comps: Vec<usize> = vec![10, 10, 10, 10];
         let l = 12usize;
         let mut rng = 0xD11u64;
@@ -2043,8 +2156,7 @@ mod tests {
 
         let mut tv = Transcript::new("mosaic-e2e");
         absorb_statement(&mut tv, &claims);
-        verify_batch(&mut tv, &lay, &claims, &batch.round_msgs, batch.v_G)
-            .expect("batch verify");
+        verify_batch(&mut tv, &lay, &claims, &batch.round_msgs, batch.v_G).expect("batch verify");
         let (r_eval, v_eval) =
             check_ringswitch(&mut tv, &batch.r_G, batch.v_G, &rs).expect("ringswitch verify");
         assert_eq!(r_eval.len(), l - F256_PACK_VARS + 1);

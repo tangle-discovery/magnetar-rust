@@ -101,7 +101,7 @@ pub unsafe fn mul_pclmul_native(a: u128, b: u128) -> u128 {
     let cst = _mm_set_epi64x(0, 0x87);
     let f0 = _mm_clmulepi64_si128(hi128, cst, 0x00); // h0 * 0x87 (<= 71 bits)
     let f1 = _mm_clmulepi64_si128(hi128, cst, 0x01); // h1 * 0x87 (<= 71 bits)
-    // (f1 << 64)'s overflow lane (<= 7 bits) folds once more.
+                                                     // (f1 << 64)'s overflow lane (<= 7 bits) folds once more.
     let t1 = _mm_srli_si128(f1, 8); // lane0 = f1's high lane (<= 7 bits)
     let g1 = _mm_clmulepi64_si128(t1, cst, 0x00); // <= 14 bits, terminal
     let mut r = _mm_xor_si128(lo128, f0);
@@ -241,11 +241,7 @@ mod tests {
             if clmul_available() {
                 // Safety: pclmulqdq detected at runtime.
                 let got = unsafe { mul_pclmul_native(a, b) };
-                assert_eq!(
-                    got,
-                    crate::mul_portable(a, b),
-                    "a={a:032x} b={b:032x}"
-                );
+                assert_eq!(got, crate::mul_portable(a, b), "a={a:032x} b={b:032x}");
             }
             #[cfg(not(target_arch = "x86_64"))]
             let _ = (a, b);
@@ -265,8 +261,8 @@ mod tests {
             0x55555555555555555555555555555555,
             0xffffffffffffffffu128 << 64,
             (1u128 << 64) - 1,
-            0x7f,           // POLY minus top bit patterns
-            0x86 << 121,    // high-lane dense corners
+            0x7f,        // POLY minus top bit patterns
+            0x86 << 121, // high-lane dense corners
             (0x7fu128) << 121,
         ];
         for &a in &edges {
@@ -296,12 +292,7 @@ mod tests {
             s
         };
         for _ in 0..10_000 {
-            let (a0, a1, b0, b1) = (
-                next() as u64,
-                next() as u64,
-                next() as u64,
-                next() as u64,
-            );
+            let (a0, a1, b0, b1) = (next() as u64, next() as u64, next() as u64, next() as u64);
             let (hi, lo) = clmul_wide_pmull_shape_portable(a0, a1, b0, b1);
             // Reference decomposition (the one mul_portable performs).
             let p0 = clmul64_portable(a0, b0);

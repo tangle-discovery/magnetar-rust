@@ -30,7 +30,9 @@ fn main() {
         comp_lens.iter().map(|&li| 1u128 << li).sum::<u128>()
     );
     println!("component log-len histogram: {:?}", hist);
-    let l = mprove::pcs::mosaic_layout_for(sys.a_rom, sys.log_t, &[]).unwrap().2;
+    let l = mprove::pcs::mosaic_layout_for(sys.a_rom, sys.log_t, &[])
+        .unwrap()
+        .2;
     println!("segment-only mosaic l={}", l);
     // full extras as c3 builds them (log_l2 from the output length)
     let out = [0u8; 32]; // log_l2 differs per guest; sweep a few

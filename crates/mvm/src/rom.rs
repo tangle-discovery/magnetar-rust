@@ -192,7 +192,9 @@ impl RomRow {
 
     /// Full fixed-width serialization (docs §2 layout).
     pub fn to_bits(&self, a_rom: u32) -> Vec<u8> {
-        (0..Self::width_bits(a_rom)).map(|i| self.bits_at(i, a_rom)).collect()
+        (0..Self::width_bits(a_rom))
+            .map(|i| self.bits_at(i, a_rom))
+            .collect()
     }
 }
 
@@ -280,7 +282,10 @@ impl core::fmt::Display for RomError {
         use RomError::*;
         match *self {
             NpcOutOfRange { row, npc } => {
-                write!(f, "ROM self-check: npc {npc} of row {row} outside the table")
+                write!(
+                    f,
+                    "ROM self-check: npc {npc} of row {row} outside the table"
+                )
             }
             HaltNotSelfLoop { row, npc } => {
                 write!(f, "ROM self-check: HALT row {row} npc {npc} != own index")
@@ -291,13 +296,19 @@ impl core::fmt::Display for RomError {
             ),
             BadClass { row, class } => write!(f, "ROM self-check: row {row} class {class} >= 16"),
             BadSelector { row } => write!(f, "ROM self-check: row {row} selector not one-hot"),
-            StraySelector { row } => write!(f, "ROM self-check: row {row} non-shift class carries selector bits"),
+            StraySelector { row } => write!(
+                f,
+                "ROM self-check: row {row} non-shift class carries selector bits"
+            ),
             BadAluOp { row, op } => write!(f, "ROM self-check: row {row} alu_op {op} undefined"),
             BadCond { row, cond } => write!(f, "ROM self-check: row {row} cond {cond} > 5"),
             BadLdk { row, ldk } => write!(f, "ROM self-check: row {row} ldk {ldk} > 6"),
             BadJalrSub { row, sub } => write!(f, "ROM self-check: row {row} jalr_sub {sub} > 2"),
             ReservedCell { row, field } => {
-                write!(f, "ROM self-check: row {row} register field {field} names a reserved cell")
+                write!(
+                    f,
+                    "ROM self-check: row {row} register field {field} names a reserved cell"
+                )
             }
         }
     }
@@ -374,25 +385,40 @@ impl Rom {
         for (i, r) in self.rows.iter().enumerate() {
             let i = i as u32;
             if r.class >= 16 {
-                return Err(RomError::BadClass { row: i as usize, class: r.class });
+                return Err(RomError::BadClass {
+                    row: i as usize,
+                    class: r.class,
+                });
             }
             // D4 cell convention: 0..31 architectural, 32 tmp (rs2/rs1 port
             // only), 33..63 reserved-zero — no row may name a reserved cell,
             // and rd never names tmp explicitly.
             if r.rd > TMP_CELL {
-                return Err(RomError::ReservedCell { row: i as usize, field: r.rd });
+                return Err(RomError::ReservedCell {
+                    row: i as usize,
+                    field: r.rd,
+                });
             }
             if r.rs1 > TMP_CELL || r.rs2 > TMP_CELL || r.rd == TMP_CELL {
-                return Err(RomError::ReservedCell { row: i as usize, field: r.rd.max(r.rs1).max(r.rs2) });
+                return Err(RomError::ReservedCell {
+                    row: i as usize,
+                    field: r.rd.max(r.rs1).max(r.rs2),
+                });
             }
             if r.npc_nt > n || r.npc_t > n {
-                return Err(RomError::NpcOutOfRange { row: i as usize, npc: r.npc_nt.max(r.npc_t) });
+                return Err(RomError::NpcOutOfRange {
+                    row: i as usize,
+                    npc: r.npc_nt.max(r.npc_t),
+                });
             }
             let is_halt = r.class == class_lane::HALT;
             let is_ecall = r.class == class_lane::ECALL;
             if is_halt {
                 if r.npc_nt != i || r.npc_t != i {
-                    return Err(RomError::HaltNotSelfLoop { row: i as usize, npc: r.npc_nt });
+                    return Err(RomError::HaltNotSelfLoop {
+                        row: i as usize,
+                        npc: r.npc_nt,
+                    });
                 }
             } else if is_ecall {
                 // ECALL rows: only the taken slot may name HALT (the 93/a0==0
@@ -414,22 +440,34 @@ impl Rom {
             match r.class {
                 x if x == class_lane::ALU || x == class_lane::OPW => {
                     if r.op > alu_op::PASS {
-                        return Err(RomError::BadAluOp { row: i as usize, op: r.op });
+                        return Err(RomError::BadAluOp {
+                            row: i as usize,
+                            op: r.op,
+                        });
                     }
                 }
                 x if x == class_lane::BRANCH => {
                     if r.cond > cond::BGEU {
-                        return Err(RomError::BadCond { row: i as usize, cond: r.cond });
+                        return Err(RomError::BadCond {
+                            row: i as usize,
+                            cond: r.cond,
+                        });
                     }
                 }
                 x if x == class_lane::LOAD => {
                     if r.ldk > ldk::LWU {
-                        return Err(RomError::BadLdk { row: i as usize, ldk: r.ldk });
+                        return Err(RomError::BadLdk {
+                            row: i as usize,
+                            ldk: r.ldk,
+                        });
                     }
                 }
                 x if x == class_lane::JALR => {
                     if r.jalr_sub > jalr_sub::COMMIT_ADD {
-                        return Err(RomError::BadJalrSub { row: i as usize, sub: r.jalr_sub });
+                        return Err(RomError::BadJalrSub {
+                            row: i as usize,
+                            sub: r.jalr_sub,
+                        });
                     }
                 }
                 _ => {}
@@ -464,7 +502,7 @@ mod tests {
         assert_eq!(r.bits_at(130 + 2 * a as usize + 1, a), 1); // width bit 1
         assert_eq!(r.bits_at(0, a), 0); // not ALU lane
         assert_eq!(r.bits_at(177 + 2 * a as usize, a), 1); // is_block_head MSB
-        // full serialization width and a round-trip spot check
+                                                           // full serialization width and a round-trip spot check
         let bits = r.to_bits(a);
         assert_eq!(bits.len(), 186);
         assert_eq!(bits[145 + 2 * a as usize + 20], 1); // pc bit 20

@@ -58,8 +58,8 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     let vk_bytes = std::fs::read(vk_path).map_err(|e| format!("read {vk_path}: {e}"))?;
     let vk = mprove::wire::Vk::from_bytes(&vk_bytes).map_err(|e| e.to_string())?;
     let proof_bytes = std::fs::read(proof_path).map_err(|e| format!("read {proof_path}: {e}"))?;
-    let public_str = std::fs::read_to_string(public_path)
-        .map_err(|e| format!("read {public_path}: {e}"))?;
+    let public_str =
+        std::fs::read_to_string(public_path).map_err(|e| format!("read {public_path}: {e}"))?;
     let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;
     let (_reader, log2_t, _retired) =
         mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;

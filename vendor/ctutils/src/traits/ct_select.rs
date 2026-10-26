@@ -2,8 +2,8 @@ use crate::{Choice, CtAssign, CtAssignSlice};
 use core::{
     cmp,
     num::{
-        NonZeroI8, NonZeroI16, NonZeroI32, NonZeroI64, NonZeroI128, NonZeroIsize, NonZeroU8,
-        NonZeroU16, NonZeroU32, NonZeroU64, NonZeroU128, NonZeroUsize,
+        NonZeroI128, NonZeroI16, NonZeroI32, NonZeroI64, NonZeroI8, NonZeroIsize, NonZeroU128,
+        NonZeroU16, NonZeroU32, NonZeroU64, NonZeroU8, NonZeroUsize,
     },
 };
 
@@ -159,7 +159,7 @@ mod alloc {
 
 #[cfg(test)]
 mod tests {
-    use super::{Choice, CtSelect, cmp};
+    use super::{cmp, Choice, CtSelect};
 
     macro_rules! ct_select_test_unsigned {
         ($ty:ty, $name:ident) => {

@@ -31,7 +31,11 @@ impl RomShape {
     pub fn new(a_rom: u32, width_bits: u32) -> Self {
         assert!(a_rom >= 7, "packing needs at least 128 rows");
         let cols_padded = width_bits.next_power_of_two().max(1);
-        RomShape { a_rom, width_bits, cols_padded }
+        RomShape {
+            a_rom,
+            width_bits,
+            cols_padded,
+        }
     }
 
     /// log2 of the packed table length in K elements.
@@ -131,7 +135,10 @@ pub fn unpack_rom_column(shape: &RomShape, table: &[K], c: usize) -> Vec<u8> {
 /// RAM0 packing: 2^log_words little-endian 64-bit words -> 2^(log_words-1) elements,
 /// two words per element, word 2i on coordinates 0..64, word 2i+1 on 64..128.
 pub fn pack_ram0(words: &[u64]) -> Vec<K> {
-    assert!(words.len().is_power_of_two() && words.len() >= 2, "pow2 words");
+    assert!(
+        words.len().is_power_of_two() && words.len() >= 2,
+        "pow2 words"
+    );
     let mut out = Vec::with_capacity(words.len() / 2);
     for pair in words.chunks_exact(2) {
         out.push(K(pair[0] as u128 | ((pair[1] as u128) << 64)));
@@ -178,9 +185,9 @@ impl PreprocessVk {
 }
 
 use crate::commit::{commit, EncodedMatrix, LigeritoParams};
+use crate::evalarg::{verify, LigeritoProver};
 use crate::mosaic::{build_g, prove_batch, verify_batch, MosaicLayout};
 use crate::ringswitch::{check_ringswitch, prove_ringswitch_with_eval};
-use crate::evalarg::{verify, LigeritoProver};
 use mfield::tower256::F256;
 use mhash::Transcript;
 
@@ -201,7 +208,10 @@ pub fn commit_rom(
 
 /// Prover-side preprocess commitment of the packed initial-RAM image
 /// (zero-padded to a pow2 word count first if needed).
-pub fn commit_ram0(words: &[u64], params: &LigeritoParams) -> (PreprocessVk, Vec<K>, EncodedMatrix) {
+pub fn commit_ram0(
+    words: &[u64],
+    params: &LigeritoParams,
+) -> (PreprocessVk, Vec<K>, EncodedMatrix) {
     let table = pack_ram0(words);
     let (root, matrix) = commit(&table, params);
     let mut vk = PreprocessVk::dims_only(&RomShape::new(7, 1), words.len().trailing_zeros());
@@ -260,8 +270,7 @@ pub fn open_rom_columns_with_matrix(
     }
     let g_bits = build_g(&layout, &comps);
     let batch = prove_batch(tr, &layout, &g_bits, claims);
-    let (ring, r_eval, v_eval) =
-        prove_ringswitch_with_eval(tr, &g_bits, &batch.r_G, batch.v_G);
+    let (ring, r_eval, v_eval) = prove_ringswitch_with_eval(tr, &g_bits, &batch.r_G, batch.v_G);
     let mut prover = match matrix {
         Some(m) => LigeritoProver::with_matrix(params.clone(), table.to_vec(), m),
         None => LigeritoProver::new(params.clone(), table.to_vec()),
@@ -302,7 +311,10 @@ mod tests {
     use super::*;
 
     fn bits_of(bytes: &[u8]) -> Vec<u8> {
-        bytes.iter().flat_map(|b| (0..8).map(|i| (b >> i) & 1).collect::<Vec<_>>()).collect()
+        bytes
+            .iter()
+            .flat_map(|b| (0..8).map(|i| (b >> i) & 1).collect::<Vec<_>>())
+            .collect()
     }
 
     #[test]
@@ -326,9 +338,13 @@ mod tests {
         for c in 0..w as usize {
             // pseudo-random but deterministic bit columns
             let mut col = vec![0u8; 1 << a];
-            let mut x = (c as u64).wrapping_mul(0x9E3779B97F4A7C15).wrapping_add(12345);
+            let mut x = (c as u64)
+                .wrapping_mul(0x9E3779B97F4A7C15)
+                .wrapping_add(12345);
             for r in col.iter_mut() {
-                x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                x = x
+                    .wrapping_mul(6364136223846793005)
+                    .wrapping_add(1442695040888963407);
                 *r = ((x >> 33) & 1) as u8;
             }
             cols.push(col);
@@ -377,8 +393,11 @@ mod tests {
         assert_eq!(table.len(), table_len);
 
         // claims on a few columns (including a padded one: v = 0)
-        let bits_k =
-            |c: &Vec<u8>| c.iter().map(|&b| mfield::K::from_bool(b == 1)).collect::<Vec<_>>();
+        let bits_k = |c: &Vec<u8>| {
+            c.iter()
+                .map(|&b| mfield::K::from_bool(b == 1))
+                .collect::<Vec<_>>()
+        };
         let claims: Vec<(usize, Vec<F256>, F256)> = [0usize, 3, 23]
             .iter()
             .map(|&i| {
@@ -406,8 +425,15 @@ mod tests {
         };
         let mut tr = Transcript::new("rom-opening-test");
         absorb_claims(&mut tr);
-        let opening =
-            open_rom_columns_with_matrix(&mut tr, &shape, &columns, &table, &params, &claims, Some(matrix));
+        let opening = open_rom_columns_with_matrix(
+            &mut tr,
+            &shape,
+            &columns,
+            &table,
+            &params,
+            &claims,
+            Some(matrix),
+        );
 
         let mut vt = Transcript::new("rom-opening-test");
         absorb_claims(&mut vt);
@@ -432,7 +458,9 @@ mod tests {
         assert_eq!(table2, table);
         let mut tr3 = Transcript::new("rom-opening-test");
         absorb_claims(&mut tr3);
-        let fresh = open_rom_columns_with_matrix(&mut tr3, &shape, &columns, &table, &params, &claims, None);
+        let fresh = open_rom_columns_with_matrix(
+            &mut tr3, &shape, &columns, &table, &params, &claims, None,
+        );
         assert_eq!(fresh.lig.to_bytes(&params), opening.lig.to_bytes(&params));
         assert_eq!(fresh.ring.to_bytes(), opening.ring.to_bytes());
         assert_eq!(fresh.batch_rounds, opening.batch_rounds);
@@ -452,7 +480,9 @@ mod tests {
         use mhash::{dom, Transcript};
         use mpoly::mle_eval256;
 
-        let words: Vec<u64> = (0..512).map(|i| (i as u64).wrapping_mul(0xDEADBEEF)).collect();
+        let words: Vec<u64> = (0..512)
+            .map(|i| (i as u64).wrapping_mul(0xDEADBEEF))
+            .collect();
         let params = LigeritoParams::new(vec![(6, 2)], 12);
         let (vk, table, _m) = commit_ram0(&words, &params);
         assert_eq!(table.len(), 256);
@@ -485,7 +515,14 @@ mod tests {
             vt2.absorb_field256(dom::RAM0, *x);
         }
         vt2.absorb_field256(dom::RAM0, v.add(F256::ONE));
-        assert!(!verify(&params, &vk.cm_ram0, &r, v.add(F256::ONE), &proof, &mut vt2));
+        assert!(!verify(
+            &params,
+            &vk.cm_ram0,
+            &r,
+            v.add(F256::ONE),
+            &proof,
+            &mut vt2
+        ));
     }
 
     #[test]

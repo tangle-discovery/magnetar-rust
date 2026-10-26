@@ -13,7 +13,9 @@ struct Replay {
     next: usize,
 }
 impl ChallengeSource for Replay {
-    fn challenge_field(&mut self, _d: u32) -> K { K::ONE }
+    fn challenge_field(&mut self, _d: u32) -> K {
+        K::ONE
+    }
     fn challenge_field256(&mut self, _d: u32) -> F256 {
         let v = self.chal[self.next.min(self.chal.len() - 1)];
         self.next += 1;
@@ -32,7 +34,10 @@ fn rd_u128(b: &[u8], o: &mut usize) -> u128 {
     v
 }
 fn rd_f256(b: &[u8], o: &mut usize) -> F256 {
-    F256 { lo: K(rd_u128(b, o)), hi: K(rd_u128(b, o)) }
+    F256 {
+        lo: K(rd_u128(b, o)),
+        hi: K(rd_u128(b, o)),
+    }
 }
 fn rd_u8(b: &[u8], o: &mut usize) -> u8 {
     let v = b[*o];
@@ -67,7 +72,10 @@ fn load(path: &str) -> (usize, Vec<F256>, Vec<Vec<CFactor>>) {
                     let src: Vec<F256> = (0..n).map(|_| rd_f256(&b, &mut o)).collect();
                     let np2 = rd_u64(&b, &mut o) as usize;
                     let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
-                    prod.push(CFactor::Tab { src: Arc::new(src), pos });
+                    prod.push(CFactor::Tab {
+                        src: Arc::new(src),
+                        pos,
+                    });
                 }
                 2 => {
                     let n = rd_u64(&b, &mut o) as usize;
@@ -75,14 +83,21 @@ fn load(path: &str) -> (usize, Vec<F256>, Vec<Vec<CFactor>>) {
                     o += n;
                     let np2 = rd_u64(&b, &mut o) as usize;
                     let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
-                    prod.push(CFactor::Tab8 { src: Arc::new(src), pos });
+                    prod.push(CFactor::Tab8 {
+                        src: Arc::new(src),
+                        pos,
+                    });
                 }
                 3 => {
                     let np2 = rd_u64(&b, &mut o) as usize;
                     let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
                     let weights: Vec<K> = (0..np2).map(|_| K(rd_u128(&b, &mut o))).collect();
                     let offset = rd_f256(&b, &mut o);
-                    prod.push(CFactor::Bits { pos, weights, offset });
+                    prod.push(CFactor::Bits {
+                        pos,
+                        weights,
+                        offset,
+                    });
                 }
                 5 => {
                     let n = rd_u64(&b, &mut o) as usize;
@@ -94,7 +109,10 @@ fn load(path: &str) -> (usize, Vec<F256>, Vec<Vec<CFactor>>) {
                         .collect();
                     let np2 = rd_u64(&b, &mut o) as usize;
                     let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
-                    prod.push(CFactor::Sparse8 { sup: Arc::new(sup), pos });
+                    prod.push(CFactor::Sparse8 {
+                        sup: Arc::new(sup),
+                        pos,
+                    });
                 }
                 _ => {
                     let v = rd_f256(&b, &mut o);
@@ -113,10 +131,18 @@ fn val(cf: &CFactor, e: usize) -> F256 {
     match cf {
         CFactor::Tab { src, pos } => src[gather(pos, e)],
         CFactor::Tab8 { src, pos } => {
-            if src[gather(pos, e)] & 1 == 1 { F256::ONE } else { F256::ZERO }
+            if src[gather(pos, e)] & 1 == 1 {
+                F256::ONE
+            } else {
+                F256::ZERO
+            }
         }
         CFactor::Tab8p { src, pos } => {
-            if src.bit(gather(pos, e)) { F256::ONE } else { F256::ZERO }
+            if src.bit(gather(pos, e)) {
+                F256::ONE
+            } else {
+                F256::ZERO
+            }
         }
         CFactor::Sparse8 { sup, pos } => {
             let idx = gather(pos, e) as u64;
@@ -135,7 +161,11 @@ fn val(cf: &CFactor, e: usize) -> F256 {
             }
             a
         }
-        CFactor::Bits { pos, weights, offset } => {
+        CFactor::Bits {
+            pos,
+            weights,
+            offset,
+        } => {
             let mut v = *offset;
             for (k, &p) in pos.iter().enumerate() {
                 if (e >> p) & 1 == 1 {
@@ -158,13 +188,21 @@ fn gather(pos: &[usize], e: usize) -> usize {
 fn mat_k(cf: &CFactor, num_vars: usize) -> Vec<K> {
     // values are K-embedded here (eq of K points, 0/1 bytes, K tables), so
     // the K lattice is exact for this capture.
-    (0..(1usize << num_vars)).map(|e| K(val(cf, e).lo.0 as u128)).collect()
+    (0..(1usize << num_vars))
+        .map(|e| K(val(cf, e).lo.0 as u128))
+        .collect()
 }
 
 fn main() {
-    let path = std::env::args().nth(1).unwrap_or("/tmp/opencode/sc2-factors.bin".into());
+    let path = std::env::args()
+        .nth(1)
+        .unwrap_or("/tmp/opencode/sc2-factors.bin".into());
     let (nv, rho, prods) = load(&path);
-    eprintln!("loaded {path}: nv={nv} rounds={} products={}", rho.len(), prods.len());
+    eprintln!(
+        "loaded {path}: nv={nv} rounds={} products={}",
+        rho.len(),
+        prods.len()
+    );
     for (pi, prod) in prods.iter().enumerate() {
         for (fi, f) in prod.iter().enumerate() {
             let desc = match f {
@@ -189,9 +227,11 @@ fn main() {
     }
     for (pi, prod) in prods.iter().enumerate() {
         // engine replay
-        let mut rp = Replay { chal: rho.clone(), next: 0 };
-        let (er, _) =
-            msumcheck::prove_compact(vec![prod.clone()], nv, &mut rp, 7, 1).unwrap();
+        let mut rp = Replay {
+            chal: rho.clone(),
+            next: 0,
+        };
+        let (er, _) = msumcheck::prove_compact(vec![prod.clone()], nv, &mut rp, 7, 1).unwrap();
         // materialized replay
         let mut b = SumcheckBuilder::try_new(vec![prod.iter().map(|f| mat_k(f, nv)).collect()])
             .unwrap()
@@ -211,9 +251,11 @@ fn main() {
         if bad_round.is_none() {
             eprintln!("product {pi}: CLEAN");
             // still print the round-2 polys for cross-checking
-            let mut rp = Replay { chal: rho.clone(), next: 0 };
-            let (er, _) =
-                msumcheck::prove_compact(vec![prod.clone()], nv, &mut rp, 7, 1).unwrap();
+            let mut rp = Replay {
+                chal: rho.clone(),
+                next: 0,
+            };
+            let (er, _) = msumcheck::prove_compact(vec![prod.clone()], nv, &mut rp, 7, 1).unwrap();
             eprintln!("  eng round2 = {:02x?}", fmt(&er[2]));
             continue;
         }
@@ -313,10 +355,15 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
     eprintln!(
         "dig: driver support after 2 folds: {} entries: {:?}",
         sup.len(),
-        sup.iter().map(|(i, w)| (format!("{:x}", i), w == &F256::ONE)).collect::<Vec<_>>()
+        sup.iter()
+            .map(|(i, w)| (format!("{:x}", i), w == &F256::ONE))
+            .collect::<Vec<_>>()
     );
     // brute-force the same fold from the materialized byte table:
-    let mut dense: Vec<F256> = dsrc.iter().map(|&b| if b & 1 == 1 { F256::ONE } else { F256::ZERO }).collect();
+    let mut dense: Vec<F256> = dsrc
+        .iter()
+        .map(|&b| if b & 1 == 1 { F256::ONE } else { F256::ZERO })
+        .collect();
     for rnd in 0..2usize {
         let p = [7usize, 7][rnd];
         let c = rho[rnd];
@@ -346,10 +393,13 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
     let r = 2usize;
     let dpos_cur = dpos; // 17 entries
     let rrank = dpos_cur.iter().position(|&x| x == r).unwrap();
-    let mut proj: Vec<u64> = sup.iter().map(|(i, _)| {
-        let step = 1u64 << rrank;
-        (i & (step - 1)) | ((i >> (rrank + 1)) << rrank)
-    }).collect();
+    let mut proj: Vec<u64> = sup
+        .iter()
+        .map(|(i, _)| {
+            let step = 1u64 << rrank;
+            (i & (step - 1)) | ((i >> (rrank + 1)) << rrank)
+        })
+        .collect();
     proj.dedup();
     let dscat: Vec<usize> = dpos_cur
         .iter()
@@ -431,7 +481,14 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
             if u[2].is_zero() && v[2].is_zero() {
                 continue;
             }
-            eng_terms.insert(i, [u[0].mul(u[1]).mul(u[2]), v[0].mul(v[1]).mul(v[2]), u[2].add(v[2])]);
+            eng_terms.insert(
+                i,
+                [
+                    u[0].mul(u[1]).mul(u[2]),
+                    v[0].mul(v[1]).mul(v[2]),
+                    u[2].add(v[2]),
+                ],
+            );
         }
     }
     // truth: half-scan over the bound materialized product
@@ -444,9 +501,15 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
         let mut acc = F256::ZERO;
         for pre in 0..4usize {
             let full = pre | ((e & 1) << 2) | ((e >> 1) << 3);
-            let mut w = val(&prod[0], full).mul(val(&prod[1], full)).mul(val(&prod[2], full));
+            let mut w = val(&prod[0], full)
+                .mul(val(&prod[1], full))
+                .mul(val(&prod[2], full));
             for (k, &c) in rho[..2].iter().enumerate() {
-                let lin = if (pre >> k) & 1 == 1 { c } else { F256::ONE.add(c) };
+                let lin = if (pre >> k) & 1 == 1 {
+                    c
+                } else {
+                    F256::ONE.add(c)
+                };
                 w = w.mul(lin);
             }
             acc = acc.add(w);
@@ -481,7 +544,11 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
                 let full = pre | ((e & 1) << 2) | ((e >> 1) << 3);
                 let mut w = val(&prod[0], full);
                 for (k, &c) in rho[..2].iter().enumerate() {
-                    let lin = if (pre >> k) & 1 == 1 { c } else { F256::ONE.add(c) };
+                    let lin = if (pre >> k) & 1 == 1 {
+                        c
+                    } else {
+                        F256::ONE.add(c)
+                    };
                     w = w.mul(lin);
                 }
                 acc = acc.add(w);
@@ -494,7 +561,11 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
                 let full = pre | ((e & 1) << 2) | ((e >> 1) << 3);
                 let mut w = val(&prod[2], full);
                 for (k, &c) in rho[..2].iter().enumerate() {
-                    let lin = if (pre >> k) & 1 == 1 { c } else { F256::ONE.add(c) };
+                    let lin = if (pre >> k) & 1 == 1 {
+                        c
+                    } else {
+                        F256::ONE.add(c)
+                    };
                     w = w.mul(lin);
                 }
                 acc = acc.add(w);
@@ -527,7 +598,12 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
         match eng_terms.get(i) {
             None => {
                 if shown < 8 {
-                    eprintln!("dig: term i={:x} MISSING in engine: p0={:02x?} p1={:02x?}", i, hex(&tv[0]), hex(&tv[1]));
+                    eprintln!(
+                        "dig: term i={:x} MISSING in engine: p0={:02x?} p1={:02x?}",
+                        i,
+                        hex(&tv[0]),
+                        hex(&tv[1])
+                    );
                     shown += 1;
                 }
             }
@@ -547,7 +623,12 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
     for i in eng_terms.keys() {
         if !true_terms.contains_key(i) && shown < 16 {
             let ev = &eng_terms[i];
-            eprintln!("dig: term i={:x} PHANTOM in engine: p0={:02x?} p1={:02x?}", i, hex(&ev[0]), hex(&ev[1]));
+            eprintln!(
+                "dig: term i={:x} PHANTOM in engine: p0={:02x?} p1={:02x?}",
+                i,
+                hex(&ev[0]),
+                hex(&ev[1])
+            );
             shown += 1;
         }
     }

@@ -33,7 +33,14 @@ fn synth_twist(a: usize, n: usize, p: usize, seed: u64, m0: Vec<u64>) -> TwistTr
     }
     let write_addrs = (0..t).map(|_| pick(&mut nx, 1 << a)).collect::<Vec<_>>();
     let incs = (0..t).map(|_| nx()).collect::<Vec<_>>();
-    TwistTrace { n, a, read_addrs, write_addrs, incs, m0 }
+    TwistTrace {
+        n,
+        a,
+        read_addrs,
+        write_addrs,
+        incs,
+        m0,
+    }
 }
 
 fn synth_ram_words(log_words: usize, seed: u64) -> Vec<u64> {
@@ -56,7 +63,16 @@ fn sparse_matches_dense_driver() {
     let mut m0 = vec![0u64; 1 << a];
     m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
     let trace = synth_twist(a, n, p, 42, m0.clone());
-    let params = TwistStageParams { a, d, n, p, log_words: 0, regs: true, inc_code: AUX_INC_REGS, prior_row_low: false };
+    let params = TwistStageParams {
+        a,
+        d,
+        n,
+        p,
+        log_words: 0,
+        regs: true,
+        inc_code: AUX_INC_REGS,
+        prior_row_low: false,
+    };
     let codes = vec![0u32, 1, 2];
     let mut tr = Transcript::new(TS);
     let sp = twist_stage_prove(&mut tr, &trace, &params, &[], codes.clone());
@@ -67,7 +83,8 @@ fn sparse_matches_dense_driver() {
     // replaying the sparse challenges through the dense driver below.
     // (a) structural: verify accepts the sparse proof on a fresh transcript.
     let mut tv = Transcript::new(TS);
-    let claims = twist_stage_verify(&mut tv, &params, &codes, &sp.proof).expect("sparse regs verifies");
+    let claims =
+        twist_stage_verify(&mut tv, &params, &codes, &sp.proof).expect("sparse regs verifies");
     assert_eq!(claims.len(), sp.claims.len(), "claim count mismatch");
     for (c1, c2) in claims.iter().zip(sp.claims.iter()) {
         assert_eq!(c1.code, c2.code, "claim code mismatch");
@@ -82,7 +99,16 @@ fn regs_roundtrip_and_full_tamper() {
     let mut m0 = vec![0u64; 1 << a];
     m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
     let trace = synth_twist(a, n, p, 4242, m0);
-    let params = TwistStageParams { a, d, n, p, log_words: 0, regs: true, inc_code: AUX_INC_REGS, prior_row_low: false };
+    let params = TwistStageParams {
+        a,
+        d,
+        n,
+        p,
+        log_words: 0,
+        regs: true,
+        inc_code: AUX_INC_REGS,
+        prior_row_low: false,
+    };
     let codes = vec![0u32, 1, 2];
     let mut tr = Transcript::new(TS);
     let sp = twist_stage_prove(&mut tr, &trace, &params, &[], codes.clone());
@@ -110,7 +136,16 @@ fn ram_roundtrip_and_full_tamper() {
     // m0 stays sparse (the stage simulates cells sparsely; the dense
     // history() view would allocate cells×cycles).
     let trace = synth_twist(a, n, p, 31337, vec![0]);
-    let params = TwistStageParams { a, d, n, p, log_words, regs: false, inc_code: AUX_INC_RAM, prior_row_low: false };
+    let params = TwistStageParams {
+        a,
+        d,
+        n,
+        p,
+        log_words,
+        regs: false,
+        inc_code: AUX_INC_RAM,
+        prior_row_low: false,
+    };
     let codes = vec![0u32, 1];
     let mut tr = Transcript::new(TS);
     let sp = twist_stage_prove(&mut tr, &trace, &params, &words, codes.clone());
@@ -132,7 +167,8 @@ fn ram_roundtrip_and_full_tamper() {
 #[test]
 fn fibonacci_witness_roundtrip() {
     let bytes = std::fs::read(
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests/committed/fibonacci.elf"),
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../guests/committed/fibonacci.elf"),
     )
     .expect("elf");
     let prog = mvm::elf::load(&bytes).expect("load");
@@ -151,7 +187,16 @@ fn fibonacci_witness_roundtrip() {
     let log_words = words.len().trailing_zeros() as usize;
     attach_ram0(&mut w, &words, log_words);
     // regs
-    let regs_params = TwistStageParams { a: REGS_A, d: REGS_D, n: log_t as usize, p: 2, log_words: 0, regs: true, inc_code: AUX_INC_REGS, prior_row_low: false };
+    let regs_params = TwistStageParams {
+        a: REGS_A,
+        d: REGS_D,
+        n: log_t as usize,
+        p: 2,
+        log_words: 0,
+        regs: true,
+        inc_code: AUX_INC_REGS,
+        prior_row_low: false,
+    };
     let codes = vec![
         marith::layout::SegId::Rs1v.code(),
         marith::layout::SegId::Rs2v.code(),
@@ -160,7 +205,8 @@ fn fibonacci_witness_roundtrip() {
     let mut tr = Transcript::new(TS);
     let sp = twist_stage_prove(&mut tr, &w.regs, &regs_params, &[], codes.clone());
     let mut tv = Transcript::new(TS);
-    let vc = twist_stage_verify(&mut tv, &regs_params, &codes, &sp.proof).expect("fib regs verifies");
+    let vc =
+        twist_stage_verify(&mut tv, &regs_params, &codes, &sp.proof).expect("fib regs verifies");
     // section codec round-trip
     let bytes = twist_stage_to_bytes(&sp.proof);
     let back = twist_stage_from_bytes(&bytes).expect("codec");
@@ -168,8 +214,20 @@ fn fibonacci_witness_roundtrip() {
     let mut tv2 = Transcript::new(TS);
     twist_stage_verify(&mut tv2, &regs_params, &codes, &back).expect("codec round-trip verifies");
     // ram
-    let ram_params = TwistStageParams { a: RAM_A, d: RAM_D, n: log_t as usize, p: 1, log_words, regs: false, inc_code: AUX_INC_RAM, prior_row_low: false };
-    let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
+    let ram_params = TwistStageParams {
+        a: RAM_A,
+        d: RAM_D,
+        n: log_t as usize,
+        p: 1,
+        log_words,
+        regs: false,
+        inc_code: AUX_INC_RAM,
+        prior_row_low: false,
+    };
+    let ram_codes = vec![
+        marith::layout::SegId::RamR.code(),
+        marith::layout::SegId::RamWv.code(),
+    ];
     let mut tr2 = Transcript::new(TS);
     let sp2 = twist_stage_prove(&mut tr2, &w.ram, &ram_params, &words, ram_codes.clone());
     let mut tv3 = Transcript::new(TS);
@@ -201,7 +259,11 @@ fn fibonacci_witness_roundtrip() {
                     w
                 })
                 .collect();
-            assert_eq!(mmem::dep::mle::eval_mle(&vals, r_j), claim, "regs prior vs segment");
+            assert_eq!(
+                mmem::dep::mle::eval_mle(&vals, r_j),
+                claim,
+                "regs prior vs segment"
+            );
         };
         check(
             layout.col_base(marith::layout::SegId::Rs1v) as usize,
@@ -230,7 +292,11 @@ fn fibonacci_witness_roundtrip() {
                     w
                 })
                 .collect();
-            assert_eq!(mmem::dep::mle::eval_mle(&vals, rj2), claim, "ram prior vs segment");
+            assert_eq!(
+                mmem::dep::mle::eval_mle(&vals, rj2),
+                claim,
+                "ram prior vs segment"
+            );
         };
         check2(
             layout.col_base(marith::layout::SegId::RamR) as usize,
@@ -248,7 +314,8 @@ fn fibonacci_witness_roundtrip() {
 #[test]
 fn ram0_opening_binds_iota_claims() {
     let bytes = std::fs::read(
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests/committed/fibonacci.elf"),
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../guests/committed/fibonacci.elf"),
     )
     .expect("elf");
     let prog = mvm::elf::load(&bytes).expect("load");
@@ -271,7 +338,10 @@ fn ram0_opening_binds_iota_claims() {
     for (k, &word) in words.iter().enumerate() {
         let mut e: u128 = 1;
         for (t, &mt) in rl.iter().enumerate() {
-            e = mmem::dep::field::mul(e, mmem::dep::field::add(mmem::dep::field::add(1, mt), ((k >> t) & 1) as u128));
+            e = mmem::dep::field::mul(
+                e,
+                mmem::dep::field::add(mmem::dep::field::add(1, mt), ((k >> t) & 1) as u128),
+            );
         }
         let mut cw: u128 = 0;
         for c in 0..64 {
@@ -282,10 +352,15 @@ fn ram0_opening_binds_iota_claims() {
         iota = mmem::dep::field::add(iota, mmem::dep::field::mul(e, cw));
     }
     use mfield::tower256::F256;
-    let pt: Vec<F256> = q.iter().chain(rl.iter()).map(|&x| F256::from_k(FK(x))).collect();
+    let pt: Vec<F256> = q
+        .iter()
+        .chain(rl.iter())
+        .map(|&x| F256::from_k(FK(x)))
+        .collect();
     let claims = vec![(pt, F256::from_k(FK(iota)))];
     let mut ts = Transcript::new("ram0-open");
-    let (op, cm) = mprove::pcs::open_bit_table_claims(&bits, &claims, log_len - 7, &mut ts).unwrap();
+    let (op, cm) =
+        mprove::pcs::open_bit_table_claims(&bits, &claims, log_len - 7, &mut ts).unwrap();
     let mut tv = Transcript::new("ram0-open");
     mprove::pcs::verify_bit_table_claims(&claims, &cm, &op, log_len - 7, &mut tv)
         .expect("ram0 opening verifies");
@@ -297,8 +372,8 @@ fn ram0_opening_binds_iota_claims() {
 
 // ─── state / shift / store stages (memwire_stages) ──────────────────────────
 
-use mprove::memwire_stages::*;
 use mmem::dep::ChallengeSource;
+use mprove::memwire_stages::*;
 
 struct FixedChallenges {
     cs: Vec<u128>,
@@ -400,20 +475,50 @@ fn shift_sparse_matches_dense() {
         claim: out.proof.y_claim,
         products: vec![Product {
             factors: vec![
-                Factor::Table(TableFactor { id: 0, vars: (8..15).chain(jj..jj + n).collect(), vals: xv }),
-                Factor::Table(TableFactor { id: 1, vars: (0..4).chain(jj..jj + n).collect(), vals: qlo }),
-                Factor::Table(TableFactor { id: 2, vars: (4..8).chain(jj..jj + n).collect(), vals: qhi }),
-                Factor::Table(TableFactor { id: 3, vars: (0..21).collect(), vals: rtab }),
-                Factor::Eq { tau: out.r_o.clone(), first_var: 15 },
-                Factor::Eq { tau: out.r_j.clone(), first_var: jj },
+                Factor::Table(TableFactor {
+                    id: 0,
+                    vars: (8..15).chain(jj..jj + n).collect(),
+                    vals: xv,
+                }),
+                Factor::Table(TableFactor {
+                    id: 1,
+                    vars: (0..4).chain(jj..jj + n).collect(),
+                    vals: qlo,
+                }),
+                Factor::Table(TableFactor {
+                    id: 2,
+                    vars: (4..8).chain(jj..jj + n).collect(),
+                    vals: qhi,
+                }),
+                Factor::Table(TableFactor {
+                    id: 3,
+                    vars: (0..21).collect(),
+                    vals: rtab,
+                }),
+                Factor::Eq {
+                    tau: out.r_o.clone(),
+                    first_var: 15,
+                },
+                Factor::Eq {
+                    tau: out.r_j.clone(),
+                    first_var: jj,
+                },
             ],
         }],
     };
-    let mut fc = FixedChallenges { cs: out.proof.sc.rho.clone(), i: 0 };
+    let mut fc = FixedChallenges {
+        cs: out.proof.sc.rho.clone(),
+        i: 0,
+    };
     let (dsc, drho) = prove(&inst, &mut fc);
     assert_eq!(drho, out.proof.sc.rho, "rho sequences differ");
     assert_eq!(dsc.rounds.len(), out.proof.sc.sc.rounds.len());
-    for (v, (a, b)) in dsc.rounds.iter().zip(out.proof.sc.sc.rounds.iter()).enumerate() {
+    for (v, (a, b)) in dsc
+        .rounds
+        .iter()
+        .zip(out.proof.sc.sc.rounds.iter())
+        .enumerate()
+    {
         assert_eq!(a.0, b.0, "shift round {v} differs from the dense driver");
     }
     assert_eq!(dsc.claims.len(), out.proof.sc.sc.claims.len());
@@ -430,20 +535,37 @@ fn store_sparse_matches_dense() {
     let src = synth_words(n, 56);
     let width: Vec<usize> = (0..nc).map(|j| (old[j] as usize) % 4).collect();
     let low3: Vec<[u8; 3]> = (0..nc)
-        .map(|j| [(src[j] & 1) as u8, ((src[j] >> 1) & 1) as u8, ((src[j] >> 2) & 1) as u8])
+        .map(|j| {
+            [
+                (src[j] & 1) as u8,
+                ((src[j] >> 1) & 1) as u8,
+                ((src[j] >> 2) & 1) as u8,
+            ]
+        })
         .collect();
     let store: Vec<bool> = (0..nc).map(|j| (old[j] >> 7) & 1 == 1).collect();
-    let w = StoreWit { old: &old, src: &src, width: &width, low3: &low3, store: &store };
+    let w = StoreWit {
+        old: &old,
+        src: &src,
+        width: &width,
+        low3: &low3,
+        store: &store,
+    };
     let mut ts = Transcript::new(TS);
-    let fq: Vec<u128> = (0..6).map(|_| ts.challenge_field(mhash::dom::ROUTER).0).collect();
-    let fj: Vec<u128> = (0..n).map(|_| ts.challenge_field(mhash::dom::ROUTER).0).collect();
+    let fq: Vec<u128> = (0..6)
+        .map(|_| ts.challenge_field(mhash::dom::ROUTER).0)
+        .collect();
+    let fj: Vec<u128> = (0..n)
+        .map(|_| ts.challenge_field(mhash::dom::ROUTER).0)
+        .collect();
     // honest claim: the compressed increment at (fq, fj)
     let wts = col_weights(&fq);
     let eqf = mmem::dep::mle::eq_table(&fj);
     let claim: u128 = (0..nc)
         .map(|j| {
             let bytes = WIDTH_BYTES[width[j]];
-            let off = (low3[j][0] as usize) | ((low3[j][1] as usize) << 1) | ((low3[j][2] as usize) << 2);
+            let off =
+                (low3[j][0] as usize) | ((low3[j][1] as usize) << 1) | ((low3[j][2] as usize) << 2);
             let mut new = old[j];
             if store[j] {
                 for b in 0..bytes {
@@ -475,7 +597,11 @@ fn store_sparse_matches_dense() {
         .flat_map(|j| {
             let (oj, sj) = (old[j], src[j]);
             (0..128).map(move |u| {
-                if u < 64 { ((oj >> u) & 1) as u128 } else { ((sj >> (u - 64)) & 1) as u128 }
+                if u < 64 {
+                    ((oj >> u) & 1) as u128
+                } else {
+                    ((sj >> (u - 64)) & 1) as u128
+                }
             })
         })
         .collect();
@@ -503,10 +629,18 @@ fn store_sparse_matches_dense() {
             for a in 0..8usize {
                 let v = if u < 64 {
                     let byte = u >> 3;
-                    if byte < a || byte >= a + WIDTH_BYTES[h] { 0u128 } else { wts[u] }
+                    if byte < a || byte >= a + WIDTH_BYTES[h] {
+                        0u128
+                    } else {
+                        wts[u]
+                    }
                 } else {
                     let sb = (u - 64) >> 3;
-                    if sb >= WIDTH_BYTES[h] || a + sb >= 8 { 0u128 } else { wts[(u - 64) + 8 * a] }
+                    if sb >= WIDTH_BYTES[h] || a + sb >= 8 {
+                        0u128
+                    } else {
+                        wts[(u - 64) + 8 * a]
+                    }
                 };
                 rcv[h | (u << 2) | (a << 9)] = v;
             }
@@ -518,22 +652,85 @@ fn store_sparse_matches_dense() {
         claim,
         products: vec![Product {
             factors: vec![
-                Factor::Table(TableFactor { id: 0, vars: (2..9).chain(jj..jj + n).collect(), vals: xv }),
-                Factor::Table(TableFactor { id: 1, vars: (jj..jj + n).collect(), vals: gv }),
-                Factor::Table(TableFactor { id: 2, vars: { let mut v = vec![0usize]; v.extend(jj..jj + n); v }, vals: wb0v }),
-                Factor::Table(TableFactor { id: 3, vars: { let mut v = vec![1usize]; v.extend(jj..jj + n); v }, vals: wb1v }),
-                Factor::Table(TableFactor { id: 4, vars: { let mut v = vec![9usize]; v.extend(jj..jj + n); v }, vals: ab0v }),
-                Factor::Table(TableFactor { id: 5, vars: { let mut v = vec![10usize]; v.extend(jj..jj + n); v }, vals: ab1v }),
-                Factor::Table(TableFactor { id: 6, vars: { let mut v = vec![11usize]; v.extend(jj..jj + n); v }, vals: ab2v }),
-                Factor::Table(TableFactor { id: 7, vars: (0..12).collect(), vals: rcv }),
-                Factor::Eq { tau: fj.clone(), first_var: jj },
+                Factor::Table(TableFactor {
+                    id: 0,
+                    vars: (2..9).chain(jj..jj + n).collect(),
+                    vals: xv,
+                }),
+                Factor::Table(TableFactor {
+                    id: 1,
+                    vars: (jj..jj + n).collect(),
+                    vals: gv,
+                }),
+                Factor::Table(TableFactor {
+                    id: 2,
+                    vars: {
+                        let mut v = vec![0usize];
+                        v.extend(jj..jj + n);
+                        v
+                    },
+                    vals: wb0v,
+                }),
+                Factor::Table(TableFactor {
+                    id: 3,
+                    vars: {
+                        let mut v = vec![1usize];
+                        v.extend(jj..jj + n);
+                        v
+                    },
+                    vals: wb1v,
+                }),
+                Factor::Table(TableFactor {
+                    id: 4,
+                    vars: {
+                        let mut v = vec![9usize];
+                        v.extend(jj..jj + n);
+                        v
+                    },
+                    vals: ab0v,
+                }),
+                Factor::Table(TableFactor {
+                    id: 5,
+                    vars: {
+                        let mut v = vec![10usize];
+                        v.extend(jj..jj + n);
+                        v
+                    },
+                    vals: ab1v,
+                }),
+                Factor::Table(TableFactor {
+                    id: 6,
+                    vars: {
+                        let mut v = vec![11usize];
+                        v.extend(jj..jj + n);
+                        v
+                    },
+                    vals: ab2v,
+                }),
+                Factor::Table(TableFactor {
+                    id: 7,
+                    vars: (0..12).collect(),
+                    vals: rcv,
+                }),
+                Factor::Eq {
+                    tau: fj.clone(),
+                    first_var: jj,
+                },
             ],
         }],
     };
-    let mut fc = FixedChallenges { cs: out.proof.sc.rho.clone(), i: 0 };
+    let mut fc = FixedChallenges {
+        cs: out.proof.sc.rho.clone(),
+        i: 0,
+    };
     let (dsc, drho) = prove(&inst, &mut fc);
     assert_eq!(drho, out.proof.sc.rho, "rho sequences differ");
-    for (v, (a, b)) in dsc.rounds.iter().zip(out.proof.sc.sc.rounds.iter()).enumerate() {
+    for (v, (a, b)) in dsc
+        .rounds
+        .iter()
+        .zip(out.proof.sc.sc.rounds.iter())
+        .enumerate()
+    {
         assert_eq!(a.0, b.0, "store round {v} differs from the dense driver");
     }
     for (a, b) in dsc.claims.iter().zip(out.proof.sc.sc.claims.iter()) {
@@ -570,7 +767,10 @@ fn state_roundtrip_and_full_tamper() {
         let mut bad = out.proof.clone();
         assert!(bad.flip_message(i), "flip {i}");
         let mut tv = Transcript::new(TS);
-        assert!(state_stage_verify(&mut tv, final_retired, 33, n, &bad).is_err(), "state tamper {i} accepted");
+        assert!(
+            state_stage_verify(&mut tv, final_retired, 33, n, &bad).is_err(),
+            "state tamper {i} accepted"
+        );
     }
     // codec round-trip
     let bytes = state_stage_to_bytes(&out.proof);
@@ -600,7 +800,10 @@ fn shift_roundtrip_and_full_tamper() {
         let mut bad = out.proof.clone();
         assert!(bad.flip_message(i), "flip {i}");
         let mut tv = Transcript::new(TS);
-        assert!(shift_stage_verify(&mut tv, n, &bad).is_err(), "shift tamper {i} accepted");
+        assert!(
+            shift_stage_verify(&mut tv, n, &bad).is_err(),
+            "shift tamper {i} accepted"
+        );
     }
     let bytes = shift_stage_to_bytes(&out.proof);
     let back = shift_stage_from_bytes(&bytes).expect("codec");
@@ -617,19 +820,36 @@ fn store_roundtrip_and_full_tamper() {
     let src = synth_words(n, 101);
     let width: Vec<usize> = (0..nc).map(|j| (old[j] as usize) % 4).collect();
     let low3: Vec<[u8; 3]> = (0..nc)
-        .map(|j| [(src[j] & 1) as u8, ((src[j] >> 1) & 1) as u8, ((src[j] >> 2) & 1) as u8])
+        .map(|j| {
+            [
+                (src[j] & 1) as u8,
+                ((src[j] >> 1) & 1) as u8,
+                ((src[j] >> 2) & 1) as u8,
+            ]
+        })
         .collect();
     let store: Vec<bool> = (0..nc).map(|j| (old[j] >> 7) & 1 == 1).collect();
-    let w = StoreWit { old: &old, src: &src, width: &width, low3: &low3, store: &store };
+    let w = StoreWit {
+        old: &old,
+        src: &src,
+        width: &width,
+        low3: &low3,
+        store: &store,
+    };
     let mut ts = Transcript::new(TS);
-    let fq: Vec<u128> = (0..6).map(|_| ts.challenge_field(mhash::dom::ROUTER).0).collect();
-    let fj: Vec<u128> = (0..n).map(|_| ts.challenge_field(mhash::dom::ROUTER).0).collect();
+    let fq: Vec<u128> = (0..6)
+        .map(|_| ts.challenge_field(mhash::dom::ROUTER).0)
+        .collect();
+    let fj: Vec<u128> = (0..n)
+        .map(|_| ts.challenge_field(mhash::dom::ROUTER).0)
+        .collect();
     let wts = col_weights(&fq);
     let eqf = mmem::dep::mle::eq_table(&fj);
     let claim: u128 = (0..nc)
         .map(|j| {
             let bytes = WIDTH_BYTES[width[j]];
-            let off = (low3[j][0] as usize) | ((low3[j][1] as usize) << 1) | ((low3[j][2] as usize) << 2);
+            let off =
+                (low3[j][0] as usize) | ((low3[j][1] as usize) << 1) | ((low3[j][2] as usize) << 2);
             let mut new = old[j];
             if store[j] {
                 for b in 0..bytes {
@@ -661,7 +881,10 @@ fn store_roundtrip_and_full_tamper() {
         let mut bad = out.proof.clone();
         assert!(bad.flip_message(i), "flip {i}");
         let mut tv = Transcript::new(TS);
-        assert!(store_stage_verify(&mut tv, &fq, &fj, claim, n, &bad).is_err(), "store tamper {i} accepted");
+        assert!(
+            store_stage_verify(&mut tv, &fq, &fj, claim, n, &bad).is_err(),
+            "store tamper {i} accepted"
+        );
     }
     let bytes = store_stage_to_bytes(&out.proof);
     let back = store_stage_from_bytes(&bytes).expect("codec");
@@ -699,13 +922,15 @@ fn routers_at_n10_roundtrip() {
 /// eval_mle bind order), checked over random points at several n.
 #[test]
 fn g_table_closed_form_equivalence() {
-    use mprove::memstages_stages::g_table;
     use mmem::dep::field::{add, mul};
     use mmem::dep::mle::eval_mle;
+    use mprove::memstages_stages::g_table;
 
     let mut seed: u64 = 0xC0FFEE;
     let mut next = || {
-        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        seed = seed
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
         ((seed >> 11) as u128) | (((seed >> 25) as u128) << 64)
     };
     for n in [2usize, 3, 5, 7] {
@@ -732,7 +957,9 @@ fn g_table_closed_form_equivalence() {
 /// stages' transcripts depends on this.
 #[test]
 fn onehot_nonempty_sparse_matches_materialized() {
-    use mprove::memstages_stages::{onehot_prove, onehot_prove_at, nonempty_prove, nonempty_prove_at};
+    use mprove::memstages_stages::{
+        nonempty_prove, nonempty_prove_at, onehot_prove, onehot_prove_at,
+    };
 
     let mut s = 0xC0FFEE_u64;
     let mut nx = || {
@@ -759,7 +986,21 @@ fn onehot_nonempty_sparse_matches_materialized() {
         assert_eq!(oh_m.r_prime, oh_s.r_prime, "onehot r' (w={w},n={n})");
         assert_eq!(oh_m.big_c, oh_s.big_c, "onehot C (w={w},n={n})");
         assert_eq!(oh_m.sc.rho, oh_s.sc.rho, "onehot rho (w={w},n={n})");
-        assert_eq!(oh_m.sc.sc.claims.iter().map(|c|(c.id,c.value)).collect::<Vec<_>>(), oh_s.sc.sc.claims.iter().map(|c|(c.id,c.value)).collect::<Vec<_>>(), "onehot claims (w={w},n={n})");
+        assert_eq!(
+            oh_m.sc
+                .sc
+                .claims
+                .iter()
+                .map(|c| (c.id, c.value))
+                .collect::<Vec<_>>(),
+            oh_s.sc
+                .sc
+                .claims
+                .iter()
+                .map(|c| (c.id, c.value))
+                .collect::<Vec<_>>(),
+            "onehot claims (w={w},n={n})"
+        );
         assert_eq!(oh_m.sc.sc.rounds.len(), oh_s.sc.sc.rounds.len());
         for (rm, rs) in oh_m.sc.sc.rounds.iter().zip(oh_s.sc.sc.rounds.iter()) {
             assert_eq!(rm.0, rs.0, "onehot round msg (w={w},n={n})");
@@ -770,7 +1011,19 @@ fn onehot_nonempty_sparse_matches_materialized() {
         let ne_m = nonempty_prove(&mut t1, &comp, w, n);
         let ne_s = nonempty_prove_at(&mut t2, &addrs, 1, w, n);
         assert_eq!(ne_m.rho, ne_s.rho, "nonempty rho (w={w},n={n})");
-        assert_eq!(ne_m.sc.claims.iter().map(|c|(c.id,c.value)).collect::<Vec<_>>(), ne_s.sc.claims.iter().map(|c|(c.id,c.value)).collect::<Vec<_>>(), "nonempty claims (w={w},n={n})");
+        assert_eq!(
+            ne_m.sc
+                .claims
+                .iter()
+                .map(|c| (c.id, c.value))
+                .collect::<Vec<_>>(),
+            ne_s.sc
+                .claims
+                .iter()
+                .map(|c| (c.id, c.value))
+                .collect::<Vec<_>>(),
+            "nonempty claims (w={w},n={n})"
+        );
         assert_eq!(ne_m.sc.rounds.len(), ne_s.sc.rounds.len());
         for (rm, rs) in ne_m.sc.rounds.iter().zip(ne_s.sc.rounds.iter()) {
             assert_eq!(rm.0, rs.0, "nonempty round msg (w={w},n={n})");

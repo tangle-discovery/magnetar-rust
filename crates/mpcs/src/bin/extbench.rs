@@ -10,11 +10,8 @@ use mpcs::bench::ext_bench;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    let parse = |i: usize, d: u32| -> u32 {
-        args.get(i)
-            .and_then(|s| s.parse::<u32>().ok())
-            .unwrap_or(d)
-    };
+    let parse =
+        |i: usize, d: u32| -> u32 { args.get(i).and_then(|s| s.parse::<u32>().ok()).unwrap_or(d) };
     let mu = parse(1, 18);
     let nu = parse(2, 6);
     let lir = parse(3, 3);
@@ -62,14 +59,20 @@ fn simd_probe() {
     #[cfg(target_arch = "x86_64")]
     {
         let feats: Vec<(&str, bool)> = vec![
-            ("pclmulqdq", std::arch::is_x86_feature_detected!("pclmulqdq")),
+            (
+                "pclmulqdq",
+                std::arch::is_x86_feature_detected!("pclmulqdq"),
+            ),
             ("sse4.1", std::arch::is_x86_feature_detected!("sse4.1")),
             ("avx2", std::arch::is_x86_feature_detected!("avx2")),
             ("vaes", std::arch::is_x86_feature_detected!("vaes")),
             ("avx512f", std::arch::is_x86_feature_detected!("avx512f")),
             ("avx512vl", std::arch::is_x86_feature_detected!("avx512vl")),
             ("avx512dq", std::arch::is_x86_feature_detected!("avx512dq")),
-            ("vpclmulqdq", std::arch::is_x86_feature_detected!("vpclmulqdq")),
+            (
+                "vpclmulqdq",
+                std::arch::is_x86_feature_detected!("vpclmulqdq"),
+            ),
             ("gfni", std::arch::is_x86_feature_detected!("gfni")),
             ("sha", std::arch::is_x86_feature_detected!("sha")),
         ];
@@ -85,14 +88,8 @@ fn simd_probe() {
         #[target_feature(enable = "pclmulqdq")]
         unsafe fn clmul_scalar_chain(iters: usize) -> u64 {
             use std::arch::x86_64::*;
-            let a = _mm_set_epi64x(
-                0x0123_4567_89ab_cdefi64,
-                0xfedc_ba98_7654_3210u64 as i64,
-            );
-            let mut b = _mm_set_epi64x(
-                0x1357_9bdf_2468_ace0i64,
-                0x0864_2eca_fdbe_9753i64,
-            );
+            let a = _mm_set_epi64x(0x0123_4567_89ab_cdefi64, 0xfedc_ba98_7654_3210u64 as i64);
+            let mut b = _mm_set_epi64x(0x1357_9bdf_2468_ace0i64, 0x0864_2eca_fdbe_9753i64);
             let mut acc = _mm_setzero_si128();
             for _ in 0..iters {
                 let p = _mm_clmulepi64_si128(a, b, 0x00);

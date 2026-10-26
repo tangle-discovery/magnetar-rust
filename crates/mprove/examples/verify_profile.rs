@@ -144,11 +144,19 @@ fn main() {
             mprove::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6).unwrap();
         (l, pcs_len)
     };
-    let pcs =
-        mprove::pcs::pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)
-            .unwrap();
+    let pcs = mprove::pcs::pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)
+        .unwrap();
     let claims_v: Vec<mpoly::VirtualClaim> = claims;
-    mprove::pcs::verify_pcs(a_rom, log_t, &extra, &claims_v, &stage_claims, &pcs, &mut ts).unwrap();
+    mprove::pcs::verify_pcs(
+        a_rom,
+        log_t,
+        &extra,
+        &claims_v,
+        &stage_claims,
+        &pcs,
+        &mut ts,
+    )
+    .unwrap();
     let t_pcs = t0.elapsed();
 
     // ROM opening.
@@ -159,8 +167,14 @@ fn main() {
         rom_log as usize,
     )
     .unwrap();
-    mprove::pcs::verify_bit_table_claims(&rom_claims, &vk.cm_rom, &rom_open, rom_params_log, &mut ts)
-        .unwrap();
+    mprove::pcs::verify_bit_table_claims(
+        &rom_claims,
+        &vk.cm_rom,
+        &rom_open,
+        rom_params_log,
+        &mut ts,
+    )
+    .unwrap();
     let t_rom = t0.elapsed();
     eprintln!(
         "stages_ms: pcs={} (l={}) rom_open={} total_ex_prove={}",
@@ -169,5 +183,4 @@ fn main() {
         t_rom.as_millis(),
         (t_dual + t_x + t_abs + t_vs + t_tape + t_shout + t_pcs + t_rom).as_millis()
     );
-
 }

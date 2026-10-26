@@ -17,9 +17,8 @@ pub extern "C" fn _start() -> ! {
     let amount: U256 = [c, d, a, b];
     let allowance: U256 = [d, a, b, c];
 
-    let success = u256_ge(&from, &amount)
-        && u256_add(&to, &amount).1 == 0
-        && u256_ge(&allowance, &amount);
+    let success =
+        u256_ge(&from, &amount) && u256_add(&to, &amount).1 == 0 && u256_ge(&allowance, &amount);
     let (mf, mt, ma) = if success {
         (
             u256_sub(&from, &amount).0,

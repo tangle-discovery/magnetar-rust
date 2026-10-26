@@ -33,7 +33,9 @@ use crate::pcs::{
     open_bit_table_claims, pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs,
     verify_bit_table_claims, verify_pcs, PcsProof,
 };
-use crate::protocol3::{build_vs_with_records, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
+use crate::protocol3::{
+    build_vs_with_records, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes,
+};
 use crate::wire::{
     put_u32, ProofReader, ProofWriter, PublicJson, SectionReader, Vk, SECTION_MOSAIC, SECTION_VS,
 };
@@ -80,7 +82,9 @@ fn col_claim(
     for sc in layout.seg_subcubes() {
         if sc.id == Some(seg) && col >= sc.start && col < sc.start + (1u64 << sc.log_len) {
             let off = (col - sc.start) as usize;
-            let mut pt: Vec<u128> = (0..sc.log_len as usize).map(|t| ((off >> t) & 1) as u128).collect();
+            let mut pt: Vec<u128> = (0..sc.log_len as usize)
+                .map(|t| ((off >> t) & 1) as u128)
+                .collect();
             pt.extend(rho_j.iter().copied());
             return (
                 seg.code(),
@@ -235,15 +239,25 @@ fn assemble_claims(
     // Î claims (both sides derive them from the RAM proof struct).
     let iota: Vec<(Vec<u128>, u128)> = (0..=1)
         .map(|k| {
-            let src = if k == 0 { &ram_proof.i2[0].rho } else { &ram_proof.i3.rho };
+            let src = if k == 0 {
+                &ram_proof.i2[0].rho
+            } else {
+                &ram_proof.i3.rho
+            };
             let pt = &src[..log_words.min(memwire::RAM_A)];
-            ([ram_proof.q.clone(), pt.to_vec()].concat(), ram_proof.ram0_iota[k])
+            (
+                [ram_proof.q.clone(), pt.to_vec()].concat(),
+                ram_proof.ram0_iota[k],
+            )
         })
         .collect();
     let _ = t;
-    Assembled { extra_codes: Vec::new(), claims, iota }
+    Assembled {
+        extra_codes: Vec::new(),
+        claims,
+        iota,
+    }
 }
-
 
 /// Profiling marks (this run's speed program): MAGNETAR_TIMING=1 prints
 /// per-stage wall time of prove_c3 to stderr. Zero cost when unset
@@ -256,7 +270,11 @@ pub(crate) fn tmark(label: &str) {
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         let mut g = LAST.lock().unwrap();
         match *g {
-            Some(t) => eprintln!("[c3-timing] {:>16} {:>9.3} s", label, now.duration_since(t).as_secs_f64()),
+            Some(t) => eprintln!(
+                "[c3-timing] {:>16} {:>9.3} s",
+                label,
+                now.duration_since(t).as_secs_f64()
+            ),
             None => eprintln!("[c3-timing] {:>16} {:>9} ", label, "start"),
         }
     }
@@ -334,24 +352,19 @@ pub(crate) fn rmark(label: &str) {
         // [DIET#8 attribution] top anonymous mappings by size — identifies
         // live block owners at a glance (e.g. 2 GiB = packed witness).
         {
-            let smaps =
-                std::fs::read_to_string("/proc/self/smaps").unwrap_or_default();
+            let smaps = std::fs::read_to_string("/proc/self/smaps").unwrap_or_default();
             let mut sizes: Vec<u64> = Vec::new();
             let mut anon_kb = 0u64;
             let mut in_block = false;
             for l in smaps.lines() {
                 let is_hdr = l.contains('-')
-                    && l.as_bytes()
-                        .first()
-                        .is_some_and(|b| b.is_ascii_hexdigit())
-                    && l.split_once('-')
-                        .is_some_and(|(a, b)| {
-                            a.len() <= 16
-                                && b.split_whitespace().next().is_some_and(|r| {
-                                    r.len() == a.len()
-                                        && r.bytes().all(|c| c.is_ascii_hexdigit())
-                                })
-                        });
+                    && l.as_bytes().first().is_some_and(|b| b.is_ascii_hexdigit())
+                    && l.split_once('-').is_some_and(|(a, b)| {
+                        a.len() <= 16
+                            && b.split_whitespace().next().is_some_and(|r| {
+                                r.len() == a.len() && r.bytes().all(|c| c.is_ascii_hexdigit())
+                            })
+                    });
                 if is_hdr {
                     if in_block && anon_kb > 4096 {
                         sizes.push(anon_kb * 1024);
@@ -397,9 +410,8 @@ pub fn prove_c3(
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     // Floor semantics shared with protocol3::run_guest: double the budget
     // (up to 2^24) until the guest halts; prove at the halting power of two.
-    let (records, out) =
-        crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
-            .map_err(|e| format!("guest run: {e}"))?;
+    let (records, out) = crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
+        .map_err(|e| format!("guest run: {e}"))?;
     tmark("guest_exec");
     rmark("guest_exec");
     prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
@@ -433,8 +445,7 @@ pub fn prove_c3_with_records(
         use mvm::rom::class_lane::*;
         const RAM_MASK: u64 = (1u64 << 27) - 1;
         // cell word-index -> owning real word-index
-        let mut cell_real: std::collections::HashMap<u64, u64> =
-            std::collections::HashMap::new();
+        let mut cell_real: std::collections::HashMap<u64, u64> = std::collections::HashMap::new();
         let mut claim = |cell_real: &mut std::collections::HashMap<u64, u64>,
                          real: u64,
                          what: &str|
@@ -515,7 +526,16 @@ pub fn prove_c3_with_records(
     };
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         for c in vs_claims.iter() {
-            eprintln!("PVS {:?} {} {}", c.poly, c.point.len(), c.value.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+            eprintln!(
+                "PVS {:?} {} {}",
+                c.poly,
+                c.point.len(),
+                c.value
+                    .canonical_bytes()
+                    .iter()
+                    .map(|b| format!("{b:02x}"))
+                    .collect::<String>()
+            );
         }
     }
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
@@ -573,7 +593,10 @@ pub fn prove_c3_with_records(
         inc_code: memwire::AUX_INC_RAM,
         prior_row_low: false,
     };
-    let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
+    let ram_codes = vec![
+        marith::layout::SegId::RamR.code(),
+        marith::layout::SegId::RamWv.code(),
+    ];
     let mut ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
     tmark("twist_ram");
     rmark("twist_ram");
@@ -634,11 +657,9 @@ pub fn prove_c3_with_records(
         // split the point at len-6 instead of 6; scan@6 is the match).
         prior_row_low: true,
     };
-    let scan_codes = vec![
-        crate::memstages::AUX_OFFW,
-        crate::memstages::AUX_OFFSW,
-    ];
-    let mut scan = memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
+    let scan_codes = vec![crate::memstages::AUX_OFFW, crate::memstages::AUX_OFFSW];
+    let mut scan =
+        memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
     tmark("scan");
     rmark("scan");
 
@@ -692,18 +713,10 @@ pub fn prove_c3_with_records(
     let old: Vec<u64> = (0..t).map(|j| word(j, sc_base)).collect();
     let srcw: Vec<u64> = (0..t).map(|j| word(j, sc_base + 64)).collect();
     let width: Vec<usize> = (0..t)
-        .map(|j| {
-            (wb(j, lb_base2 + 3) as usize) | ((wb(j, lb_base2 + 4) as usize) << 1)
-        })
+        .map(|j| (wb(j, lb_base2 + 3) as usize) | ((wb(j, lb_base2 + 4) as usize) << 1))
         .collect();
     let low3: Vec<[u8; 3]> = (0..t)
-        .map(|j| {
-            [
-                wb(j, lb_base2),
-                wb(j, lb_base2 + 1),
-                wb(j, lb_base2 + 2),
-            ]
-        })
+        .map(|j| [wb(j, lb_base2), wb(j, lb_base2 + 1), wb(j, lb_base2 + 2)])
         .collect();
     let storen: Vec<bool> = (0..t).map(|j| wb(j, fl_base + 14) == 1).collect();
     let (fq, fj) = ram
@@ -712,7 +725,11 @@ pub fn prove_c3_with_records(
         .clone()
         .ok_or("RAM stage missing the fresh claim points")?;
     let wts = col_weights(&fq);
-    let (_fv, fbits) = ram.proof.fresh.clone().ok_or("RAM stage missing the fresh claim")?;
+    let (_fv, fbits) = ram
+        .proof
+        .fresh
+        .clone()
+        .ok_or("RAM stage missing the fresh claim")?;
     let mut fresh_compressed: u128 = 0;
     for c in 0..64 {
         fresh_compressed =
@@ -819,17 +836,43 @@ pub fn prove_c3_with_records(
         .collect();
     extra.push((
         crate::memstages::AUX_OHF,
-        crate::pcs::ExtraTab::Ohf { sup: ohf_sup, log_len: sys.log_t as usize + sys.a_rom as usize },
+        crate::pcs::ExtraTab::Ohf {
+            sup: ohf_sup,
+            log_len: sys.log_t as usize + sys.a_rom as usize,
+        },
     ));
-    extra.extend(std::mem::take(&mut regs.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
-    extra.extend(std::mem::take(&mut ram.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
-    extra.extend(std::mem::take(&mut scan.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
-    let extra_lens: Vec<(u32, usize)> = extra
-        .iter()
-        .map(|(c, b)| (*c, b.log_len()))
-        .collect();
+    extra.extend(
+        std::mem::take(&mut regs.aux)
+            .into_iter()
+            .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
+    );
+    extra.extend(
+        std::mem::take(&mut ram.aux)
+            .into_iter()
+            .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
+    );
+    extra.extend(
+        std::mem::take(&mut scan.aux)
+            .into_iter()
+            .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
+    );
+    let extra_lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.log_len())).collect();
     let mut stage_claims = asm.claims.clone();
-    stage_claims.extend(scan.claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
+    stage_claims.extend(
+        scan.claims
+            .iter()
+            .map(|c| {
+                (
+                    c.code,
+                    c.point
+                        .iter()
+                        .map(|&k| F256::from_k(mfield::K(k)))
+                        .collect(),
+                    F256::from_k(mfield::K(c.value)),
+                )
+            })
+            .collect::<Vec<(u32, Vec<F256>, F256)>>(),
+    );
     stage_claims.extend(shout_claims.clone());
     // ledger (debug replay of producer/consumer edges)
     let mut ledger = crate::ledger::ClaimLedger::new();
@@ -867,19 +910,20 @@ pub fn prove_c3_with_records(
     tmark("pcs");
     rmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
-    let (rom_open, _cm) = crate::pcs::open_bit_table_claims(
-        &rom_bits,
-        &rom_claims,
-        rom_log - 7,
-        &mut ts,
-    )?;
+    let (rom_open, _cm) =
+        crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims, rom_log - 7, &mut ts)?;
     tmark("rom_open");
     let ram0_bits = crate::preprocess::ram0_bit_table(&words);
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
     let iota_f: Vec<(Vec<F256>, F256)> = asm
         .iota
         .iter()
-        .map(|(p, v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+        .map(|(p, v)| {
+            (
+                p.iter().map(|&x| memwire::fk256(x)).collect(),
+                memwire::fk256(*v),
+            )
+        })
         .collect();
     let (ram0_open, _cm0) =
         crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
@@ -922,14 +966,20 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
     // regs comps: (p+1) seqs x d chunks of width REGS_A/REGS_D = 3.
     for s in 0..3 {
         for i in 0..memwire::REGS_D {
-            out.push((memwire::AUX_OH_RS1 + (s * memwire::REGS_D + i) as u32, lt + 3));
+            out.push((
+                memwire::AUX_OH_RS1 + (s * memwire::REGS_D + i) as u32,
+                lt + 3,
+            ));
         }
     }
     out.push((memwire::AUX_INC_REGS, lt + 6));
     // ram comps: 2 seqs x d chunks of width RAM_A/RAM_D = 9.
     for s in 0..2 {
         for i in 0..memwire::RAM_D {
-            out.push((memwire::AUX_OH_RAMR + (s * memwire::RAM_D + i) as u32, lt + 9));
+            out.push((
+                memwire::AUX_OH_RAMR + (s * memwire::RAM_D + i) as u32,
+                lt + 9,
+            ));
         }
     }
     out.push((memwire::AUX_INC_RAM, lt + 6));
@@ -1027,7 +1077,16 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     ts.absorb_bytes(dom::VSO, output);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         for c in claims.iter() {
-            eprintln!("VVS {:?} {} {}", c.poly, c.point.len(), c.value.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+            eprintln!(
+                "VVS {:?} {} {}",
+                c.poly,
+                c.point.len(),
+                c.value
+                    .canonical_bytes()
+                    .iter()
+                    .map(|b| format!("{b:02x}"))
+                    .collect::<String>()
+            );
         }
     }
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
@@ -1065,7 +1124,10 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         inc_code: memwire::AUX_INC_RAM,
         prior_row_low: false,
     };
-    let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
+    let ram_codes = vec![
+        marith::layout::SegId::RamR.code(),
+        marith::layout::SegId::RamWv.code(),
+    ];
     let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
         .map_err(|e| format!("TwistRam: {e}"))?;
     tmark("v_twist_ram");
@@ -1107,24 +1169,20 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         // split the point at len-6 instead of 6; scan@6 is the match).
         prior_row_low: true,
     };
-    let scan_codes = vec![
-        crate::memstages::AUX_OFFW,
-        crate::memstages::AUX_OFFSW,
-    ];
+    let scan_codes = vec![crate::memstages::AUX_OFFW, crate::memstages::AUX_OFFSW];
     let scan_claims = memwire::twist_stage_verify(&mut ts, &scan_params, &scan_codes, &scan_proof)
         .map_err(|e| format!("tape-scan: {e}"))?;
     tmark("v_scan");
 
     // TwistState.
     let state_proof = state_stage_from_bytes(&p.state_section)?;
-    let (state_rho, state_cols) =
-        state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
-            .map_err(|e| format!("TwistState: {e}"))?;
+    let (state_rho, state_cols) = state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
+        .map_err(|e| format!("TwistState: {e}"))?;
     tmark("v_state");
     // RouterShift.
     let shift_proof = shift_stage_from_bytes(&p.shift_section)?;
-    let sh = shift_stage_verify(&mut ts, lt, &shift_proof)
-        .map_err(|e| format!("RouterShift: {e}"))?;
+    let sh =
+        shift_stage_verify(&mut ts, lt, &shift_proof).map_err(|e| format!("RouterShift: {e}"))?;
     tmark("v_shift");
     // RouterStore: claim + points from the RAM stage's fresh claim.
     let (fq, fj) = ram_proof
@@ -1133,7 +1191,10 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .ok_or("RAM stage missing the fresh claim points")?;
     let wts = col_weights(&fq);
 
-    let (_v, fbits) = ram_proof.fresh.clone().ok_or("RAM stage missing the fresh claim")?;
+    let (_v, fbits) = ram_proof
+        .fresh
+        .clone()
+        .ok_or("RAM stage missing the fresh claim")?;
     let mut fresh_compressed: u128 = 0;
     for c in 0..64 {
         fresh_compressed =
@@ -1173,17 +1234,57 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     tmark("v_shout");
     // ---- identical claim assembly ----
     let asm = assemble_claims(
-        &layout, log_t, a_rom, vk.entry_micro_pc, &regs_claims, &ram_claims, &ram_proof,
-        log_words, &tape_claims, &state_rho, &state_cols, &sh.r_o, &sh.r_j, &sh.rho, sh.y_claim,
-        sh.rs1v_claim, &sh.hlo_lanes, &sh.hhi_lanes, &st.rho, st.g_claim, st.x_claim, &st.lb,
+        &layout,
+        log_t,
+        a_rom,
+        vk.entry_micro_pc,
+        &regs_claims,
+        &ram_claims,
+        &ram_proof,
+        log_words,
+        &tape_claims,
+        &state_rho,
+        &state_cols,
+        &sh.r_o,
+        &sh.r_j,
+        &sh.rho,
+        sh.y_claim,
+        sh.rs1v_claim,
+        &sh.hlo_lanes,
+        &sh.hhi_lanes,
+        &st.rho,
+        st.g_claim,
+        st.x_claim,
+        &st.lb,
     );
     let mut stage_claims = asm.claims.clone();
-    stage_claims.extend(scan_claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
+    stage_claims.extend(
+        scan_claims
+            .iter()
+            .map(|c| {
+                (
+                    c.code,
+                    c.point
+                        .iter()
+                        .map(|&k| F256::from_k(mfield::K(k)))
+                        .collect(),
+                    F256::from_k(mfield::K(c.value)),
+                )
+            })
+            .collect::<Vec<(u32, Vec<F256>, F256)>>(),
+    );
     stage_claims.extend(shout_claims);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
         for (c, pt, v) in stage_claims.iter() {
-            eprintln!("VDUMP {c} {} {}", pt.len(), v.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+            eprintln!(
+                "VDUMP {c} {} {}",
+                pt.len(),
+                v.canonical_bytes()
+                    .iter()
+                    .map(|b| format!("{b:02x}"))
+                    .collect::<String>()
+            );
         }
     }
     // PCS over segments + aux.
@@ -1224,7 +1325,13 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let rom_open_bytes = &p.mosaic_section[pcs_len + 4..pcs_len + 4 + rom_len];
     let ram0_open_bytes = &p.mosaic_section[pcs_len + 4 + rom_len..];
     let rom_open = bit_table_opening_from_bytes(rom_open_bytes, rom_params_log, rom_log as usize)?;
-    crate::pcs::verify_bit_table_claims(&rom_claims, &vk.cm_rom, &rom_open, rom_params_log, &mut ts)?;
+    crate::pcs::verify_bit_table_claims(
+        &rom_claims,
+        &vk.cm_rom,
+        &rom_open,
+        rom_params_log,
+        &mut ts,
+    )?;
     tmark("v_rom_open");
     // RAM0 opening against vk.cm_ram0 (the Î claims).
     let ram0_bits_log = (log_words as u32) + 6;
@@ -1232,15 +1339,25 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let iota_f: Vec<(Vec<F256>, F256)> = asm
         .iota
         .iter()
-        .map(|(pt, v)| (pt.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+        .map(|(pt, v)| {
+            (
+                pt.iter().map(|&x| memwire::fk256(x)).collect(),
+                memwire::fk256(*v),
+            )
+        })
         .collect();
     let ram0_open =
         bit_table_opening_from_bytes(ram0_open_bytes, ram0_params_log, ram0_bits_log as usize)?;
-    crate::pcs::verify_bit_table_claims(&iota_f, &vk.cm_ram0, &ram0_open, ram0_params_log, &mut ts)?;
+    crate::pcs::verify_bit_table_claims(
+        &iota_f,
+        &vk.cm_ram0,
+        &ram0_open,
+        ram0_params_log,
+        &mut ts,
+    )?;
     tmark("v_ram0_open");
     Ok(())
 }
-
 
 #[cfg(test)]
 mod tests {
@@ -1307,7 +1424,11 @@ mod tests {
         let back = PublicJson::from_json(&pubj.to_json()).unwrap();
         assert_eq!(
             (back.program_hex, back.input_hex, back.output_hex),
-            (pubj.program_hex.clone(), pubj.input_hex.clone(), pubj.output_hex.clone())
+            (
+                pubj.program_hex.clone(),
+                pubj.input_hex.clone(),
+                pubj.output_hex.clone()
+            )
         );
         let _ = SectionReader::new(&p.vs_section);
     }
@@ -1361,13 +1482,8 @@ mod tests {
 
         // The emit block: the referee's exact re-entry point class — the
         // micro row that first writes the output tape.
-        let (honest_recs, honest_out) = crate::protocol3::run_guest_with_end(
-            &prog,
-            &exp,
-            input,
-            1 << 13,
-        )
-        .unwrap();
+        let (honest_recs, honest_out) =
+            crate::protocol3::run_guest_with_end(&prog, &exp, input, 1 << 13).unwrap();
 
         // Prove under catch_unwind: the prover's TEST-BUILD self-check
         // (prove_pcs "FALSE claim") fires on claim/table mismatches — e.g.
@@ -1414,9 +1530,10 @@ mod tests {
             .iter()
             .find(|(_, o)| *o != honest_out)
             .or_else(|| emit_skips.first());
-        let (emit_pc, emit_out) = preferred
-            .map(|(pc, o)| (*pc, o.clone()))
-            .unwrap_or((honest_recs[honest_recs.len() - 1].micro_pc, honest_out.clone()));
+        let (emit_pc, emit_out) = preferred.map(|(pc, o)| (*pc, o.clone())).unwrap_or((
+            honest_recs[honest_recs.len() - 1].micro_pc,
+            honest_out.clone(),
+        ));
         eprintln!(
             "forged_entry[emit-skip] start {emit_pc:#x}: {} emit-skip candidates found, output {} bytes (honest {})",
             emit_skips.len(),
@@ -1582,7 +1699,10 @@ mod tests {
                 committed
             } else {
                 let top = base.join(format!("{name}.elf"));
-                assert!(top.exists(), "battery guest {name}.elf not found (guests/ or guests/committed/)");
+                assert!(
+                    top.exists(),
+                    "battery guest {name}.elf not found (guests/ or guests/committed/)"
+                );
                 top
             }
         };
@@ -1606,7 +1726,10 @@ mod tests {
             }
             i += (wire.len() / 96).max(1);
         }
-        assert_eq!(accepted, 0, "{name}: flipped bytes must reject (96-window sweep)");
+        assert_eq!(
+            accepted, 0,
+            "{name}: flipped bytes must reject (96-window sweep)"
+        );
         // Wrong output binding.
         let mut out2 = p.output.clone();
         if out2.is_empty() {
@@ -1614,16 +1737,28 @@ mod tests {
         } else {
             out2[0] ^= 1;
         }
-        assert!(verify_c3(&vk, &input, &out2, &wire).is_err(), "{name}: output tamper");
+        assert!(
+            verify_c3(&vk, &input, &out2, &wire).is_err(),
+            "{name}: output tamper"
+        );
         // Wrong retired in the header (magic(4)+version(4)+log2_t(4)+retired(4)).
         let mut bad3 = wire.clone();
         bad3[12] ^= 1;
-        assert!(verify_c3(&vk, &input, &p.output, &bad3).is_err(), "{name}: retired tamper");
+        assert!(
+            verify_c3(&vk, &input, &p.output, &bad3).is_err(),
+            "{name}: retired tamper"
+        );
         // Trailing garbage.
         let mut bad2 = wire.clone();
         bad2.extend_from_slice(&[0u8, 0, 0, 0, 1]);
-        assert!(verify_c3(&vk, &input, &p.output, &bad2).is_err(), "{name}: trailing garbage");
-        eprintln!("{name}: c3 roundtrip+tamper OK (prove+verify {prove_s:.1}s, {}B)", wire.len());
+        assert!(
+            verify_c3(&vk, &input, &p.output, &bad2).is_err(),
+            "{name}: trailing garbage"
+        );
+        eprintln!(
+            "{name}: c3 roundtrip+tamper OK (prove+verify {prove_s:.1}s, {}B)",
+            wire.len()
+        );
     }
 
     #[test]
@@ -1694,7 +1829,10 @@ mod tests {
         let mut bad = wire.clone();
         let mid = bad.len() / 2;
         bad[mid] ^= 1;
-        assert!(verify_c3(&vk, &input, &p.output, &bad).is_err(), "{name}: tamper");
+        assert!(
+            verify_c3(&vk, &input, &p.output, &bad).is_err(),
+            "{name}: tamper"
+        );
         // wrong output must reject (empty outputs flip to non-empty)
         let mut out2 = p.output.clone();
         if out2.is_empty() {
@@ -1702,7 +1840,10 @@ mod tests {
         } else {
             out2[0] ^= 1;
         }
-        assert!(verify_c3(&vk, &input, &out2, &wire).is_err(), "{name}: output tamper");
+        assert!(
+            verify_c3(&vk, &input, &out2, &wire).is_err(),
+            "{name}: output tamper"
+        );
         eprintln!("{name}: small-a_rom roundtrip OK ({}B)", wire.len());
     }
 
@@ -1817,8 +1958,7 @@ mod lz4_rowdiff {
     #[test]
     fn lz4_regs_witness_vs_sim_rowdiff() {
         let bytes = std::fs::read(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("../../guests/lz4-decode.elf"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests/lz4-decode.elf"),
         )
         .expect("lz4-decode.elf");
         let prog = mvm::elf::load(&bytes).expect("load");

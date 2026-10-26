@@ -384,6 +384,95 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
         drop(scratch);
     }
 
+    // --- blocked (B=8) A/B: the SIMD kernel vs the scalar column ------------
+    // Raw kernel gain: one blocked extend of 8 columns (inner=0) vs the
+    // scalar per-column extend above, same input columns.
+    use crate::rs_blocked::{rs_extend8_blocked, B as BB};
+    if n_cols >= BB {
+        let mut vals = vec![K::ZERO; BB * n];
+        let mut bout = vec![K::ZERO; vals.len() << lir];
+        let mut bio = vec![K::ZERO; vals.len()];
+        let mut bis = vec![K::ZERO; 2 * vals.len()];
+        let mut best_blk = f64::INFINITY;
+        for _rep in 0..3u32 {
+            for r in 0..n {
+                vals[r * BB..(r + 1) * BB].copy_from_slice(&t_src[r * n_cols..r * n_cols + BB]);
+            }
+            let t0 = Instant::now();
+            rs_extend8_blocked(&vals, lir, &mut bout, &mut bio, &mut bis, 0);
+            best_blk = best_blk.min(t0.elapsed().as_secs_f64());
+        }
+        // spot byte-identity on the first/last rows (full pin lives in the
+        // unit tests; this guards the bench input itself)
+        {
+            let mut ref_cw = vec![K::ZERO; rows_total];
+            let mut ib = vec![K::ZERO; n];
+            let mut is = vec![K::ZERO; 2 * n];
+            let mut es = vec![K::ZERO; (2 * lir as usize + 4) * n];
+            for c in 0..BB {
+                let col: Vec<K> = (0..n).map(|r| t_src[r * n_cols + c]).collect();
+                crate::rs::rs_extend_rate_into(&col, lir, &mut ref_cw, &mut ib, &mut is, &mut es);
+                for &q in &[0usize, rows_total / 2, rows_total - 1] {
+                    assert_eq!(bout[q * BB + c], ref_cw[q], "extbench blocked mismatch");
+                }
+            }
+        }
+        let per_col_blk = best_blk / BB as f64;
+        println!(
+            "  seq blk8: {:>9.3} ms total  {:>7.3} ms/col  vs scalar {:>7.3} ms/col  => kernel gain {:>5.2}x",
+            best_blk * 1e3,
+            per_col_blk * 1e3,
+            seq_col_s * 1e3,
+            seq_col_s / per_col_blk.max(1e-12)
+        );
+        // Blocked pure-extend waves at candidate geometries (groups x inner
+        // leaf threads), same total work as the scalar waves above.
+        for &(g, i) in [(1usize, 8usize), (1, 4), (2, 4), (2, 1), (4, 1), (1, 1)].iter() {
+            let cols = g * BB;
+            if cols > n_cols {
+                continue;
+            }
+            let mut car: Vec<Vec<K>> = (0..g).map(|_| vec![K::ZERO; BB * rows_total]).collect();
+            let mut scr: Vec<(Vec<K>, Vec<K>, Vec<K>)> = (0..g)
+                .map(|_| {
+                    (
+                        vec![K::ZERO; BB * n],
+                        vec![K::ZERO; BB * n],
+                        vec![K::ZERO; 2 * BB * n],
+                    )
+                })
+                .collect();
+            let cpu0 = cpu_seconds();
+            let t0 = Instant::now();
+            let n_w = n_cols / cols;
+            for wv in 0..n_w {
+                std::thread::scope(|scope| {
+                    for (gi, (cv, sv)) in car.iter_mut().zip(scr.iter_mut()).enumerate() {
+                        let c0 = wv * cols + gi * BB;
+                        let tsrc = &t_src[..];
+                        scope.spawn(move || {
+                            let (vals, io, isc) = (&mut sv.0, &mut sv.1, &mut sv.2);
+                            for r in 0..n {
+                                vals[r * BB..(r + 1) * BB]
+                                    .copy_from_slice(&tsrc[r * n_cols + c0..r * n_cols + c0 + BB]);
+                            }
+                            rs_extend8_blocked(vals, lir, &mut cv[..], io, isc, i);
+                        });
+                    }
+                });
+            }
+            let wall = t0.elapsed().as_secs_f64();
+            let cpu = cpu_seconds() - cpu0;
+            println!(
+                "  blk wave {g}x{i}: wall {:>8.3} s  cpu/wall {:>5.2}  per-col {:>7.1} ms  codeword {:>6.2} GiB/s",
+                wall,
+                cpu / wall.max(1e-9),
+                wall * 1e3 / n_cols as f64,
+                codeword_total_gib / wall
+            );
+        }
+    }
+
     // --- full streaming encode (the prove leg itself) --------------------
     drop(cw);
     drop(eval_scratch);
@@ -399,7 +488,25 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
             .map(|b| format!("{b:02x}"))
             .collect::<String>()
     );
+    let encode_root: [u8; 32] = *encoded.root();
     drop(encoded);
+    // A/B against the forced-original path on the SAME host and binary:
+    // the kill-(b) measurement on the integrated encode leg, and a root
+    // equality pin at bench scale.
+    if std::env::var("MAGNETAR_RS_BLOCKED").as_deref() != Ok("0") {
+        std::env::set_var("MAGNETAR_RS_BLOCKED", "0");
+        let t0 = Instant::now();
+        let enc_scalar = encode_matrix(&t_src, mu, nu, lir);
+        let scalar_wall = t0.elapsed().as_secs_f64();
+        let root_scalar: [u8; 32] = *enc_scalar.root();
+        drop(enc_scalar);
+        std::env::remove_var("MAGNETAR_RS_BLOCKED");
+        println!(
+            "  encode A/B: blocked {encode_wall_s:.3} s  scalar {scalar_wall:.3} s  => whole-encode gain {:>5.2}x  roots {}",
+            encode_wall_s / scalar_wall.max(1e-12),
+            if encode_root == root_scalar { "IDENTICAL" } else { "MISMATCH" }
+        );
+    }
     drop(t_src);
 
     // --- machine ceilings -------------------------------------------------

@@ -1,8 +1,5 @@
 use crate::prelude::*;
-use crate::{
-    errno_t,
-    timespec,
-};
+use crate::{errno_t, timespec};
 
 pub type intmax_t = i64;
 pub type uintmax_t = u64;

@@ -15,12 +15,7 @@ pub fn enc_i(opcode: u32, rd: u32, f3: u32, rs1: u32, imm: i32) -> u32 {
 
 pub fn enc_s(opcode: u32, f3: u32, rs1: u32, rs2: u32, imm: i32) -> u32 {
     let i = imm as u32;
-    opcode
-        | ((i >> 5) & 0x7f) << 25
-        | (rs2 << 20)
-        | (rs1 << 15)
-        | (f3 << 12)
-        | (i & 0x1f) << 7
+    opcode | ((i >> 5) & 0x7f) << 25 | (rs2 << 20) | (rs1 << 15) | (f3 << 12) | (i & 0x1f) << 7
 }
 
 pub fn enc_b(opcode: u32, f3: u32, rs1: u32, rs2: u32, imm: i32) -> u32 {
@@ -238,8 +233,8 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
             if f3 == 0 {
                 let imm12 = w >> 20;
                 match imm12 {
-                    0 => Ok(()),  // ECALL
-                    1 => Ok(()),  // EBREAK (valid base I; faults if executed)
+                    0 => Ok(()), // ECALL
+                    1 => Ok(()), // EBREAK (valid base I; faults if executed)
                     _ => Err("privileged ecall/ebreak-style instruction".into()),
                 }
             } else {
@@ -285,7 +280,8 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
         (0, 1) => Err("C.FLD (F/D extension) is forbidden".into()),
         (0, 2) => {
             // C.LW
-            let imm = ((((c >> 10) & 7) << 3) | (((c >> 6) & 1) << 2) | (((c >> 5) & 1) << 6)) as i32;
+            let imm =
+                ((((c >> 10) & 7) << 3) | (((c >> 6) & 1) << 2) | (((c >> 5) & 1) << 6)) as i32;
             let rs1p = ((c >> 7) & 7) + 8;
             let rdp = ((c >> 2) & 7) + 8;
             Ok(enc_i(0x03, rdp, 2, rs1p, imm)) // lw
@@ -301,7 +297,8 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
         (0, 5) => Err("C.FSD (F/D extension) is forbidden".into()),
         (0, 6) => {
             // C.SW
-            let imm = ((((c >> 10) & 7) << 3) | (((c >> 6) & 1) << 2) | (((c >> 5) & 1) << 6)) as i32;
+            let imm =
+                ((((c >> 10) & 7) << 3) | (((c >> 6) & 1) << 2) | (((c >> 5) & 1) << 6)) as i32;
             let rs1p = ((c >> 7) & 7) + 8;
             let rs2p = ((c >> 2) & 7) + 8;
             Ok(enc_s(0x23, 2, rs1p, rs2p, imm)) // sw
@@ -352,7 +349,10 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
                 Ok(enc_i(0x13, 2, 0, 2, imm))
             } else {
                 // C.LUI
-                let val = sign_extend(((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32), 18);
+                let val = sign_extend(
+                    ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+                    18,
+                );
                 if val == 0 {
                     return Err("C.LUI with nzimm=0 is reserved".into());
                 }
@@ -388,15 +388,15 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
                     if ((c >> 12) & 1) == 0 {
                         match (c >> 5) & 3 {
                             0 => Ok(enc_r(0x33, rd, 0, rd, rs2, 0x20)), // C.SUB
-                            1 => Ok(enc_r(0x33, rd, 4, rd, rs2, 0)),     // C.XOR
-                            2 => Ok(enc_r(0x33, rd, 6, rd, rs2, 0)),     // C.OR
-                            3 => Ok(enc_r(0x33, rd, 7, rd, rs2, 0)),     // C.AND
+                            1 => Ok(enc_r(0x33, rd, 4, rd, rs2, 0)),    // C.XOR
+                            2 => Ok(enc_r(0x33, rd, 6, rd, rs2, 0)),    // C.OR
+                            3 => Ok(enc_r(0x33, rd, 7, rd, rs2, 0)),    // C.AND
                             _ => unreachable!(),
                         }
                     } else {
                         match (c >> 5) & 3 {
                             0 => Ok(enc_r(0x3b, rd, 0, rd, rs2, 0x20)), // C.SUBW
-                            1 => Ok(enc_r(0x3b, rd, 0, rd, rs2, 0)),     // C.ADDW
+                            1 => Ok(enc_r(0x3b, rd, 0, rd, rs2, 0)),    // C.ADDW
                             _ => Err("quadrant-1 shift-adjacent reserved (RV64)".into()),
                         }
                     }
@@ -456,7 +456,8 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
             if r == 0 {
                 return Err("C.LWSP with rd=x0 is reserved".into());
             }
-            let imm = ((((c >> 12) & 1) << 5) | (((c >> 4) & 7) << 2) | (((c >> 2) & 3) << 6)) as i32;
+            let imm =
+                ((((c >> 12) & 1) << 5) | (((c >> 4) & 7) << 2) | (((c >> 2) & 3) << 6)) as i32;
             Ok(enc_i(0x03, r, 2, 2, imm))
         }
         (2, 3) => {
@@ -465,7 +466,8 @@ pub fn expand_c(ch: u16) -> Result<u32, String> {
             if r == 0 {
                 return Err("C.LDSP with rd=x0 is reserved".into());
             }
-            let imm = ((((c >> 12) & 1) << 5) | (((c >> 5) & 3) << 3) | (((c >> 2) & 7) << 6)) as i32;
+            let imm =
+                ((((c >> 12) & 1) << 5) | (((c >> 5) & 3) << 3) | (((c >> 2) & 7) << 6)) as i32;
             Ok(enc_i(0x03, r, 3, 2, imm))
         }
         (2, 4) => {

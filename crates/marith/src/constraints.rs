@@ -57,7 +57,11 @@ pub struct ConstraintRegistry {
 
 impl ConstraintRegistry {
     pub fn new() -> Self {
-        ConstraintRegistry { entries: Vec::new(), n_s1: 0, n_s2: 0 }
+        ConstraintRegistry {
+            entries: Vec::new(),
+            n_s1: 0,
+            n_s2: 0,
+        }
     }
 
     /// Register one constraint; returns its stable id (base + index within
@@ -79,10 +83,18 @@ impl ConstraintRegistry {
         } else {
             id.checked_sub(S1_ID_BASE)?
         };
-        self.entries
-            .iter()
-            .find(|e| e.id - (if e.id >= S2_ID_BASE { S2_ID_BASE } else { S1_ID_BASE }) == idx
-                && (if id >= S2_ID_BASE { e.id >= S2_ID_BASE } else { e.id < S2_ID_BASE }))
+        self.entries.iter().find(|e| {
+            e.id - (if e.id >= S2_ID_BASE {
+                S2_ID_BASE
+            } else {
+                S1_ID_BASE
+            }) == idx
+                && (if id >= S2_ID_BASE {
+                    e.id >= S2_ID_BASE
+                } else {
+                    e.id < S2_ID_BASE
+                })
+        })
     }
 
     pub fn len(&self) -> usize {

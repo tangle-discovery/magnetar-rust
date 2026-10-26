@@ -21,13 +21,13 @@
 //! - `boundary`: initial/final linear forms; `fold_final_tape` is the
 //!   verifier-side O(|out|) final-tape-memory fold.
 
-pub mod cols;
 pub mod boundary;
+pub mod cols;
 pub mod constraints;
 pub mod kfield;
-pub mod visa;
 pub mod layout;
 pub mod r1cs;
 pub mod s1;
 pub mod s2;
 pub mod trace;
+pub mod visa;

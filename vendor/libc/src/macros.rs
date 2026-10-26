@@ -73,89 +73,41 @@ macro_rules! prelude {
             #[allow(unused_imports)]
             pub(crate) use core::clone::Clone;
             #[allow(unused_imports)]
-            pub(crate) use core::cmp::{
-                Eq,
-                PartialEq,
-            };
+            pub(crate) use core::cmp::{Eq, PartialEq};
             #[allow(unused_imports)]
             pub(crate) use core::default::Default;
             #[allow(unused_imports)]
             pub(crate) use core::iter::Iterator;
             #[allow(unused_imports)]
-            pub(crate) use core::marker::{
-                Copy,
-                Send,
-                Sync,
-            };
+            pub(crate) use core::marker::{Copy, Send, Sync};
             #[allow(unused_imports)]
-            pub(crate) use core::option::Option::{
-                self,
-                None,
-                Some,
-            };
+            pub(crate) use core::option::Option::{self, None, Some};
             #[allow(unused_imports)]
             pub(crate) use core::prelude::v1::derive;
             #[allow(unused_imports)]
             pub(crate) use core::{
-                assert,
-                cfg,
-                compile_error,
-                debug_assert,
-                fmt,
-                hash,
-                iter,
-                mem,
-                panic,
-                ptr,
+                assert, cfg, compile_error, debug_assert, fmt, hash, iter, mem, panic, ptr,
                 unimplemented,
             };
 
             #[allow(unused_imports)]
             pub(crate) use fmt::Debug;
             #[allow(unused_imports)]
-            pub(crate) use mem::{
-                align_of,
-                align_of_val,
-                size_of,
-                size_of_val,
-            };
+            pub(crate) use mem::{align_of, align_of_val, size_of, size_of_val};
 
             #[allow(unused_imports)]
             #[cfg(any(target_os = "linux", target_os = "android", target_os = "l4re"))]
             pub(crate) use crate::types::u32_cast_ioctl;
             #[allow(unused_imports)]
             pub(crate) use crate::types::{
-                cstr,
-                replace_array_items,
-                u16_cast_short,
-                u32_cast_int,
-                u32_cast_long,
-                u8_slice_cast_char_slice,
-                ulong_cast_int,
-                ulong_cast_uint,
-                CEnumRepr,
-                Padding,
+                cstr, replace_array_items, u16_cast_short, u32_cast_int, u32_cast_long,
+                u8_slice_cast_char_slice, ulong_cast_int, ulong_cast_uint, CEnumRepr, Padding,
             };
             // Commonly used types defined in this crate
             #[allow(unused_imports)]
             pub(crate) use crate::{
-                c_char,
-                c_double,
-                c_float,
-                c_int,
-                c_long,
-                c_longlong,
-                c_short,
-                c_uchar,
-                c_uint,
-                c_ulong,
-                c_ulonglong,
-                c_ushort,
-                c_void,
-                intptr_t,
-                size_t,
-                ssize_t,
-                uintptr_t,
+                c_char, c_double, c_float, c_int, c_long, c_longlong, c_short, c_uchar, c_uint,
+                c_ulong, c_ulonglong, c_ushort, c_void, intptr_t, size_t, ssize_t, uintptr_t,
             };
         }
     };

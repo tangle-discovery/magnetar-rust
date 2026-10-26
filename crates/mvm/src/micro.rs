@@ -99,8 +99,16 @@ pub fn halted_record(micro_pc: u32, retired: u32) -> StepRecord {
 /// End state. `cycles` counts VIRTUAL cycles (including halted padding).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum MicroEnd {
-    Halted { cycles: u64, retired: u32, output: Vec<u8> },
-    NotHalted { cycles: u64, retired: u32, output: Vec<u8> },
+    Halted {
+        cycles: u64,
+        retired: u32,
+        output: Vec<u8>,
+    },
+    NotHalted {
+        cycles: u64,
+        retired: u32,
+        output: Vec<u8>,
+    },
 }
 
 /// Writable sparse DMEM: overlay over the initial dsegs image (zero fill
@@ -248,7 +256,14 @@ impl<'a> Cpu<'a> {
         let mut next_opt: Option<u32> = None;
 
         match vi {
-            VInst::Alu { op, rd, rs1, rs2, imm, imm_form } => {
+            VInst::Alu {
+                op,
+                rd,
+                rs1,
+                rs2,
+                imm,
+                imm_form,
+            } => {
                 let a = self.read(rs1);
                 let b = if imm_form { imm as u64 } else { self.read(rs2) };
                 let v = match op {
@@ -289,7 +304,10 @@ impl<'a> Cpu<'a> {
                     _ => return Err(Fault::LoadMisaligned { addr, width: 0 }),
                 };
                 if addr % width != 0 {
-                    return Err(Fault::LoadMisaligned { addr, width: width as u8 });
+                    return Err(Fault::LoadMisaligned {
+                        addr,
+                        width: width as u8,
+                    });
                 }
                 rec.ram_r = self.mem.read_word(addr & !7);
                 let mut v = 0u64;
@@ -309,11 +327,19 @@ impl<'a> Cpu<'a> {
                 rec.rdv = v;
                 self.write(rd, v);
             }
-            VInst::Store { width, rs1, rs2, imm } => {
+            VInst::Store {
+                width,
+                rs1,
+                rs2,
+                imm,
+            } => {
                 let addr = self.read(rs1).wrapping_add(imm as u64) as u32;
                 let w = 1u32 << width;
                 if addr % w != 0 {
-                    return Err(Fault::StoreMisaligned { addr, width: w as u8 });
+                    return Err(Fault::StoreMisaligned {
+                        addr,
+                        width: w as u8,
+                    });
                 }
                 if self.prog.x_intersect(addr, w as u8) {
                     return Err(Fault::StoreToImem { addr });
@@ -335,13 +361,24 @@ impl<'a> Cpu<'a> {
                 rec.store_copy = (old, data);
                 rec.lowbits = (addr & 7) as u8 | (width << 3);
             }
-            VInst::ShiftI { kind, amount, rd, rs1 } => {
+            VInst::ShiftI {
+                kind,
+                amount,
+                rd,
+                rs1,
+            } => {
                 let v = route(kind, amount, self.read(rs1));
                 rec.shift_out = v;
                 rec.rdv = v;
                 self.write(rd, v);
             }
-            VInst::Rsel { kind, j, rd, rs1, rs2 } => {
+            VInst::Rsel {
+                kind,
+                j,
+                rd,
+                rs1,
+                rs2,
+            } => {
                 let cur = self.read(rs1);
                 // Selector source (D4): rs2 = 32 reads the tmp cell, which
                 // the block's AND prologue loaded with the masked shamt
@@ -354,7 +391,13 @@ impl<'a> Cpu<'a> {
                 rec.rdv = v;
                 self.write(rd, v);
             }
-            VInst::Branch { cond: c, rs1, rs2, imm, pc } => {
+            VInst::Branch {
+                cond: c,
+                rs1,
+                rs2,
+                imm,
+                pc,
+            } => {
                 let a = self.read(rs1);
                 let b = self.read(rs2);
                 let t = match c {
@@ -416,8 +459,7 @@ impl<'a> Cpu<'a> {
                 }
                 _ => {
                     // COMMIT_ADD (rd = x0): recompute from the original base.
-                    let tgt64 =
-                        self.read(rs1).wrapping_add(imm as u64) & !1u64;
+                    let tgt64 = self.read(rs1).wrapping_add(imm as u64) & !1u64;
                     if tgt64 >= 1u64 << 32 {
                         return Err(Fault::FetchOutsideImem { pc: tgt64 as u32 });
                     }
@@ -439,7 +481,11 @@ impl<'a> Cpu<'a> {
                     ECALL_READ_INPUT => {
                         rec.ecall_kind = 2;
                         let off = a0 as usize;
-                        let n = if off >= INPUT_LEN { 0 } else { (INPUT_LEN - off).min(8) };
+                        let n = if off >= INPUT_LEN {
+                            0
+                        } else {
+                            (INPUT_LEN - off).min(8)
+                        };
                         let mut v = 0u64;
                         for i in 0..n {
                             v |= (self.input[off + i] as u64) << (8 * i);
@@ -500,7 +546,10 @@ impl<'a> Cpu<'a> {
                 // abort this used to be. (Honest traces never reach here:
                 // pads have no incoming npc and HALT only enters via the
                 // ECALL-93 taken path, which sets `halted` instead.)
-                return Err(Fault::DecodeInvalid { pc: row.pc, word: 0 });
+                return Err(Fault::DecodeInvalid {
+                    pc: row.pc,
+                    word: 0,
+                });
             }
         }
 
@@ -558,9 +607,14 @@ pub fn run_micro_with_from(
     start_micro_pc: u32,
     on_step: &mut dyn FnMut(&StepRecord),
 ) -> Result<MicroEnd, Fault> {
-    run_micro_trace_from(prog, exp, input, max_virtual_cycles, start_micro_pc, &mut |r, _| {
-        on_step(r)
-    })
+    run_micro_trace_from(
+        prog,
+        exp,
+        input,
+        max_virtual_cycles,
+        start_micro_pc,
+        &mut |r, _| on_step(r),
+    )
 }
 
 /// Full-trace variant: the callback receives the record and the state AFTER
@@ -572,7 +626,14 @@ pub fn run_micro_trace(
     max_virtual_cycles: u64,
     on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
 ) -> Result<MicroEnd, Fault> {
-    run_micro_trace_from(prog, exp, input, max_virtual_cycles, exp.entry_micro_pc, on_step)
+    run_micro_trace_from(
+        prog,
+        exp,
+        input,
+        max_virtual_cycles,
+        exp.entry_micro_pc,
+        on_step,
+    )
 }
 
 /// `run_micro_trace` with an explicit start micro-pc. The honest path
@@ -600,13 +661,20 @@ pub fn run_micro_trace_from(
         retired: 0,
         halted: false,
         output: Vec::new(),
-        mem: Mem { prog, dirty: BTreeMap::new() },
+        mem: Mem {
+            prog,
+            dirty: BTreeMap::new(),
+        },
     };
     cpu.cells[2] = SP_INIT as u64;
 
     let mut cycles = 0u64;
     if max_virtual_cycles == 0 {
-        return Ok(MicroEnd::NotHalted { cycles: 0, retired: 0, output: cpu.output });
+        return Ok(MicroEnd::NotHalted {
+            cycles: 0,
+            retired: 0,
+            output: cpu.output,
+        });
     }
     loop {
         if cpu.halted || cpu.micro_pc == halt {
@@ -616,12 +684,15 @@ pub fn run_micro_trace_from(
             }
             let rec = halted_record(halt, cpu.retired);
             let x32: &[u64; 32] = (&cpu.cells[0..32]).try_into().unwrap();
-            on_step(&rec, MicroState {
-                x: x32,
-                output: &cpu.output,
-                retired: cpu.retired,
-                halted: true,
-            });
+            on_step(
+                &rec,
+                MicroState {
+                    x: x32,
+                    output: &cpu.output,
+                    retired: cpu.retired,
+                    halted: true,
+                },
+            );
             cycles += 1;
             if cycles == max_virtual_cycles {
                 return Ok(MicroEnd::Halted {
@@ -637,18 +708,29 @@ pub fn run_micro_trace_from(
         let halted = cpu.halted;
         let retired = cpu.retired;
         let x32: &[u64; 32] = (&cpu.cells[0..32]).try_into().unwrap();
-        on_step(&rec, MicroState {
-            x: x32,
-            output: &cpu.output,
-            retired,
-            halted,
-        });
+        on_step(
+            &rec,
+            MicroState {
+                x: x32,
+                output: &cpu.output,
+                retired,
+                halted,
+            },
+        );
         cycles += 1;
         if cycles == max_virtual_cycles {
             return Ok(if cpu.halted {
-                MicroEnd::Halted { cycles, retired: cpu.retired, output: cpu.output }
+                MicroEnd::Halted {
+                    cycles,
+                    retired: cpu.retired,
+                    output: cpu.output,
+                }
             } else {
-                MicroEnd::NotHalted { cycles, retired: cpu.retired, output: cpu.output }
+                MicroEnd::NotHalted {
+                    cycles,
+                    retired: cpu.retired,
+                    output: cpu.output,
+                }
             });
         }
     }
@@ -679,8 +761,16 @@ mod tests {
         let prog = load(&elf).unwrap();
         let exp = expand(&prog).unwrap();
         let mut recs = Vec::new();
-        let end = run_micro_with(&prog, &exp, [0u8; 32], 10, &mut |r| recs.push(r.clone())).unwrap();
-        assert!(matches!(end, MicroEnd::Halted { cycles: 10, retired: 3, .. }));
+        let end =
+            run_micro_with(&prog, &exp, [0u8; 32], 10, &mut |r| recs.push(r.clone())).unwrap();
+        assert!(matches!(
+            end,
+            MicroEnd::Halted {
+                cycles: 10,
+                retired: 3,
+                ..
+            }
+        ));
         assert_eq!(recs.len(), 10);
         // cycles 0..3 execute; 3..10 are padding rows
         for r in &recs[3..] {

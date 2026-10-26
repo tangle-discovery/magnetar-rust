@@ -249,8 +249,8 @@ impl core::ops::BitXor for F256 {
 
 #[cfg(test)]
 mod tests {
-    use crate::naive256::{self, N256};
     use super::{F256, MU};
+    use crate::naive256::{self, N256};
     use crate::K;
 
     /// 256-bit xorshift generator (two xorshift128 states mixed).
@@ -462,10 +462,7 @@ mod tests {
         assert_eq!(F256::ONE.try_inv(), Some(F256::ONE));
         // y^-1: y * (y+1) = mu => y^-1 = (y+1)/mu
         let yinv = y_elem().inv();
-        assert_eq!(
-            yinv,
-            y_elem().add(F256::ONE).mul(F256::from_k(MU.inv()))
-        );
+        assert_eq!(yinv, y_elem().add(F256::ONE).mul(F256::from_k(MU.inv())));
     }
 
     #[test]
@@ -505,11 +502,7 @@ mod tests {
             if a.is_zero() {
                 assert_eq!(a.try_inv(), None);
             } else {
-                assert_eq!(
-                    a.inv(),
-                    N256::from_f256(a).inv().to_f256(),
-                    "inv a={a:?}"
-                );
+                assert_eq!(a.inv(), N256::from_f256(a).inv().to_f256(), "inv a={a:?}");
             }
         }
     }
@@ -520,10 +513,7 @@ mod tests {
         for _ in 0..100 {
             let a = K(rng.next_u128());
             let b = K(rng.next_u128());
-            assert_eq!(
-                F256::from_k(a).mul(F256::from_k(b)),
-                F256::from_k(a.mul(b))
-            );
+            assert_eq!(F256::from_k(a).mul(F256::from_k(b)), F256::from_k(a.mul(b)));
             assert_eq!(F256::from_k(a).add(F256::from_k(b)), F256::from_k(a.add(b)));
             assert_eq!(F256::from_k(a).square(), F256::from_k(a.square()));
             assert_eq!(F256::from_k(a).conj(), F256::from_k(a));

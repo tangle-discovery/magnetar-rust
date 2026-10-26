@@ -1,7 +1,7 @@
 //! Longer test cases to ensure that long-input optimizations behave correctly.
 
 use hex_literal::hex;
-use polyval::{BLOCK_SIZE, Polyval, universal_hash::UniversalHash};
+use polyval::{universal_hash::UniversalHash, Polyval, BLOCK_SIZE};
 
 //
 // Test vectors for POLYVAL from RFC 8452 Appendix A

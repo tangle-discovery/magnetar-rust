@@ -80,7 +80,12 @@ mod asm {
 
     impl Asm {
         pub fn new(base: u32) -> Self {
-            Asm { base, words: Vec::new(), labels: HashMap::new(), fixups: Vec::new() }
+            Asm {
+                base,
+                words: Vec::new(),
+                labels: HashMap::new(),
+                fixups: Vec::new(),
+            }
         }
         pub fn label(&mut self, name: &str) {
             self.labels.insert(name.to_string(), self.words.len());
@@ -128,10 +133,24 @@ mod asm {
             self.raw(i_type((0b0100000 << 5) | sh as i32, rs1, 5, rd, 0x1b));
         }
         pub fn r_op(&mut self, f7: u32, rs2: u8, rs1: u8, f3: u32, rd: u8) {
-            self.raw((f7 << 25) | ((rs2 as u32) << 20) | ((rs1 as u32) << 15) | (f3 << 12) | ((rd as u32) << 7) | 0x33);
+            self.raw(
+                (f7 << 25)
+                    | ((rs2 as u32) << 20)
+                    | ((rs1 as u32) << 15)
+                    | (f3 << 12)
+                    | ((rd as u32) << 7)
+                    | 0x33,
+            );
         }
         pub fn r_opw(&mut self, f7: u32, rs2: u8, rs1: u8, f3: u32, rd: u8) {
-            self.raw((f7 << 25) | ((rs2 as u32) << 20) | ((rs1 as u32) << 15) | (f3 << 12) | ((rd as u32) << 7) | 0x3b);
+            self.raw(
+                (f7 << 25)
+                    | ((rs2 as u32) << 20)
+                    | ((rs1 as u32) << 15)
+                    | (f3 << 12)
+                    | ((rd as u32) << 7)
+                    | 0x3b,
+            );
         }
         pub fn add(&mut self, rd: u8, rs1: u8, rs2: u8) {
             self.r_op(0, rs2, rs1, 0, rd);
@@ -227,7 +246,8 @@ mod asm {
             self.raw(0x00100073);
         }
         fn branch(&mut self, rs1: u8, rs2: u8, f3: u32, lbl: &str) {
-            self.fixups.push((self.words.len(), FixKind::B, lbl.to_string()));
+            self.fixups
+                .push((self.words.len(), FixKind::B, lbl.to_string()));
             self.raw(((rs2 as u32) << 20) | ((rs1 as u32) << 15) | (f3 << 12) | 0x63);
         }
         pub fn beq(&mut self, rs1: u8, rs2: u8, lbl: &str) {
@@ -249,7 +269,8 @@ mod asm {
             self.branch(rs1, rs2, 7, lbl);
         }
         pub fn jal(&mut self, rd: u8, lbl: &str) {
-            self.fixups.push((self.words.len(), FixKind::J, lbl.to_string()));
+            self.fixups
+                .push((self.words.len(), FixKind::J, lbl.to_string()));
             self.raw(((rd as u32) << 7) | 0x6f);
         }
         pub fn jalr(&mut self, rd: u8, rs1: u8, imm: i32) {
@@ -258,7 +279,8 @@ mod asm {
         /// `addi rd, rs1, lbl-word-offset` for the `auipc X, 0` at index
         /// `idx-1`: delta = (lbl − (idx−1)) words, so X ends at lbl's pc.
         pub fn addi_to(&mut self, rd: u8, rs1: u8, lbl: &str) {
-            self.fixups.push((self.words.len(), FixKind::AddiImm, lbl.to_string()));
+            self.fixups
+                .push((self.words.len(), FixKind::AddiImm, lbl.to_string()));
             self.raw(((rs1 as u32) << 15) | ((rd as u32) << 7) | 0x13);
         }
         pub fn li(&mut self, rd: u8, v: i32) {
@@ -268,13 +290,19 @@ mod asm {
         pub fn fini(mut self) -> (u32, Vec<u8>) {
             let fix = std::mem::take(&mut self.fixups);
             for (idx, kind, lbl) in fix {
-                let tgt = *self.labels.get(&lbl).unwrap_or_else(|| panic!("unknown label {lbl}"));
+                let tgt = *self
+                    .labels
+                    .get(&lbl)
+                    .unwrap_or_else(|| panic!("unknown label {lbl}"));
                 let delta = ((tgt as i64 - idx as i64) * 4) as i32;
                 let w = self.words[idx];
                 let imm = delta as u32;
                 self.words[idx] = match kind {
                     FixKind::B => {
-                        assert!(delta % 2 == 0 && (-4096..4096).contains(&delta), "b imm {delta}");
+                        assert!(
+                            delta % 2 == 0 && (-4096..4096).contains(&delta),
+                            "b imm {delta}"
+                        );
                         (w & !(0xfff << 20))
                             | ((imm >> 12 & 1) << 31)
                             | ((imm >> 5 & 0x3f) << 25)
@@ -282,7 +310,10 @@ mod asm {
                             | ((imm >> 11 & 1) << 7)
                     }
                     FixKind::J => {
-                        assert!(delta % 2 == 0 && (-(1 << 20)..(1 << 20)).contains(&delta), "j imm {delta}");
+                        assert!(
+                            delta % 2 == 0 && (-(1 << 20)..(1 << 20)).contains(&delta),
+                            "j imm {delta}"
+                        );
                         (w & !(0xfffff << 12))
                             | ((imm >> 20 & 1) << 31)
                             | ((imm >> 1 & 0x3ff) << 21)
@@ -297,7 +328,10 @@ mod asm {
                     }
                 };
             }
-            (self.base, self.words.iter().flat_map(|w| w.to_le_bytes()).collect())
+            (
+                self.base,
+                self.words.iter().flat_map(|w| w.to_le_bytes()).collect(),
+            )
         }
     }
 }
@@ -335,7 +369,16 @@ impl<'a> RefVm<'a> {
         }
         let mut x = [0u64; 32];
         x[2] = 0xffff_f000;
-        RefVm { prog, input, x, pc: prog.entry, mem, out: Vec::new(), halted: false, retired: 0 }
+        RefVm {
+            prog,
+            input,
+            x,
+            pc: prog.entry,
+            mem,
+            out: Vec::new(),
+            halted: false,
+            retired: 0,
+        }
     }
     fn rb(&self, a: u32) -> u8 {
         self.mem.get(&a).copied().unwrap_or(0)
@@ -456,7 +499,10 @@ impl<'a> RefVm<'a> {
                     _ => unreachable!(),
                 };
                 if addr % width != 0 {
-                    return Err(Fault::LoadMisaligned { addr, width: width as u8 });
+                    return Err(Fault::LoadMisaligned {
+                        addr,
+                        width: width as u8,
+                    });
                 }
                 let mut v = 0u64;
                 for i in 0..width {
@@ -478,7 +524,10 @@ impl<'a> RefVm<'a> {
                 let addr = self.rd(rs1).wrapping_add(simm as u64) as u32;
                 let width = 1u32 << f3;
                 if addr % width != 0 {
-                    return Err(Fault::StoreMisaligned { addr, width: width as u8 });
+                    return Err(Fault::StoreMisaligned {
+                        addr,
+                        width: width as u8,
+                    });
                 }
                 if self.prog.x_intersect(addr, width as u8) {
                     return Err(Fault::StoreToImem { addr });
@@ -642,7 +691,12 @@ impl<'a> RefVm<'a> {
         while !self.halted {
             let pc = self.pc;
             self.step()?;
-            tr.push(RefBoundary { pc, x: self.x, out: self.out.clone(), retired: self.retired });
+            tr.push(RefBoundary {
+                pc,
+                x: self.x,
+                out: self.out.clone(),
+                retired: self.retired,
+            });
             if tr.len() as u64 >= max_retired {
                 panic!("reference VM exceeded {max_retired} retired instructions");
             }
@@ -685,7 +739,13 @@ fn cross_check_impl(w: &Workload, budget: u64, with_interp: bool) -> (u64, u64) 
     assert_eq!(rom.rows.len(), 1 << rom.a_rom);
     // (d) structural bound: every block <= 7 rows.
     for b in &exp.blocks {
-        assert!(b.len <= 7, "{}: block at pc {:08x} len {}", w.name, b.pc, b.len);
+        assert!(
+            b.len <= 7,
+            "{}: block at pc {:08x} len {}",
+            w.name,
+            b.pc,
+            b.len
+        );
     }
     // (c) column sanity.
     assert_eq!(rom.column_bits(RomCol::IsHalt).len(), 1 << rom.a_rom);
@@ -693,7 +753,10 @@ fn cross_check_impl(w: &Workload, budget: u64, with_interp: bool) -> (u64, u64) 
     assert_eq!(halt_col.iter().filter(|&&b| b == 1).count(), 1);
     assert_eq!(halt_col[exp.halt_micro_pc() as usize], 1);
     let ret_col = rom.column_bits(RomCol::Retire);
-    assert_eq!(ret_col.iter().filter(|&&b| b == 1).count(), exp.blocks.len());
+    assert_eq!(
+        ret_col.iter().filter(|&&b| b == 1).count(),
+        exp.blocks.len()
+    );
 
     // (a) micro trace.
     let mut boundaries: Vec<(u32, [u64; 32], Vec<u8>, u32)> = Vec::new();
@@ -732,14 +795,23 @@ fn cross_check_impl(w: &Workload, budget: u64, with_interp: bool) -> (u64, u64) 
         itrace.push((si.pc_before, si.regs, si.retired));
     })
     .unwrap_or_else(|f| panic!("{}: interp faulted: {f}", w.name));
-    assert_eq!(boundaries.len(), itrace.len(), "{}: interp boundary count", w.name);
+    assert_eq!(
+        boundaries.len(),
+        itrace.len(),
+        "{}: interp boundary count",
+        w.name
+    );
     for (i, (b, si)) in boundaries.iter().zip(&itrace).enumerate() {
         assert_eq!(b.0, si.0, "{}: interp boundary {i} pc", w.name);
         assert_eq!(b.1, si.1, "{}: interp boundary {i} regs", w.name);
         assert_eq!(b.3 as u64, si.2, "{}: interp boundary {i} retired", w.name);
     }
     assert_eq!(iend.output(), &refv.out, "{}: interp output", w.name);
-    assert!(matches!(iend, mvm::interp::RunEnd::Halted { .. }), "{}: interp halted", w.name);
+    assert!(
+        matches!(iend, mvm::interp::RunEnd::Halted { .. }),
+        "{}: interp halted",
+        w.name
+    );
     finish_cross_check(w, &end, &boundaries, &rtrace, &refv, v, &exp)
 }
 
@@ -754,7 +826,9 @@ fn finish_cross_check(
     exp: &mvm::virt::Expansion,
 ) -> (u64, u64) {
     match end {
-        MicroEnd::Halted { retired, output, .. } => {
+        MicroEnd::Halted {
+            retired, output, ..
+        } => {
             assert_eq!(*retired, rtrace.len() as u32, "{}: final retired", w.name);
             assert_eq!(output, &refv.out, "{}: final output", w.name);
         }
@@ -774,7 +848,13 @@ fn finish_cross_check(
     assert_eq!(v, lens, "{}: V vs executed block-length sum", w.name);
     assert!(v <= 7 * rtrace.len() as u64, "{}: V bound", w.name);
     let i = rtrace.len() as u64;
-    println!("workload {:<18} I={:>5} V={:>5} V/I={:.2}", w.name, i, v, v as f64 / i as f64);
+    println!(
+        "workload {:<18} I={:>5} V={:>5} V/I={:.2}",
+        w.name,
+        i,
+        v,
+        v as f64 / i as f64
+    );
     (i, v)
 }
 
@@ -846,7 +926,11 @@ fn wl_fibonacci() -> Workload {
     data.extend_from_slice(&1u64.to_le_bytes());
     data.extend_from_slice(&1u64.to_le_bytes());
     data.extend_from_slice(&20u64.to_le_bytes());
-    Workload { name: "fibonacci", elf: make_elf(&code, &data), input: [0x11; 32] }
+    Workload {
+        name: "fibonacci",
+        elf: make_elf(&code, &data),
+        input: [0x11; 32],
+    }
 }
 
 fn wl_hot_cell() -> Workload {
@@ -865,7 +949,11 @@ fn wl_hot_cell() -> Workload {
     let mut data = Vec::new();
     data.extend_from_slice(&0x0123_4567_89ab_cdefu64.to_le_bytes());
     data.extend_from_slice(&20u64.to_le_bytes());
-    Workload { name: "hot-cell-increment", elf: make_elf(&code, &data), input: [0x22; 32] }
+    Workload {
+        name: "hot-cell-increment",
+        elf: make_elf(&code, &data),
+        input: [0x22; 32],
+    }
 }
 
 fn wl_branchy() -> Workload {
@@ -907,7 +995,11 @@ fn wl_branchy() -> Workload {
     data.extend_from_slice(&3u64.to_le_bytes());
     data.extend_from_slice(&((-3i64) as u64).to_le_bytes());
     data.extend_from_slice(&0u64.to_le_bytes());
-    Workload { name: "branch-heavy", elf: make_elf(&code, &data), input: [0x33; 32] }
+    Workload {
+        name: "branch-heavy",
+        elf: make_elf(&code, &data),
+        input: [0x33; 32],
+    }
 }
 
 fn wl_loadstore() -> Workload {
@@ -932,7 +1024,11 @@ fn wl_loadstore() -> Workload {
     halt(&mut a);
     let (_, code) = a.fini();
     let data: Vec<u8> = (0u32..64).map(|i| (i as u8) ^ 0xA5).collect();
-    Workload { name: "load-store-odd", elf: make_elf(&code, &data), input: [0x44; 32] }
+    Workload {
+        name: "load-store-odd",
+        elf: make_elf(&code, &data),
+        input: [0x44; 32],
+    }
 }
 
 fn wl_shifts() -> Workload {
@@ -957,8 +1053,8 @@ fn wl_shifts() -> Workload {
     a.sllw(A6, T1, T3); // W register shift by 21
     a.srlw(A7, T1, T4); // W register shift by 0
     a.sraw(T6, T1, T5); // W register shift by 63
-    // D4 tmp path: rs2 == rd (incl. all-equal) — the AND prologue captures
-    // the block-entry shamt into tmp before the chain clobbers x[rd].
+                        // D4 tmp path: rs2 == rd (incl. all-equal) — the AND prologue captures
+                        // the block-entry shamt into tmp before the chain clobbers x[rd].
     a.ld(A0, A4, 16); // amount 5
     a.sll(A0, T0, A0);
     a.ld(A1, A4, 48); // amount 33 (64-bit kind, snap)
@@ -967,7 +1063,9 @@ fn wl_shifts() -> Workload {
     a.sllw(A2, A2, A2); // all-equal
     a.ld(A3, A4, 16);
     a.sraw(A3, A3, A3); // all-equal W
-    for r in [S0, S1, S2, S3, S4, S5, S6, S7, A5, A6, A7, T6, A0, A1, A2, A3] {
+    for r in [
+        S0, S1, S2, S3, S4, S5, S6, S7, A5, A6, A7, T6, A0, A1, A2, A3,
+    ] {
         emit8(&mut a, r);
     }
     halt(&mut a);
@@ -978,7 +1076,11 @@ fn wl_shifts() -> Workload {
     for v in [5u64, 21, 0, 63, 33] {
         data.extend_from_slice(&v.to_le_bytes());
     }
-    Workload { name: "shifts", elf: make_elf(&code, &data), input: [0x55; 32] }
+    Workload {
+        name: "shifts",
+        elf: make_elf(&code, &data),
+        input: [0x55; 32],
+    }
 }
 
 /// D4 register-file convention, directed: rd=x0 register shifts collapse to
@@ -994,7 +1096,7 @@ fn gate_d4_tmp_cell_and_rd0_shifts() {
     a.ld(T0, A4, 0); // 0xdead_beef_cafe_babe
     a.ld(T1, A4, 8); // 5
     a.ld(T2, A4, 16); // 33
-    // rd = x0 register shift: single PASS row, x0 stays 0.
+                      // rd = x0 register shift: single PASS row, x0 stays 0.
     a.sll(ZERO, T0, T1);
     a.srl(ZERO, T0, T2);
     // rs2 == rd chain (old sel_snap case): amount 5 via x[A0].
@@ -1007,7 +1109,7 @@ fn gate_d4_tmp_cell_and_rd0_shifts() {
     // shift's own AND prologue, so the amount is still correct.
     a.addi(ZERO, T1, 0); // tmp <- 5 (discarded)
     a.sllw(S0, T0, T1); // AND 31 remasks tmp <- 5; steps j=0..4
-    // snapshot results into untouched regs (emit8 clobbers A0/A1/A7).
+                        // snapshot results into untouched regs (emit8 clobbers A0/A1/A7).
     a.addi(S1, A0, 0);
     a.addi(S2, A1, 0);
     a.addi(S3, S0, 0);
@@ -1020,7 +1122,11 @@ fn gate_d4_tmp_cell_and_rd0_shifts() {
     data.extend_from_slice(&0xdead_beef_cafe_babeu64.to_le_bytes());
     data.extend_from_slice(&5u64.to_le_bytes());
     data.extend_from_slice(&33u64.to_le_bytes());
-    let w = Workload { name: "d4-tmp", elf: make_elf(&code, &data), input: [0xd4; 32] };
+    let w = Workload {
+        name: "d4-tmp",
+        elf: make_elf(&code, &data),
+        input: [0xd4; 32],
+    };
 
     let prog = load(&w.elf).unwrap();
     let exp = expand(&prog).unwrap();
@@ -1028,12 +1134,38 @@ fn gate_d4_tmp_cell_and_rd0_shifts() {
     let pass_rows = exp
         .vinsts
         .iter()
-        .filter(|v| matches!(v, mvm::virt::VInst::Alu { op: mvm::rom::alu_op::PASS, rd: 0, imm: 0, imm_form: true, .. }))
+        .filter(|v| {
+            matches!(
+                v,
+                mvm::virt::VInst::Alu {
+                    op: mvm::rom::alu_op::PASS,
+                    rd: 0,
+                    imm: 0,
+                    imm_form: true,
+                    ..
+                }
+            )
+        })
         .count();
     assert_eq!(pass_rows, 2);
     for (i, v) in exp.vinsts.iter().enumerate() {
-        if matches!(v, mvm::virt::VInst::Alu { op: mvm::rom::alu_op::PASS, rd: 0, imm: 0, imm_form: true, .. }) {
-            assert_eq!(exp.blocks.iter().filter(|b| b.start as usize <= i && (b.start + b.len) as usize > i).count(), 1);
+        if matches!(
+            v,
+            mvm::virt::VInst::Alu {
+                op: mvm::rom::alu_op::PASS,
+                rd: 0,
+                imm: 0,
+                imm_form: true,
+                ..
+            }
+        ) {
+            assert_eq!(
+                exp.blocks
+                    .iter()
+                    .filter(|b| b.start as usize <= i && (b.start + b.len) as usize > i)
+                    .count(),
+                1
+            );
             assert!(exp.rows[i].retire);
         }
     }
@@ -1153,7 +1285,11 @@ fn gate_w_shifts_big_amounts() {
     for v in [33u64, 32, 63] {
         data.extend_from_slice(&v.to_le_bytes());
     }
-    let w = Workload { name: "w-shifts-big", elf: make_elf(&code, &data), input: [0x99; 32] };
+    let w = Workload {
+        name: "w-shifts-big",
+        elf: make_elf(&code, &data),
+        input: [0x99; 32],
+    };
 
     let prog = load(&w.elf).unwrap();
     let exp = expand(&prog).unwrap();
@@ -1180,15 +1316,23 @@ fn gate_w_shifts_big_amounts() {
     let t0 = 0xdead_beef_cafe_babeu64;
     let lo = t0 as u32;
     let w = |v: u32| ((v as i32) as i64) as u64; // sext32
-    // by 33 == by 1 (rs2[4:0] == 1)
+                                                 // by 33 == by 1 (rs2[4:0] == 1)
     assert_eq!(refv.x[S0 as usize], w(lo << 1), "sllw by 33 == <<1");
     assert_eq!(refv.x[S1 as usize], w(lo >> 1), "srlw by 33 == >>1");
-    assert_eq!(refv.x[S2 as usize], w(((lo as i32) >> 1) as u32), "sraw by 33 == >>a1");
+    assert_eq!(
+        refv.x[S2 as usize],
+        w(((lo as i32) >> 1) as u32),
+        "sraw by 33 == >>a1"
+    );
     // by 32 == by 0 == sext32(low32(x))
     assert_eq!(refv.x[S3 as usize], w(lo), "sllw by 32 == sext32(low32)");
     assert_eq!(refv.x[S4 as usize], w(lo), "srlw by 32 == sext32(low32)");
     // by 63 == by 31
-    assert_eq!(refv.x[S5 as usize], w(((lo as i32) >> 31) as u32), "sraw by 63 == >>a31");
+    assert_eq!(
+        refv.x[S5 as usize],
+        w(((lo as i32) >> 31) as u32),
+        "sraw by 63 == >>a31"
+    );
     assert_eq!(refv.x[S6 as usize], w(lo << 31), "sllw by 63 == <<31");
     assert_eq!(refv.x[S7 as usize], w(lo >> 31), "srlw by 63 == >>31");
 }
@@ -1205,7 +1349,7 @@ fn wl_jalr() -> Workload {
     a.label("sub");
     a.addi(S0, ZERO, 100);
     a.auipc(S1, 1); // nonzero imm20 AUIPC
-    // computed call: auipc+addi_to yields the target address, jalr rd != 0.
+                    // computed call: auipc+addi_to yields the target address, jalr rd != 0.
     a.auipc(T2, 0);
     a.addi_to(T2, T2, "sub2");
     a.jalr(T3, T2, 0); // COMMIT_SEL with rd = T3
@@ -1217,7 +1361,11 @@ fn wl_jalr() -> Workload {
     a.label("sub3");
     a.jalr(ZERO, RA, 0); // ret: rd = x0 -> COMMIT_ADD
     let (_, code) = a.fini();
-    Workload { name: "jal-jalr", elf: make_elf(&code, &[0u8; 8]), input: [0x66; 32] }
+    Workload {
+        name: "jal-jalr",
+        elf: make_elf(&code, &[0u8; 8]),
+        input: [0x66; 32],
+    }
 }
 
 fn wl_ecalls() -> Workload {
@@ -1246,7 +1394,11 @@ fn wl_ecalls() -> Workload {
     }
     halt(&mut a);
     let (_, code) = a.fini();
-    Workload { name: "ecall-suite", elf: make_elf(&code, &[]), input: seed_bytes(0x77) }
+    Workload {
+        name: "ecall-suite",
+        elf: make_elf(&code, &[]),
+        input: seed_bytes(0x77),
+    }
 }
 
 fn wl_alu() -> Workload {
@@ -1272,7 +1424,9 @@ fn wl_alu() -> Workload {
     a.addiw(T6, T0, 100);
     a.lui(A0, 0xdeadc);
     a.auipc(A1, 0x12345);
-    for r in [S0, S1, S2, S3, S4, S5, S6, S7, A5, A6, A7, T2, T3, T4, T5, T6, A0, A1] {
+    for r in [
+        S0, S1, S2, S3, S4, S5, S6, S7, A5, A6, A7, T2, T3, T4, T5, T6, A0, A1,
+    ] {
         emit8(&mut a, r);
     }
     halt(&mut a);
@@ -1280,7 +1434,11 @@ fn wl_alu() -> Workload {
     let mut data = Vec::new();
     data.extend_from_slice(&0x8000_0000_0000_0001u64.to_le_bytes());
     data.extend_from_slice(&0x7fff_ffff_ffff_ffffu64.to_le_bytes());
-    Workload { name: "alu-soup", elf: make_elf(&code, &data), input: [0x88; 32] }
+    Workload {
+        name: "alu-soup",
+        elf: make_elf(&code, &data),
+        input: [0x88; 32],
+    }
 }
 
 fn seed_bytes(b: u8) -> [u8; 32] {
@@ -1364,7 +1522,13 @@ fn gate_faults_agree() {
         a.sd(A0, A4, 2);
         let (_, code) = a.fini();
         let f = cross_fault("sd-misaligned", &make_elf(&code, &[0u8; 8]), [0; 32]);
-        assert_eq!(f, Fault::StoreMisaligned { addr: 0x2002, width: 8 });
+        assert_eq!(
+            f,
+            Fault::StoreMisaligned {
+                addr: 0x2002,
+                width: 8
+            }
+        );
     }
     // Store into IMEM
     {
@@ -1382,7 +1546,13 @@ fn gate_faults_agree() {
         a.lw(A0, A4, 2);
         let (_, code) = a.fini();
         let f = cross_fault("lw-misaligned", &make_elf(&code, &[0u8; 8]), [0; 32]);
-        assert_eq!(f, Fault::LoadMisaligned { addr: 0x2002, width: 4 });
+        assert_eq!(
+            f,
+            Fault::LoadMisaligned {
+                addr: 0x2002,
+                width: 4
+            }
+        );
     }
     {
         let mut a = asm::Asm::new(0x1000);
@@ -1390,7 +1560,13 @@ fn gate_faults_agree() {
         a.lh(A0, A4, 1);
         let (_, code) = a.fini();
         let f = cross_fault("lh-misaligned", &make_elf(&code, &[0u8; 8]), [0; 32]);
-        assert_eq!(f, Fault::LoadMisaligned { addr: 0x2001, width: 2 });
+        assert_eq!(
+            f,
+            Fault::LoadMisaligned {
+                addr: 0x2001,
+                width: 2
+            }
+        );
     }
     // JALR to a 2-mod-4 target
     {
@@ -1464,20 +1640,29 @@ fn gate_columns_and_layout() {
     // class columns partition the row set
     let mut total = 0usize;
     for k in 0..16u8 {
-        total += rom.column_bits(RomCol::ClassLane(k)).iter().filter(|&&b| b == 1).count();
+        total += rom
+            .column_bits(RomCol::ClassLane(k))
+            .iter()
+            .filter(|&&b| b == 1)
+            .count();
     }
     assert_eq!(total, n);
     // Imm bit columns agree with the row field
     for (r, row) in rom.rows.iter().enumerate() {
         for i in [0u8, 31, 63] {
-            assert_eq!(rom.column_bits(RomCol::Imm(i))[r], ((row.imm >> i) & 1) as u8);
+            assert_eq!(
+                rom.column_bits(RomCol::Imm(i))[r],
+                ((row.imm >> i) & 1) as u8
+            );
         }
     }
     // selector lanes: one-hot exactly on shift rows
     for (r, row) in rom.rows.iter().enumerate() {
-        let is_shift = row.class == mvm::rom::class_lane::SHIFTI
-            || row.class == mvm::rom::class_lane::RSEL;
-        let ones: u16 = (0..16).map(|k| rom.column_bits(RomCol::Hlo(k as u8))[r] as u16).sum();
+        let is_shift =
+            row.class == mvm::rom::class_lane::SHIFTI || row.class == mvm::rom::class_lane::RSEL;
+        let ones: u16 = (0..16)
+            .map(|k| rom.column_bits(RomCol::Hlo(k as u8))[r] as u16)
+            .sum();
         assert_eq!(ones, if is_shift { 1 } else { 0 }, "row {r} hlo");
     }
 }
@@ -1501,7 +1686,11 @@ fn gate_expansion_table_shape() {
             let is_w = matches!(
                 exp.vinsts[b.start as usize],
                 mvm::virt::VInst::Alu {
-                    op: mvm::rom::alu_op::AND, rd: 0, imm: 31, imm_form: true, ..
+                    op: mvm::rom::alu_op::AND,
+                    rd: 0,
+                    imm: 31,
+                    imm_form: true,
+                    ..
                 }
             );
             expected_rsel += if is_w { 5 } else { 6 };
@@ -1565,7 +1754,10 @@ fn gate_halt_padding_records() {
 struct Lcg(u64);
 impl Lcg {
     fn next(&mut self) -> u64 {
-        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        self.0 = self
+            .0
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
         self.0 >> 11
     }
     fn below(&mut self, n: u64) -> u64 {
@@ -1594,8 +1786,16 @@ fn gate_fuzz_random_datapath() {
                 2 => a.xor(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
                 3 => a.or(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
                 4 => a.and(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
-                5 => a.addi(r(&mut rng, 31), r(&mut rng, 31), rng.below(4096) as i32 - 2048),
-                6 => a.addiw(r(&mut rng, 31), r(&mut rng, 31), rng.below(4096) as i32 - 2048),
+                5 => a.addi(
+                    r(&mut rng, 31),
+                    r(&mut rng, 31),
+                    rng.below(4096) as i32 - 2048,
+                ),
+                6 => a.addiw(
+                    r(&mut rng, 31),
+                    r(&mut rng, 31),
+                    rng.below(4096) as i32 - 2048,
+                ),
                 7 => a.addw(r(&mut rng, 31), r(&mut rng, 31), r(&mut rng, 31)),
                 8 => {
                     let kind = rng.below(6);
@@ -1664,10 +1864,15 @@ fn gate_fuzz_random_datapath() {
         a.li(A0, 0);
         a.ecall();
         let (_, code) = a.fini();
-        let data: Vec<u8> = (0..4096u32).map(|i| (i as u8).wrapping_mul(37).wrapping_add(11)).collect();
+        let data: Vec<u8> = (0..4096u32)
+            .map(|i| (i as u8).wrapping_mul(37).wrapping_add(11))
+            .collect();
         let w = Workload {
             name: "fuzz-datapath",
-            elf: build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code), (0x2000, PF_W | PF_R, data)]),
+            elf: build_test_elf(
+                0x1000,
+                &[(0x1000, PF_X | PF_R, code), (0x2000, PF_W | PF_R, data)],
+            ),
             input: seed_bytes(seed as u8),
         };
         assert!(loads > 0);
@@ -1686,9 +1891,21 @@ fn gate_large_program_expansion() {
     let mut a = asm::Asm::new(0x1000);
     for _ in 0..50_000 {
         match rng.below(3) {
-            0 => a.addi((rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1, rng.below(4096) as i32 - 2048),
-            1 => a.add((rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1),
-            _ => a.srai((rng.below(28) as u8) + 1, (rng.below(28) as u8) + 1, rng.below(64) as u8),
+            0 => a.addi(
+                (rng.below(28) as u8) + 1,
+                (rng.below(28) as u8) + 1,
+                rng.below(4096) as i32 - 2048,
+            ),
+            1 => a.add(
+                (rng.below(28) as u8) + 1,
+                (rng.below(28) as u8) + 1,
+                (rng.below(28) as u8) + 1,
+            ),
+            _ => a.srai(
+                (rng.below(28) as u8) + 1,
+                (rng.below(28) as u8) + 1,
+                rng.below(64) as u8,
+            ),
         }
     }
     a.li(A7, 93);
@@ -1706,7 +1923,9 @@ fn gate_large_program_expansion() {
     // virtual-cycle accounting (1 row per ALU instruction here).
     let end = mvm::micro::run_micro(&prog, &exp, [0u8; 32], 1234).unwrap();
     match end {
-        MicroEnd::NotHalted { cycles, retired, .. } => {
+        MicroEnd::NotHalted {
+            cycles, retired, ..
+        } => {
             assert_eq!(cycles, 1234);
             assert_eq!(retired, 1234);
         }
@@ -1726,7 +1945,11 @@ fn gate_edge_top_of_memory_store() {
     emit8(&mut a, T2);
     halt(&mut a);
     let (_, code) = a.fini();
-    let w = Workload { name: "top-of-mem", elf: make_elf(&code, &[]), input: [0x0a; 32] };
+    let w = Workload {
+        name: "top-of-mem",
+        elf: make_elf(&code, &[]),
+        input: [0x0a; 32],
+    };
     let (i, v) = cross_check(&w, 10_000);
     assert_eq!(i, 12);
     assert_eq!(v, 12);
@@ -1747,7 +1970,11 @@ fn gate_edge_infinite_loop_budget() {
     let budget = 5000u64;
     let end = mvm::micro::run_micro(&prog, &exp, [1u8; 32], budget).unwrap();
     match end {
-        MicroEnd::NotHalted { cycles, retired, output } => {
+        MicroEnd::NotHalted {
+            cycles,
+            retired,
+            output,
+        } => {
             assert_eq!(cycles, budget);
             assert_eq!(retired as u64, budget); // all 1-row instructions
             assert!(output.is_empty());
@@ -1813,7 +2040,11 @@ fn bench_micro_throughput() {
     .unwrap();
     let dt = t0.elapsed();
     assert!(matches!(end, MicroEnd::Halted { .. }));
-    println!("micro: {n} virtual cycles in {:?} ({:.0} cycles/ms)", dt, n as f64 / dt.as_micros() as f64 * 1000.0);
+    println!(
+        "micro: {n} virtual cycles in {:?} ({:.0} cycles/ms)",
+        dt,
+        n as f64 / dt.as_micros() as f64 * 1000.0
+    );
 }
 
 #[test]
@@ -1835,7 +2066,10 @@ fn bench_micro_mem_throughput() {
     let (_, code) = a.fini();
     let data = vec![0u8; 4096];
     // data at 0x200000: clear of the ~640 KiB code image at 0x1000.
-    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code), (0x200000, PF_W | PF_R, data)]);
+    let elf = build_test_elf(
+        0x1000,
+        &[(0x1000, PF_X | PF_R, code), (0x200000, PF_W | PF_R, data)],
+    );
     let prog = load(&elf).unwrap();
     let exp = expand(&prog).unwrap();
     let t0 = std::time::Instant::now();
@@ -1846,17 +2080,38 @@ fn bench_micro_mem_throughput() {
     .unwrap();
     let dt = t0.elapsed();
     assert!(matches!(end, MicroEnd::Halted { .. }));
-    println!("micro-mem: {n} virtual cycles in {:?} ({:.0} cycles/ms)", dt, n as f64 / dt.as_micros() as f64 * 1000.0);
+    println!(
+        "micro-mem: {n} virtual cycles in {:?} ({:.0} cycles/ms)",
+        dt,
+        n as f64 / dt.as_micros() as f64 * 1000.0
+    );
 }
 
 #[test]
 fn gate_rom_layout_invariants() {
     // (1) Same X image presented with phdrs in reverse order: the expander
     // sorts by base, so the ROM is identical.
-    let words: Vec<u32> = [0x00000013u32, (5u32 << 15) | (11u32 << 20) | (1u32 << 12) | (10u32 << 7) | 0x33, 0x00000073].to_vec();
+    let words: Vec<u32> = [
+        0x00000013u32,
+        (5u32 << 15) | (11u32 << 20) | (1u32 << 12) | (10u32 << 7) | 0x33,
+        0x00000073,
+    ]
+    .to_vec();
     let code: Vec<u8> = words.iter().flat_map(|w| w.to_le_bytes()).collect();
-    let e1 = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code.clone()), (0x5000, PF_W | PF_R, vec![0u8; 16])]);
-    let e2 = build_test_elf(0x1000, &[(0x5000, PF_W | PF_R, vec![0u8; 16]), (0x1000, PF_X | PF_R, code)]);
+    let e1 = build_test_elf(
+        0x1000,
+        &[
+            (0x1000, PF_X | PF_R, code.clone()),
+            (0x5000, PF_W | PF_R, vec![0u8; 16]),
+        ],
+    );
+    let e2 = build_test_elf(
+        0x1000,
+        &[
+            (0x5000, PF_W | PF_R, vec![0u8; 16]),
+            (0x1000, PF_X | PF_R, code),
+        ],
+    );
     let (p1, p2) = (load(&e1).unwrap(), load(&e2).unwrap());
     assert_eq!(expand(&p1).unwrap().rows, expand(&p2).unwrap().rows);
 
@@ -1866,8 +2121,13 @@ fn gate_rom_layout_invariants() {
     let li0 = 10u32 << 7 | 0x13; // li a0,0
     let c1 = 0x00000013u32.to_le_bytes().to_vec(); // nop at 0x1000
     let c2: Vec<u8> = [0x00000013u32, li93, li0, 0x00000073u32] // nop; li; li; ecall at 0x1004
-        .iter().flat_map(|w| w.to_le_bytes()).collect();
-    let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, c1), (0x1004, PF_X | PF_R, c2)]);
+        .iter()
+        .flat_map(|w| w.to_le_bytes())
+        .collect();
+    let elf = build_test_elf(
+        0x1000,
+        &[(0x1000, PF_X | PF_R, c1), (0x1004, PF_X | PF_R, c2)],
+    );
     let prog = load(&elf).unwrap();
     let exp = expand(&prog).unwrap();
     assert_eq!(exp.blocks.len(), 5);
@@ -1956,7 +2216,11 @@ fn gate_lui_auipc_sign() {
     }
     halt(&mut a);
     let (_, code) = a.fini();
-    let w = Workload { name: "lui-auipc-sign", elf: make_elf(&code, &[0u8; 8]), input: [0x31; 32] };
+    let w = Workload {
+        name: "lui-auipc-sign",
+        elf: make_elf(&code, &[0u8; 8]),
+        input: [0x31; 32],
+    };
     // Interp leg RE-ENABLED: vm-core's mvm:auipc64 made AUIPC the full
     // 64-bit sum (pc as u64) + sext64(imm20<<12) — Q6 resolved; all three
     // legs now agree on the ISA value.
@@ -2008,11 +2272,17 @@ fn gate_pc64_targets_and_links() {
         let end = mvm::micro::run_micro(&prog, &exp, [0x5c; 32], 1000).unwrap();
         let want = (1u64 << 32).to_le_bytes();
         match end {
-            MicroEnd::Halted { output, .. } => assert_eq!(output, want, "JAL link = 2^32 via output"),
+            MicroEnd::Halted { output, .. } => {
+                assert_eq!(output, want, "JAL link = 2^32 via output")
+            }
             _ => panic!("top-of-mem JAL did not halt"),
         }
         // three-way boundary equality
-        let w = Workload { name: "jal-link-2^32", elf, input: [0x5c; 32] };
+        let w = Workload {
+            name: "jal-link-2^32",
+            elf,
+            input: [0x5c; 32],
+        };
         cross_check(&w, 1000);
         let mut refv = RefVm::new(&prog, w.input);
         refv.run_trace(1000).unwrap();
@@ -2059,7 +2329,13 @@ fn gate_pc64_targets_and_links() {
         a.slli(T0, T0, 33); // t0 = 0x2_0000_0000
         a.jalr(ZERO, T0, 0); // dynamic target >= 2^32 (COMMIT_ADD)
         let (_, code) = a.fini();
-        let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code), (0x2000, PF_W | PF_R, vec![0u8; 8])]);
+        let elf = build_test_elf(
+            0x1000,
+            &[
+                (0x1000, PF_X | PF_R, code),
+                (0x2000, PF_W | PF_R, vec![0u8; 8]),
+            ],
+        );
         let f = cross_fault("jalr-target-2^32", &elf, [0x5f; 32]);
         assert_eq!(f, Fault::FetchOutsideImem { pc: 0 });
         // rd != x0 variant (COMMIT_SEL): t stored in a register first.
@@ -2068,7 +2344,13 @@ fn gate_pc64_targets_and_links() {
         a.slli(T0, T0, 33);
         a.jalr(T1, T0, 0);
         let (_, code) = a.fini();
-        let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code), (0x2000, PF_W | PF_R, vec![0u8; 8])]);
+        let elf = build_test_elf(
+            0x1000,
+            &[
+                (0x1000, PF_X | PF_R, code),
+                (0x2000, PF_W | PF_R, vec![0u8; 8]),
+            ],
+        );
         let f = cross_fault("jalr-sel-target-2^32", &elf, [0x60; 32]);
         assert_eq!(f, Fault::FetchOutsideImem { pc: 0 });
     }
@@ -2087,7 +2369,12 @@ fn gate_workloads_abi_conformance() {
         }
         v
     };
-    let (sa, sb, sc, sd) = (le64(&seed, 0), le64(&seed, 1), le64(&seed, 2), le64(&seed, 3));
+    let (sa, sb, sc, sd) = (
+        le64(&seed, 0),
+        le64(&seed, 1),
+        le64(&seed, 2),
+        le64(&seed, 3),
+    );
 
     // fibonacci: (x,y) = (b,c); repeat 16+(a&31) times; emit LE64(x).
     let n = 16 + (sa & 31);
@@ -2122,7 +2409,11 @@ fn gate_workloads_abi_conformance() {
         a.li(A0, 0);
         a.ecall();
         let (_, code) = a.fini();
-        Workload { name: "workload-abi", elf: make_elf(&code, &[0u8; 8]), input: seed }
+        Workload {
+            name: "workload-abi",
+            elf: make_elf(&code, &[0u8; 8]),
+            input: seed,
+        }
     };
 
     // fibonacci body: x=s1, y=s2, count=16+(s0&31) computed in registers.

@@ -142,7 +142,10 @@ impl SegId {
     /// Stable numeric code (registry order index) — the mapping core's
     /// `mpoly::PolyId::Segment(u32)` consumes ([DIV-note] in mpoly).
     pub fn code(self) -> u32 {
-        Self::ORDER.iter().position(|&s| s == self).unwrap_or(usize::MAX) as u32
+        Self::ORDER
+            .iter()
+            .position(|&s| s == self)
+            .unwrap_or(usize::MAX) as u32
     }
     /// Inverse of `code`.
     pub fn from_code(c: u32) -> Option<SegId> {
@@ -194,7 +197,10 @@ impl SegId {
 impl AuxId {
     /// Stable numeric code (registry order index) for claim plumbing.
     pub fn code(self) -> u32 {
-        Self::ORDER.iter().position(|&a| a == self).unwrap_or(usize::MAX) as u32
+        Self::ORDER
+            .iter()
+            .position(|&a| a == self)
+            .unwrap_or(usize::MAX) as u32
     }
     pub fn from_code(c: u32) -> Option<AuxId> {
         Self::ORDER.get(c as usize).copied()
@@ -397,7 +403,12 @@ impl Layout {
             // Pinned segments own their whole alloc subcube (zero padding
             // inside); unpinned segments own exactly [base, base+width).
             let span = if pinned { alloc } else { w as u64 };
-            segs.push(SegSpec { id, width: w, alloc: alloc as u32, base });
+            segs.push(SegSpec {
+                id,
+                width: w,
+                alloc: alloc as u32,
+                base,
+            });
             cursor = base + span;
         }
         let total = next_pow2(cursor.max(1));
@@ -411,12 +422,25 @@ impl Layout {
         for (id, w) in aux_widths {
             let alloc = 1u64 << ceil_log2(w.max(1));
             let base = cursor.div_ceil(alloc) * alloc;
-            aux.push(AuxSpec { id, width: w, alloc: alloc as u32, base });
+            aux.push(AuxSpec {
+                id,
+                width: w,
+                alloc: alloc as u32,
+                base,
+            });
             cursor = base + alloc;
         }
         let aux_total = next_pow2(cursor.max(1));
 
-        Layout { a_rom, a_ram, log_t, segs, aux, total, aux_total }
+        Layout {
+            a_rom,
+            a_ram,
+            log_t,
+            segs,
+            aux,
+            total,
+            aux_total,
+        }
     }
 
     /// Exact bit width per segment (the width table above).
@@ -424,7 +448,11 @@ impl Layout {
         match s {
             SegId::Pc => a_rom,
             SegId::Fetch => FETCH_FIXED_W + 2 * a_rom,
-            SegId::Rs1v | SegId::Rs2v | SegId::Rdv | SegId::RamR | SegId::RamWv
+            SegId::Rs1v
+            | SegId::Rs2v
+            | SegId::Rdv
+            | SegId::RamR
+            | SegId::RamWv
             | SegId::ShiftOut => 64,
             SegId::RamWa => a_ram,
             SegId::StateIn | SegId::StateOut | SegId::IncState => a_rom + 33,
@@ -448,30 +476,54 @@ impl Layout {
 
     /// Exact used width of a segment.
     pub fn width(&self, s: SegId) -> u32 {
-        self.segs.iter().find(|t| t.id == s).expect("registry segment").width
+        self.segs
+            .iter()
+            .find(|t| t.id == s)
+            .expect("registry segment")
+            .width
     }
 
     /// Allocated power-of-two subcube width of a segment.
     pub fn alloc_width(&self, s: SegId) -> u32 {
-        self.segs.iter().find(|t| t.id == s).expect("registry segment").alloc
+        self.segs
+            .iter()
+            .find(|t| t.id == s)
+            .expect("registry segment")
+            .alloc
     }
 
     /// Aligned base column of a segment.
     pub fn col_base(&self, s: SegId) -> u64 {
-        self.segs.iter().find(|t| t.id == s).expect("registry segment").base
+        self.segs
+            .iter()
+            .find(|t| t.id == s)
+            .expect("registry segment")
+            .base
     }
 
     /// Exact width of an aux vector.
     pub fn aux_width(&self, a: AuxId) -> u32 {
-        self.aux.iter().find(|t| t.id == a).expect("registry aux").width
+        self.aux
+            .iter()
+            .find(|t| t.id == a)
+            .expect("registry aux")
+            .width
     }
 
     pub fn aux_alloc_width(&self, a: AuxId) -> u32 {
-        self.aux.iter().find(|t| t.id == a).expect("registry aux").alloc
+        self.aux
+            .iter()
+            .find(|t| t.id == a)
+            .expect("registry aux")
+            .alloc
     }
 
     pub fn aux_col_base(&self, a: AuxId) -> u64 {
-        self.aux.iter().find(|t| t.id == a).expect("registry aux").base
+        self.aux
+            .iter()
+            .find(|t| t.id == a)
+            .expect("registry aux")
+            .base
     }
 
     /// Total (power-of-two) column count of the segment space.
@@ -482,7 +534,11 @@ impl Layout {
     /// End column of a segment's owned range: pinned segments own
     /// `[base, base+alloc)`, unpinned own `[base, base+width)`.
     pub fn seg_end(&self, s: SegId) -> u64 {
-        let spec = self.segs.iter().find(|t| t.id == s).expect("registry segment");
+        let spec = self
+            .segs
+            .iter()
+            .find(|t| t.id == s)
+            .expect("registry segment");
         let span = if is_pinned(s) {
             spec.alloc as u64
         } else {
@@ -507,7 +563,11 @@ impl Layout {
             let mut c = spec.base;
             while c < end {
                 let k = largest_subcube_at(c, end);
-                out.push(Subcube { id: Some(spec.id), start: c, log_len: k });
+                out.push(Subcube {
+                    id: Some(spec.id),
+                    start: c,
+                    log_len: k,
+                });
                 c += 1u64 << k;
             }
         }
@@ -534,7 +594,11 @@ impl Layout {
             let mut c = a;
             while c < b {
                 let k = largest_subcube_at(c, b);
-                out.push(Subcube { id: None, start: c, log_len: k });
+                out.push(Subcube {
+                    id: None,
+                    start: c,
+                    log_len: k,
+                });
                 c += 1u64 << k;
             }
         }
@@ -629,14 +693,12 @@ impl Layout {
     /// {halted=1, retired = R ≤ N}. (Padding repeats the halted state, so
     /// halted is also 1 on all rows after the real halt.)
     pub fn final_bounds(&self, spec: &BoundarySpec) -> Vec<BoundaryBind> {
-        let mut b = vec![
-            BoundaryBind {
-                seg: SegId::Flags,
-                bit: flags_bits::HALTED,
-                value: 1,
-                which: BoundaryRow::Last,
-            },
-        ];
+        let mut b = vec![BoundaryBind {
+            seg: SegId::Flags,
+            bit: flags_bits::HALTED,
+            value: 1,
+            which: BoundaryRow::Last,
+        }];
         for i in 0..flags_bits::RETIRED_W {
             b.push(BoundaryBind {
                 seg: SegId::Flags,
@@ -747,7 +809,10 @@ impl Val {
 }
 
 fn parse_json(s: &str) -> Result<Val, String> {
-    let mut p = Json { b: s.as_bytes(), i: 0 };
+    let mut p = Json {
+        b: s.as_bytes(),
+        i: 0,
+    };
     p.ws();
     let v = p.value()?;
     p.ws();

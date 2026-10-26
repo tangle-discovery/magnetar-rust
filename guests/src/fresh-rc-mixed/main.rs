@@ -18,7 +18,8 @@ pub extern "C" fn _start() -> ! {
     while i < 16 {
         let base = [a, b, c, d][i & 3];
         let k = (i >> 2) as u64;
-        v[i] = base.rotate_left((i as u32) * 3 + k as u32 & 7)
+        v[i] = base
+            .rotate_left((i as u32) * 3 + k as u32 & 7)
             .wrapping_add(k.wrapping_add(i as u64).rotate_left(9));
         i += 1;
     }

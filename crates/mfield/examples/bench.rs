@@ -55,10 +55,30 @@ fn main() {
 
     let mut sink = 0u128;
 
-    bench("add", n, |i| black_box(black_box(a[i]).add(black_box(b[i]))).0, &mut sink);
-    bench("mul", n, |i| black_box(black_box(a[i]).mul(black_box(b[i]))).0, &mut sink);
-    bench("square", n, |i| black_box(black_box(a[i]).square()).0, &mut sink);
-    bench("frob(1)", n, |i| black_box(black_box(a[i]).frob(1)).0, &mut sink);
+    bench(
+        "add",
+        n,
+        |i| black_box(black_box(a[i]).add(black_box(b[i]))).0,
+        &mut sink,
+    );
+    bench(
+        "mul",
+        n,
+        |i| black_box(black_box(a[i]).mul(black_box(b[i]))).0,
+        &mut sink,
+    );
+    bench(
+        "square",
+        n,
+        |i| black_box(black_box(a[i]).square()).0,
+        &mut sink,
+    );
+    bench(
+        "frob(1)",
+        n,
+        |i| black_box(black_box(a[i]).frob(1)).0,
+        &mut sink,
+    );
     bench(
         "inv",
         n,

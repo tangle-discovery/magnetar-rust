@@ -1,11 +1,11 @@
 //! `block-buffer` tests.
 
 use block_buffer::{
-    EagerBuffer, LazyBuffer, ReadBuffer,
     array::{
+        typenum::{U10, U16, U24, U4, U8},
         Array,
-        typenum::{U4, U8, U10, U16, U24},
     },
+    EagerBuffer, LazyBuffer, ReadBuffer,
 };
 use hex_literal::hex;
 

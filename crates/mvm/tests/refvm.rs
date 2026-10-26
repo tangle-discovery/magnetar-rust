@@ -75,7 +75,12 @@ impl RefVM {
         let v1 = self.x[r1];
         let v2 = self.x[r2];
         macro_rules! w64 {
-            ($v:expr) => {{ let v: u64 = $v; if rd != 0 { self.x[rd] = v; } }};
+            ($v:expr) => {{
+                let v: u64 = $v;
+                if rd != 0 {
+                    self.x[rd] = v;
+                }
+            }};
         }
         let npc = pc.wrapping_add(4);
         match (op, f3, f7) {
@@ -274,7 +279,12 @@ impl RefVM {
             if off < l && off + 4 <= l {
                 let img = &self.ximgs[i].1;
                 let o = off as usize;
-                return Ok(u32::from_le_bytes([img[o], img[o + 1], img[o + 2], img[o + 3]]));
+                return Ok(u32::from_le_bytes([
+                    img[o],
+                    img[o + 1],
+                    img[o + 2],
+                    img[o + 3],
+                ]));
             }
         }
         Err(Fault::FetchOutsideImem { pc })

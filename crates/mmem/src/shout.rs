@@ -90,18 +90,40 @@ pub fn prove_shout(
     for h in 0..c {
         claim = add(claim, mul(gamma[h], claims.values[h]));
     }
-    let mut fs: Vec<Factor> = vec![Factor::Eq { tau: rc.to_vec(), first_var: a }];
+    let mut fs: Vec<Factor> = vec![Factor::Eq {
+        tau: rc.to_vec(),
+        first_var: a,
+    }];
     for (i, comp) in comps.iter().enumerate() {
-        fs.push(Factor::Table(TableFactor::span(i, 0, crate::addr::expand_component(comp, i, w, a, n).len().trailing_zeros() as usize, crate::addr::expand_component(comp, i, w, a, n))));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            crate::addr::expand_component(comp, i, w, a, n)
+                .len()
+                .trailing_zeros() as usize,
+            crate::addr::expand_component(comp, i, w, a, n),
+        )));
     }
-    fs.push(Factor::Table(TableFactor::span(d, 0, phi.len().trailing_zeros() as usize, phi)));
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        0,
+        phi.len().trailing_zeros() as usize,
+        phi,
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim,
         products: vec![Product { factors: fs }],
     };
     let (sc, rho_star) = prove(&inst, challenges);
-    ShoutProof { sc, rho: rc.to_vec(), rho_star, alpha0, alpha, gamma }
+    ShoutProof {
+        sc,
+        rho: rc.to_vec(),
+        rho_star,
+        alpha0,
+        alpha,
+        gamma,
+    }
 }
 
 /// Verifier side: checks the sum-check and the Φ̂ α-part claim against the closed
@@ -141,11 +163,24 @@ pub fn verify_shout(
     // committed); split: prove/verify used the combined table with id d. The
     // verifier checks the combined claim as: α0 + Σα_t ρ*_t + Σγ_h·[ROM claims].
     // For the structural check we rebuild the same instance shape.
-    let mut fs: Vec<Factor> = vec![Factor::Eq { tau: proof.rho.clone(), first_var: a }];
+    let mut fs: Vec<Factor> = vec![Factor::Eq {
+        tau: proof.rho.clone(),
+        first_var: a,
+    }];
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize, vec![0u128; 1 << (a + n)])));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize,
+            vec![0u128; 1 << (a + n)],
+        )));
     }
-    fs.push(Factor::Table(TableFactor::span(d, 0, vec![0u128; 1 << a].len().trailing_zeros() as usize, vec![0u128; 1 << a])));
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        0,
+        vec![0u128; 1 << a].len().trailing_zeros() as usize,
+        vec![0u128; 1 << a],
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim,
@@ -200,13 +235,7 @@ pub fn check_shout_claims(
 
 /// Compute the TRUE address-bit and value claims from the ROM and the address
 /// sequence (synthetic; production receives them from Spartan/Twist/Router).
-pub fn true_claims(
-    rom: &[Vec<K>],
-    addrs: &[usize],
-    a: usize,
-    n: usize,
-    rc: &[K],
-) -> ShoutClaims {
+pub fn true_claims(rom: &[Vec<K>], addrs: &[usize], a: usize, n: usize, rc: &[K]) -> ShoutClaims {
     // raf_t(j) = bit t of addrs[j]; rv_h(j) = Val_h(addrs[j])
     let mut bits = vec![0u128; a];
     for t in 0..a {
@@ -240,10 +269,14 @@ mod tests {
     fn synth_rom(a: usize, c: usize, seed: u64) -> Vec<Vec<K>> {
         let mut s = seed;
         let mut nxt = || {
-            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            s = s
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             ((s >> 32) as u128) ^ (((s >> 16) as u128) << 64)
         };
-        (0..c).map(|_| (0..(1usize << a)).map(|_| nxt()).collect()).collect()
+        (0..c)
+            .map(|_| (0..(1usize << a)).map(|_| nxt()).collect())
+            .collect()
     }
 
     #[test]
@@ -300,13 +333,23 @@ mod tests {
         let proof_bad = prove_shout(&rom, &[dup], a, n, &rc, &claims, &mut RngSource::new(12));
         let mut chv = RngSource::new(12);
         let sc_ok = verify_shout(c, d, a, n, &claims, &proof_bad, &mut chv).is_ok();
-        let cl_ok = check_shout_claims(&rom, &[{
-            // rebuild dup for the checker
-            let mut x = comps[0].clone();
-            x[(jbad << a) | second] = 1;
-            x
-        }], a, n, &proof_bad).is_ok();
-        assert!(!sc_ok || !cl_ok, "weight-2 row must be caught (α0 / claims)");
+        let cl_ok = check_shout_claims(
+            &rom,
+            &[{
+                // rebuild dup for the checker
+                let mut x = comps[0].clone();
+                x[(jbad << a) | second] = 1;
+                x
+            }],
+            a,
+            n,
+            &proof_bad,
+        )
+        .is_ok();
+        assert!(
+            !sc_ok || !cl_ok,
+            "weight-2 row must be caught (α0 / claims)"
+        );
     }
 }
 
@@ -396,7 +439,10 @@ pub fn prove_gated_shout(
         add(mul(alpha0, claims.gate), mul(gamma[0], claims.eff_pc)),
         mul(gamma[1], claims.npc),
     );
-    let mut fs: Vec<Factor> = vec![Factor::Eq { tau: rc.to_vec(), first_var: a }];
+    let mut fs: Vec<Factor> = vec![Factor::Eq {
+        tau: rc.to_vec(),
+        first_var: a,
+    }];
     fs.push(Factor::Table(TableFactor::span(d + 1, a, n, gate.to_vec())));
     for (i, comp) in comps.iter().enumerate() {
         fs.push(Factor::Table(TableFactor::span(
@@ -413,7 +459,13 @@ pub fn prove_gated_shout(
         products: vec![Product { factors: fs }],
     };
     let (sc, rho_star) = prove(&inst, challenges);
-    GatedShoutProof { sc, rho: rc.to_vec(), rho_star, alpha0, gamma }
+    GatedShoutProof {
+        sc,
+        rho: rc.to_vec(),
+        rho_star,
+        alpha0,
+        gamma,
+    }
 }
 
 fn nonzero_challenge(challenges: &mut dyn ChallengeSource) -> K {
@@ -446,12 +498,30 @@ pub fn verify_gated_shout(
         add(mul(alpha0, claims.gate), mul(gamma[0], claims.eff_pc)),
         mul(gamma[1], claims.npc),
     );
-    let mut fs: Vec<Factor> = vec![Factor::Eq { tau: proof.rho.clone(), first_var: a }];
-    fs.push(Factor::Table(TableFactor::span(d + 1, a, n, vec![0u128; 1 << n])));
+    let mut fs: Vec<Factor> = vec![Factor::Eq {
+        tau: proof.rho.clone(),
+        first_var: a,
+    }];
+    fs.push(Factor::Table(TableFactor::span(
+        d + 1,
+        a,
+        n,
+        vec![0u128; 1 << n],
+    )));
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, a + n, vec![0u128; 1 << (a + n)])));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            a + n,
+            vec![0u128; 1 << (a + n)],
+        )));
     }
-    fs.push(Factor::Table(TableFactor::span(d, 0, a, vec![0u128; 1 << a])));
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        0,
+        a,
+        vec![0u128; 1 << a],
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim,
@@ -488,7 +558,10 @@ pub fn check_gated_shout_claims(
     let addr_pt = &proof.rho_star[0..a];
     let want = add(
         add(
-            add(proof.alpha0, mul(proof.gamma[0], eval_mle(&rom.pc_col, addr_pt))),
+            add(
+                proof.alpha0,
+                mul(proof.gamma[0], eval_mle(&rom.pc_col, addr_pt)),
+            ),
             mul(proof.gamma[1], eval_mle(&rom.idx, addr_pt)),
         ),
         mul(proof.gamma[2], add(1, eval_mle(&rom.head, addr_pt))),
@@ -523,7 +596,9 @@ mod gated_tests {
     fn synth(a: usize, n: usize, seed: u64) -> GatedCase {
         let mut s = seed;
         let mut nxt = || {
-            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            s = s
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             (s >> 33) as usize
         };
         let mut pc_col = Vec::new();
@@ -535,7 +610,9 @@ mod gated_tests {
             head.push(((k % 4 == 0) as u128) * 1);
         }
         // heads exist
-        let gate: Vec<K> = (0..(1usize << n)).map(|_| (nxt() % 4 == 0) as u128).collect();
+        let gate: Vec<K> = (0..(1usize << n))
+            .map(|_| (nxt() % 4 == 0) as u128)
+            .collect();
         // per cycle: on gated cycles pick a row that is a head (pc_col = target)
         let mut addrs = Vec::new();
         let mut comp = vec![0u128; 1 << (a + n)];
@@ -549,7 +626,14 @@ mod gated_tests {
                 addrs.push(0); // unused
             }
         }
-        GatedCase { rom: RomColumns { pc_col, idx, head }, comps: vec![comp], gate, addrs, a, n }
+        GatedCase {
+            rom: RomColumns { pc_col, idx, head },
+            comps: vec![comp],
+            gate,
+            addrs,
+            a,
+            n,
+        }
     }
 
     fn true_claims(c: &GatedCase, rc: &[K]) -> GatedShoutClaims {
@@ -622,7 +706,11 @@ mod gated_tests {
         let mut chv = RngSource::new(62);
         let v = verify_gated_shout(d, a, n, &claims, &proof_bad, &mut chv);
         // self-consistent proofs of a FALSE gate/eff combination fail:
-        assert!(v.is_err() || check_gated_shout_claims(&case.rom, &case.comps, &case.gate, a, n, &proof_bad).is_err());
+        assert!(
+            v.is_err()
+                || check_gated_shout_claims(&case.rom, &case.comps, &case.gate, a, n, &proof_bad)
+                    .is_err()
+        );
 
         // a NON-head selection: the γ_h term is nonzero on gated cycles
         let mut bad_sel = case.comps[0].clone();

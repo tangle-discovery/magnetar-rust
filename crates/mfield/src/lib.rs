@@ -113,8 +113,8 @@ impl K {
         // correction-loop hot path; folding zeros is ~6 cheap ops).
         let lo = self.0 << j;
         let t = self.0 >> (128 - j); // j-bit tail, t < 2^j
-        // t * POLY with t < 2^127: split off bits >= 121 so every
-        // shift-XOR below stays inside u128.
+                                     // t * POLY with t < 2^127: split off bits >= 121 so every
+                                     // shift-XOR below stays inside u128.
         let tl = t & ((1u128 << 121) - 1);
         let th = t >> 121; // < 2^6
         let mut acc = tl ^ (tl << 1) ^ (tl << 2) ^ (tl << 7);
@@ -342,11 +342,7 @@ mod tests {
         for _ in 0..500 {
             let a = K(next());
             for j in 0..128u32 {
-                assert_eq!(
-                    a.mul_pow_x(j),
-                    K(1u128 << j).mul(a),
-                    "j={j}"
-                );
+                assert_eq!(a.mul_pow_x(j), K(1u128 << j).mul(a), "j={j}");
             }
         }
         // sparse operands (zero tails) and edges
@@ -362,11 +358,7 @@ mod tests {
         ];
         for &e in &edges {
             for j in 0..128u32 {
-                assert_eq!(
-                    K(e).mul_pow_x(j),
-                    K(1u128 << j).mul(K(e)),
-                    "j={j}"
-                );
+                assert_eq!(K(e).mul_pow_x(j), K(1u128 << j).mul(K(e)), "j={j}");
             }
         }
         // exhaustive 2^12 random (j, lo64-only operand) pairs

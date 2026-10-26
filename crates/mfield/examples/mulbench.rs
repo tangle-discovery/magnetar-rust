@@ -13,7 +13,9 @@ fn main() {
     let t2 = Instant::now();
     let mut facc = mfield::tower256::F256::ONE;
     for i in 0..10_000_000u64 {
-        facc = facc.mul(fa).add(fb.mul(mfield::tower256::F256::from_k(mfield::K(i as u128))));
+        facc = facc
+            .mul(fa)
+            .add(fb.mul(mfield::tower256::F256::from_k(mfield::K(i as u128))));
     }
     println!("F256 mul: {:?} acc={}", t2.elapsed(), facc.lo.0 & 1);
     println!("clmul available: {}", mfield::clmul_available());

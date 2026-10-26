@@ -1,8 +1,8 @@
 /// Backend implementation using the portable SIMD API.
-use super::soft::{LaneSize, keccak_p};
+use super::soft::{keccak_p, LaneSize};
 use crate::types::{Fn1600, ParFn1600};
 use core::array;
-use hybrid_array::{Array, typenum};
+use hybrid_array::{typenum, Array};
 
 #[cfg(keccak_backend = "simd128")]
 use core::simd::u64x2 as u64xN;

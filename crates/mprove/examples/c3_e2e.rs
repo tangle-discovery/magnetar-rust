@@ -12,10 +12,7 @@ fn main() {
         std::process::exit(2);
     }
     let bytes = std::fs::read(&args[1]).expect("elf");
-    let budget: u64 = args
-        .get(2)
-        .and_then(|s| s.parse().ok())
-        .unwrap_or(1 << 13);
+    let budget: u64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(1 << 13);
     let input = [0u8; 32];
     let prog = mvm::elf::load(&bytes).expect("load");
 
@@ -47,8 +44,5 @@ fn main() {
         vk.to_bytes().len(),
         tamper_ok
     );
-    eprintln!(
-        "(preprocess-for-vk ms: {})",
-        (t2 - t1).as_millis()
-    );
+    eprintln!("(preprocess-for-vk ms: {})", (t2 - t1).as_millis());
 }

@@ -23,8 +23,7 @@ use mpcs::commit::LigeritoParams;
 use mpcs::evalarg::{verify as lig_verify, LigeritoProof, LigeritoProver};
 use mpcs::mosaic::{
     build_g, prove_batch as mosaic_prove_batch, prove_batch_packed as mosaic_prove_batch_packed,
-    verify_batch as mosaic_verify_batch, BatchOutput,
-    MosaicLayout,
+    verify_batch as mosaic_verify_batch, BatchOutput, MosaicLayout,
 };
 use mpcs::params::params_for_log_len;
 use mpcs::ringswitch::{
@@ -104,7 +103,10 @@ pub enum ExtraTab {
     Packed(msumcheck::BitTab),
     /// 1 at each support index, 0 elsewhere; `log_len` = log2 of the
     /// implied table length (the component's committed geometry).
-    Ohf { sup: Vec<u64>, log_len: usize },
+    Ohf {
+        sup: Vec<u64>,
+        log_len: usize,
+    },
 }
 
 impl ExtraTab {
@@ -285,8 +287,16 @@ pub fn g_components(
 /// component, then point/value bytes.
 fn canonicalize(claims: &mut Vec<(usize, Vec<F256>, F256)>) {
     claims.sort_by(|a, b| {
-        let ka = (a.0, a.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(), a.2.canonical_bytes());
-        let kb = (b.0, b.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(), b.2.canonical_bytes());
+        let ka = (
+            a.0,
+            a.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(),
+            a.2.canonical_bytes(),
+        );
+        let kb = (
+            b.0,
+            b.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(),
+            b.2.canonical_bytes(),
+        );
         ka.cmp(&kb)
     });
 }
@@ -400,10 +410,7 @@ pub fn prove_pcs(
     stage_claims: &[(u32, Vec<F256>, F256)],
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
-    let lens: Vec<(u32, usize)> = extra
-        .iter()
-        .map(|(c, b)| (*c, b.log_len()))
-        .collect();
+    let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.log_len())).collect();
     let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
     // [scale-memory] g IS the packed committed table (128 bits/K — the old
     // byte-per-bit table was 8x this): the commit input, the batch's and
@@ -420,14 +427,18 @@ pub fn prove_pcs(
         // duplicate (code, rlen) pairs make code-based claim mapping ambiguous
         let dbg_bytes = mpcs::ringswitch::unpack_bits(&g);
         let comps: Vec<Vec<u8>> = (0..ml.n_components())
-            .map(|i| dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec())
+            .map(|i| {
+                dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec()
+            })
             .collect();
         for a in 0..codes.len() {
             for b2 in (a + 1)..codes.len() {
-                if codes[a] == codes[b2]
-                    && comps[a].len() == comps[b2].len()
-                {
-                    eprintln!("GDBG DUP code {} len 2^{} at comps {a},{b2}", codes[a], comps[a].len().trailing_zeros());
+                if codes[a] == codes[b2] && comps[a].len() == comps[b2].len() {
+                    eprintln!(
+                        "GDBG DUP code {} len 2^{} at comps {a},{b2}",
+                        codes[a],
+                        comps[a].len().trailing_zeros()
+                    );
                 }
             }
         }
@@ -438,7 +449,10 @@ pub fn prove_pcs(
             let actual = comps[j].len().trailing_zeros() as usize;
             let declared = ml.log_len(j);
             if actual != declared {
-                eprintln!("GDBG comp {j} code {} actual_log {actual} declared_log {declared}", codes.get(j).unwrap_or(&9999));
+                eprintln!(
+                    "GDBG comp {j} code {} actual_log {actual} declared_log {declared}",
+                    codes.get(j).unwrap_or(&9999)
+                );
             }
         }
     }
@@ -449,7 +463,9 @@ pub fn prove_pcs(
         // [scale-memory] debug-only byte views (unpacked from the packed G)
         let dbg_bytes = mpcs::ringswitch::unpack_bits(&g);
         let comps: Vec<Vec<u8>> = (0..ml.n_components())
-            .map(|i| dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec())
+            .map(|i| {
+                dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec()
+            })
             .collect();
         // DUP-DIAG: for VS + stage claims whose (code, log_len) group has
         // multiplicity > 1 (equal-length duplicate splits), report which
@@ -497,15 +513,20 @@ pub fn prove_pcs(
             // the claimed point; a mismatch is exactly what breaks the
             // batch's round-0 sum check).
             if let Some(&gi) = group.first() {
-                let tab: Vec<K> =
-                    comps[gi].iter().map(|&b| K((b & 1) as u128)).collect();
+                let tab: Vec<K> = comps[gi].iter().map(|&b| K((b & 1) as u128)).collect();
                 let got = mpoly::mle_eval256(&tab, pt);
                 if got != v {
                     eprintln!(
                         "STAGECLAIMVAL code {code} comp {gi} len 2^{} claimed={} table={}",
                         pt.len(),
-                        v.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>(),
-                        got.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>()
+                        v.canonical_bytes()
+                            .iter()
+                            .map(|b| format!("{b:02x}"))
+                            .collect::<String>(),
+                        got.canonical_bytes()
+                            .iter()
+                            .map(|b| format!("{b:02x}"))
+                            .collect::<String>()
                     );
                 }
             }
@@ -543,7 +564,9 @@ pub fn prove_pcs(
         // [scale-memory] test-only byte views (unpacked from the packed G)
         let dbg_bytes = mpcs::ringswitch::unpack_bits(&g);
         let comps: Vec<Vec<u8>> = (0..ml.n_components())
-            .map(|i| dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec())
+            .map(|i| {
+                dbg_bytes[ml.block_start(i)..ml.block_start(i) + (1usize << ml.log_len(i))].to_vec()
+            })
             .collect();
         for (i, pt, v) in vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)? {
             let tab: Vec<K> = comps[i].iter().map(|&b| K((b & 1) as u128)).collect();
@@ -584,7 +607,8 @@ pub fn prove_pcs(
                 );
             }
             assert_eq!(
-                got, *v,
+                got,
+                *v,
                 "FALSE claim: comp {i} (code {}) pt_len {} pt {:?} comp16 {:?}",
                 codes[*i],
                 pt.len(),
@@ -637,8 +661,7 @@ pub fn prove_pcs(
     let batch = mosaic_prove_batch_packed(ts, &ml, &g, &claims);
     crate::c3::tmark("pcs:batch");
     crate::c3::rmark("pcs:batch");
-    let (rs, r_eval, v_eval) =
-        prove_ringswitch_with_eval_packed(ts, &g, &batch.r_G, batch.v_G);
+    let (rs, r_eval, v_eval) = prove_ringswitch_with_eval_packed(ts, &g, &batch.r_G, batch.v_G);
     crate::c3::tmark("pcs:ringswitch");
     crate::c3::rmark("pcs:ringswitch");
     // the packed G moves into the Ligerito prover as its table `t`
@@ -766,15 +789,15 @@ pub fn verify_pcs(
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
     mpcs::prof::mark("vpcs:claim_absorbs");
-    let r_g_derived = mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
-        .map_err(|e| format!("mosaic batch: {e}"))?;
+    let r_g_derived =
+        mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
+            .map_err(|e| format!("mosaic batch: {e}"))?;
     mpcs::prof::mark("vpcs:mosaic_batch");
     if r_g_derived != proof.batch.r_G {
         return Err("mosaic: echoed r_G != redrawn round challenges".into());
     }
-    let (r_eval, v_eval) =
-        check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
-            .map_err(|e| format!("ring switch: {e}"))?;
+    let (r_eval, v_eval) = check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
+        .map_err(|e| format!("ring switch: {e}"))?;
     mpcs::prof::mark("vpcs:ringswitch");
     if !lig_verify(&params, &proof.cm_g, &r_eval, v_eval, &proof.lig, ts) {
         return Err("Ligerito eval argument rejected".into());
@@ -795,7 +818,7 @@ pub fn pcs_proof_to_bytes(p: &PcsProof, log_t: u32, a_rom: u32, extra: &[(u32, u
     put_u32(&mut b, p.batch.round_msgs.len() as u32);
     for m in &p.batch.round_msgs {
         put_fields256(&mut b, m);
-    }  // each is [F256; 3]
+    } // each is [F256; 3]
     let rs = p.rs.to_bytes();
     put_u32(&mut b, rs.len() as u32);
     b.extend_from_slice(&rs);
@@ -895,9 +918,11 @@ mod tests {
             verify_vs(sys.a_rom, sys.log_t, &input, &proof, &mut ts_v).expect("verify_vs")
         };
         let (comps, codes) =
-        g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t, Vec::new()).unwrap();
-        let comp_lens: Vec<usize> =
-            comps.iter().map(|c| c.len().trailing_zeros() as usize).collect();
+            g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t, Vec::new()).unwrap();
+        let comp_lens: Vec<usize> = comps
+            .iter()
+            .map(|c| c.len().trailing_zeros() as usize)
+            .collect();
         for (claim, (i, r, v)) in claims
             .iter()
             .zip(vs_claims_to_components(&codes, &comp_lens, sys.log_t, &claims).unwrap())
@@ -954,8 +979,7 @@ mod tests {
         // Verifier: full replay — VS first, then PCS on the same transcript.
         let mut ts_v = Transcript::new("magnetar-m3");
         let claims2 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("vs");
-        verify_pcs(sys.a_rom, sys.log_t, &[], &claims2, &[], &pcs2, &mut ts_v)
-            .expect("pcs verify");
+        verify_pcs(sys.a_rom, sys.log_t, &[], &claims2, &[], &pcs2, &mut ts_v).expect("pcs verify");
         let t_verify = t1.elapsed();
         eprintln!(
             "fibonacci VS+PCS: mosaic section={}B, pcs_prove={:?}, full_verify={:?}",
@@ -972,9 +996,7 @@ mod tests {
         bad.cm_g[0] ^= 1;
         let mut ts_v2 = Transcript::new("magnetar-m3");
         let claims3 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v2).unwrap();
-        assert!(
-            verify_pcs(sys.a_rom, sys.log_t, &[], &claims3, &[], &bad, &mut ts_v2).is_err()
-        );
+        assert!(verify_pcs(sys.a_rom, sys.log_t, &[], &claims3, &[], &bad, &mut ts_v2).is_err());
         // Tamper: one mosaic round message flipped.
         let mut bad2 = pcs2.clone_cm(&params);
         if let Some(m) = bad2.batch.round_msgs.first_mut() {
@@ -982,9 +1004,7 @@ mod tests {
         }
         let mut ts_v3 = Transcript::new("magnetar-m3");
         let claims4 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v3).unwrap();
-        assert!(
-            verify_pcs(sys.a_rom, sys.log_t, &[], &claims4, &[], &bad2, &mut ts_v3).is_err()
-        );
+        assert!(verify_pcs(sys.a_rom, sys.log_t, &[], &claims4, &[], &bad2, &mut ts_v3).is_err());
     }
 
     impl PcsProof {
@@ -1041,8 +1061,8 @@ pub fn open_bit_table_claims(
         .map(|(p, v)| {
             if p.len() > log_len {
                 return Err(format!(
-                    "bit-table claim point {} vars exceeds table 2^{log_len}"
-                    , p.len()
+                    "bit-table claim point {} vars exceeds table 2^{log_len}",
+                    p.len()
                 ));
             }
             let mut pt = p.clone();
@@ -1051,10 +1071,8 @@ pub fn open_bit_table_claims(
         })
         .collect::<Result<_, String>>()?;
     let packed = mpcs::ringswitch::pack_bits(bits);
-    let (cm, matrix) = mpcs::commit::commit(
-        &packed,
-        &params_for_log_len((log_len - PACK_VARS) as u32),
-    );
+    let (cm, matrix) =
+        mpcs::commit::commit(&packed, &params_for_log_len((log_len - PACK_VARS) as u32));
     ts.absorb_bytes(dom::PCS, &cm);
     for (p, v) in claims {
         for &r in p.iter() {
@@ -1063,18 +1081,14 @@ pub fn open_bit_table_claims(
         ts.absorb_field256(dom::MOSAIC, *v);
     }
     let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);
-    let (rs, r_eval, v_eval) =
-        prove_ringswitch_with_eval(ts, bits, &batch.r_G, batch.v_G);
+    let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(ts, bits, &batch.r_G, batch.v_G);
     let mut prover = LigeritoProver::with_matrix(
         params_for_log_len((log_len - PACK_VARS) as u32),
         packed,
         matrix,
     );
     let lig = prover.open(ts, &r_eval, v_eval);
-    Ok((
-        BitTableOpening { batch, rs, lig },
-        cm,
-    ))
+    Ok((BitTableOpening { batch, rs, lig }, cm))
 }
 
 pub fn verify_bit_table_claims(
@@ -1119,14 +1133,19 @@ pub fn verify_bit_table_claims(
         }
         ts.absorb_field256(dom::MOSAIC, *v);
     }
-    let r_g_derived = mosaic_verify_batch(ts, &layout, &mclaims, &opening.batch.round_msgs, opening.batch.v_G)
-        .map_err(|e| format!("bit-table batch: {e}"))?;
+    let r_g_derived = mosaic_verify_batch(
+        ts,
+        &layout,
+        &mclaims,
+        &opening.batch.round_msgs,
+        opening.batch.v_G,
+    )
+    .map_err(|e| format!("bit-table batch: {e}"))?;
     if r_g_derived != opening.batch.r_G {
         return Err("bit-table: echoed r_G != redrawn round challenges".into());
     }
-    let (r_eval, v_eval) =
-        check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
-            .map_err(|e| format!("bit-table ring switch: {e}"))?;
+    let (r_eval, v_eval) = check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
+        .map_err(|e| format!("bit-table ring switch: {e}"))?;
     let ok = lig_verify(
         &params_for_log_len(params_log_len),
         cm,
@@ -1169,20 +1188,30 @@ mod bit_table_tests {
             })
             .collect();
         let mut ts = Transcript::new("btt");
-        let (op, cm) = open_bit_table_claims(&bits, &claims, (log_len - PACK_VARS) as u32, &mut ts)
-            .unwrap();
+        let (op, cm) =
+            open_bit_table_claims(&bits, &claims, (log_len - PACK_VARS) as u32, &mut ts).unwrap();
         let mut tv = Transcript::new("btt");
         verify_bit_table_claims(&claims, &cm, &op, (log_len - PACK_VARS) as u32, &mut tv).unwrap();
         // tampered claim value rejected
         let mut bad = claims.clone();
         bad[0].1 = bad[0].1 + F256::ONE;
         let mut tv2 = Transcript::new("btt");
-        assert!(verify_bit_table_claims(&bad, &cm, &op, (log_len - PACK_VARS) as u32, &mut tv2).is_err());
+        assert!(
+            verify_bit_table_claims(&bad, &cm, &op, (log_len - PACK_VARS) as u32, &mut tv2)
+                .is_err()
+        );
         // wrong cm rejected
         let mut cm2 = cm;
         cm2[0] ^= 1;
         let mut tv3 = Transcript::new("btt");
-        assert!(verify_bit_table_claims(&claims, &cm2, &op, (log_len - PACK_VARS) as u32, &mut tv3).is_err());
+        assert!(verify_bit_table_claims(
+            &claims,
+            &cm2,
+            &op,
+            (log_len - PACK_VARS) as u32,
+            &mut tv3
+        )
+        .is_err());
     }
 
     /// SMALL-a_rom geometry: claims over the LOGICAL cube (fewer vars) of a
@@ -1204,7 +1233,9 @@ mod bit_table_tests {
         // logical table 2^11 (a_rom=3 ROM shape), committed padded to 2^13
         let logical_log = 11usize;
         let table_log = 13usize;
-        let tab_bits: Vec<u8> = (0..(1usize << logical_log)).map(|_| (nx() & 1) as u8).collect();
+        let tab_bits: Vec<u8> = (0..(1usize << logical_log))
+            .map(|_| (nx() & 1) as u8)
+            .collect();
         let mut bits = tab_bits.clone();
         bits.resize(1usize << table_log, 0);
         // claims over the logical cube
@@ -1220,8 +1251,8 @@ mod bit_table_tests {
             })
             .collect();
         let mut ts = Transcript::new("btt-short");
-        let (op, cm) = open_bit_table_claims(&bits, &claims, (table_log - PACK_VARS) as u32, &mut ts)
-            .unwrap();
+        let (op, cm) =
+            open_bit_table_claims(&bits, &claims, (table_log - PACK_VARS) as u32, &mut ts).unwrap();
         let mut tv = Transcript::new("btt-short");
         verify_bit_table_claims(&claims, &cm, &op, (table_log - PACK_VARS) as u32, &mut tv)
             .unwrap();
@@ -1229,12 +1260,18 @@ mod bit_table_tests {
         let mut bad = claims.clone();
         bad[1].1 = bad[1].1 + F256::ONE;
         let mut tv2 = Transcript::new("btt-short");
-        assert!(verify_bit_table_claims(&bad, &cm, &op, (table_log - PACK_VARS) as u32, &mut tv2).is_err());
+        assert!(
+            verify_bit_table_claims(&bad, &cm, &op, (table_log - PACK_VARS) as u32, &mut tv2)
+                .is_err()
+        );
         // an over-wide claim (more vars than the committed table) errors
         let mut wide = claims.clone();
         wide[0].0.push(F256::from_k(K(1)));
         let mut tv3 = Transcript::new("btt-short");
-        assert!(verify_bit_table_claims(&wide, &cm, &op, (table_log - PACK_VARS) as u32, &mut tv3).is_err());
+        assert!(
+            verify_bit_table_claims(&wide, &cm, &op, (table_log - PACK_VARS) as u32, &mut tv3)
+                .is_err()
+        );
     }
 }
 
@@ -1285,7 +1322,11 @@ pub fn bit_table_opening_from_bytes(
         return Err("trailing bytes in bit-table opening".into());
     }
     Ok(BitTableOpening {
-        batch: BatchOutput { r_G: r_g, v_G: v_g, round_msgs },
+        batch: BatchOutput {
+            r_G: r_g,
+            v_G: v_g,
+            round_msgs,
+        },
         rs,
         lig,
     })
@@ -1306,11 +1347,7 @@ thread_local! {
     static VS_LOGT: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
-pub fn pcs_wire_len(
-    bytes: &[u8],
-    n_rounds: usize,
-    _rom_table_log: usize,
-) -> Result<usize, String> {
+pub fn pcs_wire_len(bytes: &[u8], n_rounds: usize, _rom_table_log: usize) -> Result<usize, String> {
     let mut sr = SectionReader::new(bytes);
     sr.take(32).map_err(|e| e.to_string())?; // cm_g
     sr.fields256(n_rounds).map_err(|e| e.to_string())?;
@@ -1334,8 +1371,7 @@ mod params_declaration_tests {
     /// from magnetar.json.
     #[test]
     fn magnetar_json_parameters_match_engine() {
-        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../magnetar.json");
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../magnetar.json");
         let txt = std::fs::read_to_string(&path).expect("magnetar.json readable");
         // minimal extraction of the two numbers we pin
         let q: usize = {
@@ -1347,8 +1383,14 @@ mod params_declaration_tests {
         let rate: f64 = {
             let i = txt.find("\"rate\":").expect("parameters.rate") + 8;
             let rest = &txt[i..];
-            let j = rest.find(|c: char| c == '\n' || c == '}').unwrap_or(rest.len());
-            rest[..j].trim().trim_end_matches(',').parse().expect("rate is a number")
+            let j = rest
+                .find(|c: char| c == '\n' || c == '}')
+                .unwrap_or(rest.len());
+            rest[..j]
+                .trim()
+                .trim_end_matches(',')
+                .parse()
+                .expect("rate is a number")
         };
         assert_eq!(
             q,
@@ -1372,7 +1414,10 @@ mod params_declaration_tests {
             q,
             mpcs::params::LOG_INV_RATE,
         );
-        assert!(units <= 256.0, "row-15 union {units:.1} units of 2^-128 exceeds the budget");
+        assert!(
+            units <= 256.0,
+            "row-15 union {units:.1} units of 2^-128 exceeds the budget"
+        );
     }
 
     /// Derived-bits verdicts for the real envelope shapes through the

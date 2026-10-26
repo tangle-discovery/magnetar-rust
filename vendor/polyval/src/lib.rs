@@ -17,9 +17,9 @@ pub use universal_hash;
 use crate::backend::State;
 use core::fmt::{self, Debug};
 use universal_hash::{
-    KeyInit, Reset, UhfBackend, UhfClosure, UniversalHash,
     common::{BlockSizeUser, KeySizeUser, ParBlocksSizeUser},
-    consts::{U4, U16},
+    consts::{U16, U4},
+    KeyInit, Reset, UhfBackend, UhfClosure, UniversalHash,
 };
 
 /// Size of a POLYVAL block in bytes
@@ -120,7 +120,7 @@ impl Drop for Polyval {
 
 #[cfg(test)]
 mod tests {
-    use crate::{BLOCK_SIZE, Polyval, universal_hash::UniversalHash};
+    use crate::{universal_hash::UniversalHash, Polyval, BLOCK_SIZE};
     use hex_literal::hex;
 
     //

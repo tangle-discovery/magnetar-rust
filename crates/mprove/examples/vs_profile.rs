@@ -7,13 +7,22 @@ use std::time::Instant;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    let path = args.get(1).map(|s| s.as_str()).unwrap_or("guests/fibonacci.elf");
+    let path = args
+        .get(1)
+        .map(|s| s.as_str())
+        .unwrap_or("guests/fibonacci.elf");
     let cycles: u64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(1 << 7);
     let bytes = std::fs::read(path).expect("elf");
     let prog = mvm::elf::load(&bytes).unwrap();
     let input = [0u8; 32];
     let sys = mprove::protocol3::build_vs(&prog, &input, cycles).unwrap();
-    eprintln!("q={} log_m={} n={} (a_rom={})", sys.dual.log_q(), sys.dual.log_m(), sys.dual.log_q() + sys.dual.log_m(), sys.a_rom);
+    eprintln!(
+        "q={} log_m={} n={} (a_rom={})",
+        sys.dual.log_q(),
+        sys.dual.log_m(),
+        sys.dual.log_q() + sys.dual.log_m(),
+        sys.a_rom
+    );
 
     // reference materialization of the per-instance z rows from the view
     // (small shapes only — this is the allocation the engine no longer makes)
@@ -34,7 +43,12 @@ fn main() {
         t_mat += ta.elapsed();
     }
     eprintln!("matvec sample ({} rows): {:?}", q.min(64), t_mat);
-    eprintln!("nnz(a)={} nnz(b)={} nnz(c)={}", rel.base.a.nnz(), rel.base.b.nnz(), rel.base.c.nnz());
+    eprintln!(
+        "nnz(a)={} nnz(b)={} nnz(c)={}",
+        rel.base.a.nnz(),
+        rel.base.b.nnz(),
+        rel.base.c.nnz()
+    );
 
     let full = Instant::now();
     let mut ts = mhash::transcript::Transcript::new("vs-profile");

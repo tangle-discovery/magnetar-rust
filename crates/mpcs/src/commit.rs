@@ -75,7 +75,11 @@ fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
     let mut idx = index;
     for level in &levels[..levels.len() - 1] {
         let sib = if idx % 2 == 0 {
-            if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
+            if idx + 1 < level.len() {
+                level[idx + 1]
+            } else {
+                level[idx]
+            }
         } else {
             level[idx - 1]
         };
@@ -123,7 +127,11 @@ pub(crate) fn batch_round_t0() -> Option<std::time::Instant> {
 
 pub(crate) fn batch_round_mark(t0: &Option<std::time::Instant>, label: &str) {
     if let Some(t0) = t0 {
-        eprintln!("[mpcs-round] {:>10} {:>9.3} s", label, t0.elapsed().as_secs_f64());
+        eprintln!(
+            "[mpcs-round] {:>10} {:>9.3} s",
+            label,
+            t0.elapsed().as_secs_f64()
+        );
     }
 }
 
@@ -328,7 +336,10 @@ impl LigeritoParams {
             if self.dims[i].0 + self.dims[i].1 != self.dims[i - 1].0 {
                 return Err(format!(
                     "dims[{i}] must sum to dims[{}].0 (got {}+{} != {})",
-                    i - 1, self.dims[i].0, self.dims[i].1, self.dims[i - 1].0
+                    i - 1,
+                    self.dims[i].0,
+                    self.dims[i].1,
+                    self.dims[i - 1].0
                 ));
             }
             if self.dims[i].1 == 0 {
@@ -460,7 +471,11 @@ impl EncodedMatrix {
         );
         let sib_at = |level: &[[u8; 32]], idx: usize| -> [u8; 32] {
             if idx % 2 == 0 {
-                if idx + 1 < level.len() { level[idx + 1] } else { level[idx] }
+                if idx + 1 < level.len() {
+                    level[idx + 1]
+                } else {
+                    level[idx]
+                }
             } else {
                 level[idx - 1]
             }
@@ -520,6 +535,12 @@ impl EncodedMatrix {
         // [DIET#10] honest per-thread footprint (was rows_total + 3n):
         // codeword rows_total + col 1n + interp 1n + interp-scratch 2n +
         // eval-scratch (2*lir+4)n = rows_total + (8 + 2*lir)*n K.
+        // [rs-blocked] 8-column groups: one interleaved codeword
+        // (8*rows_total) + gather/interp buffers (32n) + per inner leaf
+        // thread 48n (allocated inside rs_extend8_blocked); per-column
+        // values are byte-identical to the per-column path.
+        let blk = crate::rs_blocked::blocked_active() && n_cols % crate::rs_blocked::B == 0;
+        let group = if blk { crate::rs_blocked::B } else { 1 };
         let per_col_k = rows_total + (8 + 2 * lir as usize) * col_len;
         let per_leaf_thread_k = 6 * col_len;
         let t = auto_threads();
@@ -528,9 +549,20 @@ impl EncodedMatrix {
         let mut inner = 1usize;
         'outer: for &w_try in [32usize, 16, 8, 4].iter() {
             let w = w_try.min(n_cols);
+            if w > n_cols / group {
+                continue; // blocked workers need 8-divisible column ranges
+            }
             let i_try = (t / w).max(1).min(8);
             for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
-                let mem_k = w * per_col_k + w * i * per_leaf_thread_k;
+                let mem_k = if blk {
+                    // per WORKER: interleaved group codeword + gather/interp
+                    // buffers + per inner leaf thread (allocated inside
+                    // rs_extend8_blocked).
+                    w * ((group * rows_total) + (5 * group) * col_len)
+                        + w * i * (6 * group) * col_len
+                } else {
+                    w * per_col_k + w * i * per_leaf_thread_k
+                };
                 if mem_k <= budget_k {
                     outer = w;
                     inner = i;
@@ -538,7 +570,14 @@ impl EncodedMatrix {
                 }
             }
         }
-        let threads = outer.min(n_cols).max(1);
+        // Threads own COLUMN ranges (each re-extends its columns once) and
+        // report (row t, column c, value) findings; the scatter into the
+        // row-major rows is sequential over disjoint positions. Blocked
+        // mode keeps the ranges 8-divisible so every range runs as groups.
+        let mut threads = outer.min(n_cols).max(1);
+        if blk {
+            threads = threads.min(n_cols / group);
+        }
         let chunk_cols = n_cols.div_ceil(threads);
         // Threads own COLUMN ranges (each re-extends its columns once) and
         // report (row t, column c, value) findings; the scatter into the
@@ -551,7 +590,39 @@ impl EncodedMatrix {
                 for (t, slot) in found_slice.iter_mut().enumerate() {
                     let c0 = t * chunk_cols;
                     let c1 = ((t + 1) * chunk_cols).min(n_cols);
+                    let blk = blk;
                     handles.push(scope.spawn(move || {
+                        if blk {
+                            // 8-column blocked groups over the range; each
+                            // group's interleaved codeword answers the same
+                            // query positions (cw[q] of column c is
+                            // cw_blk[q * 8 + c]).
+                            let mut vals = vec![K::ZERO; group * col_len];
+                            let mut cw_blk = vec![K::ZERO; group * rows_total];
+                            let mut io = vec![K::ZERO; group * col_len];
+                            let mut isc = vec![K::ZERO; 2 * group * col_len];
+                            for gc in (c0..c1).step_by(group) {
+                                for r in 0..col_len {
+                                    vals[r * group..(r + 1) * group].copy_from_slice(
+                                        &T[r * n_cols + gc..r * n_cols + gc + group],
+                                    );
+                                }
+                                crate::rs_blocked::rs_extend8_blocked(
+                                    &vals,
+                                    lir,
+                                    &mut cw_blk,
+                                    &mut io,
+                                    &mut isc,
+                                    inner,
+                                );
+                                for c in 0..group {
+                                    for (tq, &q) in queries.iter().enumerate() {
+                                        slot.push((tq, gc + c, cw_blk[q * group + c]));
+                                    }
+                                }
+                            }
+                            return;
+                        }
                         let mut interp_buf = vec![K::ZERO; col_len];
                         let mut interp_scratch = vec![K::ZERO; 2 * col_len];
                         let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * col_len];
@@ -660,7 +731,10 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     let col_len = 1usize << mu;
     let rows_total = (1usize << log_inv_rate) << mu;
     assert_eq!(T.len(), n_cols * col_len, "table length must be 2^(mu+nu)");
-    assert!(n_cols % 4 == 0, "streaming encode needs 4-divisible column counts");
+    assert!(
+        n_cols % 4 == 0,
+        "streaming encode needs 4-divisible column counts"
+    );
     let n_groups = n_cols / 4;
     batch_rmark(&format!("enc:m{mu}n{nu}:stream-enter"));
     // Per-leaf midstates, parallel-init with each leaf's index prefix.
@@ -693,6 +767,16 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     let per_col_k = rows_total + (8 + 2 * log_inv_rate as usize) * col_len;
     let per_leaf_thread_k = 6 * col_len; // poly + shift tmp + eval scratch
     let t = auto_threads();
+    // [rs-blocked] 8-column BLOCKED extenders: every per-level tower
+    // constant is shared across the group's columns, so the butterflies
+    // run as ymm VPCLMULQDQ two-column products with zero scalar extracts
+    // on hosts that have avx2+vpclmulqdq (runtime-detected; scalar-blocked
+    // rows elsewhere). Byte-identical per column to the per-column path
+    // (rs_blocked::blocked8_matches_scalar); the absorb byte stream is
+    // unchanged because a blocked codeword row IS the 8 columns in column
+    // order. MAGNETAR_RS_BLOCKED=0 restores the original path.
+    let blk = crate::rs_blocked::blocked_active() && n_cols % crate::rs_blocked::B == 0;
+    let group = if blk { crate::rs_blocked::B } else { 1 };
     // [DIET#10] the digest tree materializes AFTER the waves (leaves +
     // upper levels ~64 B per row = 4 K-units/row); reserve it before the
     // wave budget spends the same bytes.
@@ -700,20 +784,34 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     let wave_budget_k = (enc_wave_budget() / 16).saturating_sub(tree_k);
     // preference (measured at e18: 16x1 = 70.6s vs 4x4 = 113.8s commit —
     // outer column threads scale better than inner leaf threads): LARGEST
-    // wave with inner 1 that fits the memory budget; inner rises only when
-    // the wave must shrink
+    // wave with the richest inner that fits the memory budget; inner falls
+    // only when the wave must shrink. Blocked groups shrink the OUTER
+    // thread count by 8x at the same wave width (one extender per group),
+    // so wave*inner/8 <= t now matches the thread budget without the
+    // scalar path's oversubscription.
     // [DIET#10] wave widths are POWERS OF TWO only: n_waves = n_cols/wave
     // must divide exactly (a non-divisor wave would silently skip the tail
     // columns) and the absorb groups by 4; every real n_cols is a power of
     // two >= 4, so power-of-two waves are always exact divisors.
-    let mut wave = 4usize;
-    let mut inner = 1usize;
+    let (mut wave, mut inner) = (4usize, 1usize);
     'outer: for &w_try in [32usize, 16, 8, 4].iter() {
         let w = w_try.min(n_cols);
+        if w % group != 0 {
+            continue; // blocked groups need wave divisible by 8
+        }
         debug_assert!(n_cols % w == 0, "wave must divide n_cols exactly");
-        let i_try = (t / w).max(1).min(8);
+        let extenders = w / group;
+        let i_try = (t / extenders).max(1).min(8);
         for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
-            let mem_k = w * per_col_k + w * i * per_leaf_thread_k;
+            let mem_k = if blk {
+                // per group: interleaved codeword 8*rows_total + gather 8n
+                // + interp-out 8n + interp-scratch 16n; per inner leaf
+                // thread: poly 8n + shift tmp 8n + descent scratch 32n.
+                extenders * ((group * rows_total) + (5 * group) * col_len)
+                    + extenders * i * (6 * group) * col_len
+            } else {
+                w * per_col_k + w * i * per_leaf_thread_k
+            };
             if mem_k <= wave_budget_k {
                 wave = w;
                 inner = i;
@@ -723,52 +821,94 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     }
     let wave = wave.min(n_cols);
     let inner = inner.max(1);
-    let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
-    let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
-    let extenders = wave;
-    let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..extenders)
-        .map(|_| {
-            (
-                vec![K::ZERO; col_len],
-                vec![K::ZERO; col_len],
-                vec![K::ZERO; 2 * col_len],
-                vec![K::ZERO; (2 * log_inv_rate as usize + 4) * col_len],
-            )
-        })
-        .collect();
-    let n_waves = n_cols / wave;
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         eprintln!(
-            "[mpcs-timing] {:>24} wave={wave}x{inner} of {n_cols} cols (per-col {} MiB, per-leaf-thread {} MiB)",
+            "[mpcs-timing] {:>24} wave={wave}x{inner}{} of {n_cols} cols ({})",
             "enc:wave-geom",
-            per_col_k * 16 / (1 << 20),
-            per_leaf_thread_k * 16 / (1 << 20)
+            if blk { " blocked8" } else { "" },
+            if blk { "8-col groups" } else { "per-column" },
         );
     }
+    // Codeword storage: per-column carousel (scalar) or per-group
+    // interleaved codeword blocks (blocked — same total bytes).
+    let mut carousel: Vec<Vec<K>> = if blk {
+        (0..wave / group)
+            .map(|_| vec![K::ZERO; group * rows_total])
+            .collect()
+    } else {
+        (0..wave).map(|_| vec![K::ZERO; rows_total]).collect()
+    };
+    // Extender scratch: scalar keeps the per-column tuple; blocked keeps
+    // the group's interleaved gather + interp buffers (leaf buffers are
+    // allocated inside rs_extend8_blocked per inner thread).
+    let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = if blk {
+        (0..wave / group)
+            .map(|_| {
+                (
+                    vec![K::ZERO; group * col_len],
+                    vec![K::ZERO; group * col_len],
+                    vec![K::ZERO; 2 * group * col_len],
+                    Vec::new(),
+                )
+            })
+            .collect()
+    } else {
+        (0..wave)
+            .map(|_| {
+                (
+                    vec![K::ZERO; col_len],
+                    vec![K::ZERO; col_len],
+                    vec![K::ZERO; 2 * col_len],
+                    vec![K::ZERO; (2 * log_inv_rate as usize + 4) * col_len],
+                )
+            })
+            .collect()
+    };
+    let n_waves = n_cols / wave;
     let mut ext_us: u64 = 0;
     let mut abs_us: u64 = 0;
     for wv in 0..n_waves {
-        // Extend the wave's `wave` columns, one extender per column.
+        // Extend the wave's `wave` columns: one extender per column
+        // (scalar) or one extender per 8-column group (blocked).
         let t_ext = std::time::Instant::now();
         {
             let car = &mut carousel;
             let scr = &mut scratch;
             std::thread::scope(|scope| {
-                for (off, (cv, sv)) in car
-                    .iter_mut()
-                    .zip(scr.iter_mut())
-                    .enumerate()
-                {
-                    let c = wv * wave + off;
-                    scope.spawn(move || {
-                        let out = &mut cv[..];
-                        let (col, ib, is, es) =
-                            (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
-                        for (r, dst) in col.iter_mut().enumerate() {
-                            *dst = T[r * n_cols + c];
-                        }
-                        rs::rs_extend_rate_into_par(col, log_inv_rate, out, ib, is, es, inner);
-                    });
+                if blk {
+                    for (gi, (cv, sv)) in car.iter_mut().zip(scr.iter_mut()).enumerate() {
+                        let c0 = wv * wave + gi * group;
+                        scope.spawn(move || {
+                            // Gather the group's columns interleaved
+                            // (element-major): row r's 8 columns are 128
+                            // CONTIGUOUS bytes of T.
+                            let (vals, ib, is, _) = (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
+                            for r in 0..col_len {
+                                vals[r * group..(r + 1) * group]
+                                    .copy_from_slice(&T[r * n_cols + c0..r * n_cols + c0 + group]);
+                            }
+                            crate::rs_blocked::rs_extend8_blocked(
+                                vals,
+                                log_inv_rate,
+                                &mut cv[..],
+                                ib,
+                                is,
+                                inner,
+                            );
+                        });
+                    }
+                } else {
+                    for (off, (cv, sv)) in car.iter_mut().zip(scr.iter_mut()).enumerate() {
+                        let c = wv * wave + off;
+                        scope.spawn(move || {
+                            let out = &mut cv[..];
+                            let (col, ib, is, es) = (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
+                            for (r, dst) in col.iter_mut().enumerate() {
+                                *dst = T[r * n_cols + c];
+                            }
+                            rs::rs_extend_rate_into_par(col, log_inv_rate, out, ib, is, es, inner);
+                        });
+                    }
                 }
             });
         }
@@ -779,21 +919,40 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
         // Absorb the wave in 4-column groups, in column order — the SAME
         // per-leaf byte stream as the 4-column carousel (leaf digest =
         // SHA over the row's columns in order), whatever the wave width.
+        // In blocked mode a group codeword row IS the 8 columns in order,
+        // so each 64-byte absorb group is one contiguous slice of it.
         for g4 in 0..(wave / 4) {
-            let a = &carousel[4 * g4];
-            let b = &carousel[4 * g4 + 1];
-            let cc = &carousel[4 * g4 + 2];
-            let d = &carousel[4 * g4 + 3];
-            for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
-                let mut group = [0u8; 64];
-                for (q, m) in (start..end).zip(slot.iter_mut()) {
-                    group[0..16].copy_from_slice(&a[q].canonical_bytes());
-                    group[16..32].copy_from_slice(&b[q].canonical_bytes());
-                    group[32..48].copy_from_slice(&cc[q].canonical_bytes());
-                    group[48..64].copy_from_slice(&d[q].canonical_bytes());
-                    m.absorb_group(&group);
-                }
-            });
+            if blk {
+                let gi = g4 / (group / 4);
+                let half = (g4 % (group / 4)) * 4; // column offset in the row
+                let cw_blk = &carousel[gi];
+                for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
+                    let mut group = [0u8; 64];
+                    for (q, m) in (start..end).zip(slot.iter_mut()) {
+                        let row = &cw_blk[q * group + half..q * group + half + 4];
+                        group[0..16].copy_from_slice(&row[0].canonical_bytes());
+                        group[16..32].copy_from_slice(&row[1].canonical_bytes());
+                        group[32..48].copy_from_slice(&row[2].canonical_bytes());
+                        group[48..64].copy_from_slice(&row[3].canonical_bytes());
+                        m.absorb_group(&group);
+                    }
+                });
+            } else {
+                let a = &carousel[4 * g4];
+                let b = &carousel[4 * g4 + 1];
+                let cc = &carousel[4 * g4 + 2];
+                let d = &carousel[4 * g4 + 3];
+                for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
+                    let mut group = [0u8; 64];
+                    for (q, m) in (start..end).zip(slot.iter_mut()) {
+                        group[0..16].copy_from_slice(&a[q].canonical_bytes());
+                        group[16..32].copy_from_slice(&b[q].canonical_bytes());
+                        group[32..48].copy_from_slice(&cc[q].canonical_bytes());
+                        group[48..64].copy_from_slice(&d[q].canonical_bytes());
+                        m.absorb_group(&group);
+                    }
+                });
+            }
         }
         abs_us = abs_us.saturating_add(t_abs.elapsed().as_micros() as u64);
         batch_round_mark(&pt0, &format!("enc:stream-w{wv}"));
@@ -1127,7 +1286,9 @@ mod tests {
 
     #[test]
     fn commit_deterministic_across_thread_counts() {
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut s = 4u64;
         let (mu, nu) = (4u32, 4u32);
         let T: Vec<K> = (0..(1 << (mu + nu))).map(|_| rand_k(&mut s)).collect();
@@ -1183,8 +1344,12 @@ mod tests {
 
     #[test]
     fn params_validation() {
-        assert!(LigeritoParams::new(vec![(4, 3), (2, 2)], 4).validate().is_ok());
-        assert!(LigeritoParams::new(vec![(4, 3), (3, 2)], 4).validate().is_err());
+        assert!(LigeritoParams::new(vec![(4, 3), (2, 2)], 4)
+            .validate()
+            .is_ok());
+        assert!(LigeritoParams::new(vec![(4, 3), (3, 2)], 4)
+            .validate()
+            .is_err());
         assert!(LigeritoParams::new(vec![], 4).validate().is_err());
         assert!(LigeritoParams::new(vec![(4, 3)], 0).validate().is_err());
         let mut p = LigeritoParams::new(vec![(4, 3)], 4);
@@ -1225,8 +1390,14 @@ mod tests {
                     .iter()
                     .flat_map(|k| k.canonical_bytes().to_vec())
                     .collect();
-                assert!(verify_row(&m0.root(), q, &rb, &o0[t].1), "verify {q} at ({mu},{nu})");
-                assert!(verify_row(&m1.root(), q, &rb, &o1[t].1), "stream verify {q}");
+                assert!(
+                    verify_row(&m0.root(), q, &rb, &o0[t].1),
+                    "verify {q} at ({mu},{nu})"
+                );
+                assert!(
+                    verify_row(&m1.root(), q, &rb, &o1[t].1),
+                    "stream verify {q}"
+                );
             }
         }
     }

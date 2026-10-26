@@ -274,9 +274,17 @@ pub fn prove_read(
 ) -> IdentityProof {
     let (a, n) = (trace.a, trace.n);
     let vs = trace.compressed_history(r_o);
-    let mut fs = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     fs.extend(comp_factors(comps, a, n, 0));
-    fs.push(Factor::Table(TableFactor::span(comps.len(), 0, vs.len().trailing_zeros() as usize, vs)));
+    fs.push(Factor::Table(TableFactor::span(
+        comps.len(),
+        0,
+        vs.len().trailing_zeros() as usize,
+        vs,
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: value,
@@ -296,11 +304,24 @@ pub fn verify_read(
     proof: &IdentityProof,
     challenges: &mut dyn ChallengeSource,
 ) -> Result<(), &'static str> {
-    let mut fs = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize, vec![0u128; 1 << (a + n)])));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize,
+            vec![0u128; 1 << (a + n)],
+        )));
     }
-    fs.push(Factor::Table(TableFactor::span(d, 0, vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize, vec![0u128; 1 << (a + n)])));
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        0,
+        vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize,
+        vec![0u128; 1 << (a + n)],
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: value,
@@ -327,12 +348,28 @@ pub fn prove_write(
     let vw = trace.compressed_history(r_o);
     let incw = trace.compressed_incs(r_o);
     let mut cf = comp_factors(comps, a, n, 0);
-    let mut fs1: Vec<Factor> = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut fs1: Vec<Factor> = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     fs1.append(&mut cf.clone());
-    fs1.push(Factor::Table(TableFactor::span(comps.len(), 0, vw.clone().len().trailing_zeros() as usize, vw.clone())));
-    let mut fs2: Vec<Factor> = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    fs1.push(Factor::Table(TableFactor::span(
+        comps.len(),
+        0,
+        vw.clone().len().trailing_zeros() as usize,
+        vw.clone(),
+    )));
+    let mut fs2: Vec<Factor> = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     fs2.append(&mut cf);
-    fs2.push(Factor::Table(TableFactor::span(comps.len() + 1, a, incw.len().trailing_zeros() as usize, incw)));
+    fs2.push(Factor::Table(TableFactor::span(
+        comps.len() + 1,
+        a,
+        incw.len().trailing_zeros() as usize,
+        incw,
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: value,
@@ -352,16 +389,42 @@ pub fn verify_write(
     challenges: &mut dyn ChallengeSource,
 ) -> Result<(), &'static str> {
     let ph = vec![0u128; 1 << (a + n)];
-    let mut fs1: Vec<Factor> = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut fs1: Vec<Factor> = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     for i in 0..d {
-        fs1.push(Factor::Table(TableFactor::span(i, 0, ph.clone().len().trailing_zeros() as usize, ph.clone())));
+        fs1.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            ph.clone().len().trailing_zeros() as usize,
+            ph.clone(),
+        )));
     }
-    fs1.push(Factor::Table(TableFactor::span(d, 0, ph.clone().len().trailing_zeros() as usize, ph.clone())));
-    let mut fs2: Vec<Factor> = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    fs1.push(Factor::Table(TableFactor::span(
+        d,
+        0,
+        ph.clone().len().trailing_zeros() as usize,
+        ph.clone(),
+    )));
+    let mut fs2: Vec<Factor> = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     for i in 0..d {
-        fs2.push(Factor::Table(TableFactor::span(i, 0, ph.clone().len().trailing_zeros() as usize, ph.clone())));
+        fs2.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            ph.clone().len().trailing_zeros() as usize,
+            ph.clone(),
+        )));
     }
-    fs2.push(Factor::Table(TableFactor::span(d + 1, a, vec![0u128; 1 << n].len().trailing_zeros() as usize, vec![0u128; 1 << n])));
+    fs2.push(Factor::Table(TableFactor::span(
+        d + 1,
+        a,
+        vec![0u128; 1 << n].len().trailing_zeros() as usize,
+        vec![0u128; 1 << n],
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: value,
@@ -397,10 +460,23 @@ pub fn prove_val(
         g[u] = lt_mle(&bits, r_j);
     }
     let incw = trace.compressed_incs(r_o);
-    let mut fs = vec![Factor::Eq { tau: r_k.to_vec(), first_var: 0 }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_k.to_vec(),
+        first_var: 0,
+    }];
     fs.extend(comp_factors(comps, a, n, 0));
-    fs.push(Factor::Table(TableFactor::span(comps.len(), a, g.len().trailing_zeros() as usize, g)));
-    fs.push(Factor::Table(TableFactor::span(comps.len() + 1, a, incw.len().trailing_zeros() as usize, incw)));
+    fs.push(Factor::Table(TableFactor::span(
+        comps.len(),
+        a,
+        g.len().trailing_zeros() as usize,
+        g,
+    )));
+    fs.push(Factor::Table(TableFactor::span(
+        comps.len() + 1,
+        a,
+        incw.len().trailing_zeros() as usize,
+        incw,
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: add(value, m0_eval),
@@ -422,12 +498,30 @@ pub fn verify_val(
     challenges: &mut dyn ChallengeSource,
 ) -> Result<(), &'static str> {
     let ph = vec![0u128; 1 << (a + n)];
-    let mut fs = vec![Factor::Eq { tau: r_k.to_vec(), first_var: 0 }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_k.to_vec(),
+        first_var: 0,
+    }];
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, ph.clone().len().trailing_zeros() as usize, ph.clone())));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            ph.clone().len().trailing_zeros() as usize,
+            ph.clone(),
+        )));
     }
-    fs.push(Factor::Table(TableFactor::span(d, a, vec![0u128; 1 << n].len().trailing_zeros() as usize, vec![0u128; 1 << n])));
-    fs.push(Factor::Table(TableFactor::span(d + 1, a, vec![0u128; 1 << n].len().trailing_zeros() as usize, vec![0u128; 1 << n])));
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        a,
+        vec![0u128; 1 << n].len().trailing_zeros() as usize,
+        vec![0u128; 1 << n],
+    )));
+    fs.push(Factor::Table(TableFactor::span(
+        d + 1,
+        a,
+        vec![0u128; 1 << n].len().trailing_zeros() as usize,
+        vec![0u128; 1 << n],
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim: add(value, m0_eval),
@@ -504,16 +598,27 @@ mod tests {
     pub(crate) fn synth_trace(a: usize, n: usize, p: usize, seed: u64) -> TwistTrace {
         let mut s = seed;
         let mut nxt = || {
-            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            s = s
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             (s >> 33) as usize
         };
-        let m0: Vec<u64> = (0..(1usize << a)).map(|i| (nxt() as u64) ^ (i as u64) << 32).collect();
+        let m0: Vec<u64> = (0..(1usize << a))
+            .map(|i| (nxt() as u64) ^ (i as u64) << 32)
+            .collect();
         let read_addrs: Vec<Vec<usize>> = (0..p)
             .map(|_| (0..(1usize << n)).map(|_| nxt() % (1usize << a)).collect())
             .collect();
         let write_addrs: Vec<usize> = (0..(1usize << n)).map(|_| nxt() % (1usize << a)).collect();
         let incs: Vec<u64> = (0..(1usize << n)).map(|_| (nxt() as u64)).collect();
-        TwistTrace { n, a, read_addrs, write_addrs, incs, m0 }
+        TwistTrace {
+            n,
+            a,
+            read_addrs,
+            write_addrs,
+            incs,
+            m0,
+        }
     }
 
     #[test]
@@ -525,7 +630,9 @@ mod tests {
         let wts = word_weights(&r_o);
         let mut want: K = 0;
         for k in 0..REG_CELLS {
-            let sel: Vec<K> = (0..REG_ADDR_BITS).map(|i| K::from(((k >> i) & 1) as u8)).collect();
+            let sel: Vec<K> = (0..REG_ADDR_BITS)
+                .map(|i| K::from(((k >> i) & 1) as u8))
+                .collect();
             let e = eq(&r_k, &sel);
             let word = if k == REG_SP_INDEX { REG_SP_WORD } else { 0 };
             let mut cw: K = 0;
@@ -543,7 +650,9 @@ mod tests {
     fn zero_tail_matches_full_table_mle() {
         let mut ch = RngSource::new(2);
         let a = 6;
-        let words: Vec<u64> = (0..(1 << 4)).map(|i| (i as u64) * 0x0102_0304_0506_0708).collect();
+        let words: Vec<u64> = (0..(1 << 4))
+            .map(|i| (i as u64) * 0x0102_0304_0506_0708)
+            .collect();
         let r_k: Vec<K> = (0..a).map(|_| ch.challenge_field()).collect();
         // full-table MLE with the packing basis (coefficient 1 per bit):
         // Σ_k eq(r_k,k)·pack(word_k), word_k = words[k] if k < 16 else 0
@@ -584,14 +693,39 @@ mod tests {
                 rv[j] = cw;
             }
             let value = eval_mle(&rv, &r_j);
-            let proof = prove_read(&trace, &read_comps[s], &r_o, &r_j, value, &mut RngSource::new(100 + s as u64));
-            verify_read(d, a, n, &r_j, value, &proof, &mut RngSource::new(100 + s as u64))
-                .expect("I2 verifies");
-            check_twist_claims(&trace, &read_comps[s], &r_o, &r_j, false, &proof).expect("I2 claims ok");
+            let proof = prove_read(
+                &trace,
+                &read_comps[s],
+                &r_o,
+                &r_j,
+                value,
+                &mut RngSource::new(100 + s as u64),
+            );
+            verify_read(
+                d,
+                a,
+                n,
+                &r_j,
+                value,
+                &proof,
+                &mut RngSource::new(100 + s as u64),
+            )
+            .expect("I2 verifies");
+            check_twist_claims(&trace, &read_comps[s], &r_o, &r_j, false, &proof)
+                .expect("I2 claims ok");
 
             // tamper the claim
             let bad = add(value, 1);
-            assert!(verify_read(d, a, n, &r_j, bad, &proof, &mut RngSource::new(100 + s as u64)).is_err());
+            assert!(verify_read(
+                d,
+                a,
+                n,
+                &r_j,
+                bad,
+                &proof,
+                &mut RngSource::new(100 + s as u64)
+            )
+            .is_err());
         }
 
         // ── I3: claim from the true write-value table.
@@ -609,19 +743,43 @@ mod tests {
                 wv[j] = cw;
             }
             let value = eval_mle(&wv, &r_j);
-            let proof = prove_write(&trace, &write_comps, &r_o, &r_j, value, &mut RngSource::new(200));
+            let proof = prove_write(
+                &trace,
+                &write_comps,
+                &r_o,
+                &r_j,
+                value,
+                &mut RngSource::new(200),
+            );
             verify_write(d, a, n, &r_j, value, &proof, &mut RngSource::new(200))
                 .expect("I3 verifies");
-            check_twist_claims(&trace, &write_comps, &r_o, &r_j, false, &proof).expect("I3 claims ok");
+            check_twist_claims(&trace, &write_comps, &r_o, &r_j, false, &proof)
+                .expect("I3 claims ok");
 
             // tamper the increments: prove with a flipped increment bit — the
             // identity cannot hold for the same claim
             let mut bad = trace.clone();
             bad.incs[3] ^= 1; // flip one increment bit: the aux tamper probe
-            let proof_bad = prove_write(&bad, &write_comps, &r_o, &r_j, value, &mut RngSource::new(201));
+            let proof_bad = prove_write(
+                &bad,
+                &write_comps,
+                &r_o,
+                &r_j,
+                value,
+                &mut RngSource::new(201),
+            );
             // the structural sum-check may pass (self-consistent for `bad`), but
             // the CLAIM value no longer matches: emulate by wrong claim
-            assert!(verify_write(d, a, n, &r_j, add(value, 1), &proof_bad, &mut RngSource::new(201)).is_err());
+            assert!(verify_write(
+                d,
+                a,
+                n,
+                &r_j,
+                add(value, 1),
+                &proof_bad,
+                &mut RngSource::new(201)
+            )
+            .is_err());
             // and the increment claim differs from the honest trace's
             let incw_good = trace.compressed_incs(&r_o);
             let incw_bad = bad.compressed_incs(&r_o);
@@ -675,7 +833,8 @@ mod tests {
                 for k in 0..(1usize << a) {
                     for jj in 0..(1usize << n) {
                         let ek: K = {
-                            let sel: Vec<K> = (0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect();
+                            let sel: Vec<K> =
+                                (0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect();
                             eq(&r_k, &sel)
                         };
                         let mut prod = mul(ek, g[jj]);
@@ -697,7 +856,8 @@ mod tests {
                     }
                     let g: Vec<K> = (0..(1usize << n))
                         .map(|u| {
-                            let bits: Vec<K> = (0..n).map(|t| K::from(((u >> t) & 1) as u8)).collect();
+                            let bits: Vec<K> =
+                                (0..n).map(|t| K::from(((u >> t) & 1) as u8)).collect();
                             lt_mle(&bits, &r_j)
                         })
                         .collect();
@@ -716,11 +876,42 @@ mod tests {
                 }
                 assert_eq!(sum, value, "I1 identity brute-force mismatch");
             }
-            let proof = prove_val(&trace, &write_comps, &r_k, &r_o, &r_j, value, m0v, &mut RngSource::new(300));
-            verify_val(d, a, n, &r_k, &r_j, value, m0v, &proof, &mut RngSource::new(300))
-                .expect("I1 verifies");
-            check_twist_claims(&trace, &write_comps, &r_o, &r_j, true, &proof).expect("I1 claims ok");
-            assert!(verify_val(d, a, n, &r_k, &r_j, add(value, 1), m0v, &proof, &mut RngSource::new(300)).is_err());
+            let proof = prove_val(
+                &trace,
+                &write_comps,
+                &r_k,
+                &r_o,
+                &r_j,
+                value,
+                m0v,
+                &mut RngSource::new(300),
+            );
+            verify_val(
+                d,
+                a,
+                n,
+                &r_k,
+                &r_j,
+                value,
+                m0v,
+                &proof,
+                &mut RngSource::new(300),
+            )
+            .expect("I1 verifies");
+            check_twist_claims(&trace, &write_comps, &r_o, &r_j, true, &proof)
+                .expect("I1 claims ok");
+            assert!(verify_val(
+                d,
+                a,
+                n,
+                &r_k,
+                &r_j,
+                add(value, 1),
+                m0v,
+                &proof,
+                &mut RngSource::new(300)
+            )
+            .is_err());
         }
     }
 }
@@ -762,12 +953,21 @@ mod m2_sweep_tests {
                 rv[j] = cw;
             }
             let value = eval_mle(&rv, &r_j);
-            let proof = prove_read(&trace, &read_comps[0], &r_o, &r_j, value, &mut RngSource::new(1));
+            let proof = prove_read(
+                &trace,
+                &read_comps[0],
+                &r_o,
+                &r_j,
+                value,
+                &mut RngSource::new(1),
+            );
             verify_read(d, a, n, &r_j, value, &proof, &mut RngSource::new(1))
                 .unwrap_or_else(|e| panic!("I2 n={} failed: {}", lg, e));
             check_twist_claims(&trace, &read_comps[0], &r_o, &r_j, false, &proof)
                 .unwrap_or_else(|e| panic!("I2 claims n={} failed: {}", lg, e));
-            assert!(verify_read(d, a, n, &r_j, add(value, 1), &proof, &mut RngSource::new(1)).is_err());
+            assert!(
+                verify_read(d, a, n, &r_j, add(value, 1), &proof, &mut RngSource::new(1)).is_err()
+            );
 
             // I3
             let mut wv = vec![0u128; 1 << n];
@@ -782,7 +982,14 @@ mod m2_sweep_tests {
                 wv[j] = cw;
             }
             let wvalue = eval_mle(&wv, &r_j);
-            let wproof = prove_write(&trace, &write_comps, &r_o, &r_j, wvalue, &mut RngSource::new(2));
+            let wproof = prove_write(
+                &trace,
+                &write_comps,
+                &r_o,
+                &r_j,
+                wvalue,
+                &mut RngSource::new(2),
+            );
             verify_write(d, a, n, &r_j, wvalue, &wproof, &mut RngSource::new(2))
                 .unwrap_or_else(|e| panic!("I3 n={} failed: {}", lg, e));
             check_twist_claims(&trace, &write_comps, &r_o, &r_j, false, &wproof)
@@ -794,8 +1001,18 @@ mod m2_sweep_tests {
             for idx in 0..(1usize << (a + n)) {
                 let k = idx & ((1 << a) - 1);
                 let j = idx >> a;
-                let ek = eq(&r_k, &(0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect::<Vec<K>>());
-                let ej = eq(&r_j, &(0..n).map(|t| K::from(((j >> t) & 1) as u8)).collect::<Vec<K>>());
+                let ek = eq(
+                    &r_k,
+                    &(0..a)
+                        .map(|t| K::from(((k >> t) & 1) as u8))
+                        .collect::<Vec<K>>(),
+                );
+                let ej = eq(
+                    &r_j,
+                    &(0..n)
+                        .map(|t| K::from(((j >> t) & 1) as u8))
+                        .collect::<Vec<K>>(),
+                );
                 vv = add(vv, mul(mul(ek, ej), vs_full[idx]));
             }
             let mut m0v: K = 0;
@@ -809,18 +1026,50 @@ mod m2_sweep_tests {
                 }
                 m0v = add(m0v, mul(eq(&r_k, &sel), cw));
             }
-            let vproof = prove_val(&trace, &write_comps, &r_k, &r_o, &r_j, vv, m0v, &mut RngSource::new(3));
-            verify_val(d, a, n, &r_k, &r_j, vv, m0v, &vproof, &mut RngSource::new(3))
-                .unwrap_or_else(|e| panic!("I1 n={} failed: {}", lg, e));
+            let vproof = prove_val(
+                &trace,
+                &write_comps,
+                &r_k,
+                &r_o,
+                &r_j,
+                vv,
+                m0v,
+                &mut RngSource::new(3),
+            );
+            verify_val(
+                d,
+                a,
+                n,
+                &r_k,
+                &r_j,
+                vv,
+                m0v,
+                &vproof,
+                &mut RngSource::new(3),
+            )
+            .unwrap_or_else(|e| panic!("I1 n={} failed: {}", lg, e));
             check_twist_claims(&trace, &write_comps, &r_o, &r_j, true, &vproof)
                 .unwrap_or_else(|e| panic!("I1 claims n={} failed: {}", lg, e));
-            assert!(verify_val(d, a, n, &r_k, &r_j, add(vv, 1), m0v, &vproof, &mut RngSource::new(3)).is_err());
+            assert!(verify_val(
+                d,
+                a,
+                n,
+                &r_k,
+                &r_j,
+                add(vv, 1),
+                m0v,
+                &vproof,
+                &mut RngSource::new(3)
+            )
+            .is_err());
 
             // aux tamper: flip one component bit → the component claim mismatches
             let mut badcomp = write_comps.clone();
             badcomp[0][5] = add(badcomp[0][5], 1);
-            assert!(check_twist_claims(&trace, &badcomp, &r_o, &r_j, true, &vproof).is_err()
-                || check_twist_claims(&trace, &badcomp, &r_o, &r_j, false, &wproof).is_err());
+            assert!(
+                check_twist_claims(&trace, &badcomp, &r_o, &r_j, true, &vproof).is_err()
+                    || check_twist_claims(&trace, &badcomp, &r_o, &r_j, false, &wproof).is_err()
+            );
         }
     }
 }

@@ -66,9 +66,9 @@
 
 use mfield::tower256::F256;
 use mfield::K;
-use std::mem::MaybeUninit;
 use mhash::{dom, Transcript};
 use mpoly::eq_table256;
+use std::mem::MaybeUninit;
 
 /// log2 of the F128 packing width (the COMMITTED table packs 2^7 bits per K).
 pub const PACK_VARS: usize = 7;
@@ -191,10 +191,7 @@ pub fn pair_view(packed: &[K]) -> Vec<F256> {
     );
     packed
         .chunks_exact(2)
-        .map(|c| F256 {
-            lo: c[0],
-            hi: c[1],
-        })
+        .map(|c| F256 { lo: c[0], hi: c[1] })
         .collect()
 }
 
@@ -472,10 +469,7 @@ pub(crate) fn sumcheck2_prove_bits_a(
     b_next.clear();
     mle_bind_into_spare(b, &mut b_next, r);
     std::mem::swap(b, &mut b_next);
-    crate::commit::batch_rmark(&format!(
-        "sc2:after r0 a={:e}",
-        a.len() as f64
-    ));
+    crate::commit::batch_rmark(&format!("sc2:after r0 a={:e}", a.len() as f64));
     let mut round = 1usize;
     while a.len() > 1 {
         let c = round_poly2(&a, b);
@@ -522,8 +516,7 @@ impl RingSwitchProof {
     /// Canonical serialization: s || rounds || final, 32 canonical LE bytes
     /// (lo||hi) per F256.
     pub fn to_bytes(&self) -> Vec<u8> {
-        let mut out =
-            Vec::with_capacity(F256_PACK_SIZE * 32 + self.rounds.len() * 96 + 32);
+        let mut out = Vec::with_capacity(F256_PACK_SIZE * 32 + self.rounds.len() * 96 + 32);
         for k in &self.s {
             out.extend_from_slice(&k.canonical_bytes());
         }
@@ -559,16 +552,17 @@ impl RingSwitchProof {
         for _ in 0..nrounds {
             let mut c = [F256::ZERO; 3];
             for k in &mut c {
-                *k = F256::from_canonical_bytes(
-                    bytes[pos..pos + 32].try_into().ok()?,
-                );
+                *k = F256::from_canonical_bytes(bytes[pos..pos + 32].try_into().ok()?);
                 pos += 32;
             }
             rounds.push(c);
         }
-        let final_value =
-            F256::from_canonical_bytes(bytes[pos..pos + 32].try_into().ok()?);
-        Some(RingSwitchProof { s, rounds, final_value })
+        let final_value = F256::from_canonical_bytes(bytes[pos..pos + 32].try_into().ok()?);
+        Some(RingSwitchProof {
+            s,
+            rounds,
+            final_value,
+        })
     }
 }
 
@@ -613,7 +607,10 @@ fn s_vector(g_bits: &[u8], r: &[F256]) -> Vec<F256> {
 /// [`s_vector`] over the packed table (128 bits per K).
 fn s_vector_packed(g: &[K], r: &[F256]) -> Vec<F256> {
     let l = r.len();
-    assert!(l >= F256_PACK_VARS, "nothing to fold below the packing variables");
+    assert!(
+        l >= F256_PACK_VARS,
+        "nothing to fold below the packing variables"
+    );
     if l == F256_PACK_VARS {
         return lift_bits256(&unpack_bits(&g[..2]));
     }
@@ -850,7 +847,10 @@ fn sumcheck2_ringswitch(
                     acc.1 ^= s.hi.0;
                 }
             }
-            F256 { lo: K(acc.0), hi: K(acc.1) }
+            F256 {
+                lo: K(acc.0),
+                hi: K(acc.1),
+            }
         };
         let eval_b = |x: usize| -> F256 {
             let base = x << r;
@@ -862,7 +862,10 @@ fn sumcheck2_ringswitch(
                     acc.1 ^= s.hi.0;
                 }
             }
-            F256 { lo: K(acc.0), hi: K(acc.1) }
+            F256 {
+                lo: K(acc.0),
+                hi: K(acc.1),
+            }
         };
         let _ = rem;
         // round message over pairs (2x, 2x+1)
@@ -921,7 +924,10 @@ fn sumcheck2_ringswitch(
                             let mut vb = (0u128, 0u128);
                             for (p, &w) in eqk.iter().enumerate() {
                                 if w != F256::ZERO {
-                                    let s1 = w.mul(F256 { lo: g[2 * (base | p)], hi: g[2 * (base | p) + 1] });
+                                    let s1 = w.mul(F256 {
+                                        lo: g[2 * (base | p)],
+                                        hi: g[2 * (base | p) + 1],
+                                    });
                                     va.0 ^= s1.lo.0;
                                     va.1 ^= s1.hi.0;
                                     let ew = if hi.len() == 1 {
@@ -939,8 +945,14 @@ fn sumcheck2_ringswitch(
                                     vb.1 ^= s2.hi.0;
                                 }
                             }
-                            *sa = F256 { lo: K(va.0), hi: K(va.1) };
-                            *sb = F256 { lo: K(vb.0), hi: K(vb.1) };
+                            *sa = F256 {
+                                lo: K(va.0),
+                                hi: K(va.1),
+                            };
+                            *sb = F256 {
+                                lo: K(vb.0),
+                                hi: K(vb.1),
+                            };
                         }
                     }));
                 }
@@ -1150,8 +1162,14 @@ pub fn a_rows_naive(rho: &[F256], r_high: &[F256]) -> Vec<F256> {
 /// soundness term is incurred (the identity is exact).
 pub fn pair_fold_claim(rho: &[F256], vstar: F256) -> (Vec<F256>, F256) {
     let mu_inv = mfield::tower256::MU.inv();
-    let c_sel = F256 { lo: K(1), hi: mu_inv };
-    let alpha_sel = F256 { lo: K(0), hi: mu_inv };
+    let c_sel = F256 {
+        lo: K(1),
+        hi: mu_inv,
+    };
+    let alpha_sel = F256 {
+        lo: K(0),
+        hi: mu_inv,
+    };
     let mut pt = Vec::with_capacity(rho.len() + 1);
     pt.push(c_sel);
     pt.extend_from_slice(rho);
@@ -1199,7 +1217,11 @@ pub fn prove_ringswitch_packed(
     let v = v;
     let l = r.len();
     assert!(l >= F256_PACK_VARS + 1, "ringswitch needs l >= 9 (l' >= 1)");
-    assert_eq!(g.len(), 1usize << (l - 7), "packed table length must be 2^(l-7)");
+    assert_eq!(
+        g.len(),
+        1usize << (l - 7),
+        "packed table length must be 2^(l-7)"
+    );
     let lp = l - F256_PACK_VARS;
 
     let s = s_vector_packed(g, r);
@@ -1232,7 +1254,11 @@ pub fn prove_ringswitch_packed(
     transcript.absorb_field256(dom::PCS, final_value);
 
     LAST_EVAL.with(|c| *c.borrow_mut() = Some(pair_fold_claim(&rho, final_value)));
-    RingSwitchProof { s, rounds, final_value }
+    RingSwitchProof {
+        s,
+        rounds,
+        final_value,
+    }
 }
 
 /// Prover side that also returns the terminal evaluation claim (r_eval,
@@ -1246,7 +1272,9 @@ pub fn prove_ringswitch_with_eval(
     v: F256,
 ) -> (RingSwitchProof, Vec<F256>, F256) {
     let proof = prove_ringswitch(transcript, g_bits, r, v);
-    let (pt, val) = LAST_EVAL.with(|c| c.borrow().clone()).expect("eval recorded");
+    let (pt, val) = LAST_EVAL
+        .with(|c| c.borrow().clone())
+        .expect("eval recorded");
     (proof, pt, val)
 }
 
@@ -1258,7 +1286,9 @@ pub fn prove_ringswitch_with_eval_packed(
     v: F256,
 ) -> (RingSwitchProof, Vec<F256>, F256) {
     let proof = prove_ringswitch_packed(transcript, g, r, v);
-    let (pt, val) = LAST_EVAL.with(|c| c.borrow().clone()).expect("eval recorded");
+    let (pt, val) = LAST_EVAL
+        .with(|c| c.borrow().clone())
+        .expect("eval recorded");
     (proof, pt, val)
 }
 
@@ -1421,7 +1451,10 @@ mod tests {
     fn rand_f256(s: &mut u64) -> F256 {
         let lo = splitmix(s) as u128;
         let hi = splitmix(s) as u128;
-        F256 { lo: K(lo), hi: K(hi) }
+        F256 {
+            lo: K(lo),
+            hi: K(hi),
+        }
     }
 
     fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {
@@ -1446,14 +1479,19 @@ mod tests {
         let mut nx = || {
             seed = seed.wrapping_add(0x9E3779B97F4A7C15);
             let z = seed;
-            K(((z ^ (z >> 31)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64 | (z.wrapping_mul(0x94D049BB133111EB) as u128))
+            K(
+                ((z ^ (z >> 31)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64
+                    | (z.wrapping_mul(0x94D049BB133111EB) as u128),
+            )
         };
         let lp = 6usize;
         let l = lp + F256_PACK_VARS;
         let g_bits: Vec<u8> = (0..(1usize << l)).map(|_| (nx().0 & 1) as u8).collect();
         let packed = pack_bits(&g_bits);
         let r_high: Vec<F256> = (0..lp).map(|_| F256 { lo: nx(), hi: nx() }).collect();
-        let alpha: Vec<F256> = (0..F256_PACK_SIZE).map(|_| F256 { lo: nx(), hi: nx() }).collect();
+        let alpha: Vec<F256> = (0..F256_PACK_SIZE)
+            .map(|_| F256 { lo: nx(), hi: nx() })
+            .collect();
         // materialized reference
         let pg = pair_view(&packed);
         let gtab = g_table(&alpha, &r_high);
@@ -1462,9 +1500,16 @@ mod tests {
         let (lo, hi, tf) = eq_fac(&r_high);
         let lo_mask = lo.len() - 1;
         let lut = g_lut(&alpha);
-        let pg_at = |w: usize| F256 { lo: packed[2 * w], hi: packed[2 * w + 1] };
+        let pg_at = |w: usize| F256 {
+            lo: packed[2 * w],
+            hi: packed[2 * w + 1],
+        };
         let gtab_at = |w: usize| -> F256 {
-            let e = if hi.len() == 1 { lo[w & lo_mask] } else { lo[w & lo_mask].mul(hi[w >> tf]) };
+            let e = if hi.len() == 1 {
+                lo[w & lo_mask]
+            } else {
+                lo[w & lo_mask].mul(hi[w >> tf])
+            };
             let bytes = e.canonical_bytes();
             let mut acc = F256::ZERO;
             for (j, bj) in bytes.iter().enumerate() {
@@ -1509,8 +1554,10 @@ mod tests {
         let mut nx = || {
             seed = seed.wrapping_add(0x9E3779B97F4A7C15);
             let z = seed;
-            K(((z ^ (z >> 31)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64
-                | (z ^ (z >> 22)).wrapping_mul(0x94D049BB133111EB) as u128)
+            K(
+                ((z ^ (z >> 31)).wrapping_mul(0xBF58476D1CE4E5B9) as u128) << 64
+                    | (z ^ (z >> 22)).wrapping_mul(0x94D049BB133111EB) as u128,
+            )
         };
         for lp in [6usize, 9, 12] {
             let l = lp + F256_PACK_VARS;
@@ -1547,9 +1594,7 @@ mod tests {
         for &l in &[10usize, 12, 14] {
             let lp = l - F256_PACK_VARS;
             for inst in 0..50u64 {
-                let mut s = (l as u64).wrapping_mul(100_003)
-                    ^ inst.wrapping_mul(7919)
-                    ^ 0x5eed;
+                let mut s = (l as u64).wrapping_mul(100_003) ^ inst.wrapping_mul(7919) ^ 0x5eed;
                 let g_bits = rand_bits(&mut s, 1usize << l);
                 let r: Vec<F256> = (0..l).map(|_| rand_f256(&mut s)).collect();
                 let v = mle_eval256(&bits_as_k(&g_bits), &r);
@@ -1653,7 +1698,10 @@ mod tests {
         let mut tp = Transcript::new("ringswitch-test");
         let proof = prove_ringswitch(&mut tp, &g_bits, &r, v);
         let bytes = proof.to_bytes();
-        assert_eq!(bytes.len(), F256_PACK_SIZE * 32 + (l - F256_PACK_VARS) * 96 + 32);
+        assert_eq!(
+            bytes.len(),
+            F256_PACK_SIZE * 32 + (l - F256_PACK_VARS) * 96 + 32
+        );
 
         // tamper v directly
         let mut tv = Transcript::new("ringswitch-test");

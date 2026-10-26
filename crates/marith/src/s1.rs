@@ -83,7 +83,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         cfg.has_jal,
     );
     let mut reg = ConstraintRegistry::new();
-    let mut b = B1 { reg: &mut reg, rows: Vec::new(), next: Vec::new(), one: zc.one, x0: zc.x0 };
+    let mut b = B1 {
+        reg: &mut reg,
+        rows: Vec::new(),
+        next: Vec::new(),
+        one: zc.one,
+        x0: zc.x0,
+    };
     let c = cols;
     let one = zc.one;
     let a_rom = c.a_rom;
@@ -107,7 +113,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     for i in 0..64u32 {
         let (ai, bi) = (c.a(ab::A, i), c.a(ab::B, i));
         let cin_i = c.carry_in(i);
-        b.prod("adder.maj_ab", "M1_i = A_i·B_i", vec![ai], vec![bi], c.a(ab::M1, i));
+        b.prod(
+            "adder.maj_ab",
+            "M1_i = A_i·B_i",
+            vec![ai],
+            vec![bi],
+            c.a(ab::M1, i),
+        );
         b.prod(
             "adder.maj_c",
             "MACT_i = c_i·(A_i⊕B_i)",
@@ -158,7 +170,12 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         b.prod("opoh.n0", "n0 = l0·l1", l0, l1, t0);
         b.prod("opoh.n1", "n1 = n0·l2", vec![t0], l2, t1);
         b.prod("opoh.n2", "eq4 = n1·l3", vec![t1], l3, t2);
-        b.lin("opoh.root", "OPOH[k] = eq4(op,k)", vec![t2], vec![c.a(ab::OPOH, k)]);
+        b.lin(
+            "opoh.root",
+            "OPOH[k] = eq4(op,k)",
+            vec![t2],
+            vec![c.a(ab::OPOH, k)],
+        );
     }
     // CONDOH (3-bit cond), gated by class[BRANCH].
     for k in 0..8u32 {
@@ -249,9 +266,21 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     // WEO / RS2Z eq0 trees (leaves 1⊕bit over 5 bits; 4 nodes).
     {
         let rd = [c.frd(0), c.frd(1), c.frd(2), c.frd(3), c.frd(4)];
-        eq0_tree(&mut b, "weo.node", "eq5(rd,0) prefix-AND node", &rd, c.a(ab::WEO, 0));
+        eq0_tree(
+            &mut b,
+            "weo.node",
+            "eq5(rd,0) prefix-AND node",
+            &rd,
+            c.a(ab::WEO, 0),
+        );
         let rs2 = [c.frs2(0), c.frs2(1), c.frs2(2), c.frs2(3), c.frs2(4)];
-        eq0_tree(&mut b, "rs2z.node", "eq5(rs2,0) prefix-AND node", &rs2, c.a(ab::RS2Z, 0));
+        eq0_tree(
+            &mut b,
+            "rs2z.node",
+            "eq5(rs2,0) prefix-AND node",
+            &rs2,
+            c.a(ab::RS2Z, 0),
+        );
     }
     b.prod(
         "rs2zg",
@@ -268,10 +297,21 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         b.prod("eq12.n0", "n0 = l0·l1", leaf(0), leaf(1), prev);
         for k in 1..63u32 {
             let nk = c.a(ab::EQ12, k);
-            b.prod("eq12.nk", "n_k = n_{k-1}·l_{k+1}", vec![prev], leaf(k + 1), nk);
+            b.prod(
+                "eq12.nk",
+                "n_k = n_{k-1}·l_{k+1}",
+                vec![prev],
+                leaf(k + 1),
+                nk,
+            );
             prev = nk;
         }
-        b.lin("eq12.root", "flags.EQ = eq(rs1v,rs2v)", vec![prev], vec![c.fl(flags_bits::EQ)]);
+        b.lin(
+            "eq12.root",
+            "flags.EQ = eq(rs1v,rs2v)",
+            vec![prev],
+            vec![c.fl(flags_bits::EQ)],
+        );
     }
     {
         let leaf = |i: u32| vec![one, c.rs2v as u32 + i];
@@ -279,7 +319,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         b.prod("eq2z.n0", "n0 = l0·l1", leaf(0), leaf(1), prev);
         for k in 1..63u32 {
             let nk = c.a(ab::EQ2Z, k);
-            b.prod("eq2z.nk", "n_k = n_{k-1}·l_{k+1}", vec![prev], leaf(k + 1), nk);
+            b.prod(
+                "eq2z.nk",
+                "n_k = n_{k-1}·l_{k+1}",
+                vec![prev],
+                leaf(k + 1),
+                nk,
+            );
             prev = nk;
         }
     }
@@ -340,7 +386,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 } else {
                     // k+j ≥ 8 only for misaligned loads (fault ⇒ unprovable);
                     // pin the product to zero with an empty B side.
-                    b.prod("load.selpt0", "LDSELPT = 0 (misaligned, unprovable)", vec![c.a(ab::LDSEL, k)], vec![], pt);
+                    b.prod(
+                        "load.selpt0",
+                        "LDSELPT = 0 (misaligned, unprovable)",
+                        vec![c.a(ab::LDSEL, k)],
+                        vec![],
+                        pt,
+                    );
                 }
             }
             let mut a = vec![c.a(ab::LSELB, bit)];
@@ -392,7 +444,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         vec![c.a(ab::OPOH, op::ADD), c.a(ab::OPOH, op::SUB)],
         c.a(ab::SELS, 0),
     );
-    let slot_op: [(u32, u32); 5] = [(1, op::XOR), (2, op::OR), (3, op::AND), (4, op::SLT), (5, op::SLTU)];
+    let slot_op: [(u32, u32); 5] = [
+        (1, op::XOR),
+        (2, op::OR),
+        (3, op::AND),
+        (4, op::SLT),
+        (5, op::SLTU),
+    ];
     for (slot, opc) in slot_op {
         b.prod(
             "sel.aluop",
@@ -402,7 +460,12 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             c.a(ab::SELS, slot),
         );
     }
-    b.lin("sel.opw", "SELS[6] = class[OPW]", vec![c.a(ab::SELS, 6), c.fclass(class::OPW)], vec![]);
+    b.lin(
+        "sel.opw",
+        "SELS[6] = class[OPW]",
+        vec![c.a(ab::SELS, 6), c.fclass(class::OPW)],
+        vec![],
+    );
     // PASS select temp in TAKP[6] (spare): then SELS[7] = class[LUI] ⊕ TAKP[6].
     b.prod(
         "sel.pass",
@@ -417,9 +480,19 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         vec![c.a(ab::SELS, 7), c.fclass(class::LUI), c.a(ab::TAKP, 6)],
         vec![],
     );
-    let slot_class: [(u32, u32); 4] = [(8, class::AUIPC), (9, class::LOAD), (10, class::SHIFTI), (11, class::RSEL)];
+    let slot_class: [(u32, u32); 4] = [
+        (8, class::AUIPC),
+        (9, class::LOAD),
+        (10, class::SHIFTI),
+        (11, class::RSEL),
+    ];
     for (slot, cls) in slot_class {
-        b.lin("sel.class", "SELS[s] = class[c]", vec![c.a(ab::SELS, slot), c.fclass(cls)], vec![]);
+        b.lin(
+            "sel.class",
+            "SELS[s] = class[c]",
+            vec![c.a(ab::SELS, slot), c.fclass(cls)],
+            vec![],
+        );
     }
     b.lin(
         "sel.jal",
@@ -460,7 +533,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             (flags_bits::LTU, true),
         ];
         for (k, (fb, neg)) in flags6.iter().enumerate() {
-            let fside = if *neg { vec![one, c.fl(*fb)] } else { vec![c.fl(*fb)] };
+            let fside = if *neg {
+                vec![one, c.fl(*fb)]
+            } else {
+                vec![c.fl(*fb)]
+            };
             b.prod(
                 "takp",
                 "TAKP[k] = CONDOH[k]·condflag_k",
@@ -479,7 +556,10 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             "takj",
             "TAKJ = class[JALR]·(SUBOH[CSEL]+SUBOH[CADD])",
             vec![c.fclass(class::JALR)],
-            vec![c.a(ab::SUBOH, jsubc::COMMIT_SEL), c.a(ab::SUBOH, jsubc::COMMIT_ADD)],
+            vec![
+                c.a(ab::SUBOH, jsubc::COMMIT_SEL),
+                c.a(ab::SUBOH, jsubc::COMMIT_ADD),
+            ],
             c.a(ab::TAKJ, 0),
         );
         b.prod(
@@ -502,7 +582,12 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         for k in 0..8u32 {
             a.push(c.a(ab::TAKP, k));
         }
-        b.lin("taken.bind", "TAKEN = ΣTAKP[0..8) ⊕ TAKJ ⊕ EXIT93 ⊕ class[FAULT]", a, vec![]);
+        b.lin(
+            "taken.bind",
+            "TAKEN = ΣTAKP[0..8) ⊕ TAKJ ⊕ EXIT93 ⊕ class[FAULT]",
+            a,
+            vec![],
+        );
     }
 
     // ---------- ecall ----------
@@ -512,7 +597,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         b.prod("kindz.n0", "n0 = l0·l1", leaf(0), leaf(1), prev);
         for k in 1..56u32 {
             let nk = c.a(ab::KINDZ, k);
-            b.prod("kindz.nk", "n_k = n_{k-1}·l_{k+1}", vec![prev], leaf(k + 1), nk);
+            b.prod(
+                "kindz.nk",
+                "n_k = n_{k-1}·l_{k+1}",
+                vec![prev],
+                leaf(k + 1),
+                nk,
+            );
             prev = nk;
         }
         for (k, val) in [1u32, 2, 3, 93].iter().enumerate() {
@@ -527,7 +618,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             b.prod("kindeq.n0", "n0 = l0·l1", leaf(0), leaf(1), prev);
             for j in 1..6u32 {
                 let nj = c.a(ab::KINDEQ, 6 * k as u32 + j);
-                b.prod("kindeq.nk", "n_j = n_{j-1}·l_{j+1}", vec![prev], leaf(j + 1), nj);
+                b.prod(
+                    "kindeq.nk",
+                    "n_j = n_{j-1}·l_{j+1}",
+                    vec![prev],
+                    leaf(j + 1),
+                    nj,
+                );
                 prev = nj;
             }
             b.prod(
@@ -557,7 +654,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         b.prod("offz.n0", "n0 = l0·l1", leaf(0), leaf(1), prev);
         for k in 1..57u32 {
             let nk = c.a(ab::OFFZ, k);
-            b.prod("offz.nk", "n_k = n_{k-1}·l_{k+1}", vec![prev], leaf(k + 1), nk);
+            b.prod(
+                "offz.nk",
+                "n_k = n_{k-1}·l_{k+1}",
+                vec![prev],
+                leaf(k + 1),
+                nk,
+            );
             prev = nk;
         }
         b.prod(
@@ -585,7 +688,12 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             b.prod("oh32.n1", "n1 = n0·l2", vec![t0], l2, t1);
             b.prod("oh32.n2", "n2 = n1·l3", vec![t1], l3, t2);
             b.prod("oh32.n3", "eq5 = n2·l4", vec![t2], l4, t3);
-            b.lin("oh32.root", "OH32[k] = eq5(off low5,k)", vec![t3], vec![c.a(ab::OH32, k)]);
+            b.lin(
+                "oh32.root",
+                "OH32[k] = eq5(off low5,k)",
+                vec![t3],
+                vec![c.a(ab::OH32, k)],
+            );
             b.prod(
                 "ecall.ohr",
                 "OHR[k] = OFFLO·OH32[k]",
@@ -841,11 +949,21 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 );
             }
         }
-        b.lin("tape.valid", "TAPE.VALID = EOH[WRITE]", vec![c.tape_valid(), emit3], vec![]);
+        b.lin(
+            "tape.valid",
+            "TAPE.VALID = EOH[WRITE]",
+            vec![c.tape_valid(), emit3],
+            vec![],
+        );
     }
 
     // ---------- binds ----------
-    b.lin("bind.valid", "flags.VALID = ROM retire", vec![c.fl(flags_bits::VALID), c.fretire()], vec![]);
+    b.lin(
+        "bind.valid",
+        "flags.VALID = ROM retire",
+        vec![c.fl(flags_bits::VALID), c.fretire()],
+        vec![],
+    );
     b.lin(
         "bind.store_en",
         "flags.STORE_EN = class[STORE]",
@@ -934,7 +1052,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     b.lin(
         "state.out_halted",
         "state_out.halted = halted ⊕ HLATCH",
-        vec![c.fl(flags_bits::HALTED), c.a(ab::HLATCH, 0), c.st_out_halted()],
+        vec![
+            c.fl(flags_bits::HALTED),
+            c.a(ab::HLATCH, 0),
+            c.st_out_halted(),
+        ],
         vec![],
     );
     b.lin(
@@ -944,7 +1066,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         vec![],
     );
     for i in 0..32u32 {
-        let cin_i = if i == 0 { c.fretire() } else { c.a(ab::RCARRY, i - 1) };
+        let cin_i = if i == 0 {
+            c.fretire()
+        } else {
+            c.a(ab::RCARRY, i - 1)
+        };
         b.lin(
             "state.out_retired",
             "state_out.retired_i = retired_i ⊕ c_i",
@@ -985,7 +1111,14 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         );
     }
 
-    S1 { mats: SparseR1cs { rows: b.rows, next_rows: b.next }, reg, one_col: zc.one }
+    S1 {
+        mats: SparseR1cs {
+            rows: b.rows,
+            next_rows: b.next,
+        },
+        reg,
+        one_col: zc.one,
+    }
 }
 
 /// eq0-tree over 5 leaves (1⊕b_i): node k = AND of leaves 0..=k+1.

@@ -1,12 +1,7 @@
 //! Android-specific definitions for linux-like values
 
 use crate::prelude::*;
-use crate::{
-    cmsghdr,
-    msghdr,
-    _IOW,
-    _IOWR,
-};
+use crate::{cmsghdr, msghdr, _IOW, _IOWR};
 
 cfg_if! {
     if #[cfg(doc)] {

@@ -3,7 +3,7 @@
 #![cfg(feature = "ctutils")]
 
 use ctutils::{Choice, CtAssign, CtEq, CtSelect};
-use hybrid_array::{Array, typenum::U3};
+use hybrid_array::{typenum::U3, Array};
 
 #[test]
 fn ct_assign() {

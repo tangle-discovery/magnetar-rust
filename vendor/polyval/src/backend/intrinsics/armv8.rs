@@ -21,7 +21,7 @@
 #![allow(unsafe_op_in_unsafe_fn)]
 
 use super::ExpandedKey;
-use crate::{Block, ParBlocks, field_element::FieldElement};
+use crate::{field_element::FieldElement, Block, ParBlocks};
 use core::arch::aarch64::*;
 
 /// P1 polynomial: x^63 + x^62 + x^57 = 0xC200000000000000

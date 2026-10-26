@@ -21,8 +21,8 @@
 //! cannot execute PMULL).
 
 use core::arch::aarch64::{
-    vcombine_u64, vcreate_u64, veorq_u64, vreinterpretq_p128_u64, vreinterpretq_p64_u64,
-    vreinterpretq_u64_p128, vmull_high_p64, vmull_p64,
+    vcombine_u64, vcreate_u64, veorq_u64, vmull_high_p64, vmull_p64, vreinterpretq_p128_u64,
+    vreinterpretq_p64_u64, vreinterpretq_u64_p128,
 };
 
 /// 64x64 -> 128 carry-less product via one PMULL (FEAT_PMULL); the analogue
@@ -49,7 +49,7 @@ pub(super) unsafe fn clmul_128x128(a0: u64, a1: u64, b0: u64, b1: u64) -> (u128,
     let zb = vcombine_u64(vcreate_u64(b0), vcreate_u64(b1));
     let p0: u128 = vmull_p64(a0, b0); // low x low    (imm 0x00 analogue)
     let ph: u128 = vmull_high_p64(vreinterpretq_p64_u64(za), vreinterpretq_p64_u64(zb)); // high x high (0x11)
-    // Cross terms (imm 0x01 / 0x10 analogues), XORed in the vector domain.
+                                                                                         // Cross terms (imm 0x01 / 0x10 analogues), XORed in the vector domain.
     let m01: u128 = vmull_p64(a0, b1);
     let m10: u128 = vmull_p64(a1, b0);
     let mid: u128 = vreinterpretq_p128_u64(veorq_u64(

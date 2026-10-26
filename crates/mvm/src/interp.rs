@@ -512,7 +512,10 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Slt { rd, rs1, rs2 } => {
-                wr!(rd, ((self.x[rs1 as usize] as i64) < (self.x[rs2 as usize] as i64)) as u64);
+                wr!(
+                    rd,
+                    ((self.x[rs1 as usize] as i64) < (self.x[rs2 as usize] as i64)) as u64
+                );
                 self.pc = next4(pc)?;
             }
             Inst::Sltu { rd, rs1, rs2 } => {
@@ -528,7 +531,10 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Sra { rd, rs1, rs2 } => {
-                wr!(rd, ((self.x[rs1 as usize] as i64) >> (self.x[rs2 as usize] & 63)) as u64);
+                wr!(
+                    rd,
+                    ((self.x[rs1 as usize] as i64) >> (self.x[rs2 as usize] & 63)) as u64
+                );
                 self.pc = next4(pc)?;
             }
             Inst::Or { rd, rs1, rs2 } => {
@@ -580,7 +586,8 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Sraw { rd, rs1, rs2 } => {
-                let v = ((self.x[rs1 as usize] as i32) >> (self.x[rs2 as usize] as u32 & 31)) as u32;
+                let v =
+                    ((self.x[rs1 as usize] as i32) >> (self.x[rs2 as usize] as u32 & 31)) as u32;
                 wr!(rd, sext32(v));
                 self.pc = next4(pc)?;
             }
@@ -679,9 +686,15 @@ pub fn run_machine(m: &mut Machine, max_cycles: u64) -> Result<RunEnd, Fault> {
         m.step()?;
     }
     let end = if m.halted {
-        RunEnd::Halted { cycles: m.retired, output: m.output.clone() }
+        RunEnd::Halted {
+            cycles: m.retired,
+            output: m.output.clone(),
+        }
     } else {
-        RunEnd::NotHalted { cycles: m.retired, output: m.output.clone() }
+        RunEnd::NotHalted {
+            cycles: m.retired,
+            output: m.output.clone(),
+        }
     };
     Ok(end)
 }
@@ -716,9 +729,15 @@ pub fn run_traced(
         });
     }
     let end = if m.halted {
-        RunEnd::Halted { cycles: m.retired, output: m.output.clone() }
+        RunEnd::Halted {
+            cycles: m.retired,
+            output: m.output.clone(),
+        }
     } else {
-        RunEnd::NotHalted { cycles: m.retired, output: m.output.clone() }
+        RunEnd::NotHalted {
+            cycles: m.retired,
+            output: m.output.clone(),
+        }
     };
     Ok(end)
 }

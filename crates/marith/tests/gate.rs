@@ -222,25 +222,25 @@ fn gate_fibonacci() {
     // x=(a0,y=a1); loop 5: t=a0+a1; a0=a1; a1=t; a2--; bne; then ecall
     // write-output(3), read-input(2), get-len(1), exit(93).
     let prog = code(&[
-        addi(A7, X0, 93),   // li a7, 93
-        addi(A0, X0, 1),    // x = 1
-        addi(A1, X0, 1),    // y = 1
-        addi(A2, X0, 5),    // count
-        add(T3, A0, A1),    // 4: loop: t = x + y
-        addi(A0, A1, 0),    // x = y
-        addi(A1, T3, 0),    // y = t
-        addi(A2, A2, -1),   // count--
+        addi(A7, X0, 93),       // li a7, 93
+        addi(A0, X0, 1),        // x = 1
+        addi(A1, X0, 1),        // y = 1
+        addi(A2, X0, 5),        // count
+        add(T3, A0, A1),        // 4: loop: t = x + y
+        addi(A0, A1, 0),        // x = y
+        addi(A1, T3, 0),        // y = t
+        addi(A2, A2, -1),       // count--
         b_type(1, -16, A2, X0), // bne a2, x0, loop (to instr 4)
-        addi(A7, X0, 3),    // a7 = 3 (write output)
-        addi(A1, X0, 4),    // a1 = 4 bytes
-        ECALL,              // emit low 4 bytes of a0
-        addi(A7, X0, 2),    // a7 = 2 (read input)
-        ECALL,              // a0 = input word at offset a0
-        addi(A7, X0, 1),    // a7 = 1 (get len)
-        ECALL,              // a0 = 32
-        addi(A7, X0, 93),   // a7 = 93 (exit)
-        addi(A0, X0, 0),    // a0 = 0
-        ECALL,              // halt
+        addi(A7, X0, 3),        // a7 = 3 (write output)
+        addi(A1, X0, 4),        // a1 = 4 bytes
+        ECALL,                  // emit low 4 bytes of a0
+        addi(A7, X0, 2),        // a7 = 2 (read input)
+        ECALL,                  // a0 = input word at offset a0
+        addi(A7, X0, 1),        // a7 = 1 (get len)
+        ECALL,                  // a0 = 32
+        addi(A7, X0, 93),       // a7 = 93 (exit)
+        addi(A0, X0, 0),        // a0 = 0
+        ECALL,                  // halt
     ]);
     let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, prog)]);
     gate("fibonacci", elf);
@@ -250,13 +250,13 @@ fn gate_fibonacci() {
 fn gate_hot_cell_increment() {
     let prog = code(&[
         addi(A7, X0, 93),
-        u_type(0x37, 2, T0),  // lui t0, 0x2 → 0x2000
+        u_type(0x37, 2, T0),        // lui t0, 0x2 → 0x2000
         i_type(0x03, 3, 0, T1, T0), // ld t1, 0(t0)
         addi(T2, X0, 5),
-        addi(T1, T1, 1),      // 5: loop
+        addi(T1, T1, 1), // 5: loop
         addi(T2, T2, -1),
-        b_type(1, -8, T2, X0),  // bne t2, x0 → instr 5
-        s_type(3, 0, T0, T1), // sd t1, 0(t0)
+        b_type(1, -8, T2, X0), // bne t2, x0 → instr 5
+        s_type(3, 0, T0, T1),  // sd t1, 0(t0)
         addi(A0, X0, 0),
         ECALL,
     ]);
@@ -272,15 +272,15 @@ fn gate_hot_cell_increment() {
 fn gate_stream_copy() {
     let prog = code(&[
         addi(A7, X0, 93),
-        u_type(0x37, 2, T0),  // lui t0, 0x2 (src 0x2000)
-        u_type(0x37, 3, T1),  // lui t1, 0x3 (dst 0x3000)
+        u_type(0x37, 2, T0), // lui t0, 0x2 (src 0x2000)
+        u_type(0x37, 3, T1), // lui t1, 0x3 (dst 0x3000)
         addi(T2, X0, 4),
         i_type(0x03, 3, 0, T3, T0), // 5: ld t3, 0(t0)
         s_type(3, 0, T1, T3),       // sd t3, 0(t1)
         addi(T0, T0, 8),
         addi(T1, T1, 8),
         addi(T2, T2, -1),
-        b_type(1, -20, T2, X0),     // bne t2, x0 → instr 5
+        b_type(1, -20, T2, X0), // bne t2, x0 → instr 5
         addi(A0, X0, 0),
         ECALL,
     ]);
@@ -301,14 +301,14 @@ fn gate_stream_copy() {
 fn gate_pointer_chase() {
     let prog = code(&[
         addi(A7, X0, 93),
-        u_type(0x37, 2, T0),        // lui t0, 0x2 (table 0x2000)
-        addi(T1, X0, 2),            // start index
+        u_type(0x37, 2, T0), // lui t0, 0x2 (table 0x2000)
+        addi(T1, X0, 2),     // start index
         addi(T2, X0, 6),
         i_type(0x13, 1, 2, T3, T1), // 5: slli t3, t1, 2
         add(T3, T0, T3),            // t3 = table + idx*4
         i_type(0x03, 2, 0, T1, T3), // lw t1, 0(t3)
         addi(T2, T2, -1),
-        b_type(1, -16, T2, X0),     // bne t2, x0 → instr 4 (slli)
+        b_type(1, -16, T2, X0), // bne t2, x0 → instr 4 (slli)
         addi(A0, X0, 0),
         ECALL,
     ]);
@@ -316,10 +316,7 @@ fn gate_pointer_chase() {
     for e in [3u32, 0, 1, 3] {
         table.extend_from_slice(&e.to_le_bytes());
     }
-    let segs = vec![
-        (0x1000, PF_X | PF_R, prog),
-        (0x2000, PF_R | PF_W, table),
-    ];
+    let segs = vec![(0x1000, PF_X | PF_R, prog), (0x2000, PF_R | PF_W, table)];
     let elf = build_test_elf(0x1000, &segs);
     gate("pointer-chase", elf);
 }
@@ -330,54 +327,51 @@ fn gate_pointer_chase() {
 fn gate_coverage_extra() {
     let prog = code(&[
         addi(A7, X0, 93),
-        u_type(0x37, 2, T0),          // t0 = 0x2000
-        i_type(0x13, 0, -7, T1, X0),  // t1 = -7
-        i_type(0x13, 0, 9, T2, X0),   // t2 = 9
-        r_type(0x33, 0, 0x20, T3, T1, T2),  // sub t3 = t1-t2
-        r_type(0x33, 2, 0, 28, T1, T2),     // xor
-        r_type(0x33, 6, 0, 29, T1, T2),     // or
-        r_type(0x33, 7, 0, 30, T1, T2),     // and
-        r_type(0x33, 2, 0, 31, T1, T2),     // slt
-        r_type(0x33, 3, 0, 31, T1, T2),     // sltu
-        r_type(0x33, 0, 0, 30, 30, T2),     // addw (opw)
-        r_type(0x33, 0, 0x20, 29, 29, T1),  // subw
-        u_type(0x17, 0, RA),           // auipc ra, 0 → ra = pc(0x1020)
-        i_type(0x03, 0, 1, T1, T0),    // lb t1, 1(t0)
-        i_type(0x03, 4, 3, T2, T0),    // lbu t2, 3(t0)
-        i_type(0x03, 1, 2, T3, T0),    // lh t3, 2(t0)
-        s_type(0, 5, T0, T2),          // sb t2, 5(t0)
-        s_type(1, 6, T0, T2),          // sh t2, 6(t0)
-        i_type(0x13, 1, 3, T2, T2),    // slli t2, t2, 3
-        i_type(0x13, 5, 2, T2, T2),    // srli t2, t2, 2
-        i_type(0x13, 5, 0x400, T2, T2),// srai t2, t2, 0 (imm[11:5]=0x20<<5)
-        i_type(0x13, 1, 20, T2, T2),   // slli by 20 (hlo = 0*4+1, j-range)
-        i_type(0x1b, 1, 5, T2, T2),    // slliw t2, t2, 5 (kind 0 + sext32 row)
-        i_type(0x1b, 5, 17, T2, T2),   // srliw t2, t2, 17 (kind 3)
-        i_type(0x1b, 5, 0x400, T2, T2),// sraiw t2, t2, 0 (kind 2 + sext32)
-        r_type(0x33, 1, 0, T2, T2, A1),  // sll t2, t2, a1 (register, rs2≠rd)
-        r_type(0x33, 5, 0, T2, T2, A1),  // srl
+        u_type(0x37, 2, T0),               // t0 = 0x2000
+        i_type(0x13, 0, -7, T1, X0),       // t1 = -7
+        i_type(0x13, 0, 9, T2, X0),        // t2 = 9
+        r_type(0x33, 0, 0x20, T3, T1, T2), // sub t3 = t1-t2
+        r_type(0x33, 2, 0, 28, T1, T2),    // xor
+        r_type(0x33, 6, 0, 29, T1, T2),    // or
+        r_type(0x33, 7, 0, 30, T1, T2),    // and
+        r_type(0x33, 2, 0, 31, T1, T2),    // slt
+        r_type(0x33, 3, 0, 31, T1, T2),    // sltu
+        r_type(0x33, 0, 0, 30, 30, T2),    // addw (opw)
+        r_type(0x33, 0, 0x20, 29, 29, T1), // subw
+        u_type(0x17, 0, RA),               // auipc ra, 0 → ra = pc(0x1020)
+        i_type(0x03, 0, 1, T1, T0),        // lb t1, 1(t0)
+        i_type(0x03, 4, 3, T2, T0),        // lbu t2, 3(t0)
+        i_type(0x03, 1, 2, T3, T0),        // lh t3, 2(t0)
+        s_type(0, 5, T0, T2),              // sb t2, 5(t0)
+        s_type(1, 6, T0, T2),              // sh t2, 6(t0)
+        i_type(0x13, 1, 3, T2, T2),        // slli t2, t2, 3
+        i_type(0x13, 5, 2, T2, T2),        // srli t2, t2, 2
+        i_type(0x13, 5, 0x400, T2, T2),    // srai t2, t2, 0 (imm[11:5]=0x20<<5)
+        i_type(0x13, 1, 20, T2, T2),       // slli by 20 (hlo = 0*4+1, j-range)
+        i_type(0x1b, 1, 5, T2, T2),        // slliw t2, t2, 5 (kind 0 + sext32 row)
+        i_type(0x1b, 5, 17, T2, T2),       // srliw t2, t2, 17 (kind 3)
+        i_type(0x1b, 5, 0x400, T2, T2),    // sraiw t2, t2, 0 (kind 2 + sext32)
+        r_type(0x33, 1, 0, T2, T2, A1),    // sll t2, t2, a1 (register, rs2≠rd)
+        r_type(0x33, 5, 0, T2, T2, A1),    // srl
         r_type(0x33, 5, 0x20, T2, T2, A1), // sra
-        r_type(0x33, 1, 0, T2, T2, A2),   // sllw (register W, kinds 0 + sext32)
-        r_type(0x33, 5, 0, T2, T2, A2),   // srlw (kind 3 + trailing sext32)
-        r_type(0x33, 5, 0x20, T2, T2, A2),// sraw (kind 2 + sext32)
-        r_type(0x33, 1, 0, T2, T2, T2),   // sll t2,t2,t2 (rs2==rd: D4 tmp-port selector)
-        b_type(4, 8, T1, T2),         // blt t1, t2 (taken: -7 < 9) → skip 1
-        addi(T1, X0, 1),              // dead
-        b_type(6, 8, T2, T1),         // bltu t2, t1 (taken: 9 < -7 unsigned) → skip 1
-        addi(T1, X0, 2),              // dead
-        j_type(8, T3),                // jal t3, +2 instrs (skip one; keep ra for the jalr)
-        addi(T1, X0, 99),              // (skipped)
-        addi(T1, X0, 55),              // landed
-        addi(T3, X0, 0),               // ret-ish: jalr x0 via commit-add
-        i_type(0x67, 0, 120, X0, RA),  // jalr x0, ra, 120 → 0x1030+120 = 0x10A8 (ecall block)
+        r_type(0x33, 1, 0, T2, T2, A2),    // sllw (register W, kinds 0 + sext32)
+        r_type(0x33, 5, 0, T2, T2, A2),    // srlw (kind 3 + trailing sext32)
+        r_type(0x33, 5, 0x20, T2, T2, A2), // sraw (kind 2 + sext32)
+        r_type(0x33, 1, 0, T2, T2, T2),    // sll t2,t2,t2 (rs2==rd: D4 tmp-port selector)
+        b_type(4, 8, T1, T2),              // blt t1, t2 (taken: -7 < 9) → skip 1
+        addi(T1, X0, 1),                   // dead
+        b_type(6, 8, T2, T1),              // bltu t2, t1 (taken: 9 < -7 unsigned) → skip 1
+        addi(T1, X0, 2),                   // dead
+        j_type(8, T3),                     // jal t3, +2 instrs (skip one; keep ra for the jalr)
+        addi(T1, X0, 99),                  // (skipped)
+        addi(T1, X0, 55),                  // landed
+        addi(T3, X0, 0),                   // ret-ish: jalr x0 via commit-add
+        i_type(0x67, 0, 120, X0, RA),      // jalr x0, ra, 120 → 0x1030+120 = 0x10A8 (ecall block)
         addi(A0, X0, 0),
         ECALL,
     ]);
     let data = (0x8877u64).to_le_bytes().to_vec();
-    let segs = vec![
-        (0x1000, PF_X | PF_R, prog),
-        (0x2000, PF_R | PF_W, data),
-    ];
+    let segs = vec![(0x1000, PF_X | PF_R, prog), (0x2000, PF_R | PF_W, data)];
     let elf = build_test_elf(0x1000, &segs);
     gate("coverage-extra", elf);
 }
@@ -417,10 +411,10 @@ fn gate_long_loop() {
         addi(A1, X0, 4),
         addi(A0, X0, 0x2a),
         addi(A2, X0, 600),
-        ECALL,               // 4: emit low 4 bytes of a0
-        addi(A0, A0, 1),     // 5
-        addi(A2, A2, -1),    // 6
-        b_type(1, -12, A2, X0),  // 7: bne a2, x0 → 4
+        ECALL,                  // 4: emit low 4 bytes of a0
+        addi(A0, A0, 1),        // 5
+        addi(A2, A2, -1),       // 6
+        b_type(1, -12, A2, X0), // 7: bne a2, x0 → 4
         addi(A7, X0, 93),
         addi(A0, X0, 0),
         ECALL,
@@ -436,10 +430,10 @@ fn gate_long_loop() {
 fn gate_input_read() {
     let prog = code(&[
         addi(A7, X0, 2),
-        addi(A0, X0, 5),   // off = 5 < 32 → real input bytes
-        ECALL,             // a0 = input word at 5
+        addi(A0, X0, 5), // off = 5 < 32 → real input bytes
+        ECALL,           // a0 = input word at 5
         addi(A7, X0, 2),
-        addi(A0, A0, 35),  // off = word+35 ≥ 32 → 0
+        addi(A0, A0, 35), // off = word+35 ≥ 32 → 0
         ECALL,
         addi(A7, X0, 93),
         addi(A0, X0, 0),
@@ -491,7 +485,7 @@ fn gate_detects_tampering() {
             .collect();
         let mut f = 0;
         for (j, z) in zs.iter().enumerate() {
-                for row in &s1.mats.rows {
+            for row in &s1.mats.rows {
                 if check_row::<u8>(row, z, z).is_err() {
                     f += 1;
                 }
@@ -541,11 +535,11 @@ fn gate_scale_16k() {
         addi(A1, X0, 2),
         addi(A0, X0, 1),
         addi(A2, X0, 2000),
-        addi(A2, A2, 1000),        // a2 = 3000
-        ECALL,                     // 5: emit 2 bytes
-        addi(A0, A0, 1),           // 6
-        addi(A2, A2, -1),          // 7
-        b_type(1, -12, A2, X0),    // 8 → 5
+        addi(A2, A2, 1000),     // a2 = 3000
+        ECALL,                  // 5: emit 2 bytes
+        addi(A0, A0, 1),        // 6
+        addi(A2, A2, -1),       // 7
+        b_type(1, -12, A2, X0), // 8 → 5
         addi(A7, X0, 93),
         addi(A0, X0, 0),
         ECALL,
@@ -582,14 +576,18 @@ fn workload_budget(name: &str) -> u64 {
 #[test]
 fn gate_all_15_workloads() {
     // Name kept; the workload set grew past 15 (checkfit-*, verify-scale).
-    let bin = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../guests/bin");
-    let entries = std::fs::read_dir(&bin)
-        .unwrap_or_else(|e| panic!("guests/bin not found at {bin:?}: {e}"));
+    let bin = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../guests/bin");
+    let entries =
+        std::fs::read_dir(&bin).unwrap_or_else(|e| panic!("guests/bin not found at {bin:?}: {e}"));
     let mut elves: Vec<String> = entries
         .filter_map(|e| e.ok())
         .filter(|e| e.path().extension().map(|x| x == "elf").unwrap_or(false))
-        .filter_map(|e| e.path().file_stem().and_then(|s| s.to_str()).map(String::from))
+        .filter_map(|e| {
+            e.path()
+                .file_stem()
+                .and_then(|s| s.to_str())
+                .map(String::from)
+        })
         .collect();
     elves.sort();
     assert!(!elves.is_empty(), "no workload ELFs in {bin:?}");
@@ -608,7 +606,10 @@ fn gate_all_15_workloads() {
         .unwrap();
         let retired = match &end {
             mvm::micro::MicroEnd::Halted { output, .. } => {
-                assert!(!output.is_empty() || name == "lz4-decode", "{name}: expected output");
+                assert!(
+                    !output.is_empty() || name == "lz4-decode",
+                    "{name}: expected output"
+                );
                 records.last().map(|r| r.retired).unwrap_or(0)
             }
             mvm::micro::MicroEnd::NotHalted { .. } => panic!("{name}: not halted"),

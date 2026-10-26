@@ -35,6 +35,9 @@ fn exhaustive_halfword_sweep() {
     // theoretical legal-RV64C space is ~38.5k of 65536 (quadrants 0-2 minus
     // F/D encodings, reserved slots, x0/imm-0 rejects)
     assert!(accepted > 35000, "suspiciously few acceptances: {accepted}");
-    assert!(accepted < 42000, "suspiciously many acceptances: {accepted}");
+    assert!(
+        accepted < 42000,
+        "suspiciously many acceptances: {accepted}"
+    );
     eprintln!("accepted {accepted} of 65536 halfwords");
 }

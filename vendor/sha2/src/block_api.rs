@@ -1,14 +1,14 @@
 use crate::consts;
 use core::fmt;
 use digest::{
-    HashMarker, InvalidOutputSize, Output,
     array::Array,
     block_api::{
         AlgorithmName, Block, BlockSizeUser, Buffer, BufferKindUser, Eager, OutputSizeUser,
         TruncSide, UpdateCore, VariableOutputCore,
     },
     common::hazmat::{DeserializeStateError, SerializableState, SerializedState},
-    typenum::{U32, U40, U64, U80, U128, Unsigned},
+    typenum::{Unsigned, U128, U32, U40, U64, U80},
+    HashMarker, InvalidOutputSize, Output,
 };
 
 pub use crate::{sha256::compress256, sha512::compress512};

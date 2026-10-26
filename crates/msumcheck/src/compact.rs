@@ -84,7 +84,10 @@ const SUP_CAP: usize = 1 << 16;
 pub enum CFactor {
     /// `src` over the factor's own variables (bit k of the src index =
     /// cube variable `pos[k]`, ascending); values pre-embedded to F256.
-    Tab { src: Arc<Vec<F256>>, pos: Vec<usize> },
+    Tab {
+        src: Arc<Vec<F256>>,
+        pos: Vec<usize>,
+    },
     /// 0/1-valued byte source table at ascending cube positions. Folds
     /// lazily: sparse tables stay on a support list, dense ones
     /// materialize F256 only at their first bind (and then only half
@@ -104,14 +107,25 @@ pub enum CFactor {
     /// support is NOT subject to [`SUP_CAP`] (that cap governs support
     /// TRACKING of dense tables only — a directly-sparse factor is a
     /// driver by construction, whatever its size).
-    Sparse8 { sup: Arc<Vec<(u64, F256)>>, pos: Vec<usize> },
+    Sparse8 {
+        sup: Arc<Vec<(u64, F256)>>,
+        pos: Vec<usize>,
+    },
     /// scalar · Π_k (1 + pt[k] + bit_{pos[k]}), coordinates absorbed into
     /// `scalar` as they bind.
-    Eq { pt: Vec<K>, pos: Vec<usize>, scalar: F256 },
+    Eq {
+        pt: Vec<K>,
+        pos: Vec<usize>,
+        scalar: F256,
+    },
     /// offset + Σ_k weights[k] · bit_{pos[k]} (integer value of the
     /// selected cube bits as a field element; the weights are the ORIGINAL
     /// 2^k ranks and survive binds unchanged).
-    Bits { pos: Vec<usize>, weights: Vec<K>, offset: F256 },
+    Bits {
+        pos: Vec<usize>,
+        weights: Vec<K>,
+        offset: F256,
+    },
     /// Constant factor.
     Const { v: F256 },
 }
@@ -141,7 +155,10 @@ impl CFactor {
     /// (copies the bytes; see [`CFactor::tab8s`] to share an existing
     /// byte table without copying).
     pub fn tab8(src: &[u8], pos: Vec<usize>) -> CFactor {
-        CFactor::Tab8 { src: Arc::new(src.to_vec()), pos }
+        CFactor::Tab8 {
+            src: Arc::new(src.to_vec()),
+            pos,
+        }
     }
 
     /// [`CFactor::tab8`] over an already-shared byte table (no copy).
@@ -162,7 +179,10 @@ impl CFactor {
     pub fn sparse8(idx: Vec<u64>, pos: Vec<usize>) -> CFactor {
         let mut sup: Vec<(u64, F256)> = idx.into_iter().map(|i| (i, F256::ONE)).collect();
         sup.sort_unstable_by_key(|(i, _)| *i);
-        CFactor::Sparse8 { sup: Arc::new(sup), pos }
+        CFactor::Sparse8 {
+            sup: Arc::new(sup),
+            pos,
+        }
     }
 
     /// [`CFactor::sparse8`] over an already-shared support list (no copy).
@@ -174,14 +194,22 @@ impl CFactor {
 
     /// eq(pt, ·) over the given ascending cube positions.
     pub fn eq(pt: Vec<K>, pos: Vec<usize>) -> CFactor {
-        CFactor::Eq { pt, pos, scalar: F256::ONE }
+        CFactor::Eq {
+            pt,
+            pos,
+            scalar: F256::ONE,
+        }
     }
 
     /// Integer value of the bits at the given ascending cube positions
     /// (2^k-weighted, k = the bit's rank among `pos`).
     pub fn bits(pos: Vec<usize>) -> CFactor {
         let weights = (0..pos.len()).map(|k| K(1u128 << k)).collect();
-        CFactor::Bits { pos, weights, offset: F256::ZERO }
+        CFactor::Bits {
+            pos,
+            weights,
+            offset: F256::ZERO,
+        }
     }
 
     /// Constant `v`.
@@ -203,7 +231,10 @@ pub struct BitTab {
 
 impl BitTab {
     pub fn zeroed(bits: usize) -> Self {
-        BitTab { words: vec![0u128; bits.div_ceil(128)], bits }
+        BitTab {
+            words: vec![0u128; bits.div_ceil(128)],
+            bits,
+        }
     }
 
     #[inline]
@@ -298,7 +329,11 @@ impl ByteSrc {
 /// materialization (same folds in the same order, pinned by the
 /// compact-vs-materialized engine tests and the byte-identity e2e).
 enum EF {
-    Dense { src: Vec<F256>, pos: Vec<usize>, sup: Option<Vec<(u64, F256)>> },
+    Dense {
+        src: Vec<F256>,
+        pos: Vec<usize>,
+        sup: Option<Vec<(u64, F256)>>,
+    },
     Byte {
         src: ByteSrc,
         pos: Vec<usize>,
@@ -315,10 +350,23 @@ enum EF {
         /// fetch/pc/one-hot tables are contiguous-ascending).
         eager: bool,
     },
-    Sparse { sup: Arc<Vec<(u64, F256)>>, pos: Vec<usize> },
-    Eq { pt: Vec<K>, pos: Vec<usize>, scalar: F256 },
-    Bits { pos: Vec<usize>, weights: Vec<K>, offset: F256 },
-    Const { v: F256 },
+    Sparse {
+        sup: Arc<Vec<(u64, F256)>>,
+        pos: Vec<usize>,
+    },
+    Eq {
+        pt: Vec<K>,
+        pos: Vec<usize>,
+        scalar: F256,
+    },
+    Bits {
+        pos: Vec<usize>,
+        weights: Vec<K>,
+        offset: F256,
+    },
+    Const {
+        v: F256,
+    },
 }
 
 /// Capped materialization size (entries) for the lazy Byte binds.
@@ -332,11 +380,12 @@ fn tab8_mat_cap() -> usize {
             return o;
         }
         *CAP.get_or_init(|| {
-            1usize << std::env::var("MAGNETAR_TAB8_CAP_LOG")
-                .ok()
-                .and_then(|s| s.parse::<usize>().ok())
-                .unwrap_or(24)
-                .min(30)
+            1usize
+                << std::env::var("MAGNETAR_TAB8_CAP_LOG")
+                    .ok()
+                    .and_then(|s| s.parse::<usize>().ok())
+                    .unwrap_or(24)
+                    .min(30)
         })
     })
 }
@@ -406,7 +455,10 @@ fn support_packed(tab: &BitTab, threads: usize) -> Option<Vec<(u64, F256)>> {
             chunks.push(Some(h.join().expect("support scan worker panicked")));
         }
     });
-    let total: usize = chunks.iter().map(|c| c.as_ref().map(|v| v.len()).unwrap_or(SUP_CAP + 1)).sum();
+    let total: usize = chunks
+        .iter()
+        .map(|c| c.as_ref().map(|v| v.len()).unwrap_or(SUP_CAP + 1))
+        .sum();
     if total > SUP_CAP || total > dense_cut {
         return None;
     }
@@ -420,18 +472,44 @@ fn support_packed(tab: &BitTab, threads: usize) -> Option<Vec<(u64, F256)>> {
 impl From<CFactor> for EF {
     fn from(f: CFactor) -> EF {
         match f {
-            CFactor::Tab { src, pos } => EF::Dense { src: (*src).clone(), pos, sup: None },
+            CFactor::Tab { src, pos } => EF::Dense {
+                src: (*src).clone(),
+                pos,
+                sup: None,
+            },
             CFactor::Tab8 { src, pos } => {
                 let eager = !pos.is_sorted();
-                EF::Byte { src: ByteSrc::Flat(src), pos, sup: None, bc: Vec::new(), eqk: vec![F256::ONE], eager }
+                EF::Byte {
+                    src: ByteSrc::Flat(src),
+                    pos,
+                    sup: None,
+                    bc: Vec::new(),
+                    eqk: vec![F256::ONE],
+                    eager,
+                }
             }
             CFactor::Tab8p { src, pos } => {
                 let eager = !pos.is_sorted();
-                EF::Byte { src: ByteSrc::Packed(src), pos, sup: None, bc: Vec::new(), eqk: vec![F256::ONE], eager }
+                EF::Byte {
+                    src: ByteSrc::Packed(src),
+                    pos,
+                    sup: None,
+                    bc: Vec::new(),
+                    eqk: vec![F256::ONE],
+                    eager,
+                }
             }
             CFactor::Sparse8 { sup, pos } => EF::Sparse { sup, pos },
             CFactor::Eq { pt, pos, scalar } => EF::Eq { pt, pos, scalar },
-            CFactor::Bits { pos, weights, offset } => EF::Bits { pos, weights, offset },
+            CFactor::Bits {
+                pos,
+                weights,
+                offset,
+            } => EF::Bits {
+                pos,
+                weights,
+                offset,
+            },
             CFactor::Const { v } => EF::Const { v },
         }
     }
@@ -488,7 +566,10 @@ fn support_bytes(src: &[u8], threads: usize) -> Option<Vec<(u64, F256)>> {
             chunks.push(Some(h.join().expect("support scan worker panicked")));
         }
     });
-    let total: usize = chunks.iter().map(|c| c.as_ref().map(|v| v.len()).unwrap_or(SUP_CAP + 1)).sum();
+    let total: usize = chunks
+        .iter()
+        .map(|c| c.as_ref().map(|v| v.len()).unwrap_or(SUP_CAP + 1))
+        .sum();
     if total > SUP_CAP || total > dense_cut {
         return None;
     }
@@ -706,7 +787,14 @@ impl EF {
                     *sup = fold_dense_inplace(src, p, c, track);
                 }
             }
-            EF::Byte { src, pos, sup, bc, eqk, eager } => {
+            EF::Byte {
+                src,
+                pos,
+                sup,
+                bc,
+                eqk,
+                eager,
+            } => {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     pos.remove(p);
                     // support tracking only exists in the UNBOUND (rank-0)
@@ -744,10 +832,7 @@ impl EF {
                             *eqk = eqk2;
                             let rem = src.len() >> bc.len();
                             if rem != 0 && rem <= tab8_mat_cap() {
-                                rss_mark(&format!(
-                                    "tab8-mat rem={rem} m={}",
-                                    bc.len()
-                                ));
+                                rss_mark(&format!("tab8-mat rem={rem} m={}", bc.len()));
                                 // materialize the bound table by the same
                                 // pattern expansion the lazy eval uses
                                 // (support recomputed lazily from the values)
@@ -762,9 +847,16 @@ impl EF {
                                             v.1 ^= w.hi.0;
                                         }
                                     }
-                                    dst.push(F256 { lo: K(v.0), hi: K(v.1) });
+                                    dst.push(F256 {
+                                        lo: K(v.0),
+                                        hi: K(v.1),
+                                    });
                                 }
-                                *self = EF::Dense { src: dst, pos: pos.clone(), sup: None };
+                                *self = EF::Dense {
+                                    src: dst,
+                                    pos: pos.clone(),
+                                    sup: None,
+                                };
                             }
                         }
                         None => {
@@ -777,7 +869,11 @@ impl EF {
                             for i in 0..n {
                                 if i & step == 0 {
                                     let lo = if src.bit(i) { F256::ONE } else { F256::ZERO };
-                                    let hi = if src.bit(i | step) { F256::ONE } else { F256::ZERO };
+                                    let hi = if src.bit(i | step) {
+                                        F256::ONE
+                                    } else {
+                                        F256::ZERO
+                                    };
                                     let v = lo.add(c.mul(lo.add(hi)));
                                     if let Some(s) = folded_sup.as_mut() {
                                         if !v.is_zero() {
@@ -790,7 +886,11 @@ impl EF {
                                     dst.push(v);
                                 }
                             }
-                            *self = EF::Dense { src: dst, pos: pos.clone(), sup: folded_sup };
+                            *self = EF::Dense {
+                                src: dst,
+                                pos: pos.clone(),
+                                sup: folded_sup,
+                            };
                         }
                     }
                 }
@@ -811,7 +911,11 @@ impl EF {
                     pt.remove(p);
                 }
             }
-            EF::Bits { pos, weights, offset } => {
+            EF::Bits {
+                pos,
+                weights,
+                offset,
+            } => {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     // materialized bind: t0 + c·(t0+t1) with t0+t1 = the
                     // coordinate's ORIGINAL 2^rank weight
@@ -844,7 +948,10 @@ impl EF {
                             v.1 ^= w.hi.0;
                         }
                     }
-                    F256 { lo: K(v.0), hi: K(v.1) }
+                    F256 {
+                        lo: K(v.0),
+                        hi: K(v.1),
+                    }
                 }
             }
             EF::Sparse { sup, .. } => sup
@@ -899,7 +1006,9 @@ impl<'a> FactorView<'a> {
     fn eval(&mut self, e: usize) -> F256 {
         match self.f {
             EF::Dense { src, pos, .. } => src[self.gather(pos, e)],
-            EF::Byte { src, pos, bc, eqk, .. } => {
+            EF::Byte {
+                src, pos, bc, eqk, ..
+            } => {
                 let x = self.gather(pos, e);
                 if bc.is_empty() {
                     if src.bit(x) {
@@ -920,7 +1029,10 @@ impl<'a> FactorView<'a> {
                             v.1 ^= w.hi.0;
                         }
                     }
-                    F256 { lo: K(v.0), hi: K(v.1) }
+                    F256 {
+                        lo: K(v.0),
+                        hi: K(v.1),
+                    }
                 }
             }
             EF::Sparse { sup, pos } => {
@@ -931,7 +1043,11 @@ impl<'a> FactorView<'a> {
                 }
             }
             EF::Eq { .. } => self.eq.as_mut().unwrap().eval(e),
-            EF::Bits { pos, weights, offset } => {
+            EF::Bits {
+                pos,
+                weights,
+                offset,
+            } => {
                 let mut v = *offset;
                 for (k, &p) in pos.iter().enumerate() {
                     if (e >> (p - self.r)) & 1 == 1 {
@@ -1006,7 +1122,15 @@ impl<'a> EqLut<'a> {
             }
             l *= 2;
         }
-        EqLut { scalar: *scalar, lut, low_off, hi, last_hi: usize::MAX, hi_prod: F256::ZERO, _pad: Default::default() }
+        EqLut {
+            scalar: *scalar,
+            lut,
+            low_off,
+            hi,
+            last_hi: usize::MAX,
+            hi_prod: F256::ZERO,
+            _pad: Default::default(),
+        }
     }
 
     #[inline]
@@ -1101,7 +1225,11 @@ pub fn prove_compact_hinted(
     dom: u32,
     threads: usize,
 ) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
-    if products.is_empty() || products.iter().any(|p| p.is_empty() || p.len() > crate::MAX_PRODUCT_FACTORS) {
+    if products.is_empty()
+        || products
+            .iter()
+            .any(|p| p.is_empty() || p.len() > crate::MAX_PRODUCT_FACTORS)
+    {
         return Err(SumcheckError::BadShape);
     }
     if !drivers.is_empty() && drivers.len() != products.len() {
@@ -1171,7 +1299,9 @@ pub fn prove_compact_hinted(
             CFactor::Tab { src, pos } => Some((Arc::as_ptr(src) as usize, src.len(), pos.clone())),
             CFactor::Tab8 { src, pos } => Some((Arc::as_ptr(src) as usize, src.len(), pos.clone())),
             CFactor::Tab8p { src, pos } => Some((Arc::as_ptr(src) as usize, src.bits, pos.clone())),
-            CFactor::Sparse8 { sup, pos } => Some((Arc::as_ptr(sup) as usize, sup.len(), pos.clone())),
+            CFactor::Sparse8 { sup, pos } => {
+                Some((Arc::as_ptr(sup) as usize, sup.len(), pos.clone()))
+            }
             _ => None,
         };
         if let Some(k) = key.as_ref() {
@@ -1193,7 +1323,11 @@ pub fn prove_compact_hinted(
     let mut keys: Vec<(usize, usize, Vec<usize>, usize)> = Vec::new();
     let prods: Vec<Vec<usize>> = products
         .into_iter()
-        .map(|p| p.into_iter().map(|f| pool_add(&mut pool, &mut keys, f)).collect())
+        .map(|p| {
+            p.into_iter()
+                .map(|f| pool_add(&mut pool, &mut keys, f))
+                .collect()
+        })
         .collect();
     // Driver hints: pool indices only (never members of `prods`).
     let hints: Vec<Option<usize>> = if drivers.is_empty() {
@@ -1214,7 +1348,9 @@ pub fn prove_compact_hinted(
             .collect()
     };
     let deg = prods.iter().map(|p| p.len()).max().unwrap_or(0);
-    let tt: Vec<F256> = (0..=deg).map(|t| F256::from_k(K::from_u64(t as u64))).collect();
+    let tt: Vec<F256> = (0..=deg)
+        .map(|t| F256::from_k(K::from_u64(t as u64)))
+        .collect();
     let mut rounds: Vec<Vec<F256>> = Vec::with_capacity(num_vars);
     let nthreads = threads.max(1);
     let round_marks = std::env::var("MAGNETAR_ROUND_TIMING").is_ok();
@@ -1257,7 +1393,9 @@ pub fn prove_compact_hinted(
             let hint = hints.get(pi).copied().flatten();
             for &fi in p.iter().chain(hint.iter()) {
                 let sup_len = match &pool[fi] {
-                    EF::Dense { sup: Some(s), .. } | EF::Byte { sup: Some(s), .. } => s.len() as u64,
+                    EF::Dense { sup: Some(s), .. } | EF::Byte { sup: Some(s), .. } => {
+                        s.len() as u64
+                    }
                     EF::Sparse { sup: s, .. } => s.len() as u64,
                     _ => continue,
                 };
@@ -1339,10 +1477,7 @@ pub fn prove_compact_hinted(
             // already rely on.
             let nfb = 1usize << nfree;
             let total = (proj.len() as u64) * (nfb as u64);
-            let run_item = |sidx: u64,
-                            fb: usize,
-                            views: &mut [FactorView],
-                            ch: &mut [F256]| {
+            let run_item = |sidx: u64, fb: usize, views: &mut [FactorView], ch: &mut [F256]| {
                 let mut base = 0usize;
                 for (k2, &off) in dscat.iter().enumerate() {
                     if (sidx >> k2) & 1 == 1 {
@@ -1530,9 +1665,16 @@ pub(crate) mod ref_engine {
     pub(crate) enum RefFactor {
         /// F256 source table; bit k of the src index = cube variable
         /// `pos[k]` (ascending).
-        Tab { src: Arc<Vec<F256>>, pos: Vec<usize> },
+        Tab {
+            src: Arc<Vec<F256>>,
+            pos: Vec<usize>,
+        },
         /// eq(pt, ·) embedded at ascending cube positions.
-        Eq { pt: Vec<K>, pos: Vec<usize>, scalar: F256 },
+        Eq {
+            pt: Vec<K>,
+            pos: Vec<usize>,
+            scalar: F256,
+        },
     }
 
     impl RefFactor {
@@ -1546,7 +1688,11 @@ pub(crate) mod ref_engine {
 
         /// eq(pt, ·) over the given ascending cube positions.
         pub(crate) fn eq(pt: Vec<K>, pos: Vec<usize>) -> RefFactor {
-            RefFactor::Eq { pt, pos, scalar: F256::ONE }
+            RefFactor::Eq {
+                pt,
+                pos,
+                scalar: F256::ONE,
+            }
         }
 
         /// Naive full-cube materialization onto the K lattice the generic
@@ -1614,7 +1760,10 @@ mod tests {
             K(0x9E3779B97F4A7C15)
         }
         fn challenge_field256(&mut self, _d: u32) -> F256 {
-            F256 { lo: K(0x1234_5678_9abc_def0), hi: K(0x0fed_cba9_8765_4321) }
+            F256 {
+                lo: K(0x1234_5678_9abc_def0),
+                hi: K(0x0fed_cba9_8765_4321),
+            }
         }
     }
 
@@ -1649,7 +1798,10 @@ mod tests {
             }
             fn challenge_field256(&mut self, _d: u32) -> F256 {
                 self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
-                F256 { lo: K(self.0 as u128), hi: K(self.0.rotate_left(32) as u128) }
+                F256 {
+                    lo: K(self.0 as u128),
+                    hi: K(self.0.rotate_left(32) as u128),
+                }
             }
         }
         let mkbytes = |n: usize, salt: u64| -> Arc<Vec<u8>> {
@@ -1723,7 +1875,10 @@ mod tests {
         let mut chal = 0x51u128;
         let mut next = || {
             chal = chal.wrapping_mul(0x9E3779B97F4A7C15).wrapping_add(1);
-            F256 { lo: K(chal), hi: K(chal.rotate_left(17)) }
+            F256 {
+                lo: K(chal),
+                hi: K(chal.rotate_left(17)),
+            }
         };
         // full-table comparison per depth via FactorView eval
         let eval_all = |f: &EF, r: usize| -> Vec<F256> {
@@ -1763,7 +1918,10 @@ mod tests {
             }
             fn challenge_field256(&mut self, _d: u32) -> F256 {
                 self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
-                F256 { lo: K(self.0 as u128), hi: K(self.0.rotate_left(32) as u128) }
+                F256 {
+                    lo: K(self.0 as u128),
+                    hi: K(self.0.rotate_left(32) as u128),
+                }
             }
         }
         let mkbytes = |n: usize, salt: u64| -> Arc<Vec<u8>> {
@@ -1778,8 +1936,12 @@ mod tests {
             let cube = 15usize;
             let lt = 9usize;
             // one-hot support over the low (cube-2) vars, t-ish sized
-            let ohf: Vec<u64> = (0..(1usize << (cube - 7))).map(|u| ((u * 37) % (1usize << (cube - 2))) as u64).collect();
-            let eqpt: Vec<K> = (0..cube).map(|_| K(0x1111_0000_2222_3333 + 7 * cube as u128)).collect();
+            let ohf: Vec<u64> = (0..(1usize << (cube - 7)))
+                .map(|u| ((u * 37) % (1usize << (cube - 2))) as u64)
+                .collect();
+            let eqpt: Vec<K> = (0..cube)
+                .map(|_| K(0x1111_0000_2222_3333 + 7 * cube as u128))
+                .collect();
             let asc_pos: Vec<usize> = (0..cube).collect();
             let products = vec![
                 vec![
@@ -1862,7 +2024,11 @@ mod tests {
                                             let mut v = K::ONE;
                                             for (k, &q) in pos.iter().enumerate() {
                                                 let bit = (g >> k) & 1;
-                                                v = v * if bit == 1 { src[k] } else { K(1u128) + src[k] };
+                                                v = v * if bit == 1 {
+                                                    src[k]
+                                                } else {
+                                                    K(1u128) + src[k]
+                                                };
                                             }
                                             v
                                         })
@@ -1876,7 +2042,9 @@ mod tests {
                     })
                     .collect();
                 let mut ts1 = Ts;
-                let mut b = SumcheckBuilder::try_new(mat.clone()).unwrap().with_threads(1);
+                let mut b = SumcheckBuilder::try_new(mat.clone())
+                    .unwrap()
+                    .with_threads(1);
                 let mut ref_rounds = Vec::new();
                 for _ in 0..cube {
                     let rp = b.round_polynomial();
@@ -1899,10 +2067,15 @@ mod tests {
                             .collect()
                     })
                     .collect();
-                let (rounds, finals) =
-                    prove_compact(compact, cube, &mut ts2, 7, threads).unwrap();
-                assert_eq!(rounds, ref_rounds, "rounds differ (cube={cube}, threads={threads})");
-                assert_eq!(finals, ref_finals, "finals differ (cube={cube}, threads={threads})");
+                let (rounds, finals) = prove_compact(compact, cube, &mut ts2, 7, threads).unwrap();
+                assert_eq!(
+                    rounds, ref_rounds,
+                    "rounds differ (cube={cube}, threads={threads})"
+                );
+                assert_eq!(
+                    finals, ref_finals,
+                    "finals differ (cube={cube}, threads={threads})"
+                );
             }
         }
     }
@@ -1918,7 +2091,9 @@ mod tests {
             let dvars = 7usize; // delta covers vars 0..7 (prefix)
             let mut delta_src = vec![K::ZERO; 1 << dvars];
             let mut ds = 0x1234_5678u64;
-            ds = ds.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            ds = ds
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             let hot = (ds as usize) % (1 << dvars);
             delta_src[hot] = K::ONE;
             // second sparse factor: 3 hot points over vars dvars..dvars+4
@@ -1928,7 +2103,9 @@ mod tests {
             sparse2[9] = K::ONE;
             sparse2[15] = K::from_u64(0x0f0e);
             let dense_pos: Vec<usize> = (dvars + svars..cube).collect();
-            let dense_src: Vec<K> = (0..(1 << dense_pos.len())).map(|_| rand_k(&mut s)).collect();
+            let dense_src: Vec<K> = (0..(1 << dense_pos.len()))
+                .map(|_| rand_k(&mut s))
+                .collect();
             let eq_pt: Vec<K> = (0..cube).map(|_| rand_k(&mut s)).collect();
             let shape = vec![
                 vec![
@@ -1937,7 +2114,10 @@ mod tests {
                     CFactor::tab(sparse2.clone(), (dvars..dvars + svars).collect()),
                     CFactor::tab(dense_src.clone(), dense_pos.clone()),
                 ],
-                vec![CFactor::eq(eq_pt.clone(), (0..cube).collect()), CFactor::cst(K(3u128))],
+                vec![
+                    CFactor::eq(eq_pt.clone(), (0..cube).collect()),
+                    CFactor::cst(K(3u128)),
+                ],
             ];
             // materialized reference
             let mat: Vec<Vec<Vec<K>>> = shape
@@ -2010,7 +2190,9 @@ mod tests {
             // one random pc per u — exactly the OHF witness shape
             let pc: Vec<usize> = (0..t)
                 .map(|_| {
-                    s = s.wrapping_add(0x9E3779B97F4A7C15).wrapping_mul(0xc2b2ae3d27d4eb4f);
+                    s = s
+                        .wrapping_add(0x9E3779B97F4A7C15)
+                        .wrapping_mul(0xc2b2ae3d27d4eb4f);
                     ((s >> 33) as usize) % (1usize << la)
                 })
                 .collect();
@@ -2082,12 +2264,28 @@ mod tests {
                 .map(|i| ((i.wrapping_mul(2654435761) >> 13) & 1) as u8)
                 .collect();
             let ksrc: Vec<K> = bytes.iter().map(|&b| K(b as u128)).collect();
-            let eqpt: Vec<K> = (0..cube).map(|i| K(0x9E3779B97F4A7C15u128.wrapping_mul(i as u128 + 7))).collect();
+            let eqpt: Vec<K> = (0..cube)
+                .map(|i| K(0x9E3779B97F4A7C15u128.wrapping_mul(i as u128 + 7)))
+                .collect();
             let mk = |f: CFactor| vec![vec![CFactor::eq(eqpt.clone(), (0..cube).collect()), f]];
             let mut ts1 = Ts;
-            let (r1, f1) = prove_compact(mk(CFactor::tab(ksrc.clone(), pos.clone())), cube, &mut ts1, 7, 3).unwrap();
+            let (r1, f1) = prove_compact(
+                mk(CFactor::tab(ksrc.clone(), pos.clone())),
+                cube,
+                &mut ts1,
+                7,
+                3,
+            )
+            .unwrap();
             let mut ts2 = Ts;
-            let (r2, f2) = prove_compact(mk(CFactor::tab8s(Arc::new(bytes), pos)), cube, &mut ts2, 7, 3).unwrap();
+            let (r2, f2) = prove_compact(
+                mk(CFactor::tab8s(Arc::new(bytes), pos)),
+                cube,
+                &mut ts2,
+                7,
+                3,
+            )
+            .unwrap();
             assert_eq!(r1, r2, "tab8 rounds differ (cube={cube})");
             assert_eq!(f1, f2, "tab8 finals differ (cube={cube})");
         }
@@ -2108,12 +2306,28 @@ mod tests {
             let packed = Arc::new(BitTab::from_bytes(&bytes));
             assert_eq!(packed.to_bytes(), bytes, "from_bytes/to_bytes round-trip");
             assert_eq!(packed.bits, bytes.len());
-            let eqpt: Vec<K> = (0..cube).map(|i| K(0x9E3779B97F4A7C15u128.wrapping_mul(i as u128 + 13))).collect();
+            let eqpt: Vec<K> = (0..cube)
+                .map(|i| K(0x9E3779B97F4A7C15u128.wrapping_mul(i as u128 + 13)))
+                .collect();
             let mk = |f: CFactor| vec![vec![CFactor::eq(eqpt.clone(), (0..cube).collect()), f]];
             let mut ts1 = Ts;
-            let (r1, f1) = prove_compact(mk(CFactor::tab8s(Arc::new(bytes.clone()), pos.clone())), cube, &mut ts1, 7, 3).unwrap();
+            let (r1, f1) = prove_compact(
+                mk(CFactor::tab8s(Arc::new(bytes.clone()), pos.clone())),
+                cube,
+                &mut ts1,
+                7,
+                3,
+            )
+            .unwrap();
             let mut ts2 = Ts;
-            let (r2, f2) = prove_compact(mk(CFactor::tab8p(packed.clone(), pos)), cube, &mut ts2, 7, 3).unwrap();
+            let (r2, f2) = prove_compact(
+                mk(CFactor::tab8p(packed.clone(), pos)),
+                cube,
+                &mut ts2,
+                7,
+                3,
+            )
+            .unwrap();
             assert_eq!(r1, r2, "tab8p rounds differ (cube={cube})");
             assert_eq!(f1, f2, "tab8p finals differ (cube={cube})");
         }
@@ -2124,12 +2338,22 @@ mod tests {
             .map(|i| ((i.wrapping_mul(2654435761) >> 7) & 1) as u8)
             .collect();
         let packed = Arc::new(BitTab::from_bytes(&bytes));
-        let eqpt: Vec<K> = (0..cube).map(|i| K(0x0123_4567_89ab_cdefu128.wrapping_add(i as u128))).collect();
+        let eqpt: Vec<K> = (0..cube)
+            .map(|i| K(0x0123_4567_89ab_cdefu128.wrapping_add(i as u128)))
+            .collect();
         let mk = |f: CFactor| vec![vec![CFactor::eq(eqpt.clone(), (0..cube).collect()), f]];
         let mut ts1 = Ts;
-        let (r1, f1) = prove_compact(mk(CFactor::tab8s(Arc::new(bytes), pos.clone())), cube, &mut ts1, 7, 3).unwrap();
+        let (r1, f1) = prove_compact(
+            mk(CFactor::tab8s(Arc::new(bytes), pos.clone())),
+            cube,
+            &mut ts1,
+            7,
+            3,
+        )
+        .unwrap();
         let mut ts2 = Ts;
-        let (r2, f2) = prove_compact(mk(CFactor::tab8p(packed, pos)), cube, &mut ts2, 7, 3).unwrap();
+        let (r2, f2) =
+            prove_compact(mk(CFactor::tab8p(packed, pos)), cube, &mut ts2, 7, 3).unwrap();
         assert_eq!(r1, r2, "tab8p eager rounds differ");
         assert_eq!(f1, f2, "tab8p eager finals differ");
     }
@@ -2268,7 +2492,10 @@ mod tests {
                 threads,
             )
             .unwrap();
-            assert_eq!(dense, exact, "pair-closed hint must be bit-identical (threads={threads})");
+            assert_eq!(
+                dense, exact,
+                "pair-closed hint must be bit-identical (threads={threads})"
+            );
             // (b) strict superset (deduped: sparse8 wants distinct entries)
             let mut sup = support.clone();
             sup.extend((0..(1u64 << cube)).step_by(97));
@@ -2284,7 +2511,10 @@ mod tests {
                 threads,
             )
             .unwrap();
-            assert_eq!(dense, superset, "superset hint must be bit-identical (threads={threads})");
+            assert_eq!(
+                dense, superset,
+                "superset hint must be bit-identical (threads={threads})"
+            );
             // (c) sub-cube pos: drop the q/lane suffix vars (free sweep)
             let sub_pos: Vec<usize> = (0..6usize).collect();
             let mut sub_idx: Vec<u64> = support.iter().map(|i| i & ((1u64 << 6) - 1)).collect();
@@ -2300,7 +2530,10 @@ mod tests {
                 threads,
             )
             .unwrap();
-            assert_eq!(dense, sub, "sub-cube hint must be bit-identical (threads={threads})");
+            assert_eq!(
+                dense, sub,
+                "sub-cube hint must be bit-identical (threads={threads})"
+            );
         }
         // (d) non-vacuity: a DELIBERATELY WRONG hint (single point at
         // the origin) covers almost no needed pair, so the proof must
@@ -2318,7 +2551,10 @@ mod tests {
         .unwrap();
         let mut dense1 = Ts;
         let want = prove_compact(mk_products(), cube, &mut dense1, 0xB2, 1).unwrap();
-        assert_ne!(want, missing, "dropping a pair-needed support point must change the proof");
+        assert_ne!(
+            want, missing,
+            "dropping a pair-needed support point must change the proof"
+        );
     }
 
     /// [tape EQM driver, new q-first order 2026-10-22] The tape S2n
@@ -2376,13 +2612,17 @@ mod tests {
                 lh[u | (l << lt)] = (lens[u] as usize == l) as u8;
             }
         }
-        let tq: Vec<K> = (0..lq).map(|i| K(0x2545_F491_4F6C_dd1du128.wrapping_add(i as u128 * 11))).collect();
+        let tq: Vec<K> = (0..lq)
+            .map(|i| K(0x2545_F491_4F6C_dd1du128.wrapping_add(i as u128 * 11)))
+            .collect();
         let mut p1: Vec<CFactor> = vec![
             CFactor::eq(tq.clone(), qpos.clone()),
             CFactor::tab8(&lh, lh_pos.clone()),
             // [j < l] over pos (j, l) — own idx = j | l<<3
             CFactor::tab(
-                (0..128usize).map(|x| K(((x & 7) < (x >> 3)) as u128)).collect::<Vec<K>>(),
+                (0..128usize)
+                    .map(|x| K(((x & 7) < (x >> 3)) as u128))
+                    .collect::<Vec<K>>(),
                 lt4_pos.clone(),
             ),
         ];
@@ -2396,9 +2636,14 @@ mod tests {
         let p2 = vec![
             CFactor::eq(tq.clone(), qpos.clone()),
             // δ_0(u,j,l) as an eq-at-zero over (u, j, l)
-            CFactor::eq(vec![K::ZERO; 3 + lt + 4], (ju..ju + lt).chain(jq..jq + 3).chain(jl..jl + 4).collect()),
+            CFactor::eq(
+                vec![K::ZERO; 3 + lt + 4],
+                (ju..ju + lt).chain(jq..jq + 3).chain(jl..jl + 4).collect(),
+            ),
             CFactor::tab8(
-                &(0..(1usize << lq)).map(|q| (q < out_len) as u8).collect::<Vec<u8>>(),
+                &(0..(1usize << lq))
+                    .map(|q| (q < out_len) as u8)
+                    .collect::<Vec<u8>>(),
                 qpos.clone(),
             ),
         ];
@@ -2448,9 +2693,21 @@ mod tests {
             let mut pm: Vec<Vec<K>> = Vec::new();
             for f in p.iter() {
                 let tab: Vec<K> = match f {
-                    CFactor::Eq { pt, pos, .. } => (0..(1usize << cube)).map(|e| eval_eq(pt, pos, e)).collect(),
-                    CFactor::Tab8 { src, pos } => (0..(1usize << cube)).map(|e| eval_byte(src, pos, e)).collect(),
-                    CFactor::Tab { src, pos } => (0..(1usize << cube)).map(|e| eval_tab(&src.iter().map(|v| K(v.lo.0 as u128)).collect::<Vec<K>>(), pos, e)).collect(),
+                    CFactor::Eq { pt, pos, .. } => {
+                        (0..(1usize << cube)).map(|e| eval_eq(pt, pos, e)).collect()
+                    }
+                    CFactor::Tab8 { src, pos } => (0..(1usize << cube))
+                        .map(|e| eval_byte(src, pos, e))
+                        .collect(),
+                    CFactor::Tab { src, pos } => (0..(1usize << cube))
+                        .map(|e| {
+                            eval_tab(
+                                &src.iter().map(|v| K(v.lo.0 as u128)).collect::<Vec<K>>(),
+                                pos,
+                                e,
+                            )
+                        })
+                        .collect(),
                     _ => unreachable!(),
                 };
                 pm.push(tab);
@@ -2458,7 +2715,9 @@ mod tests {
             mat.push(pm);
         }
         let mut ts0 = Ts;
-        let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+        let mut b = crate::SumcheckBuilder::try_new(mat)
+            .unwrap()
+            .with_threads(1);
         let mut ref_rounds = Vec::new();
         for _ in 0..cube {
             ref_rounds.push(b.round_polynomial());
@@ -2470,9 +2729,16 @@ mod tests {
             let mut ts1 = Ts;
             let (r1, f1) = prove_compact(prods.clone(), cube, &mut ts1, 7, threads).unwrap();
             let mut ts2 = Ts;
-            let (r2, f2) = prove_compact_hinted(prods.clone(), &hints, cube, &mut ts2, 7, threads).unwrap();
-            assert_eq!(r1, ref_rounds, "dense rounds differ from materialized (threads={threads})");
-            assert_eq!(r2, ref_rounds, "hinted rounds differ from materialized (threads={threads})");
+            let (r2, f2) =
+                prove_compact_hinted(prods.clone(), &hints, cube, &mut ts2, 7, threads).unwrap();
+            assert_eq!(
+                r1, ref_rounds,
+                "dense rounds differ from materialized (threads={threads})"
+            );
+            assert_eq!(
+                r2, ref_rounds,
+                "hinted rounds differ from materialized (threads={threads})"
+            );
             assert_eq!(f1, ref_finals, "dense finals differ (threads={threads})");
             assert_eq!(f2, ref_finals, "hinted finals differ (threads={threads})");
         }
@@ -2501,16 +2767,31 @@ mod tests {
     fn bits_matches_materialized() {
         for cube in [10usize, 13] {
             let lt = 5usize;
-            let vals: Vec<K> = (0..(1usize << cube)).map(|e| K((e >> lt) as u128)).collect();
+            let vals: Vec<K> = (0..(1usize << cube))
+                .map(|e| K((e >> lt) as u128))
+                .collect();
             let eqpt: Vec<K> = (0..cube)
                 .map(|i| K(0x9E3779B97F4A7C15u128.wrapping_mul(i as u128 + 3)))
                 .collect();
             let mk = |f: CFactor| vec![vec![CFactor::eq(eqpt.clone(), (0..cube).collect()), f]];
             let mut ts1 = Ts;
-            let (r1, f1) =
-                prove_compact(mk(CFactor::tab(vals, (0..cube).collect())), cube, &mut ts1, 7, 3).unwrap();
+            let (r1, f1) = prove_compact(
+                mk(CFactor::tab(vals, (0..cube).collect())),
+                cube,
+                &mut ts1,
+                7,
+                3,
+            )
+            .unwrap();
             let mut ts2 = Ts;
-            let (r2, f2) = prove_compact(mk(CFactor::bits((lt..cube).collect())), cube, &mut ts2, 7, 3).unwrap();
+            let (r2, f2) = prove_compact(
+                mk(CFactor::bits((lt..cube).collect())),
+                cube,
+                &mut ts2,
+                7,
+                3,
+            )
+            .unwrap();
             assert_eq!(r1, r2, "bits rounds differ (cube={cube})");
             assert_eq!(f1, f2, "bits finals differ (cube={cube})");
         }
@@ -2523,9 +2804,14 @@ mod shape_tests {
 
     struct TsC;
     impl ChallengeSource for TsC {
-        fn challenge_field(&mut self, _d: u32) -> K { K(0x9E3779B97F4A7C15) }
+        fn challenge_field(&mut self, _d: u32) -> K {
+            K(0x9E3779B97F4A7C15)
+        }
         fn challenge_field256(&mut self, _d: u32) -> F256 {
-            F256 { lo: K(0x1234_5678_9abc_def0), hi: K(0x0fed_cba9_8765_4321) }
+            F256 {
+                lo: K(0x1234_5678_9abc_def0),
+                hi: K(0x0fed_cba9_8765_4321),
+            }
         }
     }
 
@@ -2535,10 +2821,18 @@ mod shape_tests {
             let v: F256 = match f {
                 CFactor::Tab { src, pos } => src[gather_ref(pos, e)],
                 CFactor::Tab8 { src, pos } => {
-                    if src[gather_ref(pos, e)] & 1 == 1 { F256::ONE } else { F256::ZERO }
+                    if src[gather_ref(pos, e)] & 1 == 1 {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
                 }
                 CFactor::Tab8p { src, pos } => {
-                    if src.bit(gather_ref(pos, e)) { F256::ONE } else { F256::ZERO }
+                    if src.bit(gather_ref(pos, e)) {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
                 }
                 CFactor::Sparse8 { sup, pos } => {
                     let idx = gather_ref(pos, e) as u64;
@@ -2557,10 +2851,16 @@ mod shape_tests {
                     }
                     a
                 }
-                CFactor::Bits { pos, weights, offset } => {
+                CFactor::Bits {
+                    pos,
+                    weights,
+                    offset,
+                } => {
                     let mut v = *offset;
                     for (k, &p) in pos.iter().enumerate() {
-                        if (e >> p) & 1 == 1 { v = v.add(F256::from_k(weights[k])); }
+                        if (e >> p) & 1 == 1 {
+                            v = v.add(F256::from_k(weights[k]));
+                        }
                     }
                     v
                 }
@@ -2595,7 +2895,7 @@ mod shape_tests {
         let lq = 3usize;
         let cube = lt + 3 + lq + 3; // 16
         let c_ujq = lt + 3 + lq; // 13
-        // wpj: one-hot at 8 scattered points over 13 vars (shared Arc)
+                                 // wpj: one-hot at 8 scattered points over 13 vars (shared Arc)
         let mut wpjb = vec![0u8; 1 << c_ujq];
         for h in [0usize, 5, 700, 8191, 123, 4567, 89, 4000] {
             wpjb[h] = 1;
@@ -2604,9 +2904,13 @@ mod shape_tests {
         // q8: 64-byte dense-ish table over pos (lt+3..lt+6+lq) = (10..16)
         let q8b: Vec<u8> = (0..64usize).map(|i| ((i * 7 + 3) % 5 != 0) as u8).collect();
         // pb8: 2^13 bytes over pos (0..7) ∪ (13..16) ∪ (7..10)
-        let pb8b: Vec<u8> = (0..(1 << 13)).map(|i: usize| ((i % 3) != 0) as u8).collect();
+        let pb8b: Vec<u8> = (0..(1 << 13))
+            .map(|i: usize| ((i % 3) != 0) as u8)
+            .collect();
         let eqpt: Vec<K> = (0..cube).map(|_| rk(&mut s)).collect();
-        let q8_pos: Vec<usize> = (lt + 3..lt + 3 + lq).chain(lt + 3 + lq..lt + 6 + lq).collect();
+        let q8_pos: Vec<usize> = (lt + 3..lt + 3 + lq)
+            .chain(lt + 3 + lq..lt + 6 + lq)
+            .collect();
         let pb8_pos: Vec<usize> = (0..lt)
             .chain(lt + 3 + lq..lt + 6 + lq)
             .chain(lt..lt + 3)
@@ -2629,13 +2933,20 @@ mod shape_tests {
             .collect();
         struct Ts5;
         impl ChallengeSource for Ts5 {
-            fn challenge_field(&mut self, _d: u32) -> K { K(0x9E3779B97F4A7C15) }
+            fn challenge_field(&mut self, _d: u32) -> K {
+                K(0x9E3779B97F4A7C15)
+            }
             fn challenge_field256(&mut self, _d: u32) -> F256 {
-                F256 { lo: K(0x1234_5678_9abc_def0), hi: K(0x0fed_cba9_8765_4321) }
+                F256 {
+                    lo: K(0x1234_5678_9abc_def0),
+                    hi: K(0x0fed_cba9_8765_4321),
+                }
             }
         }
         let mut ts1 = Ts5;
-        let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+        let mut b = crate::SumcheckBuilder::try_new(mat)
+            .unwrap()
+            .with_threads(1);
         let mut ref_rounds = Vec::new();
         for _ in 0..cube {
             ref_rounds.push(b.round_polynomial());
@@ -2648,8 +2959,7 @@ mod shape_tests {
                 std::env::set_var("MAGNETAR_FORCE_DENSE", "1");
             }
             let mut ts2 = Ts5;
-            let (rounds, finals) =
-                prove_compact(shape.clone(), cube, &mut ts2, 7, 4).unwrap();
+            let (rounds, finals) = prove_compact(shape.clone(), cube, &mut ts2, 7, 4).unwrap();
             if force_dense {
                 std::env::remove_var("MAGNETAR_FORCE_DENSE");
             }
@@ -2702,7 +3012,9 @@ mod shape_tests {
                 .map(|p| p.iter().map(|f| expand_cf(f, cube)).collect())
                 .collect();
             let mut ts1 = TsC;
-            let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+            let mut b = crate::SumcheckBuilder::try_new(mat)
+                .unwrap()
+                .with_threads(1);
             let mut ref_rounds = Vec::new();
             for _ in 0..cube {
                 ref_rounds.push(b.round_polynomial());
@@ -2714,8 +3026,14 @@ mod shape_tests {
                 let mut ts2 = TsC;
                 let (rounds, finals) =
                     prove_compact(shape.clone(), cube, &mut ts2, 7, threads).unwrap();
-                assert_eq!(rounds, ref_rounds, "sparse-byte rounds differ (cube={cube})");
-                assert_eq!(finals, ref_finals, "sparse-byte finals differ (cube={cube})");
+                assert_eq!(
+                    rounds, ref_rounds,
+                    "sparse-byte rounds differ (cube={cube})"
+                );
+                assert_eq!(
+                    finals, ref_finals,
+                    "sparse-byte finals differ (cube={cube})"
+                );
             }
         }
     }
@@ -2736,30 +3054,42 @@ mod shape_tests {
         let eqpt: Vec<K> = (0..lt).map(|_| rk(&mut s)).collect();
         let pow2: Vec<K> = (0..32usize).map(|i| K(1u128 << i.min(127))).collect();
         let big: Vec<K> = (0..(1 << cube)).map(|_| rk(&mut s)).collect();
-        let shape = vec![
-            vec![
-                crate::compact::ref_engine::RefFactor::eq(eqpt.clone(), (0..lt).collect()),
-                crate::compact::ref_engine::RefFactor::tab(pow2.clone(), (lt..cube).collect()),
-                crate::compact::ref_engine::RefFactor::tab(big.clone(), (0..cube).collect()),
-            ],
-        ];
+        let shape = vec![vec![
+            crate::compact::ref_engine::RefFactor::eq(eqpt.clone(), (0..lt).collect()),
+            crate::compact::ref_engine::RefFactor::tab(pow2.clone(), (lt..cube).collect()),
+            crate::compact::ref_engine::RefFactor::tab(big.clone(), (0..cube).collect()),
+        ]];
         let mat: Vec<Vec<Vec<K>>> = vec![vec![
-            super::tests::expand(&eq_expand(&eqpt, cube, lt), &(0..lt).collect::<Vec<usize>>(), cube),
+            super::tests::expand(
+                &eq_expand(&eqpt, cube, lt),
+                &(0..lt).collect::<Vec<usize>>(),
+                cube,
+            ),
             super::tests::expand(&pow2, &(lt..cube).collect::<Vec<usize>>(), cube),
             super::tests::expand(&big, &(0..cube).collect::<Vec<usize>>(), cube),
         ]];
         struct Ts4;
         impl ChallengeSource for Ts4 {
-            fn challenge_field(&mut self, _d: u32) -> K { K(1) }
-            fn challenge_field256(&mut self, _d: u32) -> F256 { F256::from_k(K(7)) }
+            fn challenge_field(&mut self, _d: u32) -> K {
+                K(1)
+            }
+            fn challenge_field256(&mut self, _d: u32) -> F256 {
+                F256::from_k(K(7))
+            }
         }
         struct Ts4b;
         impl ChallengeSource for Ts4b {
-            fn challenge_field(&mut self, _d: u32) -> K { K(1) }
-            fn challenge_field256(&mut self, _d: u32) -> F256 { F256::from_k(K(7)) }
+            fn challenge_field(&mut self, _d: u32) -> K {
+                K(1)
+            }
+            fn challenge_field256(&mut self, _d: u32) -> F256 {
+                F256::from_k(K(7))
+            }
         }
         let mut ts1 = Ts4b;
-        let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+        let mut b = crate::SumcheckBuilder::try_new(mat)
+            .unwrap()
+            .with_threads(1);
         let mut ref_rounds = Vec::new();
         for _ in 0..cube {
             ref_rounds.push(b.round_polynomial());
@@ -2769,22 +3099,24 @@ mod shape_tests {
         for ths in [3usize, 8, 32] {
             let mut ts = Ts4;
             let (rr, _rf) =
-                crate::compact::ref_engine::prove_compact_ref(shape.clone(), cube, &mut ts, 7, ths).unwrap();
-            assert_eq!(rr, ref_rounds, "ref engine broken on S1v shape (threads={ths})");
+                crate::compact::ref_engine::prove_compact_ref(shape.clone(), cube, &mut ts, 7, ths)
+                    .unwrap();
+            assert_eq!(
+                rr, ref_rounds,
+                "ref engine broken on S1v shape (threads={ths})"
+            );
         }
         // harness path: new engine with MAGNETAR_DIFF_REF=1 must agree with
         // the reference (exercises the conversion + replay inside the engine)
         if std::env::var("MAGNETAR_DIFF_REF").is_ok() {
-            let new_shape = vec![
-                vec![
-                    CFactor::eq(eqpt.clone(), (0..lt).collect()),
-                    CFactor::tab(pow2.clone(), (lt..cube).collect()),
-                    CFactor::tab8(
-                        &big.iter().map(|k| (k.0 & 1) as u8).collect::<Vec<u8>>(),
-                        (0..cube).collect(),
-                    ),
-                ],
-            ];
+            let new_shape = vec![vec![
+                CFactor::eq(eqpt.clone(), (0..lt).collect()),
+                CFactor::tab(pow2.clone(), (lt..cube).collect()),
+                CFactor::tab8(
+                    &big.iter().map(|k| (k.0 & 1) as u8).collect::<Vec<u8>>(),
+                    (0..cube).collect(),
+                ),
+            ]];
             let mut ts = Ts4;
             let _ = prove_compact(new_shape, cube, &mut ts, 7, 8).unwrap();
         }
@@ -2820,33 +3152,43 @@ mod shape_tests {
         let t2: Vec<K> = (0..4).map(|_| rk(&mut s)).collect();
         let eqpt: Vec<K> = (0..cube).map(|_| rk(&mut s)).collect();
         let shape = vec![
-            vec![crate::compact::ref_engine::RefFactor::eq(eqpt.clone(), (0..cube).collect()), crate::compact::ref_engine::RefFactor::tab(t1.clone(), vec![0, 2, cube - 1])],
-            vec![crate::compact::ref_engine::RefFactor::tab(t2.clone(), vec![1, 3])],
+            vec![
+                crate::compact::ref_engine::RefFactor::eq(eqpt.clone(), (0..cube).collect()),
+                crate::compact::ref_engine::RefFactor::tab(t1.clone(), vec![0, 2, cube - 1]),
+            ],
+            vec![crate::compact::ref_engine::RefFactor::tab(
+                t2.clone(),
+                vec![1, 3],
+            )],
         ];
         let mat: Vec<Vec<Vec<K>>> = shape
             .iter()
             .map(|p| {
                 p.iter()
                     .map(|f| match f {
-                        crate::compact::ref_engine::RefFactor::Tab { src, pos } => super::tests::expand(
-                            &src.iter().map(|v| K(v.lo.0 as u128)).collect::<Vec<K>>(),
-                            pos,
-                            cube,
-                        ),
-                        crate::compact::ref_engine::RefFactor::Eq { pt, pos, .. } => super::tests::expand(
-                            &(0..(1usize << pos.len()))
-                                .map(|g| {
-                                    let mut v = K::ONE;
-                                    for (k, &q) in pos.iter().enumerate() {
-                                        let bit = (g >> k) & 1;
-                                        v = v * if bit == 1 { pt[k] } else { K(1u128) + pt[k] };
-                                    }
-                                    v
-                                })
-                                .collect::<Vec<K>>(),
-                            pos,
-                            cube,
-                        ),
+                        crate::compact::ref_engine::RefFactor::Tab { src, pos } => {
+                            super::tests::expand(
+                                &src.iter().map(|v| K(v.lo.0 as u128)).collect::<Vec<K>>(),
+                                pos,
+                                cube,
+                            )
+                        }
+                        crate::compact::ref_engine::RefFactor::Eq { pt, pos, .. } => {
+                            super::tests::expand(
+                                &(0..(1usize << pos.len()))
+                                    .map(|g| {
+                                        let mut v = K::ONE;
+                                        for (k, &q) in pos.iter().enumerate() {
+                                            let bit = (g >> k) & 1;
+                                            v = v * if bit == 1 { pt[k] } else { K(1u128) + pt[k] };
+                                        }
+                                        v
+                                    })
+                                    .collect::<Vec<K>>(),
+                                pos,
+                                cube,
+                            )
+                        }
                         _ => unreachable!(),
                     })
                     .collect()
@@ -2854,12 +3196,18 @@ mod shape_tests {
             .collect();
         struct Ts3;
         impl ChallengeSource for Ts3 {
-            fn challenge_field(&mut self, _d: u32) -> K { K(1) }
-            fn challenge_field256(&mut self, _d: u32) -> F256 { F256::from_k(K(7)) }
+            fn challenge_field(&mut self, _d: u32) -> K {
+                K(1)
+            }
+            fn challenge_field256(&mut self, _d: u32) -> F256 {
+                F256::from_k(K(7))
+            }
         }
         let mut ts = Ts3;
         let mut ts1 = Ts3;
-        let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+        let mut b = crate::SumcheckBuilder::try_new(mat)
+            .unwrap()
+            .with_threads(1);
         let mut ref_rounds = Vec::new();
         for _ in 0..cube {
             ref_rounds.push(b.round_polynomial());
@@ -2868,7 +3216,8 @@ mod shape_tests {
         }
         for ths in [3usize, 8, 32] {
             let (rr, _rf) =
-                crate::compact::ref_engine::prove_compact_ref(shape.clone(), cube, &mut ts, 7, ths).unwrap();
+                crate::compact::ref_engine::prove_compact_ref(shape.clone(), cube, &mut ts, 7, ths)
+                    .unwrap();
             assert_eq!(rr, ref_rounds, "ref engine broken");
         }
     }
@@ -2935,7 +3284,9 @@ mod shape_tests {
                 .map(|p| p.iter().map(|f| expand_cf(f, cube)).collect())
                 .collect();
             let mut ts1 = TsC;
-            let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+            let mut b = crate::SumcheckBuilder::try_new(mat)
+                .unwrap()
+                .with_threads(1);
             let mut ref_rounds = Vec::new();
             for _ in 0..cube {
                 ref_rounds.push(b.round_polynomial());
@@ -2976,10 +3327,16 @@ mod shape_tests {
         let lq = 3usize;
         let c_ujq = lt + 3 + lq; // 11
         let mkbytes = |n: usize, salt: u64| -> Arc<Vec<u8>> {
-            Arc::new((0..n).map(|i: usize| (((i as u64).wrapping_mul(salt) >> 7) & 1) as u8).collect::<Vec<u8>>())
+            Arc::new(
+                (0..n)
+                    .map(|i: usize| (((i as u64).wrapping_mul(salt) >> 7) & 1) as u8)
+                    .collect::<Vec<u8>>(),
+            )
         };
         let eqpt: Vec<K> = (0..cube).map(|_| rk(&mut s)).collect();
-        let q8_pos: Vec<usize> = (lt + 3..lt + 3 + lq).chain(lt + 3 + lq..lt + 6 + lq).collect();
+        let q8_pos: Vec<usize> = (lt + 3..lt + 3 + lq)
+            .chain(lt + 3 + lq..lt + 6 + lq)
+            .collect();
         let pb8_pos: Vec<usize> = (0..lt)
             .chain(lt + 3 + lq..lt + 6 + lq)
             .chain(lt..lt + 3)
@@ -3001,7 +3358,9 @@ mod shape_tests {
             .map(|p| p.iter().map(|f| expand_cf(f, cube)).collect())
             .collect();
         let mut ts1 = TsC;
-        let mut b = crate::SumcheckBuilder::try_new(mat).unwrap().with_threads(1);
+        let mut b = crate::SumcheckBuilder::try_new(mat)
+            .unwrap()
+            .with_threads(1);
         let mut ref_rounds = Vec::new();
         for _ in 0..cube {
             ref_rounds.push(b.round_polynomial());
@@ -3025,6 +3384,3 @@ mod shape_tests {
         }
     }
 }
-
-
-

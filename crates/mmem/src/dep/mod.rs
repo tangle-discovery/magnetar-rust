@@ -12,5 +12,5 @@ pub mod sumcheck;
 pub mod transcript;
 
 pub use field::{add, frobenius, from_bool, inv, mul, K, ONE, ZERO};
-pub use transcript::ChallengeSource;
 pub use sumcheck::{Factor, Product, SumcheckInstance, SumcheckProof};
+pub use transcript::ChallengeSource;

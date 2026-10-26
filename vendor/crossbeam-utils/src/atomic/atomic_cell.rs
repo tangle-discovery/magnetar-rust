@@ -104,8 +104,8 @@ impl<T> AtomicCell<T> {
                 dst: ManuallyDrop<Dst>,
             }
             assert!(mem::size_of::<Src>() >= mem::size_of::<Dst>()); // assertion copied from transmute_copy
-            // SAFETY: ConstHack is #[repr(C)] union, and the caller must guarantee that
-            // transmuting Src to Dst is safe.
+                                                                     // SAFETY: ConstHack is #[repr(C)] union, and the caller must guarantee that
+                                                                     // transmuting Src to Dst is safe.
             ManuallyDrop::into_inner(
                 ConstHack::<Src, Dst> {
                     src: ManuallyDrop::new(src),

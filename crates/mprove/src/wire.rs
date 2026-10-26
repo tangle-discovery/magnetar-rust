@@ -323,7 +323,9 @@ impl<'a> SectionReader<'a> {
         (0..n).map(|_| self.field()).collect()
     }
     pub fn field256(&mut self) -> Result<F256, WireError> {
-        Ok(F256::from_canonical_bytes(self.take(32)?.try_into().unwrap()))
+        Ok(F256::from_canonical_bytes(
+            self.take(32)?.try_into().unwrap(),
+        ))
     }
     pub fn fields256(&mut self, n: usize) -> Result<Vec<F256>, WireError> {
         (0..n).map(|_| self.field256()).collect()
@@ -401,7 +403,10 @@ mod tests {
         assert!(matches!(Vk::from_bytes(&bad), Err(WireError::BadMagic)));
         let mut bad = b.clone();
         bad[4] = 9;
-        assert!(matches!(Vk::from_bytes(&bad), Err(WireError::BadVersion(_))));
+        assert!(matches!(
+            Vk::from_bytes(&bad),
+            Err(WireError::BadVersion(_))
+        ));
     }
 
     #[test]
@@ -429,10 +434,7 @@ mod tests {
         truncated.truncate(truncated.len() - 2);
         let (mut r2, _, _) = ProofReader::new(&truncated).unwrap();
         assert!(r2.next_section().unwrap().is_ok()); // section 1 intact
-        assert!(matches!(
-            r2.next_section(),
-            Some(Err(WireError::Truncated))
-        ));
+        assert!(matches!(r2.next_section(), Some(Err(WireError::Truncated))));
     }
 
     #[test]

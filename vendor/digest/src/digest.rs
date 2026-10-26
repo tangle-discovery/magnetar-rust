@@ -1,5 +1,5 @@
 use super::{FixedOutput, FixedOutputReset, InvalidBufferSize, Reset, Update};
-use common::{Output, OutputSizeUser, typenum::Unsigned};
+use common::{typenum::Unsigned, Output, OutputSizeUser};
 
 #[cfg(feature = "alloc")]
 use alloc::boxed::Box;

@@ -1,8 +1,8 @@
 //! Claim ledger: every virtual claim in the protocol has a producer and a
 //! consumer stage; debug builds replay the whole graph on verify.
 
-use mfield::K;
 use mfield::tower256::F256;
+use mfield::K;
 use mpoly::VirtualClaim;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -47,7 +47,9 @@ pub struct ClaimLedger {
 
 impl ClaimLedger {
     pub fn new() -> ClaimLedger {
-        ClaimLedger { entries: Vec::new() }
+        ClaimLedger {
+            entries: Vec::new(),
+        }
     }
 
     pub fn record(&mut self, claim: VirtualClaim, producer: Stage, consumer: Stage) -> usize {

@@ -32,7 +32,7 @@ cpubits::cpubits! {
 
 mod mulx;
 
-use crate::{BLOCK_SIZE, Block};
+use crate::{Block, BLOCK_SIZE};
 use core::{
     fmt::{self, Debug},
     num::Wrapping,
