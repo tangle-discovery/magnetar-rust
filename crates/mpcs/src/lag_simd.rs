@@ -105,6 +105,7 @@ pub(crate) fn active(k: usize) -> bool {
 
 #[cfg(target_arch = "x86_64")]
 mod ymm {
+    use mfield::K;
     use std::arch::x86_64::__m256i;
     use std::arch::x86_64::{
         _mm256_clmulepi64_epi128, _mm256_loadu_si256, _mm256_set_epi64x, _mm256_slli_si256,
@@ -335,8 +336,9 @@ pub(crate) fn sweep(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) 
                         let cur = 1usize << m;
                         let half = cur * 3 * clen;
                         let grown = &mut buf[..2 * half];
-                        grown[half..].copy_from_slice(&grown[..half]);
-                        shift_butterfly_batch(&mut grown[half..], cur, clen, &tau_consts[m]);
+                        let (lo_half, hi_half) = grown.split_at_mut(half);
+                        hi_half.copy_from_slice(lo_half);
+                        shift_butterfly_batch(hi_half, cur, clen, &tau_consts[m]);
                     }
                     let t2 = std::time::Instant::now();
                     // Descent: each block's three polynomials on V_d.
