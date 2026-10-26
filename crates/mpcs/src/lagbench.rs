@@ -217,3 +217,41 @@ fn lagbench_square_vs_mul() {
         acc2.0 as u64
     );
 }
+
+/// [verify-time] A/B of the fused-coset kernel vs the level-synchronous
+/// SIMD sweep (`lag_simd`) at the production coefficient shape
+/// (s = 149 poles -> clen = 256) across level sizes; asserts the exact
+/// F256 equality once per size. Run with MAGNETAR_LAG_BENCH=1 cargo test
+/// --release -p mpcs lagbench -- --nocapture.
+#[test]
+fn lagbench_sweep_ab() {
+    if std::env::var("MAGNETAR_LAG_BENCH").is_err() {
+        return;
+    }
+    use crate::evalarg::lag_rational_eq_fold_fused;
+    use crate::lag_simd;
+    let mut seed = 0x5EED_CAFE_F00Du64;
+    for k in [15usize, 18, 20, 21] {
+        let s = 149usize;
+        let g_poly: Vec<K> = (0..=s).map(|_| lb_rand(&mut seed)).collect();
+        let n_lo: Vec<K> = (0..s).map(|_| lb_rand(&mut seed)).collect();
+        let n_hi: Vec<K> = (0..s).map(|_| lb_rand(&mut seed)).collect();
+        let c: Vec<F256> = (0..k)
+            .map(|_| F256 { lo: lb_rand(&mut seed), hi: lb_rand(&mut seed) })
+            .collect();
+        let t0 = std::time::Instant::now();
+        let fused = lag_rational_eq_fold_fused(&g_poly, &n_lo, &n_hi, k, &c);
+        let tf = t0.elapsed();
+        let t0 = std::time::Instant::now();
+        let simd = lag_simd::sweep(&g_poly, &n_lo, &n_hi, k, &c);
+        let ts = t0.elapsed();
+        assert_eq!(fused, simd, "LAGSWEEP value mismatch at k {k}");
+        eprintln!(
+            "LAGSWEEP k={k:2} pts={:7}: fused {:8.1} ms  simd {:8.1} ms  ({:.2}x)",
+            1usize << k,
+            tf.as_secs_f64() * 1e3,
+            ts.as_secs_f64() * 1e3,
+            tf.as_secs_f64() / ts.as_secs_f64().max(f64::EPSILON),
+        );
+    }
+}

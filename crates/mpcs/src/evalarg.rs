@@ -756,17 +756,31 @@ fn fold_slice(t: &mut [F256], point: &[F256]) -> F256 {
 }
 
 /// [verify-time] Fused rational eq-fold of `lag_level_sum`'s big levels
-/// (k >= 15): sum over b in V_k of eq(bits(b), c) * N(p_b)/G(p_b), with
-/// N = (n_lo, n_hi) the F256-split numerator and G the pole product, all
-/// of degree <= s. Splits V_k = (high) x V_local (local = min(8, k)); per
-/// coset gamma the polynomials are Taylor-shifted by gamma, evaluated on
-/// V_local by the additive FFT, batch-inverted, and dotted against the
-/// SAME eq_lo table, then weighted by eq_hi[gamma]. Every term
-/// eq(b,c)*Psi(p_b) is bit-identical to the materialize-and-fold path
-/// (field arithmetic is exact; addition commutes), so the returned F256 is
-/// too — pinned by `lag_fused_matches_materialized` — while the peak
-/// memory drops from ~4*2^k K-tables to O(clen) per thread.
+/// (k >= 15): dispatches to the level-synchronous SIMD sweep
+/// (`lag_simd::sweep`) on avx2+vpclmulqdq hosts — the identical F256
+/// value with per-level shared-constant 2-lane kernels — and to the
+/// fused-coset kernel below everywhere else (or MAGNETAR_LAG_SIMD=0).
 fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) -> F256 {
+    if crate::lag_simd::active(k) {
+        let out = crate::lag_simd::sweep(g_poly, n_lo, n_hi, k, c);
+        crate::prof::mark(&format!("lag{}:simd", k));
+        return out;
+    }
+    lag_rational_eq_fold_fused(g_poly, n_lo, n_hi, k, c)
+}
+
+/// The fused-coset kernel: sum over b in V_k of eq(bits(b), c) *
+/// N(p_b)/G(p_b), with N = (n_lo, n_hi) the F256-split numerator and G the
+/// pole product, all of degree <= s. Splits V_k = (high) x V_local (local
+/// = min(8, k)); per coset gamma the polynomials are Taylor-shifted by
+/// gamma, evaluated on V_local by the additive FFT, batch-inverted, and
+/// dotted against the SAME eq_lo table, then weighted by eq_hi[gamma].
+/// Every term eq(b,c)*Psi(p_b) is bit-identical to the
+/// materialize-and-fold path (field arithmetic is exact; addition
+/// commutes), so the returned F256 is too — pinned by
+/// `lag_fused_matches_materialized` — while the peak memory drops from
+/// ~4*2^k K-tables to O(clen) per thread.
+pub(crate) fn lag_rational_eq_fold_fused(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) -> F256 {
     debug_assert_eq!(c.len(), k);
     let s1 = g_poly.len();
     let clen = s1.next_power_of_two().max(2);
