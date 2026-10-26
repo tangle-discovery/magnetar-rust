@@ -13,7 +13,7 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:?launch|poll}"; G="${2:?guest}"; K="${3:?point}"; TAG="${4:?tag}"
 TMO="${5:-9000}"
-OUTROOT=/home/drew/.cache/beelink-gate/breadth
+OUTROOT="${BREADTH_OUT_ROOT:-/tmp/breadth}"
 OUT="$OUTROOT/$TAG"
 
 echo "=== breadth-e22 $MODE $G e$K tag=$TAG out=$OUT"
