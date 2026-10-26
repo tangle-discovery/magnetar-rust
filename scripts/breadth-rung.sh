@@ -40,7 +40,7 @@ echo "--- README (host line)"
 tail -2 "$D/README.txt" 2>/dev/null
 echo "--- prove.log stage marks (timing/RSS/wave)"
 grep -aE 'wave-geom|c3-timing|c3-rss|PEAK_RSS_BYTES|WALL_MS|^EXIT |PROVE_START_EPOCH|PROVE_END_EPOCH|Killed|oom|panic' \
-  "$D/logs/$G.$K.prove.log" 2>/dev/null | tail -120 || echo "(no prove log)"
+  "$D/logs/$G.$K.prove.log" 2>/dev/null | tail -260 || echo "(no prove log)"
 echo "--- prove.log raw tail"
 tail -25 "$D/logs/$G.$K.prove.log" 2>/dev/null
 echo "--- verify0.log"
