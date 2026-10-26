@@ -149,7 +149,11 @@ pub fn bench_preprocess() -> PreprocessBench {
     let shape = RomShape::new(a, w);
     let mut s = 0x5EED_0001u64;
     let columns: Vec<Vec<u8>> = (0..w as usize)
-        .map(|_c| (0..(1usize << a)).map(|_| ((splitmix(&mut s) >> 33) & 1) as u8).collect())
+        .map(|_c| {
+            (0..(1usize << a))
+                .map(|_| ((splitmix(&mut s) >> 33) & 1) as u8)
+                .collect()
+        })
         .collect();
     let p_rom = crate::params::params_for_log_len(shape.log_len());
     let params_rom = LigeritoParams {
@@ -177,11 +181,7 @@ pub fn bench_preprocess() -> PreprocessBench {
 
     // ROM opening flow (mosaic batch + ring switch + one Ligerito open).
     let r0: Vec<F256> = (0..a).map(|_| rand_f256(&mut s)).collect();
-    let bits_k = |c: &Vec<u8>| {
-        c.iter()
-            .map(|&b| K::from_bool(b == 1))
-            .collect::<Vec<_>>()
-    };
+    let bits_k = |c: &Vec<u8>| c.iter().map(|&b| K::from_bool(b == 1)).collect::<Vec<_>>();
     let claims = vec![(0usize, r0.clone(), mle_eval256(&bits_k(&columns[0]), &r0))];
     let mut tr = Transcript::new("mpcs-preprocess-bench");
     tr.absorb_bytes(dom::ROM, &vk_rom.cm_rom);
@@ -226,4 +226,270 @@ impl BenchResult {
             self.hash_mib_s
         );
     }
+}
+
+// ---------------- RS-extend microbenchmark (bin extbench) ----------------
+
+/// Summary of [`ext_bench`] — the numbers the rs-extend SIMD path decides on.
+pub struct ExtBenchSummary {
+    pub mu: u32,
+    pub nu: u32,
+    pub lir: u32,
+    /// Sequential per-column extend wall (best of 3), seconds.
+    pub seq_col_s: f64,
+    /// Codeword bytes written per column / seq wall — the floor on the
+    /// memory traffic any faster kernel must still pay.
+    pub seq_write_gib_s: f64,
+    /// Streaming-encode wall at the crate's own wave geometry (extend +
+    /// absorb + tree), seconds.
+    pub encode_wall_s: f64,
+    /// Single-thread XOR-stream ceiling, GiB/s (read+write counted).
+    pub memcpy_st_gib_s: f64,
+    /// Multi-thread XOR-stream ceiling at the crate thread count, GiB/s.
+    pub memcpy_mt_gib_s: f64,
+    /// Independent scalar K::mul rate, ns/mul.
+    pub mul_ns: f64,
+    /// Fraction of the single-thread streaming ceiling the sequential
+    /// extend's WRITE traffic already demands (0.0-1.0+): near 1.0 means
+    /// memory-bound (kill criterion (a) of the ledger row).
+    pub write_fraction_of_ceiling: f64,
+}
+
+/// Microbenchmark of the RS-extend leg the prover pays twice per proof
+/// (streaming commit encode + virtual_rows re-extend): sequential per-column
+/// interp/eval split, pure-extend waves at every candidate geometry, one full
+/// `encode_matrix` (MAGNETAR_TIMING split on stderr), and the machine's
+/// memcpy / scalar-mul ceilings. Deterministic input (fixed seed); prints a
+/// report line per measurement and returns the decision summary.
+pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
+    use crate::commit::encode_matrix;
+    use crate::rs::{eval_into, interp_into, pts_cached, rs_extend_rate_into_par};
+    use std::time::Instant;
+
+    std::env::set_var("MAGNETAR_TIMING", "1");
+    let threads = crate::commit::auto_threads();
+    let n_cols = 1usize << nu;
+    let n = 1usize << mu;
+    let rows_total = (1usize << lir) << mu;
+    println!(
+        "extbench: mu={mu} nu={nu} lir={lir} cols={n_cols} col_len=2^{mu} rows_total=2^{} threads={threads}",
+        mu + lir
+    );
+
+    // Warm every lazily-built table the extend touches at this scale.
+    {
+        let warm: Vec<K> = (1..=256u128).map(K).collect();
+        let _ = crate::rs::rs_extend(&warm);
+        let _ = crate::rs::fft_eval(&warm, 8, 11);
+        let _ = pts_cached(mu + lir);
+    }
+
+    let mut seed = 0xE1E2_E3E4_E5E6_E7E8u64;
+    let t_src: Vec<K> = (0..(n_cols * n)).map(|_| rand_k(&mut seed)).collect();
+
+    // --- sequential per-column rates (best of 3) -------------------------
+    let mut col = vec![K::ZERO; n];
+    let mut coeffs = vec![K::ZERO; n];
+    let mut interp_scratch = vec![K::ZERO; 2 * n];
+    let mut cw = vec![K::ZERO; rows_total];
+    let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * n];
+    let (mut best_interp, mut best_eval) = (f64::INFINITY, f64::INFINITY);
+    for c in 0..3u32 {
+        for (r, dst) in col.iter_mut().enumerate() {
+            *dst = t_src[r * n_cols + c as usize];
+        }
+        let t0 = Instant::now();
+        interp_into(&col, &mut coeffs, &mut interp_scratch);
+        let t_interp = t0.elapsed().as_secs_f64();
+        let t1 = Instant::now();
+        eval_into(&coeffs, mu + lir, &mut cw, &mut eval_scratch);
+        let t_eval = t1.elapsed().as_secs_f64();
+        best_interp = best_interp.min(t_interp);
+        best_eval = best_eval.min(t_eval);
+    }
+    let seq_col_s = best_interp + best_eval;
+    let cw_bytes = rows_total * 16;
+    let seq_write_gib_s = cw_bytes as f64 / (1024.0 * 1024.0 * 1024.0) / seq_col_s;
+    println!(
+        "  seq col: interp {:>9.3} ms  eval {:>9.3} ms  total {:>9.3} ms  ({:>8.0} K-elem/s, codeword-write {:>6.2} GiB/s)",
+        best_interp * 1e3,
+        best_eval * 1e3,
+        seq_col_s * 1e3,
+        n as f64 / seq_col_s,
+        seq_write_gib_s
+    );
+
+    // --- pure-extend waves (no hashing), every candidate geometry --------
+    let codeword_total_gib = (n_cols * cw_bytes) as f64 / (1024.0 * 1024.0 * 1024.0);
+    for &wave in [4usize, 8, 16, 32].iter().filter(|w| *w <= n_cols) {
+        let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
+        let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..wave)
+            .map(|_| {
+                (
+                    vec![K::ZERO; n],
+                    vec![K::ZERO; n],
+                    vec![K::ZERO; 2 * n],
+                    vec![K::ZERO; (2 * lir as usize + 4) * n],
+                )
+            })
+            .collect();
+        // one warm wave so page faults do not pollute the timed passes
+        {
+            let cv = &mut carousel[0];
+            let sv = &mut scratch[0];
+            for (r, dst) in sv.0.iter_mut().enumerate() {
+                *dst = t_src[r * n_cols];
+            }
+            let gcol: Vec<K> = sv.0.clone();
+            rs_extend_rate_into_par(&gcol, lir, &mut cv[..], &mut sv.1, &mut sv.2, &mut sv.3, 1);
+        }
+        let cpu0 = cpu_seconds();
+        let t0 = Instant::now();
+        let n_waves = n_cols / wave;
+        for wv in 0..n_waves {
+            let car = &mut carousel;
+            let scr = &mut scratch;
+            std::thread::scope(|scope| {
+                for (off, (cv, sv)) in car.iter_mut().zip(scr.iter_mut()).enumerate() {
+                    let c = wv * wave + off;
+                    scope.spawn(move || {
+                        for (r, dst) in sv.0.iter_mut().enumerate() {
+                            *dst = t_src[r * n_cols + c];
+                        }
+                        rs_extend_rate_into_par(
+                            &sv.0,
+                            lir,
+                            &mut cv[..],
+                            &mut sv.1,
+                            &mut sv.2,
+                            &mut sv.3,
+                            1,
+                        );
+                    });
+                }
+            });
+        }
+        let wall = t0.elapsed().as_secs_f64();
+        let cpu = cpu_seconds() - cpu0;
+        println!(
+            "  wave {:>2}x1: wall {:>8.3} s  cpu/wall {:>5.2}  per-col {:>7.1} ms  codeword {:>6.2} GiB/s",
+            wave,
+            wall,
+            cpu / wall.max(1e-9),
+            wall * 1e3 / n_cols as f64,
+            codeword_total_gib / wall
+        );
+        drop(carousel);
+        drop(scratch);
+    }
+
+    // --- full streaming encode (the prove leg itself) --------------------
+    drop(cw);
+    drop(eval_scratch);
+    let t0 = Instant::now();
+    let encoded = encode_matrix(&t_src, mu, nu, lir);
+    let encode_wall_s = t0.elapsed().as_secs_f64();
+    println!(
+        "  encode_matrix: {:>8.3} s  root {}",
+        encode_wall_s,
+        encoded
+            .root()
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>()
+    );
+    drop(encoded);
+    drop(t_src);
+
+    // --- machine ceilings -------------------------------------------------
+    let ceils = stream_ceilings();
+    let mul_ns = scalar_mul_ns();
+
+    let write_fraction_of_ceiling = seq_write_gib_s / ceils.0.max(1e-9);
+    println!(
+        "  ceilings: memcpy 1T {:>6.2} GiB/s  {threads}T {:>6.2} GiB/s  mul {:>5.2} ns  |  seq extend write = {:>5.1}% of 1T ceiling",
+        ceils.0,
+        ceils.1,
+        mul_ns,
+        100.0 * write_fraction_of_ceiling
+    );
+    println!(
+        "  VERDICT inputs: extend is {} at the write ceiling",
+        if write_fraction_of_ceiling >= 0.7 {
+            ">=70% (MEMORY-BOUND — kill criterion (a) fires)"
+        } else {
+            "<70% (compute headroom present — SIMD path proceeds)"
+        }
+    );
+
+    ExtBenchSummary {
+        mu,
+        nu,
+        lir,
+        seq_col_s,
+        seq_write_gib_s,
+        encode_wall_s,
+        memcpy_st_gib_s: ceils.0,
+        memcpy_mt_gib_s: ceils.1,
+        mul_ns,
+        write_fraction_of_ceiling,
+    }
+}
+
+/// XOR-stream bandwidth ceilings: dst[i] ^= src[i] over 256 MiB, single
+/// thread and at the crate thread count. Returns (single, multi) GiB/s
+/// counting read+write bytes.
+fn stream_ceilings() -> (f64, f64) {
+    use std::time::Instant;
+    let words = (256 << 20) / 8;
+    let src = vec![0x3131_3131_3131_3131u64; words];
+    let mut dst = vec![0x5959_5959_5959_5959u64; words];
+    let run = |d: &mut [u64], s: &[u64]| -> u64 {
+        let mut acc = 0u64;
+        for i in 0..8u64 {
+            for j in 0..d.len() {
+                d[j] ^= s[j].wrapping_add(i);
+            }
+            acc ^= d[0];
+        }
+        acc
+    };
+    let t0 = Instant::now();
+    let acc = run(&mut dst[..], &src[..]);
+    let st = t0.elapsed().as_secs_f64() / 8.0;
+    let gib = 2.0 * (words as f64 * 8.0) / (1024.0 * 1024.0 * 1024.0); // read + write
+    let single = gib / st.max(1e-9);
+    let threads = crate::commit::auto_threads().max(1);
+    let chunk = words.div_ceil(threads);
+    let t0 = Instant::now();
+    std::thread::scope(|scope| {
+        for (t, ds) in dst.chunks_mut(chunk).enumerate() {
+            let start = t * chunk;
+            let ss = &src[start..start + ds.len()];
+            scope.spawn(move || {
+                let _ = run(ds, ss);
+            });
+        }
+    });
+    let mt = t0.elapsed().as_secs_f64() / 8.0;
+    let multi = gib / mt.max(1e-9);
+    std::hint::black_box(acc);
+    (single, multi)
+}
+
+/// Independent scalar K::mul rate over 2^24 pairs (ns/mul).
+fn scalar_mul_ns() -> f64 {
+    use std::time::Instant;
+    let n = 1usize << 24;
+    let mut s = 0xC0FF_EE01u64;
+    let a: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+    let b: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+    let t0 = Instant::now();
+    let mut sum = K::ZERO;
+    for i in 0..n {
+        sum = sum.add(a[i].mul(b[i]));
+    }
+    let dt = t0.elapsed().as_secs_f64();
+    std::hint::black_box(sum);
+    dt / n as f64 * 1e9
 }
