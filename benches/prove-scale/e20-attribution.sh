@@ -34,7 +34,7 @@ for e in 18 20; do
   K=$((1 << e))
   [ -f "$G" ] || { echo "missing $G" >&2; exit 1; }
   "$BIN/magnetar-preprocess" --program "$G" --vk "$W/vk$e.bin"
-  echo "VK$e_SHA256 $(sha256sum "$W/vk$e.bin" | cut -d" " -f1)"
+  echo "VK${e}_SHA256 $(sha256sum "$W/vk$e.bin" | cut -d" " -f1)"
 
   /usr/bin/time -f "PROVE_E${e}_DEF wall=%es rss=%MKB user=%Us" \
     env MAGNETAR_TIMING=1 "$BIN/magnetar-prove" --program "$G" \
