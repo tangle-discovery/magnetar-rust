@@ -12,7 +12,10 @@
 # whose stderr carries the c3/mpcs phase ladder (the profile).
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN="$ROOT/target/release"
+# The gate may redirect cargo's output dir via CARGO_TARGET_DIR (turbo cache):
+# resolve binaries exactly like scripts/bench.sh does.
+BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
+echo "CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-<unset>} BIN=$BIN"
 W="$(mktemp -d /tmp/vladder.XXXXXX)" || exit 1
 trap 'rm -rf "$W"' EXIT
 head -c 32 /dev/zero > "$W/seed.bin"
