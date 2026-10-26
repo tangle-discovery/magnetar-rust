@@ -3,6 +3,7 @@
 # manifest guests at 4096 cycles plus fibonacci-scale/sha256-scale e12 with
 # a FIXED seed, sha256 vk/proof/public into the given list file.
 # Usage: byteid.sh <out.sha>
+# WARNING: sandbox placements produce different digests at the same commit; byte-identity receipts are native-Beelink-only (s39).
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
