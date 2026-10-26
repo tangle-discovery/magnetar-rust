@@ -5,7 +5,7 @@
 # worktree lifecycle; asserts 2/2 clean prove exits.
 set -u
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || { echo "W1AB-FAIL: no root" >&2; exit 1; }
-BASE_SHA="${BASE_SHA:-d8fce12}"
+BASE_SHA="${BASE_SHA:-22e2b5b}"
 WT=/tmp/w1-base-wt
 die() { echo "W1AB-FAIL: $*" >&2; exit 1; }
 ok() { echo "W1AB-OK $*"; }

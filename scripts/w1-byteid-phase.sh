@@ -3,11 +3,12 @@
 # Lists persist at /tmp/w1b-base-<BASE_SHA>.sha (keyed by base sha so a
 # stale list from an older base can NEVER be diffed) and are rebuilt
 # idempotently if missing. Same assertion discipline as w1-ab-strict.sh.
-# Base default re-pinned post-route-A (d8fce12): ec55dbe-era bases are
+# Base default re-pinned to MY fork point (22e2b5b = rc6-class main with
+# DIET#1+DIET#16v2 landed): d8fce12- and ec55dbe-era bases are
 # VOID for byteid because route A moves proof bytes by design.
 set -u
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || { echo "W1AB-FAIL: no root" >&2; exit 1; }
-BASE_SHA="${BASE_SHA:-d8fce12}"
+BASE_SHA="${BASE_SHA:-22e2b5b}"
 BASE_LIST="/tmp/w1b-base-${BASE_SHA}.sha"
 HEAD_LIST="/tmp/w1b-head-$(git rev-parse --short HEAD).sha"
 WT=/tmp/w1-base-wt

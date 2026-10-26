@@ -5,7 +5,7 @@
 # byteid on whichever side is missing.
 set +e
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-BASE_SHA="${BASE_SHA:-ec55dbe}"
+BASE_SHA="${BASE_SHA:-22e2b5b}"
 
 echo "==FIN-S1 byteid lists present?"
 ls -la /tmp/w1-byteid-base.sha /tmp/w1-byteid-new.sha 2>&1
