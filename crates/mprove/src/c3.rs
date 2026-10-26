@@ -30,7 +30,7 @@ use crate::memwire_stages::{
 };
 use crate::pcs::{
     bit_table_opening_from_bytes, bit_table_opening_to_bytes, check_derived_proof_union,
-    open_bit_table_claims, pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs,
+    open_bit_table_claims, pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs_staged,
     verify_bit_table_claims, verify_pcs, PcsProof,
 };
 use crate::protocol3::{build_vs_with_records, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
@@ -662,6 +662,11 @@ pub fn prove_c3_with_records(
         })
         .collect();
     let lanes: Vec<(u16, u16)> = records.iter().map(|r| (r.row.hlo, r.row.hhi)).collect();
+    // [DIET-A scale-2-22-green] the guest records are dead after the shift
+    // lanes are drawn (their last read); free them before the store/shout/
+    // PCS legs instead of holding them to the PCS boundary (~0.5-1 GiB at
+    // 2^22).
+    drop(records);
     let so_base = layout.col_base(marith::layout::SegId::ShiftOut) as usize;
     let shift_outs: Vec<u64> = (0..t)
         .map(|j| {
@@ -770,6 +775,10 @@ pub fn prove_c3_with_records(
     )?;
     tmark("shout");
     rmark("shout");
+    // [DIET-A scale-2-22-green] the shout witness tables are dead once the
+    // stage is proven (~1.8 GiB at 2^22); free before the PCS leg.
+    drop(fetch_bits);
+    drop(pc_bits);
     // ---- claim assembly + mosaic extras ----
     let asm = assemble_claims(
         &layout,
@@ -846,20 +855,29 @@ pub fn prove_c3_with_records(
         );
     }
     // ---- STAGE 9: PCS + openings ----
-    // Free the guest records AND the bit-packed witness before the PCS leg's
-    // commit/open phases: prove_pcs moves the witness in and drops it right
-    // after building G (the packed bits — 1 GiB at T=2^20 — are dead there;
-    // the caller keeps only sys.log_t/a_rom, which are Copy).
-    // [scale-memory] the old path moved a byte-per-bit w_bits copy in here
-    // and dropped it at G-build; readers now stream off the packed words.
-    drop(records);
+    // [DIET-A scale-2-22-green] staged G: the packed witness and the extra
+    // tables are placed into G in ascending block order and each source
+    // dies as placed — the old path materialized the full zero-filled G
+    // (vec![K::ZERO; ..]) while W and every extra were still live: ~4 +
+    // ~4.25 + 8 GiB at 2^22, over the 16 GiB Beelink cgroup before the
+    // commit leg even started. The witness dies here too (all its bits are
+    // placed); sys keeps only Copy fields past this point.
     let log_t_sys = sys.log_t;
     let a_rom_sys = sys.a_rom;
-    let pcs = prove_pcs(
-        std::mem::take(&mut sys.w_rows),
+    let (g, g_codes) = crate::pcs::staged_g_build(
         a_rom_sys,
         log_t_sys,
+        extra_lens.clone(),
+        &sys.w_rows,
         extra,
+    )?;
+    drop(std::mem::take(&mut sys.w_rows));
+    let pcs = crate::pcs::prove_pcs_staged(
+        g,
+        g_codes,
+        extra_lens.clone(),
+        a_rom_sys,
+        log_t_sys,
         &vs_claims,
         &stage_claims,
         &mut ts,
