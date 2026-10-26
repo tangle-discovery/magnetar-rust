@@ -19,7 +19,11 @@
 pub const VK_MAGIC: &[u8; 4] = b"MAGV";
 pub const PROOF_MAGIC: &[u8; 4] = b"MAGP";
 pub const VK_VERSION: u32 = 1;
-pub const PROOF_VERSION: u32 = 1;
+/// v2: twist/router/state stage K-valued fields serialize as canonical 16B K
+/// (D1) instead of 32B F256 with a structurally-zero top half; the reader's
+/// to_k check becomes structural. Accepted proof set is unchanged (the 32B
+/// with hi=0 subset and the 16B string are in bijection).
+pub const PROOF_VERSION: u32 = 2;
 pub const VK_SERIALIZED_LEN: usize = 155;
 
 use mfield::tower256::F256;
@@ -447,5 +451,41 @@ mod tests {
         assert_eq!(q.input_hex, p.input_hex);
         assert_eq!(q.output_hex, p.output_hex);
         assert!(PublicJson::from_json("{\"nope\": 1}").is_err());
+    }
+
+    /// D1 pin: the wire version is 2 (16B canonical-K stage fields). An
+    /// accidental revert to the 32B codec would silently re-inflate every
+    /// twist/router/state section.
+    #[test]
+    fn proof_version_is_2() {
+        assert_eq!(PROOF_VERSION, 2);
+    }
+
+    /// D1 pin: the 16B K encoding carries exactly the element the 32B codec
+    /// carried — the old writer's top 16 bytes were structurally zero and its
+    /// low half is the canonical K. Accepted set unchanged, byte for byte on
+    /// the shared prefix.
+    #[test]
+    fn k_wire_16b_matches_old_low_half() {
+        let mut seed = 0x5eed_d1d1_1610_2602u64;
+        let mut next = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        for _ in 0..256 {
+            let k = K(next());
+            let mut b16 = Vec::new();
+            put_field(&mut b16, k);
+            assert_eq!(b16.len(), 16);
+            assert_eq!(&b16[..], &k.canonical_bytes());
+            let old = F256::from_k(k).canonical_bytes();
+            assert_eq!(&old[..16], &b16[..], "low half must match the v1 wire");
+            assert!(old[16..].iter().all(|&x| x == 0), "v1 top half was structural zero");
+            let mut sr = SectionReader::new(&b16);
+            assert_eq!(sr.field().unwrap(), k);
+            assert!(sr.done());
+        }
     }
 }

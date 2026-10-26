@@ -48,7 +48,7 @@
 //! per the designed instance (ii).
 
 use crate::memstages_stages::{g_table, onehot_prove_at, nonempty_prove_at, onehot_verify, nonempty_verify, sample_point, interpolate, sc_verify_bound, BoundSc, OnehotSc};
-use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
+use crate::wire::{put_field, put_fields, put_u32, SectionReader};
 use mfield::K as FK;
 use mfield::tower256::F256;
 use mhash::{dom, Transcript};
@@ -1915,54 +1915,37 @@ pub fn twist_stage_verify(
 }
 
 fn fld256(b: &mut Vec<u8>, v: K) {
-    put_field256(b, fk256(v));
+    put_field(b, v);
 }
 
 fn flds256(b: &mut Vec<u8>, vs: &[K]) {
-    for &v in vs {
-        fld256(b, v);
-    }
+    put_fields(b, vs);
 }
 
 pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
-    let rd_k = |f: &mfield::tower256::F256| -> Result<K, String> {
-        f.to_k().map(|x| x.0).ok_or_else(|| "non-canonical field element".to_string())
-    };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
-        let fs = sr.fields256(m).map_err(|e| e.to_string())?;
-        let mut msg = Vec::with_capacity(m);
-        for x in &fs {
-            msg.push(rd_k(x)?);
-        }
+        let msg = sr.fields(m).map_err(|e| e.to_string())?;
         rounds.push(RoundMsg(msg));
     }
     let nc = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut claims = Vec::with_capacity(nc);
     for _ in 0..nc {
         let id = sr.u32().map_err(|e| e.to_string())? as usize;
-        let v = rd_k(&sr.field256().map_err(|e| e.to_string())?)?;
+        let v = sr.field().map_err(|e| e.to_string())?;
         claims.push(TableClaim { id, value: v });
     }
     let nrho = sr.u32().map_err(|e| e.to_string())? as usize;
-    let mut rho = Vec::with_capacity(nrho);
-    for x in sr.fields256(nrho).map_err(|e| e.to_string())?.iter() {
-        rho.push(rd_k(x)?);
-    }
+    let rho = sr.fields(nrho).map_err(|e| e.to_string())?;
     Ok(BoundSc { sc: SumcheckProof { rounds, claims }, rho })
 }
 
 pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let rd_k = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
-        let mut out = Vec::with_capacity(n);
-        for x in fs.iter() {
-            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
-        }
-        Ok(out)
+        sr.fields(n).map_err(|e| e.to_string())
     };
     let q = rd_k(&mut sr, 6)?;
     let nj = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -1992,8 +1975,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         let fq = rd_k(&mut sr, 6)?;
         let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
         let fj = rd_k(&mut sr, nj2)?;
-        let v = sr.field256().map_err(|e| e.to_string())?
-            .to_k().map(|x| x.0).ok_or("non-canonical field element")?;
+        let v = sr.field().map_err(|e| e.to_string())?;
         let bits = rd_k(&mut sr, 64)?;
         (Some((v, bits)), Some((fq, fj)))
     } else {
@@ -2008,8 +1990,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
             let nr = sr.u32().map_err(|e| e.to_string())? as usize;
             let r = rd_k(&mut sr, nr)?;
             let r_prime = rd_k(&mut sr, nr)?;
-            let big_c = sr.field256().map_err(|e| e.to_string())?
-                .to_k().map(|x| x.0).ok_or("non-canonical field element")?;
+            let big_c = sr.field().map_err(|e| e.to_string())?;
             let sc = get_sc(&mut sr)?;
             ohs.push(OnehotSc { sc, r, r_prime, big_c });
         }
