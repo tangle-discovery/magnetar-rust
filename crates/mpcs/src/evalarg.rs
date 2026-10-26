@@ -1055,8 +1055,10 @@ struct LagLevel {
 /// `lag_obstruction_our_rows_are_not_rank1`). The u_i = g_i(x) chain is
 /// one Frobenius square + one mul per level (u_0 = x,
 /// u_{i+1} = u_i^2 + sks_i*u_i). Queries inside V_k need NO special
-/// case: g_i(x) = 0 there, the factor collapses to (1+c_i), and the
-/// product equals eq(bits(b0), c) exactly as the delta row demands.
+/// case: unlike the Lagrange row (a delta with a pole in the rational
+/// form), the tensor row at x in V_k is an ordinary rank-1 family
+/// (g_i(x) = 0 zeroes some factors), and the SAME product formula
+/// computes its MLE — the rank-1 identity holds for every x.
 /// Pinned against the materialized reference by
 /// `g_closed_form_matches_materialized` (tensor trials).
 fn lag_level_sum_tensor(lvl: &LagLevel, c: &[F256]) -> F256 {
@@ -1928,6 +1930,7 @@ mod tests {
                     weight,
                     xs,
                     qs,
+                    basis: PcsBasis::Lagrange,
                 });
                 if i + 1 < dims.len() {
                     m += dims[i + 1].1 as usize;
@@ -1947,7 +1950,7 @@ mod tests {
                         binds += 1;
                     }
                 }
-                add_lagrange_terms(&mut g, &lvl.xs, lvl.alpha, lvl.weight);
+                add_lagrange_terms(&mut g, &lvl.xs, lvl.alpha, lvl.weight, PcsBasis::Lagrange);
             }
             while binds < challenges.len() {
                 mle_bind256(&mut g, challenges[binds]);
@@ -2371,6 +2374,7 @@ mod w3_schedule_tests {
                 dims: p.dims.clone(),
                 queries: p.queries,
                 log_inv_rate: p.log_inv_rate,
+                basis: p.basis,
             };
             let nvars = n as usize;
             let mut s = seed.wrapping_mul(0x1DEA_0000_0000_0001);
@@ -2833,7 +2837,7 @@ mod gtable_scaling {
             let s = 64usize;
             let xs: Vec<K> = (0..s).map(|_| K(nx() as u128)).collect();
             let t1 = std::time::Instant::now();
-            add_lagrange_terms(&mut g, &xs, F256::ONE, F256::ONE);
+            add_lagrange_terms(&mut g, &xs, F256::ONE, F256::ONE, PcsBasis::Tensor);
             let t_lag = t1.elapsed();
             let t2 = std::time::Instant::now();
             for _ in 0..mu {
