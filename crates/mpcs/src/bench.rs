@@ -321,7 +321,7 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
 
     // --- pure-extend waves (no hashing), every candidate geometry --------
     let codeword_total_gib = (n_cols * cw_bytes) as f64 / (1024.0 * 1024.0 * 1024.0);
-    for &wave in [4usize, 8, 16, 32].iter().filter(|w| *w <= n_cols) {
+    for &wave in [4usize, 8, 16, 32].iter().filter(|w| **w <= n_cols) {
         let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
         let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..wave)
             .map(|_| {
