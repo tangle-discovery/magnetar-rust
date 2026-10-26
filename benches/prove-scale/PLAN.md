@@ -90,3 +90,22 @@ IDENTICAL, selfcheck.sh 14/14)
 1. build at HEAD; 2. fib e14/e16 stage table (re-rank at rc125 code);
 3. fib e18 stage/RSS profile (FIRST DELIVERABLE); 4. e20 re-baseline
 (sets T1 verdict; verify-scale reuses the artifacts).
+
+## s6 lineage (scale-2-22-green), 2026-10-26 — DIET-A+B landed, battery queued
+
+- 20853c9 + de5882e: DIET-A staged G (ascending-block placement, sources die
+  as placed; prove_pcs_staged; c3 early drops) + DIET-B chunked-coset encode
+  (ChunkedExtender, 4-col groups x coset chunks, chunked virtual_rows).
+  Pins: staged_g_matches_build_g_direct, chunked_extender_matches_rs_extend,
+  chunked_stream_byte_identical. cargo build+test GREEN at de5882e
+  (gate beelink1-09b608cf, 878 s, admission 23 s).
+- ecb4061: scripts/s6-2-22-battery.sh — one admission: selfcheck, byteid A/B
+  vs 15903c1 baseline worktree, fib e21 gate (expect 1,013,796 B proof),
+  fib e22 DETACHED (tag s6-dietAB-e22; adopt with:
+  scripts/bench-scale2.sh --guests fibonacci-scale --points 22 --poll --tag s6-dietAB-e22).
+- Projection at e22: pre-PCS <= ~12.5 GiB, commit <= ~14.75 GiB, open <= ~14.5
+  (all vs the 16 GiB cgroup); e21 peak should DROP vs 13.98 GiB (staged G +
+  chunked commit). DIET#11 pruned-eval remains the follow-up WALL win.
+- Admission waits this battery cycle (recorded separately from prove wall):
+  320 s, 611 s (aborted local waiters), 23 s (green build), battery queued
+  >50 min on host-PSI holds (beelink2 unreachable/disk-refused throughout).
