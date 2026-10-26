@@ -24,6 +24,7 @@ BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release"
 
 echo "== hunt-crosscheck: regenerating corpus (self-check) at $CORPUS"
 python3 tools/refint/gencorpus.py "$CORPUS" || exit 1
+python3 tools/refint/genlayout.py "$CORPUS" || exit 1
 
 echo "== hunt-crosscheck: building rvrun"
 cargo build --release --offline --locked -p normalize || exit 1
