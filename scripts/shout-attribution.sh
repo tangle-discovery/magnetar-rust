@@ -21,9 +21,14 @@ PHASE="${3:-ab}"
 mkdir -p "$OUT"
 
 if [[ "$PHASE" == *a* ]]; then
-WT=/tmp/opencode/shout-wt-clean
+# [shout-diet] unique worktree path per invocation: the box is shared by
+# concurrent gates, and a fixed path collides with (or trips over a stale
+# registration from) another run's phase A; prune stale registrations
+# first, and let worktree add's own error reach stdout on failure.
+WT=/tmp/opencode/shout-wt-clean-$$
 rm -rf "$WT"
-git -C "$ROOT" worktree add "$WT" "$BASE" >/dev/null 2>&1 || { echo "WORKTREE FAIL"; exit 2; }
+git -C "$ROOT" worktree prune >/dev/null 2>&1 || true
+git -C "$ROOT" worktree add "$WT" "$BASE" || { echo "WORKTREE FAIL"; exit 2; }
 
 echo "== phase A: builds =="
 ( cd "$WT"  && cargo build --release --offline --locked -q ) || { echo "CLEAN BUILD FAIL"; exit 2; }
