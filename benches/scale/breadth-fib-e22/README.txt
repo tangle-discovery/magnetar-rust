@@ -1,0 +1,1 @@
+# tag=breadth-fib-e22 git=5bb41a6cae593f2de91d5291d31dd64e02547dbd (untagged) host=Linux 6.18.54.1-microsoft-standard-WSL2 x86_64 cpu=Intel(R) Core(TM) Ultra 9 285H cores=16 cgroup_mem=max harness=scripts/bench-scale2.sh seed=cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2
