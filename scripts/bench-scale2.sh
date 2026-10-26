@@ -28,9 +28,14 @@
 # Usage:
 #   scripts/bench-scale2.sh [--tag NAME] [--guests "a b"] [--points "20 21 22"]
 #      [--detached "22"] [--timeout-s 2700] [--repeats 3] [--wait-s 0]
-#      [--skip-build] [--poll] [--list]
+#      [--skip-build] [--poll] [--list] [--out-dir /abs/dir]
 # --detached K: points at K are launched but not waited for (start now, let
 #   them run across check-ins); re-run with --poll to adopt + finish them.
+# --out-dir DIR (absolute): write the tag's artifacts under DIR instead of
+#   benches/scale/<tag> — use a path OUTSIDE this worktree for --detached
+#   long rungs, because the shared gate worktree's next checkout unlinks
+#   untracked dirs (benches/scale/...) while the detached prove keeps
+#   running; artifacts outside the worktree survive to be --poll'd.
 # --wait-s S: max seconds to wait for the current point (default: no limit
 #   when the point is not in --detached; harness polls every 10 s).
 # Env: CARGO_TARGET_DIR, plus MAGNETAR_* passed through to the prover.
@@ -60,11 +65,13 @@ while [ $# -gt 0 ]; do
     --skip-build) SKIP_BUILD=1; shift ;;
     --poll) POLL=1; shift ;;
     --list) LIST=1; shift ;;
+    --out-dir) OUTDIR="$2"; shift 2 ;;
     *) echo "bench-scale2.sh: unknown arg $1" >&2; exit 2 ;;
   esac
 done
 
-OUT="$ROOT/benches/scale/$TAG"
+OUT="${OUTDIR:-$ROOT/benches/scale/$TAG}"
+case "$OUT" in /*) ;; *) echo "bench-scale2.sh: --out-dir must be absolute (got '$OUT')" >&2; exit 2 ;; esac
 CSV="$OUT/summary.csv"
 SCALE_SEED_HEX="${SCALE_SEED_HEX:-cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2}"
 export SCALE_SEED_HEX

@@ -1177,6 +1177,10 @@ pub(crate) fn rs_extend_rate_into(
 /// for any `inner` (same leaf shifts, same per-leaf sequential descent —
 /// the structure is `eval_subspace`'s; pinned against the sequential path
 /// by `rs_extend_rate_into_matches_allocating_path_with_dirty_buffers`).
+/// [DIET#16] `eval_scratch` needs only 4*n at EVERY inner (both the
+/// sequential and the thread-0 branches run the 8-leaf loop, whose
+/// per-leaf descent uses <= 4*n; the monolithic (2*log_inv_rate+4)*n
+/// bound applies only to `rs_extend_rate_into`).
 pub(crate) fn rs_extend_rate_into_par(
     vals: &[K],
     log_inv_rate: u32,
@@ -1203,12 +1207,34 @@ pub(crate) fn rs_extend_rate_into_par(
     let leaves = 1usize << log_inv_rate;
     let threads = inner.max(1).min(leaves);
     if threads <= 1 {
-        eval_into(
-            &interp_buf[..n],
-            dom,
-            out,
-            &mut eval_scratch[..(2 * log_inv_rate as usize + 4) * n],
-        );
+        // [DIET#16] sequential path runs the SAME 8-leaf decomposition the
+        // parallel path uses (eval_subspace's structure: per leaf b, one
+        // Taylor shift of the interp poly by the XOR of the split constants
+        // set in b, then eval over V_mu) instead of the monolithic
+        // eval_into. Identical values and write order per leaf; the
+        // eval-scratch requirement drops from (2*log_inv_rate+4)*n to 4*n
+        // (pinned by rs_extend_rate_into_matches_allocating_path_with_
+        // dirty_buffers and the wave/streaming byte-identity pins).
+        // Buffers: poly/stmp carve the DEAD interp scratch (interp_into has
+        // returned); es carves eval_scratch — all disjoint.
+        let taus: Vec<K> = (mu..dom).map(tower::tau).collect();
+        let c: &[K] = &interp_buf[..n];
+        let (poly, rest) = interp_scratch.split_at_mut(n);
+        let (stmp, _) = rest.split_at_mut(n);
+        let es = &mut eval_scratch[..4 * n];
+        for (b, o) in out.chunks_mut(n).enumerate() {
+            let mut sh = K::ZERO;
+            for (i, &t) in taus.iter().enumerate() {
+                if (b >> i) & 1 == 1 {
+                    sh = sh + t;
+                }
+            }
+            poly.copy_from_slice(c);
+            if b != 0 {
+                shift_inplace(poly, sh, stmp);
+            }
+            eval_into(poly, mu, o, es);
+        }
         return;
     }
     let taus: Vec<K> = (mu..dom).map(tower::tau).collect();
@@ -1858,7 +1884,8 @@ mod tests {
                     let mut out = vec![K::ZERO; n << e];
                     let mut ib = vec![K::ZERO; n];
                     let mut is = vec![K::ZERO; 2 * n];
-                    let mut es = vec![K::ZERO; (2 * e as usize + 4) * n];
+                    // [DIET#16] pin the 4n eval-scratch minimum exactly
+                    let mut es = vec![K::ZERO; 4 * n];
                     rs_extend_rate_into_par(
                         &msg,
                         e,
@@ -1878,7 +1905,8 @@ mod tests {
                     let mut out = vec![K::ZERO; n << e];
                     let mut ib = vec![K::ZERO; n];
                     let mut is = vec![K::ZERO; 2 * n];
-                    let mut es = vec![K::ZERO; (2 * e as usize + 4) * n];
+                    // [DIET#16] pin the 4n eval-scratch minimum exactly
+                    let mut es = vec![K::ZERO; 4 * n];
                     rs_extend_rate_into_par(
                         &msg,
                         e,
