@@ -1,0 +1,2 @@
+# tag=diet1-rc105base-2p18 git=ff5ddecdd0ccb625b5114db5c320e1d85c89f407 (magnetar-rust-20261021a/rc108) host=Linux 7.0.0-38-generic x86_64 cpu=AMD RYZEN AI MAX+ 395 w/ Radeon 8060S cores=24 cgroup_mem=17179869184 harness=scripts/bench-scale2.sh seed=cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2
+# loadavg at row: 91.79 92.16 79.49 (shared box, honest-noise label); baseline comparison row: rc103 fib 2^18 = 316.0s / 11.41 GiB / 823076B (benches/scale/rc103-scale2); proof bytes proven IDENTICAL to rc105 binary via sha256 cmp (58b57e8c...) both directions

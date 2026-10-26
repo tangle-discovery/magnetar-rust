@@ -137,7 +137,7 @@ fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
     d
 }
 
-fn sample_point(j: usize) -> K {
+pub(crate) fn sample_point(j: usize) -> K {
     match j {
         0 => 0,
         1 => 1,
@@ -145,7 +145,7 @@ fn sample_point(j: usize) -> K {
     }
 }
 
-fn interpolate(ys: &[K]) -> Vec<K> {
+pub(crate) fn interpolate(ys: &[K]) -> Vec<K> {
     let n = ys.len();
     let xs: Vec<K> = (0..n).map(sample_point).collect();
     let mut coeffs = vec![0u128; n];
@@ -393,26 +393,6 @@ pub fn sc_verify_bound(
 
 /// Same instance with all table values zeroed (verifier-side: table VALUES
 /// never enter the checks, only windows/ids/lengths).
-fn verifier_instance(inst: &SumcheckInstance) -> SumcheckInstance {
-    let zero = |f: &Factor| match f {
-        Factor::Table(t) => Factor::Table(TableFactor {
-            id: t.id,
-            vars: t.vars.clone(),
-            vals: vec![0u128; t.vals.len()],
-        }),
-        other => other.clone(),
-    };
-    SumcheckInstance {
-        num_vars: inst.num_vars,
-        claim: inst.claim,
-        products: inst
-            .products
-            .iter()
-            .map(|p| Product { factors: p.factors.iter().map(zero).collect() })
-            .collect(),
-    }
-}
-
 // ─── stage context: ledger + id allocation + G-component registry ────────────
 
 #[derive(Default)]
@@ -636,7 +616,12 @@ pub fn onehot_verify(tr: &mut Transcript, comp_w: usize, n: usize, proof: &Oneho
         return Err("∆⋆ params mismatch".into());
     }
     let rho = challenge_vec(tr, dom::TWIST, n);
-    let ph = vec![0u128; 1 << n];
+    // Structure-only placeholders: sc_verify_bound reads ids/vars and the
+    // CLAIM VALUES, never table contents — the old vec![0; 1<<n] zero
+    // tables (a per-T allocation per component per sequence) are pure
+    // cost. The checked equations are unchanged.
+    let ph0 = TableFactor { id: 0, vars: (0..n).collect(), vals: Vec::new() };
+    let ph1 = TableFactor { id: 1, vars: (0..n).collect(), vals: Vec::new() };
     let inst = SumcheckInstance {
         num_vars: n,
         claim: 0,
@@ -644,16 +629,16 @@ pub fn onehot_verify(tr: &mut Transcript, comp_w: usize, n: usize, proof: &Oneho
             Product {
                 factors: vec![
                     Factor::Eq { tau: rho.clone(), first_var: 0 },
-                    Factor::Table(TableFactor::span(0, 0, n, ph.clone())),
-                    Factor::Table(TableFactor::span(0, 0, n, ph.clone())),
-                    Factor::Table(TableFactor::span(0, 0, n, ph)),
+                    Factor::Table(ph0.clone()),
+                    Factor::Table(ph0.clone()),
+                    Factor::Table(ph0),
                 ],
             },
             Product {
                 factors: vec![
                     Factor::Eq { tau: rho, first_var: 0 },
                     Factor::Const(proof.big_c),
-                    Factor::Table(TableFactor::span(1, 0, n, vec![0u128; 1 << n])),
+                    Factor::Table(ph1),
                 ],
             },
         ],
@@ -684,13 +669,18 @@ pub fn nonempty_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize)
 
 pub fn nonempty_verify(tr: &mut Transcript, w: usize, n: usize, proof: &BoundSc) -> Result<(), String> {
     let rho = challenge_vec(tr, dom::TWIST, n);
+    // Structure-only (see onehot_verify): no table values enter the check.
     let inst = SumcheckInstance {
         num_vars: w + n,
         claim: 1,
         products: vec![Product {
             factors: vec![
                 Factor::Eq { tau: rho, first_var: w },
-                Factor::Table(TableFactor::span(0, 0, w + n, vec![0u128; 1 << (w + n)])),
+                Factor::Table(TableFactor {
+                    id: 0,
+                    vars: (0..w + n).collect(),
+                    vals: Vec::new(),
+                }),
             ],
         }],
     };
@@ -699,6 +689,132 @@ pub fn nonempty_verify(tr: &mut Transcript, w: usize, n: usize, proof: &BoundSc)
         return Err("nonempty ρ* mismatch".into());
     }
     Ok(())
+}
+
+// ─── sparse (address-sequence) ∆⋆ / nonempty drivers [scale-memory] ─────────
+//
+// The wired twist stages call these per (sequence, chunk) on the ADDRESS
+// SEQUENCE itself. The one-hot component A(u, j) = 1 iff u = chunk_i(addrs[j])
+// is never materialized as a Vec<K> (the old path built d × 2^(w+n) × 16 B
+// tables — 6 GiB at T=2^18 for the RAM stage, and the 2^20 OOM point); every
+// factor value is recomputed from `addrs` in O(1). Round messages, claims and
+// ρ* are the same sums as the materialized drivers in a different summation
+// order — additions are XOR in char 2, so the transcript bytes are identical
+// (pinned by onehot_nonempty_sparse_matches_materialized).
+
+/// chunk_i of addrs[j].
+#[inline]
+fn chunk_of(addrs: &[usize], j: usize, i: usize, w: usize) -> usize {
+    (addrs[j] >> (i * w)) & ((1usize << w) - 1)
+}
+
+/// Address block folded at point r: B[j] = eq(r, chunk_i(addrs[j])) — exactly
+/// `onehot::fix_address_block` on the materialized component.
+fn fix_address_block_at(addrs: &[usize], i: usize, w: usize, n: usize, r: &[K]) -> Vec<K> {
+    let eqa = eq_table(r);
+    (0..(1usize << n)).map(|j| eqa[chunk_of(addrs, j, i, w)]).collect()
+}
+
+/// ∆⋆ on sequence chunk i (see onehot_prove; identical output).
+pub fn onehot_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize, n: usize) -> OnehotSc {
+    let mut ch = FsChallenges { tr, dom_tag: dom::TWIST };
+    let params: DeltaStarParams = onehot::sample_delta_star_params(w, &mut ch);
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    let a_r = fix_address_block_at(addrs, i, w, n, &params.r);
+    let a_rp = fix_address_block_at(addrs, i, w, n, &params.r_prime);
+    let inst = SumcheckInstance {
+        num_vars: n,
+        claim: 0,
+        products: vec![
+            Product {
+                factors: vec![
+                    Factor::Eq { tau: rho.clone(), first_var: 0 },
+                    Factor::Table(TableFactor::span(0, 0, n, a_r.clone())),
+                    Factor::Table(TableFactor::span(0, 0, n, a_r.clone())),
+                    Factor::Table(TableFactor::span(0, 0, n, a_r)),
+                ],
+            },
+            Product {
+                factors: vec![
+                    Factor::Eq { tau: rho, first_var: 0 },
+                    Factor::Const(params.big_c),
+                    Factor::Table(TableFactor::span(1, 0, n, a_rp)),
+                ],
+            },
+        ],
+    };
+    let sc = sc_prove_bound(tr, dom::TWIST, &inst);
+    OnehotSc { sc, r: params.r, r_prime: params.r_prime, big_c: params.big_c }
+}
+
+/// Non-emptiness on sequence chunk i (see nonempty_prove; identical output).
+///
+/// Sparse derivation: over the u-block (rounds v < w) the lanes are still
+/// Boolean, so for each j the only surviving u-lane is u = chi_j and its
+/// pre-bound table value factors as c_j = eq(chals_u[<v], chi_{j,<v}) times
+/// the round-v MLE factor (1 + X + chi_{j,v}); the eq(rho, j) factor is
+/// untouched by u-rounds. After the u-block the table value per j is the
+/// constant C_j = eq(chals_u, chi_j) and the j-rounds are the standard
+/// (eq, table) pair fold of two T-sized vectors.
+pub fn nonempty_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize, n: usize) -> BoundSc {
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    let t = 1usize << n;
+    let mut rounds: Vec<RoundMsg> = Vec::with_capacity(w + n);
+    let mut rho_all: Vec<K> = Vec::with_capacity(w + n);
+    let deg = 2usize;
+    let pts: Vec<K> = (0..=deg).map(sample_point).collect();
+    let mut eqf = eq_table(&rho);
+    let mut cvals: Vec<K> = vec![1u128; t];
+    // ---- u rounds (variables 0..w): degree 1, table factor only ----
+    for v in 0..w {
+        let mut m0: K = 0;
+        let mut m1: K = 0;
+        for j in 0..t {
+            let e = mul(eqf[j], cvals[j]);
+            if e != 0 {
+                m0 = add(m0, mul(e, add(1, ((chunk_of(addrs, j, i, w) >> v) & 1) as u128)));
+                m1 = add(m1, e);
+            }
+        }
+        let ys = [m0, add(m0, m1)];
+        let msg = interpolate(&ys);
+        let r = round_io_pub(tr, &msg);
+        rounds.push(RoundMsg(msg));
+        rho_all.push(r);
+        for (j, c) in cvals.iter_mut().enumerate() {
+            *c = mul(*c, add(add(1, r), ((chunk_of(addrs, j, i, w) >> v) & 1) as u128));
+        }
+    }
+    // ---- j rounds (variables w..w+n): degree 2, (eq, C) pair fold ----
+    for _ in 0..n {
+        let mut ys = vec![0u128; deg + 1];
+        let half = eqf.len() / 2;
+        for e in 0..half {
+            let (elo, ehi) = (eqf[2 * e], eqf[2 * e + 1]);
+            let (clo, chi) = (cvals[2 * e], cvals[2 * e + 1]);
+            for (pi, &x) in pts.iter().enumerate().take(deg + 1) {
+                let fe = add(elo, mul(x, add(ehi, elo)));
+                let fc = add(clo, mul(x, add(chi, clo)));
+                ys[pi] = add(ys[pi], mul(fe, fc));
+            }
+        }
+        let msg = interpolate(&ys);
+        let r = round_io_pub(tr, &msg);
+        rounds.push(RoundMsg(msg));
+        rho_all.push(r);
+        bind_leading(&mut eqf, r);
+        bind_leading(&mut cvals, r);
+    }
+    let claims = vec![TableClaim { id: 0, value: cvals[0] }];
+    absorb_claims(tr, dom::TWIST, &claims);
+    BoundSc { sc: SumcheckProof { rounds, claims }, rho: rho_all }
+}
+
+/// absorb-then-draw (the FS order Q1 requires; local twin of sparse_kv's
+/// round_io in memwire.rs, public-crate visibility).
+pub(crate) fn round_io_pub(tr: &mut Transcript, msg: &[K]) -> K {
+    absorb_flds(tr, dom::TWIST, msg);
+    challenge_fld(tr, dom::TWIST)
 }
 
 #[derive(Clone)]
@@ -1258,32 +1374,18 @@ pub fn twist_mem_verify(
         return Err("identity proof count".into());
     }
 
-    let ph = vec![0u128; 1 << (w + n)];
-    let phv = vec![0u128; 1 << (a + n)];
+    // Structure-only instances (memwire's _v builders): table values never
+    // enter verify-side checks — the old 2^(w+n)/2^(a+n) zero tables were
+    // pure allocation cost.
     for (s, x) in proof.i2.iter().enumerate() {
-        let inst = verifier_instance(&i2_instance(
-            &(0..d).map(|_| ph.clone()).collect::<Vec<_>>(),
-            &phv,
-            &r_j,
-            proof.prior[s],
-            a,
-            n,
-        ));
+        let inst = crate::memwire::i2_inst_v(a, d, n, &r_j, proof.prior[s]);
         let rho = sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I2[{s}]: {e}"))?;
         if rho != x.rho {
             return Err("I2 ρ* mismatch".into());
         }
     }
     {
-        let inst = verifier_instance(&i3_instance(
-            &(0..d).map(|_| ph.clone()).collect::<Vec<_>>(),
-            &phv,
-            &vec![0u128; 1 << n],
-            &r_j,
-            proof.prior[p],
-            a,
-            n,
-        ));
+        let inst = crate::memwire::i3_inst_v(a, d, n, &r_j, proof.prior[p]);
         let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.i3.sc).map_err(|e| format!("I3: {e}"))?;
         if rho != proof.i3.rho {
             return Err("I3 ρ* mismatch".into());
@@ -1303,9 +1405,10 @@ pub fn twist_mem_verify(
         let r_k = &src_points[k][..a];
         let r_j_d = &src_points[k][a..];
         let vsv = if k < p { proof.i2[k].claim(d)? } else { proof.i3.claim(d)? };
-        let g = g_table(n, r_j_d);
+        // G closed form (see memwire::twist_stage_verify): lt_mle IS the
+        // MLE of the g_table — no O(2^n) materialization.
         let gclaim = x.claim(d)?;
-        if gclaim != eval_mle(&g, &x.rho[a..]) {
+        if gclaim != lt_mle(&x.rho[a..], r_j_d) {
             return Err("I1 G claim ≠ closed form".into());
         }
         let m0_eval = match &params.m0 {
@@ -1320,15 +1423,7 @@ pub fn twist_mem_verify(
                 mul(ram0_tail(r_k, *log_words), iota)
             }
         };
-        let inst = verifier_instance(&i1_instance(
-            &(0..d).map(|_| ph.clone()).collect::<Vec<_>>(),
-            &g,
-            &vec![0u128; 1 << n],
-            r_k,
-            add(vsv, m0_eval),
-            a,
-            n,
-        ));
+        let inst = crate::memwire::i1_inst_v(a, d, n, r_k, add(vsv, m0_eval));
         let rho = sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I1[{k}]: {e}"))?;
         if rho != x.rho {
             return Err("I1 ρ* mismatch".into());
@@ -2286,7 +2381,7 @@ pub fn shout_stage_verify(
 use mpcs::commit::{commit, LigeritoParams};
 use mpcs::evalarg::{verify as eval_verify, LigeritoProof, LigeritoProver};
 use mpcs::mosaic::{self, MosaicLayout};
-use mpcs::ringswitch::{check_ringswitch, pack_bits, prove_ringswitch_with_rho, RingSwitchProof};
+use mpcs::ringswitch::{check_ringswitch, pack_bits, prove_ringswitch_with_eval, RingSwitchProof};
 
 /// P_G needs ≥ 2^6 K-elements for the Ligerito eval-arg: l ≥ 13, and the
 /// layout must fit Σ 2^{l_i} ≤ 2^l.
@@ -2382,23 +2477,23 @@ pub fn mosaic_stage_prove(
     let (cm_g, matrix) = commit(&packed, &g_params);
 
     tr.absorb_bytes(dom::MOSAIC, &cm_g);
-    let claims: Vec<(usize, Vec<FK>, FK)> = components
+    let claims: Vec<(usize, Vec<F256>, F256)> = components
         .iter()
         .enumerate()
-        .map(|(i, c)| (i, c.point.iter().map(|&x| FK(x)).collect(), FK(c.value)))
+        .map(|(i, c)| (i, c.point.iter().map(|&x| F256::from_k(FK(x))).collect(), F256::from_k(FK(c.value))))
         .collect();
     for (i, r, v) in &claims {
         tr.absorb_u32(dom::MOSAIC, *i as u32);
-        tr.absorb_fields(dom::MOSAIC, r);
-        tr.absorb_field(dom::MOSAIC, *v);
+        for x in r {
+            tr.absorb_field256(dom::MOSAIC, *x);
+        }
+        tr.absorb_field256(dom::MOSAIC, *v);
     }
     let batch = mosaic::prove_batch(tr, &layout, &g_bits, &claims);
-    let (rs, rho) = prove_ringswitch_with_rho(tr, &g_bits, &batch.r_G, batch.v_G);
-    tr.absorb_fields(dom::PCS, &rho);
+    let (rs, r_eval, v_eval) =
+        prove_ringswitch_with_eval(tr, &g_bits, &batch.r_G, batch.v_G);
     let mut prover = LigeritoProver::with_matrix(g_params, packed, matrix);
-    eprintln!("DBG eval_g open (l bits)");
-    let eval_g = prover.open(tr, &rho, rs.final_value);
-    eprintln!("DBG eval_g ok");
+    let eval_g = prover.open(tr, &r_eval, v_eval);
 
     // ROM / RAM0 openings.
     let rom_claims = ctx
@@ -2411,11 +2506,9 @@ pub fn mosaic_stage_prove(
         let pt = pad_point(point, public.rom_log_len);
         absorb_flds(tr, dom::ROM, &pt);
         absorb_fld(tr, dom::ROM, *value);
-        let pt_k: Vec<FK> = pt.iter().map(|&x| FK(x)).collect();
-        eprintln!("DBG rom open");
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
         let mut p = LigeritoProver::new(public.rom_params.clone(), tables.rom.clone());
-        let pf = p.open(tr, &pt_k, FK(*value));
-        eprintln!("DBG rom ok");
+        let pf = p.open(tr, &pt_k, F256::from_k(FK(*value)));
         eval_rom.push((pt, *value, pf));
     }
     let ram0_claims = ctx
@@ -2428,14 +2521,9 @@ pub fn mosaic_stage_prove(
         let pt = pad_point(point, public.ram0_log_len);
         absorb_flds(tr, dom::RAM0, &pt);
         absorb_fld(tr, dom::RAM0, *value);
-        let pt_k: Vec<FK> = pt.iter().map(|&x| FK(x)).collect();
-        eprintln!("DBG ram0 open pt={:?} val={:x} mle={:x} tablen={}",
-            pt.iter().map(|x| x & 0xf).collect::<Vec<_>>(), *value & 0xff,
-            mpoly::mle_eval(&tables.ram0, &pt.iter().map(|&x| mfield::K(x)).collect::<Vec<_>>()).0 & 0xff,
-            tables.ram0.len());
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
         let mut p = LigeritoProver::new(public.ram0_params.clone(), tables.ram0.clone());
-        let pf = p.open(tr, &pt_k, FK(*value));
-        eprintln!("DBG ram0 ok");
+        let pf = p.open(tr, &pt_k, F256::from_k(FK(*value)));
         eval_ram0.push((pt, *value, pf));
     }
 
@@ -2478,27 +2566,27 @@ pub fn mosaic_stage_verify(
     let log_lens: Vec<usize> = proof.comp_points.iter().map(|p| p.len()).collect();
     let l = mosaic_log_len(&log_lens);
     let layout = MosaicLayout::with_log_len(&log_lens, l).map_err(|e| e)?;
-    let claims: Vec<(usize, Vec<FK>, FK)> = proof
+    let claims: Vec<(usize, Vec<F256>, F256)> = proof
         .comp_points
         .iter()
         .zip(proof.comp_values.iter())
         .enumerate()
-        .map(|(i, (p, v))| (i, p.iter().map(|&x| FK(x)).collect(), FK(*v)))
+        .map(|(i, (p, v))| (i, p.iter().map(|&x| F256::from_k(FK(x))).collect(), F256::from_k(FK(*v))))
         .collect();
     tr.absorb_bytes(dom::MOSAIC, &cm_g);
     for (i, r, v) in &claims {
         tr.absorb_u32(dom::MOSAIC, *i as u32);
-        tr.absorb_fields(dom::MOSAIC, r);
-        tr.absorb_field(dom::MOSAIC, *v);
+        for x in r {
+            tr.absorb_field256(dom::MOSAIC, *x);
+        }
+        tr.absorb_field256(dom::MOSAIC, *v);
     }
     mosaic::verify_batch(tr, &layout, &claims, &proof.batch.round_msgs, proof.batch.v_G)
         .map_err(|e| format!("mosaic batch: {e}"))?;
-    let (rho, vstar) = check_ringswitch(tr, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
+    let (r_eval, v_eval) = check_ringswitch(tr, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
         .map_err(|e| format!("ringswitch: {e}"))?;
-    let rho_u: Vec<K> = rho.iter().map(|&x| x.0).collect();
-    absorb_flds(tr, dom::PCS, &rho_u);
     let g_params = toy_commit_params(1usize << (l - 7));
-    if !eval_verify(&g_params, &cm_g, &rho, vstar, &proof.eval_g, tr) {
+    if !eval_verify(&g_params, &cm_g, &r_eval, v_eval, &proof.eval_g, tr) {
         return Err("P_G evaluation argument rejected".into());
     }
 
@@ -2517,8 +2605,8 @@ pub fn mosaic_stage_verify(
         }
         absorb_flds(tr, dom::ROM, pt);
         absorb_fld(tr, dom::ROM, *v);
-        let pt_k: Vec<FK> = pt.iter().map(|&x| FK(x)).collect();
-        if !eval_verify(&public.rom_params, &public.cm_rom, &pt_k, FK(*v), pf, tr) {
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        if !eval_verify(&public.rom_params, &public.cm_rom, &pt_k, F256::from_k(FK(*v)), pf, tr) {
             return Err("ROM opening rejected".into());
         }
     }
@@ -2536,8 +2624,8 @@ pub fn mosaic_stage_verify(
         }
         absorb_flds(tr, dom::RAM0, pt);
         absorb_fld(tr, dom::RAM0, *v);
-        let pt_k: Vec<FK> = pt.iter().map(|&x| FK(x)).collect();
-        if !eval_verify(&public.ram0_params, &public.cm_ram0, &pt_k, FK(*v), pf, tr) {
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        if !eval_verify(&public.ram0_params, &public.cm_ram0, &pt_k, F256::from_k(FK(*v)), pf, tr) {
             return Err("RAM0 opening rejected".into());
         }
     }
@@ -2797,6 +2885,21 @@ impl ShoutStageProof {
     }
 }
 
+/// Both limbs of an F256 as flat u128 words (tamper-sweep granularity: one
+/// limb per step; every byte of the canonical serialization is covered since
+/// each limb flip changes canonical bytes).
+fn f256_words(x: F256) -> [K; 2] {
+    [x.lo.0, x.hi.0]
+}
+
+fn flip_f256_limb(x: &mut F256, limb: usize) {
+    if limb % 2 == 0 {
+        x.lo = FK(x.lo.0 ^ 1);
+    } else {
+        x.hi = FK(x.hi.0 ^ (1 << 100));
+    }
+}
+
 impl MosaicStageProof {
     pub fn messages(&self) -> Vec<K> {
         let mut v = Vec::new();
@@ -2805,16 +2908,21 @@ impl MosaicStageProof {
         }
         v.extend(self.comp_values.clone());
         for m in &self.batch.round_msgs {
-            v.extend(m.iter().map(|&x| x.0));
+            v.extend(m.iter().flat_map(|&x| f256_words(x)));
         }
-        v.push(self.batch.v_G.0);
-        v.extend(self.rs.s.iter().map(|&x| x.0));
+        v.extend(f256_words(self.batch.v_G));
+        v.extend(self.rs.s.iter().flat_map(|&x| f256_words(x)));
         for r in &self.rs.rounds {
-            v.extend(r.iter().map(|&x| x.0));
+            v.extend(r.iter().flat_map(|&x| f256_words(x)));
         }
-        v.push(self.rs.final_value.0);
-        v.extend(self.eval_g.rounds.iter().flat_map(|r| r.iter().map(|&x| x.0)));
-        v.push(self.eval_g.w.0);
+        v.extend(f256_words(self.rs.final_value));
+        v.extend(
+            self.eval_g
+                .rounds
+                .iter()
+                .flat_map(|r| r.iter().flat_map(|&x| f256_words(x))),
+        );
+        v.extend(f256_words(self.eval_g.w));
         for (pt, val, _) in &self.eval_rom {
             v.extend(pt.clone());
             v.push(*val);
@@ -2841,9 +2949,9 @@ impl MosaicStageProof {
             count += p.len();
         }
         count += self.comp_values.len();
-        count += self.batch.round_msgs.len() * 3 + 1;
-        count += self.rs.s.len() + self.rs.rounds.len() * 3 + 1;
-        count += self.eval_g.rounds.len() * 3 + 1;
+        count += (self.batch.round_msgs.len() * 3 + 1) * 2;
+        count += (self.rs.s.len() + self.rs.rounds.len() * 3 + 1) * 2;
+        count += (self.eval_g.rounds.len() * 3 + 1) * 2;
         let mut open_offs: Vec<usize> = Vec::new();
         for (pt, _, _) in self.eval_rom.iter().chain(self.eval_ram0.iter()) {
             open_offs.push(count);
@@ -2868,35 +2976,31 @@ impl MosaicStageProof {
         }
         idx -= self.comp_values.len();
         {
-            let n = self.batch.round_msgs.len();
-            if idx < n * 3 + 1 {
-                let flat = idx.min(n * 3);
-                let (r, c) = (flat / 3, flat % 3);
-                if idx == n * 3 {
-                    self.batch.v_G = FK(self.batch.v_G.0 ^ 1);
+            let n = (self.batch.round_msgs.len() * 3 + 1) * 2;
+            if idx < n {
+                if idx / 2 == self.batch.round_msgs.len() * 3 {
+                    flip_f256_limb(&mut self.batch.v_G, idx);
                 } else {
-                    let x = &mut self.batch.round_msgs[r][c];
-                    *x = FK(x.0 ^ 1);
+                    let flat = idx / 2;
+                    flip_f256_limb(&mut self.batch.round_msgs[flat / 3][flat % 3], idx);
                 }
                 return true;
             }
-            idx -= n * 3 + 1;
+            idx -= n;
         }
         {
-            let nrs = self.rs.s.len() + self.rs.rounds.len() * 3 + 1;
+            let base = self.rs.s.len() * 2;
+            let nrs = base + (self.rs.rounds.len() * 3 + 1) * 2;
             if idx < nrs {
-                if idx < self.rs.s.len() {
-                    let x = &mut self.rs.s[idx];
-                    *x = FK(x.0 ^ 1);
+                if idx < base {
+                    flip_f256_limb(&mut self.rs.s[idx / 2], idx);
                 } else {
-                    let j = idx - self.rs.s.len();
-                    let flat = j.min(self.rs.rounds.len() * 3);
-                    if j == self.rs.rounds.len() * 3 {
-                        self.rs.final_value = FK(self.rs.final_value.0 ^ 1);
+                    let j = idx - base;
+                    if j / 2 == self.rs.rounds.len() * 3 {
+                        flip_f256_limb(&mut self.rs.final_value, idx);
                     } else {
-                        let (r, c) = (flat / 3, flat % 3);
-                        let x = &mut self.rs.rounds[r][c];
-                        *x = FK(x.0 ^ 1);
+                        let flat = j / 2;
+                        flip_f256_limb(&mut self.rs.rounds[flat / 3][flat % 3], idx);
                     }
                 }
                 return true;
@@ -2904,14 +3008,13 @@ impl MosaicStageProof {
             idx -= nrs;
         }
         {
-            let neg = self.eval_g.rounds.len() * 3 + 1;
+            let neg = (self.eval_g.rounds.len() * 3 + 1) * 2;
             if idx < neg {
-                if idx == self.eval_g.rounds.len() * 3 {
-                    self.eval_g.w = FK(self.eval_g.w.0 ^ 1);
+                if idx / 2 == self.eval_g.rounds.len() * 3 {
+                    flip_f256_limb(&mut self.eval_g.w, idx);
                 } else {
-                    let (r, c) = (idx / 3, idx % 3);
-                    let x = &mut self.eval_g.rounds[r][c];
-                    *x = FK(x.0 ^ 1);
+                    let flat = idx / 2;
+                    flip_f256_limb(&mut self.eval_g.rounds[flat / 3][flat % 3], idx);
                 }
                 return true;
             }
@@ -2953,6 +3056,10 @@ use crate::wire::{put_u32, SectionReader, WireError};
 
 fn put_k(b: &mut Vec<u8>, v: K) {
     b.extend_from_slice(&FK(v).canonical_bytes());
+}
+
+fn put_f256(b: &mut Vec<u8>, v: F256) {
+    b.extend_from_slice(&v.canonical_bytes());
 }
 
 fn put_ks(b: &mut Vec<u8>, vs: &[K]) {
@@ -3382,13 +3489,13 @@ pub fn mosaic_to_bytes(
     put_u32(&mut b, p.batch.round_msgs.len() as u32);
     for m in &p.batch.round_msgs {
         for x in m {
-            put_k(&mut b, x.0);
+            put_f256(&mut b, *x);
         }
     }
-    put_k(&mut b, p.batch.v_G.0);
+    put_f256(&mut b, p.batch.v_G);
     put_u32(&mut b, p.batch.r_G.len() as u32);
     for x in &p.batch.r_G {
-        put_k(&mut b, x.0);
+        put_f256(&mut b, *x);
     }
     let rs_b = p.rs.to_bytes();
     put_u32(&mut b, rs_b.len() as u32);
@@ -3435,14 +3542,14 @@ pub fn mosaic_from_bytes(
     let mut round_msgs = Vec::new();
     for _ in 0..nrm {
         round_msgs.push([
-            r.field()?,
-            r.field()?,
-            r.field()?,
+            r.field256()?,
+            r.field256()?,
+            r.field256()?,
         ]);
     }
-    let v_G = r.field()?;
+    let v_G = r.field256()?;
     let nrg = r.u32()? as usize;
-    let r_G = r.fields(nrg)?;
+    let r_G = r.fields256(nrg)?;
     let rs_len = r.u32()? as usize;
     let rs_bytes = r.take(rs_len)?;
     let rs = RingSwitchProof::from_bytes(rs_bytes).ok_or(WireError::BadLength)?;

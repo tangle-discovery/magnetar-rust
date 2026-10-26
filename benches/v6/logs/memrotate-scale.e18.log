@@ -1,0 +1,3 @@
+== v6 memrotate-scale e18 (load-store-loop): retired=256804 (fresh input 598d8cd4365514a748f2e55531117f7f7827738ee82724f5b2e47167dde13076)
+v6: memrotate-scale e18 RAM-clear (no other RAM-heavy magnetar-prove); starting big prove
+v6: memrotate-scale e18 OK (retired=256804 out=8B prove=230.5s rss=7630MiB proof=823076B verify=1480ms T=2^18)

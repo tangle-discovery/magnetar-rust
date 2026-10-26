@@ -23,7 +23,11 @@ use mfield::tower256::F256;
 use mfield::K;
 
 pub mod r1cs;
+pub mod sparse_outer;
 pub mod simd;
+// Bit-packed witness storage + the lazy z view streamed by the sparse-outer
+// engine (the z_tables materialization collapse).
+mod zbits;
 // The deliverable names the file `virtual.rs`; `virtual` is a Rust keyword, so
 // the module is imported under a legal name.
 #[path = "virtual.rs"]
@@ -34,6 +38,11 @@ pub use simd::{SimdClaim, SimdProof, SimdR1cs};
 pub use virtual_spartan::{
     virtual_spartan_prove, virtual_spartan_verify, DualRelations, Rel, VirtualProof,
 };
+pub use zbits::{materialize_z_rows, WitnessBits};
+
+/// Prover-side thread count (MAGNETAR_THREADS or available parallelism);
+/// see msumcheck::engine_threads. Order-invariant folds: speed only.
+pub use msumcheck::engine_threads;
 
 /// Fiat–Shamir challenge source. Deliberately the same shape as msumcheck's so
 /// a later unify is trivial. `challenge_field256` is the D6-canonical draw
@@ -406,5 +415,24 @@ mod tests {
         let b = vec![F(0x3333), F(0x4444)];
         let ta = eq_table(&a);
         assert_eq!(eq_points(&a, &b), mle_eval(&ta, &b));
+    }
+}
+
+/// Profiling marks for the VS engine (this run's speed program): env-gated,
+/// zero cost when unset.
+pub(crate) fn vs_tmark(label: &str) {
+    use std::sync::Mutex;
+    use std::time::Instant;
+    static LAST: Mutex<Option<Instant>> = Mutex::new(None);
+    let now = Instant::now();
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        let mut g = LAST.lock().unwrap();
+        match *g {
+            Some(t) => eprintln!("[c3-timing] {:>16} {:>9.3} s", label, now.duration_since(t).as_secs_f64()),
+            None => eprintln!("[c3-timing] {:>16} {:>9} ", label, "start"),
+        }
+        *g = Some(now);
+    } else {
+        *LAST.lock().unwrap() = Some(now);
     }
 }

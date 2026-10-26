@@ -16,6 +16,13 @@ path = "src/main.rs"
 name = "rvrun"
 path = "src/bin/rvrun.rs"
 
+[[bin]]
+name = "romreport"
+path = "src/bin/romreport.rs"
+
+[dependencies]
+mvm = { path = "../../../crates/mvm" }
+
 [features]
 trace = []
 

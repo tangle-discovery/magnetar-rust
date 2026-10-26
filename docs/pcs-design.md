@@ -247,43 +247,98 @@ vk per ARCHITECTURE wire format: cm_ROM[32] + u32 log_rows (= a_rom) + u32 cols
 S-query budget; bytes per opening from the params table (W3); sizes accounted in
 the handoff at T=2^12/2^20.
 
-## 9. D6 addendum: F256 challenge field (implementation contract, awaiting mfield F256)
+## 9. D6 addendum: F256 challenge field (LANDED spec; supersedes the F128 framing of §4/§6/§7 where they conflict)
 
-D6 escalates all FS challenges and sum-check arithmetic to F256 = GF(2^256)
-(mfield tower step y^2 + y + x^121 over F128). Commitments stay over F128-valued
-packed tables — RS encode, rate, queries, cm_G/cm_ROM/cm_RAM0 roots UNCHANGED.
+D6 escalates all FS challenges and sum-check arithmetic of the pcs stack to
+F256 = GF(2^256) (mfield tower step y^2 + y + x^121 over F128). Commitments
+stay over F128-valued packed tables — RS encode, rate 1/4, queries S = 64,
+cm_G/cm_ROM/cm_RAM0 roots and the committed P_G (128 bits per K element,
+d = 7 packing for the commitment geometry) are UNCHANGED.
 
-(1) Eval argument at F256 points (D6 item 2). The claim is MLE(T)(r) = v with
-r in F256^N, T an F128-valued committed table. All eq/Lagrange weights,
-alpha/lambda/beta, round messages, and the verifier g-table move to F256
-(F128 values embed canonically). Level >= 1 folded tables are F256-VALUED
-(folding F128 values at F256 coordinates leaves F128) and are committed by
-COMPONENT SPLIT: each F256 entry a + tau*b commits as the F128 pair (a, b) —
-i.e. the level's matrix doubles its column count in F128 elements, each column
-RS-encoded as usual; row bytes double at levels >= 1 (proof-size impact
-+ S * 2^{nu_i} * 16 per deeper level, <= ~2 KiB). Soundness reduces to the SAME
-codeword-proximity/binding statements (codeword entries stay F128; the
-commit-before-query ordering per level — which defeats the interpolate-after-
-queries attack — is unchanged); all field terms become Schwartz-Zippel over
-F256. See docs/SOUNDNESS.md "D6 pcs confirmation".
+(1) Eval argument at F256 points (D6 item 2) — LANDED. The claim is
+MLE(T)(r) = v with r in F256^N, v in F256, T the F128 committed table. All
+eq/Lagrange weights, alpha/lambda/beta, round messages, and the verifier
+g-table are F256 (K values embed via `F256::from_k`; Lagrange rows over the
+K RS domain embed entrywise). Level >= 1 folded tables are F256-VALUED and
+are committed by COMPONENT SPLIT: each F256 entry lo + tau*hi commits as the
+interleaved F128 pair (lo, hi) — the level's matrix is the split table of
+length 2^{mu_i + nu_i + 1} chopped (mu_i, nu_i + 1), i.e. the column count
+doubles; row bytes double at levels >= 1. The enforced term at levels >= 1 is
+the PAIRED fold
+    enforced_i = sum_t alpha_i^t * sum_c eq256(rs_i, c) * (row[2c] + tau*row[2c+1]),
+which satisfies the row-fold identity
+    sum_c eq(rs_i,c)(row_x[2c] + tau row_x[2c+1]) = sum_b L_x(b) * V_i(b)
+(F256 arithmetic; componentwise this is the K rs_extend of the lo/hi
+component vectors — tested in evalarg::tests::identity_paired_row_fold_levels_ge_1).
+Level 0 keeps the plain dot with eq256(r[0..nu0), .) over embedded row
+entries. Proof size impact vs the F128 model: + S*2^{nu_i}*16 per deeper
+level (doubled rows), + 3*16*mu0 (F256 round messages) + 16 (F256 w); the
+modeled-bytes table lives in crates/mpcs/src/params.rs (updated). Soundness
+reduces to the SAME codeword-proximity/binding statements (codeword entries
+stay F128; commit-before-query per level unchanged); all field terms become
+Schwartz-Zippel over F256. See docs/SOUNDNESS.md "D6 pcs confirmation".
 
-(2) Ring switch at F256 points (D6 item 3). Run the same §6 protocol with the
-challenge field L = F256 and the packing K-basis extended one step: an F256
-element is the PAIR (a, tau*b) of committed F128 elements, so the packed view
-P~_G(w) = P_G(2w) + tau * P_G(2w+1) packs 256 BITS per F256 element
-(d = 8, PACK_SIZE = 256). The s-vector has 256 F256 values; the bit-decompose +
-transpose and the verifier transposition matrices become 256x256; the
-recurrence M <- M + colscale(M, r_{8+i}) + rowscale(M, rho_i) is unchanged with
-F256 scalars. Terminal claim P~_G(rho) = v* decomposes into the pair of F128
-table claims v*0 = MLE_{P_G}(rho || 0), v*1 = MLE_{P_G}(rho || 1) (the extra
-variable is the pair's low bit; eq(0/1, b) selects the component), then ONE
-Ligerito eval argument at the F256 point (rho || fold) — or equivalently a
-single batched claim; the eval argument of (1) handles F256 points of the F128
-table directly.
+(2) Ring switch at F256 points (D6 item 3) — LANDED, with one deviation from
+the draft contract below. The protocol runs §6 with challenge field L = F256
+and packing extended one tower step: an F256 element is the pair (a, tau*b)
+of F128 elements, so the packed view
+    P~_G(w) = P_G(2w) + tau * P_G(2w+1)      (pair_view of the committed table)
+packs 256 BITS per F256 element (d = 8, PACK_SIZE = 256; packing bit u < 128
+is P_G(2w) bit u, u >= 128 is P_G(2w+1) bit u-128; equivalently
+pack_bits256(bits) == pair_view(pack_bits(bits)), tested). The s-vector has
+256 F256 values (s_v = Ghat(v || r_high), v in {0,1}^8, r_high = r[8..l));
+the sum-check runs l' = l - 8 rounds; the bit-decompose/transpose and the
+verifier transposition matrices are 256x256 with the recurrence
+    M <- M + colscale(M, r_{8+i}) + rowscale(M, rho_i)   (F256 scalars)
+(rows read as F256 packing elements; `a_rows_transposition` vs the naive sum
+is property-tested at lp = 1..=8). The terminal claim is v* = P~_G(rho).
 
-(3) Mosaic batch: alpha_i, h-table weights, and the degree-2 sum-check move to
-F256; G bits embed as GF(2) in F256. Transcript orders unchanged.
+DEVIATION (replaces the draft's "P_G(rho || 0/1) decomposes into the pair
+components, then a batched claim with an FS fold"): the pair fold is an
+EXACT public identity, not a challenge fold. Write the honest terminal value
+as v* = q + tau*r with q = MLE of P_G's even entries at rho and r = MLE of
+the odd entries (both F256 values — folding K entries at F256 coordinates
+leaves F256, so q, r are NOT the pair components of v*). For every x0:
+MLE_{P_G}(x0 || rho) = (1 + x0)*q + x0*r (linearity of the coordinate-0
+fold), and the verifier-computed claim
+    MLE_{P_G}(c || rho) = A * v*,   c = 1 + tau/MU,   A = tau/MU
+holds IDENTICALLY (solve (1+c) = A, A*tau = c => c(1+tau) = tau, using
+tau^2 = tau + MU and (1+tau)tau = MU). The ring switch outputs this single
+evaluation claim — point [c] ++ rho (l - 7 F256 coordinates; coordinate 0 is
+P_G's variable 0, the pair selector), value A*v* — for ONE Ligerito eval
+argument; a false v* yields a false claimed value, caught by the argument
+itself, so NO extra Fiat-Shamir draw and NO extra soundness term are
+incurred (`pair_fold_claim`; property-tested as `pair_selection_identity`
+and in `ringswitch_completeness`).
 
-(4) Transcript: challenge_field draws become 32-byte F256 digest slices (core's
-transcript exposes the canonical challenge type); absorb_fields widens
-accordingly. Domain tags unchanged.
+(3) Mosaic batch — LANDED as contracted: claims (usize, Vec<F256>, F256);
+alpha_i = challenge_field256(dom::MOSAIC) per claim; h(x) = sum_i alpha_i *
+eq256(r_i || s_i, x); degree-2 sum-check over F256 with the {0,1} G table
+embedded on the fly (round 0 mask-based on both F256 limbs); terminal claim
+Ghat(r_G) = v_G at F256 round challenges.
+
+(4) Transcript framing — LANDED: challenges are `challenge_field256`
+(unchanged domain tags); multi-element F256 absorbs (round messages, the
+s-vector) are ONE absorb of the concatenated canonical 32-byte lo||hi
+serializations (`ringswitch::absorb_f256s`), exactly what an
+`absorb_fields256` would be under the pinned MAGNETAR-ABS framing; wire
+serialization is canonical 32B lo||hi per F256, length-prefixed
+(mprove::wire put_field256/fields256, field256/fields256).
+
+(5) mprove integration — LANDED: the claim_to_k K-image boundary in
+mprove/src/pcs.rs is REMOVED; F256 VirtualClaims and stage claims flow into
+the mosaic batch natively (prove_pcs / verify_pcs; open_bit_table_claims /
+verify_bit_table_claims; memstages_stages mosaic stage).
+
+Size model (S = 64, F256): B(n) per opening — level-0 rows S*2^{nu_0}*16;
+levels i >= 1 S*2^{nu_i+1}*16 (pair split); paths S*(mu_i+2)*32 per level;
+round messages 3*32*mu0; roots 32*R; final w 32 — e.g. B(12) = 82 528,
+B(17) = 93 248, B(24) = 159 488, B(33) = 354 976 (full table in
+crates/mpcs/src/params.rs; tests pin measured == modeled).
+
+Envelope: params_for_log_len covers 6 <= n <= 38 with R <= 3 ENFORCED (the
+proven CR-only window (R+1)*S <= 256 at S = 64 — margin at R <= 2, exactly at
+the bar at R = 3; R = 4 would need 320 > 256 and is filtered; n >= 39 is
+rejected loudly). See docs/SOUNDNESS.md "Envelope extension" for the
+corner-case derivation (488/2^256 field + 2^-126 RS + 2^-120 Merkle
+CR-only / 2^-243 ROM).

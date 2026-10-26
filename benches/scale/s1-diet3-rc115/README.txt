@@ -1,0 +1,1 @@
+# tag=s1-diet3-rc115 git=f16f2293d3c4c3a0bd98bbd0b97bb28552a56cf9 (magnetar-rust-20261021c/rc115) host=Linux 7.0.0-38-generic x86_64 cpu=AMD RYZEN AI MAX+ 395 w/ Radeon 8060S cores=24 cgroup_mem=17179869184 harness=scripts/bench-scale2.sh seed=cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2

@@ -1,9 +1,11 @@
 //! s1 — the GF(2) SIMD R1CS relation over one virtual cycle (C=1). CONSTANT
 //! matrices derived from the virtual ISA (docs/VIRTUAL-ISA.md). Every row is
 //! registered with a stable id (constraints.rs) and commented with the
-//! identity it enforces. Cross-cycle rows (pc', halted', retired') live in
-//! `next_rows` (paper Remark 4; A,B on this instance, C on the next; all
-//! product terms intra-instance, chaining rows linear).
+//! identity it enforces. v2.1-clean: NO cross-cycle rows — the former
+//! Remark-4 next_rows (pc'/halted'/retired') were restructured onto the
+//! state tape (state_in/state_out virtual segments + inc.state direct
+//! segment); `next_rows` stays empty and mprove's v22 gate rejects any
+//! relation that fills it.
 //!
 //! Identity families (see each row's `identity` text for the exact form):
 //! cin bind; 64-bit ripple adder (M1/MACT/CARRY/SUM); logic ANDT; one-hot
@@ -14,7 +16,8 @@
 //! input read (OFFZ/OFFLO/OH32/OHR/OFFP/ECIN); RSEL selector
 //! (RSELBT/RSELB); JALR pc temps (JSEL/JSELA/JPC/JPCA); retired increment
 //! RCARRY; tape (LEN/TAPEOH/TAPEP/VALID); binds (VALID/STORE_EN/WEFF/
-//! lowbits); next rows (pc'/halted'/retired').
+//! lowbits); v2.1 state tape (state_out transition, state_in binds,
+//! inc.state identity).
 
 use crate::cols::Cols;
 use crate::constraints::{ConstraintRegistry, S1_ID_BASE};
@@ -45,16 +48,6 @@ impl<'a> B1<'a> {
     fn lin(&mut self, name: &'static str, id: &'static str, a: Vec<u32>, c: Vec<u32>) {
         let idn = self.reg.register(S1_ID_BASE, name, id);
         self.rows.push(R1csRow {
-            id: idn,
-            a: a.into_iter().map(|c| (c, 1u8)).collect(),
-            b: vec![(self.one, 1)],
-            c: c.into_iter().map(|c| (c, 1u8)).collect(),
-        });
-    }
-    /// cross-cycle linear row: Σa(this) = Σc(next).
-    fn next_lin(&mut self, name: &'static str, id: &'static str, a: Vec<u32>, c: Vec<u32>) {
-        let idn = self.reg.register(S1_ID_BASE, name, id);
-        self.next.push(R1csRow {
             id: idn,
             a: a.into_iter().map(|c| (c, 1u8)).collect(),
             b: vec![(self.one, 1)],
@@ -292,10 +285,15 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     }
 
     // ---------- compare flags ----------
+    // The sign-difference bit reads the TRUE second operand (RAW = imm on
+    // immediate-form rows, rs2v otherwise). Found by the fresh-ELF battery:
+    // SLTI with a negative immediate compared the register-port value
+    // (x0 = 0 on imm rows) instead of the sign-extended immediate, so
+    // `rd = (rs1 <s imm)` was proven wrong for every negative imm.
     b.lin(
         "cmp.sgn",
-        "SGN = rs1v_63 ⊕ rs2v_63",
-        vec![c.a(ab::SGN, 0), c.rs1v as u32 + 63, c.rs2v as u32 + 63],
+        "SGN = rs1v_63 ⊕ RAW_63  (raw = s_imm ? imm : rs2v)",
+        vec![c.a(ab::SGN, 0), c.rs1v as u32 + 63, c.a(ab::RAW, 63)],
         vec![],
     );
     b.prod(

@@ -30,6 +30,15 @@ GUESTS=(
   erc20-mixed-block
   evm-erc20-transfer
 )
+# Non-manifest regression guests are opt-in (the default build stays the
+# 15-guest manifest): the tape-flood family drives the tape stage's
+# output-length axis (lq 13/14; green since the 2026-10-22 fix).
+# tape-flood-64k is NOT built by default (declared gap
+# tape-output-length-ceiling: its G block OOMs the 16 GiB cgroup).
+#   EXTRA_GUESTS="tape-flood tape-flood-16k" bash guests/build.sh
+for g in ${EXTRA_GUESTS:-}; do
+  GUESTS+=("$g")
+done
 
 mkdir -p "$STAGE" guests/bin
 
@@ -45,7 +54,7 @@ for name in "${GUESTS[@]}"; do
   echo "== guest $name =="
   rustc --edition 2021 \
     -C opt-level=3 \
-    -C target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca \
+    -C target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb \
     -C panic=abort \
     -C code-model=small \
     --target riscv64imac-unknown-none-elf \

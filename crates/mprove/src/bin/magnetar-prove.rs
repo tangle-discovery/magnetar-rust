@@ -1,10 +1,31 @@
 //! magnetar-prove — produce proof.bin + public.json for (program, input, cycles).
 //! Flag surface is binding (ARCHITECTURE.md §1):
 //!   magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json
+//! `--cycles N` is a FLOOR: if the guest has not halted by N cycles the
+//! prover doubles the budget (up to 2^24) and proves at the halting power
+//! of two; the proof header carries the actual length.
 
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
+    // [scale-memory DIET#5] glibc's DYNAMIC mmap threshold ratchets toward
+    // 32 MiB as the stage transients are freed, so every later <=32 MiB
+    // allocation comes off the arena and freed churn stays resident for the
+    // whole prove: RSS tracks the historical CONCURRENT peak of ALL stages
+    // (~11 GiB dead-vs-live at fib e20), not live data. Pinning the
+    // threshold makes >= threshold allocations mmap-backed: drop == munmap,
+    // RSS ~= live. MAGNETAR_MMAP_KIB overrides (0 disables; default 1 MiB —
+    // below it the sum-check's churny round tables stay on-arena). Pure
+    // allocator policy: no value, byte, or ordering change.
+    let mmap_kib = std::env::var("MAGNETAR_MMAP_KIB")
+        .ok()
+        .and_then(|s| s.parse::<i32>().ok())
+        .unwrap_or(1024);
+    if mmap_kib > 0 {
+        unsafe {
+            libc::mallopt(libc::M_MMAP_THRESHOLD, mmap_kib);
+        }
+    }
     let mut program: Option<String> = None;
     let mut input: Option<String> = None;
     let mut cycles: Option<u32> = None;
@@ -64,15 +85,36 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
     if inp.len() > 32 {
         return Err("input longer than 32 bytes".into());
     }
-    if cycles == 0 || !cycles.is_power_of_two() {
-        return Err("--cycles must be a positive power of two".into());
+    if cycles == 0 {
+        return Err("--cycles must be a positive integer".into());
     }
     let seed = mprove::audit::pad_input(&inp);
-    let out = mprove::audit::prove(&prog, &seed, cycles)?;
-    // The prover re-verifies its own proof before emitting it: never ship an
-    // artifact the jailed verifier would reject.
-    mprove::audit::verify(&out.vk.to_bytes(), cycles, &out.proof, &out.public)
-        .map_err(|e| format!("internal: self-check failed: {e}"))?;
-    std::fs::write(proof, &out.proof).map_err(|e| format!("write {proof}: {e}"))?;
-    std::fs::write(public, out.public.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+    match mprove::engine::Scheme::active() {
+        mprove::engine::Scheme::Audit => {
+            let out = mprove::audit::prove(&prog, &seed, cycles)?;
+            // The prover re-verifies its own proof before emitting it: never ship an
+            // artifact the jailed verifier would reject.
+            mprove::audit::verify(&out.vk.to_bytes(), cycles, &out.proof, &out.public)
+                .map_err(|e| format!("internal: self-check failed: {e}"))?;
+            std::fs::write(proof, &out.proof).map_err(|e| format!("write {proof}: {e}"))?;
+            std::fs::write(public, out.public.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+        }
+        mprove::engine::Scheme::Construction3 => {
+            let elf = mvm::elf::load(&prog).map_err(|e| format!("load {program}: {e}"))?;
+            let vk = mprove::preprocess::preprocess(&elf)?.vk;
+            let p = mprove::c3::prove_c3(&elf, &seed, cycles as u64)?;
+            let bytes = mprove::c3::c3_to_bytes(&p);
+            // Same rule as the audit path: never ship an artifact the jailed
+            // verifier would reject.
+            mprove::c3::verify_c3(&vk, &seed, &p.output, &bytes)
+                .map_err(|e| format!("internal: self-check failed: {e}"))?;
+            let pj = mprove::wire::PublicJson {
+                program_hex: mprove::audit::hex(&vk.program_sha256),
+                input_hex: mprove::audit::hex(&seed),
+                output_hex: mprove::audit::hex(&p.output),
+            };
+            std::fs::write(proof, &bytes).map_err(|e| format!("write {proof}: {e}"))?;
+            std::fs::write(public, pj.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+        }
+    }
 }

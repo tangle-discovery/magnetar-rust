@@ -57,6 +57,11 @@ pub enum ShiftKind {
     Sll = 1,
     Srl = 2,
     Sra = 3,
+    /// The W-only fourth routing (ROM kind 3, lanes 12..15):
+    /// `sext32(low32(x) >>l s)`, s ≤ 31. Present in the STAGE-side router
+    /// (memwire_stages) and apply_shift; the standalone 2-bit-kind paper
+    /// router above never sees it (its SH_HLO field cannot encode it).
+    Srlw = 4,
 }
 
 /// The public sparse routing structure Rsh as a support list. Layout of the (o,
@@ -104,6 +109,15 @@ pub fn apply_shift(kind: ShiftKind, amount: usize, src: u64) -> u64 {
         ShiftKind::Sll => src.wrapping_shl(m),
         ShiftKind::Srl => src.wrapping_shr(m),
         ShiftKind::Sra => ((src as i64) >> m) as u64,
+        // mvm::micro::route's SRLW arm, verbatim: sext32(low32(x) >>l s).
+        // s ≥ 32 shifts the low window to zero (and low32 >> 32 = 0).
+        ShiftKind::Srlw => {
+            if m >= 32 {
+                0
+            } else {
+                (((src & 0xffff_ffff) >> m) as u32 as i32) as i64 as u64
+            }
+        }
     }
 }
 

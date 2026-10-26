@@ -53,9 +53,83 @@ impl AuxVectors {
     }
 }
 
+/// Bit-packed W bit-matrix: `rows` cycles x `w_vars` bits, LSB-first within
+/// each u128 word, `row_words` words per row — the SAME layout as
+/// mspartan's `WitnessBits` (and the packed G table's pack_bits), so the
+/// words move into the prover with zero repacking.
+/// [scale-memory DIET#6] the byte-per-bit trace (rows x total_cols BYTES —
+/// 4 GiB at fib 2^19, 16 GiB at 2^21, held as t separate ~8 KiB row Vecs
+/// that the arena never returns) is GONE: build_trace packs each row into
+/// this one flat buffer at emission (1/8 the bytes, a single allocation).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PackedBits {
+    words: Vec<u128>,
+    row_words: usize,
+    rows: usize,
+    w_vars: usize,
+}
+
+impl PackedBits {
+    pub fn new(rows: usize, w_vars: usize) -> Self {
+        let row_words = w_vars.div_ceil(128);
+        Self {
+            words: vec![0u128; rows * row_words],
+            row_words,
+            rows,
+            w_vars,
+        }
+    }
+
+    pub fn rows(&self) -> usize {
+        self.rows
+    }
+
+    pub fn w_vars(&self) -> usize {
+        self.w_vars
+    }
+
+    /// Bit (u, j) as 0/1 — the packed reading of the old `w_bits[u][j]`.
+    pub fn bit(&self, u: usize, j: usize) -> u8 {
+        debug_assert!(u < self.rows && j < self.w_vars);
+        ((self.words[u * self.row_words + j / 128] >> (j % 128)) & 1) as u8
+    }
+
+    /// Flip bit (u, j) (tamper tests).
+    pub fn xor_bit(&mut self, u: usize, j: usize) {
+        debug_assert!(u < self.rows && j < self.w_vars);
+        self.words[u * self.row_words + j / 128] ^= 1u128 << (j % 128);
+    }
+
+    /// Pack one byte-per-bit row (the emitter's scratch row) into row u.
+    /// Identical bits to `WitnessBits::from_bits` over the byte rows: bit j
+    /// set iff row[j] & 1.
+    pub fn pack_row(&mut self, u: usize, row: &[u8]) {
+        debug_assert_eq!(row.len(), self.w_vars);
+        let base = u * self.row_words;
+        for (j, &b) in row.iter().enumerate() {
+            if b & 1 == 1 {
+                self.words[base + j / 128] |= 1u128 << (j % 128);
+            }
+        }
+    }
+
+    /// Unpack row u to byte-per-bit form (tests / debug consumers).
+    pub fn to_row_bytes(&self, u: usize) -> Vec<u8> {
+        debug_assert!(u < self.rows);
+        (0..self.w_vars).map(|j| self.bit(u, j)).collect()
+    }
+
+    /// Move the packed words out (zero-copy handoff to the prover's
+    /// WitnessBits::from_packed).
+    pub fn into_parts(self) -> (Vec<u128>, usize, usize, usize) {
+        (self.words, self.row_words, self.rows, self.w_vars)
+    }
+}
+
 pub struct Trace {
-    /// row per virtual cycle: the W bit-matrix rows (len = total_cols).
-    pub w_bits: Vec<Vec<u8>>,
+    /// row per virtual cycle: the W bit-matrix, bit-packed at emission
+    /// ([scale-memory DIET#6]; `to_row_bytes(u)` reproduces the old byte row).
+    pub w_bits: PackedBits,
     pub aux: AuxVectors,
     pub layout: Layout,
 }
@@ -166,7 +240,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
     let t = records.len();
     assert!(a >= 1);
 
-    let mut w = Vec::with_capacity(t);
+    let mut w = PackedBits::new(t, total);
+    // [scale-memory DIET#6] the per-cycle scratch row (reused, zeroed each
+    // cycle; packed into `w` at the row's end).
+    let mut r = vec![0u8; total];
     // v2.1 state tape: state_out(j) = state(j+1); the final row self-loops
     // (it is either the halting ECALL's HALT-row successor or halted padding).
     // state_out(j) = the state ENTERED after row j:
@@ -212,7 +289,17 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let rs2zg = rs2z & (cb(class::ALU) | cb(class::OPW));
         let jsel = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMMIT_SEL) as u64);
         let jsela = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMMIT_ADD) as u64);
-        let s_imm = cb(class::LOAD) | cb(class::STORE) | cb(class::AUIPC) | jsel | jsela | rs2zg;
+        // [wide-fuzz JALR-imm] The COMPUTE row's temp is rs1v + imm (the
+        // dynamic target), so its ALU B-operand is the IMMEDIATE — same mux
+        // position as LOAD/STORE/AUIPC/COMMIT rows. The old s_imm omitted
+        // it, so the trace/circuit computed (rs1v + rs2v) & !1 for the temp
+        // while the micro engine and register-file memory wrote
+        // (rs1v + imm) & !1 — every JALR with imm not in {0, -1} (the only
+        // values where the two agree for the reachable parities) broke the
+        // regs-memory Rdv binding and the mosaic batch's round-0 sum check.
+        let jcomp = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMPUTE) as u64);
+        let s_imm = cb(class::LOAD) | cb(class::STORE) | cb(class::AUIPC)
+            | jsel | jsela | jcomp | rs2zg;
         let raw = if s_imm != 0 { imm } else { rs2v };
         let neg =
             opoh(op::SUB) | opoh(op::SUBW) | opoh(op::SLT) | opoh(op::SLTU) | cb(class::BRANCH);
@@ -238,7 +325,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let andt = rs1v & raw;
         let eq12 = (rs1v == rs2v) as u64;
         let eq2z = (rs2v == 0) as u64;
-        let sgn = ((rs1v >> 63) ^ (rs2v >> 63)) & 1;
+        // The sign-difference bit uses the TRUE second operand (raw: the
+        // sign-extended immediate on imm-form rows) — matching s1's cmp.sgn
+        // (fresh-ELF battery: SLTI with negative imm).
+        let sgn = ((rs1v >> 63) ^ (raw >> 63)) & 1;
         let lt1 = sgn & (rs1v >> 63);
         let ltu = 1 ^ cout;
         let lt2 = (1 ^ sgn) & ltu;
@@ -322,7 +412,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         } else if sels[11] != 0 {
             rs1v ^ rselt
         } else if sels[12] != 0 {
-            (row.pc as u64) ^ 4
+            // JAL / JALR-COMMIT_SEL link = pc + 4, carried as the ROM
+            // constant in the row's imm field (set at virt build time with
+            // true integer arithmetic). Fixes the disclosed JAL-link gap:
+            // the old char-2 form (pc XOR 4) diverged from the ISA whenever
+            // pc+4 carried past bit 2 (pc ≡ 4 mod 8) — lz4 j=94,242.
+            imm
         } else if sels[13] != 0 {
             sum & !1
         } else if sels[14] != 0 {
@@ -362,7 +457,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             ldext_val,
             rec.shift_out,
             rs1v ^ rselt,
-            (row.pc as u64) ^ 4,
+            imm, // JAL / JALR-COMMIT_SEL link: the ROM constant pc+4
             sum & !1,
             32,
             ecin,
@@ -371,6 +466,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
 
         // taken
         let cond_flags = [eq12, 1 ^ eq12, lt, 1 ^ lt, ltu, 1 ^ ltu];
+        // PASS rows carry TAKP[6]=1 (s1 sel.pass), so taken.bind forces their
+        // TAKEN flag to 1; harmless: TAKB masks taken by BRANCH|JAL|ECALL
+        // classes only. (fresh-ELF battery: rd=0 register shifts, FENCE.)
+        let psp_row = cb(class::ALU) & opoh(op::PASS);
         let taken = if c == class::BRANCH {
             cond_flags[(row.cond as usize).min(5)]
         } else if c == class::JAL || (c == class::JALR && row.jalr_sub != 0) || c == class::FAULT {
@@ -379,12 +478,15 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             exit93
         } else {
             0
-        };
-        debug_assert_eq!(taken != 0, rec.taken, "taken mismatch at cycle {cycle}");
+        } | psp_row;
+        debug_assert_eq!(
+            (taken & !psp_row) != 0,
+            rec.taken,
+            "taken mismatch at cycle {cycle}"
+        );
 
         let takb = taken & (cb(class::BRANCH) | cb(class::JAL) | cb(class::ECALL));
         let wdel = if takb != 0 { (row.npc_t ^ row.npc_nt) as u64 } else { 0 };
-        let jcomp = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMPUTE) as u64);
         let dtgt1 = ((rec.micro_pc as u64) + 1) & ((1u64 << a) - 1);
         let dtgt2 = if c == class::JALR && row.jalr_sub != 0 as u8 {
             records.get(cycle + 1).map(|nx| nx.micro_pc as u64).unwrap_or(0)
@@ -414,7 +516,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let tape_len = rec.tape_len as u64;
 
         // ---------------- row bits ----------------
-        let mut r = vec![0u8; total];
+        // [scale-memory DIET#6] ONE scratch row, zeroed per cycle and packed
+        // into the flat PackedBits buffer at the row's end — the byte-per-bit
+        // row Vecs (t heap chunks the arena never returns) are gone.
+        r.fill(0);
         let put = |r: &mut Vec<u8>, col: u64, v: u64, width: u32| {
             for i in 0..width {
                 r[(col + i as u64) as usize] = ((v >> i) & 1) as u8;
@@ -622,6 +727,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 let condoh_k = (c == class::BRANCH && row.cond as usize == k) as u64;
                 v |= (condoh_k * cond_flags[k]) << k;
             }
+            // bit 6 is the PASS select temp (s1 sel.pass: TAKP[6] =
+            // ALU·OPOH[PASS]) — fresh-ELF battery: rd=0 register shifts and
+            // FENCE emit PASS rows and the witness never set this bit.
+            v |= psp << 6;
             v |= cb(class::JAL) << 7;
             put(&mut r, cols.a(alu_bits::TAKP, 0) as u64, v, 8);
         }
@@ -808,7 +917,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             x
         });
 
-        w.push(r);
+        w.pack_row(cycle, &r);
 
         // ---------------- aux ----------------
         // CONVENTION (binding for the memory arguments, degenerate d=width

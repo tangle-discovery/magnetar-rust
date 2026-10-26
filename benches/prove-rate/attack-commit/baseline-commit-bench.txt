@@ -1,0 +1,45 @@
+== sanity (n_index=14, commit determinism + verify) ==
+cb: sanity              OK (root deterministic, 149/149 verify)
+== kernels (single thread) ==
+cb: cpu:pclmulqdq    yes
+cb: cpu:avx2         yes
+cb: cpu:ssse3        yes
+cb: cpu:sse4.1       yes
+cb: cpu:avx512f      no
+cb: cpu:avx512vl     no
+cb: cpu:vpclmulqdq   yes
+cb: cpu:sha          yes
+cb: cpu:aes          yes
+cb: cpu:bmi2         yes
+cb: cgroup:cpu.max max 100000
+cb: cgroup:mem.max max
+cb: kern:mul                 5.27 ns/mul    189.6 Mmul/s (acc 5050519ff385ee28)
+cb: kern:mul_pow_x+add       4.16 ns/op     240.5 Mop/s (acc 43ae313380000000)
+cb: kern:square              6.77 ns/op     147.8 Mop/s (acc 14150023f708f7ac)
+cb: kern:sha256_1mib       3865.7 MiB/s
+cb: kern:merkle_node         12.9 Mnode/s    785.4 MiB/s (sink 07)
+cb: kern:merkle_leaf1k        2.2 Mleaf/s   2181.5 MiB/s (sink b9)
+cb: kern:gather_stride16b   10.32 ns/el     96.9 Mel/s (col 0000000003ffffc0)
+== extend kernel (1 thread, lir=3 rate 1/8, reused buffers) ==
+cb: ext:mu17            interp    0.025 s  eval    0.272 s  full    0.377 s  |  ns/out-el interp    24.0 eval   259.1 full   359.2 (out=1048576)
+cb: ext:mu19            interp    0.108 s  eval    1.367 s  full    1.556 s  |  ns/out-el interp    25.8 eval   326.0 full   370.9 (out=4194304)
+== leg n_index=23 dims [(17, 6), (14, 3)] queries 149 lir 3 ==
+cb: leg:table               0.10 s gen  (8388608 K el = 128 MiB; top chop mu=17 nu=6)
+cb: after table                  rss     169340 KiB hwm    1234908 KiB
+cb: leg:commit              5.96 s wall  cpu/wall  3.98  streamed=false  root d031262eefac5a3143d6bfd5f8bd7d12c614cbb66183f4491d5d29d678655300
+cb: leg:commit-volume   rows_total 1048576 row_width 64 codeword 1024 MiB (171.68395015475733 per thread-sec total)
+cb: after commit                 rss    1569232 KiB hwm    1569232 KiB
+cb: leg:open_rows           0.00 s wall  cpu/wall  0.00  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+cb: after open                   rss    1569332 KiB hwm    1569332 KiB
+== leg n_index=25 dims [(19, 6), (15, 4)] queries 149 lir 3 ==
+cb: leg:table               0.38 s gen  (33554432 K el = 512 MiB; top chop mu=19 nu=6)
+cb: after table                  rss     881196 KiB hwm    1568692 KiB
+[mpcs-timing]            enc:wave-geom wave=32x1 of 64 cols (per-col 176 MiB, per-leaf-thread 48 MiB)
+[mpcs-timing]         enc:stream-split    25.420 s (groups=16 extend=22880179us absorb=2539917us)
+cb: leg:commit             35.78 s wall  cpu/wall  3.34  streamed=true  root 97c84481798777cd7739e35fdb0e510bc0f6c7572f85f7317592fb03be52a7a5
+cb: leg:commit-volume   rows_total 4194304 row_width 64 codeword 4096 MiB (114.47997269380761 per thread-sec total)
+cb: after commit                 rss    1110964 KiB hwm    6803928 KiB
+cb: leg:open_rows          19.14 s wall  cpu/wall  6.03  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+cb: after open                   rss    1844820 KiB hwm    6803928 KiB

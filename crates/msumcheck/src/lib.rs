@@ -17,7 +17,11 @@
 use mfield::tower256::F256;
 use mfield::K;
 
+pub mod compact;
 pub mod parallel;
+
+pub use compact::{prove_compact, prove_compact_hinted, BitTab, ByteSrc, CFactor};
+
 use parallel::{par_bind_chunks, par_fill};
 
 /// Fiat-Shamir challenge source. `challenge_field256` is the D6-canonical
@@ -63,6 +67,16 @@ impl core::fmt::Display for SumcheckError {
 
 impl std::error::Error for SumcheckError {}
 
+/// Max factors per product (all factors multilinear, so this is also the
+/// max round-polynomial degree). [bit-sliced EQM routing, 2026-10-22] was
+/// 5; the tape S2n/S3n sum-checks cite lq eq-match factors in one product
+/// (docs/SOUNDNESS.md "TAPE BIT-SLICED EQM ROUTING" — worst case lq = 32
+/// by the ABI's k:5 slice width, +6 public factors → 38). The fold math
+/// is generic in the factor count: `deg` is dynamic (round polys deg+1),
+/// and the verifier takes max_deg as a parameter.
+pub const MAX_PRODUCT_FACTORS: usize = 40;
+
+
 /// Prover state: products of factor tables (embedded to F256), bound round
 /// by round.
 #[derive(Debug)]
@@ -83,8 +97,9 @@ fn validate_shape<T>(products: &[Vec<Vec<T>>]) -> Result<(), SumcheckError> {
         return Err(SumcheckError::BadShape);
     }
     for prod in products {
-        // 1..=5 factors per product: max_degree <= 5 is the supported degree.
-        if prod.is_empty() || prod.len() > 5 {
+        // 1..=MAX_PRODUCT_FACTORS factors per product: max_degree <=
+        // MAX_PRODUCT_FACTORS is the supported degree.
+        if prod.is_empty() || prod.len() > MAX_PRODUCT_FACTORS {
             return Err(SumcheckError::BadShape);
         }
         for f in prod {
@@ -115,7 +130,7 @@ impl SumcheckBuilder {
     pub fn new(products: Vec<Vec<Vec<K>>>) -> Self {
         match Self::try_new(products) {
             Ok(b) => b,
-            Err(_) => panic!("SumcheckBuilder::new: BadShape (products non-empty; 1..=5 factors each; all factor tables equal non-zero power-of-two length)"),
+            Err(_) => panic!("SumcheckBuilder::new: BadShape (products non-empty; 1..=MAX_PRODUCT_FACTORS factors each; all factor tables equal non-zero power-of-two length)"),
         }
     }
 
@@ -134,7 +149,7 @@ impl SumcheckBuilder {
     pub fn new256(products: Vec<Vec<Vec<F256>>>) -> Self {
         match Self::try_new256(products) {
             Ok(b) => b,
-            Err(_) => panic!("SumcheckBuilder::new256: BadShape (products non-empty; 1..=5 factors each; all factor tables equal non-zero power-of-two length)"),
+            Err(_) => panic!("SumcheckBuilder::new256: BadShape (products non-empty; 1..=MAX_PRODUCT_FACTORS factors each; all factor tables equal non-zero power-of-two length)"),
         }
     }
 
@@ -289,9 +304,9 @@ fn accumulate_round_contribs(
     let e = 2 * i;
     for prod in products {
         let d = prod.len();
-        debug_assert!(d <= 5);
-        let mut a = [F256::ZERO; 5];
-        let mut b = [F256::ZERO; 5];
+        debug_assert!(d <= MAX_PRODUCT_FACTORS);
+        let mut a = [F256::ZERO; MAX_PRODUCT_FACTORS];
+        let mut b = [F256::ZERO; MAX_PRODUCT_FACTORS];
         for k in 0..d {
             a[k] = prod[k][e];
             b[k] = prod[k][e + 1];
@@ -305,10 +320,23 @@ fn accumulate_round_contribs(
         }
         acc[0] = acc[0].add(p0);
         acc[1] = acc[1].add(p1);
+        // Small t (0..7 embedded) multiplies are shift+reduce (mul_small),
+        // not carry-less multiplies: bounds a_k + t·(a_k+b_k) cost ~0 muls.
+        let mut deltas = [F256::ZERO; MAX_PRODUCT_FACTORS];
+        for k in 0..d {
+            deltas[k] = a[k].add(b[k]);
+        }
         for (t, &big_t) in tt.iter().enumerate().skip(2) {
+            let tval = (big_t.lo.0 as u64) & 0xff;
             let mut prd = F256::ONE;
-            for k in 0..d {
-                prd = prd.mul(a[k].add(big_t.mul(a[k].add(b[k]))));
+            if tval <= 7 {
+                for k in 0..d {
+                    prd = prd.mul(a[k].add(deltas[k].mul_small(tval)));
+                }
+            } else {
+                for k in 0..d {
+                    prd = prd.mul(a[k].add(big_t.mul(deltas[k])));
+                }
             }
             acc[t] = acc[t].add(prd);
         }
@@ -318,6 +346,12 @@ fn accumulate_round_contribs(
 /// Solve `V c = e` for the Vandermonde system `V[t][j] = t^j` on nodes
 /// t = 0..n-1 (embedded in F256; distinct nodes -> invertible over any
 /// field). Gaussian elimination; n <= 6 in protocol use.
+/// Public re-export for engines outside this crate that share the exact
+/// node convention (t = 0..n-1 embedded in F256).
+pub fn vandermonde_pub(evals: &[F256]) -> Vec<F256> {
+    vandermonde_solve(evals)
+}
+
 fn vandermonde_solve(evals: &[F256]) -> Vec<F256> {
     let n = evals.len();
     if n <= 1 {
@@ -463,12 +497,24 @@ impl SumcheckVerifier {
 /// full round loop against any challenge source (F256 challenges) and
 /// returns (round polynomials, per-product per-factor final claims), all
 /// F256.
+/// Engine thread count for prover-side sum-checks: `MAGNETAR_THREADS` if
+/// set, else available parallelism. Results are order-invariant (chunked
+/// char-2 folds commute), so this changes SPEED only, never bytes.
+pub fn engine_threads() -> usize {
+    match std::env::var("MAGNETAR_THREADS") {
+        Ok(v) => v.parse().unwrap_or(1).max(1),
+        Err(_) => std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(1),
+    }
+}
+
 pub fn prove(
     products: Vec<Vec<Vec<K>>>,
     ts: &mut impl ChallengeSource,
     dom: u32,
 ) -> Result<(Vec<Vec<F256>>, Vec<Vec<F256>>), SumcheckError> {
-    let mut b = SumcheckBuilder::try_new(products)?;
+    let mut b = SumcheckBuilder::try_new(products)?.with_threads(engine_threads());
     let rounds = b.num_rounds();
     let mut rps = Vec::with_capacity(rounds);
     for _ in 0..rounds {
@@ -497,6 +543,379 @@ pub fn verify(
     }
     v.final_check(rebuilt_final)?;
     Ok(v.challenges)
+}
+
+/// Fused linear-time engine for the R1CS outer sum-check
+/// `sum_x eq(tau, x) * (Az(x)*Bz(x) + Cz(x))` (characteristic 2: the
+/// Spartan `Az*Bz - Cz` is `Az*Bz + Cz` here).
+///
+/// Two structural savings versus driving the generic [`SumcheckBuilder`]
+/// with products `[[Az,Bz,eq],[Cz,eq]]`:
+///
+/// 1. **eq held virtually.** `eq_table(tau)` is a tensor product, so
+///    binding its variable 0 at the round challenge `c` collapses to a
+///    SCALAR: `scalar *= (1+c)*(1+tau[0]) + c*tau[0]`; the remaining table
+///    is exactly `scalar' * eq(tau[1..])`. The eq factor never occupies
+///    memory and never costs a bind; per-round values are generated per
+///    chunk by a doubling scan (one multiply per entry) pre-scaled by the
+///    chunk weight `scalar * eq(tau[low_k..], high bits)`.
+/// 2. **One fused streaming pass per round** computes the degree-3 round
+///    polynomial AND binds Az/Bz/Cz (the generic engine streams every
+///    factor table once for `round_polynomial` and again for `bind`).
+///    Chunks are L2-sized; per-chunk partials reduce in fixed order
+///    (addition in char 2 is exact XOR, so any order is bit-identical).
+///
+/// Round polynomials and terminals are BIT-IDENTICAL to the generic engine
+/// on the same inputs and challenge sequence (pinned by
+/// `r1cs_eq_check_matches_generic`).
+#[derive(Clone)]
+pub struct R1csEqCheck {
+    az: Vec<F256>,
+    bz: Vec<F256>,
+    cz: Vec<F256>,
+    /// Round-1 view: the initial K tables before the first bind (emptied
+    /// by it). Round 1 — half of all streamed entries — reads these at
+    /// 16 B/entry and embeds in-register (`from_k` is a struct move);
+    /// bound outputs are genuinely F256 and live in az/bz/cz from round
+    /// 2 on. Values are identical; only the storage width changes.
+    az0: Vec<K>,
+    bz0: Vec<K>,
+    cz0: Vec<K>,
+    tau: Vec<F256>,
+    scalar: F256,
+    threads: usize,
+}
+
+/// Chunk size for the fused streaming pass, in PAIRS of current-cube
+/// entries (2^11 pairs -> 64 KiB eq scratch beside the factor slices).
+const R1CS_EQ_PAIRS: usize = 1 << 11;
+
+impl R1csEqCheck {
+    /// K-valued Az/Bz/Cz tables (embedded once at construction — from_k
+    /// is free) and the eq point `tau` (one coordinate per cube variable,
+    /// variable 0 first).
+    pub fn new_k(az: Vec<K>, bz: Vec<K>, cz: Vec<K>, tau: Vec<F256>) -> Self {
+        assert_eq!(az.len(), bz.len());
+        assert_eq!(az.len(), cz.len());
+        assert_eq!(az.len(), 1usize << tau.len());
+        R1csEqCheck {
+            az: Vec::new(),
+            bz: Vec::new(),
+            cz: Vec::new(),
+            az0: az,
+            bz0: bz,
+            cz0: cz,
+            tau,
+            scalar: F256::ONE,
+            threads: 1,
+        }
+    }
+
+    pub fn with_threads(mut self, threads: usize) -> Self {
+        self.threads = threads.max(1);
+        self
+    }
+
+    pub fn num_rounds(&self) -> usize {
+        (self.az.len() + self.az0.len()).trailing_zeros() as usize
+    }
+
+    /// The eq scalar accumulated from all collapsed coordinates (the
+    /// terminal eq value after the final round).
+    pub fn eq_scalar(&self) -> F256 {
+        self.scalar
+    }
+
+    /// Degree-3 round polynomial `[c0..c3]`: one chunked streaming pass
+    /// over the current cube with the eq values generated by the XOR-fold
+    /// scan (no eq table, no eq bind). Call `bind` next with the challenge
+    /// drawn FROM this round message (transcript order).
+    pub fn round_polynomial(&mut self) -> Vec<F256> {
+        let len = self.az.len() + self.az0.len();
+        if len == 1 {
+            // No variables left: the round polynomial is the constant
+            // eq*(Az*Bz + Cz) at the single point (mirrors the generic
+            // engine's `half == 0` path).
+            let a = self.factor_a(0);
+            let b = self.factor_b(0);
+            let cc = self.factor_c(0);
+            return vec![self.scalar.mul(a.mul(b).add(cc))];
+        }
+        let evals = self.eval_pass(len / 2);
+        vandermonde_solve(&evals)
+    }
+
+    #[inline]
+    fn factor_a(&self, i: usize) -> F256 {
+        if self.az0.is_empty() {
+            self.az[i]
+        } else {
+            F256::from_k(self.az0[i])
+        }
+    }
+
+    #[inline]
+    fn factor_b(&self, i: usize) -> F256 {
+        if self.bz0.is_empty() {
+            self.bz[i]
+        } else {
+            F256::from_k(self.bz0[i])
+        }
+    }
+
+    #[inline]
+    fn factor_c(&self, i: usize) -> F256 {
+        if self.cz0.is_empty() {
+            self.cz[i]
+        } else {
+            F256::from_k(self.cz0[i])
+        }
+    }
+
+    /// Bind cube variable 0 at `c`: az/bz/cz fold in one parallel pass;
+    /// the eq coordinate collapses to the scalar
+    /// `scalar *= (1+c)*(1+tau[0]) + c*tau[0]` (O(1)).
+    pub fn bind(&mut self, c: F256) {
+        let len = self.az.len() + self.az0.len();
+        if len == 1 {
+            return;
+        }
+        self.scalar = self.scalar.mul(
+            F256::ONE
+                .add(c)
+                .mul(F256::ONE.add(self.tau[0]))
+                .add(c.mul(self.tau[0])),
+        );
+        self.tau.remove(0);
+        if !self.az0.is_empty() {
+            // First bind: K inputs -> F256 outputs (the bound values are
+            // genuinely F256; from here on az/bz/cz carry them).
+            let half = len / 2;
+            let mut a = Vec::with_capacity(half);
+            let mut b = Vec::with_capacity(half);
+            let mut c3 = Vec::with_capacity(half);
+            let f = |k0: K, k1: K| F256::from_k(k0).add(c.mul(F256::from_k(k0).add(F256::from_k(k1))));
+            if self.threads <= 1 {
+                for i in 0..half {
+                    a.push(f(self.az0[2 * i], self.az0[2 * i + 1]));
+                    b.push(f(self.bz0[2 * i], self.bz0[2 * i + 1]));
+                    c3.push(f(self.cz0[2 * i], self.cz0[2 * i + 1]));
+                }
+            } else {
+                let n = half;
+                let t = self.threads;
+                let cpt = n.div_ceil(t);
+                let outs: Vec<(Vec<F256>, Vec<F256>, Vec<F256>)> = std::thread::scope(|sc| {
+                    let az0 = &self.az0;
+                    let bz0 = &self.bz0;
+                    let cz0 = &self.cz0;
+                    let mut hs = Vec::new();
+                    for th in 0..t {
+                        let (s0, s1) = (th * cpt, ((th + 1) * cpt).min(n));
+                        hs.push(sc.spawn(move || {
+                            let mut a = Vec::with_capacity(s1.saturating_sub(s0));
+                            let mut b = Vec::with_capacity(s1.saturating_sub(s0));
+                            let mut c3 = Vec::with_capacity(s1.saturating_sub(s0));
+                            for i in s0..s1 {
+                                a.push(f(az0[2 * i], az0[2 * i + 1]));
+                                b.push(f(bz0[2 * i], bz0[2 * i + 1]));
+                                c3.push(f(cz0[2 * i], cz0[2 * i + 1]));
+                            }
+                            (a, b, c3)
+                        }));
+                    }
+                    hs.into_iter()
+                        .map(|h| h.join().expect("r1cs bind worker"))
+                        .collect()
+                });
+                for (oa, ob, oc) in outs {
+                    a.extend(oa);
+                    b.extend(ob);
+                    c3.extend(oc);
+                }
+            }
+            self.az = a;
+            self.bz = b;
+            self.cz = c3;
+            self.az0 = Vec::new();
+            self.bz0 = Vec::new();
+            self.cz0 = Vec::new();
+            return;
+        }
+        if self.threads <= 1 {
+            bind_vec(&mut self.az, c);
+            bind_vec(&mut self.bz, c);
+            bind_vec(&mut self.cz, c);
+        } else {
+            let (a, b, c3) = (
+                self.az.as_mut_slice(),
+                self.bz.as_mut_slice(),
+                self.cz.as_mut_slice(),
+            );
+            par_bind_chunks(&mut [a, b, c3], c, self.threads);
+            let half = self.az.len() / 2;
+            self.az.truncate(half);
+            self.bz.truncate(half);
+            self.cz.truncate(half);
+        }
+    }
+
+    /// Consume: terminal (vA, vB, vC) at the fully bound point.
+    pub fn finish(self) -> [F256; 3] {
+        assert_eq!(self.az.len() + self.az0.len(), 1);
+        [
+            self.factor_a(0),
+            self.factor_b(0),
+            self.factor_c(0),
+        ]
+    }
+
+    /// The evaluation pass: per chunk (of R1CS_EQ_PAIRS pairs) generate
+    /// the local pre-scaled eq scan over the low coordinates and fold the
+    /// four t-evals into the accumulator. Threads take contiguous blocks
+    /// of chunks; block accumulators reduce in fixed order.
+    fn eval_pass(&mut self, half: usize) -> [F256; 4] {
+        let n_chunks = half.div_ceil(R1CS_EQ_PAIRS);
+        let k = R1CS_EQ_PAIRS.ilog2() as usize + 1; // low cube vars per chunk
+
+        // Shared immutable views for the workers (round 1 reads the K
+        // tables; later rounds the F256 bound tables).
+        let (az, bz, cz, tau, scalar, threads) = (
+            &self.az,
+            &self.bz,
+            &self.cz,
+            &self.tau,
+            &self.scalar,
+            self.threads,
+        );
+        let (az0, bz0, cz0) = (&self.az0, &self.bz0, &self.cz0);
+        let fa = |i: usize| {
+            if az0.is_empty() {
+                az[i]
+            } else {
+                F256::from_k(az0[i])
+            }
+        };
+        let fb = |i: usize| {
+            if bz0.is_empty() {
+                bz[i]
+            } else {
+                F256::from_k(bz0[i])
+            }
+        };
+        let fc = |i: usize| {
+            if cz0.is_empty() {
+                cz[i]
+            } else {
+                F256::from_k(cz0[i])
+            }
+        };
+
+        let process_block =
+            |c0: usize, c1: usize| -> [F256; 4] {
+                let mut acc = [F256::ZERO; 4];
+            for ci in c0..c1 {
+                let p0 = ci * R1CS_EQ_PAIRS;
+                let p1 = (p0 + R1CS_EQ_PAIRS).min(half);
+                if p0 >= p1 {
+                    continue;
+                }
+                // Local eq scan over the LOW coordinates (one XOR-fold
+                // multiply per entry: h = v*tau_j; low ^= h; high = h),
+                // pre-scaled by the chunk weight
+                // scalar * eq(tau[low..], high bits). A chunk of
+                // R1CS_EQ_PAIRS pairs spans 2*R1CS_EQ_PAIRS entries = k
+                // cube variables (1 selector + k-1 pair-index bits), so
+                // the scan covers k vars when that many remain. Late
+                // rounds have fewer remaining variables than the chunk
+                // width: the scan then covers the WHOLE remaining cube
+                // and the weight is just the scalar.
+                let low = k.min(tau.len());
+                let mut eqv = vec![F256::ZERO; 1 << k];
+                eqv[0] = {
+                    let mut w = *scalar;
+                    let mut hi = ci;
+                    for j in low..tau.len() {
+                        let f = if hi & 1 == 1 {
+                            tau[j]
+                        } else {
+                            F256::ONE.add(tau[j])
+                        };
+                        hi >>= 1;
+                        w = w.mul(f);
+                    }
+                    w
+                };
+                let mut l = 1usize;
+                for j in 0..low {
+                    let tj = tau[j];
+                    for q in 0..l {
+                        let h = eqv[q].mul(tj);
+                        eqv[q + l] = h;
+                        eqv[q] = eqv[q].add(h);
+                    }
+                    l *= 2;
+                }
+                for i in p0..p1 {
+                    let e0 = eqv[2 * (i - p0)];
+                    let e1 = eqv[2 * (i - p0) + 1];
+                    let a0 = fa(2 * i);
+                    let a1 = fa(2 * i + 1);
+                    let b0 = fb(2 * i);
+                    let b1 = fb(2 * i + 1);
+                    let cc0 = fc(2 * i);
+                    let cc1 = fc(2 * i + 1);
+                    let da = a0.add(a1);
+                    let db = b0.add(b1);
+                    let dcc = cc0.add(cc1);
+                    let de = e0.add(e1);
+                    // t = 0, 1 need no bound multiplications.
+                    acc[0] = acc[0].add(e0.mul(a0.mul(b0).add(cc0)));
+                    acc[1] = acc[1].add(e1.mul(a1.mul(b1).add(cc1)));
+                    // t = 2, 3: bounds are mul_small (shift+reduce).
+                    let a2 = a0.add(da.mul_small(2));
+                    let b2 = b0.add(db.mul_small(2));
+                    let c2 = cc0.add(dcc.mul_small(2));
+                    let e2 = e0.add(de.mul_small(2));
+                    acc[2] = acc[2].add(e2.mul(a2.mul(b2).add(c2)));
+                    let a3 = a0.add(da.mul_small(3));
+                    let b3 = b0.add(db.mul_small(3));
+                    let c3 = cc0.add(dcc.mul_small(3));
+                    let e3 = e0.add(de.mul_small(3));
+                    acc[3] = acc[3].add(e3.mul(a3.mul(b3).add(c3)));
+                }
+            }
+            acc
+        };
+
+        let blocks: Vec<[F256; 4]> = if threads <= 1 {
+            (0..n_chunks)
+                .map(|ci| process_block(ci, ci + 1))
+                .collect()
+        } else {
+            let cpt = n_chunks.div_ceil(threads);
+            let mut b: Vec<[F256; 4]> = Vec::with_capacity(threads);
+            std::thread::scope(|sc| {
+                let mut hs = Vec::new();
+                for t in 0..threads {
+                    let (c0, c1) = (t * cpt, ((t + 1) * cpt).min(n_chunks));
+                    hs.push(sc.spawn(move || process_block(c0, c1)));
+                }
+                for h in hs {
+                    b.push(h.join().expect("r1cs eq check worker"));
+                }
+            });
+            b
+        };
+
+        let mut evals = [F256::ZERO; 4];
+        for acc in &blocks {
+            for t in 0..4 {
+                evals[t] = evals[t].add(acc[t]);
+            }
+        }
+        evals
+    }
 }
 
 #[cfg(test)]
@@ -539,6 +958,56 @@ mod tests {
         F256 {
             lo: K(next()),
             hi: K(next()),
+        }
+    }
+
+
+    /// The fused R1CS eq engine must produce BIT-IDENTICAL round
+    /// polynomials, terminal values, and eq terminal to the generic
+    /// SumcheckBuilder over products [[Az,Bz,eq],[Cz,eq]] on identical
+    /// challenge sequences (single- and multi-threaded).
+    #[test]
+    fn r1cs_eq_check_matches_generic() {
+        use mpoly::eq_table256;
+        let mut next = rng(0xABCD_1234_u128);
+        for (log_n, threads) in [(4usize, 1usize), (7, 1), (7, 3), (9, 4), (14, 1), (15, 4)] {
+            let n = 1usize << log_n;
+            let az = rand_table(n, &mut next);
+            let bz = rand_table(n, &mut next);
+            let cz = rand_table(n, &mut next);
+            let tau: Vec<F256> = (0..log_n).map(|_| rand_f256(&mut next)).collect();
+            let chals: Vec<F256> = (0..log_n).map(|_| rand_f256(&mut next)).collect();
+
+            let eqt = eq_table256(&tau);
+            let mut gen = SumcheckBuilder::new256(vec![
+                vec![
+                    az.iter().map(|&k| F256::from_k(k)).collect(),
+                    bz.iter().map(|&k| F256::from_k(k)).collect(),
+                    eqt.clone(),
+                ],
+                vec![
+                    cz.iter().map(|&k| F256::from_k(k)).collect(),
+                    eqt,
+                ],
+            ])
+            .with_threads(threads);
+            let mut fus = R1csEqCheck::new_k(az, bz, cz, tau).with_threads(threads);
+            assert_eq!(gen.num_rounds(), fus.num_rounds());
+            for (r, &c) in chals.iter().enumerate() {
+                let pg = gen.round_polynomial();
+                let pf = fus.round_polynomial();
+                assert_eq!(pg, pf, "round {r} poly (log_n {log_n}, threads {threads})");
+                gen.bind(c);
+                fus.bind(c);
+            }
+            let fg = gen.finish();
+            let eq_term = fus.eq_scalar();
+            let ff = fus.finish();
+            assert_eq!(fg[0][0], ff[0], "terminal vA");
+            assert_eq!(fg[0][1], ff[1], "terminal vB");
+            assert_eq!(fg[1][0], ff[2], "terminal vC");
+            assert_eq!(fg[0][2], eq_term, "terminal eq");
+            assert_eq!(fg[1][1], eq_term, "terminal eq (second product)");
         }
     }
 
@@ -857,9 +1326,9 @@ mod tests {
             SumcheckBuilder::try_new(vec![vec![]]).unwrap_err(),
             SumcheckError::BadShape
         );
-        // 6 factors -> degree 6 unsupported.
+        // MAX_PRODUCT_FACTORS+1 factors -> degree unsupported.
         assert_eq!(
-            SumcheckBuilder::try_new(vec![vec![t(); 6]]).unwrap_err(),
+            SumcheckBuilder::try_new(vec![vec![t(); MAX_PRODUCT_FACTORS + 1]]).unwrap_err(),
             SumcheckError::BadShape
         );
         // Mismatched lengths.
@@ -875,7 +1344,7 @@ mod tests {
         // Native-F256 constructor enforces the same shape.
         let t256 = || vec![F256::ONE, F256::ZERO];
         assert_eq!(
-            SumcheckBuilder::try_new256(vec![vec![t256(); 6]]).unwrap_err(),
+            SumcheckBuilder::try_new256(vec![vec![t256(); MAX_PRODUCT_FACTORS + 1]]).unwrap_err(),
             SumcheckError::BadShape
         );
         assert_eq!(

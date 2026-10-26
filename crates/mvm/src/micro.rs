@@ -490,9 +490,17 @@ impl<'a> Cpu<'a> {
             }
             VInst::Fault { pc } => return Err(Fault::Ebreak { pc }),
             VInst::Pad | VInst::Halt => {
-                // Unreachable: PAD rows have no incoming npc and HALT only via
-                // the ECALL taken path (which sets `halted`).
-                unreachable!("PAD/HALT rows are never executed");
+                // Adversarial control flow CAN land here: the wide fuzzers
+                // f-pad-entry/f-pad-jump (guests/repro/pad-{entry,jump}.elf,
+                // committed 2026-10-21) jump into an X segment's trailing
+                // zero padding, and a live jump at a HALT row is the same
+                // shape. The pad word is 0x00000000 — not a valid RV64I
+                // encoding — and a HALT row holds no executable insn, so
+                // both are fetch/decode faults: clean reject, never the
+                // abort this used to be. (Honest traces never reach here:
+                // pads have no incoming npc and HALT only enters via the
+                // ECALL-93 taken path, which sets `halted` instead.)
+                return Err(Fault::DecodeInvalid { pc: row.pc, word: 0 });
             }
         }
 
@@ -540,6 +548,21 @@ pub fn run_micro_with(
     run_micro_trace(prog, exp, input, max_virtual_cycles, &mut |r, _| on_step(r))
 }
 
+/// `run_micro_with` from an explicit start micro-pc (see
+/// [`run_micro_trace_from`]).
+pub fn run_micro_with_from(
+    prog: &Program,
+    exp: &Expansion,
+    input: [u8; 32],
+    max_virtual_cycles: u64,
+    start_micro_pc: u32,
+    on_step: &mut dyn FnMut(&StepRecord),
+) -> Result<MicroEnd, Fault> {
+    run_micro_trace_from(prog, exp, input, max_virtual_cycles, start_micro_pc, &mut |r, _| {
+        on_step(r)
+    })
+}
+
 /// Full-trace variant: the callback receives the record and the state AFTER
 /// the cycle (regs, output, retired, halted).
 pub fn run_micro_trace(
@@ -549,13 +572,31 @@ pub fn run_micro_trace(
     max_virtual_cycles: u64,
     on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
 ) -> Result<MicroEnd, Fault> {
+    run_micro_trace_from(prog, exp, input, max_virtual_cycles, exp.entry_micro_pc, on_step)
+}
+
+/// `run_micro_trace` with an explicit start micro-pc. The honest path
+/// (above) always starts at `exp.entry_micro_pc`; this variant exists for
+/// the C3 forged-entry regression test, which must run the SAME engine from
+/// a decoy start pc the way the referee's patched workspace did
+/// (scripts/referee/, finding 1 @ rc7). Starting anywhere else yields a
+/// legal execution of the committed ROM from that pc — the exact class the
+/// verifier's M0 entry binding exists to reject.
+pub fn run_micro_trace_from(
+    prog: &Program,
+    exp: &Expansion,
+    input: [u8; 32],
+    max_virtual_cycles: u64,
+    start_micro_pc: u32,
+    on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
+) -> Result<MicroEnd, Fault> {
     let halt = exp.halt_micro_pc();
     let mut cpu = Cpu {
         prog,
         exp,
         input,
         cells: [0; 64],
-        micro_pc: exp.entry_micro_pc,
+        micro_pc: start_micro_pc,
         retired: 0,
         halted: false,
         output: Vec::new(),

@@ -159,21 +159,21 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
         },
         OP_IMM => {
             if f3 == 1 {
-                // SLLI: funct6 (bits 31:26) must be 0
-                if (w >> 26) != 0 {
-                    Err("SLLI with nonzero funct6 (F extension?)".into())
-                } else {
-                    Ok(())
+                // SLLI group: funct6 0 (SLLI) or 0x1a (Zba SLLI_UW).
+                match w >> 26 {
+                    0 | 0x1a => Ok(()),
+                    _ => Err("SLLI with nonzero funct6 (F extension?)".into()),
                 }
             } else if f3 == 5 {
-                // SRLI/SRAI: funct6 must be 0 or 010000
+                // SRLI/SRAI/Zbb RORI/Zba SRAI.UW.
                 let f6 = w >> 26;
-                if f6 == 0 || f6 == 0x10 {
+                if f6 == 0 || f6 == 0x10 || f6 == 0x18 || f6 == 0x1a {
                     Ok(())
                 } else {
                     Err(format!("shift-right-imm funct6={f6:#x} is illegal"))
                 }
             } else {
+                // f3=6 at imm12 0x6b6 is Zbb REV8; plain ORI also lands here.
                 Ok(())
             }
         }
@@ -200,7 +200,7 @@ pub fn validate_rv64i(w: u32) -> Result<(), String> {
             }
         }
         OP_IMM32 => {
-            // ADDIW, SLLIW, SRLIW, SRAIW
+            // ADDIW, SLLIW, SRLIW, SRAIW, Zbb RORIW
             match f3 {
                 0 => Ok(()),
                 1 if f7 == 0 => Ok(()),

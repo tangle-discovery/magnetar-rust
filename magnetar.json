@@ -1,9 +1,27 @@
 {
   "security_bits": 120,
-  "build": ["cargo", "build", "--release", "--offline", "--locked"],
-  "preprocess": ["target/release/magnetar-preprocess"],
-  "prover": ["target/release/magnetar-prove"],
-  "verifier": ["target/release/magnetar-verify"],
+  "security_bits_target": 120,
+  "parameters": {
+    "queries": 149,
+    "rate": 0.125
+  },
+  "security_bits_note": "PROVABLE 120 BITS (operator ruling 2026-10-20, paper section 6.1 unique-decoding bound): the RS proximity query test has per-query error (1+rho)/2, so one committed level's S queries carry error ((1+rho)/2)^S and provable_bits = S*log2(2/(1+rho)). Declared parameters: parameters.queries = 149, parameters.rate = 1/8 (0.125) -> 123.68 provable bits per level (the pre-rc10 S=64 at rate 1/4 carried 43.4 under the same bound; the retired row-15 form (R+1)*4^-S was optimistic vs the provable unique-decoding radius). docs/SOUNDNESS.md row 15 composes per-level errors by the union bound over every query-bearing level of a proof (MosaicPCS G opening + ROM/RAM0 openings vs the preprocess keys; at most 10 partial levels at the n<=36 envelope corner — extended 2026-10-21 from n<=33/9 levels, R<=3 admitted at 34..=36 with the n<=33 schedules frozen byte-identical; levels whose codeword is fully revealed contribute nothing): 10*((1+rho)/2)^149 = 200.9*2^-128 = 2^-120.36 at the extended envelope corner (180.9*2^-128 = 2^-120.48 at the frozen n<=33 corner); at the worst DEPLOYED shape (sha256-merkle-path@4096: G n=23 R=1 + ROM n=14 + RAM0 fully revealed = 3 partial levels) 3*2^-123.68 = 2^-120.70; field rows <= 2^-243.2 (FLIP RECOMPUTE, GF(2^256) challenges). Merkle binding under the declared ROM/QROM framing <= 2^-240.9 (digest-equation union 149*(102+69+69) draws at the extended corner). DECLARED GAP: the CR-only framing ((opened rows)*2^-128) clears 2^-120 only for single-partial-level proofs (fibonacci: 169*2^-128 = 2^-120.58); multi-level proofs open ~455 rows and the CR-only union alone is 2^-119.82 — the ROM framing is the declared model, consistent with the ledger's QROM charter (Fiat-Shamir via SHA-256). ENGINE = Construction 3 (the C3 flip, core-4 2026-10-18): Virtual Spartan (marith dual R1CS) -> TwistRegs/TwistRam/TwistTape + tape-scan link -> TwistState -> Routers -> Shout -> one MosaicPCS (ring switch + Ligerito) commitment over GF(2^256) challenges binding every segment/aux claim to cm_G, with cm_ROM/cm_RAM0 openings vs the preprocess keys; full-pipeline e2e + tamper on the guest battery (15 workloads; lz4-decode proves and verifies since the JAL-link fix — SOUNDNESS.md 'RESOLVED'). Prover cost vs the audit scheme remains the follow-up hillclimb per the director's soundness-first ruling; the rate/query trade-off table is in pages/magnetar-rust/work/security-params/params.md (rate 1/4/S=182: proofs +12% at equal verify; rate 1/16/S=136: slower verify AND prove; rate 1/8/S=149: smallest proofs at equal verify time). Parameters are engine constants (crates/mpcs/src/params.rs, QUERIES=149, LOG_INV_RATE=3), pinned equal to this declaration by test; the verifier DERIVES the bound from the vk-derived LigeritoParams and rejects any configuration below 120 provable bits (mprove/pcs.rs check_derived_security).",
+  "build": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "preprocess": [
+    "target/release/magnetar-preprocess"
+  ],
+  "prover": [
+    "target/release/magnetar-prove"
+  ],
+  "verifier": [
+    "target/release/magnetar-verify"
+  ],
   "guests": {
     "fibonacci": "guests/fibonacci.elf",
     "hot-cell-increment": "guests/hot-cell-increment.elf",

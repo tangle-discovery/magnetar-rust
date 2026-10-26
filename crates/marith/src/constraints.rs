@@ -25,7 +25,7 @@
 //! | ret.* | 32 | retired increment carries |
 //! | tape.* | ~140 | LEN bind + len decode + byte mask |
 //! | bind.* | ~12 | VALID/STORE_EN/WEFF/lowbits |
-//! | next.pc / next.halted / next.retired | 2a+33 | pc', halted', retired' (Remark 4) |
+//! | state.* (v2.1) | 3a+99 | state_out transition (pc/halted/retired), state_in binds, inc.state = in⊕out |
 //!
 //! # Family overview (s2, K packed)
 //!

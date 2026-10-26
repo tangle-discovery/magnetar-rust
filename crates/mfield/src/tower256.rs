@@ -59,8 +59,36 @@ impl F256 {
     #[inline]
     pub fn add(self, o: F256) -> F256 {
         F256 {
-            lo: K(self.lo.0 ^ o.lo.0),
-            hi: K(self.hi.0 ^ o.hi.0),
+            lo: self.lo.add(o.lo),
+            hi: self.hi.add(o.hi),
+        }
+    }
+
+    /// Multiply by x ∈ K (the element "2"): base-field multiplication acts
+    /// coordinate-wise on the tower representation. Shift+reduce, no
+    /// carry-less multiply — used by the round-polynomial hot loop.
+    #[inline]
+    pub fn mul_x(self) -> F256 {
+        F256 {
+            lo: self.lo.mul_x(),
+            hi: self.hi.mul_x(),
+        }
+    }
+
+    /// Multiply by a small integer t < 8 (a degree-≤3 polynomial in x) with
+    /// at most two mul_x and adds. Falls back to a full multiply otherwise.
+    #[inline]
+    pub fn mul_small(self, t: u64) -> F256 {
+        match t {
+            0 => F256::ZERO,
+            1 => self,
+            2 => self.mul_x(),
+            3 => self.mul_x().add(self),
+            4 => self.mul_x().mul_x(),
+            5 => self.mul_x().mul_x().add(self),
+            6 => self.mul_x().mul_x().add(self.mul_x()),
+            7 => self.mul_x().mul_x().add(self.mul_x()).add(self),
+            _ => self.mul(F256::from_k(K::from_u64(t))),
         }
     }
 
@@ -83,8 +111,10 @@ impl F256 {
         let a0b0 = self.lo.mul(o.lo);
         let a1b1 = self.hi.mul(o.hi);
         let cross = K(self.lo.0 ^ self.hi.0).mul(K(o.lo.0 ^ o.hi.0));
+        // [verify-time] MU = x^121 is single-bit: the MU-product is a
+        // shift + one POLY fold (~6 ops) instead of a carry-less multiply.
         F256 {
-            lo: a0b0.add(MU.mul(a1b1)),
+            lo: a0b0.add(a1b1.mul_pow_x(121)),
             hi: cross.add(a0b0),
         }
     }
@@ -219,8 +249,8 @@ impl core::ops::BitXor for F256 {
 
 #[cfg(test)]
 mod tests {
-    use crate::naive256::{self, N256};
     use super::{F256, MU};
+    use crate::naive256::{self, N256};
     use crate::K;
 
     /// 256-bit xorshift generator (two xorshift128 states mixed).
@@ -432,10 +462,7 @@ mod tests {
         assert_eq!(F256::ONE.try_inv(), Some(F256::ONE));
         // y^-1: y * (y+1) = mu => y^-1 = (y+1)/mu
         let yinv = y_elem().inv();
-        assert_eq!(
-            yinv,
-            y_elem().add(F256::ONE).mul(F256::from_k(MU.inv()))
-        );
+        assert_eq!(yinv, y_elem().add(F256::ONE).mul(F256::from_k(MU.inv())));
     }
 
     #[test]
@@ -475,11 +502,7 @@ mod tests {
             if a.is_zero() {
                 assert_eq!(a.try_inv(), None);
             } else {
-                assert_eq!(
-                    a.inv(),
-                    N256::from_f256(a).inv().to_f256(),
-                    "inv a={a:?}"
-                );
+                assert_eq!(a.inv(), N256::from_f256(a).inv().to_f256(), "inv a={a:?}");
             }
         }
     }
@@ -490,10 +513,7 @@ mod tests {
         for _ in 0..100 {
             let a = K(rng.next_u128());
             let b = K(rng.next_u128());
-            assert_eq!(
-                F256::from_k(a).mul(F256::from_k(b)),
-                F256::from_k(a.mul(b))
-            );
+            assert_eq!(F256::from_k(a).mul(F256::from_k(b)), F256::from_k(a.mul(b)));
             assert_eq!(F256::from_k(a).add(F256::from_k(b)), F256::from_k(a.add(b)));
             assert_eq!(F256::from_k(a).square(), F256::from_k(a.square()));
             assert_eq!(F256::from_k(a).conj(), F256::from_k(a));

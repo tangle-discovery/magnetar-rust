@@ -153,6 +153,10 @@ fn build_dual() -> DualRelations {
 fn random_sat_witness(seed: u64) -> (Vec<Vec<bool>>, Vec<Vec<K>>) {
     let q = 1usize << LOG_Q;
     let mut rng = TsXor::new(seed);
+    // Public input is uniform across instances (protocol contract).
+    let x: Vec<K> = (0..W_VARS - 1)
+        .map(|_| K::from_bool(rng.next_u64() & 1 == 1))
+        .collect();
     let mut rows = Vec::new();
     let mut x_rows = Vec::new();
     for _ in 0..q {
@@ -183,11 +187,7 @@ fn random_sat_witness(seed: u64) -> (Vec<Vec<bool>>, Vec<Vec<K>>) {
             bits[j] = false; // padding columns
         }
         rows.push(bits);
-        x_rows.push(
-            (0..W_VARS - 1)
-                .map(|_| K::from_bool(rng.next_u64() & 1 == 1))
-                .collect(),
-        );
+        x_rows.push(x.clone());
     }
     (rows, x_rows)
 }
@@ -254,9 +254,10 @@ fn stub_commitment_end_to_end() {
     .unwrap();
     // Virtual Spartan against the committed witness.
     let mut ts = TsXor::new(7);
-    let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_rows, &x_rows).unwrap();
+    let w_bits = mspartan::WitnessBits::from_k_rows(&w_rows, dual.bin.base.w_vars);
+    let pf = virtual_spartan_prove(&dual, &layout, &mut ts, &w_bits, &x_rows[0]).unwrap();
     let mut ts = TsXor::new(7);
-    let claims = virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows, &pf).unwrap();
+    let claims = virtual_spartan_verify(&dual, &layout, &mut ts, &x_rows[0], &pf).unwrap();
     assert_eq!(claims.len(), 5);
     // Verify every per-segment claim against DIRECT MLE evaluation of the
     // committed tables (unpacked from the packed commitment).

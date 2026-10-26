@@ -1,0 +1,3 @@
+== v6 tapeflood-scale e14 (output-heavy): retired=16055 (fresh input 76c3ca4f6b3bd31dfe4d8ceffd36581e211992acab4ecc4e0be52fdf68457bf0)
+v6: tapeflood-scale e14 RAM-clear (no other RAM-heavy magnetar-prove); starting big prove
+v6: tapeflood-scale e14 OK (retired=16055 out=8200B prove=141.8s rss=7031MiB proof=983232B verify=206ms T=2^14)

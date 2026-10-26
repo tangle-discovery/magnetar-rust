@@ -1,0 +1,104 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.006 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.000 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[mpcs-timing]              vpcs:layout     start
+[mpcs-timing]         vpcs:claims_prep     0.000 s
+[mpcs-timing]              vpcs:params     0.000 s
+[mpcs-timing]       vpcs:claim_absorbs     0.001 s
+[mpcs-timing]        vpcs:mosaic_batch     0.000 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]          vpcs:ringswitch     0.004 s
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing] lig1:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig1:absorb+merkle     0.000 s
+[mpcs-timing]     lig1:enforced+eqfold     0.000 s
+[mpcs-timing] lig2:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig2:absorb+merkle     0.000 s
+[mpcs-timing]     lig2:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]        lag21:polys s=125     0.005 s
+[lag-fused] cosets 683 shift 0 ms eval 31 ms post 7 ms
+[lag-fused] cosets 683 shift 0 ms eval 40 ms post 10 ms
+[lag-fused] cosets 683 shift 0 ms eval 44 ms post 12 ms
+[lag-fused] cosets 683 shift 0 ms eval 42 ms post 9 ms
+[lag-fused] cosets 683 shift 0 ms eval 46 ms post 10 ms
+[lag-fused] cosets 679 shift 0 ms eval 50 ms post 10 ms
+[lag-fused] cosets 683 shift 0 ms eval 54 ms post 22 ms
+[lag-fused] cosets 683 shift 0 ms eval 59 ms post 16 ms
+[lag-fused] cosets 683 shift 0 ms eval 50 ms post 26 ms
+[lag-fused] cosets 683 shift 0 ms eval 61 ms post 19 ms
+[lag-fused] cosets 683 shift 0 ms eval 74 ms post 16 ms
+[lag-fused] cosets 683 shift 0 ms eval 79 ms post 16 ms
+[mpcs-timing]              lag21:fused     0.097 s
+[mpcs-timing]         lig:lag_sum k=21     0.000 s
+[mpcs-timing]        lag18:polys s=131     0.001 s
+[lag-fused] cosets 86 shift 0 ms eval 4 ms post 0 ms
+[lag-fused] cosets 86 shift 0 ms eval 4 ms post 0 ms
+[lag-fused] cosets 86 shift 0 ms eval 5 ms post 1 ms
+[lag-fused] cosets 86 shift 0 ms eval 5 ms post 1 ms
+[lag-fused] cosets 86 shift 0 ms eval 6 ms post 1 ms
+[lag-fused] cosets 86 shift 0 ms eval 6 ms post 1 ms
+[lag-fused] cosets 86 shift 0 ms eval 6 ms post 1 ms
+[lag-fused] cosets 86 shift 0 ms eval 6 ms post 3 ms
+[lag-fused] cosets 86 shift 0 ms eval 9 ms post 1 ms
+[lag-fused] cosets 86 shift 0 ms eval 9 ms post 0 ms
+[lag-fused] cosets 86 shift 0 ms eval 10 ms post 1 ms
+[lag-fused] cosets 78 shift 0 ms eval 9 ms post 1 ms
+[mpcs-timing]              lag18:fused     0.014 s
+[mpcs-timing]         lig:lag_sum k=18     0.000 s
+[mpcs-timing]        lag15:polys s=129     0.001 s
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 7 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 1 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 1 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[lag-fused] cosets 11 shift 0 ms eval 0 ms post 0 ms
+[mpcs-timing]              lag15:fused     0.003 s
+[mpcs-timing]         lig:lag_sum k=15     0.000 s
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[c3-timing]            v_pcs     0.127 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]        lig0:queries s=16     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.004 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]          lag1:polys s=14     0.000 s
+[mpcs-timing]        lag1:ffts clen=16     0.000 s
+[mpcs-timing]          lag1:invert+psi     0.000 s
+[mpcs-timing]                lag1:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=1     0.000 s
+[c3-timing]       v_rom_open     0.005 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[mpcs-timing]                lag0:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[c3-timing]      v_ram0_open     0.000 s

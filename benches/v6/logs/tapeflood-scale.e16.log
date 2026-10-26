@@ -1,0 +1,3 @@
+== v6 tapeflood-scale e16 (output-heavy): retired=64226 (fresh input 84577cf3e74306a719ecf63defaab30786f5ac056022a17403bc63e72d630bec)
+v6: tapeflood-scale e16 RAM-clear (no other RAM-heavy magnetar-prove); starting big prove
+v6: tapeflood-scale e16 CRASH_oom_kill_sigkill (exit=-9 wrap=247 wall=220458ms rss=8808MiB)

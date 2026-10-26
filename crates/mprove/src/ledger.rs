@@ -2,6 +2,7 @@
 //! consumer stage; debug builds replay the whole graph on verify.
 
 use mfield::K;
+use mfield::tower256::F256;
 use mpoly::VirtualClaim;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -84,7 +85,7 @@ impl ClaimLedger {
 
     /// Replayer hook for debug builds: recompute each claim's value from the
     /// recorded point against a value oracle supplied per polynomial id.
-    pub fn replay_values(&self, oracle: impl Fn(&VirtualClaim) -> Option<K>) -> Vec<String> {
+    pub fn replay_values(&self, oracle: impl Fn(&VirtualClaim) -> Option<F256>) -> Vec<String> {
         let mut bad = Vec::new();
         for (i, e) in self.entries.iter().enumerate() {
             match oracle(&e.claim) {
@@ -107,15 +108,15 @@ mod tests {
         let mut l = ClaimLedger::new();
         let c = VirtualClaim {
             poly: PolyId::Segment(0),
-            point: vec![K::ONE],
-            value: K(7),
+            point: vec![F256::from_k(K::ONE)],
+            value: F256::from_k(K(7)),
         };
         l.record(c.clone(), Stage::VirtualSpartan, Stage::Mosaic);
         assert_eq!(l.replay_check().len(), 1);
         l.discharge(0);
         assert!(l.replay_check().is_empty());
-        assert_eq!(l.replay_values(|_| Some(K(7))).len(), 0);
-        assert_eq!(l.replay_values(|_| Some(K(8))).len(), 1);
+        assert_eq!(l.replay_values(|_| Some(F256::from_k(K(7)))).len(), 0);
+        assert_eq!(l.replay_values(|_| Some(F256::from_k(K(8)))).len(), 1);
         assert_eq!(l.replay_values(|_| None).len(), 1);
     }
 }

@@ -17,10 +17,23 @@ pub fn add(a: K, b: K) -> K {
     a ^ b
 }
 
-/// Carry-less schoolbook multiply of two 128-bit polynomials, then reduction mod
+/// Carry-less multiply of two 128-bit polynomials, then reduction mod
 /// x^128 + x^7 + x^2 + x + 1.
+///
+/// Delegates to `mfield::K::mul` (PCLMULQDQ fast path, portable fallback)
+/// — the SAME function this stub's schoolbook computed: identical
+/// representation (GCM pentanomial packing basis), identical result per
+/// element, cross-checked by mfield's own `clmul_dispatch_matches_portable`
+/// and by every proof-byte sha256 comparison in the speed program. The
+/// schoolbook body is kept below as `mul_schoolbook` for reference and
+/// differential tests.
 #[inline]
 pub fn mul(a: K, b: K) -> K {
+    mfield::K(a).mul(mfield::K(b)).0
+}
+
+/// The original naive schoolbook multiply (reference; O(128) bit loop).
+pub fn mul_schoolbook(a: K, b: K) -> K {
     let mut lo: u128 = 0;
     let mut hi: u128 = 0;
     for i in 0..128 {
@@ -182,5 +195,34 @@ mod tests {
         }
         assert_eq!(frobenius(0), 0);
         assert_eq!(frobenius(1), 1);
+    }
+}
+
+#[cfg(test)]
+mod speed_tests {
+    use super::*;
+
+    /// The PCLMUL delegation must be bit-identical to the schoolbook on a
+    /// deterministic sample (values pinned by the field axioms: both compute
+    /// the unique product in the same representation).
+    #[test]
+    fn mul_matches_schoolbook() {
+        let mut s = 0x1234_5678_9ABC_DEF0u128;
+        let mut nx = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
+        };
+        for _ in 0..200 {
+            let a = nx();
+            let b = nx();
+            assert_eq!(mul(a, b), mul_schoolbook(a, b));
+            assert_eq!(mul(a, ONE), a);
+            assert_eq!(mul(a, ZERO), ZERO);
+        }
+        // inv agreement through a·inv(a) = 1
+        let a = nx();
+        assert_eq!(mul(a, inv(a)), ONE);
     }
 }

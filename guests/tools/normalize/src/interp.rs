@@ -266,20 +266,32 @@ impl Machine {
                         2 => ((a as i64) < imm_i(w) as i64) as u64,
                         3 => (a < imm_i(w) as u64) as u64,
                         4 => a ^ imm_i(w) as u64,
-                        6 => a | imm_i(w) as u64,
                         7 => a & imm_i(w) as u64,
-                        1 => a << sh,
+                        1 => {
+                            if (w >> 26) != 0 {
+                                return Err(self.fault(cycle, "SLLI funct6 illegal"));
+                            }
+                            a << sh
+                        }
                         5 => match w >> 26 {
                             0 => a >> sh,
                             0x10 => ((a as i64) >> sh) as u64,
                             _ => return Err(self.fault(cycle, "SRLI/SRAI funct6 illegal")),
                         },
+                        6 => {
+                            if w >> 20 == 0x6b6 {
+                                a.swap_bytes() // Zbb REV8
+                            } else {
+                                a | imm_i(w) as u64
+                            }
+                        }
                         _ => unreachable!(),
                     };
                     self.wreg(rd_i, v);
                 }
                 0x33 => {
-                    // OP (register)
+                    // OP (register; incl. the Zbb subset the mvm decoder
+                    // accepts under the superset doctrine)
                     let sh = (b & 63) as u32;
                     let v = match (f7, f3) {
                         (0, 0) => a.wrapping_add(b),

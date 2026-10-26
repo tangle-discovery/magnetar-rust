@@ -1,0 +1,112 @@
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-a0bf5rj0/frontend.json
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-a0bf5rj0/frontend.json
+ssh: connect to host 100.98.195.7 port 22: Connection timed out
+beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
+beelink-gate: normal FIFO place reserved on beelink2 only
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: auto chose beelink2 after 0s (beelink1: unreachable; beelink2: host=beelink2 state=free cache=warm slots=4 load=8.95 limit=55.0 host_cpu=8.95 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1792933598.096979,"some_avg10":8.95,"limit":55.0,"held":false,"reason":"host_psi"} reason=)
+beelink-gate: probe diagnostic host=beelink2 attempt=0 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: gate_id=beelink2-1346b85e0db5f9252ac08efd2876df70; reconnect with beelink-gate --attach beelink2-1346b85e0db5f9252ac08efd2876df70
+Running as unit: beelink-gate-beelink2-1346b85e0db5f9252ac08efd2876df70.service; invocation ID: 025ba6befbfc4ca0814572098e2678bb
+beelink-gate: submitted gate_id=beelink2-1346b85e0db5f9252ac08efd2876df70
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792933601.142737,"some_avg10":13.3,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792933601.8478065,"some_avg10":13.3,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: using second checkout magnetar-rust@1
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792933602.6901104,"some_avg10":13.3,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: lock, host slot and admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792933602.6901104,"some_avg10":13.3,"limit":55.0,"held":false,"reason":"host_psi"} admitted on beelink2 after 3s gate_id=beelink2-1346b85e0db5f9252ac08efd2876df70
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: release priority unknown: worker_changed_or_prior_lookup_unknown; using host PSI admission
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792933603.8916442,"some_avg10":13.06,"limit":55.0,"held":false,"reason":"host_psi"}
+beelink-gate: fetching 56e31f5c8f9634f52904208c1ce150edfd17037d and 2 tracking branch(es) into /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust@1
+beelink-gate: UNSUPPORTED kernel io.weight; systemd IOWeight configured, device enforcement unproved
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1792933612.462231,"some_avg10":12.64,"limit":55.0,"held":false,"reason":"host_psi"}
+From github.com:tangle-discovery/magnetar-rust
+ * branch            56e31f5c8f9634f52904208c1ce150edfd17037d -> FETCH_HEAD
+   aa1c9f1..56e31f5  runs/magnetar-rust-20261022a/supervised-manager-2330d1b39d6f -> origin/runs/magnetar-rust-20261022a/supervised-manager-2330d1b39d6f
+Removing selfcheck-build.log
+Removing target/
+Previous HEAD position was aa1c9f1 fix eval_positions g-split target re-base (hi children are child-local indexed)
+HEAD is now at 56e31f5 K2 dispatch: scalar-batched default (VPCL 1.56x slower per mul on this silicon, kept+ pinned for A/B); kk2 battery (anchor A/B + e16/e18 checkpoint)
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+==K2X-S1 build
+beelink-gate: skipping dependency install for this check
+beelink-gate: local disk limit is below the storage admission floor; using lifecycle policy
+beelink-gate: placement handoff gate_id=beelink2-1346b85e0db5f9252ac08efd2876df70
+beelink-gate: running bash scripts/kk2-battery.sh
+RC_build=0
+warning: `mprove` (bin "witness-check") generated 1 warning (run `cargo fix --bin "witness-check" -p mprove` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 40.74s
+==K2X-S2 full cargo test (captured)
+RC_testall=0
+ok_lines=57
+==K2X-S3 ANCHOR: BENCH_EXT same-job A/B (main 15903c1 pre-K1 vs HEAD)
+RC_wt=0
+RC_base_build=0
+BENCH_EXT mu=20 e=3: interp 0.42s eval 3.88s full 4.22s
+BENCH_MUL 4194304 muls in 0.029s -> 6.9 ns/mul (acc 5050519ff385ee28)
+-- HEAD:
+==K2X-S4 commit-bench kernels+extend+leg at HEAD
+cb: cpu:pclmulqdq    yes
+cb: cpu:avx2         yes
+cb: cpu:ssse3        yes
+cb: cpu:sse4.1       yes
+cb: cpu:avx512f      no
+cb: cpu:avx512vl     no
+cb: cpu:vpclmulqdq   yes
+cb: cpu:sha          yes
+cb: cpu:aes          yes
+cb: cpu:bmi2         yes
+cb: cgroup:cpu.max max 100000
+cb: cgroup:mem.max max
+cb: kern:mul                 2.96 ns/mul    337.9 Mmul/s (acc 5050519ff385ee28)
+cb: kern:addmul             2.28 ns/mul    439.3 Mmul/s (sink 0000000000000000)
+cb: kern:mul_pow_x+add       2.38 ns/op     420.3 Mop/s (acc 43ae313380000000)
+cb: kern:square              4.12 ns/op     242.9 Mop/s (acc 14150023f708f7ac)
+cb: kern:sha256_1mib       4119.4 MiB/s
+cb: kern:merkle_node         16.8 Mnode/s   1027.1 MiB/s (sink 07)
+cb: kern:merkle_leaf1k        3.2 Mleaf/s   3138.8 MiB/s (sink b9)
+cb: kern:gather_stride16b    7.83 ns/el    127.7 Mel/s (col 0000000003ffffc0)
+cb: ext:mu17            interp    0.013 s  eval    0.122 s  full    0.144 s  |  ns/out-el interp    12.9 eval   116.4 full   137.1 (out=1048576)
+cb: ext:mu19            interp    0.062 s  eval    0.622 s  full    0.682 s  |  ns/out-el interp    14.8 eval   148.4 full   162.7 (out=4194304)
+cb: leg:table               0.11 s gen  (8388608 K el = 128 MiB; top chop mu=17 nu=6)
+cb: leg:commit              3.21 s wall  cpu/wall  5.56  streamed=false  root d031262eefac5a3143d6bfd5f8bd7d12c614cbb66183f4491d5d29d678655300
+cb: leg:commit-volume   rows_total 1048576 row_width 64 codeword 1024 MiB (319.46824540502485 per thread-sec total)
+cb: leg:open_rows           0.00 s wall  cpu/wall  0.00  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+cb: leg:table               0.22 s gen  (33554432 K el = 512 MiB; top chop mu=19 nu=6)
+[mpcs-timing]            enc:wave-geom wave=32x1 of 64 cols (per-col 176 MiB, per-leaf-thread 48 MiB)
+[mpcs-timing]         enc:stream-split     8.785 s (groups=16 extend=8296471us absorb=488077us)
+cb: leg:commit             13.21 s wall  cpu/wall  7.28  streamed=true  root 97c84481798777cd7739e35fdb0e510bc0f6c7572f85f7317592fb03be52a7a5
+cb: leg:commit-volume   rows_total 4194304 row_width 64 codeword 4096 MiB (310.16754662792385 per thread-sec total)
+cb: leg:open_rows           6.78 s wall  cpu/wall  7.42  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+==K2X-S5 whole-prove checkpoint e16/e18 (fibonacci-scale)
+guest fibonacci-scale e16: prove LAUNCHED detached (runner pid 369015 -> /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust@1/benches/scale/attackcommit-k2k4/run/fibonacci-scale.16/runner.sh, timeout 2700s, log /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust@1/benches/scale/attackcommit-k2k4/logs/fibonacci-scale.16.prove.log)
+guest fibonacci-scale e16: outcome=ok log2T=16 retired=46057 prove=32472ms rss=2106032128B proof=748360B verify_med=100ms
+guest fibonacci-scale e18: prove LAUNCHED detached (runner pid 395607 -> /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust@1/benches/scale/attackcommit-k2k4/run/fibonacci-scale.18/runner.sh, timeout 2700s, log /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust@1/benches/scale/attackcommit-k2k4/logs/fibonacci-scale.18.prove.log)
+guest fibonacci-scale e18: outcome=ok log2T=18 retired=183372 prove=123010ms rss=6796255232B proof=824960B verify_med=50ms
+=== bench-scale2: rows in /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust@1/benches/scale/attackcommit-k2k4/summary.csv
+==K2X-S6 selfcheck
+RC_selfcheck=1
+=== RESULT
+PASS=13 FAIL=1 SKIP=0
+==K2X-S7 cleanup
+done
+beelink-gate receipt: sha=56e31f5c8f9634f52904208c1ce150edfd17037d install=no-install command=bash scripts/kk2-battery.sh exit=0 duration=757s waited=3s host=beelink2 timed_out=0 watchdog=0 load=14.60 preview=none class=normal cpu_s=2377.6 node=v24.22.1 via node rebuild=none cpu_pressure=12.64 starved=0 cgroup=/beelinkgate.slice/beelinkgate-normal.slice/beelink-gate-beelink2-1346b85e0db5f9252ac08efd2876df70.service cache=ok sparse=none checkout=warm workers=5 reaped=0 bundle=none host_cpu=12.64 gate_id=beelink2-1346b85e0db5f9252ac08efd2876df70
+beelink-gate timing: {"admission_wait": {"active_stage": null, "began_at": "2026-10-25T13:06:40.667383+00:00", "boundary": "lock_slot_admitted", "class": "normal", "clock_scope": "one native placement CLOCK_MONOTONIC; UTC is selection context only", "coverage": "complete", "early_remote_s": 0.846733, "exit": 0, "gate_id": "beelink2-1346b85e0db5f9252ac08efd2876df70", "host": "beelink2", "legacy_local_window_s": 1.298208, "observed_s": 2.14494, "outcome": "admitted", "placed_wait_s": 2, "reason": "", "remote_start_to_lock_slot_admitted_s": 2.14494, "repo": "github.com/tangle-discovery/magnetar-rust", "scope": "elapsed sequential stages include checks/probe and instrumentation overhead; not exclusive causal CPU attribution; carried launcher wait is unattributed", "sha": "56e31f5c8f9634f52904208c1ce150edfd17037d", "source": "native_admission_monotonic", "stages_s": {"capacity_lock": 0.05529, "capacity_writer": 0.0, "checkout_lock": 0.0, "checks": 2.089651, "fifo": 0.0, "host_psi": 0.0, "host_slot": 0.0, "unknown": 0.0}, "tainted": false, "terminal_outcome": "admitted", "terminal_reason": "", "unknown_tail": false, "updated_at": "2026-10-25T13:19:19.120012+00:00"}, "cache_lock_wait_ms": {"cleanup": 0, "precheck": 0}, "cache_prune_work_ms": {"cleanup": 3290, "precheck": 5443}, "cache_size_scans": {"cleanup": 1, "precheck": 1}, "canonical_typecheck_s": null, "capacity_claim_wait_ms": 209, "cleanup_s": 15, "command_s": 730, "fetch_s": 1, "install_s": 0, "pre_command_s": 12, "prerequisite_build_s": null, "tests_s": null, "turbo_cache": {"location_source": "gate_environment", "requested_dir": "/home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust@1/.git/beelink-gate-turbo/v24.22.1", "runs": [], "source": "turbo_run_summary", "unreadable": 0}, "typecheck_s": null}

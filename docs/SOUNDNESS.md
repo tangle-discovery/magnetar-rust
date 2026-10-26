@@ -18,13 +18,13 @@ equals the achieved total; if < 120, say so there and here.
 | 6 | BinaryTwist output tape (p=0) | K | a_t+n+3 + (a_t+n) ≈ 60 (a_t=17,d=2) | 3 | ≈ 2^6·6/\|K\|; final-memory binding exact (verifier folds M̂_final; append-only disjoint lanes ⇒ XOR = concatenation) | §4.4 (adaptation); docs/MMEM.md §2.3 |
 | 7 | One-hotness refined ∆⋆ (×instances) | K | n = 20 per component | 4 | (4n + 3w)/\|K\| per component | §4.4, ∆⋆; Frobenius + eq³=C·eq(r′,·) identities tested |
 | 8 | Address virtualization (×instances) | K | a + n (RAM only, d>1) | 5 | (2a + (d+1)n)/\|K\| | §4.4; skipped for d=1 (regs) |
-| 9 | BinaryRouter shifts | K | 21 + n = 41 | 4 | (17·2 + 4n)/\|K\| = 114/\|K\| | §5.4, Lemma 4; Rsh sparse support verified |
+| 9 | BinaryRouter shifts | K | 21 + n = 41 | 4 | (17·2 + 4n)/\|K\| = 114/\|K\| | §5.4, Lemma 4; Rsh sparse support verified — covers all FOUR kinds incl. SRLW (kind 3, lanes 12..15; added 2026-10-20, prover+verifier side, no VK change; the bound is unchanged — the support is public and verified by the verifier's wired_rsh_mle) |
 | 10 | BinaryRouter sub-word stores | K | 12 + n = 32 | 6 | (9·2 + 3·4 + 6n)/\|K\| = 150/\|K\| | §5.4; explicit-a eq-binding form (docs/MMEM.md §4.2) |
 | 11 | BinaryShout bytecode | K | (d+1)=5 point-instances × (a+n)=36 | 5 | 5·36·5/\|K\| = 900/\|K\| | §4.4, Lemma 2.1; α0 forces exact-one with ∆⋆ |
 | 12 | MosaicPCS batch | K | ℓ (G width) | 2 | 2ℓ/2^128 + Nc/2^128 (S-Z total degree); sharp: (2ℓ+1)/2^128 | §5.2 + pcs-design §7 |
-| 13 | Ring switching | K→packed | ℓ′ = ℓ−7 | 2 | (2ℓ′+2)/2^128 | [2024/504] §1.3; pcs-design §6 |
+| 13 | Ring switching | K→packed | ℓ′ = ℓ−7 (F128); ℓ′ = ℓ−8 under the landed D6 F256 composition (d = 8 pair packing, pcs-design §9) | 2 | (2ℓ′+2)/2^128; /2^256 per D6 | [2024/504] §1.3; pcs-design §6, §9 |
 | 14 | Ligerito evaluation argument | K | μ0 rounds (deg 2) | 2 | (2μ0 + S(R+1) + R + 2)/2^128 | pcs-design §5; [2025/1187] via Ligerito.jl |
-| 15 | Ligerito proximity/binding (queries) | RS over K, rate 1/4 | S per level, R+1 levels | — | (R+1)·4^−S + (R+1)·S·2^−128 | RS d = N−k+1 (classical, PROVEN); SHA-256 CR |
+| 15 | Ligerito proximity/binding (queries) | RS over K, rate 1/8 | S per level, R+1 levels | — | L·((1+ρ)/2)^S + (opened digest equations)·2^−256 (ROM) | paper §6.1 unique-decoding radius (PROVEN); SHA-256 in the declared QROM |
 | 16 | Fiat–Shamir (QROM) multiplier | — | ≤ N_ch draws | — | multiplier ≤ N_ch ≤ 3μ0+128+S(R+1) = 225 at n=17 | pcs-design §4 (count below) |
 
 
@@ -54,6 +54,15 @@ Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
 - State tape (director D1, v2.1): all-cycles prefix-XOR final binding, n
   rounds degree 1, error n/|K|; final-state binding exact (public halted=1,
   retired=R<=N; per-cycle increments owned by s1 constraints — MMEM.md §2.4).
+  INITIAL-STATE (M0) binding exact since 2026-10-20 (referee finding 1 @ rc7,
+  the forged-entry class): row 0 of the trace is bound by a_rom+33
+  verifier-folded unit claims on the StateIn segment at the row-0 cycle
+  point e_0 = 0^log_t — pc = vk.entry_micro_pc, halted = 0, retired = 0 —
+  computed by the verifier FROM THE VK (never from the proof) and checked in
+  the mosaic batch with NO error term (they ride the PCS rows 12–15 like
+  every other stage claim). s1's state.bind_* ties StateIn to the row's own
+  pc/flags segments and the fetch/D3 argument chains rows, so the whole
+  execution — not just row 0 — starts at the program's entry point.
 - Registers (row 4) use K=64 cells per D2 (x0..x31 + tmp=32 + unused 33..63);
   a=6, d=1.
 - Rows 4–11 are implemented and property-tested in crates/mmem on stub field /
@@ -95,11 +104,15 @@ declares the real number).
 ## Rows 12–16 derivations (PCS stack; W3. Field K = GF(2^128), |K| = 2^128;
 ## code: crates/mpcs/src/params.rs; page: pages/magnetar-rust/pcs/params.md)
 
-Standing parameters (params.rs): rate 1/4 (`log_inv_rate` = 2), S = 64 queries
-per committed level, dims schedule chosen per n; worst deployed size is
-n = 17 packed K-elements (witness G at T = 2^20: ℓ = 24, ℓ′ = ℓ−7 = 17;
-ROM/RAM0 at 2^24 words pack to 2^17 K-elements, pcs-design §8), where the
-schedule is the single level dims = [(11, 6)], R = 0, μ0 = 11.
+Standing parameters (params.rs, rc10): rate 1/8 (`log_inv_rate` = 3),
+S = 149 queries per committed level, dims schedule chosen per n; worst
+DEPLOYED size is n = 23 packed K-elements (sha256-merkle-path at 2^12
+cycles: ℓ = 30, n = ℓ−7 = 23, dims [(17,6),(14,3)], R = 1), with the
+envelope corner at n = 33 (dims [(25,8),(20,5),(15,5)], R = 2). One proof
+carries THREE Ligerito openings — G, and ROM/RAM0 against the preprocess
+keys — so the row-15 union runs over every PARTIAL (not fully revealed)
+level of all of them: at most L = 9 at the envelope corner, 3 at the
+deployed worst.
 
 **Row 12 — MosaicPCS batch (paper §5.2, pcs-design §7).** Summand
 (Σ_i α_i eq(r_i‖s_i, x))·G(x): G is multilinear and each eq is multilinear in
@@ -136,60 +149,96 @@ false terminal claim forces a nonzero polynomial of total degree
 ε_iso ≤ (S(R+1) + R + 2)/|K| (S-Z). ε14 = (2μ0 + S(R+1) + R + 2)/2^128;
 at n = 17 (μ0 = 11, R = 0, S = 64): (22 + 66)/2^128 = 88/2^128.
 
-**Row 15 — proximity/binding via queries (PROVEN bounds only; NO proximity-gap
-conjecture).** Level i commits column-wise RS: N = 4·2^{μ_i} distinct tower-
-subspace points D_{μ_i+2}, k = 2^{μ_i} message symbols, so the code is exactly
-a Reed–Solomon code and its minimum distance is the classical PROVEN bound
-d = N − k + 1 = 3·2^{μ_i} + 1 (two distinct polys of degree < k agree on
-< k points). Two distinct codewords therefore agree on ≤ N − d = k − 1 =
-2^{μ_i} − 1 < N/4 positions. The S query positions are drawn uniformly
-(distinct, rejection-sampled) after the level root is absorbed; a binding
-failure needs all S draws inside that agreement set of measure < 1/4:
-Pr = Π_{j<S} (A−j)/(N−j) ≤ (A/N)^S < 4^−S, each factor ≤ A/N since A < N.
-Union over the R+1 levels: ε_q < (R+1)·4^−S. Merkle binding: every opened row
-authenticates by a SHA-256 path to the absorbed root; a row differing from the
-committed leaf implies a SHA-256 collision on some path node — 2^−128 per
-opening under the standard collision-resistance model, (R+1)·S openings.
-ε15 = (R+1)·4^−S + (R+1)·S·2^−128; at n = 17: 4^−64 + 64·2^−128 = 65/2^128.
+**Row 15 — proximity/binding via queries (paper §6.1 unique-decoding bound;
+PROVEN; NO proximity-gap conjecture; rewritten rc10 per the operator ruling
+2026-10-20).** Level i commits column-wise RS: N = 2^e·2^{μ_i} distinct
+tower-subspace points D_{μ_i+e} (e = log_inv_rate = 3 as landed), k = 2^{μ_i}
+message symbols — exactly a Reed–Solomon code, minimum distance the classical
+PROVEN d = N − k + 1. The paper's own security statement (§6.1: "every round
+of its protocol has soundness error at most 2^−120, and this bound uses only
+proven proximity gaps for Reed–Solomon codes within the unique-decoding
+radius") prices the per-query proximity test at the unique-decoding radius:
+one uniformly drawn query position catches a cheating column with probability
+at least 1 − (1+ρ)/2, so S independently drawn queries leave per-level error
 
-**Minimum S (rows 12–15 total ≤ 2^−120 at the worst size n = 17, ℓ = 24).**
-In units of 2^−128, with ℓ = 24, ℓ′ = 17, μ0 = 11, R = 0:
+  ε_level = ((1+ρ)/2)^S, ρ = 2^−e = 1/8 ⟹ ε_level = (9/16)^149 = 2^−123.68
+  (provable_bits = S·log2(2/(1+ρ)) = 149·0.830075 = 123.68 bits/level).
 
-  ε12 + ε13 + ε14 + ε15 = (2ℓ+1) + (2ℓ′+2) + (2μ0 + S + 2) + (2^{128−2S} + S)
-                        = 109 + 2S + 2^{128−2S}  ≤  256
-  ⟺ 2S + 2^{128−2S} ≤ 147.
+This RETIRES the pre-rc10 form (R+1)·4^−S, which priced a binding-only
+event (two distinct codewords agreeing on < 1/4 positions) and was
+OPTIMISTIC versus the provable proximity bound — at S = 64, rate 1/4 the
+section-6.1 bound gives 64·log2(8/5) = 43.4 provable bits, not 120.
 
-S = 61: 122 + 64 = 186 (fails); S = 62: 124 + 16 = 140 (first success — the
-exact minimum); S = 63: 130; S = 64: 129 (unique minimizer of the total);
-S = 73: 146.0000…1 (last success); S = 74: 148 (fails). Feasible window
-S ∈ [62, 73]. Chosen S = 64: it is the unique minimizer (f(64) = 238), it is
-the point where 4^−S = 2^−128 meets the field unit, and under the CONSERVATIVE
-row-12 form (2ℓ + Nc) with Nc = 19 components S = 64 is the unique feasible
-value (2S + 2^{128−2S} ≤ 129 holds only at S = 64). Margin at S = 64:
-256 − 238 = 18 units (7.0%) under the sharp row-12 bound.
+Composition across the protocol: the S positions per level are drawn
+(distinct, rejection-sampled) from transcript randomness AFTER the level
+root is absorbed, and one proof carries three openings (G, ROM, RAM0), so
+the query tests union over every PARTIAL level of the whole proof — a
+level is partial when S < 2^{μ_i+e} rows; a fully revealed level (small
+ROM/RAM0 tables, e.g. RAM0 at n = 6: 8 rows ≤ 149) contributes NO
+proximity term (the verifier authenticates every leaf; binding rests on
+the Merkle root alone). At most L = 9 partial levels exist in one proof
+(G R+1 ≤ 3, ROM R+1 ≤ 3, RAM0 R+1 ≤ 3 at the n ≤ 33 envelope corner):
 
-**Totals (all terms enumerated, units of 2^−128):**
-- n = 17 (ℓ = 24, ℓ′ = 17, dims [(11,6)], R = 0, μ0 = 11, S = 64):
-  row 12: 48 + 1 = 49; row 13: 34 + 2 = 36; row 14: 22 + 64 + 2 = 88;
-  row 15: 1 (queries) + 64 (Merkle) = 65. **Total 238·2^−128 ≈ 2^−120.11 ≤
-  2^−120.** Conservative row-12 form: (237 + Nc)·2^−128 ≤ 2^−120 ⟺ Nc ≤ 19.
-- n = 14 (ℓ = 21, ℓ′ = 14, dims [(8,6)], R = 0, μ0 = 8, S = 64):
-  row 12: 42 + 1 = 43; row 13: 28 + 2 = 30; row 14: 16 + 64 + 2 = 82;
-  row 15: 1 + 64 = 65. **Total 220·2^−128 ≈ 0.86·2^−120.** Conservative form
-  requires Nc ≤ 37.
+  ε_q ≤ L·((1+ρ)/2)^S = 9·(9/16)^149 = 180.9·2^−128 = 2^−120.48
+      (envelope corner; L = 3 at the deployed worst ⟹ 2^−120.70).
 
-**Bytes per opening vs n** (S = 64; model: Σ_i S·2^{ν_i}·16 +
-S·Σ_i (μ_i+2)·32 + 3·16·μ0 + 32·R + 16; from params.rs):
+Merkle binding, ROM framing (the ledger's declared model since D6 — the
+ledger's charter is the QROM, Fiat–Shamir via SHA-256): every opened row
+authenticates by a SHA-256 path; a forged row forces a uniform 256-bit
+digest match, union over ≤ L·S·(μ+e) ≤ 9·149·28 = 37,548 digest equations
+≤ 2^−243.4. NEGLIGIBLE. ε15 = L·((1+ρ)/2)^S + negligible.
+
+CR-only framing (conservative alternative, NOT the declared model): the
+union over opened ROWS, (rows)·2^−128 — at S = 149 a multi-level proof
+opens ~3·149 = 447 rows and this union alone is 2^−119.82 > 2^−120:
+DECLARED GAP (release notes; magnetar.json security_bits_note). The CR-only
+framing clears 2^−120 only for single-partial-level proofs (fibonacci:
+149 rows + 20.1 RS units = 169·2^−128 = 2^−120.58).
+
+**Minimum S under the section 6.1 bound (rc10).** Two bars, in units of
+2^−128 with ℓ, ℓ′, μ0 the shape parameters (field rows all ≤ 2^−243 under
+D6, negligible):
+
+  bar 1 (per level):  S·log2(2/(1+ρ)) ≥ 120
+  bar 2 (proof union): L·2^{128−S·log2(2/(1+ρ))} ≤ 256 at L = 9.
+
+  rate 1/4 (0.678072 bits/query): bar 1 ⟹ S ≥ 177, bar 2 ⟹ S ≥ 182
+  rate 1/8 (0.830075 bits/query): bar 1 ⟹ S ≥ 145, bar 2 ⟹ S ≥ 149
+  rate 1/16 (0.912537 bits/query): bar 1 ⟹ S ≥ 132, bar 2 ⟹ S ≥ 135
+    (S = 136 landed-margin: 135 clears with only 4.4 units = 1.7%).
+
+LANDED (measured trade-off, pages/magnetar-rust/work/security-params/
+params.md): rate 1/8, S = 149 — bits/level 123.68; 9-level union 180.9
+units = 2^−120.48; deployed-worst (L = 3) 60.5 units = 2^−120.70.
+
+**Totals (rc10, units of 2^−128; field rows at the 2^−256 scale = negligible,
+quoted in units of 2^−128 only for the sum):**
+- envelope corner (n = 33 G dims [(25,8),(20,5),(15,5)] R = 2, ROM/RAM0
+  worst R = 2 each, L = 9 partial levels, S = 149): row 15 queries
+  9·2^{128−123.681} = 180.9; rows 12–14 + Merkle-ROM ≤ 2^−243.2 scale —
+  **total 180.9·2^−128 = 2^−120.48 ≤ 2^−120.**
+- deployed worst (sha256-merkle-path at 2^12 cycles: G n = 23 dims
+  [(17,6),(14,3)] R = 1, ROM n = 14 single level, RAM0 n = 6 fully
+  revealed, L = 3): **total 3·2^{4.319} = 60.5·2^−128 = 2^−120.70.**
+- small guests (fibonacci@4096: G n = 14 single partial level, ROM n ≤ 7
+  and RAM0 fully revealed, L = 1): total 20.2·2^−128 = 2^−123.27; and the
+  CR-only framing itself clears at L = 1 (169 units = 2^−120.58).
+
+**Bytes per opening vs n** (S = 149, rate 1/8: rows Σ_i S·2^{ν_i(+1)}·16 +
+paths S·Σ_i (μ_i+3)·32 + 3·32·μ0 + 32·R + 32; from params.rs — every proof
+carries three openings: G at n = ℓ−7, ROM at n = rom_log−7, RAM0 at
+n = ram0_log−7; levels with 2^{μ+3} ≤ 149 rows are fully revealed and
+smaller than modeled):
 
 | n | dims | bytes/opening |
 |---|------|---------------|
-| 12 | [(6,6)] | 82 224 |
-| 14 | [(8,6)] | 86 416 |
-| 16 | [(10,6)] | 90 608 |
-| 17 | [(11,6)] | 92 704 |
-| 18 | [(12,6)] | 94 800 |
-| 20 | [(14,6),(11,3)] | 133 840 |
-| 24 | [(18,6),(15,3)] | 150 416 |
+| 12 | [(6,6)] | 196 096 |
+| 14 | [(8,6)] | 205 824 |
+| 16 | [(10,6)] | 215 552 |
+| 17 | [(11,6)] | 220 416 |
+| 20 | [(14,6),(11,3)] | 339 936 |
+| 23 | [(17,6),(14,3)] | 368 832 |
+| 33 | [(25,8),(20,5),(15,5)] | 1 246 944 |
 
 **Row 16 note — FS multiplier.** The Fiat–Shamir multiplier is bounded by the
 number of challenge draws in one PCS proof. Counted from pcs-design §4's
@@ -250,6 +299,14 @@ embeds canonically). Recomputed rows:
   (R+1)·S·2^-128 with S = QUERIES = 64, R+1 ≈ 4-6 levels ⇒ ≈ 2^-125.5 +
   2^-121.4 ≈ **2^-121.3** — now the DOMINANT term.
 - Row 16 (FS multiplier): ≤ N_ch/2^256 negligible; QROM loss constant additive.
+  TREATMENT NOTE (referee R7): the field-dependent rows (1-14) absorb the FS
+  multiplicative factor at the 2^256 scale; the field-INDEPENDENT row-15 terms
+  (RS queries, SHA-256 Merkle binding) are charged the standard ADDITIVE QROM
+  constant rather than the multiplicative factor — the row-15 quoted totals
+  already include every additive term enumerated. Schedules with R=3 are no
+  longer admitted (params.rs filter, referee R3): under the CR-only framing
+  their total is 2^-119.98 > 2^-120; R<=2 stands at 2^-120.66 with the RS term
+  added. The ROM framing (~2^-126.9) is unaffected at any R<=2.
 
 **Post-D6 total ≈ 2^-121.3 (PCS-bound).** PENDING per D6 item 3: pcs lead's
 independent confirmation that Ligerito rows clear 2^-120 with PROVEN bounds
@@ -264,10 +321,17 @@ PCS rows under F256 challenges, S = 64, actual params.rs schedules (R <= 1 at
 EVERY n <= 24: single level for n <= 18, [(mu0,6),(mu-3..5,3..)] two levels for
 n >= 19 — not the R+1 = 4..6 assumed in the draft above):
 
-- Rows 12-14 field terms at the worst registry size (l = 31, l' = 24, mu0 = 18,
-  S = 64, R = 1): 2l/2^256 + (2l'+2)/2^256 + (2*mu0 + S(R+1) + R + 2)/2^256
-  = (62 + 50 + 164)/2^256 <= 2^-248.5. NEGLIGIBLE (Schwartz-Zippel over F256,
-  PROVEN).
+- Rows 12-14 field terms at the worst registry size (l = 31, mu0 = 18,
+  S = 64, R = 1), as LANDED (pcs-design §9: the ring switch packs d = 8, so
+  its sum-check runs l' = l - 8 = 23 rounds, not l - 7 = 24; the terminal
+  pair fold is the exact selection identity c = 1 + tau/MU, A = tau/MU and
+  adds NO challenge):
+  2l/2^256 + (2l'+2)/2^256 + (2*mu0 + S(R+1) + R + 2)/2^256
+  = (62 + 48 + 167)/2^256 = 277/2^256 <= 2^-247.9. NEGLIGIBLE
+  (Schwartz-Zippel over F256, PROVEN). [Pre-landing recompute of the same
+  formula gave (62 + 50 + 164)/2^256 and quoted "<= 2^-248.5" — the exponent
+  there was a rounding slip: 276/2^256 = 2^-247.89; the landed numbers are
+  strictly smaller and equally negligible.]
 - Row 15 RS proximity: field-size INDEPENDENT (classical MDS distance of
   RS(N=4*2^mu, k=2^mu) over any 4*2^mu distinct points; codeword ENTRIES stay
   F128-valued — only the check weights moved to F256): error < (R+1)*4^-S
@@ -282,12 +346,29 @@ n >= 19 — not the R+1 = 4..6 assumed in the draft above):
   treats every opened row as an independent collision lottery against the
   fixed tree; the tree is committed before any query).
 - **PCS stack total (D6): ROM framing ~2^-127 + negligible = ~2^-126.9;
-  CR-only framing <= 2^-127 + 2^-120.99 + 2^-248.5 = 2^-120.98.** Both clear
+  CR-only framing <= 2^-127 + 2^-120.99 + 2^-247.9 = 2^-120.98.** Both clear
   2^-120 with PROVEN bounds only. No term in the D6 escalation is conjectural:
   the F256 move changes only Schwartz-Zippel fields (classical) and leaves the
   RS distance and Merkle statements on the same assumptions as the F128
   derivation. CONFIRMED: rows 12-15 clear 2^-120 at S = 64; the whole-run
   budget is now set by the non-PCS rows per the D6 recompute above.
+- Envelope extension (pcs lead, 2026-10-18, with the landed F256 composition;
+  CORRECTED 2026-10-20 per referee flag B to match params.rs, which admits
+  R <= 2 only — referee R3: at R=3 the CR-only total is 2^-119.98 > 2^-120):
+  the schedule window is R <= 2 at every n <= 33 (MAX_LOG_LEN = 33, l <= 41;
+  `params_for_log_len` rejects n > 33 loudly). Derivation at the worst
+  envelope corner (l = 41, l' = 33, dims [(25,8),(20,5),(15,5)] so
+  mu0 = 60, S = 64, R = 2): rows 12-14 field terms
+  (2l+1) + (2l'+2) + (2*mu0 + S(R+1) + R + 2) = 83 + 68 + 316 = 467 units of
+  2^-256 <= 2^-247.1, NEGLIGIBLE; row 15 RS proximity (R+1)*4^-S =
+  3*2^-128, PROVEN; row 15 Merkle CR-only union (R+1)*S*2^-128 =
+  192*2^-128 = 2^-120.42 <= the bar; ROM framing union over
+  (R+1)*S*(mu+2) <= 3*64*27 = 5,184 digest equations <= 2^-243, NEGLIGIBLE.
+  R = 3 is OUTSIDE the window (4*64 = 256 > 256-budget at the S-linear
+  Merkle term alone) and `admissible_schedules` filters it; n >= 34 is
+  rejected loudly by `params_for_log_len`. This covers the C3 geometry at
+  the CURRENT marith widths (n = 26 measured: dims [(20,6),(15,5)], R = 1)
+  and the post-slimming target (n ~= 22).
 - Design consequence (implementation contract, pcs-design addendum pending):
   folded tables at levels >= 1 become F256-valued (folds at F256 coordinates)
   and are committed as F128 PAIRS (component-split; each F256 entry = two F128
@@ -297,4 +378,419 @@ n >= 19 — not the R+1 = 4..6 assumed in the draft above):
   and transposition matrices double to 256; terminal claim P_G(rho || 0/1)
   decomposes into the pair components). Both are mechanical extensions of the
   proven 2024/504 and 2025/1187 structures — no new assumptions.
-confirmation lands; 120 only then.
+
+## FLIP RECOMPUTE (core-4, 2026-10-18): rows 4–11 from the LANDED wiring
+
+Every field-row term is coeff·rounds/|K| with K = GF(2^256) (D6), so each row is
+quoted in units of 2^-256 (the /|K| coefficient·round products). Parameters are
+the LANDED stage parameters as wired into prove_c3/verify_c3 at the flip commit
+(c3.rs; memwire.rs REGS_A=6/REGS_D=2, RAM_A=27/RAM_D=3; scan a=1/d=1/p=1;
+memstages.rs tape cubes; memwire_stages.rs router/state rounds), at the worst
+envelope shape log_t = n = 20 (T = 2^20 virtual):
+
+| Landed instance | Sum-checks | Rounds × deg (worst) | Units of 2^-256 |
+|---|---|---|---|
+| TwistRegs (a=6,d=2,p=2) | I2×2 + I3 + I1×3 | 6 × (a+n)×4 ≤ 6·26·4 | 624 |
+| — ∆⋆ one-hot (6 comps, w=3) | 6 | (w+n)×4 | 552 |
+| — nonempty + bitbind | 6 + 3 | ≤ 2(w+n), (a+n)×3 | 276 + 234 |
+| TwistRam (a=27,d=3,p=1) | I2 + I3 + I1×2 | 4 × (a+n)×5 | 940 |
+| — ∆⋆ + nonempty + bitbind | 6 + 6 + 2 | (w+n)×4, 2(w+n), (a+n)×4 | 552 + 348 + 376 |
+| TwistTape (S1v,S1c,S1t,S2a',S2b',S3,S4v,S4c,S5,S6',S7) | 11 | cubes ≤ n+13, deg ≤ 4 | ≤ 11·33·4 = 1452 |
+| Tape-scan link (a=1,d=1,p=1) | I2 + I3 + I1×2 | 4 × (1+n)×3 | 252 |
+| — ∆⋆ + nonempty + bitbind | 2 + 2 + 2 | (1+n)×4, 2(1+n), (1+n)×2 | 168 + 84 + 84 |
+| State tape | 1 (prefix-XOR) + 33 exact unit claims + (a_rom+33) exact M0 row-0 claims | n × 1 | 20 |
+| RouterShift | 1 | (21+n) × 4 | 164 |
+| RouterStore | 1 | (12+n) × 6 | 192 |
+| Shout (5 Φ point-instances) | 5 | (a_rom+n) × 5, a_rom ≤ 16 | ≤ 900 |
+
+Field-term total: the rows above sum to 624+552+276+234+940+552+348+376+
+1452+252+168+84+84+20+164+192+900 = **7,218 units of 2^-256 ≈ 2^-243.2.
+NEGLIGIBLE.** (Referee flag A corrected 2026-10-20: the table previously
+claimed "~6.3·2^10 ≈ 2^-243.4", a 12% understatement of its own rows; the
+total below is unaffected — both are ~123 bits below the binding term.)
+The M0 row-0 StateIn claims add NO field term (exact, verifier-folded;
+they ride PCS rows 12–15 like every stage claim).
+RAM0 Î and ROM openings ride the PCS rows (15) against the preprocess keys;
+the tape's final-memory fold, the state tape's (halted, retired) telescope,
+the M0 row-0 entry binding, D1–D4 and the scan's telescoping read/write are
+EXACT (verifier-side folds).
+FS multiplier (≤ N_ch ≲ 2^10 draws) multiplies only the field rows at the
+2^256 scale (absorbed; D6 treatment note above); the field-INDEPENDENT row-15
+terms carry the standard additive QROM constant already enumerated.
+
+**FLIP TOTAL (superseded at rc10 — see "RC10 SECTION-6.1 RECOMPUTE" below;
+the flip-era numbers quoted here were computed under the retired optimistic
+row-15 form at S = 64): field rows ≤ 2^-243.2 + PCS stack ≤ 2^-120.98
+(CR-only framing) = ≤ 2^-120.98 ≤ 2^-120 as then derived.**
+Rows 1–3 (VS at layout v2, r = log q + log m = 20+14 = 34): 3·34/2^256 ≈
+2^-250.4, included in the field total above at negligible weight.
+
+## RESOLVED: the JAL-link s1 constraint gap (found + disclosed + FIXED by core-4, 2026-10-18)
+
+The ledger above prices the knowledge error of the PROTOCOL GIVEN the
+constraint set. One constraint is known WRONG versus the ISA and is
+disclosed here because no knowledge-error row can price it:
+
+- s1's JAL-link constraint is the char-2 linear form rdv = pc ⊕ 4
+  (marith/trace.rs sels[12]; enforced — a witness carrying the true
+  pc + 4 is REJECTED by prove_c3's internal VS, verified by experiment).
+  The ISA (and mvm::micro's interp) define rdv = pc + 4.
+- The two agree iff pc + 4 carries no bit past bit 2, i.e. pc ≡ 0 (mod 8).
+  On JAL rows with pc ≡ 4 (mod 8) (lz4-decode: j=94, j=242 at pc=0x1018c,
+  2/512 rows) they diverge by 8.
+- Consequence (completeness): the honest witness must carry the xor value
+  to satisfy s1, so the regs write-value prior — bound to the true interp
+  execution via build_mem_witness — is FALSE, and lz4-decode's honest
+  prover fails at the mosaic batch round 0. This, NOT the earlier
+  equal-length duplicate-split theory (disproven: no stage/VS claim ever
+  cites a duplicated (code, log_len) group — DUP-DIAG probe in pcs.rs),
+  is the lz4 blocker.
+- Consequence (soundness): on guests containing JAL at pc ≡ 4 (mod 8), a
+  forger can substitute the xor link for the true architectural link; s1
+  accepts both traces, so the register file may legally diverge from the
+  ISA on those rows. All 8 flip-battery guests are UNAFFECTED (their JAL
+  rows are pc ≡ 0 mod 8 or carry-free: fib/hot-cell/stream-copy/
+  pointer-chase/binary-search/radix-sort/varint/erc20-transfer all prove
+  and verify green with the true interp values).
+- Fix spec (vm lead): an aux carry-bit column for the link addition
+  (pc + 4, carry from bit 2 up — the tape S1c pattern) + the s1 tie-in
+  constraint rdv = pc ⊕ 4 ⊕ Σ_i 2^i·c_i with the carry recurrence; then
+  the trace generator flips to the true integer form. Probe kept in-tree:
+  c3.rs lz4_regs_witness_vs_sim_rowdiff (#[ignore], fails until fixed).
+- Flip standing: was unchanged even with the gap (the audit alternative
+  binds NO register evolution at all).
+- **RESOLUTION (rc17)**: the link now rides the ROM's imm field — virt.rs
+  sets imm = pc + 4 (true integer arithmetic, wrapping) on JAL and
+  JALR-COMMIT_SEL rows; s2's out-mux W_12 reads fimm (the LUI pattern);
+  the trace generator's out mux and SELT fill both use imm. Exact in the
+  beta basis (both sides embed the same integer), ROM-authenticated by the
+  fetch/Shout path — no carry chain needed, ROM width unchanged. The
+  marith gate is green on all 15 workloads; the witness-vs-interp rowdiff
+  probe is green (0/512); lz4-decode PROVES AND VERIFIES end-to-end with
+  tamper (487,412 B, 343.5 s) and joined the c3 battery (9 guests).
+
+## RC10 SECTION-6.1 RECOMPUTE (security-params worker, 2026-10-20; operator ruling)
+
+The D6/flip-era row 15 priced the query test with a BINDING-only argument
+(two distinct codewords agree on < 1/4 positions ⟹ (R+1)·4^−S), which is
+optimistic versus what the paper itself commits to. Paper §6.1: "We
+configure Magnetar for 120 bits of provable security: every round of its
+protocol has soundness error at most 2−120, and this bound uses only proven
+proximity gaps for Reed–Solomon codes within the unique-decoding radius
+[5]" (Ben-Sasson–Carmon–Haböck–Kopparty–Saraf, proximity gaps). The
+provable per-query error of the proximity test within the unique-decoding
+radius is (1+ρ)/2, so:
+
+  provable_bits(S, ρ) = S·log₂(2/(1+ρ)) per level, and the proof-level
+  union is L·((1+ρ)/2)^S over the L partial levels of the whole proof.
+
+At the pre-rc10 parameters (S = 64, rate 1/4) that is 64·log₂(8/5) =
+**43.4 provable bits** — the rc8/rc9 claim of 120 was NOT provable. rc10
+lands rate 1/8, S = 149: 123.68 bits/level; 9-level envelope union
+2^−120.48; deployed worst (L = 3) 2^−120.70. Candidate table and the
+measured proof/time trade-off (fib@2^12, evm-erc20@2^12,
+sha256-merkle-path@2^16; proof bytes / prove wall / verify min-of-15 /
+peak RSS, shared-load interleaved run):
+
+| setting | bits/level | union (L=9) | fib proof | evm proof | mk proof | mk prove | mk verify | mk RSS |
+|---|---|---|---|---|---|---|---|---|
+| rc9: 1/4, S=64 | 43.4 (NOT 120) | — | 342 924 | 618 784 | 591 888 | ~40 s | ~110 ms | 2.36 GiB |
+| 1/4, S=182 | 123.41 | 2^−120.87 | 501 516 | 1 181 408 | 1 033 680 | 40.5 s | 148 ms | 2.36 GiB |
+| **1/8, S=149 (LANDED)** | **123.68** | **2^−120.48** | 476 012 | 1 043 136 | 929 040 | 49.6 s | 145 ms | 3.04 GiB |
+| 1/16, S=136 | 124.11 | 2^−121.24 | 491 404 | 996 896 | 901 648 | 61.4 s | 180 ms | ~3.6 GiB |
+
+Rate 1/8 wins: proofs 8–12% smaller than rate 1/4 at equal verify time;
+rate 1/16 loses verify AND prove for a ≤ 3% further proof gain (its
+fully-revealed small-table openings grow: rows 2^e·2^μ). The verifier now
+DERIVES the bound from the vk-derived LigeritoParams and rejects any
+configuration under 120 provable bits (mprove/pcs.rs
+`check_derived_security`); magnetar.json declares
+`parameters: {queries: 149, rate: 0.125}` pinned equal to the engine
+constants by test. The D6 pcs-confirmation/envelope-extension paragraphs
+above stand as HISTORY at S = 64; where they say "CR-only framing
+≤ 2^−120.98", read the rc10 numbers here. Declared gap (release notes):
+the CR-only Merkle framing no longer clears 2^−120 for multi-level proofs
+at S = 149 (2^−119.82 at L = 3); the ROM/QROM framing — the ledger's
+declared model since D6 — carries the claim at 2^−120.70 deployed /
+2^−120.48 envelope.
+
+## ENVELOPE EXTENSION TO n ≤ 36 (soundness engineer s9, 2026-10-21; row 15 + rows 12–14/16 recheck)
+
+Extends the proven envelope from n ≤ 33 (R ≤ 2) to n ≤ 36 (R ≤ 3 for
+34 ≤ n ≤ 36, R ≤ 2 frozen below) for the paper-scale tape-heavy shapes.
+**Parameters S = 149 and rate 1/8 are UNCHANGED** — the derivation below
+shows the row-15 union still clears 2^-120 at the extended corner, so no
+release-timing decision is triggered and every n ≤ 33 schedule (hence every
+landed proof byte) is untouched.
+
+### Geometry correction (which real shapes actually hit the corner)
+
+The commissioning note anchored the extension on "fibonacci 2^20 needs
+l = 34": that conflates the mosaic width l with the Ligerito index n = l − 7
+(PACK_VARS = 7, 128 bits packed per K element). The measured ladder
+(envelope_probe, crates/mprove/examples/envelope_probe.rs, run against the
+landed layout registry at rc111):
+
+| shape | l | G index n = l−7 | schedule | R |
+|---|---|---|---|---|
+| fib-scale 2^18 | 32 | 25 | [(19,6),(15,4)] | 1 |
+| fib-scale 2^19 | 33 | 26 | [(20,6),(15,5)] | 1 |
+| fib-scale 2^20 | 34 | 27 | [(21,6),(18,3),(15,3)] | 2 |
+| fib-scale 2^21 | 35 | 28 | [(22,6),(18,4),(15,3)] | 2 |
+| fib-scale 2^22 | 36 | 29 | [(23,6),(19,4),(15,4)] | 2 |
+| stream-copy-class 2^20 (output tape 2^17) | 41 | **34** | [(28,6),(23,5),(19,4),(15,4)] | **3** |
+| stream-copy-class 2^21 (output tape 2^18) | 42 | **35** | [(29,6),(24,5),(19,5),(15,4)] | **3** |
+| stream-copy-class 2^22 (output tape 2^19) | 43 | **36** | [(30,6),(25,5),(20,5),(15,5)] | **3** |
+
+So pure fibonacci traces sit INSIDE the rc111 envelope through 2^22 (the
+fib 2^20 blocker is memory, s8's half of the v6 gate). The n = 34/35/36
+corner is reached by the TAPE-heavy paper shapes — mosaic l is
+max(log_t + log_total_cols, widest aux component) and the output-tape aux
+tables (AUX_WPJ at t+3+log_l2, AUX_CNT) push l to log_t + 14 + (log_l2 − 3)
+once the output exceeds the fixed segments — and by big-ROM guests
+(a_rom = 15 at log_t ≥ 19 with log_l2 ≥ 18). Today `params_for_log_len`
+rejects n = 34 loudly ("outside the proven envelope") and those proves
+cannot start; this extension is the schedule half of the v6 gate.
+
+### Schedule family (UNCHANGED) and the R-window rule
+
+Family exactly as rc111: nu0 ∈ 6..=8, deeper nu ∈ 3..=5, stop at the first
+mu ≤ 15, minimize modeled bytes (lex tie-break). At n ∈ {34,35,36}:
+mu0 = n − nu0 ∈ {26,…,30}, and mu0 > 25 = 15 + 2·5, so TWO chops can never
+bottom out: **R ≥ 3 is forced**; three chops suffice (mu0 − 15 ≤ 15 = 3·5):
+**R = 3 is admitted**. The chosen schedules are the min-bytes ones listed
+above (B(34) = 923,040, B(35) = 1,008,960, B(36) = 1,099,648 bytes per G
+opening; S = 149, rate 1/8).
+
+Alternatives REJECTED (kept as record):
+- *Relax the bottom to mu ≤ 18* (R ≤ 2 at n = 34): the bottom level stays
+  partial (2^21 rows ≫ 149), so every query pays S·(mu+3)·32 path bytes for
+  a taller tree and saves nothing — strictly worse bytes per opening.
+- *Widen deeper nu to 6..=8* (one big chop, R = 2): level-1 opened rows
+  S·2^(nu+1)·16 balloon (nu = 8 at mu0 = 28 costs 149·512·16 ≈ 1.22 MiB vs
+  343 KiB for three small choppers) — the byte model prefers small choppers
+  and the derivation gains nothing (L is bounded either way).
+
+R-window rule (the `admissible_schedules` filter): **dims.len() ≤ 3 for
+n ≤ 33 (frozen — byte-identity of every landed shape), dims.len() ≤ 4 for
+34 ≤ n ≤ 36, n ≥ 37 rejected loudly.** Freezing below 34 is load-bearing:
+model enumeration shows a global len ≤ 4 filter would FLIP the chosen
+schedule at n = 30..33 (e.g. n = 33 gains [(27,6),(22,5),(17,5),(12,5)]),
+silently altering rc111 shapes' proof bytes. The freeze is a stability
+commitment, not a soundness claim — soundness below is derived for the
+WORST admissible proof in the whole window, R = 3 included.
+
+### Row 15 at the extended corner (S = 149, rho = 1/8 — UNCHANGED)
+
+Partial-level inventory of one proof, worst case admissible under the vk
+gates (Vk::check_c3: log_rows_rom ≤ 30, log_words_ram ≤ 34) and the
+schedule filter:
+
+- G: R + 1 ≤ 4 partial levels (every level has mu ≥ 15 ≫ log2(149) − 3,
+  so none is fully revealed);
+- ROM: rom n = a_rom + 1 ≤ 31 → R ≤ 2 → at most 3 partial levels;
+- RAM0: ram0 n = log_words_ram − 1 ≤ 33 → R ≤ 2 → at most 3 partial levels;
+- fully revealed levels (S = 149 ≥ 2^(mu+3) rows, i.e. mu ≤ 4 — e.g. RAM0
+  at n = 6) contribute NOTHING (verifier authenticates every leaf).
+
+  **N_LVL ≤ 4 + 3 + 3 = 10.**
+
+Union: 10·((1+rho)/2)^149 = 10·2^−123.681 = 200.9 units of 2^−128 =
+**2^−120.36 ≤ 2^−120** — clears with 0.36 bits of margin (200.9/256 =
+21.5% of the 2^−120 budget; the landed n ≤ 33 corner carries 180.9 units =
+2^−120.48). Real extended-corner proofs carry fewer partial levels
+(G 4 + ROM 1 + RAM0 0 = 5 → 2^−121.0 at the paper shapes).
+
+Margin judgment (the commissioning note asked for one): the note's anchors
+N_LVL = 10/11/12 at n = 34/35/36 (→ 2^−120.36/−120.20/−120.06) assumed R
+grows one per n; the family + filter pin R = 3 at EVERY n ≤ 36, so
+N_LVL = 10 everywhere in the window and the 0.06-bit case does not exist.
+0.36 bits ≥ the proposed 0.3-bit floor → **ships at S = 149 with NO
+per-shape S(n) floor** (an S(n) floor would cost 2^(nu0)·16 + Σ(mu_i+3)·32
+bytes per extra query — ~5.2 KiB/query at n = 36 — for margin the union
+already has). The honest guard going forward is not a typed floor but the
+VERIFIER-DERIVED union gate (below): it recomputes N_LVL from the vk and
+statement geometry of every proof and rejects any configuration whose
+union exceeds 2^−120 — a future L growth must re-derive this row first.
+
+### Rows 12–14 and 16 recheck at the extended corner (l = 43, l' = 35, mu0 = 30, R = 3, S = 149)
+
+Field terms, units of 2^−256 (D6: all challenges F256):
+- row 12 (mosaic batch, sharp linear-form): 2l + 1 = 87;
+- row 13 (ring switch, l' = l − 8): 2l' + 2 = 72;
+- row 14 (Ligerito eval arg): 2·mu0 + S(R+1) + R + 2 = 60 + 596 + 5 = 661;
+- **total 820 units of 2^−256 = 2^−246.4. NEGLIGIBLE.**
+- row 16 (FS multiplier): N_ch ≤ 3·mu0 + 128 + S(R+1) + 2(R+1) + l + l' + Nc
+  < 2^11 — multiplies only the field rows at the 2^−256 scale; absorbed
+  (D6 treatment note).
+
+### Merkle binding recheck at the extended corner
+
+Declared ROM framing: a forged row forces a uniform 256-bit digest match;
+union over ≤ S·Σ_partial(mu + e) digest equations across all three
+openings: 149·(102 + 69 + 69) = 35,760 ≈ 2^15.1 equations →
+**2^−240.9. NEGLIGIBLE.** (Arithmetic note: the rc10 paragraph's
+"37,548 ≤ 2^−243.4" exponent was a slip — 37,548 = 2^15.19, so that union
+is 2^−240.8; same conclusion, corrected here.)
+
+CR-only framing (the DECLARED GAP, not the model): the union over opened
+rows ≈ 124k ≈ 2^16.9 → 2^−111.1 at the corner — the gap WIDENS with the
+extension, as it already did from L = 1 to L = 3 at rc10. The declared
+model remains the ROM/QROM framing (ledger charter: QROM, Fiat–Shamir via
+SHA-256). Release notes carry the widened gap number.
+
+### Verifier derivation (no typed trust) — the extended gate
+
+`check_derived_security` keeps the per-level bar (provable_bits ≥ 120 from
+the params under verification). NEW `check_derived_proof_union` (called
+once per C3 verify): derives all THREE openings' params — G n from the
+statement geometry (mosaic_layout_for(a_rom, log_t, extra) → l − 7), ROM n
+from the vk (log_rows_rom, cols_rom → padded table log − 7), RAM0 n from
+the vk (log_words_ram − 1) — counts each opening's partial levels
+(queries < 2^(mu+log_inv_rate)) and rejects when
+`rs_proximity_units(N_LVL, S, rho) > 2^−120` i.e. N_LVL·((1+rho)/2)^S > 2^−120.
+MAX_PARTIAL_LEVELS = 10 remains the prover-side budget constant (and the
+derivation bound above); the VERIFIER trusts no typed count — it derives
+N_LVL per proof.
+
+## TAPE BIT-SLICED EQM ROUTING (2026-10-22, tape-route seat 2): the WPJ
+## one-hot cube is REMOVED (closes gap tape-output-length-ceiling)
+
+### What changed and why
+
+The tape stage's WPJ aux component committed a one-hot over the
+(u:log_t, j:3, q:lq) cube — a G block of 2^(log_t+3+lq) BITS (2^37 bits =
+the whole 16 GiB cgroup at log_t=18, lq=16; the 65,536 B @ 2^18 OOM in
+pcs build_g). It is replaced by lq SMALL "eq-match" components
+
+  EQM_k(u, j:3, qt:1) = eq(qt, qb_k(u,j)) = 1 ⊕ qt ⊕ qb_k(u,j),
+  qb_k(u,j) = bit k of OFF(u)+j = OFF_k(u) ⊕ j_k ⊕ CJ_k(u,j),
+
+each of log_len log_t+4, total G growth lq·2^(log_t+4) BITS — linear in
+log_t and lq (16 MiB at log_t=18/lq=16; 64 MiB at log_t=20/lq=20 — the
+ABI's 1 MiB corner). AUX_WPJ (104) and AUX_CNT (107) are GONE; codes
+AUX_EQM+k (120..120+lq) replace them. Protocol change: proof bytes move
+(a NEW byteid baseline is recorded with it).
+
+### The binding inventory (every WPJ binding kept, mapped to its carrier)
+
+Old S-check → New carrier (all other stage pieces — S1v/S1c/S1t/S4c/
+S6'/S7/D1–D4 and the tape-scan twist stage — are UNCHANGED):
+
+- S4v (q = OFF(u)+j as integers on support) → STRONGER, UNCONDITIONAL:
+  S4b (below) pins EQM_k = 1+qt+OFF_k+j_k+CJ_k for ALL (u,j,qt,k<lq);
+  with S4c (CJ is the carry chain of OFF(u)+j) and OFF boolean (PCS), the
+  qt-extension of EQM_k at qt=0/1 hands the eq(·,qb_k) factor its exact
+  boolean match table — qb is pinned to be the true bit decomposition of
+  OFF(u)+j everywhere, not merely on the emission support.
+- S5 (support ⊆ j < len(u)) → INHERENT: the emission flag no longer
+  exists as a committed selector. It is CONSTRUCTED inside S2n/S3n as
+  E(u,j) = Σ_l LH(u,l)·[j<l], and LH is pinned to be the one-hot of the
+  trace len(u) by S6' (boolean, exact-one, value-tied to LF5) with S1t
+  tying LF5 to the W tape segment and s1 owning the segment semantics
+  (LEN = a1, bytes = low bytes of a0).
+- S2a'/S2b' (Σ_{u,j} WPJ = [q < out_len] as values, exactly once) →
+  S2n: one sum-check over (u, j:3, l:4, q:lq) proving, at a random τ_q,
+    Σ_q eq(τ_q,q)·( Σ_{u,j,l} LH·[j<l]·Π_k EQM_k(u,j,q_k)
+                     + [q < out_len]·δ_{0}(u,j,l) ) = 0.
+  Since EQM is binary (eq(q,qb) = δ(q,qb) on the boolean cube) this is
+  Σ_{u,j} E(u,j)·[qb(u,j) = q] = want(q) as an MLE identity in q — the
+  same exactly-once coverage as S2a'+S2b', with the PUBLIC want table
+  (LessThan closed form) replacing the committed CNT bits.
+- S3 (routed byte: Q8(q(u,j),b) = PB8(u,8j+b) on support) → S3n: over
+  (u, j:3, l:4, q:lq, b:3) at random (τ_uj, τ_q, τ_b),
+    Σ eq(τ_uj)eq(τ_q)eq(τ_b)·LH·[j<l]·Q8(q,b)·Π_k EQM_k
+    + Σ eq(τ_uj)eq(τ_q)eq(τ_b)·LH·[j<l]·Π_k EQM_k·PB8(u,8j+b) = 0.
+  The eq collapse Σ_q eq(τ_q,q)·eq(q,x) = eq(τ_q,x) (boolean x; both
+  factors multilinear) reduces the claim to
+    Σ_{u,j,b} eq(τ_uj)eq(τ_b)·E(u,j)·eq(τ_q,qb(u,j))·( Q8(qb(u,j),b)
+                                                + PB8(u,8j+b) ) = 0,
+  and eq(τ_q,x) ≠ 0 for boolean x except with prob ≤ lq/|K| — the same
+  routed-byte binding as S3, byte-for-byte.
+  [CORRECTION 2026-10-22, tape-route seat 3, before any code carrying the
+  row shipped: the first writing of this row gated the PB8 product with
+  δ_0(q) instead of eq(τ_q,q)·Π_k EQM_k. That form does NOT sum to zero
+  for the honest prover: the q-collapse leaves P1 carrying the factor
+  eq(τ_q,qb(u,j)) while the δ_0-gated P2 collapses to Σ E·PB8 without it,
+  so the claimed 0 is false (observed as verify RoundSumMismatch at the
+  S3n sum-check). The corrected P2 carries the same eq(τ_q,q)·Π_k EQM_k
+  q-router as P1 so both collapses share the factor; degree bound
+  unchanged (both products lq+6 factors), field terms unchanged, binding
+  unchanged. S2n's δ_0(u,j,l) form is correct as written — there BOTH
+  sides collapse through Σ_q eq(τ_q,q)·(regroup-by-q) and the δ_0 only
+  kills the (u,j,l) replication of the public want term.]
+  [ORDERING + SPARSE DRIVER 2026-10-22, tape-route seat 6: the S2n cube
+  is (q: lq, j: 3, u: lt, l: 4) and S3n is (q: lq, b: 3, j: 3, u: lt,
+  l: 4) — q binds FIRST. The identities above are cube sums and are
+  invariant under variable reordering; only the factor pos and round
+  order change (proof bytes move, vk/public do not — byteid after shows
+  exactly the 17 tape-carrying guests' proof.bin move). Prover-side, the
+  S2n P1 / S3n P1+P2 walks carry an out-of-band sparse DRIVER hint
+  R = {(q, j, u) : j < len(u), q = OFF(u)+j} (one-hot per emission row).
+  The walk is exact because R is PAIR-CLOSED in this order: a round-r
+  half-index pair may be omitted only when some product factor vanishes
+  at BOTH of its points; at q-rounds the pairs where every factor is
+  side-nonzero are exactly the R fibers (EQM_k, k≠r, forces q_k = qb_k
+  on both sides), and once q is challenge-bound every folded eq/EQM
+  factor is nonzero at both boolean values (eq(τ,0) = 1+τ, eq(τ,1) = τ),
+  so LH/[j<l] are the only zero sources and the R fibers cover their
+  side-nonzero pairs through the j/u/l rounds (l/b sweep free). A wrong
+  hint can only change round polynomials — detected by the verifier's
+  round-sum check, never a silent value change; empty-support hints are
+  ignored (degenerate zero-output stages). Verified bit-identical to the
+  materialized builder in msumcheck tests and via MAGNETAR_DIFF_REF.]
+- NEW S4b (the router's own pin, replacing nothing): over
+  (u, j:3, qt:1, k:5) with public k-selectors δ_{k0} (Small) and
+  [k < lq] (Small; the cube carries k:5 = the OFF/CJ slice width, lq ≤ 20
+  ≤ 32 by the ABI),
+    Σ eq(t)·( Σ_{k0<lq} δ_{k0}(k)·(EQM_{k0}(u,j,qt) + 1 + qt)
+             + [k<lq]·(OFF_k(u) + jbit_k(j) + CJ_k(u,j)) ) = 0.
+  Pins EQM_k = 1 ⊕ qt ⊕ OFF_k ⊕ j_k ⊕ CJ_k for every k < lq; every factor
+  is a committed table (EQM/OFF/CJ) or public (eq, deltas, qt-bit).
+
+Why coverage/routing is COMPLETE without WPJ: S4b+S4c+S6'/S1t make qb the
+true decomposition of OFF(u)+j and E the true [j<len(u)]; S3n+D1+D4 place
+output[qb(u,j)] = tape byte on the emission support; the scan twist stage
+(unchanged) pins OFF(u+1) = OFFS(u), S1 pins OFFS(u) = OFF(u)+len(u),
+D2/D3 pin OFF(0) = 0 and OFFS(last) = |output| — so the emission ranges
+[OFF(u), OFF(u)+len(u)) chain-tile [0, |output|) exactly once, and S2n
+additionally states the exactly-once count directly against the public
+want. A forger must now break a low-degree identity at a random point
+(SZ), a committed-bit consistency sum-check, or the PCS binding.
+
+### Field-term recompute (supersedes the TwistTape row of the FLIP table)
+
+9 sum-checks (S1v,S1c,S1t,S2n,S3n,S4b,S4c,S6',S7); worst envelope n=20,
+lq=20: rounds×deg = 25·3 + 30·4 + 32·3 + 47·23 + 50·26 + 29·3 + 33·4 +
+29·4 + 26·4 = 3,111 units of 2^-256 (was 1,452; the increase buys the
+O(lq·2^log_t) commitment). FLIP field total: 7,218 − 1,452 + 3,111 =
+8,877 units ≈ 2^-243.0 — still ~123 bits under the binding term;
+NEGLIGIBLE, verdict unchanged. Verifier cost: every S2n/S3n public factor
+is a closed form (EqAt/DeltaZero/Small ≤ 7 vars/LessThan O(lq²)); the
+verifier never touches 2^lq or 2^log_t material — no work grows with
+out_len beyond the output bytes themselves (D1 folds them).
+
+## ROUTE A ENCODER-BASIS NOTE (tensor/subspace-monomial, 2026-10-26, s10 route-a; root sign-off review/route-a-signoff.md)
+
+On 2026-10-26 the RS encoder's message basis moved from subspace-LAGRANGE
+(Gao–Mateer interp over D_mu) to the paper's SUBSPACE-MONOMIAL tensor
+basis (message value v_b rides TensorPoly_b = prod_{i in bits(b)} g_i,
+g_0 = X, g_{i+1} = g_i^2 + g_i(tau_i) g_i — Ligerito.jl expand_basis).
+The TensorPolys are unitriangular in the monomial basis (leading degree
+X^b < X^{2^mu}), so they span the SAME degree-<2^mu space over the SAME
+domain D_{mu+3}: the committed object is the SAME [8*2^mu, 2^mu] RS code
+(rate 1/8, S=149 per level) with a different GENERATOR MATRIX. Rows
+12–16 re-checked, UNCHANGED IN SUBSTANCE: row 12 counts opened linear
+equations (unchanged counts), row 13 is the field-composition argument
+(basis-orthogonal), row 14's (2mu0 + S(R+1) + R + 2) bound is the
+g-sumcheck degree/query structure over the same cube (the tensor rows
+are a basis change of the same function space, pinned in-tree by
+tensor_row_matches_encoder and g_closed_form_matches_materialized on
+both bases), row 15's distance/proximity ((1+rho)/2 per query,
+unique-decoding radius) is a property of the code, not the generator
+matrix, and row 16's challenge-draw count is unchanged (identical
+transcript structure). What moves BY DESIGN: codeword VALUES, hence all
+prove-time commitment roots and proof bytes (fresh byteid baseline
+recorded with this landing). What must NOT move: vk bytes (cm_ROM/
+cm_RAM0 preprocess commitments stay Lagrange-basis) and the public json —
+both asserted byte-identical across the landing battery.

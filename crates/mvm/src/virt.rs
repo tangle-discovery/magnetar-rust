@@ -267,6 +267,17 @@ fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
     }
 }
 
+/// Complementing logic (ANDN/ORN): tmp = ~rs2 (XORI -1 discarded-write),
+/// then `op` with the tmp operand.
+fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    if rd == 0 {
+        out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
+        return;
+    }
+    out.push(VInst::Alu { op: alu_op::XOR, rd: 0, rs1: rs2, rs2: 0, imm: -1, imm_form: true });
+    out.push(VInst::Alu { op, rd, rs1: TMP_CELL, rs2: rs1, imm: 0, imm_form: false });
+}
+
 /// W register-shift block (docs §1.5, D4+D6): the RISC-V spec pins W
 /// register shifts to `shamt = rs2[4:0]` (spike: `RS2 & 0x1f`), so the
 /// prologue masks with imm=31 and only FIVE RSEL steps (j=0..4) are live —
@@ -471,7 +482,14 @@ fn build_rows(vinsts: &[VInst], blocks: &[BlockInfo], a_rom: u32) -> Vec<RomRow>
                 }
                 VInst::Jal { rd, .. } => {
                     r.rd = *rd;
-                    r.imm = 0; // link = pc+4 (from the pc column); target in npc
+                    // The link value pc+4 as a ROM CONSTANT (true integer
+                    // arithmetic at build time). s2's out-mux W_12 reads it
+                    // via fimm — exact in the beta basis (both sides embed
+                    // the same integer), ROM-authenticated, no carry chain.
+                    // The pre-rc17 form constrained rdv = pc XOR 4, which
+                    // diverges from the ISA whenever pc+4 carries past bit 2
+                    // (pc = 4 mod 8) — the disclosed JAL-link s1 gap.
+                    r.imm = (r.pc.wrapping_add(4)) as u64;
                 }
                 VInst::Jalr { sub, rd, rs1, imm } => {
                     r.jalr_sub = *sub;
@@ -479,6 +497,12 @@ fn build_rows(vinsts: &[VInst], blocks: &[BlockInfo], a_rom: u32) -> Vec<RomRow>
                     r.rs1 = *rs1;
                     r.imm = match *sub {
                         jalr_sub::COMPUTE | jalr_sub::COMMIT_ADD => *imm as u64,
+                        // COMMIT_SEL writes the link register: same ROM
+                        // constant as JAL (see the VInst::Jal arm). The
+                        // bmux raw-leak on these rows lands only in
+                        // class-gated dead values (B/SUM/ANDT consumers
+                        // are all off on COMMIT_SEL).
+                        jalr_sub::COMMIT_SEL => (r.pc.wrapping_add(4)) as u64,
                         _ => 0,
                     };
                 }

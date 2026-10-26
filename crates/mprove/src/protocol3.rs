@@ -1,15 +1,19 @@
-//! Construction 3 protocol assembly (STEP B skeleton).
+//! Construction 3 protocol assembly (STEP B).
 //!
 //! Pipeline: ELF → micro-execution records → marith trace → dual SIMD R1CS →
 //! Virtual Spartan → per-segment claims in the ledger → (stages C/D land in
 //! memstages.rs) → MosaicPCS + ONE PCS eval argument.
 //!
-//! BLOCKED PIECES (pages/magnetar-rust/core/questions.md Q2/Q3): marith's
-//! SparseR1cs still emits Remark-4 next_rows and pre-v2.2 contiguous z with
-//! boundary-constant columns. Until the vm team lands the v2.1/v2.2 revision,
-//! `convert_marith` REJECTS such relations rather than silently dropping
-//! constraints — that rejection is the soundness gate for the whole engine.
+//! v2.1/v2.2 soundness gate: marith's relations must carry NO Remark-4
+//! next_rows (cross-cycle structure belongs to the memory-argument stages:
+//! state tape, register/RAM arguments) and NO boundary-constant column
+//! references (z = w | 1 | x exactly; boundary constants bind through the
+//! public boundary forms). The revision landed (marith state-tape
+//! conversion): s1 and s2 are gate-clean, and `convert_marith` accepts both.
+//! The rejection below is retained verbatim — it is the soundness gate for
+//! any future relation regression.
 
+use mfield::tower256::F256;
 use mfield::K;
 use marith::layout::Layout;
 
@@ -17,33 +21,106 @@ use marith::layout::Layout;
 /// up to and including the halting cycle (padding to T happens in the trace
 /// builder; we must not feed post-halt padding as real instances beyond the
 /// halting one).
+///
+/// `--cycles` floor semantics (binding, magnetar-prove.rs docstring): if the
+/// guest has not halted by `budget`, the budget is doubled (up to 2^24) and
+/// the run restarted; the proof is for the halting power of two.
 pub fn run_guest(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
     input: [u8; 32],
     budget: u64,
 ) -> Result<Vec<mvm::micro::StepRecord>, String> {
-    let mut records = Vec::new();
-    let end = mvm::micro::run_micro_with(prog, exp, input, budget, &mut |r| {
-        records.push(r.clone())
-    })
-    .map_err(|f| format!("guest fault: {f:?}"))?;
-    if !matches!(end, mvm::micro::MicroEnd::Halted { .. }) {
-        return Err("guest did not halt within the cycle budget".into());
-    }
-    let first_halt = records
-        .iter()
-        .position(|r| r.halted)
-        .ok_or("halted end without a halted record")?;
-    let v_real = first_halt + 1;
-    let t = v_real.next_power_of_two();
-    if records.len() < t {
-        return Err(format!(
-            "cycle budget {budget} below the padded trace length {t}"
-        ));
-    }
-    records.truncate(t);
+    let (records, _) = run_guest_with_end(prog, exp, input, budget)?;
     Ok(records)
+}
+
+/// `run_guest` plus the guest's public output (the halting ECALL payload).
+/// Shared by `run_guest` and the C3 prover so both use identical floor
+/// semantics.
+pub fn run_guest_with_end(
+    prog: &mvm::elf::Program,
+    exp: &mvm::virt::Expansion,
+    input: [u8; 32],
+    budget: u64,
+) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
+    run_guest_inner(prog, exp, input, budget, exp.entry_micro_pc)
+}
+
+/// `run_guest_with_end` from an explicit start micro-pc — the forged-entry
+/// regression test's engine hook (see `run_micro_trace_from`). Same floor /
+/// padding semantics; the records are a LEGAL execution of the committed
+/// ROM starting at `start_micro_pc` (registers at the M0 image).
+pub fn run_guest_from_pc(
+    prog: &mvm::elf::Program,
+    exp: &mvm::virt::Expansion,
+    input: [u8; 32],
+    budget: u64,
+    start_micro_pc: u32,
+) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
+    run_guest_inner(prog, exp, input, budget, start_micro_pc)
+}
+
+fn run_guest_inner(
+    prog: &mvm::elf::Program,
+    exp: &mvm::virt::Expansion,
+    input: [u8; 32],
+    budget: u64,
+    start_micro_pc: u32,
+) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
+    let cap: u64 = 1 << 24;
+    let mut budget = budget.max(1);
+    loop {
+        let mut records = Vec::new();
+        let end = mvm::micro::run_micro_with_from(prog, exp, input, budget, start_micro_pc, &mut |r| {
+            records.push(r.clone())
+        })
+        .map_err(|f| format!("guest fault: {f:?}"))?;
+        match end {
+            mvm::micro::MicroEnd::Halted { output, .. } => {
+                // Fresh-ELF battery edge: a guest whose halting ECALL
+                // consumes the FINAL budget cycle returns Halted without
+                // ever emitting a padded halted record (and a trace whose
+                // halted record lands at index == budget needs a larger
+                // pow2 tail, e.g. retiring exactly 4096 at --cycles 4096).
+                // Both re-run at a doubled budget instead of erroring.
+                let first_halt = match records.iter().position(|r| r.halted) {
+                    Some(p) => p,
+                    None => {
+                        if budget >= cap {
+                            return Err("halted end without a halted record".into());
+                        }
+                        budget = (budget * 2).min(cap);
+                        continue;
+                    }
+                };
+                let v_real = first_halt as u64 + 1;
+                // Tiny-program floor: pad T to at least 8 cycles. Degenerate
+                // traces (T=1/2/4) trip minimum-size assumptions downstream
+                // (tape cells, sumcheck cubes); 8 is the smallest uniform
+                // shape the whole pipeline accepts, and padding rows repeat
+                // the halted state, so semantics are unchanged.
+                let t = v_real.next_power_of_two().max(8);
+                if (records.len() as u64) < t {
+                    if budget >= cap {
+                        return Err(format!(
+                            "cycle budget {budget} below the padded trace length {t}"
+                        ));
+                    }
+                    budget = t.max(budget * 2).min(cap);
+                    continue;
+                }
+                records.truncate(t as usize);
+                return Ok((records, output));
+            }
+            mvm::micro::MicroEnd::NotHalted { .. } => {
+                if budget >= cap {
+                    return Err("guest did not halt within the cycle budget".into());
+                }
+                budget = (budget * 2).min(cap);
+            }
+        }
+    }
 }
 
 /// Everything needed to run Virtual Spartan once the converter unblocks:
@@ -52,7 +129,10 @@ pub struct DualSystem {
     pub layout: Layout,
     pub s1: marith::s1::S1,
     pub s2: marith::s2::S2,
-    pub w_bits: Vec<Vec<u8>>,
+    /// [scale-memory DIET#6] packed at emission (marith::trace::PackedBits):
+    /// the byte-per-bit form (t rows x total_cols bytes — 16 GiB at 2^21,
+    /// never returned by the allocator) no longer exists anywhere.
+    pub w_bits: marith::trace::PackedBits,
     pub log_t: u32,
 }
 
@@ -64,12 +144,24 @@ pub fn build_dual(
 ) -> Result<DualSystem, String> {
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     let records = run_guest(prog, &exp, input, cycles)?;
+    build_dual_with_records(&exp, &records, input, a_ram)
+}
+
+/// `build_dual` over caller-supplied records (the forged-entry regression
+/// test injects the records of a legal execution started at a decoy
+/// micro-pc; the honest path passes `run_guest` output).
+pub fn build_dual_with_records(
+    exp: &mvm::virt::Expansion,
+    records: &[mvm::micro::StepRecord],
+    input: [u8; 32],
+    a_ram: u32,
+) -> Result<DualSystem, String> {
     if records.is_empty() {
         return Err("guest retired no instructions".into());
     }
     let log_t = (records.len() as u64).next_power_of_two().trailing_zeros();
     let layout = Layout::new(exp.a_rom, a_ram, log_t);
-    let trace = marith::trace::build_trace(&records, &input, layout.clone());
+    let trace = marith::trace::build_trace(records, &input, layout.clone());
     let cols = marith::cols::Cols::new(layout.clone());
     let zc = marith::r1cs::ZCols::new(exp.a_rom, layout.total_cols());
     let cfg = marith::visa::MachineConfig::FULL;
@@ -210,8 +302,8 @@ mod tests {
         assert!(log_t <= 13);
         let layout = Layout::new(exp.a_rom, 30, log_t);
         let trace = marith::trace::build_trace(&records, &[0u8; 32], layout.clone());
-        assert_eq!(trace.w_bits.len() as u64, 1 << log_t);
-        assert!(trace.w_bits.iter().all(|r| r.iter().all(|&b| b <= 1)));
+        assert_eq!(trace.w_bits.rows() as u64, 1 << log_t);
+        assert!(trace.w_bits.w_vars() > 0);
     }
 
     #[test]
@@ -227,11 +319,101 @@ mod tests {
         let v2 = v22_violations(&dual.s2.mats, &zc);
         assert_eq!(v1, (0, 0), "s1 must be v2.1/v2.2-clean");
         assert_eq!(v2, (0, 0), "s2 must be v2.1/v2.2-clean");
+        assert!(dual.s1.mats.next_rows.is_empty(), "raw s1 must carry no next_rows");
         assert!(convert_marith(&s1w, &zc).is_ok(), "s1 must convert");
         assert!(convert_marith(&dual.s2.mats, &zc).is_ok(), "s2 must convert");
         let (_, seg, w) = build_dual_relation(dual.layout.a_rom, dual.log_t).expect("full dual");
         assert!(w > 0);
         assert!(seg.log_cols() > 0);
+    }
+
+    #[test]
+    fn gate_rejects_next_rows_and_bc_refs() {
+        // The REJECTION side of the soundness gate: a relation carrying a
+        // Remark-4 next_row or a boundary-constant column reference must be
+        // counted by v22_violations and REFUSED by convert_marith — never
+        // silently dropped or padded away.
+        use marith::r1cs::{R1csRow, SparseR1cs, ZCols};
+        let w_cols = 512u32;
+        let zc = ZCols::new(6, w_cols as u64);
+        let x_end = zc.x0 + marith::layout::Layout::PUBLIC_INPUT_BITS;
+        // Dirty 1: one next_row (Remark-4 chaining row).
+        let nexty = SparseR1cs {
+            rows: vec![R1csRow {
+                id: 1,
+                a: vec![(0, 1u128)],
+                b: vec![(zc.one, 1)],
+                c: vec![(1, 1)],
+            }],
+            next_rows: vec![R1csRow {
+                id: 2,
+                a: vec![(0, 1u128)],
+                b: vec![(zc.one, 1)],
+                c: vec![(1, 1)],
+            }],
+        };
+        assert_eq!(v22_violations(&nexty, &zc), (1, 0));
+        let err = convert_marith(&nexty, &zc).expect_err("next_rows must be refused");
+        assert!(err.contains("next_rows"), "error names next_rows: {err}");
+        // Dirty 2: a bc-column reference (column at/after x_end).
+        let bcy = SparseR1cs {
+            rows: vec![R1csRow {
+                id: 1,
+                a: vec![(0, 1u128)],
+                b: vec![(x_end, 1)],
+                c: vec![(1, 1)],
+            }],
+            next_rows: vec![],
+        };
+        assert_eq!(v22_violations(&bcy, &zc), (0, 1));
+        let err = convert_marith(&bcy, &zc).expect_err("bc refs must be refused");
+        assert!(err.contains("boundary-constant"), "error names bc: {err}");
+        // And build_dual_relation could never have returned them: it errs on
+        // any nonzero count (same check, public-parameter path).
+    }
+
+    #[test]
+    fn bin_relation_is_full_s1() {
+        // The Construction-3 bin relation must be the CONVERTED s1 — every
+        // s1 constraint row present (nothing dropped), never the empty 0=0
+        // padding relation. Compare distinct nonzero rows per matrix.
+        let prog = load_fibonacci();
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
+        let bin = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
+        let nz_rows = |r: &mspartan::r1cs::R1cs| {
+            let mut s = std::collections::BTreeSet::new();
+            for m in [r.mat(mspartan::r1cs::Mat::A), r.mat(mspartan::r1cs::Mat::B), r.mat(mspartan::r1cs::Mat::C)] {
+                s.extend(m.entries.iter().map(|&(row, _, _)| row));
+            }
+            s.len()
+        };
+        let s1_rows = dual.s1.mats.rows.len();
+        assert!(s1_rows > 0, "s1 has constraint rows");
+        assert!(nz_rows(&bin) > 0, "bin relation is non-empty");
+        // Every s1 row survives conversion (nothing dropped; every row has a
+        // non-empty A side by construction, so union(a,b,c) covers all rows).
+        assert_eq!(nz_rows(&bin), s1_rows, "all s1 rows converted into bin");
+        // The assembled dual keeps it: bin non-empty, same shape as fld.
+        let (dd, _, _) = build_dual_relation(dual.layout.a_rom, dual.log_t).expect("dual rel");
+        assert_eq!(nz_rows(&dd.bin.base), s1_rows, "VS bin carries all s1 rows");
+        assert_eq!(
+            nz_rows(&dd.fld.base),
+            dual.s2.mats.rows.len(),
+            "VS fld carries all s2 rows"
+        );
+        eprintln!(
+            "dual relation: a_rom={} log_t={} total_cols={} | s1 rows={} (next={}) -> bin nnz_rows={} m={} | s2 rows={} -> fld m={}",
+            dual.layout.a_rom,
+            dual.log_t,
+            dual.layout.total_cols(),
+            s1_rows,
+            dual.s1.mats.next_rows.len(),
+            nz_rows(&dd.bin.base),
+            dd.bin.base.m(),
+            dual.s2.mats.rows.len(),
+            dd.fld.base.m()
+        );
     }
 
     #[test]
@@ -276,15 +458,17 @@ mod tests {
 
 
 // ===========================================================================
-// STEP B: Virtual Spartan assembly over the real dual system (largest sound
-// subset). Today: bin relation = the empty 0=0 relation (s1 blocked by Q2/Q3,
-// see v22_violations), fld relation = converted s2 (gate-clean, satisfied by
-// the real witness — see tests). When the vm team lands the v2.1/v2.2 marith
-// revision, build_dual_relation() is the single switch to widen the subset.
+// STEP B: Virtual Spartan assembly over the FULL dual system. Since the
+// marith v2.1/v2.2 revision landed, bin = converted s1 (the GF(2)-side
+// relation — no next_rows, no bc refs; gate-checked in build_dual_relation)
+// and fld = converted s2. build_dual_relation ERRS on any violation rather
+// than degrading to a subset, so the bin relation can never silently become
+// an empty 0=0 again (pinned by tests: gate_rejects_* and
+// bin_relation_is_full_s1).
 // ===========================================================================
 
 use crate::ledger::{ClaimLedger, Stage};
-use crate::wire::{put_field, put_fields, put_u32, SectionReader};
+use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mhash::dom;
 use mhash::transcript::Transcript;
 use mspartan::virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify};
@@ -306,70 +490,26 @@ pub fn consumer_for_seg(id: &marith::layout::SegId) -> Stage {
     }
 }
 
-/// marith Layout -> mspartan SegmentLayout. Real segments become subcube
-/// entries (log_len = alloc, suffix = base >> alloc); the free column ranges
-/// (interior alignment gaps + the zero tail) decompose greedily into disjoint
-/// padding subcubes so the partition is exact.
+/// marith Layout -> mspartan SegmentLayout. The packed registry v2 column
+/// space decomposes EXACTLY into aligned subcubes: each segment's owned
+/// range (single `alloc` subcube when pinned, greedy exact decomposition
+/// otherwise), then the zero tail as padding subcubes. The partition is
+/// exact by construction (marith::layout::Layout::subcubes).
 pub fn segment_layout_from(layout: &Layout) -> Result<SegmentLayout, String> {
-    let total = layout.total_cols() as usize;
-    let mut free = vec![true; total];
     let mut segs: Vec<Segment> = Vec::new();
-    for spec in &layout.segs {
-        let log_len = spec.alloc.trailing_zeros() as usize;
-        let start = spec.base as usize;
-        for c in start..start + (1usize << log_len) {
-            free[c] = false;
-        }
+    for sc in layout.subcubes() {
+        let code = sc.id.map(|s| s.code()).unwrap_or(u32::MAX);
         segs.push(Segment {
-            id: mpoly::PolyId::Segment(spec.id.code()),
-            log_len,
-            suffix: spec.base >> log_len as u64,
-            padding: false,
+            id: mpoly::PolyId::Segment(code),
+            log_len: sc.log_len as usize,
+            suffix: sc.start >> sc.log_len,
+            padding: sc.id.is_none(),
         });
-    }
-    let mut c = 0usize;
-    while c < total {
-        if !free[c] {
-            c += 1;
-            continue;
-        }
-        // Largest aligned subcube [c, c+2^k) entirely free.
-        let mut k = 0usize;
-        loop {
-            let k1 = k + 1;
-            if c % (1usize << k1) != 0 || c + (1usize << k1) > total {
-                break;
-            }
-            if (c + (1usize << k)..c + (1usize << k1)).any(|d| !free[d]) {
-                break;
-            }
-            k = k1;
-        }
-        segs.push(Segment {
-            id: mpoly::PolyId::Segment(u32::MAX),
-            log_len: k,
-            suffix: (c >> k) as u64,
-            padding: true,
-        });
-        c += 1usize << k;
     }
     SegmentLayout::new(segs).map_err(|e| format!("segment layout: {e:?}"))
 }
 
 /// Trace bits -> K-valued witness rows (one per instance, padded to w_vars).
-fn witness_rows(w_bits: &[Vec<u8>], w_vars: usize) -> Vec<Vec<K>> {
-    w_bits
-        .iter()
-        .map(|r| {
-            let mut w = vec![K::ZERO; w_vars];
-            for (j, &b) in r.iter().enumerate() {
-                w[j] = K((b & 1) as u128);
-            }
-            w
-        })
-        .collect()
-}
-
 /// The public x row: 256 input bits, zero-padded to x_vars (= w_vars - 1).
 fn x_row(input32: &[u8; 32], x_vars: usize) -> Vec<K> {
     let mut x = vec![K::ZERO; x_vars];
@@ -378,15 +518,6 @@ fn x_row(input32: &[u8; 32], x_vars: usize) -> Vec<K> {
         x[j] = K((b & 1) as u128);
     }
     x
-}
-
-/// The zero 0=0 relation with the same shape as `shape_of` (all matrices
-/// empty at m×m). Soundness-neutral padding relation.
-fn empty_relation_like(shape_of: &mspartan::r1cs::R1cs) -> mspartan::r1cs::R1cs {
-    let m = 1usize << shape_of.log_m;
-    let z = mspartan::r1cs::SparseMat::zero(m, m);
-    mspartan::r1cs::R1cs::new(z.clone(), z.clone(), z, shape_of.w_vars, shape_of.x_vars)
-        .expect("zero relation is well-formed")
 }
 
 /// Build the dual relation (bin, fld) from public parameters ONLY — used by
@@ -426,11 +557,17 @@ pub fn build_dual_relation(a_rom: u32, log_t: u32) -> Result<(DualRelations, Seg
 }
 
 /// Everything the prover needs for the VS stage over a real execution.
+// [vs-ztables note] w_rows changed type Vec<Vec<K>> -> mspartan::WitnessBits
+// (bit-packed, 1 bit/column; the K-per-bit rows were 4-8 GiB at T=2^16) and
+// x_rows (q copies of ONE row) -> the single public row `x`. The field
+// NAME `w_rows` is kept: downstream consumers (c3/memstages/pcs/stage-bench)
+// use `sys.w_rows.iter().map(|r| r.iter().map(|k| (k.0 & 1) as u8))`, which
+// WitnessBits's row/entry iterators reproduce (K 0/1 per entry).
 pub struct VsSystem {
     pub dual: DualRelations,
     pub seg: SegmentLayout,
-    pub w_rows: Vec<Vec<K>>,
-    pub x_rows: Vec<Vec<K>>,
+    pub w_rows: mspartan::WitnessBits,
+    pub x: Vec<K>,
     pub log_t: u32,
     pub a_rom: u32,
     /// Honest stub markers carried into the ledger page: what this subset
@@ -449,17 +586,44 @@ pub fn build_vs(
     cycles: u64,
 ) -> Result<VsSystem, String> {
     let dual_sys = build_dual(prog, *input, cycles, 30)?;
+    build_vs_from_dual(dual_sys, input)
+}
+
+/// `build_vs` over caller-supplied records (see `build_dual_with_records`).
+pub fn build_vs_with_records(
+    prog: &mvm::elf::Program,
+    records: &[mvm::micro::StepRecord],
+    input: &[u8; 32],
+) -> Result<VsSystem, String> {
+    let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
+    let dual_sys = build_dual_with_records(&exp, records, *input, 30)?;
+    build_vs_from_dual(dual_sys, input)
+}
+
+fn build_vs_from_dual(
+    mut dual_sys: DualSystem,
+    input: &[u8; 32],
+) -> Result<VsSystem, String> {
     let log_t = dual_sys.log_t;
     let a_rom = dual_sys.layout.a_rom;
     let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;
-    let w_rows = witness_rows(&dual_sys.w_bits, w_vars as usize);
+    // Pack the trace bits once (u8/bit -> 1 bit) and drop the DualSystem:
+    // peak here was w_bits + K-valued w_rows + q copies of x (~8.7 GiB at
+    // T=2^16, m=8192); now it is the packed bits + one x row.
+    // [scale-memory DIET#6] the trace arrives ALREADY packed — the words move
+    // into WitnessBits with zero repacking (identical layout, pinned by
+    // from_packed_matches_from_bits).
+    let (words, row_words, rows, pv) =
+        std::mem::take(&mut dual_sys.w_bits).into_parts();
+    debug_assert_eq!(pv, w_vars as usize);
+    let w_rows = mspartan::WitnessBits::from_packed(words, row_words, rows, pv);
+    drop(dual_sys);
     let x = x_row(input, w_vars as usize - 1);
-    let x_rows = vec![x; 1usize << log_t];
     Ok(VsSystem {
         dual,
         seg,
         w_rows,
-        x_rows,
+        x,
         log_t,
         a_rom,
         stubs: VS_STUBS.iter().copied().collect(),
@@ -481,7 +645,7 @@ pub fn prove_vs(
     ts: &mut Transcript,
 ) -> Result<(VirtualProof, Vec<VirtualClaim>), String> {
     absorb_vs_statement(ts, sys.a_rom, sys.log_t, input32);
-    let proof = virtual_spartan_prove(&sys.dual, &sys.seg, ts, &sys.w_rows, &sys.x_rows)
+    let proof = virtual_spartan_prove(&sys.dual, &sys.seg, ts, &sys.w_rows, &sys.x)
         .map_err(|e| format!("vs prove: {e:?}"))?;
     let claims = sys_claims(&sys.seg, &proof);
     Ok((proof, claims))
@@ -513,10 +677,10 @@ pub fn verify_vs(
 ) -> Result<Vec<VirtualClaim>, String> {
     let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;
     let x = x_row(input32, w_vars as usize - 1);
-    let x_rows = vec![x; 1usize << log_t];
+    // x is uniform across instances: the verifier holds ONE row (the old
+    // per-instance x_rows table was O(T·m) — 549 GiB at T=2^20).
     absorb_vs_statement(ts, a_rom, log_t, input32);
-    virtual_spartan_verify(&dual, &seg, ts, &x_rows, proof)
-        .map_err(|e| format!("vs verify: {e:?}"))
+    virtual_spartan_verify(&dual, &seg, ts, &x, proof).map_err(|e| format!("vs verify: {e:?}"))
 }
 
 /// Record the VS claims in the ledger with their consuming stages.
@@ -540,38 +704,38 @@ pub fn vs_proof_to_bytes(p: &VirtualProof) -> Vec<u8> {
         put_u32(&mut b, p.outer[rel].len() as u32);
         for round in &p.outer[rel] {
             put_u32(&mut b, round.len() as u32);
-            put_fields(&mut b, round);
+            put_fields256(&mut b, round);
         }
     }
     for rel in 0..2 {
-        put_fields(&mut b, &p.v[rel]);
+        put_fields256(&mut b, &p.v[rel]);
     }
     put_u32(&mut b, p.inner.len() as u32);
     for round in &p.inner {
         put_u32(&mut b, round.len() as u32);
-        put_fields(&mut b, round);
+        put_fields256(&mut b, round);
     }
-    put_field(&mut b, p.v_w);
+    put_field256(&mut b, p.v_w);
     put_u32(&mut b, p.v_seg.len() as u32);
-    put_fields(&mut b, &p.v_seg);
+    put_fields256(&mut b, &p.v_seg);
     b
 }
 
 pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {
     let mut sr = SectionReader::new(bytes);
-    let mut outer: [Vec<Vec<K>>; 2] = [Vec::new(), Vec::new()];
+    let mut outer: [Vec<Vec<F256>>; 2] = [Vec::new(), Vec::new()];
     for rel in 0..2 {
         let n = sr.u32().map_err(|e| e.to_string())? as usize;
         outer[rel] = Vec::with_capacity(n);
         for _ in 0..n {
             let m = sr.u32().map_err(|e| e.to_string())? as usize;
-            outer[rel].push(sr.fields(m).map_err(|e| e.to_string())?);
+            outer[rel].push(sr.fields256(m).map_err(|e| e.to_string())?);
         }
     }
-    let mut v = [[K::ZERO; 3]; 2];
+    let mut v = [[F256::ZERO; 3]; 2];
     for rel in 0..2 {
         v[rel] = sr
-            .fields(3)
+            .fields256(3)
             .map_err(|e| e.to_string())?
             .try_into()
             .unwrap();
@@ -580,11 +744,11 @@ pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {
     let mut inner = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
-        inner.push(sr.fields(m).map_err(|e| e.to_string())?);
+        inner.push(sr.fields256(m).map_err(|e| e.to_string())?);
     }
-    let v_w = sr.field().map_err(|e| e.to_string())?;
+    let v_w = sr.field256().map_err(|e| e.to_string())?;
     let nseg = sr.u32().map_err(|e| e.to_string())? as usize;
-    let v_seg = sr.fields(nseg).map_err(|e| e.to_string())?;
+    let v_seg = sr.fields256(nseg).map_err(|e| e.to_string())?;
     if !sr.done() {
         return Err("trailing bytes in VS section".into());
     }
@@ -610,6 +774,15 @@ mod vs_tests {
         mvm::elf::load(&bytes).expect("load")
     }
 
+    fn load_hot_cell() -> mvm::elf::Program {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/committed/hot-cell-increment.elf"),
+        )
+        .expect("committed hot-cell-increment.elf");
+        mvm::elf::load(&bytes).expect("load")
+    }
+
     #[test]
     fn dual_sats_over_real_witness() {
         let prog = load_fib();
@@ -618,12 +791,34 @@ mod vs_tests {
         let r1 = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
         let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
         let w_vars = zc.w as usize;
-        let t = dual.w_bits.len();
+        let t = dual.w_bits.rows();
         let x = x_row(&[0u8; 32], w_vars - 1);
         for row in 0..t {
             let mut w = vec![K::ZERO; w_vars];
-            for (j, &b) in dual.w_bits[row].iter().enumerate() {
-                w[j] = K((b & 1) as u128);
+            for j in 0..w_vars {
+                w[j] = K((dual.w_bits.bit(row, j) & 1) as u128);
+            }
+            assert!(r1cs.sat(&w, &x), "s2 violated at trace row {row}");
+            assert!(r1.sat(&w, &x), "s1 violated at trace row {row}");
+        }
+    }
+
+    #[test]
+    fn dual_sats_over_real_witness_hot_cell() {
+        // Second committed guest: both converted relations satisfied by the
+        // real witness on a load/store-heavy trace (not just fibonacci's
+        // ALU/branch profile).
+        let prog = load_hot_cell();
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
+        let r1 = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
+        let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
+        let w_vars = zc.w as usize;
+        let x = x_row(&[0u8; 32], w_vars - 1);
+        for row in 0..dual.w_bits.rows() {
+            let mut w = vec![K::ZERO; w_vars];
+            for j in 0..w_vars {
+                w[j] = K((dual.w_bits.bit(row, j) & 1) as u128);
             }
             assert!(r1cs.sat(&w, &x), "s2 violated at trace row {row}");
             assert!(r1.sat(&w, &x), "s1 violated at trace row {row}");
@@ -696,7 +891,7 @@ mod vs_tests {
         // Tamper: wrong claimed segment value.
         let mut proof3 = proof.clone();
         let last = proof3.v_seg.len() - 1;
-        proof3.v_seg[last] = proof3.v_seg[last] + K::ONE;
+        proof3.v_seg[last] = proof3.v_seg[last] + F256::ONE;
         let mut ts_v3 = Transcript::new("magnetar-m3-vs");
         assert!(
             verify_vs(sys.a_rom, sys.log_t, &input, &proof3, &mut ts_v3).is_err(),

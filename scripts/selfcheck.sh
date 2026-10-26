@@ -50,7 +50,28 @@ if [ -n "$GUEST" ]; then
   if "$BIN/magnetar-prove" --program "$GUEST" --input "$SEED" --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.json" 2>"$WORK/pr.err"; then ok "prove 2^12"; else bad "prove: $(head -c200 "$WORK/pr.err")"; fi
   if "$BIN/magnetar-verify" --vk "$WORK/vk.bin" --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.json" 2>"$WORK/vf.err"; then ok "verify"; else bad "verify: $(head -c200 "$WORK/vf.err")"; fi
 
-  stage "3. jail-verify (verifier sees only vk+proof+public)"
+  # Derived-security stage (mirrors the re-pinned acceptance check): compute
+# the provable bits from magnetar.json's declared parameters by the paper's
+# section 6.1 unique-decoding bound and require >= 120.
+stage "2b. declared parameters -> provable bits (section 6.1)"
+if PAR="$(python3 - "$ROOT/magnetar.json" <<'INNEREOF'
+import json, math, sys
+d = json.load(open(sys.argv[1]))
+q = d["parameters"]["queries"]; rho = d["parameters"]["rate"]
+bits = q * math.log2(2.0 / (1.0 + rho))
+print(f"{q} queries at rate {rho}: {bits:.2f} provable bits per level "
+      f"((1+rho)/2 per query, unique-decoding radius)")
+print("SECURITY_BITS", f"{bits:.6f}", "TARGET", d.get("security_bits_target", 120))
+INNEREOF
+)"; then
+  echo "$PAR" | head -1
+  SB=$(echo "$PAR" | grep SECURITY_BITS | awk '{print $2}')
+  if python3 -c "import sys; sys.exit(0 if float('$SB') >= 120.0 else 1)"; then
+    ok "declared parameters reach 120 provable bits ($SB)"
+  else bad "declared parameters give only $SB provable bits (< 120)"; fi
+else bad "parameters declaration missing/unparsable in magnetar.json"; fi
+
+stage "3. jail-verify (verifier sees only vk+proof+public)"
   JAIL="$WORK/jail"; mkdir -p "$JAIL"
   cp "$WORK/vk.bin" "$WORK/proof.bin" "$WORK/public.json" "$JAIL/"
   if (cd "$JAIL" && "$BIN/magnetar-verify" --vk vk.bin --cycles 4096 --proof proof.bin --public public.json) >/dev/null 2>&1; then ok "jail-verify accepts"; else bad "jail-verify accepts"; fi

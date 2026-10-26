@@ -33,6 +33,11 @@
 //! listing, so a prover built against this decoder accepts every hidden
 //! conforming ELF.
 //!
+//! STRICT RV64I ONLY (operator ruling 2026-10-18): every non-base word —
+//! including all Zbb/Zba encodings — is rejected loudly. The delivered
+//! guests are built for plain rv64i with no extensions, and the prover and
+//! preprocessor reject (rather than prove) any word outside the base set.
+//!
 //! ## Rejections (loud, with the offending word)
 //!
 //! Any opcode not listed above; any funct3/funct6/funct7 not in the base

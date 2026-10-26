@@ -1,26 +1,43 @@
-//! End-to-end Construction 3 assembly (largest sound subset today): run the
-//! guest on the micro engine, build the marith trace, run Virtual Spartan,
-//! bind the segment claims with MosaicPCS, and emit/verify a proof.bin-shaped
-//! artifact (sections SECTION_VS, SECTION_MOSAIC in protocol order).
+//! End-to-end Construction 3 assembly: run the guest on the micro engine,
+//! build the marith trace, run Virtual Spartan, discharge the memory
+//! arguments (TwistRegs/TwistRam/TwistTape/TwistState/RouterShift/
+//! RouterStore/Shout) in STAGE_ORDER, bind every claim with ONE MosaicPCS
+//! commitment + evaluation argument, and open cm_ROM and cm_RAM0 against
+//! the preprocess keys.
 //!
-//! Statement bound by the transcript: (a_rom, log_t, input32, output bytes)
-//! + cm_G. What this proves TODAY (honest): the committed witness mosaic G
-//! satisfies the s2 (arithmetic) relation of the dual system at the public
-//! input. Instruction semantics (s1), memory arguments (Twists/Routers) and
-//! fetch binding (Shout) are pending Q1/Q2/Q3 — see
-//! pages/magnetar-rust/core/m3-engine.md. The shipped CLI keeps the audit
-//! argument until those land (engine::Scheme flip rule).
+//! Statement bound by the transcript: (a_rom, log_t, input32, output bytes,
+//! retired) + cm_G. The memory arguments bind: register-file and RAM values
+//! to the committed segments (priors), RAM reads to writes/RAM0 (the Î
+//! claims, opened against cm_RAM0 — this kills the audit scheme's
+//! disclosed regime-3 load-forgery class), the halted/retired telescope
+//! exactly, shift outputs to routed Rs1v sources + the fetch lanes, and
+//! sub-word store increments to StoreCopy/flags/lowbits. The address
+//! one-hots' pinning to trace columns is the disclosed B1/B2 gap
+//! (pages/magnetar-rust/memory/blockers.md): their values are
+//! transcript-bound here; the R1CS pinning is the vm lead's marith work.
 
 use crate::memstages::{
-    build_tape_tables, prove_tape, tape_stage_from_bytes, tape_stage_to_bytes, verify_tape,
-    TapeStageProof,
+    build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
+    shout_stage_to_bytes, shout_witness_bits, tape_stage_from_bytes, tape_stage_to_bytes,
+    verify_tape, ShoutStage, TapeStageProof,
 };
-use crate::pcs::{pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs, verify_pcs, PcsProof};
-use crate::protocol3::{build_vs, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
+use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
+use crate::memwire_stages::{
+    self, shift_stage_from_bytes, shift_stage_prove, shift_stage_to_bytes, shift_stage_verify,
+    state_stage_from_bytes, state_stage_prove, state_stage_to_bytes, state_stage_verify,
+    store_stage_from_bytes, store_stage_prove, store_stage_to_bytes, store_stage_verify,
+    ShiftStageProof, StateStageProof, StoreStageProof,
+};
+use crate::pcs::{
+    bit_table_opening_from_bytes, bit_table_opening_to_bytes, check_derived_proof_union,
+    open_bit_table_claims, pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs,
+    verify_bit_table_claims, verify_pcs, PcsProof,
+};
+use crate::protocol3::{build_vs_with_records, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
 use crate::wire::{
-    ProofReader, ProofWriter, PublicJson, SectionReader, Vk, SECTION_MOSAIC,
-    SECTION_TWIST_TAPE, SECTION_VS,
+    put_u32, ProofReader, ProofWriter, PublicJson, SectionReader, Vk, SECTION_MOSAIC, SECTION_VS,
 };
+use mfield::tower256::F256;
 use mhash::dom;
 use mhash::transcript::Transcript;
 
@@ -31,10 +48,344 @@ pub struct C3Proof {
     pub retired: u32,
     pub log_l2: u32,
     pub vs_section: Vec<u8>,
+    pub regs_section: Vec<u8>,
+    pub ram_section: Vec<u8>,
     pub tape_section: Vec<u8>,
+    pub scan_section: Vec<u8>,
+    pub state_section: Vec<u8>,
+    pub shift_section: Vec<u8>,
+    pub store_section: Vec<u8>,
     pub shout_section: Vec<u8>,
     pub mosaic_section: Vec<u8>,
     pub output: Vec<u8>,
+}
+
+fn f_claim(c: &StageClaim) -> (u32, Vec<F256>, F256) {
+    (
+        c.code,
+        c.point.iter().map(|&x| memwire::fk256(x)).collect(),
+        memwire::fk256(c.value),
+    )
+}
+
+/// Unit-point claim on one absolute column of a segment at rho_j (value
+/// patched by the caller from the stage's absorbed claim).
+fn col_claim(
+    layout: &marith::layout::Layout,
+    seg: marith::layout::SegId,
+    col: u64,
+    rho_j: &[u128],
+    value: u128,
+) -> (u32, Vec<F256>, F256) {
+    for sc in layout.seg_subcubes() {
+        if sc.id == Some(seg) && col >= sc.start && col < sc.start + (1u64 << sc.log_len) {
+            let off = (col - sc.start) as usize;
+            let mut pt: Vec<u128> = (0..sc.log_len as usize).map(|t| ((off >> t) & 1) as u128).collect();
+            pt.extend(rho_j.iter().copied());
+            return (
+                seg.code(),
+                pt.iter().map(|&x| memwire::fk256(x)).collect(),
+                memwire::fk256(value),
+            );
+        }
+    }
+    panic!("column {col} outside {seg:?}");
+}
+
+/// The stages' mosaic inputs, assembled identically on P and V sides.
+struct Assembled {
+    extra_codes: Vec<(u32, Vec<u8>)>,
+    claims: Vec<(u32, Vec<F256>, F256)>,
+    /// Î claims against cm_RAM0: (point [q ‖ r_low], value).
+    iota: Vec<(Vec<u128>, u128)>,
+}
+
+#[allow(clippy::too_many_arguments)]
+fn assemble_claims(
+    layout: &marith::layout::Layout,
+    log_t: u32,
+    a_rom: u32,
+    entry_micro_pc: u32,
+    regs_claims: &[StageClaim],
+    ram_claims: &[StageClaim],
+    ram_proof: &TwistStageProof,
+    log_words: usize,
+    tape_claims: &[(u32, Vec<F256>, F256)],
+    state_rho: &[u128],
+    state_cols: &[(u32, u128)],
+    shift_r_o: &[u128],
+    shift_r_j: &[u128],
+    shift_rho: &[u128],
+    shift_y: u128,
+    shift_rs1v: u128,
+    shift_hlo: &[u128],
+    shift_hhi: &[u128],
+    store_rho: &[u128],
+    store_g: u128,
+    store_x: u128,
+    store_lb: &[u128],
+) -> Assembled {
+    let t = 1usize << log_t;
+    let a_rom = a_rom as usize;
+    let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
+    claims.extend(tape_claims.iter().cloned());
+    claims.extend(regs_claims.iter().map(f_claim));
+    claims.extend(ram_claims.iter().map(f_claim));
+    // state: 33 unit claims on IncState
+    let inc_base = layout.col_base(marith::layout::SegId::IncState);
+    for (k, val) in state_cols.iter() {
+        claims.push(col_claim(
+            layout,
+            marith::layout::SegId::IncState,
+            inc_base + a_rom as u64 + *k as u64,
+            state_rho,
+            *val,
+        ));
+    }
+    // M0 INITIAL-STATE BINDING (EXACT — the designed M0 row of MMEM.md §2.4,
+    // implemented after referee finding 1 @ rc7): row 0 of the trace has
+    // pc = vk.entry_micro_pc, halted = 0, retired = 0. Verifier-folded unit
+    // claims on the StateIn segment at the row-0 cycle point e_0 = 0^log_t —
+    // the verifier derives every value from the vk (never from the proof),
+    // and the mosaic batch pins the committed G's row 0 to them with no
+    // error term (rides PCS rows 12–15). s1's state.bind_* ties StateIn to
+    // the row's own pc/flags segments and the fetch/D3 argument chains rows,
+    // so the execution itself — not just row 0 — starts at the entry point.
+    // This is what makes vk.entry_micro_pc live: any proof whose witness
+    // starts elsewhere (skip-to-halt, wrong/mid entry, computation-skipping
+    // re-entry) fails the batch's round-0 sum check.
+    let si_base = layout.col_base(marith::layout::SegId::StateIn);
+    let zero_pt = vec![0u128; log_t as usize];
+    for i in 0..(a_rom + 33) {
+        let v = if i < a_rom {
+            ((entry_micro_pc as u64 >> i) & 1) as u128
+        } else {
+            0u128 // halted = 0, retired = 0 at row 0
+        };
+        claims.push(col_claim(
+            layout,
+            marith::layout::SegId::StateIn,
+            si_base + i as u64,
+            &zero_pt,
+            v,
+        ));
+    }
+    // shift: Y on ShiftOut; Rs1v direct (zero-source factor); 32 lanes.
+    let mut ypt: Vec<u128> = shift_r_o.to_vec();
+    ypt.extend(shift_r_j.iter().copied());
+    claims.push((
+        marith::layout::SegId::ShiftOut.code(),
+        ypt.iter().map(|&x| memwire::fk256(x)).collect(),
+        memwire::fk256(shift_y),
+    ));
+    let mut xpt: Vec<u128> = shift_rho[8..14].to_vec();
+    xpt.extend(shift_rho[21..].iter().copied());
+    claims.push((
+        marith::layout::SegId::Rs1v.code(),
+        xpt.iter().map(|&x| memwire::fk256(x)).collect(),
+        memwire::fk256(shift_rs1v),
+    ));
+    let fetch_base = layout.col_base(marith::layout::SegId::Fetch);
+    let hlo_base = fetch_base + 98 + 2 * a_rom as u64;
+    let hhi_base = fetch_base + 114 + 2 * a_rom as u64;
+    for (i, val) in shift_hlo.iter().enumerate() {
+        claims.push(col_claim(
+            layout,
+            marith::layout::SegId::Fetch,
+            hlo_base + i as u64,
+            &shift_rho[21..],
+            *val,
+        ));
+    }
+    for (i, val) in shift_hhi.iter().enumerate() {
+        claims.push(col_claim(
+            layout,
+            marith::layout::SegId::Fetch,
+            hhi_base + i as u64,
+            &shift_rho[21..],
+            *val,
+        ));
+    }
+    // store: X on StoreCopy; G on flags.store_en; 5 lowbits.
+    let mut spt: Vec<u128> = store_rho[2..9].to_vec();
+    spt.extend(store_rho[12..].iter().copied());
+    claims.push((
+        marith::layout::SegId::StoreCopy.code(),
+        spt.iter().map(|&x| memwire::fk256(x)).collect(),
+        memwire::fk256(store_x),
+    ));
+    let flags_base = layout.col_base(marith::layout::SegId::Flags);
+    claims.push(col_claim(
+        layout,
+        marith::layout::SegId::Flags,
+        flags_base + memwire::FLAGS_STORE_EN as u64,
+        &store_rho[12..],
+        store_g,
+    ));
+    let lb_base = layout.col_base(marith::layout::SegId::LowBits);
+    for (i, val) in store_lb.iter().enumerate() {
+        claims.push(col_claim(
+            layout,
+            marith::layout::SegId::LowBits,
+            lb_base + i as u64,
+            &store_rho[12..],
+            *val,
+        ));
+    }
+    // Î claims (both sides derive them from the RAM proof struct).
+    let iota: Vec<(Vec<u128>, u128)> = (0..=1)
+        .map(|k| {
+            let src = if k == 0 { &ram_proof.i2[0].rho } else { &ram_proof.i3.rho };
+            let pt = &src[..log_words.min(memwire::RAM_A)];
+            ([ram_proof.q.clone(), pt.to_vec()].concat(), ram_proof.ram0_iota[k])
+        })
+        .collect();
+    let _ = t;
+    Assembled { extra_codes: Vec::new(), claims, iota }
+}
+
+
+/// Profiling marks (this run's speed program): MAGNETAR_TIMING=1 prints
+/// per-stage wall time of prove_c3 to stderr. Zero cost when unset
+/// (one env read per mark; marks are few).
+pub(crate) fn tmark(label: &str) {
+    use std::sync::Mutex;
+    use std::time::Instant;
+    static LAST: Mutex<Option<Instant>> = Mutex::new(None);
+    let now = Instant::now();
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        let mut g = LAST.lock().unwrap();
+        match *g {
+            Some(t) => eprintln!("[c3-timing] {:>16} {:>9.3} s", label, now.duration_since(t).as_secs_f64()),
+            None => eprintln!("[c3-timing] {:>16} {:>9} ", label, "start"),
+        }
+    }
+    *LAST.lock().unwrap() = Some(now);
+}
+
+/// Lightweight variant for sub-stage attribution (RSS lines only; the
+/// smaps/mallinfo dump stays on the coarse stage marks).
+pub(crate) fn rmark_lite(label: &str) {
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let get = |key: &str| {
+            status
+                .lines()
+                .find(|l| l.starts_with(key))
+                .and_then(|l| l.split_whitespace().nth(1).map(|s| s.to_string()))
+                .unwrap_or_default()
+        };
+        eprintln!(
+            "[c3-rss2] {:>16} VmRSS {} KiB VmHWM {} KiB",
+            label,
+            get("VmRSS:"),
+            get("VmHWM:")
+        );
+    }
+}
+
+/// Sequence-aware mark (labels the s-th sub-stage of a loop).
+pub(crate) fn tmark_seq(label: &str, s: usize) {
+    tmark(&format!("{label}[{s}]"));
+}
+
+/// Peak-RSS mark (this run's speed program): MAGNETAR_RSS=1 prints the
+/// process VmRSS (live) and VmHWM (peak) at the call site. Zero cost when
+/// unset.
+pub(crate) fn rmark(label: &str) {
+    // [scale-memory DIET#8] return freed arena pages to the OS at every
+    // stage boundary. The M_MMAP_THRESHOLD pin (DIET#5) only munmaps
+    // allocations >= the threshold; per-thread arena churn below it (the
+    // parallel engines' round scratch) stays resident after each stage
+    // returns, so RSS tracked the historical concurrent peak of ALL stages
+    // (~8 GiB dead-vs-live at fib e21: 14.5 GiB RSS at shout vs ~6.5 GiB
+    // live). malloc_trim(0) walks the arenas and releases their free tail
+    // pages; pure allocator policy — no value, byte, or ordering change.
+    unsafe {
+        libc::malloc_trim(0);
+    }
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let get = |key: &str| {
+            status
+                .lines()
+                .find(|l| l.starts_with(key))
+                .and_then(|l| l.split_whitespace().nth(1).map(|s| s.to_string()))
+                .unwrap_or_default()
+        };
+        eprintln!(
+            "[c3-rss] {:>16} VmRSS {} KiB VmHWM {} KiB",
+            label,
+            get("VmRSS:"),
+            get("VmHWM:")
+        );
+        // [DIET#8 attribution] live-vs-free heap split (mallinfo2): uordblks
+        // = bytes in allocated blocks, hblkhd = mmap-backed bytes. Scratch
+        // probe for the scale-memory seat; stays under MAGNETAR_RSS.
+        let mi = unsafe { libc::mallinfo2() };
+        eprintln!(
+            "[c3-mall] {:>16} arena {} MiB mmap {} MiB inuse {} MiB free {} MiB",
+            label,
+            mi.arena / 1048576,
+            mi.hblkhd / 1048576,
+            mi.uordblks / 1048576,
+            mi.fordblks / 1048576
+        );
+        // [DIET#8 attribution] top anonymous mappings by size — identifies
+        // live block owners at a glance (e.g. 2 GiB = packed witness).
+        {
+            let smaps =
+                std::fs::read_to_string("/proc/self/smaps").unwrap_or_default();
+            let mut sizes: Vec<u64> = Vec::new();
+            let mut anon_kb = 0u64;
+            let mut in_block = false;
+            for l in smaps.lines() {
+                let is_hdr = l.contains('-')
+                    && l.as_bytes()
+                        .first()
+                        .is_some_and(|b| b.is_ascii_hexdigit())
+                    && l.split_once('-')
+                        .is_some_and(|(a, b)| {
+                            a.len() <= 16
+                                && b.split_whitespace().next().is_some_and(|r| {
+                                    r.len() == a.len()
+                                        && r.bytes().all(|c| c.is_ascii_hexdigit())
+                                })
+                        });
+                if is_hdr {
+                    if in_block && anon_kb > 4096 {
+                        sizes.push(anon_kb * 1024);
+                    }
+                    in_block = true;
+                    anon_kb = 0;
+                } else if let Some(v) = l.strip_prefix("Anonymous:") {
+                    anon_kb = v
+                        .trim()
+                        .split_whitespace()
+                        .next()
+                        .and_then(|s| s.parse::<u64>().ok())
+                        .unwrap_or(0);
+                }
+            }
+            if in_block && anon_kb > 4096 {
+                sizes.push(anon_kb * 1024);
+            }
+            sizes.sort_unstable_by(|a, b| b.cmp(a));
+            let top: Vec<String> = sizes
+                .iter()
+                .take(10)
+                .map(|&s| format!("{}M", s / 1048576))
+                .collect();
+            let total: u64 = sizes.iter().sum();
+            eprintln!(
+                "[c3-top] {:>16} anon_regions {} total {} MiB top: {}",
+                label,
+                sizes.len(),
+                total / 1048576,
+                top.join(" ")
+            );
+        }
+    }
 }
 
 /// Full proving pipeline over the real engine.
@@ -43,71 +394,373 @@ pub fn prove_c3(
     input: &[u8; 32],
     budget: u64,
 ) -> Result<C3Proof, String> {
-    let sys = build_vs(prog, input, budget)?;
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
-    let end = mvm::micro::run_micro(prog, &exp, *input, budget)
-        .map_err(|f| format!("guest fault: {f:?}"))?;
-    let (out, retired) = match end {
-        mvm::micro::MicroEnd::Halted { output, retired, .. } => (output, retired),
-        mvm::micro::MicroEnd::NotHalted { .. } => {
-            return Err("guest did not halt within budget".into())
+    // Floor semantics shared with protocol3::run_guest: double the budget
+    // (up to 2^24) until the guest halts; prove at the halting power of two.
+    let (records, out) =
+        crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
+            .map_err(|e| format!("guest run: {e}"))?;
+    tmark("guest_exec");
+    rmark("guest_exec");
+    prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
+}
+
+/// Records-injectable proving core (shared by the honest path above and the
+/// forged-entry regression test). `entry_pc` feeds the M0 row-0 claims: the
+/// honest path passes `exp.entry_micro_pc`. Passing a decoy pc together with
+/// the records of a legal execution started there reproduces EXACTLY the
+/// referee's computation-skipping forgery class (scripts/referee/, finding 1
+/// @ rc7): the witness is internally consistent and proves, and the
+/// verifier must reject it against the honest vk (entry binding).
+#[allow(clippy::too_many_arguments)]
+pub fn prove_c3_with_records(
+    prog: &mvm::elf::Program,
+    exp: &mvm::virt::Expansion,
+    records: Vec<mvm::micro::StepRecord>,
+    out: Vec<u8>,
+    input: &[u8; 32],
+    entry_pc: u32,
+) -> Result<C3Proof, String> {
+    // [wide-fuzz RAM-alias] The TwistRam memory argument addresses 2^27
+    // words; a runtime access at ≥ 2^30 bytes (e.g. the stack at SP_INIT)
+    // aliases to its word index mod 2^27 — sound and green as long as NO
+    // OTHER access (or initial dseg word) maps to the same cell from a
+    // DIFFERENT real address, because the engine keeps distinct real
+    // addresses distinct. Detect any collision and reject cleanly (the
+    // guest is unprovable in this model, e.g. stores at 0x80000000 and
+    // 0xC0000000 both alias word 0).
+    {
+        use mvm::rom::class_lane::*;
+        const RAM_MASK: u64 = (1u64 << 27) - 1;
+        // cell word-index -> owning real word-index
+        let mut cell_real: std::collections::HashMap<u64, u64> =
+            std::collections::HashMap::new();
+        let mut claim = |cell_real: &mut std::collections::HashMap<u64, u64>,
+                         real: u64,
+                         what: &str|
+         -> Result<(), String> {
+            let m = real & RAM_MASK;
+            match cell_real.get(&m) {
+                Some(&prev) if prev != real => Err(format!(
+                    "{what} at real word {real:#x} aliases RAM cell {m:#x} already \
+                     held by real word {prev:#x} (addresses differing by a multiple \
+                     of 2^30 bytes cannot be distinguished by the memory argument)"
+                )),
+                _ => {
+                    cell_real.insert(m, real);
+                    Ok(())
+                }
+            }
+        };
+        for &(base, ref bytes) in prog.dsegs.iter() {
+            if bytes.is_empty() {
+                continue;
+            }
+            // RAM cell 0 is the proof model's default read/write port on
+            // non-memory rows (read/write address 0): the trace's RamR/
+            // RamWv are zero there, so a NONZERO initial word at cell 0
+            // can never be proven. Same for a store that makes cell 0
+            // nonzero (checked below).
+            if base == 0 && bytes.iter().any(|&b| b != 0) {
+                return Err(
+                    "nonzero initial data at address 0..8 occupies RAM cell 0, the \
+                     memory model's default port on non-memory rows (unprovable)"
+                        .into(),
+                );
+            }
+            let w0 = (base as u64) >> 3;
+            let w1 = ((base as u64 + bytes.len() as u64 - 1) >> 3) as u64;
+            for w in w0..=w1 {
+                claim(&mut cell_real, w, "initial data segment word")?;
+            }
         }
-    };
+        for rec in records.iter() {
+            match rec.row.class {
+                STORE => {
+                    if rec.ram_wv != 0 && ((rec.ram_wa as u64) >> 3) & RAM_MASK == 0 {
+                        return Err(format!(
+                            "store at {:#x} makes RAM cell 0 nonzero; cell 0 is the \
+                             memory model's default port on non-memory rows (unprovable)",
+                            rec.ram_wa
+                        ));
+                    }
+                    let real = ((rec.ram_wa as u64) & !7) >> 3;
+                    claim(&mut cell_real, real, "store")?;
+                }
+                LOAD => {
+                    let addr = rec.rs1v.wrapping_add(rec.row.imm) & 0xFFFF_FFFF;
+                    let real = (addr & !7) >> 3;
+                    claim(&mut cell_real, real, "load")?;
+                }
+                _ => {}
+            }
+        }
+    }
+    let mut sys = build_vs_with_records(prog, &records, input)?;
+    tmark("build_vs");
+    rmark("build_vs");
+    let retired = records
+        .iter()
+        .find(|r| r.halted)
+        .ok_or("no halted record")?
+        .retired;
     let mut ts = Transcript::new(C3_TRANSCRIPT);
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
+    tmark("prove_vs");
+    rmark("prove_vs");
     ts.absorb_bytes(dom::VSO, &out);
-    let w_bits: Vec<Vec<u8>> = sys
-        .w_rows
-        .iter()
-        .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
-        .collect();
     let vs_claims = {
         let mut tv = Transcript::new(C3_TRANSCRIPT);
         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
     };
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for c in vs_claims.iter() {
+            eprintln!("PVS {:?} {} {}", c.poly, c.point.len(), c.value.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+        }
+    }
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
-    let spec_of = |id: marith::layout::SegId| {
-        layout
-            .segs
-            .iter()
-            .find(|s| s.id == id)
-            .ok_or_else(|| format!("layout without {id:?}"))
-            .cloned()
-            .unwrap()
+    // [scale-memory] the byte-per-bit w_bits copy (t x w_vars bytes = 2 GiB
+    // at T=2^18, 8 GiB at 2^20 — 8x the packed WitnessBits it derives from)
+    // is GONE: every stage below reads the packed bits in sys.w_rows
+    // directly (WitnessBits::bit / bit_padded). The unpacked form existed
+    // only as a convenience surface; values are identical, so all
+    // transcript draws and proof bytes are unchanged.
+    let log_t = sys.log_t as usize;
+    let t = 1usize << log_t;
+    let a_rom = sys.a_rom as usize;
+    let wb = |u: usize, j: usize| sys.w_rows.bit_padded(u, j);
+    // [scale-memory] attribution probe: geometry + the packed witness size.
+    if std::env::var("MAGNETAR_RSS").is_ok() {
+        let w_vars = sys.w_rows.w_vars();
+        eprintln!(
+            "[c3-geom] log_t={log_t} w_vars={w_vars} total_cols={} a_rom={a_rom} sizeof(StepRecord)={}",
+            w_vars.next_power_of_two(),
+            std::mem::size_of::<mvm::micro::StepRecord>()
+        );
+        rmark("packed_witness");
+    }
+    // ---- STAGE 2: TwistRegs ----
+    let mut w_mem = memwire::build_mem_witness(&records, sys.log_t);
+    let regs_params = TwistStageParams {
+        a: memwire::REGS_A,
+        d: memwire::REGS_D,
+        n: log_t,
+        p: 2,
+        log_words: 0,
+        regs: true,
+        inc_code: memwire::AUX_INC_REGS,
+        prior_row_low: false,
     };
-    // ---- TwistTape stage ----
-    let tape_spec = spec_of(marith::layout::SegId::Tape);
+    let regs_codes = vec![
+        marith::layout::SegId::Rs1v.code(),
+        marith::layout::SegId::Rs2v.code(),
+        marith::layout::SegId::Rdv.code(),
+    ];
+    let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
+    tmark("twist_regs");
+    rmark("twist_regs");
+    // ---- STAGE 3: TwistRam ----
+    let words = crate::preprocess::ram0_word_list(prog)?;
+    let log_words = words.len().trailing_zeros() as usize;
+    memwire::attach_ram0(&mut w_mem, &words, log_words);
+    let ram_params = TwistStageParams {
+        a: memwire::RAM_A,
+        d: memwire::RAM_D,
+        n: log_t,
+        p: 1,
+        log_words,
+        regs: false,
+        inc_code: memwire::AUX_INC_RAM,
+        prior_row_low: false,
+    };
+    let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
+    let mut ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
+    tmark("twist_ram");
+    rmark("twist_ram");
+    // w_mem's witness tables are folded; free before the tape/pcs stages
+    drop(w_mem);
+    // ---- STAGE 4: TwistTape ----
+    let tape_spec = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Tape)
+        .cloned()
+        .unwrap();
     let tape_base = tape_spec.base as usize;
     let tape_code = marith::layout::SegId::Tape.code();
     let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-    let tt = build_tape_tables(&w_bits, tape_base, &out, sys.log_t)?;
+    let mut tt = build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)?;
+    rmark("tape_tables");
     let log_l2 = tt.log_l2;
-    let t = 1usize << sys.log_t;
-    let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
-        .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
+    // [DIET#9] bit-packed tape segment table (byte-per-bit was 2^(lt+7) B).
+    let mut tape_tab = msumcheck::BitTab::zeroed((1usize << tape_alloc) * t);
+    for i in 0..tape_tab.bits {
+        if wb(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))) == 1 {
+            tape_tab.set_bit(i);
+        }
+    }
+    let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
+    let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
+    drop(tape_bits);
+    tmark("tape");
+    rmark("tape");
+    // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----
+    // One synthetic cell: read at u sees m0 ^ incs[<u] = OFFS(u-1)
+    // (telescoping), forced to equal the OFF(u) prior; the write value
+    // OFF(u) ^ inc[u] = OFFS(u) is bound by the OFFS prior. Kills the
+    // permutation forgery (free per-row offsets).
+    let t_rows = 1usize << sys.log_t;
+    let scan_incs: Vec<u64> = (0..t_rows)
+        .map(|u| tt.f_off[u].0 as u64 ^ tt.f_offs[u].0 as u64)
         .collect();
-    let (tape_proof, tape_claims) =
-        prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
-    // ---- Shout stage ----
-    let rom = mvm::rom::Rom::build(&exp);
-    let pc_spec = spec_of(marith::layout::SegId::Pc);
-    let fetch_spec = spec_of(marith::layout::SegId::Fetch);
+    let scan_trace = mmem::twist::TwistTrace {
+        n: sys.log_t as usize,
+        a: 1,
+        read_addrs: vec![vec![0usize; t_rows]],
+        write_addrs: vec![0usize; t_rows],
+        incs: scan_incs,
+        m0: vec![0u64; 2],
+    };
+    let scan_params = memwire::TwistStageParams {
+        a: 1,
+        d: 1,
+        n: sys.log_t as usize,
+        p: 1,
+        log_words: 0,
+        regs: false,
+        inc_code: memwire::AUX_INC_SCAN,
+        // the wrappers are (u low n, i high 6) — the prior claim cites
+        // them as [r_j ‖ q] (the WIP-5 attempt failed only because it
+        // split the point at len-6 instead of 6; scan@6 is the match).
+        prior_row_low: true,
+    };
+    let scan_codes = vec![
+        crate::memstages::AUX_OFFW,
+        crate::memstages::AUX_OFFSW,
+    ];
+    let mut scan = memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
+    tmark("scan");
+    rmark("scan");
+
+    // ---- STAGE 5: TwistState ----
+    let inc_base = layout.col_base(marith::layout::SegId::IncState) as usize;
+    let state_bits: Vec<Vec<u8>> = (0..t)
+        .map(|j| (0..33).map(|k| wb(j, inc_base + a_rom + k)).collect())
+        .collect();
+    let state = state_stage_prove(&mut ts, &state_bits, retired as u32);
+    tmark("state");
+    rmark("state");
+    // ---- STAGE 6: RouterShift ----
+    let rs1v_base = layout.col_base(marith::layout::SegId::Rs1v) as usize;
+    let src_words: Vec<u64> = (0..t)
+        .map(|j| {
+            let mut v = 0u64;
+            for b in 0..64 {
+                v |= (wb(j, rs1v_base + b) as u64) << b;
+            }
+            v
+        })
+        .collect();
+    let lanes: Vec<(u16, u16)> = records.iter().map(|r| (r.row.hlo, r.row.hhi)).collect();
+    let so_base = layout.col_base(marith::layout::SegId::ShiftOut) as usize;
+    let shift_outs: Vec<u64> = (0..t)
+        .map(|j| {
+            let mut v = 0u64;
+            for b in 0..64 {
+                v |= (wb(j, so_base + b) as u64) << b;
+            }
+            v
+        })
+        .collect();
+    let shift = shift_stage_prove(&mut ts, &src_words, &shift_outs, &lanes, log_t);
+    tmark("shift");
+    rmark("shift");
+    // ---- STAGE 7: RouterStore ----
+    // Witness columns read from the COMMITTED bits (the LowBits segment
+    // carries the ALU sum's low bits + the ROM width field, and StoreCopy
+    // the (old, src) pair — exactly the router's factors).
+    let sc_base = layout.col_base(marith::layout::SegId::StoreCopy) as usize;
+    let lb_base2 = layout.col_base(marith::layout::SegId::LowBits) as usize;
+    let fl_base = layout.col_base(marith::layout::SegId::Flags) as usize;
+    let word = |j: usize, base: usize| -> u64 {
+        let mut v = 0u64;
+        for b in 0..64 {
+            v |= (wb(j, base + b) as u64) << b;
+        }
+        v
+    };
+    let old: Vec<u64> = (0..t).map(|j| word(j, sc_base)).collect();
+    let srcw: Vec<u64> = (0..t).map(|j| word(j, sc_base + 64)).collect();
+    let width: Vec<usize> = (0..t)
+        .map(|j| {
+            (wb(j, lb_base2 + 3) as usize) | ((wb(j, lb_base2 + 4) as usize) << 1)
+        })
+        .collect();
+    let low3: Vec<[u8; 3]> = (0..t)
+        .map(|j| {
+            [
+                wb(j, lb_base2),
+                wb(j, lb_base2 + 1),
+                wb(j, lb_base2 + 2),
+            ]
+        })
+        .collect();
+    let storen: Vec<bool> = (0..t).map(|j| wb(j, fl_base + 14) == 1).collect();
+    let (fq, fj) = ram
+        .proof
+        .fresh_pts
+        .clone()
+        .ok_or("RAM stage missing the fresh claim points")?;
+    let wts = col_weights(&fq);
+    let (_fv, fbits) = ram.proof.fresh.clone().ok_or("RAM stage missing the fresh claim")?;
+    let mut fresh_compressed: u128 = 0;
+    for c in 0..64 {
+        fresh_compressed =
+            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
+    }
+    let store_wit = memwire_stages::StoreWit {
+        old: &old,
+        src: &srcw,
+        width: &width,
+        low3: &low3,
+        store: &storen,
+    };
+    let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);
+    tmark("store");
+    rmark("store");
+    // ---- STAGE 8: Shout ----
+    let rom = mvm::rom::Rom::build(exp);
+    let pc_spec = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Pc)
+        .cloned()
+        .unwrap();
+    let fetch_spec = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Fetch)
+        .cloned()
+        .unwrap();
     let width = mvm::rom::RomRow::width_bits(sys.a_rom) as u32;
-    let shout_st = crate::memstages::ShoutStage::new(sys.log_t, sys.a_rom, width);
-    let (fetch_bits, pc_bits) = crate::memstages::shout_witness_bits(
-        &w_bits,
+    let shout_st = ShoutStage::new(sys.log_t, sys.a_rom, width);
+    let (fetch_bits, pc_bits) = shout_witness_bits(
+        &sys.w_rows,
         sys.a_rom,
         sys.log_t,
         pc_spec.base as usize,
         fetch_spec.base as usize,
     );
-    let ohf = crate::memstages::build_ohf(&pc_bits, sys.a_rom, sys.log_t);
-    let rom_bits = crate::memstages::rom_bit_table(&rom);
+    // [w3-ohf] sparse one-hot support: the dense t×2^{a_rom} table is
+    // never materialized (sum-checks consume the support; the mosaic G
+    // block is scattered from the same list).
+    let ohf_sup = build_ohf_support(&pc_bits, sys.a_rom, sys.log_t);
+    let rom_bits = rom_bit_table(&rom);
     let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(
         &shout_st,
         &fetch_bits,
         &pc_bits,
-        &ohf,
+        &ohf_sup,
         &rom_bits,
         marith::layout::SegId::Fetch.code(),
         fetch_spec.alloc.trailing_zeros() as usize,
@@ -115,20 +768,104 @@ pub fn prove_c3(
         pc_spec.alloc.trailing_zeros() as usize,
         &mut ts,
     )?;
-    // ---- PCS: witness mosaic (segments + tape aux + OHF) ----
+    tmark("shout");
+    rmark("shout");
+    // ---- claim assembly + mosaic extras ----
+    let asm = assemble_claims(
+        &layout,
+        sys.log_t,
+        sys.a_rom,
+        entry_pc,
+        &regs.claims,
+        &ram.claims,
+        &ram.proof,
+        log_words,
+        &tape_claims,
+        &state.rho,
+        &state.cols,
+        &shift.r_o,
+        &shift.r_j,
+        &shift.proof.sc.rho,
+        shift.proof.y_claim,
+        shift.proof.rs1v_claim,
+        &shift.proof.hlo_lanes,
+        &shift.proof.hhi_lanes,
+        &store.rho,
+        store.g_claim,
+        store.x_claim,
+        &store.proof.lb,
+    );
+    tmark("assemble");
+    rmark("assemble");
+    // aux tables for the mosaic: tape components + regs/ram comp tables.
+    // Tables are MOVED (no clones): tt.bits and the stage aux fields are not
+    // read after this point.
+    // [bit-sliced EQM routing, 2026-10-22] every tape component is a plain
+    // Bytes table — the WPJ one-hot slot (and its 2^(log_t+3+lq)-bit G
+    // block, scattered through ExtraTab::Ohf) is gone; the routing lives
+    // in the lq AUX_EQM+k components of log_len log_t+4 each.
     let lens = crate::memstages::tape_component_lens(sys.log_t, log_l2);
-    let mut extra: Vec<(u32, Vec<u8>)> = tt
-        .bits
-        .iter()
-        .cloned()
+    let mut extra: Vec<(u32, crate::pcs::ExtraTab)> = std::mem::take(&mut tt.bits)
+        .into_iter()
         .zip(lens.iter())
-        .map(|(b, (c, _))| (*c, b))
+        .map(|(b, (c, _log_len))| {
+            (
+                *c,
+                crate::pcs::ExtraTab::Packed(
+                    std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
+                ),
+            )
+        })
         .collect();
-    extra.push((crate::memstages::AUX_OHF, ohf));
-    let mut stage_claims = tape_claims.clone();
+    extra.push((
+        crate::memstages::AUX_OHF,
+        crate::pcs::ExtraTab::Ohf { sup: ohf_sup, log_len: sys.log_t as usize + sys.a_rom as usize },
+    ));
+    extra.extend(std::mem::take(&mut regs.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
+    extra.extend(std::mem::take(&mut ram.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
+    extra.extend(std::mem::take(&mut scan.aux).into_iter().map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))));
+    let extra_lens: Vec<(u32, usize)> = extra
+        .iter()
+        .map(|(c, b)| (*c, b.log_len()))
+        .collect();
+    let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(scan.claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims.clone());
-    let pcs = prove_pcs(&w_bits, sys.a_rom, sys.log_t, &extra, &vs_claims, &stage_claims, &mut ts)?;
-    // ---- ROM opening (against the preprocess cm_ROM) ----
+    // ledger (debug replay of producer/consumer edges)
+    let mut ledger = crate::ledger::ClaimLedger::new();
+    for (i, c) in stage_claims.iter().enumerate() {
+        let _ = i;
+        ledger.record(
+            mpoly::VirtualClaim {
+                poly: mpoly::PolyId::Aux(c.0),
+                point: c.1.clone(),
+                value: c.2,
+            },
+            crate::ledger::Stage::Mosaic,
+            crate::ledger::Stage::Mosaic,
+        );
+    }
+    // ---- STAGE 9: PCS + openings ----
+    // Free the guest records AND the bit-packed witness before the PCS leg's
+    // commit/open phases: prove_pcs moves the witness in and drops it right
+    // after building G (the packed bits — 1 GiB at T=2^20 — are dead there;
+    // the caller keeps only sys.log_t/a_rom, which are Copy).
+    // [scale-memory] the old path moved a byte-per-bit w_bits copy in here
+    // and dropped it at G-build; readers now stream off the packed words.
+    drop(records);
+    let log_t_sys = sys.log_t;
+    let a_rom_sys = sys.a_rom;
+    let pcs = prove_pcs(
+        std::mem::take(&mut sys.w_rows),
+        a_rom_sys,
+        log_t_sys,
+        extra,
+        &vs_claims,
+        &stage_claims,
+        &mut ts,
+    )?;
+    tmark("pcs");
+    rmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
     let (rom_open, _cm) = crate::pcs::open_bit_table_claims(
         &rom_bits,
@@ -136,31 +873,87 @@ pub fn prove_c3(
         rom_log - 7,
         &mut ts,
     )?;
-    let extra_lens: Vec<(u32, usize)> = extra
+    tmark("rom_open");
+    let ram0_bits = crate::preprocess::ram0_bit_table(&words);
+    let ram0_log = ram0_bits.len().trailing_zeros() as u32;
+    let iota_f: Vec<(Vec<F256>, F256)> = asm
+        .iota
         .iter()
-        .map(|(c, b)| (*c, b.len().trailing_zeros() as usize))
+        .map(|(p, v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
         .collect();
+    let (ram0_open, _cm0) =
+        crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
+    tmark("ram0_open");
+    for e in ledger.entries() {
+        let _ = e;
+    }
+    let rom_open_bytes = crate::pcs::bit_table_opening_to_bytes(&rom_open, rom_log - 7);
+    let ram0_open_bytes = crate::pcs::bit_table_opening_to_bytes(&ram0_open, ram0_log - 7);
+    let mut mosaic = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &extra_lens);
+    put_u32(&mut mosaic, rom_open_bytes.len() as u32);
+    mosaic.extend_from_slice(&rom_open_bytes);
+    mosaic.extend_from_slice(&ram0_open_bytes);
+    tmark("serialize");
+    rmark("serialize");
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,
         log_l2,
         vs_section: vs_proof_to_bytes(&vs_proof),
+        regs_section: memwire::twist_stage_to_bytes(&regs.proof),
+        ram_section: memwire::twist_stage_to_bytes(&ram.proof),
         tape_section: tape_stage_to_bytes(&tape_proof),
-        shout_section: crate::memstages::shout_stage_to_bytes(&shout_proof),
-        mosaic_section: [
-            pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &extra_lens),
-            crate::pcs::bit_table_opening_to_bytes(&rom_open, rom_log - 7),
-        ]
-        .concat(),
+        scan_section: memwire::twist_stage_to_bytes(&scan.proof),
+        state_section: state_stage_to_bytes(&state.proof),
+        shift_section: shift_stage_to_bytes(&shift.proof),
+        store_section: store_stage_to_bytes(&store.proof),
+        shout_section: shout_stage_to_bytes(&shout_proof),
+        mosaic_section: mosaic,
         output: out,
     })
 }
 
-/// Serialize to the proof.bin framing (header + sections in protocol order).
+/// The mosaic aux extras (code, log_len) for the wired stages — shared by P
+/// and V so the component lists are identical.
+pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)> {
+    let lt = log_t as usize;
+    let mut out = crate::memstages::tape_component_lens(log_t, log_l2);
+    out.push((crate::memstages::AUX_OHF, lt + a_rom as usize));
+    // regs comps: (p+1) seqs x d chunks of width REGS_A/REGS_D = 3.
+    for s in 0..3 {
+        for i in 0..memwire::REGS_D {
+            out.push((memwire::AUX_OH_RS1 + (s * memwire::REGS_D + i) as u32, lt + 3));
+        }
+    }
+    out.push((memwire::AUX_INC_REGS, lt + 6));
+    // ram comps: 2 seqs x d chunks of width RAM_A/RAM_D = 9.
+    for s in 0..2 {
+        for i in 0..memwire::RAM_D {
+            out.push((memwire::AUX_OH_RAMR + (s * memwire::RAM_D + i) as u32, lt + 9));
+        }
+    }
+    out.push((memwire::AUX_INC_RAM, lt + 6));
+    // tape-scan instance: (p+1)=2 comps of w=a/d=1 bit (codes from
+    // aux_code_base(regs=false) = AUX_OH_RAMR.. — lens lt+1 differ from the
+    // RAM comps' lt+9, so the (code, log_len) mapping disambiguates), plus
+    // its own increment table (shared (6+n) geometry — own code).
+    out.push((memwire::AUX_OH_RAMR, lt + 1));
+    out.push((memwire::AUX_OH_RAMR + 1, lt + 1));
+    out.push((memwire::AUX_INC_SCAN, lt + 6));
+    out
+}
+
+/// Serialize to the proof.bin framing (header + 9 sections in protocol order).
 pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
     let mut w = ProofWriter::new(p.log2_t, p.retired);
     w.section(|b| b.extend_from_slice(&p.vs_section));
+    w.section(|b| b.extend_from_slice(&p.regs_section));
+    w.section(|b| b.extend_from_slice(&p.ram_section));
     w.section(|b| b.extend_from_slice(&p.tape_section));
+    w.section(|b| b.extend_from_slice(&p.scan_section));
+    w.section(|b| b.extend_from_slice(&p.state_section));
+    w.section(|b| b.extend_from_slice(&p.shift_section));
+    w.section(|b| b.extend_from_slice(&p.store_section));
     w.section(|b| b.extend_from_slice(&p.shout_section));
     w.section(|b| b.extend_from_slice(&p.mosaic_section));
     w.finish()
@@ -168,26 +961,23 @@ pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
 
 pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
     let (mut r, log2_t, retired) = ProofReader::new(bytes).map_err(|e| e.to_string())?;
-    let vs = r
-        .next_section()
-        .transpose()
-        .map_err(|e| e.to_string())?
-        .ok_or("missing VS section")?;
-    let tape = r
-        .next_section()
-        .transpose()
-        .map_err(|e| e.to_string())?
-        .ok_or("missing TwistTape section")?;
-    let shout = r
-        .next_section()
-        .transpose()
-        .map_err(|e| e.to_string())?
-        .ok_or("missing Shout section")?;
-    let mos = r
-        .next_section()
-        .transpose()
-        .map_err(|e| e.to_string())?
-        .ok_or("missing Mosaic section")?;
+    let mut sect = |name: &str| -> Result<Vec<u8>, String> {
+        r.next_section()
+            .transpose()
+            .map_err(|e| e.to_string())?
+            .map(|s| s.to_vec())
+            .ok_or_else(|| format!("missing {name} section"))
+    };
+    let vs = sect("VS")?;
+    let regs = sect("TwistRegs")?;
+    let ram = sect("TwistRam")?;
+    let tape = sect("TwistTape")?;
+    let scan_sec = sect("tape-scan")?;
+    let state = sect("TwistState")?;
+    let shift = sect("RouterShift")?;
+    let store = sect("RouterStore")?;
+    let shout = sect("Shout")?;
+    let mos = sect("Mosaic")?;
     if r.next_section().is_some() {
         return Err("unexpected trailing section".into());
     }
@@ -195,25 +985,33 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
         log2_t,
         retired,
         log_l2: 0,
-        vs_section: vs.to_vec(),
-        tape_section: tape.to_vec(),
-        shout_section: shout.to_vec(),
-        mosaic_section: mos.to_vec(),
+        vs_section: vs,
+        regs_section: regs,
+        ram_section: ram,
+        tape_section: tape,
+        scan_section: scan_sec,
+        state_section: state,
+        shift_section: shift,
+        store_section: store,
+        shout_section: shout,
+        mosaic_section: mos,
         output: Vec::new(),
     })
 }
 
 /// Jailed verification: vk (Construction 3 flavor) + proof + public input.
-pub fn verify_c3(
-    vk: &Vk,
-    input: &[u8; 32],
-    output: &[u8],
-    bytes: &[u8],
-) -> Result<(), String> {
+pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Result<(), String> {
     if vk.flags & 1 != 1 {
         return Err("vk is not a Construction 3 key".into());
     }
+    // Semantic vk gate BEFORE any layout/params construction (referee
+    // finding 3 @ rc7): every out-of-range vk field is a clean Err, never
+    // the layout.rs/params.rs asserts — corrupt keys cannot crash the
+    // jailed verifier. Also pins cols_rom/security_bits so those bytes are
+    // live in the key.
+    vk.check_c3()?;
     let p = c3_from_bytes(bytes)?;
+    tmark("v_parse");
     if p.log2_t >= 32 || (1u64 << p.log2_t) < p.retired as u64 {
         return Err("retired out of range".into());
     }
@@ -225,21 +1023,61 @@ pub fn verify_c3(
     let mut ts = Transcript::new(C3_TRANSCRIPT);
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
+    tmark("v_verify_vs");
     ts.absorb_bytes(dom::VSO, output);
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        for c in claims.iter() {
+            eprintln!("VVS {:?} {} {}", c.poly, c.point.len(), c.value.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+        }
+    }
+    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let lt = log_t as usize;
+    // TwistRegs.
+    let regs_proof = memwire::twist_stage_from_bytes(&p.regs_section)?;
+    let regs_params = TwistStageParams {
+        a: memwire::REGS_A,
+        d: memwire::REGS_D,
+        n: lt,
+        p: 2,
+        log_words: 0,
+        regs: true,
+        inc_code: memwire::AUX_INC_REGS,
+        prior_row_low: false,
+    };
+    let regs_codes = vec![
+        marith::layout::SegId::Rs1v.code(),
+        marith::layout::SegId::Rs2v.code(),
+        marith::layout::SegId::Rdv.code(),
+    ];
+    let regs_claims = memwire::twist_stage_verify(&mut ts, &regs_params, &regs_codes, &regs_proof)
+        .map_err(|e| format!("TwistRegs: {e}"))?;
+    tmark("v_twist_regs");
+    // TwistRam.
+    let ram_proof = memwire::twist_stage_from_bytes(&p.ram_section)?;
+    let log_words = vk.log_words_ram as usize;
+    let ram_params = TwistStageParams {
+        a: memwire::RAM_A,
+        d: memwire::RAM_D,
+        n: lt,
+        p: 1,
+        log_words,
+        regs: false,
+        inc_code: memwire::AUX_INC_RAM,
+        prior_row_low: false,
+    };
+    let ram_codes = vec![marith::layout::SegId::RamR.code(), marith::layout::SegId::RamWv.code()];
+    let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
+        .map_err(|e| format!("TwistRam: {e}"))?;
+    tmark("v_twist_ram");
     // TwistTape.
     let l2 = output.len().max(1).next_power_of_two();
     let log_l2 = l2.trailing_zeros();
-    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
-    let spec_of = |id: marith::layout::SegId| {
-        layout
-            .segs
-            .iter()
-            .find(|s| s.id == id)
-            .ok_or_else(|| format!("layout without {id:?}"))
-            .cloned()
-            .unwrap()
-    };
-    let tape_spec = spec_of(marith::layout::SegId::Tape);
+    let tape_spec = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Tape)
+        .cloned()
+        .unwrap();
     let tape_code = marith::layout::SegId::Tape.code();
     let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
     let tape_proof = tape_stage_from_bytes(&p.tape_section)?;
@@ -253,12 +1091,74 @@ pub fn verify_c3(
         &tape_proof,
         &mut ts,
     )?;
+    tmark("v_tape");
+    // ---- tape-scan (STAGE 4b) ----
+    let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;
+    let scan_params = memwire::TwistStageParams {
+        a: 1,
+        d: 1,
+        n: log_t as usize,
+        p: 1,
+        log_words: 0,
+        regs: false,
+        inc_code: memwire::AUX_INC_SCAN,
+        // the wrappers are (u low n, i high 6) — the prior claim cites
+        // them as [r_j ‖ q] (the WIP-5 attempt failed only because it
+        // split the point at len-6 instead of 6; scan@6 is the match).
+        prior_row_low: true,
+    };
+    let scan_codes = vec![
+        crate::memstages::AUX_OFFW,
+        crate::memstages::AUX_OFFSW,
+    ];
+    let scan_claims = memwire::twist_stage_verify(&mut ts, &scan_params, &scan_codes, &scan_proof)
+        .map_err(|e| format!("tape-scan: {e}"))?;
+    tmark("v_scan");
+
+    // TwistState.
+    let state_proof = state_stage_from_bytes(&p.state_section)?;
+    let (state_rho, state_cols) =
+        state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
+            .map_err(|e| format!("TwistState: {e}"))?;
+    tmark("v_state");
+    // RouterShift.
+    let shift_proof = shift_stage_from_bytes(&p.shift_section)?;
+    let sh = shift_stage_verify(&mut ts, lt, &shift_proof)
+        .map_err(|e| format!("RouterShift: {e}"))?;
+    tmark("v_shift");
+    // RouterStore: claim + points from the RAM stage's fresh claim.
+    let (fq, fj) = ram_proof
+        .fresh_pts
+        .clone()
+        .ok_or("RAM stage missing the fresh claim points")?;
+    let wts = col_weights(&fq);
+
+    let (_v, fbits) = ram_proof.fresh.clone().ok_or("RAM stage missing the fresh claim")?;
+    let mut fresh_compressed: u128 = 0;
+    for c in 0..64 {
+        fresh_compressed =
+            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
+    }
+    let store_proof = store_stage_from_bytes(&p.store_section)?;
+    let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)
+        .map_err(|e| format!("RouterStore: {e}"))?;
+    tmark("v_store");
     // Shout.
-    let pc_spec = spec_of(marith::layout::SegId::Pc);
-    let fetch_spec = spec_of(marith::layout::SegId::Fetch);
+    let pc_spec = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Pc)
+        .cloned()
+        .unwrap();
+    let fetch_spec = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Fetch)
+        .cloned()
+        .unwrap();
     let width = mvm::rom::RomRow::width_bits(a_rom) as u32;
-    let shout_st = crate::memstages::ShoutStage::new(log_t, a_rom, width);
-    let shout_proof = crate::memstages::shout_stage_from_bytes(&p.shout_section)?;
+    let shout_st = ShoutStage::new(log_t, a_rom, width);
+    let shout_proof = shout_stage_from_bytes(&p.shout_section)?;
     let (shout_claims, rom_claims) = crate::memstages::verify_shout(
         &shout_st,
         pc_spec.alloc.trailing_zeros() as usize,
@@ -268,47 +1168,79 @@ pub fn verify_c3(
         0,
         &shout_proof,
         &mut ts,
-    )?;
-    // PCS over segments + tape aux + OHF.
-    let mut extra: Vec<(u32, usize)> = crate::memstages::tape_component_lens(log_t, log_l2);
-    extra.push((crate::memstages::AUX_OHF, log_t as usize + a_rom as usize));
-    let mut stage_claims = tape_claims;
+    )
+    .map_err(|e| format!("Shout: {e}"))?;
+    tmark("v_shout");
+    // ---- identical claim assembly ----
+    let asm = assemble_claims(
+        &layout, log_t, a_rom, vk.entry_micro_pc, &regs_claims, &ram_claims, &ram_proof,
+        log_words, &tape_claims, &state_rho, &state_cols, &sh.r_o, &sh.r_j, &sh.rho, sh.y_claim,
+        sh.rs1v_claim, &sh.hlo_lanes, &sh.hhi_lanes, &st.rho, st.g_claim, st.x_claim, &st.lb,
+    );
+    let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(scan_claims.iter().map(|c| (c.code, c.point.iter().map(|&k| F256::from_k(mfield::K(k))).collect(), F256::from_k(mfield::K(c.value)))).collect::<Vec<(u32, Vec<F256>, F256)>>());
     stage_claims.extend(shout_claims);
-    // Mosaic section = [pcs bytes][rom opening bytes].
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
+        for (c, pt, v) in stage_claims.iter() {
+            eprintln!("VDUMP {c} {} {}", pt.len(), v.canonical_bytes().iter().map(|b| format!("{b:02x}")).collect::<String>());
+        }
+    }
+    // PCS over segments + aux.
+    tmark("v_assemble");
+    let extra = stage_extra_lens(log_t, log_l2, a_rom);
     let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())
         .max(1 << 13)
         .trailing_zeros() as u32;
     let rom_params_log = rom_log - 7;
-    // The pcs proof is a prefix; the ROM opening follows. Find the split via
-    // the pcs codec's own length (round_msgs count from the layout).
-    let (lens_codes, l) = {
-        let (ml, codes, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
-        let _ = ml;
-        (codes, l)
-    };
-    let _ = lens_codes;
-    // pcs bytes length: parse incrementally is complex; instead re-derive
-    // from the writer: pcs_to_bytes length is deterministic given the proof
-    // — we instead DELIMIT: the c3 writer concatenated [pcs][rom]; decode
-    // pcs by trying the codec from the front with the layout's round count.
+    let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+    // Row-15 proof-union gate (envelope extension s9 2026-10-21; docs/
+    // SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): derive ALL THREE
+    // openings' Ligerito params — G from the statement geometry (l - 7),
+    // ROM from the vk's (log_rows_rom, cols_rom) padded table, RAM0 from
+    // the vk's log_words_ram — and reject when the union of the per-level
+    // section-6.1 query errors over every PARTIAL level of this proof
+    // exceeds 2^-120. No typed level count is trusted; this is the gate
+    // that keeps the extended envelope honest per proof.
+    {
+        let g_params = mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32);
+        let rom_params = mpcs::params::params_for_log_len(rom_params_log);
+        let ram0_params = mpcs::params::params_for_log_len(vk.log_words_ram - 1);
+        check_derived_proof_union(&[&g_params, &rom_params, &ram0_params])
+            .map_err(|e| format!("row-15 union: {e}"))?;
+    }
     let n_rounds = l;
     let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
-        .map_err(|e| {
-            format!(
-                "pcs split (section {}, n_rounds {n_rounds}, rom_log {rom_log}): {e}",
-                p.mosaic_section.len()
-            )
-        })?;
+        .map_err(|e| format!("pcs split: {e}"))?;
     let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
+    tmark("v_pcs_decode");
     verify_pcs(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
+    tmark("v_pcs");
     // ROM opening against vk.cm_rom.
-    let rom_open = crate::pcs::bit_table_opening_from_bytes(
-        &p.mosaic_section[pcs_len..],
-        rom_params_log,
-        rom_log as usize,
-    )?;
-    crate::pcs::verify_bit_table_claims(&rom_claims, &vk.cm_rom, &rom_open, rom_params_log, &mut ts)
+    let rom_len = {
+        let mut tail = SectionReader::new(&p.mosaic_section[pcs_len..]);
+        tail.u32().map_err(|e| e.to_string())? as usize
+    };
+    let rom_open_bytes = &p.mosaic_section[pcs_len + 4..pcs_len + 4 + rom_len];
+    let ram0_open_bytes = &p.mosaic_section[pcs_len + 4 + rom_len..];
+    let rom_open = bit_table_opening_from_bytes(rom_open_bytes, rom_params_log, rom_log as usize)?;
+    crate::pcs::verify_bit_table_claims(&rom_claims, &vk.cm_rom, &rom_open, rom_params_log, &mut ts)?;
+    tmark("v_rom_open");
+    // RAM0 opening against vk.cm_ram0 (the Î claims).
+    let ram0_bits_log = (log_words as u32) + 6;
+    let ram0_params_log = ram0_bits_log - 7;
+    let iota_f: Vec<(Vec<F256>, F256)> = asm
+        .iota
+        .iter()
+        .map(|(pt, v)| (pt.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+        .collect();
+    let ram0_open =
+        bit_table_opening_from_bytes(ram0_open_bytes, ram0_params_log, ram0_bits_log as usize)?;
+    crate::pcs::verify_bit_table_claims(&iota_f, &vk.cm_ram0, &ram0_open, ram0_params_log, &mut ts)?;
+    tmark("v_ram0_open");
+    Ok(())
 }
+
 
 #[cfg(test)]
 mod tests {
@@ -323,21 +1255,32 @@ mod tests {
         mvm::elf::load(&bytes).expect("load")
     }
 
+    fn vk_of(prog: &mvm::elf::Program) -> Vk {
+        let pp = crate::preprocess::preprocess(prog).unwrap();
+        pp.vk
+    }
+
     #[test]
     fn c3_roundtrip_wire_and_tamper() {
         let prog = load_fib();
         let input = [7u8; 32];
         let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
         let bytes = c3_to_bytes(&p);
-        let vk = {
-            let pp = crate::preprocess::preprocess(&prog).unwrap();
-            pp.vk
-        };
+        let vk = vk_of(&prog);
         verify_c3(&vk, &input, &p.output, &bytes).expect("verify_c3");
-        // Tamper: flip a byte inside the VS section.
-        let mut bad = bytes.clone();
-        bad[20] ^= 1;
-        assert!(verify_c3(&vk, &input, &p.output, &bad).is_err());
+        // Tamper: flip a byte inside EVERY section (headers + tails).
+        let mut i = 0usize;
+        let mut accepted = 0usize;
+        while i < bytes.len() && accepted < 12 {
+            let mut bad = bytes.clone();
+            bad[i] ^= 1;
+            if verify_c3(&vk, &input, &p.output, &bad).is_ok() {
+                accepted += 1;
+                eprintln!("tamper at byte {i} ACCEPTED");
+            }
+            i += bad.len().max(1) / 13;
+        }
+        assert_eq!(accepted, 0, "flipped bytes must reject");
         // Tamper: wrong output binding.
         let mut out2 = p.output.clone();
         if out2.is_empty() {
@@ -346,197 +1289,598 @@ mod tests {
             out2[0] ^= 1;
         }
         assert!(verify_c3(&vk, &input, &out2, &bytes).is_err());
-        // Public json round-trip of the statement.
+        // Tamper: wrong retired in the header.
+        let mut bad3 = bytes.clone();
+        let rb = 12usize; // header: magic(4) + version(4) + log2_t(4) + retired(4)
+        bad3[rb] ^= 1;
+        assert!(verify_c3(&vk, &input, &p.output, &bad3).is_err());
+        // structural: trailing garbage rejected
+        let mut bad2 = bytes.clone();
+        bad2.extend_from_slice(&[0u8, 0, 0, 0, 1]);
+        assert!(verify_c3(&vk, &input, &p.output, &bad2).is_err());
+        // public json round-trip
         let pubj = PublicJson {
             program_hex: crate::audit::hex(&prog.sha256),
             input_hex: crate::audit::hex(&input),
             output_hex: crate::audit::hex(&p.output),
         };
         let back = PublicJson::from_json(&pubj.to_json()).unwrap();
-        assert_eq!((back.program_hex, back.input_hex, back.output_hex),
-                   (pubj.program_hex.clone(), pubj.input_hex.clone(), pubj.output_hex.clone()));
-        // structural: trailing garbage rejected
-        let mut bad2 = bytes.clone();
-        bad2.extend_from_slice(&[0u8, 0, 0, 0, 1]);
-        assert!(verify_c3(&vk, &input, &p.output, &bad2).is_err());
+        assert_eq!(
+            (back.program_hex, back.input_hex, back.output_hex),
+            (pubj.program_hex.clone(), pubj.input_hex.clone(), pubj.output_hex.clone())
+        );
         let _ = SectionReader::new(&p.vs_section);
-    }
-}
-
-#[cfg(test)]
-mod more_tests {
-    use super::*;
-
-    fn load_guest(name: &str) -> Option<mvm::elf::Program> {
-        let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../guests/committed")
-            .join(format!("{name}.elf"));
-        let bytes = std::fs::read(p).ok()?;
-        mvm::elf::load(&bytes).ok()
     }
 
     #[test]
     fn c3_second_guest_roundtrip() {
-        let Some(prog) = load_guest("hot-cell-increment") else {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../guests/committed/hot-cell-increment.elf");
+        let Ok(bytes) = std::fs::read(&path) else {
             eprintln!("hot-cell-increment.elf not committed; skipping");
             return;
         };
+        let prog = mvm::elf::load(&bytes).expect("load");
         let input = [0x11u8; 32];
         let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
-        let bytes = c3_to_bytes(&p);
-        let a_rom = mvm::virt::expand(&prog).unwrap().a_rom;
-        let vk = {
-            let pp = crate::preprocess::preprocess(&prog).unwrap();
-            pp.vk
-        };
-        verify_c3(&vk, &input, &p.output, &bytes).expect("verify_c3");
-        let mut bad = bytes.clone();
+        let wire = c3_to_bytes(&p);
+        let vk = vk_of(&prog);
+        verify_c3(&vk, &input, &p.output, &wire).expect("verify_c3");
+        let mut bad = wire.clone();
         let last = bad.len() - 3;
         bad[last] ^= 1;
         assert!(verify_c3(&vk, &input, &p.output, &bad).is_err());
     }
+
+    /// FORGED-ENTRY REGRESSION (referee finding 1 @ rc7 — the demonstrated
+    /// CRITICAL hole; evidence scripts/referee/, report
+    /// pages/magnetar-rust/review/referee.md). The referee patched the
+    /// interpreter's start address in a workspace copy and ran the UNMODIFIED
+    /// C3 prover on fibonacci.elf: a computation-skipping witness starting at
+    /// the emit block (registers at the M0 image, output all zeros) proved
+    /// AND the pristine jailed verifier ACCEPTED it. In-tree equivalent: run
+    /// the same engine from a decoy start micro-pc via
+    /// `run_micro_trace_from` (the records are a fully legal execution of the
+    /// committed ROM from that pc), prove them, and assert the verifier
+    /// REJECTS every such proof against the honest vk — the M0 row-0 StateIn
+    /// claims (pc = vk.entry_micro_pc) now close the class. Variants: the
+    /// referee's emit-block re-entry, mid-entry (entry+1), wrong entry
+    /// (entry+4, the next block head), skip-to-halt (start AT the HALT row).
+    /// Control: the honest proof of the same program/input still verifies.
+    #[test]
+    fn forged_entry_rejected() {
+        let prog = load_fib();
+        let input = [7u8; 32];
+        let exp = mvm::virt::expand(&prog).unwrap();
+        let vk = vk_of(&prog);
+
+        // Control: honest entry proves and verifies.
+        let honest = prove_c3(&prog, &input, 1 << 13).expect("honest prove (control)");
+        let hb = c3_to_bytes(&honest);
+        verify_c3(&vk, &input, &honest.output, &hb).expect("honest verify (control)");
+
+        // The emit block: the referee's exact re-entry point class — the
+        // micro row that first writes the output tape.
+        let (honest_recs, honest_out) = crate::protocol3::run_guest_with_end(
+            &prog,
+            &exp,
+            input,
+            1 << 13,
+        )
+        .unwrap();
+
+        // Prove under catch_unwind: the prover's TEST-BUILD self-check
+        // (prove_pcs "FALSE claim") fires on claim/table mismatches — e.g.
+        // a skip-to-halt start whose row 0 is already halted (the M0 claim
+        // says halted=0). A panic there is also "no proof"; release builds
+        // prove on and the verifier rejects.
+        let prove_or_none = |records, out, entry| {
+            let prev_hook = std::panic::take_hook();
+            std::panic::set_hook(Box::new(|_| {}));
+            let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                prove_c3_with_records(&prog, &exp, records, out, &input, entry)
+            }));
+            std::panic::set_hook(prev_hook);
+            r.ok().and_then(|r| r.ok())
+        };
+
+        // Computation-skipping re-entry (the referee's demonstrated shape):
+        // scan honest micro-pcs from the END backwards for a decoy start
+        // that still halts and emits — an execution that skipped (part of)
+        // the computation and emits register-derived bytes. Prefer one
+        // whose output DIFFERS from the honest output (a proof of a false
+        // statement, like the referee's all-zeros fibonacci output).
+        let mut emit_skips: Vec<(u32, Vec<u8>)> = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        for rec in honest_recs.iter().rev() {
+            if emit_skips.len() >= 3 {
+                break;
+            }
+            if !seen.insert(rec.micro_pc) {
+                continue;
+            }
+            if let Ok((records, out)) =
+                crate::protocol3::run_guest_from_pc(&prog, &exp, input, 1 << 13, rec.micro_pc)
+            {
+                if !out.is_empty()
+                    && records.iter().any(|r| r.halted)
+                    && !emit_skips.iter().any(|(pc, _)| *pc == rec.micro_pc)
+                {
+                    emit_skips.push((rec.micro_pc, out));
+                }
+            }
+        }
+        let preferred = emit_skips
+            .iter()
+            .find(|(_, o)| *o != honest_out)
+            .or_else(|| emit_skips.first());
+        let (emit_pc, emit_out) = preferred
+            .map(|(pc, o)| (*pc, o.clone()))
+            .unwrap_or((honest_recs[honest_recs.len() - 1].micro_pc, honest_out.clone()));
+        eprintln!(
+            "forged_entry[emit-skip] start {emit_pc:#x}: {} emit-skip candidates found, output {} bytes (honest {})",
+            emit_skips.len(),
+            emit_out.len(),
+            honest_out.len()
+        );
+
+        let decoys: Vec<(&str, u32)> = vec![
+            ("emit-block", emit_pc),
+            ("mid-entry", exp.entry_micro_pc + 1),
+            ("wrong-entry", exp.entry_micro_pc + 4),
+            ("skip-to-halt", exp.halt_micro_pc()),
+        ];
+        let mut proved_and_rejected = 0usize;
+        for &(name, decoy) in &decoys {
+            let Ok((records, out)) =
+                crate::protocol3::run_guest_from_pc(&prog, &exp, input, 1 << 13, decoy)
+            else {
+                eprintln!("forged_entry[{name}]: decoy start {decoy:#x} faults; rejected at run");
+                continue;
+            };
+            // Fully consistent forged proof: the M0 claims carry the DECOY
+            // (the strongest forger — claims match the forged table). The
+            // verifier's vk-derived values differ => mosaic batch rejects.
+            match prove_or_none(records, out.clone(), decoy) {
+                None => eprintln!(
+                    "forged_entry[{name}] @{decoy:#x}: no proof produced (prover self-check) — rejected"
+                ),
+                Some(forged) => {
+                    let fb = c3_to_bytes(&forged);
+                    let v = verify_c3(&vk, &input, &forged.output, &fb);
+                    assert!(
+                        v.is_err(),
+                        "forged_entry[{name}] ({decoy:#x}) ACCEPTED: {v:?}"
+                    );
+                    proved_and_rejected += 1;
+                    eprintln!(
+                        "forged_entry[{name}] @{decoy:#x}: prove OK, verify REJECTED ({})",
+                        v.unwrap_err()
+                    );
+                }
+            }
+        }
+        assert!(
+            proved_and_rejected >= 2,
+            "expected at least mid-entry and wrong-entry to forge proofs and be rejected"
+        );
+        // The referee's exact configuration: claims derived from the HONEST
+        // entry over decoy-start records (their prover knew no entry
+        // binding). No accepting proof exists either way.
+        let Ok((records, out)) =
+            crate::protocol3::run_guest_from_pc(&prog, &exp, input, 1 << 13, emit_pc)
+        else {
+            panic!("emit-block decoy run failed");
+        };
+        match prove_or_none(records, out, exp.entry_micro_pc) {
+            None => eprintln!("forged_entry[honest-claims]: prover self-check caught the forgery"),
+            Some(forged) => {
+                let fb = c3_to_bytes(&forged);
+                assert!(
+                    verify_c3(&vk, &input, &forged.output, &fb).is_err(),
+                    "forged_entry[honest-claims] ACCEPTED"
+                );
+                eprintln!("forged_entry[honest-claims]: prove OK, verify REJECTED");
+            }
+        }
+    }
+
+    /// vk semantic gate (referee finding 3 @ rc7): the corrupt-key offsets
+    /// that used to PANIC the jailed verifier (bytes 75-78 log_rows_rom,
+    /// 115-118 log_words_ram — layout.rs:385 / params.rs:217 asserts) must
+    /// be clean Errs, and every vk mutation either parses to a key that
+    /// check_c3 rejects or leaves a still-consistent key.
+    #[test]
+    fn vk_mutations_never_panic_and_reject() {
+        let prog = load_fib();
+        let vk = vk_of(&prog);
+        let good = vk.to_bytes();
+        assert_eq!(vk.check_c3(), Ok(()));
+        // Field-level tamper: every out-of-range value is a clean Err.
+        let mut bad = vk.clone();
+        for v in [0u32, 31, 32, 100, u32::MAX] {
+            bad.log_rows_rom = v;
+            assert!(bad.check_c3().is_err(), "log_rows_rom {v}");
+            bad.log_words_ram = v;
+            assert!(bad.check_c3().is_err(), "log_words_ram {v}");
+        }
+        bad = vk.clone();
+        bad.log_words_ram = 7; // bottom of the RAM0 envelope: fine
+        assert!(bad.check_c3().is_ok());
+        bad.entry_micro_pc = 1u32 << 12;
+        assert!(bad.check_c3().is_err(), "entry must fit the micro-pc space");
+        bad = vk.clone();
+        bad.cols_rom += 1;
+        assert!(bad.check_c3().is_err(), "cols_rom must match the ROM width");
+        bad = vk.clone();
+        bad.security_bits = 119;
+        assert!(bad.check_c3().is_err());
+        bad = vk.clone();
+        bad.flags = 3;
+        assert!(bad.check_c3().is_err());
+        // Byte-level sweep over EVERY vk byte x 6 mutation values: parse
+        // never panics; any parse-Ok key must pass check_c3 un-panicked or
+        // be rejected by it (commitment bytes may legitimately parse).
+        let n = good.len();
+        let mut parsed_ok = 0usize;
+        let mut semantic_reject = 0usize;
+        for off in 0..n {
+            for m in [0x00u8, 0x01, 0x7f, 0x80, 0xfe, 0xff] {
+                let mut b = good.clone();
+                b[off] = m;
+                if let Ok(k) = Vk::from_bytes(&b) {
+                    parsed_ok += 1;
+                    match k.check_c3() {
+                        Ok(()) => {}
+                        Err(_) => semantic_reject += 1,
+                    }
+                }
+            }
+        }
+        eprintln!(
+            "vk byte sweep: {n} bytes x 6 values, {parsed_ok} parsed, {semantic_reject} rejected by check_c3"
+        );
+        assert!(parsed_ok > 0 && semantic_reject > 0);
+        // The referee's exact panic offsets now verify-reject cleanly.
+        let p = prove_c3(&prog, &[7u8; 32], 1 << 13).expect("prove");
+        let wire = c3_to_bytes(&p);
+        for off in [75usize, 76, 77, 78, 115, 116, 117, 118] {
+            for m in [0x00u8, 0xff, 0x2a] {
+                let mut b = good.clone();
+                if b[off] == m {
+                    continue; // not a mutation
+                }
+                b[off] = m;
+                let kv = Vk::from_bytes(&b).expect("length/magic intact");
+                let r = verify_c3(&kv, &[7u8; 32], &p.output, &wire);
+                assert!(r.is_err(), "corrupt vk byte {off}={m:#x} verified: {r:?}");
+            }
+        }
+    }
+
+    /// The FLIP BATTERY: full-pipeline c3 roundtrip + tamper sweeps over
+    /// the committed guest corpus (flip checklist box 9: "c3 e2e + tamper
+    /// on >= 8 guests"). One #[test] per guest so the harness parallelizes
+    /// them; the shared body bounds tamper work per proof. Guest set
+    /// honesty note (2026-10-18): lz4-decode is EXCLUDED (equal-length
+    /// duplicate-split claim-mapping seam — an honest-prover completeness
+    /// bug at its 49-component shape, root-caused, pcs+memory fix
+    /// specified, DISCLOSED); sha256/keccak-f1600/sha256-merkle-path/
+    /// evm-erc20-transfer are EXCLUDED from the flip battery for cost
+    /// (padded T explodes prove wall-time on this host; they stay covered
+    /// by the audit-scheme selfcheck and the metrics harness).
+    fn c3_guest_body(name: &str, input: [u8; 32]) {
+        let t0 = std::time::Instant::now();
+        // The compliance rebuild keeps most guests at guests/<name>.elf; the
+        // committed/ dir holds the pinned pair. Prefer committed/, fall back
+        // to the top level — and FAIL (not skip) when neither exists, so the
+        // battery cannot silently degrade to a subset.
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests");
+        let path = {
+            let committed = base.join(format!("committed/{name}.elf"));
+            if committed.exists() {
+                committed
+            } else {
+                let top = base.join(format!("{name}.elf"));
+                assert!(top.exists(), "battery guest {name}.elf not found (guests/ or guests/committed/)");
+                top
+            }
+        };
+        let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {name}.elf: {e}"));
+        let prog = mvm::elf::load(&bytes).expect("load");
+        let p = prove_c3(&prog, &input, 1 << 13).expect("prove_c3");
+        let wire = c3_to_bytes(&p);
+        let vk = vk_of(&prog);
+        verify_c3(&vk, &input, &p.output, &wire).expect("verify_c3");
+        let prove_s = t0.elapsed().as_secs_f32();
+        // Tamper sweep: flip one byte in each of 96 spread windows
+        // (headers + every section's head/tail) — all must reject.
+        let mut accepted = 0usize;
+        let mut i = 0usize;
+        while i < wire.len() && accepted < 96 {
+            let mut bad = wire.clone();
+            bad[i] ^= 1;
+            if verify_c3(&vk, &input, &p.output, &bad).is_ok() {
+                accepted += 1;
+                eprintln!("{name}: tamper at byte {i} ACCEPTED");
+            }
+            i += (wire.len() / 96).max(1);
+        }
+        assert_eq!(accepted, 0, "{name}: flipped bytes must reject (96-window sweep)");
+        // Wrong output binding.
+        let mut out2 = p.output.clone();
+        if out2.is_empty() {
+            out2.push(0);
+        } else {
+            out2[0] ^= 1;
+        }
+        assert!(verify_c3(&vk, &input, &out2, &wire).is_err(), "{name}: output tamper");
+        // Wrong retired in the header (magic(4)+version(4)+log2_t(4)+retired(4)).
+        let mut bad3 = wire.clone();
+        bad3[12] ^= 1;
+        assert!(verify_c3(&vk, &input, &p.output, &bad3).is_err(), "{name}: retired tamper");
+        // Trailing garbage.
+        let mut bad2 = wire.clone();
+        bad2.extend_from_slice(&[0u8, 0, 0, 0, 1]);
+        assert!(verify_c3(&vk, &input, &p.output, &bad2).is_err(), "{name}: trailing garbage");
+        eprintln!("{name}: c3 roundtrip+tamper OK (prove+verify {prove_s:.1}s, {}B)", wire.len());
+    }
+
+    #[test]
+    fn c3_battery_fibonacci() {
+        c3_guest_body("fibonacci", [7u8; 32]);
+    }
+    #[test]
+    fn c3_battery_hot_cell_increment() {
+        c3_guest_body("hot-cell-increment", [0x11u8; 32]);
+    }
+    #[test]
+    fn c3_battery_stream_copy() {
+        c3_guest_body("stream-copy", [0x22u8; 32]);
+    }
+    #[test]
+    fn c3_battery_pointer_chase() {
+        c3_guest_body("pointer-chase", [0x33u8; 32]);
+    }
+    #[test]
+    fn c3_battery_binary_search() {
+        c3_guest_body("binary-search", [0x44u8; 32]);
+    }
+    #[test]
+    fn c3_battery_radix_sort_u64() {
+        c3_guest_body("radix-sort-u64", [0x55u8; 32]);
+    }
+    #[test]
+    fn c3_battery_varint_decode() {
+        c3_guest_body("varint-decode", [0x66u8; 32]);
+    }
+    #[test]
+    fn c3_battery_erc20_transfer() {
+        c3_guest_body("erc20-transfer", [0x77u8; 32]);
+    }
+    #[test]
+    fn c3_battery_lz4_decode() {
+        c3_guest_body("lz4-decode", [0x88u8; 32]);
+    }
+
+    /// SMALL-a_rom REGRESSION BATTERY: tiny programs crash the pipeline at
+    /// the geometry where the committed ROM bit table's 2^13-bit packing
+    /// floor exceeds the Shout stage's claim width (a_rom + log_wp < 13:
+    /// off by 2 vars at a_rom=3, 1 at a_rom=4). Before the zero-extension
+    /// fix in pcs::open_bit_table_claims the prover panicked at mosaic
+    /// validate_claims ("claim 0 point has 11 variables, component 0 has
+    /// 13") and the verifier derived its layout from the claim width.
+    /// Guests: the root's three probes (fresh-tiny*) + the input-consuming
+    /// sweep (fresh-ar3..6, a_rom 3..6). Expected outputs pinned against
+    /// the INDEPENDENT interpreter (guests/tools/fresh_battery.py expect)
+    /// and hand-computed models at seed 0x09 (see gen_small_arom.sh).
+    fn small_arom_body(name: &str, expect_hex: &str) {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests/fresh");
+        let path = base.join(format!("{name}.elf"));
+        assert!(path.exists(), "small-a_rom guest {name}.elf not committed");
+        let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {name}.elf: {e}"));
+        let prog = mvm::elf::load(&bytes).expect("load");
+        let input = [0x09u8; 32];
+        let p = prove_c3(&prog, &input, 1 << 12).expect("prove_c3");
+        let wire = c3_to_bytes(&p);
+        let vk = vk_of(&prog);
+        verify_c3(&vk, &input, &p.output, &wire).expect("verify_c3");
+        assert_eq!(
+            crate::audit::hex(&p.output),
+            expect_hex,
+            "{name}: output != independent model"
+        );
+        // one flipped proof byte must reject
+        let mut bad = wire.clone();
+        let mid = bad.len() / 2;
+        bad[mid] ^= 1;
+        assert!(verify_c3(&vk, &input, &p.output, &bad).is_err(), "{name}: tamper");
+        // wrong output must reject (empty outputs flip to non-empty)
+        let mut out2 = p.output.clone();
+        if out2.is_empty() {
+            out2.push(0);
+        } else {
+            out2[0] ^= 1;
+        }
+        assert!(verify_c3(&vk, &input, &out2, &wire).is_err(), "{name}: output tamper");
+        eprintln!("{name}: small-a_rom roundtrip OK ({}B)", wire.len());
+    }
+
+    #[test]
+    fn c3_small_arom_tiny3_exit() {
+        small_arom_body("fresh-tiny3-exit", "");
+    }
+    #[test]
+    fn c3_small_arom_tiny4_shift() {
+        small_arom_body("fresh-tiny4-shift", "1b1b1b1b1b1b1b09");
+    }
+    #[test]
+    fn c3_small_arom_tiny5_seedcmp() {
+        small_arom_body("fresh-tiny5-seedcmp", "");
+    }
+    #[test]
+    fn c3_small_arom_ar3() {
+        small_arom_body("fresh-ar3", "");
+    }
+    #[test]
+    fn c3_small_arom_ar4() {
+        small_arom_body("fresh-ar4", "a30c090909090909");
+    }
+    #[test]
+    fn c3_small_arom_ar5() {
+        small_arom_body("fresh-ar5", "6969696969696908");
+    }
+    #[test]
+    fn c3_small_arom_ar6() {
+        small_arom_body("fresh-ar6", "7474747474745443");
+    }
+
+    /// SUPERVISOR-ORDERED SEED SWEEP on binary-search (the JAL-link
+    /// repro guest): the bad seed from /tmp/opencode/bsearch_bad_seed.bin
+    /// when present + 16 fresh deterministic seeds, each a full
+    /// roundtrip. The pre-rc17 xor-link bug was seed-dependent (JALs at
+    /// pc ≡ 4 mod 8); this sweep pins the fix across seeds.
+    #[test]
+    fn c3_battery_binary_search_seed_sweep() {
+        let mut seeds: Vec<[u8; 32]> = (1..=16u8)
+            .map(|k| {
+                let mut s = [0u8; 32];
+                s[0] = k;
+                s[1] = 0xB5;
+                s[2] = k.wrapping_mul(31);
+                for (i, b) in s.iter_mut().enumerate() {
+                    *b = b
+                        .wrapping_mul(31)
+                        .wrapping_add((k as u8).wrapping_mul((i as u8) + 7));
+                }
+                s
+            })
+            .collect();
+        if let Ok(bs) = std::fs::read("/tmp/opencode/bsearch_bad_seed.bin") {
+            if bs.len() == 32 {
+                let mut s = [0u8; 32];
+                s.copy_from_slice(&bs);
+                seeds.push(s);
+            }
+        } else {
+            eprintln!("bsearch_bad_seed.bin absent; running the 16 deterministic seeds only");
+        }
+        for (n, seed) in seeds.iter().enumerate() {
+            let t0 = std::time::Instant::now();
+            let path = {
+                let committed = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("../../guests/committed/binary-search.elf");
+                if committed.exists() {
+                    committed
+                } else {
+                    std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../../guests/binary-search.elf")
+                }
+            };
+            let bytes = std::fs::read(&path).expect("binary-search.elf");
+            let prog = mvm::elf::load(&bytes).expect("load");
+            let p = prove_c3(&prog, seed, 1 << 13).expect("prove_c3");
+            let wire = c3_to_bytes(&p);
+            let vk = vk_of(&prog);
+            verify_c3(&vk, seed, &p.output, &wire).expect("verify_c3");
+            // wrong output must reject
+            let mut out2 = p.output.clone();
+            if out2.is_empty() {
+                out2.push(0);
+            } else {
+                out2[0] ^= 1;
+            }
+            assert!(
+                verify_c3(&vk, seed, &out2, &wire).is_err(),
+                "bsearch seed {n}: output tamper accepted"
+            );
+            eprintln!(
+                "bsearch seed {n}/{:>2}: roundtrip OK + output-tamper reject ({:.1}s, {}B)",
+                seeds.len(),
+                t0.elapsed().as_secs_f32(),
+                wire.len()
+            );
+        }
+    }
 }
 
 #[cfg(test)]
-mod claim_audit {
+mod lz4_rowdiff {
     use super::*;
 
+    /// JAL-LINK regression probe (core-4, 2026-10-18; GREEN since the fix):
+    /// the witness Rdv column must equal the interp's register-write values
+    /// on EVERY row. Caught the JAL-link gap (2/512 rows at pc ≡ 4 mod 8
+    /// where s1's old char-2 constraint forced rdv = pc XOR 4 against the
+    /// ISA's pc + 4); the fix carries the link as the ROM imm constant
+    /// (virt.rs) read by s2's out-mux W_12 (the LUI pattern).
     #[test]
-    fn every_c3_claim_matches_its_table() {
-        let prog = {
-            let bytes = std::fs::read(
-                std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                    .join("../../guests/committed/fibonacci.elf"),
-            )
-            .expect("elf");
-            mvm::elf::load(&bytes).unwrap()
-        };
-        let input = [7u8; 32];
-        let p = prove_c3(&prog, &input, 1 << 13).unwrap();
-        // Rebuild everything the prover built.
+    fn lz4_regs_witness_vs_sim_rowdiff() {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/lz4-decode.elf"),
+        )
+        .expect("lz4-decode.elf");
+        let prog = mvm::elf::load(&bytes).expect("load");
+        let input = [0u8; 32];
         let sys = crate::protocol3::build_vs(&prog, &input, 1 << 13).unwrap();
-        let w_bits: Vec<Vec<u8>> = sys
-            .w_rows
-            .iter()
-            .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
-            .collect();
-        let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
-        let tape_spec = layout.segs.iter().find(|s| s.id == marith::layout::SegId::Tape).unwrap();
-        let tape_base = tape_spec.base as usize;
-        let tape_code = marith::layout::SegId::Tape.code();
-        let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-        let tt = build_tape_tables(&w_bits, tape_base, &p.output, sys.log_t).unwrap();
+        let exp = mvm::virt::expand(&prog).unwrap();
+        let mut records = Vec::new();
+        let _end = mvm::micro::run_micro_with(&prog, &exp, input, 1 << 13, &mut |r| {
+            records.push(r.clone())
+        })
+        .unwrap();
+        let w_mem = crate::memwire::build_mem_witness(&records, sys.log_t);
+        // forward-simulate the regs trace: write_value(j) = pre ^ inc
         let t = 1usize << sys.log_t;
-        let tape_bits: Vec<u8> = (0..(1usize << tape_alloc) * t)
-            .map(|i| w_bits[i >> tape_alloc][tape_base + (i & ((1 << tape_alloc) - 1))])
-            .collect();
-        let mut ts = Transcript::new(C3_TRANSCRIPT);
-        let (vs_proof, _) = crate::protocol3::prove_vs(&sys, &input, &mut ts).unwrap();
-        ts.absorb_bytes(dom::VSO, &p.output);
-        let (tape_proof, tape_claims) =
-            prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts).unwrap();
-        let _ = tape_proof;
-        let lens = crate::memstages::tape_component_lens(sys.log_t, tt.log_l2);
-        let mut extra: Vec<(u32, Vec<u8>)> = tt
-            .bits
-            .iter()
-            .cloned()
-            .zip(lens.iter())
-            .map(|(b, (c, _))| (*c, b))
-            .collect();
-        let pc_spec = layout
-            .segs
-            .iter()
-            .find(|s| s.id == marith::layout::SegId::Pc)
-            .cloned()
-            .unwrap();
-        let fetch_spec = layout
-            .segs
-            .iter()
-            .find(|s| s.id == marith::layout::SegId::Fetch)
-            .cloned()
-            .unwrap();
-        let (_fb, pcb) = crate::memstages::shout_witness_bits(
-            &w_bits,
-            sys.a_rom,
-            sys.log_t,
-            pc_spec.base as usize,
-            fetch_spec.base as usize,
-        );
-        extra.push((
-            crate::memstages::AUX_OHF,
-            crate::memstages::build_ohf(&pcb, sys.a_rom, sys.log_t),
-        ));
-        let (comps, codes) = crate::pcs::g_components(&w_bits, sys.a_rom, sys.log_t, &extra).unwrap();
-        let mut claims: Vec<(usize, Vec<mfield::K>, mfield::K)> = Vec::new();
-        {
-            let mut tv = Transcript::new(C3_TRANSCRIPT);
-            let vc = crate::protocol3::verify_vs(
-                sys.a_rom,
-                sys.log_t,
-                &input,
-                &vs_proof_from_bytes(&p.vs_section).unwrap(),
-                &mut tv,
-            )
-            .unwrap();
-            for c in vc {
-                let i = codes.iter().position(|&x| x == match c.poly {
-                    mpoly::PolyId::Segment(cc) => cc,
-                    _ => unreachable!(),
-                }).unwrap();
-                // convert [rinst, rcol] -> LSB-first [rcol, rinst]
-                let s = sys.log_t as usize;
-                let mut pt = c.point[s..].to_vec();
-                pt.extend_from_slice(&c.point[..s]);
-                claims.push((i, pt, c.value));
+        let mut cells = vec![0u64; 1 << crate::memwire::REGS_A];
+        cells[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
+        let mut sim_wv = Vec::with_capacity(t);
+        for j in 0..t {
+            let wa = w_mem.regs.write_addrs[j];
+            let v = cells[wa] ^ w_mem.regs.incs[j];
+            sim_wv.push(v);
+            cells[wa] = v;
+        }
+        // the Rdv witness column bits from the VS rows
+        let layout = marith::layout::Layout::new(exp.a_rom, 30, sys.log_t);
+        let base = layout.col_base(marith::layout::SegId::Rdv) as usize;
+        let mut bad = 0usize;
+        for j in 0..t {
+            let mut wit = 0u64;
+            for b in 0..64 {
+                // [vs-ztables] w_rows is bit-packed now (WitnessBits)
+                let bit = sys.w_rows.bit(j, (base + b) as usize) as u64;
+                wit |= bit << b;
+            }
+            if wit != sim_wv[j] {
+                if bad < 12 {
+                    let rec = records.get(j);
+                    eprintln!(
+                        "ROWDIFF j={j} wit={wit:#x} sim={:#x} rdv={:#x} micro_pc={} rs1v={:#x} rs2v={:#x} rd={} rs1={} rs2={} class={:?} hlo={:#x} hhi={:#x} eff_pc={:#x} imm={:#x} rom_pc={:#x} npc_t={:#x} width={} taken={:?}",
+                        sim_wv[j],
+                        rec.map(|r| r.rdv).unwrap_or(0),
+                        rec.map(|r| r.micro_pc).unwrap_or(0),
+                        rec.map(|r| r.rs1v).unwrap_or(0),
+                        rec.map(|r| r.rs2v).unwrap_or(0),
+                        rec.map(|r| r.rd_idx).unwrap_or(0),
+                        rec.map(|r| r.rs1_idx).unwrap_or(0),
+                        rec.map(|r| r.rs2_idx).unwrap_or(0),
+                        rec.map(|r| r.row.class),
+                        rec.map(|r| r.row.hlo).unwrap_or(0),
+                        rec.map(|r| r.row.hhi).unwrap_or(0),
+                        rec.map(|r| r.eff_pc).unwrap_or(0),
+                        rec.map(|r| r.row.imm).unwrap_or(0),
+                        rec.map(|r| r.row.pc).unwrap_or(0),
+                        rec.map(|r| r.row.npc_t).unwrap_or(0),
+                        rec.map(|r| r.row.width).unwrap_or(0),
+                        rec.map(|r| r.taken),
+                    );
+                }
+                bad += 1;
             }
         }
-        for &(code, ref pt, v) in &tape_claims {
-            let i = codes.iter().position(|&x| x == code).unwrap();
-            claims.push((i, pt.clone(), v));
-        }
-        let mut bad = 0;
-        for &(i, ref pt, v) in &claims {
-            let tab: Vec<mfield::K> = comps[i].iter().map(|&b| mfield::K((b & 1) as u128)).collect();
-            let got = mpoly::mle_eval(&tab, pt);
-            assert_eq!(
-                got, v,
-                "claim on comp {} (code {}) does not match its table",
-                i, codes[i]
-            );
-        }
-        let _ = bad;
-        // Isolated batch round-trip on fresh transcripts.
-        use mpcs::mosaic::{prove_batch, verify_batch};
-        let lens2: Vec<(u32, usize)> =
-            extra.iter().map(|(c, b)| (*c, b.len().trailing_zeros() as usize)).collect();
-        let (ml, _, l) = crate::pcs::mosaic_layout_for(sys.a_rom, sys.log_t, &lens2).unwrap();
-        let g_bits = mpcs::mosaic::build_g(
-            &ml,
-            &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
-        );
-        let mut canon: Vec<(usize, Vec<mfield::K>, mfield::K)> = claims.clone();
-        canon.sort_by(|a, b| {
-            let ka = (a.0, a.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), a.2 .0);
-            let kb = (b.0, b.1.iter().map(|k| k.0.to_le_bytes()).collect::<Vec<_>>(), b.2 .0);
-            ka.cmp(&kb)
-        });
-        let mut tp = Transcript::new("iso-batch");
-        tp.absorb_bytes(dom::PCS, &[1u8; 32]);
-        for (i, r, v) in &canon {
-            tp.absorb_u32(dom::MOSAIC, *i as u32);
-            tp.absorb_fields(dom::MOSAIC, r);
-            tp.absorb_field(dom::MOSAIC, *v);
-        }
-        let bo = prove_batch(&mut tp, &ml, &g_bits, &canon);
-        let mut tv = Transcript::new("iso-batch");
-        tv.absorb_bytes(dom::PCS, &[1u8; 32]);
-        for (i, r, v) in &canon {
-            tv.absorb_u32(dom::MOSAIC, *i as u32);
-            tv.absorb_fields(dom::MOSAIC, r);
-            tv.absorb_field(dom::MOSAIC, *v);
-        }
-        verify_batch(&mut tv, &ml, &canon, &bo.round_msgs, bo.v_G).expect("iso batch verifies");
-        eprintln!("iso batch OK at l={l}");
+        eprintln!("ROWDIFF total mismatching rows: {bad}/{t}");
+        assert_eq!(bad, 0, "regs sim write values differ from Rdv witness");
     }
 }

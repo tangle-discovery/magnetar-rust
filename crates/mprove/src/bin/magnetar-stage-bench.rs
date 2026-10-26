@@ -1,0 +1,137 @@
+//! stage-bench — timing breakdown of the Construction 3 stages that RUN
+//! TODAY (core lead; part of the metrics harness surface).
+//!
+//! Measures, per guest and per trace length, the wall time of:
+//!   build_vs   — micro-execution + marith trace + dual R1CS build
+//!   prove_vs   — Virtual Spartan (F256 challenges) + claim extraction
+//!   prove_tape — TwistTape stage (output binding)
+//!   prove_shout— BinaryShout fetch/one-hot stage
+//! The MosaicPCS stage is NOT measured end-to-end here: it is blocked at
+//! the documented claim_to_k seam until the pcs F256 sweep lands
+//! (mprove/src/pcs.rs). When it lands, extend this bench with prove_pcs.
+//!
+//! Run: stage-bench <elf> [log2_cycles ...]   (defaults: 12 13 14 15 16)
+
+use std::time::Instant;
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() < 2 {
+        eprintln!("usage: stage-bench <elf> [log2_cycles ...]");
+        std::process::exit(2);
+    }
+    let bytes = std::fs::read(&args[1]).expect("read elf");
+    let logs: Vec<u32> = args[2..]
+        .iter()
+        .map(|s| s.parse().expect("log2"))
+        .collect();
+    let logs = if logs.is_empty() { vec![12, 13, 14, 15, 16] } else { logs };
+    let input = [0u8; 32];
+    let prog = mvm::elf::load(&bytes).expect("load elf");
+    let exp = mvm::virt::expand(&prog).expect("expand");
+
+    println!("stage\tguest\tlog2_T\tms\tretired");
+    for log in logs {
+        let budget = 1u64 << log;
+        let t0 = Instant::now();
+        let sys = match mprove::protocol3::build_vs(&prog, &input, budget) {
+            Ok(s) => s,
+            Err(e) => {
+                println!("build_vs\t{}\t{}\tERR\t{}", args[1], log, e);
+                continue;
+            }
+        };
+        let t1 = Instant::now();
+        let mut ts = mhash::transcript::Transcript::new("stage-bench");
+        let (_vs_proof, _) = match mprove::protocol3::prove_vs(&sys, &input, &mut ts) {
+            Ok(p) => p,
+            Err(e) => {
+                println!("prove_vs\t{}\t{}\tERR\t{}", args[1], log, e);
+                continue;
+            }
+        };
+        let t2 = Instant::now();
+        let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+        let tape_spec = layout
+            .segs
+            .iter()
+            .find(|s| s.id == marith::layout::SegId::Tape)
+            .cloned()
+            .unwrap();
+        let tape_base = tape_spec.base as usize;
+        let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
+        let out = match mvm::micro::run_micro(&prog, &exp, input, budget) {
+            Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
+            _ => Vec::new(),
+        };
+        let tt = match mprove::memstages::build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t) {
+            Ok(t) => t,
+            Err(e) => {
+                println!("tape\t{}\t{}\tERR\t{}", args[1], log, e);
+                continue;
+            }
+        };
+        let mut tape_tab = msumcheck::BitTab::zeroed((1usize << tape_alloc) * (1usize << sys.log_t));
+        for i in 0..tape_tab.bits {
+            if sys.w_rows.bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))) & 1 == 1 {
+                tape_tab.set_bit(i);
+            }
+        }
+        let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
+        let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
+        let (_tape_proof, _claims) = mprove::memstages::prove_tape(
+            &tt,
+            marith::layout::SegId::Tape.code(),
+            tape_alloc,
+            &tape_bits,
+            &mut ts2,
+        )
+        .expect("prove_tape");
+        let t3 = Instant::now();
+        let pc_spec = layout
+            .segs
+            .iter()
+            .find(|s| s.id == marith::layout::SegId::Pc)
+            .cloned()
+            .unwrap();
+        let fetch_spec = layout
+            .segs
+            .iter()
+            .find(|s| s.id == marith::layout::SegId::Fetch)
+            .cloned()
+            .unwrap();
+        let (fb, pcb) = mprove::memstages::shout_witness_bits(
+            &sys.w_rows,
+            sys.a_rom,
+            sys.log_t,
+            pc_spec.base as usize,
+            fetch_spec.base as usize,
+        );
+        let ohf_sup = mprove::memstages::build_ohf_support(&pcb, sys.a_rom, sys.log_t);
+        let rom = mvm::rom::Rom::build(&exp);
+        let rom_bits = mprove::memstages::rom_bit_table(&rom);
+        let width = mvm::rom::RomRow::width_bits(sys.a_rom) as u32;
+        let st = mprove::memstages::ShoutStage::new(sys.log_t, sys.a_rom, width);
+        let mut ts3 = mhash::transcript::Transcript::new("stage-bench");
+        let (_shout_proof, _sc, _rc) = mprove::memstages::prove_shout(
+            &st,
+            &fb,
+            &pcb,
+            &ohf_sup,
+            &rom_bits,
+            marith::layout::SegId::Fetch.code(),
+            fetch_spec.alloc.trailing_zeros() as usize,
+            marith::layout::SegId::Pc.code(),
+            pc_spec.alloc.trailing_zeros() as usize,
+            &mut ts3,
+        )
+        .expect("prove_shout");
+        let t4 = Instant::now();
+        let t = 1u64 << sys.log_t;
+        println!("build_vs\t{}\t{}\t{}\t{}", args[1], log, (t1 - t0).as_millis(), t);
+        println!("prove_vs\t{}\t{}\t{}\t{}", args[1], log, (t2 - t1).as_millis(), t);
+        println!("prove_tape\t{}\t{}\t{}\t{}", args[1], log, (t3 - t2).as_millis(), t);
+        println!("prove_shout\t{}\t{}\t{}\t{}", args[1], log, (t4 - t3).as_millis(), t);
+    }
+}
+
