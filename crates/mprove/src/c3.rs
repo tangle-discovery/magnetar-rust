@@ -463,7 +463,8 @@ pub fn prove_c3_with_records(
             // nonzero (checked below).
             if base == 0 && bytes.iter().any(|&b| b != 0) {
                 return Err(
-                    "nonzero initial data at address 0..8 occupies RAM cell 0, the \
+                    "nonzero initial bytes at address 0..8 (data or, since the \
+                     X-image fix, code at vaddr 0) occupy RAM cell 0, the \
                      memory model's default port on non-memory rows (unprovable)"
                         .into(),
                 );

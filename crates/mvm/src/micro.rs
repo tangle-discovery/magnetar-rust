@@ -104,7 +104,8 @@ pub enum MicroEnd {
 }
 
 /// Writable sparse DMEM: overlay over the initial dsegs image (zero fill
-/// elsewhere; loads NEVER see IMEM bytes — matches `elf.rs`).
+/// elsewhere; loads inside X ranges read the segment's initial bytes —
+/// matches `elf.rs`).
 struct Mem<'a> {
     prog: &'a Program,
     dirty: BTreeMap<u32, u8>,

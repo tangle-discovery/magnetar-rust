@@ -11,9 +11,12 @@
 //!   wraps; conforming programs never rely on it).
 //! - Stores fault with `StoreToImem` if ANY byte of `[addr, addr+width)`
 //!   intersects a PF_X range. Check order: alignment first, then IMEM.
-//! - Harvard memory: loads read the data image (dsegs) with zero fill for
-//!   every byte below 2^32, INCLUDING at X-range addresses — data reads
-//!   never see IMEM bytes. Stores outside loaded dsegs write into a sparse
+//! - Harvard memory: loads read the data image (dsegs, which now seeds
+//!   from every PT_LOAD — PF_X contents included) with zero fill for
+//!   every byte below 2^32: a load whose address lands inside a PF_X
+//!   range reads that segment's INITIAL bytes (the ABI seeds data memory
+//!   with "the segment contents"; immutability applies to stores only).
+//!   Stores outside loaded dsegs write into a sparse
 //!   zero-initialized shadow (the whole space is RAM, "zero-init").
 //! - W-suffix ops compute in u32 and SIGN-extend to 64. SRA/SLTI/BLT signed.
 //!   Register-form shifts use `shamt & 63` (W-forms `& 31`).
