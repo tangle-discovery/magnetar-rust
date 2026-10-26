@@ -97,16 +97,15 @@ EOF
   echo "=== prove $GUEST e$K (waiting for quiet first)"
   wait_quiet "prove e$K" || true
   : > "$OUT/logs/$GUEST.e$K.prove.log"
-  MAGNETAR_TIMING=1 MAGNETAR_VSR=1 MAGNETAR_ROUND_TIMING=1 \
-# MOSAIC_DEBUG_LVL=off (default — the HONEST A/B mode): the prove env does
-# NOT set MAGNETAR_MOSAIC_DEBUG at all. On base-class code without commit
-# c839df5's gating, =1 additionally runs the heavy DUP-DIAG/STAGECLAIMVAL
-# MLE scans inside pcs:build_g (~200-390 s at e16) and BIASES any A/B
-# against that side. Set MOSAIC_DEBUG_LVL=1 only for geometry-only runs.
-MDL="${MOSAIC_DEBUG_LVL:-off}"
-MDENV=()
-if [ "$MDL" != "off" ]; then MDENV=("MAGNETAR_MOSAIC_DEBUG=$MDL"); fi
-  MAGNETAR_RSS=1 \
+  # MOSAIC_DEBUG_LVL=off (default — the HONEST A/B mode): the prove env does
+  # NOT set MAGNETAR_MOSAIC_DEBUG at all. On base-class code without commit
+  # c839df5's gating, =1 additionally runs the heavy DUP-DIAG/STAGECLAIMVAL
+  # MLE scans inside pcs:build_g (~200-390 s at e16) and BIASES any A/B
+  # against that side. Set MOSAIC_DEBUG_LVL=1 only for geometry-only runs.
+  MDL="${MOSAIC_DEBUG_LVL:-off}"
+  MDENV=()
+  if [ "$MDL" != "off" ]; then MDENV=("MAGNETAR_MOSAIC_DEBUG=$MDL"); fi
+  MAGNETAR_TIMING=1 MAGNETAR_VSR=1 MAGNETAR_ROUND_TIMING=1 MAGNETAR_RSS=1 \
   "${MDENV[@]}" \
   runstat "$BIN/magnetar-prove" --program "$ELF" --input "$RD/seed.bin" \
       --cycles "$((1 << K))" --proof "$RD/proof.bin" --public "$RD/public.json" \
