@@ -14,7 +14,7 @@
 # selfcheck. Any failure prints W1AB-FAIL and exits 1.
 set -u
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || { echo "W1AB-FAIL: no repo root" >&2; exit 1; }
-BASE_SHA="${BASE_SHA:-ec55dbe}"
+BASE_SHA="${BASE_SHA:-d8fce12}"
 STAGES="16 18"
 WT=/tmp/w1-base-wt
 
