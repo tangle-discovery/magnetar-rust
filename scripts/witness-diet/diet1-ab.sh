@@ -24,9 +24,14 @@ echo "== build HEAD (isolated target dir)"
     >"$LOGS/ab-head-build.log" 2>&1 ) || { echo "DIET1-AB FAIL head build" >&2; exit 1; }
 
 echo "== fetch + build BASE $BASE_SHA (isolated target dir + worktree)"
-git -C "$ROOT" fetch origin "$BASE_SHA" --depth 1 >"$LOGS/ab-base-fetch.log" 2>&1 || \
-  git -C "$ROOT" fetch origin runs/magnetar-rust-20261022a/main >>"$LOGS/ab-base-fetch.log" 2>&1 || true
-git -C "$ROOT" worktree add "$W/base" "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 || {
+git -C "$ROOT" fetch origin runs/magnetar-rust-20261022a/main >"$LOGS/ab-base-fetch.log" 2>&1 || true
+if ! git -C "$ROOT" cat-file -e "$BASE_SHA" 2>/dev/null; then
+  echo "base sha $BASE_SHA not present after fetch; origins:" >&2
+  git -C "$ROOT" log --oneline -3 origin/runs/magnetar-rust-20261022a/main >&2 || true
+  echo "DIET1-AB FAIL base sha missing" >&2; exit 1
+fi
+git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 || {
+  echo "worktree add failed:" >&2; tail -5 "$LOGS/ab-base-fetch.log" >&2
   echo "DIET1-AB FAIL base worktree" >&2; exit 1; }
 ( cd "$W/base" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$W/base-target" \
     cargo build --release --offline --locked >"$LOGS/ab-base-build.log" 2>&1 ) || {
