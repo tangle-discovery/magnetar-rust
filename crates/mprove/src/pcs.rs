@@ -269,7 +269,7 @@ pub fn staged_g_build(
     blocks.sort_unstable();
     let total_words = 1usize << (l - 7);
     let mut g: Vec<K> = Vec::with_capacity(total_words);
-    let mut slots: Vec<Option<ExtraTab>> = extra.into_iter().map(Some).collect();
+    let mut slots: Vec<Option<ExtraTab>> = extra.into_iter().map(|(_, t)| Some(t)).collect();
     // set-only bit write, LSB-first within the word (same as build_g_direct)
     let mut set = |g: &mut [K], i: usize| {
         g[i >> 7].0 |= 1u128 << (i & 127);
@@ -295,7 +295,7 @@ pub fn staged_g_build(
                 }
             }
         } else {
-            let (_, tab) = slots[comp - scs.len()]
+            let tab = slots[comp - scs.len()]
                 .take()
                 .expect("each extra block placed exactly once");
             match tab {
