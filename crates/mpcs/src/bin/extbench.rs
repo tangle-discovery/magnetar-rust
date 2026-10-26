@@ -87,7 +87,7 @@ fn simd_probe() {
             use std::arch::x86_64::*;
             let a = _mm_set_epi64x(
                 0x0123_4567_89ab_cdefi64,
-                0xfedc_ba98_7654_3210i64,
+                0xfedc_ba98_7654_3210u64 as i64,
             );
             let mut b = _mm_set_epi64x(
                 0x1357_9bdf_2468_ace0i64,
