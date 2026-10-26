@@ -346,6 +346,7 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
         let cpu0 = cpu_seconds();
         let t0 = Instant::now();
         let n_waves = n_cols / wave;
+        let tsrc = &t_src[..];
         for wv in 0..n_waves {
             let car = &mut carousel;
             let scr = &mut scratch;
@@ -354,7 +355,7 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
                     let c = wv * wave + off;
                     scope.spawn(move || {
                         for (r, dst) in sv.0.iter_mut().enumerate() {
-                            *dst = t_src[r * n_cols + c];
+                            *dst = tsrc[r * n_cols + c];
                         }
                         rs_extend_rate_into_par(
                             &sv.0,
