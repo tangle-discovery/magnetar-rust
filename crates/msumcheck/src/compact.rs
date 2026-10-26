@@ -276,6 +276,75 @@ impl ByteSrc {
     }
 }
 
+/// [shout-diet] The lazy-bind byte gather: XOR of `eqk[q]` over the set
+/// bits q of the block `src[base .. base + eqk.len()]`. Same value as the
+/// per-bit `if src.bit(base|q)` loop (char-2 addition commutes; the set
+/// membership test `v[i] & 1 == 1` is `v[i]`'s low bit in both forms),
+/// but flat bytes are tested eight at a time and packed words 128 at a
+/// time, skipping the all-zero groups that dominate the sparse fetch/pc/
+/// rom bit tables (~3% density) instead of testing every bit.
+fn xor_eqk_block(src: &ByteSrc, base: usize, eqk: &[F256]) -> F256 {
+    let mut lo = 0u128;
+    let mut hi = 0u128;
+    match src {
+        ByteSrc::Flat(v) => {
+            debug_assert!(base + eqk.len() <= v.len());
+            let mut q = 0usize;
+            while q < eqk.len() {
+                let n = (eqk.len() - q).min(8);
+                let mut w = 0u64;
+                for t in 0..n {
+                    w |= (v[base + q + t] as u64) << (8 * t);
+                }
+                let set = w & 0x0101_0101_0101_0101;
+                if set != 0 {
+                    let mut m = set;
+                    while m != 0 {
+                        let byte = m.trailing_zeros() as usize / 8;
+                        let wq = q + byte;
+                        lo ^= eqk[wq].lo.0;
+                        hi ^= eqk[wq].hi.0;
+                        m &= m - 1;
+                    }
+                }
+                q += n;
+            }
+        }
+        ByteSrc::Packed(t) => {
+            debug_assert!(base + eqk.len() <= t.bits);
+            let end = base + eqk.len();
+            let mut wi = base >> 7;
+            loop {
+                let wlo = wi << 7;
+                if wlo >= end {
+                    break;
+                }
+                let mut w = t.words[wi];
+                if w != 0 {
+                    // mask to [base, end)
+                    let shift_lo = base.saturating_sub(wlo);
+                    if shift_lo > 0 {
+                        w &= !((1u128 << shift_lo) - 1);
+                    }
+                    let whi = (wlo + 128).min(end);
+                    if whi < wlo + 128 {
+                        w &= (1u128 << (whi - wlo)) - 1;
+                    }
+                    while w != 0 {
+                        let tz = w.trailing_zeros() as usize;
+                        let wq = wlo + tz - base;
+                        lo ^= eqk[wq].lo.0;
+                        hi ^= eqk[wq].hi.0;
+                        w &= w - 1;
+                    }
+                }
+                wi += 1;
+            }
+        }
+    }
+    F256 { lo: K(lo), hi: K(hi) }
+}
+
 /// Pooled mutable factor state. `sup` caches the nonzero support of the
 /// CURRENT table (own index space, ascending by index); `None` means
 /// unknown or too dense to track (never a driver candidate). The sparse
@@ -562,11 +631,21 @@ fn renumber(idx: u64, p: usize) -> u64 {
 
 /// Fold a support list over own-index bit `p` (rank in `pos`) with
 /// challenge `c`: pairs merge as `w0 + c·(w0 + w1)`; zero results drop.
-/// Output is sorted ascending by index. NOTE: renumbering (deleting bit
-/// `p`) is NOT order-preserving (`0b01 < 0b10` but renumber(0b01) >
-/// renumber(0b10) for p=1), so the merge order alone does not keep the
-/// output sorted — an explicit sort is required (binary-search lookups
-/// and the next fold's two-pointer merge both assume ascending order).
+///
+/// SORT-FREE ([shout-diet]): the output is emitted ASCENDING without a
+/// final sort. Proof: on the clear-bit-p subspace `renumber` is strictly
+/// monotonic (hi bits dominate; equal hi ⇒ compare lo), and likewise on
+/// the set-bit-p subspace; and for a clear-bit entry `a` and a set-bit
+/// entry `b`, `(a|step) < b ⟺ renumber(a) < renumber(b)` because both
+/// `a|step` and `b` live in the set-bit subspace where `renumber` is
+/// monotonic and `renumber(a) = renumber(a|step)`. The merge emits the
+/// smaller of `renumber(lidx)` / `renumber(hidx)` at each step (that is
+/// exactly what the `lidx|step` vs `hidx` comparison decides), each
+/// cursor walks its own monotone subsequence, and matched pairs emit a
+/// single entry — so the output is globally ascending by construction.
+/// (The raw `map(renumber)` of a sorted list is NOT sorted — the old
+/// comment's `0b01 < 0b10` example — but this merge never emits in raw
+/// index order; it emits in `renumber` order.)
 fn fold_support(sup: &[(u64, F256)], p: usize, c: F256) -> Vec<(u64, F256)> {
     let step = 1u64 << p;
     let mut out = Vec::with_capacity(sup.len());
@@ -628,9 +707,68 @@ fn fold_support(sup: &[(u64, F256)], p: usize, c: F256) -> Vec<(u64, F256)> {
             (None, None) => break,
         }
     }
-    // distinct surviving indices renumber to distinct indices, so sorting
-    // by index cannot collide; this fixes the merge's order inversions.
-    out.sort_unstable_by_key(|(idx, _)| *idx);
+    // [shout-diet] no final sort: the merge emits ascending (proof above).
+    debug_assert!(
+        out.windows(2).all(|w| w[0].0 < w[1].0),
+        "fold_support merge must emit ascending indices"
+    );
+    out
+}
+
+/// [shout-diet] Project a SORTED support onto the half-index space
+/// (deleting own rank `k` = the round variable's rank in the driver's
+/// pos) as a LINEAR two-pointer merge — the same monotonicity argument
+/// as [`fold_support`] means the merged emission order IS ascending, so
+/// the old map→sort_unstable→dedup (T·log T per round) collapses to one
+/// pass. Output = the same ascending-unique index list, each entry
+/// carrying the matched pair's weights: `w0` = the entry at the index
+/// with bit k CLEAR, `w1` at bit k SET (ZERO when the partner is absent
+/// — exactly what a binary search of `sup` returns for the missing
+/// side). A product factor IDENTICAL to the driver reads its e0/e1
+/// values from this pair instead of searching: e0/e1 differ only in the
+/// round variable, which is not among the free vars, so the driver's
+/// value at both points depends on `sidx` alone.
+fn project_support(sup: &[(u64, F256)], k: usize) -> Vec<(u64, F256, F256)> {
+    let step = 1u64 << k;
+    let mut out = Vec::with_capacity(sup.len());
+    let mut i = 0usize; // clear-bit cursor
+    let mut j = 0usize; // set-bit cursor
+    loop {
+        while i < sup.len() && sup[i].0 & step != 0 {
+            i += 1;
+        }
+        while j < sup.len() && sup[j].0 & step == 0 {
+            j += 1;
+        }
+        match (sup.get(i), sup.get(j)) {
+            (Some(&(lidx, w0)), Some(&(hidx, w1))) => {
+                if lidx | step == hidx {
+                    out.push((renumber(lidx, k), w0, w1));
+                    i += 1;
+                    j += 1;
+                } else if (lidx | step) < hidx {
+                    out.push((renumber(lidx, k), w0, F256::ZERO));
+                    i += 1;
+                } else {
+                    out.push((renumber(hidx, k), F256::ZERO, w1));
+                    j += 1;
+                }
+            }
+            (Some(&(lidx, w0)), None) => {
+                out.push((renumber(lidx, k), w0, F256::ZERO));
+                i += 1;
+            }
+            (None, Some(&(hidx, w1))) => {
+                out.push((renumber(hidx, k), F256::ZERO, w1));
+                j += 1;
+            }
+            (None, None) => break,
+        }
+    }
+    debug_assert!(
+        out.windows(2).all(|w| w[0].0 < w[1].0),
+        "project_support merge must emit ascending unique indices"
+    );
     out
 }
 
@@ -751,18 +889,11 @@ impl EF {
                                 // materialize the bound table by the same
                                 // pattern expansion the lazy eval uses
                                 // (support recomputed lazily from the values)
+                                // [shout-diet] via the word-skip gather
                                 let shift = bc.len();
                                 let mut dst = Vec::with_capacity(rem);
                                 for x in 0..rem {
-                                    let base = x << shift;
-                                    let mut v = (0u128, 0u128);
-                                    for (q, &w) in eqk.iter().enumerate() {
-                                        if src.bit(base | q) {
-                                            v.0 ^= w.lo.0;
-                                            v.1 ^= w.hi.0;
-                                        }
-                                    }
-                                    dst.push(F256 { lo: K(v.0), hi: K(v.1) });
+                                    dst.push(xor_eqk_block(src, x << shift, eqk));
                                 }
                                 *self = EF::Dense { src: dst, pos: pos.clone(), sup: None };
                             }
@@ -837,14 +968,8 @@ impl EF {
                         F256::ZERO
                     }
                 } else {
-                    let mut v = (0u128, 0u128);
-                    for (q, &w) in eqk.iter().enumerate() {
-                        if src.bit(q) {
-                            v.0 ^= w.lo.0;
-                            v.1 ^= w.hi.0;
-                        }
-                    }
-                    F256 { lo: K(v.0), hi: K(v.1) }
+                    // [shout-diet] word-skip gather (see xor_eqk_block)
+                    xor_eqk_block(src, 0, eqk)
                 }
             }
             EF::Sparse { sup, .. } => sup
@@ -908,19 +1033,8 @@ impl<'a> FactorView<'a> {
                         F256::ZERO
                     }
                 } else {
-                    // [scale-memory] lazy pattern bind: bound value =
-                    // XOR over set patterns of eqk[q] (char-2 sum of the
-                    // exact multilinear folds — identical to the eager
-                    // materialization's values)
-                    let base = x << bc.len();
-                    let mut v = (0u128, 0u128);
-                    for (q, &w) in eqk.iter().enumerate() {
-                        if src.bit(base | q) {
-                            v.0 ^= w.lo.0;
-                            v.1 ^= w.hi.0;
-                        }
-                    }
-                    F256 { lo: K(v.0), hi: K(v.1) }
+                    // [shout-diet] word-skip gather (see xor_eqk_block)
+                    xor_eqk_block(src, x << bc.len(), eqk)
                 }
             }
             EF::Sparse { sup, pos } => {
@@ -1314,19 +1428,23 @@ pub fn prove_compact_hinted(
             // WITHOUT var r (offset 0): drop that bit and dedup — support
             // pairs differing only in the round variable collapse to one
             // half-index (both parities are covered by the e0/e1 pair).
-            // renumber is NOT order-preserving, so the projected list of
-            // a sorted support is NOT sorted: sort before dedup, or
-            // non-adjacent duplicates survive and their terms cancel in
-            // char 2 (silently dropping real contributions).
+            // [shout-diet] the projection is a LINEAR two-pointer merge
+            // (project_support) — the same ascending-unique list the old
+            // map→sort_unstable→dedup produced, without the T·log T sort
+            // (the raw map of a sorted list is unsorted, but the merge
+            // emits in renumber order; see project_support). Each entry
+            // also carries the matched pair's weights (w0 at the round
+            // bit CLEAR, w1 at SET; ZERO when the partner is absent) so a
+            // product factor IDENTICAL to the driver reads u/v from the
+            // pair — its e0/e1 values depend on sidx alone (the round var
+            // is never a free var), and the pair weights are exactly what
+            // the factor's binary search / table read returns. When the
+            // driver does not own the round var (rrank = None) its value
+            // is round-var-invariant: w0 = w1 = the weight at sidx.
             let rrank = dpos.iter().position(|&p| p == r);
-            let proj: Vec<u64> = match rrank {
-                Some(k) => {
-                    let mut v: Vec<u64> = sup.iter().map(|(i, _)| renumber(*i, k)).collect();
-                    v.sort_unstable();
-                    v.dedup();
-                    v
-                }
-                None => sup.iter().map(|(i, _)| *i).collect(),
+            let proj: Vec<(u64, F256, F256)> = match rrank {
+                Some(k) => project_support(&sup, k),
+                None => sup.iter().map(|&(i, w)| (i, w, w)).collect(),
             };
             // half-index scatter offsets for the driver's own bits (their
             // offsets minus one) and the free vars (vars [r+1, num_vars)
@@ -1343,6 +1461,10 @@ pub fn prove_compact_hinted(
                 .collect();
             let nfree = free_pos.len();
             let d = prods[pi].len();
+            // [shout-diet] product factors that ARE the driver (same pool
+            // entry — e.g. H1/H2/H4's ohf appearing in the product while
+            // also driving the walk) take u/v from the projection pair.
+            let drv_fac: Vec<bool> = prods[pi].iter().map(|&fi| fi == *drv).collect();
             // [w2-par] flattened (sidx, fb) iteration space with fixed-
             // boundary chunks and per-chunk accumulators XOR-combined.
             // Every chunk runs exactly the serial loop's visits (same
@@ -1364,10 +1486,11 @@ pub fn prove_compact_hinted(
                     );
                 }
             }
-            let run_item = |sidx: u64,
+            let run_item = |pe: (u64, F256, F256),
                             fb: usize,
                             views: &mut [FactorView],
                             ch: &mut [F256]| {
+                let sidx = pe.0;
                 let mut base = 0usize;
                 for (k2, &off) in dscat.iter().enumerate() {
                     if (sidx >> k2) & 1 == 1 {
@@ -1386,8 +1509,15 @@ pub fn prove_compact_hinted(
                 let mut v = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                 let mut dead = false;
                 for k in 0..d {
-                    u[k] = views[k].eval(e0);
-                    v[k] = views[k].eval(e1);
+                    if drv_fac[k] {
+                        // [shout-diet] driver-identical factor: the pair
+                        // weights ARE its e0/e1 values (see project_support)
+                        u[k] = pe.1;
+                        v[k] = pe.2;
+                    } else {
+                        u[k] = views[k].eval(e0);
+                        v[k] = views[k].eval(e1);
+                    }
                     if u[k].is_zero() && v[k].is_zero() {
                         dead = true;
                         break;
@@ -1422,9 +1552,9 @@ pub fn prove_compact_hinted(
                                     .map(|&fi| FactorView::new(&pool[fi], r))
                                     .collect();
                                 for flat in start..end {
-                                    let sidx = proj[flat >> nfree];
+                                    let pe = proj[flat >> nfree];
                                     let fb = flat & (nfb - 1);
-                                    run_item(sidx, fb, &mut views, ch);
+                                    run_item(pe, fb, &mut views, ch);
                                 }
                             });
                         }
@@ -1440,9 +1570,9 @@ pub fn prove_compact_hinted(
                     .iter()
                     .map(|&fi| FactorView::new(&pool[fi], r))
                     .collect();
-                for &sidx in proj.iter() {
+                for &pe in proj.iter() {
                     for fb in 0..nfb {
-                        run_item(sidx, fb, &mut views, &mut sp_evals);
+                        run_item(pe, fb, &mut views, &mut sp_evals);
                     }
                 }
             }
@@ -1517,11 +1647,29 @@ pub fn prove_compact_hinted(
                                     let d = prod.len();
                                     let mut a = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                                     let mut b = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
+                                    // [shout-diet] dead-pair elision: a factor
+                                    // that is ZERO at BOTH e0 and e0|1 zeroes
+                                    // every term of the round polynomial
+                                    // (each multiplies all d factors), so the
+                                    // whole accum_product is skippable — the
+                                    // sparse walk's own `dead` rule, applied
+                                    // to the dense walk. On H5 the folded
+                                    // fetch-bit table is ~97% F256::ZERO
+                                    // (blocks with no set source bit fold to
+                                    // exactly zero), so the dense product
+                                    // collapses to its ~3% live items.
+                                    let mut dead = false;
                                     for k in 0..d {
                                         a[k] = prod[k].eval(e0);
                                         b[k] = prod[k].eval(e1);
+                                        if a[k].is_zero() && b[k].is_zero() {
+                                            dead = true;
+                                            break;
+                                        }
                                     }
-                                    accum_product(ch, tt, &a, &b, d);
+                                    if !dead {
+                                        accum_product(ch, tt, &a, &b, d);
+                                    }
                                 }
                             }
                         }));
@@ -2576,8 +2724,167 @@ mod tests {
                 prove_compact(mk(CFactor::tab(vals, (0..cube).collect())), cube, &mut ts1, 7, 3).unwrap();
             let mut ts2 = Ts;
             let (r2, f2) = prove_compact(mk(CFactor::bits((lt..cube).collect())), cube, &mut ts2, 7, 3).unwrap();
-            assert_eq!(r1, r2, "bits rounds differ (cube={cube})");
-            assert_eq!(f1, f2, "bits finals differ (cube={cube})");
+        assert_eq!(r1, r2, "bits rounds differ (cube={cube})");
+        assert_eq!(f1, f2, "bits finals differ (cube={cube})");
+        }
+    }
+
+    /// [shout-diet] fold_support emits ASCENDING without the final sort,
+    /// and its (index, weight) list is exactly the dense fold's support
+    /// (ground truth by materialization).
+    #[test]
+    fn fold_support_sorted_and_matches_dense_ref() {
+        let mut s = 0x1234_5678_9abc_def0u64;
+        for bits in [6usize, 9, 12] {
+            for p in 0..bits {
+                for _ in 0..24 {
+                    // random sparse support over 2^bits, ascending unique
+                    let idxs: Vec<u64> = (0..(1u64 << bits))
+                        .filter(|_| {
+                            s = s.wrapping_mul(0x5851F42D4C957F2D).wrapping_add(1);
+                            (s >> 33) % 4 == 0
+                        })
+                        .collect();
+                    let sup: Vec<(u64, F256)> = idxs
+                        .iter()
+                        .map(|&i| {
+                            s = s.wrapping_mul(0x5851F42D4C957F2D).wrapping_add(1);
+                            (i, F256 { lo: K(s as u128), hi: K((s >> 32) as u128) })
+                        })
+                        .collect();
+                    let c = F256 { lo: K(0x0fed_cba9_8765_4321), hi: K(0x1234_5678_9abc_def0) };
+                    let out = fold_support(&sup, p, c);
+                    // (a) ascending, unique
+                    assert!(
+                        out.windows(2).all(|w| w[0].0 < w[1].0),
+                        "fold_support output not ascending (bits={bits} p={p})"
+                    );
+                    // (b) matches the dense materialized fold
+                    let mut dense = vec![F256::ZERO; 1usize << bits];
+                    for &(i, w) in &sup {
+                        dense[i as usize] = w;
+                    }
+                    let step = 1usize << p;
+                    let mut want: Vec<(u64, F256)> = Vec::new();
+                    for i in 0..(1usize << bits) {
+                        if i & step == 0 {
+                            let lo = dense[i];
+                            let hi = dense[i | step];
+                            let v = lo.add(c.mul(lo.add(hi)));
+                            if !v.is_zero() {
+                                want.push((renumber(i as u64, p), v));
+                            }
+                        }
+                    }
+                    assert_eq!(out, want, "fold_support != dense ref (bits={bits} p={p})");
+                }
+            }
+        }
+    }
+
+    /// [shout-diet] project_support == the old map→sort→dedup projection,
+    /// and its pair weights are exactly what binary-searching the support
+    /// at (index with bit k clear / set) returns.
+    #[test]
+    fn project_support_matches_sort_dedup_ref() {
+        let mut s = 0xdead_beef_cafe_f00du64;
+        for bits in [6usize, 10, 13] {
+            for k in 0..bits {
+                for _ in 0..16 {
+                    let idxs: Vec<u64> = (0..(1u64 << bits))
+                        .filter(|_| {
+                            s = s.wrapping_mul(0x5851F42D4C957F2D).wrapping_add(1);
+                            (s >> 40) % 3 == 0
+                        })
+                        .collect();
+                    let sup: Vec<(u64, F256)> = idxs
+                        .iter()
+                        .map(|&i| {
+                            s = s.wrapping_mul(0x5851F42D4C957F2D).wrapping_add(1);
+                            (i, F256 { lo: K(s as u128), hi: K((s >> 24) as u128) })
+                        })
+                        .collect();
+                    let proj = project_support(&sup, k);
+                    // (a) same ascending-unique index list as sort+dedup
+                    let mut old: Vec<u64> = sup.iter().map(|&(i, _)| renumber(i, k)).collect();
+                    old.sort_unstable();
+                    old.dedup();
+                    assert_eq!(
+                        proj.iter().map(|&(i, _, _)| i).collect::<Vec<_>>(),
+                        old,
+                        "projection differs from sort+dedup (bits={bits} k={k})"
+                    );
+                    // (b) pair weights == binary-search of the support
+                    let step = 1u64 << k;
+                    for &(i, w0, w1) in &proj {
+                        let lo_idx = (i & (step - 1)) | ((i >> k) << (k + 1));
+                        let hi_idx = lo_idx | step;
+                        let lo = sup
+                            .binary_search_by_key(&lo_idx, |(x, _)| *x)
+                            .map(|t| sup[t].1)
+                            .unwrap_or(F256::ZERO);
+                        let hi = sup
+                            .binary_search_by_key(&hi_idx, |(x, _)| *x)
+                            .map(|t| sup[t].1)
+                            .unwrap_or(F256::ZERO);
+                        assert_eq!(
+                            (w0, w1),
+                            (lo, hi),
+                            "pair weights wrong (bits={bits} k={k} i={i})"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    /// [shout-diet] the word-skip gather == the per-bit loop, both storage
+    /// forms, arbitrary base/len alignments (bytes deliberately non-binary
+    /// to pin the low-bit semantics both forms share).
+    #[test]
+    fn xor_eqk_block_matches_per_bit() {
+        let mut s = 0x0123_4567_89ab_cdefu64;
+        let mut nxt = || {
+            s = s.wrapping_mul(0x5851F42D4C957F2D).wrapping_add(0x14057B7EF767814F);
+            s
+        };
+        for bits in [8usize, 13, 17] {
+            let n = 1usize << bits;
+            let bytes: Vec<u8> = (0..n)
+                .map(|_| {
+                    let on = (nxt() >> 33) % 7 == 0;
+                    let v = (nxt() & 3) + 1;
+                    on as u8 * v as u8
+                })
+                .collect();
+            let packed = BitTab::from_bytes(&bytes);
+            let eqk: Vec<F256> = (0..(1usize << (bits - 2)))
+                .map(|_| F256 { lo: K(nxt() as u128), hi: K(nxt() as u128) })
+                .collect();
+            for base in [0usize, 1, 3, 5, 8, 130] {
+                if base + eqk.len() > n {
+                    continue;
+                }
+                for src in [
+                    ByteSrc::Flat(std::sync::Arc::new(bytes.clone())),
+                    ByteSrc::Packed(std::sync::Arc::new(packed.clone())),
+                ] {
+                    let mut want_lo = 0u128;
+                    let mut want_hi = 0u128;
+                    for (q, w) in eqk.iter().enumerate() {
+                        if src.bit(base + q) {
+                            want_lo ^= w.lo.0;
+                            want_hi ^= w.hi.0;
+                        }
+                    }
+                    let got = xor_eqk_block(&src, base, &eqk);
+                    assert_eq!(
+                        (got.lo.0, got.hi.0),
+                        (want_lo, want_hi),
+                        "gather mismatch (bits={bits} base={base})"
+                    );
+                }
+            }
         }
     }
 }

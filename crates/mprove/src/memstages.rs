@@ -2464,6 +2464,37 @@ pub fn rom_bit_table(rom: &mvm::rom::Rom) -> Vec<u8> {
     bits
 }
 
+/// [shout-diet] Column-major scatter for the derived shout tables: add
+/// `w` into `acc[u]` for every byte of `col` whose low bit is set,
+/// testing 8 bytes per u64 and skipping all-zero groups. The bit tables
+/// are (b-major, u-minor), so a column IS a contiguous slice; the
+/// original per-u loop crossed t-byte strides instead. Value-identical:
+/// unset bytes contributed K::ZERO and char-2 adds commute.
+fn col_xor_set_bytes(col: &[u8], w: K, acc: &mut [K]) {
+    if w == K::ZERO {
+        return;
+    }
+    let mut u = 0usize;
+    while u + 8 <= col.len() {
+        let word = u64::from_le_bytes(col[u..u + 8].try_into().unwrap());
+        let set = word & 0x0101_0101_0101_0101;
+        if set != 0 {
+            let mut m = set;
+            while m != 0 {
+                let byte = m.trailing_zeros() as usize / 8;
+                acc[u + byte] = acc[u + byte] + w;
+                m &= m - 1;
+            }
+        }
+        u += 8;
+    }
+    for uu in u..col.len() {
+        if col[uu] & 1 == 1 {
+            acc[uu] = acc[uu] + w;
+        }
+    }
+}
+
 /// The witness-side fetch line per cycle: width_bits bits from the Fetch
 /// segment (cols [base, base+width)). Returns (fetch_bits, pc_bits).
 pub fn shout_witness_bits(
@@ -2618,35 +2649,49 @@ pub fn prove_shout(
 
     // derived tables
     let gam: Vec<K> = (0..(1usize << lw)).map(|_| ts.challenge_field(dom::SHOUT)).collect();
-    let pf: Vec<K> = (0..t)
-        .map(|u| {
-            let mut v = K::ZERO;
-            for i in 0..la {
-                v = v + K(1u128 << i) * K(pc_bits[u + (i << lt)] as u128);
+    // [shout-diet] pf/fy/ry are built COLUMN-MAJOR with a word-skip scan
+    // (col_xor_set_bytes): the bit tables are laid out (b-major, u-minor),
+    // so the original per-u gather crossed t-byte strides (t cache lines
+    // per item at e18); the transposed form streams contiguous columns
+    // and skips all-zero 8-byte groups. Values are IDENTICAL: each term
+    // is `w * K(bit)` with bit ∈ {0,1} (shout_witness_bits masks &1), the
+    // zero terms contributed K::ZERO, and char-2 field adds commute —
+    // pf[u] = XOR_{i set} K(1<<i), fy[u] = XOR_{b set} gam[b],
+    // ry[m] = XOR_{b set} gam[b], exactly as before.
+    let pf: Vec<K> = {
+        debug_assert!(
+            (0..la).all(|i| pc_bits[i << lt..(i << lt) + t].iter().all(|&b| b & !1 == 0)),
+            "pf column not binary (raw-byte form would differ)"
+        );
+        let mut acc = vec![K::ZERO; t];
+        for i in 0..la {
+            col_xor_set_bytes(&pc_bits[i << lt..(i << lt) + t], K(1u128 << i), &mut acc);
+        }
+        acc
+    };
+    let fy: Vec<K> = {
+        let mut acc = vec![K::ZERO; t];
+        for b in 0..(1usize << lw) {
+            let start = b << lt;
+            let end = (start + t).min(fetch_bits.len());
+            if start < end {
+                col_xor_set_bytes(&fetch_bits[start..end], gam[b], &mut acc);
             }
-            v
-        })
-        .collect();
-    let fy: Vec<K> = (0..t)
-        .map(|u| {
-            let mut v = K::ZERO;
-            for b in 0..(1usize << lw) {
-                let bit = fetch_bits.get(u + (b << lt)).copied().unwrap_or(0) & 1;
-                v = v + gam[b] * K(bit as u128);
+        }
+        acc
+    };
+    let ry: Vec<K> = {
+        let n = 1usize << la;
+        let mut acc = vec![K::ZERO; n];
+        for b in 0..(1usize << lw) {
+            let start = b << la;
+            let end = (start + n).min(rom_bits.len());
+            if start < end {
+                col_xor_set_bytes(&rom_bits[start..end], gam[b], &mut acc);
             }
-            v
-        })
-        .collect();
-    let ry: Vec<K> = (0..(1usize << la))
-        .map(|m| {
-            let mut v = K::ZERO;
-            for b in 0..(1usize << lw) {
-                let bit = rom_bits.get(m + (b << st.la)).copied().unwrap_or(0) & 1;
-                v = v + gam[b] * K(bit as u128);
-            }
-            v
-        })
-        .collect();
+        }
+        acc
+    };
     hmark("derived gam/pf/fy/ry", d0);
 
     // OHF as a shared SPARSE source ([w3-ohf]): the t nonzero support
