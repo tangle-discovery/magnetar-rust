@@ -20,6 +20,14 @@ else
   tail -5 "$ROOT/selfcheck-build.log" || true
 fi
 
+stage "1b. test targets compile+run (cargo test --release --offline --locked)"
+if cargo test --release --offline --locked --manifest-path "$ROOT/Cargo.toml" >"$ROOT/selfcheck-test.log" 2>&1; then
+  ok "cargo test --release (compile+run)"
+else
+  bad "cargo test --release (see selfcheck-test.log)"
+  tail -5 "$ROOT/selfcheck-test.log" || true
+fi
+
 need_bins() { for b in magnetar-preprocess magnetar-prove magnetar-verify; do [ -x "$BIN/$b" ] || return 1; done; }
 if ! need_bins; then
   bad "CLI binaries present (magnetar-preprocess/prove/verify)"
