@@ -477,3 +477,16 @@ slice class disclosed per row); kernel ceilings measured: GF(2^128) mul
 **CHECK-DISPUTE open with the referee:** the vs:outer per-doubling
 clause wording (measured 1.92×/doubling dedicated; the disputed line
 spans two doublings) — `CHECK-DISPUTE.md`, dispute id c309bb08b9af.
+
+## 11.1 THE CHECK PASSED at rc6 (2026-10-26T16:34Z) — and the run continues
+
+Verdict on rc6 (7c8fbb6): "the check passed, and the pass is held …
+Nothing for you to fix; the run continues." The hidden verify-growth
+clause (rc2: 15.92×, clause ≤8×) was closed by Route A (warm growth
+1.14×/1.11×/1.41×, verify flat 14–17 ms) plus DIET#1. Releases past the
+pass continue under the raised bar (§ above): prove rate is the
+dominant remaining gap (~4,000× vs the paper's 7.2–8.7 M cyc/s),
+then proof size (~1.5–1.7× over), with verify closed and RSS on trend.
+Ladder in flight: DIET#1b/#2/#3 (s16), W1/W2 sum-check kernels (s15),
+e21/e22 breadth rows (s14: keccak e21 first-ever 2,4xx s; fib e21
+quiet 1,055.6 s / 13.77 GiB — the pre-Route-A projection beaten).
