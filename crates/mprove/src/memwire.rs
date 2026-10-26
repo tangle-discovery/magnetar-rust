@@ -1915,11 +1915,11 @@ pub fn twist_stage_verify(
 }
 
 fn fld256(b: &mut Vec<u8>, v: K) {
-    put_field(b, v);
+    put_field(b, FK(v));
 }
 
 fn flds256(b: &mut Vec<u8>, vs: &[K]) {
-    put_fields(b, vs);
+    put_fields(b, &vs.iter().map(|&v| FK(v)).collect::<Vec<_>>());
 }
 
 pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
@@ -1927,25 +1927,25 @@ pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
-        let msg = sr.fields(m).map_err(|e| e.to_string())?;
+        let msg = sr.fields(m).map_err(|e| e.to_string())?.into_iter().map(|x| x.0).collect::<Vec<_>>();
         rounds.push(RoundMsg(msg));
     }
     let nc = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut claims = Vec::with_capacity(nc);
     for _ in 0..nc {
         let id = sr.u32().map_err(|e| e.to_string())? as usize;
-        let v = sr.field().map_err(|e| e.to_string())?;
+        let v = sr.field().map_err(|e| e.to_string())?.0;
         claims.push(TableClaim { id, value: v });
     }
     let nrho = sr.u32().map_err(|e| e.to_string())? as usize;
-    let rho = sr.fields(nrho).map_err(|e| e.to_string())?;
+    let rho = sr.fields(nrho).map_err(|e| e.to_string())?.into_iter().map(|x| x.0).collect::<Vec<_>>();
     Ok(BoundSc { sc: SumcheckProof { rounds, claims }, rho })
 }
 
 pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let rd_k = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        sr.fields(n).map_err(|e| e.to_string())
+        Ok(sr.fields(n).map_err(|e| e.to_string())?.into_iter().map(|x| x.0).collect())
     };
     let q = rd_k(&mut sr, 6)?;
     let nj = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -1975,7 +1975,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         let fq = rd_k(&mut sr, 6)?;
         let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
         let fj = rd_k(&mut sr, nj2)?;
-        let v = sr.field().map_err(|e| e.to_string())?;
+        let v = sr.field().map_err(|e| e.to_string())?.0;
         let bits = rd_k(&mut sr, 64)?;
         (Some((v, bits)), Some((fq, fj)))
     } else {
@@ -1990,7 +1990,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
             let nr = sr.u32().map_err(|e| e.to_string())? as usize;
             let r = rd_k(&mut sr, nr)?;
             let r_prime = rd_k(&mut sr, nr)?;
-            let big_c = sr.field().map_err(|e| e.to_string())?;
+            let big_c = sr.field().map_err(|e| e.to_string())?.0;
             let sc = get_sc(&mut sr)?;
             ohs.push(OnehotSc { sc, r, r_prime, big_c });
         }

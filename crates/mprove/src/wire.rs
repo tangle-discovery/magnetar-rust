@@ -476,7 +476,7 @@ mod tests {
             seed
         };
         for _ in 0..256 {
-            let k = K(next());
+            let k = K(next() as u128);
             let mut b16 = Vec::new();
             put_field(&mut b16, k);
             assert_eq!(b16.len(), 16);
