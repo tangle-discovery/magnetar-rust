@@ -57,9 +57,11 @@ for e in 18 20; do
   echo "PROOF_E${e}_SHA256 $(sha256sum "$W/p$e.bin" | cut -d" " -f1)"
   echo "PROOF_E${e}_BYTES $(stat -c %s "$W/p$e.bin")"
   echo "=== e$e default-threads stage table ==="
+  grep "c3-timing" "$W/e$e.def.err" || true
   python3 "$ROOT/benches/prove-scale/attr_aggregate.py" "$W/e$e.def.err"
   if [ -f "$W/e18.t1.err" ]; then
     echo "=== e18 MAGNETAR_THREADS=1 stage table ==="
+    grep "c3-timing" "$W/e18.t1.err" || true
     python3 "$ROOT/benches/prove-scale/attr_aggregate.py" "$W/e18.t1.err"
   fi
 done

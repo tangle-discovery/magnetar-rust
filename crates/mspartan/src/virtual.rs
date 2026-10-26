@@ -190,22 +190,45 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let mut rinst: Vec<F256> = Vec::with_capacity(s);
     let mut rrow: [Vec<F256>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
     for i in 0..n {
-        let p0 = engines[0].round_polynomial();
-        let p1 = engines[1].round_polynomial();
+        // [prover-core-parallelism] the twin outer engines' round messages
+        // are independent given the round index (the next challenge is
+        // drawn only after BOTH messages exist), so they compute
+        // concurrently on disjoint engine slots and push in fixed engine
+        // order — bit-identical messages, same transcript, any thread count.
+        let (p0, p1) = {
+            let (e0, e1) = engines.split_at_mut(1);
+            std::thread::scope(|sc| {
+                let h1 = sc.spawn(|| e1[0].round_polynomial());
+                let p0 = e0[0].round_polynomial();
+                let p1 = match h1.join() {
+                    Ok(p) => p,
+                    Err(e) => std::panic::resume_unwind(e),
+                };
+                (p0, p1)
+            })
+        };
         outer[0].push(p0.clone());
         outer[1].push(p1.clone());
         if i < s {
             // Instance-coordinate rounds share ONE challenge.
             let r = ts.challenge_field256(dom::VS_RINST);
-            engines[0].bind(r);
-            engines[1].bind(r);
+            std::thread::scope(|sc| {
+                let (e0, e1) = engines.split_at_mut(1);
+                let h1 = sc.spawn(|| e1[0].bind(r));
+                e0[0].bind(r);
+                let _ = h1.join().map_err(|e| std::panic::resume_unwind(e));
+            });
             rinst.push(r);
         } else {
             // Row-coordinate rounds use separate challenges.
             let rb = ts.challenge_field256(dom::VS_RROW_BIN);
             let rf = ts.challenge_field256(dom::VS_RROW_FLD);
-            engines[0].bind(rb);
-            engines[1].bind(rf);
+            std::thread::scope(|sc| {
+                let (e0, e1) = engines.split_at_mut(1);
+                let h1 = sc.spawn(move || e1[0].bind(rf));
+                e0[0].bind(rb);
+                let _ = h1.join().map_err(|e| std::panic::resume_unwind(e));
+            });
             rrow[0].push(rb);
             rrow[1].push(rf);
         }

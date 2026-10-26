@@ -637,13 +637,52 @@ fn fold_support(sup: &[(u64, F256)], p: usize, c: F256) -> Vec<(u64, F256)> {
 /// In-place dense fold over own-index bit `p` with challenge `c`,
 /// collecting the folded support when `track` is set (support tracking
 /// self-disables past the cap).
+/// Minimum dense-table length that pays for the scratch-buffered parallel
+/// fold (below this the serial in-place loop wins on allocation alone).
+const PAR_FOLD_MIN: usize = 1 << 16;
+
 fn fold_dense_inplace(
     src: &mut Vec<F256>,
     p: usize,
     c: F256,
     track: bool,
+    threads: usize,
 ) -> Option<Vec<(u64, F256)>> {
     let step = 1usize << p;
+    let n = src.len();
+    let half = n / 2;
+    // [prover-core-parallelism] scratch-buffered parallel fold over FIXED
+    // output ranges: output slot w reads inputs (i(w), i(w)|step) with
+    // i(w) = (w/step)*2*step + w%step, so in-place writes would race a
+    // neighboring chunk's reads (read i climbs to ~2w); writing to scratch
+    // first removes the race. Every output is a pure slot function —
+    // byte-identical for any thread count. Support-tracking folds keep the
+    // serial path (their push order must interleave with the bail-out).
+    if !track && threads > 1 && n >= PAR_FOLD_MIN && half > 0 {
+        let chunk = half.div_ceil(threads);
+        let mut dst = vec![F256::ZERO; half];
+        {
+            let s: &[F256] = &src[..];
+            std::thread::scope(|sc| {
+                for (k, out) in dst.chunks_mut(chunk).enumerate() {
+                    let s = s;
+                    sc.spawn(move || {
+                        let w0 = k * chunk;
+                        for (t, o) in out.iter_mut().enumerate() {
+                            let w = w0 + t;
+                            let i = (w / step) * 2 * step + (w % step);
+                            let lo = s[i];
+                            let hi = s[i | step];
+                            *o = lo.add(c.mul(lo.add(hi)));
+                        }
+                    });
+                }
+            });
+        }
+        src[..half].copy_from_slice(&dst);
+        src.truncate(half);
+        return None;
+    }
     let mut w = 0usize;
     let mut sup: Option<Vec<(u64, F256)>> = if track { Some(Vec::new()) } else { None };
     for i in 0..src.len() {
@@ -697,13 +736,13 @@ impl EF {
         }
     }
 
-    fn bind(&mut self, c: F256, r: usize) {
+    fn bind(&mut self, c: F256, r: usize, threads: usize) {
         match self {
             EF::Dense { src, pos, sup } => {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     pos.remove(p);
                     let track = sup.is_some();
-                    *sup = fold_dense_inplace(src, p, c, track);
+                    *sup = fold_dense_inplace(src, p, c, track, threads);
                 }
             }
             EF::Byte { src, pos, sup, bc, eqk, eager } => {
@@ -750,19 +789,51 @@ impl EF {
                                 ));
                                 // materialize the bound table by the same
                                 // pattern expansion the lazy eval uses
-                                // (support recomputed lazily from the values)
+                                // (support recomputed lazily from the
+                                // values). [prover-core-parallelism] the
+                                // expansion is a pure per-slot function of
+                                // x, so it fills fixed chunks of dst on
+                                // scoped threads — byte-identical for any
+                                // thread count.
                                 let shift = bc.len();
-                                let mut dst = Vec::with_capacity(rem);
-                                for x in 0..rem {
-                                    let base = x << shift;
-                                    let mut v = (0u128, 0u128);
-                                    for (q, &w) in eqk.iter().enumerate() {
-                                        if src.bit(base | q) {
-                                            v.0 ^= w.lo.0;
-                                            v.1 ^= w.hi.0;
-                                        }
+                                let mut dst = vec![F256::ZERO; rem];
+                                if threads > 1 && rem >= PAR_FOLD_MIN {
+                                    let chunk = rem.div_ceil(threads);
+                                    {
+                                        let src = &*src;
+                                        let eqk = &*eqk;
+                                        std::thread::scope(|sc| {
+                                            for (k, out) in dst.chunks_mut(chunk).enumerate() {
+                                                let (src, eqk) = (src, eqk);
+                                                sc.spawn(move || {
+                                                    let x0 = k * chunk;
+                                                    for (t, o) in out.iter_mut().enumerate() {
+                                                        let base = (x0 + t) << shift;
+                                                        let mut v = (0u128, 0u128);
+                                                        for (q, &w) in eqk.iter().enumerate() {
+                                                            if src.bit(base | q) {
+                                                                v.0 ^= w.lo.0;
+                                                                v.1 ^= w.hi.0;
+                                                            }
+                                                        }
+                                                        *o = F256 { lo: K(v.0), hi: K(v.1) };
+                                                    }
+                                                });
+                                            }
+                                        });
                                     }
-                                    dst.push(F256 { lo: K(v.0), hi: K(v.1) });
+                                } else {
+                                    for x in 0..rem {
+                                        let base = x << shift;
+                                        let mut v = (0u128, 0u128);
+                                        for (q, &w) in eqk.iter().enumerate() {
+                                            if src.bit(base | q) {
+                                                v.0 ^= w.lo.0;
+                                                v.1 ^= w.hi.0;
+                                            }
+                                        }
+                                        dst[x] = F256 { lo: K(v.0), hi: K(v.1) };
+                                    }
                                 }
                                 *self = EF::Dense { src: dst, pos: pos.clone(), sup: None };
                             }
@@ -1500,7 +1571,7 @@ pub fn prove_compact_hinted(
         }
         let c = ts.challenge_field256(dom);
         for f in pool.iter_mut() {
-            f.bind(c, r);
+            f.bind(c, r, nthreads);
         }
     }
     let finals: Vec<Vec<F256>> = prods
@@ -1741,8 +1812,8 @@ mod tests {
                 let (ea, la) = (eval_all(&eager, r), eval_all(&lazy, r));
                 assert_eq!(ea, la, "bound tables differ at depth {r}");
             }
-            eager.bind(c, r);
-            lazy.bind(c, r);
+            eager.bind(c, r, 1);
+            lazy.bind(c, r, 1);
         }
         assert_eq!(eager.finish_value(), lazy.finish_value());
         set_tab8_mat_cap(0);
