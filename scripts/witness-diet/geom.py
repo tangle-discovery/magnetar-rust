@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""witness-diet geometry instrument (s13).
+
+Exact emulation of the committed-G mosaic geometry from the layout registry:
+  marith::layout::Layout::new  (segment placement, registry v2)
+  Layout::seg_subcubes         (greedy aligned decomposition)
+  mprove pcs::mosaic_layout_for (component lens + l search)
+  mpcs::mosaic::with_log_len    (greedy suffix assignment)
+
+Pure arithmetic, no repo build. Every number the audit page cites comes from
+here; the first Beelink run pins it against the binary's own [c3-geom] /
+GDBG prints (w_vars, comps, sum 2^li, l).
+
+Usage: python3 geom.py [--diet <name>]
+"""
+import sys
+
+A_RAM = 30
+FETCH_FIXED_W = 178
+ALU_WIDTH = 6257
+FLAGS_WIDTH = 48
+
+# (name, exact_width_fn(a_rom), pinned)
+SEGS = [
+    ("pc", lambda a: a, True),
+    ("fetch", lambda a: FETCH_FIXED_W + 2 * a, True),
+    ("rs1v", lambda a: 64, False),
+    ("rs2v", lambda a: 64, False),
+    ("rdv", lambda a: 64, False),
+    ("ram_r", lambda a: 64, False),
+    ("ram_wa", lambda a: A_RAM, True),
+    ("ram_wv", lambda a: 64, False),
+    ("shift_out", lambda a: 64, False),
+    ("state_in", lambda a: a + 33, True),
+    ("state_out", lambda a: a + 33, True),
+    ("alu", lambda a: ALU_WIDTH, False),
+    ("flags", lambda a: FLAGS_WIDTH, False),
+    ("store_copy", lambda a: 128, False),
+    ("lowbits", lambda a: 5, False),
+    ("tape", lambda a: 69, True),
+    ("inc_state", lambda a: a + 33, True),
+]
+VIRTUAL = {"pc", "fetch", "rs1v", "rs2v", "rdv", "ram_r", "ram_wa", "ram_wv",
+           "shift_out", "state_in", "state_out"}
+
+
+def ceil_log2(x):
+    return (x - 1).bit_length()
+
+
+def next_pow2(x):
+    return 1 << (x - 1).bit_length()
+
+
+def layout(a_rom, log_t, alu_width=ALU_WIDTH):
+    """Layout::new placement walk. alu_width overridable for diet projections."""
+    segs = []
+    cursor = 0
+    for name, wfn, pinned in SEGS:
+        w = wfn(a_rom)
+        if name == "alu":
+            w = alu_width
+        alloc = 1 << ceil_log2(max(w, 1))
+        gran = alloc if (pinned or alloc <= 128) else 128
+        base = -(-cursor // gran) * gran
+        span = alloc if pinned else w
+        segs.append(dict(name=name, width=w, alloc=alloc, base=base, span=span,
+                         pinned=pinned, end=base + span))
+        cursor = base + span
+    total = next_pow2(max(cursor, 1))
+    return segs, cursor, total
+
+
+def largest_subcube_at(c, end):
+    k = 0
+    while True:
+        k1 = k + 1
+        if c % (1 << k1) != 0 or c + (1 << k1) > end:
+            return k
+        k = k1
+
+
+def seg_subcubes(segs):
+    out = []
+    for s in segs:
+        c = s["base"]
+        while c < s["end"]:
+            k = largest_subcube_at(c, s["end"])
+            out.append((s["name"], c, k))
+            c += 1 << k
+    return out
+
+
+def tape_component_lens(log_t, log_l2):
+    t, q = log_t, log_l2
+    v = [(101, t + 5), (102, t + 5), (110, t + 5), (111, t + 5),
+         (105, t + 6), (106, q + 3), (108, t + 4), (112, t + 8),
+         (113, t + 6), (114, t + 6)]
+    v += [(120 + k, t + 4) for k in range(q)]
+    return v
+
+
+def twist_aux_lens(log_t, a, d, p, inc_code):
+    """(p+1) one-hot sequences x d components of (t + a/d), + inc (t+6):
+    the increment word table is (cycle x 64-bit) = 2^(log_t+6) bits."""
+    w = a // d
+    return [("oh", log_t + w)] * ((p + 1) * d) + [(inc_code, log_t + 6)]
+
+
+def extras_lens(log_t, log_l2, a_rom):
+    out = []
+    out += tape_component_lens(log_t, log_l2)
+    out.append((109, log_t + a_rom))  # AUX_OHF
+    out += twist_aux_lens(log_t, 6, 2, 2, "inc_regs")   # TwistRegs
+    out += twist_aux_lens(log_t, 27, 3, 1, "inc_ram")   # TwistRam
+    out += twist_aux_lens(log_t, 1, 1, 1, "inc_scan")   # scan
+    return out
+
+
+def with_log_len(comp_lens, l):
+    if not comp_lens:
+        return None
+    if any(li > l for li in comp_lens):
+        return None
+    if sum(1 << li for li in comp_lens) > (1 << l):
+        return None
+    order = sorted(range(len(comp_lens)),
+                   key=lambda i: (-comp_lens[i], i))
+    suffixes = [0] * len(comp_lens)
+    assigned = []
+    for i in order:
+        slen = l - comp_lens[i]
+        ivs = []
+        for (s2, slen2) in assigned:
+            if slen >= slen2:
+                lo = s2 << (slen - slen2)
+                ivs.append((lo, lo + (1 << (slen - slen2))))
+            else:
+                pv = s2 >> (slen2 - slen)
+                ivs.append((pv, pv + 1))
+        ivs.sort()
+        c = 0
+        chosen = None
+        for (lo, hi) in ivs:
+            if c < lo:
+                chosen = c
+                break
+            if hi > c:
+                c = hi
+        c = chosen if chosen is not None else c
+        if c >= (1 << slen):
+            return None
+        suffixes[i] = c
+        assigned.append((c, slen))
+    return suffixes
+
+
+def mosaic_l(log_t, log_l2, a_rom, alu_width=ALU_WIDTH):
+    segs, packed_end, total = layout(a_rom, log_t, alu_width)
+    scs = seg_subcubes(segs)
+    comp_lens = [log_t + k for (_, _, k) in scs]
+    comp_lens += [ll for (_, ll) in extras_lens(log_t, log_l2, a_rom)]
+    base_l = log_t + ceil_log2(total)
+    l = max(base_l, max(comp_lens))
+    l0 = l
+    for _ in range(3):
+        if with_log_len(comp_lens, l) is not None:
+            return l, comp_lens, packed_end, total, scs
+        l += 1
+    return None, comp_lens, packed_end, total, scs
+
+
+def report(a_rom=6, log_l2=3, scales=(16, 18, 20, 21), alu_width=ALU_WIDTH):
+    for log_t in scales:
+        l, comp_lens, packed_end, total, scs = mosaic_l(log_t, log_l2, a_rom, alu_width)
+        seg_bits = sum(1 << cl for cl in comp_lens[:len(scs)])
+        all_bits = sum(1 << cl for cl in comp_lens)
+        print(f"e{log_t}: l={l} (log_t+{l-log_t}) packed_end={packed_end} "
+              f"total_cols={total} seg_comp_bits={seg_bits/2**log_t:.1f}/row "
+              f"all_comp_bits={all_bits/2**log_t:.1f}/row-equiv "
+              f"G={2**l/2**20:.2f} MiB packed={2**(l-3)/2**20:.2f}")
+
+
+if __name__ == "__main__":
+    diet = None
+    if "--diet" in sys.argv:
+        diet = sys.argv[sys.argv.index("--diet") + 1]
+    alu = ALU_WIDTH
+    if diet == "no-products":
+        # OFFP 2048 + SELT 1024 + LDSELPT 512 + LDPT 448 + TAPEP 64
+        alu = ALU_WIDTH - (2048 + 1024 + 512 + 448 + 64)
+    elif diet == "no-sel-oh":
+        # + decode one-hots and their trees (OPOH/CONDOH/SUBOH/LDKOH/LDSEL + trees)
+        alu -= (48 + 16 + 16 + 8 + 4 + 4 + 16 + 8 + 16 + 8)
+    report(alu_width=alu)
