@@ -1333,8 +1333,8 @@ fn loads_from_imem_range_read_initial_segment_bytes() {
     let want = u64::from_le_bytes(img);
     assert_ne!(want, 0, "first code bytes must be nonzero for this test");
     // The X image seeds DMEM...
-    assert_eq!(&prog.dsegs[0].1[..8], &img, "X image must seed dsegs");
     assert_eq!(prog.dsegs[0].0, XBASE);
+    assert_eq!(&prog.dsegs[0].1[..8], img.as_slice(), "X image must seed dsegs");
     // ...and the machine's ld returns it byte-for-byte.
     match run(&prog, [0; 32], u64::MAX).unwrap() {
         RunEnd::Halted { output, .. } => assert_eq!(output, want.to_le_bytes()),
