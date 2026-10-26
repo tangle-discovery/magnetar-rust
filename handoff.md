@@ -1,4 +1,4 @@
-# MAGNETAR — handoff (C3 lineage, magnetar-rust-20261021a @ rc102)
+# MAGNETAR — handoff (C3 lineage; continuation run magnetar-rust-20261022a @ rc3 = 112c26573 — §11 is current, §1–§10 describe the inherited 21a @ rc102 base)
 
 Clean-room Rust implementation of Magnetar (Setty, ePrint 2026/2423) from the
 paper text and cited works. This handoff is the account the commission
@@ -424,3 +424,56 @@ byte-identical":
 Bench harness committed at `benches/libbench` (dev-only, detached
 workspace, builds offline against the same vendor tree); eval-only vendor
 entries carry the rejected candidates so the harness stays reproducible.
+
+## 11. Continuation run magnetar-rust-20261022a (written 2026-10-26, root; sections above describe the 21a @ rc102 base this run inherited)
+
+Releases of this run (all public stages 15/15; proofs byte-identical
+across rc1–rc3; the check's stage-6 hidden probe is the open axis):
+
+| tag | commit | what landed | provenance |
+|---|---|---|---|
+| rc1 | b07ba242 (= 21c/rc125 code) | the 21c inheritance: DIET#9 bit-packed aux, fib true-trace 2^21 GREEN (2341.4 s / 13.98 GiB / 1,013,796 B) | selfcheck 14/14; verify ladder gate 1792908640 |
+| rc2 | 15903c12 | DIET#10+13: adaptive cgroup-aware streaming-encode waves; shift-stage ytab/xfold killed (+6.45 GiB transient gone) | battery gate 1792908018 (byteid 51/51 IDENTICAL vs rc125, tests 56 ok, selfcheck 14/14); fib e20 prove 1,127.955 s / 9.834 GiB / 958,808 B (gate 1792910461, T1 MET) |
+| rc3 | 112c26573 | attack-commit K1+K2+K4 (in-place butterfly Taylor shift; batched addmul dispatch — VPCL off default, 1.56× slower measured; open-leg pruned descent) + verify-lagfold kernels (fused-lag 4-acc eq-dot, chunked Montgomery invert — two wrong offset formulas caught by pins pre-release; dynamic work-stealing coset cursor; warm verify mode + compute-only growth harness) | battery gates 1792941022 + 1792946630 (byteid 51/51, tests 56 ok, selfcheck 14/14); root selfcheck at tag: gate 1792983230-e4da84c221ff exit 0. Measured: open leg e18 15.40→6.82 s (2.26×, same-job A/B), commit e18 1.33×, extend kernel 1.40×; verify e20 fib 168 vs 205 ms (0.820), stream-copy 159 vs 202 (0.787), lag21 fold 1.44× (interleaved A/B gate 1792947153); compute-only verify growth e12→e20 fib 3.53× / stream-copy 4.95× / tapeflood e12–e16 2.18× (gate 1792949337) |
+
+**The open axis (hidden probe, disclosed):** "verify time grew 15.92×
+when the trace grew 256×" (clause ≤8×, base-excluded). The byte-identical
+ceiling is *proven* ~9.1–9.7× warm (Θ(2^μ) 2×2-minor defect in the
+subspace-Lagrange dual rows; kernel at the 4.87 ns/mul scalar-PCLMUL
+ceiling; pinned as executable obstruction tests). The exit is **Route A**:
+encode on the paper's tensor (subspace-monomial) basis — same RS code
+space (rate 1/8, S=149), different codeword bytes; the lag term collapses
+to O(S(R+1)μ) products (<1 ms), verify flat at ~13–17 ms base, projected
+growth 1.2–1.5×. Route A RESTORES the paper's encoder basis (our
+Lagrange-dual basis was the deviation). Owner s10; spec + sign-off
+conditions in knowledge `work/verify-scale/lagfold/route-a-spec.md` and
+`review/route-a-signoff.md`; s9's salvaged WIP is commit 1391232.
+rc4 = Route A landing.
+
+**Prover-side paths in flight (approaches.md ledger, one owner each):**
+W1 word-batched bit reads + W2 fused outer instance rounds (s7, orphaned
+by host restart; 19 commits salvaged on
+`origin/runs/magnetar-rust-20261022a/supervised-manager-00470d3de0f3`
+@ 9600d1e; s11 revalidates + re-measures strictly after the
+battery-masking invalidation), and paper-scale breadth (keccak /
+stream-copy true-trace 2^21, quiet-window e21 fib, DIET#16 draft at
+e6ad38e; owner s12). Paper-parity analysis (s5, settled): committed G is
+16,384 bits/padded-row vs the paper's ≤0.5–1 kbit/cycle — a 16–32×
+structural volume gap in the direct witness; double-encode + kernel
+15–30×; F256 width 2–3×; top-5 moves project ~3.5–5× on e20 wall.
+
+**Measured verify/proof trend at paper scale (rc3 code, quiet medians
+where stated):** verify 50 ms @ T=2^12 → 153 ms @ 2^20 (fib, gate-backed
+ladder, benches/verify-scale); proof 661,912 B @ 2^12 → 958,808 B @ 2^20
+(+45% for 256× the cycles — the polylog signature; paper Table 2's
+~599 KiB at 2^20 is met at e20, under it at e12–e18). Prove walls:
+fib e16 29.9 s / e18 112.4 s / e20 1,127.96 s / 9.834 GiB (T1 bars
+≤1,800 s / ≤10 GiB MET at e20); e21 contended floor 2,400 s timeout with
+quiet projection 1,400–1,700 s / 9–11 GiB (inside T2 bars; quiet window
+awaited). Hardware: Beelink Zen5-class slices (gate hosts, PSI-guarded,
+slice class disclosed per row); kernel ceilings measured: GF(2^128) mul
+5.27 ns, SHA-256 3.87 GiB/s (SHA never the wall).
+
+**CHECK-DISPUTE open with the referee:** the vs:outer per-doubling
+clause wording (measured 1.92×/doubling dedicated; the disputed line
+spans two doublings) — `CHECK-DISPUTE.md`, dispute id c309bb08b9af.
