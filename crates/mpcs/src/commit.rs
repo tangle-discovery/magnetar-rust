@@ -723,6 +723,12 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     }
     let wave = wave.min(n_cols);
     let inner = inner.max(1);
+    // [DIET#13-instrument] time the wave-buffer allocation+zero-fill that
+    // precedes every encode phase (the s21 "untimed residual" — 2.97 s,
+    // 18.6% of the mu=18 encode wall under PSI). PURE instrumentation:
+    // env-gated eprintln only, no behavior change (byte-identity pinned by
+    // the gate's A0-vs-A1 proof-sha compare).
+    let t_alloc = std::time::Instant::now();
     let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
     let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
     let extenders = wave;
@@ -736,6 +742,16 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
             )
         })
         .collect();
+    let _ = per_thread_k;
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        eprintln!(
+            "[mpcs-timing] {:>24} {:>9.3} s ({} MiB, {} bufs, vec-zero)",
+            "enc:pool-init",
+            t_alloc.elapsed().as_secs_f64(),
+            (wave * (rows_total + (8 + 2 * log_inv_rate as usize) * col_len) * 16) >> 20,
+            wave
+        );
+    }
     let n_waves = n_cols / wave;
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         eprintln!(
