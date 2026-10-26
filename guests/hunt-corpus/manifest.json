@@ -1233,7 +1233,7 @@
   "elf_sha256": "89321d9d1eb8dd6a9047d13e28a74271c42140dc5a0ce2b7f7075d419b0e1a3b",
   "output_len": 9,
   "prove_cycles": 4096,
-  "expect_preprocess_refuse": true
+  "expect_preprocess_refuse": false
  },
  {
   "name": "layout-data-below-code",

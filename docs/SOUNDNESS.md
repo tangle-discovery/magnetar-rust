@@ -414,6 +414,18 @@ RAM0 Î and ROM openings ride the PCS rows (15) against the preprocess keys;
 the tape's final-memory fold, the state tape's (halted, retired) telescope,
 the M0 row-0 entry binding, D1–D4 and the scan's telescoping read/write are
 EXACT (verifier-side folds).
+
+DEFAULT-PORT NOTE (default-port-noncolliding, 2026-10-26): the TwistRam
+instance set is UNCHANGED by carrying cell 0's true current value in the
+off-lane RamR/RamWv columns (previously pinned to 0 by witness convention
+only — no s1/s2 row constrains them off-lane). The default-port no-op
+read/write events at address 0 were ALWAYS part of the I2/I3 instances and
+are checked by the same memory argument (every event must balance against
+RAM0 ∪ writes); the change only widens which HONEST witnesses exist —
+nonzero initial words and stores at bytes 0..8 now balance instead of being
+refused (gap ram-cell-zero-initial-word CLOSED; regressions
+c3_code_at_vaddr_zero_roundtrip, c3_store_into_cell_zero_roundtrip).
+No new rounds, degree, or PCS rows: the field table above is unchanged.
 FS multiplier (≤ N_ch ≲ 2^10 draws) multiplies only the field rows at the
 2^256 scale (absorbed; D6 treatment note above); the field-INDEPENDENT row-15
 terms carry the standard additive QROM constant already enumerated.

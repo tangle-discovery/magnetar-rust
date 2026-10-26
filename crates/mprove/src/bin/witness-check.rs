@@ -64,6 +64,13 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
                         println!("RAMDIFF row {j} LOAD real={real:#x} engine_ram_r={:#x} model_cell={:#x}", rec.ram_r, model);
                         bad += 1;
                     }
+                    // A LOAD row's write event is the default port (addr 0,
+                    // inc 0): RamWv must carry cell 0's current value.
+                    let cell0 = cells.get(&0).copied().unwrap_or(0);
+                    if rec.ram_wv != cell0 {
+                        println!("RAMDIFF row {j} LOAD off-lane ram_wv={:#x} model_cell0={:#x}", rec.ram_wv, cell0);
+                        bad += 1;
+                    }
                 }
                 STORE => {
                     let real = rec.ram_wa as u64;
@@ -82,7 +89,21 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
                         & ((1usize << mprove::memwire::RAM_A) - 1);
                     cells.insert(m, rec.ram_wv);
                 }
-                _ => {}
+                _ => {
+                    // [default-port-noncolliding] off-lane rows: the model's
+                    // default port (cell 0) value must equal the engine's
+                    // off-lane RamR/RamWv (the no-op read/write events the
+                    // memory argument checks).
+                    let cell0 = cells.get(&0).copied().unwrap_or(0);
+                    if rec.ram_r != cell0 {
+                        println!("RAMDIFF row {j} off-lane ram_r={:#x} model_cell0={:#x}", rec.ram_r, cell0);
+                        bad += 1;
+                    }
+                    if rec.ram_wv != cell0 {
+                        println!("RAMDIFF row {j} off-lane ram_wv={:#x} model_cell0={:#x}", rec.ram_wv, cell0);
+                        bad += 1;
+                    }
+                }
             }
         }
         if bad > 0 {
