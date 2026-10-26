@@ -158,8 +158,8 @@ fn acc_pair_scaled(
         let p1 = a1.mul(b1);
         let cx = a0.add(a1).mul(b0.add(b1));
         let d = cx.add(p0).add(p1); // = a0*b1 + a1*b0
-        // ab_t = p0 + t*d + t^2*cx with FIELD squares: 2^2 = 4, 3^2 = 5
-        // (char 2: (1+x)^2 = 1 + x^2) — all t-scalars are mul_small.
+                                    // ab_t = p0 + t*d + t^2*cx with FIELD squares: 2^2 = 4, 3^2 = 5
+                                    // (char 2: (1+x)^2 = 1 + x^2) — all t-scalars are mul_small.
         let ab2 = p0.add(d.mul_small(2)).add(cx.mul_small(4));
         let ab3 = p0.add(d.mul_small(3)).add(cx.mul_small(5));
         let dcc = c0.add(c1);
@@ -281,9 +281,7 @@ impl<'a> SparseOuter<'a> {
             mk_csr(&base.c.entries),
         ];
         let union_rows: Vec<u32> = (0..m as u32)
-            .filter(|&r| {
-                (0..3).any(|k| row_start[k][r as usize] < row_start[k][r as usize + 1])
-            })
+            .filter(|&r| (0..3).any(|k| row_start[k][r as usize] < row_start[k][r as usize + 1]))
             .collect();
         if vsr_enabled() {
             eprintln!(
@@ -350,7 +348,11 @@ impl<'a> SparseOuter<'a> {
             let (a, b, c) = self.terminals();
             let r = vec![self.scalar.mul(a.mul(b).add(c))];
             if vsr_enabled() {
-                eprintln!("[vsr] terminal   {:>9} {:>9.3} s", len, t0.elapsed().as_secs_f64());
+                eprintln!(
+                    "[vsr] terminal   {:>9} {:>9.3} s",
+                    len,
+                    t0.elapsed().as_secs_f64()
+                );
             }
             return r;
         }
@@ -361,13 +363,21 @@ impl<'a> SparseOuter<'a> {
                 Src::Lazy(_) => self.instance_round_lazy(len / m, m),
             };
             if vsr_enabled() {
-                eprintln!("[vsr] instance   {:>9} {:>9.3} s", len, t0.elapsed().as_secs_f64());
+                eprintln!(
+                    "[vsr] instance   {:>9} {:>9.3} s",
+                    len,
+                    t0.elapsed().as_secs_f64()
+                );
             }
             r
         } else {
             let r = self.row_round(len);
             if vsr_enabled() {
-                eprintln!("[vsr] row        {:>9} {:>9.3} s", len, t0.elapsed().as_secs_f64());
+                eprintln!(
+                    "[vsr] row        {:>9} {:>9.3} s",
+                    len,
+                    t0.elapsed().as_secs_f64()
+                );
             }
             r
         };
@@ -472,7 +482,11 @@ impl<'a> SparseOuter<'a> {
             Src::Flat { z, .. } => z,
             _ => unreachable!("flat round on lazy source"),
         };
-        let (ea, eb, ec) = (&self.base.a.entries, &self.base.b.entries, &self.base.c.entries);
+        let (ea, eb, ec) = (
+            &self.base.a.entries,
+            &self.base.b.entries,
+            &self.base.c.entries,
+        );
         let blocks: Vec<&mut [F256]> = partials.chunks_mut(4).collect();
         std::thread::scope(|s| {
             let mut handles = Vec::new();
@@ -492,14 +506,25 @@ impl<'a> SparseOuter<'a> {
                     // ~512KB*6 per pair — gigabytes of pure zeroing).
                     if k_round1 {
                         let (mut k0, mut k1, mut k2, mut k3, mut k4, mut k5) = (
-                            vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
-                            vec![K::ZERO; m], vec![K::ZERO; m], vec![K::ZERO; m],
+                            vec![K::ZERO; m],
+                            vec![K::ZERO; m],
+                            vec![K::ZERO; m],
+                            vec![K::ZERO; m],
+                            vec![K::ZERO; m],
+                            vec![K::ZERO; m],
                         );
                         let (mut f0, mut f1, mut f2, mut f3, mut f4, mut f5) = (
-                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
-                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
                         );
-                        let mv = |ents: &[(u32, u32, K)], is_bool: bool, base: usize, out: &mut Vec<K>| {
+                        let mv = |ents: &[(u32, u32, K)],
+                                  is_bool: bool,
+                                  base: usize,
+                                  out: &mut Vec<K>| {
                             for slot in out.iter_mut() {
                                 *slot = K::ZERO;
                             }
@@ -535,16 +560,31 @@ impl<'a> SparseOuter<'a> {
                                 f5[rho] = F256::from_k(k5[rho]);
                             }
                             acc_pair_scaled(
-                                partials, erho, eu[2 * u2], eu[2 * u2 + 1],
-                                &f0, &f1, &f2, &f3, &f4, &f5,
+                                partials,
+                                erho,
+                                eu[2 * u2],
+                                eu[2 * u2 + 1],
+                                &f0,
+                                &f1,
+                                &f2,
+                                &f3,
+                                &f4,
+                                &f5,
                             );
                         }
                     } else {
                         let (mut f0, mut f1, mut f2, mut f3, mut f4, mut f5) = (
-                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
-                            vec![F256::ZERO; m], vec![F256::ZERO; m], vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
+                            vec![F256::ZERO; m],
                         );
-                        let mv = |ents: &[(u32, u32, K)], is_bool: bool, base: usize, out: &mut Vec<F256>| {
+                        let mv = |ents: &[(u32, u32, K)],
+                                  is_bool: bool,
+                                  base: usize,
+                                  out: &mut Vec<F256>| {
                             for slot in out.iter_mut() {
                                 *slot = F256::ZERO;
                             }
@@ -558,7 +598,8 @@ impl<'a> SparseOuter<'a> {
                             } else {
                                 for &(r, c2, val) in ents {
                                     let idx = base + c2 as usize;
-                                    out[r as usize] = out[r as usize].add(F256::from_k(val).mul(z[idx]));
+                                    out[r as usize] =
+                                        out[r as usize].add(F256::from_k(val).mul(z[idx]));
                                 }
                             }
                         };
@@ -571,8 +612,16 @@ impl<'a> SparseOuter<'a> {
                             mv(eb, bm[1], b1u, &mut f4);
                             mv(ec, bm[2], b1u, &mut f5);
                             acc_pair_scaled(
-                                partials, erho, eu[2 * u2], eu[2 * u2 + 1],
-                                &f0, &f1, &f2, &f3, &f4, &f5,
+                                partials,
+                                erho,
+                                eu[2 * u2],
+                                eu[2 * u2 + 1],
+                                &f0,
+                                &f1,
+                                &f2,
+                                &f3,
+                                &f4,
+                                &f5,
                             );
                         }
                     }
@@ -688,8 +737,7 @@ impl<'a> SparseOuter<'a> {
                                 let mut b = 0u8;
                                 for idx in row_start[k][r] as usize..row_start[k][r + 1] as usize {
                                     let &(_, c, val) = &ents[idx];
-                                    if val.0 & 1 == 1
-                                        && zbit_at(view, suffix_k, u, c as usize) == 1
+                                    if val.0 & 1 == 1 && zbit_at(view, suffix_k, u, c as usize) == 1
                                     {
                                         b ^= 1;
                                     }
@@ -748,28 +796,52 @@ impl<'a> SparseOuter<'a> {
                                 for &rho in union.iter() {
                                     let r = rho as usize;
                                     let a0 = lin_row_k(
-                                        mats[0], row_start[0][r] as usize, row_start[0][r + 1] as usize,
-                                        u0, view, suffix_k,
+                                        mats[0],
+                                        row_start[0][r] as usize,
+                                        row_start[0][r + 1] as usize,
+                                        u0,
+                                        view,
+                                        suffix_k,
                                     );
                                     let b0 = lin_row_k(
-                                        mats[1], row_start[1][r] as usize, row_start[1][r + 1] as usize,
-                                        u0, view, suffix_k,
+                                        mats[1],
+                                        row_start[1][r] as usize,
+                                        row_start[1][r + 1] as usize,
+                                        u0,
+                                        view,
+                                        suffix_k,
                                     );
                                     let c0 = lin_row_k(
-                                        mats[2], row_start[2][r] as usize, row_start[2][r + 1] as usize,
-                                        u0, view, suffix_k,
+                                        mats[2],
+                                        row_start[2][r] as usize,
+                                        row_start[2][r + 1] as usize,
+                                        u0,
+                                        view,
+                                        suffix_k,
                                     );
                                     let a1 = lin_row_k(
-                                        mats[0], row_start[0][r] as usize, row_start[0][r + 1] as usize,
-                                        u1, view, suffix_k,
+                                        mats[0],
+                                        row_start[0][r] as usize,
+                                        row_start[0][r + 1] as usize,
+                                        u1,
+                                        view,
+                                        suffix_k,
                                     );
                                     let b1 = lin_row_k(
-                                        mats[1], row_start[1][r] as usize, row_start[1][r + 1] as usize,
-                                        u1, view, suffix_k,
+                                        mats[1],
+                                        row_start[1][r] as usize,
+                                        row_start[1][r + 1] as usize,
+                                        u1,
+                                        view,
+                                        suffix_k,
                                     );
                                     let c1 = lin_row_k(
-                                        mats[2], row_start[2][r] as usize, row_start[2][r + 1] as usize,
-                                        u1, view, suffix_k,
+                                        mats[2],
+                                        row_start[2][r] as usize,
+                                        row_start[2][r + 1] as usize,
+                                        u1,
+                                        view,
+                                        suffix_k,
                                     );
                                     let p0 = a0.mul(b0);
                                     let p1 = a1.mul(b1);
@@ -806,10 +878,7 @@ impl<'a> SparseOuter<'a> {
                         // into per-thread row buffers (eq-weighted masked
                         // XOR from the bits — reused across pairs), then
                         // consume matvec rows on demand over the union.
-                        let (mut ra, mut rb) = (
-                            vec![F256::ZERO; w_vars],
-                            vec![F256::ZERO; w_vars],
-                        );
+                        let (mut ra, mut rb) = (vec![F256::ZERO; w_vars], vec![F256::ZERO; w_vars]);
                         let mut accum = |block: usize, row: &mut [F256]| {
                             let bs = 1usize << level;
                             let u0 = block * bs;
@@ -835,28 +904,52 @@ impl<'a> SparseOuter<'a> {
                             for &rho in union.iter() {
                                 let r = rho as usize;
                                 let a0 = lin_row_f(
-                                    mats[0], row_start[0][r] as usize, row_start[0][r + 1] as usize,
-                                    &ra, suffix_f, bm[0],
+                                    mats[0],
+                                    row_start[0][r] as usize,
+                                    row_start[0][r + 1] as usize,
+                                    &ra,
+                                    suffix_f,
+                                    bm[0],
                                 );
                                 let b0 = lin_row_f(
-                                    mats[1], row_start[1][r] as usize, row_start[1][r + 1] as usize,
-                                    &ra, suffix_f, bm[1],
+                                    mats[1],
+                                    row_start[1][r] as usize,
+                                    row_start[1][r + 1] as usize,
+                                    &ra,
+                                    suffix_f,
+                                    bm[1],
                                 );
                                 let c0 = lin_row_f(
-                                    mats[2], row_start[2][r] as usize, row_start[2][r + 1] as usize,
-                                    &ra, suffix_f, bm[2],
+                                    mats[2],
+                                    row_start[2][r] as usize,
+                                    row_start[2][r + 1] as usize,
+                                    &ra,
+                                    suffix_f,
+                                    bm[2],
                                 );
                                 let a1 = lin_row_f(
-                                    mats[0], row_start[0][r] as usize, row_start[0][r + 1] as usize,
-                                    &rb, suffix_f, bm[0],
+                                    mats[0],
+                                    row_start[0][r] as usize,
+                                    row_start[0][r + 1] as usize,
+                                    &rb,
+                                    suffix_f,
+                                    bm[0],
                                 );
                                 let b1 = lin_row_f(
-                                    mats[1], row_start[1][r] as usize, row_start[1][r + 1] as usize,
-                                    &rb, suffix_f, bm[1],
+                                    mats[1],
+                                    row_start[1][r] as usize,
+                                    row_start[1][r + 1] as usize,
+                                    &rb,
+                                    suffix_f,
+                                    bm[1],
                                 );
                                 let c1 = lin_row_f(
-                                    mats[2], row_start[2][r] as usize, row_start[2][r + 1] as usize,
-                                    &rb, suffix_f, bm[2],
+                                    mats[2],
+                                    row_start[2][r] as usize,
+                                    row_start[2][r + 1] as usize,
+                                    &rb,
+                                    suffix_f,
+                                    bm[2],
                                 );
                                 let p0 = a0.mul(b0);
                                 let p1 = a1.mul(b1);
@@ -869,18 +962,16 @@ impl<'a> SparseOuter<'a> {
                                 g1 = g1.add(er.mul(h1));
                                 g2 = g2.add(er.mul(h2));
                             }
-                            pair_scaled_from_g(
-                                partials,
-                                eu[2 * u2],
-                                eu[2 * u2 + 1],
-                                g0,
-                                g1,
-                                g2,
-                            );
+                            pair_scaled_from_g(partials, eu[2 * u2], eu[2 * u2 + 1], g0, g1, g2);
                             tlin += (std::time::Instant::now() - tb).as_nanos();
                         }
                         if std::env::var("MAGNETAR_VSR").as_deref() == Ok("2") {
-                            eprintln!("[vsr] lvl{} accum={:.3}s lin={:.3}s", level, tacc as f64 / 1e9, tlin as f64 / 1e9);
+                            eprintln!(
+                                "[vsr] lvl{} accum={:.3}s lin={:.3}s",
+                                level,
+                                tacc as f64 / 1e9,
+                                tlin as f64 / 1e9
+                            );
                         }
                     }
                 }));
@@ -1094,6 +1185,334 @@ impl<'a> SparseOuter<'a> {
     }
 }
 
+/// [DIET#12] FUSED twin instance round for the two Virtual-Spartan
+/// outer engines (virtual.rs runs Rel::Bin and Rel::Fld in lockstep).
+/// Both engines share ONE z view — the same bit-packed W and the same
+/// uniform (1, x) suffix — and, because instance-coordinate rounds bind
+/// ONE shared challenge, identical fold weights; but each engine's
+/// `instance_round_lazy` re-derived every pair's two folded z rows from
+/// the bits (`xor_row_into` folds, a constant `2^s * w_vars` bit-ops
+/// per round per engine) for per-relation matvec loops alone. This
+/// driver walks the bits ONCE and feeds both engines' row loops:
+///
+/// - BIT-IDENTICAL to running each engine's `instance_round_lazy`
+///   solo: the shared rows are the same pure function of
+///   (view, level, block) both engines computed, and each engine's
+///   g0/g1/g2 accumulation is untouched (pinned by
+///   `sparse_outer_twin_fused_matches_pair`; e2e by the byte-identity
+///   gate).
+/// - Fixed chunk boundaries and char-2 partial reduction keep both
+///   messages bit-identical for any thread count.
+/// - Only level >= 1 rounds have block folds to share; level 0 (raw
+///   bit reads inside the per-entry loops) stays on the solo path.
+pub(crate) fn instance_round_lazy_twin(
+    a: &SparseOuter,
+    b: &SparseOuter,
+    q_rem: usize,
+    m: usize,
+) -> ([F256; 4], [F256; 4]) {
+    let (view_a, view_b) = match (&a.src, &b.src) {
+        (Src::Lazy(va), Src::Lazy(vb)) => (va, vb),
+        _ => unreachable!("twin lazy round on a non-lazy source"),
+    };
+    // Fusion preconditions: the two engines walk the SAME z (one W view,
+    // one suffix table, one shared instance-challenge sequence) — then
+    // the shared walk equals each engine's own walk exactly.
+    assert!(
+        std::ptr::eq(view_a.witness(), view_b.witness()),
+        "twin engines share one W view"
+    );
+    assert_eq!(
+        view_a.suffix(),
+        view_b.suffix(),
+        "twin engines share one suffix"
+    );
+    assert_eq!(
+        view_a.challenges(),
+        view_b.challenges(),
+        "twin engines share one instance-challenge sequence"
+    );
+    let level = view_a.level();
+    debug_assert_eq!(level, view_b.level());
+    debug_assert!(level >= 1, "level-0 rounds stay on the solo path");
+    let uk = view_a.log_q() - level;
+    debug_assert_eq!(uk, q_rem.trailing_zeros() as usize);
+    // Per-engine small tables (cheap serial scans — same as solo).
+    let erho_a = a.eq_rho_table(uk, m);
+    let erho_b = b.eq_rho_table(uk, m);
+    let mk_eu = |eng: &SparseOuter| {
+        let mut eu = vec![F256::ZERO; q_rem];
+        eu[0] = F256::ONE;
+        let mut l = 1usize;
+        for j in 0..uk {
+            let tj = eng.tau[j];
+            for q in 0..l {
+                let h = eu[q].mul(tj);
+                eu[q + l] = h;
+                eu[q] = eu[q].add(h);
+            }
+            l *= 2;
+        }
+        eu
+    };
+    let eu_a = mk_eu(a);
+    let eu_b = mk_eu(b);
+    let pairs = q_rem / 2;
+    let threads = a.threads.min(b.threads).min(pairs.max(1));
+    // 8 partial slots per thread: [0..4) engine a, [4..8) engine b.
+    let mut partials = vec![F256::ZERO; 8 * threads];
+    let eqw = view_a.eq_weights();
+    let w_vars = a.base.w_vars;
+    debug_assert_eq!(b.base.w_vars, w_vars);
+    // One suffix_f serves both lin sides (the suffixes were asserted
+    // equal above — both engines hold the same (1, x) bits).
+    let suffix_f: Vec<F256> = view_a.suffix().iter().map(|&k| F256::from_k(k)).collect();
+    let mats_a = [&a.base.a.entries, &a.base.b.entries, &a.base.c.entries];
+    let mats_b = [&b.base.a.entries, &b.base.b.entries, &b.base.c.entries];
+    let (rs_a, rs_b) = (&a.row_start, &b.row_start);
+    let (union_a, union_b) = (&a.union_rows, &b.union_rows);
+    let (bm_a, bm_b) = (a.bool_mats, b.bool_mats);
+    let clen = pairs.div_ceil(threads).max(1);
+    let blocks: Vec<&mut [F256]> = partials.chunks_mut(8).collect();
+    let vsr2 = std::env::var("MAGNETAR_VSR").as_deref() == Ok("2");
+    std::thread::scope(|s| {
+        let mut handles = Vec::new();
+        for (c, slot) in blocks.into_iter().enumerate() {
+            let (pa, pb) = slot.split_at_mut(4);
+            let (erho_a, erho_b) = (&erho_a, &erho_b);
+            let (eu_a, eu_b) = (&eu_a, &eu_b);
+            let (eqw, suffix_f) = (&eqw, &suffix_f);
+            handles.push(s.spawn(move || {
+                let start = c * clen;
+                let end = ((c + 1) * clen).min(pairs);
+                if start >= end {
+                    return;
+                }
+                let (mut ra, mut rb) = (vec![F256::ZERO; w_vars], vec![F256::ZERO; w_vars]);
+                // THE shared z-walk (was duplicated per engine): the
+                // eq-weighted masked-XOR fold of each pair's two
+                // blocks of 2^level instance bit rows.
+                let mut accum = |block: usize, row: &mut [F256]| {
+                    let bs = 1usize << level;
+                    let u0 = block * bs;
+                    for slot in row.iter_mut() {
+                        *slot = F256::ZERO;
+                    }
+                    for i in 0..bs {
+                        let wgt = &eqw[i];
+                        if wgt.is_zero() {
+                            continue;
+                        }
+                        view_a.xor_row_into(u0 + i, wgt, row);
+                    }
+                };
+                let (mut tacc, mut tlin_a, mut tlin_b) = (0u128, 0u128, 0u128);
+                for u2 in start..end {
+                    let ta = std::time::Instant::now();
+                    accum(2 * u2, &mut ra);
+                    accum(2 * u2 + 1, &mut rb);
+                    let tb = std::time::Instant::now();
+                    tacc += (tb - ta).as_nanos();
+                    // Engine a: per-relation matvec rows over ITS union
+                    // of nonzero rows, consuming the shared folded rows.
+                    {
+                        let (mut g0, mut g1, mut g2) = (F256::ZERO, F256::ZERO, F256::ZERO);
+                        for &rho in union_a.iter() {
+                            let r = rho as usize;
+                            let a0 = lin_row_f(
+                                mats_a[0],
+                                rs_a[0][r] as usize,
+                                rs_a[0][r + 1] as usize,
+                                &ra,
+                                suffix_f,
+                                bm_a[0],
+                            );
+                            let b0 = lin_row_f(
+                                mats_a[1],
+                                rs_a[1][r] as usize,
+                                rs_a[1][r + 1] as usize,
+                                &ra,
+                                suffix_f,
+                                bm_a[1],
+                            );
+                            let c0 = lin_row_f(
+                                mats_a[2],
+                                rs_a[2][r] as usize,
+                                rs_a[2][r + 1] as usize,
+                                &ra,
+                                suffix_f,
+                                bm_a[2],
+                            );
+                            let a1 = lin_row_f(
+                                mats_a[0],
+                                rs_a[0][r] as usize,
+                                rs_a[0][r + 1] as usize,
+                                &rb,
+                                suffix_f,
+                                bm_a[0],
+                            );
+                            let b1 = lin_row_f(
+                                mats_a[1],
+                                rs_a[1][r] as usize,
+                                rs_a[1][r + 1] as usize,
+                                &rb,
+                                suffix_f,
+                                bm_a[1],
+                            );
+                            let c1 = lin_row_f(
+                                mats_a[2],
+                                rs_a[2][r] as usize,
+                                rs_a[2][r + 1] as usize,
+                                &rb,
+                                suffix_f,
+                                bm_a[2],
+                            );
+                            let p0 = a0.mul(b0);
+                            let p1 = a1.mul(b1);
+                            let cx = a0.add(a1).mul(b0.add(b1));
+                            let h0 = p0.add(c0);
+                            let h1 = cx.add(p0).add(p1).add(c0).add(c1);
+                            let h2 = cx;
+                            let er = erho_a[r];
+                            g0 = g0.add(er.mul(h0));
+                            g1 = g1.add(er.mul(h1));
+                            g2 = g2.add(er.mul(h2));
+                        }
+                        pair_scaled_from_g(pa, eu_a[2 * u2], eu_a[2 * u2 + 1], g0, g1, g2);
+                        let tc = std::time::Instant::now();
+                        tlin_a += (tc - tb).as_nanos();
+                        // Engine b: same shared rows, ITS matrices.
+                        let (mut g0, mut g1, mut g2) = (F256::ZERO, F256::ZERO, F256::ZERO);
+                        for &rho in union_b.iter() {
+                            let r = rho as usize;
+                            let a0 = lin_row_f(
+                                mats_b[0],
+                                rs_b[0][r] as usize,
+                                rs_b[0][r + 1] as usize,
+                                &ra,
+                                suffix_f,
+                                bm_b[0],
+                            );
+                            let b0 = lin_row_f(
+                                mats_b[1],
+                                rs_b[1][r] as usize,
+                                rs_b[1][r + 1] as usize,
+                                &ra,
+                                suffix_f,
+                                bm_b[1],
+                            );
+                            let c0 = lin_row_f(
+                                mats_b[2],
+                                rs_b[2][r] as usize,
+                                rs_b[2][r + 1] as usize,
+                                &ra,
+                                suffix_f,
+                                bm_b[2],
+                            );
+                            let a1 = lin_row_f(
+                                mats_b[0],
+                                rs_b[0][r] as usize,
+                                rs_b[0][r + 1] as usize,
+                                &rb,
+                                suffix_f,
+                                bm_b[0],
+                            );
+                            let b1 = lin_row_f(
+                                mats_b[1],
+                                rs_b[1][r] as usize,
+                                rs_b[1][r + 1] as usize,
+                                &rb,
+                                suffix_f,
+                                bm_b[1],
+                            );
+                            let c1 = lin_row_f(
+                                mats_b[2],
+                                rs_b[2][r] as usize,
+                                rs_b[2][r + 1] as usize,
+                                &rb,
+                                suffix_f,
+                                bm_b[2],
+                            );
+                            let p0 = a0.mul(b0);
+                            let p1 = a1.mul(b1);
+                            let cx = a0.add(a1).mul(b0.add(b1));
+                            let h0 = p0.add(c0);
+                            let h1 = cx.add(p0).add(p1).add(c0).add(c1);
+                            let h2 = cx;
+                            let er = erho_b[r];
+                            g0 = g0.add(er.mul(h0));
+                            g1 = g1.add(er.mul(h1));
+                            g2 = g2.add(er.mul(h2));
+                        }
+                        pair_scaled_from_g(pb, eu_b[2 * u2], eu_b[2 * u2 + 1], g0, g1, g2);
+                        tlin_b += (std::time::Instant::now() - tc).as_nanos();
+                    }
+                }
+                if vsr2 {
+                    eprintln!(
+                        "[vsr] twin lvl{} accum={:.3}s linA={:.3}s linB={:.3}s",
+                        level,
+                        tacc as f64 / 1e9,
+                        tlin_a as f64 / 1e9,
+                        tlin_b as f64 / 1e9
+                    );
+                }
+            }));
+        }
+        for h in handles {
+            let _ = h.join();
+        }
+    });
+    let (mut acc_a, mut acc_b) = ([F256::ZERO; 4], [F256::ZERO; 4]);
+    for c in 0..threads {
+        for t in 0..4 {
+            acc_a[t] = acc_a[t].add(partials[c * 8 + t]);
+            acc_b[t] = acc_b[t].add(partials[c * 8 + 4 + t]);
+        }
+    }
+    (acc_a, acc_b)
+}
+
+/// [DIET#12] Twin round-polynomial driver: both lazy engines are in the
+/// instance phase — compute BOTH round polynomials with ONE shared z
+/// walk (level >= 1 fused; level 0 on today's exact solo path), mirroring
+/// `round_polynomial`'s instance branch per engine (vandermonde over the
+/// four evals). Row and terminal rounds stay on the per-engine path.
+pub(crate) fn round_polynomial_twin(
+    a: &mut SparseOuter,
+    b: &mut SparseOuter,
+) -> (Vec<F256>, Vec<F256>) {
+    let len = a.cur_len();
+    let m = a.base.m();
+    debug_assert!(len > 1, "no twin round at the terminal");
+    debug_assert!(len > m, "twin round only covers the instance phase");
+    debug_assert_eq!(b.cur_len(), len);
+    debug_assert_eq!(b.base.m(), m);
+    let level = match (&a.src, &b.src) {
+        (Src::Lazy(va), Src::Lazy(_)) => va.level(),
+        _ => unreachable!("twin round on a non-lazy source"),
+    };
+    let t0 = std::time::Instant::now();
+    let (ea, eb) = if level == 0 {
+        // Raw bit reads live inside the per-entry loops — no block
+        // folds to share; keep the solo path byte-for-byte.
+        (
+            a.instance_round_lazy(len / m, m),
+            b.instance_round_lazy(len / m, m),
+        )
+    } else {
+        instance_round_lazy_twin(a, b, len / m, m)
+    };
+    if vsr_enabled() {
+        eprintln!(
+            "[vsr] instance*twin {:>9} {:>9.3} s",
+            len,
+            t0.elapsed().as_secs_f64()
+        );
+    }
+    (vandermonde_pub(&ea), vandermonde_pub(&eb))
+}
+
 /// The three row tables A·z, B·z, C·z over a folded z row (F256 values):
 /// bool matrices accumulate by add (0/1 coefficients mask exactly);
 /// otherwise from_k(v)·z — the embedding is a field homomorphism, so the
@@ -1176,8 +1595,7 @@ mod tests {
             let a = mk();
             let b = mk();
             let c = mk();
-            let base = R1cs::new(a.clone(), b.clone(), c.clone(), m / 2, m / 2 - 1)
-                .unwrap();
+            let base = R1cs::new(a.clone(), b.clone(), c.clone(), m / 2, m / 2 - 1).unwrap();
             let z_flat: Vec<K> = (0..q * m).map(|_| rand_k(&mut s)).collect();
             let n = log_q + log_m;
             let tau: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
@@ -1226,9 +1644,7 @@ mod tests {
     #[test]
     fn sparse_outer_lazy_matches_flat() {
         let mut s = 0x2BAD_2026u64;
-        for (log_q, log_m) in
-            [(1usize, 4usize), (2, 5), (3, 6), (0, 6), (5, 8), (6, 11)]
-        {
+        for (log_q, log_m) in [(1usize, 4usize), (2, 5), (3, 6), (0, 6), (5, 8), (6, 11)] {
             let q = 1usize << log_q;
             let m = 1usize << log_m;
             let w_vars = m / 2;
@@ -1260,7 +1676,11 @@ mod tests {
             // BIT witnesses (protocol contract: W is bit-valued) + uniform
             // (1, x) suffix bits.
             let w_rows: Vec<Vec<K>> = (0..q)
-                .map(|_| (0..w_vars).map(|_| K(splitmix(&mut s) as u128 & 1)).collect())
+                .map(|_| {
+                    (0..w_vars)
+                        .map(|_| K(splitmix(&mut s) as u128 & 1))
+                        .collect()
+                })
                 .collect();
             let suffix: Vec<K> = (0..w_vars)
                 .map(|_| K(splitmix(&mut s) as u128 & 1))
@@ -1284,8 +1704,7 @@ mod tests {
             let chals: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
 
             let mut flat = SparseOuter::new(z_flat, &base, log_q, tau.clone());
-            let mut lazy =
-                SparseOuter::new_lazy(&w_bits, suffix, &base, log_q, tau.clone());
+            let mut lazy = SparseOuter::new_lazy(&w_bits, suffix, &base, log_q, tau.clone());
             assert_eq!(flat.num_rounds(), lazy.num_rounds());
             for (r, &ch) in chals.iter().enumerate() {
                 let pf = flat.round_polynomial();
@@ -1332,7 +1751,11 @@ mod tests {
             let c = mk();
             let base = R1cs::new(a, b, c, w_vars, w_vars - 1).unwrap();
             let w_rows: Vec<Vec<K>> = (0..q)
-                .map(|_| (0..w_vars).map(|_| K(splitmix(&mut s) as u128 & 1)).collect())
+                .map(|_| {
+                    (0..w_vars)
+                        .map(|_| K(splitmix(&mut s) as u128 & 1))
+                        .collect()
+                })
                 .collect();
             let suffix: Vec<K> = (0..w_vars)
                 .map(|_| K(splitmix(&mut s) as u128 & 1))
@@ -1356,8 +1779,7 @@ mod tests {
             let chals: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
 
             let mut flat = SparseOuter::new(z_flat, &base, log_q, tau.clone());
-            let mut lazy =
-                SparseOuter::new_lazy(&w_bits, suffix, &base, log_q, tau.clone());
+            let mut lazy = SparseOuter::new_lazy(&w_bits, suffix, &base, log_q, tau.clone());
             for (r, &ch) in chals.iter().enumerate() {
                 let pf = flat.round_polynomial();
                 let pl = lazy.round_polynomial();
@@ -1368,6 +1790,139 @@ mod tests {
             assert_eq!(flat.eq_scalar(), lazy.eq_scalar(), "eq scalar");
             assert_eq!(flat.finish(), lazy.finish(), "terminals");
             assert_eq!(flat.take_folded_z(), lazy.take_folded_z(), "folded z");
+        }
+    }
+
+    /// [DIET#12 pin] The FUSED twin instance rounds must be
+    /// BIT-IDENTICAL to running each lazy engine SOLO: same W bits and
+    /// suffix, DIFFERENT matrices and tau per engine (the dual Bin/Fld
+    /// shape — a all-bool, b mixed), shared instance-round challenges
+    /// and separate row-round challenges (the virtual.rs lockstep
+    /// contract). One shape runs the twin at a DIFFERENT thread count
+    /// than the solo pair: char-2 partial reduction makes both messages
+    /// thread-count invariant.
+    #[test]
+    fn sparse_outer_twin_fused_matches_pair() {
+        let mut s = 0xD1E7_0026u64;
+        for (log_q, log_m, twin_threads) in [(2usize, 5usize, 2usize), (3, 6, 3), (5, 8, 2)] {
+            let q = 1usize << log_q;
+            let m = 1usize << log_m;
+            let w_vars = m / 2;
+            // Engine a: ALL-BOOL matrices (Bin-like). Engine b: mixed
+            // 0/1 and general coefficients (Fld-like).
+            let mk_bool = |s: &mut u64| -> SparseMat {
+                let mut ents = Vec::new();
+                for row in 0..m as u32 {
+                    for _ in 0..2 {
+                        let col = (splitmix(s) % m as u64) as u32;
+                        let v = K(splitmix(s) as u128 & 1);
+                        if v != K::ZERO {
+                            ents.push((row, col, v));
+                        }
+                    }
+                }
+                ents.sort_by_key(|&(r, c, _)| (r, c));
+                ents.dedup_by_key(|&mut (r, c, _)| (r, c));
+                SparseMat::from_entries(m, m, ents)
+            };
+            let mk_mixed = |s: &mut u64| -> SparseMat {
+                let mut ents = Vec::new();
+                for row in 0..m as u32 {
+                    for _ in 0..2 {
+                        let col = (splitmix(s) % m as u64) as u32;
+                        let v = if splitmix(s) & 1 == 1 {
+                            K(splitmix(s) as u128 & 1)
+                        } else {
+                            rand_k(s)
+                        };
+                        if v != K::ZERO {
+                            ents.push((row, col, v));
+                        }
+                    }
+                }
+                ents.sort_by_key(|&(r, c, _)| (r, c));
+                ents.dedup_by_key(|&mut (r, c, _)| (r, c));
+                SparseMat::from_entries(m, m, ents)
+            };
+            let base_a = R1cs::new(
+                mk_bool(&mut s),
+                mk_bool(&mut s),
+                mk_bool(&mut s),
+                w_vars,
+                w_vars - 1,
+            )
+            .unwrap();
+            let base_b = R1cs::new(
+                mk_mixed(&mut s),
+                mk_mixed(&mut s),
+                mk_mixed(&mut s),
+                w_vars,
+                w_vars - 1,
+            )
+            .unwrap();
+            // Shared bit witness + ONE suffix table (protocol contract).
+            let w_rows: Vec<Vec<K>> = (0..q)
+                .map(|_| {
+                    (0..w_vars)
+                        .map(|_| K(splitmix(&mut s) as u128 & 1))
+                        .collect()
+                })
+                .collect();
+            let suffix: Vec<K> = (0..w_vars)
+                .map(|_| K(splitmix(&mut s) as u128 & 1))
+                .collect();
+            let w_bits = WitnessBits::from_k_rows(&w_rows, w_vars);
+            let n = log_q + log_m;
+            let tau_a: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+            let tau_b: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+            let rinst: Vec<F256> = (0..log_q).map(|_| rand_f256(&mut s)).collect();
+            let rrow_a: Vec<F256> = (0..log_m).map(|_| rand_f256(&mut s)).collect();
+            let rrow_b: Vec<F256> = (0..log_m).map(|_| rand_f256(&mut s)).collect();
+
+            let mut solo_a =
+                SparseOuter::new_lazy(&w_bits, suffix.clone(), &base_a, log_q, tau_a.clone())
+                    .with_threads(2);
+            let mut solo_b =
+                SparseOuter::new_lazy(&w_bits, suffix.clone(), &base_b, log_q, tau_b.clone())
+                    .with_threads(2);
+            let mut twin_a =
+                SparseOuter::new_lazy(&w_bits, suffix.clone(), &base_a, log_q, tau_a.clone())
+                    .with_threads(twin_threads);
+            let mut twin_b =
+                SparseOuter::new_lazy(&w_bits, suffix.clone(), &base_b, log_q, tau_b.clone())
+                    .with_threads(twin_threads);
+            for i in 0..n {
+                let (pa, pb) = if i < log_q {
+                    round_polynomial_twin(&mut twin_a, &mut twin_b)
+                } else {
+                    (twin_a.round_polynomial(), twin_b.round_polynomial())
+                };
+                let qa = solo_a.round_polynomial();
+                let qb = solo_b.round_polynomial();
+                assert_eq!(pa, qa, "twin A round {i} (log_q {log_q}, log_m {log_m})");
+                assert_eq!(pb, qb, "twin B round {i} (log_q {log_q}, log_m {log_m})");
+                if i < log_q {
+                    // Instance rounds bind ONE shared challenge (the
+                    // contract that makes the z-walks identical).
+                    let r = rinst[i];
+                    solo_a.bind(r);
+                    solo_b.bind(r);
+                    twin_a.bind(r);
+                    twin_b.bind(r);
+                } else {
+                    let (ra, rb) = (rrow_a[i - log_q], rrow_b[i - log_q]);
+                    solo_a.bind(ra);
+                    twin_a.bind(ra);
+                    solo_b.bind(rb);
+                    twin_b.bind(rb);
+                }
+            }
+            assert_eq!(solo_a.eq_scalar(), twin_a.eq_scalar(), "eq scalar A");
+            assert_eq!(solo_b.eq_scalar(), twin_b.eq_scalar(), "eq scalar B");
+            assert_eq!(solo_a.finish(), twin_a.finish(), "terminals A");
+            assert_eq!(solo_b.finish(), twin_b.finish(), "terminals B");
+            assert_eq!(solo_a.take_folded_z(), twin_a.take_folded_z(), "folded z A");
+            assert_eq!(solo_b.take_folded_z(), twin_b.take_folded_z(), "folded z B");
         }
     }
 }
