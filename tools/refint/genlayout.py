@@ -128,7 +128,9 @@ def entry_mid():
 layout("layout-entry-mid-segment", entry_mid)
 
 
-# 3. code at vaddr 0
+# 3. code at vaddr 0 — provable since default-port-noncolliding (the
+# off-lane default port carries cell 0's true value), so no expected
+# refusal anymore.
 def code_at_zero():
     a = Asm()
     a.label("__start")
@@ -150,7 +152,7 @@ def code_at_zero():
                 entry=0x0)
 
 
-layout("layout-code-at-zero", code_at_zero, expect_refuse=True)
+layout("layout-code-at-zero", code_at_zero)
 
 
 # 4. data below code

@@ -28,9 +28,15 @@ pub struct StepRecord {
     pub rs1v: u64,
     pub rs2v: u64,
     pub rdv: u64,
-    /// DMEM word at `addr & !7` read this cycle (loads).
+    /// DMEM word at `addr & !7` read this cycle: the load's word on LOAD
+    /// rows; on every other row the proof model's DEFAULT RAM PORT (cell 0)
+    /// — the true current value of DMEM word 0, which the memory argument
+    /// checks like any read. Zero unless word 0 is or has been nonzero
+    /// (code/data at vaddr 0; default-port-noncolliding).
     pub ram_r: u64,
     pub ram_wa: u32,
+    /// New DMEM word on STORE rows; on every other row the default port's
+    /// true current value (no-op write event: new == old, inc 0).
     pub ram_wv: u64,
     /// D5 witness (JALR-COMMIT rows only): the in-row computed dynamic
     /// fetch target `(rs1v + imm) & !1`, computed in u64 and faulted
@@ -180,6 +186,12 @@ struct Cpu<'a> {
     halted: bool,
     output: Vec<u8>,
     mem: Mem<'a>,
+    /// True while DMEM word 0 (the proof model's default RAM port on
+    /// non-memory rows) is or has ever been nonzero: gates the per-cycle
+    /// `read_word(0)` that keeps off-lane RamR/RamWv at the port's true
+    /// current value (default-port-noncolliding). Stays false — zero cost,
+    /// byte-identical witness — for every guest whose word 0 is and stays 0.
+    word0_live: bool,
 }
 
 impl<'a> Cpu<'a> {
@@ -335,6 +347,10 @@ impl<'a> Cpu<'a> {
                 rec.store_en = true;
                 rec.store_copy = (old, data);
                 rec.lowbits = (addr & 7) as u8 | (width << 3);
+                if wa == 0 {
+                    // A store into bytes 0..8 makes the default port live.
+                    self.word0_live = true;
+                }
             }
             VInst::ShiftI { kind, amount, rd, rs1 } => {
                 let v = route(kind, amount, self.read(rs1));
@@ -505,6 +521,23 @@ impl<'a> Cpu<'a> {
             }
         }
 
+        // [default-port-noncolliding] The memory argument's default RAM
+        // port is cell 0 on non-memory rows (aux oh_ramr/oh_ramw are
+        // all-zero there), so the committed RamR/RamWv must carry the
+        // port's TRUE current value — not zero — whenever DMEM word 0 is
+        // nonzero (code or data at vaddr 0, or a store into bytes 0..8).
+        // LOAD/STORE rows keep their own lane values (the load word; the
+        // store's new word), which the memory argument checks on-lane.
+        if self.word0_live {
+            let cell0 = self.mem.read_word(0);
+            if !matches!(vi, VInst::Load { .. }) {
+                rec.ram_r = cell0;
+            }
+            if !matches!(vi, VInst::Store { .. }) {
+                rec.ram_wv = cell0;
+            }
+        }
+
         let next = match next_opt {
             Some(n) => n,
             None if !row.retire => mpc + 1, // intra-block chaining
@@ -602,6 +635,15 @@ pub fn run_micro_trace_from(
         halted: false,
         output: Vec::new(),
         mem: Mem { prog, dirty: BTreeMap::new() },
+        word0_live: {
+            // DMEM word 0's initial image (dsegs cover base 0 with nonzero
+            // bytes — e.g. code at vaddr 0 — exactly when this is true).
+            let mut w0 = 0u64;
+            for i in 0..8u32 {
+                w0 |= (prog.dmem_byte(i) as u64) << (8 * i);
+            }
+            w0 != 0
+        },
     };
     cpu.cells[2] = SP_INIT as u64;
 
@@ -615,7 +657,15 @@ pub fn run_micro_trace_from(
                 // Defensive: only the ECALL taken path transitions here.
                 cpu.halted = true;
             }
-            let rec = halted_record(halt, cpu.retired);
+            // Halted padding rows keep the default port live too: their
+            // off-lane RamR/RamWv must still carry cell 0's current value
+            // (the memory argument checks padding rows like any other).
+            let mut rec = halted_record(halt, cpu.retired);
+            if cpu.word0_live {
+                let cell0 = cpu.mem.read_word(0);
+                rec.ram_r = cell0;
+                rec.ram_wv = cell0;
+            }
             let x32: &[u64; 32] = (&cpu.cells[0..32]).try_into().unwrap();
             on_step(&rec, MicroState {
                 x: x32,
@@ -659,7 +709,7 @@ pub fn run_micro_trace_from(
 mod tests {
     use super::*;
     use crate::elf::testutil::build_test_elf;
-    use crate::elf::{load, PF_R, PF_X};
+    use crate::elf::{load, PF_R, PF_W, PF_X};
     use crate::virt::expand;
 
     fn code(words: &[u32]) -> Vec<u8> {
@@ -692,5 +742,111 @@ mod tests {
         assert_eq!(recs[2].ecall_kind, 93);
         assert!(recs[2].taken);
         assert!(!recs[2].halted); // halted lands from the next cycle on
+    }
+
+    /// Shared builder for the default-port regressions: a writable data
+    /// segment with a NONZERO initial word at vaddr 0, and a program at
+    /// 0x1000 that loads word 0, increments it, stores it back, halts.
+    fn cell0_program() -> (crate::elf::Program, Expansion, u64) {
+        use crate::elf::testutil::enc as e;
+        let data0: [u8; 8] = [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88];
+        let w = vec![
+            e::i_type(0, 0, 3, 5, e::LOAD),   // ld t0, 0(x0)
+            e::i_type(1, 5, 0, 5, e::OP_IMM), // addi t0, t0, 1
+            e::s_type(0, 5, 0, 3, e::STORE),  // sd t0, 0(x0)
+            e::i_type(0, 0, 3, 5, e::LOAD),   // ld t0, 0(x0)
+            e::i_type(93, 0, 0, 17, e::OP_IMM), // li a7, 93
+            e::i_type(0, 0, 0, 10, e::OP_IMM), // li a0, 0
+            e::ECALL,
+        ];
+        let xbase = 0x1000u32;
+        let elf = build_test_elf(
+            xbase,
+            &[
+                (0x0, PF_W | PF_R, data0.to_vec()),
+                (xbase, PF_X | PF_R, code(&w)),
+                (0x80000, PF_W | PF_R, vec![0u8; 64]),
+            ],
+        );
+        let prog = load(&elf).unwrap();
+        let exp = expand(&prog).unwrap();
+        (prog, exp, u64::from_le_bytes(data0))
+    }
+
+    #[test]
+    fn default_port_records_track_cell0() {
+        // [default-port-noncolliding] With a nonzero initial word at vaddr
+        // 0 (data segment at base 0), the proof model's default RAM port
+        // (cell 0) is live: every non-LOAD row's ram_r and every non-STORE
+        // row's ram_wv must carry the cell's TRUE CURRENT value — the
+        // initial word before the store, the stored word after — including
+        // halted-padding rows. The memory argument checks these no-op
+        // events like any other read/write.
+        use crate::rom::class_lane::{LOAD, STORE};
+        let (prog, exp, init0) = cell0_program();
+        let mut recs = Vec::new();
+        run_micro_with(&prog, &exp, [0u8; 32], 64, &mut |r| recs.push(r.clone()))
+            .unwrap();
+        assert_ne!(init0, 0);
+        let mut expect = init0;
+        let mut saw_pre_store = false;
+        let mut saw_post_store = false;
+        for r in &recs {
+            let is_load = r.row.class == LOAD;
+            let is_store = r.row.class == STORE && r.store_en;
+            if is_store {
+                assert_eq!(r.ram_wv, init0.wrapping_add(1), "store new word");
+                expect = r.ram_wv;
+                continue;
+            }
+            if !is_load {
+                assert_eq!(
+                    r.ram_r, expect,
+                    "row {:?} off-lane ram_r must carry cell 0's current value",
+                    r.row.class
+                );
+                saw_pre_store |= expect == init0;
+                saw_post_store |= expect == init0.wrapping_add(1);
+            }
+            assert_eq!(
+                r.ram_wv, expect,
+                "row {:?} off-lane ram_wv must carry cell 0's current value",
+                r.row.class
+            );
+            if is_load {
+                // This program's loads all read word 0 on-lane too.
+                assert_eq!(r.ram_r, expect, "load of word 0 reads current value");
+            }
+        }
+        assert!(saw_pre_store && saw_post_store, "both phases exercised");
+        // Halted padding carries the final value.
+        for r in recs.iter().filter(|r| r.halted) {
+            assert_eq!(r.ram_r, init0.wrapping_add(1));
+            assert_eq!(r.ram_wv, init0.wrapping_add(1));
+        }
+    }
+
+    #[test]
+    fn default_port_idle_when_word0_zero() {
+        // Word 0 is and stays zero (no segment at 0): the default port is
+        // idle and every off-lane RamR/RamWv stays 0 — the witness is
+        // byte-identical to the pre-fix behavior for such guests.
+        let li_a7 = (93u32 << 20) | (17u32 << 7) | 0x13;
+        let li_a0 = (10u32 << 7) | 0x13;
+        let ecall = 0x0000_0073u32;
+        let elf = build_test_elf(
+            0x1000,
+            &[(0x1000, PF_X | PF_R, code(&[li_a7, li_a0, ecall]))],
+        );
+        let prog = load(&elf).unwrap();
+        let exp = expand(&prog).unwrap();
+        let mut recs = Vec::new();
+        run_micro_with(&prog, &exp, [0u8; 32], 8, &mut |r| recs.push(r.clone()))
+            .unwrap();
+        for r in &recs {
+            assert_eq!(r.ram_r, 0);
+            assert_eq!(r.ram_wv, 0);
+            assert_eq!(r.ram_wa, 0);
+        }
     }
 }
