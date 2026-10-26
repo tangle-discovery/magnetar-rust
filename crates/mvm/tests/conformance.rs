@@ -1328,7 +1328,7 @@ fn loads_from_imem_range_read_initial_segment_bytes() {
     // only. Generated ELFs exercise this via literal pools in .text
     // (auipc + ld). The prover used to read 0 here (rvrun/refint read the
     // bytes) — fixed in elf.rs by seeding dsegs with X images.
-    let prog = build(&[(T1, 0x1000)], &[e::i_type(0, T1, 3, T0, e::LOAD)], T0, 0);
+    let prog = build(&[(T1, 0x1000)], &[e::i_type(0, T1, 3, T0, e::LOAD)], T0, None);
     let img: [u8; 8] = prog.ximgs[0].1[..8].try_into().unwrap();
     let want = u64::from_le_bytes(img);
     assert_ne!(want, 0, "first code bytes must be nonzero for this test");
@@ -1341,7 +1341,7 @@ fn loads_from_imem_range_read_initial_segment_bytes() {
         other => panic!("expected halt, got {other:?}"),
     }
     // Byte-granular reads at an X address see the same initial bytes.
-    let prog8 = build(&[(T1, 0x1003)], &[e::i_type(0, T1, 4, T0, e::LOAD)], T0, 0);
+    let prog8 = build(&[(T1, 0x1003)], &[e::i_type(0, T1, 4, T0, e::LOAD)], T0, None);
     match run(&prog8, [0; 32], u64::MAX).unwrap() {
         RunEnd::Halted { output, .. } => {
             assert_eq!(output, (img[3] as u64).to_le_bytes())
