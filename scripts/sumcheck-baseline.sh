@@ -8,8 +8,9 @@
 #   MAGNETAR_VSR=1           [vsr] per-round vs:outer walls (instance/row/level)
 #   MAGNETAR_ROUND_TIMING=1  [mpcs-round] per-round pcs:batch walls (bw:rK)
 #   MAGNETAR_MOSAIC_DEBUG=1  PBATCH geometry (l, comps, claims, claim_weight;
-#                            =2 additionally runs the heavy DUP-DIAG/STAGECLAIMVAL
-#                            MLE scans — minutes at scale, do not use for timing)
+#                            OFF by default since 2026-10-26: on base-class
+#                            code =1 also runs heavy MLE scans in build_g and
+#                            biases A/Bs; opt in with MOSAIC_DEBUG_LVL=1).
 #   MAGNETAR_RSS=1           VmRSS/VmHWM at stage boundaries
 #
 # Each prove runs under a getrusage wrapper (wall + CPU-seconds + VmHWM),
@@ -97,8 +98,17 @@ EOF
   wait_quiet "prove e$K" || true
   : > "$OUT/logs/$GUEST.e$K.prove.log"
   MAGNETAR_TIMING=1 MAGNETAR_VSR=1 MAGNETAR_ROUND_TIMING=1 \
-  MAGNETAR_MOSAIC_DEBUG=1 MAGNETAR_RSS=1 \
-    runstat "$BIN/magnetar-prove" --program "$ELF" --input "$RD/seed.bin" \
+# MOSAIC_DEBUG_LVL=off (default — the HONEST A/B mode): the prove env does
+# NOT set MAGNETAR_MOSAIC_DEBUG at all. On base-class code without commit
+# c839df5's gating, =1 additionally runs the heavy DUP-DIAG/STAGECLAIMVAL
+# MLE scans inside pcs:build_g (~200-390 s at e16) and BIASES any A/B
+# against that side. Set MOSAIC_DEBUG_LVL=1 only for geometry-only runs.
+MDL="${MOSAIC_DEBUG_LVL:-off}"
+MDENV=()
+if [ "$MDL" != "off" ]; then MDENV=("MAGNETAR_MOSAIC_DEBUG=$MDL"); fi
+  MAGNETAR_RSS=1 \
+  "${MDENV[@]}" \
+  runstat "$BIN/magnetar-prove" --program "$ELF" --input "$RD/seed.bin" \
       --cycles "$((1 << K))" --proof "$RD/proof.bin" --public "$RD/public.json" \
       >> "$OUT/logs/$GUEST.e$K.prove.log" 2>&1
   RC=$?

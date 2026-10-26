@@ -44,10 +44,11 @@ cleanup_worktree() {
   fi
 }
 
-psi_now() { awk '/^some avg10/{print $4}' /proc/pressure/cpu 2>/dev/null || echo "?"; }
+psi_now() { awk '/^some avg10/{ if (match($0, /avg10=[0-9.]+/)) { print substr($0, RSTART+7, RLENGTH-7); exit } }' /proc/pressure/cpu 2>/dev/null || echo "?"; }
 
-stage_of() { # <log> <stage-name> -> seconds (first match)
-  awk -v s="$2" '$0 ~ "^\\[c3-timing\\] +"s" " {for(i=1;i<=NF;i++) if($i ~ /s$/ && $i+0==$i) {print $i+0; exit}}' "$1" | head -1
+stage_of() { # <log...> <stage-name> -> seconds (first match across given logs)
+  local s="${@: -1}"; local logs=("${@:1:$#-1}")
+  awk -v s="$s" '$0 ~ "^\\[c3-timing\\] +"s" " {for(i=1;i<=NF;i++) if($i+0==$i && $i ~ /[0-9]/) {print $i+0; exit}}' "${logs[@]}" 2>/dev/null | head -1
 }
 rusage_of() { # <log> <key> -> value
   awk -v k="$2" '$1=="RUSAGE_"k {print $2; exit}' "$1"
@@ -91,9 +92,14 @@ for i in $(seq 1 "$N"); do
       if [ -z "$CUR" ]; then FIRST_SHA[$KEY]="$SHA"
       elif [ "$CUR" != "$SHA" ]; then die "byteid $SIDE e$K r$i: sha $SHA != first $CUR"; fi
       WALL=$(rusage_of "$PLOG" WALL_MS); CPU=$(rusage_of "$PLOG" CPU_S)
-      PB=$(stage_of "$PLOG" "pcs:batch"); VO=$(stage_of "$PLOG" "vs:outer"); PV=$(stage_of "$PLOG" "prove_vs")
-      printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$SIDE" "$K" "$i" "$PRE" "$POST" "$WALL" "$CPU" "$PB" "$VO" "$PV" "$SHA" >> "$TSV"
+      DLOG="$ROOTD/benches/prove-rate/attack-sumcheck/$TAG/logs/fibonacci-scale.e$K.distilled.log"
+      RLOG="$ROOTD/benches/prove-rate/attack-sumcheck/$TAG/logs/fibonacci-scale.e$K.prove.log"
+      PB=$(stage_of "$PLOG" "$DLOG" "$RLOG" "pcs:batch")
+      VO=$(stage_of "$PLOG" "$DLOG" "$RLOG" "vs:outer")
+      PV=$(stage_of "$PLOG" "$DLOG" "$RLOG" "prove_vs")
       echo "run $SIDE e$K r$i: psi $PRE->$POST wall ${WALL}ms cpu ${CPU}s batch ${PB}s vsouter ${VO}s"
+      grep -hE "^\[c3-timing\] +(pcs:batch|vs:outer|prove_vs)" "$PLOG" "$DLOG" "$RLOG" 2>/dev/null | head -3 | sed 's/^/    RAW /'
+      printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$SIDE" "$K" "$i" "$PRE" "$POST" "$WALL" "$CPU" "$PB" "$VO" "$PV" "$SHA" >> "$TSV"
     done
   done
 done
@@ -109,22 +115,22 @@ for r in rows:
     d=dict(zip(hdr[3:],r[3:]))
     data.setdefault((side,point),[]).append(d)
 print(f"{'side':6} {'pt':3} {'n':2} {'wall_ms':>9} {'cpu_s':>8} {'pcs:batch':>10} {'vs:outer':>9} {'prove_vs':>9}  psi(pre/post)")
+def med(ds,k):
+    vs=[float(d[k]) for d in ds if d.get(k) not in ('','?',None)]
+    return statistics.median(vs) if vs else None
+def fmt(v): return f"{v:.1f}" if v is not None else "-"
 for (side,point),ds in sorted(data.items(), key=lambda x:(x[0][1],x[0][0])):
-    def med(k): 
-        vs=[float(d[k]) for d in ds if d[k] not in ('','?')]
-        return f"{statistics.median(vs):.1f}" if vs else "-"
     psi=";".join(f"{d['psi_pre']}->{d['psi_post']}" for d in ds)
-    print(f"{side:6} {point:3} {len(ds):2} {med('wall_ms'):>9} {med('cpu_s'):>8} {med('pcs_batch_s'):>10} {med('vs_outer_s'):>9} {med('prove_vs_s'):>9}  {psi}")
+    print(f"{side:6} {point:3} {len(ds):2} {fmt(med(ds,'wall_ms')):>9} {fmt(med(ds,'cpu_s')):>8} {fmt(med(ds,'pcs_batch_s')):>10} {fmt(med(ds,'vs_outer_s')):>9} {fmt(med(ds,'prove_vs_s')):>9}  {psi}")
 print()
 for point in sorted({p for (_,p) in data}):
     b=data.get(('base',point),[]); h=data.get(('head',point),[])
     if not b or not h: continue
     for k,label in [('pcs_batch_s','pcs:batch'),('vs_outer_s','vs:outer'),('prove_vs_s','prove_vs'),('cpu_s','whole-prove cpu')]:
-        bm=statistics.median([float(d[k]) for d in b]) if b else None
-        hm=statistics.median([float(d[k]) for d in h]) if h else None
-        if bm and hm:
+        bm=med(b,k); hm=med(h,k)
+        if bm is not None and hm is not None:
             r=bm/hm
-            print(f"e{point} {label}: base {bm:.3f} s vs head {hm:.3f} s -> head {r:.3f}x ({'FASTER' if r>1.001 else 'slower' if r<0.999 else 'flat' if r>=0.999 and r<=1.001 else '?'})")
+            print(f"e{point} {label}: base {bm:.3f} s vs head {hm:.3f} s -> head {r:.3f}x ({'FASTER' if r>1.001 else 'slower' if r<0.999 else 'flat'})")
 shas={}
 for r in rows:
     shas.setdefault(r[1],set()).add(r[10])
