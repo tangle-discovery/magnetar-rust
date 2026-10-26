@@ -2077,7 +2077,11 @@ mod tests {
         for i in 0..bytes.len() {
             let mut bad = bytes.clone();
             bad[i] ^= 0x01;
-            let p = LigeritoProof::from_bytes(&bad, &params).unwrap();
+            // [D2] a flipped byte can also break the cover codec's structure
+            // (count prefixes): a proof that does not parse is rejected.
+            let Some(p) = LigeritoProof::from_bytes(&bad, &params) else {
+                continue;
+            };
             let mut vtr = stmt_transcript(&cm, &r, v);
             assert!(
                 !verify(&params, &cm, &r, v, &p, &mut vtr),
@@ -2294,9 +2298,31 @@ mod mosaic_end_to_end {
             let mut prover = LigeritoProver::new(params.clone(), t);
             let proof = prover.open(&mut tr, &r, v);
             let bytes = proof.to_bytes(&params).len();
-            let modeled = crate::params::modeled_bytes_per_opening(&params) as usize;
+            // [D2 cover codec] exact wire accounting: fixed sections per the
+            // §4 model plus the cover section — per matrix level, per tree
+            // level, a u32 count and that many distinct 32 B sibling digests
+            // (query-set dependent; the layout is recomputed at verify).
+            let mut modeled = 32 * params.r_levels(); // roots
+            let mut prefixes = 0usize;
+            for (i, &(mu, _nu)) in params.dims.iter().enumerate() {
+                modeled += query_count(&params, i) * matrix_cols(&params, i) * 16; // rows
+                let depth = (mu + params.log_inv_rate) as usize;
+                prefixes += depth * 4;
+                for l in 0..depth {
+                    modeled += 4 + 32 * proof.covers[i][l].len();
+                }
+            }
+            modeled += 3 * 32 * params.dims[0].0 as usize; // round messages
+            modeled += 32; // w
             println!("n={n}: measured {bytes} modeled {modeled}");
             assert_eq!(bytes, modeled, "n={n} size model mismatch");
+            // and it stays inside the all-distinct envelope (full per-query
+            // paths plus the u32 count prefix per tree level)
+            let envelope = crate::params::modeled_bytes_per_opening(&params) as usize + prefixes;
+            assert!(
+                bytes <= envelope,
+                "n={n} measured {bytes} exceeds all-distinct envelope {envelope}"
+            );
         }
     }
 
@@ -2447,8 +2473,9 @@ mod size_and_ser_tests {
 
     /// Serialized proof length must equal the §4/§9 size model:
     /// level 0 rows S*2^{nu_0}*16; level i >= 1 rows S*2^{nu_i+1}*16 (pair
-    /// split); paths S*(mu_i+2)*32 per level; rounds 3*32*mu0; R*32 roots; 32
-    /// for the F256 w.
+    /// split); [D2] per matrix level and tree level a u32 count plus the
+    /// DISTINCT covering sibling digests (32 B, query-set dependent); rounds
+    /// 3*32*mu0; R*32 roots; 32 for the F256 w.
     #[test]
     fn proof_size_matches_design_model() {
         let dims = vec![(6u32, 4u32), (2, 4)]; // N=10, R=1, every level has rows >= S
@@ -2456,23 +2483,32 @@ mod size_and_ser_tests {
         let (params, _cm, _r, _v, proof) = make_proof(0xA1, dims.clone(), queries);
         let bytes = proof.to_bytes(&params);
         let mut model = 0usize;
+        let mut prefixes = 0usize;
+        model += (dims.len() - 1) * 32; // roots
         for (i, &(mu, nu)) in dims.iter().enumerate() {
             let s = queries.min(4usize << mu);
             let cols = if i == 0 { 1usize << nu } else { 1usize << (nu + 1) };
             model += s * cols * 16; // rows
-            model += s * (mu as usize + 2) * 32; // merkle paths
+            let depth = (mu + params.log_inv_rate) as usize;
+            prefixes += depth * 4;
+            for l in 0..depth {
+                model += 4 + 32 * proof.covers[i][l].len(); // [D2] cover
+            }
         }
         model += 3 * 32 * dims[0].0 as usize; // round messages (F256)
-        model += (dims.len() - 1) * 32; // roots
         model += 32; // w (F256)
         assert_eq!(bytes.len(), model, "proof size vs §4 model");
-        // and W3's modeled_bytes_per_opening agrees (it clamps S per level too)
+        // and W3's modeled_bytes_per_opening is the all-distinct upper
+        // envelope once the u32 count prefixes per tree level are added
+        // (it clamps S per level too)
         let w3p = w3::LigeritoParams {
             dims: dims.clone(),
             queries,
             log_inv_rate: 2,
         };
-        assert_eq!(bytes.len() as u64, w3::modeled_bytes_per_opening(&w3p));
+        assert!(
+            bytes.len() as u64 <= w3::modeled_bytes_per_opening(&w3p) + prefixes as u64
+        );
     }
 
     #[test]
@@ -2551,7 +2587,10 @@ mod deep_schedule_tests {
         for i in 0..bytes.len() {
             let mut bad = bytes.clone();
             bad[i] ^= 0x10;
-            let p = LigeritoProof::from_bytes(&bad, &params).unwrap();
+            // [D2] structure-breaking flips (cover counts) are rejections too
+            let Some(p) = LigeritoProof::from_bytes(&bad, &params) else {
+                continue;
+            };
             let mut vtr3 = Transcript::new("mpcs-r3-deep");
             vtr3.absorb_bytes(dom::PCS, &cm);
             assert!(
@@ -2618,7 +2657,10 @@ mod multilevel_tamper {
         for i in 0..bytes.len() {
             let mut bad = bytes.clone();
             bad[i] ^= 0x80;
-            let p = LigeritoProof::from_bytes(&bad, &params).unwrap();
+            // [D2] structure-breaking flips (cover counts) are rejections too
+            let Some(p) = LigeritoProof::from_bytes(&bad, &params) else {
+                continue;
+            };
             let mut vtr = Transcript::new("mpcs-ml-tamper");
             vtr.absorb_bytes(dom::PCS, &cm);
             assert!(
