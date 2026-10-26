@@ -445,7 +445,7 @@ mod tests {
                 for (d, &x) in scal.iter_mut().zip(b.iter()) {
                     *d = d.add(cst.mul(x));
                 }
-                assert_eq!(simd, scal, "axc mismatch len {len}");
+                assert!(simd == scal, "axc mismatch len {len}");
             }
         }
     }
@@ -475,7 +475,7 @@ mod tests {
                     }
                     let consts = frob_consts(sh, log_len);
                     shift_butterfly_batch(&mut batch, nb, len, &consts);
-                    assert_eq!(batch, reference, "butterfly mismatch len {len} nb {nb}");
+                    assert!(batch == reference, "butterfly mismatch len {len} nb {nb}");
                 }
             }
         }
@@ -557,8 +557,8 @@ mod tests {
             let n_hi = build_numer(&a_hi);
             let fused = crate::evalarg::lag_rational_eq_fold_fused(&g_poly, &n_lo, &n_hi, k, &c);
             let simd = sweep(&g_poly, &n_lo, &n_hi, k, &c);
-            assert_eq!(
-                fused, simd,
+            assert!(
+                fused == simd,
                 "sweep != fused at k {k} s {spoles} threads {threads}"
             );
             // g-driven geometry variation: exercise a second group split
@@ -567,7 +567,7 @@ mod tests {
                 std::env::set_var("MAGNETAR_LAG_G", "1");
                 let simd2 = sweep(&g_poly, &n_lo, &n_hi, k, &c);
                 std::env::remove_var("MAGNETAR_LAG_G");
-                assert_eq!(fused, simd2, "sweep (g=1) != fused at k 15");
+                assert!(fused == simd2, "sweep (g=1) != fused at k 15");
             }
         }
         crate::commit::set_encode_threads(0);

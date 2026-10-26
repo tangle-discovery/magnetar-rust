@@ -265,7 +265,7 @@ fn lagbench_sweep_ab() {
         let t0 = std::time::Instant::now();
         let simd = lag_simd::sweep(&g_poly, &n_lo, &n_hi, k, &c);
         let ts = t0.elapsed();
-        assert_eq!(fused, simd, "LAGSWEEP value mismatch at k {k}");
+        assert!(fused == simd, "LAGSWEEP value mismatch at k {k}");
         eprintln!(
             "LAGSWEEP k={k:2} pts={:7}: fused {:8.1} ms  simd {:8.1} ms  ({:.2}x)",
             1usize << k,
