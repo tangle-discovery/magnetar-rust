@@ -22,11 +22,17 @@ fn digest_tree_levels(digests: &[[u8; 32]]) -> Vec<Vec<[u8; 32]>> {
 /// levels[0] (no copy of the leaf digests — 0.25 GiB at mu0=20 — and no
 /// re-walk of the tree per `open_rows` call, which previously rebuilt every
 /// level from the leaves each time it was opened).
-fn digest_tree_levels_from(mut cur: Vec<[u8; 32]>) -> Vec<Vec<[u8; 32]>> {
+/// [digest-tree-parallel] MAGNETAR_TREE_TIMING prints per-level wall/cpu
+/// (levels are the latency chain: each depends only on the one below, so
+/// the split localizes any serial/leftover cost in the tree itself).
+pub(crate) fn digest_tree_levels_from(mut cur: Vec<[u8; 32]>) -> Vec<Vec<[u8; 32]>> {
     assert!(!cur.is_empty(), "merkle tree needs at least one leaf");
+    let total = TreePhase::start();
     let mut levels = Vec::new();
+    let mut lvl = 0usize;
     while cur.len() > 1 {
         let pairs = (cur.len() + 1) / 2;
+        let phase = TreePhase::start();
         let mut next = vec![[0u8; 32]; pairs];
         {
             let threads = worker_count(pairs);
@@ -53,9 +59,12 @@ fn digest_tree_levels_from(mut cur: Vec<[u8; 32]>) -> Vec<Vec<[u8; 32]>> {
                 }
             });
         }
+        phase.mark(&format!("tree:level-{lvl} n={pairs}"));
         levels.push(std::mem::replace(&mut cur, next));
+        lvl += 1;
     }
     levels.push(cur);
+    total.mark("tree:total");
     levels
 }
 
@@ -125,6 +134,81 @@ pub(crate) fn batch_round_mark(t0: &Option<std::time::Instant>, label: &str) {
     if let Some(t0) = t0 {
         eprintln!("[mpcs-round] {:>10} {:>9.3} s", label, t0.elapsed().as_secs_f64());
     }
+}
+
+/// [digest-tree-parallel] (cpu_s, minflt, majflt) of this process from
+/// /proc/self/stat (utime+stime fields 14/15, minflt 10, majflt 12).
+fn proc_cpu_faults() -> (f64, u64, u64) {
+    let Ok(stat) = std::fs::read_to_string("/proc/self/stat") else {
+        return (0.0, 0, 0);
+    };
+    let after = &stat[stat.rfind(')').map(|i| i + 2).unwrap_or(0)..];
+    let f: Vec<&str> = after.split_whitespace().collect();
+    let num = |i: usize| -> u64 { f.get(i).and_then(|t| t.parse().ok()).unwrap_or(0) };
+    // after-comm 0-based indices (comm is stat field 2, state field 3 => idx
+    // 0): minflt=field10=>idx7, majflt=field12=>idx9, utime=field14=>idx11,
+    // stime=field15=>idx12 — proc(5).
+    let cpu = (num(11) + num(12)) as f64 / 100.0; // USER_HZ = 100
+    (cpu, num(7), num(9))
+}
+
+/// [digest-tree-parallel] phase timer: `TreePhase::start()` at a phase
+/// boundary, `.mark(tag)` at its end prints wall, cpu, cpu/wall and page
+/// faults to stderr — but only when MAGNETAR_TREE_TIMING is set (one env
+/// read per phase; zero cost in production and tests otherwise).
+pub(crate) struct TreePhase {
+    on: bool,
+    t0: std::time::Instant,
+    c0: f64,
+    flt0: (u64, u64),
+}
+
+impl TreePhase {
+    pub(crate) fn start() -> Self {
+        let on = std::env::var("MAGNETAR_TREE_TIMING").is_ok();
+        let (c0, m0, j0) = proc_cpu_faults();
+        TreePhase {
+            on,
+            t0: std::time::Instant::now(),
+            c0,
+            flt0: (m0, j0),
+        }
+    }
+
+    pub(crate) fn mark(&self, tag: &str) {
+        if !self.on {
+            return;
+        }
+        let (c1, m1, j1) = proc_cpu_faults();
+        let wall = self.t0.elapsed().as_secs_f64();
+        let cpu = c1 - self.c0;
+        eprintln!(
+            "[tree-timing] {tag:>26} wall_s={wall:9.3} cpu_s={cpu:9.3} cpu_wall={:5.2} minflt={} majflt={}",
+            cpu / wall.max(1e-9),
+            m1.saturating_sub(self.flt0.0),
+            j1.saturating_sub(self.flt0.1),
+        );
+    }
+}
+
+/// [digest-tree-parallel] PSI snapshot (cpu/memory some avg10/full avg10)
+/// for the bench log; "--" when unavailable.
+pub(crate) fn psi_snapshot() -> String {
+    let read = |p: &str| -> String {
+        std::fs::read_to_string(p)
+            .ok()
+            .and_then(|s| {
+                s.lines()
+                    .find(|l| l.starts_with("some"))
+                    .map(|l| l.trim().to_string())
+            })
+            .unwrap_or_else(|| "--".into())
+    };
+    format!(
+        "cpu[{}] mem[{}]",
+        read("/proc/pressure/cpu"),
+        read("/proc/pressure/memory")
+    )
 }
 
 /// 0 = auto (MAGNETAR_THREADS env, else available_parallelism capped).
@@ -663,13 +747,19 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     assert!(n_cols % 4 == 0, "streaming encode needs 4-divisible column counts");
     let n_groups = n_cols / 4;
     batch_rmark(&format!("enc:m{mu}n{nu}:stream-enter"));
+    let psi = psi_snapshot();
+    if std::env::var("MAGNETAR_TREE_TIMING").is_ok() {
+        eprintln!("[tree-timing] {:>26} {psi}", "enc:psi-enter");
+    }
     // Per-leaf midstates, parallel-init with each leaf's index prefix.
+    let ph_mid = TreePhase::start();
     let mut mid: Vec<LeafMidstate> = vec![LeafMidstate::new(0); rows_total];
     for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
         for (q, m) in (start..end).zip(slot.iter_mut()) {
             *m = LeafMidstate::new(q as u64);
         }
     });
+    ph_mid.mark("enc:mid-init");
     // [scale-memory] WAVE of `wave` columns: one codeword buffer + one
     // scratch set per extender (the 4-column carousel capped parallelism at
     // 4 — at fib 2^20 that alone was 4x the encode wall). The wave width is
@@ -813,19 +903,26 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
         );
     }
     // Finalize the leaf digests (parallel over leaf ranges).
+    let ph_fin = TreePhase::start();
     let mut leaves = vec![[0u8; 32]; rows_total];
     for_each_chunk_mut_parallel(&mut leaves, |start, end, slot| {
         for (q, l) in (start..end).zip(slot.iter_mut()) {
             *l = mid[q].finish(n_groups);
         }
     });
+    ph_fin.mark("enc:leaf-finalize");
+    let ph_dm = TreePhase::start();
     drop(mid);
+    ph_dm.mark("enc:drop-mid");
     batch_rmark(&format!("enc:m{mu}n{nu}:stream-leaves"));
     let mut levels = digest_tree_levels_from(leaves);
     let root = levels.last().expect("nonempty")[0];
     let leaves = levels.remove(0);
     let upper = levels;
     batch_round_mark(&pt0, "enc:root");
+    if std::env::var("MAGNETAR_TREE_TIMING").is_ok() {
+        eprintln!("[tree-timing] {:>26} {psi}", "enc:psi-exit");
+    }
     EncodedMatrix {
         mu,
         nu,
@@ -917,6 +1014,7 @@ fn encode_matrix_materialized(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> E
     batch_rmark(&format!("enc:m{mu}n{nu}:rs-extend"));
     let mut leaves = vec![[0u8; 32]; rows_total];
     {
+        let ph_lh = TreePhase::start();
         let threads = worker_count(rows_total);
         let chunk_rows = (rows_total + threads - 1) / threads;
         std::thread::scope(|scope| {
@@ -940,6 +1038,7 @@ fn encode_matrix_materialized(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> E
                 h.join().expect("leaf hashing worker panicked");
             }
         });
+        ph_lh.mark("enc:mat-leafhash");
     }
     batch_round_mark(&pt0, "enc:leaves");
     // [scale-memory] the tree walk keeps its levels: leaves (moved out of

@@ -267,6 +267,7 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
     use std::time::Instant;
 
     std::env::set_var("MAGNETAR_TIMING", "1");
+    std::env::set_var("MAGNETAR_TREE_TIMING", "1");
     let threads = crate::commit::auto_threads();
     let n_cols = 1usize << nu;
     let n = 1usize << mu;
@@ -402,6 +403,9 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
     drop(encoded);
     drop(t_src);
 
+    // --- digest-tree phase probes (digest-tree-parallel ledger row) ------
+    tree_phase_probes(rows_total);
+
     // --- machine ceilings -------------------------------------------------
     let ceils = stream_ceilings();
     let mul_ns = scalar_mul_ns();
@@ -476,6 +480,66 @@ fn stream_ceilings() -> (f64, f64) {
     let multi = gib / mt.max(1e-9);
     std::hint::black_box(acc);
     (single, multi)
+}
+
+/// [digest-tree-parallel] probes for the post-wave tree legs the encode
+/// pays: single-core `merkle_node` rate (the tree's hashing ceiling),
+/// single-core `LeafMidstate::absorb_group` rate (the wave-absorb ceiling),
+/// and a PURE digest-tree build at the encode's `rows_total` over
+/// deterministic pseudo-random leaves (its own per-level MAGNETAR_TREE_TIMING
+/// split prints to stderr). PSI before/after.
+fn tree_phase_probes(rows_total: usize) {
+    use crate::commit::{digest_tree_levels_from, psi_snapshot};
+    use std::time::Instant;
+
+    // single-core merkle_node rate: dependent chain, 2^22 ops
+    let n = 1usize << 22;
+    let mut h = [7u8; 32];
+    let t0 = Instant::now();
+    for _ in 0..n {
+        h = mhash::merkle_node(&h, &h);
+    }
+    let node_ns = t0.elapsed().as_secs_f64() / n as f64 * 1e9;
+    std::hint::black_box(h);
+
+    // single-core absorb rate: one midstate, 2^22 dependent group absorbs
+    let mut m = mhash::LeafMidstate::new(0);
+    let group = [0xABu8; 64];
+    let t1 = Instant::now();
+    for _ in 0..n {
+        m.absorb_group(&group);
+    }
+    let absorb_ns = t1.elapsed().as_secs_f64() / n as f64 * 1e9;
+    std::hint::black_box(m.finish(1 << 18));
+    println!(
+        "  tree probes: merkle_node {:.1} ns ({:.2} M/s/core) | absorb_group {:.1} ns ({:.2} M/s/core) | psi {}",
+        node_ns,
+        1e3 / node_ns,
+        absorb_ns,
+        1e3 / absorb_ns,
+        psi_snapshot()
+    );
+
+    // pure digest-tree build at rows_total deterministic leaves
+    let mut s = 0x7EE5_0000_0000_0001u64;
+    let mut leaves = vec![[0u8; 32]; rows_total];
+    for l in leaves.iter_mut() {
+        let a = rand_k(&mut s).0.to_le_bytes();
+        let b = rand_k(&mut s).0.to_le_bytes();
+        l[..16].copy_from_slice(&a);
+        l[16..].copy_from_slice(&b);
+    }
+    let t2 = Instant::now();
+    let levels = digest_tree_levels_from(leaves);
+    let twall = t2.elapsed().as_secs_f64();
+    let root = levels.last().expect("nonempty")[0];
+    println!(
+        "  tree build ({} leaves): wall {:.3} s root {} | psi {}",
+        rows_total,
+        twall,
+        root.iter().map(|b| format!("{b:02x}")).collect::<String>(),
+        psi_snapshot()
+    );
 }
 
 /// Independent scalar K::mul rate over 2^24 pairs (ns/mul).
