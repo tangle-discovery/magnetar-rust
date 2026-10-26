@@ -75,8 +75,13 @@ while read -r name cls loose refuse; do
   elif ! "$BIN/magnetar-prove" --program "$ELF" --input "$WORK/seed.bin" \
         --cycles "$cls" --proof "$WORK/proof.bin" --public "$WORK/pub.json" \
         > "$WORK/prove.out" 2>&1; then
-    outcome=prove-fail; ok_all=0
-    echo "CRASH $name: prove rc!=0 at cycles=$cls: $(tail -c 200 "$WORK/prove.out")" >&2
+    if [ "$refuse" = "1" ] && grep -q "RAM cell 0" "$WORK/prove.out"; then
+      outcome=expected-refused; REFUSED=$((REFUSED+1))
+      echo "EXPECTED-REFUSED $name: nonzero initial bytes at 0..8 (RAM cell 0 model limit; declared gap)" >&2
+    else
+      outcome=prove-fail; ok_all=0
+      echo "CRASH $name: prove rc!=0 at cycles=$cls: $(tail -c 200 "$WORK/prove.out")" >&2
+    fi
   else
     P1=$(date +%s.%N)
     VRC=0
