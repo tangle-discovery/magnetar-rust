@@ -927,14 +927,14 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
                 let half = (g4 % (group / 4)) * 4; // column offset in the row
                 let cw_blk = &carousel[gi];
                 for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
-                    let mut group = [0u8; 64];
+                    let mut gbytes = [0u8; 64];
                     for (q, m) in (start..end).zip(slot.iter_mut()) {
                         let row = &cw_blk[q * group + half..q * group + half + 4];
-                        group[0..16].copy_from_slice(&row[0].canonical_bytes());
-                        group[16..32].copy_from_slice(&row[1].canonical_bytes());
-                        group[32..48].copy_from_slice(&row[2].canonical_bytes());
-                        group[48..64].copy_from_slice(&row[3].canonical_bytes());
-                        m.absorb_group(&group);
+                        gbytes[0..16].copy_from_slice(&row[0].canonical_bytes());
+                        gbytes[16..32].copy_from_slice(&row[1].canonical_bytes());
+                        gbytes[32..48].copy_from_slice(&row[2].canonical_bytes());
+                        gbytes[48..64].copy_from_slice(&row[3].canonical_bytes());
+                        m.absorb_group(&gbytes);
                     }
                 });
             } else {

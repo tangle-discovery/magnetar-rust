@@ -488,7 +488,7 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
             .map(|b| format!("{b:02x}"))
             .collect::<String>()
     );
-    let encode_root: [u8; 32] = *encoded.root();
+    let encode_root: [u8; 32] = encoded.root();
     drop(encoded);
     // A/B against the forced-original path on the SAME host and binary:
     // the kill-(b) measurement on the integrated encode leg, and a root
@@ -498,7 +498,7 @@ pub fn ext_bench(mu: u32, nu: u32, lir: u32) -> ExtBenchSummary {
         let t0 = Instant::now();
         let enc_scalar = encode_matrix(&t_src, mu, nu, lir);
         let scalar_wall = t0.elapsed().as_secs_f64();
-        let root_scalar: [u8; 32] = *enc_scalar.root();
+        let root_scalar: [u8; 32] = enc_scalar.root();
         drop(enc_scalar);
         std::env::remove_var("MAGNETAR_RS_BLOCKED");
         println!(
