@@ -3,8 +3,8 @@
 # terminal sweep (lag_simd) vs the fused-coset kernel on ONE Beelink, same
 # proof, same admission — the prover is untouched by the change (verifier
 # path only), so one preprocess+prove per shape serves both arms.
-#   arm A (after):  default dispatch (SIMD sweep on avx2+vpclmulqdq hosts)
-#   arm B (before): MAGNETAR_LAG_SIMD=0 (the fused-coset kernel)
+#   arm A (sweep):  MAGNETAR_LAG_SIMD=1 (the level-synchronous sweep)
+#   arm B (fused):  default dispatch (the fused-coset kernel — round-5 default)
 # Shapes: fibsc_e12 and fibsc_e20 (true-trace 2^12 / 2^20 retired cycles).
 # Per shape: preprocess, prove (wall+RSS, proof sha/size — the standing
 # four numbers' prove row), 3 timed verifies per arm, 1 profiled verify
@@ -60,26 +60,26 @@ shape() { # name elf flag_cycles
   local i A B
   for i in 1 2 3; do
     A=$(date +%s%N)
-    "$BIN/magnetar-verify" --vk "$W/vk_$name.bin" --cycles "$cyc" \
+    env MAGNETAR_LAG_SIMD=1 "$BIN/magnetar-verify" --vk "$W/vk_$name.bin" --cycles "$cyc" \
       --proof "$W/p_$name.bin" --public "$W/pub_$name.json" >/dev/null 2>&1 \
-      || { echo "verify[simd,$i] REJECT"; return 1; }
+      || { echo "verify[sweep,$i] REJECT"; return 1; }
     B=$(date +%s%N)
-    echo "verify_ms[simd,$i]=$(((B-A)/1000000))"
+    echo "verify_ms[sweep,$i]=$(((B-A)/1000000))"
     A=$(date +%s%N)
-    env MAGNETAR_LAG_SIMD=0 "$BIN/magnetar-verify" --vk "$W/vk_$name.bin" --cycles "$cyc" \
+    "$BIN/magnetar-verify" --vk "$W/vk_$name.bin" --cycles "$cyc" \
       --proof "$W/p_$name.bin" --public "$W/pub_$name.json" >/dev/null 2>&1 \
       || { echo "verify[fused,$i] REJECT"; return 1; }
     B=$(date +%s%N)
     echo "verify_ms[fused,$i]=$(((B-A)/1000000))"
   done
   # profiled verifies (phase ladders)
+  MAGNETAR_TIMING=1 MAGNETAR_LAG_SIMD=1 "$BIN/magnetar-verify" --vk "$W/vk_$name.bin" --cycles "$cyc" \
+    --proof "$W/p_$name.bin" --public "$W/pub_$name.json" >/dev/null 2>"$W/vt_sweep_$name.log" \
+    && echo "verify[sweep,profile] ACCEPT" || { echo "verify[sweep,profile] REJECT"; return 1; }
+  echo "--- sweep phase ladder ($name) ---"
+  cat "$W/vt_sweep_$name.log"
+  echo "--- end sweep ladder ($name) ---"
   MAGNETAR_TIMING=1 "$BIN/magnetar-verify" --vk "$W/vk_$name.bin" --cycles "$cyc" \
-    --proof "$W/p_$name.bin" --public "$W/pub_$name.json" >/dev/null 2>"$W/vt_simd_$name.log" \
-    && echo "verify[simd,profile] ACCEPT" || { echo "verify[simd,profile] REJECT"; return 1; }
-  echo "--- simd phase ladder ($name) ---"
-  cat "$W/vt_simd_$name.log"
-  echo "--- end simd ladder ($name) ---"
-  MAGNETAR_TIMING=1 MAGNETAR_LAG_SIMD=0 "$BIN/magnetar-verify" --vk "$W/vk_$name.bin" --cycles "$cyc" \
     --proof "$W/p_$name.bin" --public "$W/pub_$name.json" >/dev/null 2>"$W/vt_fused_$name.log" \
     && echo "verify[fused,profile] ACCEPT" || { echo "verify[fused,profile] REJECT"; return 1; }
   echo "--- fused phase ladder ($name) ---"

@@ -64,9 +64,15 @@
 //! replica that localized this chunk's one real bug (a doubling batch that
 //! covered only the first third of the triple).
 //!
-//! Kill-switches: MAGNETAR_LAG_SIMD=0 restores the fused-coset kernel;
-//! MAGNETAR_LAG_G overrides the group geometry; MAGNETAR_LAG_YMM=1 opts
-//! into the ymm multiply body where the host allows it.
+//! Dispatch: OPT-IN (MAGNETAR_LAG_SIMD=1). The round-5 quiet-host A/B
+//! (gate 1793022774, c92d43b) measured the sweep at lag21 0.155 s vs the
+//! fused-coset kernel's 0.113 s — the depth passes stream the whole group
+//! buffer while the per-coset kernel stays cache-resident, so the default
+//! verifier path REMAINS the fused kernel; the sweep, its pins and the
+//! python replica stay landed for any host where the trade flips (and for
+//! the zmm/NEON multiply follow-ups). Other knobs: MAGNETAR_LAG_G
+//! overrides the group geometry; MAGNETAR_LAG_YMM=1 opts into the ymm
+//! multiply body where the host allows it.
 
 use mfield::tower256::F256;
 use mfield::K;
@@ -77,16 +83,20 @@ use crate::tower;
 
 // ---------------- runtime detection ----------------
 
-/// The sweep's own kill-switch: MAGNETAR_LAG_SIMD=0 restores the
-/// fused-coset kernel everywhere. The sweep's arithmetic is portable
-/// (scalar butterflies are exact on every host), so no CPU gate here.
+/// The sweep's dispatch: OPT-IN as of the round-5 measurement — on the
+/// quiet host (psi ~7) the level-major sweep measured lag21 0.155 s vs the
+/// fused-coset kernel's 0.113 s (gate 1793022774, c92d43b): the schedule's
+/// depth passes stream the whole group buffer (≈12 MiB of traffic per
+/// group at clen 256) while the per-coset kernel stays L1/L2-resident, and
+/// with scalar multiplies (the measured-fast path on this silicon) the
+/// fused kernel wins. MAGNETAR_LAG_SIMD=1 opts the sweep in (all pins and
+/// the python replica keep validating it; the ymm multiply body remains
+/// MAGNETAR_LAG_YMM=1 within that).
 fn sweep_enabled() -> bool {
     if let Some(v) = std::env::var_os("MAGNETAR_LAG_SIMD") {
-        if v == "0" {
-            return false;
-        }
+        return v == "1";
     }
-    true
+    false
 }
 
 /// Whether `lag_rational_eq_fold` dispatches to the sweep for a level of
