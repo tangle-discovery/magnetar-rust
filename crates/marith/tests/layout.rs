@@ -119,10 +119,11 @@ fn a_ram_is_pinned_to_30() {
 #[test]
 fn documented_total_for_reference_shape() {
     // Reference shape a_rom=12 (D4+D5+v2.1 state tape), registry v2 packed
-    // placement: fetch = 178+2a = 202, state_in/out = a+33 = 45, alu = 6257,
-    // flags = 48, inc.state = 45. Pinned segments keep whole pow2 subcubes;
-    // unpinned wide segments (alu, flags, lowbits, store_copy) pack at exact
-    // width with granularity min(alloc, 128).
+    // placement: fetch = 178+2a = 202, state_in/out = a+33 = 45, alu = 2161
+    // ([witness-diet DIET#1] the five select-product blocks left the
+    // witness), flags = 48, inc.state = 45. Pinned segments keep whole pow2
+    // subcubes; unpinned wide segments (alu, flags, lowbits, store_copy)
+    // pack at exact width with granularity min(alloc, 128).
     let l = Layout::new(12, 30, 10);
     for s in &l.segs {
         eprintln!(
@@ -144,9 +145,10 @@ fn documented_total_for_reference_shape() {
     assert_eq!(l.width(SegId::StateIn), 45);
     assert_eq!(l.width(SegId::StateOut), 45);
     assert_eq!(l.width(SegId::IncState), 45);
-    // v2 documented totals (see pages/magnetar-rust/vm/layout-slimming.md).
-    assert_eq!(l.total_cols(), 8192);
-    assert!(l.packed_end() <= 8192);
+    // [DIET#1] documented total (see pages/magnetar-rust/work/prove-rate/
+    // witness-diet/00-audit.md): packed_end 3,904 -> total 4,096.
+    assert_eq!(l.total_cols(), 4096);
+    assert!(l.packed_end() <= 4096);
 }
 
 #[test]

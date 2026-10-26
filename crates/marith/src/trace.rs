@@ -368,7 +368,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let alu_sel = |k: u32| cb(class::ALU) & opoh(k);
         let psp = cb(class::ALU) & opoh(op::PASS);
         let ldext = load_ext(rec.ram_r, (sum & 7) as u32, row.ldk as u32);
-        let ldext_val = if c == class::LOAD { ldext } else { 0 };
         let sels: [u64; 16] = [
             alu_sel(op::ADD) | alu_sel(op::SUB),
             alu_sel(op::XOR),
@@ -443,26 +442,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             | (is_ecall as u64 & (eoh[1] | eoh[2]));
         let rdv_seg = if weff != 0 { out } else { 0 };
 
-        // SELT: packed select temps SELT[s] = SELS[s] · W_s.
-        let src_words: [u64; 16] = [
-            sum,
-            rs1v ^ raw,
-            rs1v | raw,
-            rs1v & raw,
-            lt,
-            ltu,
-            sext32(sum),
-            imm,
-            sum,
-            ldext_val,
-            rec.shift_out,
-            rs1v ^ rselt,
-            imm, // JAL / JALR-COMMIT_SEL link: the ROM constant pc+4
-            sum & !1,
-            32,
-            ecin,
-        ];
-        let selt: Vec<u64> = sels.iter().zip(src_words).map(|(s, w)| s.wrapping_mul(w)).collect();
+        // [witness-diet DIET#1] SELT is gone: the out-mux products are no
+        // longer witness columns (s2 outmux.seleq binds OUT directly).
 
         // taken
         let cond_flags = [eq12, 1 ^ eq12, lt, 1 ^ lt, ltu, 1 ^ ltu];
@@ -637,57 +618,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         }
         let ldext_col = if c == class::LOAD { ldext } else { 0 };
         put(&mut r, cols.a(alu_bits::LDEXT, 0) as u64, ldext_col, 64);
-        {
-            // LDSELPT[b][k] = LDSEL[k] · ram_r bit (b = byte j, bit i; source
-            // byte k+j).
-            let low = (sum & 7) as u32;
-            for j in 0..8usize {
-                for i in 0..8usize {
-                    let b = 8 * j + i;
-                    for k in 0..8usize {
-                        let shift = 8 * (k + j) + i;
-                        let v = if c == class::LOAD && low as usize == k && shift < 64 {
-                            ((ram_r_seg >> shift) & 1) as u8
-                        } else {
-                            0
-                        };
-                        r[cols.a(alu_bits::LDSELPT, 0) as usize + b * 8 + k] = v;
-                    }
-                }
-            }
-        }
-        {
-            // LDPT[b][κ] = LDKOH[κ] · EXT_{κ,b} over the window LSELB (the
-            // active κ's form equals ldext_val; inactive κ contribute 0).
-            let active = row.ldk as usize;
-            for b in 0..64usize {
-                for (kappa, (w, s)) in [
-                    (1u32, true),  // LB  (ldk 0)
-                    (2, true),     // LH  (ldk 1)
-                    (4, true),     // LW  (ldk 2)
-                    (8, true),     // LD  (ldk 3)
-                    (1, false),    // LBU (ldk 4)
-                    (2, false),    // LHU (ldk 5)
-                    (4, false),    // LWU (ldk 6)
-                ]
-                .iter()
-                .enumerate()
-                {
-                    let v = if c == class::LOAD && active == kappa {
-                        if b < 8 * *w as usize {
-                            (ldext_val >> b) & 1
-                        } else if *s {
-                            (ldext_val >> (8 * *w as usize - 1)) & 1
-                        } else {
-                            0
-                        }
-                    } else {
-                        0
-                    };
-                    r[cols.a(alu_bits::LDPT, 0) as usize + b * 7 + kappa] = v as u8;
-                }
-            }
-        }
+        // [witness-diet DIET#1] LDSELPT/LDPT products are gone (s1
+        // load.window/load.kindext bind LSELB/LDEXT by select-equality).
 
         // eq trees
         {
@@ -716,9 +648,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 v |= s << k;
             }
             put(&mut r, cols.a(alu_bits::SELS, 0) as u64, v, 16);
-        }
-        for (k, sv) in selt.iter().enumerate() {
-            put(&mut r, cols.a(alu_bits::SELT, 0) as u64 + (64 * k) as u64, *sv, 64);
         }
         put(&mut r, cols.a(alu_bits::OUT, 0) as u64, out, 64);
         {
@@ -827,19 +756,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             let ohr = if offlo != 0 { 1u64 << (off & 31) } else { 0 };
             put(&mut r, cols.a(alu_bits::OHR, 0) as u64, ohr, 32);
         }
-        {
-            // OFFP[b][k] = OHR[k] · x-byte(k + b/8)[bit b%8]
-            for j in 0..8usize {
-                for i in 0..8usize {
-                    let bit = 8 * j + i;
-                    for k in 0..32usize {
-                        let xb = if k + j < 32 { (input32[k + j] >> i) & 1 } else { 0 };
-                        let oh = (offlo != 0 && (off & 31) as usize == k) as u8;
-                        r[cols.a(alu_bits::OFFP, 0) as usize + bit * 32 + k] = oh & xb;
-                    }
-                }
-            }
-        }
+        // [witness-diet DIET#1] OFFP products are gone (s1 ecall.window/
+        // ecall.zero bind ECIN by select-equality).
         put(&mut r, cols.a(alu_bits::ECIN, 0) as u64, ecin, 64);
         put(&mut r, cols.a(alu_bits::EC_A1, 0) as u64, a1, 64);
         {
@@ -855,19 +773,13 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             }
         }
         {
-            let mut v = 0u64;
-            for j in 0..8u32 {
-                let hb = ((tape_len as u32) > j) as u64;
-                v |= (hb * ((rs2v >> (8 * j)) & 0xff)) << (8 * j);
-            }
-            put(&mut r, cols.a(alu_bits::TAPEP, 0) as u64, v, 64);
-        }
-        {
             let cec = cb(class::ECALL);
             r[cols.a(alu_bits::WEFFP, 0) as usize] = (cec & eoh[1]) as u8;
             r[cols.a(alu_bits::WEFFP, 0) as usize + 1] = (cec & eoh[2]) as u8;
             r[cols.a(alu_bits::WEFFP, 0) as usize + 2] = 0;
         }
+        // [witness-diet DIET#1] TAPEP products are gone (s1 tape.byte/
+        // tape.zero bind TAPE.BYTES by mask select-equality).
 
         // flags
         r[cols.fl(flags_bits::HALTED) as usize] = rec.halted as u8;

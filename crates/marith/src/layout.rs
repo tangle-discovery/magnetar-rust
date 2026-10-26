@@ -46,7 +46,7 @@
 //! | shift_out | 64 | routed shift result (BinaryRouter output) |
 //! | state_in | a_rom+33 | CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32] (v2.1 state tape) |
 //! | state_out | a_rom+33 | CPU state written this cycle (Twist-state chains in[j+1]=out[j]) |
-//! | alu      | 6257  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OFFOH/ECIN); finalized with s1/s2 |
+//! | alu      | 2161  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OH32/ECIN; [DIET#1] select products OFFP/TAPEP/LDSELPT/LDPT/SELT removed — select-equality rows bind the anchors); finalized with s1/s2 |
 //! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
@@ -65,8 +65,11 @@ use std::fmt;
 
 /// Fetch row width = the ROM row width of docs/VIRTUAL-ISA.md §2.
 pub const FETCH_FIXED_W: u32 = 178;
-/// Alu width (visa.rs alu_blocks; finalized with s1/s2).
-pub const ALU_WIDTH: u32 = 6257;
+/// Alu width (visa.rs alu_blocks; finalized with s1/s2). [witness-diet
+/// DIET#1, s13 2026-10-26] the five select-product blocks (OFFP/SELT/
+/// LDSELPT/LDPT/TAPEP, 4,096 bits) left the witness; selects are
+/// select-equality rows in s1/s2 now.
+pub const ALU_WIDTH: u32 = 2161;
 /// Flags width (15 used bits + retired u32 @16..48).
 pub const FLAGS_WIDTH: u32 = 48;
 

@@ -11,11 +11,11 @@
 //! cin bind; 64-bit ripple adder (M1/MACT/CARRY/SUM); logic ANDT; one-hot
 //! decodes (op/cond/jalr_sub/ldk/ldsel/oh32/tapeoh + eq0 trees WEO/RS2Z);
 //! eq trees EQ12/EQ2Z; compare flags SGN/LT1/LT2/LT/LTU; load window
-//! (LDSELPT/LSELB) and kind extension (LDPT/LDEXT); out-mux selects SELS;
+//! (LSELB) and kind extension (LDEXT); out-mux selects SELS;
 //! taken (TAKP/TAKJ/TAKB); ecall decode (KINDZ/KINDEQ/EOH/EXIT93/HLATCH);
-//! input read (OFFZ/OFFLO/OH32/OHR/OFFP/ECIN); RSEL selector
+//! input read (OFFZ/OFFLO/OH32/OHR/ECIN); RSEL selector
 //! (RSELBT/RSELB); JALR pc temps (JSEL/JSELA/JPC/JPCA); retired increment
-//! RCARRY; tape (LEN/TAPEOH/TAPEP/VALID); binds (VALID/STORE_EN/WEFF/
+//! RCARRY; tape (LEN/TAPEOH/VALID); binds (VALID/STORE_EN/WEFF/
 //! lowbits); v2.1 state tape (state_out transition, state_in binds,
 //! inc.state identity).
 
@@ -42,6 +42,19 @@ impl<'a> B1<'a> {
             a: a.into_iter().map(|c| (c, 1u8)).collect(),
             b: b.into_iter().map(|c| (c, 1u8)).collect(),
             c: vec![(c, 1)],
+        });
+    }
+    /// zero-equality row: (ΣA)·(ΣB) = 0 over F2. [witness-diet DIET#1]
+    /// The select-equality form: for a one-hot-or-zero selector sel and an
+    /// anchor out, sel·(x ⊕ out) = 0 forces out = x when sel = 1; the
+    /// zero case (1 ⊕ Σsel)·out = 0 forces out = 0 when no selector fires.
+    fn zeq(&mut self, name: &'static str, id: &'static str, a: Vec<u32>, b: Vec<u32>) {
+        let idn = self.reg.register(S1_ID_BASE, name, id);
+        self.rows.push(R1csRow {
+            id: idn,
+            a: a.into_iter().map(|c| (c, 1u8)).collect(),
+            b: b.into_iter().map(|c| (c, 1u8)).collect(),
+            c: vec![],
         });
     }
     /// linear row: Σa = Σc (B side = the one column).
@@ -324,30 +337,32 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     );
 
     // ---------- loads ----------
+    // [witness-diet DIET#1] select-equality: LDSEL is an exact-one eq-decode
+    // of the SUM low bits (eq3 tree above), so LSELB is forced to equal the
+    // selected ram_r window bit (in range) or 0 (misaligned k+j ≥ 8, the
+    // x source does not exist). No LDSELPT product columns.
     for j in 0..8u32 {
         for i in 0..8u32 {
             let bit = 8 * j + i;
             for k in 0..8u32 {
-                let pt = c.a(ab::LDSELPT, bit * 8 + k);
                 if k + j < 8 {
-                    b.prod(
-                        "load.selpt",
-                        "LDSELPT = LDSEL[k]·ram_r_{8(k+j)+i}",
+                    b.zeq(
+                        "load.window",
+                        "LDSEL[k]·(ram_r_{8(k+j)+i} ⊕ LSELB_b) = 0",
                         vec![c.a(ab::LDSEL, k)],
-                        vec![c.ram_r as u32 + 8 * (k + j) + i],
-                        pt,
+                        vec![c.ram_r as u32 + 8 * (k + j) + i, c.a(ab::LSELB, bit)],
                     );
                 } else {
-                    // k+j ≥ 8 only for misaligned loads (fault ⇒ unprovable);
-                    // pin the product to zero with an empty B side.
-                    b.prod("load.selpt0", "LDSELPT = 0 (misaligned, unprovable)", vec![c.a(ab::LDSEL, k)], vec![], pt);
+                    // k+j ≥ 8 only for misaligned loads (fault ⇒ unprovable):
+                    // force LSELB = 0 when the OOB lane is selected (x = 0).
+                    b.zeq(
+                        "load.window0",
+                        "LDSEL[k]·LSELB_b = 0 (misaligned, x = 0)",
+                        vec![c.a(ab::LDSEL, k)],
+                        vec![c.a(ab::LSELB, bit)],
+                    );
                 }
             }
-            let mut a = vec![c.a(ab::LSELB, bit)];
-            for k in 0..8u32 {
-                a.push(c.a(ab::LDSELPT, bit * 8 + k));
-            }
-            b.lin("load.window", "LSELB_b = Σ_k LDSELPT", a, vec![]);
         }
     }
     let kinds: [(u32, bool); 7] = [
@@ -359,29 +374,27 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         (2, false),
         (4, false),
     ];
+    // [witness-diet DIET#1] select-equality: LDKOH is an exact-one eq-decode
+    // of the ldk field, so LDEXT is forced to equal the selected extension
+    // EXT_{κ,b}(LSELB) (sign/zero extension of the window). No LDPT columns.
     for bbit in 0..64u32 {
         for (kap, (w, s)) in kinds.iter().enumerate() {
             let w8 = 8 * w;
-            let ext: Vec<u32> = if bbit < w8 {
+            let mut ext: Vec<u32> = if bbit < w8 {
                 vec![c.a(ab::LSELB, bbit)]
             } else if *s {
                 vec![c.a(ab::LSELB, w8 - 1)]
             } else {
                 vec![]
             };
-            b.prod(
-                "load.kindpt",
-                "LDPT = LDKOH[κ]·EXT_{κ,b}(LSELB)",
+            ext.push(c.a(ab::LDEXT, bbit));
+            b.zeq(
+                "load.kindext",
+                "LDKOH[κ]·(EXT_{κ,b}(LSELB) ⊕ LDEXT_b) = 0",
                 vec![c.a(ab::LDKOH, kap as u32)],
                 ext,
-                c.a(ab::LDPT, bbit * 7 + kap as u32),
             );
         }
-        let mut a = vec![c.a(ab::LDEXT, bbit)];
-        for kap in 0..7u32 {
-            a.push(c.a(ab::LDPT, bbit * 7 + kap));
-        }
-        b.lin("load.ldext", "LDEXT_b = Σ_κ LDPT", a, vec![]);
     }
 
     // ---------- out-mux selects ----------
@@ -594,34 +607,41 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 c.a(ab::OHR, k),
             );
         }
+        // [witness-diet DIET#1] select-equality: OHR = OFFLO·OH32 is a
+        // one-hot-OR-ZERO selector (exact-one when OFFLO = 1, all-zero when
+        // the offset ≥ 32). ECIN is forced to the selected input byte bit
+        // (in range), to 0 on the OOB lanes (x = 0 beyond 32 bytes), and to
+        // 0 when OFFLO = 0 (the zero case). No OFFP product columns.
         for j in 0..8u32 {
             for i in 0..8u32 {
                 let bit = 8 * j + i;
                 for k in 0..32u32 {
-                    let pt = c.a(ab::OFFP, bit * 32 + k);
                     if k + j < 32 {
-                        b.prod(
-                            "ecall.offp",
-                            "OFFP = OHR[k]·x_{k+j,i}",
+                        b.zeq(
+                            "ecall.window",
+                            "OHR[k]·(x_{k+j,i} ⊕ ECIN_b) = 0",
                             vec![c.a(ab::OHR, k)],
-                            vec![b.xcol(k + j, i)],
-                            pt,
+                            vec![b.xcol(k + j, i), c.a(ab::ECIN, bit)],
                         );
                     } else {
-                        b.prod(
-                            "ecall.offp0",
-                            "OFFP = 0 (x zero beyond 32 bytes)",
+                        b.zeq(
+                            "ecall.window0",
+                            "OHR[k]·ECIN_b = 0 (x zero beyond 32 bytes)",
                             vec![c.a(ab::OHR, k)],
-                            vec![],
-                            pt,
+                            vec![c.a(ab::ECIN, bit)],
                         );
                     }
                 }
-                let mut a = vec![c.a(ab::ECIN, bit)];
+                let mut zero_side = vec![b.one];
                 for k in 0..32u32 {
-                    a.push(c.a(ab::OFFP, bit * 32 + k));
+                    zero_side.push(c.a(ab::OHR, k));
                 }
-                b.lin("ecall.ecin", "ECIN_b = Σ_k OFFP", a, vec![]);
+                b.zeq(
+                    "ecall.zero",
+                    "(1 ⊕ Σ_k OHR[k])·ECIN_b = 0",
+                    zero_side,
+                    vec![c.a(ab::ECIN, bit)],
+                );
             }
         }
     }
@@ -819,25 +839,30 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 c.a(ab::TAPEOH, slot),
             );
         }
+        // [witness-diet DIET#1] select-equality: hasbyte_j is a MASK (an OR
+        // of one-hot lanes — byte j emitted iff LEN ≥ j+1), so this is an
+        // independent mask-select per bit, not a summed mux: the emitted bit
+        // equals rs2v when masked in and 0 when masked out. No TAPEP columns.
         for j in 0..8u32 {
             let mut hasbyte = Vec::new();
             for l in j..8u32 {
                 hasbyte.push(c.a(ab::TAPEOH, l));
             }
+            let mut notbyte = vec![b.one];
+            notbyte.extend(hasbyte.iter().copied());
             for i in 0..8u32 {
                 let bit = 8 * j + i;
-                b.prod(
+                b.zeq(
                     "tape.byte",
-                    "TAPEP_b = hasbyte_j·rs2v_b",
+                    "hasbyte_j·(rs2v_b ⊕ TAPE_b) = 0",
                     hasbyte.clone(),
-                    vec![c.rs2v as u32 + bit],
-                    c.a(ab::TAPEP, bit),
+                    vec![c.rs2v as u32 + bit, c.tape_byte(j, i)],
                 );
-                b.lin(
-                    "tape.bind",
-                    "TAPE_b = TAPEP_b",
-                    vec![c.tape_byte(j, i), c.a(ab::TAPEP, bit)],
-                    vec![],
+                b.zeq(
+                    "tape.zero",
+                    "(1 ⊕ hasbyte_j)·TAPE_b = 0",
+                    notbyte.clone(),
+                    vec![c.tape_byte(j, i)],
                 );
             }
         }
