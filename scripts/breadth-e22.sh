@@ -19,6 +19,8 @@ OUT="$OUTROOT/$TAG"
 echo "=== breadth-e22 $MODE $G e$K tag=$TAG out=$OUT"
 echo "host=$(uname -sr -m) cores=$(nproc) cgroup_mem=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo '?') at $(date -u +%FT%TZ)"
 echo "git=$(git -C "$ROOT" rev-parse HEAD)"
+echo "mnt_ns=$(readlink /proc/self/ns/mnt 2>/dev/null || echo ?)"
+echo "markers: tmp=$(cat /tmp/breadth/.probe-launch 2>/dev/null || echo MISSING) home=$(cat /home/drew/breadth/.probe-launch 2>/dev/null || echo MISSING)"
 mkdir -p "$OUT"
 
 echo "=== build (release, offline, locked)"

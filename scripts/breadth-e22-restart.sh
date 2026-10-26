@@ -26,6 +26,14 @@ pkill -9 -f "breadth/$TAG" 2>/dev/null
 sleep 2
 pgrep -af "breadth/$TAG" 2>/dev/null | head -3 || echo "(all dead)"
 
+echo "--- namespace + marker probes (poll request will verify visibility)"
+echo "mnt_ns=$(readlink /proc/self/ns/mnt 2>/dev/null || echo ?) pid_ns=$(readlink /proc/self/ns/pid 2>/dev/null || echo ?)"
+mkdir -p /tmp/breadth && echo "probe $(date -u +%FT%TZ) mnt=$(readlink /proc/self/ns/mnt 2>/dev/null)" > /tmp/breadth/.probe-launch 2>/dev/null && echo "tmp-marker: written" || echo "tmp-marker: WRITE FAILED"
+if mkdir -p /home/drew/breadth && echo "probe $(date -u +%FT%TZ)" > /home/drew/breadth/.probe-launch 2>/dev/null; then
+  echo "home-marker: written"; NEW_OUT=/home/drew/breadth/$TAG
+else
+  echo "home-marker: WRITE FAILED (sandboxed home?) — falling back to /tmp"; NEW_OUT=/tmp/breadth/$TAG
+fi
 mkdir -p "$NEW_OUT"
 echo "=== build (release, offline, locked)"
 cargo build --release --offline --locked --manifest-path "$ROOT/Cargo.toml" >/tmp/e22r-build.log 2>&1
