@@ -202,14 +202,28 @@ pub struct LigeritoProver {
     top: Option<EncodedMatrix>,
 }
 
-/// The proof: recursive roots, opened rows + paths per level (0..=R), all
-/// round polynomials (mu0 of them), and the terminal w. Rows stay K-valued
-/// (committed codewords); round messages and w are F256.
+/// The proof: recursive roots, opened rows per level (0..=R), the sibling
+/// COVER per level (one entry per tree level: the DISTINCT sibling digests
+/// of that level's query set, node-index ascending — see `cover_from_paths`),
+/// all round polynomials (mu0 of them), and the terminal w. Rows stay
+/// K-valued (committed codewords); round messages and w are F256.
 #[derive(Clone, Debug)]
 pub struct LigeritoProof {
     pub roots: Vec<[u8; 32]>,
     pub rows: Vec<Vec<Vec<K>>>,
-    pub paths: Vec<Vec<Vec<[u8; 32]>>>,
+    /// [D2 cover-batching] per matrix level i, per tree level l (0 = leaf
+    /// level, bottom-up): the distinct sibling digests covering query set
+    /// Q_i in node-index ascending order — each shared ancestor digest is
+    /// serialized ONCE, not once per query path crossing it (−92,064 B
+    /// modeled at the fib e20 proof). The cover LAYOUT (which node index
+    /// each serialized digest belongs to) is a pure function of Q_i — which
+    /// the verifier recomputes from the transcript — and the tree shape,
+    /// so no positional metadata rides the wire beyond a per-tree-level
+    /// u32 count. Dedup is BY NODE INDEX: two distinct nodes may hold the
+    /// same digest (odd-tree clamp) and both stay. No soundness row moves —
+    /// the verifier still checks every queried row's full authentication
+    /// path against the same root, reassembled from the cover.
+    pub covers: Vec<Vec<Vec<[u8; 32]>>>,
     pub rounds: Vec<[F256; 3]>,
     pub w: F256,
 }
@@ -303,7 +317,7 @@ impl LigeritoProver {
 
         let mut roots: Vec<[u8; 32]> = Vec::new();
         let mut rows_out: Vec<Vec<Vec<K>>> = Vec::new();
-        let mut paths_out: Vec<Vec<Vec<[u8; 32]>>> = Vec::new();
+        let mut covers_out: Vec<Vec<Vec<[u8; 32]>>> = Vec::new();
         let mut rounds: Vec<[F256; 3]> = Vec::new();
         let mut challenges: Vec<F256> = Vec::new(); // all PCS_ROUND challenges, in order
 
@@ -336,7 +350,13 @@ impl LigeritoProver {
             tr.absorb_bytes(dom::PCS, &rows_to_bytes(row));
         }
         rows_out.push(opened0.iter().map(|(r, _)| r.clone()).collect());
-        paths_out.push(opened0.iter().map(|(_, p)| p.clone()).collect());
+        // [D2 cover-batching] serialize each distinct covering sibling
+        // digest once instead of once per query path.
+        covers_out.push(cover_from_paths(
+            &q0,
+            &opened0.iter().map(|(_, p)| p.clone()).collect::<Vec<_>>(),
+            e0.rows_total(),
+        ));
         // [scale-memory] the top codewords (8x t bytes at rate 2^-3 — 8 GiB
         // at 2^20) and the digest tree are dead once the level-0 rows and
         // paths are extracted: shed before the sum-check rounds. The cached
@@ -413,7 +433,11 @@ impl LigeritoProver {
             }
             let rows: Vec<Vec<K>> = opened.iter().map(|(r, _)| r.clone()).collect();
             rows_out.push(rows.clone());
-            paths_out.push(opened.iter().map(|(_, p)| p.clone()).collect());
+            covers_out.push(cover_from_paths(
+                &qi,
+                &opened.iter().map(|(_, p)| p.clone()).collect::<Vec<_>>(),
+                em.rows_total(),
+            ));
 
             let alpha = tr.challenge_field256(dom::PCS);
             let beta = tr.challenge_field256(dom::PCS);
@@ -462,7 +486,7 @@ impl LigeritoProver {
         LigeritoProof {
             roots,
             rows: rows_out,
-            paths: paths_out,
+            covers: covers_out,
             rounds,
             w,
         }
@@ -482,6 +506,84 @@ pub fn split_table(v: &[F256]) -> Vec<K> {
         out.push(c.hi);
     }
     out
+}
+
+/// [D2 cover-batching] Node index of query q's sibling at tree level `l`
+/// (0 = leaf level, bottom-up) of a digest tree with `rows_total` leaves —
+/// exactly the index `EncodedMatrix::open_rows` reads via its `sib_at`
+/// closure (odd levels duplicate their last node; Ligerito trees are
+/// power-of-two sized, so the clamp branch never fires there, but the
+/// semantics are mirrored for generality).
+fn sib_node(q: usize, l: usize, rows_total: usize) -> usize {
+    let len = rows_total >> l;
+    let idx = q >> l;
+    if idx % 2 == 0 {
+        if idx + 1 < len {
+            idx + 1
+        } else {
+            idx
+        }
+    } else {
+        idx - 1
+    }
+}
+
+/// [D2 cover-batching] Prover side: the sibling cover of `queries` from
+/// their full per-query paths (as returned by `open_rows`): per tree
+/// level, the distinct (node index -> digest) pairs, node-index ascending.
+/// Adjacent queries are each other's leaf sibling and near-root ancestors
+/// are crossed by many paths; the cover serializes each such node once.
+fn cover_from_paths(
+    queries: &[usize],
+    paths: &[Vec<[u8; 32]>],
+    rows_total: usize,
+) -> Vec<Vec<[u8; 32]>> {
+    let depth = rows_total.trailing_zeros() as usize;
+    assert_eq!(queries.len(), paths.len(), "query/path count mismatch");
+    assert!(
+        paths.iter().all(|p| p.len() == depth),
+        "path depth mismatch (tree depth {depth})"
+    );
+    let mut cover = vec![std::collections::BTreeMap::<usize, [u8; 32]>::new(); depth];
+    for (&q, path) in queries.iter().zip(paths.iter()) {
+        for l in 0..depth {
+            cover[l].insert(sib_node(q, l, rows_total), path[l]);
+        }
+    }
+    cover
+        .into_iter()
+        .map(|m| m.into_values().collect())
+        .collect()
+}
+
+/// [D2 cover-batching] Verifier side: the cover layout for `queries` — per
+/// tree level, the sorted distinct sibling node indices (the wire order of
+/// the digests) and each query's rank into that order. A pure function of
+/// the query set (recomputed from the transcript) and the tree shape; the
+/// verifier demands the supplied digest counts match the layout exactly.
+fn cover_layout(
+    queries: &[usize],
+    depth: usize,
+    rows_total: usize,
+) -> (Vec<Vec<usize>>, Vec<Vec<usize>>) {
+    let mut nodes: Vec<Vec<usize>> = Vec::with_capacity(depth);
+    let mut ranks: Vec<Vec<usize>> = vec![Vec::with_capacity(depth); queries.len()];
+    for l in 0..depth {
+        let mut set = std::collections::BTreeSet::new();
+        for &q in queries {
+            set.insert(sib_node(q, l, rows_total));
+        }
+        let idx: Vec<usize> = set.into_iter().collect();
+        for (&q, slot) in queries.iter().zip(ranks.iter_mut()) {
+            let target = sib_node(q, l, rows_total);
+            let r = idx
+                .binary_search(&target)
+                .expect("sibling node in its own cover set");
+            slot.push(r);
+        }
+        nodes.push(idx);
+    }
+    (nodes, ranks)
 }
 
 /// Verifier: recomputes every challenge in the prover's order, checks Merkle
@@ -506,11 +608,46 @@ pub fn verify(
     let rr = params.r_levels();
     if proof.roots.len() != rr
         || proof.rows.len() != rr + 1
-        || proof.paths.len() != rr + 1
+        || proof.covers.len() != rr + 1
         || proof.rounds.len() != mu0 as usize
     {
         return false;
     }
+
+    // [D2 cover-batching] reassemble each queried row's authentication path
+    // from the level's sibling cover: the layout (sorted distinct sibling
+    // node indices per tree level, plus each query's rank into them) is
+    // recomputed from the query set — which this verifier itself redrew
+    // from the transcript — and the supplied digest counts must match it
+    // exactly; a short or long cover is malformed, and a wrong digest
+    // fails the same per-row root check as before (no soundness row moves:
+    // same digests, same tree, same root checks).
+    let cover_paths = |cover: &[Vec<[u8; 32]>],
+                       queries: &[usize],
+                       rows_total: usize|
+     -> Option<Vec<Vec<[u8; 32]>>> {
+        let depth = rows_total.trailing_zeros() as usize;
+        if cover.len() != depth {
+            return None;
+        }
+        let (nodes, ranks) = cover_layout(queries, depth, rows_total);
+        for l in 0..depth {
+            if cover[l].len() != nodes[l].len() {
+                return None;
+            }
+        }
+        Some(
+            queries
+                .iter()
+                .enumerate()
+                .map(|(t, _)| {
+                    (0..depth)
+                        .map(|l| cover[l][ranks[t][l]])
+                        .collect::<Vec<[u8; 32]>>()
+                })
+                .collect(),
+        )
+    };
 
     // Level 0.
     if rr >= 1 {
@@ -522,16 +659,20 @@ pub fn verify(
         None => return false,
     };
     crate::prof::mark(&format!("lig0:queries s={s0}"));
-    if proof.rows[0].len() != s0 || proof.paths[0].len() != s0 {
+    if proof.rows[0].len() != s0 {
         return false;
     }
+    let paths0 = match cover_paths(&proof.covers[0], &q0, codeword_rows(params, 0)) {
+        Some(p) => p,
+        None => return false,
+    };
     for (t, &q) in q0.iter().enumerate() {
         let rb = rows_to_bytes(&proof.rows[0][t]);
         if rb.len() != matrix_cols(params, 0) * 16 {
             return false;
         }
         tr.absorb_bytes(dom::PCS, &rb);
-        if !verify_row(cm, q, &rb, &proof.paths[0][t]) {
+        if !verify_row(cm, q, &rb, &paths0[t]) {
             return false;
         }
     }
@@ -591,8 +732,9 @@ pub fn verify(
             None => return false,
         };
         if proof.rows[i].len() != si
-            || proof.paths[i].len() != si
-            || proof.rows[i].iter().any(|row| row.len() != matrix_cols(params, i))
+            || proof.rows[i]
+                .iter()
+                .any(|row| row.len() != matrix_cols(params, i))
         {
             return false;
         }
@@ -600,10 +742,14 @@ pub fn verify(
         // against proof.roots[i-1].
         let root = &proof.roots[i - 1];
         crate::prof::mark(&format!("lig{i}:rounds+queries s={si}"));
+        let paths_i = match cover_paths(&proof.covers[i], &qi, em_rows) {
+            Some(p) => p,
+            None => return false,
+        };
         for (t, &q) in qi.iter().enumerate() {
             let rb = rows_to_bytes(&proof.rows[i][t]);
             tr.absorb_bytes(dom::PCS, &rb);
-            if !verify_row(root, q, &rb, &proof.paths[i][t]) {
+            if !verify_row(root, q, &rb, &paths_i[t]) {
                 return false;
             }
         }
@@ -1126,8 +1272,12 @@ fn sample_queries_capped(tr: &mut Transcript, n: usize, s: usize) -> Option<Vec<
 }
 
 impl LigeritoProof {
-    /// Canonical byte serialization: roots | rows | paths | rounds | w.
-    /// Rows are K (16B); rounds are 3 F256 (32B each) per round; w is F256.
+    /// Canonical byte serialization: roots | rows | covers | rounds | w.
+    /// Rows are K (16B); [D2] each matrix level's cover is per tree level
+    /// a u32 digest count followed by the distinct sibling digests (32B) in
+    /// node-index ascending order (the layout is recomputed from the query
+    /// set at verify, so only the counts ride the wire); rounds are 3 F256
+    /// (32B each) per round; w is F256.
     pub fn to_bytes(&self, params: &LigeritoParams) -> Vec<u8> {
         let mut out = Vec::new();
         for root in &self.roots {
@@ -1140,10 +1290,11 @@ impl LigeritoProof {
                 }
             }
         }
-        for level_paths in &self.paths {
-            for paths in level_paths {
-                for p in paths {
-                    out.extend_from_slice(p);
+        for level_cover in &self.covers {
+            for tree_level in level_cover {
+                out.extend_from_slice(&(tree_level.len() as u32).to_le_bytes());
+                for d in tree_level {
+                    out.extend_from_slice(d);
                 }
             }
         }
@@ -1195,22 +1346,30 @@ impl LigeritoProof {
             }
             rows.push(level);
         }
-        let mut paths = Vec::with_capacity(rr + 1);
+        let mut covers = Vec::with_capacity(rr + 1);
         for (i, &(mu, _nu)) in dims.iter().enumerate() {
             let s = query_count(params, i);
             let depth = (mu + params.log_inv_rate) as usize;
-            let mut level = Vec::with_capacity(s);
-            for _ in 0..s {
-                let mut qs = Vec::with_capacity(depth);
-                for _ in 0..depth {
+            let rows_total = codeword_rows(params, i);
+            let mut level = Vec::with_capacity(depth);
+            for l in 0..depth {
+                let cb = take(4, &mut off)?;
+                let cnt = u32::from_le_bytes(cb.try_into().ok()?) as usize;
+                // one distinct sibling per query at most, and never more
+                // digests than the tree level has nodes
+                if cnt > s.min(rows_total >> l) {
+                    return None;
+                }
+                let mut digests = Vec::with_capacity(cnt);
+                for _ in 0..cnt {
                     let b = take(32, &mut off)?;
                     let mut p = [0u8; 32];
                     p.copy_from_slice(b);
-                    qs.push(p);
+                    digests.push(p);
                 }
-                level.push(qs);
+                level.push(digests);
             }
-            paths.push(level);
+            covers.push(level);
         }
         let mut rounds = Vec::new();
         for _ in 0..mu0 {
@@ -1229,7 +1388,7 @@ impl LigeritoProof {
         Some(LigeritoProof {
             roots,
             rows,
-            paths,
+            covers,
             rounds,
             w,
         })
@@ -1322,6 +1481,81 @@ mod tests {
             assert!(
                 run_instance(0x1000 + n as u64, dims, 24),
                 "roundtrip failed at N={n}"
+            );
+        }
+    }
+
+    /// [D2 cover-batching] The cover codec is a faithful re-encoding of the
+    /// per-query sibling paths: `cover_from_paths` (prover) followed by the
+    /// verifier's layout ranks reconstructs every original path exactly,
+    /// and the dedup is real — strictly fewer digests than queries*depth
+    /// whenever queries share ancestors (adjacent leaves, near-root nodes).
+    #[test]
+    fn cover_codec_reconstructs_open_rows_paths() {
+        let params = LigeritoParams::new(vec![(4u32, 6u32)], 16);
+        let n = (params.dims[0].0 + params.dims[0].1) as usize;
+        let mut s = 0xC0DE_5002u64;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let (_cm, m) = commit(&t, &params);
+        let rows_total = m.rows_total();
+        let depth = rows_total.trailing_zeros() as usize;
+        let qs: Vec<usize> = vec![0, 1, 2, 3, 5, rows_total / 2, rows_total - 1];
+        let opened = m.open_rows(&qs, &t);
+        let paths: Vec<Vec<[u8; 32]>> = opened.iter().map(|(_, p)| p.clone()).collect();
+        let cover = cover_from_paths(&qs, &paths, rows_total);
+        let (nodes, ranks) = cover_layout(&qs, depth, rows_total);
+        assert_eq!(cover.len(), depth);
+        for l in 0..depth {
+            assert_eq!(cover[l].len(), nodes[l].len(), "tree level {l}");
+        }
+        for (ti, &q) in qs.iter().enumerate() {
+            let rebuilt: Vec<[u8; 32]> = (0..depth).map(|l| cover[l][ranks[ti][l]]).collect();
+            assert_eq!(rebuilt, paths[ti], "query {q} path");
+        }
+        let total: usize = cover.iter().map(|l| l.len()).sum();
+        assert!(
+            total < qs.len() * depth,
+            "no dedup happened: {total} vs {}",
+            qs.len() * depth
+        );
+    }
+
+    /// [D2 cover-batching] A corrupted cover digest fails the same per-row
+    /// root check the old per-query paths enforced, and a cover whose
+    /// counts disagree with the recomputed layout is malformed (rejected,
+    /// never panic-indexed).
+    #[test]
+    fn cover_tamper_and_mismatch_rejected() {
+        let params = LigeritoParams::new(vec![(6u32, 6u32)], 24);
+        let n = (params.dims[0].0 + params.dims[0].1) as usize;
+        let mut s = 0xFEED_F00Du64;
+        let t: Vec<K> = (0..(1usize << n)).map(|_| rand_k(&mut s)).collect();
+        let r: Vec<F256> = (0..n).map(|_| rand_f256(&mut s)).collect();
+        let v = mle_eval256(&t, &r);
+        let (cm, _m) = commit(&t, &params);
+        let mut prover = LigeritoProver::new(params.clone(), t);
+        let mut tr = stmt_transcript(&cm, &r, v);
+        let proof = prover.open(&mut tr, &r, v);
+        {
+            let mut vtr = stmt_transcript(&cm, &r, v);
+            assert!(verify(&params, &cm, &r, v, &proof, &mut vtr), "honest proof");
+        }
+        {
+            let mut bad = proof.clone();
+            bad.covers[0][0].pop();
+            let mut vtr = stmt_transcript(&cm, &r, v);
+            assert!(
+                !verify(&params, &cm, &r, v, &bad, &mut vtr),
+                "short cover accepted"
+            );
+        }
+        {
+            let mut bad = proof.clone();
+            bad.covers[0][0][0][0] ^= 0x20;
+            let mut vtr = stmt_transcript(&cm, &r, v);
+            assert!(
+                !verify(&params, &cm, &r, v, &bad, &mut vtr),
+                "corrupted cover digest accepted"
             );
         }
     }
