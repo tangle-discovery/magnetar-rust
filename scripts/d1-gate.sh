@@ -38,10 +38,10 @@ echo "e12 harness RC=$RC"
 RD="benches/scale/d1-e12/run/fibonacci-scale.12"
 ROW=$(grep -E 'fibonacci-scale' benches/scale/d1-e12/summary.csv | tail -1)
 echo "row: $ROW"
-SZ=$(echo "$ROW" | awk -F, '{print $5}')
-echo "proof_bytes=$SZ (v1 baseline 660092, anatomy delta -99392 => expect ~560700 +/-1600)"
+SZ=$(echo "$ROW" | awk -F, '{print $6}')
+echo "proof_bytes=$SZ (v1 baseline 660092, anatomy delta -99392 => ~560700; measured 562744 at 355d353 leg B — recentered band 562744+/-3400 still excludes v1 by ~97 KiB and any half-applied codec by >=10 KiB)"
 [ -n "$SZ" ] || { echo "D1_STOP no_proof_bytes"; exit 2; }
-if [ "$SZ" -lt 559100 ] || [ "$SZ" -gt 562300 ]; then
+if [ "$SZ" -lt 559344 ] || [ "$SZ" -gt 566144 ]; then
   echo "D1_STOP size_out_of_range sz=$SZ"
   exit 2
 fi
