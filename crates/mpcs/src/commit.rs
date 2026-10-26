@@ -645,6 +645,81 @@ pub fn set_stream_cols_max_bytes(bytes: usize) {
     STREAM_COLS_MAX_OVERRIDE.with(|c| c.set(bytes));
 }
 
+thread_local! {
+    static WAVE_POOL_OVERRIDE: std::cell::Cell<i32> = const { std::cell::Cell::new(0) };
+    static WAVE_POOL_COUNT: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// Test hook (thread-local): override the [DIET#13] wave-pool allocator
+/// (`0` default/env policy, `1` forced on, `-1` forced off — the old
+/// per-buffer `vec![K::ZERO; …]` serial allocations).
+pub fn set_wave_pool_override(mode: i32) {
+    WAVE_POOL_OVERRIDE.with(|c| c.set(mode));
+}
+
+/// [DIET#13] diagnostics: how many WavePool allocations this thread made
+/// (attribution pin — the A/B oracle must prove the pool actually ran).
+pub fn wave_pool_allocations() -> u64 {
+    WAVE_POOL_COUNT.with(|c| c.get())
+}
+
+// [DIET#13] best-effort huge-page advice for the wave pool (Linux
+// MADV_HUGEPAGE = 14, uniform on x86_64/aarch64). Declared against the
+// platform C library std already links — no new crate dependency.
+#[cfg(target_os = "linux")]
+extern "C" {
+    fn madvise(addr: *mut core::ffi::c_void, length: usize, advice: i32) -> i32;
+}
+#[cfg(target_os = "linux")]
+const MADV_HUGEPAGE: i32 = 14;
+
+/// [DIET#13] one 2 MiB-aligned pool holding the whole encode wave
+/// (carousel rows + per-extender scratch), `MADV_HUGEPAGE`-advised and
+/// zero-filled in PARALLEL. Replaces `wave` separate `vec![K::ZERO; …]`
+/// allocations whose serial zero-fill + first-touch fault pass over ~1–2
+/// GiB cost a measured 2.97 s = 18.6% of the mu=18 encode wall under PSI
+/// (s21 instrumentation gate beelink2-9f771faf). Every word still starts
+/// `K::ZERO` — outputs are byte-identical by construction (pinned by
+/// `wave_pool_matches_vec_alloc`). The 2 MiB alignment lets one fault map
+/// a huge page (~512 faults per GiB instead of ~262k 4 KiB faults); the
+/// parallel fill turns the serial fault+zero storm into `auto_threads()`
+/// disjoint streams.
+struct WavePool {
+    ptr: *mut K,
+    layout: std::alloc::Layout,
+    words: usize,
+}
+
+impl WavePool {
+    fn new(words: usize) -> Self {
+        use std::alloc::{alloc, Layout};
+        const HP: usize = 2 << 20; // huge-page size on x86_64 and aarch64
+        let bytes = words * std::mem::size_of::<K>();
+        let layout = Layout::from_size_align(bytes, HP).expect("wave pool layout");
+        let ptr = unsafe { alloc(layout) } as *mut K;
+        assert!(!ptr.is_null(), "wave pool alloc of {bytes} B failed");
+        #[cfg(target_os = "linux")]
+        unsafe {
+            // best-effort: with 4 KiB faults the pool is still correct
+            let _ = madvise(ptr as *mut core::ffi::c_void, bytes, MADV_HUGEPAGE);
+        }
+        let sl = unsafe { std::slice::from_raw_parts_mut(ptr, words) };
+        for_each_chunk_mut_parallel(sl, |_s, _e, chunk| chunk.fill(K::ZERO));
+        WAVE_POOL_COUNT.with(|c| c.set(c.get() + 1));
+        Self { ptr, layout, words }
+    }
+
+    fn as_mut(&mut self) -> &mut [K] {
+        unsafe { std::slice::from_raw_parts_mut(self.ptr, self.words) }
+    }
+}
+
+impl Drop for WavePool {
+    fn drop(&mut self) {
+        unsafe { std::alloc::dealloc(self.ptr as *mut u8, self.layout) }
+    }
+}
+
 /// [scale-memory] streaming top-matrix encode: the codeword matrix
 /// (n_cols * rows_total * 16 B) is NEVER allocated. Columns are RS-extended
 /// four at a time into a bounded 4-column carousel (parallel, budget-capped
@@ -723,35 +798,86 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     }
     let wave = wave.min(n_cols);
     let inner = inner.max(1);
-    // [DIET#13-instrument] time the wave-buffer allocation+zero-fill that
-    // precedes every encode phase (the s21 "untimed residual" — 2.97 s,
-    // 18.6% of the mu=18 encode wall under PSI). PURE instrumentation:
-    // env-gated eprintln only, no behavior change (byte-identity pinned by
-    // the gate's A0-vs-A1 proof-sha compare).
-    let t_alloc = std::time::Instant::now();
-    let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
-    let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
-    let extenders = wave;
-    let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..extenders)
-        .map(|_| {
-            (
-                vec![K::ZERO; col_len],
-                vec![K::ZERO; col_len],
-                vec![K::ZERO; 2 * col_len],
-                vec![K::ZERO; (2 * log_inv_rate as usize + 4) * col_len],
-            )
-        })
-        .collect();
-    let _ = per_thread_k;
-    if std::env::var("MAGNETAR_TIMING").is_ok() {
-        eprintln!(
-            "[mpcs-timing] {:>24} {:>9.3} s ({} MiB, {} bufs, vec-zero)",
-            "enc:pool-init",
-            t_alloc.elapsed().as_secs_f64(),
-            (wave * (rows_total + (8 + 2 * log_inv_rate as usize) * col_len) * 16) >> 20,
-            wave
+    // [DIET#13] wave buffers: ONE 2 MiB-aligned THP-advised pool,
+    // zero-filled in parallel (default; MAGNETAR_WAVE_POOL=0 restores the
+    // old per-buffer `vec![K::ZERO; …]` serial allocations). Sizes are
+    // identical to the old shape: `wave` carousel rows of rows_total plus
+    // `wave` scratch tuples (col n + interp n + interp-scratch 2n +
+    // eval-scratch (2*lir+4)n) — the same per_col_k the budget admitted.
+    let t_pool = std::time::Instant::now();
+    let lir = log_inv_rate as usize;
+    let per_scratch_k = 8 * col_len + 2 * lir * col_len;
+    let use_pool = match WAVE_POOL_OVERRIDE.with(|c| c.get()) {
+        1 => true,
+        -1 => false,
+        _ => std::env::var("MAGNETAR_WAVE_POOL").map(|v| v != "0").unwrap_or(true),
+    };
+    let mut pool: Option<WavePool> = None;
+    let mut vec_car: Option<Vec<Vec<K>>> = None;
+    let mut vec_scr: Option<Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)>> = None;
+    if use_pool {
+        pool = Some(WavePool::new(wave * (rows_total + per_scratch_k)));
+    } else {
+        vec_car = Some((0..wave).map(|_| vec![K::ZERO; rows_total]).collect());
+        vec_scr = Some(
+            (0..wave)
+                .map(|_| {
+                    (
+                        vec![K::ZERO; col_len],
+                        vec![K::ZERO; col_len],
+                        vec![K::ZERO; 2 * col_len],
+                        vec![K::ZERO; (2 * lir + 4) * col_len],
+                    )
+                })
+                .collect(),
         );
     }
+    if std::env::var("MAGNETAR_TIMING").is_ok() {
+        eprintln!(
+            "[mpcs-timing] {:>24} {:>9.3} s ({} MiB, {} bufs, {})",
+            "enc:pool-init",
+            t_pool.elapsed().as_secs_f64(),
+            (wave * (rows_total + per_scratch_k) * 16) >> 20,
+            wave,
+            if use_pool { "thp-pool" } else { "vec-zero" }
+        );
+    }
+    let (mut carousel, mut scratch): (
+        Vec<&mut [K]>,
+        Vec<(&mut [K], &mut [K], &mut [K], &mut [K])>,
+    ) = match (pool.as_mut(), vec_car.as_mut(), vec_scr.as_mut()) {
+        (Some(p), _, _) => {
+            let sl = p.as_mut();
+            let (car_sl, scr_sl) = sl.split_at_mut(wave * rows_total);
+            let carousel: Vec<&mut [K]> = car_sl.chunks_exact_mut(rows_total).collect();
+            let scratch: Vec<(&mut [K], &mut [K], &mut [K], &mut [K])> = scr_sl
+                .chunks_exact_mut(per_scratch_k)
+                .map(|set| {
+                    let (a, rest) = set.split_at_mut(col_len);
+                    let (b, rest) = rest.split_at_mut(col_len);
+                    let (c, rest) = rest.split_at_mut(2 * col_len);
+                    (a, b, c, rest)
+                })
+                .collect();
+            (carousel, scratch)
+        }
+        (_, Some(cvs), Some(svs)) => {
+            let carousel: Vec<&mut [K]> = cvs.iter_mut().map(|v| v.as_mut_slice()).collect();
+            let scratch: Vec<(&mut [K], &mut [K], &mut [K], &mut [K])> = svs
+                .iter_mut()
+                .map(|(a, b, c, d)| {
+                    (
+                        a.as_mut_slice(),
+                        b.as_mut_slice(),
+                        c.as_mut_slice(),
+                        d.as_mut_slice(),
+                    )
+                })
+                .collect();
+            (carousel, scratch)
+        }
+        _ => unreachable!("wave buffers: exactly one arm is initialized"),
+    };
     let n_waves = n_cols / wave;
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         eprintln!(
@@ -777,9 +903,9 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
                 {
                     let c = wv * wave + off;
                     scope.spawn(move || {
-                        let out = &mut cv[..];
+                        let out = &mut **cv;
                         let (col, ib, is, es) =
-                            (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
+                            (&mut *sv.0, &mut *sv.1, &mut *sv.2, &mut *sv.3);
                         for (r, dst) in col.iter_mut().enumerate() {
                             *dst = T[r * n_cols + c];
                         }
@@ -1293,5 +1419,57 @@ mod tests {
         }
         set_wave_budget_bytes(0);
         set_stream_cols_max_bytes(0);
+    }
+
+    #[test]
+    fn wave_pool_matches_vec_alloc() {
+        // [DIET#13] pin: the THP wave pool (2 MiB-aligned, MADV_HUGEPAGE,
+        // parallel zero-fill) and the old per-buffer `vec![K::ZERO; …]`
+        // path produce byte-identical commitments — same root AND the same
+        // leaf digests — at forced pool on vs off. The allocation counters
+        // prove both arms actually took their path (attribution hygiene:
+        // the test cannot silently pass through one arm).
+        let mut s = 13u64;
+        let (mu, nu) = (6u32, 6u32);
+        let T: Vec<K> = (0..(1usize << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+        set_stream_cols_max_bytes(1); // force streaming
+        let queries: Vec<usize> = (0..13).map(|i| i * 4801 % (8usize << mu)).collect();
+        let (root_on, leaves_on, pools_on) = {
+            set_wave_pool_override(1);
+            let m = encode_matrix(&T, mu, nu, 3);
+            (
+                m.root(),
+                m.leaves().to_vec(),
+                wave_pool_allocations(),
+            )
+        };
+        let (root_off, leaves_off, pools_off) = {
+            set_wave_pool_override(-1);
+            let m = encode_matrix(&T, mu, nu, 3);
+            (
+                m.root(),
+                m.leaves().to_vec(),
+                wave_pool_allocations(),
+            )
+        };
+        set_wave_pool_override(0);
+        assert!(pools_on > pools_off, "pool arm did not run ({pools_on} vs {pools_off})");
+        assert_eq!(root_on, root_off, "root differs pool vs vec");
+        assert_eq!(leaves_on, leaves_off, "leaves differ pool vs vec");
+        // opened rows must also agree (virtual_rows re-extends into
+        // on-demand buffers — unaffected, but pinned while we are here)
+        set_wave_pool_override(1);
+        let m_on = encode_matrix(&T, mu, nu, 3);
+        set_wave_pool_override(-1);
+        let m_off = encode_matrix(&T, mu, nu, 3);
+        set_wave_pool_override(0);
+        let o_on = m_on.open_rows(&queries, &T);
+        let o_off = m_off.open_rows(&queries, &T);
+        for (t, &q) in queries.iter().enumerate() {
+            assert_eq!(
+                o_on[t].0, o_off[t].0,
+                "re-extended row {q} differs pool vs vec"
+            );
+        }
     }
 }
