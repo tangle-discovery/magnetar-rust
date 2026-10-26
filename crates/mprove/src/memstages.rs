@@ -2595,6 +2595,26 @@ pub fn prove_shout(
     let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
     let mut rom_claims: Vec<(Vec<F256>, F256)> = Vec::new();
     let t = 1usize << lt;
+    // [shout-log-shape] wall attribution, env-gated (MAGNETAR_SHOUT_TIME):
+    // stderr marks only — no value, transcript, or ordering change.
+    let shout_time = std::env::var("MAGNETAR_SHOUT_TIME").is_ok();
+    if shout_time {
+        eprintln!(
+            "[shout-time] params lt={lt} la={la} lw={lw} c_um={} c_ui={} c_ub={} c_mb={} t={t} ohf_sup={} rom_bits_B={} fetch_av={fetch_alloc_vars} pc_av={pc_alloc_vars}",
+            st.c_um(),
+            st.c_ui(),
+            st.c_ub(),
+            st.c_mb(),
+            ohf_sup.len(),
+            rom_bits.len()
+        );
+    }
+    let hmark = |name: &str, t0: std::time::Instant| {
+        if shout_time {
+            eprintln!("[shout-time] {name} {:.3} s", t0.elapsed().as_secs_f64());
+        }
+    };
+    let d0 = std::time::Instant::now();
 
     // derived tables
     let gam: Vec<K> = (0..(1usize << lw)).map(|_| ts.challenge_field(dom::SHOUT)).collect();
@@ -2627,6 +2647,7 @@ pub fn prove_shout(
             v
         })
         .collect();
+    hmark("derived gam/pf/fy/ry", d0);
 
     // OHF as a shared SPARSE source ([w3-ohf]): the t nonzero support
     // entries, one Arc copy shared by H1/H2/H4 — the dense t×2^{a_rom}
@@ -2641,6 +2662,7 @@ pub fn prove_shout(
     // H1 (u, m): OHF boolean + one-hot; eq over u.
     {
         crate::c3::rmark("shout:H1");
+        let ht = std::time::Instant::now();
         let cube = st.c_um();
         let pu = fresh_point_shout(lt, ts);
         let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
@@ -2661,12 +2683,14 @@ pub fn prove_shout(
             drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
+        hmark("H1 c_um", ht);
         scs.push(scf);
         claims.extend(cls);
     }
     // H2 (u, m): value tie OHF*MF = PF; eq over u.
     {
         crate::c3::rmark("shout:H2");
+        let ht = std::time::Instant::now();
         let cube = st.c_um();
         let pu = fresh_point_shout(lt, ts);
         let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
@@ -2686,12 +2710,14 @@ pub fn prove_shout(
             drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
+        hmark("H2 c_um", ht);
         scs.push(scf);
         claims.extend(cls);
     }
     // H3 (u, i): PF encoding from the Pc segment bits (i = bit-index vars).
     {
         crate::c3::rmark("shout:H3");
+        let ht = std::time::Instant::now();
         let cube = lt + pc_alloc_vars;
         let pu = fresh_point_shout(lt, ts);
         #[cfg(test)]
@@ -2724,12 +2750,14 @@ pub fn prove_shout(
             drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
+        hmark("H3 lt+pcav", ht);
         scs.push(scf);
         claims.extend(cls);
     }
     // H4 (u, m): OHF*(Fy + Ry) = 0 pointwise; eq over the full cube.
     {
         crate::c3::rmark("shout:H4");
+        let ht = std::time::Instant::now();
         let cube = st.c_um();
         let pt = fresh_point_shout(cube, ts);
         let eqt = fac_eq(FacKind::Public, pt, pref(cube));
@@ -2748,12 +2776,14 @@ pub fn prove_shout(
             drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
+        hmark("H4 c_um", ht);
         scs.push(scf);
         claims.extend(cls);
     }
     // H5 (u, b): Fy encoding from the Fetch segment bits (gamma batch).
     {
         crate::c3::rmark("shout:H5");
+        let ht = std::time::Instant::now();
         let cube = st.c_ub();
         let pu = fresh_point_shout(lt, ts);
         let eq_u = fac_eq(FacKind::Public, pu, (0..lt).collect());
@@ -2776,12 +2806,14 @@ pub fn prove_shout(
             drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
+        hmark("H5 c_ub", ht);
         scs.push(scf);
         claims.extend(cls);
     }
     // H6 (m, b): Ry encoding from the ROM bits (claims -> cm_ROM opening).
     {
         crate::c3::rmark("shout:H6");
+        let ht = std::time::Instant::now();
         let cube = st.c_mb();
         let pm = fresh_point_shout(la, ts);
         let eq_m = fac_eq(FacKind::Public, pm, (0..la).collect());
@@ -2800,7 +2832,8 @@ pub fn prove_shout(
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
-        let (scf, cls) = sc_prove_rom(&spec, &mut rom_claims, ts);
+        let (scf, _cls) = sc_prove_rom(&spec, &mut rom_claims, ts);
+        hmark("H6 c_mb", ht);
         scs.push(scf);
     }
     #[cfg(test)]

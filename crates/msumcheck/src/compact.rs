@@ -1228,6 +1228,19 @@ pub fn prove_compact_hinted(
     if num_vars >= sc_rss_min {
         rss_mark(&format!("sc-enter vars={num_vars} prods={}", prods.len()));
     }
+    // [shout-log-shape] attribution counters (MAGNETAR_SC_WORK): pure u64
+    // adds + env-gated prints — no value, transcript, or ordering change.
+    // 1 = end-of-sum-check summary, 2 = per-round detail lines.
+    let work_level: u8 = std::env::var("MAGNETAR_SC_WORK")
+        .ok()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(0);
+    let mut sp_items = vec![0u64; prods.len()];
+    let mut dn_items = vec![0u64; prods.len()];
+    let mut proj_scans: u64 = 0; // sum of driver sup.len() per round (renumber+sort input)
+    let mut proj_dedup_loss: u64 = 0; // sup.len() - proj.len() summed (merge traffic)
+    let mut pool_entries: u64 = 0; // sum over rounds of dense/sparse F256 table lens = fold work
+    let mut pool_bytes: u64 = 0; // sum over rounds of byte-table lens = eager-fold work
     for r in 0..num_vars {
         if num_vars >= sc_rss_min && (r < 3 || r % 8 == 0 || num_vars - r <= 3) {
             rss_mark(&format!("sc-round vars={num_vars} r={r}"));
@@ -1339,6 +1352,18 @@ pub fn prove_compact_hinted(
             // already rely on.
             let nfb = 1usize << nfree;
             let total = (proj.len() as u64) * (nfb as u64);
+            if work_level >= 1 {
+                sp_items[pi] += total;
+                proj_scans += sup.len() as u64;
+                proj_dedup_loss += (sup.len() as u64).saturating_sub(proj.len() as u64);
+                if work_level >= 2 {
+                    eprintln!(
+                        "[sc-work-r] vars={num_vars} r={r} p{pi} SPARSE sup={} proj={} nfree={nfree} items={total} d={d}",
+                        sup.len(),
+                        proj.len()
+                    );
+                }
+            }
             let run_item = |sidx: u64,
                             fb: usize,
                             views: &mut [FactorView],
@@ -1429,6 +1454,32 @@ pub fn prove_compact_hinted(
             .filter(|(_, p)| p.is_none())
             .map(|(i, _)| i)
             .collect();
+        if work_level >= 1 {
+            for &pi in &dense_idx {
+                dn_items[pi] += half as u64;
+            }
+            // bind work at this round: every pooled table folds O(len)
+            for ef in pool.iter() {
+                match ef {
+                    EF::Dense { src, .. } => pool_entries += src.len() as u64,
+                    EF::Sparse { sup, .. } => pool_entries += sup.len() as u64,
+                    EF::Byte { src, .. } => {
+                        pool_bytes += match src {
+                            ByteSrc::Flat(v) => v.len() as u64,
+                            ByteSrc::Packed(t) => ((t.bits + 7) / 8) as u64,
+                        };
+                    }
+                    _ => {}
+                }
+            }
+            if work_level >= 2 && !dense_idx.is_empty() {
+                let ids: Vec<String> = dense_idx.iter().map(|x| format!("p{x}")).collect();
+                eprintln!(
+                    "[sc-work-r] vars={num_vars} r={r} {} DENSE half={half}",
+                    ids.join("+")
+                );
+            }
+        }
         let mut partials = vec![F256::ZERO; (deg + 1) * nthreads];
         if !dense_idx.is_empty() {
             let nchunks = nthreads.min(half);
@@ -1502,6 +1553,20 @@ pub fn prove_compact_hinted(
         for f in pool.iter_mut() {
             f.bind(c, r);
         }
+    }
+    if work_level >= 1 {
+        let sp_total: u64 = sp_items.iter().sum();
+        let dn_total: u64 = dn_items.iter().sum();
+        let sp_list: Vec<String> = sp_items.iter().map(|x| format!("{x}")).collect();
+        let dn_list: Vec<String> = dn_items.iter().map(|x| format!("{x}")).collect();
+        eprintln!(
+            "[sc-work] vars={num_vars} prods={} sp_items={} [{}] dn_items={} [{}] proj_scans={proj_scans} dedup_loss={proj_dedup_loss} pool_entries={pool_entries} pool_bytes={pool_bytes}",
+            prods.len(),
+            sp_total,
+            sp_list.join(","),
+            dn_total,
+            dn_list.join(",")
+        );
     }
     let finals: Vec<Vec<F256>> = prods
         .iter()
