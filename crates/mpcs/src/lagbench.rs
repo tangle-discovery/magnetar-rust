@@ -53,7 +53,10 @@ fn lagbench_coset_step() {
         );
     }
     for k in [1u32, 2, 3, 4, 5, 6, 7, 8] {
-        eprintln!("LAGBENCH g_sparse({k}) terms = {}", tower::g_sparse(k).len());
+        eprintln!(
+            "LAGBENCH g_sparse({k}) terms = {}",
+            tower::g_sparse(k).len()
+        );
     }
     let clen = 256usize;
     let d = 8usize;
@@ -78,7 +81,10 @@ fn lagbench_coset_step() {
         let mut ginv = vec![K::ZERO; olen];
         let mut iprods = vec![K::ZERO; olen];
         let eq_lo: Vec<F256> = (0..olen)
-            .map(|_| F256 { lo: lb_rand(&mut seed), hi: lb_rand(&mut seed) })
+            .map(|_| F256 {
+                lo: lb_rand(&mut seed),
+                hi: lb_rand(&mut seed),
+            })
             .collect();
         let r = reps >> (local - 8).min(4);
         // shift x3
@@ -105,7 +111,15 @@ fn lagbench_coset_step() {
         let mut scr3 = vec![K::ZERO; escr * 3];
         let t0 = std::time::Instant::now();
         for _ in 0..r {
-            crate::rs::eval3_into(&base, local as u32, gamma, &mut vl, &mut vh, &mut vg, &mut scr3);
+            crate::rs::eval3_into(
+                &base,
+                local as u32,
+                gamma,
+                &mut vl,
+                &mut vh,
+                &mut vg,
+                &mut scr3,
+            );
         }
         let tf = t0.elapsed();
         // invert + eq dot
@@ -116,7 +130,10 @@ fn lagbench_coset_step() {
             invert_slice(&mut ginv, &mut iprods);
             let mut dot = F256::ZERO;
             for v in 0..olen {
-                let t = F256 { lo: vl[v].mul(ginv[v]), hi: vh[v].mul(ginv[v]) };
+                let t = F256 {
+                    lo: vl[v].mul(ginv[v]),
+                    hi: vh[v].mul(ginv[v]),
+                };
                 dot = dot.add(eq_lo[v].mul(t));
             }
             acc = acc.add(dot);
@@ -237,7 +254,10 @@ fn lagbench_sweep_ab() {
         let n_lo: Vec<K> = (0..s).map(|_| lb_rand(&mut seed)).collect();
         let n_hi: Vec<K> = (0..s).map(|_| lb_rand(&mut seed)).collect();
         let c: Vec<F256> = (0..k)
-            .map(|_| F256 { lo: lb_rand(&mut seed), hi: lb_rand(&mut seed) })
+            .map(|_| F256 {
+                lo: lb_rand(&mut seed),
+                hi: lb_rand(&mut seed),
+            })
             .collect();
         let t0 = std::time::Instant::now();
         let fused = lag_rational_eq_fold_fused(&g_poly, &n_lo, &n_hi, k, &c);

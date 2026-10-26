@@ -147,12 +147,7 @@ mod ymm {
     /// the callers guarantee power-of-two pieces); `kelts` is the ELEMENT
     /// count, two per iteration. Safety: ymm_ok().
     #[target_feature(enable = "avx2", enable = "vpclmulqdq")]
-    pub(super) unsafe fn axc_run(
-        dst: *mut K,
-        src: *const K,
-        s: __m256i,
-        kelts: usize,
-    ) {
+    pub(super) unsafe fn axc_run(dst: *mut K, src: *const K, s: __m256i, kelts: usize) {
         let mut i = 0usize;
         while i < kelts {
             let d = _mm256_loadu_si256(dst.add(i).cast());
@@ -285,9 +280,11 @@ pub(crate) fn sweep(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) 
     let top = e - g;
     let groups = 1usize << top;
     let nbg = 1usize << g; // blocks per group
-    // Shared per-expansion-level butterfly constants (tau(d+m) Frobenius
-    // chains) and per-group high-bit offsets, both precomputed once.
-    let tau_consts: Vec<Vec<K>> = (0..g).map(|m| frob_consts(tower::tau((d + m) as u32), d)).collect();
+                           // Shared per-expansion-level butterfly constants (tau(d+m) Frobenius
+                           // chains) and per-group high-bit offsets, both precomputed once.
+    let tau_consts: Vec<Vec<K>> = (0..g)
+        .map(|m| frob_consts(tower::tau((d + m) as u32), d))
+        .collect();
     let roots: Vec<K> = (0..groups)
         .map(|gi| {
             let mut acc = K::ZERO;
@@ -423,7 +420,10 @@ mod tests {
     }
 
     fn rand_f256(s: &mut u64) -> F256 {
-        F256 { lo: rand_k(s), hi: rand_k(s) }
+        F256 {
+            lo: rand_k(s),
+            hi: rand_k(s),
+        }
     }
 
     /// The 2-lane primitive equals the scalar K product elementwise (the
@@ -456,7 +456,13 @@ mod tests {
     #[test]
     fn butterfly_batch_matches_shift_inplace() {
         let mut s = 0xC0FF_E001u64;
-        let shifts = [K::ZERO, K::ONE, tower::tau(0), tower::tau(17), rand_k(&mut s)];
+        let shifts = [
+            K::ZERO,
+            K::ONE,
+            tower::tau(0),
+            tower::tau(17),
+            rand_k(&mut s),
+        ];
         for log_len in 1usize..=8 {
             let len = 1usize << log_len;
             for &nb in &[1usize, 2, 3, 5, 8] {
@@ -465,11 +471,7 @@ mod tests {
                     let mut reference = batch.clone();
                     let mut tmp = vec![K::ZERO; len];
                     for b in 0..nb {
-                        rs::shift_inplace(
-                            &mut reference[b * len..(b + 1) * len],
-                            sh,
-                            &mut tmp,
-                        );
+                        rs::shift_inplace(&mut reference[b * len..(b + 1) * len], sh, &mut tmp);
                     }
                     let consts = frob_consts(sh, log_len);
                     shift_butterfly_batch(&mut batch, nb, len, &consts);
@@ -486,10 +488,15 @@ mod tests {
     /// acceptance decisions are a function of this value alone).
     #[test]
     fn sweep_matches_fused() {
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        for &(threads, k, spoles) in
-            &[(1usize, 15usize, 149usize), (3, 15, 90), (2, 16, 149), (5, 16, 9)]
-        {
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        for &(threads, k, spoles) in &[
+            (1usize, 15usize, 149usize),
+            (3, 15, 90),
+            (2, 16, 149),
+            (5, 16, 9),
+        ] {
             crate::commit::set_encode_threads(threads);
             let mut s = 0xF00D_0000u64 ^ (k as u64).wrapping_mul(7919) ^ (spoles as u64) * 131;
             // poles outside V_k (non-delta rows), mirroring production
@@ -536,13 +543,24 @@ mod tests {
                 n
             };
             let cx = |x: K| tower::g_eval(k as u32, x).mul(winv);
-            let a_lo: Vec<K> = apow_lo.iter().zip(poles.iter()).map(|(&a, &x)| a.mul(cx(x))).collect();
-            let a_hi: Vec<K> = apow_hi.iter().zip(poles.iter()).map(|(&a, &x)| a.mul(cx(x))).collect();
+            let a_lo: Vec<K> = apow_lo
+                .iter()
+                .zip(poles.iter())
+                .map(|(&a, &x)| a.mul(cx(x)))
+                .collect();
+            let a_hi: Vec<K> = apow_hi
+                .iter()
+                .zip(poles.iter())
+                .map(|(&a, &x)| a.mul(cx(x)))
+                .collect();
             let n_lo = build_numer(&a_lo);
             let n_hi = build_numer(&a_hi);
             let fused = crate::evalarg::lag_rational_eq_fold_fused(&g_poly, &n_lo, &n_hi, k, &c);
             let simd = sweep(&g_poly, &n_lo, &n_hi, k, &c);
-            assert_eq!(fused, simd, "sweep != fused at k {k} s {spoles} threads {threads}");
+            assert_eq!(
+                fused, simd,
+                "sweep != fused at k {k} s {spoles} threads {threads}"
+            );
             // g-driven geometry variation: exercise a second group split
             // against the same reference value.
             if k == 15 {
