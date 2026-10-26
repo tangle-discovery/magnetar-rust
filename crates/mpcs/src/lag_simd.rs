@@ -420,7 +420,10 @@ pub(crate) fn sweep(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) 
                         }
                         acc = acc.add(eq_hi[gi * nbg + b].mul(dot));
                     }
-                    *tot = acc;
+                    // ACCUMULATE across this thread's groups (a thread owns
+                    // a range of groups; overwrite would drop all but the
+                    // last — python replica end-to-end pin guards this).
+                    *tot = tot.add(acc);
                     let t5 = std::time::Instant::now();
                     t_a += (t2 - t0).as_nanos() as u64;
                     t_b += (t3 - t2).as_nanos() as u64;

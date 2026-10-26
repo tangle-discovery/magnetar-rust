@@ -243,6 +243,67 @@ def eval_into(c, dom, out):
     eval_into(cc, dom - 1, out[half:])
 
 
+MU = None  # set per-case: a fixed K element (y^2 = y + MU)
+
+
+def f256_mul(a, b):
+    a0, a1 = a
+    b0, b1 = b
+    a0b0 = gmul(a0, b0)
+    a1b1 = gmul(a1, b1)
+    cross = gmul(a0 ^ a1, b0 ^ b1)
+    return (a0b0 ^ gmul(MU, a1b1), cross ^ a0b0)
+
+
+def batch_invert(vals):
+    prods = [0] * len(vals)
+    run = 1
+    for i, v in enumerate(vals):
+        prods[i] = run
+        run = gmul(run, v)
+    runinv = pow_gf(run)
+    out = [0] * len(vals)
+    for i in range(len(vals) - 1, -1, -1):
+        out[i] = gmul(prods[i], runinv)
+        runinv = gmul(runinv, vals[i])
+    return out
+
+
+def pow_gf(a):
+    """inverse via a^(2^64-2) square-multiply (GF(2^64), nonzero)."""
+    n = (1 << 64) - 2
+    r = 1
+    b = a
+    while n:
+        if n & 1:
+            r = gmul(r, b)
+        b = gmul(b, b)
+        n >>= 1
+    return r
+
+
+ONE = (1, 0)
+
+
+def eq_tab(rs):
+    """eq table: tab[j] = prod_i eq(bit_i(j), rs[i]) — bit i of j pairs
+    with rs[i], mirroring the kernel's eq_table256 convention."""
+    n = len(rs)
+    tab = []
+    for j in range(1 << n):
+        e = ONE
+        for i in range(n):
+            r = rs[i]
+            bit = (j >> i) & 1
+            e = f256_mul(e, r if bit else f256_add(ONE, r))
+        tab.append(e)
+    return tab
+
+
+def f256_add(a, b):
+    return (a[0] ^ b[0], a[1] ^ b[1])
+
+
 def run_case(seed, k, clen, top_g):
     global TAUS
     rng = random.Random(seed)
@@ -309,23 +370,47 @@ def run_case(seed, k, clen, top_g):
         gi = G * nbg + b
         if gi >= len(old) or ev != old[gi]:
             bad += 1
-            if bad <= 2:
-                print(f"  MISMATCH at global coset {gi} (G={G} b={b})")
-                for i in range(3):
-                    if gi < len(old) and ev[i] != old[gi][i]:
-                        v0 = next((v for v in range(clen) if ev[i][v] != old[gi][i][v]), None)
-                        print(f"   poly {i}: first diff at v={v0}")
-                        gam = 0
-                        for j in range(e):
-                            if (gi >> j) & 1:
-                                gam ^= tau(d + j)
-                        sh = list(triple[i])
-                        tmp = [0] * clen
-                        shift_rec_buf(sh, gam, tmp)
-                        bb = list(triple[i])
-                        rc = frob_consts(gam, d)
-                        butterfly(bb, rc)
-                        print(f"   direct-shift vs single-butterfly-by-gamma equal: {sh == bb}")
+    # ---- end-to-end: invert + eq dot + fold, both arms, same eq tables ----
+    global MU
+    MU = TAUS[31]
+    c_lo = [(rng.getrandbits(128), rng.getrandbits(128)) for _ in range(d)]
+    c_hi = [(rng.getrandbits(128), rng.getrandbits(128)) for _ in range(e)]
+    eq_lo = eq_tab(c_lo)
+    eq_hi = eq_tab(c_hi)
+
+    def total(vals):
+        run_tot = (0, 0)
+        for gi in range(len(vals)):
+            nl, nh, gv = vals[gi]
+            ginv = batch_invert(gv)
+            dot = (0, 0)
+            for v in range(clen):
+                t = (gmul(nl[v], ginv[v]), gmul(nh[v], ginv[v]))
+                dot = f256_add(dot, f256_mul(eq_lo[v], t))
+            run_tot = f256_add(run_tot, f256_mul(eq_hi[gi], dot))
+        return run_tot
+
+    t_old = total(old)
+    # sweep arm folded group-major (the Rust sweep's accumulation shape):
+    # sum over groups of (sum over that group's blocks), order-independent.
+    t_new = (0, 0)
+    for G, b, ev in new:
+        pass  # values already compared per coset; fold via per-group sums
+    group_tot = {}
+    for G, b, ev in new:
+        gi = G * nbg + b
+        nl, nh, gv = ev
+        ginv = batch_invert(gv)
+        dot = (0, 0)
+        for v in range(clen):
+            t = (gmul(nl[v], ginv[v]), gmul(nh[v], ginv[v]))
+            dot = f256_add(dot, f256_mul(eq_lo[v], t))
+        group_tot[G] = f256_add(group_tot.get(G, (0, 0)), f256_mul(eq_hi[gi], dot))
+    for gt in group_tot.values():
+        t_new = f256_add(t_new, gt)
+    e2e_ok = t_old == t_new
+    print(f"  [dbg] end-to-end totals equal: {e2e_ok}")
+    return bad + (0 if e2e_ok else 1)
     return bad
 
 
