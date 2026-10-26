@@ -630,9 +630,12 @@ fn mosaic_standalone_roundtrip_and_tamper() {
         assert!(mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut ctx.fork()).is_err());
     }
     {
+        // [D2] corrupt the first distinct sibling digest of the leaf-level
+        // cover — must fail the same per-row root check as the old
+        // per-query paths did.
         let mut bad = proof.clone();
-        if let Some(path) = bad.eval_g.paths[0].first_mut() {
-            if let Some(h) = path.first_mut() {
+        if let Some(tree_level) = bad.eval_g.covers[0].first_mut() {
+            if let Some(h) = tree_level.first_mut() {
                 h[7] ^= 1;
             }
         }

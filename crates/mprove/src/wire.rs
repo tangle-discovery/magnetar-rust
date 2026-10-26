@@ -23,7 +23,7 @@ pub const VK_VERSION: u32 = 1;
 /// (D1) instead of 32B F256 with a structurally-zero top half; the reader's
 /// to_k check becomes structural. Accepted proof set is unchanged (the 32B
 /// with hi=0 subset and the 16B string are in bijection).
-pub const PROOF_VERSION: u32 = 2;
+pub const PROOF_VERSION: u32 = 3;
 pub const VK_SERIALIZED_LEN: usize = 155;
 
 use mfield::tower256::F256;
@@ -453,12 +453,13 @@ mod tests {
         assert!(PublicJson::from_json("{\"nope\": 1}").is_err());
     }
 
-    /// D1 pin: the wire version is 2 (16B canonical-K stage fields). An
-    /// accidental revert to the 32B codec would silently re-inflate every
-    /// twist/router/state section.
+    /// D2 pin: the wire version is 3 (D1's 16B canonical-K stage fields +
+    /// D2's Merkle sibling cover-batching). An accidental revert to the
+    /// per-query path wire would silently re-inflate every Ligerito opening
+    /// (G, ROM, RAM0).
     #[test]
-    fn proof_version_is_2() {
-        assert_eq!(PROOF_VERSION, 2);
+    fn proof_version_is_3() {
+        assert_eq!(PROOF_VERSION, 3);
     }
 
     /// D1 pin: the 16B K encoding carries exactly the element the 32B codec
