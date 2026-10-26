@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# shout-attribution.sh — chunk-1 gates for the shout-log-shape path
+# (owner: peer director 4, claim of record s34:q0).
+#
+# Phase A (pins): re-derive the byteid baseline at the CLEAN base commit
+#   (VKs changed at 80acb51 vs the s13 baselines) and prove the
+#   instrumentation commit byte-identical: 51/51 lines equal, else exit 1.
+# Phase B (measure): stage-bench walls + per-H/per-round work attribution
+#   on sha256-scale (the claim's workload) and fibonacci-scale (contrast
+#   family) at e16/e17/e18, stderr captured to files.
+#
+# Usage: scripts/shout-attribution.sh <base-commit> <outdir> [a|b|ab]
+#   a = pins A/B + cargo test gate;  b = stage attribution ladder.
+#   (run from a worktree at the instrumented HEAD; builds twice on a)
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+BASE="${1:?base commit}"
+OUT="${2:?outdir}"
+PHASE="${3:-ab}"
+mkdir -p "$OUT"
+
+if [[ "$PHASE" == *a* ]]; then
+WT=/tmp/opencode/shout-wt-clean
+rm -rf "$WT"
+git -C "$ROOT" worktree add "$WT" "$BASE" >/dev/null 2>&1 || { echo "WORKTREE FAIL"; exit 2; }
+
+echo "== phase A: builds =="
+( cd "$WT"  && cargo build --release --offline --locked -q ) || { echo "CLEAN BUILD FAIL"; exit 2; }
+cargo build --release --offline --locked -q || { echo "HEAD BUILD FAIL"; exit 2; }
+
+echo "== phase A: byteid clean@$BASE =="
+( cd "$WT" && bash scripts/byteid.sh "$OUT/pins-clean.sha" ) || { echo "BYTEID CLEAN FAIL"; exit 2; }
+echo "== phase A: byteid instrumented@HEAD =="
+bash scripts/byteid.sh "$OUT/pins-inst.sha" || { echo "BYTEID INST FAIL"; exit 2; }
+
+if diff -q "$OUT/pins-clean.sha" "$OUT/pins-inst.sha" >/dev/null; then
+  echo "PINS: IDENTICAL $(grep -c ' ' "$OUT/pins-clean.sha") lines"
+else
+  echo "PINS: DIFFER"; diff "$OUT/pins-clean.sha" "$OUT/pins-inst.sha" | head; exit 1
+fi
+
+echo "== phase A: test gate =="
+cargo test --release --offline --locked -q 2>&1 | tail -5
+fi
+
+if [[ "$PHASE" == *b* ]]; then
+echo "== phase B: build =="
+cargo build --release --offline --locked -q || { echo "HEAD BUILD FAIL"; exit 2; }
+for spec in "sha256-scale e16 e17 e18" "fibonacci-scale e16 e18"; do
+  set -- $spec; g="$1"; shift
+  for e in "$@"; do
+    elf="guests/scale/bin/$g.$e.elf"
+    log="${e#e}"
+    echo "-- $g $e"
+    MAGNETAR_SHOUT_TIME=1 MAGNETAR_SC_WORK=2 MAGNETAR_ROUND_TIMING=1 \
+    MAGNETAR_THREADS=6 \
+      ./target/release/magnetar-stage-bench "$elf" "$log" \
+      > "$OUT/$g-$e.out" 2> "$OUT/$g-$e.err" || echo "STAGE BENCH FAIL $g $e"
+    grep -E '^stage' "$OUT/$g-$e.out" || true
+  done
+done
+fi
+echo "== done; artifacts in $OUT =="
