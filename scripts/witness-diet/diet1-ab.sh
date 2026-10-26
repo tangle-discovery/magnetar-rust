@@ -8,7 +8,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 K="${1:?k}"; ITERS="${2:?iters}"
-BASE_SHA="${DIET1_BASE:-d8fce12b98bd664bea2f427e10fd5cb36a51e6b0}"
+BASE_REF="${DIET1_BASE:-d8fce12}"  # rc5 (short sha resolves post-fetch)
 W=/tmp/opencode/diet1-ab
 rm -rf "$W"; mkdir -p "$W/head" "$W/base"
 LOGS="$ROOT/diet1-gate-logs"; mkdir -p "$LOGS"
@@ -23,13 +23,15 @@ echo "== build HEAD (isolated target dir)"
 ( cd "$ROOT" && CARGO_TARGET_DIR="$W/head-target" cargo build --release --offline --locked \
     >"$LOGS/ab-head-build.log" 2>&1 ) || { echo "DIET1-AB FAIL head build" >&2; exit 1; }
 
-echo "== fetch + build BASE $BASE_SHA (isolated target dir + worktree)"
+echo "== fetch + build BASE $BASE_REF (isolated target dir + worktree)"
 git -C "$ROOT" fetch origin runs/magnetar-rust-20261022a/main >"$LOGS/ab-base-fetch.log" 2>&1 || true
-if ! git -C "$ROOT" cat-file -e "$BASE_SHA" 2>/dev/null; then
-  echo "base sha $BASE_SHA not present after fetch; origins:" >&2
+BASE_SHA=$(git -C "$ROOT" rev-parse --verify "$BASE_REF^{commit}" 2>/dev/null || true)
+if [ -z "$BASE_SHA" ]; then
+  echo "base ref $BASE_REF not present after fetch; origins:" >&2
   git -C "$ROOT" log --oneline -3 origin/runs/magnetar-rust-20261022a/main >&2 || true
-  echo "DIET1-AB FAIL base sha missing" >&2; exit 1
+  echo "DIET1-AB FAIL base ref missing" >&2; exit 1
 fi
+echo "BASE resolved: $BASE_SHA"
 git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 || {
   echo "worktree add failed:" >&2; tail -5 "$LOGS/ab-base-fetch.log" >&2
   echo "DIET1-AB FAIL base worktree" >&2; exit 1; }
