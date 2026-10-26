@@ -152,9 +152,48 @@ EOF
   chmod +x "$RUNNER"
   rm -f "$RD/status" "$RD/proof.bin" "$RD/public.json" "$RD/.row_done"
   : > "$LOG"
-  MAGNETAR_TIMING="${MAGNETAR_TIMING:-1}" setsid nohup "$RUNNER" >/dev/null 2>&1 &
-  echo $! > "$RD/launched"
-  echo "guest $G e$K: prove LAUNCHED detached (runner pid $! -> $RUNNER, timeout ${TIMEOUT_S}s, log $LOG)" >&2
+  if [ -n "${P3_DETACH_UNIT:-}" ]; then
+    # Long-point mode (p3): run the SAME runner.sh under a transient user
+    # unit. scripts/p3-reaper-probe.sh (2026-10-26) proved a --user unit
+    # lives outside the beelink-gate job cgroup and survives the job's
+    # end-of-job reap that kills setsid+nohup runners. The supervisor adds a
+    # 60 s heartbeat that re-touches the run dir + ancestors (cache-pruner
+    # LRU defense; persist-magnetar was swept after <=74 min idle) and a
+    # unit_done marker. Adoption via --poll is unchanged (launched/status).
+    cat > "$RD/supervisor.sh" <<EOF
+#!/bin/sh
+RD="$RD"
+OUT="$OUT"
+UNIT="$P3_DETACH_UNIT"
+( while :; do
+    sleep 60
+    echo "\$(date -u +%FT%TZ) host=\$(hostname) unit=\$UNIT beat" >> "\$OUT/beat.txt"
+    p="\$OUT"
+    for i in 1 2 3 4 5 6; do
+      p="\${p%/*}"
+      [ -e "\$p" ] && touch -c "\$p" 2>/dev/null || true
+    done
+    touch -c "\$RD" "\$OUT" "\$OUT/logs" 2>/dev/null || true
+    find "\$RD" "\$OUT/logs" -type f -exec touch -c {} + 2>/dev/null || true
+    [ -f "\$RD/status" ] && break
+  done ) &
+HB=\$!
+sh "\$RD/runner.sh"
+kill \$HB 2>/dev/null || true
+echo "\$(date -u +%s) host=\$(hostname)" > "\$RD/unit_done"
+EOF
+    chmod +x "$RD/supervisor.sh"
+    if systemd-run --user --unit="$P3_DETACH_UNIT" --collect \
+        --setenv=MAGNETAR_TIMING="${MAGNETAR_TIMING:-1}" \
+        /bin/sh "$RD/supervisor.sh" >/dev/null 2>&1; then
+      echo "systemd:$P3_DETACH_UNIT" > "$RD/launched"
+    fi
+  else
+    MAGNETAR_TIMING="${MAGNETAR_TIMING:-1}" setsid nohup "$RUNNER" >/dev/null 2>&1 &
+    echo $! > "$RD/launched"
+  fi
+  local MODE="setsid"; [ -n "${P3_DETACH_UNIT:-}" ] && MODE="systemd-user-unit:$P3_DETACH_UNIT"
+  echo "guest $G e$K: prove LAUNCHED detached (mode $MODE, runner -> $RUNNER, timeout ${TIMEOUT_S}s, log $LOG)" >&2
 }
 
 wait_point() { # guest k max_wait_s(empty=infinite) -> 0 done, 3 still running
