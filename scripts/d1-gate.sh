@@ -35,8 +35,8 @@ RC=$?
 tail -6 "$LOG/d1-e12.log"
 echo "e12 harness RC=$RC"
 [ $RC -ne 0 ] && { echo "D1_STOP e12_rc=$RC"; exit 2; }
-RD="benches/d1-e12/run/fibonacci-scale.12"
-ROW=$(grep -E 'fibonacci-scale' benches/d1-e12/summary.csv | tail -1)
+RD="benches/scale/d1-e12/run/fibonacci-scale.12"
+ROW=$(grep -E 'fibonacci-scale' benches/scale/d1-e12/summary.csv | tail -1)
 echo "row: $ROW"
 SZ=$(echo "$ROW" | awk -F, '{print $5}')
 echo "proof_bytes=$SZ (v1 baseline 660092, anatomy delta -99392 => expect ~560700 +/-1600)"
