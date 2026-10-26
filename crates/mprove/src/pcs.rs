@@ -223,6 +223,120 @@ pub fn build_g_direct(
     Ok((g, codes))
 }
 
+/// [DIET-A scale-2-22-green] Staged G assembly: the SAME packed table
+/// `build_g_direct` produces, materialized in ASCENDING BLOCK ORDER so the
+/// resident prefix grows monotonically and every source dies as soon as its
+/// blocks are placed (each extra is one block; the packed witness is only
+/// BORROWED — the caller drops it when this returns, after its last subcube
+/// block is placed). `build_g_direct`'s shape (zero-fill the full G while
+/// the witness AND every extra table are still live) is W + extras + G =
+/// ~4 + ~4.25 + 8 GiB at T=2^22 — over the 16 GiB Beelink cgroup before
+/// the commit leg even starts; the staged peak is G + the largest unplaced
+/// source (~12.5 GiB at 2^22). Bit placement is the same set-only
+/// LSB-first write, so the table bytes and codes are identical (pinned by
+/// staged_g_matches_build_g_direct).
+pub fn staged_g_build(
+    a_rom: u32,
+    log_t: u32,
+    lens: Vec<(u32, usize)>,
+    w_bits: &mspartan::WitnessBits,
+    extra: Vec<(u32, ExtraTab)>,
+) -> Result<(Vec<K>, Vec<u32>), String> {
+    let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
+    let q = 1usize << log_t;
+    if w_bits.rows() != q {
+        return Err(format!(
+            "trace has {} rows, expected q = 2^{log_t}",
+            w_bits.rows()
+        ));
+    }
+    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let scs = layout.seg_subcubes();
+    if ml.n_components() != scs.len() + extra.len() {
+        return Err(format!(
+            "mosaic has {} components for {} subcubes + {} extras",
+            ml.n_components(),
+            scs.len(),
+            extra.len()
+        ));
+    }
+    assert!(l >= 7, "packed G needs at least one K word");
+    // Blocks sorted by start bit: the table Vec grows by resize ONLY (the
+    // touched prefix is the resident set), gaps stay zero.
+    let mut blocks: Vec<(usize, usize, usize)> = (0..ml.n_components())
+        .map(|i| (ml.block_start(i), ml.log_len(i), i))
+        .collect();
+    blocks.sort_unstable();
+    let total_words = 1usize << (l - 7);
+    let mut g: Vec<K> = Vec::with_capacity(total_words);
+    let mut slots: Vec<Option<ExtraTab>> = extra.into_iter().map(|(_, t)| Some(t)).collect();
+    // set-only bit write, LSB-first within the word (same as build_g_direct)
+    let mut set = |g: &mut [K], i: usize| {
+        g[i >> 7].0 |= 1u128 << (i & 127);
+    };
+    for (start, log_len, comp) in blocks {
+        let end_word = (start + (1usize << log_len)).div_ceil(128);
+        if g.len() < end_word {
+            g.resize(end_word, K::ZERO);
+        }
+        if comp < scs.len() {
+            let sc = &scs[comp];
+            let seg_log = sc.log_len as usize;
+            let base = sc.start as usize;
+            if w_bits.w_vars() < base + (1usize << seg_log) {
+                return Err("trace row narrower than segment subcube".into());
+            }
+            debug_assert_eq!(log_len, log_t as usize + seg_log);
+            for u in 0..q {
+                for i in 0..(1usize << seg_log) {
+                    if w_bits.bit(u, base + i) == 1 {
+                        set(&mut g, start + (u << seg_log) + i);
+                    }
+                }
+            }
+        } else {
+            let tab = slots[comp - scs.len()]
+                .take()
+                .expect("each extra block placed exactly once");
+            match tab {
+                ExtraTab::Bytes(b) => {
+                    for (i, &byte) in b.iter().enumerate() {
+                        if byte & 1 == 1 {
+                            set(&mut g, start + i);
+                        }
+                    }
+                }
+                ExtraTab::Packed(t) => {
+                    for i in 0..t.bits {
+                        if t.bit(i) {
+                            set(&mut g, start + i);
+                        }
+                    }
+                }
+                ExtraTab::Ohf {
+                    sup,
+                    log_len: ohf_log,
+                } => {
+                    let n = 1usize << ohf_log;
+                    for i in &sup {
+                        if *i as usize >= n {
+                            return Err(format!(
+                                "extra table support {i} out of range (len 2^{ohf_log})"
+                            ));
+                        }
+                        set(&mut g, start + *i as usize);
+                    }
+                }
+            }
+        }
+    }
+    if g.len() < total_words {
+        g.resize(total_words, K::ZERO);
+    }
+    debug_assert_eq!(g.len(), total_words);
+    Ok((g, codes))
+}
+
 pub fn g_components(
     w_bits: &[Vec<u8>],
     a_rom: u32,
@@ -414,6 +528,51 @@ pub fn prove_pcs(
     // before the commit leg (1 GiB at T=2^20) instead of holding it through
     // commit + batch + ringswitch + open like the old borrow did.
     drop(w_bits);
+    prove_pcs_with_g(ml, codes, l, codes2, g, log_t, vs_claims, stage_claims, ts)
+}
+
+/// [DIET-A scale-2-22-green] staged-G entry: the caller pre-assembled the
+/// packed table with [`staged_g_build`] (sources placed and freed in
+/// ascending block order — the W + extras + full-G co-liveness that
+/// `build_g_direct` implies is ~16.5 GiB at T=2^22, over the 16 GiB
+/// Beelink cgroup). Same core, same transcript, byte-identical proofs
+/// (pinned by staged_g_matches_build_g_direct and the byteid battery).
+pub fn prove_pcs_staged(
+    g: Vec<K>,
+    codes: Vec<u32>,
+    lens: Vec<(u32, usize)>,
+    a_rom: u32,
+    log_t: u32,
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    ts: &mut Transcript,
+) -> Result<PcsProof, String> {
+    let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
+    if codes != codes2 || g.len() != 1usize << (l - 7) {
+        return Err(format!(
+            "staged G ({} words, {} codes) disagrees with the mosaic layout ({} words)",
+            g.len(),
+            codes.len(),
+            1usize << (l - 7)
+        ));
+    }
+    prove_pcs_with_g(ml, codes, l, codes2, g, log_t, vs_claims, stage_claims, ts)
+}
+
+/// Shared core of [`prove_pcs`] and [`prove_pcs_staged`]: everything from
+/// the claim mapping down to the Ligerito open, over a FINISHED packed G.
+fn prove_pcs_with_g(
+    ml: MosaicLayout,
+    codes: Vec<u32>,
+    l: usize,
+    codes2: Vec<u32>,
+    g: Vec<K>,
+    log_t: u32,
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    ts: &mut Transcript,
+) -> Result<PcsProof, String> {
+    debug_assert_eq!(codes, codes2);
     let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         // [scale-memory] debug-only byte views (unpacked from the packed G);
@@ -921,6 +1080,58 @@ mod tests {
             .iter()
             .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
             .collect()
+    }
+
+    /// [DIET-A pin] the staged G assembly is byte-identical to
+    /// `build_g_direct`: same packed table, same codes, for extras of every
+    /// kind (Bytes, Packed, Ohf) at a layout whose extra blocks interleave
+    /// the subcube blocks.
+    #[test]
+    fn staged_g_matches_build_g_direct() {
+        let prog = load_fib();
+        let input = [0u8; 32];
+        let sys = build_vs(&prog, &input, 1 << 13).expect("build_vs");
+        // deterministic pseudo-random extras of each kind
+        let mut s = 0x9e37_79b9_7f4a_7c15u64;
+        let mut next = move || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
+        };
+        let mut bytes_tab = vec![0u8; 1 << 8];
+        for b in bytes_tab.iter_mut() {
+            *b = (next() & 1) as u8;
+        }
+        let mut packed_tab = msumcheck::BitTab::zeroed(1 << 9);
+        for i in 0..packed_tab.bits {
+            if next() & 1 == 1 {
+                packed_tab.set_bit(i);
+            }
+        }
+        let ohf_log = sys.log_t as usize + sys.a_rom as usize;
+        let sup: Vec<u64> = (0..33u64)
+            .map(|i| i.wrapping_mul(2654435761) % (1u64 << ohf_log))
+            .collect();
+        let mk_extra = || {
+            vec![
+                (101u32, ExtraTab::Bytes(bytes_tab.clone())),
+                (102u32, ExtraTab::Packed(packed_tab.clone())),
+                (103u32, ExtraTab::Ohf { sup: sup.clone(), log_len: ohf_log }),
+            ]
+        };
+        let lens: Vec<(u32, usize)> = mk_extra()
+            .iter()
+            .map(|(c, b)| (*c, b.log_len()))
+            .collect();
+        let (ml, _, _) = mosaic_layout_for(sys.a_rom, sys.log_t, &lens).unwrap();
+        let (g_ref, codes_ref) =
+            build_g_direct(&sys.w_rows, sys.a_rom, sys.log_t, mk_extra(), &ml).unwrap();
+        let (g_st, codes_st) =
+            staged_g_build(sys.a_rom, sys.log_t, lens, &sys.w_rows, mk_extra()).unwrap();
+        assert_eq!(codes_st, codes_ref, "staged codes differ");
+        assert_eq!(g_st.len(), g_ref.len(), "staged G length differs");
+        assert_eq!(g_st, g_ref, "staged G bytes differ from build_g_direct");
     }
 
     #[test]

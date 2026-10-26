@@ -496,12 +496,15 @@ impl EncodedMatrix {
             .collect()
     }
 
-    /// [scale-memory] rows of a virtual matrix: ONE re-extend pass over the
-    /// columns of the committed table (stride gather + rs_extend into a
-    /// per-thread codeword buffer, budget-capped thread count), scattering
-    /// the queried positions into row-major rows. Deterministic: the
-    /// extension is a pure function of the column, so every recomputed
-    /// value equals the materialized codeword entry bit for bit.
+    /// [DIET-B scale-2-22-green] rows of a virtual matrix via CHUNKED-COSET
+    /// re-extension: each column is extended one domain coset at a time
+    /// (`ChunkedExtender` — coef + poly + shift tmp + 4n eval scratch + ONE
+    /// 2^mu chunk ≈ 8n K per column; the old path held a rows_total codeword
+    /// + a 14n scratch set per in-flight column, 2.75 GiB MINIMUM at the
+    /// fib-e22 top chop), scanning each coset chunk for the queried
+    /// positions. Deterministic: chunk b holds exactly the codeword
+    /// positions [b*2^mu, (b+1)*2^mu) of the full extension, so every
+    /// recomputed value equals the materialized codeword entry bit for bit.
     fn virtual_rows(&self, T: &[K], queries: &[usize]) -> Vec<Vec<K>> {
         let n_cols = 1usize << self.nu;
         let col_len = 1usize << self.mu;
@@ -512,66 +515,43 @@ impl EncodedMatrix {
             "query out of range"
         );
         let mut out = vec![vec![K::ZERO; n_cols]; queries.len()];
-        let rows_total = self.rows_total;
-        // [scale-memory wall] outer x inner split, same policy as the
-        // streaming encode's wave: outer column threads, each extending
-        // with parallel-leaf eval threads; (outer x inner) under the thread
-        // budget and the whole set under the wave memory budget.
-        // [DIET#10] honest per-thread footprint (was rows_total + 3n):
-        // codeword rows_total + col 1n + interp 1n + interp-scratch 2n +
-        // eval-scratch (2*lir+4)n = rows_total + (8 + 2*lir)*n K.
-        let per_col_k = rows_total + (8 + 2 * lir as usize) * col_len;
-        let per_leaf_thread_k = 6 * col_len;
+        // [DIET-B] per-column footprint 8n K; width capped by the thread
+        // count AND the wave memory budget (1 at the e22 top under the
+        // 16 GiB cgroup with G + digest tree resident, wider below).
+        let per_col_k = 8 * col_len;
         let t = auto_threads();
         let budget_k = enc_wave_budget() / 16;
-        let mut outer = 4usize;
-        let mut inner = 1usize;
-        'outer: for &w_try in [32usize, 16, 8, 4].iter() {
+        let mut outer = 1usize;
+        for &w_try in [16usize, 8, 4, 2, 1].iter() {
             let w = w_try.min(n_cols);
-            let i_try = (t / w).max(1).min(8);
-            for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
-                let mem_k = w * per_col_k + w * i * per_leaf_thread_k;
-                if mem_k <= budget_k {
-                    outer = w;
-                    inner = i;
-                    break 'outer;
-                }
+            if w <= t && w * per_col_k <= budget_k {
+                outer = w;
+                break;
             }
         }
-        let threads = outer.min(n_cols).max(1);
-        let chunk_cols = n_cols.div_ceil(threads);
-        // Threads own COLUMN ranges (each re-extends its columns once) and
-        // report (row t, column c, value) findings; the scatter into the
-        // row-major rows is sequential over disjoint positions.
-        let mut found: Vec<Vec<(usize, usize, K)>> = vec![Vec::new(); threads];
+        let chunk_cols = n_cols.div_ceil(outer);
+        // Threads own COLUMN ranges; each re-extends its columns chunk-wise
+        // and reports (row t, column c, value) findings; the scatter into
+        // the row-major rows is sequential over disjoint positions.
+        let mut found: Vec<Vec<(usize, usize, K)>> = vec![Vec::new(); outer];
         {
             let found_slice = &mut found[..];
             std::thread::scope(|scope| {
                 let mut handles = Vec::new();
-                for (t, slot) in found_slice.iter_mut().enumerate() {
-                    let c0 = t * chunk_cols;
-                    let c1 = ((t + 1) * chunk_cols).min(n_cols);
+                for (w, slot) in found_slice.iter_mut().enumerate() {
+                    let c0 = w * chunk_cols;
+                    let c1 = ((w + 1) * chunk_cols).min(n_cols);
                     handles.push(scope.spawn(move || {
-                        let mut interp_buf = vec![K::ZERO; col_len];
-                        let mut interp_scratch = vec![K::ZERO; 2 * col_len];
-                        let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * col_len];
-                        let mut col = vec![K::ZERO; col_len];
-                        let mut cw = vec![K::ZERO; rows_total];
                         for c in c0..c1 {
-                            for (r, dst) in col.iter_mut().enumerate() {
-                                *dst = T[r * n_cols + c];
-                            }
-                            crate::rs::rs_extend_rate_into_par(
-                                &col,
-                                lir,
-                                &mut cw,
-                                &mut interp_buf,
-                                &mut interp_scratch,
-                                &mut eval_scratch,
-                                inner,
-                            );
-                            for (tq, &q) in queries.iter().enumerate() {
-                                slot.push((tq, c, cw[q]));
+                            let mut ext = ChunkedExtender::new(T, self.mu, self.nu, c);
+                            for b in 0..(1usize << lir) {
+                                let chunk = ext.chunk_step(b, lir);
+                                let base = b * col_len;
+                                for (tq, &q) in queries.iter().enumerate() {
+                                    if q >= base && q - base < col_len {
+                                        slot.push((tq, c, chunk[q - base]));
+                                    }
+                                }
                             }
                         }
                     }));
@@ -587,6 +567,80 @@ impl EncodedMatrix {
             }
         }
         out
+    }
+}
+
+/// [DIET-B scale-2-22-green] Chunked-coset column extender: extends one
+/// column of a (mu, nu)-chopped table at rate 2^-log_inv_rate WITHOUT ever
+/// holding the full rows_total codeword. The extension domain V_{mu+lir}
+/// splits into 2^lir cosets s(b) + V_mu (b = the codeword's TOP lir index
+/// bits, b = 0 the unshifted subspace); coset b's 2^mu values are the
+/// interp polynomial Taylor-shifted by
+/// s(b) = sum_{i in bits(b)} tau_{mu+i} and evaluated on V_mu — exactly
+/// the leaf decomposition `eval_subspace` uses and exactly the arithmetic
+/// the full `rs_extend` recursion performs for those positions, so chunk
+/// b holds codeword positions [b*2^mu, (b+1)*2^mu) bit for bit (pinned by
+/// chunked_extender_matches_rs_extend). Peak footprint 8n K (coef, poly,
+/// shift tmp, 4n eval scratch, chunk) plus construct-only gather+interp
+/// transients (3n, freed at the end of `new`).
+pub(crate) struct ChunkedExtender {
+    coef: Vec<K>,
+    poly: Vec<K>,
+    stmp: Vec<K>,
+    escratch: Vec<K>,
+    chunk: Vec<K>,
+    mu: u32,
+}
+
+impl ChunkedExtender {
+    /// Gather column `c` (row-major stride out of the (mu, nu) chop of T)
+    /// and interpolate it once.
+    pub(crate) fn new(T: &[K], mu: u32, nu: u32, c: usize) -> Self {
+        let col_len = 1usize << mu;
+        let n_cols = 1usize << nu;
+        debug_assert_eq!(T.len(), n_cols * col_len);
+        let mut col = vec![K::ZERO; col_len];
+        for (r, dst) in col.iter_mut().enumerate() {
+            *dst = T[r * n_cols + c];
+        }
+        let mut coef = vec![K::ZERO; col_len];
+        if col_len > 1 {
+            let mut iscratch = vec![K::ZERO; 2 * col_len];
+            crate::rs::interp_into(&col, &mut coef, &mut iscratch);
+        } else {
+            coef[0] = col[0];
+        }
+        drop(col);
+        ChunkedExtender {
+            coef,
+            poly: vec![K::ZERO; col_len],
+            stmp: vec![K::ZERO; col_len],
+            escratch: vec![K::ZERO; 4 * col_len],
+            chunk: vec![K::ZERO; col_len],
+            mu,
+        }
+    }
+
+    /// Fill and return the chunk for coset `b` (0 <= b < 2^lir): codeword
+    /// positions [b*2^mu, (b+1)*2^mu) of this column's extension.
+    pub(crate) fn chunk_step(&mut self, b: usize, lir: u32) -> &[K] {
+        self.poly.copy_from_slice(&self.coef);
+        if b != 0 {
+            let mut s = K::ZERO;
+            for i in 0..lir as usize {
+                if (b >> i) & 1 == 1 {
+                    s = s + crate::tower::tau(self.mu + i as u32);
+                }
+            }
+            crate::rs::shift_inplace(&mut self.poly, s, &mut self.stmp);
+        }
+        crate::rs::eval_into(&self.poly, self.mu, &mut self.chunk, &mut self.escratch);
+        &self.chunk
+    }
+
+    /// The last chunk `chunk_step` produced.
+    pub(crate) fn chunk(&self) -> &[K] {
+        &self.chunk
     }
 }
 
@@ -647,13 +701,19 @@ pub fn set_stream_cols_max_bytes(bytes: usize) {
 
 /// [scale-memory] streaming top-matrix encode: the codeword matrix
 /// (n_cols * rows_total * 16 B) is NEVER allocated. Columns are RS-extended
-/// four at a time into a bounded 4-column carousel (parallel, budget-capped
-/// threads) and absorbed into compact per-leaf SHA-256 midstates
+/// in 4-column groups, ONE DOMAIN COSET CHUNK AT A TIME
+/// (`ChunkedExtender`: ~8n K per column, no rows_total codeword buffer —
+/// the pre-DIET-B 4-column carousel alone held 4 codewords + 4 extender
+/// sets, 4.6 GiB at the fib-e22 top chop (mu=23, nu=6), which could never
+/// fit under the 16 GiB cgroup next to the 8 GiB table and the leaf
+/// midstates), and absorbed into compact per-leaf SHA-256 midstates
 /// (`mhash::LeafMidstate`, 44 B/leaf — leaf = SHA256(0x00||q_be64||row),
-/// the same digest as `merkle_leaf` over the materialized row). Leaf
-/// digests, cached tree levels and the root are IDENTICAL to the
-/// materialized encode (pinned by test); rows re-extend on demand
-/// (`virtual_rows`).
+/// the same digest as `merkle_leaf` over the materialized row). The absorb
+/// still runs per 4-column group IN COLUMN ORDER over each coset's leaf
+/// range, so the per-leaf byte stream (and hence every digest/root/row) is
+/// identical to the carousel for any layout. Leaf digests, cached tree
+/// levels and the root are IDENTICAL to the materialized encode (pinned by
+/// test); rows re-extend on demand (`virtual_rows`).
 fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {
     let pt0 = batch_round_t0();
     let n_cols = 1usize << nu;
@@ -662,6 +722,7 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
     assert_eq!(T.len(), n_cols * col_len, "table length must be 2^(mu+nu)");
     assert!(n_cols % 4 == 0, "streaming encode needs 4-divisible column counts");
     let n_groups = n_cols / 4;
+    let n_cosets = 1usize << log_inv_rate;
     batch_rmark(&format!("enc:m{mu}n{nu}:stream-enter"));
     // Per-leaf midstates, parallel-init with each leaf's index prefix.
     let mut mid: Vec<LeafMidstate> = vec![LeafMidstate::new(0); rows_total];
@@ -670,136 +731,79 @@ fn encode_matrix_streaming(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> Enco
             *m = LeafMidstate::new(q as u64);
         }
     });
-    // [scale-memory] WAVE of `wave` columns: one codeword buffer + one
-    // scratch set per extender (the 4-column carousel capped parallelism at
-    // 4 — at fib 2^20 that alone was 4x the encode wall). The wave width is
-    // a MEMORY budget over (rows_total + 14n) per column (MAGNETAR_ENC_WAVE_MB,
-    // default 3072 MiB), multiple of 4, at least 4, at most n_cols. The leaf
-    // absorption still runs per 4-column group IN COLUMN ORDER, so the
-    // per-leaf byte stream (and hence every digest/root/row) is identical
-    // to the 4-column carousel for any wave width.
-    // [scale-memory wall] outer x inner thread split: `wave` columns in
-    // flight (outer), each extending with `inner` parallel-leaf eval threads
-    // (rs_extend_rate_into_par), wave*inner <= the crate thread budget and
-    // the whole wave (codewords + scratch + per-leaf buffers) under
-    // MAGNETAR_ENC_WAVE_MB. The 4-column-outer sequential-eval wave was
-    // ~7x slower per column than the parallel-leaf eval (the wave-2 buffer
-    // diet had dropped eval_subspace's parallelism).
-    // [DIET#10] honest per-extender footprint: carousel rows_total K
-    // (codeword) + the scratch tuple (col 1n + interp 1n + interp-scratch
-    // 2n + eval-scratch (2*lir+4)n) = rows_total + (8 + 2*lir)*n K. The
-    // old model counted rows_total + 3n and missed the scratch tuple
-    // entirely, so the budget check over-admitted columns.
-    let per_col_k = rows_total + (8 + 2 * log_inv_rate as usize) * col_len;
-    let per_leaf_thread_k = 6 * col_len; // poly + shift tmp + eval scratch
-    let t = auto_threads();
-    // [DIET#10] the digest tree materializes AFTER the waves (leaves +
-    // upper levels ~64 B per row = 4 K-units/row); reserve it before the
-    // wave budget spends the same bytes.
-    let tree_k = 4 * rows_total;
-    let wave_budget_k = (enc_wave_budget() / 16).saturating_sub(tree_k);
-    // preference (measured at e18: 16x1 = 70.6s vs 4x4 = 113.8s commit —
-    // outer column threads scale better than inner leaf threads): LARGEST
-    // wave with inner 1 that fits the memory budget; inner rises only when
-    // the wave must shrink
-    // [DIET#10] wave widths are POWERS OF TWO only: n_waves = n_cols/wave
-    // must divide exactly (a non-divisor wave would silently skip the tail
-    // columns) and the absorb groups by 4; every real n_cols is a power of
-    // two >= 4, so power-of-two waves are always exact divisors.
-    let mut wave = 4usize;
-    let mut inner = 1usize;
-    'outer: for &w_try in [32usize, 16, 8, 4].iter() {
-        let w = w_try.min(n_cols);
-        debug_assert!(n_cols % w == 0, "wave must divide n_cols exactly");
-        let i_try = (t / w).max(1).min(8);
-        for &i in [i_try, (i_try / 2).max(1), 1usize].iter() {
-            let mem_k = w * per_col_k + w * i * per_leaf_thread_k;
-            if mem_k <= wave_budget_k {
-                wave = w;
-                inner = i;
-                break 'outer;
-            }
-        }
-    }
-    let wave = wave.min(n_cols);
-    let inner = inner.max(1);
-    let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
-    let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
-    let extenders = wave;
-    let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..extenders)
-        .map(|_| {
-            (
-                vec![K::ZERO; col_len],
-                vec![K::ZERO; col_len],
-                vec![K::ZERO; 2 * col_len],
-                vec![K::ZERO; (2 * log_inv_rate as usize + 4) * col_len],
-            )
-        })
-        .collect();
-    let n_waves = n_cols / wave;
+    // [DIET-B] geometry: one group (4 columns) at a time, its 4 columns
+    // extended in parallel coset chunk by coset chunk (~32n K per group),
+    // then the group's chunk absorbed into the midstates of its coset's
+    // leaf range (parallel over leaf ranges; disjoint state, identical
+    // digests for any thread count). Peak = table + midstates + 32n —
+    // at the fib-e22 top: 8 GiB + 2.75 GiB + 4 GiB ≈ 14.75 GiB < the
+    // 16 GiB cgroup; at e21 shapes the same code runs with headroom.
+    let per_group_k = 32 * col_len;
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         eprintln!(
-            "[mpcs-timing] {:>24} wave={wave}x{inner} of {n_cols} cols (per-col {} MiB, per-leaf-thread {} MiB)",
-            "enc:wave-geom",
-            per_col_k * 16 / (1 << 20),
-            per_leaf_thread_k * 16 / (1 << 20)
+            "[mpcs-timing] {:>24} groups={} cosets={} (per-group {} MiB, {} leaves)",
+            "enc:chunk-geom",
+            n_groups,
+            n_cosets,
+            per_group_k * 16 / (1 << 20),
+            rows_total
         );
     }
     let mut ext_us: u64 = 0;
     let mut abs_us: u64 = 0;
-    for wv in 0..n_waves {
-        // Extend the wave's `wave` columns, one extender per column.
-        let t_ext = std::time::Instant::now();
-        {
-            let car = &mut carousel;
-            let scr = &mut scratch;
-            std::thread::scope(|scope| {
-                for (off, (cv, sv)) in car
-                    .iter_mut()
-                    .zip(scr.iter_mut())
-                    .enumerate()
-                {
-                    let c = wv * wave + off;
-                    scope.spawn(move || {
-                        let out = &mut cv[..];
-                        let (col, ib, is, es) =
-                            (&mut sv.0, &mut sv.1, &mut sv.2, &mut sv.3);
-                        for (r, dst) in col.iter_mut().enumerate() {
-                            *dst = T[r * n_cols + c];
-                        }
-                        rs::rs_extend_rate_into_par(col, log_inv_rate, out, ib, is, es, inner);
-                    });
-                }
-            });
+    for g4 in 0..n_groups {
+        let t_group = std::time::Instant::now();
+        let mut ext: Vec<ChunkedExtender> = (0..4)
+            .map(|i| ChunkedExtender::new(T, mu, nu, 4 * g4 + i))
+            .collect();
+        for b in 0..n_cosets {
+            let t_ext = std::time::Instant::now();
+            {
+                let ext_slice = &mut ext[..];
+                std::thread::scope(|scope| {
+                    for e in ext_slice.iter_mut() {
+                        scope.spawn(move || {
+                            e.chunk_step(b, log_inv_rate);
+                        });
+                    }
+                });
+            }
+            ext_us = ext_us.saturating_add(t_ext.elapsed().as_micros() as u64);
+            // Absorb the group's chunk into every leaf's midstate of this
+            // coset's range (parallel over leaf ranges; the 64-byte group
+            // per leaf is the same byte stream as the carousel's group
+            // absorb, so the digests are identical).
+            let t_abs = std::time::Instant::now();
+            let base = b * col_len;
+            {
+                let (a, bb, cc, d) = (&ext[0], &ext[1], &ext[2], &ext[3]);
+                let a = a.chunk();
+                let bb = bb.chunk();
+                let cc = cc.chunk();
+                let d = d.chunk();
+                for_each_chunk_mut_parallel(&mut mid[base..base + col_len], |start, end, slot| {
+                    let mut group = [0u8; 64];
+                    for (r, m) in (start..end).zip(slot.iter_mut()) {
+                        group[0..16].copy_from_slice(&a[r].canonical_bytes());
+                        group[16..32].copy_from_slice(&bb[r].canonical_bytes());
+                        group[32..48].copy_from_slice(&cc[r].canonical_bytes());
+                        group[48..64].copy_from_slice(&d[r].canonical_bytes());
+                        m.absorb_group(&group);
+                    }
+                });
+            }
+            abs_us = abs_us.saturating_add(t_abs.elapsed().as_micros() as u64);
         }
-        // Absorb the group into every leaf's midstate (parallel over leaf
-        // ranges; disjoint state, identical digests for any thread count).
-        ext_us = ext_us.saturating_add(t_ext.elapsed().as_micros() as u64);
-        let t_abs = std::time::Instant::now();
-        // Absorb the wave in 4-column groups, in column order — the SAME
-        // per-leaf byte stream as the 4-column carousel (leaf digest =
-        // SHA over the row's columns in order), whatever the wave width.
-        for g4 in 0..(wave / 4) {
-            let a = &carousel[4 * g4];
-            let b = &carousel[4 * g4 + 1];
-            let cc = &carousel[4 * g4 + 2];
-            let d = &carousel[4 * g4 + 3];
-            for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
-                let mut group = [0u8; 64];
-                for (q, m) in (start..end).zip(slot.iter_mut()) {
-                    group[0..16].copy_from_slice(&a[q].canonical_bytes());
-                    group[16..32].copy_from_slice(&b[q].canonical_bytes());
-                    group[32..48].copy_from_slice(&cc[q].canonical_bytes());
-                    group[48..64].copy_from_slice(&d[q].canonical_bytes());
-                    m.absorb_group(&group);
-                }
-            });
+        drop(ext);
+        if std::env::var("MAGNETAR_TIMING").is_ok() {
+            eprintln!(
+                "[mpcs-timing] {:>24} g{g4}/{n_groups} {:>9.3} s",
+                "enc:chunk-group",
+                t_group.elapsed().as_secs_f64()
+            );
         }
-        abs_us = abs_us.saturating_add(t_abs.elapsed().as_micros() as u64);
-        batch_round_mark(&pt0, &format!("enc:stream-w{wv}"));
+        batch_round_mark(&pt0, &format!("enc:chunk-g{g4}"));
     }
-    drop(carousel);
-    drop(scratch);
     // [scale-memory] wall attribution: extend vs absorb split of the
     // streaming encode (MAGNETAR_TIMING prints it; the RSS marks stay
     // env-gated as before)
@@ -988,19 +992,16 @@ pub fn set_wave_budget_bytes(bytes: usize) {
     WAVE_BUDGET_OVERRIDE.with(|c| c.set(bytes));
 }
 
-/// [scale-memory] memory budget for the streaming encode's column wave
-/// (bytes, per-column codeword + scratch). MAGNETAR_ENC_WAVE_MB overrides
-/// (measured A/B knob). Default (prove-scale DIET#10): ADAPTIVE — spend the
-/// memory the process actually has left (cgroup limit minus current VmRSS,
-/// minus the digest tree the encode is about to materialize, minus a
-/// headroom), clamped to [2 GiB, 10 GiB]. The fixed 4608 MiB default held
-/// the fib-e21 top chop (mu=22, nu=6: per-column carousel 8n + extender
-/// set 14n = 1.4 GiB) to a 4-column wave — 4 of 16 threads for 499 s of
-/// extend — while the box had ~7 GiB free; at e20/e18 the adaptive budget
-/// widens the wave to 12-32 columns. Wave width never affects output
-/// (absorb runs per 4-column group in column order; pinned by
-/// commit_deterministic_across_thread_counts and the new
-/// wave_width_byte_identical pin).
+/// [scale-memory] memory budget for on-demand column re-extension
+/// (`virtual_rows`; bytes, per-column 8n chunked-extender footprint).
+/// MAGNETAR_ENC_WAVE_MB overrides (measured A/B knob). Default (prove-scale
+/// DIET#10): ADAPTIVE — spend the memory the process actually has left
+/// (cgroup limit minus current VmRSS, minus a headroom), clamped to
+/// [2 GiB, 10 GiB]. [DIET-B] the streaming ENCODE no longer consults this
+/// budget: it runs one fixed 4-column group (~32n K) coset chunk by coset
+/// chunk, which fits next to the table and the leaf midstates at every
+/// supported shape; only the open-time re-extend width adapts. Width never
+/// affects output (pinned by chunked_stream_byte_identical).
 fn enc_wave_budget() -> usize {
     // [DIET#10 test hook] force a wave budget (0 restores the default
     // policy); used by wave_width_byte_identical to pin that the wave
@@ -1231,47 +1232,69 @@ mod tests {
         }
     }
 
-    /// [DIET#10 pin] the streaming encode's WAVE WIDTH never changes a byte:
-    /// at forced budgets selecting different waves (4/8/16/32 columns in
-    /// flight), the root, leaf digests and opened rows are identical — the
-    /// adaptive budget is a pure wall/RSS knob.
+    /// [DIET-B pin] ChunkedExtender's coset chunk b holds exactly codeword
+    /// positions [b*2^mu, (b+1)*2^mu) of `rs_extend_rate`'s full extension —
+    /// the chunked-coset decomposition reuses the identical arithmetic, so
+    /// the streaming encode and `virtual_rows` read bit-identical values.
     #[test]
-    fn wave_width_byte_identical() {
-        let mut s = 11u64;
-        let (mu, nu) = (6u32, 6u32); // 64 columns: waves 4/8/16/32 all divide
-        let T: Vec<K> = (0..(1usize << (mu + nu))).map(|_| rand_k(&mut s)).collect();
-        set_stream_cols_max_bytes(1); // force streaming
-        let queries: Vec<usize> = (0..13).map(|i| i * 4801 % (8usize << mu)).collect();
-        let mut ref_root = None;
-        // per-column footprint at lir=3: rows_total + 14n = (8+14)*2^6 K
-        // entries -> force budgets that select each width in turn
-        let per_col_k = (8 + 14) * (1usize << mu);
-        for &w in &[4usize, 8, 16, 32] {
-            // budget that admits exactly width w (wave w and below fit;
-            // anything wider misses): w*per_col + w*1*6n fits, 2w does not
-            let budget_bytes = (w * per_col_k + w * 6 * (1usize << mu)) * 16;
-            set_wave_budget_bytes(budget_bytes);
-            let m = encode_matrix(&T, mu, nu, 3);
-            let root = m.root();
-            match ref_root {
-                None => {
-                    ref_root = Some((root, m.leaves().to_vec()));
-                }
-                Some((r0, ref leaves0)) => {
-                    assert_eq!(root, r0, "root differs at forced wave {w}");
-                    assert_eq!(m.leaves(), &leaves0[..], "leaves differ at forced wave {w}");
+    fn chunked_extender_matches_rs_extend() {
+        use crate::rs::rs_extend_rate;
+        let mut s = 21u64;
+        for &(mu, nu, lir) in &[(3u32, 4u32, 2u32), (5u32, 3u32, 3u32), (4u32, 5u32, 1u32)] {
+            let n_cols = 1usize << nu;
+            let col_len = 1usize << mu;
+            let T: Vec<K> = (0..(1usize << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+            for c in 0..n_cols {
+                let col: Vec<K> = (0..col_len).map(|r| T[r * n_cols + c]).collect();
+                let ext = rs_extend_rate(&col, lir);
+                let mut ce = ChunkedExtender::new(&T, mu, nu, c);
+                for b in 0..(1usize << lir) {
+                    let chunk = ce.chunk_step(b, lir);
+                    for r in 0..col_len {
+                        assert_eq!(
+                            chunk[r],
+                            ext[b * col_len + r],
+                            "mu={mu} nu={nu} lir={lir} c={c} b={b} r={r}"
+                        );
+                    }
                 }
             }
+        }
+    }
+
+    /// [DIET-B pin] the CHUNKED-COSET streaming encode is byte-identical to
+    /// the materialized encode (roots, leaf digests), and the chunked
+    /// `virtual_rows` opens verify for every forced re-extend width — the
+    /// width is a pure wall/RSS knob.
+    #[test]
+    fn chunked_stream_byte_identical() {
+        let mut s = 11u64;
+        let (mu, nu) = (6u32, 6u32); // 64 columns
+        let T: Vec<K> = (0..(1usize << (mu + nu))).map(|_| rand_k(&mut s)).collect();
+        let queries: Vec<usize> = (0..13).map(|i| i * 4801 % (8usize << mu)).collect();
+        set_stream_cols_max_bytes(usize::MAX); // materialized reference
+        let m0 = encode_matrix(&T, mu, nu, 3);
+        set_stream_cols_max_bytes(1); // force the chunked streaming path
+        // per-column re-extend footprint at lir=3 is 8n K entries; force
+        // budgets that select each virtual_rows width in turn
+        let per_col_k = 8 * (1usize << mu);
+        for &w in &[1usize, 2, 4, 8] {
+            let budget_bytes = (w * per_col_k) * 16;
+            set_wave_budget_bytes(budget_bytes);
+            let m = encode_matrix(&T, mu, nu, 3);
+            assert_eq!(m.root(), m0.root(), "root differs at forced width {w}");
+            assert_eq!(m.leaves(), m0.leaves(), "leaves differ at forced width {w}");
             let opened = m.open_rows(&queries, &T);
             for (t, &q) in queries.iter().enumerate() {
+                assert_eq!(opened[t].0, m0.row(q), "row {q} differs at forced width {w}");
                 let rb: Vec<u8> = opened[t]
                     .0
                     .iter()
                     .flat_map(|k| k.canonical_bytes().to_vec())
                     .collect();
                 assert!(
-                    verify_row(&root, q, &rb, &opened[t].1),
-                    "row verify fails at forced wave {w}"
+                    verify_row(&m.root(), q, &rb, &opened[t].1),
+                    "row verify fails at forced width {w}"
                 );
             }
         }

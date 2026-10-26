@@ -31,8 +31,8 @@
 //! (wired Rsh, the o-compressed Rst) are verifier-evaluated closed forms.
 
 use crate::memstages_stages::{interpolate, sample_point, sc_verify_bound, BoundSc};
-use crate::memwire::{absorb_fld, absorb_flds, challenge_fld, challenge_vec, eqv, fk256, StageClaim, K};
-use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
+use crate::memwire::{absorb_fld, absorb_flds, challenge_fld, challenge_vec, eqv, StageClaim, K};
+use crate::wire::{put_field, put_fields, put_u32, SectionReader};
 use mhash::{dom, Transcript};
 use mmem::dep::field::{add, mul};
 use mmem::dep::mle::{eq_table, eval_mle};
@@ -256,23 +256,18 @@ pub fn state_stage_to_bytes(p: &StateStageProof) -> Vec<u8> {
     let mut b = Vec::new();
     put_u32(&mut b, p.rounds.len() as u32);
     for r in &p.rounds {
-        put_field256(&mut b, fk256(r[0]));
-        put_field256(&mut b, fk256(r[1]));
+        put_field(&mut b, r[0]);
+        put_field(&mut b, r[1]);
     }
     put_u32(&mut b, p.bits.len() as u32);
-    put_fields256(&mut b, &p.bits.iter().map(|&x| fk256(x)).collect::<Vec<_>>());
+    put_fields(&mut b, &p.bits);
     b
 }
 
 pub fn state_stage_from_bytes(bytes: &[u8]) -> Result<StateStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let rd = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
-        let mut out = Vec::with_capacity(n);
-        for x in fs.iter() {
-            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
-        }
-        Ok(out)
+        sr.fields(n).map_err(|e| e.to_string())
     };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut rounds = Vec::with_capacity(nr);
@@ -1011,12 +1006,7 @@ pub fn shift_stage_to_bytes(p: &ShiftStageProof) -> Vec<u8> {
 pub fn shift_stage_from_bytes(bytes: &[u8]) -> Result<ShiftStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let rd = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
-        let mut out = Vec::with_capacity(n);
-        for x in fs.iter() {
-            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
-        }
-        Ok(out)
+        sr.fields(n).map_err(|e| e.to_string())
     };
     let y = rd(&mut sr, 1)?[0];
     let sc = crate::memwire::get_sc(&mut sr)?;
@@ -1030,9 +1020,7 @@ pub fn shift_stage_from_bytes(bytes: &[u8]) -> Result<ShiftStageProof, String> {
 }
 
 fn fld256s(b: &mut Vec<u8>, vs: &[K]) {
-    for &v in vs {
-        put_field256(b, fk256(v));
-    }
+    put_fields(b, vs);
 }
 
 // ─── RouterStore (STAGE 7) ──────────────────────────────────────────────────
@@ -1481,12 +1469,7 @@ pub fn store_stage_from_bytes(bytes: &[u8]) -> Result<StoreStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let sc = crate::memwire::get_sc(&mut sr)?;
     let rd = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
-        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
-        let mut out = Vec::with_capacity(n);
-        for x in fs.iter() {
-            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
-        }
-        Ok(out)
+        sr.fields(n).map_err(|e| e.to_string())
     };
     let lb = rd(&mut sr, 5)?;
     if !sr.done() {
