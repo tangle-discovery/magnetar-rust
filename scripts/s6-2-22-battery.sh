@@ -19,12 +19,29 @@ echo "selfcheck RC=$RC"
 [ $RC -ne 0 ] && { echo "BATTERY_STOP selfcheck_rc=$RC"; exit 2; }
 
 echo "=== [2/4] byteid A/B (baseline 15903c1) ==="
+# Build BOTH sides explicitly first (fix for battery 1792992884: byteid RC=2
+# on both legs because byteid.sh never builds — the base worktree had a cold
+# CARGO_TARGET_DIR with no binaries, and the new leg's $ROOT/target was empty
+# because selfcheck built wherever the gate's CARGO_TARGET_DIR points).
+# Pattern proven green by benches/prove-scale/par-ab-battery.sh (0d196a7).
+cargo build --release --offline --locked > "$LOG/byteid-new-build.log" 2>&1
+NBLD=$?
+echo "new build RC=$NBLD (CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$ROOT/target})"
+[ $NBLD -ne 0 ] && { tail -5 "$LOG/byteid-new-build.log"; echo "BATTERY_STOP new_build"; exit 2; }
 git worktree remove /tmp/opencode/byteid-base --force 2>/dev/null || true
 git worktree add /tmp/opencode/byteid-base 15903c1 > /dev/null 2>&1 || { echo "BATTERY_STOP worktree"; exit 2; }
+( cd /tmp/opencode/byteid-base && CARGO_TARGET_DIR=/tmp/opencode/byteid-base/target cargo build --release --offline --locked ) > "$LOG/byteid-base-build.log" 2>&1
+BBLD=$?
+echo "base build RC=$BBLD (isolated /tmp/opencode/byteid-base/target)"
+[ $BBLD -ne 0 ] && { tail -5 "$LOG/byteid-base-build.log"; echo "BATTERY_STOP base_build"; git worktree remove /tmp/opencode/byteid-base --force 2>/dev/null || true; exit 2; }
+for b in magnetar-preprocess magnetar-prove magnetar-verify; do
+  [ -x "/tmp/opencode/byteid-base/target/release/$b" ] || { echo "BATTERY_STOP base_bin_missing $b"; exit 2; }
+  [ -x "${CARGO_TARGET_DIR:-$ROOT/target}/release/$b" ] || { echo "BATTERY_STOP new_bin_missing $b"; exit 2; }
+done
 ( cd /tmp/opencode/byteid-base && CARGO_TARGET_DIR=/tmp/opencode/byteid-base/target scripts/byteid.sh "$LOG/base.sha" > "$LOG/byteid-base.log" 2>&1 )
 BRC=$?
 echo "base byteid RC=$BRC lines=$(wc -l < "$LOG/base.sha" 2>/dev/null || echo 0)"
-CARGO_TARGET_DIR="$ROOT/target" scripts/byteid.sh "$LOG/new.sha" > "$LOG/byteid-new.log" 2>&1
+CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}" scripts/byteid.sh "$LOG/new.sha" > "$LOG/byteid-new.log" 2>&1
 NRC=$?
 echo "new byteid RC=$NRC lines=$(wc -l < "$LOG/new.sha" 2>/dev/null || echo 0)"
 if [ $BRC -ne 0 ] || [ $NRC -ne 0 ]; then echo "BATTERY_STOP byteid_rc b=$BRC n=$NRC"; exit 2; fi
@@ -33,6 +50,7 @@ if diff -q "$LOG/base.sha" "$LOG/new.sha" > /dev/null; then
 else
   echo "BATTERY_STOP BYTEID_DIFFERS"
   diff "$LOG/base.sha" "$LOG/new.sha" | head -10
+  git worktree remove /tmp/opencode/byteid-base --force 2>/dev/null || true
   exit 2
 fi
 git worktree remove /tmp/opencode/byteid-base --force 2>/dev/null || true
@@ -47,9 +65,15 @@ cat benches/s6-dietAB-e21/summary.csv 2>/dev/null || true
 [ $RC -ne 0 ] && { echo "BATTERY_STOP e21_rc=$RC"; exit 2; }
 
 echo "=== [4/4] fibonacci-scale e22 (DETACHED launch) ==="
+# Foreground: --detached makes the harness setsid-launch the runner and
+# return at once; backgrounding the whole harness (battery 1792992884 design)
+# raced the gate teardown before the runner was even launched.
 scripts/bench-scale2.sh --guests fibonacci-scale --points 22 \
   --detached 22 --timeout-s 14400 --repeats 3 --tag s6-dietAB-e22 \
-  > "$LOG/e22-detached.log" 2>&1 &
-sleep 8
-tail -3 "$LOG/e22-detached.log" || true
+  > "$LOG/e22-detached.log" 2>&1
+RC=$?
+tail -5 "$LOG/e22-detached.log" || true
+echo "e22 launch RC=$RC"
+pgrep -af "magnetar-prove|runner.sh" | head -5 || true
+[ $RC -ne 0 ] && { echo "BATTERY_STOP e22_launch_rc=$RC"; exit 2; }
 echo "=== battery end $(date -u +%FT%TZ): e22 detached launched; adopt with: scripts/bench-scale2.sh --guests fibonacci-scale --points 22 --poll --tag s6-dietAB-e22 ==="
