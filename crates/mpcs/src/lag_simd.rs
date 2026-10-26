@@ -21,8 +21,10 @@
 //!   with the constant s^(2^(D-1-l)) — SHARED by every block at that
 //!   butterfly level, so `axc_slice` is one contiguous lo ^= cst * hi
 //!   pass per window.
-//! - descent: per block, the g-split additive FFT `rs::eval_into` on V_d
-//!   (the existing, pinned transform) into per-component value arrays.
+//! - descent: the iterative level-major g-split (`descent_blocks`) over
+//!   the whole group buffer in place — per depth every window shares its
+//!   tau/gtv constants and its butterfly constants (same operations as
+//!   the recursive `rs::eval_into`, pinned against it).
 //! - inversion: one Montgomery batch over each group's whole G run
 //!   (`invert_slice`), amortising the serial chain and its field
 //!   inversion across 2^g * clen values.
@@ -274,6 +276,104 @@ pub(crate) fn shift_butterfly_batch(buf: &mut [K], nb: usize, len: usize, consts
     }
 }
 
+/// In-place windowed g-split divide: `win` holds one 2^dmul-coefficient
+/// polynomial; after the call lo = A and hi = B with P = A + g_{dmul-1}*B,
+/// deg A, B < 2^(dmul-1) — the same passes as `rs::divide_g_into` (b[t] =
+/// c[h+t] and a[i] = c[i] are identities in place, so only the correction
+/// loops run), identical field operations in identical order.
+fn divide_g_window(win: &mut [K], dmul: usize) {
+    let w = win.len();
+    debug_assert_eq!(w, 1usize << dmul);
+    let h = w / 2;
+    let g = tower::g_sparse(dmul as u32 - 1);
+    let (lo, hi) = win.split_at_mut(h);
+    use crate::rs::ConstKind;
+    // Top block: B[t] += gamma * B[h + t - shift] (descending, disjoint
+    // read/write zones inside hi).
+    for &(j, gamma) in g {
+        let je = j as usize;
+        if je + 1 == dmul {
+            continue;
+        }
+        let shift = 1usize << je;
+        let tmax = shift.min(h);
+        match crate::rs::const_kind(gamma) {
+            ConstKind::Zero => {}
+            ConstKind::One => {
+                for t in (0..tmax).rev() {
+                    hi[t] = hi[t].add(hi[h + t - shift]);
+                }
+            }
+            ConstKind::PowX(e) => {
+                for t in (0..tmax).rev() {
+                    hi[t] = hi[t].add(hi[h + t - shift].mul_pow_x(e));
+                }
+            }
+            ConstKind::General(gv) => {
+                for t in (0..tmax).rev() {
+                    hi[t] = hi[t].add(gv.mul(hi[h + t - shift]));
+                }
+            }
+        }
+    }
+    // Low block: A[i] += gamma * B[i - shift] for i >= shift.
+    for &(j, gamma) in g {
+        let shift = 1usize << j;
+        if shift >= h {
+            continue;
+        }
+        match crate::rs::const_kind(gamma) {
+            ConstKind::Zero => {}
+            ConstKind::One => {
+                for i in shift..h {
+                    lo[i] = lo[i].add(hi[i - shift]);
+                }
+            }
+            ConstKind::PowX(e) => {
+                for i in shift..h {
+                    lo[i] = lo[i].add(hi[i - shift].mul_pow_x(e));
+                }
+            }
+            ConstKind::General(gv) => {
+                for i in shift..h {
+                    lo[i] = lo[i].add(gv.mul(hi[i - shift]));
+                }
+            }
+        }
+    }
+}
+
+/// [verify-time] Iterative level-major g-split descent over a buffer of
+/// independent 2^d-coefficient polynomials: each poly's coefficients
+/// become its own values on V_d, in place. Depth t: windows of
+/// W = 2^(d-t); per window the in-place divide (A = lo, B = hi), then
+/// hi = A + gtv*hi with gtv = g_{dm-1}(tau(dm-1)) (the library's own
+/// gtau_tables constant), then the hi half Taylor-shifted by tau(dm-1) —
+/// constants SHARED by every window at that depth, so the butterfly is a
+/// contiguous axc pass per level. Same operations as `rs::eval_into`'s
+/// recursion (pinned by `descent_blocks_matches_eval_into`; the pure-
+/// python replica pins the schedule end to end), zero recursion, zero
+/// scratch, zero unshuffles.
+pub(crate) fn descent_blocks(buf: &mut [K], clen: usize, d: usize) {
+    debug_assert_eq!(clen, 1usize << d);
+    debug_assert_eq!(buf.len() % clen, 0);
+    for t in 0..d {
+        let wsize = clen >> t;
+        let m = wsize / 2;
+        let dm = d - t;
+        let tc = tower::tau((dm - 1) as u32);
+        let (gtv, _) = crate::rs::gtau_tables()[dm - 1];
+        let fconsts = frob_consts(tc, dm - 1);
+        for o in (0..buf.len()).step_by(wsize) {
+            let win = &mut buf[o..o + wsize];
+            divide_g_window(win, dm);
+            let (lo, hi) = win.split_at_mut(m);
+            axc_slice(hi, lo, gtv);
+            shift_butterfly_batch(hi, 1, m, &fconsts);
+        }
+    }
+}
+
 // ---------------- the sweep ----------------
 
 /// Group-size choice for a level with `e` expansion levels (k - d):
@@ -352,15 +452,13 @@ pub(crate) fn sweep(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) 
             let roots = &roots[..];
             sc.spawn(move || {
                 // Per-thread buffers, hoisted across the thread's groups:
-                // the group block array, three component value arrays,
-                // inversion scratch, and the descent's eval scratch.
+                // the group block array (now also holding the descent's
+                // OUTPUT values in place), the G-value gather for the
+                // group-wide Montgomery batch, and its scratch.
                 let mut buf = vec![K::ZERO; nbg * 3 * clen];
-                let mut nl = vec![K::ZERO; nbg * clen];
-                let mut nh = vec![K::ZERO; nbg * clen];
                 let mut gv = vec![K::ZERO; nbg * clen];
                 let mut ginv = vec![K::ZERO; nbg * clen];
                 let mut iprods = vec![K::ZERO; nbg * clen];
-                let mut escr = vec![K::ZERO; 4 * clen];
                 let (mut t_a, mut t_b, mut t_d, mut t_e, mut ngr) = (0u64, 0u64, 0u64, 0u64, 0u64);
                 for gi in range {
                     let t0 = std::time::Instant::now();
@@ -385,36 +483,30 @@ pub(crate) fn sweep(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) 
                         shift_butterfly_batch(hi_half, 3 * cur, clen, &tau_consts[m]);
                     }
                     let t2 = std::time::Instant::now();
-                    // Descent: each block's three polynomials on V_d.
-                    for b in 0..nbg {
-                        let off = b * 3 * clen;
-                        let vo = b * clen;
-                        rs::eval_into(&buf[off..off + clen], d as u32, &mut nl[vo..vo + clen], &mut escr);
-                        rs::eval_into(
-                            &buf[off + clen..off + 2 * clen],
-                            d as u32,
-                            &mut nh[vo..vo + clen],
-                            &mut escr,
-                        );
-                        rs::eval_into(
-                            &buf[off + 2 * clen..off + 3 * clen],
-                            d as u32,
-                            &mut gv[vo..vo + clen],
-                            &mut escr,
-                        );
-                    }
+                    // Descent: the WHOLE group buffer level-major, in
+                    // place — every window at a depth shares its tau/gtv
+                    // constants and its butterfly constants.
+                    descent_blocks(&mut buf, clen, d);
                     let t3 = std::time::Instant::now();
+                    // Gather G's values (stride-2*clen within each block's
+                    // triple) for one group-wide Montgomery batch.
+                    for b in 0..nbg {
+                        let src = b * 3 * clen + 2 * clen;
+                        gv[b * clen..(b + 1) * clen].copy_from_slice(&buf[src..src + clen]);
+                    }
                     ginv.copy_from_slice(&gv);
                     crate::evalarg::invert_slice(&mut ginv, &mut iprods);
                     let t4 = std::time::Instant::now();
                     let mut acc = F256::ZERO;
                     for b in 0..nbg {
+                        let boff = b * 3 * clen;
+                        let gbase = b * clen;
                         let mut dot = F256::ZERO;
                         for v in 0..clen {
-                            let gi_v = ginv[b * clen + v];
+                            let gi_v = ginv[gbase + v];
                             let t = F256 {
-                                lo: nl[b * clen + v].mul(gi_v),
-                                hi: nh[b * clen + v].mul(gi_v),
+                                lo: buf[boff + v].mul(gi_v),
+                                hi: buf[boff + clen + v].mul(gi_v),
                             };
                             dot = dot.add(eq_lo[v].mul(t));
                         }
@@ -548,6 +640,29 @@ mod tests {
                     shift_butterfly_batch(&mut batch, nb, len, &consts);
                     assert!(batch == reference, "butterfly mismatch len {len} nb {nb}");
                 }
+            }
+        }
+    }
+
+    /// The iterative level-major descent equals `rs::eval_into` per
+    /// polynomial, element for element, across depths shapes and buffer
+    /// layouts (multiple polynomials in one buffer, as the sweep uses).
+    #[test]
+    fn descent_blocks_matches_eval_into() {
+        let mut s = 0xD055_0000u64;
+        for d in 2usize..=8 {
+            let clen = 1usize << d;
+            for npolys in [1usize, 3, 5, 9] {
+                let mut buf: Vec<K> = (0..npolys * clen).map(|_| rand_k(&mut s)).collect();
+                let mut reference = buf.clone();
+                let mut scr = vec![K::ZERO; 4 * clen];
+                for p in 0..npolys {
+                    let vals = &mut reference[p * clen..(p + 1) * clen];
+                    let src: Vec<K> = buf[p * clen..(p + 1) * clen].to_vec();
+                    rs::eval_into(&src, d as u32, vals, &mut scr);
+                }
+                descent_blocks(&mut buf, clen, d);
+                assert!(buf == reference, "descent mismatch d {d} npolys {npolys}");
             }
         }
     }

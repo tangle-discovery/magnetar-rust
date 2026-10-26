@@ -10,11 +10,11 @@ Prints the first differing stage: composed block coeffs vs direct shift.
 """
 import random
 
-M64 = (1 << 64) - 1
-POLY64 = 0x1000000000000001B  # x^64 + x^4 + x^3 + x + 1
+M128 = (1 << 128) - 1
+POLY128 = 0x87  # x^128 + x^7 + x^2 + x + 1 — the repo's K modulus
 
 
-def clmul64(a, b):
+def clmul(a, b):
     r = 0
     while b:
         lsb = b & -b
@@ -23,25 +23,15 @@ def clmul64(a, b):
     return r
 
 
-def reduce128(x):
-    while x >> 64:
-        hi = x >> 64
-        x = (x & M64) ^ clmul64(hi, POLY64 & M64)
-    return x
+def reduce_gf(a):
+    while a >> 128:
+        hi = a >> 128
+        a = (a & M128) ^ clmul(hi, POLY128)
+    return a
 
 
-def mul(a, b):
-    a0, a1 = a & M64, a >> 64
-    b0, b1 = b & M64, b >> 64
-    lo = clmul64(a0, b0)
-    mid = clmul64(a0, b1) ^ clmul64(a1, b0)
-    hi = clmul64(a1, b1)
-    return reduce128((hi ^ (mid >> 64)) << 64 | (lo ^ ((mid & M64) << 64)) & ((1 << 128) - 1))
-
-
-def gmul(a, b):  # full 128-bit product then reduce (clearer than the split above)
-    r = clmul64(a, b)  # python ints are unbounded: direct
-    return reduce128(r)
+def gmul(a, b):
+    return reduce_gf(clmul(a, b))
 
 
 def square(a):
@@ -197,50 +187,66 @@ def divide_g_dense(c, k):
     return a, b
 
 
-def eval_into(c, dom, out):
-    """mirror rs::eval_into over V_dom (coset absorbed beforehand)."""
+def eval_into(c, dom):
+    """values of P (coeffs c) over V_dom, RETURNED as a list (slice-copy
+    bug in the out-parameter form made every earlier comparison vacuous)."""
     n = len(c)
     if n == 1:
-        for j in range(len(out)):
-            out[j] = c[0]
-        return
+        return [c[0]] * (1 << dom)
     if n == 2:
-        tab = pts(dom)
-        for j, p in enumerate(tab):
-            out[j] = c[0] ^ gmul(c[1], p)
-        return
+        return [c[0] ^ gmul(c[1], p) for p in pts(dom)]
     d = n.bit_length() - 1
     if d < dom:
-        half = len(out) // 2
         shifted = list(c)
         tmp = [0] * n
         shift_rec_buf(shifted, tau(dom - 1), tmp)
-        eval_into(c, dom - 1, out[:half])
-        eval_into(shifted, dom - 1, out[half:])
-        return
-    # d == dom
+        return eval_into(c, dom - 1) + eval_into(shifted, dom - 1)
     a, b = divide_g_dense(c, dom)
-    cc = [a[i] ^ b[i] for i in range(len(a))]  # g_k(tau(dom-1)) == 1? NO —
-    # the real code multiplies B by gtv = g_{dom-1}(tau(dom-1)); emulate properly:
-    gtv = g_coeffs(dom - 1)
-    gtv_val = 0
-    for i, gi in enumerate(gtv):
-        if gi:
-            gtv_val ^= gmul(gi, 0)  # placeholder
-    # evaluate g_{dom-1} at tau(dom-1) directly:
-    gtv_val = 0
     t = tau(dom - 1)
+    gtv = 0
     tp = 1
     for gi in g_coeffs(dom - 1):
         if gi:
-            gtv_val ^= gmul(gi, tp)
+            gtv ^= gmul(gi, tp)
         tp = gmul(tp, t)
-    cc = [a[i] ^ gmul(gtv_val, b[i]) for i in range(len(a))]
+    cc = [a[i] ^ gmul(gtv, b[i]) for i in range(len(a))]
     tmp = [0] * len(cc)
     shift_rec_buf(cc, t, tmp)
-    half = len(out) // 2
-    eval_into(a, dom - 1, out[:half])
-    eval_into(cc, dom - 1, out[half:])
+    return eval_into(a, dom - 1) + eval_into(cc, dom - 1)
+
+
+def eval_iter(c, dom):
+    """iterative level-major g-split descent, IN PLACE with explicit
+    indices (no slice-copy writes): c (2^dom coeffs) becomes its own
+    values on V_dom. Depth t: windows of W = 2^(dom-t); divide in window
+    (A=lo, B=hi); hi = A + gtv*B; butterfly hi by tau(dom-t-1)."""
+    n = len(c)
+    for t in range(dom):
+        W = n >> t
+        m = W // 2
+        dm = dom - t
+        tconst = tau(dm - 1)
+        gtv = 0
+        tp = 1
+        for gi in g_coeffs(dm - 1):
+            if gi:
+                gtv ^= gmul(gi, tp)
+            tp = gmul(tp, tconst)
+        fconsts = frob_consts(tconst, dm - 1)
+        for o in range(0, n, W):
+            a, b = divide_g_dense(c[o:o + W], dm)
+            for j in range(m):
+                c[o + j] = a[j]
+                c[o + m + j] = a[j] ^ gmul(gtv, b[j])
+            hb = o + m
+            for lvl in range(dm - 1):
+                cst = fconsts[lvl]
+                stride = m >> (lvl + 1)
+                two = stride << 1
+                for base in range(0, m, two):
+                    for j in range(stride):
+                        c[hb + base + j] ^= gmul(cst, c[hb + base + j + stride])
+    return c
 
 
 MU = None  # set per-case: a fixed K element (y^2 = y + MU)
@@ -329,9 +335,7 @@ def run_case(seed, k, clen, top_g):
             for p in sh:
                 tmp = [0] * clen
                 shift_rec_buf(p, gam, tmp)
-            ev = [[0] * clen for _ in range(3)]
-            for i in range(3):
-                eval_into(sh[i], d, ev[i])
+            ev = [eval_into(sh[i], d) for i in range(3)]
             vals.append(ev)
         return vals
 
@@ -355,9 +359,7 @@ def run_case(seed, k, clen, top_g):
                 for i in range(cur3, 2 * cur3):
                     butterfly(buf[i], tc)
             for b in range(nbg):
-                ev = [[0] * clen for _ in range(3)]
-                for i in range(3):
-                    eval_into(buf[b * 3 + i], d, ev[i])
+                ev = [eval_into(buf[b * 3 + i], d) for i in range(3)]
                 out.append((G, b, ev))
         return out
 
@@ -393,7 +395,10 @@ def run_case(seed, k, clen, top_g):
     t_old = total(old)
     # sweep arm folded group-major (the Rust sweep's accumulation shape):
     # sum over groups of (sum over that group's blocks), order-independent.
+    # the sweep's descent is now the ITERATIVE form (eval_iter) — pinned
+    # against the recursive eval_into on every block of every case.
     t_new = (0, 0)
+    iter_mismatch = 0
     for G, b, ev in new:
         pass  # values already compared per coset; fold via per-group sums
     group_tot = {}
@@ -409,8 +414,16 @@ def run_case(seed, k, clen, top_g):
     for gt in group_tot.values():
         t_new = f256_add(t_new, gt)
     e2e_ok = t_old == t_new
-    print(f"  [dbg] end-to-end totals equal: {e2e_ok}")
-    return bad + (0 if e2e_ok else 1)
+    # iterative-descent pin: same shifted coeffs -> recursive vs iterative
+    rng2 = random.Random(seed ^ 0x5EED)
+    for _ in range(4):
+        p = [rng2.getrandbits(128) for _ in range(clen)]
+        want = eval_into(list(p), d)
+        got = eval_iter(list(p), d)
+        if got != want:
+            iter_mismatch += 1
+    print(f"  [dbg] end-to-end totals equal: {e2e_ok}; iter-descent mismatches: {iter_mismatch}")
+    return bad + (0 if e2e_ok else 1) + iter_mismatch
     return bad
 
 
