@@ -39,11 +39,17 @@ if MAGNETAR_RSS=1 MAGNETAR_MOSAIC_DEBUG=1 "$BIN/magnetar-prove" \
     --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.json" \
     >"$LOGS/prove12.log" 2>&1; then ok "prove e12"; else
   bad "prove e12: $(tail -c 300 "$LOGS/prove12.log")"; exit 1; fi
-# GEOMETRY PINS (the instrument, verified against the binary):
-grep -q '\[c3-geom\] log_t=12 w_vars=4096 ' "$LOGS/prove12.log" \
-  && ok "w_vars=4096 (was 8192)" || bad "w_vars pin: $(grep c3-geom "$LOGS/prove12.log" | head -1)"
-grep -qo 'GDBG geom l=25 comps=[0-9]*' "$LOGS/prove12.log" \
-  && ok "mosaic l=25 = log_t+13 (was log_t+14)" || bad "mosaic l pin: $(grep 'GDBG geom' "$LOGS/prove12.log" | head -1)"
+# GEOMETRY PINS (the instrument, verified against the binary; log_t is
+# whatever the guest halts at — parse it, then assert the DIET#1 deltas):
+gline=$(grep '\[c3-geom\]' "$LOGS/prove12.log" | head -1)
+gt=$(printf '%s' "$gline" | sed -n 's/.*log_t=\([0-9]*\).*/\1/p')
+gw=$(printf '%s' "$gline" | sed -n 's/.*w_vars=\([0-9]*\).*/\1/p')
+[ "$gw" = "4096" ] && ok "w_vars=4096 (was 8192) at log_t=$gt" \
+  || bad "w_vars pin: $gline"
+gl=$(grep -o 'GDBG geom l=[0-9]*' "$LOGS/prove12.log" | head -1 | cut -d= -f2)
+exp_l=$((gt + 13))
+[ "$gl" = "$exp_l" ] && ok "mosaic l=$gl = log_t+13 (was log_t+14)" \
+  || bad "mosaic l pin: l=$gl want log_t+13=$exp_l"
 # preprocess + verify roundtrip (vk moved by design; fresh vk):
 if "$BIN/magnetar-preprocess" --program "$ROOT/guests/committed/fibonacci.elf" \
     --vk "$WORK/vk.bin" >"$LOGS/prep12.log" 2>&1; then ok "preprocess"; else
