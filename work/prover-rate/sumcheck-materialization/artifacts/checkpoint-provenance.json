@@ -1,0 +1,135 @@
+{
+  "status": "CHECKED_CRATE_REPAIR_INCOMPLETE_GLOBAL_INTEGRATION",
+  "timestamp_utc": "2026-10-27T22:59:35.400764+00:00",
+  "code_commit": "ad8479d8f11dcc95c54ca3ff83721112086f9d63",
+  "branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-40655bbbe4bb",
+  "base_commit": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "production_baseline": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "source_sha256": {
+    "crates/mspartan/src/lib.rs": "134664e3e0d1ab026b94a57ed9c9d79d0b1f6216795a4bd450d3f3d58c4d4308",
+    "crates/mspartan/src/r1cs.rs": "ccc07ef4acf05d08fde4c28d2931817bd1c545476247a7b5ce16dda49e516b13",
+    "crates/mspartan/src/simd.rs": "7e9c5c2db9ea44c2e6b1f814e2a4b87e3081909ff4b9f18670d86e8b8c7b9f1e",
+    "crates/mspartan/src/virtual.rs": "b0f13831a0f365f6ebf1f0050fb382b38906d7ee93bae017556c21d0c17bd3b3",
+    "crates/mspartan/tests/commit_stub.rs": "9f2bdc370f8e706a0cfeb2aedc88da316457f04c3427ee5817ba7937fefa77f4",
+    "crates/mspartan/tests/fs_binding.rs": "d2236f29bbfdb431726603610bd080dde6ee9b75483a66033462c6f83b04dbeb",
+    "crates/mspartan/tests/integration.rs": "ee3f2f3bf19a40b9ebe839a4f289fa01515f988bac78a7ed5ed60d8d524f0eac",
+    "crates/msumcheck/examples/bench.rs": "847275fa81ca312f7da70c2bbae2aa89f8637f80970c806ac8070ba0e5d8a6c5",
+    "crates/msumcheck/src/compact.rs": "22a3552ff5b4d223bba608b36967eb68104603dd76ec580de5b2e564c72e3bcd",
+    "crates/msumcheck/src/lib.rs": "f785e635c0dfa406ad66357cc18bdaded839bb09163566591f7ef4128ec56827",
+    "crates/msumcheck/tests/fs_binding.rs": "fe9c5ecf86b73c26b238f95f94d210e7924856569a9060d0a956966f5e6968a4",
+    "work/prover-rate/sumcheck-materialization/cli_probe.py": "1c9e2fbe46c045f2cfabb7658e59bc6ba885bb9d2cba886c6690536e12eb1446",
+    "work/prover-rate/sumcheck-materialization/mutation_checks.py": "9a3379aee87df1107a7419aec898876649fe8d044c501fcced5ea2741abb4697",
+    "work/prover-rate/sumcheck-materialization/parent-adapter-proposal.patch": "5c143789d393c6c3a1341ca46ba665407368174cf06eb4f0ea1b43c8c183f5ed"
+  },
+  "base_source_sha256": {
+    "crates/mspartan/src/lib.rs": "ecfc7b69b1a3117b38f250239006fbf448a4dcd903a3486e17f383ced9109007",
+    "crates/mspartan/src/r1cs.rs": "4b73321431b02024a37be2eca0047fc2d9461cd358a70fb896c1e81de2d07dd4",
+    "crates/mspartan/src/simd.rs": "ebbdf385442c387dc2e12026fd32da680d8f908f72ff86cb0edba7c2ff7d579b",
+    "crates/mspartan/src/virtual.rs": "f06668423a8fd6151954e1389d6c4c8a523cc4b7d395d57595f10813d8c49b33",
+    "crates/mspartan/tests/commit_stub.rs": "766892c91b7c5a6fdc42e0d482adc4310c8835f3d682045829df751ebd597da8",
+    "crates/mspartan/tests/integration.rs": "81fb5d4a7e55a209fe6b144101b25a1c7deecb20f14312d08dec3dd33a992ef1",
+    "crates/msumcheck/examples/bench.rs": "873dce24811b9af49d92c94b42c4f15930d253da720c3357508be0d5cf60151c",
+    "crates/msumcheck/src/compact.rs": "040509a2fea7bfe2564a553e9d1d951e1448d52169d612f406a9e5b716615566",
+    "crates/msumcheck/src/lib.rs": "181c183ef131291ce7fcf978ae6352b4ce6d8c6efcc7912c36775ee2e6d381c4"
+  },
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "build_environment": {
+    "PATH": "/home/agent/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "CARGO_HOME": "/home/agent/.cargo",
+    "RUSTUP_HOME": "/home/agent/.rustup",
+    "RUSTC_WRAPPER": "UNSET"
+  },
+  "release_profile": {
+    "opt_level": 3,
+    "lto": "thin",
+    "codegen_units": 4,
+    "panic": "abort"
+  },
+  "baseline": {
+    "binary_hashes": {
+      "guests/bin/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "guests/bin/stream-copy.elf": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "work/prover-rate/sumcheck-materialization/artifacts/baseline-cli/seed.bin": "e62806fa58ad57eac574a7bd68af356dadc7f2a416a1eaa9d95bdce1250b6616",
+      "work/prover-rate/sumcheck-materialization/artifacts/baseline-cli/proof.bin": "23940e724beb36328b05c5ef701e5ae62702ebc53e265c14a8940ac3f467f67c",
+      "work/prover-rate/sumcheck-materialization/artifacts/baseline-cli/vk.bin": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392",
+      "work/prover-rate/sumcheck-materialization/artifacts/baseline-cli/public.json": "853ce5e02d2c5d7580c472d1d76b86ca2aca504d84715b86f8f9e3f9b5f9981b",
+      "target/release/magnetar-preprocess": "593cccb8132bbc723ce20c545b5b7429ef3eecc89ad4e81c6a4fb7980f9ce7a5",
+      "target/release/magnetar-prove": "ccd2721ff56cf63924051fece3052f575cfba043ca46e9a389d2290bd42c970b",
+      "target/release/magnetar-verify": "2753f037e70a622a1b03fbae6798e20510c235fc247c06137a22961ec4abb3da",
+      "target/release/rvrun": "93b6924cd1bcf6fa3e7509148491eaa441ffb8bf330e8996ed20ab4432810a7f"
+    },
+    "seed_hex": "27a7e4e00e9469b943a34688b1a98b6fd4dae10ba0aa9e3104695afd36d2d0dc",
+    "proof_bytes": 494376,
+    "header": {
+      "magic": "MAGP",
+      "version": 1,
+      "log_t": 8,
+      "padded_T": 256,
+      "retired": 143
+    },
+    "virtual_rows": "UNKNOWN: not independently counted in this checkpoint",
+    "probe_count": 9,
+    "adversarial_rejections": 5,
+    "reference_retired": 143,
+    "reference_output": "e1f5792c2507bba1"
+  },
+  "tests": {
+    "own_crates_passed": 70,
+    "baseline_security_scenarios": {
+      "passed": 1,
+      "failed": 2
+    },
+    "mutations_rejected": 3,
+    "workspace_build": "FAIL: three parent-owned ChallengeSource adapters lack required method",
+    "selfcheck": {
+      "PASS": 13,
+      "FAIL": 1,
+      "SKIP": 0,
+      "binary_scope": "stale preserved incumbent after build failure; NOT repaired CLI acceptance"
+    }
+  },
+  "performance": {
+    "actual_2p20": "UNKNOWN: reassigned to prerequisite FS correctness repair",
+    "actual_2p22": "UNKNOWN",
+    "speedup": "NONE CLAIMED",
+    "matched_independent_remeasurement": "NOT DONE",
+    "actual_dollar_cost": "UNKNOWN"
+  },
+  "open_gates": [
+    "mprove bridge/terminal absorption and public round count",
+    "global transcript/proof version migration",
+    "pre-challenge cm_G and common replay prefix",
+    "actual-field composed >=120-bit certificate",
+    "ABI/reference/full SOLVED gate",
+    "c309bb08b9af OPEN"
+  ],
+  "transport_errors": [
+    {
+      "tool": "read_journal",
+      "error": "Transport send error: unexpected server response: HTTP 404"
+    },
+    {
+      "tool": "knowledge_read",
+      "error": "Transport send error: unexpected server response: HTTP 404"
+    },
+    {
+      "tool": "knowledge_record",
+      "error": "Transport send error: unexpected server response: HTTP 404"
+    },
+    {
+      "tool": "knowledge_search",
+      "error": "Transport send error: unexpected server response: HTTP 404"
+    },
+    {
+      "tool": "report_blocked",
+      "error": "Transport send error: unexpected server response: HTTP 404"
+    }
+  ]
+}

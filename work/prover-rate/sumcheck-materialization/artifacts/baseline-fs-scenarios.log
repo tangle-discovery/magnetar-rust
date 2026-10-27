@@ -1,0 +1,67 @@
+   Compiling typenum v1.20.1
+   Compiling mfield v0.1.0 (/home/agent/repo/crates/mfield)
+   Compiling cpufeatures v0.3.0
+   Compiling cfg-if v1.0.5
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:162:22
+    |
+162 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+   Compiling mpoly v0.1.0 (/home/agent/repo/crates/mpoly)
+warning: `mfield` (lib) generated 2 warnings
+   Compiling hybrid-array v0.4.15
+   Compiling block-buffer v0.12.0
+   Compiling crypto-common v0.2.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling mhash v0.1.0 (/home/agent/repo/crates/mhash)
+   Compiling msumcheck v0.1.0 (/home/agent/repo/crates/msumcheck)
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1325:24
+     |
+1325 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: `msumcheck` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 7.41s
+     Running tests/fs_binding.rs (target/release/deps/fs_binding-f3475ef3eb750e12)
+
+running 3 tests
+test challenge_known_before_message_forgery_rejected ... FAILED
+test constant_coefficient_binds_even_when_boolean_sum_is_unchanged ... FAILED
+test honest_dense_compact_and_verifier_transcripts_agree ... ok
+
+failures:
+
+---- challenge_known_before_message_forgery_rejected stdout ----
+
+thread 'challenge_known_before_message_forgery_rejected' panicked at crates/msumcheck/tests/fs_binding.rs:17:5:
+assertion failed: verify(F256::ONE, &forged, 1, F256::ZERO, &mut verifier, DOMAIN).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- constant_coefficient_binds_even_when_boolean_sum_is_unchanged stdout ----
+
+thread 'constant_coefficient_binds_even_when_boolean_sum_is_unchanged' panicked at crates/msumcheck/tests/fs_binding.rs:30:5:
+assertion `left != right` failed: round sum alone does not bind the constant coefficient
+  left: F256(0x733ace0fabf622a0bc49df4928b52f61, 0x573f013135476e95baac6eca8cc2c8db)
+ right: F256(0x733ace0fabf622a0bc49df4928b52f61, 0x573f013135476e95baac6eca8cc2c8db)
+
+
+failures:
+    challenge_known_before_message_forgery_rejected
+    constant_coefficient_binds_even_when_boolean_sum_is_unchanged
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p msumcheck --test fs_binding`

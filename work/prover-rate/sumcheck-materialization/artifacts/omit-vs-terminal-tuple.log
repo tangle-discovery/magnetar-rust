@@ -1,0 +1,110 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:162:22
+    |
+162 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+   Compiling msumcheck v0.1.0 (/home/agent/repo/crates/msumcheck)
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1325:24
+     |
+1325 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+   Compiling mspartan v0.1.0 (/home/agent/repo/crates/mspartan)
+warning: unused import: `mle_eval256`
+  --> crates/mspartan/src/simd.rs:12:68
+   |
+12 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
+   |                                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mspartan/src/sparse_outer.rs:686:33
+    |
+686 | ...                   let mut lin_bit = |k: usize, r: usize, u: usize| -> u8 {
+    |                           ----^^^^^^^
+    |                           |
+    |                           help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mspartan/src/sparse_outer.rs:813:29
+    |
+813 |                         let mut accum = |block: usize, row: &mut [F256]| {
+    |                             ----^^^^^
+    |                             |
+    |                             help: remove this `mut`
+
+warning: unused variable: `terminals`
+   --> crates/mspartan/src/virtual.rs:227:9
+    |
+227 |     let terminals: Vec<F256> = v.iter().flatten().copied().collect();
+    |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_terminals`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `terminals`
+   --> crates/mspartan/src/virtual.rs:456:9
+    |
+456 |     let terminals: Vec<F256> = proof.v.iter().flatten().copied().collect();
+    |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_terminals`
+
+warning: function `fold_instances` is never used
+  --> crates/mspartan/src/simd.rs:47:15
+   |
+47 | pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
+   |               ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: methods `block_insts` and `materialize_w` are never used
+   --> crates/mspartan/src/zbits.rs:238:19
+    |
+203 | impl<'a> ZLazy<'a> {
+    | ------------------ methods in this implementation
+...
+238 |     pub(crate) fn block_insts(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+291 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
+    |                   ^^^^^^^^^^^^^
+
+warning: `msumcheck` (lib) generated 1 warning
+warning: `mspartan` (lib) generated 7 warnings (run `cargo fix --lib -p mspartan` to apply 3 suggestions)
+    Finished `release` profile [optimized] target(s) in 5.14s
+     Running tests/fs_binding.rs (target/release/deps/fs_binding-ec49d07cfea3c4e4)
+
+running 1 test
+test every_vs_message_precedes_its_coin_and_full_terminal_tuple_precedes_alpha ... FAILED
+
+failures:
+
+---- every_vs_message_precedes_its_coin_and_full_terminal_tuple_precedes_alpha stdout ----
+
+thread 'every_vs_message_precedes_its_coin_and_full_terminal_tuple_precedes_alpha' panicked at crates/mspartan/tests/fs_binding.rs:108:9:
+assertion `left == right` failed
+  left: [Coin(5439489, F256(0x3232db892fc9b87a6a238a1291609501, 0xffc8da7949808086c89d32dedd550333)), Coin(5439489, F256(0x32893e92245bf44ab9c3fc95c13f56a2, 0x2f1df7dd65d939b8e54cc8c977a56e14)), Coin(5439490, F256(0x4d8bcf4e23de209e11feef67664538c9, 0x950c5b13e2be362007b4379633579750)), Coin(5439490, F256(0x862703e0d0412631334dda2c2f2b8792, 0x11c5588025dcca3b0a5e6b4a56d986db)), Message(5439492, [F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000)]), Message(5439493, [F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000)]), Coin(5439492, F256(0xfc4899554f1855d79b4fe6bf58afa18d, 0xc5cce802184a06c66f52196b4979a970)), Coin(5439493, F256(0x5928564f054258638f7378f31c655a58, 0x9af080952b454eac08887edfa2889dc5)), Message(5439492, [F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0xa21c391b11ebbd643fcedd8dda6ed542, 0xe07b48ce801fc43e677209c295480e00), F256(0x6c667bc7713a50c9cea2b12013a1e1cf, 0xda7f7ab5d1d5427ec0bd22770164a443), F256(0xce7a42dc60d1edadf16c6cadc9cf348d, 0x3a04327b51ca8640a7cf2bb5942caa43)]), Message(5439493, [F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0xb5ba936dcb7db09c430b127516f068be, 0xe7b8f79bf0465bba02337d4315691ba1), F256(0xa1190a6cede1c861dd8685e16cd00a2e, 0xe8442c1d39bd23360d0f340a84b61134), F256(0x14a39901269c78fd9e8d97947a206290, 0x0ffcdb86c9fb788c0f3c494991df0a95)]), Coin(5439492, F256(0x1cb113b27c7cf2f77fa34b7df96e2903, 0x339c9ff6d1a300c005cf5f3cce9c7c68)), Coin(5439493, F256(0x4b2ca989e9791b2ab5cb342b09889b55, 0xc8f003161ec0f4f71fb943c49f3e133f)), Coin(5439494, F256(0x0dd944eadfb0fc1fa8631b4076b87db1, 0x2a5e81d16a3c0ea8aa12c6f7c9a8f541)), Coin(5439494, F256(0x5b54cb28a5e06331c9d7b0cf211628fd, 0x4f76a3d8e7577cde63ff11fbef2763be)), Coin(5439494, F256(0x71a9585c3321a308ff3c4df559bdc058, 0xb2993a7bf43005d143295bbc9ab7eaac)), Coin(5439494, F256(0xf823290a439ec6642d273d831d748ccd, 0x5059eed72bc7b349b86a61acb5801538)), Coin(5439494, F256(0xe57ada264200c3af7ea4f41fc97f5b78, 0xf92c5283f4c4cc925942708c4427dcb6)), Coin(5439494, F256(0xc0d4e22248a96b7519a364c7bc0b7061, 0xa5ab11bba7be1cdb8cba77627b7d21c0)), Message(5439495, [F256(0xa591aef69f81b725ec0e94a64a171db7, 0x1285651831493d1e3a8a6df24c4fe1b1), F256(0x816e3c834aa87ff45df962dec1bc9022, 0xf68194e0982a0c51f406b2ca82f0a230), F256(0xeae579d59b1271862781afd76bffe59d, 0x5a5eaa6deba79a314523ed7a37276cef)]), Coin(5439495, F256(0xddcb24fd23ab482c3e87c2f0c3968f98, 0x712acc017c53f1d08ea4dbcb5a1172d6)), Message(5439495, [F256(0x8fea33751a04165cb4cba4e714fafc85, 0x2e5600fcaee127a3145c541ce8d9a20e), F256(0x28bcd8ba3cb6e699c84bae3adbf5daf9, 0x42e7f72550ab92bca36ebd431b6867a3), F256(0x24cb72e1006b53234bce0962e5a48e23, 0xa7047b47954432f174943ef9907f6c68)]), Coin(5439495, F256(0x475916fb1c3cb44e4e15549963929595, 0x1ec2525c5442d1df93c52dddb1fb1f94)), Message(5439495, [F256(0x475916fb1c3cb44e4e15549963929594, 0x1ec2525c5442d1df93c52dddb1fb1f94)]), Message(5439495, [F256(0x00000000000000000000000000000001, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000)])]
+ right: [Coin(5439489, F256(0x3232db892fc9b87a6a238a1291609501, 0xffc8da7949808086c89d32dedd550333)), Coin(5439489, F256(0x32893e92245bf44ab9c3fc95c13f56a2, 0x2f1df7dd65d939b8e54cc8c977a56e14)), Coin(5439490, F256(0x4d8bcf4e23de209e11feef67664538c9, 0x950c5b13e2be362007b4379633579750)), Coin(5439490, F256(0x862703e0d0412631334dda2c2f2b8792, 0x11c5588025dcca3b0a5e6b4a56d986db)), Message(5439492, [F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000)]), Message(5439493, [F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000)]), Coin(5439492, F256(0xfc4899554f1855d79b4fe6bf58afa18d, 0xc5cce802184a06c66f52196b4979a970)), Coin(5439493, F256(0x5928564f054258638f7378f31c655a58, 0x9af080952b454eac08887edfa2889dc5)), Message(5439492, [F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0xa21c391b11ebbd643fcedd8dda6ed542, 0xe07b48ce801fc43e677209c295480e00), F256(0x6c667bc7713a50c9cea2b12013a1e1cf, 0xda7f7ab5d1d5427ec0bd22770164a443), F256(0xce7a42dc60d1edadf16c6cadc9cf348d, 0x3a04327b51ca8640a7cf2bb5942caa43)]), Message(5439493, [F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000), F256(0xb5ba936dcb7db09c430b127516f068be, 0xe7b8f79bf0465bba02337d4315691ba1), F256(0xa1190a6cede1c861dd8685e16cd00a2e, 0xe8442c1d39bd23360d0f340a84b61134), F256(0x14a39901269c78fd9e8d97947a206290, 0x0ffcdb86c9fb788c0f3c494991df0a95)]), Coin(5439492, F256(0x1cb113b27c7cf2f77fa34b7df96e2903, 0x339c9ff6d1a300c005cf5f3cce9c7c68)), Coin(5439493, F256(0x4b2ca989e9791b2ab5cb342b09889b55, 0xc8f003161ec0f4f71fb943c49f3e133f)), Message(5439494, [F256(0x1cb113b27c7cf2f77fa34b7df96e2902, 0x339c9ff6d1a300c005cf5f3cce9c7c68), F256(0x1cb113b27c7cf2f77fa34b7df96e2902, 0x339c9ff6d1a300c005cf5f3cce9c7c68), F256(0x1cb113b27c7cf2f77fa34b7df96e2902, 0x339c9ff6d1a300c005cf5f3cce9c7c68), F256(0x4b2ca989e9791b2ab5cb342b09889b54, 0xc8f003161ec0f4f71fb943c49f3e133f), F256(0x4b2ca989e9791b2ab5cb342b09889b54, 0xc8f003161ec0f4f71fb943c49f3e133f), F256(0x4b2ca989e9791b2ab5cb342b09889b54, 0xc8f003161ec0f4f71fb943c49f3e133f)]), Coin(5439494, F256(0x75614386b4352d5d355d7c7bf418e702, 0x4149027c3b1cf15d2a06e11149286527)), Coin(5439494, F256(0xc565d17e44ec86d8ee330007550aef0c, 0x7bbc5ad32c037027b7c80f43d9f95706)), Coin(5439494, F256(0xef482b282929ea3b589e8f3421ccba91, 0x7dee8c18d8e7f1a8bdeae4aff1d3c641)), Coin(5439494, F256(0x5dfa4d2895bde54d3366a0053a8653d4, 0x8e0bdcfa955fd176acd0e27d50e73dd4)), Coin(5439494, F256(0xeee905a22ec74e71700588b035c72845, 0x892e992fd6634ed428cf6618ee8af456)), Coin(5439494, F256(0x67a93a797160fe3d3dfbbaf0b226fe8a, 0x1fe62038fc989f98411bb15988f2615b)), Message(5439495, [F256(0xa591aef69f81b725ec0e94a64a171db7, 0x1285651831493d1e3a8a6df24c4fe1b1), F256(0x816e3c834aa87ff45df962dec1bc9022, 0xf68194e0982a0c51f406b2ca82f0a230), F256(0xeae579d59b1271862781afd76bffe59d, 0x5a5eaa6deba79a314523ed7a37276cef)]), Coin(5439495, F256(0x685c9dc16cb4c0cceb02aa49bad7f434, 0xee0739e906af0c28daa8c55405ea6430)), Message(5439495, [F256(0x8fea33751a04165cb4cba4e714fafc85, 0x2e5600fcaee127a3145c541ce8d9a20e), F256(0x28bcd8ba3cb6e699c84bae3adbf5daf9, 0x42e7f72550ab92bca36ebd431b6867a3), F256(0x24cb72e1006b53234bce0962e5a48e23, 0xa7047b47954432f174943ef9907f6c68)]), Coin(5439495, F256(0x7f4f88dfaa9ffa23ec3b9f76c07df7df, 0xb1081e33df043cb9c78e73acefe4c9d1)), Message(5439495, [F256(0x475916fb1c3cb44e4e15549963929594, 0x1ec2525c5442d1df93c52dddb1fb1f94)]), Message(5439495, [F256(0x00000000000000000000000000000001, 0x00000000000000000000000000000000), F256(0x00000000000000000000000000000000, 0x00000000000000000000000000000000)])]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    every_vs_message_precedes_its_coin_and_full_terminal_tuple_precedes_alpha
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p mspartan --test fs_binding`

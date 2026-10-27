@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "target/release/rvrun",
+    "guests/bin/fibonacci.elf",
+    "27a7e4e00e9469b943a34688b1a98b6fd4dae10ba0aa9e3104695afd36d2d0dc",
+    "--cycles",
+    "4096"
+  ],
+  "exit": 0
+}

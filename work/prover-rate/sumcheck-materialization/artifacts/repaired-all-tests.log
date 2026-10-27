@@ -1,0 +1,227 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:162:22
+    |
+162 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1325:24
+     |
+1325 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `lt`
+    --> crates/msumcheck/src/compact.rs:1794:17
+     |
+1794 |             let lt = 9usize;
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_lt`
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:1878:54
+     |
+1878 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:1967:50
+     |
+1967 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: unused variable: `solo`
+    --> crates/msumcheck/src/compact.rs:2240:13
+     |
+2240 |         let solo = solo.expect("fixture must need at least one pair");
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_solo`
+
+warning: unused variable: `u_of`
+    --> crates/msumcheck/src/compact.rs:2369:13
+     |
+2369 |         let u_of = |e: usize| (e >> ju) & (t - 1);
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_u_of`
+
+warning: unused variable: `j_of`
+    --> crates/msumcheck/src/compact.rs:2370:13
+     |
+2370 |         let j_of = |e: usize| (e >> jq) & 7;
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_j_of`
+
+warning: unused variable: `l_of`
+    --> crates/msumcheck/src/compact.rs:2371:13
+     |
+2371 |         let l_of = |e: usize| (e >> jl) & 15;
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_l_of`
+
+warning: unused variable: `q_of`
+    --> crates/msumcheck/src/compact.rs:2372:13
+     |
+2372 |         let q_of = |e: usize| e & ((1usize << lq) - 1);
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_q_of`
+
+warning: unreachable pattern
+    --> crates/msumcheck/src/compact.rs:2881:25
+     |
+2881 |                         _ => unreachable!(),
+     |                         ^ no value can reach this
+     |
+note: multiple earlier patterns match some of the same values
+    --> crates/msumcheck/src/compact.rs:2881:25
+     |
+2862 |                         crate::compact::ref_engine::RefFactor::Tab { src, pos } => super::tests::expand(
+     |                         ------------------------------------------------------- matches some of the same values
+...
+2867 |                         crate::compact::ref_engine::RefFactor::Eq { pt, pos, .. } => super::tests::expand(
+     |                         --------------------------------------------------------- matches some of the same values
+...
+2881 |                         _ => unreachable!(),
+     |                         ^ collectively making this unreachable
+     = note: `#[warn(unreachable_patterns)]` on by default
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:2871:46
+     |
+2871 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: `msumcheck` (lib) generated 1 warning
+warning: `msumcheck` (lib test) generated 11 warnings (1 duplicate)
+warning: unused import: `mle_eval256`
+  --> crates/mspartan/src/simd.rs:12:68
+   |
+12 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
+   |                                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mspartan/src/sparse_outer.rs:686:33
+    |
+686 | ...                   let mut lin_bit = |k: usize, r: usize, u: usize| -> u8 {
+    |                           ----^^^^^^^
+    |                           |
+    |                           help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mspartan/src/sparse_outer.rs:813:29
+    |
+813 |                         let mut accum = |block: usize, row: &mut [F256]| {
+    |                             ----^^^^^
+    |                             |
+    |                             help: remove this `mut`
+
+warning: function `fold_instances` is never used
+  --> crates/mspartan/src/simd.rs:47:15
+   |
+47 | pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
+   |               ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: methods `block_insts` and `materialize_w` are never used
+   --> crates/mspartan/src/zbits.rs:238:19
+    |
+203 | impl<'a> ZLazy<'a> {
+    | ------------------ methods in this implementation
+...
+238 |     pub(crate) fn block_insts(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+291 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
+    |                   ^^^^^^^^^^^^^
+
+warning: unused import: `Mat`
+    --> crates/mspartan/src/sparse_outer.rs:1129:23
+     |
+1129 |     use crate::r1cs::{Mat, SparseMat};
+     |                       ^^^
+     |
+     = note: `#[warn(unused_imports)]` on by default
+
+warning: `mspartan` (lib) generated 5 warnings (run `cargo fix --lib -p mspartan` to apply 3 suggestions)
+warning: `mspartan` (lib test) generated 4 warnings (3 duplicates) (run `cargo fix --lib -p mspartan --tests` to apply 1 suggestion)
+   Compiling mspartan v0.1.0 (/home/agent/repo/crates/mspartan)
+error[E0368]: binary assignment operation `+=` cannot be applied to type `F256`
+   --> crates/mspartan/tests/fs_binding.rs:116:17
+    |
+116 |                 bad.outer[t][r][0] += F256::ONE;
+    |                 ------------------^^^^^^^^^^^^^
+    |                 |
+    |                 cannot use `+=` on type `F256`
+    |
+note: the foreign item type `F256` doesn't implement `AddAssign`
+   --> /home/agent/repo/crates/mfield/src/tower256.rs:22:1
+    |
+ 22 | pub struct F256 {
+    | ^^^^^^^^^^^^^^^ not implement `AddAssign`
+
+error[E0368]: binary assignment operation `+=` cannot be applied to type `F256`
+   --> crates/mspartan/tests/fs_binding.rs:122:13
+    |
+122 |             bad.v[t][0] += F256::ONE;
+    |             -----------^^^^^^^^^^^^^
+    |             |
+    |             cannot use `+=` on type `F256`
+    |
+note: the foreign item type `F256` doesn't implement `AddAssign`
+   --> /home/agent/repo/crates/mfield/src/tower256.rs:22:1
+    |
+ 22 | pub struct F256 {
+    | ^^^^^^^^^^^^^^^ not implement `AddAssign`
+
+error[E0368]: binary assignment operation `+=` cannot be applied to type `F256`
+   --> crates/mspartan/tests/fs_binding.rs:123:13
+    |
+123 |             bad.v[t][2] += bad.v[t][1];
+    |             -----------^^^^^^^^^^^^^^^
+    |             |
+    |             cannot use `+=` on type `F256`
+    |
+note: the foreign item type `F256` doesn't implement `AddAssign`
+   --> /home/agent/repo/crates/mfield/src/tower256.rs:22:1
+    |
+ 22 | pub struct F256 {
+    | ^^^^^^^^^^^^^^^ not implement `AddAssign`
+
+error[E0368]: binary assignment operation `+=` cannot be applied to type `F256`
+   --> crates/mspartan/tests/fs_binding.rs:128:13
+    |
+128 |             bad.inner[r][0] += F256::ONE;
+    |             ---------------^^^^^^^^^^^^^
+    |             |
+    |             cannot use `+=` on type `F256`
+    |
+note: the foreign item type `F256` doesn't implement `AddAssign`
+   --> /home/agent/repo/crates/mfield/src/tower256.rs:22:1
+    |
+ 22 | pub struct F256 {
+    | ^^^^^^^^^^^^^^^ not implement `AddAssign`
+
+error[E0368]: binary assignment operation `+=` cannot be applied to type `F256`
+   --> crates/mspartan/tests/fs_binding.rs:143:9
+    |
+143 |         changed[i] += F256::ONE;
+    |         ----------^^^^^^^^^^^^^
+    |         |
+    |         cannot use `+=` on type `F256`
+    |
+note: the foreign item type `F256` doesn't implement `AddAssign`
+   --> /home/agent/repo/crates/mfield/src/tower256.rs:22:1
+    |
+ 22 | pub struct F256 {
+    | ^^^^^^^^^^^^^^^ not implement `AddAssign`
+
+For more information about this error, try `rustc --explain E0368`.
+error: could not compile `mspartan` (test "fs_binding") due to 5 previous errors

@@ -1,60 +1,24 @@
 --- a/crates/mprove/src/memstages.rs
 +++ b/crates/mprove/src/memstages.rs
-@@ -581,6 +581,10 @@
- 
- pub struct TsBridge<'a>(pub &'a mut Transcript);
- impl msumcheck::ChallengeSource for TsBridge<'_> {
+@@ -583,0 +584,4 @@
 +    fn absorb_fields256(&mut self, domv: u32, fields: &[F256]) {
 +        msumcheck::absorb_transcript_fields(self.0, domv, fields);
 +    }
 +
-     fn challenge_field(&mut self, domv: u32) -> K {
-         self.0.challenge_field(domv)
-     }
-@@ -625,6 +629,7 @@
-         eprintln!("[sc-hash] vars={} rounds={} fin={:032x}", spec.num_vars, rounds.len(), acc);
-     }
-     let flat: Vec<F256> = finals.iter().flatten().copied().collect();
+@@ -627,0 +632 @@
 +    msumcheck::absorb_transcript_fields(rec.ts, spec.domv, &flat);
-     let rho = rec.chal.clone();
-     // Diagnostic diff harness (env-gated, off by default): replay the
-     // recorded challenges through a MATERIALIZED SumcheckBuilder over the
-@@ -814,6 +819,10 @@
-     pub dom: u32,
- }
- impl msumcheck::ChallengeSource for RecordingBridge<'_> {
+@@ -816,0 +822,4 @@
 +    fn absorb_fields256(&mut self, domv: u32, fields: &[F256]) {
 +        msumcheck::absorb_transcript_fields(self.ts, domv, fields);
 +    }
 +
-     fn challenge_field(&mut self, domv: u32) -> K {
-         self.ts.challenge_field(domv)
-     }
-@@ -836,6 +845,9 @@
-     dom: u32,
- }
- impl msumcheck::ChallengeSource for ReplayBridge {
+@@ -838,0 +848,3 @@
 +    // Diagnostic interactive replay of previously sampled coins only.
 +    fn absorb_fields256(&mut self, _domv: u32, _fields: &[F256]) {}
 +
-     fn challenge_field(&mut self, _domv: u32) -> K {
-         K::ONE
-     }
-@@ -980,6 +992,9 @@
-     ts: &mut Transcript,
-     tape_map: Option<(u32, usize, usize, usize)>, // (seg code, lt, lq, alloc)
- ) -> Result<(Vec<F256>, Vec<(u32, Vec<F256>, F256)>), String> {
+@@ -982,0 +995,3 @@
 +    if proof.rounds.len() != num_vars {
 +        return Err("sumcheck round count differs from public dimension".into());
 +    }
-     let total_factors: usize = spec_kinds.iter().map(|p| p.len()).sum();
-     if proof.finals.len() != total_factors {
-         return Err(format!(
-@@ -1040,6 +1055,7 @@
-             (code, pt, proof.finals[idx])
-         })
-         .collect();
+@@ -1042,0 +1058 @@
 +    msumcheck::absorb_transcript_fields(ts, domv, &proof.finals);
-     Ok((rho, claims))
- }
- 

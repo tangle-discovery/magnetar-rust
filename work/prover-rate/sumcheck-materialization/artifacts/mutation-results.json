@@ -1,0 +1,58 @@
+[
+  {
+    "name": "omit-sumcheck-round-message",
+    "source": "crates/msumcheck/src/lib.rs",
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "msumcheck",
+      "--test",
+      "fs_binding"
+    ],
+    "exit": 101,
+    "restored_sha256": "f785e635c0dfa406ad66357cc18bdaded839bb09163566591f7ef4128ec56827",
+    "outcome": "REGRESSION_DETECTED"
+  },
+  {
+    "name": "omit-vs-terminal-tuple",
+    "source": "crates/mspartan/src/virtual.rs",
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mspartan",
+      "--test",
+      "fs_binding",
+      "every_vs_message_precedes_its_coin_and_full_terminal_tuple_precedes_alpha"
+    ],
+    "exit": 101,
+    "restored_sha256": "b0f13831a0f365f6ebf1f0050fb382b38906d7ee93bae017556c21d0c17bd3b3",
+    "outcome": "REGRESSION_DETECTED"
+  },
+  {
+    "name": "omit-vs-outer-messages",
+    "source": "crates/mspartan/src/virtual.rs",
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mspartan",
+      "--test",
+      "fs_binding",
+      "every_vs_message_precedes_its_coin_and_full_terminal_tuple_precedes_alpha"
+    ],
+    "exit": 101,
+    "restored_sha256": "b0f13831a0f365f6ebf1f0050fb382b38906d7ee93bae017556c21d0c17bd3b3",
+    "outcome": "REGRESSION_DETECTED"
+  }
+]

@@ -1,0 +1,275 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:162:22
+    |
+162 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1325:24
+     |
+1325 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+   Compiling msumcheck v0.1.0 (/home/agent/repo/crates/msumcheck)
+warning: `msumcheck` (lib) generated 1 warning
+   Compiling mspartan v0.1.0 (/home/agent/repo/crates/mspartan)
+warning: unused import: `mle_eval256`
+  --> crates/mspartan/src/simd.rs:12:68
+   |
+12 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
+   |                                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `Mat`
+    --> crates/mspartan/src/sparse_outer.rs:1129:23
+     |
+1129 |     use crate::r1cs::{Mat, SparseMat};
+     |                       ^^^
+     |
+     = note: `#[warn(unused_imports)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mspartan/src/sparse_outer.rs:686:33
+    |
+686 | ...                   let mut lin_bit = |k: usize, r: usize, u: usize| -> u8 {
+    |                           ----^^^^^^^
+    |                           |
+    |                           help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mspartan/src/sparse_outer.rs:813:29
+    |
+813 |                         let mut accum = |block: usize, row: &mut [F256]| {
+    |                             ----^^^^^
+    |                             |
+    |                             help: remove this `mut`
+
+warning: function `fold_instances` is never used
+  --> crates/mspartan/src/simd.rs:47:15
+   |
+47 | pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
+   |               ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: methods `block_insts` and `materialize_w` are never used
+   --> crates/mspartan/src/zbits.rs:238:19
+    |
+203 | impl<'a> ZLazy<'a> {
+    | ------------------ methods in this implementation
+...
+238 |     pub(crate) fn block_insts(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+291 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
+    |                   ^^^^^^^^^^^^^
+
+warning: unused variable: `lt`
+    --> crates/msumcheck/src/compact.rs:1788:17
+     |
+1788 |             let lt = 9usize;
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_lt`
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:1872:54
+     |
+1872 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:1961:50
+     |
+1961 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: unused variable: `solo`
+    --> crates/msumcheck/src/compact.rs:2234:13
+     |
+2234 |         let solo = solo.expect("fixture must need at least one pair");
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_solo`
+
+warning: unused variable: `u_of`
+    --> crates/msumcheck/src/compact.rs:2363:13
+     |
+2363 |         let u_of = |e: usize| (e >> ju) & (t - 1);
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_u_of`
+
+warning: unused variable: `j_of`
+    --> crates/msumcheck/src/compact.rs:2364:13
+     |
+2364 |         let j_of = |e: usize| (e >> jq) & 7;
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_j_of`
+
+warning: unused variable: `l_of`
+    --> crates/msumcheck/src/compact.rs:2365:13
+     |
+2365 |         let l_of = |e: usize| (e >> jl) & 15;
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_l_of`
+
+warning: unused variable: `q_of`
+    --> crates/msumcheck/src/compact.rs:2366:13
+     |
+2366 |         let q_of = |e: usize| e & ((1usize << lq) - 1);
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_q_of`
+
+warning: unreachable pattern
+    --> crates/msumcheck/src/compact.rs:2867:25
+     |
+2867 |                         _ => unreachable!(),
+     |                         ^ no value can reach this
+     |
+note: multiple earlier patterns match some of the same values
+    --> crates/msumcheck/src/compact.rs:2867:25
+     |
+2848 |                         crate::compact::ref_engine::RefFactor::Tab { src, pos } => super::tests::expand(
+     |                         ------------------------------------------------------- matches some of the same values
+...
+2853 |                         crate::compact::ref_engine::RefFactor::Eq { pt, pos, .. } => super::tests::expand(
+     |                         --------------------------------------------------------- matches some of the same values
+...
+2867 |                         _ => unreachable!(),
+     |                         ^ collectively making this unreachable
+     = note: `#[warn(unreachable_patterns)]` on by default
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:2857:46
+     |
+2857 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: `mspartan` (lib) generated 5 warnings (run `cargo fix --lib -p mspartan` to apply 3 suggestions)
+warning: `mspartan` (lib test) generated 4 warnings (3 duplicates) (run `cargo fix --lib -p mspartan --tests` to apply 1 suggestion)
+warning: `msumcheck` (lib test) generated 11 warnings (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 24.33s
+     Running unittests src/lib.rs (target/release/deps/mspartan-5b98a9133572947f)
+
+running 30 tests
+test r1cs::tests::matrix_eval_matches_dense_tables ... ok
+test r1cs::tests::shape_validation ... ok
+test r1cs::tests::toy_rejects_unsat ... ok
+test simd::tests::shared_structure_identity ... ok
+test r1cs::tests::toy_tamper ... ok
+test r1cs::tests::brute_force_round_one_and_terminals ... ok
+test r1cs::tests::toy_roundtrip ... ok
+test r1cs::prop_tests::random_tampering_always_rejects ... ok
+test simd::tests::simd_rejects_wrong_instances ... ok
+test r1cs::tests::random_instances_roundtrip_and_tamper ... ok
+test simd::tests::simd_brute_force_round_one ... ok
+test tests::eq_and_mle_helpers ... ok
+test tests::layout_partition ... ok
+test tests::layout_rejects_bad ... ok
+test simd::tests::simd_roundtrip_random_identical_instances ... ok
+test virtual_spartan::prop_tests::segment_identity_random_points ... ok
+test virtual_spartan::tests::layout_log_cols_check ... ok
+test simd::tests::simd_tamper ... ok
+test simd::tests::simd_roundtrip_bit_structure ... ok
+test zbits::tests::fold_segment_matches_naive ... ok
+test zbits::tests::from_packed_matches_from_bits ... ok
+test zbits::tests::witness_bits_packing_and_surface ... ok
+test zbits::tests::zlazy_fold_matches_materialized_chain ... ok
+test virtual_spartan::tests::dual_relations_sat_and_roundtrip ... ok
+test virtual_spartan::tests::virtual_rejects_unsat ... ok
+test sparse_outer::tests::sparse_outer_lazy_bool_matches_flat ... ok
+test virtual_spartan::tests::virtual_tamper ... ok
+test virtual_spartan::prop_tests::random_virtual_tampering_always_rejects ... ok
+test sparse_outer::tests::sparse_outer_lazy_matches_flat ... ok
+test sparse_outer::tests::sparse_outer_matches_dense ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.68s
+
+     Running tests/commit_stub.rs (target/release/deps/commit_stub-89b02a10402be46d)
+
+running 1 test
+test stub_commitment_end_to_end ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/fs_binding.rs (target/release/deps/fs_binding-ec49d07cfea3c4e4)
+
+running 2 tests
+test every_terminal_coordinate_affects_batching_challenge ... ok
+test every_vs_message_precedes_its_coin_and_full_terminal_tuple_precedes_alpha ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/integration.rs (target/release/deps/integration-a4e39b5064669556)
+
+running 4 tests
+test public_api_r1cs_roundtrip_and_tamper ... ok
+test mhash_transcript_roundtrip ... ok
+test simd_public_roundtrip_with_random_structure ... ok
+test virtual_public_roundtrip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/release/deps/msumcheck-46cef0272295db3c)
+
+running 29 tests
+test compact::tests::bits_matches_materialized ... ok
+test compact::tests::compact_matches_materialized ... ok
+test compact::shape_tests::s3_shapes_match_materialized ... ok
+test compact::tests::lazy_bind_chain_direct ... ok
+test compact::shape_tests::scattered_tape_regression ... ok
+test compact::shape_tests::ref_engine_sanity ... ok
+test compact::shape_tests::sparse_byte_matches_materialized ... ok
+test compact::tests::hinted_driver_matches_dense_eqm_shape ... ok
+test compact::shape_tests::ref_engine_s1v_shape ... ok
+test compact::shape_tests::s3_exact_geometry ... ok
+test tests::bad_shape_rejected ... ok
+test tests::bind_layout_sanity ... ok
+test compact::tests::tab8_matches_tab ... ok
+test tests::eq_weighted_form_matches_brute_force ... ok
+test tests::degree_five_product ... ok
+test compact::tests::tab8_packed_matches_flat ... ok
+test tests::round_trip_native_f256_products ... ok
+test compact::tests::lazy_byte_h3_shape ... ok
+test tests::tamper_detection_exhaustive ... ok
+test tests::vandermonde_recovers_known_polynomials ... ok
+test tests::verify_sum_fold_matches_round_with ... ok
+test tests::zero_rounds_instance ... ok
+test tests::multithreaded_prove_bit_identical ... ok
+test compact::tests::hinted_drivers_match_dense_scattered ... ok
+test compact::tests::lazy_byte_binds_match_eager ... ok
+test tests::r1cs_eq_check_matches_generic ... ok
+test tests::round_trip_random_products ... ok
+test compact::tests::sparse_matches_materialized ... ok
+test compact::tests::sparse8_matches_tab8_onehot ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.00s
+
+     Running tests/fs_binding.rs (target/release/deps/fs_binding-f3475ef3eb750e12)
+
+running 4 tests
+test challenge_known_before_message_forgery_rejected ... ok
+test constant_coefficient_binds_even_when_boolean_sum_is_unchanged ... ok
+test verifier_refuses_unfinished_or_extra_rounds ... ok
+test honest_dense_compact_and_verifier_transcripts_agree ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests mspartan
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests msumcheck
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
