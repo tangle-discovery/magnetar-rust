@@ -4248,10 +4248,14 @@ mod shout_tests {
             r_old, r_new,
             "round polynomials differ after the char-2 drop"
         );
-        // finals: old flat [e,o,o, e,o, e,o, e,d,1] vs new [e,o,o, e,d,1]
+        // finals: per-product per-factor (engine layout); the mprove layer
+        // flattens in the same order. old [e,o,o, e,o, e,o, e,d,1] vs new
+        // [e,o,o, e,d,1].
+        let f_old: Vec<F256> = f_old.iter().flatten().copied().collect();
+        let f_new: Vec<F256> = f_new.iter().flatten().copied().collect();
         assert_eq!(f_old.len(), 10);
         assert_eq!(f_new.len(), 6);
-        let prod = |f: &Vec<F256>, rng: std::ops::Range<usize>| {
+        let prod = |f: &[F256], rng: std::ops::Range<usize>| {
             rng.map(|i| f[i]).fold(F256::ONE, |a, b| a.mul(b))
         };
         let x_old = prod(&f_old, 0..3);
