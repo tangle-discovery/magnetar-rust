@@ -5,9 +5,60 @@
 //! can skip rows: counts assume nonzero eq weights and are labeled as such.
 use mfield::{tower256::F256, K};
 use std::{
+    alloc::{GlobalAlloc, Layout as AllocLayout, System},
     collections::{BTreeMap, BTreeSet},
+    sync::atomic::{AtomicBool, AtomicU64, Ordering},
     time::Instant,
 };
+
+// Optional, trace-builder-scoped counts of Rust allocation requests. This
+// records requested sizes, not allocator traffic, RSS or libc-internal work.
+// The product binaries and all shared crates retain their original allocator.
+struct TraceAllocMeter;
+static METER_ON: AtomicBool = AtomicBool::new(false);
+static ALLOCS: AtomicU64 = AtomicU64::new(0);
+static ALLOC_BYTES: AtomicU64 = AtomicU64::new(0);
+static ZEROED: AtomicU64 = AtomicU64::new(0);
+static REALLOCS: AtomicU64 = AtomicU64::new(0);
+static REALLOC_BYTES: AtomicU64 = AtomicU64::new(0);
+static DEALLOCS: AtomicU64 = AtomicU64::new(0);
+static DEALLOC_BYTES: AtomicU64 = AtomicU64::new(0);
+unsafe impl GlobalAlloc for TraceAllocMeter {
+    unsafe fn alloc(&self, layout: AllocLayout) -> *mut u8 {
+        let p = unsafe { System.alloc(layout) };
+        if !p.is_null() && METER_ON.load(Ordering::Relaxed) {
+            ALLOCS.fetch_add(1, Ordering::Relaxed);
+            ALLOC_BYTES.fetch_add(layout.size() as u64, Ordering::Relaxed);
+        }
+        p
+    }
+    unsafe fn alloc_zeroed(&self, layout: AllocLayout) -> *mut u8 {
+        let p = unsafe { System.alloc_zeroed(layout) };
+        if !p.is_null() && METER_ON.load(Ordering::Relaxed) {
+            ALLOCS.fetch_add(1, Ordering::Relaxed);
+            ZEROED.fetch_add(1, Ordering::Relaxed);
+            ALLOC_BYTES.fetch_add(layout.size() as u64, Ordering::Relaxed);
+        }
+        p
+    }
+    unsafe fn dealloc(&self, p: *mut u8, layout: AllocLayout) {
+        if METER_ON.load(Ordering::Relaxed) {
+            DEALLOCS.fetch_add(1, Ordering::Relaxed);
+            DEALLOC_BYTES.fetch_add(layout.size() as u64, Ordering::Relaxed);
+        }
+        unsafe { System.dealloc(p, layout) };
+    }
+    unsafe fn realloc(&self, p: *mut u8, layout: AllocLayout, n: usize) -> *mut u8 {
+        let out = unsafe { System.realloc(p, layout, n) };
+        if !out.is_null() && METER_ON.load(Ordering::Relaxed) {
+            REALLOCS.fetch_add(1, Ordering::Relaxed);
+            REALLOC_BYTES.fetch_add(n as u64, Ordering::Relaxed);
+        }
+        out
+    }
+}
+#[global_allocator]
+static ALLOCATOR: TraceAllocMeter = TraceAllocMeter;
 
 struct ObservedTranscript {
     inner: mhash::transcript::Transcript,
@@ -96,8 +147,15 @@ fn main() -> Result<(), String> {
     println!("{{\"kind\":\"trace\",\"architectural_retired\":{},\"virtual_nonhalt_rows\":{first_halt},\"first_halt_row\":{first_halt},\"padded_t\":{},\"records_capacity\":{},\"output_hex\":\"{}\"}}",architectural.cycles(),records.len(),records.capacity(),mprove::audit::hex(&output));
     let t = Instant::now();
     let cpu = usage().0;
-    let mut ds = mprove::protocol3::build_dual_with_records(&exp, &records, seed, 30)?;
+    let count_allocations = args.iter().any(|s| s == "--count-trace-allocations");
+    METER_ON.store(count_allocations, Ordering::Relaxed);
+    let ds_result = mprove::protocol3::build_dual_with_records(&exp, &records, seed, 30);
+    METER_ON.store(false, Ordering::Relaxed);
+    let mut ds = ds_result?;
     resources("build_dual_with_records", t, cpu);
+    if count_allocations {
+        println!("{{\"kind\":\"trace_rust_allocation_requests\",\"scope\":\"build_dual_with_records\",\"alloc_calls\":{},\"alloc_zeroed_calls_subset\":{},\"alloc_requested_bytes\":{},\"realloc_calls\":{},\"realloc_new_requested_bytes\":{},\"dealloc_calls\":{},\"dealloc_requested_bytes\":{}}}",ALLOCS.load(Ordering::Relaxed),ZEROED.load(Ordering::Relaxed),ALLOC_BYTES.load(Ordering::Relaxed),REALLOCS.load(Ordering::Relaxed),REALLOC_BYTES.load(Ordering::Relaxed),DEALLOCS.load(Ordering::Relaxed),DEALLOC_BYTES.load(Ordering::Relaxed));
+    }
     let s1rows = ds.s1.mats.rows.len();
     let s2rows = ds.s2.mats.rows.len();
     let a_rom = ds.layout.a_rom;

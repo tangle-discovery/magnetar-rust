@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--census-bin", type=Path, default=Path("target/release/examples/sumcheck_census"))
     ap.add_argument("--vs-prove", action="store_true")
     ap.add_argument("--calibrate", action="store_true")
+    ap.add_argument("--count-trace-allocations", action="store_true")
     ap.add_argument("--cross-elf", type=Path, default=Path("guests/committed/hot-cell-increment.elf"))
     args = ap.parse_args()
     root = Path.cwd()
@@ -96,6 +97,8 @@ def main():
             command.append("--prove")
         if args.calibrate:
             command.append("--calibrate")
+        if args.count_trace_allocations:
+            command.append("--count-trace-allocations")
         rc = run("census", command)
         receipt["verdict"] = "CENSUS_COMPLETE" if rc == 0 else "FAILED"
         save()
