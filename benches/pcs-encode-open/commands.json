@@ -76,6 +76,43 @@
     [
       "python3",
       "scripts/pcs-count-canaries.py"
+    ],
+    [
+      "target/release/examples/pcs_geometry",
+      "guests/scale/bin/fibonacci-scale.e12.elf",
+      "benches/pcs-encode-open/seed.bin",
+      "4096"
+    ],
+    [
+      "target/release/magnetar-prove",
+      "--program",
+      "guests/scale/bin/fibonacci-scale.e12.elf",
+      "--input",
+      "benches/pcs-encode-open/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "target/pcs-cli-probes/scale12-proof.bin",
+      "--public",
+      "target/pcs-cli-probes/scale12-public.json"
+    ],
+    [
+      "target/release/magnetar-preprocess",
+      "--program",
+      "guests/scale/bin/fibonacci-scale.e12.elf",
+      "--vk",
+      "target/pcs-cli-probes/scale12-vk.bin"
+    ],
+    [
+      "target/release/magnetar-verify",
+      "--vk",
+      "target/pcs-cli-probes/scale12-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "target/pcs-cli-probes/scale12-proof.bin",
+      "--public",
+      "target/pcs-cli-probes/scale12-public.json"
     ]
   ],
   "cargo_environment": {
@@ -122,11 +159,20 @@
       "command": "curl --fail --location --max-time 30 https://eprint.iacr.org/2025/1187.pdf -o /home/agent/references/ligerito.pdf",
       "error": "curl: (22) The requested URL returned error: 403",
       "exit": 22
+    },
+    {
+      "command": "git commit -m Measure trace-bound PCS geometry and production-basis component work",
+      "error": "Author identity unknown; fatal: unable to auto-detect email address",
+      "remediation": "Set local repository author Magnetar PCS research agent <pcs-agent@local.invalid>; commit and configured git push succeeded"
     }
   ],
   "report_blocked": {
     "tool": "exec_command",
     "error": "unknown-tool: no tool named exec_command is served to you, so there is nothing to probe; call the tools you were given",
     "effect": "Rust toolchain gap worked around locally; no continuing native build blocker"
+  },
+  "scale12_environment": {
+    "MAGNETAR_MOSAIC_DEBUG": "1",
+    "MAGNETAR_TIMING": "1"
   }
 }

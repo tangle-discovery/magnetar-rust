@@ -1,0 +1,38 @@
+{
+  "measured_geometry": "elf_sha256=3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d seed_sha256=aacf3e53d9453a46018038694f7fa7a7e59816b5812cbd950ac4c92a49d17c7a requested_cycles=4096 retired=3141 virtual_nonhalt=3141 padded_T=4096 a_rom=6 output_bytes=8 output_hex=272074567619ae1d mosaic_l=26 packed_n=19 packed_elements=524288 components=60 dims=[(13, 6), (10, 3)]",
+  "batch_instances": [
+    {
+      "l": 26,
+      "components": 60,
+      "sum_component_bits": 46932032,
+      "claims_weight": 182317184,
+      "max_claims_per_component": 40,
+      "claims": 315,
+      "active_component_claim_pair_visits": 182316869
+    },
+    {
+      "l": 14,
+      "components": 1,
+      "sum_component_bits": 16384,
+      "claims_weight": 16384,
+      "max_claims_per_component": 1,
+      "claims": 1,
+      "active_component_claim_pair_visits": 16383
+    },
+    {
+      "l": 13,
+      "components": 1,
+      "sum_component_bits": 8192,
+      "claims_weight": 16384,
+      "max_claims_per_component": 2,
+      "claims": 2,
+      "active_component_claim_pair_visits": 16382
+    }
+  ],
+  "scope": "Source-derived active component claim pair visits only; exhausted-component and streamed source-bit rereads are additional. This is a true T=4096 CLI, not a T=2^20 measurement.",
+  "file_sha256": {
+    "target/pcs-cli-probes/scale12-proof.bin": "6690f520fbf8032c2fda2f5ce57c4bfcecad160d0b76f396131dda03b8fe6d9b",
+    "target/pcs-cli-probes/scale12-public.json": "3ff576f5fad53519560587a7142d02b83a059c71c053b9bec43064de841194f8",
+    "guests/scale/bin/fibonacci-scale.e12.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d"
+  }
+}
