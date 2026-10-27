@@ -2839,7 +2839,10 @@ mod tests {
                 3,
             )
             .unwrap();
-            assert_eq!(r1, r2, "bits rounds differ (cube={cube})");
+            assert!(
+                rounds_value_equal(&r1, &r2),
+                "bits rounds differ (cube={cube})"
+            );
             assert_eq!(f1, f2, "bits finals differ (cube={cube})");
         }
     }

@@ -1116,6 +1116,11 @@ fn sc_round_degs(
             }
         }
     }
+    // degenerate rounds (no factor covers var r): the prover encodes the
+    // constant univariate as [c, 0] (degree 1, zero head) — clamp to match.
+    for d in rdegs.iter_mut() {
+        *d = (*d).max(1);
+    }
     rdegs
 }
 
