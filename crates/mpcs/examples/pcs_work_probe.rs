@@ -22,18 +22,24 @@ fn next(s: &mut u64) -> u64 {
     z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
     z ^ (z >> 31)
 }
+fn constants(max_k: u32) {
+    for k in 0..=max_k {
+        let g = mpcs::tower::g_sparse(k);
+        let zero = g.iter().filter(|(_,v)|v.0==0).count();
+        let pow = g.iter().filter(|(_,v)|v.0.is_power_of_two() && v.0!=1).count();
+        let one = g.iter().filter(|(_,v)|v.0==1).count();
+        println!("sparse k={k} terms={} zero={zero} one={one} powx={pow} general={} gtau={:032x}",
+            g.len(),g.len()-zero-pow-one,mpcs::tower::g_eval(k,mpcs::tower::tau(k)).0);
+    }
+}
 fn main() {
     let a: Vec<String> = std::env::args().collect();
+    if a[1]=="constants" { constants(36); return; }
     let n: u32 = a[1].parse().unwrap();
     let mut seed: u64 = a[2].parse().unwrap();
     let p = params_for_log_len(n);
     println!("params n={n} dims={:?} queries={} log_inv_rate={} basis={:?} seed={seed}",p.dims,p.queries,p.log_inv_rate,p.basis);
-    for k in 0..=p.dims[0].0 {
-        let g = mpcs::tower::g_sparse(k);
-        let pow = g.iter().filter(|(_,v)|v.0.is_power_of_two() && v.0!=1).count();
-        let one = g.iter().filter(|(_,v)|v.0==1).count();
-        println!("sparse k={k} terms={} one={one} powx={pow} general={}",g.len(),g.len()-pow-one);
-    }
+    constants(p.dims[0].0);
     let mut h = Sha256::new();
     let table: Vec<K> = (0..1usize<<n).map(|_| {
         let v = K((next(&mut seed) as u128)<<64 | next(&mut seed) as u128);

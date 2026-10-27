@@ -39,5 +39,8 @@
   "rss_semantics": "VmHWM is cumulative process high water; VmRSS sampled at phase end. Not stage-local peaks.",
   "co_tenancy": "Local selfcheck finished before large component launch; small scenario and property checks overlapped part of component run. Other host tenancy UNKNOWN. No paper comparison or performance gain inferred.",
   "actual_full_prover_stage_cost": "UNKNOWN; synthetic component input matches actual traced geometry only",
-  "actual_dollar_cost": "UNKNOWN"
+  "actual_dollar_cost": "UNKNOWN",
+  "component_probe_source_commit": "e68100fadb51360f0138fad71a354f7789c39fe6",
+  "original_sparse_general_label": "In original native component log, general is terms minus ones minus powers and incorrectly includes stored zero coefficients. Do not interpret it as executed general multiplication. Constant classification and tensor scatter counts are corrected by constant-classes.log; timing/root/proof receipts unchanged.",
+  "constants_probe_binary_sha256": "275268a8fb0f06392e940fcef32b84fcb5fe57636bff72eb6eaea0ce950b4591"
 }

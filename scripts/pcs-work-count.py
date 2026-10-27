@@ -16,6 +16,8 @@ p = argparse.ArgumentParser()
 p.add_argument("geometry")
 p.add_argument("component")
 a = p.parse_args()
+constants = pathlib.Path("benches/pcs-encode-open/constant-classes.log").read_text()
+active_terms={int(k):int(t)-int(z) for k,t,z in re.findall(r"sparse k=(\d+) terms=(\d+) zero=(\d+)",constants)}
 geometry = pathlib.Path(a.geometry).read_text()
 component = pathlib.Path(a.component).read_text()
 assert "PCS_PROBE_OK honest=true wrong_value=false changed_row=false" in component
@@ -51,7 +53,7 @@ for i,(mu,nu) in enumerate(dims):
         distinct_queries=q,opened_K_elements=q*cols,authentication_hashes=q*(mu+e),
         dual_row_K_mul_invocations=q*((1<<mu)-1+mu),
         dense_dual_weight_F256_mul_invocations=q*(1<<mu),
-        tensor_basis_scatter_adds_per_column=(k//2)*sum(range(1,mu+1)),
+        tensor_basis_scatter_adds_per_column=(k//2)*sum(active_terms[j] for j in range(mu)),
         equal_domain_eval_taylor_mul_invocations_per_column=(k//4)*sum(range(1,mu)),
         full_extension_taylor_mul_invocations_per_column=(1<<e)*(k//4)*sum(range(1,mu))
             + ((1<<e)-1)*(k//2)*mu,
@@ -83,7 +85,6 @@ out={"kind":"source-derived-work-count-with-native-component-receipt",
         map(pathlib.Path,["crates/mpcs/src/rs.rs","crates/mpcs/src/commit.rs",
             "crates/mpcs/src/evalarg.rs","crates/mpcs/src/ringswitch.rs",
             "crates/mpcs/src/mosaic.rs","crates/mpcs/src/params.rs"])}}
-for k,terms in re.findall(r"sparse k=(\d+) terms=(\d+)",component):
-    assert int(terms)==int(k)+1, "scatter formula requires observed dense linearized coefficients"
+assert all(active_terms[j]>0 for j in range(mu0))
 print(json.dumps(out,indent=2))
 print("PCS_WORK_COUNTS_OK")

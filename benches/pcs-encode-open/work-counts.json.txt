@@ -55,7 +55,7 @@
       "authentication_hashes": 3576,
       "dual_row_K_mul_invocations": 312478628,
       "dense_dual_weight_F256_mul_invocations": 312475648,
-      "tensor_basis_scatter_adds_per_column": 242221056,
+      "tensor_basis_scatter_adds_per_column": 108003328,
       "equal_domain_eval_taylor_mul_invocations_per_column": 110100480,
       "full_extension_taylor_mul_invocations_per_column": 1034944512,
       "normalized_direct_ntt_butterflies_per_column": 176160768
@@ -79,7 +79,7 @@
       "authentication_hashes": 3129,
       "dual_row_K_mul_invocations": 39061989,
       "dense_dual_weight_F256_mul_invocations": 39059456,
-      "tensor_basis_scatter_adds_per_column": 22413312,
+      "tensor_basis_scatter_adds_per_column": 11403264,
       "equal_domain_eval_taylor_mul_invocations_per_column": 10027008,
       "full_extension_taylor_mul_invocations_per_column": 96731136,
       "normalized_direct_ntt_butterflies_per_column": 18874368
@@ -103,7 +103,7 @@
       "authentication_hashes": 2682,
       "dual_row_K_mul_invocations": 4884518,
       "dense_dual_weight_F256_mul_invocations": 4882432,
-      "tensor_basis_scatter_adds_per_column": 1966080,
+      "tensor_basis_scatter_adds_per_column": 1064960,
       "equal_domain_eval_taylor_mul_invocations_per_column": 860160,
       "full_extension_taylor_mul_invocations_per_column": 8601600,
       "normalized_direct_ntt_butterflies_per_column": 1966080

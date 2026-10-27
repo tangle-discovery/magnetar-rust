@@ -113,6 +113,31 @@
       "target/pcs-cli-probes/scale12-proof.bin",
       "--public",
       "target/pcs-cli-probes/scale12-public.json"
+    ],
+    [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mpcs",
+      "--example",
+      "pcs_work_probe"
+    ],
+    [
+      "target/release/examples/pcs_work_probe",
+      "constants"
+    ],
+    [
+      "python3",
+      "scripts/pcs-work-count.py",
+      "benches/pcs-encode-open/geometry-e20.log",
+      "benches/pcs-encode-open/component-n27.log"
+    ],
+    [
+      "python3",
+      "scripts/pcs-count-canaries.py"
     ]
   ],
   "cargo_environment": {
