@@ -1,0 +1,51 @@
+BASE resolved: 9bb7804cf2e985398b9e29cf1da4ad866d1abf82
+vk differs across versions (machine_constraint_hash moved by design)
+RUN A-base k=16 wall_ms=17146 cpu_ms=56951 peak_rss_bytes=1645576192 proof_bytes=738140 psi_cpu_some_avg10=avg10=32.78
+RUN B-diet k=16 wall_ms=18258 cpu_ms=60440 peak_rss_bytes=1632673792 proof_bytes=738076 psi_cpu_some_avg10=avg10=12.92
+RUN A-base k=16 wall_ms=17352 cpu_ms=56202 peak_rss_bytes=1645563904 proof_bytes=738140 psi_cpu_some_avg10=avg10=31.05
+RUN B-diet k=16 wall_ms=17585 cpu_ms=59856 peak_rss_bytes=1632477184 proof_bytes=738076 psi_cpu_some_avg10=avg10=6.10
+RUN A-base k=16 wall_ms=19726 cpu_ms=63372 peak_rss_bytes=1645563904 proof_bytes=738140 psi_cpu_some_avg10=avg10=30.63
+RUN B-diet k=16 wall_ms=17032 cpu_ms=58063 peak_rss_bytes=1632497664 proof_bytes=738076 psi_cpu_some_avg10=avg10=8.62
+RUN A-base k=16 wall_ms=18018 cpu_ms=58849 peak_rss_bytes=1645359104 proof_bytes=738140 psi_cpu_some_avg10=avg10=31.07
+RUN B-diet k=16 wall_ms=18501 cpu_ms=62056 peak_rss_bytes=1632571392 proof_bytes=738076 psi_cpu_some_avg10=avg10=13.47
+VERIFY head-self wall_ms=50
+VERIFY base-self wall_ms=50
+CROSS-VERSION base-proof-vs-head-vk: rejected (ok)
+MEDIAN base e16: wall_ms=17685 cpu_ms=57900 rss_gib=1.533 proof_kib=720.8 cyc_per_s=3,706
+MEDIAN head e16: wall_ms=17922 cpu_ms=60148 rss_gib=1.520 proof_kib=720.8 cyc_per_s=3,657
+PAIR 1: wall base/head = 0.939x  cpu base/head = 0.942x
+PAIR 2: wall base/head = 0.987x  cpu base/head = 0.939x
+PAIR 3: wall base/head = 1.158x  cpu base/head = 1.091x
+PAIR 4: wall base/head = 0.974x  cpu base/head = 0.948x
+SPEEDUP diet1b-vs-main e16: wall_median=0.987x cpu_median=0.963x cpu_pairs=['0.942', '0.939', '1.091', '0.948']
+RSS delta: -0.012 GiB (-0.8%)
+PROOF delta: -64 B (-0.01%)
+BASE resolved: 9bb7804cf2e985398b9e29cf1da4ad866d1abf82
+vk differs across versions (machine_constraint_hash moved by design)
+RUN A-base k=18 wall_ms=73420 cpu_ms=313748 peak_rss_bytes=2676482048 proof_bytes=781364 psi_cpu_some_avg10=avg10=25.83
+RUN B-diet k=18 wall_ms=72600 cpu_ms=307028 peak_rss_bytes=2676334592 proof_bytes=781300 psi_cpu_some_avg10=avg10=15.89
+RUN A-base k=18 wall_ms=69195 cpu_ms=300079 peak_rss_bytes=2676338688 proof_bytes=781364 psi_cpu_some_avg10=avg10=31.61
+RUN B-diet k=18 wall_ms=71990 cpu_ms=305386 peak_rss_bytes=2676289536 proof_bytes=781300 psi_cpu_some_avg10=avg10=18.02
+RUN A-base k=18 wall_ms=113427 cpu_ms=387682 peak_rss_bytes=2676445184 proof_bytes=781364 psi_cpu_some_avg10=avg10=57.10
+RUN B-diet k=18 wall_ms=211136 cpu_ms=410283 peak_rss_bytes=2676350976 proof_bytes=781300 psi_cpu_some_avg10=avg10=76.08
+RUN A-base k=18 wall_ms=148973 cpu_ms=387666 peak_rss_bytes=2676326400 proof_bytes=781364 psi_cpu_some_avg10=avg10=29.59
+RUN B-diet k=18 wall_ms=147895 cpu_ms=383014 peak_rss_bytes=2676412416 proof_bytes=781300 psi_cpu_some_avg10=avg10=58.55
+VERIFY head-self wall_ms=105
+VERIFY base-self wall_ms=101
+CROSS-VERSION base-proof-vs-head-vk: rejected (ok)
+MEDIAN base e18: wall_ms=93424 cpu_ms=350707 rss_gib=2.493 proof_kib=763.1 cyc_per_s=2,806
+MEDIAN head e18: wall_ms=110248 cpu_ms=345021 rss_gib=2.493 proof_kib=763.0 cyc_per_s=2,378
+PAIR 1: wall base/head = 1.011x  cpu base/head = 1.022x
+PAIR 2: wall base/head = 0.961x  cpu base/head = 0.983x
+PAIR 3: wall base/head = 0.537x  cpu base/head = 0.945x
+PAIR 4: wall base/head = 1.007x  cpu base/head = 1.012x
+SPEEDUP diet1b-vs-main e18: wall_median=0.847x cpu_median=1.016x cpu_pairs=['1.022', '0.983', '0.945', '1.012']
+RSS delta: -0.000 GiB (-0.0%)
+PROOF delta: -64 B (-0.01%)
+# stage medians (4 runs/side): e16 head slightly slower in vs:outer (0.91) but
+# e18 vs:outer 1.19x faster and every PCS ratio flips sign between scales —
+# PSI noise dominates (e18 head pairs 3-4 ran at PSI some-avg10 58-76).
+# Whole-prove CPU: e16 0.963 (3/4 pairs at mismatched PSI), e18 1.016 —
+# neutral within the +-4% floor of this host class. The one clean signal:
+# proof bytes -64 at BOTH scales (s1 rows -120 -> Spartan side smaller).
+# Base = DIET#1b HEAD 9bb7804 (isolates DIET#2).

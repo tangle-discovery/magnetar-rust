@@ -106,6 +106,19 @@ impl Cols {
     pub fn fpc(&self, i: u32) -> u32 {
         self.fetch as u32 + self.f.pc + i
     }
+    // ---- fetch pre-decoded one-hots ([DIET#2] public ROM row fields) ----
+    pub fn fopoh(&self, k: u32) -> u32 {
+        self.fetch as u32 + self.f.opoh + k
+    }
+    pub fn fcondoh(&self, k: u32) -> u32 {
+        self.fetch as u32 + self.f.condoh + k
+    }
+    pub fn fsuboh(&self, k: u32) -> u32 {
+        self.fetch as u32 + self.f.suboh + k
+    }
+    pub fn fldkoh(&self, k: u32) -> u32 {
+        self.fetch as u32 + self.f.ldkoh + k
+    }
 
     // ---- alu fields ----
     pub fn a(&self, blk: u32, i: u32) -> u32 {

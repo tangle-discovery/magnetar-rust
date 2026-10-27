@@ -1,0 +1,25 @@
+vk differs across versions (machine_constraint_hash moved by design)
+RUN A-base k=18 wall_ms=139027 cpu_ms=396908 peak_rss_bytes=2676379648 proof_bytes=781300 psi_cpu_some_avg10=avg10=31.15
+RUN B-diet k=18 wall_ms=174814 cpu_ms=397949 peak_rss_bytes=2676350976 proof_bytes=781364 psi_cpu_some_avg10=avg10=58.13
+RUN A-base k=18 wall_ms=172036 cpu_ms=416288 peak_rss_bytes=2676396032 proof_bytes=781300 psi_cpu_some_avg10=avg10=57.34
+RUN B-diet k=18 wall_ms=164737 cpu_ms=399814 peak_rss_bytes=2676596736 proof_bytes=781364 psi_cpu_some_avg10=avg10=49.90
+RUN A-base k=18 wall_ms=131234 cpu_ms=389258 peak_rss_bytes=2676396032 proof_bytes=781300 psi_cpu_some_avg10=avg10=33.90
+RUN B-diet k=18 wall_ms=117001 cpu_ms=384097 peak_rss_bytes=2676383744 proof_bytes=781364 psi_cpu_some_avg10=avg10=27.99
+RUN A-base k=18 wall_ms=125317 cpu_ms=372949 peak_rss_bytes=2676400128 proof_bytes=781300 psi_cpu_some_avg10=avg10=37.55
+RUN B-diet k=18 wall_ms=150570 cpu_ms=380466 peak_rss_bytes=2676408320 proof_bytes=781364 psi_cpu_some_avg10=avg10=89.69
+VERIFY head-self wall_ms=103
+VERIFY base-self wall_ms=107
+CROSS-VERSION base-proof-vs-head-vk: rejected (ok)
+MEDIAN base e18: wall_ms=135130 cpu_ms=393083 rss_gib=2.493 proof_kib=763.0 cyc_per_s=1,940
+MEDIAN head e18: wall_ms=157654 cpu_ms=391023 rss_gib=2.493 proof_kib=763.1 cyc_per_s=1,663
+PAIR 1: wall base/head = 0.795x  cpu base/head = 0.997x
+PAIR 2: wall base/head = 1.044x  cpu base/head = 1.041x
+PAIR 3: wall base/head = 1.122x  cpu base/head = 1.013x
+PAIR 4: wall base/head = 0.832x  cpu base/head = 0.980x
+SPEEDUP diet1b-vs-main e18: wall_median=0.857x cpu_median=1.005x cpu_pairs=['0.997', '1.041', '1.013', '0.980']
+RSS delta: +0.000 GiB (+0.0%)
+PROOF delta: +64 B (+0.01%)
+# stage medians (4 runs/side, e18; PSI-disclosed per run in RUN lines)
+# pcs:build_g 3.005 -> 2.479 s = 1.212x (the content-proportional stage: -298/7362 bits/row content)
+# all other stage 'ratios' (batch 0.79, ringswitch 0.76, pcs 0.76) are PSI-regime artifacts
+# (head run4 ran at PSI some avg10=89.7); whole-prove CPU pairs settle it: 0.997/1.041/1.013/0.980.

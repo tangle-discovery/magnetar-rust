@@ -119,11 +119,14 @@ fn a_ram_is_pinned_to_30() {
 #[test]
 fn documented_total_for_reference_shape() {
     // Reference shape a_rom=12 (D4+D5+v2.1 state tape), registry v2 packed
-    // placement: fetch = 178+2a = 202, state_in/out = a+33 = 45, alu = 2161
-    // ([witness-diet DIET#1] the five select-product blocks left the
-    // witness), flags = 48, inc.state = 45. Pinned segments keep whole pow2
-    // subcubes; unpinned wide segments (alu, flags, lowbits, store_copy)
-    // pack at exact width with granularity min(alloc, 128).
+    // placement: fetch = 214+2a = 238 ([DIET#2] +36 pre-decoded one-hots,
+    // public ROM row fields), state_in/out = a+33 = 45, alu = 1743
+    // ([DIET#1] the five select-product blocks left the witness;
+    // [DIET#1b] the small product temps too, +RSELG; [DIET#2] the
+    // instruction-derived one-hot decodes moved to the ROM row), flags =
+    // 48, inc.state = 45. Pinned segments keep whole pow2 subcubes;
+    // unpinned wide segments (alu, flags, lowbits, store_copy) pack at
+    // exact width with granularity min(alloc, 128).
     let l = Layout::new(12, 30, 10);
     for s in &l.segs {
         eprintln!(
@@ -141,12 +144,14 @@ fn documented_total_for_reference_shape() {
         l.total_cols(),
         l.subcubes().len()
     );
-    assert_eq!(l.width(SegId::Fetch), 202);
+    assert_eq!(l.width(SegId::Fetch), 238);
     assert_eq!(l.width(SegId::StateIn), 45);
     assert_eq!(l.width(SegId::StateOut), 45);
     assert_eq!(l.width(SegId::IncState), 45);
     // [DIET#1] documented total (see pages/magnetar-rust/work/prove-rate/
     // witness-diet/00-audit.md): packed_end 3,904 -> total 4,096.
+    // [DIET#2] fetch grows inside its pinned 256-subcube (238 <= 256), so
+    // only the ALU's -120 moves packed_end.
     assert_eq!(l.total_cols(), 4096);
     assert!(l.packed_end() <= 4096);
 }

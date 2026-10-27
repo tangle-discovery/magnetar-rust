@@ -16,8 +16,14 @@ Usage: python3 geom.py [--diet <name>]
 import sys
 
 A_RAM = 30
-FETCH_FIXED_W = 178
-ALU_WIDTH = 6257
+# [DIET#2] tracks mvm RomRow::width_bits / marith FETCH_FIXED_W: 178+2a
+# (through DIET#1b) -> 214+2a (+36 pre-decoded one-hots riding the public
+# ROM row; the fetch pinned subcube stays 256 at a<=21).
+FETCH_FIXED_W = 214
+# [DIET#1b] tracks marith ALU_WIDTH: 6257 (rc5) -> 2161 (DIET#1, rc6)
+# -> 1863 (DIET#1b: -299 product temps +1 RSELG gate bit) -> 1743 (DIET#2:
+# the 120 instruction-derived one-hot decode bits moved to the ROM row).
+ALU_WIDTH = 1743
 FLAGS_WIDTH = 48
 
 # (name, exact_width_fn(a_rom), pinned)
@@ -186,10 +192,34 @@ if __name__ == "__main__":
     if "--diet" in sys.argv:
         diet = sys.argv[sys.argv.index("--diet") + 1]
     alu = ALU_WIDTH
-    if diet == "no-products":
-        # OFFP 2048 + SELT 1024 + LDSELPT 512 + LDPT 448 + TAPEP 64
-        alu = ALU_WIDTH - (2048 + 1024 + 512 + 448 + 64)
+    fetch = FETCH_FIXED_W
+    if diet in ("rc5", "rc6", "no-products"):
+        fetch = 178
+    if diet == "rc5":
+        # pre-DIET#1 baseline (OFFP 2048 + SELT 1024 + LDSELPT 512 + LDPT 448
+        # + TAPEP 64 + small products T1/T2/D1 192 + TAKP 8 + RSELT 64 +
+        # WDEL 32 + WEFFP 3)
+        alu = 6257
+    elif diet == "rc6":
+        # DIET#1 landed (select-equality for the five big families)
+        alu = 2161
+    elif diet == "no-products":
+        # rc5 minus the five big families (== rc6 projection)
+        alu = 6257 - (2048 + 1024 + 512 + 448 + 64)
+    elif diet == "diet1b":
+        # rc6 minus the small product temps (-299) plus RSELG (+1);
+        # fetch still 178+2a
+        alu = 2161 - 299 + 1
+        fetch = 178
+    elif diet == "diet2":
+        # rc6 + DIET#1b + DIET#2 (fetch widened to 214+2a = module default)
+        alu = 2161 - 299 + 1 - 120
     elif diet == "no-sel-oh":
-        # + decode one-hots and their trees (OPOH/CONDOH/SUBOH/LDKOH/LDSEL + trees)
+        # + decode one-hots and their trees (OPOH/CONDOH/SUBOH/LDKOH/LDSEL
+        # + trees) — NOTE (s13-gen2 audit): only 120 of these 144 bits are
+        # ROM-derived (LDSEL 24 decodes the SUM low bits = data); the honest
+        # DIET#2 ceiling is 120 bits and needs the ROM row widened (cm_rom).
         alu -= (48 + 16 + 16 + 8 + 4 + 4 + 16 + 8 + 16 + 8)
+        fetch = 178
+    globals()["FETCH_FIXED_W"] = fetch
     report(alu_width=alu)

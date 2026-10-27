@@ -36,7 +36,7 @@
 //! | segment  | width | justification |
 //! |----------|-------|---------------|
 //! | pc       | a_rom | "micro-PC bits (width = a_rom)" — ARCHITECTURE registry |
-//! | fetch    | 178+2·a_rom | the decoded ROM row itself (docs §2 D4+D5: class oh 16, rd/rs1/rs2 6×3 cell indices, imm 64, npc pair 2·a, hlo/hhi 16×2, width 2, op 4, cond 3, ldk 3, jalr_sub 2, retire, pc 32, is_block_head MSB) |
+//! | fetch    | 214+2·a_rom | the decoded ROM row itself (docs §2 D4+D5: class oh 16, rd/rs1/rs2 6×3 cell indices, imm 64, npc pair 2·a, hlo/hhi 16×2, width 2, op 4, cond 3, ldk 3, jalr_sub 2, retire, pc 32, is_block_head MSB; [DIET#2] +36 pre-decoded one-hots opoh/condoh/suboh/ldkoh — the paper's SS5.4 layout, public per Shout) |
 //! | rs1v     | 64    | "register read values (64b each)" |
 //! | rs2v     | 64    | "register read values (64b each)" |
 //! | rdv      | 64    | "register write value" |
@@ -46,7 +46,7 @@
 //! | shift_out | 64 | routed shift result (BinaryRouter output) |
 //! | state_in | a_rom+33 | CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32] (v2.1 state tape) |
 //! | state_out | a_rom+33 | CPU state written this cycle (Twist-state chains in[j+1]=out[j]) |
-//! | alu      | 2161  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, one-hot decodes OPOH/CONDOH/SUBOH/LDKOH/LDSEL, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS, taken TAKP, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA/WDEL, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OH32/ECIN; [DIET#1] select products OFFP/TAPEP/LDSELPT/LDPT/SELT removed — select-equality rows bind the anchors); finalized with s1/s2 |
+//! | alu      | 1743  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, data-derived decodes LDSEL/WEO/RS2Z, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS + RSELG arm gate, taken TAKJ/TAKB, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OH32/ECIN; [DIET#1] select products OFFP/TAPEP/LDSELPT/LDPT/SELT removed — select-equality rows bind the anchors; [DIET#1b] T1/T2/D1/TAKP/RSELT/WDEL/WEFFP removed too, anchors RAW/A/TAKEN/WEFF/state_out.pc/OUT bound by select-equality, +RSELG; [DIET#2] instruction-derived one-hots OPOH/CONDOH/SUBOH/LDKOH + trees moved to the public ROM row); finalized with s1/s2 |
 //! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
@@ -64,12 +64,24 @@
 use std::fmt;
 
 /// Fetch row width = the ROM row width of docs/VIRTUAL-ISA.md §2.
-pub const FETCH_FIXED_W: u32 = 178;
+/// [witness-diet DIET#2, s13-gen2 2026-10-27] +36 pre-decoded one-hot bits
+/// (opoh 16, condoh 8, suboh 4, ldkoh 8): the paper's own layout (SS5.4
+/// l.1564-1567); the one-hots are exact functions of the serialized row
+/// bits, Shout-authenticated with the rest of the row vs cm_rom.
+pub const FETCH_FIXED_W: u32 = 214;
 /// Alu width (visa.rs alu_blocks; finalized with s1/s2). [witness-diet
 /// DIET#1, s13 2026-10-26] the five select-product blocks (OFFP/SELT/
 /// LDSELPT/LDPT/TAPEP, 4,096 bits) left the witness; selects are
-/// select-equality rows in s1/s2 now.
-pub const ALU_WIDTH: u32 = 2161;
+/// select-equality rows in s1/s2 now. [witness-diet DIET#1b, s13-gen2
+/// 2026-10-27] the small product temps T1/T2/D1/TAKP/RSELT/WDEL/WEFFP
+/// (299 bits) left too, replaced by select-equality rows on the anchors
+/// (RAW/A/flags.TAKEN/flags.WEFF/state_out.pc/OUT) plus ONE new gate bit
+/// RSELG = SELS[11]·RSELB (net −298). [witness-diet DIET#2, s13-gen2
+/// 2026-10-27] the instruction-derived one-hot decode blocks
+/// (OPOH/CONDOH/SUBOH/LDKOH + trees, 120 bits) left the witness — they are
+/// pre-decoded fields of the PUBLIC ROM row (fetch segment) per paper
+/// SS5.4; the s1 eq-decode trees die.
+pub const ALU_WIDTH: u32 = 1743;
 /// Flags width (15 used bits + retired u32 @16..48).
 pub const FLAGS_WIDTH: u32 = 48;
 

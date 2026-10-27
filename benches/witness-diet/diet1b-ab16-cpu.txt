@@ -1,0 +1,21 @@
+vk differs across versions (machine_constraint_hash moved by design)
+RUN A-base k=16 wall_ms=27776 cpu_ms=78791 peak_rss_bytes=1684283392 proof_bytes=738076 psi_cpu_some_avg10=avg10=23.61
+RUN B-diet k=16 wall_ms=24148 cpu_ms=76507 peak_rss_bytes=1645514752 proof_bytes=738140 psi_cpu_some_avg10=avg10=12.22
+RUN A-base k=16 wall_ms=26860 cpu_ms=79449 peak_rss_bytes=1684299776 proof_bytes=738076 psi_cpu_some_avg10=avg10=18.96
+RUN B-diet k=16 wall_ms=32740 cpu_ms=79800 peak_rss_bytes=1645694976 proof_bytes=738140 psi_cpu_some_avg10=avg10=30.94
+RUN A-base k=16 wall_ms=27775 cpu_ms=77398 peak_rss_bytes=1684172800 proof_bytes=738076 psi_cpu_some_avg10=avg10=36.75
+RUN B-diet k=16 wall_ms=27110 cpu_ms=77771 peak_rss_bytes=1645608960 proof_bytes=738140 psi_cpu_some_avg10=avg10=16.45
+RUN A-base k=16 wall_ms=39502 cpu_ms=84926 peak_rss_bytes=1684201472 proof_bytes=738076 psi_cpu_some_avg10=avg10=34.78
+RUN B-diet k=16 wall_ms=33717 cpu_ms=83398 peak_rss_bytes=1645633536 proof_bytes=738140 psi_cpu_some_avg10=avg10=37.46
+VERIFY head-self wall_ms=65
+VERIFY base-self wall_ms=57
+CROSS-VERSION base-proof-vs-head-vk: rejected (ok)
+MEDIAN base e16: wall_ms=27776 cpu_ms=79120 rss_gib=1.569 proof_kib=720.8 cyc_per_s=2,359
+MEDIAN head e16: wall_ms=29925 cpu_ms=78786 rss_gib=1.533 proof_kib=720.8 cyc_per_s=2,190
+PAIR 1: wall base/head = 1.150x  cpu base/head = 1.030x
+PAIR 2: wall base/head = 0.820x  cpu base/head = 0.996x
+PAIR 3: wall base/head = 1.025x  cpu base/head = 0.995x
+PAIR 4: wall base/head = 1.172x  cpu base/head = 1.018x
+SPEEDUP diet1b-vs-main e16: wall_median=0.928x cpu_median=1.004x cpu_pairs=['1.030', '0.996', '0.995', '1.018']
+RSS delta: -0.036 GiB (-2.3%)
+PROOF delta: +64 B (+0.01%)

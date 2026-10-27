@@ -7,8 +7,8 @@
 //!      immediate (RAW), not the x0 register port — every negative-imm SLTI
 //!      row was misproven before the fix.
 //!   2. PASS rows (rd=0 register shifts, FENCE): the witness must set
-//!      TAKP[6] = ALU·OPOH[PASS] and TAKEN accordingly (sel.pass,
-//!      sel.imm, taken.bind).
+//!      TAKEN = 1 (the old TAKP[6] temp is gone; [DIET#1b] taken.alu binds
+//!      T = OPOH[PASS] on ALU rows) and SELS[7] = OPOH[PASS] (sel.imm1).
 
 use mvm::elf::testutil::build_test_elf;
 use mvm::elf::{load, PF_R, PF_X};

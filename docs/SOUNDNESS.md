@@ -104,6 +104,80 @@ Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
 
 Total ε_stat = Σ rows 1–13. Overall = ε_stat + ε_PCS (rows 14–15) + FS loss.
 
+## Dated note — witness-diet DIET#2 (s13-gen2, 2026-10-27): ROM pre-decode, the instruction one-hots leave the witness
+
+DIET#2 moves the four instruction-derived one-hot decodes (OPOH/CONDOH/
+SUBOH/LDKOH + their eq-decode trees, 120 witness bits/row) out of the
+committed G and into the PUBLIC ROM row: the serialized row widens
+178+2a → 214+2a with four pre-decoded one-hot fields (opoh 16 ungated
+eq4; condoh 8 = class[BRANCH]·eq3; suboh 4 = class[JALR]·eq2; ldkoh 8 =
+class[LOAD]·eq3 — exact functions of the serialized row bits, gated by
+the row's own class lanes), Shout-authenticated against cm_rom. This is
+the paper's own layout (§5.4 l.1564-1567). Content 7,064 → 6,944
+bits/row-equiv; w_vars STAYS 4,096, ℓ STAYS log_t+13.
+
+- Rows 1–3 (VS): m unchanged (w_vars unchanged); rounds/errors as before.
+- Rows 12–14, 16: ℓ, μ0, S unchanged. Row 15 unchanged.
+- Rows 4–11: UNTOUCHED except row 11 (BinaryShout): the authenticated
+  table widens by 36 bits/row — SAME rounds (the (d+1)·(a+n) point
+  instances and degree are width-independent), same error bound
+  5·36·5/|K|; the ROM opening (row-15-adjacent digest equations) rides
+  the same unique-decoding radius. Net: row 11 numerically IDENTICAL.
+- Net R1CS rows: s1 −120 rows (the four tree families: 16·4 + 8·3 + 4·2
+  + 8·3 = 120); s2 unchanged. No ledger row is driven by the row count.
+
+Soundness direction: the moved bits were DETERMINED witnesses (each tree
+node the C-side of its product row) whose values are pure functions of
+PUBLIC ROM constants; they are now public BY CONSTRUCTION (the
+preprocess table carries them; the verifier's own Shout instance
+authenticates them). No accepting set changes on any surviving column —
+this is not a new reduction, it is the REMOVAL of witness columns whose
+values the ROM already determined publicly.
+
+SCOPE NOTE (the fresh-call item): the standing DIET#1 ruling freezes the
+vk beyond machine_constraint_hash. DIET#2 moves cm_rom (the committed
+table widens) and cols_rom (178+2a → 214+2a) in the vk. Rows are all
+FLAT/DOWN, but the LANDING needs a fresh root sign-off on those two vk
+fields; this note documents the soundness content of that request.
+
+## Dated note — witness-diet DIET#1b (s13-gen2, 2026-10-27): small product temps die, every ledger row FLAT
+
+DIET#1b removes the seven small select-product witness blocks (T1/T2/D1
+192, TAKP 8, RSELT 64, WDEL 32, WEFFP 3 = 299 bits/row; net −298 after the
++1 RSELG gate bit) from the committed G, under the standing DIET#1 ruling
+(review/witness-diet-diet1-signoff.md; machine_constraint_hash moves, all
+else byte-identical). This is a CONTENT rung: committed cube content
+7,362 → 7,064 bits/row-equiv, w_vars STAYS 4,096 and mosaic ℓ STAYS
+log_t+13 (ℓ falls only below the 4,096 content boundary, which this rung
+does not cross).
+
+- Rows 1–3 (VS): m = 2·2^11 = 4,096 UNCHANGED (w_vars unchanged); rounds
+  32/12 and errors exactly as after DIET#1.
+- Rows 12–13: ℓ = log_t+13 UNCHANGED; ℓ′ = ℓ−8 follows.
+- Rows 14–16: μ0, S, rate UNCHANGED (params_for_log_len(ℓ−8) same step).
+- Rows 4–11 (memory arguments): UNTOUCHED — aux geometry identical.
+- Net R1CS rows: s1 −(a_rom+4) −... = −5 at a_rom=6 (state.out_pc folded
+  into two packed s2 rows; takp/weffp/sel.pass replaced by select-equality
+  pairs); s2 flat. NO ledger row is driven by the R1CS row count (only by
+  w_vars, ℓ, aux geometry), so the table above is unchanged.
+
+Same-language argument (stronger than DIET#1's): for bmux (T1/T2), amux
+(D1), wdel (WDEL) and taken/weff (TAKP/WEFFP), the removed product columns
+were DETERMINED by their rows (C-sides), and each selector is a BIT (a
+linear form evaluating to 0 or 1: s_imm, class[AUIPC], TAKB, or the
+disjoint-arm selectors {CONDOH[0..6), class[ALU]} and {EOH[k1], EOH[k2]});
+on a bit-valued selector the two-arm select-equality pair
+(s·(anchor⊕x₁)=0, (1⊕s)·(anchor⊕x₂)=0) is IDENTICALLY equivalent to the
+old product+linear form on the surviving columns — the accepting
+projections agree everywhere, not just on the one-hot domain. For the RSEL
+arm (outmux source 11 = RSELB ? shift_out : rs1v, a data mux under the
+SELS[11] outer select), the conjunction SELS[11]·RSELB is pinned by ONE
+new product row onto the new bit RSELG, and the guarded pair (RSELG →
+OUT = shift_out; SELS[11]⊕RSELG → OUT = rs1v) is vacuous wherever
+SELS[11] = 0 (RSELG = 0 forced), exactly matching the old seleq[11] row's
+guard; op = PASS can occur on non-ALU rows in the ROM, so the sel.imm and
+taken.alu arms case-split on class[ALU] rather than on OPOH[PASS].
+
 ## Honest total as of h+7 (core lead, from the table above)
 
 Rows 1-3 (landed engine, computed): 2^-120.7 combined. Rows 4-13 as filled by

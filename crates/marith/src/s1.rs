@@ -8,11 +8,13 @@
 //! relation that fills it.
 //!
 //! Identity families (see each row's `identity` text for the exact form):
-//! cin bind; 64-bit ripple adder (M1/MACT/CARRY/SUM); logic ANDT; one-hot
-//! decodes (op/cond/jalr_sub/ldk/ldsel/oh32/tapeoh + eq0 trees WEO/RS2Z);
-//! eq trees EQ12/EQ2Z; compare flags SGN/LT1/LT2/LT/LTU; load window
+//! cin bind; 64-bit ripple adder (M1/MACT/CARRY/SUM); logic ANDT; data
+//! decodes (ldsel/oh32/tapeoh + eq0 trees WEO/RS2Z) — the instruction
+//! decodes op/cond/jalr_sub/ldk are [DIET#2] PRE-DECODED ROM-row (fetch)
+//! fields, no witness trees; eq trees EQ12/EQ2Z; compare flags
+//! SGN/LT1/LT2/LT/LTU; load window
 //! (LSELB) and kind extension (LDEXT); out-mux selects SELS;
-//! taken (TAKP/TAKJ/TAKB); ecall decode (KINDZ/KINDEQ/EOH/EXIT93/HLATCH);
+//! taken select-equality (TAKJ/TAKB); ecall decode (KINDZ/KINDEQ/EOH/EXIT93/HLATCH);
 //! input read (OFFZ/OFFLO/OH32/OHR/ECIN); RSEL selector
 //! (RSELBT/RSELB); JALR pc temps (JSEL/JSELA/JPC/JPCA); retired increment
 //! RCARRY; tape (LEN/TAPEOH/VALID); binds (VALID/STORE_EN/WEFF/
@@ -107,10 +109,10 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         "CIN = OPOH[SUB]+OPOH[SUBW]+OPOH[SLT]+OPOH[SLTU]+class[BRANCH]",
         vec![
             c.a(ab::CIN, 0),
-            c.a(ab::OPOH, op::SUB),
-            c.a(ab::OPOH, op::SUBW),
-            c.a(ab::OPOH, op::SLT),
-            c.a(ab::OPOH, op::SLTU),
+            c.fopoh(op::SUB),
+            c.fopoh(op::SUBW),
+            c.fopoh(op::SLT),
+            c.fopoh(op::SLTU),
             c.fclass(class::BRANCH),
         ],
         vec![],
@@ -154,89 +156,16 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     }
 
     // ---------- decodes ----------
-    // OPOH (4-bit op): TREE[k*3+j], root = TREE[k*3+2] = OPOH[k].
-    for k in 0..16u32 {
-        let leaf = |b: &B1, j: u32| -> Vec<u32> {
-            if (k >> j) & 1 == 1 {
-                vec![c.fop(j)]
-            } else {
-                vec![b.one, c.fop(j)]
-            }
-        };
-        let (l0, l1) = (leaf(&b, 0), leaf(&b, 1));
-        let (l2, l3) = (leaf(&b, 2), leaf(&b, 3));
-        let t0 = c.a(ab::OPOH_TREE, k * 3);
-        let t1 = c.a(ab::OPOH_TREE, k * 3 + 1);
-        let t2 = c.a(ab::OPOH_TREE, k * 3 + 2);
-        b.prod("opoh.n0", "n0 = l0·l1", l0, l1, t0);
-        b.prod("opoh.n1", "n1 = n0·l2", vec![t0], l2, t1);
-        b.prod("opoh.n2", "eq4 = n1·l3", vec![t1], l3, t2);
-        b.lin("opoh.root", "OPOH[k] = eq4(op,k)", vec![t2], vec![c.a(ab::OPOH, k)]);
-    }
-    // CONDOH (3-bit cond), gated by class[BRANCH].
-    for k in 0..8u32 {
-        let leaf = |b: &B1, j: u32| -> Vec<u32> {
-            if (k >> j) & 1 == 1 {
-                vec![c.fcond(j)]
-            } else {
-                vec![b.one, c.fcond(j)]
-            }
-        };
-        let (l0, l1, l2) = (leaf(&b, 0), leaf(&b, 1), leaf(&b, 2));
-        let t0 = c.a(ab::CONDOH_TREE, k * 2);
-        let t1 = c.a(ab::CONDOH_TREE, k * 2 + 1);
-        b.prod("condoh.n0", "n0 = l0·l1", l0, l1, t0);
-        b.prod("condoh.n1", "eq3 = n0·l2", vec![t0], l2, t1);
-        b.prod(
-            "condoh.root",
-            "CONDOH[k] = class[BRANCH]·eq3(cond,k)",
-            vec![c.fclass(class::BRANCH)],
-            vec![t1],
-            c.a(ab::CONDOH, k),
-        );
-    }
-    // SUBOH (2-bit jalr_sub), gated by class[JALR].
-    for k in 0..4u32 {
-        let leaf = |b: &B1, j: u32| -> Vec<u32> {
-            if (k >> j) & 1 == 1 {
-                vec![c.fjalr_sub(j)]
-            } else {
-                vec![b.one, c.fjalr_sub(j)]
-            }
-        };
-        let (l0, l1) = (leaf(&b, 0), leaf(&b, 1));
-        let t0 = c.a(ab::SUBOH_TREE, k);
-        b.prod("suboh.n0", "eq2 = l0·l1", l0, l1, t0);
-        b.prod(
-            "suboh.root",
-            "SUBOH[k] = class[JALR]·eq2(jalr_sub,k)",
-            vec![c.fclass(class::JALR)],
-            vec![t0],
-            c.a(ab::SUBOH, k),
-        );
-    }
-    // LDKOH (3-bit ldk), gated by class[LOAD].
-    for k in 0..8u32 {
-        let leaf = |b: &B1, j: u32| -> Vec<u32> {
-            if (k >> j) & 1 == 1 {
-                vec![c.fldk(j)]
-            } else {
-                vec![b.one, c.fldk(j)]
-            }
-        };
-        let (l0, l1, l2) = (leaf(&b, 0), leaf(&b, 1), leaf(&b, 2));
-        let t0 = c.a(ab::LDKOH_TREE, k * 2);
-        let t1 = c.a(ab::LDKOH_TREE, k * 2 + 1);
-        b.prod("ldkoh.n0", "n0 = l0·l1", l0, l1, t0);
-        b.prod("ldkoh.n1", "eq3 = n0·l2", vec![t0], l2, t1);
-        b.prod(
-            "ldkoh.root",
-            "LDKOH[k] = class[LOAD]·eq3(ldk,k)",
-            vec![c.fclass(class::LOAD)],
-            vec![t1],
-            c.a(ab::LDKOH, k),
-        );
-    }
+    // [witness-diet DIET#2, s13-gen2 2026-10-27] the four
+    // instruction-derived one-hot decodes (OPOH/CONDOH/SUBOH/LDKOH + their
+    // eq-trees, 120 witness bits) are GONE: the one-hots are pre-decoded
+    // fields of the PUBLIC ROM row (fetch columns via Cols::fopoh/fcondoh/
+    // fsuboh/fldkoh, Shout-authenticated against cm_rom) — the paper's own
+    // layout (SS5.4 l.1564-1567). The gated forms are pre-decoded GATED
+    // (condoh = class[BRANCH]·eq3(cond) etc., exact functions of the
+    // serialized row bits), so every consumer reads them directly and the
+    // eq-decode trees die with their witness columns. LDSEL (24 bits) stays:
+    // it decodes the SUM low bits = DATA, not ROM.
     // LDSEL (3-bit SUM low bits), gated by class[LOAD].
     for k in 0..8u32 {
         let leaf = |b: &B1, j: u32| -> Vec<u32> {
@@ -391,7 +320,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             b.zeq(
                 "load.kindext",
                 "LDKOH[κ]·(EXT_{κ,b}(LSELB) ⊕ LDEXT_b) = 0",
-                vec![c.a(ab::LDKOH, kap as u32)],
+                vec![c.fldkoh(kap as u32)],
                 ext,
             );
         }
@@ -402,7 +331,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         "sel.addsub",
         "SELS[0] = ALU·(OPOH[ADD]+OPOH[SUB])",
         vec![c.fclass(class::ALU)],
-        vec![c.a(ab::OPOH, op::ADD), c.a(ab::OPOH, op::SUB)],
+        vec![c.fopoh(op::ADD), c.fopoh(op::SUB)],
         c.a(ab::SELS, 0),
     );
     let slot_op: [(u32, u32); 5] = [(1, op::XOR), (2, op::OR), (3, op::AND), (4, op::SLT), (5, op::SLTU)];
@@ -411,24 +340,30 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             "sel.aluop",
             "SELS[s] = ALU·OPOH[op]",
             vec![c.fclass(class::ALU)],
-            vec![c.a(ab::OPOH, opc)],
+            vec![c.fopoh(opc)],
             c.a(ab::SELS, slot),
         );
     }
     b.lin("sel.opw", "SELS[6] = class[OPW]", vec![c.a(ab::SELS, 6), c.fclass(class::OPW)], vec![]);
-    // PASS select temp in TAKP[6] (spare): then SELS[7] = class[LUI] ⊕ TAKP[6].
-    b.prod(
-        "sel.pass",
-        "TAKP[6] = ALU·OPOH[PASS]",
+    // [witness-diet DIET#1b] the PASS select temp TAKP[6] (ALU·OPOH[PASS])
+    // is GONE; SELS[7] is bound by a class[ALU] case split (op = PASS can
+    // occur off-ALU in the ROM, so the conjunction is load-bearing):
+    //   ALU row → SELS[7] = OPOH[PASS];  non-ALU row → SELS[7] = class[LUI].
+    b.zeq(
+        "sel.imm1",
+        "class[ALU]·(SELS[7] ⊕ class[LUI] ⊕ OPOH[PASS]) = 0",
         vec![c.fclass(class::ALU)],
-        vec![c.a(ab::OPOH, op::PASS)],
-        c.a(ab::TAKP, 6),
+        vec![
+            c.a(ab::SELS, 7),
+            c.fclass(class::LUI),
+            c.fopoh(op::PASS),
+        ],
     );
-    b.lin(
-        "sel.imm",
-        "SELS[7] = class[LUI] ⊕ TAKP[6]",
-        vec![c.a(ab::SELS, 7), c.fclass(class::LUI), c.a(ab::TAKP, 6)],
-        vec![],
+    b.zeq(
+        "sel.imm0",
+        "(1⊕class[ALU])·(SELS[7] ⊕ class[LUI]) = 0",
+        vec![one, c.fclass(class::ALU)],
+        vec![c.a(ab::SELS, 7), c.fclass(class::LUI)],
     );
     let slot_class: [(u32, u32); 4] = [(8, class::AUIPC), (9, class::LOAD), (10, class::SHIFTI), (11, class::RSEL)];
     for (slot, cls) in slot_class {
@@ -444,7 +379,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         "sel.jalr_c",
         "SELS[13] = class[JALR]·SUBOH[COMPUTE]",
         vec![c.fclass(class::JALR)],
-        vec![c.a(ab::SUBOH, jsubc::COMPUTE)],
+        vec![c.fsuboh(jsubc::COMPUTE)],
         c.a(ab::SELS, 13),
     );
     b.prod(
@@ -463,6 +398,15 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     );
 
     // ---------- taken ----------
+    // [witness-diet DIET#1b] TAKP product temps are GONE. OLD:
+    // TAKEN = Σ_{k<6} CONDOH[k]·flag_k ⊕ class[JAL] ⊕ ALU·OPOH[PASS] ⊕ TAKJ
+    //         ⊕ EXIT93 ⊕ class[FAULT]
+    // with T := TAKEN ⊕ class[JAL] ⊕ TAKJ ⊕ EXIT93 ⊕ class[FAULT] (a linear
+    // form), select-equality binds T on each arm of the disjoint selector
+    // {CONDOH[0..6), class[ALU]} (CONDOH is class[BRANCH]-gated, ALU is a
+    // one-hot class lane): cond arm → T = flag_k; ALU → T = OPOH[PASS];
+    // no arm → T = 0. Identical accepting projection (each TAKP bit was
+    // determined by its row anyway).
     {
         let flags6: [(u32, bool); 6] = [
             (flags_bits::EQ, false),
@@ -472,27 +416,44 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             (flags_bits::LTU, false),
             (flags_bits::LTU, true),
         ];
+        // T-form (B-side of every row below): TAKEN ⊕ JAL ⊕ TAKJ ⊕ EXIT93 ⊕ FAULT.
+        let tform = vec![
+            c.fl(flags_bits::TAKEN),
+            c.fclass(class::JAL),
+            c.a(ab::TAKJ, 0),
+            c.a(ab::EXIT93, 0),
+            c.fclass(class::FAULT),
+        ];
         for (k, (fb, neg)) in flags6.iter().enumerate() {
-            let fside = if *neg { vec![one, c.fl(*fb)] } else { vec![c.fl(*fb)] };
-            b.prod(
-                "takp",
-                "TAKP[k] = CONDOH[k]·condflag_k",
-                vec![c.a(ab::CONDOH, k as u32)],
-                fside,
-                c.a(ab::TAKP, k as u32),
+            let mut bside = if *neg { vec![one, c.fl(*fb)] } else { vec![c.fl(*fb)] };
+            bside.extend(tform.iter().copied());
+            b.zeq(
+                "taken.eq",
+                "CONDOH[k]·(condflag_k ⊕ T) = 0 (T = TAKEN⊕JAL⊕TAKJ⊕EXIT93⊕FAULT)",
+                vec![c.fcondoh(k as u32)],
+                bside,
             );
         }
-        b.lin(
-            "takp7",
-            "TAKP[7] = class[JAL]",
-            vec![c.a(ab::TAKP, 7), c.fclass(class::JAL)],
-            vec![],
+        b.zeq(
+            "taken.alu",
+            "class[ALU]·(T ⊕ OPOH[PASS]) = 0",
+            vec![c.fclass(class::ALU)],
+            {
+                let mut bside = tform.clone();
+                bside.push(c.fopoh(op::PASS));
+                bside
+            },
         );
+        let mut zero_side = vec![one, c.fclass(class::ALU)];
+        for k in 0..6u32 {
+            zero_side.push(c.fcondoh(k));
+        }
+        b.zeq("taken.zero", "(1⊕Σ_{k<6}CONDOH[k]⊕class[ALU])·T = 0", zero_side, tform);
         b.prod(
             "takj",
             "TAKJ = class[JALR]·(SUBOH[CSEL]+SUBOH[CADD])",
             vec![c.fclass(class::JALR)],
-            vec![c.a(ab::SUBOH, jsubc::COMMIT_SEL), c.a(ab::SUBOH, jsubc::COMMIT_ADD)],
+            vec![c.fsuboh(jsubc::COMMIT_SEL), c.fsuboh(jsubc::COMMIT_ADD)],
             c.a(ab::TAKJ, 0),
         );
         b.prod(
@@ -506,16 +467,6 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             ],
             c.a(ab::TAKB, 0),
         );
-        let mut a = vec![
-            c.fl(flags_bits::TAKEN),
-            c.a(ab::TAKJ, 0),
-            c.a(ab::EXIT93, 0),
-            c.fclass(class::FAULT),
-        ];
-        for k in 0..8u32 {
-            a.push(c.a(ab::TAKP, k));
-        }
-        b.lin("taken.bind", "TAKEN = ΣTAKP[0..8) ⊕ TAKJ ⊕ EXIT93 ⊕ class[FAULT]", a, vec![]);
     }
 
     // ---------- ecall ----------
@@ -688,6 +639,18 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             ],
             vec![],
         );
+        // [witness-diet DIET#1b] the guarded out-mux arm gate (source 11 is
+        // itself the RSELB mux; RSELB can only fire on RSEL rows via the
+        // ROM lane gates, but the constraint-visible guard is SELS[11] =
+        // class[RSEL], so the conjunction is pinned explicitly): RSELG
+        // carries the outer select for s2 outmux.rsel1/rsel0.
+        b.prod(
+            "rsel.rselg",
+            "RSELG = SELS[11]·RSELB",
+            vec![c.a(ab::SELS, 11)],
+            vec![c.a(ab::RSELB, 0)],
+            c.a(ab::RSELG, 0),
+        );
     }
 
     // ---------- jalr pc temps ----------
@@ -695,14 +658,14 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         "jalr.jsel",
         "JSEL = class[JALR]·SUBOH[CSEL]",
         vec![c.fclass(class::JALR)],
-        vec![c.a(ab::SUBOH, jsubc::COMMIT_SEL)],
+        vec![c.fsuboh(jsubc::COMMIT_SEL)],
         c.a(ab::JSEL, 0),
     );
     b.prod(
         "jalr.jsela",
         "JSELA = class[JALR]·SUBOH[CADD]",
         vec![c.fclass(class::JALR)],
-        vec![c.a(ab::SUBOH, jsubc::COMMIT_ADD)],
+        vec![c.fsuboh(jsubc::COMMIT_ADD)],
         c.a(ab::JSELA, 0),
     );
     // JALR next-pc plumbing: COMPUTE goes to pc+1 (increment chain); COMMIT
@@ -712,7 +675,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         "jalr.jcomp",
         "JCOMP = class[JALR]·SUBOH[COMPUTE]",
         vec![c.fclass(class::JALR)],
-        vec![c.a(ab::SUBOH, jsubc::COMPUTE)],
+        vec![c.fsuboh(jsubc::COMPUTE)],
         c.a(ab::JCOMP, 0),
     );
     // PCINC chain: c_{i+1} = pc_i·c_i with c_0 = 1 (pc+1 carries).
@@ -879,39 +842,48 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     );
     // D4 WEFF: every value-producing row writes SOME cell (rd=x0 → tmp=32),
     // so WEFF = the writing classes ⊕ ecall kinds 1/2.
-    b.lin(
-        "bind.weff",
-        "WEFF = Σwriting-classes ⊕ WEFFP[0..2)",
-        vec![
-            c.fl(flags_bits::WEFF),
-            c.fclass(class::ALU),
-            c.fclass(class::OPW),
-            c.fclass(class::LUI),
-            c.fclass(class::AUIPC),
-            c.fclass(class::LOAD),
-            c.fclass(class::SHIFTI),
-            c.fclass(class::RSEL),
-            c.fclass(class::JAL),
-            c.fclass(class::JALR),
-            c.a(ab::WEFFP, 0),
-            c.a(ab::WEFFP, 1),
-        ],
-        vec![],
-    );
-    b.prod(
-        "bind.weffp0",
-        "WEFFP[0] = class[ECALL]·EOH[GET_LEN]",
-        vec![c.fclass(class::ECALL)],
-        vec![c.fl(flags_bits::ECALL_OH + ecall_kind::GET_LEN)],
-        c.a(ab::WEFFP, 0),
-    );
-    b.prod(
-        "bind.weffp1",
-        "WEFFP[1] = class[ECALL]·EOH[READ_INPUT]",
-        vec![c.fclass(class::ECALL)],
-        vec![c.fl(flags_bits::ECALL_OH + ecall_kind::READ_INPUT)],
-        c.a(ab::WEFFP, 1),
-    );
+    // [witness-diet DIET#1b] WEFFP product temps are GONE; with W := WEFF ⊕
+    // Σwriting-classes (a linear form), select-equality binds W on each arm
+    // of the disjoint selector {EOH[GET_LEN], EOH[READ_INPUT]} (both are
+    // class[ECALL]-gated eq7 decodes of distinct constants — forced disjoint
+    // by their defining rows): kind-1/2 → W = 1; else → W = 0.
+    let writing_classes: [u32; 9] = [
+        class::ALU,
+        class::OPW,
+        class::LUI,
+        class::AUIPC,
+        class::LOAD,
+        class::SHIFTI,
+        class::RSEL,
+        class::JAL,
+        class::JALR,
+    ];
+    {
+        let mut wform = vec![c.fl(flags_bits::WEFF)];
+        wform.extend(writing_classes.iter().map(|&cls| c.fclass(cls)));
+        let e1 = c.fl(flags_bits::ECALL_OH + ecall_kind::GET_LEN);
+        let e2 = c.fl(flags_bits::ECALL_OH + ecall_kind::READ_INPUT);
+        let mut w_one = wform.clone();
+        w_one.push(one);
+        b.zeq(
+            "weff.k1",
+            "EOH[GET_LEN]·(W ⊕ 1) = 0 (W = WEFF ⊕ Σwriting-classes)",
+            vec![e1],
+            w_one.clone(),
+        );
+        b.zeq(
+            "weff.k2",
+            "EOH[READ_INPUT]·(W ⊕ 1) = 0",
+            vec![e2],
+            w_one.clone(),
+        );
+        b.zeq(
+            "weff.zero",
+            "(1⊕EOH[GET_LEN]⊕EOH[READ_INPUT])·W = 0",
+            vec![one, e1, e2],
+            wform,
+        );
+    }
     for i in 0..3u32 {
         b.lin(
             "bind.lowaddr",
@@ -936,19 +908,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     // memory lead's BinaryTwist-state instance (prefix-XOR over inc.state);
     // the R1CS never spans instances.
     for i in 0..a_rom {
-        b.lin(
-            "state.out_pc",
-            "state_out.pc_i = JSEQ_i ⊕ WDEL_i ⊕ INC_i ⊕ JPC_i ⊕ JPCA_i",
-            vec![
-                c.a(ab::JSEQ, i),
-                c.a(ab::WDEL, i),
-                c.a(ab::INC, i),
-                c.a(ab::JPC, i),
-                c.a(ab::JPCA, i),
-                c.st_out_pc(i),
-            ],
-            vec![],
-        );
+        // [witness-diet DIET#1b] the state_out.pc bind moved to s2
+        // pc.wdel/pc.wdel0: N = state_out.pc ⊕ JSEQ ⊕ INC ⊕ JPC ⊕ JPCA is
+        // bound there by the TAKB select-equality pair (N = npc_t⊕npc_nt on
+        // taken branch rows, 0 otherwise) — the same identity the two rows
+        // here enforced through the WDEL product temp.
         b.lin(
             "state.bind_pc",
             "state_in.pc_i = pc_i",
