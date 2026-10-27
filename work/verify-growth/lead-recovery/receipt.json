@@ -1,0 +1,50 @@
+{
+  "status": "PARTIAL_ACTIVE",
+  "at": "2026-10-27T22:04:36.569491+00:00",
+  "actor": "magnetar-rust-sandbox-20261027f:s2",
+  "sandbox": "sandbox-990ee2bb733e",
+  "branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-990ee2bb733e",
+  "head": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "priorEvidenceSha": "afe89246fb7dee0084af6697c8fd36ed18988362",
+  "workers": [
+    "magnetar-rust-sandbox-20261027f:s2:s0",
+    "magnetar-rust-sandbox-20261027f:s2:s1",
+    "magnetar-rust-sandbox-20261027f:s2:s2"
+  ],
+  "workerSandboxReceipts": {
+    "s2:s0": "UNKNOWN pending arm page",
+    "s2:s1": "sandbox-52fb2a988e20 (latest published receipt; prior sandbox-ec5a02d67e1d)",
+    "s2:s2": "sandbox-f38c4cfc12a4 (latest published receipt)"
+  },
+  "runtimeWakeCounts": {
+    "runningWorkers": 3,
+    "freeSlots": 7,
+    "queued": "UNKNOWN at wake; prior admission0"
+  },
+  "runtimeCapabilityRecovery": "Native tools list lacks coordination tools. Maintained MCP tools/list authenticated using Runtime-provided credential and its audience succeeded. Never logged credential. Recovered Knowledge/admission receipts; no duplicate spawn.",
+  "scopeSubmitted": false,
+  "actualCost": "UNKNOWN",
+  "checks": {
+    "offline_release_build": {
+      "exit": 0,
+      "cargo_seconds": 18.41
+    },
+    "properties": {
+      "passed": 27,
+      "failed": 0
+    },
+    "selfcheck": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fresh_native": {
+      "honest": 1,
+      "rejections": 11,
+      "cycle_contract": "FAIL",
+      "proof_bytes": 494376,
+      "vk_bytes": 155
+    },
+    "growth": "UNKNOWN; fixed-trace selfcheck is not real growth"
+  }
+}

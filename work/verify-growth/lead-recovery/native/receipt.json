@@ -1,0 +1,383 @@
+{
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "source_crate_diff_from_a19cd9f": "",
+  "sandbox_branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-990ee2bb733e",
+  "seed_hex": "d9dd7abda04fbb6b3898b7015bcb0b8da41d2a1e92b0277cde2cb997c34b747a",
+  "seed_sha256": "75d37c60a27a5c9e14fda126cc707f4be94e1ddaae644b46ae54f34021f0c9fa",
+  "program_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "proof_sha256": "215bcb36aa604be04b214b9db030ec722fda2505ea1481fce1da6501e70d68cd",
+  "proof_bytes": 494376,
+  "vk_bytes": 155,
+  "public": {
+    "program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "input": "d9dd7abda04fbb6b3898b7015bcb0b8da41d2a1e92b0277cde2cb997c34b747a",
+    "output": "3c377369e6d04a9f"
+  },
+  "binary_sha256": {
+    "magnetar-preprocess": "a6d5abf7ac811eb0eccd93777b3105ecbdbff7f6aaa5373476e839151b282fb9",
+    "magnetar-prove": "d8df771b2f65096b587cb68f8999fc0ac8d1c11a65492f540e4e4622ccd434fb",
+    "magnetar-verify": "488f956dac0985dedf7f9ff71d05ecee3416e1f20b669a3963e0f9ba89ab3870"
+  },
+  "honest": true,
+  "rejections": [
+    {
+      "kind": "proof-flip",
+      "offset": 0,
+      "rejected": true
+    },
+    {
+      "kind": "proof-flip",
+      "offset": 1,
+      "rejected": true
+    },
+    {
+      "kind": "proof-flip",
+      "offset": 8,
+      "rejected": true
+    },
+    {
+      "kind": "proof-flip",
+      "offset": 31,
+      "rejected": true
+    },
+    {
+      "kind": "proof-flip",
+      "offset": 123594,
+      "rejected": true
+    },
+    {
+      "kind": "proof-flip",
+      "offset": 247188,
+      "rejected": true
+    },
+    {
+      "kind": "proof-flip",
+      "offset": 370782,
+      "rejected": true
+    },
+    {
+      "kind": "proof-flip",
+      "offset": 494375,
+      "rejected": true
+    },
+    {
+      "kind": "input",
+      "rejected": true
+    },
+    {
+      "kind": "output",
+      "rejected": true
+    },
+    {
+      "kind": "cross-key",
+      "rejected": true
+    }
+  ],
+  "cycle_exit": {
+    "0": 1,
+    "1": 0,
+    "4096": 0,
+    "1048576": 0
+  },
+  "cycle_contract": "FAIL",
+  "commands": [
+    {
+      "argv": [
+        "target/release/magnetar-preprocess",
+        "--program",
+        "guests/fibonacci.elf",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "target/release/magnetar-preprocess",
+        "--program",
+        "guests/hot-cell-increment.elf",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/other-vk.bin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "target/release/magnetar-prove",
+        "--program",
+        "guests/fibonacci.elf",
+        "--input",
+        "work/verify-growth/lead-recovery/native/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 56.87 ms ACCEPT\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/bad-proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 bad magic\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/bad-proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 bad magic\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/bad-proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 14.92 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: BadShape\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/bad-proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 11.68 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/bad-proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 17.78 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/bad-proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 23.84 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/bad-proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 23.32 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/bad-proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 32.68 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/bad-public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 5.85 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/bad-public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 9.73 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/other-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "0",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 cycles must be a positive integer\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "1",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 57.09 ms ACCEPT\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 32.61 ms ACCEPT\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/lead-recovery/native/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "work/verify-growth/lead-recovery/native/proof.bin",
+        "--public",
+        "work/verify-growth/lead-recovery/native/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 47.96 ms ACCEPT\n"
+    }
+  ]
+}

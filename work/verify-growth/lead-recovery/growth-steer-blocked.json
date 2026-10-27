@@ -1,0 +1,111 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"blocked\":false,\"probe\":{\"tool\":\"steer_agent\",\"ok\":true,\"result\":{\"delivered\":false,\"outcome\":\"runtime-has-no-inbox\",\"reason\":\"that worker runs on an executor with no inbox, so it can never receive a message \u2014 re-spawn it on a steerable executor if it must be corrected mid-run\",\"progress\":{\"id\":\"magnetar-rust-sandbox-20261027f:s2:s0\",\"status\":\"running\",\"live\":true,\"steerable\":true,\"startedAt\":1793136576859,\"lastActivityAt\":1793137981531,\"idleMs\":719570,\"stalled\":true,\"stallAfterMs\":180000,\"turns\":1,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"pendingMessages\":0,\"recentActivity\":[{\"at\":1793137673628,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793137699521,\"kind\":\"turn\",\"label\":\"model output\"},{\"at\":1793137720348,\"kind\":\"tool\",\"label\":\"file_change\"},{\"at\":1793137721222,\"kind\":\"tool\",\"label\":\"bash\"},{\"at\":1793137722324,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793137728801,\"kind\":\"tool\",\"label\":\"bash\"},{\"at\":1793137728802,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793137728802,\"kind\":\"tool\",\"label\":\"bash\"},{\"at\":1793137728836,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793137728840,\"kind\":\"tool\",\"label\":\"mcp__agent-runtime-coordination__knowledge_record\"},{\"at\":1793137746387,\"kind\":\"tool\",\"label\":\"mcp__agent-runtime-coordination__knowledge_record\",\"status\":\"ok\"},{\"at\":1793137746387,\"kind\":\"tool\",\"label\":\"bash\"}]}}},\"guidance\":\"The call worked when the coordinator made it under your identity, so the tool is not blocked. Use this result and continue the objective.\"}"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "blocked": false,
+      "probe": {
+        "tool": "steer_agent",
+        "ok": true,
+        "result": {
+          "delivered": false,
+          "outcome": "runtime-has-no-inbox",
+          "reason": "that worker runs on an executor with no inbox, so it can never receive a message \u2014 re-spawn it on a steerable executor if it must be corrected mid-run",
+          "progress": {
+            "id": "magnetar-rust-sandbox-20261027f:s2:s0",
+            "status": "running",
+            "live": true,
+            "steerable": true,
+            "startedAt": 1793136576859,
+            "lastActivityAt": 1793137981531,
+            "idleMs": 719570,
+            "stalled": true,
+            "stallAfterMs": 180000,
+            "turns": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "pendingMessages": 0,
+            "recentActivity": [
+              {
+                "at": 1793137673628,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793137699521,
+                "kind": "turn",
+                "label": "model output"
+              },
+              {
+                "at": 1793137720348,
+                "kind": "tool",
+                "label": "file_change"
+              },
+              {
+                "at": 1793137721222,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793137722324,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793137728801,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793137728802,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793137728802,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793137728836,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793137728840,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_record"
+              },
+              {
+                "at": 1793137746387,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_record",
+                "status": "ok"
+              },
+              {
+                "at": 1793137746387,
+                "kind": "tool",
+                "label": "bash"
+              }
+            ]
+          }
+        }
+      },
+      "guidance": "The call worked when the coordinator made it under your identity, so the tool is not blocked. Use this result and continue the objective."
+    }
+  }
+}
