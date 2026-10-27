@@ -20,6 +20,8 @@ echo "== build HEAD (isolated target dir)"
 
 echo "== build BASE $BASE_REF (isolated target dir + worktree)"
 BASE_SHA=$(git -C "$ROOT" rev-parse --verify "$BASE_REF^{commit}" 2>/dev/null) || { echo "RS3-SB FAIL base ref" >&2; exit 1; }
+git -C "$ROOT" worktree prune
+# stale registrations from a crashed attempt block re-add; prune first
 git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/sb-base-fetch.log" 2>&1 || { echo "RS3-SB FAIL base worktree" >&2; exit 1; }
 # identical HARNESS code both sides: cherry-pick the shout-only knob onto
 # the base worktree (metrics-harness-only commit; no protocol change)
