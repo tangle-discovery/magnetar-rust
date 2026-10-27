@@ -5,13 +5,13 @@
 mod block_api {
     use core::fmt;
     use digest::{
-        HashMarker, Output, OutputSizeUser, Reset,
         block_api::{
             AlgorithmName, Block, BlockSizeUser, Buffer, BufferKindUser, FixedOutputCore,
             UpdateCore,
         },
         common::hazmat::{DeserializeStateError, SerializableState, SerializedState},
         consts::U8,
+        HashMarker, Output, OutputSizeUser, Reset,
     };
 
     #[cfg(feature = "zeroize")]

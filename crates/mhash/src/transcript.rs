@@ -63,11 +63,15 @@ impl Transcript {
     fn absorb_raw(&mut self, dom: u32, data: &[u8]) {
         // The framing's length field is u32; a longer absorb would silently
         // alias distinct inputs, which is a soundness hazard.
-        assert!(data.len() <= u32::MAX as usize, "absorb length exceeds u32 framing");
+        assert!(
+            data.len() <= u32::MAX as usize,
+            "absorb length exceeds u32 framing"
+        );
         self.scratch.clear();
         self.scratch.extend_from_slice(b"MAGNETAR-ABS");
         self.scratch.extend_from_slice(&dom.to_be_bytes());
-        self.scratch.extend_from_slice(&(data.len() as u32).to_be_bytes());
+        self.scratch
+            .extend_from_slice(&(data.len() as u32).to_be_bytes());
         self.scratch.extend_from_slice(data);
         self.scratch.extend_from_slice(&self.state);
         self.state = sha256(&self.scratch);
@@ -469,7 +473,10 @@ mod tests {
         // Domain separation on the challenge dom.
         let mut t0 = Transcript::new("f256ds");
         let mut t1 = Transcript::new("f256ds");
-        assert_ne!(t0.challenge_field256(dom::VSO), t1.challenge_field256(dom::VSI));
+        assert_ne!(
+            t0.challenge_field256(dom::VSO),
+            t1.challenge_field256(dom::VSI)
+        );
     }
 
     #[test]

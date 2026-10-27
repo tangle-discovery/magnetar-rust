@@ -149,7 +149,11 @@ pub fn bench_preprocess() -> PreprocessBench {
     let shape = RomShape::new(a, w);
     let mut s = 0x5EED_0001u64;
     let columns: Vec<Vec<u8>> = (0..w as usize)
-        .map(|_c| (0..(1usize << a)).map(|_| ((splitmix(&mut s) >> 33) & 1) as u8).collect())
+        .map(|_c| {
+            (0..(1usize << a))
+                .map(|_| ((splitmix(&mut s) >> 33) & 1) as u8)
+                .collect()
+        })
         .collect();
     let p_rom = crate::params::params_for_log_len_lagrange(shape.log_len());
     let params_rom = LigeritoParams {
@@ -179,11 +183,7 @@ pub fn bench_preprocess() -> PreprocessBench {
 
     // ROM opening flow (mosaic batch + ring switch + one Ligerito open).
     let r0: Vec<F256> = (0..a).map(|_| rand_f256(&mut s)).collect();
-    let bits_k = |c: &Vec<u8>| {
-        c.iter()
-            .map(|&b| K::from_bool(b == 1))
-            .collect::<Vec<_>>()
-    };
+    let bits_k = |c: &Vec<u8>| c.iter().map(|&b| K::from_bool(b == 1)).collect::<Vec<_>>();
     let claims = vec![(0usize, r0.clone(), mle_eval256(&bits_k(&columns[0]), &r0))];
     let mut tr = Transcript::new("mpcs-preprocess-bench");
     tr.absorb_bytes(dom::ROM, &vk_rom.cm_rom);

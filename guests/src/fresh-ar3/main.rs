@@ -14,7 +14,7 @@ use core::arch::asm;
 pub extern "C" fn _start() -> ! {
     unsafe {
         asm!(
-            "li a7, 2",       // ECALL 2: read 8 input bytes at a0
+            "li a7, 2", // ECALL 2: read 8 input bytes at a0
             "li a0, 0",
             "ecall",          // a0 = w (input word 0, LE)
             "andi a0, a0, 0", // consume w: the ALU gate reads rs1=w; a0 = 0 always

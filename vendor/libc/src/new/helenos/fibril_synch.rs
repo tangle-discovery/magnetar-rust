@@ -4,11 +4,7 @@
 
 pub use crate::fibril::*;
 use crate::prelude::*;
-use crate::{
-    errno_t,
-    list_initialize,
-    list_t,
-};
+use crate::{errno_t, list_initialize, list_t};
 
 s! {
     pub struct fibril_mutex_t {

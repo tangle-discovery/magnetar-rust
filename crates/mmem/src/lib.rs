@@ -10,14 +10,14 @@
 
 #![deny(unsafe_op_in_unsafe_fn)]
 
-pub mod dep;
-pub mod claims;
-pub mod onehot;
 pub mod addr;
-pub mod twist;
-pub mod shout;
+pub mod claims;
+pub mod dep;
+pub mod onehot;
 pub mod router;
+pub mod shout;
 pub mod tape;
+pub mod twist;
 
 pub use claims::{PolyId, VirtualClaim};
 

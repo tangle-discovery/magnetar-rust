@@ -1,4 +1,4 @@
-use crate::{FixedOutputReset, Mac, common::KeyInit};
+use crate::{common::KeyInit, FixedOutputReset, Mac};
 
 /// Tag truncation side used in MAC tests
 #[derive(Clone, Copy, Debug)]

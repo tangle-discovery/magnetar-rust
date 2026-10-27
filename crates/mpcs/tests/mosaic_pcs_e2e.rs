@@ -63,8 +63,14 @@ fn mosaic_ringswitch_single_argument_e2e() {
     ];
     assert!(comp_lens.len() >= 20, "20+ components");
     let layout = MosaicLayout::new(&comp_lens).expect("layout builds");
-    let comps: Vec<Vec<u8>> = comp_lens.iter().map(|&n| rand_bits(&mut s, 1 << n)).collect();
-    let g_bits = build_g(&layout, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
+    let comps: Vec<Vec<u8>> = comp_lens
+        .iter()
+        .map(|&n| rand_bits(&mut s, 1 << n))
+        .collect();
+    let g_bits = build_g(
+        &layout,
+        &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
+    );
     let l = layout.l();
     assert_eq!(g_bits.len(), 1usize << l);
     let p_g = pack_bits(&g_bits);
@@ -108,8 +114,7 @@ fn mosaic_ringswitch_single_argument_e2e() {
     let batch = prove_batch(&mut tr, &layout, &g_bits, &claims);
 
     // 2) ring switching: the pair claim folds to the single P_G eval claim
-    let (rs, r_eval, v_eval) =
-        prove_ringswitch_with_eval(&mut tr, &g_bits, &batch.r_G, batch.v_G);
+    let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(&mut tr, &g_bits, &batch.r_G, batch.v_G);
 
     // 3) ONE Ligerito evaluation argument at (r_eval, v_eval)
     let mut prover = LigeritoProver::new(params.clone(), p_g.clone());
@@ -120,13 +125,20 @@ fn mosaic_ringswitch_single_argument_e2e() {
     absorb_stmt(&mut vt);
     verify_batch(&mut vt, &layout, &claims, &batch.round_msgs, batch.v_G)
         .expect("mosaic batch verifies");
-    let (r_eval_v, v_eval_v) = check_ringswitch(&mut vt, &batch.r_G, batch.v_G, &rs)
-        .expect("ring switch verifies");
+    let (r_eval_v, v_eval_v) =
+        check_ringswitch(&mut vt, &batch.r_G, batch.v_G, &rs).expect("ring switch verifies");
     assert_eq!(r_eval_v, r_eval);
     assert_eq!(v_eval_v, v_eval);
     // cross-check: v_eval is the true MLE of the packed table at r_eval
-    assert_eq!(v_eval, mle_eval256(&p_g, &r_eval), "v_eval == MLE_P_G(gamma||rho)");
-    assert!(verify(&params, &cm, &r_eval, v_eval, &lig, &mut vt), "evalarg verifies");
+    assert_eq!(
+        v_eval,
+        mle_eval256(&p_g, &r_eval),
+        "v_eval == MLE_P_G(gamma||rho)"
+    );
+    assert!(
+        verify(&params, &cm, &r_eval, v_eval, &lig, &mut vt),
+        "evalarg verifies"
+    );
 }
 
 /// Tamper one bit of one component AFTER the commitment: a "prover" that proves
@@ -137,8 +149,14 @@ fn tampered_component_rejected_end_to_end() {
     let mut s = 0xB0BAu64;
     let comp_lens: Vec<usize> = vec![9, 8, 7, 6, 5, 4, 3];
     let layout = MosaicLayout::new(&comp_lens).expect("layout");
-    let comps: Vec<Vec<u8>> = comp_lens.iter().map(|&n| rand_bits(&mut s, 1 << n)).collect();
-    let g_bits = build_g(&layout, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
+    let comps: Vec<Vec<u8>> = comp_lens
+        .iter()
+        .map(|&n| rand_bits(&mut s, 1 << n))
+        .collect();
+    let g_bits = build_g(
+        &layout,
+        &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
+    );
     let l = layout.l();
     let p_g = pack_bits(&g_bits);
 
@@ -173,8 +191,7 @@ fn tampered_component_rejected_end_to_end() {
     // dishonest prover: batch over the tampered table, original claims
     let batch = prove_batch(&mut tr, &layout, &bad_bits, &claims);
     let bad_vg = mle_eval256(&bits_as_k(&bad_bits), &batch.r_G);
-    let (rs, r_eval, v_eval) =
-        prove_ringswitch_with_eval(&mut tr, &bad_bits, &batch.r_G, bad_vg);
+    let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(&mut tr, &bad_bits, &batch.r_G, bad_vg);
     let mut prover = LigeritoProver::new(params.clone(), pack_bits(&bad_bits));
     let lig = prover.open(&mut tr, &r_eval, v_eval);
 
@@ -206,8 +223,14 @@ fn full_pipeline_determinism() {
     let mut s = 0x5EED5u64;
     let comp_lens: Vec<usize> = vec![8, 7, 6, 5];
     let layout = MosaicLayout::new(&comp_lens).expect("layout");
-    let comps: Vec<Vec<u8>> = comp_lens.iter().map(|&n| rand_bits(&mut s, 1 << n)).collect();
-    let g_bits = build_g(&layout, &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>());
+    let comps: Vec<Vec<u8>> = comp_lens
+        .iter()
+        .map(|&n| rand_bits(&mut s, 1 << n))
+        .collect();
+    let g_bits = build_g(
+        &layout,
+        &comps.iter().map(|c| c.as_slice()).collect::<Vec<_>>(),
+    );
     let l = layout.l();
     let p_g = pack_bits(&g_bits);
     let claims: Vec<(usize, Vec<F256>, F256)> = comp_lens
@@ -246,4 +269,3 @@ fn full_pipeline_determinism() {
     assert_eq!(rs1, rs2, "ring-switch proof deterministic");
     assert_eq!(lig1, lig2, "Ligerito proof deterministic");
 }
-

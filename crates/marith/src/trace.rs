@@ -186,7 +186,7 @@ fn rsel_j(hlo: u16, hhi: u16) -> u32 {
     // 0) with the high amount bit in the hlo position.
     if hhi & !1 != 0 {
         let lane = hhi.trailing_zeros(); // lane = amount & 15 = 2^j for j<4
-        lane.trailing_zeros()            // j = log2(amount)
+        lane.trailing_zeros() // j = log2(amount)
     } else {
         let pos = hlo.trailing_zeros() as u32;
         4 + (pos % 4).trailing_zeros()
@@ -298,13 +298,17 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // values where the two agree for the reachable parities) broke the
         // regs-memory Rdv binding and the mosaic batch's round-0 sum check.
         let jcomp = cb(class::JALR) & ((row.jalr_sub as u32 == jsubc::COMPUTE) as u64);
-        let s_imm = cb(class::LOAD) | cb(class::STORE) | cb(class::AUIPC)
-            | jsel | jsela | jcomp | rs2zg;
+        let s_imm =
+            cb(class::LOAD) | cb(class::STORE) | cb(class::AUIPC) | jsel | jsela | jcomp | rs2zg;
         let raw = if s_imm != 0 { imm } else { rs2v };
         let neg =
             opoh(op::SUB) | opoh(op::SUBW) | opoh(op::SLT) | opoh(op::SLTU) | cb(class::BRANCH);
         let b_op = raw ^ (u64::MAX * neg);
-        let a_op = if c == class::AUIPC { row.pc as u64 } else { rs1v };
+        let a_op = if c == class::AUIPC {
+            row.pc as u64
+        } else {
+            rs1v
+        };
         let cin = neg;
 
         // ripple adder (c_{i+1} = maj(a_i, b_i, c_i))
@@ -470,7 +474,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         let takb = taken & (cb(class::BRANCH) | cb(class::JAL) | cb(class::ECALL));
         let dtgt1 = ((rec.micro_pc as u64) + 1) & ((1u64 << a) - 1);
         let dtgt2 = if c == class::JALR && row.jalr_sub != 0 as u8 {
-            records.get(cycle + 1).map(|nx| nx.micro_pc as u64).unwrap_or(0)
+            records
+                .get(cycle + 1)
+                .map(|nx| nx.micro_pc as u64)
+                .unwrap_or(0)
         } else {
             0
         };
@@ -512,7 +519,11 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         put(&mut r, cols.rs1v as u64, rs1v, 64);
         put(&mut r, cols.rs2v as u64, rs2v, 64);
         put(&mut r, cols.rdv as u64, rdv_seg, 64);
-        let ram_r_seg = if c == class::STORE { rec.store_copy.0 } else { rec.ram_r };
+        let ram_r_seg = if c == class::STORE {
+            rec.store_copy.0
+        } else {
+            rec.ram_r
+        };
         put(&mut r, cols.ram_r as u64, ram_r_seg, 64);
         put(&mut r, cols.ram_wa as u64, rec.ram_wa as u64, 30);
         put(&mut r, cols.ram_wv as u64, rec.ram_wv, 64);
@@ -588,8 +599,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
 
         // eq trees
         {
-            let leaves: Vec<u8> =
-                (0..64).map(|i| (1 ^ ((rs1v >> i) & 1) ^ ((rs2v >> i) & 1)) as u8).collect();
+            let leaves: Vec<u8> = (0..64)
+                .map(|i| (1 ^ ((rs1v >> i) & 1) ^ ((rs2v >> i) & 1)) as u8)
+                .collect();
             let nodes = and_tree(&leaves);
             for (k, v) in nodes.iter().enumerate() {
                 r[cols.a(alu_bits::EQ12, 0) as usize + k] = *v;
@@ -633,15 +645,22 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         }
         // [DIET#1b] RSELT is gone; the guarded arm bit RSELG = SELS[11]·RSELB
         // carries the outer select for s2 outmux.rsel1/rsel0.
-        r[cols.a(alu_bits::RSELG, 0) as usize] =
-            ((c == class::RSEL) as u64 & rselb) as u8;
+        r[cols.a(alu_bits::RSELG, 0) as usize] = ((c == class::RSEL) as u64 & rselb) as u8;
         r[cols.a(alu_bits::JSEL, 0) as usize] = jsel as u8;
         r[cols.a(alu_bits::JSELA, 0) as usize] = jsela as u8;
         put(&mut r, cols.a(alu_bits::JPC, 0) as u64, jpc, 32);
         put(&mut r, cols.a(alu_bits::JPCA, 0) as u64, jpca, 32);
-        let jseq = if c != class::JALR && row.retire { row.npc_nt as u64 } else { 0 };
+        let jseq = if c != class::JALR && row.retire {
+            row.npc_nt as u64
+        } else {
+            0
+        };
         put(&mut r, cols.a(alu_bits::JSEQ, 0) as u64, jseq, 32);
-        let inc = if !row.retire && c != class::HALT { dtgt1 } else { 0 };
+        let inc = if !row.retire && c != class::HALT {
+            dtgt1
+        } else {
+            0
+        };
         put(&mut r, cols.a(alu_bits::INC, 0) as u64, inc, 32);
         r[cols.a(alu_bits::RETNE, 0) as usize] =
             ((c != class::JALR) as u64 * (row.retire as u64)) as u8;
@@ -683,13 +702,17 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             // KINDEQ: 4 kinds × eq over low 7 bits (6 internals each).
             let mut v = 0u64;
             for (k, val) in [1u64, 2, 3, 93].iter().enumerate() {
-                let leaves: Vec<u8> =
-                    (0..7).map(|i| (1 ^ ((rs1v >> i) & 1) ^ ((val >> i) & 1)) as u8).collect();
+                let leaves: Vec<u8> = (0..7)
+                    .map(|i| (1 ^ ((rs1v >> i) & 1) ^ ((val >> i) & 1)) as u8)
+                    .collect();
                 let nodes = and_tree(&leaves);
                 for (j, nd) in nodes.iter().enumerate() {
                     v |= (*nd as u64) << (6 * k + j);
                 }
-                debug_assert_eq!(*nodes.last().unwrap() as u64, ((rs1v & 0x7f) == *val) as u64);
+                debug_assert_eq!(
+                    *nodes.last().unwrap() as u64,
+                    ((rs1v & 0x7f) == *val) as u64
+                );
             }
             put(&mut r, cols.a(alu_bits::KINDEQ, 0) as u64, v, 24);
         }
@@ -728,8 +751,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 for (n, v) in i4[k * 3..k * 3 + 3].iter().enumerate() {
                     r[cols.a(alu_bits::TAPEOH_TREE, 0) as usize + j * 3 + n] = *v;
                 }
-                r[cols.a(alu_bits::TAPEOH, 0) as usize + j] =
-                    r4[k] & (emit3 != 0) as u8;
+                r[cols.a(alu_bits::TAPEOH, 0) as usize + j] = r4[k] & (emit3 != 0) as u8;
             }
         }
         // [DIET#1b] WEFFP is gone: flags.WEFF is bound by s1
@@ -780,7 +802,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         debug_assert_eq!(st_in ^ st_out, {
             let mut x = 0u64;
             for k in 0..(a as u64 + 33) {
-                x |= (((r[cols.state_in as usize + k as usize] ^ r[cols.state_out as usize + k as usize]) as u64) << k);
+                x |= (((r[cols.state_in as usize + k as usize]
+                    ^ r[cols.state_out as usize + k as usize]) as u64)
+                    << k);
             }
             x
         });
@@ -811,12 +835,15 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         if wr_cell != usize::MAX {
             putbits(&mut aux.oh_rd, cycle * 6, 6, wr_cell as u64);
             for i in 0..64 {
-                aux.inc_regs[cycle * 64 + i] =
-                    (((x[wr_cell] ^ wr_val) >> i) as u8) & 1;
+                aux.inc_regs[cycle * 64 + i] = (((x[wr_cell] ^ wr_val) >> i) as u8) & 1;
             }
         }
         if c == class::LOAD || c == class::STORE {
-            let wa = if c == class::LOAD { (sum as u32) & !7 } else { rec.ram_wa };
+            let wa = if c == class::LOAD {
+                (sum as u32) & !7
+            } else {
+                rec.ram_wa
+            };
             let wa = (wa as u64) & ((1u64 << 30) - 1);
             putbits(&mut aux.oh_ramr, cycle * 30, 30, wa);
         }
@@ -849,5 +876,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         }
     }
 
-    Trace { w_bits: w, aux, layout }
+    Trace {
+        w_bits: w,
+        aux,
+        layout,
+    }
 }

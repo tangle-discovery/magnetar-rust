@@ -3,11 +3,10 @@
 // immediate so absolute targets are preserved, and emit a clean minimal ELF
 // with e_flags=0, PT_LOAD-only phdrs, and no section headers.
 
-use crate::elf::{self, Elf, PF_X, Segment};
+use crate::elf::{self, Elf, Segment, PF_X};
 use crate::rvc::{
     enc_b, enc_i, enc_j, enc_u, expand_c, funct3, imm_b, imm_i, imm_j, imm_u20, opcode, rd, rs1,
-    rs2,
-    validate_rv64i, OP_AUIPC, OP_BRANCH, OP_IMM, OP_JAL, OP_JALR, OP_LUI,
+    rs2, validate_rv64i, OP_AUIPC, OP_BRANCH, OP_IMM, OP_JAL, OP_JALR, OP_LUI,
 };
 
 /// One instruction before/after relocation.
@@ -162,9 +161,7 @@ pub fn expand_text(seg: &Segment) -> Result<TextResult, String> {
             OP_JAL => {
                 let old_t = (old_pc as i64 + imm_j(w) as i64) as u64;
                 let new_t = map_addr(old_t).ok_or_else(|| {
-                    format!(
-                        "jal at pc {old_pc:#x} targets {old_t:#x}, not an instruction boundary"
-                    )
+                    format!("jal at pc {old_pc:#x} targets {old_t:#x}, not an instruction boundary")
                 })?;
                 let ni = new_t as i64 - new_pc as i64;
                 if !(-(1 << 20)..(1 << 20)).contains(&ni) {
@@ -185,7 +182,9 @@ pub fn expand_text(seg: &Segment) -> Result<TextResult, String> {
                 }
                 let q = delta >> 12;
                 if !(-(1 << 19)..(1 << 19)).contains(&q) {
-                    return Err(format!("AUIPC at pc {old_pc:#x}: re-expressed imm20 out of range"));
+                    return Err(format!(
+                        "AUIPC at pc {old_pc:#x}: re-expressed imm20 out of range"
+                    ));
                 }
                 enc_u(OP_AUIPC, rd(w), q as i32)
             }

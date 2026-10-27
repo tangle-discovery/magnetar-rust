@@ -37,7 +37,12 @@ fn i(imm: i32, rs1: u8, f3: u32, rd: u8, op: u32) -> u32 {
 }
 fn s(imm: i32, rs2: u8, rs1: u8, f3: u32, op: u32) -> u32 {
     let v = imm as u32;
-    ((v >> 5) << 25) | ((rs2 as u32) << 20) | ((rs1 as u32) << 15) | (f3 << 12) | ((v & 0x1f) << 7) | op
+    ((v >> 5) << 25)
+        | ((rs2 as u32) << 20)
+        | ((rs1 as u32) << 15)
+        | (f3 << 12)
+        | ((v & 0x1f) << 7)
+        | op
 }
 fn b(imm: i32, rs2: u8, rs1: u8, f3: u32, op: u32) -> u32 {
     let v = imm as u32;
@@ -141,18 +146,21 @@ fn hot_cell() -> Vec<u32> {
 }
 
 fn entry(name: &str) -> u32 {
-    0x1000 + match name {
-        "fibonacci" => fibonacci().len() as u32 * 4,
-        "hot-cell-increment" => hot_cell().len() as u32 * 4,
-        _ => 0,
-    }
+    0x1000
+        + match name {
+            "fibonacci" => fibonacci().len() as u32 * 4,
+            "hot-cell-increment" => hot_cell().len() as u32 * 4,
+            _ => 0,
+        }
 }
 
 fn words_for(name: &str) -> Result<Vec<u32>, String> {
     match name {
         "fibonacci" => Ok(fibonacci()),
         "hot-cell-increment" => Ok(hot_cell()),
-        other => Err(format!("unknown workload {other:?} (known: fibonacci, hot-cell-increment)")),
+        other => Err(format!(
+            "unknown workload {other:?} (known: fibonacci, hot-cell-increment)"
+        )),
     }
 }
 
@@ -212,7 +220,8 @@ fn selfcheck(name: &str, elf: &[u8]) -> Result<(), String> {
         if case == 0 {
             seed = [0u8; 32]; // all-zero seed exercises n = 16
         }
-        let end = mvm::interp::run(&prog, seed, 1 << 10).map_err(|f| format!("{name}: fault: {f}"))?;
+        let end =
+            mvm::interp::run(&prog, seed, 1 << 10).map_err(|f| format!("{name}: fault: {f}"))?;
         match end {
             mvm::interp::RunEnd::Halted { cycles, output } => {
                 let want = expected_output(name, &seed)
@@ -220,7 +229,10 @@ fn selfcheck(name: &str, elf: &[u8]) -> Result<(), String> {
                 if output != want {
                     return Err(format!(
                         "{name}: seed {case}: output {} != expected {}",
-                        output.iter().map(|b| format!("{b:02x}")).collect::<String>(),
+                        output
+                            .iter()
+                            .map(|b| format!("{b:02x}"))
+                            .collect::<String>(),
                         want.iter().map(|b| format!("{b:02x}")).collect::<String>(),
                     ));
                 }
@@ -246,7 +258,11 @@ fn main() {
         let elf = build_elf(&name)?;
         selfcheck(&name, &elf)?;
         std::fs::write(&out, &elf).map_err(|e| format!("write {out}: {e}"))?;
-        println!("{name}: {out} ({} B, entry {:#x}, self-checked)", elf.len(), entry(&name));
+        println!(
+            "{name}: {out} ({} B, entry {:#x}, self-checked)",
+            elf.len(),
+            entry(&name)
+        );
         Ok(())
     })() {
         Ok(()) => {}

@@ -19,7 +19,10 @@ use mvm::virt::expand;
 struct Lcg(u64);
 impl Lcg {
     fn next(&mut self) -> u64 {
-        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        self.0 = self
+            .0
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
         self.0 >> 11
     }
     fn below(&mut self, n: u64) -> u64 {
@@ -90,7 +93,7 @@ fn gen_xprog(rng: &mut Lcg, data_base: u32, tail: &mut Vec<u32>) {
     tail.push(ADDI(A0, 0, 0));
     tail.push(ECALL);
     tail.push(i_type(0x13, 7 /* andi */, 15, T0, A0)); // t0 = a & 15
-    // loop:
+                                                       // loop:
     let loop_start = tail.len();
     // body: random ALU op on t1/t2
     match rng.below(6) {
@@ -105,7 +108,7 @@ fn gen_xprog(rng: &mut Lcg, data_base: u32, tail: &mut Vec<u32>) {
     tail.push(i_type(0x03, 3, (data_base & 0xfff) as i32, T2, T2)); // ld t2, 0(t2)
     tail.push(u_type(0x37, (data_base + 8) >> 12, T1));
     tail.push(s_type(3, ((data_base + 8) & 0xfff) as i32, T1, T2)); // sd
-    // emit: a0 = t1; a1 = 8; a7 = 3; ecall
+                                                                    // emit: a0 = t1; a1 = 8; a7 = 3; ecall
     tail.push(ADDI(A0, T1, 0));
     tail.push(ADDI(A1, 0, 8));
     tail.push(ADDI(A7, 0, 3));
@@ -143,7 +146,9 @@ fn run_both(elf: &[u8], seed: u64) -> (Vec<u8>, u32, Vec<u8>, u32) {
     let end_m = run_micro_with(&prog, &exp, inp, 400_000, &mut |r| recs.push(r.clone()))
         .expect("micro halts");
     let (out_m, ret_m) = match &end_m {
-        mvm::micro::MicroEnd::Halted { output, retired, .. } => (output.clone(), *retired),
+        mvm::micro::MicroEnd::Halted {
+            output, retired, ..
+        } => (output.clone(), *retired),
         mvm::micro::MicroEnd::NotHalted { .. } => panic!("micro did not halt"),
     };
     (out_i, ret_i as u32, out_m, ret_m)
@@ -226,10 +231,10 @@ fn fresh_elf_directed_layout_edges() {
     // 2. BSS-only data segment (filesz 0) reads as zeros; store into BSS.
     {
         let words: Vec<u32> = vec![
-            u_type(0x37, 0x40, T0),        // lui t0, 0x40 -> 0x40000
-            ADDI(T1, 0, 1234),             // t1 = 1234
-            s_type(3, 0, T0, T1),          // sd t1, 0(t0)   [BSS write]
-            i_type(0x03, 3, 0, T2, T0),    // ld t2, 0(t0)   [BSS read-back]
+            u_type(0x37, 0x40, T0),     // lui t0, 0x40 -> 0x40000
+            ADDI(T1, 0, 1234),          // t1 = 1234
+            s_type(3, 0, T0, T1),       // sd t1, 0(t0)   [BSS write]
+            i_type(0x03, 3, 0, T2, T0), // ld t2, 0(t0)   [BSS read-back]
             ADDI(A0, T2, 0),
             ADDI(A1, 0, 8),
             ADDI(A7, 0, 3),
@@ -260,7 +265,7 @@ fn fresh_elf_directed_layout_edges() {
         // trampoline: lui t0, hi(0x9000); jalr ra, lo — target = second segment
         first.push(u_type(0x37, 0x9000 >> 12, T0));
         first.push(i_type(0x67, 0, (0x9000 & 0xfff) as i32, 0, T0)); // jalr x0, t0
-        // landing back here after ret is UB-ish; instead the callee halts.
+                                                                     // landing back here after ret is UB-ish; instead the callee halts.
         let second: Vec<u32> = vec![
             ADDI(A0, 0, 77),
             ADDI(A1, 0, 8),
@@ -288,9 +293,9 @@ fn fresh_elf_directed_layout_edges() {
     //    the X range only when the address actually intersects it.
     {
         let words: Vec<u32> = vec![
-            u_type(0x37, 0x6, T0),       // lui t0, 0x6 -> 0x6000 (data seg base)
+            u_type(0x37, 0x6, T0), // lui t0, 0x6 -> 0x6000 (data seg base)
             ADDI(T1, 0, 5),
-            s_type(2, 0, T0, T1),        // sw  (last word of data seg: 0x6000)
+            s_type(2, 0, T0, T1), // sw  (last word of data seg: 0x6000)
             ADDI(A7, 0, 93),
             ADDI(A0, 0, 0),
             ECALL,
@@ -333,7 +338,17 @@ fn fresh_elf_raw_header_edges() {
         e[56..58].copy_from_slice(&phnum.to_le_bytes());
         e
     }
-    fn phdr(out: &mut Vec<u8>, i: usize, p_type: u32, flags: u32, off: u64, vaddr: u64, filesz: u64, memsz: u64, align: u64) {
+    fn phdr(
+        out: &mut Vec<u8>,
+        i: usize,
+        p_type: u32,
+        flags: u32,
+        off: u64,
+        vaddr: u64,
+        filesz: u64,
+        memsz: u64,
+        align: u64,
+    ) {
         let p = 64 + 56 * i;
         out[p..p + 4].copy_from_slice(&p_type.to_le_bytes());
         out[p + 4..p + 8].copy_from_slice(&flags.to_le_bytes());
@@ -344,11 +359,7 @@ fn fresh_elf_raw_header_edges() {
         out[p + 48..p + 56].copy_from_slice(&align.to_le_bytes());
     }
     // a tiny terminating program
-    let words: Vec<u32> = vec![
-        ADDI(A7, 0, 93),
-        ADDI(A0, 0, 0),
-        ECALL,
-    ];
+    let words: Vec<u32> = vec![ADDI(A7, 0, 93), ADDI(A0, 0, 0), ECALL];
     let code: Vec<u8> = words.iter().flat_map(|w| w.to_le_bytes()).collect();
     // Layout: PT_NULL first, X at 0x1000 (file offset NOT congruent to
     // vaddr mod page: off 0x201), PT_NULL in the middle, data at 0x2000
@@ -366,9 +377,29 @@ fn fresh_elf_raw_header_edges() {
     }
     elf[0x400..0x408].copy_from_slice(&0xABCD_u64.to_le_bytes());
     phdr(&mut elf, 0, 0 /*PT_NULL*/, 0, 0, 0, 0, 0, 0);
-    phdr(&mut elf, 1, 1 /*PT_LOAD*/, PF_X | PF_R, code_off, 0x1000, code.len() as u64, code.len() as u64, 4);
+    phdr(
+        &mut elf,
+        1,
+        1, /*PT_LOAD*/
+        PF_X | PF_R,
+        code_off,
+        0x1000,
+        code.len() as u64,
+        code.len() as u64,
+        4,
+    );
     phdr(&mut elf, 2, 0 /*PT_NULL*/, 0, 0, 0x3000, 0x10, 0x10, 1);
-    phdr(&mut elf, 3, 1 /*PT_LOAD*/, PF_R | PF_W, data_off, 0x2000, 8, 8, 8);
+    phdr(
+        &mut elf,
+        3,
+        1, /*PT_LOAD*/
+        PF_R | PF_W,
+        data_off,
+        0x2000,
+        8,
+        8,
+        8,
+    );
     let (out_i, ret_i, out_m, ret_m) = run_both(&elf, 13);
     assert_eq!((out_i.clone(), ret_i), (out_m, ret_m));
     assert!(out_i.is_empty());

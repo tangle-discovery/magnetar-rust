@@ -18,7 +18,10 @@ fn main() {
                     Ok((_, _, l)) => {
                         let n = l as u32 - mpcs::ringswitch::PACK_VARS as u32;
                         let sched = if n > mpcs::params::MAX_LOG_LEN {
-                            format!("REJECTED: n={n} > MAX_LOG_LEN={}", mpcs::params::MAX_LOG_LEN)
+                            format!(
+                                "REJECTED: n={n} > MAX_LOG_LEN={}",
+                                mpcs::params::MAX_LOG_LEN
+                            )
                         } else {
                             let p = mpcs::params::params_for_log_len(n);
                             format!("dims={:?} R={}", p.dims, p.dims.len() - 1)
@@ -27,9 +30,9 @@ fn main() {
                             "a_rom={a_rom} log_t={log_t} log_l2={log_l2}: l={l} n=l-7={n} {sched}"
                         );
                     }
-                    Err(e) => println!(
-                        "a_rom={a_rom} log_t={log_t} log_l2={log_l2}: layout error {e}"
-                    ),
+                    Err(e) => {
+                        println!("a_rom={a_rom} log_t={log_t} log_l2={log_l2}: layout error {e}")
+                    }
                 }
             }
         }

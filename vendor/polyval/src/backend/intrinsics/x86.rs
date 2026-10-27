@@ -21,7 +21,7 @@
 #![allow(unsafe_op_in_unsafe_fn)]
 
 use super::ExpandedKey;
-use crate::{Block, ParBlocks, field_element::FieldElement};
+use crate::{field_element::FieldElement, Block, ParBlocks};
 
 #[cfg(target_arch = "x86")]
 use core::arch::x86::*;

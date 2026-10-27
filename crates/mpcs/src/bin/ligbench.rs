@@ -31,10 +31,7 @@ fn main() {
             let _ = mhash::sha256(&buf);
         }
         let s = t0.elapsed().as_secs_f64();
-        println!(
-            "sha256 single-thread: {:.1} MiB/s",
-            reps as f64 / s
-        );
+        println!("sha256 single-thread: {:.1} MiB/s", reps as f64 / s);
     }
     for n in [14u32, 16, 17] {
         let res = bench_instance(n, dims_for(n), 64, 0x8E4C_0000u64 ^ (n as u64));

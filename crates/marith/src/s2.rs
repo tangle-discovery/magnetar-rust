@@ -29,7 +29,14 @@ struct B2<'a> {
 }
 
 impl<'a> B2<'a> {
-    fn row(&mut self, name: &'static str, id: &'static str, a: Vec<(u32, u128)>, b: Vec<(u32, u128)>, c: Vec<(u32, u128)>) {
+    fn row(
+        &mut self,
+        name: &'static str,
+        id: &'static str,
+        a: Vec<(u32, u128)>,
+        b: Vec<(u32, u128)>,
+        c: Vec<(u32, u128)>,
+    ) {
         let idn = self.reg.register(S2_ID_BASE, name, id);
         self.rows.push(R1csRow { id: idn, a, b, c });
     }
@@ -43,7 +50,12 @@ impl<'a> B2<'a> {
     ) {
         let idn = self.reg.register(S2_ID_BASE, name, id);
         let one = self.one;
-        self.rows.push(R1csRow { id: idn, a, b: vec![(one, 1)], c });
+        self.rows.push(R1csRow {
+            id: idn,
+            a,
+            b: vec![(one, 1)],
+            c,
+        });
     }
 }
 
@@ -63,7 +75,11 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
     // enabled-by-default classes and are emitted for FULL.
     let _ = cfg;
     let mut reg = ConstraintRegistry::new();
-    let mut b = B2 { reg: &mut reg, rows: Vec::new(), one: zc.one };
+    let mut b = B2 {
+        reg: &mut reg,
+        rows: Vec::new(),
+        one: zc.one,
+    };
     let c = cols;
     let one = zc.one;
     let a_rom = c.a_rom;
@@ -104,7 +120,10 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         "bmux.seleq0",
         "(1⊕s_imm)·(Σβ RAW + Σβ RS2V) = 0 (raw = s_imm ? imm : rs2v)",
         s_imm_not,
-        pk(c.a(ab::RAW, 0)).into_iter().chain(pk(c.rs2v as u32)).collect(),
+        pk(c.a(ab::RAW, 0))
+            .into_iter()
+            .chain(pk(c.rs2v as u32))
+            .collect(),
         vec![],
     );
     // Σβ(B ⊕ RAW) = neg · ONES  (B = RAW ⊕ neg·(2^64−1))
@@ -143,7 +162,10 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         "amux.seleq0",
         "(1⊕class[AUIPC])·(Σβ A + Σβ RS1V) = 0",
         vec![(one, 1), (c.fclass(class::AUIPC), 1)],
-        pk(c.a(ab::A, 0)).into_iter().chain(pk(c.rs1v as u32)).collect(),
+        pk(c.a(ab::A, 0))
+            .into_iter()
+            .chain(pk(c.rs1v as u32))
+            .collect(),
         vec![],
     );
 
@@ -210,14 +232,20 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         "outmux.rsel1",
         "RSELG·(Σβ SHIFT_OUT + Σβ OUT) = 0 (RSEL row, RSELB = 1)",
         vec![(c.a(ab::RSELG, 0), 1)],
-        pk(c.shift_out as u32).into_iter().chain(pk(c.a(ab::OUT, 0))).collect(),
+        pk(c.shift_out as u32)
+            .into_iter()
+            .chain(pk(c.a(ab::OUT, 0)))
+            .collect(),
         vec![],
     );
     b.row(
         "outmux.rsel0",
         "(SELS[11]⊕RSELG)·(Σβ RS1V + Σβ OUT) = 0 (RSEL row, RSELB = 0)",
         vec![(c.a(ab::SELS, 11), 1), (c.a(ab::RSELG, 0), 1)],
-        pk(c.rs1v as u32).into_iter().chain(pk(c.a(ab::OUT, 0))).collect(),
+        pk(c.rs1v as u32)
+            .into_iter()
+            .chain(pk(c.a(ab::OUT, 0)))
+            .collect(),
         vec![],
     );
 
@@ -226,14 +254,20 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         "store.old",
         "class[STORE]·(Σβ(store_copy.old ⊕ ram_r)) = 0",
         vec![(c.fclass(class::STORE), 1)],
-        pk(c.store_old(0)).into_iter().chain(pk(c.ram_r as u32)).collect(),
+        pk(c.store_old(0))
+            .into_iter()
+            .chain(pk(c.ram_r as u32))
+            .collect(),
         vec![],
     );
     b.row(
         "store.src",
         "class[STORE]·(Σβ(store_copy.src ⊕ rs2v)) = 0",
         vec![(c.fclass(class::STORE), 1)],
-        pk(c.store_src(0)).into_iter().chain(pk(c.rs2v as u32)).collect(),
+        pk(c.store_src(0))
+            .into_iter()
+            .chain(pk(c.rs2v as u32))
+            .collect(),
         vec![],
     );
     b.row(
@@ -301,7 +335,9 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         }
         let s14w = vec![(one, 32)];
         let s15w: Vec<(u32, u128)> = (0..64).map(|i| (c.a(ab::ECIN, i), beta(i))).collect();
-        [s0, s1w, s2w, s3w, s4w, s5w, s6w, s7w, s8w, s9w, s10w, s11w, s12w, s13w, s14w, s15w]
+        [
+            s0, s1w, s2w, s3w, s4w, s5w, s6w, s7w, s8w, s9w, s10w, s11w, s12w, s13w, s14w, s15w,
+        ]
     };
     for (s, w) in src.iter().enumerate() {
         if s == 11 {
@@ -333,7 +369,13 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         );
     }
 
-    S2 { mats: SparseR1cs { rows: b.rows, next_rows: Vec::new() }, reg }
+    S2 {
+        mats: SparseR1cs {
+            rows: b.rows,
+            next_rows: Vec::new(),
+        },
+        reg,
+    }
 }
 
 fn betas_mapped(base: u32, n: u32) -> Vec<(u32, u128)> {

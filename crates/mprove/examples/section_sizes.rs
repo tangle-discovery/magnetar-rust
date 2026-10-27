@@ -2,7 +2,10 @@
 //! battery shapes. Scratch measurement, not product surface.
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    let path = args.get(1).map(|s| s.as_str()).unwrap_or("guests/fibonacci.elf");
+    let path = args
+        .get(1)
+        .map(|s| s.as_str())
+        .unwrap_or("guests/fibonacci.elf");
     let budget: u64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(1 << 13);
     let bytes = std::fs::read(path).expect("elf");
     let input = [0u8; 32];

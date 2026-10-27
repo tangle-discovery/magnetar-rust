@@ -242,7 +242,7 @@ fn bench_f128() {
         (nblk as f64 * 16.0 / 1e6) / b.as_secs_f64()
     );
 
-    use polyval::{Polyval, universal_hash::UniversalHash as _};
+    use polyval::{universal_hash::UniversalHash as _, Polyval};
     let hkey: polyval::Key = h.0.to_le_bytes().into();
     let mut pv = Polyval::new(&hkey);
     let bytes: Vec<u8> = blocks.iter().flat_map(|k| k.0.to_le_bytes()).collect();
@@ -349,7 +349,9 @@ fn bench_parallel() {
     for logn in [12usize, 16, 18, 20, 22] {
         let n = 1usize << logn;
         let src = make(4096);
-        let threads = std::thread::available_parallelism().map(|v| v.get()).unwrap_or(8);
+        let threads = std::thread::available_parallelism()
+            .map(|v| v.get())
+            .unwrap_or(8);
         let mut dst = vec![mfield::K::ZERO; n];
         // ours: par_fill replica (fixed chunks + Mutex queue, from msumcheck::parallel)
         let (b, _m) = bench(|| {
@@ -380,7 +382,11 @@ fn bench_parallel() {
 }
 
 // replica of msumcheck::parallel::par_fill (crate-private upstream; same code shape)
-fn par_fill_replica(dst: &mut [mfield::K], threads: usize, f: impl Fn(usize, &mut [mfield::K]) + Sync) {
+fn par_fill_replica(
+    dst: &mut [mfield::K],
+    threads: usize,
+    f: impl Fn(usize, &mut [mfield::K]) + Sync,
+) {
     if dst.is_empty() {
         return;
     }
@@ -393,8 +399,11 @@ fn par_fill_replica(dst: &mut [mfield::K], threads: usize, f: impl Fn(usize, &mu
         }
         return;
     }
-    let chunks: Vec<(usize, &mut [mfield::K])> =
-        dst.chunks_mut(clen).enumerate().map(|(i, ch)| (i * clen, ch)).collect();
+    let chunks: Vec<(usize, &mut [mfield::K])> = dst
+        .chunks_mut(clen)
+        .enumerate()
+        .map(|(i, ch)| (i * clen, ch))
+        .collect();
     let total = chunks.len();
     let queue = std::sync::Mutex::new(chunks);
     let f = &f;

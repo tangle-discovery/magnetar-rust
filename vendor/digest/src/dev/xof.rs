@@ -1,4 +1,4 @@
-use crate::{ExtendableOutputReset, dev::TestVector};
+use crate::{dev::TestVector, ExtendableOutputReset};
 use core::fmt::Debug;
 
 /// Resettable XOF test

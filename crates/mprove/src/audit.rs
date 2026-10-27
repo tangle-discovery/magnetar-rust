@@ -100,12 +100,13 @@ pub struct StepView {
 
 pub fn decode_step(b: &[u8]) -> Result<StepView, String> {
     if b.len() != STEP_ENC_LEN {
-        return Err(format!("step encoding has {} bytes, want {STEP_ENC_LEN}", b.len()));
+        return Err(format!(
+            "step encoding has {} bytes, want {STEP_ENC_LEN}",
+            b.len()
+        ));
     }
-    let u32at =
-        |p: usize| u32::from_le_bytes(b[p..p + 4].try_into().unwrap());
-    let u64at =
-        |p: usize| u64::from_le_bytes(b[p..p + 8].try_into().unwrap());
+    let u32at = |p: usize| u32::from_le_bytes(b[p..p + 4].try_into().unwrap());
+    let u64at = |p: usize| u64::from_le_bytes(b[p..p + 8].try_into().unwrap());
     let mut regs = [0u64; 32];
     for (j, r) in regs.iter_mut().enumerate() {
         *r = u64at(16 + 8 * j);
@@ -144,8 +145,11 @@ impl Tree {
         if values.is_empty() {
             return Tree { levels: vec![] };
         }
-        let mut cur: Vec<[u8; 32]> =
-            values.iter().enumerate().map(|(i, v)| merkle_leaf(i as u64, v)).collect();
+        let mut cur: Vec<[u8; 32]> = values
+            .iter()
+            .enumerate()
+            .map(|(i, v)| merkle_leaf(i as u64, v))
+            .collect();
         let mut levels = Vec::new();
         while cur.len() > 1 {
             if cur.len() % 2 == 1 {
@@ -256,9 +260,17 @@ pub fn preprocess_vk(prog: &Program) -> Vk {
     let rom = rom_words(prog);
     let rom_tree = Tree::new(&rom);
     let ram_tree = Tree::new(&ram0_values(prog));
-    let rom_rows = if rom.is_empty() { 0 } else { rom.len().next_power_of_two().trailing_zeros() };
+    let rom_rows = if rom.is_empty() {
+        0
+    } else {
+        rom.len().next_power_of_two().trailing_zeros()
+    };
     let ram = ram0_values(prog);
-    let ram_rows = if ram.is_empty() { 0 } else { ram.len().next_power_of_two().trailing_zeros() };
+    let ram_rows = if ram.is_empty() {
+        0
+    } else {
+        ram.len().next_power_of_two().trailing_zeros()
+    };
     Vk {
         // Honest staged level for the audit engine (referee R2): the
         // workload-statement knowledge error is 1 (three forgery classes,
@@ -443,8 +455,8 @@ pub fn prove(
         }
         if i < retired {
             let cur = steps.get(&i).ok_or("missing step (rom)")?;
-            let ridx = rom_word_index(&prog, cur.pc_before)
-                .ok_or("pc_before outside committed ROM")?;
+            let ridx =
+                rom_word_index(&prog, cur.pc_before).ok_or("pc_before outside committed ROM")?;
             let word = &rom[ridx];
             let path = rom_tree.open(ridx);
             sec.extend_from_slice(&(ridx as u32).to_le_bytes());
@@ -536,7 +548,9 @@ pub fn verify(
     let (mut reader, log2_t, retired32) =
         ProofReader::new(proof).map_err(|e| format!("proof: {e}"))?;
     if log2_t == 0 || log2_t > 31 {
-        return Err(format!("proof trace length 2^{log2_t} out of supported range"));
+        return Err(format!(
+            "proof trace length 2^{log2_t} out of supported range"
+        ));
     }
     // `--cycles` is a FLOOR (ARCHITECTURE.md §1): the proof is for the
     // halting power of two T = 2^log2_t >= cycles. All internal checks use
@@ -721,7 +735,11 @@ pub fn decode_hex64(s: &str) -> Option<[u8; 32]> {
 }
 
 pub fn decode_hex(s: &str) -> Option<Vec<u8>> {
-    if s.len() % 2 != 0 || !s.bytes().all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c)) {
+    if s.len() % 2 != 0
+        || !s
+            .bytes()
+            .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+    {
         return None;
     }
     let mut out = Vec::with_capacity(s.len() / 2);
@@ -817,8 +835,7 @@ mod tests {
         let p4096 = prove(&prog, &input, 4096).expect("prove floor 4096 must succeed");
         let (_, log2_t, _) = ProofReader::new(&p4096.proof).unwrap();
         assert_eq!(log2_t, 12);
-        verify(&p4096.vk.to_bytes(), 4096, &p4096.proof, &p4096.public)
-            .expect("verify exact");
+        verify(&p4096.vk.to_bytes(), 4096, &p4096.proof, &p4096.public).expect("verify exact");
         // Tamper still rejected under floor semantics.
         let mut bad = p256.proof.clone();
         bad[20] ^= 1;
@@ -835,9 +852,6 @@ mod tests {
             Ok(_) => panic!("non-halting guest must fail"),
             Err(e) => e,
         };
-        assert!(
-            err.contains("auto-budget cap"),
-            "unexpected error: {err}"
-        );
+        assert!(err.contains("auto-budget cap"), "unexpected error: {err}");
     }
 }

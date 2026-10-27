@@ -57,8 +57,15 @@ fn main() {
         touch_mats!(&s1.mats);
         touch_mats!(&s2.mats);
         // boundary-bound columns (initial/final linear forms) count as used.
-        let spec = marith::layout::BoundarySpec { entry_micro_pc: 0, final_retired: 0 };
-        for b in layout.initial_bounds(&spec).into_iter().chain(layout.final_bounds(&spec)) {
+        let spec = marith::layout::BoundarySpec {
+            entry_micro_pc: 0,
+            final_retired: 0,
+        };
+        for b in layout
+            .initial_bounds(&spec)
+            .into_iter()
+            .chain(layout.final_bounds(&spec))
+        {
             let c = layout.col_base(b.seg) as usize + b.bit as usize;
             touched[c] = true;
         }

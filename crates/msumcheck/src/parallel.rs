@@ -62,8 +62,11 @@ pub(crate) fn par_fill(dst: &mut [F256], threads: usize, f: impl Fn(usize, &mut 
         }
         return;
     }
-    let chunks: Vec<(usize, &mut [F256])> =
-        dst.chunks_mut(clen).enumerate().map(|(i, ch)| (i * clen, ch)).collect();
+    let chunks: Vec<(usize, &mut [F256])> = dst
+        .chunks_mut(clen)
+        .enumerate()
+        .map(|(i, ch)| (i * clen, ch))
+        .collect();
     let total = chunks.len();
     let queue = Mutex::new(chunks);
     let f = &f;

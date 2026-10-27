@@ -25,7 +25,9 @@ pub extern "C" fn _start() -> ! {
                 if v != 0 {
                     byte |= 0x80;
                 }
-                unsafe { *BUF.as_mut_ptr().add(LEN) = byte; }
+                unsafe {
+                    *BUF.as_mut_ptr().add(LEN) = byte;
+                }
                 LEN += 1;
                 if v == 0 {
                     break;

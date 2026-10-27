@@ -39,7 +39,11 @@ impl TableFactor {
     /// Contiguous span [lo, lo + len_log).
     pub fn span(id: usize, lo: usize, len_log: usize, vals: Vec<K>) -> Self {
         debug_assert_eq!(vals.len(), 1 << len_log);
-        TableFactor { id, vars: (lo..lo + len_log).collect(), vals }
+        TableFactor {
+            id,
+            vars: (lo..lo + len_log).collect(),
+            vals,
+        }
     }
 }
 
@@ -47,7 +51,10 @@ impl TableFactor {
 pub enum Factor {
     Table(TableFactor),
     /// eq(tau, ·) over variables [first_var, num_vars), tau aligned to them.
-    Eq { tau: Vec<K>, first_var: usize },
+    Eq {
+        tau: Vec<K>,
+        first_var: usize,
+    },
     Const(K),
 }
 
@@ -197,8 +204,7 @@ pub fn prove(
             let ftab: Vec<(&Vec<K>, Option<usize>, Vec<usize>, usize)> = folded[pi]
                 .iter()
                 .map(|f| {
-                    let rem: Vec<usize> =
-                        f.vars.iter().copied().filter(|&u| u >= v).collect();
+                    let rem: Vec<usize> = f.vars.iter().copied().filter(|&u| u >= v).collect();
                     let pos = rem.iter().position(|&u| u == v);
                     let gathers: Vec<usize> = rem
                         .iter()
@@ -219,7 +225,8 @@ pub fn prove(
                     for f in &p.factors {
                         let val = match f {
                             Factor::Table(_) | Factor::Eq { .. } => {
-                                let (vals, pos, gathers, rem_len) = (&ftab[ti].0, ftab[ti].1, &ftab[ti].2, ftab[ti].3);
+                                let (vals, pos, gathers, rem_len) =
+                                    (&ftab[ti].0, ftab[ti].1, &ftab[ti].2, ftab[ti].3);
                                 let mut idx: usize = 0;
                                 for g in gathers.iter().copied() {
                                     if (e >> (g & 0xFFFF)) & 1 == 1 {
@@ -276,7 +283,10 @@ pub fn prove(
             if let Some(id) = t.claim {
                 let value = t.vals[0];
                 if let Some(existing) = claims.iter_mut().find(|c| c.id == id) {
-                    debug_assert_eq!(existing.value, value, "inconsistent duplicate factor values");
+                    debug_assert_eq!(
+                        existing.value, value,
+                        "inconsistent duplicate factor values"
+                    );
                     existing.value = value;
                 } else {
                     claims.push(TableClaim { id, value });
@@ -384,9 +394,9 @@ pub fn verify(
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-    use super::super::transcript::RngSource;
     use super::super::mle::eval_mle;
+    use super::super::transcript::RngSource;
+    use super::*;
 
     #[test]
     fn interpolate_matches_polynomials() {
@@ -421,15 +431,36 @@ mod tests {
             products: vec![
                 Product {
                     factors: vec![
-                        Factor::Eq { tau: tau.clone(), first_var: 0 },
-                        Factor::Table(TableFactor::span(0, 0, a.clone().len().trailing_zeros() as usize, a.clone())),
-                        Factor::Table(TableFactor::span(1, 0, b.clone().len().trailing_zeros() as usize, b.clone())),
+                        Factor::Eq {
+                            tau: tau.clone(),
+                            first_var: 0,
+                        },
+                        Factor::Table(TableFactor::span(
+                            0,
+                            0,
+                            a.clone().len().trailing_zeros() as usize,
+                            a.clone(),
+                        )),
+                        Factor::Table(TableFactor::span(
+                            1,
+                            0,
+                            b.clone().len().trailing_zeros() as usize,
+                            b.clone(),
+                        )),
                     ],
                 },
                 Product {
                     factors: vec![
-                        Factor::Eq { tau: tau.clone(), first_var: 0 },
-                        Factor::Table(TableFactor::span(2, 0, c.clone().len().trailing_zeros() as usize, c.clone())),
+                        Factor::Eq {
+                            tau: tau.clone(),
+                            first_var: 0,
+                        },
+                        Factor::Table(TableFactor::span(
+                            2,
+                            0,
+                            c.clone().len().trailing_zeros() as usize,
+                            c.clone(),
+                        )),
                     ],
                 },
             ],
@@ -480,9 +511,22 @@ mod tests {
             claim: want,
             products: vec![Product {
                 factors: vec![
-                    Factor::Eq { tau: tau.clone(), first_var: 0 },
-                    Factor::Table(TableFactor::span(5, 2, g_small.clone().len().trailing_zeros() as usize, g_small.clone())),
-                    Factor::Table(TableFactor::span(6, 0, x.clone().len().trailing_zeros() as usize, x.clone())),
+                    Factor::Eq {
+                        tau: tau.clone(),
+                        first_var: 0,
+                    },
+                    Factor::Table(TableFactor::span(
+                        5,
+                        2,
+                        g_small.clone().len().trailing_zeros() as usize,
+                        g_small.clone(),
+                    )),
+                    Factor::Table(TableFactor::span(
+                        6,
+                        0,
+                        x.clone().len().trailing_zeros() as usize,
+                        x.clone(),
+                    )),
                 ],
             }],
         };
@@ -505,10 +549,13 @@ mod tests {
         let x: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
         let mut want: K = 0;
         for idx in 0..(1usize << m) {
-            let e = eq(&tau, &[
-                K::from(((idx >> 2) & 1) as u8),
-                K::from(((idx >> 3) & 1) as u8),
-            ]);
+            let e = eq(
+                &tau,
+                &[
+                    K::from(((idx >> 2) & 1) as u8),
+                    K::from(((idx >> 3) & 1) as u8),
+                ],
+            );
             want = add(want, mul(e, x[idx]));
         }
         let inst = SumcheckInstance {
@@ -516,8 +563,16 @@ mod tests {
             claim: want,
             products: vec![Product {
                 factors: vec![
-                    Factor::Eq { tau: tau.clone(), first_var: 2 },
-                    Factor::Table(TableFactor::span(9, 0, x.clone().len().trailing_zeros() as usize, x.clone())),
+                    Factor::Eq {
+                        tau: tau.clone(),
+                        first_var: 2,
+                    },
+                    Factor::Table(TableFactor::span(
+                        9,
+                        0,
+                        x.clone().len().trailing_zeros() as usize,
+                        x.clone(),
+                    )),
                 ],
             }],
         };
@@ -547,10 +602,28 @@ mod tests {
             claim: want,
             products: vec![Product {
                 factors: vec![
-                    Factor::Eq { tau: tau.clone(), first_var: 0 },
-                    Factor::Table(TableFactor::span(3, 0, a.clone().len().trailing_zeros() as usize, a.clone())),
-                    Factor::Table(TableFactor::span(3, 0, a.clone().len().trailing_zeros() as usize, a.clone())),
-                    Factor::Table(TableFactor::span(3, 0, a.clone().len().trailing_zeros() as usize, a.clone())),
+                    Factor::Eq {
+                        tau: tau.clone(),
+                        first_var: 0,
+                    },
+                    Factor::Table(TableFactor::span(
+                        3,
+                        0,
+                        a.clone().len().trailing_zeros() as usize,
+                        a.clone(),
+                    )),
+                    Factor::Table(TableFactor::span(
+                        3,
+                        0,
+                        a.clone().len().trailing_zeros() as usize,
+                        a.clone(),
+                    )),
+                    Factor::Table(TableFactor::span(
+                        3,
+                        0,
+                        a.clone().len().trailing_zeros() as usize,
+                        a.clone(),
+                    )),
                 ],
             }],
         };
@@ -565,43 +638,59 @@ mod tests {
 
 #[cfg(test)]
 mod two_eq_tests {
-    use super::*;
     use super::super::mle::{eq_table, eval_mle};
     use super::super::transcript::RngSource;
+    use super::*;
 
-#[test]
-fn two_eq_blocks_suffix() {
-    let (a, n) = (4usize, 3usize);
-    let m = a + n;
-    let mut src = RngSource::new(0x4242);
-    let rk: Vec<K> = (0..a).map(|_| src.challenge_field()).collect();
-    let rj: Vec<K> = (0..n).map(|_| src.challenge_field()).collect();
-    let t1: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
-    let t2: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
-    let ek = eq_table(&rk);
-    let ej = eq_table(&rj);
-    let mut want: K = 0;
-    for idx in 0..(1usize << m) {
-        let e = mul(ek[idx & ((1 << a) - 1)], ej[idx >> a]);
-        want = add(want, mul(e, mul(t1[idx], t2[idx])));
+    #[test]
+    fn two_eq_blocks_suffix() {
+        let (a, n) = (4usize, 3usize);
+        let m = a + n;
+        let mut src = RngSource::new(0x4242);
+        let rk: Vec<K> = (0..a).map(|_| src.challenge_field()).collect();
+        let rj: Vec<K> = (0..n).map(|_| src.challenge_field()).collect();
+        let t1: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
+        let t2: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
+        let ek = eq_table(&rk);
+        let ej = eq_table(&rj);
+        let mut want: K = 0;
+        for idx in 0..(1usize << m) {
+            let e = mul(ek[idx & ((1 << a) - 1)], ej[idx >> a]);
+            want = add(want, mul(e, mul(t1[idx], t2[idx])));
+        }
+        let inst = SumcheckInstance {
+            num_vars: m,
+            claim: want,
+            products: vec![Product {
+                factors: vec![
+                    Factor::Eq {
+                        tau: rk.clone(),
+                        first_var: 0,
+                    },
+                    Factor::Eq {
+                        tau: rj.clone(),
+                        first_var: a,
+                    },
+                    Factor::Table(TableFactor::span(
+                        0,
+                        0,
+                        t1.clone().len().trailing_zeros() as usize,
+                        t1.clone(),
+                    )),
+                    Factor::Table(TableFactor::span(
+                        1,
+                        0,
+                        t2.clone().len().trailing_zeros() as usize,
+                        t2.clone(),
+                    )),
+                ],
+            }],
+        };
+        let mut ch = RngSource::new(77);
+        let (proof, _) = prove(&inst, &mut ch);
+        let mut ch2 = RngSource::new(77);
+        let rho = verify(&inst, &proof, &mut ch2).expect("two-eq instance verifies");
+        let c0 = proof.claims.iter().find(|c| c.id == 0).unwrap();
+        assert_eq!(c0.value, eval_mle(&t1, &rho));
     }
-    let inst = SumcheckInstance {
-        num_vars: m,
-        claim: want,
-        products: vec![Product {
-            factors: vec![
-                Factor::Eq { tau: rk.clone(), first_var: 0 },
-                Factor::Eq { tau: rj.clone(), first_var: a },
-                Factor::Table(TableFactor::span(0, 0, t1.clone().len().trailing_zeros() as usize, t1.clone())),
-                Factor::Table(TableFactor::span(1, 0, t2.clone().len().trailing_zeros() as usize, t2.clone())),
-            ],
-        }],
-    };
-    let mut ch = RngSource::new(77);
-    let (proof, _) = prove(&inst, &mut ch);
-    let mut ch2 = RngSource::new(77);
-    let rho = verify(&inst, &proof, &mut ch2).expect("two-eq instance verifies");
-    let c0 = proof.claims.iter().find(|c| c.id == 0).unwrap();
-    assert_eq!(c0.value, eval_mle(&t1, &rho));
-}
 }

@@ -18,9 +18,7 @@ pub struct RngSource {
 
 impl RngSource {
     pub fn new(seed: u64) -> Self {
-        RngSource {
-            state: seed | 1,
-        }
+        RngSource { state: seed | 1 }
     }
 }
 

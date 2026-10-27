@@ -1,4 +1,4 @@
-use crate::{VariableOutput, VariableOutputReset, dev::TestVector};
+use crate::{dev::TestVector, VariableOutput, VariableOutputReset};
 
 /// Variable-output resettable digest test
 pub fn variable_reset_test<D: VariableOutputReset + Clone>(

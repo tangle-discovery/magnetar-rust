@@ -74,7 +74,10 @@ mod tests {
     #[test]
     fn boundary_forms_initial_final() {
         let l = Layout::new(12, 30, 10);
-        let spec = BoundarySpec { entry_micro_pc: 0x37, final_retired: 42 };
+        let spec = BoundarySpec {
+            entry_micro_pc: 0x37,
+            final_retired: 42,
+        };
         let init = l.boundary_initial(&spec);
         // pc bits + retired bits
         assert_eq!(init.len(), 12 + 32);

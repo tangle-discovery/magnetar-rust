@@ -76,6 +76,10 @@ fn shift_out_segment_matches_router_for_every_guest() {
             bad.len(),
             bad.first().map(|s| s.as_str()).unwrap_or("")
         );
-        eprintln!("{}: {} routed rows OK", p.file_name().unwrap().to_string_lossy(), routed);
+        eprintln!(
+            "{}: {} routed rows OK",
+            p.file_name().unwrap().to_string_lossy(),
+            routed
+        );
     }
 }

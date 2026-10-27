@@ -13,10 +13,7 @@ pub fn eq(x: &[K], y: &[K]) -> K {
     assert_eq!(x.len(), y.len());
     let mut acc: K = 1;
     for h in 0..x.len() {
-        let t = add(mul(x[h], y[h]), add(
-            mul(add(1, x[h]), add(1, y[h])),
-            0,
-        ));
+        let t = add(mul(x[h], y[h]), add(mul(add(1, x[h]), add(1, y[h])), 0));
         // t = x*y + (1+x)(1+y) over char 2
         acc = mul(acc, t);
     }

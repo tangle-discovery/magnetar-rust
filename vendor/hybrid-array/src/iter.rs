@@ -108,7 +108,7 @@ where
 
 #[cfg(test)]
 mod tests {
-    use crate::{Array, sizes::U3};
+    use crate::{sizes::U3, Array};
 
     #[test]
     fn mut_array_ref_into_iterator() {

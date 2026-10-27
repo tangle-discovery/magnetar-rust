@@ -1,18 +1,6 @@
 //! Linux-specific definitions for linux-like values
 use crate::prelude::*;
-use crate::{
-    __s16,
-    __s32,
-    __u16,
-    __u32,
-    __u64,
-    __u8,
-    sock_filter,
-    _IO,
-    _IOR,
-    _IOW,
-    _IOWR,
-};
+use crate::{__s16, __s32, __u16, __u32, __u64, __u8, sock_filter, _IO, _IOR, _IOW, _IOWR};
 
 pub type dev_t = u64;
 pub type socklen_t = u32;

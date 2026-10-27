@@ -219,12 +219,12 @@ pub mod alu_bits {
     pub const M1: u32 = 321; // 64
     pub const MACT: u32 = 385; // 64
     pub const ANDT: u32 = 449; // 64
-    // [witness-diet DIET#2, s13-gen2 2026-10-27] OPOH_TREE (48), OPOH (16),
-    // CONDOH_TREE (16), CONDOH (8), SUBOH_TREE (4), SUBOH (4), LDKOH_TREE
-    // (16), LDKOH (8) = 120 bits are GONE: the instruction-derived one-hots
-    // are pre-decoded fields of the PUBLIC ROM row (fetch columns
-    // FetchOfs::opoh/condoh/suboh/ldkoh, Shout-authenticated vs cm_rom);
-    // every s1/s2 consumer reads the fetch one-hots directly.
+                               // [witness-diet DIET#2, s13-gen2 2026-10-27] OPOH_TREE (48), OPOH (16),
+                               // CONDOH_TREE (16), CONDOH (8), SUBOH_TREE (4), SUBOH (4), LDKOH_TREE
+                               // (16), LDKOH (8) = 120 bits are GONE: the instruction-derived one-hots
+                               // are pre-decoded fields of the PUBLIC ROM row (fetch columns
+                               // FetchOfs::opoh/condoh/suboh/ldkoh, Shout-authenticated vs cm_rom);
+                               // every s1/s2 consumer reads the fetch one-hots directly.
     pub const WEO: u32 = 513; // 4 (rd≠0 or-tree; WE = WEO[3])
     pub const RS2Z: u32 = 517; // 5 (6-bit rs2==0 tree; root = RS2Z[4])
     pub const RS2ZG: u32 = 522; // 1 (RS2Z ∧ (ALU∨OPW))
@@ -257,21 +257,21 @@ pub mod alu_bits {
     pub const OH32_TREE: u32 = 1068; // 128
     pub const OH32: u32 = 1196; // 32
     pub const OHR: u32 = 1228; // 32
-    // [witness-diet DIET#1, s13 2026-10-26] OFFP (2048), TAPEP (64),
-    // LDSELPT (512), LDPT (448), SELT (1024) are GONE: the five one-hot
-    // select-product families were replaced by select-equality constraints
-    // (s1 load.window/kindext/ecall.window/ecall.zero/tape.byte/tape.zero,
-    // s2 outmux.seleq/outmux.zero) that force the anchor (LSELB/LDEXT/ECIN/
-    // TAPE.BYTES/OUT) to equal the selected source without materializing
-    // the products as witness columns. 4,096 bits/row leave the committed G.
-    //
-    // [witness-diet DIET#1b, s13-gen2 2026-10-27] T1/T2/D1 (192), TAKP (8),
-    // RSELT (64), WDEL (32), WEFFP (3) are GONE too (299 bits): the s2
-    // bmux/amux/pc.wdel/rsel.select product rows and the s1 takp/weffp
-    // products became select-equality rows on the surviving anchors
-    // (RAW, A, state_out.pc, OUT, flags.TAKEN, flags.WEFF); the RSEL arm
-    // needs its guarded conjunction SELS[11]·RSELB, kept as the ONE new
-    // bit RSELG above (+1). Net: 298 bits/row leave the committed G.
+                               // [witness-diet DIET#1, s13 2026-10-26] OFFP (2048), TAPEP (64),
+                               // LDSELPT (512), LDPT (448), SELT (1024) are GONE: the five one-hot
+                               // select-product families were replaced by select-equality constraints
+                               // (s1 load.window/kindext/ecall.window/ecall.zero/tape.byte/tape.zero,
+                               // s2 outmux.seleq/outmux.zero) that force the anchor (LSELB/LDEXT/ECIN/
+                               // TAPE.BYTES/OUT) to equal the selected source without materializing
+                               // the products as witness columns. 4,096 bits/row leave the committed G.
+                               //
+                               // [witness-diet DIET#1b, s13-gen2 2026-10-27] T1/T2/D1 (192), TAKP (8),
+                               // RSELT (64), WDEL (32), WEFFP (3) are GONE too (299 bits): the s2
+                               // bmux/amux/pc.wdel/rsel.select product rows and the s1 takp/weffp
+                               // products became select-equality rows on the surviving anchors
+                               // (RAW, A, state_out.pc, OUT, flags.TAKEN, flags.WEFF); the RSEL arm
+                               // needs its guarded conjunction SELS[11]·RSELB, kept as the ONE new
+                               // bit RSELG above (+1). Net: 298 bits/row leave the committed G.
     pub const ECIN: u32 = 1260; // 64
     pub const EC_A1: u32 = 1324; // 64 (ecall a1 third port, pending rs3v)
     pub const TAPEOH_TREE: u32 = 1388; // 24

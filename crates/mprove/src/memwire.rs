@@ -47,18 +47,23 @@
 //! Both sets are absorbed by the transcript with ledger consumer Stage::Shout
 //! per the designed instance (ii).
 
-use crate::memstages_stages::{g_table, onehot_prove_at, nonempty_prove_at, onehot_verify, nonempty_verify, sample_point, interpolate, sc_verify_bound, BoundSc, OnehotSc};
+use crate::memstages_stages::{
+    g_table, interpolate, nonempty_prove_at, nonempty_verify, onehot_prove_at, onehot_verify,
+    sample_point, sc_verify_bound, BoundSc, OnehotSc,
+};
 use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
-use mfield::K as FK;
 use mfield::tower256::F256;
+use mfield::K as FK;
 use mhash::{dom, Transcript};
 use mmem::dep::field::{add, inv, mul};
-use rayon::prelude::*;
 use mmem::dep::mle::{bind_leading, eq_table, eval_mle, lt_mle};
-use mmem::dep::sumcheck::{Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor};
+use mmem::dep::sumcheck::{
+    Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor,
+};
 use mmem::onehot::Component;
-use mmem::twist::{self, ELL, TwistTrace};
+use mmem::twist::{self, TwistTrace, ELL};
 use mvm::micro::StepRecord;
+use rayon::prelude::*;
 
 // ---------------- [rc103 perf] deterministic row-block parallelism --------
 //
@@ -96,12 +101,14 @@ where
     F: Fn(usize) -> K + Send + Sync,
 {
     let mut out = vec![0u128; n];
-    out.par_chunks_mut(1024).enumerate().for_each(|(bi, chunk)| {
-        let base = bi * 1024;
-        for (i, o) in chunk.iter_mut().enumerate() {
-            *o = f(base + i);
-        }
-    });
+    out.par_chunks_mut(1024)
+        .enumerate()
+        .for_each(|(bi, chunk)| {
+            let base = bi * 1024;
+            for (i, o) in chunk.iter_mut().enumerate() {
+                *o = f(base + i);
+            }
+        });
     out
 }
 
@@ -198,8 +205,10 @@ fn ram_load_word_addr(rec: &StepRecord) -> usize {
 fn weff_of(rec: &StepRecord) -> bool {
     use mvm::rom::class_lane::*;
     let c = rec.row.class;
-    matches!(c, ALU | OPW | LUI | AUIPC | LOAD | SHIFTI | RSEL | JAL | JALR)
-        || (c == ECALL && (rec.ecall_kind == 1 || rec.ecall_kind == 2))
+    matches!(
+        c,
+        ALU | OPW | LUI | AUIPC | LOAD | SHIFTI | RSEL | JAL | JALR
+    ) || (c == ECALL && (rec.ecall_kind == 1 || rec.ecall_kind == 2))
 }
 
 /// Decode (kind, amount) from the fetch row's selector one-hots
@@ -256,7 +265,11 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         let wr_cell = if ecall && (rec.ecall_kind == 1 || rec.ecall_kind == 2) {
             PORT_A0
         } else if weff {
-            if rec.rd_idx == 0 { 32 } else { rec.rd_idx as usize }
+            if rec.rd_idx == 0 {
+                32
+            } else {
+                rec.rd_idx as usize
+            }
         } else {
             0
         };
@@ -264,8 +277,8 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         rinc.push(cells[wr_cell] ^ rdv_seg);
         cells[wr_cell] = rdv_seg;
         let store = rec.store_en;
-        let mem_row =
-            rec.row.class == mvm::rom::class_lane::LOAD || rec.row.class == mvm::rom::class_lane::STORE;
+        let mem_row = rec.row.class == mvm::rom::class_lane::LOAD
+            || rec.row.class == mvm::rom::class_lane::STORE;
         // read address: LOAD → the ALU-computed address; STORE → the store
         // word address (both read the old word for the RamR prior).
         let ra = if rec.row.class == mvm::rom::class_lane::LOAD {
@@ -275,13 +288,21 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         };
         ram_ra.push(if mem_row { ra } else { 0 });
         ram_wa.push(if store { ram_word_addr(rec) } else { 0 });
-        ram_inc.push(if store { rec.store_copy.0 ^ rec.ram_wv } else { 0 });
+        ram_inc.push(if store {
+            rec.store_copy.0 ^ rec.ram_wv
+        } else {
+            0
+        });
         shifts.push(decode_routing(rec.row.hlo, rec.row.hhi));
         stores.push((
             rec.store_copy.0,
             rec.store_copy.1,
             ((rec.lowbits >> 3) & 3) as usize,
-            [rec.lowbits & 1, (rec.lowbits >> 1) & 1, (rec.lowbits >> 2) & 1],
+            [
+                rec.lowbits & 1,
+                (rec.lowbits >> 1) & 1,
+                (rec.lowbits >> 2) & 1,
+            ],
             store,
         ));
     }
@@ -299,8 +320,22 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
     let mut regs_m0 = vec![0u64; 1 << REGS_A];
     regs_m0[twist::REG_SP_INDEX] = twist::REG_SP_WORD;
     MemWitness {
-        regs: TwistTrace { n, a: REGS_A, read_addrs: vec![r0, r1], write_addrs: rwa, incs: rinc, m0: regs_m0 },
-        ram: TwistTrace { n, a: RAM_A, read_addrs: vec![ram_ra], write_addrs: ram_wa, incs: ram_inc, m0: vec![0] },
+        regs: TwistTrace {
+            n,
+            a: REGS_A,
+            read_addrs: vec![r0, r1],
+            write_addrs: rwa,
+            incs: rinc,
+            m0: regs_m0,
+        },
+        ram: TwistTrace {
+            n,
+            a: RAM_A,
+            read_addrs: vec![ram_ra],
+            write_addrs: ram_wa,
+            incs: ram_inc,
+            m0: vec![0],
+        },
         ram_words: Vec::new(),
         log_words: 0,
         shift_routing: shifts,
@@ -320,7 +355,11 @@ enum Iota0 {
     /// closed form over cells (regs): eq(pt, e_sp)·compress6(sp word).
     Regs { wts: Vec<K> },
     /// committed word table (RAM): Σ_{k<|words|} eq(pt, k)·compress(words[k]).
-    Words { words: Vec<u64>, r_o: Vec<K>, wts: Vec<K> },
+    Words {
+        words: Vec<u64>,
+        r_o: Vec<K>,
+        wts: Vec<K>,
+    },
 }
 
 impl Iota0 {
@@ -371,7 +410,10 @@ pub(crate) fn eqv(pt: &[K], x: usize) -> K {
 fn eq_range(u: usize, y: usize, lo: usize, hi: usize) -> K {
     let mut acc: K = 1;
     for t in lo..hi {
-        acc = mul(acc, add(add(1, ((u >> t) & 1) as u128), ((y >> t) & 1) as u128));
+        acc = mul(
+            acc,
+            add(add(1, ((u >> t) & 1) as u128), ((y >> t) & 1) as u128),
+        );
     }
     acc
 }
@@ -748,14 +790,26 @@ fn sparse_kv(
             bind_leading(c, r);
         }
     }
-    let mut claims: Vec<TableClaim> =
-        compf.iter().enumerate().map(|(i, c)| TableClaim { id: i, value: c[0] }).collect();
-    claims.push(TableClaim { id: d, value: vsf[0] });
+    let mut claims: Vec<TableClaim> = compf
+        .iter()
+        .enumerate()
+        .map(|(i, c)| TableClaim { id: i, value: c[0] })
+        .collect();
+    claims.push(TableClaim {
+        id: d,
+        value: vsf[0],
+    });
     if let Some(c) = &w2f {
-        claims.push(TableClaim { id: d + 1, value: c[0] });
+        claims.push(TableClaim {
+            id: d + 1,
+            value: c[0],
+        });
     }
     absorb_claims_sorted(tr, dtag, &claims);
-    BoundSc { sc: SumcheckProof { rounds, claims }, rho }
+    BoundSc {
+        sc: SumcheckProof { rounds, claims },
+        rho,
+    }
 }
 
 /// sparse I1: eq(r_k,k)·Π comp_i(k,j')·G(j')·IncW'(j').
@@ -840,7 +894,7 @@ fn sparse_i1(
             par_map_k(t, |j| eqv(ch, (wa[j] >> (i * w)) & ((1 << w) - 1)))
         })
         .collect();
-    let mut gf: Vec<K> = g.iter().map(| &x | mul(x, ceq)).collect();
+    let mut gf: Vec<K> = g.iter().map(|&x| mul(x, ceq)).collect();
     let mut incwf = incw.to_vec();
     for _ in 0..n {
         let half = gf.len() / 2;
@@ -891,10 +945,19 @@ fn sparse_i1(
         .collect();
     // The G claim is the RAW table claim (the ceq constant folds out of the
     // final product identity): evaluate G's MLE at the j-part of ρ*.
-    claims.push(TableClaim { id: d, value: eval_mle(g, &rho[a..]) });
-    claims.push(TableClaim { id: d + 1, value: incwf[0] });
+    claims.push(TableClaim {
+        id: d,
+        value: eval_mle(g, &rho[a..]),
+    });
+    claims.push(TableClaim {
+        id: d + 1,
+        value: incwf[0],
+    });
     absorb_claims_sorted(tr, dtag, &claims);
-    BoundSc { sc: SumcheckProof { rounds, claims }, rho }
+    BoundSc {
+        sc: SumcheckProof { rounds, claims },
+        rho,
+    }
 }
 
 /// sparse bit-binding: eq(ρ,j)·W_γ(k)·Π comp_i(k,j) = Σ γ_t v_t.
@@ -971,7 +1034,10 @@ fn sparse_bitbind(
     let rho_k = rho[..a].to_vec();
     // The bound W factor's value Ŵ(ρ_k) = Σ γ_t ρ_k[t] is a j-INDEPENDENT
     // constant multiplying every j-round polynomial.
-    let wconst: K = gamma.iter().zip(rho_k.iter()).fold(0, |acc, (&g, &r)| add(acc, mul(g, r)));
+    let wconst: K = gamma
+        .iter()
+        .zip(rho_k.iter())
+        .fold(0, |acc, (&g, &r)| add(acc, mul(g, r)));
     let mut eqf = eq_table(rho_cycle);
     let mut compf: Vec<Vec<K>> = (0..d)
         .map(|i| {
@@ -1022,33 +1088,60 @@ fn sparse_bitbind(
         .enumerate()
         .map(|(i, c)| TableClaim { id: i, value: c[0] })
         .collect();
-    let wclaim = gamma.iter().zip(rho_k.iter()).fold(0, |acc, (&g, &r)| add(acc, mul(g, r)));
-    claims.push(TableClaim { id: d, value: wclaim });
+    let wclaim = gamma
+        .iter()
+        .zip(rho_k.iter())
+        .fold(0, |acc, (&g, &r)| add(acc, mul(g, r)));
+    claims.push(TableClaim {
+        id: d,
+        value: wclaim,
+    });
     absorb_claims_sorted(tr, dtag, &claims);
-    BoundSc { sc: SumcheckProof { rounds, claims }, rho }
+    BoundSc {
+        sc: SumcheckProof { rounds, claims },
+        rho,
+    }
 }
 
 // ─── structure-only verifier instances (no table allocation) ────────────────
 
 fn ph_expand(i: usize, a: usize, n: usize) -> TableFactor {
-    TableFactor { id: i, vars: (0..a + n).collect(), vals: Vec::new() }
+    TableFactor {
+        id: i,
+        vars: (0..a + n).collect(),
+        vals: Vec::new(),
+    }
 }
 
 fn ph_j(id: usize, a: usize, n: usize) -> TableFactor {
-    TableFactor { id, vars: (a..a + n).collect(), vals: Vec::new() }
+    TableFactor {
+        id,
+        vars: (a..a + n).collect(),
+        vals: Vec::new(),
+    }
 }
 
 pub(crate) fn i2_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {
-    let mut fs = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     for i in 0..d {
         fs.push(Factor::Table(ph_expand(i, a, n)));
     }
     fs.push(Factor::Table(ph_expand(d, a, n)));
-    SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] }
+    SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    }
 }
 
 pub(crate) fn i3_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {
-    let mut p1 = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut p1 = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     let mut p2 = p1.clone();
     for i in 0..d {
         p1.push(Factor::Table(ph_expand(i, a, n)));
@@ -1056,26 +1149,48 @@ pub(crate) fn i3_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> Su
     }
     p1.push(Factor::Table(ph_expand(d, a, n)));
     p2.push(Factor::Table(ph_j(d + 1, a, n)));
-    SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: p1 }, Product { factors: p2 }] }
+    SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: p1 }, Product { factors: p2 }],
+    }
 }
 
 pub(crate) fn i1_inst_v(a: usize, d: usize, n: usize, r_k: &[K], claim: K) -> SumcheckInstance {
-    let mut fs = vec![Factor::Eq { tau: r_k.to_vec(), first_var: 0 }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_k.to_vec(),
+        first_var: 0,
+    }];
     for i in 0..d {
         fs.push(Factor::Table(ph_expand(i, a, n)));
     }
     fs.push(Factor::Table(ph_j(d, a, n)));
     fs.push(Factor::Table(ph_j(d + 1, a, n)));
-    SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] }
+    SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    }
 }
 
 fn bitbind_inst_v(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {
-    let mut fs = vec![Factor::Eq { tau: rho_cycle.to_vec(), first_var: a }];
-    fs.push(Factor::Table(TableFactor { id: d, vars: (0..a).collect(), vals: Vec::new() }));
+    let mut fs = vec![Factor::Eq {
+        tau: rho_cycle.to_vec(),
+        first_var: a,
+    }];
+    fs.push(Factor::Table(TableFactor {
+        id: d,
+        vars: (0..a).collect(),
+        vals: Vec::new(),
+    }));
     for i in 0..d {
         fs.push(Factor::Table(ph_expand(i, a, n)));
     }
-    SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] }
+    SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    }
 }
 
 // ─── value-column compression (eq6 at the 6-var column point q) ─────────────
@@ -1139,7 +1254,12 @@ impl TwistStageProof {
         // q and r_j are redrawn by the verifier — flipping the stored echoes is
         // a no-op, so they are not part of the tamper enumeration.
         let mut n = self.prior.len() + self.ram0_iota.len();
-        for x in self.i2.iter().chain(std::iter::once(&self.i3)).chain(self.i1.iter()) {
+        for x in self
+            .i2
+            .iter()
+            .chain(std::iter::once(&self.i3))
+            .chain(self.i1.iter())
+        {
             n += x.sc.rounds.iter().map(|r| r.0.len()).sum::<usize>();
             n += x.sc.claims.len();
         }
@@ -1422,18 +1542,44 @@ pub fn twist_stage_prove(
         Iota0::Regs { wts: wts.clone() }
     } else {
         // eq6 weights over the 64 value bits, indexed by bit position.
-        Iota0::Words { words: ram_words.to_vec(), r_o: q.clone(), wts: wts.clone() }
+        Iota0::Words {
+            words: ram_words.to_vec(),
+            r_o: q.clone(),
+            wts: wts.clone(),
+        }
     };
     let incw: Vec<K> = par_map_k(t, |j| compress(&wts, trace.incs[j]));
 
     let mut i2 = Vec::with_capacity(p);
     for s in 0..p {
         i2.push(sparse_kv(
-            tr, dom::TWIST, a, d, n, &seqs[s], &iota0, &trace.write_addrs, &incw, None, prior[s], &r_j,
+            tr,
+            dom::TWIST,
+            a,
+            d,
+            n,
+            &seqs[s],
+            &iota0,
+            &trace.write_addrs,
+            &incw,
+            None,
+            prior[s],
+            &r_j,
         ));
     }
     let i3 = sparse_kv(
-        tr, dom::TWIST, a, d, n, &seqs[p], &iota0, &trace.write_addrs, &incw, Some(&incw), prior[p], &r_j,
+        tr,
+        dom::TWIST,
+        a,
+        d,
+        n,
+        &seqs[p],
+        &iota0,
+        &trace.write_addrs,
+        &incw,
+        Some(&incw),
+        prior[p],
+        &r_j,
     );
 
     let mut src_points: Vec<Vec<K>> = i2.iter().map(|x| x.rho.clone()).collect();
@@ -1449,7 +1595,10 @@ pub fn twist_stage_prove(
         let m0 = if params.regs {
             let mut e: K = 1;
             for (t2, &rk) in r_k.iter().enumerate() {
-                e = mul(e, add(add(1, rk), ((twist::REG_SP_INDEX >> t2) & 1) as u128));
+                e = mul(
+                    e,
+                    add(add(1, rk), ((twist::REG_SP_INDEX >> t2) & 1) as u128),
+                );
             }
             mul(e, compress(&wts, twist::REG_SP_WORD))
         } else {
@@ -1471,7 +1620,18 @@ pub fn twist_stage_prove(
             mul(tail, iota)
         };
         let claim = add(vs_values[k], m0);
-        i1.push(sparse_i1(tr, dom::TWIST, a, d, n, &trace.write_addrs, &incw, &g, claim, &r_k));
+        i1.push(sparse_i1(
+            tr,
+            dom::TWIST,
+            a,
+            d,
+            n,
+            &trace.write_addrs,
+            &incw,
+            &g,
+            claim,
+            &r_k,
+        ));
     }
 
     // IncW bit decompositions (I3 then each I1): 64 absorbed bits + one
@@ -1496,7 +1656,10 @@ pub fn twist_stage_prove(
             })
             .collect();
         absorb_flds(tr, dom::TWIST, &bits);
-        let chk: K = bits.iter().zip(wts.iter()).fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
+        let chk: K = bits
+            .iter()
+            .zip(wts.iter())
+            .fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
         assert_eq!(chk, incw_values[k], "IncW bit decomposition mismatch");
         incw_bits.push(bits);
     }
@@ -1551,15 +1714,16 @@ pub fn twist_stage_prove(
         let bits: Vec<K> = (0..a)
             .into_par_iter()
             .map(|tt| {
-                let col: Vec<K> = (0..t)
-                    .map(|j| ((seqs[s][j] >> tt) & 1) as u128)
-                    .collect();
+                let col: Vec<K> = (0..t).map(|j| ((seqs[s][j] >> tt) & 1) as u128).collect();
                 eval_mle(&col, &rho)
             })
             .collect();
         absorb_flds(tr, dom::TWIST, &bits);
         let gamma = challenge_vec(tr, dom::TWIST, a);
-        let claim: K = bits.iter().zip(gamma.iter()).fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
+        let claim: K = bits
+            .iter()
+            .zip(gamma.iter())
+            .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
         let sc = sparse_bitbind(tr, dom::TWIST, a, d, n, &seqs[s], &gamma, claim, &rho);
         bitbind.push(BitBindSp { sc, gamma, bits });
         crate::c3::tmark_seq("seq:bitbind", s);
@@ -1597,7 +1761,11 @@ pub fn twist_stage_prove(
     };
     for (s, &code) in prior_codes.iter().enumerate() {
         let _ = s;
-        claims.push(StageClaim { code, point: prior_point(&q, &r_j), value: prior[s] });
+        claims.push(StageClaim {
+            code,
+            point: prior_point(&q, &r_j),
+            value: prior[s],
+        });
     }
     // components per sequence (+inc word table) with all their claims.
     let comp_base = aux_code_base(params.regs);
@@ -1609,26 +1777,49 @@ pub fn twist_stage_prove(
     }
     let inc_code = params.inc_code;
     let inc_table = inc_bits(&trace.incs, n);
-    let mut push_comp_claim = |code: u32, chunk: &[K], pt_j: &[K], val: K, claims: &mut Vec<StageClaim>| {
-        claims.push(StageClaim { code, point: [chunk.to_vec(), pt_j.to_vec()].concat(), value: val });
-    };
+    let mut push_comp_claim =
+        |code: u32, chunk: &[K], pt_j: &[K], val: K, claims: &mut Vec<StageClaim>| {
+            claims.push(StageClaim {
+                code,
+                point: [chunk.to_vec(), pt_j.to_vec()].concat(),
+                value: val,
+            });
+        };
     for (s, x) in proof.i2.iter().enumerate() {
         for i in 0..d {
             let chunk = &x.rho[i * w..(i + 1) * w];
-            push_comp_claim(comp_reg[s * d + i].0, chunk, &x.rho[a..], x.claim(i).unwrap(), &mut claims);
+            push_comp_claim(
+                comp_reg[s * d + i].0,
+                chunk,
+                &x.rho[a..],
+                x.claim(i).unwrap(),
+                &mut claims,
+            );
         }
     }
     {
         let x = &proof.i3;
         for i in 0..d {
             let chunk = &x.rho[i * w..(i + 1) * w];
-            push_comp_claim(comp_reg[p * d + i].0, chunk, &x.rho[a..], x.claim(i).unwrap(), &mut claims);
+            push_comp_claim(
+                comp_reg[p * d + i].0,
+                chunk,
+                &x.rho[a..],
+                x.claim(i).unwrap(),
+                &mut claims,
+            );
         }
     }
     for x in proof.i1.iter() {
         for i in 0..d {
             let chunk = &x.rho[i * w..(i + 1) * w];
-            push_comp_claim(comp_reg[p * d + i].0, chunk, &x.rho[a..], x.claim(i).unwrap(), &mut claims);
+            push_comp_claim(
+                comp_reg[p * d + i].0,
+                chunk,
+                &x.rho[a..],
+                x.claim(i).unwrap(),
+                &mut claims,
+            );
         }
     }
     for (si, ohs) in proof.onehot.iter().enumerate() {
@@ -1636,45 +1827,86 @@ pub fn twist_stage_prove(
             let code = comp_reg[si * d + ci].0;
             let mut pt_r = oh.r.clone();
             pt_r.extend(oh.sc.rho.iter().copied());
-            claims.push(StageClaim { code, point: pt_r, value: oh.sc.claim(0).unwrap() });
+            claims.push(StageClaim {
+                code,
+                point: pt_r,
+                value: oh.sc.claim(0).unwrap(),
+            });
             let mut pt_rp = oh.r_prime.clone();
             pt_rp.extend(oh.sc.rho.iter().copied());
-            claims.push(StageClaim { code, point: pt_rp, value: oh.sc.claim(1).unwrap() });
+            claims.push(StageClaim {
+                code,
+                point: pt_rp,
+                value: oh.sc.claim(1).unwrap(),
+            });
         }
     }
     for (si, nes) in proof.nonempty.iter().enumerate() {
         for (ci, ne) in nes.iter().enumerate() {
             let code = comp_reg[si * d + ci].0;
-            claims.push(StageClaim { code, point: ne.rho.clone(), value: ne.claim(0).unwrap() });
+            claims.push(StageClaim {
+                code,
+                point: ne.rho.clone(),
+                value: ne.claim(0).unwrap(),
+            });
         }
     }
     for (si, bb) in proof.bitbind.iter().enumerate() {
         for i in 0..d {
             let chunk = &bb.sc.rho[i * w..(i + 1) * w];
-            push_comp_claim(comp_reg[si * d + i].0, chunk, &bb.sc.rho[a..], bb.sc.claim(i).unwrap(), &mut claims);
+            push_comp_claim(
+                comp_reg[si * d + i].0,
+                chunk,
+                &bb.sc.rho[a..],
+                bb.sc.claim(i).unwrap(),
+                &mut claims,
+            );
         }
     }
     // increment word claims at [q ‖ pt_j] per IncW point.
     for (k, ptj) in incw_points.iter().enumerate() {
-        claims.push(StageClaim { code: inc_code, point: [q.clone(), ptj.clone()].concat(), value: incw_values[k] });
+        claims.push(StageClaim {
+            code: inc_code,
+            point: [q.clone(), ptj.clone()].concat(),
+            value: incw_values[k],
+        });
     }
     if let (Some((fq, fj)), Some((v, bits))) = (&proof.fresh_pts, &proof.fresh) {
         let wts_f = col_weights(fq);
-        let compressed: K = bits.iter().zip(wts_f.iter()).fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
+        let compressed: K = bits
+            .iter()
+            .zip(wts_f.iter())
+            .fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
         let _ = v;
-        claims.push(StageClaim { code: inc_code, point: [fq.clone(), fj.clone()].concat(), value: compressed });
+        claims.push(StageClaim {
+            code: inc_code,
+            point: [fq.clone(), fj.clone()].concat(),
+            value: compressed,
+        });
     }
     if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() {
         let d = DRAW_COUNT.with(|c| c.get());
-        eprintln!("TWPDBG prove draws={d} (a={},d={},n={},p={},regs={})", params.a, params.d, params.n, params.p, params.regs);
+        eprintln!(
+            "TWPDBG prove draws={d} (a={},d={},n={},p={},regs={})",
+            params.a, params.d, params.n, params.p, params.regs
+        );
     }
     aux.extend(comp_reg);
     aux.push((inc_code, inc_table));
-    TwistStageOut { proof, aux, claims, prior_codes }
+    TwistStageOut {
+        proof,
+        aux,
+        claims,
+        prior_codes,
+    }
 }
 
 fn aux_code_base(regs: bool) -> u32 {
-    if regs { AUX_OH_RS1 } else { AUX_OH_RAMR }
+    if regs {
+        AUX_OH_RS1
+    } else {
+        AUX_OH_RAMR
+    }
 }
 
 // ─── twist stage verify (structure-only instances; mirrors the prove order) ──
@@ -1709,14 +1941,16 @@ pub fn twist_stage_verify(
     let wts = col_weights(&q);
     for (s, x) in proof.i2.iter().enumerate() {
         let inst = i2_inst_v(a, d, n, &r_j, proof.prior[s]);
-        let rho = sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I2[{s}]: {e}"))?;
+        let rho =
+            sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I2[{s}]: {e}"))?;
         if rho != x.rho {
             return Err("I2 ρ* mismatch".into());
         }
     }
     {
         let inst = i3_inst_v(a, d, n, &r_j, proof.prior[p]);
-        let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.i3.sc).map_err(|e| format!("I3: {e}"))?;
+        let rho =
+            sc_verify_bound(tr, dom::TWIST, &inst, &proof.i3.sc).map_err(|e| format!("I3: {e}"))?;
         if rho != proof.i3.rho {
             return Err("I3 ρ* mismatch".into());
         }
@@ -1737,11 +1971,18 @@ pub fn twist_stage_verify(
         if gclaim != lt_mle(&x.rho[a..], r_jd) {
             return Err("I1 G claim ≠ closed form".into());
         }
-        let vsv = if k < p { proof.i2[k].claim(d)? } else { proof.i3.claim(d)? };
+        let vsv = if k < p {
+            proof.i2[k].claim(d)?
+        } else {
+            proof.i3.claim(d)?
+        };
         let m0 = if params.regs {
             let mut e: K = 1;
             for (t2, &rk) in r_k.iter().enumerate() {
-                e = mul(e, add(add(1, rk), ((twist::REG_SP_INDEX >> t2) & 1) as u128));
+                e = mul(
+                    e,
+                    add(add(1, rk), ((twist::REG_SP_INDEX >> t2) & 1) as u128),
+                );
             }
             mul(e, compress(&wts, twist::REG_SP_WORD))
         } else {
@@ -1759,7 +2000,8 @@ pub fn twist_stage_verify(
             mul(tail, iota)
         };
         let inst = i1_inst_v(a, d, n, r_k, add(vsv, m0));
-        let rho = sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I1[{k}]: {e}"))?;
+        let rho =
+            sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I1[{k}]: {e}"))?;
         if rho != x.rho {
             return Err("I1 ρ* mismatch".into());
         }
@@ -1786,7 +2028,10 @@ pub fn twist_stage_verify(
             return Err("IncW bit width".into());
         }
         absorb_flds(tr, dom::TWIST, bits);
-        let chk: K = bits.iter().zip(wts.iter()).fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
+        let chk: K = bits
+            .iter()
+            .zip(wts.iter())
+            .fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
         if chk != incw_vals[k] {
             return Err("IncW eq-weight check failed".into());
         }
@@ -1796,7 +2041,10 @@ pub fn twist_stage_verify(
             return Err("regs must not emit a fresh claim".into());
         }
     } else {
-        let (v, bits) = proof.fresh.as_ref().ok_or("RAM must emit the fresh claim")?;
+        let (v, bits) = proof
+            .fresh
+            .as_ref()
+            .ok_or("RAM must emit the fresh claim")?;
         let (fq, fj) = proof.fresh_pts.as_ref().ok_or("RAM fresh points")?;
         // NOTE: the verifier draws fq/fj AFTER the incw bits — mirror order:
         // the prove order draws them here.
@@ -1811,7 +2059,8 @@ pub fn twist_stage_verify(
             return Err("fresh bit width".into());
         }
     }
-    if proof.onehot.len() != p + 1 || proof.nonempty.len() != p + 1 || proof.bitbind.len() != p + 1 {
+    if proof.onehot.len() != p + 1 || proof.nonempty.len() != p + 1 || proof.bitbind.len() != p + 1
+    {
         return Err("sequence count mismatch".into());
     }
     for si in 0..=p {
@@ -1834,14 +2083,22 @@ pub fn twist_stage_verify(
         if bb.bits.len() != a {
             return Err("bit count mismatch".into());
         }
-        let claim: K = bb.bits.iter().zip(bb.gamma.iter()).fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
+        let claim: K = bb
+            .bits
+            .iter()
+            .zip(bb.gamma.iter())
+            .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
         let inst = bitbind_inst_v(a, d, n, &rho, claim);
-        let got = sc_verify_bound(tr, dom::TWIST, &inst, &bb.sc.sc).map_err(|e| format!("bitbind[{si}]: {e}"))?;
+        let got = sc_verify_bound(tr, dom::TWIST, &inst, &bb.sc.sc)
+            .map_err(|e| format!("bitbind[{si}]: {e}"))?;
         if got != bb.sc.rho {
             return Err("bitbind ρ* mismatch".into());
         }
         let wclaim = bb.sc.claim(d)?;
-        let closed: K = got.iter().zip(gamma.iter()).fold(0, |acc, (r, g)| add(acc, mul(*r, *g)));
+        let closed: K = got
+            .iter()
+            .zip(gamma.iter())
+            .fold(0, |acc, (r, g)| add(acc, mul(*r, *g)));
         if wclaim != closed {
             return Err("W claim ≠ Σ γ_t ρ*_t".into());
         }
@@ -1865,16 +2122,28 @@ pub fn twist_stage_verify(
             .prior
             .iter()
             .zip(prior_codes.iter())
-            .map(|(&v, &code)| StageClaim { code, point: prior_point(&q, &r_j), value: v }),
+            .map(|(&v, &code)| StageClaim {
+                code,
+                point: prior_point(&q, &r_j),
+                value: v,
+            }),
     );
     for (s, x) in proof.i2.iter().enumerate() {
         for i in 0..d {
-            claims.push(StageClaim { code: comp_base + (s * d + i) as u32, point: [x.rho[i * w..(i + 1) * w].to_vec(), x.rho[a..].to_vec()].concat(), value: x.claim(i).unwrap() });
+            claims.push(StageClaim {
+                code: comp_base + (s * d + i) as u32,
+                point: [x.rho[i * w..(i + 1) * w].to_vec(), x.rho[a..].to_vec()].concat(),
+                value: x.claim(i).unwrap(),
+            });
         }
     }
     for x in std::iter::once(&proof.i3).chain(proof.i1.iter()) {
         for i in 0..d {
-            claims.push(StageClaim { code: comp_base + (p * d + i) as u32, point: [x.rho[i * w..(i + 1) * w].to_vec(), x.rho[a..].to_vec()].concat(), value: x.claim(i).unwrap() });
+            claims.push(StageClaim {
+                code: comp_base + (p * d + i) as u32,
+                point: [x.rho[i * w..(i + 1) * w].to_vec(), x.rho[a..].to_vec()].concat(),
+                value: x.claim(i).unwrap(),
+            });
         }
     }
     for (si, ohs) in proof.onehot.iter().enumerate() {
@@ -1882,34 +2151,68 @@ pub fn twist_stage_verify(
             let code = comp_base + (si * d + ci) as u32;
             let mut pt_r = oh.r.clone();
             pt_r.extend(oh.sc.rho.iter().copied());
-            claims.push(StageClaim { code, point: pt_r, value: oh.sc.claim(0).unwrap() });
+            claims.push(StageClaim {
+                code,
+                point: pt_r,
+                value: oh.sc.claim(0).unwrap(),
+            });
             let mut pt_rp = oh.r_prime.clone();
             pt_rp.extend(oh.sc.rho.iter().copied());
-            claims.push(StageClaim { code, point: pt_rp, value: oh.sc.claim(1).unwrap() });
+            claims.push(StageClaim {
+                code,
+                point: pt_rp,
+                value: oh.sc.claim(1).unwrap(),
+            });
         }
     }
     for (si, nes) in proof.nonempty.iter().enumerate() {
         for (ci, ne) in nes.iter().enumerate() {
-            claims.push(StageClaim { code: comp_base + (si * d + ci) as u32, point: ne.rho.clone(), value: ne.claim(0).unwrap() });
+            claims.push(StageClaim {
+                code: comp_base + (si * d + ci) as u32,
+                point: ne.rho.clone(),
+                value: ne.claim(0).unwrap(),
+            });
         }
     }
     for (si, bb) in proof.bitbind.iter().enumerate() {
         for i in 0..d {
-            claims.push(StageClaim { code: comp_base + (si * d + i) as u32, point: [bb.sc.rho[i * w..(i + 1) * w].to_vec(), bb.sc.rho[a..].to_vec()].concat(), value: bb.sc.claim(i).unwrap() });
+            claims.push(StageClaim {
+                code: comp_base + (si * d + i) as u32,
+                point: [
+                    bb.sc.rho[i * w..(i + 1) * w].to_vec(),
+                    bb.sc.rho[a..].to_vec(),
+                ]
+                .concat(),
+                value: bb.sc.claim(i).unwrap(),
+            });
         }
     }
     for (k, ptj) in incw_points.iter().enumerate() {
-        claims.push(StageClaim { code: inc_code, point: [q.clone(), ptj.clone()].concat(), value: incw_vals[k] });
+        claims.push(StageClaim {
+            code: inc_code,
+            point: [q.clone(), ptj.clone()].concat(),
+            value: incw_vals[k],
+        });
     }
     if let (Some((fq, _fj)), Some((_v, bits))) = (&proof.fresh_pts, &proof.fresh) {
         let wts_f = col_weights(fq);
-        let compressed: K = bits.iter().zip(wts_f.iter()).fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
+        let compressed: K = bits
+            .iter()
+            .zip(wts_f.iter())
+            .fold(0, |acc, (b, wt)| add(acc, mul(*wt, *b)));
         let fj = &proof.fresh_pts.as_ref().unwrap().1;
-        claims.push(StageClaim { code: inc_code, point: [fq.clone(), fj.clone()].concat(), value: compressed });
+        claims.push(StageClaim {
+            code: inc_code,
+            point: [fq.clone(), fj.clone()].concat(),
+            value: compressed,
+        });
     }
     if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() {
         let d = DRAW_COUNT.with(|c| c.get());
-        eprintln!("TWPDBG verify draws={d} (a={},d={},n={},p={},regs={})", params.a, params.d, params.n, params.p, params.regs);
+        eprintln!(
+            "TWPDBG verify draws={d} (a={},d={},n={},p={},regs={})",
+            params.a, params.d, params.n, params.p, params.regs
+        );
     }
     Ok(claims)
 }
@@ -1926,7 +2229,9 @@ fn flds256(b: &mut Vec<u8>, vs: &[K]) {
 
 pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
     let rd_k = |f: &mfield::tower256::F256| -> Result<K, String> {
-        f.to_k().map(|x| x.0).ok_or_else(|| "non-canonical field element".to_string())
+        f.to_k()
+            .map(|x| x.0)
+            .ok_or_else(|| "non-canonical field element".to_string())
     };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut rounds = Vec::with_capacity(nr);
@@ -1951,7 +2256,10 @@ pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
     for x in sr.fields256(nrho).map_err(|e| e.to_string())?.iter() {
         rho.push(rd_k(x)?);
     }
-    Ok(BoundSc { sc: SumcheckProof { rounds, claims }, rho })
+    Ok(BoundSc {
+        sc: SumcheckProof { rounds, claims },
+        rho,
+    })
 }
 
 pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
@@ -1992,8 +2300,12 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         let fq = rd_k(&mut sr, 6)?;
         let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
         let fj = rd_k(&mut sr, nj2)?;
-        let v = sr.field256().map_err(|e| e.to_string())?
-            .to_k().map(|x| x.0).ok_or("non-canonical field element")?;
+        let v = sr
+            .field256()
+            .map_err(|e| e.to_string())?
+            .to_k()
+            .map(|x| x.0)
+            .ok_or("non-canonical field element")?;
         let bits = rd_k(&mut sr, 64)?;
         (Some((v, bits)), Some((fq, fj)))
     } else {
@@ -2008,10 +2320,19 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
             let nr = sr.u32().map_err(|e| e.to_string())? as usize;
             let r = rd_k(&mut sr, nr)?;
             let r_prime = rd_k(&mut sr, nr)?;
-            let big_c = sr.field256().map_err(|e| e.to_string())?
-                .to_k().map(|x| x.0).ok_or("non-canonical field element")?;
+            let big_c = sr
+                .field256()
+                .map_err(|e| e.to_string())?
+                .to_k()
+                .map(|x| x.0)
+                .ok_or("non-canonical field element")?;
             let sc = get_sc(&mut sr)?;
-            ohs.push(OnehotSc { sc, r, r_prime, big_c });
+            ohs.push(OnehotSc {
+                sc,
+                r,
+                r_prime,
+                big_c,
+            });
         }
         onehot.push(ohs);
     }
@@ -2038,7 +2359,21 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     if !sr.done() {
         return Err("trailing bytes in twist stage section".into());
     }
-    Ok(TwistStageProof { prior, i2, i3, i1, ram0_iota, incw_bits, fresh, fresh_pts, onehot, nonempty, bitbind, q, r_j })
+    Ok(TwistStageProof {
+        prior,
+        i2,
+        i3,
+        i1,
+        ram0_iota,
+        incw_bits,
+        fresh,
+        fresh_pts,
+        onehot,
+        nonempty,
+        bitbind,
+        q,
+        r_j,
+    })
 }
 
 pub fn twist_stage_to_bytes(p: &TwistStageProof) -> Vec<u8> {

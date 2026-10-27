@@ -8,6 +8,8 @@ use common::{exit0, read_seed_words};
 pub extern "C" fn _start() -> ! {
     let [a, _b, _c, _d] = read_seed_words();
     let mut x = a;
-    if x == 0xDEADBEEF { exit0() }
+    if x == 0xDEADBEEF {
+        exit0()
+    }
     exit0()
 }

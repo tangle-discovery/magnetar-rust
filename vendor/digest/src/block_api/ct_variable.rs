@@ -6,10 +6,10 @@ use super::{
 use crate::MacMarker;
 use crate::{CollisionResistance, CustomizedInit, HashMarker};
 use common::{
-    Block, BlockSizeUser, OutputSizeUser,
     array::{Array, ArraySize},
     hazmat::{DeserializeStateError, SerializableState, SerializedState},
     typenum::{IsLessOrEqual, True},
+    Block, BlockSizeUser, OutputSizeUser,
 };
 use core::{fmt, marker::PhantomData};
 
