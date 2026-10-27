@@ -1,5 +1,5 @@
 {
-  "scope": "All local audit evidence files hashed. Native command argv/cost/stdout/stderr are published byte-preservingly in native-evidence.json; exact ELF/seed/key bytes in exact-inputs.json; two original proof payloads in honest-proofs.json (gzip+base64). Copied executable and regenerated jail mutations are local only and need not be archived; hashes preserved here. Git audit branch contains native per-command files and original proofs.",
+  "scope": "Primary audit snapshot and follow-up publication receipts. Native argv/cost/stdout/stderr in native-evidence.json; exact ELF/seed/key/public bytes in exact-inputs.json; two original proof payloads in honest-proofs.json (gzip+base64), also one-proof packet files for bounded reads. Local copied executable and mutated jail proofs are hashed but omitted as reproducible copies.",
   "packets": [
     "native-evidence.json.md",
     "exact-inputs.json.md",
@@ -1005,6 +1005,16 @@
       "path": "evidence/hardware.json",
       "bytes": 17616,
       "sha256": "f5b9d2d51f73210d6f31aac49489c666fedf77d3d5f434538eb6e22146545ce8"
+    },
+    {
+      "path": "evidence/honest-proof-baseline.json",
+      "bytes": 296532,
+      "sha256": "590ae6e7ecb99fb1273dc67ed37de89e40be51c694fa9b370cfa23133a241898"
+    },
+    {
+      "path": "evidence/honest-proof-integration.json",
+      "bytes": 300751,
+      "sha256": "e4de5c2a5e013794d1dd579939a85bcc267df4c057c28e3966e7757901024c25"
     },
     {
       "path": "evidence/honest-proofs.json",
@@ -2035,6 +2045,21 @@
       "path": "evidence/probes-summary.json",
       "bytes": 2789,
       "sha256": "4754a2b082d8a3e2138991da4f588919047a5e8a98205768a3685922b4c95c9f"
+    },
+    {
+      "path": "evidence/publication-receipts.json",
+      "bytes": 3735,
+      "sha256": "b047e07bd56154eb703907e1d7f0a8ae8da2b848ccbc63b217d3b00b331c365a"
+    },
+    {
+      "path": "evidence/publication-report-timeout.json",
+      "bytes": 538,
+      "sha256": "d02b5e438924a12b6ddd2c131233c5ec7b45a995fab6ebf12ec1062a699eb406"
+    },
+    {
+      "path": "evidence/publication-timeout.json",
+      "bytes": 903,
+      "sha256": "c058921f0e2c437f917148bcfbf9c96139fd31be6fbe8c093dd2b94a6bdff7e7"
     },
     {
       "path": "evidence/reference-inventory.json",

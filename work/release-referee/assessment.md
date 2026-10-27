@@ -60,3 +60,5 @@ Packet-only recheck after extracting the code fences into their named files:
 python3 work/release-referee/restore.py --destination work/release-referee/restored-recheck
 python3 work/release-referee/assess.py --evidence work/release-referee/restored-recheck
 ```
+
+Publication receipt: the combined1,175,017-byte write and exact-argument failure report each timed out after300s. Fresh reads confirmed unchanged earlier pages. Retrying as a six-page core and four smaller batches succeeded with explicit written acknowledgements. Source, input, all99 native logs/costs and both proof payloads are published; the timeout cause is UNKNOWN. One-proof JSON packets are available separately as `evidence/honest-proof-integration.json.md` and `evidence/honest-proof-baseline.json.md` for bounded reads. These tool receipts are execution/publication evidence, not outside acceptance.
