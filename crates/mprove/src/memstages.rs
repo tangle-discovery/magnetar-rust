@@ -2200,7 +2200,7 @@ fn tape_sc_kinds(st: &TapeStage, tape_alloc: usize, tape_code: u32) -> Vec<Vec<V
         e(),
         e(),
         e(),
-        FacKind::Base(AUX_LH, lh_ul3.clone()),
+        FacKind::Base(AUX_LH, lh_ul3),
         e(),
         FacKind::Base(AUX_PB8, pb8_pos),
     ];
