@@ -473,9 +473,10 @@ mod tests {
     #[test]
     fn row_bit_layout_matches_spec_ranges() {
         // docs §2 (D4+D5): a_rom = 4 ⇒ width 178 + 8 = 186 bits; spot-check
-        // fields at their shifted positions.
+        // fields at their shifted positions. [witness-diet DIET#2, s13-gen2
+        // 2026-10-27] +36 pre-decoded one-hot bits ⇒ width 214 + 8 = 222.
         let a = 4u32;
-        assert_eq!(RomRow::width_bits(a), 186);
+        assert_eq!(RomRow::width_bits(a), 222);
         let mut r = RomRow::zeroed(class_lane::STORE);
         r.width = 3; // SD
         r.rs2 = 5;
@@ -491,10 +492,98 @@ mod tests {
         assert_eq!(r.bits_at(130 + 2 * a as usize + 1, a), 1); // width bit 1
         assert_eq!(r.bits_at(0, a), 0); // not ALU lane
         assert_eq!(r.bits_at(177 + 2 * a as usize, a), 1); // is_block_head MSB
+        // [DIET#2] pre-decoded one-hots: op 0 ⇒ opoh lane 0 (ungated
+        // exact-one); a STORE row ⇒ condoh/suboh/ldkoh all-zero (gates off).
+        let opoh0 = 178 + 2 * a as usize;
+        assert_eq!(r.bits_at(opoh0, a), 1);
+        assert_eq!(r.bits_at(opoh0 + 7, a), 0);
+        let condoh0 = 194 + 2 * a as usize;
+        for k in 0..8 {
+            assert_eq!(r.bits_at(condoh0 + k, a), 0);
+        }
+        let suboh0 = 202 + 2 * a as usize;
+        for k in 0..4 {
+            assert_eq!(r.bits_at(suboh0 + k, a), 0);
+        }
+        let ldkoh0 = 206 + 2 * a as usize;
+        for k in 0..8 {
+            assert_eq!(r.bits_at(ldkoh0 + k, a), 0);
+        }
+        // gated decode on its own class: a BRANCH row with cond 3 ⇒
+        // condoh lane 3 fires.
+        let mut br = RomRow::zeroed(class_lane::BRANCH);
+        br.cond = 3;
+        assert_eq!(br.bits_at(194 + 2 * a as usize + 3, a), 1);
+        assert_eq!(br.bits_at(194 + 2 * a as usize + 2, a), 0);
         // full serialization width and a round-trip spot check
         let bits = r.to_bits(a);
-        assert_eq!(bits.len(), 186);
+        assert_eq!(bits.len(), 222);
         assert_eq!(bits[145 + 2 * a as usize + 20], 1); // pc bit 20
+    }
+
+    #[test]
+    fn diet2_predecode_is_exact_decode_of_serialized_fields() {
+        // The pre-decoded one-hots are EXACTLY the eq-decodes of the
+        // serialized row bits (fields masked to serialized width), gated
+        // by the row's own class lanes — the property the s1 eq-trees used
+        // to pin on the witness side (s13-gen2, DIET#2).
+        let a = 6u32;
+        let mut checks = 0;
+        for class in 0u8..16 {
+            for op in [0u8, 1, 7, 15, 16, 39] {
+                for cond in [0u8, 3, 7, 9] {
+                    for js in [0u8, 2, 5] {
+                        for ldk in [0u8, 4, 7, 11] {
+                            let mut r = RomRow::zeroed(class);
+                            r.op = op;
+                            r.cond = cond;
+                            r.jalr_sub = js;
+                            r.ldk = ldk;
+                            for k in 0..16u16 {
+                                let want = ((op & 15) == k as u8) as u8;
+                                assert_eq!(
+                                    r.bits_at(178 + 2 * a as usize + k as usize, a),
+                                    want,
+                                    "opoh class={class} op={op} k={k}"
+                                );
+                                checks += 1;
+                            }
+                            for k in 0..8u16 {
+                                let want = (class == class_lane::BRANCH
+                                    && (cond & 7) == k as u8) as u8;
+                                assert_eq!(
+                                    r.bits_at(194 + 2 * a as usize + k as usize, a),
+                                    want,
+                                    "condoh class={class} cond={cond} k={k}"
+                                );
+                                checks += 1;
+                            }
+                            for k in 0..4u16 {
+                                let want = (class == class_lane::JALR
+                                    && (js & 3) == k as u8) as u8;
+                                assert_eq!(
+                                    r.bits_at(202 + 2 * a as usize + k as usize, a),
+                                    want,
+                                    "suboh class={class} js={js} k={k}"
+                                );
+                                checks += 1;
+                            }
+                            for k in 0..8u16 {
+                                let want = (class == class_lane::LOAD
+                                    && (ldk & 7) == k as u8) as u8;
+                                assert_eq!(
+                                    r.bits_at(206 + 2 * a as usize + k as usize, a),
+                                    want,
+                                    "ldkoh class={class} ldk={ldk} k={k}"
+                                );
+                                checks += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assert!(checks > 1000);
     }
 
     #[test]
