@@ -1,0 +1,15 @@
+{
+  "id": "sandbox-679fd0496944",
+  "name": "sandbox-679fd0496944",
+  "filesystemIncarnationId": "deff2eb9-b4a2-425a-b117-6e9e9621e672",
+  "filesystemIncarnationProvenance": "fresh",
+  "filesystemIncarnationReadiness": "ready",
+  "status": "running",
+  "createdAt": "2026-10-27T21:46:38.867Z",
+  "resources": {
+    "cpuCores": 8,
+    "memoryMB": 16384,
+    "diskGB": 100
+  },
+  "actor": "magnetar-rust-sandbox-20261027f:s1:s2"
+}

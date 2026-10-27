@@ -1,0 +1,12 @@
+__pycache__/
+artifacts/mcp-codec
+artifacts/codec-tests
+artifacts/trace-count
+artifacts/**/decoded.bin
+artifacts/**/malformed*
+artifacts/**/native-tampered.*
+artifacts/**/tamper-decoded.bin
+artifacts/**/digest-tampered.*
+artifacts/fresh-e12/
+artifacts/fresh-e20/
+artifacts/fresh-tapeflood-scale-e12/

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/guests/stream-copy.elf",
+    "--vk",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/other-vk.bin"
+  ],
+  "exit": 0,
+  "wall_s": 0.01231537014245987,
+  "cpu_user_s": 0.006581,
+  "cpu_system_s": 0.008773999999999999,
+  "maxrss_kib": 48280,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

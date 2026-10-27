@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib12-1/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib12-1/tamper-decoded.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib12-1/public.json"
+  ],
+  "exit": 1,
+  "wall_s": 0.06917260959744453,
+  "cpu_user_s": 0.057135,
+  "cpu_system_s": 0.008714999999999999,
+  "maxrss_kib": 46048,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

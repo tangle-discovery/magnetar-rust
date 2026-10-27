@@ -1,0 +1,1326 @@
+{
+  "schema": "mosaic-MCP1-transport-v1",
+  "native_bytes": 956804,
+  "candidate_transport_bytes": 838442,
+  "bytes_saved": 118362,
+  "mosaic_native_bytes": 595112,
+  "mosaic_transport_block_bytes": 476728,
+  "outer_framing_bytes": 12,
+  "blocks": [
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 0,
+      "end": 361692,
+      "raw_bytes": 361692,
+      "payload_bytes": 361692,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 2,
+      "mode": 0,
+      "start": 361692,
+      "end": 361724,
+      "raw_bytes": 32,
+      "payload_bytes": 32,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 0,
+      "start": 361724,
+      "end": 362844,
+      "raw_bytes": 1120,
+      "payload_bytes": 1120,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 362844,
+      "end": 362848,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 0,
+      "start": 362848,
+      "end": 366112,
+      "raw_bytes": 3264,
+      "payload_bytes": 3264,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 366112,
+      "end": 366116,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 0,
+      "start": 366116,
+      "end": 376836,
+      "raw_bytes": 10720,
+      "payload_bytes": 10720,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 376836,
+      "end": 376840,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 2,
+      "mode": 0,
+      "start": 376840,
+      "end": 376904,
+      "raw_bytes": 64,
+      "payload_bytes": 64,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 1,
+      "start": 376904,
+      "end": 605768,
+      "raw_bytes": 228864,
+      "payload_bytes": 214204,
+      "framing_bytes": 10,
+      "saved_before_framing": 14660
+    },
+    {
+      "hint": 2,
+      "mode": 3,
+      "start": 605768,
+      "end": 906152,
+      "raw_bytes": 300384,
+      "payload_bytes": 219478,
+      "framing_bytes": 10,
+      "saved_before_framing": 80906
+    },
+    {
+      "hint": 1,
+      "mode": 0,
+      "start": 906152,
+      "end": 908200,
+      "raw_bytes": 2048,
+      "payload_bytes": 2048,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 908200,
+      "end": 908204,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 0,
+      "start": 908204,
+      "end": 908684,
+      "raw_bytes": 480,
+      "payload_bytes": 480,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 908684,
+      "end": 908688,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 0,
+      "start": 908688,
+      "end": 910032,
+      "raw_bytes": 1344,
+      "payload_bytes": 1344,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 910032,
+      "end": 910036,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 1,
+      "start": 910036,
+      "end": 918836,
+      "raw_bytes": 8800,
+      "payload_bytes": 8741,
+      "framing_bytes": 10,
+      "saved_before_framing": 59
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 918836,
+      "end": 918840,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 1,
+      "start": 918840,
+      "end": 935224,
+      "raw_bytes": 16384,
+      "payload_bytes": 12704,
+      "framing_bytes": 10,
+      "saved_before_framing": 3680
+    },
+    {
+      "hint": 2,
+      "mode": 3,
+      "start": 935224,
+      "end": 937272,
+      "raw_bytes": 2048,
+      "payload_bytes": 1036,
+      "framing_bytes": 10,
+      "saved_before_framing": 1012
+    },
+    {
+      "hint": 1,
+      "mode": 1,
+      "start": 937272,
+      "end": 937848,
+      "raw_bytes": 576,
+      "payload_bytes": 549,
+      "framing_bytes": 10,
+      "saved_before_framing": 27
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 937848,
+      "end": 937852,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 1,
+      "start": 937852,
+      "end": 939100,
+      "raw_bytes": 1248,
+      "payload_bytes": 10,
+      "framing_bytes": 10,
+      "saved_before_framing": 1238
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 939100,
+      "end": 939104,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 1,
+      "start": 939104,
+      "end": 947808,
+      "raw_bytes": 8704,
+      "payload_bytes": 68,
+      "framing_bytes": 10,
+      "saved_before_framing": 8636
+    },
+    {
+      "hint": 0,
+      "mode": 0,
+      "start": 947808,
+      "end": 947812,
+      "raw_bytes": 4,
+      "payload_bytes": 4,
+      "framing_bytes": 10,
+      "saved_before_framing": 0
+    },
+    {
+      "hint": 1,
+      "mode": 1,
+      "start": 947812,
+      "end": 956004,
+      "raw_bytes": 8192,
+      "payload_bytes": 64,
+      "framing_bytes": 10,
+      "saved_before_framing": 8128
+    },
+    {
+      "hint": 2,
+      "mode": 3,
+      "start": 956004,
+      "end": 956772,
+      "raw_bytes": 768,
+      "payload_bytes": 471,
+      "framing_bytes": 10,
+      "saved_before_framing": 297
+    },
+    {
+      "hint": 1,
+      "mode": 1,
+      "start": 956772,
+      "end": 956804,
+      "raw_bytes": 32,
+      "payload_bytes": 1,
+      "framing_bytes": 10,
+      "saved_before_framing": 31
+    }
+  ],
+  "openings": {
+    "G": {
+      "opening_bytes": 546508,
+      "levels": [
+        {
+          "mu": 21,
+          "nu": 6,
+          "queries": 149,
+          "columns": 64,
+          "row_bytes": 152576,
+          "path_bytes": 114432,
+          "unique_rows": 140,
+          "unique_digests": 2661,
+          "by_depth": [
+            {
+              "depth": 0,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 1,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 2,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 3,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 4,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 5,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 6,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 7,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 8,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 9,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 10,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 11,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 12,
+              "slots": 149,
+              "unique_digests": 147
+            },
+            {
+              "depth": 13,
+              "slots": 149,
+              "unique_digests": 145
+            },
+            {
+              "depth": 14,
+              "slots": 149,
+              "unique_digests": 140
+            },
+            {
+              "depth": 15,
+              "slots": 149,
+              "unique_digests": 130
+            },
+            {
+              "depth": 16,
+              "slots": 149,
+              "unique_digests": 111
+            },
+            {
+              "depth": 17,
+              "slots": 149,
+              "unique_digests": 83
+            },
+            {
+              "depth": 18,
+              "slots": 149,
+              "unique_digests": 55
+            },
+            {
+              "depth": 19,
+              "slots": 149,
+              "unique_digests": 32
+            },
+            {
+              "depth": 20,
+              "slots": 149,
+              "unique_digests": 16
+            },
+            {
+              "depth": 21,
+              "slots": 149,
+              "unique_digests": 8
+            },
+            {
+              "depth": 22,
+              "slots": 149,
+              "unique_digests": 4
+            },
+            {
+              "depth": 23,
+              "slots": 149,
+              "unique_digests": 2
+            }
+          ]
+        },
+        {
+          "mu": 18,
+          "nu": 3,
+          "queries": 149,
+          "columns": 16,
+          "row_bytes": 38144,
+          "path_bytes": 100128,
+          "unique_rows": 137,
+          "unique_digests": 2240,
+          "by_depth": [
+            {
+              "depth": 0,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 1,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 2,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 3,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 4,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 5,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 6,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 7,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 8,
+              "slots": 149,
+              "unique_digests": 148
+            },
+            {
+              "depth": 9,
+              "slots": 149,
+              "unique_digests": 145
+            },
+            {
+              "depth": 10,
+              "slots": 149,
+              "unique_digests": 144
+            },
+            {
+              "depth": 11,
+              "slots": 149,
+              "unique_digests": 140
+            },
+            {
+              "depth": 12,
+              "slots": 149,
+              "unique_digests": 133
+            },
+            {
+              "depth": 13,
+              "slots": 149,
+              "unique_digests": 120
+            },
+            {
+              "depth": 14,
+              "slots": 149,
+              "unique_digests": 94
+            },
+            {
+              "depth": 15,
+              "slots": 149,
+              "unique_digests": 62
+            },
+            {
+              "depth": 16,
+              "slots": 149,
+              "unique_digests": 32
+            },
+            {
+              "depth": 17,
+              "slots": 149,
+              "unique_digests": 16
+            },
+            {
+              "depth": 18,
+              "slots": 149,
+              "unique_digests": 8
+            },
+            {
+              "depth": 19,
+              "slots": 149,
+              "unique_digests": 4
+            },
+            {
+              "depth": 20,
+              "slots": 149,
+              "unique_digests": 2
+            }
+          ]
+        },
+        {
+          "mu": 15,
+          "nu": 3,
+          "queries": 149,
+          "columns": 16,
+          "row_bytes": 38144,
+          "path_bytes": 85824,
+          "unique_rows": 139,
+          "unique_digests": 1750,
+          "by_depth": [
+            {
+              "depth": 0,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 1,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 2,
+              "slots": 149,
+              "unique_digests": 149
+            },
+            {
+              "depth": 3,
+              "slots": 149,
+              "unique_digests": 148
+            },
+            {
+              "depth": 4,
+              "slots": 149,
+              "unique_digests": 147
+            },
+            {
+              "depth": 5,
+              "slots": 149,
+              "unique_digests": 144
+            },
+            {
+              "depth": 6,
+              "slots": 149,
+              "unique_digests": 144
+            },
+            {
+              "depth": 7,
+              "slots": 149,
+              "unique_digests": 140
+            },
+            {
+              "depth": 8,
+              "slots": 149,
+              "unique_digests": 137
+            },
+            {
+              "depth": 9,
+              "slots": 149,
+              "unique_digests": 124
+            },
+            {
+              "depth": 10,
+              "slots": 149,
+              "unique_digests": 110
+            },
+            {
+              "depth": 11,
+              "slots": 149,
+              "unique_digests": 88
+            },
+            {
+              "depth": 12,
+              "slots": 149,
+              "unique_digests": 59
+            },
+            {
+              "depth": 13,
+              "slots": 149,
+              "unique_digests": 32
+            },
+            {
+              "depth": 14,
+              "slots": 149,
+              "unique_digests": 16
+            },
+            {
+              "depth": 15,
+              "slots": 149,
+              "unique_digests": 8
+            },
+            {
+              "depth": 16,
+              "slots": 149,
+              "unique_digests": 4
+            },
+            {
+              "depth": 17,
+              "slots": 149,
+              "unique_digests": 2
+            }
+          ]
+        }
+      ],
+      "row_bytes": 228864,
+      "rows": 447,
+      "unique_rows": 414,
+      "K_values": 14304,
+      "zero_K": 1028,
+      "trailing_zero_bytes": {
+        "16": 1028,
+        "4": 12,
+        "0": 13042,
+        "2": 90,
+        "6": 20,
+        "1": 35,
+        "5": 2,
+        "15": 66,
+        "7": 4,
+        "10": 5
+      },
+      "path_bytes": 300384,
+      "digest_slots": 9387,
+      "unique_digests": 6651
+    },
+    "ROM": {
+      "opening_bytes": 29196,
+      "levels": [
+        {
+          "mu": 1,
+          "nu": 6,
+          "queries": 16,
+          "columns": 64,
+          "row_bytes": 16384,
+          "path_bytes": 2048,
+          "unique_rows": 16,
+          "unique_digests": 30,
+          "by_depth": [
+            {
+              "depth": 0,
+              "slots": 16,
+              "unique_digests": 16
+            },
+            {
+              "depth": 1,
+              "slots": 16,
+              "unique_digests": 8
+            },
+            {
+              "depth": 2,
+              "slots": 16,
+              "unique_digests": 4
+            },
+            {
+              "depth": 3,
+              "slots": 16,
+              "unique_digests": 2
+            }
+          ]
+        }
+      ],
+      "row_bytes": 16384,
+      "rows": 16,
+      "unique_rows": 16,
+      "K_values": 1024,
+      "zero_K": 238,
+      "trailing_zero_bytes": {
+        "12": 3,
+        "13": 1,
+        "16": 238,
+        "3": 4,
+        "4": 10,
+        "8": 2,
+        "5": 30,
+        "0": 734,
+        "11": 2
+      },
+      "path_bytes": 2048,
+      "digest_slots": 64,
+      "unique_digests": 30
+    },
+    "RAM0": {
+      "opening_bytes": 19404,
+      "levels": [
+        {
+          "mu": 0,
+          "nu": 6,
+          "queries": 8,
+          "columns": 64,
+          "row_bytes": 8192,
+          "path_bytes": 768,
+          "unique_rows": 1,
+          "unique_digests": 14,
+          "by_depth": [
+            {
+              "depth": 0,
+              "slots": 8,
+              "unique_digests": 8
+            },
+            {
+              "depth": 1,
+              "slots": 8,
+              "unique_digests": 4
+            },
+            {
+              "depth": 2,
+              "slots": 8,
+              "unique_digests": 2
+            }
+          ]
+        }
+      ],
+      "row_bytes": 8192,
+      "rows": 8,
+      "unique_rows": 1,
+      "K_values": 512,
+      "zero_K": 512,
+      "trailing_zero_bytes": {
+        "16": 512
+      },
+      "path_bytes": 768,
+      "digest_slots": 24,
+      "unique_digests": 14
+    }
+  },
+  "proof_sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a",
+  "candidate_sha256": "ed73b6a8191494d74c769108a2bfb9773aed598aa2142ed4dd2ffe5e671d66c3",
+  "decoded_sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a",
+  "parser_sha256": "22b30157819ea8d9055cfae81201a3027de6329389423e8dc0c26c5899c9ce3a",
+  "codec_sha256": "b498b681c3397fc5165dc83672cd198084d09be1b89e8875d0ad25dc828b9bd5",
+  "vk_sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+  "public_sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+  "padded_T": 1048576,
+  "retired": 732652,
+  "virtual_cycles": "UNKNOWN unless separately trace-bound",
+  "queries": 149,
+  "rate": "1/8",
+  "composed_security": "UNKNOWN; inherited gaps unchanged",
+  "exact_roundtrip": true,
+  "independent_python_encoding_matches": true,
+  "malformed_rejected": 45,
+  "native_runtime_wire_changed": false,
+  "measurements_scope": "transport byte lengths only; no settled performance or security claim",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "encode",
+        "/home/agent/repo/benches/scale/diet6-rebase/run/fibonacci-scale.20/proof.bin",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/plan.txt",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/proof.mcp"
+      ],
+      "exit": 0,
+      "stdout": "MCP1 encode input=956804 output=838442\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/proof.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/decoded.bin"
+      ],
+      "exit": 0,
+      "stdout": "MCP1 decode input=838442 output=956804\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: envelope bounds\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: envelope trailing or length mismatch\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: bad version\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: envelope trailing or length mismatch\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: truncated\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: bad hint\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: bad mode for hint\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: raw length\n"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+        "decode",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed.mcp",
+        "/home/agent/repo/work/proof-size/mosaic/artifacts/native-diet6-codec/malformed-output.bin"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "MCP1 REJECT: block bounds\n"
+    }
+  ]
+}

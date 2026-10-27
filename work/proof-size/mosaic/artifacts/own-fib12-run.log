@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/agent/repo/work/proof-size/mosaic/run_pipeline.py", line 136, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/repo/work/proof-size/mosaic/run_pipeline.py", line 81, in main
+    run([binpath/'rvrun', elf, (dest/'seed.bin').read_bytes().hex(), str(cycles)], 'reference')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/repo/work/proof-size/mosaic/run_pipeline.py", line 78, in run
+    return checked_run(argv, dest, label, expected, environment)
+  File "/home/agent/repo/work/proof-size/mosaic/run_pipeline.py", line 36, in checked_run
+    assert proc.returncode == 0, f'{label} failed: {(dest/(label+".stderr")).read_text()}'
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: reference failed: rvrun: seed must be 64 hex chars
+

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+    "decode",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/native-tampered.mcp",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/tamper-decoded.bin"
+  ],
+  "exit": 0,
+  "wall_s": 0.004298262298107147,
+  "cpu_user_s": 0.0019199999999999998,
+  "cpu_system_s": 0.0019199999999999998,
+  "maxrss_kib": 48280,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

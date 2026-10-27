@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/trace-count",
+    "/home/agent/repo/guests/scale/bin/tapeflood-scale.e12.elf",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/seed.bin",
+    "4096"
+  ],
+  "exit": 0,
+  "wall_s": 0.0023886896669864655,
+  "cpu_user_s": 0.0,
+  "cpu_system_s": 0.0015609999999999999,
+  "maxrss_kib": 23436,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

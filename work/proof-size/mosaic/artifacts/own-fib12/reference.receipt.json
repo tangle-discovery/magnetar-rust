@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "96a27c3759da335cb005a5f9742c323ccdb988d6672e60968b27d60a2edb6abe",
+    "4096"
+  ],
+  "exit": 2,
+  "wall_s": 0.0015958808362483978,
+  "cpu_user_s": 0.0,
+  "cpu_system_s": 0.001119,
+  "maxrss_kib": 24656,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

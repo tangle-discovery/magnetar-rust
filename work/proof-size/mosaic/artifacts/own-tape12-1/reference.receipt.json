@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/scale/bin/tapeflood-scale.e12.elf",
+    "dcdce669e5ebdd67f4f4691bfa7c453f5c2bfcbc32c60d401788c2c91ea40a3e",
+    "--cycles",
+    "4096"
+  ],
+  "exit": 0,
+  "wall_s": 0.0025683455169200897,
+  "cpu_user_s": 0.00091,
+  "cpu_system_s": 0.00091,
+  "maxrss_kib": 23436,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/guests/scale/bin/tapeflood-scale.e12.elf",
+    "--input",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/proof.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/public.json"
+  ],
+  "exit": 0,
+  "wall_s": 13.597834464162588,
+  "cpu_user_s": 38.160657,
+  "cpu_system_s": 1.878384,
+  "maxrss_kib": 504924,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/proof.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-tape12-1/public.json"
+  ],
+  "exit": 0,
+  "wall_s": 0.04552764073014259,
+  "cpu_user_s": 0.039351,
+  "cpu_system_s": 0.0060539999999999995,
+  "maxrss_kib": 23436,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}
