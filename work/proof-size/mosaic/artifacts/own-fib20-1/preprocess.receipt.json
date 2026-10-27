@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--vk",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib20-1/vk.bin"
+  ],
+  "exit": 0,
+  "wall_s": 0.023615896701812744,
+  "cpu_user_s": 0.013465,
+  "cpu_system_s": 0.011016,
+  "maxrss_kib": 23592,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

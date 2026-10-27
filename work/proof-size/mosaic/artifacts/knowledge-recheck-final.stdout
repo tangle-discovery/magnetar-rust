@@ -1,0 +1,6 @@
+MOSAIC_TRANSPORT_PASS native=956804 compressed=838442 saved=118362 rejected=45
+MOSAIC_TRANSPORT_PASS native=958808 compressed=855856 saved=102952 rejected=45
+MOSAIC_TRANSPORT_PASS native=661912 compressed=585609 saved=76303 rejected=45
+MOSAIC_TRANSPORT_PASS native=907984 compressed=667435 saved=240549 rejected=45
+MOSAIC_TRANSPORT_PASS native=958808 compressed=855196 saved=103612 rejected=45
+MOSAIC_RECHECK_PASS fixtures=5 exact_bytes=true native_honest_and_rejections=true security=UNKNOWN

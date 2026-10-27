@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/mcp-codec",
+    "encode",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib12-rerun/native-tampered.bin",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib12-rerun/codec/plan.txt",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib12-rerun/native-tampered.mcp"
+  ],
+  "exit": 0,
+  "wall_s": 0.0045004114508628845,
+  "cpu_user_s": 0.00198,
+  "cpu_system_s": 0.00198,
+  "maxrss_kib": 45796,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/trace-count",
+    "/home/agent/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib20-1/seed.bin",
+    "1048576"
+  ],
+  "exit": 0,
+  "wall_s": 0.03680063411593437,
+  "cpu_user_s": 0.035385,
+  "cpu_system_s": 0.0,
+  "maxrss_kib": 23592,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

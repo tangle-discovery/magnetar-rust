@@ -46,6 +46,7 @@ def main():
     p.add_argument('--trace', type=Path, required=True)
     p.add_argument('--shape', choices=['fib12', 'fib20', 'tape12'], required=True)
     p.add_argument('--attempt', default='1')
+    p.add_argument('--seed-hex', help='exact 32-byte seed for matched-input reruns; omitted draws fresh OS randomness')
     a = p.parse_args()
     assert a.attempt.isalnum()
     dest = ARM/'artifacts'/('own-'+a.shape+'-'+a.attempt)
@@ -54,7 +55,8 @@ def main():
                      'fib20': ('fibonacci-scale.e20.elf', 1048576),
                      'tape12': ('tapeflood-scale.e12.elf', 4096)}[a.shape]
     elf = ROOT/'guests/scale/bin'/shape
-    seed = os.urandom(32)
+    seed = bytes.fromhex(a.seed_hex) if a.seed_hex else os.urandom(32)
+    assert len(seed) == 32
     (dest/'seed.bin').write_bytes(seed)
     binpath = ROOT/'target/release'
     environment = os.environ.copy()
@@ -77,7 +79,10 @@ def main():
                 actual_cost='UNKNOWN', full_gate='UNKNOWN', dispute_c309bb08b9af='OPEN')
     (dest/'binding.json').write_text(json.dumps(info, indent=2)+'\n')
     def run(argv, label, expected=0):
-        return checked_run(argv, dest, label, expected, environment)
+        receipt = checked_run(argv, dest, label, expected, environment)
+        if label in ['native-verify', 'decoded-verify']:
+            assert 'ACCEPT' in (dest/(label+'.stderr')).read_text(), 'exit zero alone is not acceptance'
+        return receipt
     run([binpath/'magnetar-preprocess', '--program', elf, '--vk', dest/'vk.bin'], 'preprocess')
     run([a.trace.resolve(), elf, dest/'seed.bin', str(cycles)], 'trace')
     run([binpath/'rvrun', elf, (dest/'seed.bin').read_bytes().hex(), '--cycles', cycles], 'reference')
@@ -112,6 +117,7 @@ def main():
     assert (dest/'digest-tampered.bin').read_bytes() != (dest/'proof.bin').read_bytes()
     run(verify(proof=dest/'digest-tampered.bin'), 'digest-tamper-reject', 1)
     instance = json.loads((dest/'public.json').read_text())
+    assert instance['input'] == seed.hex() and instance['program']
     out = bytearray.fromhex(instance['output']); assert out; out[0] ^= 1
     instance['output'] = out.hex()
     (dest/'bad-public.json').write_text(json.dumps(instance)+'\n')

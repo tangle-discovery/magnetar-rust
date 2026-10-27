@@ -1,0 +1,75 @@
+{
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "runtime_tree": "84223931ea1600ab58b8354b6a486878fe63f14f",
+  "source_original": "a19cd9f",
+  "workload": "fibonacci-scale.e20.elf",
+  "cycles": 1048576,
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "build_environment": {
+    "RUSTC_WRAPPER": "",
+    "PATH_prepend": "/home/agent/.cargo/bin"
+  },
+  "execution_environment": {
+    "MAGNETAR_THREADS": "8"
+  },
+  "seed_hex": "e229cd179508bdc010622e7200260432be1070f18cf954c0bf6a64d56361810e",
+  "seed_sha256": "da82e132c0828d7b79da3e1f3d7647bd34e4f8fff6baa6fdbd9efcaab2eb8d1b",
+  "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "hardware": {
+    "platform": "Linux-6.8.0-101-generic-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184"
+  },
+  "binaries": {
+    "magnetar-preprocess": "dd804d22d619baef063f60d954c73bb8ac996fc9f27b598149eb8d30e8906a1e",
+    "magnetar-prove": "766ee9c3a9b2c34f965716c154567df003ed9a41908ac555874d318cdd68591f",
+    "magnetar-verify": "61011dd3a639a97ecdee550f42f12234514b3bf7e7ee5a63811b9b24ada3fbb8",
+    "rvrun": "bfeca5fb535f3175bcc60f808c3b9ec3bd40e3876716af9e79cac0995152dbf4"
+  },
+  "codec_sha256": "7d710c62bb409410945537662932d24c346ee591a8261c14f2f8a4293ab7d8d9",
+  "security": {
+    "queries": 149,
+    "rate": "1/8",
+    "composed_bits": "UNKNOWN; inherited K128/order/ROM-QROM gaps unchanged"
+  },
+  "actual_cost": "UNKNOWN",
+  "full_gate": "UNKNOWN",
+  "dispute_c309bb08b9af": "OPEN",
+  "proof_sha256": "a3c14e35e1cb0488507e2845fdda356000ec0a00eb454e81a2170a3646eba899",
+  "proof_bytes": 958808,
+  "transport_bytes": 855196,
+  "bytes_saved": 103612,
+  "decoded_sha256": "a3c14e35e1cb0488507e2845fdda356000ec0a00eb454e81a2170a3646eba899",
+  "trace": {
+    "retired": 732652,
+    "virtual_transition_cycles": 732652,
+    "virtual_rows_through_first_halt": 732653,
+    "padded_T": 1048576,
+    "sampled_records": 1048576,
+    "output_bytes": 8
+  },
+  "independent_reference": "UNKNOWN; native rvrun is same-code reference only",
+  "checked": "exact-byte-roundtrip; Python/Rust codec equality; native honest and tamper/digest/output/crosskey rejection"
+}

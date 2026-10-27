@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib20-1/seed.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib20-1/proof.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/mosaic/artifacts/own-fib20-1/public.json"
+  ],
+  "exit": 0,
+  "wall_s": 1170.503655474633,
+  "cpu_user_s": 5717.684007,
+  "cpu_system_s": 45.659268,
+  "maxrss_kib": 9196760,
+  "resource_scope": "wait4 direct child process, including threads; no stage-local claim"
+}

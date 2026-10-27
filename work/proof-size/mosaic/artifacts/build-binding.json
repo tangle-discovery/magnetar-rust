@@ -1,0 +1,109 @@
+{
+  "baseline_source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "original_source": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "diagnostics_commit": "9d8dc6299cdf58875fc14ce5738e163415effc15",
+  "crates_tree_source5a": "84223931ea1600ab58b8354b6a486878fe63f14f",
+  "crates_tree_originala19": "84223931ea1600ab58b8354b6a486878fe63f14f",
+  "runtime_diff_argv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "a19cd9f",
+    "5a0224f",
+    "--",
+    "crates",
+    "Cargo.toml",
+    "Cargo.lock",
+    ".cargo",
+    "magnetar.json"
+  ],
+  "runtime_diff_exit": 0,
+  "rustc_verbose": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\nbinary: rustc\ncommit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb\ncommit-date: 2025-11-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.91.1\nLLVM version: 21.1.2\n",
+  "cargo_version": "cargo 1.91.1 (ea2d97820 2025-10-10)\n",
+  "cargo_build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "build_env": {
+    "RUSTC_WRAPPER": "",
+    "PATH_prepend": "/home/agent/.cargo/bin"
+  },
+  "ELF": {
+    "target/release/magnetar-prove": {
+      "sha256": "766ee9c3a9b2c34f965716c154567df003ed9a41908ac555874d318cdd68591f",
+      "magic": "7f454c46",
+      "ELF_class": 2,
+      "ELF_data": 1,
+      "ELF_type": 3,
+      "ELF_machine": 62,
+      "bytes": 3581632
+    },
+    "target/release/magnetar-verify": {
+      "sha256": "61011dd3a639a97ecdee550f42f12234514b3bf7e7ee5a63811b9b24ada3fbb8",
+      "magic": "7f454c46",
+      "ELF_class": 2,
+      "ELF_data": 1,
+      "ELF_type": 3,
+      "ELF_machine": 62,
+      "bytes": 1874104
+    },
+    "target/release/magnetar-preprocess": {
+      "sha256": "dd804d22d619baef063f60d954c73bb8ac996fc9f27b598149eb8d30e8906a1e",
+      "magic": "7f454c46",
+      "ELF_class": 2,
+      "ELF_data": 1,
+      "ELF_type": 3,
+      "ELF_machine": 62,
+      "bytes": 1331928
+    },
+    "work/proof-size/mosaic/artifacts/mcp-codec": {
+      "sha256": "7d710c62bb409410945537662932d24c346ee591a8261c14f2f8a4293ab7d8d9",
+      "magic": "7f454c46",
+      "ELF_class": 2,
+      "ELF_data": 1,
+      "ELF_type": 3,
+      "ELF_machine": 62,
+      "bytes": 3952760
+    }
+  },
+  "baseline_build_log_sha256": "292fa4f5e98272b37f36d50a13f80e5d4f2bf74753dfac8adba91791b00ee669",
+  "isolated_rustc_argv": [
+    "rustc",
+    "--edition",
+    "2021",
+    "-O",
+    "work/proof-size/mosaic/common_path.rs",
+    "-o",
+    "work/proof-size/mosaic/artifacts/mcp-codec"
+  ],
+  "files": {
+    "work/proof-size/mosaic/common_path.rs": "79a68b02840dc5b3a3864b93e83dc6bf1fcfdf4290d218ce859fe1100660d4bc",
+    "work/proof-size/mosaic/audit.py": "11fe621b2d5c0b9aabdead2245b2651f887fcac85cc213d5cacf2c92c7b2114f",
+    "work/proof-size/mosaic/run_pipeline.py": "9c583b5f9a2e04adc5e07ee3e10ee7ac2bea2827af7e15ba8df9e10ed6c0243a",
+    "work/proof-size/mosaic/artifacts/mcp-codec": "7d710c62bb409410945537662932d24c346ee591a8261c14f2f8a4293ab7d8d9",
+    "work/proof-size/mosaic/artifacts/trace-count": "9187c93d84c767a3ea02aac29d54b53ca977b1337f77feaed4d7ff046bb6b09e"
+  },
+  "trace_diagnostic_upstream": "8068a1d09b42c7e3686789417524b59a066898ce:work/proof-size/anatomy/trace-count.rs",
+  "trace_build_argv": [
+    "rustc",
+    "--edition",
+    "2021",
+    "-O",
+    "-C",
+    "panic=abort",
+    "/home/agent/mosaic-trace-count.rs",
+    "-L",
+    "dependency=target/release/deps",
+    "--extern",
+    "mvm=target/release/libmvm.rlib",
+    "-o",
+    "work/proof-size/mosaic/artifacts/trace-count"
+  ],
+  "source_mutations": "isolated work/proof-size/mosaic files only; no production runtime or shared interface edit",
+  "composed_soundness": "UNKNOWN; security audit prerequisite OPEN",
+  "actual_cost": "UNKNOWN",
+  "push": "BLOCKED: GitHub App repository credential unavailable; owner: tangle-discovery-plays"
+}

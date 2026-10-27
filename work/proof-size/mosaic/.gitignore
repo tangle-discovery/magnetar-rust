@@ -1,4 +1,6 @@
 __pycache__/
+knowledge-proposal/
+artifacts/native-build-source.tar.*
 artifacts/mcp-codec
 artifacts/codec-tests
 artifacts/trace-count
