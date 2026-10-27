@@ -1,0 +1,50 @@
+{
+  "source": "809c5bdda12af96dce3ff041a70b692538fe69f7",
+  "scope": "native internal interpreter/preprocess/prove completeness probe; reference-rv64i UNKNOWN",
+  "elf_sha256": "6baed904a1be7ac011b9dea1beb95a0c24a507d4daffc56226ab8e43048d3ca5",
+  "seed_sha256": "c520425e5819902ef498b9589b2bc3a2375382910fb7a7c07d6d6b9cd78faf24",
+  "commands": [
+    {
+      "argv": [
+        "target/release/rvrun",
+        "work/verify-growth/lead-control/initial-cell-zero/guest.elf",
+        "dbad6df2ddbb1a1d4b8c5a7179e22626de22d2b58a1a302de1f47c968bb708f5",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 3\n"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-preprocess",
+        "--program",
+        "work/verify-growth/lead-control/initial-cell-zero/guest.elf",
+        "--vk",
+        "work/verify-growth/lead-control/initial-cell-zero/vk.bin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "target/release/magnetar-prove",
+        "--program",
+        "work/verify-growth/lead-control/initial-cell-zero/guest.elf",
+        "--input",
+        "work/verify-growth/lead-control/initial-cell-zero/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/lead-control/initial-cell-zero/proof.bin",
+        "--public",
+        "work/verify-growth/lead-control/initial-cell-zero/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-prove: nonzero initial data at address 0..8 occupies RAM cell 0, the memory model's default port on non-memory rows (unprovable)\n"
+    }
+  ]
+}
