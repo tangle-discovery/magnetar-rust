@@ -1347,10 +1347,28 @@ pub fn prove_compact_hinted(
             })
             .collect()
     };
-    let deg = prods.iter().map(|p| p.len()).max().unwrap_or(0);
-    let tt: Vec<F256> = (0..=deg)
-        .map(|t| F256::from_k(K::from_u64(t as u64)))
+    // [RS-0 per-round degrees] The univariate degree of the summand at
+    // round r is d_r = max over products of #{factors whose pos covers
+    // variable r} — every factor kind is multilinear in its own pos, so a
+    // factor contributes degree 1 to each pos variable and 0 elsewhere
+    // (Const has empty pos). Round r evaluates at d_r+1 test points and
+    // emits d_r+1 coefficients: the same polynomial the uniform engine
+    // emitted (coefficients above d_r are exactly zero), re-encoded
+    // tight. Walk cost, message width, and the knowledge error
+    // (Sum_r d_r/|K|) all drop on rounds where products do not stack.
+    let rdeg: Vec<usize> = (0..num_vars)
+        .map(|r| {
+            prods
+                .iter()
+                .map(|p| p.iter().filter(|&&fi| pool[fi].pos().contains(&r)).count())
+                .max()
+                .unwrap_or(0)
+        })
         .collect();
+    debug_assert!(
+        rdeg.iter().all(|&d| d >= 1),
+        "round variable with no factor coverage (degenerate sum-check): {rdeg:?}"
+    );
     let mut rounds: Vec<Vec<F256>> = Vec::with_capacity(num_vars);
     let nthreads = threads.max(1);
     let round_marks = std::env::var("MAGNETAR_ROUND_TIMING").is_ok();
@@ -1369,7 +1387,11 @@ pub fn prove_compact_hinted(
             rss_mark(&format!("sc-round vars={num_vars} r={r}"));
         }
         let half = 1usize << (num_vars - r - 1);
-        let mut evals = vec![F256::ZERO; deg + 1];
+        let dr = rdeg[r];
+        let tt: Vec<F256> = (0..=dr)
+            .map(|t| F256::from_k(K::from_u64(t as u64)))
+            .collect();
+        let mut evals = vec![F256::ZERO; dr + 1];
         if half == 0 {
             // final round already consumed everything
             break;
@@ -1415,7 +1437,7 @@ pub fn prove_compact_hinted(
                 _ => None,
             });
         }
-        let mut sp_evals = vec![F256::ZERO; deg + 1];
+        let mut sp_evals = vec![F256::ZERO; dr + 1];
         // ---- sparse products: enumerate the driver's support projected ----
         // onto the half-index space (var r excluded), sweeping the free ----
         // vars. Each half-index i is visited at most once and the pair ----
@@ -1511,12 +1533,12 @@ pub fn prove_compact_hinted(
                 let nitems = total as usize;
                 let nchunks = nthreads.min(nitems);
                 let clen = nitems.div_ceil(nchunks);
-                let mut spart = vec![F256::ZERO; (deg + 1) * nchunks];
+                let mut spart = vec![F256::ZERO; (dr + 1) * nchunks];
                 {
                     let pool = &pool;
                     let prods = &prods;
                     let proj = &proj[..];
-                    let blocks: Vec<&mut [F256]> = spart.chunks_mut(deg + 1).collect();
+                    let blocks: Vec<&mut [F256]> = spart.chunks_mut(dr + 1).collect();
                     std::thread::scope(|s| {
                         for (ci, ch) in blocks.into_iter().enumerate() {
                             let run_item = &run_item;
@@ -1540,9 +1562,9 @@ pub fn prove_compact_hinted(
                         }
                     });
                 }
-                for t in 0..=deg {
+                for t in 0..=dr {
                     for c in 0..nchunks {
-                        sp_evals[t] = sp_evals[t].add(spart[c * (deg + 1) + t]);
+                        sp_evals[t] = sp_evals[t].add(spart[c * (dr + 1) + t]);
                     }
                 }
             } else {
@@ -1564,7 +1586,7 @@ pub fn prove_compact_hinted(
             .filter(|(_, p)| p.is_none())
             .map(|(i, _)| i)
             .collect();
-        let mut partials = vec![F256::ZERO; (deg + 1) * nthreads];
+        let mut partials = vec![F256::ZERO; (dr + 1) * nthreads];
         if !dense_idx.is_empty() {
             let nchunks = nthreads.min(half);
             let clen = half.div_ceil(nchunks).max(1);
@@ -1573,7 +1595,7 @@ pub fn prove_compact_hinted(
                 let prods = &prods;
                 let dense_idx = &dense_idx;
                 let partials = &mut partials[..];
-                let blocks: Vec<&mut [F256]> = partials.chunks_mut(deg + 1).collect();
+                let blocks: Vec<&mut [F256]> = partials.chunks_mut(dr + 1).collect();
                 std::thread::scope(|s| {
                     let mut hs = Vec::new();
                     for (ci, ch) in blocks.into_iter().enumerate() {
@@ -1616,10 +1638,10 @@ pub fn prove_compact_hinted(
                 });
             }
         }
-        for t in 0..=deg {
+        for t in 0..=dr {
             let mut acc = sp_evals[t];
             for c in 0..nthreads {
-                acc = acc.add(partials[c * (deg + 1) + t]);
+                acc = acc.add(partials[c * (dr + 1) + t]);
             }
             evals[t] = acc;
         }
@@ -1643,6 +1665,28 @@ pub fn prove_compact_hinted(
         .map(|p| p.iter().map(|&fi| pool[fi].finish_value()).collect())
         .collect();
     Ok((rounds, finals))
+}
+
+/// [RS-0] value-wise round comparison with zero padding above the per-round
+/// degree: the compact engine emits tight d_r+1-coefficient round
+/// polynomials; the uniform materialized oracle emits deg+1 with exactly
+/// zero high coefficients. Identical polynomials, different encodings.
+#[cfg(test)]
+pub(crate) fn rounds_value_equal(a: &[Vec<F256>], b: &[Vec<F256>]) -> bool {
+    if a.len() != b.len() {
+        return false;
+    }
+    for (ra, rb) in a.iter().zip(b.iter()) {
+        let n = ra.len().max(rb.len());
+        for j in 0..n {
+            let x = ra.get(j).copied().unwrap_or(F256::ZERO);
+            let y = rb.get(j).copied().unwrap_or(F256::ZERO);
+            if x != y {
+                return false;
+            }
+        }
+    }
+    true
 }
 
 /// Obviously-correct MATERIALIZED reference prover over the same factor
@@ -2068,8 +2112,8 @@ mod tests {
                     })
                     .collect();
                 let (rounds, finals) = prove_compact(compact, cube, &mut ts2, 7, threads).unwrap();
-                assert_eq!(
-                    rounds, ref_rounds,
+                assert!(
+                    rounds_value_equal(&rounds, &ref_rounds),
                     "rounds differ (cube={cube}, threads={threads})"
                 );
                 assert_eq!(
@@ -2165,7 +2209,10 @@ mod tests {
                 let mut ts2 = Ts;
                 let shape2 = shape.clone();
                 let (rounds, finals) = prove_compact(shape2, cube, &mut ts2, 7, threads).unwrap();
-                assert_eq!(rounds, ref_rounds, "sparse rounds differ (cube={cube})");
+                assert!(
+                    rounds_value_equal(&rounds, &ref_rounds),
+                    "sparse rounds differ (cube={cube})"
+                );
                 assert_eq!(finals, ref_finals, "sparse finals differ (cube={cube})");
             }
         }
@@ -2731,12 +2778,12 @@ mod tests {
             let mut ts2 = Ts;
             let (r2, f2) =
                 prove_compact_hinted(prods.clone(), &hints, cube, &mut ts2, 7, threads).unwrap();
-            assert_eq!(
-                r1, ref_rounds,
+            assert!(
+                rounds_value_equal(&r1, &ref_rounds),
                 "dense rounds differ from materialized (threads={threads})"
             );
-            assert_eq!(
-                r2, ref_rounds,
+            assert!(
+                rounds_value_equal(&r2, &ref_rounds),
                 "hinted rounds differ from materialized (threads={threads})"
             );
             assert_eq!(f1, ref_finals, "dense finals differ (threads={threads})");
@@ -2964,8 +3011,8 @@ mod shape_tests {
                 std::env::remove_var("MAGNETAR_FORCE_DENSE");
             }
             for r in 0..cube {
-                assert_eq!(
-                    rounds[r], ref_rounds[r],
+                assert!(
+                    rounds_value_equal(&rounds[r..r + 1], &ref_rounds[r..r + 1]),
                     "S3-exact rounds differ at r={r} (force_dense={force_dense})"
                 );
             }
@@ -3026,8 +3073,8 @@ mod shape_tests {
                 let mut ts2 = TsC;
                 let (rounds, finals) =
                     prove_compact(shape.clone(), cube, &mut ts2, 7, threads).unwrap();
-                assert_eq!(
-                    rounds, ref_rounds,
+                assert!(
+                    rounds_value_equal(&rounds, &ref_rounds),
                     "sparse-byte rounds differ (cube={cube})"
                 );
                 assert_eq!(
@@ -3298,8 +3345,8 @@ mod shape_tests {
                 let mut ts2 = TsC;
                 let (rounds, finals) =
                     prove_compact(shape.clone(), cube, &mut ts2, 7, threads).unwrap();
-                assert_eq!(
-                    rounds, ref_rounds,
+                assert!(
+                    rounds_value_equal(&rounds, &ref_rounds),
                     "scattered-tape rounds differ (seed={seed}, t={threads})"
                 );
                 assert_eq!(
@@ -3372,7 +3419,10 @@ mod shape_tests {
             let mut ts2 = TsC;
             let (rounds, finals) =
                 prove_compact(shape.clone(), cube, &mut ts2, 7, threads).unwrap();
-            assert_eq!(rounds, ref_rounds, "S3-shape rounds differ (t={threads})");
+            assert!(
+                rounds_value_equal(&rounds, &ref_rounds),
+                "S3-shape rounds differ (t={threads})"
+            );
             for (pi, (a, b)) in finals.iter().zip(ref_finals.iter()).enumerate() {
                 for (fi, (x, y)) in a.iter().zip(b.iter()).enumerate() {
                     if x != y {

@@ -263,7 +263,7 @@ pub fn prove_regs(
                 vec![
                     fac(FacKind::Public, eq_u.clone()),
                     fac(FacKind::Public, db.clone()),
-                    fac(FacKind::Derived, rep),
+                    fac(FacKind::Derived(pref(cube)), rep),
                 ],
                 vec![
                     fac(FacKind::Public, eq_u.clone()),
@@ -299,7 +299,7 @@ pub fn prove_regs(
                 vec![
                     fac(FacKind::Public, eq_uj.clone()),
                     fac(FacKind::Public, db.clone()),
-                    fac(FacKind::Derived, rep),
+                    fac(FacKind::Derived(pref(cube)), rep),
                 ],
                 vec![
                     fac(FacKind::Public, eq_uj.clone()),
@@ -363,21 +363,21 @@ pub fn prove_regs(
             products: vec![
                 vec![
                     fac(FacKind::Public, eqt.clone()),
-                    fac(FacKind::Derived, vg2.clone()),
+                    fac(FacKind::Derived(pref(cube)), vg2.clone()),
                 ],
                 vec![
                     fac(FacKind::Public, eqt.clone()),
-                    fac(FacKind::Derived, vpg2.clone()),
+                    fac(FacKind::Derived(pref(cube)), vpg2.clone()),
                 ],
                 vec![
                     fac(FacKind::Public, eqt.clone()),
                     fac(FacKind::Base(AUX_OHW, pref(cube)), wrk.clone()),
-                    fac(FacKind::Derived, vg2),
+                    fac(FacKind::Derived(pref(cube)), vg2),
                 ],
                 vec![
                     fac(FacKind::Public, eqt.clone()),
                     fac(FacKind::Base(AUX_OHW, pref(cube)), wrk),
-                    fac(FacKind::Derived, rdg_rep),
+                    fac(FacKind::Derived(pref(cube)), rdg_rep),
                 ],
             ],
             public_tabs: vec![eqt.clone(), eqt.clone(), eqt.clone(), eqt],
@@ -405,12 +405,12 @@ pub fn prove_regs(
                 vec![
                     fac(FacKind::Public, eq_u.clone()),
                     fac(FacKind::Base(code, pref(cube)), ohk),
-                    fac(FacKind::Derived, vpg.clone()),
+                    fac(FacKind::Derived(pref(cube)), vpg.clone()),
                 ],
                 vec![
                     fac(FacKind::Public, eq_u.clone()),
                     fac(FacKind::Public, dj.clone()),
-                    fac(FacKind::Derived, tab_rep),
+                    fac(FacKind::Derived(pref(cube)), tab_rep),
                 ],
             ],
             public_tabs: vec![eq_u.clone(), eq_u, dj],
