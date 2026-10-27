@@ -1653,9 +1653,10 @@ fn tensor_bf_pass(buf: &mut [K], h0: usize, stride: usize, chain: &[K], sks: Con
     };
     // Running twiddle `w` = g_l(block `w_at`'s path); delta-advance by
     // XOR of the chain entries over the bits that change between
-    // consecutive block indices.
+    // consecutive block indices. `h` walks group heads.
     let mut w = gt_w(h0, chain);
     let mut w_at = h0;
+    let mut h = h0;
     let mut advance_to = |w: &mut K, w_at: &mut usize, hblk: usize| {
         while *w_at < hblk {
             let mut d = *w_at ^ (*w_at + 1);
