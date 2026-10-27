@@ -121,7 +121,10 @@ fn materialize(f: &Factor) -> Option<(Vec<usize>, Vec<K>, Option<usize>)> {
     }
 }
 
-fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
+/// Per-round degree of a bound sum-check instance round v (max over
+/// products of factors covering v). pub(crate): the memwire stage-units
+/// pin reads it as the Sum d_r authority (RS-0 accounting).
+pub(crate) fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
     let mut d = 0;
     for p in &inst.products {
         let mut deg = 0;

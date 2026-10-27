@@ -129,8 +129,11 @@ fn regs_roundtrip_and_full_tamper() {
 
 #[test]
 fn ram_roundtrip_and_full_tamper() {
-    // a = 27: the wired RAM width — only the sparse driver can run here.
-    let (a, d, n, p) = (27usize, 3usize, 3usize, 1usize);
+    // a = RAM_A, d = RAM_D (the wired re-slice): only the sparse driver
+    // can run here. The full message tamper sweep at the wired d is the
+    // P0 tamper pin: at RAM_D = 9 (w = 3) the ∆⋆ one-hot collision
+    // detection runs on base-8 digits.
+    let (a, d, n, p) = (RAM_A, RAM_D, 3usize, 1usize);
     let log_words = 6usize;
     let words = synth_ram_words(log_words, 777);
     // m0 stays sparse (the stage simulates cells sparsely; the dense
@@ -161,6 +164,136 @@ fn ram_roundtrip_and_full_tamper() {
             twist_stage_verify(&mut tv, &params, &codes, &bad).is_err(),
             "ram tamper {i} accepted"
         );
+    }
+}
+
+/// [representation stage 1 / P0] satisfier-equivalence of the re-slice at
+/// the wired d: the aux component tables the prover emits are exactly the
+/// base-2^w digit one-hots of the SAME address sequence — round-trip
+/// address -> components -> digits == address on a chaos corpus, with the
+/// one-hot invariant (exactly one set bit per (sequence, component, cycle)
+/// row) holding everywhere, component codes contiguous from AUX_OH_RAMR,
+/// and every component-table bit flip BREAKING the invariant (the ∆⋆/
+/// nonempty checks' domain).
+#[test]
+fn ram_reslice_satisfier_roundtrip_p0() {
+    let (a, d, n, p) = (RAM_A, RAM_D, 4usize, 1usize);
+    let w = a / d;
+    let words = synth_ram_words(5, 999);
+    let trace = synth_twist(a, n, p, 20261027, vec![0]);
+    let params = TwistStageParams {
+        a,
+        d,
+        n,
+        p,
+        log_words: 5,
+        regs: false,
+        inc_code: AUX_INC_RAM,
+        prior_row_low: false,
+    };
+    let mut tr = Transcript::new(TS);
+    let sp = twist_stage_prove(&mut tr, &trace, &params, &words, vec![0u32, 1]);
+    let seqs: Vec<&Vec<usize>> = trace
+        .read_addrs
+        .iter()
+        .chain(std::iter::once(&trace.write_addrs))
+        .collect();
+    // aux: (p+1)*d RAM comp tables + the inc table; codes contiguous.
+    let ram_tabs: Vec<(u32, &msumcheck::BitTab)> = sp
+        .aux
+        .iter()
+        .filter(|(c, _)| *c >= AUX_OH_RAMR && (*c as usize) < AUX_OH_RAMR as usize + (p + 1) * d)
+        .collect();
+    assert_eq!(ram_tabs.len(), (p + 1) * d, "RAM comp table count");
+    for (k, (code, tab)) in ram_tabs.iter().enumerate() {
+        assert_eq!(*code as usize, AUX_OH_RAMR as usize + k, "contiguous codes");
+        assert_eq!(tab.bits, 1usize << (w + n), "comp table width 2^(w+n)");
+    }
+    let decode_row = |tab: &msumcheck::BitTab, j: usize| -> Option<usize> {
+        let mut found: Option<usize> = None;
+        for col in 0..(1usize << w) {
+            if tab.bit((j << w) | col) {
+                if found.is_some() {
+                    return None; // collision — NOT one-hot
+                }
+                found = Some(col);
+            }
+        }
+        found
+    };
+    for (s, seq) in seqs.iter().enumerate() {
+        for j in 0..(1usize << n) {
+            let mut addr = 0usize;
+            for i in 0..d {
+                let tab = ram_tabs[s * d + i].1;
+                let digit = decode_row(tab, j).expect("one-hot row invariant");
+                addr |= digit << (i * w);
+            }
+            assert_eq!(addr, seq[j], "round-trip digits != address (seq {s} j {j})");
+        }
+    }
+    // every single-bit flip in a component table breaks the invariant
+    // (a set-on bit collides with the row's true digit = ∆⋆ collision
+    // domain; a set-off bit empties the row = nonempty domain): the
+    // accepting set admits only the true encoding.
+    for (k, (_, tab)) in ram_tabs.iter().enumerate() {
+        let idx = (k * 7919 + 104729) % tab.bits; // deterministic scatter
+        let mut corrupted = (*tab).clone();
+        let row = idx >> w;
+        if corrupted.bit(idx) {
+            corrupted.words[idx / 128] &= !(1u128 << (idx % 128));
+            assert!(
+                decode_row(&corrupted, row).is_none(),
+                "comp {k}: clearing the row's digit must empty it (nonempty domain)"
+            );
+        } else {
+            corrupted.words[idx / 128] |= 1u128 << (idx % 128);
+            assert!(
+                decode_row(&corrupted, row).is_none(),
+                "comp {k}: a second set bit must collide (∆⋆ domain)"
+            );
+        }
+    }
+}
+
+/// [representation stage 1 / P1] the in-tree mosaic-closure pin at the
+/// engine shapes, matching geom.py --diet ram9 (the authority instrument):
+/// fib-class (a_rom=6, log_l2=3) CLOSES at l = log_t+12 for every scale;
+/// keccak-class (a_rom=6, log_l2=8, content exactly 4,096 = budget) does
+/// NOT close (greedy alignment waste) and stays l = log_t+13 — the honest
+/// pow2-rounding fork, recorded per shape.
+#[test]
+fn ram_reslice_mosaic_closure_pinned() {
+    for log_t in [14u32, 16, 18, 20, 21, 22] {
+        let lens = mprove::c3::stage_extra_lens(log_t, 3, 6);
+        let ram_w = RAM_A / RAM_D;
+        // (code, log_len) is the component key: the tape-scan comps share
+        // codes 124/125 at lt+1 — exclude them by log_len.
+        let ram: Vec<(u32, usize)> = lens
+            .iter()
+            .filter(|(c, ll)| {
+                *c >= AUX_OH_RAMR
+                    && (*c as usize) < AUX_OH_RAMR as usize + 2 * RAM_D
+                    && *ll == log_t as usize + ram_w
+            })
+            .cloned()
+            .collect();
+        assert_eq!(ram.len(), 2 * RAM_D, "2 seqs x RAM_D comps");
+        assert!(
+            ram.iter().all(|(_, ll)| *ll == log_t as usize + ram_w),
+            "comp log_len = log_t + w"
+        );
+        let l = mprove::pcs::mosaic_layout_for(6, log_t, &lens)
+            .expect("fib-class layout closes")
+            .2;
+        assert_eq!(l, log_t as usize + 12, "fib-class closes at log_t+12");
+        // the fork: keccak-class outputs (log_l2=8) sit exactly at the
+        // 4,096-bit budget; alignment waste keeps them at log_t+13.
+        let lens8 = mprove::c3::stage_extra_lens(log_t, 8, 6);
+        let l8 = mprove::pcs::mosaic_layout_for(6, log_t, &lens8)
+            .expect("keccak-class layout closes")
+            .2;
+        assert_eq!(l8, log_t as usize + 13, "keccak-class stays at log_t+13");
     }
 }
 

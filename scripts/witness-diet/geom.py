@@ -113,12 +113,12 @@ def twist_aux_lens(log_t, a, d, p, inc_code):
     return [("oh", log_t + w)] * ((p + 1) * d) + [(inc_code, log_t + 6)]
 
 
-def extras_lens(log_t, log_l2, a_rom):
+def extras_lens(log_t, log_l2, a_rom, ram_d=3):
     out = []
     out += tape_component_lens(log_t, log_l2)
     out.append((109, log_t + a_rom))  # AUX_OHF
     out += twist_aux_lens(log_t, 6, 2, 2, "inc_regs")   # TwistRegs
-    out += twist_aux_lens(log_t, 27, 3, 1, "inc_ram")   # TwistRam
+    out += twist_aux_lens(log_t, 27, ram_d, 1, "inc_ram")  # TwistRam
     out += twist_aux_lens(log_t, 1, 1, 1, "inc_scan")   # scan
     return out
 
@@ -161,11 +161,11 @@ def with_log_len(comp_lens, l):
     return suffixes
 
 
-def mosaic_l(log_t, log_l2, a_rom, alu_width=ALU_WIDTH):
+def mosaic_l(log_t, log_l2, a_rom, alu_width=ALU_WIDTH, ram_d=3):
     segs, packed_end, total = layout(a_rom, log_t, alu_width)
     scs = seg_subcubes(segs)
     comp_lens = [log_t + k for (_, _, k) in scs]
-    comp_lens += [ll for (_, ll) in extras_lens(log_t, log_l2, a_rom)]
+    comp_lens += [ll for (_, ll) in extras_lens(log_t, log_l2, a_rom, ram_d)]
     base_l = log_t + ceil_log2(total)
     l = max(base_l, max(comp_lens))
     l0 = l
@@ -176,9 +176,11 @@ def mosaic_l(log_t, log_l2, a_rom, alu_width=ALU_WIDTH):
     return None, comp_lens, packed_end, total, scs
 
 
-def report(a_rom=6, log_l2=3, scales=(16, 18, 20, 21), alu_width=ALU_WIDTH):
+def report(a_rom=6, log_l2=3, scales=(16, 18, 20, 21, 22), alu_width=ALU_WIDTH,
+           ram_d=3):
     for log_t in scales:
-        l, comp_lens, packed_end, total, scs = mosaic_l(log_t, log_l2, a_rom, alu_width)
+        l, comp_lens, packed_end, total, scs = mosaic_l(log_t, log_l2, a_rom,
+                                                       alu_width, ram_d)
         seg_bits = sum(1 << cl for cl in comp_lens[:len(scs)])
         all_bits = sum(1 << cl for cl in comp_lens)
         print(f"e{log_t}: l={l} (log_t+{l-log_t}) packed_end={packed_end} "
@@ -193,6 +195,7 @@ if __name__ == "__main__":
         diet = sys.argv[sys.argv.index("--diet") + 1]
     alu = ALU_WIDTH
     fetch = FETCH_FIXED_W
+    ram_d = 3
     if diet in ("rc5", "rc6", "no-products"):
         fetch = 178
     if diet == "rc5":
@@ -221,5 +224,14 @@ if __name__ == "__main__":
         # DIET#2 ceiling is 120 bits and needs the ROM row widened (cm_rom).
         alu -= (48 + 16 + 16 + 8 + 4 + 4 + 16 + 8 + 16 + 8)
         fetch = 178
+    elif diet == "ram9":
+        # [representation stage 1 / M1, ruling review/repr-stage1-signoff.md]
+        # TwistRam re-slice d=3 -> 9 at a=27 (memwire RAM_D): the RAM one-hot
+        # aux goes 2 seqs x 3 comps of width 9 to 2 seqs x 9 comps of width 3
+        # (3,072 -> 144 bits/row-equiv). The AUTHORITY instrument for the
+        # P1 closure pin: does the greedy suffix assignment close at
+        # l = log_t+12 (content 4,016 vs the 4,096 cube), or does alignment
+        # waste keep l = log_t+13 (the honest pow2-rounding fork)?
+        ram_d = 9
     globals()["FETCH_FIXED_W"] = fetch
-    report(alu_width=alu)
+    report(alu_width=alu, ram_d=ram_d)

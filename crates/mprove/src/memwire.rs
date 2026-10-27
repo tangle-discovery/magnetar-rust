@@ -155,7 +155,10 @@ pub const AUX_OH_RS1: u32 = 110;
 pub const AUX_OH_RS2: u32 = 112;
 pub const AUX_OH_RD: u32 = 114;
 pub const AUX_OH_RAMR: u32 = 124;
-pub const AUX_OH_RAMW: u32 = 127;
+/// Write-sequence component base: follows RAM_D so the (s*RAM_D + i)
+/// layout in c3::stage_extra_lens and comp_reg stays contiguous
+/// (124..124+2*RAM_D). Was the literal 127 when RAM_D was 3.
+pub const AUX_OH_RAMW: u32 = AUX_OH_RAMR + RAM_D as u32;
 pub const AUX_INC_REGS: u32 = 122;
 pub const AUX_INC_RAM: u32 = 123;
 /// Tape-scan instance: increment-word code (own code — the (6+n) geometry
@@ -165,7 +168,19 @@ pub const AUX_INC_SCAN: u32 = 150;
 pub const REGS_A: usize = 6;
 pub const REGS_D: usize = 2;
 pub const RAM_A: usize = 27;
-pub const RAM_D: usize = 3;
+/// [representation stage 1, 2026-10-27; ruling review/repr-stage1-signoff.md]
+/// The SS4.4 committed-aux slice depth d for the RAM address sequences.
+/// d is a FREE parameter of the paper's own formula (committed aux
+/// d·K^(1/d) bits/cycle; §4.4 l.1038-1051 — "the prover commits to
+/// d·K^{1/d} bits per cycle rather than K"); d=3 was a legacy wiring
+/// constant (first mmem instance), 21x off the optimum of the formula
+/// at a=27. d=9 (w=3) is the derived near-optimum (d|27; d=27 is
+/// excluded by the paper's own l.1052 — the ordinary address bits stay
+/// virtual): 72 bits/cycle/seq vs 1,536. Committed content
+/// 6,944 -> 4,016 bits/row-equiv; the 4,096 cube boundary is crossed
+/// at fib-class shapes (l = log_t+13 -> +12; geom.py --diet ram9 is the
+/// authority instrument, closure per-shape in the landing page).
+pub const RAM_D: usize = 9;
 
 const PORT_A7: usize = 17;
 const PORT_A0: usize = 10;
@@ -2452,4 +2467,64 @@ pub(crate) fn put_sc(b: &mut Vec<u8>, sc: &BoundSc) {
     }
     put_u32(b, sc.rho.len() as u32);
     flds256(b, &sc.rho);
+}
+
+#[cfg(test)]
+mod ram_reslice_tests {
+    use super::*;
+
+    /// Sum d_r over one instance's rounds (the RS-0 accounting authority:
+    /// `round_degree` on the SAME structure-only instances the verifier
+    /// enforces).
+    fn inst_units(inst: &SumcheckInstance) -> usize {
+        (0..inst.num_vars)
+            .map(|v| crate::memstages_stages::round_degree(inst, v))
+            .sum()
+    }
+
+    /// The TwistRam family's field units at the SOUNDNESS envelope
+    /// (a=27, n=20, p=1): identities I2/I3/I1 x(p+1)/bitbind x(p+1) via
+    /// the structure instances, ∆⋆ x (p+1)·d at 4n each (mmem onehot:
+    /// [eq,A,A,A] deg 4 per round), nonempty x (p+1)·d at 2(w+n) each
+    /// ([eq(j-block),A] deg 2 per round). THE authority for the
+    /// [representation stage 1] SOUNDNESS dated note — no hand figures.
+    #[test]
+    fn ram_reslice_stage_units_pinned() {
+        let (a, n, p) = (RAM_A, 20usize, 1usize);
+        let rj: Vec<K> = (0..n).map(|i| sample_point(i + 2)).collect();
+        let rk: Vec<K> = (0..a).map(|i| sample_point(i + 2)).collect();
+        let rho: Vec<K> = (0..n).map(|i| sample_point(i + 2)).collect();
+        let family_units = |d: usize| -> usize {
+            let w = a / d;
+            let mut u = 0;
+            for _ in 0..p {
+                u += inst_units(&i2_inst_v(a, d, n, &rj, 0));
+            }
+            u += inst_units(&i3_inst_v(a, d, n, &rj, 0));
+            for _ in 0..=p {
+                u += inst_units(&i1_inst_v(a, d, n, &rk, 0));
+            }
+            for _ in 0..=p {
+                u += inst_units(&bitbind_inst_v_pub(a, d, n, &rho, 0));
+            }
+            u += (p + 1) * d * 4 * n; // ∆⋆
+            u += (p + 1) * d * 2 * (w + n); // nonempty
+            u
+        };
+        let d3 = family_units(3);
+        let d9 = family_units(RAM_D);
+        // Exact per the instance shapes: I2/I3/I1 = a(d+1) + n(d+2) each
+        // (identity products cover the full (a+n) cube), bitbind =
+        // (a+n)(d+1), ∆⋆ = 4n per component, nonempty = w + 2n per
+        // component (sparse driver: u-rounds deg 1, j-rounds deg 2).
+        // d=3: 208 + 208 + 2·208 + 2·188 + 6·80 + 6·49 = 1,982.
+        // d=9: 490 + 490 + 2·490 + 2·470 + 18·80 + 18·43 = 5,114.
+        assert_eq!(d3, 1982, "d=3 family units (the pre-re-slice reference)");
+        assert_eq!(d9, 5114, "d=9 family units (rows 4-8 dated note authority)");
+    }
+}
+
+/// test-only re-export of the private bitbind shape (units pin).
+fn bitbind_inst_v_pub(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {
+    bitbind_inst_v(a, d, n, rho_cycle, claim)
 }
