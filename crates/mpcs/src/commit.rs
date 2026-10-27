@@ -8,7 +8,9 @@
 //! mhash merkle root.
 
 use mfield::K;
-use mhash::{merkle_leaf, merkle_node, merkle_verify, LeafMidstate};
+use mhash::{
+    merkle_leaf, merkle_leaf_x4, merkle_node, merkle_node_x4, merkle_verify, LeafMidstate,
+};
 
 /// All node levels of the digest tree, bottom-up: levels[0] = leaf digests,
 /// levels[i+1][j] = node(levels[i][2j], levels[i][2j+1]); odd levels duplicate
@@ -37,8 +39,28 @@ fn digest_tree_levels_from(mut cur: Vec<[u8; 32]>) -> Vec<Vec<[u8; 32]>> {
                 for (t, slot) in next.chunks_mut(chunk).enumerate() {
                     let base = t * chunk;
                     handles.push(scope.spawn(move || {
-                        for (j, out) in slot.iter_mut().enumerate() {
-                            let i = base + j;
+                        // [commit-residue multi-buffer] nodes hash in
+                        // interleaved 4-stream waves (merkle_node_x4):
+                        // identical digests.
+                        let quads = slot.len() / 4;
+                        for g in 0..quads {
+                            let mut l4: [&[u8; 32]; 4] = [&src[0]; 4];
+                            let mut r4: [&[u8; 32]; 4] = [&src[0]; 4];
+                            for k in 0..4usize {
+                                let i = base + 4 * g + k;
+                                let (li, ri) = if 2 * i + 1 < src.len() {
+                                    (&src[2 * i], &src[2 * i + 1])
+                                } else {
+                                    (&src[2 * i], &src[2 * i])
+                                };
+                                l4[k] = li;
+                                r4[k] = ri;
+                            }
+                            let digests = merkle_node_x4(l4, r4);
+                            slot[4 * g..4 * g + 4].copy_from_slice(&digests);
+                        }
+                        for (j, out) in slot[4 * quads..].iter_mut().enumerate() {
+                            let i = base + 4 * quads + j;
                             let (l, r) = if 2 * i + 1 < src.len() {
                                 (src[2 * i], src[2 * i + 1])
                             } else {
@@ -594,51 +616,45 @@ impl EncodedMatrix {
                     if c0 >= c1 {
                         continue;
                     }
-                handles.push(scope.spawn(move || {
-                    // [keccak-memory DIET#19] ONE pool per worker:
-                    // Lagrange basis: [col n | interp_buf n | scratch 10n]
-                    // (the interp phase borrows scratch[0..2n) as interp
-                    // scratch — dead once interp returns; the eval phase
-                    // uses the full 10n scratch region).
-                    // [commit-residue twist-eval] Tensor basis: the twisted
-                    // pruned eval needs NO staging and NO eval scratch —
-                    // pool = [col n | work n] (2n per worker, was 12n;
-                    // -0.8 GiB at 5 workers on mu=19 shapes), values
-                    // identical (pinned by eval_positions_twisted_
-                    // matches_eval_positions through this wiring).
-                    let twisted = matches!(self.basis, PcsBasis::Tensor);
-                    let pool_k = if twisted { 2 * col_len } else { 12 * col_len };
-                    let mut pool = vec![K::ZERO; pool_k];
-                    let mut qvals = vec![K::ZERO; qtgt.len()];
-                    for c in c0..c1 {
-                        let (col, rest) = pool.split_at_mut(col_len);
-                        for (r, dst) in col.iter_mut().enumerate() {
-                            *dst = T[r * n_cols + c];
-                        }
-                        if twisted {
-                            let (work, _) = rest.split_at_mut(col_len);
-                            crate::rs::eval_positions_twisted(
-                                col, work, dom, qtgt, &mut qvals,
-                            );
-                        } else {
-                            let (interp_buf, scratch) = rest.split_at_mut(col_len);
-                            {
-                                let (interp_scratch, _) = scratch.split_at_mut(2 * col_len);
-                                crate::rs::interp_into(col, interp_buf, interp_scratch);
+                    handles.push(scope.spawn(move || {
+                        // [keccak-memory DIET#19] ONE pool per worker:
+                        // Lagrange basis: [col n | interp_buf n | scratch 10n]
+                        // (the interp phase borrows scratch[0..2n) as interp
+                        // scratch — dead once interp returns; the eval phase
+                        // uses the full 10n scratch region).
+                        // [commit-residue twist-eval] Tensor basis: the twisted
+                        // pruned eval needs NO staging and NO eval scratch —
+                        // pool = [col n | work n] (2n per worker, was 12n;
+                        // -0.8 GiB at 5 workers on mu=19 shapes), values
+                        // identical (pinned by eval_positions_twisted_
+                        // matches_eval_positions through this wiring).
+                        let twisted = matches!(self.basis, PcsBasis::Tensor);
+                        let pool_k = if twisted { 2 * col_len } else { 12 * col_len };
+                        let mut pool = vec![K::ZERO; pool_k];
+                        let mut qvals = vec![K::ZERO; qtgt.len()];
+                        for c in c0..c1 {
+                            let (col, rest) = pool.split_at_mut(col_len);
+                            for (r, dst) in col.iter_mut().enumerate() {
+                                *dst = T[r * n_cols + c];
                             }
-                            crate::rs::eval_positions(
-                                interp_buf,
-                                dom,
-                                qtgt,
-                                &mut qvals,
-                                scratch,
-                            );
+                            if twisted {
+                                let (work, _) = rest.split_at_mut(col_len);
+                                crate::rs::eval_positions_twisted(col, work, dom, qtgt, &mut qvals);
+                            } else {
+                                let (interp_buf, scratch) = rest.split_at_mut(col_len);
+                                {
+                                    let (interp_scratch, _) = scratch.split_at_mut(2 * col_len);
+                                    crate::rs::interp_into(col, interp_buf, interp_scratch);
+                                }
+                                crate::rs::eval_positions(
+                                    interp_buf, dom, qtgt, &mut qvals, scratch,
+                                );
+                            }
+                            for (tq, &qi) in qidx.iter().enumerate() {
+                                slot.push((tq, c, qvals[qi]));
+                            }
                         }
-                        for (tq, &qi) in qidx.iter().enumerate() {
-                            slot.push((tq, c, qvals[qi]));
-                        }
-                    }
-                }));
+                    }));
                 }
                 for h in handles {
                     h.join().expect("virtual row worker panicked");
@@ -876,19 +892,40 @@ fn encode_matrix_streaming(
         // Absorb the wave in 4-column groups, in column order — the SAME
         // per-leaf byte stream as the 4-column carousel (leaf digest =
         // SHA over the row's columns in order), whatever the wave width.
+        // [commit-residue multi-buffer] leaves absorb in interleaved
+        // 4-stream waves (LeafMidstate::absorb_group_x4): identical
+        // midstates/digests, the SHA-NI pipelines filled four deep.
         for g4 in 0..(wave / 4) {
             let a = &carousel[4 * g4];
             let b = &carousel[4 * g4 + 1];
             let cc = &carousel[4 * g4 + 2];
             let d = &carousel[4 * g4 + 3];
             for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
+                let mut groups = [[0u8; 64]; 4];
+                let n = end - start;
+                let quads = n / 4;
+                for g in 0..quads {
+                    let base = 4 * g;
+                    let mut st4: [LeafMidstate; 4] = slot[base..base + 4].try_into().unwrap();
+                    for k in 0..4usize {
+                        let q = start + base + k;
+                        groups[k][0..16].copy_from_slice(&a[q].canonical_bytes());
+                        groups[k][16..32].copy_from_slice(&b[q].canonical_bytes());
+                        groups[k][32..48].copy_from_slice(&cc[q].canonical_bytes());
+                        groups[k][48..64].copy_from_slice(&d[q].canonical_bytes());
+                        st4[k] = slot[base + k];
+                    }
+                    LeafMidstate::absorb_group_x4(&mut st4, &groups);
+                    slot[base..base + 4].copy_from_slice(&st4);
+                }
                 let mut group = [0u8; 64];
-                for (q, m) in (start..end).zip(slot.iter_mut()) {
+                for k in 4 * quads..n {
+                    let q = start + k;
                     group[0..16].copy_from_slice(&a[q].canonical_bytes());
                     group[16..32].copy_from_slice(&b[q].canonical_bytes());
                     group[32..48].copy_from_slice(&cc[q].canonical_bytes());
                     group[48..64].copy_from_slice(&d[q].canonical_bytes());
-                    m.absorb_group(&group);
+                    slot[k].absorb_group(&group);
                 }
             });
         }
@@ -1031,9 +1068,31 @@ fn encode_matrix_materialized(
                 let base = t * chunk_rows;
                 let cols = &cols;
                 handles.push(scope.spawn(move || {
+                    // [commit-residue multi-buffer] rows hash in
+                    // interleaved 4-stream waves (merkle_leaf_x4):
+                    // identical digests, the SHA-NI pipelines filled
+                    // four deep; all rows have the same width so the
+                    // four streams stay block-aligned.
+                    let mut bufs: Vec<Vec<u8>> =
+                        (0..4).map(|_| Vec::with_capacity(n_cols * 16)).collect();
+                    let quads = slot.len() / 4;
+                    for g in 0..quads {
+                        let mut idx = [0u64; 4];
+                        for k in 0..4usize {
+                            let q = base + 4 * g + k;
+                            idx[k] = q as u64;
+                            bufs[k].clear();
+                            for c in 0..n_cols {
+                                bufs[k]
+                                    .extend_from_slice(&cols[c * rows_total + q].canonical_bytes());
+                            }
+                        }
+                        let digests = merkle_leaf_x4(idx, [&bufs[0], &bufs[1], &bufs[2], &bufs[3]]);
+                        slot[4 * g..4 * g + 4].copy_from_slice(&digests);
+                    }
                     let mut buf = Vec::with_capacity(n_cols * 16);
-                    for (i, leaf) in slot.iter_mut().enumerate() {
-                        let q = base + i;
+                    for (i, leaf) in slot[4 * quads..].iter_mut().enumerate() {
+                        let q = base + 4 * quads + i;
                         buf.clear();
                         for c in 0..n_cols {
                             buf.extend_from_slice(&cols[c * rows_total + q].canonical_bytes());

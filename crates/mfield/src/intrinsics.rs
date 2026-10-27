@@ -186,12 +186,7 @@ pub enum BfTail {
 /// equal 8*stride; `stride` < 16 is the intended regime (any length
 /// works bit-exactly).
 #[cfg(target_arch = "x86_64")]
-pub unsafe fn bf_pair4_x86(
-    w: [u128; 4],
-    tail: BfTail,
-    buf: &mut [crate::K],
-    stride: usize,
-) {
+pub unsafe fn bf_pair4_x86(w: [u128; 4], tail: BfTail, buf: &mut [crate::K], stride: usize) {
     debug_assert_eq!(buf.len(), 8 * stride);
     unsafe { bf_pair4_pcl(w, tail, buf, stride) }
 }

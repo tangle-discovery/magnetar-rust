@@ -1598,7 +1598,7 @@ pub(crate) fn sks_consts() -> &'static [K] {
 /// g_l is linearized, the twiddle of any block path w is the XOR of
 /// these over w's set index bits — materialized by a running XOR while
 /// walking blocks, with zero field multiplications.
-fn gt_chain(l: u32) -> &'static [K] {
+pub(crate) fn gt_chain(l: u32) -> &'static [K] {
     static CHAINS: [OnceLock<Vec<K>>; 33] = [const { OnceLock::new() }; 33];
     CHAINS[l as usize].get_or_init(|| {
         (1..=32u32)
@@ -1611,7 +1611,7 @@ fn gt_chain(l: u32) -> &'static [K] {
 /// chain entries over h0's set bits — used to start an independent walk
 /// at any block, e.g. a thread's chunk boundary).
 #[inline]
-fn gt_w(h0: usize, chain: &[K]) -> K {
+pub(crate) fn gt_w(h0: usize, chain: &[K]) -> K {
     let mut w = K::ZERO;
     let mut d = h0;
     while d != 0 {
@@ -2240,14 +2240,14 @@ mod tests {
                 let np = 1usize << dom;
                 let mut pscratch = vec![K::ZERO; (2 * e as usize + 4) * n];
                 let patterns: Vec<Vec<usize>> = vec![
-                    (0..37.min(np)).map(|_| (splitmix(&mut s) as usize) % np).collect(),
+                    (0..37.min(np))
+                        .map(|_| (splitmix(&mut s) as usize) % np)
+                        .collect(),
                     // one V_mu coset, spread inside it (fixed bits >= mu)
                     {
                         let b = (splitmix(&mut s) as usize) % (1usize << e);
                         let base = b << mu;
-                        (0..9.min(n))
-                            .map(|i| base + (i * 7 + 1) % n)
-                            .collect()
+                        (0..9.min(n)).map(|i| base + (i * 7 + 1) % n).collect()
                     },
                     // adjacent run straddling nothing
                     (0..8.min(np)).collect(),
@@ -2259,17 +2259,17 @@ mod tests {
                     targets.sort_unstable();
                     targets.dedup();
                     let mut want = vec![K::ZERO; targets.len()];
-                    eval_positions(
-                        &staged,
-                        dom,
-                        &targets,
-                        &mut want,
-                        &mut pscratch.clone(),
-                    );
+                    eval_positions(&staged, dom, &targets, &mut want, &mut pscratch.clone());
                     let mut got = vec![K::ZERO; targets.len()];
                     let mut work = vec![K::ZERO; n];
                     eval_positions_twisted(&vals_c, &mut work, dom, &targets, &mut got);
-                    assert_eq!(got, want, "mu={mu} e={e} targets={:?}(len {})", &targets[..targets.len().min(8)], targets.len());
+                    assert_eq!(
+                        got,
+                        want,
+                        "mu={mu} e={e} targets={:?}(len {})",
+                        &targets[..targets.len().min(8)],
+                        targets.len()
+                    );
                 }
             }
         }
@@ -3008,8 +3008,7 @@ mod tests {
                                     d &= d - 1;
                                 }
                             }
-                            let (lo, hi) =
-                                want[hh * two..(hh + 1) * two].split_at_mut(stride);
+                            let (lo, hi) = want[hh * two..(hh + 1) * two].split_at_mut(stride);
                             match kind {
                                 ConstKind::PowX(e) => {
                                     if wref.0 != 0 {
