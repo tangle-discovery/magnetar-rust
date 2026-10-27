@@ -112,10 +112,10 @@ for side in base head; do
     echo "-- $side run$i:"; grep '\[c3-timing\]' "$W/$side/run$i/prove.log" || true
   done
 done
-echo "== tp:* + shout stage walls distilled (base carries shout:H1/H2/H4; head carries the merged shout:H124)"
+echo "== tp:* + shout stage walls distilled (the shout stage wall is the H124 win's locus)"
 for side in base head; do
   for i in $(seq 1 "$ITERS"); do
-    echo "-- $side run$i: $(grep -aoE '\[c3-timing\] (tp:S[0-9]+|shout:H[0-9]+) [0-9.]+ s' "$W/$side/run$i/prove.log" | tr '\n' ' ')"
+    echo "-- $side run$i: $(grep -aoE '\[c3-timing\] (tp:S[0-9]+|shout) +[0-9.]+ s' "$W/$side/run$i/prove.log" | tr '\n' ' ')"
   done
 done
 git -C "$ROOT" worktree remove --force "$W/base" >/dev/null 2>&1 || true
