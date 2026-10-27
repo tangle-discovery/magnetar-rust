@@ -19,9 +19,11 @@
     "id": "cycle-budget-contract",
     "claims": [
       "rv64i-harvard",
-      "succinct-verifier"
+      "succinct-verifier",
+      "correctness-keccak-f1600",
+      "correctness-sha256-merkle-path"
     ],
-    "evidence": "Current source a19cd9f: crates/mprove/src/protocol3.rs run_guest_inner doubles the micro-execution budget up to 2^24 until halt; crates/mprove/src/bin/magnetar-verify.rs Construction3 branch checks cycles is nonzero but otherwise does not constrain proof.retired by --cycles. Commission guest ABI states exit within N retired RV64I cycles. Inherited docs describe floor semantics; the current source additionally trims proof T to the halt trace regardless of the flag. Root is auditing remediation versus the prior operator ruling; no external ruling inferred. The historical c309bb08b9af dispute is separate and remains open."
+    "evidence": "Baseline5a0224f accepts8retirements at--cycles1 (root and independent referee reproduced). Working strict-budget patch now passes23native scenarios, same honest proof bytes retained, lower-budget old proof rejected. Full tests and independent rerun pending. Delivered keccak7038 and SHA Merkle32651retirements exceed4096; strict implementation rejects at4096. These guests need compatible-budget acceptance/optimization before the unchanged workload gate can pass; no floor reinterpretation or external ruling inferred."
   },
   {
     "id": "independent-reference-evidence",
@@ -32,5 +34,38 @@
       "reference-second-zkvm"
     ],
     "evidence": "Initial 2026-10-27 inventory of repository/native receipts and Knowledge found no qualifying completed comparisons for all delivered guests using the four required instruments: named NIST vectors, revm/geth, Spike/QEMU, and SP1/Jolt. In-tree independent Python/reference tests and inherited public15/15 are useful but do not establish these distinct reviewed claims. Verify-growth team owns reproduction and evidence; reviewer verdict is UNKNOWN."
+  },
+  {
+    "id": "ram-cell-zero-completeness",
+    "claims": [
+      "rv64i-harvard",
+      "twist-ram"
+    ],
+    "evidence": "Verify-growth lead reproduced legal initial LE64(1) data at address0 with3-instruction successful exit: native execution and preprocess accept, C3 prover rejects. Source c3.rs explicitly reserves cell0 as inactive port. Evidence worker source afe89246fb7dee0084af6697c8fd36ed18988362; work/verify-growth/lead-control/initial-cell-zero.py. General below2^32 Harvard data memory remains incomplete; correction must preserve RAM binding."
+  },
+  {
+    "id": "ram-address-width-completeness",
+    "claims": [
+      "rv64i-harvard",
+      "twist-ram"
+    ],
+    "evidence": "Source c3.rs RAM_MASK=(1<<27)-1 maps word addresses modulo2^27, so bytes differing by2^30 alias in proof model. The honest prover rejects colliding real addresses as unprovable, while ABI permits all addresses below2^32. Source-based restriction; new independent native collision receipt and constraint/soundness audit pending. Do not mistake prover-side collision screening for a verifier soundness reduction."
+  },
+  {
+    "id": "full-security-reduction-review",
+    "claims": [
+      "security-bits",
+      "binary-spartan",
+      "virtual-spartan",
+      "twist-registers",
+      "twist-ram",
+      "router-shifts",
+      "router-subword-stores",
+      "shout-bytecode",
+      "ring-switching",
+      "ligerito-evaluation",
+      "fiat-shamir-standard-hash"
+    ],
+    "evidence": "Exact rational unique-decoding query union at149/rate1/8/10partial levels gives120.359246690 bits. That arithmetic does not certify actual code reductions, Merkle binding under its declared hash model or Fiat-Shamir/QROM losses. Independent actual-code PCS rows12-16 audit is active under proof-size; outside settled full-proof120-bit conclusion is UNKNOWN."
   }
 ]

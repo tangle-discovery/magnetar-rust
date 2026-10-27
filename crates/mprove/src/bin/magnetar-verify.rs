@@ -61,7 +61,7 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     let public_str = std::fs::read_to_string(public_path)
         .map_err(|e| format!("read {public_path}: {e}"))?;
     let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;
-    let (_reader, log2_t, _retired) =
+    let (_reader, log2_t, retired) =
         mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;
     if cycles == 0 {
         return Err("cycles must be a positive integer".into());
@@ -78,10 +78,15 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
             mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)
         }
         mprove::engine::Scheme::Construction3 => {
-            // C3: the proof's T is TRACE-driven (next_pow2(retired), stated
-            // in the header and bound by the argument itself; retired is
-            // bound exactly by TwistState) — the flag was the prover's run
-            // budget and imposes no verifier-side floor.
+            // TwistState authenticates retired, while T counts virtual
+            // rows. Compare the RV64I count to the public budget; checking
+            // T instead would reject valid expanded instructions or accept
+            // executions that exceed the requested number of retirements.
+            if retired as u64 > cycles as u64 {
+                return Err(format!(
+                    "proof retired {retired} RV64I instructions, cycle budget is {cycles}"
+                ));
+            }
             if public.program_hex != mprove::audit::hex(&vk.program_sha256) {
                 return Err("public program identity does not match the verifying key".into());
             }
