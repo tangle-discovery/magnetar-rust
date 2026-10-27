@@ -1,0 +1,15 @@
+{
+  "source": "6c5daabe27353457379e5f03f3e2cee51cad00fb",
+  "audited_checkout": "1e725dc9ae74a604947a9436164c6de7f5dbc210",
+  "strict_budget_checks": 23,
+  "precommit_native_commands": 11,
+  "jailed_verifier_checks": 21,
+  "denied_elf_paths_per_verifier": 448,
+  "tests_passed": 513,
+  "tests_ignored": 2,
+  "result": "PASS",
+  "overall_security": "UNKNOWN",
+  "scope": "Corrective partial audit; no external release or full FS/F256/RAM security certification"
+}
+CORRECTIVE_EVIDENCE_ASSESSED
+PUBLISHED_CORRECTIVE_PACKET_RECHECK_PASS

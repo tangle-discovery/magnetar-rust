@@ -1,0 +1,674 @@
+{
+  "evidence": [
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-00.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-00.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 13,
+          "lockHoldMs": 79
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-01.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-01.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 12,
+          "lockHoldMs": 72
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-02.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-02.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 12,
+          "lockHoldMs": 63
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-03.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-03.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 20,
+          "lockHoldMs": 110
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-04.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-04.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 16,
+          "lockHoldMs": 102
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-05.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-05.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 131,
+          "lockHoldMs": 95
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-06.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-06.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 20,
+          "lockHoldMs": 74
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-07.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-07.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 28,
+          "lockHoldMs": 102
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-08.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-08.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 24,
+          "lockHoldMs": 127
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-09.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-09.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 4147,
+          "lockHoldMs": 4492
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-10.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-10.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 26,
+          "lockHoldMs": 182
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-11.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-11.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 35,
+          "lockHoldMs": 309
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-12.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-12.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 51,
+          "lockHoldMs": 440
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-13.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-13.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 89,
+          "lockHoldMs": 265
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-14.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-14.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 33,
+          "lockHoldMs": 145
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/index.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/index.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 12,
+          "lockHoldMs": 70
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/recheck.py.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/artifacts/recheck.py.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 40,
+          "lockHoldMs": 139
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/package_corrective.py.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/package_corrective.py.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 43,
+          "lockHoldMs": 300
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source-binding.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source-binding.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 280,
+          "lockHoldMs": 665
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 39,
+          "lockHoldMs": 313
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/hardware.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/hardware.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 23,
+          "lockHoldMs": 215
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/mounted-inputs.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/mounted-inputs.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 23,
+          "lockHoldMs": 146
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/native-summary.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/native-summary.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 245,
+          "lockHoldMs": 1522
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/assessment.log.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/assessment.log.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 312,
+          "lockHoldMs": 530
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/calibration.log.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/calibration.log.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 154,
+          "lockHoldMs": 232
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/cost-summary.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/cost-summary.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 42,
+          "lockHoldMs": 175
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/build-driver.log.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/build-driver.log.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 42,
+          "lockHoldMs": 95
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/probes-driver.log.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/probes-driver.log.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 34,
+          "lockHoldMs": 119
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/skill-run-log.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/skill-run-log.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 41,
+          "lockHoldMs": 182
+        }
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective.py.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective.py.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 6,
+          "lockHoldMs": 35
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/assess_corrective.py.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/assess_corrective.py.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 59,
+          "lockHoldMs": 53
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source-audit.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source-audit.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 6,
+          "lockHoldMs": 62
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/gaps.json.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/gaps.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 5,
+          "lockHoldMs": 39
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/CHECK-DISPUTE.md.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/CHECK-DISPUTE.md.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 28,
+          "lockHoldMs": 80
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mpcs/src/commit.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mpcs/src/commit.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 5,
+          "lockHoldMs": 46
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mpcs/src/evalarg.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mpcs/src/evalarg.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 17,
+          "lockHoldMs": 88
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mhash/src/transcript.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mhash/src/transcript.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 8,
+          "lockHoldMs": 76
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mspartan/src/virtual.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mspartan/src/virtual.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 5,
+          "lockHoldMs": 44
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mspartan/src/lib.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mspartan/src/lib.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 28,
+          "lockHoldMs": 51
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/c3.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/c3.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 4,
+          "lockHoldMs": 52
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/pcs.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/pcs.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 8,
+          "lockHoldMs": 73
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/memwire.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/memwire.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 6,
+          "lockHoldMs": 73
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/protocol3.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/protocol3.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 6,
+          "lockHoldMs": 48
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/memstages.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/memstages.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 6,
+          "lockHoldMs": 47
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/bin/magnetar-verify.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/bin/magnetar-verify.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 6,
+          "lockHoldMs": 50
+        }
+      }
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/bin/magnetar-prove.rs.md",
+      "result": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/bin/magnetar-prove.rs.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 9,
+          "lockHoldMs": 39
+        }
+      }
+    }
+  ],
+  "fresh_remote": [
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-00.json.md",
+      "pageDigest": "sha256:97a3d63f0bbde6b889f44f1be13dca0f5bbe563e5b9512f946357fc353c61a23"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-01.json.md",
+      "pageDigest": "sha256:598b383aaf116ace3017102b4d63adcf84f69d741a057ff3567650c4526bb173"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-02.json.md",
+      "pageDigest": "sha256:3a049ca82860f3305d39ebf096b0ff303155b1d3803aa533ca0f344754f9ed51"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-03.json.md",
+      "pageDigest": "sha256:ad5ae74a826780d289c494d0ed2e63c1185d33ff862373c09b33bb2499a17f02"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-04.json.md",
+      "pageDigest": "sha256:3094d3a24ee01e11616180dc174d5847d920333b7f7aebc830646fe2238408ca"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-05.json.md",
+      "pageDigest": "sha256:33989d9d8cea4a5c979b2d55c3a28fb2bf7f9a150f91d725f06ae0fe9da177ee"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-06.json.md",
+      "pageDigest": "sha256:d8c72fa87a8fc7ec3948c2fb50d932b2bae6343fc042312798633f9113c0a484"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-07.json.md",
+      "pageDigest": "sha256:b6fbcf695c8f6ec96b547809d4d47acd4c44ad354f56f4f4bfa35c7635f9797e"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-08.json.md",
+      "pageDigest": "sha256:dafd9d9681bb9e0a22965b02d91185467987dff8b703ff1fbce883c4f074444b"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-09.json.md",
+      "pageDigest": "sha256:74d76273ee08eff030a573b50a6bfef4e6cf76abd58fcc39588917fdd2f51c8c"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-10.json.md",
+      "pageDigest": "sha256:de7ae3ba32b3b7821d18b8bf14902167544fb7c4caeb535eab0cad12ee33c8dc"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-11.json.md",
+      "pageDigest": "sha256:de33504898d0bb46da74ca6cf83ca61639cfa6bf3e5f3268612ee9253db115ae"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-12.json.md",
+      "pageDigest": "sha256:6ce805f2ef41b34d584c4c7c5b14f8b9c941e1e8dd3ba71db461826067198ede"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-13.json.md",
+      "pageDigest": "sha256:551423ba9905bb776a9f102ef536366f360ff21b5fd8d45c967293a867af72bc"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-14.json.md",
+      "pageDigest": "sha256:ef96be9a7490a448cbdd5a598e6e3f12c87f9dce6902d64701d007c5aeb9e0db"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/index.json.md",
+      "pageDigest": "sha256:ea8911e4d329e5beef4ae01df2cffd23d604269cdf736748c4fdfb8e1d1007c4"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/recheck.py.md",
+      "pageDigest": "sha256:5548af139dd56880cb7df5b33fa0683bf01b18b95678361b3cdd38ecd0fdeaa7"
+    }
+  ]
+}

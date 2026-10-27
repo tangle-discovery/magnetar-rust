@@ -1,0 +1,147 @@
+[
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-00.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-00.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-01.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-01.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-02.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-02.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-03.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-03.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-04.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-04.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-05.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-05.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-06.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-06.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-07.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-07.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-08.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-08.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-09.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-09.json.md",
+    "bytes": 120243
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-10.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-10.json.md",
+    "bytes": 120244
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-11.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-11.json.md",
+    "bytes": 120244
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-12.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-12.json.md",
+    "bytes": 120244
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-13.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-13.json.md",
+    "bytes": 120244
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-14.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-14.json.md",
+    "bytes": 103648
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-15.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/index.json.md",
+    "bytes": 43067
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-16.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/artifacts/recheck.py.md",
+    "bytes": 1809
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-17.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/package_corrective.py.md",
+    "bytes": 5322
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-18.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source-binding.json.md",
+    "bytes": 1984
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-19.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source.json.md",
+    "bytes": 1612
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-20.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/hardware.json.md",
+    "bytes": 19999
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-21.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/mounted-inputs.json.md",
+    "bytes": 1661
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-22.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/native-summary.json.md",
+    "bytes": 2635
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-23.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/assessment.log.md",
+    "bytes": 609
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-24.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/calibration.log.md",
+    "bytes": 302
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-25.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/cost-summary.json.md",
+    "bytes": 550
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-26.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/build-driver.log.md",
+    "bytes": 395
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-27.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/probes-driver.log.md",
+    "bytes": 2053
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/evidence-28.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/skill-run-log.json.md",
+    "bytes": 477
+  }
+]
