@@ -1,0 +1,102 @@
+{
+  "result": {
+    "classification": "checked-partial",
+    "validity": {
+      "transport_roundtrip": "PASS",
+      "native_honest_and_adversarial": "PASS",
+      "offline_build": "PASS",
+      "pcs_tests": "114 unit + 3 e2e PASS; 1 ignored",
+      "selfcheck": "14/14 PASS",
+      "self_contained_rerun": "MOSAIC_RECHECK_PASS fixtures=5 exact_bytes=true native_honest_and_rejections=true security=UNKNOWN",
+      "composed_security": "UNKNOWN",
+      "independent_matched_hardware_gain": "UNKNOWN",
+      "global_SOLVED": "UNKNOWN",
+      "dispute_c309bb08b9af": "OPEN"
+    },
+    "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc; runtime crates/Cargo/manifest identical to a19cd9f; no shared source/interface/parameter/transcript edits",
+    "measurements": {
+      "fresh_e20": {
+        "native_bytes": 958808,
+        "transport_bytes": 855196,
+        "saved_bytes": 103612,
+        "queries": 149,
+        "rate": "1/8",
+        "retired": 732652,
+        "virtual_transition_cycles": 732652,
+        "padded_T": 1048576
+      },
+      "fresh_e12": {
+        "native_bytes": 661912,
+        "transport_bytes": 585609
+      },
+      "fresh_output_heavy_e12": {
+        "native_bytes": 907984,
+        "transport_bytes": 667435
+      },
+      "historical25b_link": "UNKNOWN"
+    },
+    "branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-679fd0496944",
+    "checked_code_commit": "2b5a45a3cf167634bcef6d24d6ac7f57927e0ec0",
+    "recovery_commit": "58bf0d5885247da64a3d4f80ad4d0300d032af7b",
+    "configured_worker_ref": "refs/disco/magnetar-rust-sandbox-20261027f/sandbox-679fd0496944",
+    "recovery_artifact": {
+      "path": "work/proof-size/mosaic/artifacts/knowledge-packet.tar.xz",
+      "sha256": "252d0ac7e2cb5f5bf71fede4e36bffc679cb3c70ddc1c091dac17fecdc7b6641",
+      "bytes": 4168372,
+      "pages": 16,
+      "contents": "exact native source archive, parser/trace helper, Rust/Python codec, all five proof/ELF/seed/key/public inputs, native binding receipts, full result/state and frontmatter rerun argv"
+    },
+    "knowledge": {
+      "earlier_seven_code_pages": "PUBLISHED",
+      "final_atomic_packet": "FAILED HTTP404",
+      "report_blocked_exact_final_call": "FAILED HTTP404",
+      "tiny_recovery_publication": "FAILED HTTP404",
+      "local_report": "/home/agent/repo/work/proof-size/mosaic/knowledge-proposal/pages/magnetar-rust-sandbox/work/proof-size/mosaic/lossless-transport.md"
+    },
+    "next": "Parent fetch configured worker ref, verify recovery archive SHA256, extract into proposal root, run the frontmatter argv, read expected page digests and republish after coordinator recovery; independently rerun matched inputs/hardware and unchanged full gate; coordinate actual-query Merkle frontier API only on security-repaired baseline."
+  },
+  "submission_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `agent-runtime-coordination/submit_result`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::tool_list_changes::ToolListChanges<codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>] error: unexpected server response: HTTP 404: "
+      }
+    ],
+    "isError": true
+  },
+  "final_atomic_knowledge_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `agent-runtime-coordination/knowledge_record`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::tool_list_changes::ToolListChanges<codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>] error: unexpected server response: HTTP 404: "
+      }
+    ],
+    "isError": true
+  },
+  "report_blocked_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `agent-runtime-coordination/report_blocked`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::tool_list_changes::ToolListChanges<codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>] error: unexpected server response: HTTP 404: "
+      }
+    ],
+    "isError": true
+  },
+  "tiny_recovery_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `agent-runtime-coordination/knowledge_record`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::tool_list_changes::ToolListChanges<codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>] error: unexpected server response: HTTP 404: "
+      }
+    ],
+    "isError": true
+  },
+  "recovery_push_result": {
+    "chunk_id": "8e6211",
+    "wall_time_seconds": 0.000002852,
+    "exit_code": 0,
+    "original_token_count": 51,
+    "output": "To https://github.com/tangle-discovery/magnetar-rust.git\n   2b5a45a..58bf0d5  runs/magnetar-rust-sandbox-20261027f/sandbox-679fd0496944 -> refs/disco/magnetar-rust-sandbox-20261027f/sandbox-679fd0496944\n"
+  },
+  "current_scope": "Checked leaf work complete and pushed; Runtime settlement/Knowledge final publication unavailable. Parent handoff remains externally unacknowledged. Do not claim SOLVED, composed >=120-bit soundness or independent gain."
+}
