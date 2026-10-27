@@ -1089,6 +1089,15 @@ pub fn set_wave_budget_bytes(bytes: usize) {
 /// (absorb runs per 4-column group in column order; pinned by
 /// commit_deterministic_across_thread_counts and the new
 /// wave_width_byte_identical pin).
+/// [keccak-memory DIET#17] the limit is now the CLASS bar, not the host:
+/// min(cgroup limit, MAGNETAR_PROVE_CLASS_GIB, default 16 GiB) — a prove
+/// must hold the 16 GiB cgroup class even on an UNCAPPED 93 GiB host,
+/// because the wave/open-leg geometry chosen by the budget is what the
+/// in-band rows measure. Measured at rc10-class (5-worker slices) this
+/// changes NO chosen geometry (e20 wave 8x1, e21/e22 wave 4x1, open-leg
+/// threads = slice width); it holds the bar on wide slices where the old
+/// UNCAPPED clamp admitted up to 10 GiB of wave/open scratch. Same knob
+/// covers the open leg (virtual_rows threads cap against this budget).
 fn enc_wave_budget() -> usize {
     // [DIET#10 test hook] force a wave budget (0 restores the default
     // policy); used by wave_width_byte_identical to pin that the wave
@@ -1118,7 +1127,18 @@ fn enc_wave_budget() -> usize {
                 .map(|kb| kb * 1024)
         })
         .unwrap_or(0);
-    let limit = cgroup_mem_limit().unwrap_or(usize::MAX);
+    // [DIET#17] the prove's memory CLASS bar: the process never budgets
+    // scratch beyond this, regardless of the host's physical RAM. Env
+    // knob MAGNETAR_PROVE_CLASS_GIB (default 16); the cgroup limit, when
+    // finite, tightens it further.
+    let class_bar = std::env::var("MAGNETAR_PROVE_CLASS_GIB")
+        .ok()
+        .and_then(|s| s.parse::<usize>().ok())
+        .map(|g| g << 30)
+        .unwrap_or(16 << 30);
+    let limit = cgroup_mem_limit()
+        .unwrap_or(usize::MAX)
+        .min(class_bar);
     let avail = limit.saturating_sub(rss).saturating_sub(HEADROOM_B);
     avail.clamp(MIN_B, MAX_B)
 }
@@ -1378,6 +1398,31 @@ mod tests {
             }
         }
         set_wave_budget_bytes(0);
+        // [keccak-memory DIET#17 pin] the DEFAULT policy — now the
+        // class-bar-aware adaptive budget (min(cgroup, 16 GiB class) −
+        // VmRSS − headroom, clamped) — lands on SOME width in the same
+        // byte-identical family: encode with the default and require the
+        // same root/leaves/rows as every forced width above.
+        let m = encode_matrix(&T, mu, nu, 3);
+        let (r0, ref leaves0) = ref_root.expect("forced widths ran first");
+        assert_eq!(m.root(), r0, "root differs under the DIET#17 default policy");
+        assert_eq!(
+            m.leaves(),
+            &leaves0[..],
+            "leaves differ under the DIET#17 default policy"
+        );
+        let opened = m.open_rows(&queries, &T);
+        for (t, &q) in queries.iter().enumerate() {
+            let rb: Vec<u8> = opened[t]
+                .0
+                .iter()
+                .flat_map(|k| k.canonical_bytes().to_vec())
+                .collect();
+            assert!(
+                verify_row(&r0, q, &rb, &opened[t].1),
+                "row verify fails under the DIET#17 default policy"
+            );
+        }
         set_stream_cols_max_bytes(0);
     }
 }
