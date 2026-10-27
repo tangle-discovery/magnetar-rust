@@ -490,3 +490,19 @@ then proof size (~1.5–1.7× over), with verify closed and RSS on trend.
 Ladder in flight: DIET#1b/#2/#3 (s16), W1/W2 sum-check kernels (s15),
 e21/e22 breadth rows (s14: keccak e21 first-ever 2,4xx s; fib e21
 quiet 1,055.6 s / 13.77 GiB — the pre-Route-A projection beaten).
+
+## 11.2 Continuation releases rc8–rc9 (written 2026-10-27, root)
+
+| tag | commit | what landed | measured (four numbers where stated) |
+|---|---|---|---|
+| rc8 | 46292c8f | sum-check W1+W2 (s15, both MEASURED-TRUE byte-identical at 3 layers; the s7 lineage salvaged through two dead executors; the battery-masking INVALID closed) | W1 pcs:batch 1.787× e16 / 1.143× e18; W2 vs:outer 1.403× e16 / 1.251× e18; whole-prove CPU 1.140×/1.113×; e16 wall 50.8→46.2 s (+9.9% cyc/s); byteid 68/68 IDENTICAL vs rc7 |
+| rc9 | 502f2eee | witness-diet ladder COMPLETE (s16): DIET#1b small select products (content 7,362→7,064 bits/row-equiv) + DIET#2 ROM pre-decode = the paper's own §5.4 (content →6,944; proofs strictly −64 B at both scales; cm_rom+cols_rom vk move under fresh root sign-off) + DIET#3 honestly closed | verify flat 50/101 ms; RSS −2.3%/−0.8%; build_g 1.212×; committed-content trend 11,458 (rc5) → 7,362 (rc6) → 6,944 (rc9); endgame: content-parity COMPLETE, the log_t+12 cube target parity-unreachable (exact arithmetic recorded) |
+
+Check state: the release check PASSED (held) at rc6 and rc7; rc9's
+public gate green at 2026-10-27T04:06Z (verify 24.4 ms at probe scale),
+stage-6 verdict pending. The outside play check has not yet passed; its
+failing line is awaited as feedback. Prover-rate remains the dominant
+raised-bar gap: the next owned rungs are encoder kernel parity (the
+LCH14-style basis change, ledger item 7) and round-count slimming
+(F256→K), plus the keccak memory diet (e21 RSS 21.76 GiB) and the e22
+completion (needs quiet window or the landed memory work).
