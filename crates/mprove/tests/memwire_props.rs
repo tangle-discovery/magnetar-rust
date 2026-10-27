@@ -203,6 +203,7 @@ fn ram_reslice_satisfier_roundtrip_p0() {
         .aux
         .iter()
         .filter(|(c, _)| *c >= AUX_OH_RAMR && (*c as usize) < AUX_OH_RAMR as usize + (p + 1) * d)
+        .map(|(c, t)| (*c, t))
         .collect();
     assert_eq!(ram_tabs.len(), (p + 1) * d, "RAM comp table count");
     for (k, (code, tab)) in ram_tabs.iter().enumerate() {
