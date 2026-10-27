@@ -395,8 +395,8 @@ pub fn prove_c3(
     budget: u64,
 ) -> Result<C3Proof, String> {
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
-    // Floor semantics shared with protocol3::run_guest: double the budget
-    // (up to 2^24) until the guest halts; prove at the halting power of two.
+    // Bound retired RV64I instructions by budget; micro-expansion and
+    // halted-state padding have a separate internal virtual-row allowance.
     let (records, out) =
         crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
             .map_err(|e| format!("guest run: {e}"))?;

@@ -22,9 +22,9 @@ use marith::layout::Layout;
 /// builder; we must not feed post-halt padding as real instances beyond the
 /// halting one).
 ///
-/// `--cycles` floor semantics (binding, magnetar-prove.rs docstring): if the
-/// guest has not halted by `budget`, the budget is doubled (up to 2^24) and
-/// the run restarted; the proof is for the halting power of two.
+/// `budget` bounds retired RV64I instructions, including the halting ECALL.
+/// Virtual execution and halted padding may use more rows. The internal
+/// virtual-row allowance can grow, but the retired-instruction limit cannot.
 pub fn run_guest(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -36,8 +36,7 @@ pub fn run_guest(
 }
 
 /// `run_guest` plus the guest's public output (the halting ECALL payload).
-/// Shared by `run_guest` and the C3 prover so both use identical floor
-/// semantics.
+/// Shared by `run_guest` and the C3 prover with the same RV64I cycle limit.
 pub fn run_guest_with_end(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -48,7 +47,7 @@ pub fn run_guest_with_end(
 }
 
 /// `run_guest_with_end` from an explicit start micro-pc — the forged-entry
-/// regression test's engine hook (see `run_micro_trace_from`). Same floor /
+/// regression test's engine hook (see `run_micro_trace_from`). Same budget /
 /// padding semantics; the records are a LEGAL execution of the committed
 /// ROM starting at `start_micro_pc` (registers at the M0 image).
 pub fn run_guest_from_pc(
@@ -69,12 +68,17 @@ fn run_guest_inner(
     start_micro_pc: u32,
 ) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
     let cap: u64 = 1 << 24;
-    let mut budget = budget.max(1);
+    if budget == 0 {
+        return Err("RV64I cycle budget must be positive".into());
+    }
+    let retired_limit = budget;
+    let mut budget = budget.min(cap);
     loop {
         let mut records = Vec::new();
-        let end = mvm::micro::run_micro_with_from(prog, exp, input, budget, start_micro_pc, &mut |r| {
-            records.push(r.clone())
-        })
+        let end = mvm::micro::run_micro_with_from_retired_limit(
+            prog, exp, input, budget, start_micro_pc, retired_limit,
+            &mut |r| records.push(r.clone()),
+        )
         .map_err(|f| format!("guest fault: {f:?}"))?;
         match end {
             mvm::micro::MicroEnd::Halted { output, .. } => {
@@ -113,7 +117,12 @@ fn run_guest_inner(
                 records.truncate(t as usize);
                 return Ok((records, output));
             }
-            mvm::micro::MicroEnd::NotHalted { .. } => {
+            mvm::micro::MicroEnd::NotHalted { retired, .. } => {
+                if retired as u64 >= retired_limit {
+                    return Err(format!(
+                        "guest did not halt within the RV64I cycle budget {retired_limit}"
+                    ));
+                }
                 if budget >= cap {
                     return Err("guest did not halt within the cycle budget".into());
                 }

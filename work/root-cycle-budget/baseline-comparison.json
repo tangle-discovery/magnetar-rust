@@ -1,0 +1,76 @@
+{
+  "commands": [
+    {
+      "name": "baseline-prove-1",
+      "argv": [
+        "/home/agent/repo/work/root-cycle-budget/baseline-bin/magnetar-prove",
+        "--program",
+        "/home/agent/repo/work/root-cycle-budget/check/exit8.elf",
+        "--input",
+        "/home/agent/repo/work/root-cycle-budget/check/seed.bin",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/repo/work/root-cycle-budget/check/old.proof",
+        "--public",
+        "/home/agent/repo/work/root-cycle-budget/check/old.json"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.6133012720001716,
+      "binary_sha256": "d8df771b2f65096b587cb68f8999fc0ac8d1c11a65492f540e4e4622ccd434fb"
+    },
+    {
+      "name": "baseline-verify-1",
+      "argv": [
+        "/home/agent/repo/work/root-cycle-budget/baseline-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/root-cycle-budget/check/exit8.vk",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/repo/work/root-cycle-budget/check/old.proof",
+        "--public",
+        "/home/agent/repo/work/root-cycle-budget/check/old.json"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.03358690300001399,
+      "binary_sha256": "488f956dac0985dedf7f9ff71d05ecee3416e1f20b669a3963e0f9ba89ab3870"
+    },
+    {
+      "name": "patched-verify-1",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/root-cycle-budget/check/exit8.vk",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/repo/work/root-cycle-budget/check/old.proof",
+        "--public",
+        "/home/agent/repo/work/root-cycle-budget/check/old.json"
+      ],
+      "returncode": 1,
+      "elapsed_s": 0.0036776629999621946,
+      "binary_sha256": "871ce92b2983ce25f77e3674291aa6bdc7ea891fe737f7aebf8d65a0f64c9951"
+    },
+    {
+      "name": "patched-verify-8",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/root-cycle-budget/check/exit8.vk",
+        "--cycles",
+        "8",
+        "--proof",
+        "/home/agent/repo/work/root-cycle-budget/check/old.proof",
+        "--public",
+        "/home/agent/repo/work/root-cycle-budget/check/old.json"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.03345763899983467,
+      "binary_sha256": "871ce92b2983ce25f77e3674291aa6bdc7ea891fe737f7aebf8d65a0f64c9951"
+    }
+  ],
+  "honest_proof_bytes_identical": true,
+  "baseline_source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc"
+}
