@@ -1,0 +1,12 @@
+fatal: could not read Username for 'https://github.com': No such device or address
+Traceback (most recent call last):
+  File "/home/agent/repo/work/proof-size/anatomy/recheck.py", line 55, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/repo/work/proof-size/anatomy/recheck.py", line 29, in main
+    subprocess.run(['git','-C',str(repo),'fetch','-q','--depth=1',URL,REV],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/agent/repo/work/proof-size/anatomy/fallback-check-yf7l184i/anatomy-recheck-v8vpq8vz/repo', 'fetch', '-q', '--depth=1', 'https://github.com/tangle-discovery/magnetar-rust.git', '1c4a22cf09cec49f8dfa434f786ad00bc5e11672']' returned non-zero exit status 128.
