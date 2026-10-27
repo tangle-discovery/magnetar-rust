@@ -734,6 +734,9 @@ fn encode_matrix_streaming(
     batch_rmark(&format!("enc:m{mu}n{nu}:stream-enter"));
     // Per-leaf midstates, parallel-init with each leaf's index prefix.
     let mut mid: Vec<LeafMidstate> = vec![LeafMidstate::new(0); rows_total];
+    // [keccak-memory attribution] alloc-boundary marks: mid / carousel+scratch
+    // are the commit-phase transient stack; per-wave marks follow below.
+    batch_rmark(&format!("enc:m{mu}n{nu}:mid-alloc"));
     for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
         for (q, m) in (start..end).zip(slot.iter_mut()) {
             *m = LeafMidstate::new(q as u64);
@@ -806,6 +809,7 @@ fn encode_matrix_streaming(
             )
         })
         .collect();
+    batch_rmark(&format!("enc:m{mu}n{nu}:car-scr-alloc"));
     let n_waves = n_cols / wave;
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         eprintln!(
@@ -874,6 +878,7 @@ fn encode_matrix_streaming(
     }
     drop(carousel);
     drop(scratch);
+    batch_rmark(&format!("enc:m{mu}n{nu}:post-waves"));
     // [scale-memory] wall attribution: extend vs absorb split of the
     // streaming encode (MAGNETAR_TIMING prints it; the RSS marks stay
     // env-gated as before)

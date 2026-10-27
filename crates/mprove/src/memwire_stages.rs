@@ -1187,6 +1187,9 @@ pub fn store_stage_prove(
     let wb0_s: Vec<K> = (0..nc).map(|j| add(add(1, rho_h[0]), wbit(j, 0))).collect();
     let wb1_s: Vec<K> = (0..nc).map(|j| add(add(1, rho_h[1]), wbit(j, 1))).collect();
     // ---- u rounds: X mixed (per-j folded array); per-(a, class) R sums ----
+    // [keccak-memory attribution] xfold is the store stage's dominant
+    // transient (128 * nc K = 8.6 GiB at fib e22); marks bracket it.
+    crate::c3::rmark_lite("st:xfold-pre");
     let mut xfold: Vec<Vec<K>> = (0..nc)
         .map(|j| {
             (0..128)
@@ -1196,6 +1199,7 @@ pub fn store_stage_prove(
                 .collect()
         })
         .collect();
+    crate::c3::rmark_lite("st:xfold-alloc");
     let mut u_bnd: Vec<K> = Vec::new();
     for tv in 0..7 {
         let nclass = 1usize << (6 - tv);
@@ -1244,6 +1248,10 @@ pub fn store_stage_prove(
         }
         u_bnd.push(r);
     }
+    // [keccak-memory attribution] xfold is fully bound (length-1 entries)
+    // here but still HELD until fn end — the mark shows it resident through
+    // the a/j rounds.
+    crate::c3::rmark_lite("st:u-rounds-done");
     let rho_u = u_bnd.clone();
     let xs: Vec<K> = (0..nc).map(|j| mle7_pair(&rho_u, w.old[j], w.src[j])).collect();
     // ---- a rounds: Ab_tv mixed; the other Ab coords forced ----
