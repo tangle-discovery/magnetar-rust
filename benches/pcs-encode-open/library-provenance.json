@@ -1,0 +1,34 @@
+{
+  "binius64": {
+    "commit": "4428e759dd27956bd5b9ae5025d67eb8ccc1accf",
+    "files": {
+      "Cargo.toml": "abc554f6497c12901ae68f0945d382be6b4027754b0b0869e53bb668d1271b91",
+      "LICENSE-MIT.txt": "723891a70c107d694fe1d457a7c7ed5d0580c274ac8cfa2aa18f3ee75f49790e",
+      "LICENSE-Apache-2.0.txt": "245f1fe888a9b2cc730d5313b1b430ef896bf29aede9649d4f11ebcf42faa8f2",
+      "crates/math/Cargo.toml": "7c48ef7a23c58481f18c2a2492fcfd299541163af3126d0cdc0093adee757519",
+      "crates/math/src/ntt/mod.rs": "c87334d0685e54fab3d06e458643151c5fc5f40bf535d47336f551e323e91850",
+      "crates/math/src/ntt/reference.rs": "99a2dad8ee772ec13535f5a6566248708c3a628e66716977560bda6020d9e1e9",
+      "crates/math/src/ntt/domain_context.rs": "873f1141c768c17a12fc4031c7dc406a977854e4fe7a3a6b08e2eaebbcd7cceb",
+      "crates/math/src/reed_solomon.rs": "4145e4737b83ec1c84d31c1f39d9809d7d64d13de559c4898ea286ce48706552",
+      "crates/field/src/fields/ghash.rs": "0c5dd0235ae6a05acb91faab2003cb40e03eb995981086befbdce1205efbba0a",
+      "crates/field/src/fields/ghash_sq.rs": "6a82e4c19f79d7b24df42022b4ff446cbf4c2cce8d17ddece7ad5322a3276e31"
+    }
+  },
+  "ligerito-impl": {
+    "commit": "df97afebb1bcd1a406c643ca7b1ad62711c3c2f2",
+    "files": {
+      "BinaryReedSolomon/src/binaryfft.jl": "e2f8e1f79a91433eb91d39d013e9c2cdbfedbef59987e40aa7c8bb5f84a699d1",
+      "BinaryReedSolomon/src/reedsolomon.jl": "22706088d6e0f0333bf72713897962d848aab8dc0b90dd043700638fe6e077c7",
+      "BinaryFields/src/BinaryFields.jl": "ba4c9bdd703d26af477b326017ffbcb87774c341eeb8c85ef5f6b36e000a8096",
+      "README.md": "e727379654c0aa4f253b994d68901212807320574c7b2703cd6ae1c1294dd3eb"
+    }
+  },
+  "urls": [
+    "https://github.com/binius-zk/binius64",
+    "https://github.com/bcc-research/ligerito-impl",
+    "https://github.com/bcc-research/Ligerito.jl",
+    "https://eprint.iacr.org/2025/1187",
+    "https://eprint.iacr.org/2024/504"
+  ],
+  "interpretation": "No library performance comparison completed. Binius64 math is a candidate; offline cargo check failed missing rand. Ligerito Julia sources are reference only: no license file observed in cloned ligerito-impl or mounted Ligerito.jl; do not copy. GHASH base field matches modulus; Binius GhashSq256b uses Y^2+X*Y+X and does not match our F256 Y^2+Y+X^121."
+}
