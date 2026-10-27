@@ -1,0 +1,208 @@
+{
+  "binding": {
+    "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+    "workload": "fibonacci-scale",
+    "cycles_flag": 1048576,
+    "seed_hex": "1698ade2fc55b1591e6abccbd15464c53dfcd2ab15e3f28f3c5d9f53912a988d",
+    "seed_sha256": "bf4caa639cd171c8c227da590da25373574bb932bba4303e4ccd97d100665eec",
+    "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+    "binaries": {
+      "magnetar-prove": "766ee9c3a9b2c34f965716c154567df003ed9a41908ac555874d318cdd68591f",
+      "magnetar-verify": "61011dd3a639a97ecdee550f42f12234514b3bf7e7ee5a63811b9b24ada3fbb8",
+      "magnetar-preprocess": "dd804d22d619baef063f60d954c73bb8ac996fc9f27b598149eb8d30e8906a1e",
+      "rvrun": "bfeca5fb535f3175bcc60f808c3b9ec3bd40e3876716af9e79cac0995152dbf4"
+    },
+    "hardware_cpu": "model name\t: AMD EPYC-Genoa Processor",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cgroup": {
+      "memory.max": "17179869184",
+      "cpu.max": "800000 100000",
+      "cpuset.cpus.effective": "0-11"
+    },
+    "security_parameters": {
+      "queries": 149,
+      "rate": 0.125
+    },
+    "composed_security": "UNKNOWN; independent PCS audit pending",
+    "build_argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "proof_sha256": "7eb043514b6f33c43a4637e7be142ebf758b896df18bacc0eceb492c8cd8cc37",
+    "proof_bytes": 958808,
+    "public_sha256": "3efc524b176ac9b3b7d9fc601d644a356e2e69d85c168ea0a028d9cf525e4d18",
+    "vk_sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+    "result": "HONEST_ACCEPTED_OUTPUT_MATCHED_STRUCTURAL_SCENARIOS_PASS"
+  },
+  "prove": {
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+      "--input",
+      "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/seed.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/proof.bin",
+      "--public",
+      "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/public.json"
+    ],
+    "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+    "wall_s": 628.0907957553864,
+    "cpu_user_s": 3165.938812,
+    "cpu_system_s": 53.607347,
+    "children_cumulative_maxrss_kib": 9127216,
+    "exit": 0
+  },
+  "verify": {
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/proof.bin",
+      "--public",
+      "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/public.json"
+    ],
+    "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+    "wall_s": 0.05226635932922363,
+    "cpu_user_s": 0.039293000000270695,
+    "cpu_system_s": 0.0120900000000006,
+    "children_cumulative_maxrss_kib": 9127216,
+    "exit": 0
+  },
+  "trace": {
+    "retired": 732652,
+    "virtual_transition_cycles": 732652,
+    "virtual_rows_through_first_halt": 732653,
+    "padded_T": 1048576,
+    "sampled_records": 1048576,
+    "output_bytes": 8
+  },
+  "scenarios": {
+    "accepted": 1,
+    "exact_slice_roundtrip": true,
+    "proof_sha256": "7eb043514b6f33c43a4637e7be142ebf758b896df18bacc0eceb492c8cd8cc37",
+    "rejected": 2226,
+    "result": "ANATOMY_SCENARIOS_PASS"
+  },
+  "honest_verifier_message": "[verify-warm] run 1/1 46.08 ms ACCEPT\n",
+  "probes": {
+    "tamper": {
+      "receipt": {
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/tampered.bin",
+          "--public",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/public.json"
+        ],
+        "source": "4d4f09f62165a94a5a24258a45a26d7a069a5f98",
+        "wall_s": 0.07379961013793945,
+        "cpu_user_s": 0.049156,
+        "cpu_system_s": 0.01906,
+        "children_cumulative_maxrss_kib": 19968,
+        "exit": 1
+      },
+      "verifier_message": "[verify-warm] run 1/1 62.57 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+    },
+    "wrong-output": {
+      "receipt": {
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/proof.bin",
+          "--public",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/bad-output.json"
+        ],
+        "source": "4d4f09f62165a94a5a24258a45a26d7a069a5f98",
+        "wall_s": 0.017452716827392578,
+        "cpu_user_s": 0.007271999999999994,
+        "cpu_system_s": 0.005194000000000001,
+        "children_cumulative_maxrss_kib": 19968,
+        "exit": 1
+      },
+      "verifier_message": "[verify-warm] run 1/1 10.21 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n"
+    },
+    "wrong-input": {
+      "receipt": {
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/proof.bin",
+          "--public",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/bad-input.json"
+        ],
+        "source": "4d4f09f62165a94a5a24258a45a26d7a069a5f98",
+        "wall_s": 0.024837255477905273,
+        "cpu_user_s": 0.012130999999999996,
+        "cpu_system_s": 0.008086999999999997,
+        "children_cumulative_maxrss_kib": 19968,
+        "exit": 1
+      },
+      "verifier_message": "[verify-warm] run 1/1 15.25 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    "cross-key": {
+      "receipt": {
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/other-vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/proof.bin",
+          "--public",
+          "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/public.json"
+        ],
+        "source": "4d4f09f62165a94a5a24258a45a26d7a069a5f98",
+        "wall_s": 0.009756803512573242,
+        "cpu_user_s": 0.0009790000000000076,
+        "cpu_system_s": 0.003917000000000004,
+        "children_cumulative_maxrss_kib": 19968,
+        "exit": 1
+      },
+      "verifier_message": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    }
+  },
+  "native_to_fresh_size_delta": {
+    "total_bytes": 2004,
+    "Tape_bytes": 2004,
+    "other_sections_bytes": 0,
+    "claim": "Observed count difference only; no speed/size improvement claim across source/input/hardware"
+  },
+  "full_gate": "UNKNOWN",
+  "outside_soundness": "UNKNOWN",
+  "dispute_c309bb08b9af": "OPEN"
+}

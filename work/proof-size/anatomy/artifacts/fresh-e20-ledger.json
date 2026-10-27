@@ -1,0 +1,156 @@
+{
+  "categories": {
+    "F128": 253456,
+    "F256": 122400,
+    "K-in-F256": 270528,
+    "claim-id": 508,
+    "digest": 303296,
+    "framing": 8604,
+    "header": 16
+  },
+  "categorized_bytes": 958808,
+  "format_source": "a19cd9f/5a0224f",
+  "log2_T": 20,
+  "openings": {
+    "G": {
+      "bit_table_log": 34,
+      "bytes": 546508,
+      "end": 910204,
+      "levels": [
+        {
+          "columns": 64,
+          "mu": 21,
+          "nu": 6,
+          "path_bytes": 114432,
+          "queries": 149,
+          "row_bytes": 152576
+        },
+        {
+          "columns": 16,
+          "mu": 18,
+          "nu": 3,
+          "path_bytes": 100128,
+          "queries": 149,
+          "row_bytes": 38144
+        },
+        {
+          "columns": 16,
+          "mu": 15,
+          "nu": 3,
+          "path_bytes": 85824,
+          "queries": 149,
+          "row_bytes": 38144
+        }
+      ],
+      "ligerito_bytes": 531360,
+      "start": 363696
+    },
+    "RAM0": {
+      "bit_table_log": 13,
+      "bytes": 19404,
+      "end": 958808,
+      "levels": [
+        {
+          "columns": 64,
+          "mu": 0,
+          "nu": 6,
+          "path_bytes": 768,
+          "queries": 8,
+          "row_bytes": 8192
+        }
+      ],
+      "ligerito_bytes": 8992,
+      "start": 939404
+    },
+    "ROM": {
+      "bit_table_log": 14,
+      "bytes": 29196,
+      "end": 939404,
+      "levels": [
+        {
+          "columns": 64,
+          "mu": 1,
+          "nu": 6,
+          "path_bytes": 2048,
+          "queries": 16,
+          "row_bytes": 16384
+        }
+      ],
+      "ligerito_bytes": 18560,
+      "start": 910208
+    }
+  },
+  "output_bytes": 8,
+  "padded_T": 1048576,
+  "queries": 149,
+  "rate": "1/8",
+  "retired": 732652,
+  "schema": "magnetar-c3-byte-ledger-v1",
+  "sections": [
+    {
+      "bytes": 12216,
+      "end": 12236,
+      "name": "VS",
+      "start": 20
+    },
+    {
+      "bytes": 96560,
+      "end": 108800,
+      "name": "TwistRegs",
+      "start": 12240
+    },
+    {
+      "bytes": 118204,
+      "end": 227008,
+      "name": "TwistRam",
+      "start": 108804
+    },
+    {
+      "bytes": 53804,
+      "end": 280816,
+      "name": "Tape",
+      "start": 227012
+    },
+    {
+      "bytes": 43820,
+      "end": 324640,
+      "name": "TapeScan",
+      "start": 280820
+    },
+    {
+      "bytes": 2344,
+      "end": 326988,
+      "name": "State",
+      "start": 324644
+    },
+    {
+      "bytes": 7936,
+      "end": 334928,
+      "name": "RouterShift",
+      "start": 326992
+    },
+    {
+      "bytes": 8524,
+      "end": 343456,
+      "name": "RouterStore",
+      "start": 334932
+    },
+    {
+      "bytes": 20232,
+      "end": 363692,
+      "name": "Shout",
+      "start": 343460
+    },
+    {
+      "bytes": 595112,
+      "end": 958808,
+      "name": "Mosaic",
+      "start": 363696
+    }
+  ],
+  "security_acceptance": "UNKNOWN",
+  "serialized_bytes": 958808,
+  "sha256": "7eb043514b6f33c43a4637e7be142ebf758b896df18bacc0eceb492c8cd8cc37",
+  "validation": "STRUCTURAL_ONLY",
+  "virtual_cycles": "UNKNOWN"
+}

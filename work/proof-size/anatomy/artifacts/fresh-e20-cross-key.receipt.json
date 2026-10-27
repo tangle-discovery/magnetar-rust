@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/other-vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/proof.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/public.json"
+  ],
+  "source": "4d4f09f62165a94a5a24258a45a26d7a069a5f98",
+  "wall_s": 0.009756803512573242,
+  "cpu_user_s": 0.0009790000000000076,
+  "cpu_system_s": 0.003917000000000004,
+  "children_cumulative_maxrss_kib": 19968,
+  "exit": 1
+}

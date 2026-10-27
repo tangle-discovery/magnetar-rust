@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/guests/committed/hot-cell-increment.elf",
+    "--vk",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e20/other-vk.bin"
+  ],
+  "source": "4d4f09f62165a94a5a24258a45a26d7a069a5f98",
+  "wall_s": 0.023110628128051758,
+  "cpu_user_s": 0.006213999999999997,
+  "cpu_system_s": 0.018640999999999998,
+  "children_cumulative_maxrss_kib": 19968,
+  "exit": 0
+}
