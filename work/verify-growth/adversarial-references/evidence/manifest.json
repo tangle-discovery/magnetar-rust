@@ -1,10 +1,10 @@
 {
   "archive": {
     "path": "work/verify-growth/adversarial-references/evidence/native-evidence.tar.gz",
-    "bytes": 8752975,
-    "sha256": "1ca288a2d6dc98eeaf9175a6d75e15c39ef35d54453675ed12378650f7016aea"
+    "bytes": 8753849,
+    "sha256": "783a7096c073fd82cb342d49af85adc33e6a97d894360e9de121677791fcd56a"
   },
-  "uncompressed_files": 1382,
+  "uncompressed_files": 1383,
   "parts": 195,
   "part_encoding": "concatenate fenced base64 text in numeric order; base64-decode to tar.gz",
   "unpack_command": [
@@ -48,6 +48,11 @@
       "path": "work/verify-growth/adversarial-references/artifacts/hardware.json",
       "bytes": 17513,
       "sha256": "52743a5b765b47feece83a07c818c2053a39d80b7c3c1c680aa50df53de66ea5"
+    },
+    "work/verify-growth/adversarial-references/artifacts/tool-inventory.json": {
+      "path": "work/verify-growth/adversarial-references/artifacts/tool-inventory.json",
+      "bytes": 2909,
+      "sha256": "48e41579f2bb52691a3ba8a7158ce1e68262b71f2a092f1e830bd4d711c31b43"
     },
     "work/verify-growth/adversarial-references/artifacts/jolt-toolchain.log": {
       "path": "work/verify-growth/adversarial-references/artifacts/jolt-toolchain.log",
@@ -161,8 +166,8 @@
     },
     "work/verify-growth/adversarial-references/artifacts/instrument-hashes.json": {
       "path": "work/verify-growth/adversarial-references/artifacts/instrument-hashes.json",
-      "bytes": 1736,
-      "sha256": "0abe6ea76d629295fe22711be02058ac95c2d2931d254042a08f133e25cd26df"
+      "bytes": 2159,
+      "sha256": "504cc8a85422ff8746397385af3fc4096ab6aa79c129fff2a1d1ede10c43fff9"
     },
     "work/verify-growth/adversarial-references/artifacts/sp1-operation-build.log": {
       "path": "work/verify-growth/adversarial-references/artifacts/sp1-operation-build.log",

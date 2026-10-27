@@ -10,7 +10,7 @@ CODE=['capture.py','native-forge.rs','native_probes.py','landlock_verify.py','qe
       'adapter_canary.py','prove_workloads.py','fips_references.py','evm_references.py','bootstrap_references.py',
       'rerun.sh','package_evidence.py','unpack_evidence.py','export_publication.py','sp1-operation/Cargo.toml',
       'sp1-operation/Cargo.lock','sp1-operation/src/main.rs']
-DATA=['artifacts/summary.json','artifacts/hardware.json','artifacts/instrument-hashes.json','artifacts/tool-pins.json',
+DATA=['artifacts/summary.json','artifacts/hardware.json','artifacts/instrument-hashes.json','artifacts/tool-pins.json','artifacts/tool-inventory.json',
       'artifacts/initial-failures.json','artifacts/native/results.json','artifacts/native/hashes.json',
       'artifacts/qemu/matrix.json','artifacts/workload-proofs/matrix.json','artifacts/adapter-canary.json',
       'artifacts/fips/instrument-calibration.json','artifacts/fips/guest-comparisons.json',
@@ -50,7 +50,7 @@ def main():
         text+='\n## Native evidence archive\n\n'
         manifest=json.loads((ARM/'evidence/manifest.json').read_text())
         text+=f'Archive SHA256: `{manifest["archive"]["sha256"]}`, {manifest["archive"]["bytes"]} bytes, {manifest["uncompressed_files"]} files. The archive includes actual proofs, verifying keys, seeds, generated ELFs, public outputs, primary-source snapshots and exact command stdout/stderr.\n\n'
-        text+='Extract each following page\'s fenced base64 text to a file with its link label. Run `python3 work/verify-growth/adversarial-references/unpack_evidence.py --parts <part-directory> --root <repo-root>`. The script verifies the archive and every restored file SHA256. Extraction was actually rerun and printed `EVIDENCE_RESTORED 1382 files SHA256 MATCH`.\n\n'
+        text+=f'Extract each following page\'s fenced base64 text to a file with its link label. Run `python3 work/verify-growth/adversarial-references/unpack_evidence.py --parts <part-directory> --root <repo-root>`. The script verifies the archive and every restored file SHA256. Extraction was actually rerun and printed `EVIDENCE_RESTORED {manifest["uncompressed_files"]} files SHA256 MATCH`.\n\n'
         for p in sorted((ARM/'evidence').glob('native-evidence.tar.gz.b64.part*')):
             text+=f'- [{p.name}]({p.name}.md)\n'
         print(json.dumps({'path':PREFIX+'/artifacts/index.md','text':text}))

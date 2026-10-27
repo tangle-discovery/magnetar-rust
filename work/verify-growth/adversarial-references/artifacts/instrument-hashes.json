@@ -43,5 +43,15 @@
     "path": "/usr/bin/openssl",
     "bytes": 1103304,
     "sha256": "acc10176d038aeb7b2a77d9ec972ac2985857a7191f7aecb7c54ef0e2c7e9549"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/sp1-operation/target/release/magnetar-reference-sp1-operation",
+    "bytes": 1941992,
+    "sha256": "63a09af0cd7ecb50e968d2c67194e6e44347069e49123f2b79db5d4fcf6d3128"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/artifacts/native-forge",
+    "bytes": 6610672,
+    "sha256": "981d245a37396cd790096a78d9b6c2ed5329bebb74e3854ac06122424f82b550"
   }
 ]

@@ -1,0 +1,62 @@
+[
+  {
+    "claim": "reference-rv64i",
+    "tool": "QEMU rv64 user",
+    "version": "10.0.13 (Debian1:10.0.13+ds-0+deb13u1)",
+    "source": "https://deb.debian.org/debian/pool/main/q/qemu/qemu_10.0.13+ds-0+deb13u1.dsc",
+    "license": "GPL-2.0 emulator; component notices in artifacts/qemu-license.txt",
+    "availability": "installed and operated",
+    "coverage": "61/61 execution cases;15/15 native proof outputs; hidden interpreter unavailable",
+    "status": "instrument established; reviewer UNKNOWN"
+  },
+  {
+    "claim": "reference-fips-hashes",
+    "tool": "NIST CAVP + OpenSSL",
+    "version": "SHA256ShortMsg.rsp, OpenSSL3.5.7 Debian2026-09-29",
+    "source": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/secure-hashing",
+    "license": "OpenSSL Apache-2.0; no separate NIST software license located",
+    "availability": "downloaded and operated",
+    "coverage": "65/65 external SHA256 KATs; delivered SHA256256-bit NIST message;7 Merkle inputs",
+    "status": "partial required row"
+  },
+  {
+    "claim": "reference-fips-hashes",
+    "tool": "XKCP C Keccak",
+    "version": "4affab454735d54e78156880b3b44e38dcbf765c",
+    "source": "https://github.com/XKCP/XKCP/tree/4affab454735d54e78156880b3b44e38dcbf765c",
+    "license": "CC0-1.0 source waiver",
+    "availability": "compiled and operated",
+    "coverage": "full200B external NIST permutation-state KAT;Keccak-team zero-state KAT;7 delivered raw Keccak inputs",
+    "status": "direct NIST200B state cannot be supplied through current32B seed ABI; partial"
+  },
+  {
+    "claim": "reference-evm",
+    "tool": "geth evm",
+    "version": "1.17.10-stable-1df30b18",
+    "source": "https://github.com/ethereum/go-ethereum/tree/v1.17.10",
+    "license": "GPL-3.0-or-later executable",
+    "availability": "installed and operated",
+    "coverage": "20/20 same calldata/storage cases across4 guests;6 controls",
+    "status": "instrument established; reviewer UNKNOWN"
+  },
+  {
+    "claim": "reference-second-zkvm",
+    "tool": "Jolt tracer",
+    "version": "0.2.0 source629b7d95913d38b4946443a8761d391350939ea8",
+    "source": "https://github.com/a16z/jolt/tree/629b7d95913d38b4946443a8761d391350939ea8",
+    "license": "MIT/Apache-2.0 repo, MIT tracer",
+    "availability": "built and invoked;original ELF execution exit101",
+    "coverage": "0 guest outputs;low-address/section loader mismatch,custom ECALL ABI incompatible",
+    "status": "UNKNOWN"
+  },
+  {
+    "claim": "reference-second-zkvm",
+    "tool": "SP1 CLI + official executor",
+    "version": "6.10.0 sourced83ed91f96701209613720708f36ffce0e98ed33",
+    "source": "https://github.com/succinctlabs/sp1/tree/d83ed91f96701209613720708f36ffce0e98ed33",
+    "license": "MIT/Apache-2.0",
+    "availability": "installed,built,invoked;original ELF loader exit101",
+    "coverage": "0 guest outputs;segment below STACK_TOP0x78000000",
+    "status": "UNKNOWN"
+  }
+]
