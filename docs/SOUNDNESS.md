@@ -901,3 +901,47 @@ prove-time commitment roots and proof bytes (fresh byteid baseline
 recorded with this landing). What must NOT move: vk bytes (cm_ROM/
 cm_RAM0 preprocess commitments stay Lagrange-basis) and the public json —
 both asserted byte-identical across the landing battery.
+
+## RS-0 RECOMPUTE (round-slim s19, 2026-10-27): per-round degree schedules — tape row 3,111 -> 1,652 units, Shout row 900 -> 430; every affected row moves DOWN
+
+Dated note per the ledger rule (rows monotone DOWN; no row moves up; the
+D6 recompute paragraphs above stand as history where superseded).
+
+The compact sum-check engine and its verifiers now use the TRUE per-round
+degree d_r = max over products of #{factors whose pos covers cube variable
+r} instead of the uniform rounds x max-deg product: the prover emits d_r+1
+coefficients per round (the coefficients above d_r were exactly zero), the
+verifier enforces the same schedule derived from public structure
+(FacKind::Base/Derived pos, PubTab positions for Public, the ROM cube
+prefix for Rom; sc_round_degs), and the knowledge error of every
+compact-engine row is now quoted as Sum_r d_r/|K| — the paper's Lemma-2
+per-round accounting — which is at most the old term termwise. Byte
+effects: proofs only (tighter round messages; ~2% smaller at e16/e18);
+vk and public byte-identical (battery-classified; fresh baseline
+benches/byteid/baseline-rs0.sha).
+
+- TwistTape row: 3,111 -> 1,652 units of 2^-256 at the worst envelope
+  (lt=20, lq=20, tape_alloc=7), pinned in-tree by
+  tape_round_degree_schedules_pinned: per-SC Sum d_r in wire order
+  [S1v 50, S1c 95, S1t 76, S2n 531, S3n 603, S4b 63, S4c 104, S6' 78,
+  S7 52] replacing [75, 120, 96, 1081, 1300, 87, 132, 116, 104]. The two
+  structural rows: S2n 47 rounds x deg 23 -> Sum d_r 531 (d = 2 on the
+  q-rounds — the largest-support rounds — 21 on j/u, 2 on l); S3n 50 x 26
+  -> 603 (d = 3 on q, 2 on b, 23 on j/u, 2 on l).
+- Shout row: 900 -> 430 units at the same envelope (H1 105 unchanged,
+  H2 105 -> 70, H3 72 -> 48, H4 105 unchanged, H5 84 -> 56, H6 69 -> 46;
+  H1/H4 carry eq over the full cube + OHF^2/OHF-value products, d_r = 3;
+  the encoding stages are degree-2 per round).
+- FLIP field total: 8,877 -> 6,948 units of 2^-256 (still ~2^-243.4 at
+  the F256 scale) — NEGLIGIBLE, dominated by the binding terms exactly as
+  before. Rows 1-3 (VS), the twist I/oh/ne/bb bespoke walks (already
+  per-phase degrees), Router/State, and rows 12-16 are UNCHANGED.
+- Measured landing (fib e16/e18 interleaved paired-CPU A/B N=3, gates
+  beelink2-feef1c2f45b7abdffb5f1b1c446ef6ed battery + rs0-ab 16/3 +
+  rs0-ab 18/3): whole-prove CPU pairs e16 [1.071, 0.996, 0.983] /
+  e18 [0.970, 0.998, 1.020] (neutral-to-positive, host floor +-4%);
+  proof bytes -14,560 B (-1.97%) at e16 and -15,584 B (-1.99%) at e18;
+  RSS flat; verify flat; vk identical; cross-version rejection holds
+  (uniform-era proofs fail the per-round length check, DegreeTooHigh
+  class). Stage-local walls (e16 run-1): tp:S2 3.4x, tp:S3 1.6x,
+  tp:S4 1.6x, tp:S6 1.9x faster.

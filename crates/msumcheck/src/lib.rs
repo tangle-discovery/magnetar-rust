@@ -542,6 +542,32 @@ pub fn verify(
     Ok(v.challenges)
 }
 
+/// Per-round-degree verify driver (RS-0): `rdegs[r]` is the TRUE univariate
+/// degree bound of the summand at round r (every factor multilinear in its
+/// positions, so d_r = max over products of the count of factors whose pos
+/// covers variable r). Round r must carry exactly d_r+1 coefficients; the
+/// knowledge error is Sum_r d_r/|K| (at most the uniform rounds*max_deg
+/// term termwise). Panics are avoided: a schedule length mismatch with the
+/// round list is an error, not a panic.
+pub fn verify_sched(
+    claimed_sum: F256,
+    round_polys: &[Vec<F256>],
+    rdegs: &[usize],
+    rebuilt_final: F256,
+    ts: &mut impl ChallengeSource,
+    dom: u32,
+) -> Result<Vec<F256>, SumcheckError> {
+    if round_polys.len() != rdegs.len() {
+        return Err(SumcheckError::BadShape);
+    }
+    let mut v = SumcheckVerifier::new(claimed_sum, round_polys.len());
+    for (rp, &d) in round_polys.iter().zip(rdegs.iter()) {
+        v.round(ts, dom, rp, d)?;
+    }
+    v.final_check(rebuilt_final)?;
+    Ok(v.challenges)
+}
+
 /// Fused linear-time engine for the R1CS outer sum-check
 /// `sum_x eq(tau, x) * (Az(x)*Bz(x) + Cz(x))` (characteristic 2: the
 /// Spartan `Az*Bz - Cz` is `Az*Bz + Cz` here).
