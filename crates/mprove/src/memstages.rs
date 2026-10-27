@@ -4154,13 +4154,15 @@ mod shout_tests {
 
     /// [RS-3] The merged stage's per-round degree schedules (RS-0
     /// accounting), from the SAME single source the verifier enforces
-    /// (shout_sc_spec + sc_round_degs), at the ledger's envelope
+    /// (shout_sc_spec + sc_round_degs), at a pinned envelope
     /// lt=20, a_rom=15 (lw=8 via RomRow::width_bits(15)=244 -> 256),
-    /// pc_alloc_vars=4. Expected Sum d_r per SC in wire order
-    /// [merged H124 105, H3 48, H5 56, H6 46] = 255 — the merged SC
-    /// replaces H1 90 + H2 70 + H4 105 = 265 (the pre-merge wire's
-    /// as-measured schedule; the RS-0 SOUNDNESS note's "H1 105
-    /// unchanged" was a stale hand figure — H1's m-rounds sit at 2).
+    /// pc_alloc_vars=4, fetch_alloc_vars=5. Expected Sum d_r per SC in
+    /// wire order [merged H124 105, H3 48, H5 53, H6 46] = 252. The
+    /// merged SC replaces H1 90 + H2 70 + H4 105 = 265 (the pre-merge
+    /// wire's as-measured schedule; the RS-0 SOUNDNESS note's "H1 105
+    /// unchanged" was a stale hand figure — H1's m-rounds sit at 2, and
+    /// H5's top b-rounds sit at 1 whenever fetch_alloc_vars < lw: the
+    /// Fetch segment's alloc does not cover the padded gamma lane).
     #[test]
     fn shout_round_degree_schedules_pinned() {
         let lt = 20u32;
@@ -4176,10 +4178,18 @@ mod shout_tests {
             .collect();
         let mut sums = Vec::new();
         for i in 0..4 {
-            let (nv, kinds, tabs) = shout_sc_spec(i, &st, 4, 5, pc_code, fetch_code, &gam, &mut ts);
+            let (nv, kinds, tabs) =
+                shout_sc_spec(i, &st, 4, 5, pc_code, fetch_code, &gam, &mut ts);
             let rd = sc_round_degs(&kinds, nv, nv, &tabs);
             sums.push(rd.iter().sum::<usize>());
         }
+        assert_eq!(
+            sums,
+            vec![105, 48, 53, 46],
+            "shout Sum d_r schedules at lt=20,a_rom=15,pcav=4,fav=5 (merged H124, H3, H5, H6 wire order)"
+        );
+        assert_eq!(sums.iter().sum::<usize>(), 252);
+    }
         assert_eq!(
             sums,
             vec![105, 48, 56, 46],
