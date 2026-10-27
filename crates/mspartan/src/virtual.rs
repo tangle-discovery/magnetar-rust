@@ -8,8 +8,8 @@ use crate::zbits::{fold_segment_w, materialize_z_rows, WitnessBits};
 use crate::{dom, ChallengeSource, ScBridge, SegmentLayout, SpartanError, VirtualClaim};
 use mfield::tower256::F256;
 use mfield::K;
-use msumcheck::{R1csEqCheck, SumcheckBuilder, SumcheckVerifier};
 use mpoly::{embed_table, eq_points256, eq_table256, fold_table256};
+use msumcheck::{R1csEqCheck, SumcheckBuilder, SumcheckVerifier};
 
 /// The two relations. Bin = F2-coefficient relation over witness bits;
 /// fld = K-coefficient relation (packing rows).
@@ -91,6 +91,18 @@ impl<'a> Eng<'a> {
         match self {
             Eng::Dense(e) => e.round_polynomial(),
             Eng::Sparse(e) => e.round_polynomial(),
+        }
+    }
+    /// [attack-sumcheck W2] lockstep round for the two outer engines: when
+    /// both are sparse, ONE fused pass computes both round polynomials
+    /// (shared per-pair z materialization + single-pass u0/u1 level-0
+    /// walks — bit-identical values, pinned by sparse_outer_fused_matches_
+    /// separate); otherwise falls back to the separate rounds.
+    fn round_polynomial_pair(&mut self, other: &mut Eng<'a>) -> (Vec<F256>, Vec<F256>) {
+        if let (Eng::Sparse(a), Eng::Sparse(b)) = (&mut *self, &mut *other) {
+            a.round_polynomial_pair(b)
+        } else {
+            (self.round_polynomial(), other.round_polynomial())
         }
     }
     fn bind(&mut self, c: F256) {
@@ -190,8 +202,13 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let mut rinst: Vec<F256> = Vec::with_capacity(s);
     let mut rrow: [Vec<F256>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
     for i in 0..n {
-        let p0 = engines[0].round_polynomial();
-        let p1 = engines[1].round_polynomial();
+        // [attack-sumcheck W2] fused lockstep round: both engines' instance
+        // phases share the z materialization; row rounds and mixed/dense
+        // shapes fall back inside round_polynomial_pair.
+        let (p0, p1) = {
+            let (e0, e1) = engines.split_at_mut(1);
+            e0[0].round_polynomial_pair(&mut e1[0])
+        };
         outer[0].push(p0.clone());
         outer[1].push(p1.clone());
         if i < s {
@@ -214,10 +231,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     crate::vs_tmark("vs:outer");
     let f0 = engines[0].finish();
     let f1 = engines[1].finish();
-    let v = [
-        [f0[0], f0[1], f0[2]],
-        [f1[0], f1[1], f1[2]],
-    ];
+    let v = [[f0[0], f0[1], f0[2]], [f1[0], f1[1], f1[2]]];
     // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
     let mut alpha = [[F256::ZERO; 3]; 2];
     for t in 0..2 {
@@ -262,7 +276,9 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
             .flat_map(|t| {
                 let rel = dual.rel(*t);
                 let rr = &rrow[*t as usize];
-                MATS.iter().map(move |&which| rel.base.eval_row_fold(which, rr)).collect::<Vec<_>>()
+                MATS.iter()
+                    .map(move |&which| rel.base.eval_row_fold(which, rr))
+                    .collect::<Vec<_>>()
             })
             .collect();
         let alphas: [F256; 6] = {
@@ -301,11 +317,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     }
     // w part of z_fold (the eq(rinst)-fold of the witness bits) — take it
     // before z_fold moves into the inner engine (it is the vW claim input).
-    let w_fold: Vec<F256> = (0..dual.bin.base.w_vars)
-        .map(|j| z_fold[2 * j])
-        .collect();
-    let mut eng = SumcheckBuilder::new256(vec![vec![m_batch, z_fold]])
-        .with_threads(threads);
+    let w_fold: Vec<F256> = (0..dual.bin.base.w_vars).map(|j| z_fold[2 * j]).collect();
+    let mut eng = SumcheckBuilder::new256(vec![vec![m_batch, z_fold]]).with_threads(threads);
     crate::vs_tmark("vs:minner_prep");
     debug_assert_eq!(eng.total(), vstar);
     let mut inner = Vec::with_capacity(log_m);
@@ -524,8 +537,8 @@ mod tests {
     use crate::r1cs::{R1cs, SparseMat};
     use crate::XorShift;
     use crate::{PolyId, Segment};
-    use mfield::K as F;
     use mfield::tower256::F256;
+    use mfield::K as F;
     use mpoly::mle_eval256;
 
     fn rand_k(rng: &mut XorShift) -> F {
@@ -850,8 +863,8 @@ mod prop_tests {
     use super::*;
     use crate::XorShift;
     use crate::{PolyId, Segment};
-    use mfield::K as F;
     use mfield::tower256::F256;
+    use mfield::K as F;
     use mpoly::mle_eval256;
 
     /// Property: random single-value tampering anywhere in a Virtual Spartan

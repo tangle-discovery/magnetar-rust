@@ -142,7 +142,11 @@ impl<T: Update + FixedOutput + MacMarker> Mac for T {
             return Err(MacError);
         }
         let choice = self.finalize_fixed().as_slice().ct_eq(tag);
-        if choice.into() { Ok(()) } else { Err(MacError) }
+        if choice.into() {
+            Ok(())
+        } else {
+            Err(MacError)
+        }
     }
 
     #[inline]
@@ -155,7 +159,11 @@ impl<T: Update + FixedOutput + MacMarker> Mac for T {
             return Err(MacError);
         }
         let choice = self.finalize_fixed_reset().as_slice().ct_eq(tag);
-        if choice.into() { Ok(()) } else { Err(MacError) }
+        if choice.into() {
+            Ok(())
+        } else {
+            Err(MacError)
+        }
     }
 
     fn verify_truncated_left(self, tag: &[u8]) -> Result<(), MacError> {
@@ -165,7 +173,11 @@ impl<T: Update + FixedOutput + MacMarker> Mac for T {
         }
         let choice = self.finalize_fixed()[..n].ct_eq(tag);
 
-        if choice.into() { Ok(()) } else { Err(MacError) }
+        if choice.into() {
+            Ok(())
+        } else {
+            Err(MacError)
+        }
     }
 
     fn verify_truncated_right(self, tag: &[u8]) -> Result<(), MacError> {
@@ -176,7 +188,11 @@ impl<T: Update + FixedOutput + MacMarker> Mac for T {
         let m = Self::OutputSize::USIZE - n;
         let choice = self.finalize_fixed()[m..].ct_eq(tag);
 
-        if choice.into() { Ok(()) } else { Err(MacError) }
+        if choice.into() {
+            Ok(())
+        } else {
+            Err(MacError)
+        }
     }
 }
 

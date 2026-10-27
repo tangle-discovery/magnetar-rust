@@ -44,17 +44,26 @@ fn main() {
         mfield::clmul_available()
     );
     let mut sink = 0u128;
-    let d_fast = bench("mul (dispatched arch path)", n, |i| {
-        black_box(black_box(a[i]).mul(black_box(b[i]))).0
-    }, &mut sink);
-    let d_portable = bench("mul_portable (fallback)", n, |i| {
-        mfield::mul_portable(black_box(a[i].0), black_box(b[i].0))
-    }, &mut sink);
+    let d_fast = bench(
+        "mul (dispatched arch path)",
+        n,
+        |i| black_box(black_box(a[i]).mul(black_box(b[i]))).0,
+        &mut sink,
+    );
+    let d_portable = bench(
+        "mul_portable (fallback)",
+        n,
+        |i| mfield::mul_portable(black_box(a[i].0), black_box(b[i].0)),
+        &mut sink,
+    );
     // The full K-mul fallback also pays the reduction, so compare the
     // complete portable primitive against the complete dispatched one.
-    let d_portable_k = bench("mul portable + reduce (=K fallback)", n, |i| {
-        K(mfield::mul_portable(black_box(a[i].0), black_box(b[i].0))).0
-    }, &mut sink);
+    let d_portable_k = bench(
+        "mul portable + reduce (=K fallback)",
+        n,
+        |i| K(mfield::mul_portable(black_box(a[i].0), black_box(b[i].0))).0,
+        &mut sink,
+    );
     println!(
         "ratio portable/dispatched: {:.2}x (full-primitive) / {:.2}x (wide-mul only)",
         d_portable_k / d_fast,

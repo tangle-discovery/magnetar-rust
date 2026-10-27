@@ -43,12 +43,24 @@ fn synth_twist_trace(a: usize, n: usize, p: usize, seed: u64, m0: Vec<u64>) -> T
     let mut r = Rng::new(seed);
     assert_eq!(m0.len(), 1usize << a);
     let read_addrs: Vec<Vec<usize>> = (0..p)
-        .map(|_| (0..(1usize << n)).map(|_| (r.next() as usize) % (1usize << a)).collect())
+        .map(|_| {
+            (0..(1usize << n))
+                .map(|_| (r.next() as usize) % (1usize << a))
+                .collect()
+        })
         .collect();
-    let write_addrs: Vec<usize> =
-        (0..(1usize << n)).map(|_| (r.next() as usize) % (1usize << a)).collect();
+    let write_addrs: Vec<usize> = (0..(1usize << n))
+        .map(|_| (r.next() as usize) % (1usize << a))
+        .collect();
     let incs: Vec<u64> = (0..(1usize << n)).map(|_| r.next()).collect();
-    TwistTrace { n, a, read_addrs, write_addrs, incs, m0 }
+    TwistTrace {
+        n,
+        a,
+        read_addrs,
+        write_addrs,
+        incs,
+        m0,
+    }
 }
 
 fn synth_tape(n: usize, a: usize, seed: u64) -> TapeTrace {
@@ -56,13 +68,22 @@ fn synth_tape(n: usize, a: usize, seed: u64) -> TapeTrace {
     let mut emissions = Vec::new();
     for _ in 0..(1usize << n) {
         let valid = r.next() % 4 != 0;
-        let len = if valid { 1 + (r.next() as usize) % 8 } else { 0 };
+        let len = if valid {
+            1 + (r.next() as usize) % 8
+        } else {
+            0
+        };
         let off = (r.next() as usize) % 8;
         let mut bytes = [0u8; 8];
         for b in bytes.iter_mut() {
             *b = (r.next() % 256) as u8;
         }
-        emissions.push(TapeEmission { bytes, off, len, valid });
+        emissions.push(TapeEmission {
+            bytes,
+            off,
+            len,
+            valid,
+        });
     }
     let mut pos = 0usize;
     for e in emissions.iter_mut() {
@@ -114,7 +135,12 @@ fn synth_shift(n: usize, seed: u64) -> router::ShiftRouterWitness {
 /// A RAM trace and a store witness that AGREE on every cycle's increment:
 /// the trace's incs ARE the routed sub-word stores (store_inc), so the fresh
 /// inc.ram claim equals the router's sum-check claim.
-fn ram_trace_with_store(n: usize, a: usize, seed: u64, words: &[u64]) -> (TwistTrace, StoreRouterWitness) {
+fn ram_trace_with_store(
+    n: usize,
+    a: usize,
+    seed: u64,
+    words: &[u64],
+) -> (TwistTrace, StoreRouterWitness) {
     let mut r = Rng::new(seed);
     let mut old = Vec::new();
     let mut src = Vec::new();
@@ -130,30 +156,56 @@ fn ram_trace_with_store(n: usize, a: usize, seed: u64, words: &[u64]) -> (TwistT
             old: vec![o],
             src: vec![s],
             width: vec![w],
-            lowbits: vec![[(off & 1) as u8, ((off >> 1) & 1) as u8, ((off >> 2) & 1) as u8]],
+            lowbits: vec![[
+                (off & 1) as u8,
+                ((off >> 1) & 1) as u8,
+                ((off >> 2) & 1) as u8,
+            ]],
         };
         incs.push(router::store_inc(&wit1, 0));
         old.push(o);
         src.push(s);
         width.push(w);
-        lowbits.push([(off & 1) as u8, ((off >> 1) & 1) as u8, ((off >> 2) & 1) as u8]);
+        lowbits.push([
+            (off & 1) as u8,
+            ((off >> 1) & 1) as u8,
+            ((off >> 2) & 1) as u8,
+        ]);
     }
-    let write_addrs: Vec<usize> =
-        (0..(1usize << n)).map(|_| (r.next() as usize) % (1usize << a)).collect();
-    let read_addrs: Vec<Vec<usize>> = vec![
-        (0..(1usize << n)).map(|_| (r.next() as usize) % (1usize << a)).collect(),
-    ];
+    let write_addrs: Vec<usize> = (0..(1usize << n))
+        .map(|_| (r.next() as usize) % (1usize << a))
+        .collect();
+    let read_addrs: Vec<Vec<usize>> = vec![(0..(1usize << n))
+        .map(|_| (r.next() as usize) % (1usize << a))
+        .collect()];
     let mut m0 = vec![0u64; 1usize << a];
     for (k, &wd) in words.iter().enumerate() {
         m0[k] = wd;
     }
-    let trace = TwistTrace { n, a, read_addrs, write_addrs, incs, m0 };
-    (trace, StoreRouterWitness { old, src, width, lowbits })
+    let trace = TwistTrace {
+        n,
+        a,
+        read_addrs,
+        write_addrs,
+        incs,
+        m0,
+    };
+    (
+        trace,
+        StoreRouterWitness {
+            old,
+            src,
+            width,
+            lowbits,
+        },
+    )
 }
 
 fn synth_rom(a: usize, c: usize, seed: u64) -> Vec<Vec<K>> {
     let mut r = Rng::new(seed);
-    (0..c).map(|_| (0..(1usize << a)).map(|_| r.ek()).collect()).collect()
+    (0..c)
+        .map(|_| (0..(1usize << a)).map(|_| r.ek()).collect())
+        .collect()
 }
 
 fn pc_components(addrs: &[usize], a: usize, n: usize) -> Vec<Component> {
@@ -210,14 +262,20 @@ fn driver_equivalence_with_mmem_engine() {
         products: vec![
             Product {
                 factors: vec![
-                    Factor::Eq { tau: tau.clone(), first_var: 0 },
+                    Factor::Eq {
+                        tau: tau.clone(),
+                        first_var: 0,
+                    },
                     Factor::Table(TableFactor::span(0, 0, m, a.clone())),
                     Factor::Table(TableFactor::span(1, 0, m, b.clone())),
                 ],
             },
             Product {
                 factors: vec![
-                    Factor::Eq { tau: tau.clone(), first_var: 0 },
+                    Factor::Eq {
+                        tau: tau.clone(),
+                        first_var: 0,
+                    },
                     Factor::Table(TableFactor::span(2, 0, m, c.clone())),
                 ],
             },
@@ -226,18 +284,26 @@ fn driver_equivalence_with_mmem_engine() {
     let mut tr = Transcript::new(TS);
     let mine = sc_prove_bound(&mut tr, dom::TWIST, &inst);
     // replay the SAME challenges into mmem's engine: identical proof bytes.
-    let mut rep = Replay { chals: mine.rho.clone(), i: 0 };
+    let mut rep = Replay {
+        chals: mine.rho.clone(),
+        i: 0,
+    };
     let (theirs, rho2) = mmem_prove(&inst, &mut rep);
     assert_eq!(rho2, mine.rho);
     for (x, y) in mine.sc.rounds.iter().zip(theirs.rounds.iter()) {
         assert_eq!(x.0, y.0, "round messages differ from mmem engine");
     }
     for (x, y) in mine.sc.claims.iter().zip(theirs.claims.iter()) {
-        assert_eq!((x.id, x.value), (y.id, y.value), "claims differ from mmem engine");
+        assert_eq!(
+            (x.id, x.value),
+            (y.id, y.value),
+            "claims differ from mmem engine"
+        );
     }
     // my bound verifier accepts the mmem-engine proof too (same transcript).
     let mut tv = Transcript::new(TS);
-    let rho_v = sc_verify_bound(&mut tv, dom::TWIST, &inst, &theirs).expect("engine proof verifies");
+    let rho_v =
+        sc_verify_bound(&mut tv, dom::TWIST, &inst, &theirs).expect("engine proof verifies");
     assert_eq!(rho_v, rho2);
     // tamper: every round coefficient and claim rejects.
     for rr in 0..theirs.rounds.len() {
@@ -263,7 +329,13 @@ fn twist_regs_roundtrip_and_full_tamper() {
     let mut m0 = vec![0u64; 1usize << a];
     m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
     let trace = synth_twist_trace(a, n, p, 42, m0);
-    let params = TwistMemParams { a, d, n, p, m0: M0Kind::Regs };
+    let params = TwistMemParams {
+        a,
+        d,
+        n,
+        p,
+        m0: M0Kind::Regs,
+    };
     let mut ctx = StageCtx::new();
     let mut tr = Transcript::new(TS);
     let proof = twist_mem_prove(&mut tr, &trace, &params, &[], &mut ctx, Stage::TwistRegs);
@@ -296,10 +368,22 @@ fn twist_regs_roundtrip_and_full_tamper() {
 fn twist_ram_roundtrip_and_tamper() {
     let (a, d, n, p) = (6usize, 2usize, 3usize, 1usize);
     // initial RAM = 16 committed words, zero tail to 2^a cells (zero-tail M̂0)
-    let words: Vec<u64> = (0..16u64).map(|i| i.wrapping_mul(0x0102_0304_0506_0708)).collect();
-    let m0: Vec<u64> = words.iter().copied().chain(std::iter::repeat(0).take((1usize << a) - 16)).collect();
+    let words: Vec<u64> = (0..16u64)
+        .map(|i| i.wrapping_mul(0x0102_0304_0506_0708))
+        .collect();
+    let m0: Vec<u64> = words
+        .iter()
+        .copied()
+        .chain(std::iter::repeat(0).take((1usize << a) - 16))
+        .collect();
     let trace = synth_twist_trace(a, n, p, 4242, m0);
-    let params = TwistMemParams { a, d, n, p, m0: M0Kind::Ram { log_words: 4 } };
+    let params = TwistMemParams {
+        a,
+        d,
+        n,
+        p,
+        m0: M0Kind::Ram { log_words: 4 },
+    };
     let mut ctx = StageCtx::new();
     let mut tr = Transcript::new(TS);
     let proof = twist_mem_prove(&mut tr, &trace, &params, &words, &mut ctx, Stage::TwistRam);
@@ -325,9 +409,17 @@ fn twist_ram_roundtrip_and_tamper() {
 #[test]
 fn router_store_consumes_fresh_claim_and_tamper() {
     let (a, d, n, p) = (6usize, 2usize, 3usize, 1usize);
-    let words: Vec<u64> = (0..16u64).map(|i| i.wrapping_mul(0x0708_0506_0304_0201)).collect();
+    let words: Vec<u64> = (0..16u64)
+        .map(|i| i.wrapping_mul(0x0708_0506_0304_0201))
+        .collect();
     let (trace, wit) = ram_trace_with_store(n, a, 777, &words);
-    let params = TwistMemParams { a, d, n, p, m0: M0Kind::Ram { log_words: 4 } };
+    let params = TwistMemParams {
+        a,
+        d,
+        n,
+        p,
+        m0: M0Kind::Ram { log_words: 4 },
+    };
     let mut ctx = StageCtx::new();
     let mut trp = Transcript::new(TS);
     let ram = twist_mem_prove(&mut trp, &trace, &params, &words, &mut ctx, Stage::TwistRam);
@@ -339,20 +431,25 @@ fn router_store_consumes_fresh_claim_and_tamper() {
     // store stage: claim derived from the RAM fresh bits (verifier-side).
     let wts = mmem::twist::word_weights(&fr_o);
     let (_, bits) = ram.fresh.as_ref().unwrap();
-    let fresh_claim: K =
-        (0..64).fold(0, |acc, o| add(acc, mul(wts[o], bits[o])));
+    let fresh_claim: K = (0..64).fold(0, |acc, o| add(acc, mul(wts[o], bits[o])));
     // two lockstep transcripts: prove chain and verify chain.
     let mut tr2 = Transcript::new(TS);
     let mut ctx2 = StageCtx::new();
-    let ram2 = twist_mem_prove(&mut tr2, &trace, &params, &words, &mut ctx2, Stage::TwistRam);
+    let ram2 = twist_mem_prove(
+        &mut tr2,
+        &trace,
+        &params,
+        &words,
+        &mut ctx2,
+        Stage::TwistRam,
+    );
     let (fr_o2, fr_j2) = ram2.fresh_pts.clone().unwrap();
     let proof2 = router_store_prove(&mut tr2, &wit, &fr_o2, &fr_j2, n, &mut ctx2);
     let ctx_pre = ctx2.fork(); // pre-verify state for tamper attempts
     let mut tv2 = Transcript::new(TS);
-    let (fr_o3, fr_j3) =
-        twist_mem_verify(&mut tv2, &params, &ram2, &mut ctx2, Stage::TwistRam)
-            .expect("ram verifies")
-            .unwrap();
+    let (fr_o3, fr_j3) = twist_mem_verify(&mut tv2, &params, &ram2, &mut ctx2, Stage::TwistRam)
+        .expect("ram verifies")
+        .unwrap();
     assert_eq!(fr_o2.clone(), fr_o3);
     assert_eq!(fr_j2.clone(), fr_j3);
     router_store_verify(&mut tv2, &fr_o3, &fr_j3, n, fresh_claim, &proof2, &mut ctx2)
@@ -374,7 +471,16 @@ fn router_store_consumes_fresh_claim_and_tamper() {
     let mut tv = Transcript::new(TS);
     let mut c2 = ctx_pre.fork();
     twist_mem_verify(&mut tv, &params, &ram2, &mut c2, Stage::TwistRam).unwrap();
-    assert!(router_store_verify(&mut tv, &fr_o3, &fr_j3, n, add(fresh_claim, 1), &proof2, &mut c2).is_err());
+    assert!(router_store_verify(
+        &mut tv,
+        &fr_o3,
+        &fr_j3,
+        n,
+        add(fresh_claim, 1),
+        &proof2,
+        &mut c2
+    )
+    .is_err());
 }
 
 // ─── twist tape ──────────────────────────────────────────────────────────────
@@ -439,7 +545,8 @@ fn twist_state_bindings_and_tamper() {
     let mut tv = Transcript::new(TS);
     assert!(twist_state_verify(&mut tv, n, wit.m0, cycles, &bad, &mut ctx.fork()).is_err());
     let mut bad2 = proof.clone();
-    bad2.final_state = (bad2.final_state & !(((1u64 << STATE_RETIRED_BITS) - 1) << STATE_RETIRED_SHIFT))
+    bad2.final_state = (bad2.final_state
+        & !(((1u64 << STATE_RETIRED_BITS) - 1) << STATE_RETIRED_SHIFT))
         | (300 << STATE_RETIRED_SHIFT);
     let mut tv = Transcript::new(TS);
     assert!(twist_state_verify(&mut tv, n, wit.m0, 128, &bad2, &mut ctx.fork()).is_err());
@@ -476,7 +583,9 @@ fn shout_roundtrip_and_tamper() {
     let (a, d, n, c) = (5usize, 1usize, 3usize, 3usize);
     let rom = synth_rom(a, c, 31);
     let mut r = Rng::new(77);
-    let addrs: Vec<usize> = (0..(1usize << n)).map(|_| (r.next() as usize) % (1usize << a)).collect();
+    let addrs: Vec<usize> = (0..(1usize << n))
+        .map(|_| (r.next() as usize) % (1usize << a))
+        .collect();
     let comps = pc_components(&addrs, a, n);
     let mut ctx = StageCtx::new();
     let mut tr = Transcript::new(TS);
@@ -565,14 +674,31 @@ fn mosaic_standalone_roundtrip_and_tamper() {
         for b in 0..2 {
             pt.push(((h >> b) & 1) as u128);
         }
-        ctx.record(mpoly::PolyId::Rom(h as u32), &pt, val, Stage::Shout, Stage::Mosaic);
+        ctx.record(
+            mpoly::PolyId::Rom(h as u32),
+            &pt,
+            val,
+            Stage::Shout,
+            Stage::Mosaic,
+        );
     }
     // RAM0 claim.
-    let words: Vec<u64> = (0..16u64).map(|i| i.wrapping_mul(0x1122_3344_5566_7788)).collect();
+    let words: Vec<u64> = (0..16u64)
+        .map(|i| i.wrapping_mul(0x1122_3344_5566_7788))
+        .collect();
 
     let r_low: Vec<K> = (0..4).map(|_| r.ek()).collect();
-    let iota = eval_mle(&words.iter().map(|&v| v as u128).collect::<Vec<_>>(), &r_low);
-    ctx.record(mpoly::PolyId::Ram0, &r_low, iota, Stage::TwistRam, Stage::Mosaic);
+    let iota = eval_mle(
+        &words.iter().map(|&v| v as u128).collect::<Vec<_>>(),
+        &r_low,
+    );
+    ctx.record(
+        mpoly::PolyId::Ram0,
+        &r_low,
+        iota,
+        Stage::TwistRam,
+        Stage::Mosaic,
+    );
 
     // commitments (preprocess stand-in)
     let rom_params = toy_commit_params(rom_concat.len());
@@ -596,7 +722,10 @@ fn mosaic_standalone_roundtrip_and_tamper() {
         rom_log_len: 7,
         ram0_log_len: 6,
     };
-    let tables = MosaicProverTables { rom: rom_concat, ram0: ram0_tab };
+    let tables = MosaicProverTables {
+        rom: rom_concat,
+        ram0: ram0_tab,
+    };
 
     let mut tr = Transcript::new(TS);
     let (proof, cm_g) = mosaic_stage_prove(&mut tr, &mut ctx, &public, &tables);
@@ -657,7 +786,9 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let mut regs_m0 = vec![0u64; 1usize << ar];
     regs_m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
     let regs = synth_twist_trace(ar, n, 2, seed, regs_m0);
-    let words: Vec<u64> = (0..16u64).map(|i| i.wrapping_mul(0x0103_0507_090B_0D0F)).collect();
+    let words: Vec<u64> = (0..16u64)
+        .map(|i| i.wrapping_mul(0x0103_0507_090B_0D0F))
+        .collect();
     let (ram, store_wit) = ram_trace_with_store(n, ar, seed + 1, &words);
     let tp = synth_tape(n, ar, seed + 2);
     let output = tp.output_bytes();
@@ -666,7 +797,9 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let (sa, sc, sn) = (5usize, 3usize, 3usize);
     let rom = synth_rom(sa, sc, seed + 5);
     let mut r = Rng::new(seed + 6);
-    let addrs: Vec<usize> = (0..(1usize << sn)).map(|_| (r.next() as usize) % (1usize << sa)).collect();
+    let addrs: Vec<usize> = (0..(1usize << sn))
+        .map(|_| (r.next() as usize) % (1usize << sa))
+        .collect();
     let comps = pc_components(&addrs, sa, sn);
 
     let order: Vec<Stage> = vec![
@@ -696,8 +829,34 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let (cm_rom, _) = mpcs::commit::commit(&rom_concat, &rom_params);
     let mut tr = Transcript::new(TS);
     let mut ctx = StageCtx::new();
-    let regs_p = twist_mem_prove(&mut tr, &regs, &TwistMemParams { a: ar, d, n, p: 2, m0: M0Kind::Regs }, &[], &mut ctx, Stage::TwistRegs);
-    let ram_p = twist_mem_prove(&mut tr, &ram, &TwistMemParams { a: ar, d, n, p: 1, m0: M0Kind::Ram { log_words: 4 } }, &words, &mut ctx, Stage::TwistRam);
+    let regs_p = twist_mem_prove(
+        &mut tr,
+        &regs,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 2,
+            m0: M0Kind::Regs,
+        },
+        &[],
+        &mut ctx,
+        Stage::TwistRegs,
+    );
+    let ram_p = twist_mem_prove(
+        &mut tr,
+        &ram,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 1,
+            m0: M0Kind::Ram { log_words: 4 },
+        },
+        &words,
+        &mut ctx,
+        Stage::TwistRam,
+    );
     // RAM0 commitment = the r_o-compressed table committed inside the stage
     let ram0_tab: Vec<FK> = ram_p.ram0_table.clone().expect("ram0 table");
     assert_eq!(ram_p.ram0_cm.is_some(), true);
@@ -712,7 +871,10 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
         rom_log_len: 7,
         ram0_log_len: 6,
     };
-    let tables = MosaicProverTables { rom: rom_concat, ram0: ram0_tab };
+    let tables = MosaicProverTables {
+        rom: rom_concat,
+        ram0: ram0_tab,
+    };
     let _ = &public;
     let tape_p = twist_tape_prove(&mut tr, &tp, d, &mut ctx);
     let state_p = twist_state_prove(&mut tr, &st, &mut ctx);
@@ -744,14 +906,36 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
 
     // verifier side: same transcript, one ledger, every claim discharged.
     let mut tv = Transcript::new(TS);
-    assert!(
-        twist_mem_verify(&mut tv, &TwistMemParams { a: ar, d, n, p: 2, m0: M0Kind::Regs }, &regs_p, &mut ctx, Stage::TwistRegs)
-            .expect("v-regs")
-            .is_none()
-    );
-    let (fr_o2, fr_j2) = twist_mem_verify(&mut tv, &TwistMemParams { a: ar, d, n, p: 1, m0: M0Kind::Ram { log_words: 4 } }, &ram_p, &mut ctx, Stage::TwistRam)
-        .expect("v-ram")
-        .expect("fresh");
+    assert!(twist_mem_verify(
+        &mut tv,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 2,
+            m0: M0Kind::Regs
+        },
+        &regs_p,
+        &mut ctx,
+        Stage::TwistRegs
+    )
+    .expect("v-regs")
+    .is_none());
+    let (fr_o2, fr_j2) = twist_mem_verify(
+        &mut tv,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 1,
+            m0: M0Kind::Ram { log_words: 4 },
+        },
+        &ram_p,
+        &mut ctx,
+        Stage::TwistRam,
+    )
+    .expect("v-ram")
+    .expect("fresh");
     assert_eq!(fr_o.clone(), fr_o2);
     assert_eq!(fr_j.clone(), fr_j2);
     twist_tape_verify(&mut tv, (ar, d, n), &output, &tape_p, &mut ctx).expect("v-tape");
@@ -760,10 +944,14 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let wts = mmem::twist::word_weights(&fr_o2);
     let bits = ram_p.fresh.as_ref().unwrap().1.clone();
     let fresh_claim: K = (0..64).fold(0, |acc, o| add(acc, mul(wts[o], bits[o])));
-    router_store_verify(&mut tv, &fr_o2, &fr_j2, n, fresh_claim, &store_p, &mut ctx).expect("v-store");
+    router_store_verify(&mut tv, &fr_o2, &fr_j2, n, fresh_claim, &store_p, &mut ctx)
+        .expect("v-store");
     shout_stage_verify(&mut tv, sc, sa, 1, sn, &shout_p, &mut ctx).expect("v-shout");
     mosaic_stage_verify(&mut tv, &mosaic_p, cm_g, &public, &mut ctx).expect("v-mosaic");
-    assert!(ctx.ledger.replay_check().is_empty(), "ledger fully discharged");
+    assert!(
+        ctx.ledger.replay_check().is_empty(),
+        "ledger fully discharged"
+    );
     let final_chal = tv.challenge_field(dom::MOSAIC);
     (digests, counts, final_chal)
 }
@@ -791,7 +979,9 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
     let mut regs_m0 = vec![0u64; 1usize << ar];
     regs_m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
     let regs = synth_twist_trace(ar, n, 2, 11, regs_m0);
-    let words: Vec<u64> = (0..16u64).map(|i| i.wrapping_mul(0x0A0B_0C0D_0E0F_0102)).collect();
+    let words: Vec<u64> = (0..16u64)
+        .map(|i| i.wrapping_mul(0x0A0B_0C0D_0E0F_0102))
+        .collect();
     let (ram, store_wit) = ram_trace_with_store(n, ar, 12, &words);
     let tp = synth_tape(n, ar, 13);
     let output = tp.output_bytes();
@@ -799,13 +989,41 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
     let (sa, sc, sn) = (5usize, 3usize, 3usize);
     let rom = synth_rom(sa, sc, 15);
     let mut r = Rng::new(16);
-    let addrs: Vec<usize> = (0..(1usize << sn)).map(|_| (r.next() as usize) % (1usize << sa)).collect();
+    let addrs: Vec<usize> = (0..(1usize << sn))
+        .map(|_| (r.next() as usize) % (1usize << sa))
+        .collect();
     let comps = pc_components(&addrs, sa, sn);
 
     let mut tr = Transcript::new(TS);
     let mut ctx = StageCtx::new();
-    let regs_p = twist_mem_prove(&mut tr, &regs, &TwistMemParams { a: ar, d, n, p: 2, m0: M0Kind::Regs }, &[], &mut ctx, Stage::TwistRegs);
-    let ram_p = twist_mem_prove(&mut tr, &ram, &TwistMemParams { a: ar, d, n, p: 1, m0: M0Kind::Ram { log_words: 4 } }, &words, &mut ctx, Stage::TwistRam);
+    let regs_p = twist_mem_prove(
+        &mut tr,
+        &regs,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 2,
+            m0: M0Kind::Regs,
+        },
+        &[],
+        &mut ctx,
+        Stage::TwistRegs,
+    );
+    let ram_p = twist_mem_prove(
+        &mut tr,
+        &ram,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 1,
+            m0: M0Kind::Ram { log_words: 4 },
+        },
+        &words,
+        &mut ctx,
+        Stage::TwistRam,
+    );
     let tape_p = twist_tape_prove(&mut tr, &tp, d, &mut ctx);
     let state_p = twist_state_prove(&mut tr, &st, &mut ctx);
     let (fr_o, fr_j) = ram_p.fresh_pts.clone().unwrap();
@@ -836,23 +1054,71 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
     // deserialized proofs still verify on a fresh transcript
     let mut tv = Transcript::new(TS);
     let mut cv = StageCtx::new();
-    let regs_p = twist_mem_prove(&mut Transcript::new(TS), &regs, &TwistMemParams { a: ar, d, n, p: 2, m0: M0Kind::Regs }, &[], &mut cv, Stage::TwistRegs);
-    let ram_p = twist_mem_prove(&mut Transcript::new(TS), &ram, &TwistMemParams { a: ar, d, n, p: 1, m0: M0Kind::Ram { log_words: 4 } }, &words, &mut cv, Stage::TwistRam);
+    let regs_p = twist_mem_prove(
+        &mut Transcript::new(TS),
+        &regs,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 2,
+            m0: M0Kind::Regs,
+        },
+        &[],
+        &mut cv,
+        Stage::TwistRegs,
+    );
+    let ram_p = twist_mem_prove(
+        &mut Transcript::new(TS),
+        &ram,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 1,
+            m0: M0Kind::Ram { log_words: 4 },
+        },
+        &words,
+        &mut cv,
+        Stage::TwistRam,
+    );
     let mut tp_tr = Transcript::new(TS);
     let tape_p = twist_tape_prove(&mut tp_tr, &tp, d, &mut cv);
     let state_p = twist_state_prove(&mut Transcript::new(TS), &st, &mut cv);
-    let store_p = router_store_prove(&mut Transcript::new(TS), &store_wit, &fr_o, &fr_j, n, &mut cv);
+    let store_p = router_store_prove(
+        &mut Transcript::new(TS),
+        &store_wit,
+        &fr_o,
+        &fr_j,
+        n,
+        &mut cv,
+    );
     let shout_p = shout_stage_prove(&mut Transcript::new(TS), &rom, &comps, sn, 2, &mut cv);
     let _ = (regs_p, ram_p, tape_p, state_p, store_p, shout_p);
     let mut tv = Transcript::new(TS);
-    assert!(twist_mem_verify(&mut tv, &TwistMemParams { a: ar, d, n, p: 2, m0: M0Kind::Regs }, &regs2, &mut ctx, Stage::TwistRegs).is_ok());
+    assert!(twist_mem_verify(
+        &mut tv,
+        &TwistMemParams {
+            a: ar,
+            d,
+            n,
+            p: 2,
+            m0: M0Kind::Regs
+        },
+        &regs2,
+        &mut ctx,
+        Stage::TwistRegs
+    )
+    .is_ok());
 
     // any flipped SERIALIZED byte either fails to parse or re-serializes to
     // DIFFERENT bytes (canonical round-trip: honest parse reproduces the
     // input exactly, so a tampered parse carries the tamper forward).
-    let cases: Vec<(&str, &Vec<u8>, std::rc::Rc<dyn Fn(&[u8]) -> bool>)> = vec![
-        ("state", &b4, std::rc::Rc::new(|b| twist_state_from_bytes(b).map(|_| true).unwrap_or(true))),
-    ];
+    let cases: Vec<(&str, &Vec<u8>, std::rc::Rc<dyn Fn(&[u8]) -> bool>)> = vec![(
+        "state",
+        &b4,
+        std::rc::Rc::new(|b| twist_state_from_bytes(b).map(|_| true).unwrap_or(true)),
+    )];
     for (name, bytes, _parses) in cases {
         let stride = (bytes.len() / 24).max(1);
         for i in (0..bytes.len()).step_by(stride) {
@@ -866,7 +1132,13 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
         }
     }
     // parse-level rejections for the other payloads (framing integrity)
-    for (name, bytes) in [("regs", &b1), ("ram", &b2), ("tape", &b3), ("store", &b5), ("shout", &b6)] {
+    for (name, bytes) in [
+        ("regs", &b1),
+        ("ram", &b2),
+        ("tape", &b3),
+        ("store", &b5),
+        ("shout", &b6),
+    ] {
         let stride = (bytes.len() / 16).max(1);
         for i in (0..bytes.len()).step_by(stride) {
             let mut bad = bytes.clone();
@@ -881,10 +1153,18 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
             if ok {
                 // parsed: the tamper must survive into the re-encoding
                 let red = match name {
-                    "regs" => twist_mem_from_bytes(&bad).map(|p| twist_mem_to_bytes(&p)).unwrap(),
-                    "ram" => twist_mem_from_bytes(&bad).map(|p| twist_mem_to_bytes(&p)).unwrap(),
-                    "tape" => twist_tape_from_bytes(&bad).map(|p| twist_tape_to_bytes(&p)).unwrap(),
-                    "store" => router_store_from_bytes(&bad).map(|p| router_store_to_bytes(&p)).unwrap(),
+                    "regs" => twist_mem_from_bytes(&bad)
+                        .map(|p| twist_mem_to_bytes(&p))
+                        .unwrap(),
+                    "ram" => twist_mem_from_bytes(&bad)
+                        .map(|p| twist_mem_to_bytes(&p))
+                        .unwrap(),
+                    "tape" => twist_tape_from_bytes(&bad)
+                        .map(|p| twist_tape_to_bytes(&p))
+                        .unwrap(),
+                    "store" => router_store_from_bytes(&bad)
+                        .map(|p| router_store_to_bytes(&p))
+                        .unwrap(),
                     _ => shout_from_bytes(&bad).map(|p| shout_to_bytes(&p)).unwrap(),
                 };
                 assert_ne!(red, *bytes, "{name} byte {i} tamper silently accepted");

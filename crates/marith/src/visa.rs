@@ -93,9 +93,13 @@ pub mod ecall_kind {
 /// Relative offsets inside the fetch segment = the ROM row serialization of
 /// docs §2 (D4+D5): class[16] rd[6] rs1[6] rs2[6] imm[64] npc_nt[a] npc_t[a]
 /// hlo[16] hhi[16] width[2] op[4] cond[3] ldk[3] jalr_sub[2] retire[1]
-/// pc[32] is_block_head[1]; total width 178 + 2·a (sel_snap dropped in D4;
-/// the RSEL selector reads the tmp cell through the rs2 port; D5 adds the
-/// is_block_head MSB consumed by the memory lead's gated by-pc instance).
+/// pc[32] is_block_head[1] opoh[16] condoh[8] suboh[4] ldkoh[8]; total width
+/// 214 + 2·a (sel_snap dropped in D4; the RSEL selector reads the tmp cell
+/// through the rs2 port; D5 adds the is_block_head MSB consumed by the
+/// memory lead's gated by-pc instance; [DIET#2, s13-gen2 2026-10-27] the
+/// four pre-decoded one-hot fields ride the PUBLIC ROM row per paper
+/// SS5.4 l.1564-1567 — the s1 eq-decode trees and their witness columns
+/// die).
 #[derive(Clone, Copy, Debug)]
 pub struct FetchOfs {
     pub class: u32,
@@ -115,6 +119,12 @@ pub struct FetchOfs {
     pub retire: u32,
     pub pc: u32,
     pub is_block_head: u32,
+    /// [DIET#2] pre-decoded one-hots (exact functions of the serialized
+    /// op/cond/jalr_sub/ldk bits, gated by the row's own class lanes).
+    pub opoh: u32,
+    pub condoh: u32,
+    pub suboh: u32,
+    pub ldkoh: u32,
     pub width_total: u32,
 }
 
@@ -139,7 +149,11 @@ impl FetchOfs {
             retire: 144 + 2 * a,
             pc: 145 + 2 * a,
             is_block_head: 177 + 2 * a,
-            width_total: 178 + 2 * a,
+            opoh: 178 + 2 * a,
+            condoh: 194 + 2 * a,
+            suboh: 202 + 2 * a,
+            ldkoh: 206 + 2 * a,
+            width_total: 214 + 2 * a,
         }
     }
 }
@@ -151,117 +165,129 @@ impl FetchOfs {
 /// | A | 64 | adder A operand (rs1v, or pc for AUIPC rows) |
 /// | B | 64 | adder B operand (raw ⊕ neg, neg on sub-family/branch) |
 /// | RAW | 64 | raw second operand (imm if imm_form else rs2v) |
-/// | T1,T2 | 64×2 | s2 B-mux product temps |
-/// | D1 | 64 | s2 A-mux product temp (auipc) |
 /// | CIN | 1 | adder carry-in (= neg) |
 /// | CARRY | 64 | carries c_1..c_64 (COUT = bit 63) |
 /// | SUM | 64 | ripple sums (also load/store/jalr addr, link sums) |
 /// | M1 | 64 | A_i·B_i (maj product) |
 /// | MACT | 64 | c_i·(A_i⊕B_i) (maj product) |
 /// | ANDT | 64 | rs1v_i·RAW_i (and/or logic leaf) |
-/// | OPOH | 16 | one-hot decode of the 4-bit op field |
-/// | CONDOH | 8 | one-hot decode of the 3-bit cond field |
-/// | SUBOH | 4 | one-hot decode of the 2-bit jalr_sub field |
-/// | WEO | 4 | rd≠0 or-tree internals |
-/// | LDKOH | 8 | one-hot decode of the 3-bit ldk field |
-/// | LDSEL | 8 | load byte-select one-hot over addr[0..3) |
+/// | (opoh/condoh/suboh/ldkoh + trees) | (removed) | [DIET#2] the
+/// instruction-derived one-hot decodes are PRE-DECODED FIELDS of the public
+/// ROM row (fetch segment, Shout-authenticated); the s1 eq-decode trees and
+/// their witness columns are gone |
+/// | WEO | 4 | rd≠0 or-tree internals (rd is a ROM field but the eq0 tree
+/// stays a witness decode for now — the audit did not rank it) |
+/// | LDSEL | 8 | load byte-select one-hot over addr[0..3) (DATA-derived:
+/// eq3 of the SUM low bits — stays a witness decode) |
 /// | LSELB | 64 | selected load bytes (byte k at bits 8k) |
 /// | LDEXT | 64 | load result after width-truncate + extension |
 /// | EQ12 | 63 | eq(rs1v, rs2v) AND-tree (root = bit 62) |
 /// | EQ2Z | 63 | eq(rs2v, 0) AND-tree (root = bit 62) |
 /// | SGN,LT1,LT2 | 3 | signed-compare helpers |
 /// | SELS | 16 | out-mux selects (one per source, see s1.rs) |
-/// | TAKP | 8 | branch taken product temps |
 /// | EXIT93 | 1 | class[ECALL]·OH[EXIT]·EQ2Z-root |
 /// | HLATCH | 1 | (1⊕halted)·EXIT93 |
 /// | RSELB | 1 | RSEL selector bit b |
-/// | RSELT | 64 | RSEL packed select temp (s2): b·(rs1v ⊕ shift_out) |
+/// | RSELG | 1 | [DIET#1b] SELS[11]·RSELB — the guarded RSEL out-mux arm |
 /// | JPC | 32 | jalr COMMIT_SEL pc' bits (rs1v & !1, low a_rom) |
 /// | JPCA | 32 | jalr COMMIT_ADD pc' bits (SUM & !1, low a_rom) |
 /// | RCARRY | 32 | retired-increment carry chain |
-/// | WDEL | 32 | branch pc delta temp (s2): takenB·(npc_t ⊕ npc_nt) |
 /// | KINDZ | 56 | a7 high-zero tree (rs1v[7..64] all zero) |
 /// | KINDEQ | 28 | eq(low7 rs1v, k) trees for k ∈ {1,2,3,93}: 4×7 |
 /// | OFFZ | 63 | input-offset high-zero tree (rs2v[6..64] all zero) |
-/// | OFFOH | 64 | one-hot decode of rs2v low 6 bits (input read) |
+/// | OFFP/TAPEP/LDSELPT/LDPT/SELT | (removed) | [DIET#1] the one-hot×word
+/// select products are no longer witness columns; select-equality rows in
+/// s1/s2 bind the anchors (ECIN, TAPE.BYTES, LSELB, LDEXT, OUT) directly |
+/// | T1/T2/D1 | (removed) | [DIET#1b] the s2 B-/A-mux product temps are
+/// gone; bmux/amux select-equality rows bind RAW and A directly |
+/// | TAKP | (removed) | [DIET#1b] the branch-taken product temps are gone;
+/// taken.eq/taken.alu/taken.zero select-equality rows bind flags.TAKEN |
+/// | RSELT | (removed) | [DIET#1b] the RSEL packed select temp is gone;
+/// outmux.rsel0/1 + the RSELG gate bind OUT on RSEL rows |
+/// | WDEL | (removed) | [DIET#1b] the branch pc-delta temp is gone;
+/// pc.wdel0/1 fold the npc select into the state_out.pc bind |
+/// | WEFFP | (removed) | [DIET#1b] the ecall weff product temps are gone;
+/// weff.k1/k2/zero select-equality rows bind flags.WEFF |
 /// | ECIN | 64 | ecall kind-2 input-read result word |
 pub mod alu_bits {
     pub const A: u32 = 0; // 64
     pub const B: u32 = 64; // 64
     pub const RAW: u32 = 128; // 64
-    pub const T1: u32 = 192; // 64
-    pub const T2: u32 = 256; // 64
-    pub const D1: u32 = 320; // 64
-    pub const CIN: u32 = 384; // 1
-    pub const CARRY: u32 = 385; // 64: c_1..c_64, COUT = CARRY[63]
-    pub const SUM: u32 = 449; // 64
-    pub const M1: u32 = 513; // 64
-    pub const MACT: u32 = 577; // 64
-    pub const ANDT: u32 = 641; // 64
-    pub const OPOH_TREE: u32 = 705; // 48
-    pub const OPOH: u32 = 753; // 16
-    pub const CONDOH_TREE: u32 = 769; // 16
-    pub const CONDOH: u32 = 785; // 8
-    pub const SUBOH_TREE: u32 = 793; // 4
-    pub const SUBOH: u32 = 797; // 4
-    pub const WEO: u32 = 801; // 4 (rd≠0 or-tree; WE = WEO[3])
-    pub const RS2Z: u32 = 805; // 5 (6-bit rs2==0 tree; root = RS2Z[4])
-    pub const RS2ZG: u32 = 810; // 1 (RS2Z ∧ (ALU∨OPW))
-    pub const LDKOH_TREE: u32 = 811; // 16
-    pub const LDKOH: u32 = 827; // 8
-    pub const LDSEL_TREE: u32 = 835; // 16
-    pub const LDSEL: u32 = 851; // 8
-    pub const LSELB: u32 = 859; // 64
-    pub const LDEXT: u32 = 923; // 64
-    pub const EQ12: u32 = 987; // 63 (root = EQ12[62])
-    pub const EQ2Z: u32 = 1050; // 63 (root = EQ2Z[62])
-    pub const SGN: u32 = 1113; // 1
-    pub const LT1: u32 = 1114; // 1
-    pub const LT2: u32 = 1115; // 1
-    pub const SELS: u32 = 1116; // 16
-    pub const TAKP: u32 = 1132; // 8 (6 used)
-    pub const TAKJ: u32 = 1140; // 1
-    pub const TAKB: u32 = 1141; // 1
-    pub const EXIT93: u32 = 1142; // 1
-    pub const HLATCH: u32 = 1143; // 1
-    pub const RSELB: u32 = 1144; // 1
-    pub const RSELBT: u32 = 1145; // 6
-    pub const RSELT: u32 = 1151; // 64
-    pub const JSEL: u32 = 1215; // 1
-    pub const JSELA: u32 = 1216; // 1
-    pub const JPC: u32 = 1217; // 32
-    pub const JPCA: u32 = 1249; // 32
-    pub const RCARRY: u32 = 1281; // 32
-    pub const WDEL: u32 = 1313; // 32
-    pub const KINDZ: u32 = 1345; // 56
-    pub const KINDEQ: u32 = 1401; // 24 (4 kinds × 6; root_k = KINDEQ[6k+5])
-    pub const OFFZ: u32 = 1425; // 57
-    pub const OFFLO: u32 = 1482; // 1
-    pub const OH32_TREE: u32 = 1483; // 128
-    pub const OH32: u32 = 1611; // 32
-    pub const OHR: u32 = 1643; // 32
-    pub const OFFP: u32 = 1675; // 2048 (64 output bits × 32 products)
-    pub const ECIN: u32 = 3723; // 64
-    pub const EC_A1: u32 = 3787; // 64 (ecall a1 third port, pending rs3v)
-    pub const TAPEOH_TREE: u32 = 3851; // 24
-    pub const TAPEOH: u32 = 3875; // 8 (one-hot of LEN value 1..=8)
-    pub const TAPEP: u32 = 3883; // 64 (tape byte products)
-    pub const WEFFP: u32 = 3947; // 3
-    pub const LDSELPT: u32 = 3950; // 512 (64 bits × 8 byte-position products)
-    pub const LDWD: u32 = 4462; // 64 (the selected 8-byte window)
-    pub const LDPT: u32 = 4526; // 448 (64 bits × 7 kind products)
-    pub const SELT: u32 = 4974; // 1024 (16 out-mux packed select temps)
-    pub const OUT: u32 = 5998; // 64 (final out-mux output word)
-    pub const JSEQ: u32 = 6062; // 32 (sequential npc gated by ¬class[JALR])
-    pub const DTGT1: u32 = 6094; // 32 (pc+1 increment result, a_rom bits used)
-    pub const DTGT2: u32 = 6126; // 32 (dynamic JALR target micro-pc; Shout Q2 binds it)
-    pub const JPCM: u32 = 6158; // 32 ((JSEL∨JSELA)·DTGT2)
-    pub const PCINC: u32 = 6190; // 32 (pc+1 carries)
-    pub const JCOMP: u32 = 6222; // 1 (class[JALR]·SUBOH[COMPUTE])
-    pub const INC: u32 = 6223; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
-    pub const RETNE: u32 = 6255; // 1 ((1⊕class[JALR])·RETIRE)
-    pub const INCG: u32 = 6256; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    pub const WIDTH: u32 = 6257;
+    pub const CIN: u32 = 192; // 1
+    pub const CARRY: u32 = 193; // 64: c_1..c_64, COUT = CARRY[63]
+    pub const SUM: u32 = 257; // 64
+    pub const M1: u32 = 321; // 64
+    pub const MACT: u32 = 385; // 64
+    pub const ANDT: u32 = 449; // 64
+                               // [witness-diet DIET#2, s13-gen2 2026-10-27] OPOH_TREE (48), OPOH (16),
+                               // CONDOH_TREE (16), CONDOH (8), SUBOH_TREE (4), SUBOH (4), LDKOH_TREE
+                               // (16), LDKOH (8) = 120 bits are GONE: the instruction-derived one-hots
+                               // are pre-decoded fields of the PUBLIC ROM row (fetch columns
+                               // FetchOfs::opoh/condoh/suboh/ldkoh, Shout-authenticated vs cm_rom);
+                               // every s1/s2 consumer reads the fetch one-hots directly.
+    pub const WEO: u32 = 513; // 4 (rd≠0 or-tree; WE = WEO[3])
+    pub const RS2Z: u32 = 517; // 5 (6-bit rs2==0 tree; root = RS2Z[4])
+    pub const RS2ZG: u32 = 522; // 1 (RS2Z ∧ (ALU∨OPW))
+    pub const LDSEL_TREE: u32 = 523; // 16
+    pub const LDSEL: u32 = 539; // 8
+    pub const LSELB: u32 = 547; // 64
+    pub const LDEXT: u32 = 611; // 64
+    pub const EQ12: u32 = 675; // 63 (root = EQ12[62])
+    pub const EQ2Z: u32 = 738; // 63 (root = EQ2Z[62])
+    pub const SGN: u32 = 801; // 1
+    pub const LT1: u32 = 802; // 1
+    pub const LT2: u32 = 803; // 1
+    pub const SELS: u32 = 804; // 16
+    pub const TAKJ: u32 = 820; // 1
+    pub const TAKB: u32 = 821; // 1
+    pub const EXIT93: u32 = 822; // 1
+    pub const HLATCH: u32 = 823; // 1
+    pub const RSELB: u32 = 824; // 1
+    pub const RSELBT: u32 = 825; // 6
+    pub const RSELG: u32 = 831; // 1 (SELS[11]·RSELB — [DIET#1b] RSEL arm gate)
+    pub const JSEL: u32 = 832; // 1
+    pub const JSELA: u32 = 833; // 1
+    pub const JPC: u32 = 834; // 32
+    pub const JPCA: u32 = 866; // 32
+    pub const RCARRY: u32 = 898; // 32
+    pub const KINDZ: u32 = 930; // 56
+    pub const KINDEQ: u32 = 986; // 24 (4 kinds × 6; root_k = KINDEQ[6k+5])
+    pub const OFFZ: u32 = 1010; // 57
+    pub const OFFLO: u32 = 1067; // 1
+    pub const OH32_TREE: u32 = 1068; // 128
+    pub const OH32: u32 = 1196; // 32
+    pub const OHR: u32 = 1228; // 32
+                               // [witness-diet DIET#1, s13 2026-10-26] OFFP (2048), TAPEP (64),
+                               // LDSELPT (512), LDPT (448), SELT (1024) are GONE: the five one-hot
+                               // select-product families were replaced by select-equality constraints
+                               // (s1 load.window/kindext/ecall.window/ecall.zero/tape.byte/tape.zero,
+                               // s2 outmux.seleq/outmux.zero) that force the anchor (LSELB/LDEXT/ECIN/
+                               // TAPE.BYTES/OUT) to equal the selected source without materializing
+                               // the products as witness columns. 4,096 bits/row leave the committed G.
+                               //
+                               // [witness-diet DIET#1b, s13-gen2 2026-10-27] T1/T2/D1 (192), TAKP (8),
+                               // RSELT (64), WDEL (32), WEFFP (3) are GONE too (299 bits): the s2
+                               // bmux/amux/pc.wdel/rsel.select product rows and the s1 takp/weffp
+                               // products became select-equality rows on the surviving anchors
+                               // (RAW, A, state_out.pc, OUT, flags.TAKEN, flags.WEFF); the RSEL arm
+                               // needs its guarded conjunction SELS[11]·RSELB, kept as the ONE new
+                               // bit RSELG above (+1). Net: 298 bits/row leave the committed G.
+    pub const ECIN: u32 = 1260; // 64
+    pub const EC_A1: u32 = 1324; // 64 (ecall a1 third port, pending rs3v)
+    pub const TAPEOH_TREE: u32 = 1388; // 24
+    pub const TAPEOH: u32 = 1412; // 8 (one-hot of LEN value 1..=8)
+    pub const LDWD: u32 = 1420; // 64 (the selected 8-byte window)
+    pub const OUT: u32 = 1484; // 64 (final out-mux output word)
+    pub const JSEQ: u32 = 1548; // 32 (sequential npc gated by ¬class[JALR])
+    pub const DTGT1: u32 = 1580; // 32 (pc+1 increment result, a_rom bits used)
+    pub const DTGT2: u32 = 1612; // 32 (dynamic JALR target micro-pc; Shout Q2 binds it)
+    pub const JPCM: u32 = 1644; // 32 ((JSEL∨JSELA)·DTGT2)
+    pub const PCINC: u32 = 1676; // 32 (pc+1 carries)
+    pub const JCOMP: u32 = 1708; // 1 (class[JALR]·SUBOH[COMPUTE])
+    pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
+    pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
+    pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
+    pub const WIDTH: u32 = 1743;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -348,8 +374,12 @@ mod tests {
             assert_eq!(f.jalr_sub + 2, f.retire);
             assert_eq!(f.retire + 1, f.pc);
             assert_eq!(f.pc + 32, f.is_block_head);
-            assert_eq!(f.is_block_head + 1, f.width_total);
-            assert_eq!(f.width_total, 178 + 2 * a);
+            assert_eq!(f.is_block_head + 1, f.opoh);
+            assert_eq!(f.opoh + 16, f.condoh);
+            assert_eq!(f.condoh + 8, f.suboh);
+            assert_eq!(f.suboh + 4, f.ldkoh);
+            assert_eq!(f.ldkoh + 8, f.width_total);
+            assert_eq!(f.width_total, 214 + 2 * a);
         }
     }
 
@@ -360,26 +390,17 @@ mod tests {
             (A, 64),
             (B, 64),
             (RAW, 64),
-            (T1, 64),
-            (T2, 64),
-            (D1, 64),
             (CIN, 1),
             (CARRY, 64),
             (SUM, 64),
             (M1, 64),
             (MACT, 64),
             (ANDT, 64),
-            (OPOH_TREE, 48),
-            (OPOH, 16),
-            (CONDOH_TREE, 16),
-            (CONDOH, 8),
-            (SUBOH_TREE, 4),
-            (SUBOH, 4),
+            // [DIET#2] OPOH_TREE/OPOH/CONDOH_TREE/CONDOH/SUBOH_TREE/SUBOH/
+            // LDKOH_TREE/LDKOH (120 bits) are gone — fetch (ROM) columns.
             (WEO, 4),
             (RS2Z, 5),
             (RS2ZG, 1),
-            (LDKOH_TREE, 16),
-            (LDKOH, 8),
             (LDSEL_TREE, 16),
             (LDSEL, 8),
             (LSELB, 64),
@@ -390,20 +411,18 @@ mod tests {
             (LT1, 1),
             (LT2, 1),
             (SELS, 16),
-            (TAKP, 8),
             (TAKJ, 1),
             (TAKB, 1),
             (EXIT93, 1),
             (HLATCH, 1),
             (RSELB, 1),
             (RSELBT, 6),
-            (RSELT, 64),
+            (RSELG, 1),
             (JSEL, 1),
             (JSELA, 1),
             (JPC, 32),
             (JPCA, 32),
             (RCARRY, 32),
-            (WDEL, 32),
             (KINDZ, 56),
             (KINDEQ, 24),
             (OFFZ, 57),
@@ -411,17 +430,11 @@ mod tests {
             (OH32_TREE, 128),
             (OH32, 32),
             (OHR, 32),
-            (OFFP, 2048),
             (ECIN, 64),
             (EC_A1, 64),
             (TAPEOH_TREE, 24),
             (TAPEOH, 8),
-            (TAPEP, 64),
-            (WEFFP, 3),
-            (LDSELPT, 512),
             (LDWD, 64),
-            (LDPT, 448),
-            (SELT, 1024),
             (OUT, 64),
             (JSEQ, 32),
             (DTGT1, 32),

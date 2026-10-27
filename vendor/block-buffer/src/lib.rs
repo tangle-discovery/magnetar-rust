@@ -42,7 +42,7 @@
 
 pub use hybrid_array as array;
 
-use array::{Array, ArraySize, typenum::Sum};
+use array::{typenum::Sum, Array, ArraySize};
 use core::{fmt, mem::MaybeUninit, ptr, slice};
 
 #[cfg(feature = "zeroize")]

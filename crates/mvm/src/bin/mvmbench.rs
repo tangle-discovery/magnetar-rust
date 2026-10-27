@@ -8,7 +8,7 @@
 use std::time::Instant;
 
 use mvm::abi::INPUT_LEN;
-use mvm::elf::{load, testutil::enc as e, testutil::build_test_elf, PF_R, PF_X};
+use mvm::elf::{load, testutil::build_test_elf, testutil::enc as e, PF_R, PF_X};
 use mvm::interp::{self, RunEnd};
 
 const ZERO: u8 = 0;
@@ -38,7 +38,7 @@ fn fib_program(n: u32) -> Vec<u8> {
     let mut w = Vec::new();
     li(T1, n, &mut w); // t1 = n
     w.push(e::i_type(2, ZERO, 0, A7, e::OP_IMM)); // a7 = 2 (read input)
-    // x = b (input word 1), y = c (input word 2)
+                                                  // x = b (input word 1), y = c (input word 2)
     w.push(e::i_type(8, ZERO, 0, A0, e::OP_IMM)); // a0 = 8
     w.push(e::ECALL); // a0 = b
     w.push(e::i_type(0, A0, 0, T2, e::OP_IMM)); // t2 = b

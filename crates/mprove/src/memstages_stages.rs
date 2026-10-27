@@ -22,8 +22,8 @@
 //! index/selector claims → Shout; Î/ROM claims → Mosaic openings.
 
 use crate::ledger::{ClaimLedger, Stage};
-use mfield::K as FK;
 use mfield::tower256::F256;
+use mfield::K as FK;
 use mhash::{dom, Transcript};
 use mmem::addr::expand_component;
 use mmem::dep::field::{add, inv, mul};
@@ -32,12 +32,12 @@ use mmem::dep::sumcheck::{
     eval_poly, Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor,
 };
 use mmem::dep::ChallengeSource;
+use mmem::onehot::Component;
 use mmem::onehot::{self, DeltaStarParams};
 use mmem::router;
 use mmem::shout;
 use mmem::tape as mtape;
-use mmem::twist::{self, ELL, TwistTrace};
-use mmem::onehot::Component;
+use mmem::twist::{self, TwistTrace, ELL};
 use mpoly::{PolyId, VirtualClaim};
 
 type K = u128; // mmem stub field == mfield::K bits (mmem claims.rs cross-check)
@@ -112,9 +112,11 @@ impl BoundSc {
 fn materialize(f: &Factor) -> Option<(Vec<usize>, Vec<K>, Option<usize>)> {
     match f {
         Factor::Table(t) => Some((t.vars.clone(), t.vals.clone(), Some(t.id))),
-        Factor::Eq { tau, first_var } => {
-            Some(((*first_var..first_var + tau.len()).collect(), eq_table(tau), None))
-        }
+        Factor::Eq { tau, first_var } => Some((
+            (*first_var..first_var + tau.len()).collect(),
+            eq_table(tau),
+            None,
+        )),
         Factor::Const(_) => None,
     }
 }
@@ -200,7 +202,10 @@ fn round_message(
                 .iter()
                 .enumerate()
                 .filter(|(_, &u)| u != v)
-                .map(|(t, &u)| Gather { e_bit: (u - v - 1) as u32, tab_bit: t as u32 })
+                .map(|(t, &u)| Gather {
+                    e_bit: (u - v - 1) as u32,
+                    tab_bit: t as u32,
+                })
                 .collect();
             plans.push((f, pos, g));
         }
@@ -278,7 +283,10 @@ fn dedup_claims(folded: &[Vec<FoldedFactor>]) -> Vec<TableClaim> {
             if let Some(id) = f.claim {
                 match claims.iter_mut().find(|c| c.id == id) {
                     Some(existing) => existing.value = f.vals[0],
-                    None => claims.push(TableClaim { id, value: f.vals[0] }),
+                    None => claims.push(TableClaim {
+                        id,
+                        value: f.vals[0],
+                    }),
                 }
             }
         }
@@ -336,7 +344,10 @@ pub fn sc_prove_bound(tr: &mut Transcript, d: u32, inst: &SumcheckInstance) -> B
     }
     let claims = dedup_claims(&folded);
     absorb_claims(tr, d, &claims);
-    BoundSc { sc: SumcheckProof { rounds, claims }, rho }
+    BoundSc {
+        sc: SumcheckProof { rounds, claims },
+        rho,
+    }
 }
 
 /// Bound verifier: mirrors the absorbs; checks degree, telescoping, and the
@@ -431,10 +442,21 @@ pub struct StageCtx {
 
 impl StageCtx {
     pub fn new() -> StageCtx {
-        StageCtx { ledger: ClaimLedger::new(), ids: IdAlloc::default(), g: Vec::new() }
+        StageCtx {
+            ledger: ClaimLedger::new(),
+            ids: IdAlloc::default(),
+            g: Vec::new(),
+        }
     }
 
-    pub fn record(&mut self, poly: PolyId, point: &[K], value: K, producer: Stage, consumer: Stage) {
+    pub fn record(
+        &mut self,
+        poly: PolyId,
+        point: &[K],
+        value: K,
+        producer: Stage,
+        consumer: Stage,
+    ) {
         self.ledger.record(
             VirtualClaim {
                 poly,
@@ -485,7 +507,13 @@ impl StageCtx {
             .entries()
             .iter()
             .filter(|e| e.consumer == stage)
-            .map(|e| (e.claim.poly, e.claim.point.iter().map(|&x| f256_to_k(x)).collect(), f256_to_k(e.claim.value)))
+            .map(|e| {
+                (
+                    e.claim.poly,
+                    e.claim.point.iter().map(|&x| f256_to_k(x)).collect(),
+                    f256_to_k(e.claim.value),
+                )
+            })
             .collect()
     }
 
@@ -495,7 +523,13 @@ impl StageCtx {
             .entries()
             .iter()
             .filter(|e| !e.discharged && e.consumer == stage)
-            .map(|e| (e.claim.poly, e.claim.point.iter().map(|&x| f256_to_k(x)).collect(), f256_to_k(e.claim.value)))
+            .map(|e| {
+                (
+                    e.claim.poly,
+                    e.claim.point.iter().map(|&x| f256_to_k(x)).collect(),
+                    f256_to_k(e.claim.value),
+                )
+            })
             .collect()
     }
 
@@ -510,7 +544,12 @@ impl StageCtx {
     }
 
     pub fn push_g(&mut self, poly: PolyId, bits: Vec<u8>, point: &[K], value: K) {
-        self.g.push(GComponent { poly, bits, point: point.to_vec(), value });
+        self.g.push(GComponent {
+            poly,
+            bits,
+            point: point.to_vec(),
+            value,
+        });
     }
 
     /// Deep copy (ledger state, id allocators, G registry) — tamper tests
@@ -579,7 +618,10 @@ pub struct OnehotSc {
 /// prove Σ_j eq(ρ,j)·[Â(r,j)³ + C·Â(r′,j)] = 0. Output claims: id 0 = Â(r,ρ*),
 /// id 1 = Â(r′,ρ*).
 pub fn onehot_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize) -> OnehotSc {
-    let mut ch = FsChallenges { tr, dom_tag: dom::TWIST };
+    let mut ch = FsChallenges {
+        tr,
+        dom_tag: dom::TWIST,
+    };
     let params: DeltaStarParams = onehot::sample_delta_star_params(w, &mut ch);
     let rho = challenge_vec(tr, dom::TWIST, n);
     let a_r = onehot::fix_address_block(comp, w, n, &params.r);
@@ -590,7 +632,10 @@ pub fn onehot_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize) -
         products: vec![
             Product {
                 factors: vec![
-                    Factor::Eq { tau: rho.clone(), first_var: 0 },
+                    Factor::Eq {
+                        tau: rho.clone(),
+                        first_var: 0,
+                    },
                     Factor::Table(TableFactor::span(0, 0, n, a_r.clone())),
                     Factor::Table(TableFactor::span(0, 0, n, a_r.clone())),
                     Factor::Table(TableFactor::span(0, 0, n, a_r)),
@@ -598,7 +643,10 @@ pub fn onehot_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize) -
             },
             Product {
                 factors: vec![
-                    Factor::Eq { tau: rho, first_var: 0 },
+                    Factor::Eq {
+                        tau: rho,
+                        first_var: 0,
+                    },
                     Factor::Const(params.big_c),
                     Factor::Table(TableFactor::span(1, 0, n, a_rp)),
                 ],
@@ -606,11 +654,24 @@ pub fn onehot_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize) -
         ],
     };
     let sc = sc_prove_bound(tr, dom::TWIST, &inst);
-    OnehotSc { sc, r: params.r, r_prime: params.r_prime, big_c: params.big_c }
+    OnehotSc {
+        sc,
+        r: params.r,
+        r_prime: params.r_prime,
+        big_c: params.big_c,
+    }
 }
 
-pub fn onehot_verify(tr: &mut Transcript, comp_w: usize, n: usize, proof: &OnehotSc) -> Result<(), String> {
-    let mut ch = FsChallenges { tr, dom_tag: dom::TWIST };
+pub fn onehot_verify(
+    tr: &mut Transcript,
+    comp_w: usize,
+    n: usize,
+    proof: &OnehotSc,
+) -> Result<(), String> {
+    let mut ch = FsChallenges {
+        tr,
+        dom_tag: dom::TWIST,
+    };
     let params: DeltaStarParams = onehot::sample_delta_star_params(comp_w, &mut ch);
     if params.r != proof.r || params.r_prime != proof.r_prime || params.big_c != proof.big_c {
         return Err("∆⋆ params mismatch".into());
@@ -620,15 +681,26 @@ pub fn onehot_verify(tr: &mut Transcript, comp_w: usize, n: usize, proof: &Oneho
     // CLAIM VALUES, never table contents — the old vec![0; 1<<n] zero
     // tables (a per-T allocation per component per sequence) are pure
     // cost. The checked equations are unchanged.
-    let ph0 = TableFactor { id: 0, vars: (0..n).collect(), vals: Vec::new() };
-    let ph1 = TableFactor { id: 1, vars: (0..n).collect(), vals: Vec::new() };
+    let ph0 = TableFactor {
+        id: 0,
+        vars: (0..n).collect(),
+        vals: Vec::new(),
+    };
+    let ph1 = TableFactor {
+        id: 1,
+        vars: (0..n).collect(),
+        vals: Vec::new(),
+    };
     let inst = SumcheckInstance {
         num_vars: n,
         claim: 0,
         products: vec![
             Product {
                 factors: vec![
-                    Factor::Eq { tau: rho.clone(), first_var: 0 },
+                    Factor::Eq {
+                        tau: rho.clone(),
+                        first_var: 0,
+                    },
                     Factor::Table(ph0.clone()),
                     Factor::Table(ph0.clone()),
                     Factor::Table(ph0),
@@ -636,7 +708,10 @@ pub fn onehot_verify(tr: &mut Transcript, comp_w: usize, n: usize, proof: &Oneho
             },
             Product {
                 factors: vec![
-                    Factor::Eq { tau: rho, first_var: 0 },
+                    Factor::Eq {
+                        tau: rho,
+                        first_var: 0,
+                    },
                     Factor::Const(proof.big_c),
                     Factor::Table(ph1),
                 ],
@@ -659,7 +734,10 @@ pub fn nonempty_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize)
         claim: 1,
         products: vec![Product {
             factors: vec![
-                Factor::Eq { tau: rho, first_var: w },
+                Factor::Eq {
+                    tau: rho,
+                    first_var: w,
+                },
                 Factor::Table(TableFactor::span(0, 0, w + n, comp.clone())),
             ],
         }],
@@ -667,7 +745,12 @@ pub fn nonempty_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize)
     sc_prove_bound(tr, dom::TWIST, &inst)
 }
 
-pub fn nonempty_verify(tr: &mut Transcript, w: usize, n: usize, proof: &BoundSc) -> Result<(), String> {
+pub fn nonempty_verify(
+    tr: &mut Transcript,
+    w: usize,
+    n: usize,
+    proof: &BoundSc,
+) -> Result<(), String> {
     let rho = challenge_vec(tr, dom::TWIST, n);
     // Structure-only (see onehot_verify): no table values enter the check.
     let inst = SumcheckInstance {
@@ -675,7 +758,10 @@ pub fn nonempty_verify(tr: &mut Transcript, w: usize, n: usize, proof: &BoundSc)
         claim: 1,
         products: vec![Product {
             factors: vec![
-                Factor::Eq { tau: rho, first_var: w },
+                Factor::Eq {
+                    tau: rho,
+                    first_var: w,
+                },
                 Factor::Table(TableFactor {
                     id: 0,
                     vars: (0..w + n).collect(),
@@ -712,12 +798,23 @@ fn chunk_of(addrs: &[usize], j: usize, i: usize, w: usize) -> usize {
 /// `onehot::fix_address_block` on the materialized component.
 fn fix_address_block_at(addrs: &[usize], i: usize, w: usize, n: usize, r: &[K]) -> Vec<K> {
     let eqa = eq_table(r);
-    (0..(1usize << n)).map(|j| eqa[chunk_of(addrs, j, i, w)]).collect()
+    (0..(1usize << n))
+        .map(|j| eqa[chunk_of(addrs, j, i, w)])
+        .collect()
 }
 
 /// ∆⋆ on sequence chunk i (see onehot_prove; identical output).
-pub fn onehot_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize, n: usize) -> OnehotSc {
-    let mut ch = FsChallenges { tr, dom_tag: dom::TWIST };
+pub fn onehot_prove_at(
+    tr: &mut Transcript,
+    addrs: &[usize],
+    i: usize,
+    w: usize,
+    n: usize,
+) -> OnehotSc {
+    let mut ch = FsChallenges {
+        tr,
+        dom_tag: dom::TWIST,
+    };
     let params: DeltaStarParams = onehot::sample_delta_star_params(w, &mut ch);
     let rho = challenge_vec(tr, dom::TWIST, n);
     let a_r = fix_address_block_at(addrs, i, w, n, &params.r);
@@ -728,7 +825,10 @@ pub fn onehot_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize,
         products: vec![
             Product {
                 factors: vec![
-                    Factor::Eq { tau: rho.clone(), first_var: 0 },
+                    Factor::Eq {
+                        tau: rho.clone(),
+                        first_var: 0,
+                    },
                     Factor::Table(TableFactor::span(0, 0, n, a_r.clone())),
                     Factor::Table(TableFactor::span(0, 0, n, a_r.clone())),
                     Factor::Table(TableFactor::span(0, 0, n, a_r)),
@@ -736,7 +836,10 @@ pub fn onehot_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize,
             },
             Product {
                 factors: vec![
-                    Factor::Eq { tau: rho, first_var: 0 },
+                    Factor::Eq {
+                        tau: rho,
+                        first_var: 0,
+                    },
                     Factor::Const(params.big_c),
                     Factor::Table(TableFactor::span(1, 0, n, a_rp)),
                 ],
@@ -744,7 +847,12 @@ pub fn onehot_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize,
         ],
     };
     let sc = sc_prove_bound(tr, dom::TWIST, &inst);
-    OnehotSc { sc, r: params.r, r_prime: params.r_prime, big_c: params.big_c }
+    OnehotSc {
+        sc,
+        r: params.r,
+        r_prime: params.r_prime,
+        big_c: params.big_c,
+    }
 }
 
 /// Non-emptiness on sequence chunk i (see nonempty_prove; identical output).
@@ -756,7 +864,13 @@ pub fn onehot_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize,
 /// untouched by u-rounds. After the u-block the table value per j is the
 /// constant C_j = eq(chals_u, chi_j) and the j-rounds are the standard
 /// (eq, table) pair fold of two T-sized vectors.
-pub fn nonempty_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usize, n: usize) -> BoundSc {
+pub fn nonempty_prove_at(
+    tr: &mut Transcript,
+    addrs: &[usize],
+    i: usize,
+    w: usize,
+    n: usize,
+) -> BoundSc {
     let rho = challenge_vec(tr, dom::TWIST, n);
     let t = 1usize << n;
     let mut rounds: Vec<RoundMsg> = Vec::with_capacity(w + n);
@@ -772,7 +886,10 @@ pub fn nonempty_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usiz
         for j in 0..t {
             let e = mul(eqf[j], cvals[j]);
             if e != 0 {
-                m0 = add(m0, mul(e, add(1, ((chunk_of(addrs, j, i, w) >> v) & 1) as u128)));
+                m0 = add(
+                    m0,
+                    mul(e, add(1, ((chunk_of(addrs, j, i, w) >> v) & 1) as u128)),
+                );
                 m1 = add(m1, e);
             }
         }
@@ -782,7 +899,10 @@ pub fn nonempty_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usiz
         rounds.push(RoundMsg(msg));
         rho_all.push(r);
         for (j, c) in cvals.iter_mut().enumerate() {
-            *c = mul(*c, add(add(1, r), ((chunk_of(addrs, j, i, w) >> v) & 1) as u128));
+            *c = mul(
+                *c,
+                add(add(1, r), ((chunk_of(addrs, j, i, w) >> v) & 1) as u128),
+            );
         }
     }
     // ---- j rounds (variables w..w+n): degree 2, (eq, C) pair fold ----
@@ -805,9 +925,15 @@ pub fn nonempty_prove_at(tr: &mut Transcript, addrs: &[usize], i: usize, w: usiz
         bind_leading(&mut eqf, r);
         bind_leading(&mut cvals, r);
     }
-    let claims = vec![TableClaim { id: 0, value: cvals[0] }];
+    let claims = vec![TableClaim {
+        id: 0,
+        value: cvals[0],
+    }];
     absorb_claims(tr, dom::TWIST, &claims);
-    BoundSc { sc: SumcheckProof { rounds, claims }, rho: rho_all }
+    BoundSc {
+        sc: SumcheckProof { rounds, claims },
+        rho: rho_all,
+    }
 }
 
 /// absorb-then-draw (the FS order Q1 requires; local twin of sparse_kv's
@@ -846,7 +972,10 @@ pub fn bitbind_prove(tr: &mut Transcript, comps: &[Component], a: usize, n: usiz
     }
     absorb_flds(tr, dom::TWIST, &bits);
     let gamma = challenge_vec(tr, dom::TWIST, a);
-    let claim: K = bits.iter().zip(gamma.iter()).fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
+    let claim: K = bits
+        .iter()
+        .zip(gamma.iter())
+        .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
     let mut wtab = vec![0u128; 1 << a];
     for k in 0..(1usize << a) {
         let mut acc: K = 0;
@@ -857,15 +986,28 @@ pub fn bitbind_prove(tr: &mut Transcript, comps: &[Component], a: usize, n: usiz
         }
         wtab[k] = acc;
     }
-    let mut fs = vec![Factor::Eq { tau: rho, first_var: a }];
+    let mut fs = vec![Factor::Eq {
+        tau: rho,
+        first_var: a,
+    }];
     fs.push(Factor::Table(TableFactor::span(d, 0, a, wtab)));
     fs.extend(comp_table_factors(comps, a, n, 0));
-    let inst = SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] };
+    let inst = SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
     let sc = sc_prove_bound(tr, dom::TWIST, &inst);
     BitBindSc { sc, gamma, bits }
 }
 
-pub fn bitbind_verify(tr: &mut Transcript, d: usize, a: usize, n: usize, proof: &BitBindSc) -> Result<(), String> {
+pub fn bitbind_verify(
+    tr: &mut Transcript,
+    d: usize,
+    a: usize,
+    n: usize,
+    proof: &BitBindSc,
+) -> Result<(), String> {
     let rho = challenge_vec(tr, dom::TWIST, n);
     absorb_flds(tr, dom::TWIST, &proof.bits);
     let gamma = challenge_vec(tr, dom::TWIST, a);
@@ -890,12 +1032,24 @@ pub fn bitbind_verify(tr: &mut Transcript, d: usize, a: usize, n: usize, proof: 
         }
         wtab[k] = acc;
     }
-    let mut fs = vec![Factor::Eq { tau: rho, first_var: a }];
+    let mut fs = vec![Factor::Eq {
+        tau: rho,
+        first_var: a,
+    }];
     fs.push(Factor::Table(TableFactor::span(d, 0, a, wtab)));
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, a + n, vec![0u128; 1 << (a + n)])));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            a + n,
+            vec![0u128; 1 << (a + n)],
+        )));
     }
-    let inst = SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] };
+    let inst = SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
     let got = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;
     if got != proof.sc.rho {
         return Err("bitbind ρ* mismatch".into());
@@ -926,20 +1080,48 @@ fn comp_table_factors(comps: &[Component], a: usize, n: usize, base: usize) -> V
         .collect()
 }
 
-pub fn i2_instance(comps: &[Component], vs: &[K], r_j: &[K], value: K, a: usize, n: usize) -> SumcheckInstance {
+pub fn i2_instance(
+    comps: &[Component],
+    vs: &[K],
+    r_j: &[K],
+    value: K,
+    a: usize,
+    n: usize,
+) -> SumcheckInstance {
     let d = comps.len();
-    let mut fs = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     fs.extend(comp_table_factors(comps, a, n, 0));
     fs.push(Factor::Table(TableFactor::span(d, 0, a + n, vs.to_vec())));
-    SumcheckInstance { num_vars: a + n, claim: value, products: vec![Product { factors: fs }] }
+    SumcheckInstance {
+        num_vars: a + n,
+        claim: value,
+        products: vec![Product { factors: fs }],
+    }
 }
 
-pub fn i3_instance(comps: &[Component], vw: &[K], incw: &[K], r_j: &[K], value: K, a: usize, n: usize) -> SumcheckInstance {
+pub fn i3_instance(
+    comps: &[Component],
+    vw: &[K],
+    incw: &[K],
+    r_j: &[K],
+    value: K,
+    a: usize,
+    n: usize,
+) -> SumcheckInstance {
     let d = comps.len();
-    let mut fs1 = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut fs1 = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     fs1.extend(comp_table_factors(comps, a, n, 0));
     fs1.push(Factor::Table(TableFactor::span(d, 0, a + n, vw.to_vec())));
-    let mut fs2 = vec![Factor::Eq { tau: r_j.to_vec(), first_var: a }];
+    let mut fs2 = vec![Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    }];
     fs2.extend(comp_table_factors(comps, a, n, 0));
     fs2.push(Factor::Table(TableFactor::span(d + 1, a, n, incw.to_vec())));
     SumcheckInstance {
@@ -969,11 +1151,18 @@ pub fn i1_instance(
     n: usize,
 ) -> SumcheckInstance {
     let d = comps.len();
-    let mut fs = vec![Factor::Eq { tau: r_k.to_vec(), first_var: 0 }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_k.to_vec(),
+        first_var: 0,
+    }];
     fs.extend(comp_table_factors(comps, a, n, 0));
     fs.push(Factor::Table(TableFactor::span(d, a, n, g.to_vec())));
     fs.push(Factor::Table(TableFactor::span(d + 1, a, n, incw.to_vec())));
-    SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] }
+    SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    }
 }
 
 // ─── twist memory stage (Regs p=2 / Ram p=1) ─────────────────────────────────
@@ -1050,16 +1239,15 @@ fn ram0_tail(r_k: &[K], log_words: usize) -> K {
     tail
 }
 
-fn push_component_claim(
-    ctx: &mut StageCtx,
-    comp: &Component,
-    point: &[K],
-    value: K,
-    stage: Stage,
-) {
+fn push_component_claim(ctx: &mut StageCtx, comp: &Component, point: &[K], value: K, stage: Stage) {
     let poly = PolyId::Aux(ctx.ids.next_aux);
     ctx.ids.next_aux += 1;
-    ctx.push_g(poly, comp.iter().map(|&x| (x & 1) as u8).collect(), point, value);
+    ctx.push_g(
+        poly,
+        comp.iter().map(|&x| (x & 1) as u8).collect(),
+        point,
+        value,
+    );
     ctx.record(poly, point, value, stage, Stage::Mosaic);
 }
 
@@ -1117,10 +1305,14 @@ pub fn twist_mem_prove(
     };
     let mut prior = Vec::with_capacity(p + 1);
     for s in 0..p {
-        let rv: Vec<K> = (0..(1usize << n)).map(|j| compress(trace.read_value(s, j))).collect();
+        let rv: Vec<K> = (0..(1usize << n))
+            .map(|j| compress(trace.read_value(s, j)))
+            .collect();
         prior.push(eval_mle(&rv, &r_j));
     }
-    let wv: Vec<K> = (0..(1usize << n)).map(|j| compress(trace.write_value(j))).collect();
+    let wv: Vec<K> = (0..(1usize << n))
+        .map(|j| compress(trace.write_value(j)))
+        .collect();
     prior.push(eval_mle(&wv, &r_j));
     absorb_flds(tr, dom::TWIST, &prior);
     let prior_polys: Vec<PolyId> = if stage == Stage::TwistRegs {
@@ -1199,7 +1391,15 @@ pub fn twist_mem_prove(
                 mul(ram0_tail(&r_k, *log_words), iota)
             }
         };
-        let inst = i1_instance(&write_comps, &g, &incw, &r_k, add(vs_values[k], m0_eval), a, n);
+        let inst = i1_instance(
+            &write_comps,
+            &g,
+            &incw,
+            &r_k,
+            add(vs_values[k], m0_eval),
+            a,
+            n,
+        );
         let bound = sc_prove_bound(tr, dom::TWIST, &inst);
         ctx.record_internal(&src_points[k], vs_values[k], stage);
         i1.push(bound);
@@ -1253,7 +1453,13 @@ pub fn twist_mem_prove(
         // the consumed claim is the eq-compressed inc at (fr_o, fr_j); the
         // packed value stays bound by the packing check above.
         let compressed: K = (0..ELL).fold(0, |acc, o| add(acc, mul(eq_weight(&fr_o, o), bits[o])));
-        ctx.record(PolyId::Packed(ctx.ids.next_packed), &fr_j, compressed, stage, Stage::RouterStore);
+        ctx.record(
+            PolyId::Packed(ctx.ids.next_packed),
+            &fr_j,
+            compressed,
+            stage,
+            Stage::RouterStore,
+        );
         ctx.ids.next_packed += 1;
         push_inc_bits(ctx, &trace.incs, &bits, &fr_j, stage);
         fresh = Some((v, bits));
@@ -1285,15 +1491,33 @@ pub fn twist_mem_prove(
     // claims (consumer Shout), RAM0 Î claims.
     for (s, x) in i2.iter().enumerate() {
         for i in 0..d {
-            push_component_claim(ctx, &seqs[s][i], &comp_points(&x.rho, i, w, a), x.claim(i).unwrap(), stage);
+            push_component_claim(
+                ctx,
+                &seqs[s][i],
+                &comp_points(&x.rho, i, w, a),
+                x.claim(i).unwrap(),
+                stage,
+            );
         }
     }
     for i in 0..d {
-        push_component_claim(ctx, &seqs[p][i], &comp_points(&i3.rho, i, w, a), i3.claim(i).unwrap(), stage);
+        push_component_claim(
+            ctx,
+            &seqs[p][i],
+            &comp_points(&i3.rho, i, w, a),
+            i3.claim(i).unwrap(),
+            stage,
+        );
     }
     for x in &i1 {
         for i in 0..d {
-            push_component_claim(ctx, &seqs[p][i], &comp_points(&x.rho, i, w, a), x.claim(i).unwrap(), stage);
+            push_component_claim(
+                ctx,
+                &seqs[p][i],
+                &comp_points(&x.rho, i, w, a),
+                x.claim(i).unwrap(),
+                stage,
+            );
         }
     }
     // (component selection for ∆⋆/nonempty claims uses per-component proofs)
@@ -1314,7 +1538,13 @@ pub fn twist_mem_prove(
     }
     for (si, bb) in bitbind.iter().enumerate() {
         for i in 0..d {
-            push_component_claim(ctx, &seqs[si][i], &comp_points(&bb.sc.rho, i, w, a), bb.sc.claim(i).unwrap(), stage);
+            push_component_claim(
+                ctx,
+                &seqs[si][i],
+                &comp_points(&bb.sc.rho, i, w, a),
+                bb.sc.claim(i).unwrap(),
+                stage,
+            );
         }
         for &b in &bb.bits {
             let poly = PolyId::MosaicG(ctx.ids.next_virt);
@@ -1326,11 +1556,33 @@ pub fn twist_mem_prove(
         // the claim sits at the SOURCE Vs-claim's k-part (that is the r_k the
         // discharger bound), not the discharger's own challenge point.
         for (i, iota) in ram0_iota.iter().enumerate() {
-            ctx.record(PolyId::Ram0, &src_points[i][..log_words], *iota, stage, Stage::Mosaic);
+            ctx.record(
+                PolyId::Ram0,
+                &src_points[i][..log_words],
+                *iota,
+                stage,
+                Stage::Mosaic,
+            );
         }
     }
 
-    TwistMemProof { prior, fresh_pts, i2, i3, i1, ram0_iota, ram0_cm, ram0_table, r_o, r_j, incw_bits, fresh, onehot, nonempty, bitbind }
+    TwistMemProof {
+        prior,
+        fresh_pts,
+        i2,
+        i3,
+        i1,
+        ram0_iota,
+        ram0_cm,
+        ram0_table,
+        r_o,
+        r_j,
+        incw_bits,
+        fresh,
+        onehot,
+        nonempty,
+        bitbind,
+    }
 }
 
 /// Verify side: mirrors every absorb; checks the sum-checks, the G/Î/m0
@@ -1379,14 +1631,16 @@ pub fn twist_mem_verify(
     // pure allocation cost.
     for (s, x) in proof.i2.iter().enumerate() {
         let inst = crate::memwire::i2_inst_v(a, d, n, &r_j, proof.prior[s]);
-        let rho = sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I2[{s}]: {e}"))?;
+        let rho =
+            sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I2[{s}]: {e}"))?;
         if rho != x.rho {
             return Err("I2 ρ* mismatch".into());
         }
     }
     {
         let inst = crate::memwire::i3_inst_v(a, d, n, &r_j, proof.prior[p]);
-        let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.i3.sc).map_err(|e| format!("I3: {e}"))?;
+        let rho =
+            sc_verify_bound(tr, dom::TWIST, &inst, &proof.i3.sc).map_err(|e| format!("I3: {e}"))?;
         if rho != proof.i3.rho {
             return Err("I3 ρ* mismatch".into());
         }
@@ -1404,7 +1658,11 @@ pub fn twist_mem_verify(
     for (k, x) in proof.i1.iter().enumerate() {
         let r_k = &src_points[k][..a];
         let r_j_d = &src_points[k][a..];
-        let vsv = if k < p { proof.i2[k].claim(d)? } else { proof.i3.claim(d)? };
+        let vsv = if k < p {
+            proof.i2[k].claim(d)?
+        } else {
+            proof.i3.claim(d)?
+        };
         // G closed form (see memwire::twist_stage_verify): lt_mle IS the
         // MLE of the g_table — no O(2^n) materialization.
         let gclaim = x.claim(d)?;
@@ -1424,7 +1682,8 @@ pub fn twist_mem_verify(
             }
         };
         let inst = crate::memwire::i1_inst_v(a, d, n, r_k, add(vsv, m0_eval));
-        let rho = sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I1[{k}]: {e}"))?;
+        let rho =
+            sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I1[{k}]: {e}"))?;
         if rho != x.rho {
             return Err("I1 ρ* mismatch".into());
         }
@@ -1474,7 +1733,12 @@ pub fn twist_mem_verify(
         if pack != *v {
             return Err("fresh claim packing check failed".into());
         }
-        let compressed: K = (0..ELL).fold(0, |acc, o| add(acc, mul(eq_weight(&fresh_pts_ref(&fresh_pts).0, o), bits[o])));
+        let compressed: K = (0..ELL).fold(0, |acc, o| {
+            add(
+                acc,
+                mul(eq_weight(&fresh_pts_ref(&fresh_pts).0, o), bits[o]),
+            )
+        });
         // the claim itself is consumed (discharged) by RouterStore — here we
         // only check that it is pending for that stage.
         let pending = ctx.ledger.entries().iter().any(|e| {
@@ -1492,10 +1756,7 @@ pub fn twist_mem_verify(
 
     // ∆⋆, non-emptiness, bit-binding per sequence.
     let nseq = p + 1;
-    if proof.onehot.len() != nseq
-        || proof.nonempty.len() != nseq
-        || proof.bitbind.len() != nseq
-    {
+    if proof.onehot.len() != nseq || proof.nonempty.len() != nseq || proof.bitbind.len() != nseq {
         return Err("sequence count mismatch".into());
     }
     // per sequence: ∆⋆ components, non-emptiness components, bit-binding
@@ -1537,7 +1798,11 @@ fn tape_placed_table(trace: &mtape::TapeTrace, n: usize) -> Vec<K> {
         let e = &trace.emissions[j];
         for k in 0..8usize {
             let in_range = e.valid && k >= e.off && k < e.off + e.len.min(8);
-            pb[(j << 3) | k] = if in_range { e.bytes[k - e.off] as u128 } else { 0 };
+            pb[(j << 3) | k] = if in_range {
+                e.bytes[k - e.off] as u128
+            } else {
+                0
+            };
         }
     }
     pb
@@ -1576,10 +1841,17 @@ pub fn twist_tape_prove(
     let r_k = challenge_vec(tr, dom::TWIST, a);
     let claim = mtape::final_memory_eval(&r_k, &output);
     let incp = trace.inc_table();
-    let mut fs = vec![Factor::Eq { tau: r_k.clone(), first_var: 0 }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_k.clone(),
+        first_var: 0,
+    }];
     fs.extend(comp_table_factors(&comps, a, n, 0));
     fs.push(Factor::Table(TableFactor::span(d, a, n, incp.clone())));
-    let inst = SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] };
+    let inst = SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
     let final_sc = sc_prove_bound(tr, dom::TWIST, &inst);
 
     // packed inc bit decomposition at ρ*_j.
@@ -1587,7 +1859,9 @@ pub fn twist_tape_prove(
     let incs = trace.incs();
     let mut inc_bits = Vec::with_capacity(ELL);
     for o in 0..ELL {
-        let col: Vec<K> = (0..(1usize << n)).map(|j| ((incs[j] >> o) & 1) as u128).collect();
+        let col: Vec<K> = (0..(1usize << n))
+            .map(|j| ((incs[j] >> o) & 1) as u128)
+            .collect();
         inc_bits.push(eval_mle(&col, &rho_j));
     }
     absorb_flds(tr, dom::TWIST, &inc_bits);
@@ -1618,7 +1892,10 @@ pub fn twist_tape_prove(
         products: vec![Product {
             factors: vec![
                 Factor::Table(TableFactor::span(2, 0, 3, wts.clone())),
-                Factor::Eq { tau: rho_j.clone(), first_var: 3 },
+                Factor::Eq {
+                    tau: rho_j.clone(),
+                    first_var: 3,
+                },
                 Factor::Table(TableFactor::span(0, 0, 3 + n, pb.clone())),
             ],
         }],
@@ -1627,7 +1904,9 @@ pub fn twist_tape_prove(
     let pb_claim = placing.claim(0).unwrap();
     let mut seg_bits = Vec::with_capacity(8);
     for b in 0..8 {
-        let col: Vec<K> = (0..(1usize << (3 + n))).map(|idx| ((pb[idx] >> b) & 1) as u128).collect();
+        let col: Vec<K> = (0..(1usize << (3 + n)))
+            .map(|idx| ((pb[idx] >> b) & 1) as u128)
+            .collect();
         seg_bits.push(eval_mle(&col, &placing.rho));
     }
     absorb_flds(tr, dom::TWIST, &seg_bits);
@@ -1653,22 +1932,50 @@ pub fn twist_tape_prove(
     for (ci, oh) in onehot_v.iter().enumerate() {
         let mut pt_r = oh.r.clone();
         pt_r.extend(oh.sc.rho.iter().copied());
-        push_component_claim(ctx, &comps[ci], &pt_r, oh.sc.claim(0).unwrap(), Stage::TwistTape);
+        push_component_claim(
+            ctx,
+            &comps[ci],
+            &pt_r,
+            oh.sc.claim(0).unwrap(),
+            Stage::TwistTape,
+        );
         let mut pt_rp = oh.r_prime.clone();
         pt_rp.extend(oh.sc.rho.iter().copied());
-        push_component_claim(ctx, &comps[ci], &pt_rp, oh.sc.claim(1).unwrap(), Stage::TwistTape);
+        push_component_claim(
+            ctx,
+            &comps[ci],
+            &pt_rp,
+            oh.sc.claim(1).unwrap(),
+            Stage::TwistTape,
+        );
     }
     for (ci, ne) in nonempty_v.iter().enumerate() {
-        push_component_claim(ctx, &comps[ci], &ne.rho, ne.claim(0).unwrap(), Stage::TwistTape);
+        push_component_claim(
+            ctx,
+            &comps[ci],
+            &ne.rho,
+            ne.claim(0).unwrap(),
+            Stage::TwistTape,
+        );
     }
     for (b, &sb) in seg_bits.iter().enumerate() {
-        let col: Vec<u8> = (0..(1usize << (3 + n))).map(|idx| ((pb[idx] >> b) & 1) as u8).collect();
+        let col: Vec<u8> = (0..(1usize << (3 + n)))
+            .map(|idx| ((pb[idx] >> b) & 1) as u8)
+            .collect();
         let poly = PolyId::Segment(SEG_TAPE);
         ctx.push_g(poly, col, &placing.rho, sb);
         ctx.record(poly, &placing.rho, sb, Stage::TwistTape, Stage::Mosaic);
     }
 
-    TwistTapeProof { final_sc, inc_bits, onehot: onehot_v, nonempty: nonempty_v, placing, seg_bits, tau }
+    TwistTapeProof {
+        final_sc,
+        inc_bits,
+        onehot: onehot_v,
+        nonempty: nonempty_v,
+        placing,
+        seg_bits,
+        tau,
+    }
 }
 
 pub fn twist_tape_verify(
@@ -1685,12 +1992,24 @@ pub fn twist_tape_verify(
     let r_k = challenge_vec(tr, dom::TWIST, a);
     let claim = mtape::final_memory_eval(&r_k, output);
     let phv = vec![0u128; 1 << (a + n)];
-    let mut fs = vec![Factor::Eq { tau: r_k, first_var: 0 }];
+    let mut fs = vec![Factor::Eq {
+        tau: r_k,
+        first_var: 0,
+    }];
     for i in 0..d {
         fs.push(Factor::Table(TableFactor::span(i, 0, a + n, phv.clone())));
     }
-    fs.push(Factor::Table(TableFactor::span(d, a, n, vec![0u128; 1 << n])));
-    let inst = SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] };
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        a,
+        n,
+        vec![0u128; 1 << n],
+    )));
+    let inst = SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
     let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.final_sc.sc)?;
     if rho != proof.final_sc.rho {
         return Err("tape final ρ* mismatch".into());
@@ -1724,8 +2043,9 @@ pub fn twist_tape_verify(
     let wts = tau_weights(&tau);
     let mut cval: K = 0;
     for k in 0..8usize {
-        let byte_val: K =
-            (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, proof.inc_bits[8 * k + b])));
+        let byte_val: K = (0..8).fold(0, |acc, b| {
+            add(acc, mul(1u128 << b, proof.inc_bits[8 * k + b]))
+        });
         cval = add(cval, mul(wts[k], byte_val));
     }
     let placing_inst = SumcheckInstance {
@@ -1734,7 +2054,10 @@ pub fn twist_tape_verify(
         products: vec![Product {
             factors: vec![
                 Factor::Table(TableFactor::span(2, 0, 3, wts.clone())),
-                Factor::Eq { tau: rho_j, first_var: 3 },
+                Factor::Eq {
+                    tau: rho_j,
+                    first_var: 3,
+                },
                 Factor::Table(TableFactor::span(0, 0, 3 + n, vec![0u128; 1 << (3 + n)])),
             ],
         }],
@@ -1810,14 +2133,20 @@ pub fn twist_state_prove(
     let raw = wit.incs();
     let mut inc_bits = Vec::with_capacity(ELL);
     for o in 0..ELL {
-        let col: Vec<K> = (0..(1usize << n)).map(|j| ((raw[j] >> o) & 1) as u128).collect();
+        let col: Vec<K> = (0..(1usize << n))
+            .map(|j| ((raw[j] >> o) & 1) as u128)
+            .collect();
         inc_bits.push(eval_mle(&col, &sc.rho));
     }
     absorb_flds(tr, dom::TWIST, &inc_bits);
     let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), inc_bits[o])));
     assert_eq!(pack, sc.claim(0).unwrap(), "state inc packing check");
     push_inc_bits(ctx, &raw, &inc_bits, &sc.rho, Stage::TwistState);
-    TwistStateProof { final_state, inc_bits, sc }
+    TwistStateProof {
+        final_state,
+        inc_bits,
+        sc,
+    }
 }
 
 pub fn twist_state_verify(
@@ -1841,7 +2170,12 @@ pub fn twist_state_verify(
         num_vars: n,
         claim,
         products: vec![Product {
-            factors: vec![Factor::Table(TableFactor::span(0, 0, n, vec![0u128; 1 << n]))],
+            factors: vec![Factor::Table(TableFactor::span(
+                0,
+                0,
+                n,
+                vec![0u128; 1 << n],
+            ))],
         }],
     };
     let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;
@@ -1889,7 +2223,13 @@ pub fn router_shift_prove(
     pt.extend(r_j.iter().copied());
     let claim = eval_mle(&yt, &pt);
     absorb_fld(tr, dom::ROUTER, claim);
-    ctx.record(PolyId::Segment(SEG_SHIFT_OUT), &pt, claim, Stage::VirtualSpartan, Stage::RouterShift);
+    ctx.record(
+        PolyId::Segment(SEG_SHIFT_OUT),
+        &pt,
+        claim,
+        Stage::VirtualSpartan,
+        Stage::RouterShift,
+    );
 
     let js = 21;
     let inst = SumcheckInstance {
@@ -1897,8 +2237,14 @@ pub fn router_shift_prove(
         claim,
         products: vec![Product {
             factors: vec![
-                Factor::Eq { tau: r_o.clone(), first_var: 0 },
-                Factor::Eq { tau: r_j.clone(), first_var: js },
+                Factor::Eq {
+                    tau: r_o.clone(),
+                    first_var: 0,
+                },
+                Factor::Eq {
+                    tau: r_j.clone(),
+                    first_var: js,
+                },
                 Factor::Table(TableFactor {
                     id: 0,
                     vars: (14..14 + router::SH_U).chain(js..js + n).collect(),
@@ -1931,11 +2277,14 @@ pub fn router_shift_prove(
     xpt.extend(rho[js..].iter().copied());
     let xv = sc.claim(0).unwrap();
     ctx.push_g(PolyId::Segment(SEG_STORE_COPY_X), bits_of(&x), &xpt, xv);
-    ctx.record(PolyId::Segment(SEG_STORE_COPY_X), &xpt, xv, Stage::RouterShift, Stage::Mosaic);
-    for (id, _table, range) in [
-        (1usize, &qlo, 6..8),
-        (2usize, &qhi, 8..14),
-    ] {
+    ctx.record(
+        PolyId::Segment(SEG_STORE_COPY_X),
+        &xpt,
+        xv,
+        Stage::RouterShift,
+        Stage::Mosaic,
+    );
+    for (id, _table, range) in [(1usize, &qlo, 6..8), (2usize, &qhi, 8..14)] {
         let val = sc.claim(id).unwrap();
         let poly = PolyId::MosaicG(ctx.ids.next_virt);
         ctx.ids.next_virt += 1;
@@ -1959,7 +2308,11 @@ pub fn router_shift_verify(
     let mut pt = r_o.clone();
     pt.extend(r_j.iter().copied());
     absorb_fld(tr, dom::ROUTER, proof.claim);
-    if !ctx.discharge_matching(Stage::RouterShift, PolyId::Segment(SEG_SHIFT_OUT), proof.claim) {
+    if !ctx.discharge_matching(
+        Stage::RouterShift,
+        PolyId::Segment(SEG_SHIFT_OUT),
+        proof.claim,
+    ) {
         return Err("êY prior claim not found".into());
     }
     let js = 21;
@@ -1971,8 +2324,14 @@ pub fn router_shift_verify(
         claim: proof.claim,
         products: vec![Product {
             factors: vec![
-                Factor::Eq { tau: r_o, first_var: 0 },
-                Factor::Eq { tau: r_j, first_var: js },
+                Factor::Eq {
+                    tau: r_o,
+                    first_var: 0,
+                },
+                Factor::Eq {
+                    tau: r_j,
+                    first_var: js,
+                },
                 Factor::Table(TableFactor {
                     id: 0,
                     vars: (14..14 + router::SH_U).chain(js..js + n).collect(),
@@ -2059,10 +2418,15 @@ pub fn router_store_prove(
     let js = router::ST_H + router::ST_U + router::ST_A;
     let rc = router::rst_compressed_public(r_o);
     let mut fs: Vec<Factor> = vec![
-        Factor::Eq { tau: r_j.to_vec(), first_var: js },
+        Factor::Eq {
+            tau: r_j.to_vec(),
+            first_var: js,
+        },
         Factor::Table(TableFactor {
             id: 0,
-            vars: (router::ST_H..router::ST_H + router::ST_U).chain(js..js + n).collect(),
+            vars: (router::ST_H..router::ST_H + router::ST_U)
+                .chain(js..js + n)
+                .collect(),
             vals: x.clone(),
         }),
         Factor::Table(TableFactor {
@@ -2081,16 +2445,25 @@ pub fn router_store_prove(
         }
         fs.push(Factor::Table(TableFactor {
             id: 3 + t,
-            vars: [router::ST_H + router::ST_U + t].into_iter().chain(js..js + n).collect(),
+            vars: [router::ST_H + router::ST_U + t]
+                .into_iter()
+                .chain(js..js + n)
+                .collect(),
             vals: et,
         }));
     }
-    let inst = SumcheckInstance { num_vars: js + n, claim, products: vec![Product { factors: fs }] };
+    let inst = SumcheckInstance {
+        num_vars: js + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
     let sc = sc_prove_bound(tr, dom::ROUTER, &inst);
     let rho = &sc.rho;
     let mut lb = [0u128; router::ST_A];
     for t in 0..router::ST_A {
-        let col: Vec<K> = (0..(1usize << n)).map(|j| wit.lowbits[j][t] as u128).collect();
+        let col: Vec<K> = (0..(1usize << n))
+            .map(|j| wit.lowbits[j][t] as u128)
+            .collect();
         lb[t] = eval_mle(&col, &rho[js..]);
     }
     absorb_flds(tr, dom::ROUTER, &lb);
@@ -2104,7 +2477,13 @@ pub fn router_store_prove(
     xpt.extend(rho[js..].iter().copied());
     let xv = sc.claim(0).unwrap();
     ctx.push_g(PolyId::Segment(SEG_STORE_COPY), bits_of(&x), &xpt, xv);
-    ctx.record(PolyId::Segment(SEG_STORE_COPY), &xpt, xv, Stage::RouterStore, Stage::Mosaic);
+    ctx.record(
+        PolyId::Segment(SEG_STORE_COPY),
+        &xpt,
+        xv,
+        Stage::RouterStore,
+        Stage::Mosaic,
+    );
     let qv = sc.claim(1).unwrap();
     let mut qpt = rho[..router::ST_H].to_vec();
     qpt.extend(rho[js..].iter().copied());
@@ -2133,10 +2512,15 @@ pub fn router_store_verify(
     let js = router::ST_H + router::ST_U + router::ST_A;
     let rc = router::rst_compressed_public(r_o);
     let mut fs: Vec<Factor> = vec![
-        Factor::Eq { tau: r_j.to_vec(), first_var: js },
+        Factor::Eq {
+            tau: r_j.to_vec(),
+            first_var: js,
+        },
         Factor::Table(TableFactor {
             id: 0,
-            vars: (router::ST_H..router::ST_H + router::ST_U).chain(js..js + n).collect(),
+            vars: (router::ST_H..router::ST_H + router::ST_U)
+                .chain(js..js + n)
+                .collect(),
             vals: vec![0u128; 1 << (router::ST_U + n)],
         }),
         Factor::Table(TableFactor {
@@ -2149,7 +2533,10 @@ pub fn router_store_verify(
     for t in 0..router::ST_A {
         fs.push(Factor::Table(TableFactor {
             id: 3 + t,
-            vars: [router::ST_H + router::ST_U + t].into_iter().chain(js..js + n).collect(),
+            vars: [router::ST_H + router::ST_U + t]
+                .into_iter()
+                .chain(js..js + n)
+                .collect(),
             vals: vec![0u128; 1 << (1 + n)],
         }));
     }
@@ -2263,10 +2650,17 @@ pub fn shout_stage_prove(
     for h in 0..c {
         claim = add(claim, mul(gamma[h], claims.values[h]));
     }
-    let mut fs = vec![Factor::Eq { tau: rc, first_var: a }];
+    let mut fs = vec![Factor::Eq {
+        tau: rc,
+        first_var: a,
+    }];
     fs.extend(comp_table_factors(comps, a, n, 0));
     fs.push(Factor::Table(TableFactor::span(d, 0, a, phi)));
-    let inst = SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] };
+    let inst = SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
     let sc = sc_prove_bound(tr, dom::SHOUT, &inst);
     let addr_pt = sc.rho[..a].to_vec();
     let mut rom_cols = Vec::with_capacity(c);
@@ -2302,7 +2696,14 @@ pub fn shout_stage_prove(
         }
         ctx.record(PolyId::Rom(h as u32), &pt, rcv, Stage::Shout, Stage::Mosaic);
     }
-    ShoutStageProof { claims, alpha0, alpha, gamma, sc, rom_cols }
+    ShoutStageProof {
+        claims,
+        alpha0,
+        alpha,
+        gamma,
+        sc,
+        rom_cols,
+    }
 }
 
 fn fetch_addrs(comps: &[Component], w: usize, n: usize) -> Vec<usize> {
@@ -2348,12 +2749,29 @@ pub fn shout_stage_verify(
     for h in 0..c {
         claim = add(claim, mul(gamma[h], proof.claims.values[h]));
     }
-    let mut fs = vec![Factor::Eq { tau: rc, first_var: a }];
+    let mut fs = vec![Factor::Eq {
+        tau: rc,
+        first_var: a,
+    }];
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, a + n, vec![0u128; 1 << (a + n)])));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            a + n,
+            vec![0u128; 1 << (a + n)],
+        )));
     }
-    fs.push(Factor::Table(TableFactor::span(d, 0, a, vec![0u128; 1 << a])));
-    let inst = SumcheckInstance { num_vars: a + n, claim, products: vec![Product { factors: fs }] };
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        0,
+        a,
+        vec![0u128; 1 << a],
+    )));
+    let inst = SumcheckInstance {
+        num_vars: a + n,
+        claim,
+        products: vec![Product { factors: fs }],
+    };
     let rho = sc_verify_bound(tr, dom::SHOUT, &inst, &proof.sc.sc)?;
     if rho != proof.sc.rho {
         return Err("shout ρ* mismatch".into());
@@ -2390,7 +2808,13 @@ const MOSAIC_MIN_L: usize = 13;
 fn mosaic_log_len(log_lens: &[usize]) -> usize {
     let total: u128 = log_lens.iter().map(|&li| 1u128 << li).sum();
     let need = usize::try_from(128 - total.leading_zeros()).unwrap_or(63);
-    log_lens.iter().copied().max().unwrap_or(0).max(MOSAIC_MIN_L).max(need)
+    log_lens
+        .iter()
+        .copied()
+        .max()
+        .unwrap_or(0)
+        .max(MOSAIC_MIN_L)
+        .max(need)
 }
 
 #[derive(Clone)]
@@ -2480,7 +2904,13 @@ pub fn mosaic_stage_prove(
     let claims: Vec<(usize, Vec<F256>, F256)> = components
         .iter()
         .enumerate()
-        .map(|(i, c)| (i, c.point.iter().map(|&x| F256::from_k(FK(x))).collect(), F256::from_k(FK(c.value))))
+        .map(|(i, c)| {
+            (
+                i,
+                c.point.iter().map(|&x| F256::from_k(FK(x))).collect(),
+                F256::from_k(FK(c.value)),
+            )
+        })
         .collect();
     for (i, r, v) in &claims {
         tr.absorb_u32(dom::MOSAIC, *i as u32);
@@ -2490,8 +2920,7 @@ pub fn mosaic_stage_prove(
         tr.absorb_field256(dom::MOSAIC, *v);
     }
     let batch = mosaic::prove_batch(tr, &layout, &g_bits, &claims);
-    let (rs, r_eval, v_eval) =
-        prove_ringswitch_with_eval(tr, &g_bits, &batch.r_G, batch.v_G);
+    let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(tr, &g_bits, &batch.r_G, batch.v_G);
     let mut prover = LigeritoProver::with_matrix(g_params, packed, matrix);
     let eval_g = prover.open(tr, &r_eval, v_eval);
 
@@ -2571,7 +3000,13 @@ pub fn mosaic_stage_verify(
         .iter()
         .zip(proof.comp_values.iter())
         .enumerate()
-        .map(|(i, (p, v))| (i, p.iter().map(|&x| F256::from_k(FK(x))).collect(), F256::from_k(FK(*v))))
+        .map(|(i, (p, v))| {
+            (
+                i,
+                p.iter().map(|&x| F256::from_k(FK(x))).collect(),
+                F256::from_k(FK(*v)),
+            )
+        })
         .collect();
     tr.absorb_bytes(dom::MOSAIC, &cm_g);
     for (i, r, v) in &claims {
@@ -2581,8 +3016,14 @@ pub fn mosaic_stage_verify(
         }
         tr.absorb_field256(dom::MOSAIC, *v);
     }
-    mosaic::verify_batch(tr, &layout, &claims, &proof.batch.round_msgs, proof.batch.v_G)
-        .map_err(|e| format!("mosaic batch: {e}"))?;
+    mosaic::verify_batch(
+        tr,
+        &layout,
+        &claims,
+        &proof.batch.round_msgs,
+        proof.batch.v_G,
+    )
+    .map_err(|e| format!("mosaic batch: {e}"))?;
     let (r_eval, v_eval) = check_ringswitch(tr, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
         .map_err(|e| format!("ringswitch: {e}"))?;
     let g_params = toy_commit_params(1usize << (l - 7));
@@ -2606,7 +3047,14 @@ pub fn mosaic_stage_verify(
         absorb_flds(tr, dom::ROM, pt);
         absorb_fld(tr, dom::ROM, *v);
         let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
-        if !eval_verify(&public.rom_params, &public.cm_rom, &pt_k, F256::from_k(FK(*v)), pf, tr) {
+        if !eval_verify(
+            &public.rom_params,
+            &public.cm_rom,
+            &pt_k,
+            F256::from_k(FK(*v)),
+            pf,
+            tr,
+        ) {
             return Err("ROM opening rejected".into());
         }
     }
@@ -2625,7 +3073,14 @@ pub fn mosaic_stage_verify(
         absorb_flds(tr, dom::RAM0, pt);
         absorb_fld(tr, dom::RAM0, *v);
         let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
-        if !eval_verify(&public.ram0_params, &public.cm_ram0, &pt_k, F256::from_k(FK(*v)), pf, tr) {
+        if !eval_verify(
+            &public.ram0_params,
+            &public.cm_ram0,
+            &pt_k,
+            F256::from_k(FK(*v)),
+            pf,
+            tr,
+        ) {
             return Err("RAM0 opening rejected".into());
         }
     }
@@ -3136,7 +3591,12 @@ fn get_onehot(rd: &mut SectionReader) -> Result<OnehotSc, WireError> {
     let n2 = rd.u32()? as usize;
     let rp = get_ks(rd, n2)?;
     let big_c = rd.field()?.0;
-    Ok(OnehotSc { sc, r: rr, r_prime: rp, big_c })
+    Ok(OnehotSc {
+        sc,
+        r: rr,
+        r_prime: rp,
+        big_c,
+    })
 }
 
 fn put_bitbind(b: &mut Vec<u8>, x: &BitBindSc) {
@@ -3369,7 +3829,15 @@ pub fn twist_tape_from_bytes(bytes: &[u8]) -> Result<TwistTapeProof, WireError> 
     if !r.done() {
         return Err(WireError::BadLength);
     }
-    Ok(TwistTapeProof { final_sc, inc_bits, onehot, nonempty, placing, seg_bits, tau })
+    Ok(TwistTapeProof {
+        final_sc,
+        inc_bits,
+        onehot,
+        nonempty,
+        placing,
+        seg_bits,
+        tau,
+    })
 }
 
 pub fn twist_state_to_bytes(p: &TwistStateProof) -> Vec<u8> {
@@ -3390,7 +3858,11 @@ pub fn twist_state_from_bytes(bytes: &[u8]) -> Result<TwistStateProof, WireError
     if !r.done() {
         return Err(WireError::BadLength);
     }
-    Ok(TwistStateProof { final_state, inc_bits, sc })
+    Ok(TwistStateProof {
+        final_state,
+        inc_bits,
+        sc,
+    })
 }
 
 pub fn router_shift_to_bytes(p: &RouterShiftProof) -> Vec<u8> {
@@ -3541,11 +4013,7 @@ pub fn mosaic_from_bytes(
     let nrm = r.u32()? as usize;
     let mut round_msgs = Vec::new();
     for _ in 0..nrm {
-        round_msgs.push([
-            r.field256()?,
-            r.field256()?,
-            r.field256()?,
-        ]);
+        round_msgs.push([r.field256()?, r.field256()?, r.field256()?]);
     }
     let v_G = r.field256()?;
     let nrg = r.u32()? as usize;
@@ -3584,7 +4052,11 @@ pub fn mosaic_from_bytes(
     Ok(MosaicStageProof {
         comp_points,
         comp_values,
-        batch: mosaic::BatchOutput { r_G, v_G, round_msgs },
+        batch: mosaic::BatchOutput {
+            r_G,
+            v_G,
+            round_msgs,
+        },
         rs,
         eval_g,
         eval_rom,

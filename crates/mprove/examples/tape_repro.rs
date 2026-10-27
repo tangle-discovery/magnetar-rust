@@ -42,13 +42,19 @@ fn main() {
     let t = 1usize << sys.log_t;
     let mut tape_tab = msumcheck::BitTab::zeroed((1usize << tape_alloc) * t);
     for i in 0..tape_tab.bits {
-        if sys.w_rows.bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))) & 1 == 1 {
+        if sys
+            .w_rows
+            .bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1)))
+            & 1
+            == 1
+        {
             tape_tab.set_bit(i);
         }
     }
     let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
-    let (tape_proof, _claims) = mprove::memstages::prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)
-        .expect("prove_tape");
+    let (tape_proof, _claims) =
+        mprove::memstages::prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)
+            .expect("prove_tape");
 
     // ---- verify side: mirror the transcript exactly (no canary pollution) ----
     let vs_bytes = mprove::protocol3::vs_proof_to_bytes(&vs_proof);
@@ -57,8 +63,9 @@ fn main() {
     let tape_proof2 = mprove::memstages::tape_stage_from_bytes(&tape_bytes).unwrap();
 
     let mut ts2 = Transcript::new(mprove::c3::C3_TRANSCRIPT);
-    let _claims_v = mprove::protocol3::verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof2, &mut ts2)
-        .expect("verify_vs");
+    let _claims_v =
+        mprove::protocol3::verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof2, &mut ts2)
+            .expect("verify_vs");
     ts2.absorb_bytes(dom::VSO, &out);
     let tape_res = mprove::memstages::verify_tape(
         sys.log_t,

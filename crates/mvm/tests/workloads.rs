@@ -17,7 +17,8 @@ impl workloads::Engine for MvmEngine {
     }
     fn run(&self, elf: &[u8], seed: &[u8; 32], max_cycles: u64) -> Result<Vec<u8>, String> {
         let prog = elf::load(elf).map_err(|e| format!("load: {e:?}"))?;
-        let end = mvm::interp::run(&prog, *seed, max_cycles).map_err(|f| format!("fault: {f:?}"))?;
+        let end =
+            mvm::interp::run(&prog, *seed, max_cycles).map_err(|f| format!("fault: {f:?}"))?;
         match end {
             mvm::interp::RunEnd::Halted { output, .. } => Ok(output),
             mvm::interp::RunEnd::NotHalted { cycles, .. } => {

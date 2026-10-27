@@ -38,11 +38,11 @@
 
 use mfield::tower256::F256;
 use mhash::{dom, Transcript};
-use mpoly::{eq_points256, eq_table256};
 #[cfg(test)]
 use mpoly::mle_bind_all256;
 #[cfg(test)]
 use mpoly::mle_eval256;
+use mpoly::{eq_points256, eq_table256};
 
 use crate::ringswitch::poly2_eval;
 
@@ -93,9 +93,7 @@ impl MosaicLayout {
         let mut log_lens = Vec::with_capacity(components.len());
         for &li in components {
             if li > l {
-                return Err(format!(
-                    "mosaic: component log-len {li} exceeds l = {l}"
-                ));
+                return Err(format!("mosaic: component log-len {li} exceeds l = {l}"));
             }
             log_lens.push(li);
         }
@@ -175,7 +173,11 @@ impl MosaicLayout {
                 }
             }
         }
-        Ok(MosaicLayout { log_lens, l, suffixes })
+        Ok(MosaicLayout {
+            log_lens,
+            l,
+            suffixes,
+        })
     }
 
     pub fn l(&self) -> usize {
@@ -524,8 +526,13 @@ fn blockwise_batch(
     // exist yet: the bound value is recomputed from the source bits (a
     // 2^k-term XOR of eq(p, chals[0..k]) — identical value by the bind
     // definition).
-    let query_dense =
-        |k: usize, w: usize, tabs: &Vec<Option<Vec<F256>>>, ext: &Vec<ExtVal>, c0: F256, eqk: &[F256]| -> F256 {
+    let query_dense = |k: usize,
+                       w: usize,
+                       tabs: &Vec<Option<Vec<F256>>>,
+                       ext: &Vec<ExtVal>,
+                       c0: F256,
+                       eqk: &[F256]|
+     -> F256 {
         let mut v = F256::ZERO;
         for i in 0..ncomp {
             if log_len(i) > k {
@@ -582,8 +589,7 @@ fn blockwise_batch(
     // stages). Unlike commit::for_each_chunk_parallel this has no
     // small-count inline guard: the batch's work list is a few hundred
     // sub-chunks of heavy work, which MUST split.
-    let par_pairs =
-        |nsub: usize, f: &(dyn Fn(usize, usize, &mut [F256; 3]) + Sync)| -> [F256; 3] {
+    let par_pairs = |nsub: usize, f: &(dyn Fn(usize, usize, &mut [F256; 3]) + Sync)| -> [F256; 3] {
         let threads = crate::commit::worker_count_pub(nsub);
         if threads <= 1 || nsub == 0 {
             let mut local = [F256::ZERO, F256::ZERO, F256::ZERO];
@@ -674,17 +680,38 @@ fn blockwise_batch(
                     let (mut t0, mut t1) = ((0u128, 0u128), (0u128, 0u128));
                     if k == 0 {
                         if ef.hi.len() == 1 {
-                            // G as bits: products are masked XORs (values exact)
-                            for j in jstart..jend {
-                                let e = ef.lo[j];
-                                let gb0 = gb(b + 2 * j) & 1;
-                                let gb1 = gb(b + 2 * j + 1) & 1;
-                                let m0 = 0u128.wrapping_sub(gb0 as u128);
-                                let m1 = 0u128.wrapping_sub(gb1 as u128);
-                                t0.0 ^= m0 & e.lo.0;
-                                t0.1 ^= m0 & e.hi.0;
-                                t1.0 ^= m1 & e.lo.0;
-                                t1.1 ^= m1 & e.hi.0;
+                            // G as bits: products are masked XORs (values
+                            // exact). [attack-sumcheck W1] word-driven
+                            // set-bit pass over the contiguous pair range:
+                            // bit y -> j = (y-b)>>1, side = (y-b)&1 — the
+                            // same XOR set as the per-pair masked form.
+                            let y_lo = b + 2 * jstart;
+                            let y_hi = b + 2 * jend;
+                            let wi0 = y_lo >> 7;
+                            let wi1 = y_hi.div_ceil(128);
+                            for wi in wi0..wi1 {
+                                let mut word = g[wi].0;
+                                if word == 0 {
+                                    continue;
+                                }
+                                let wbase = (wi << 7) as usize;
+                                while word != 0 {
+                                    let bit = word.trailing_zeros() as usize;
+                                    word &= word - 1;
+                                    let y = wbase + bit;
+                                    if y < y_lo || y >= y_hi {
+                                        continue;
+                                    }
+                                    let rel = y - b;
+                                    let e = &ef.lo[rel >> 1];
+                                    if rel & 1 == 0 {
+                                        t0.0 ^= e.lo.0;
+                                        t0.1 ^= e.hi.0;
+                                    } else {
+                                        t1.0 ^= e.lo.0;
+                                        t1.1 ^= e.hi.0;
+                                    }
+                                }
                             }
                         } else {
                             // [rate-2e18] h-factorized round 0:
@@ -699,16 +726,32 @@ fn blockwise_batch(
                             for h in (jstart >> t)..(jend >> t) {
                                 let yh = b + (h << (t + 1));
                                 let (mut a0, mut a1) = ((0u128, 0u128), (0u128, 0u128));
-                                for l in 0..lt {
-                                    let g0 = gb(yh + 2 * l) & 1;
-                                    let g1 = gb(yh + 2 * l + 1) & 1;
-                                    if g0 | g1 != 0 {
-                                        let e = &ef.lo[l];
-                                        if g0 == 1 {
+                                // [attack-sumcheck W1] word-driven set-bit
+                                // pass: bit y -> l = (y-yh)>>1, side =
+                                // (y-yh)&1 (the old loop read both bits of
+                                // every pair via `pbit`; same XOR set).
+                                let blk_bits = lt << 1;
+                                let wi0 = yh >> 7;
+                                let wi1 = (yh + blk_bits).div_ceil(128);
+                                for wi in wi0..wi1 {
+                                    let mut word = g[wi].0;
+                                    if word == 0 {
+                                        continue;
+                                    }
+                                    let wbase = (wi << 7) as usize;
+                                    while word != 0 {
+                                        let bit = word.trailing_zeros() as usize;
+                                        word &= word - 1;
+                                        let y = wbase + bit;
+                                        if y < yh || y >= yh + blk_bits {
+                                            continue;
+                                        }
+                                        let rel = y - yh;
+                                        let e = &ef.lo[rel >> 1];
+                                        if rel & 1 == 0 {
                                             a0.0 ^= e.lo.0;
                                             a0.1 ^= e.hi.0;
-                                        }
-                                        if g1 == 1 {
+                                        } else {
                                             a1.0 ^= e.lo.0;
                                             a1.1 ^= e.hi.0;
                                         }
@@ -716,12 +759,18 @@ fn blockwise_batch(
                                 }
                                 let hv = ef.hi[h];
                                 if a0.0 | a0.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(a0.0), hi: mfield::K(a0.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(a0.0),
+                                        hi: mfield::K(a0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if a1.0 | a1.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(a1.0), hi: mfield::K(a1.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(a1.0),
+                                        hi: mfield::K(a1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -733,22 +782,83 @@ fn blockwise_batch(
                         // expanded), so a0*e = (s0?e:0) ^ (t0?(c0*e):0) —
                         // masked products are exact (0*x = 0, 1*x = x).
                         if ef.hi.len() == 1 {
-                            for j in jstart..jend {
-                                let e = ef.lo[j];
-                                let u = c0v.mul(e);
-                                let y = b + 4 * j;
-                                let g0 = gb(y) & 1;
-                                let g1 = gb(y + 1) & 1;
-                                let g2 = gb(y + 2) & 1;
-                                let g3 = gb(y + 3) & 1;
-                                let ms0 = 0u128.wrapping_sub(g0 as u128);
-                                let mt0 = 0u128.wrapping_sub((g0 ^ g1) as u128);
-                                let ms1 = 0u128.wrapping_sub(g2 as u128);
-                                let mt1 = 0u128.wrapping_sub((g2 ^ g3) as u128);
-                                t0.0 ^= (ms0 & e.lo.0) ^ (mt0 & u.lo.0);
-                                t0.1 ^= (ms0 & e.hi.0) ^ (mt0 & u.hi.0);
-                                t1.0 ^= (ms1 & e.lo.0) ^ (mt1 & u.lo.0);
-                                t1.1 ^= (ms1 & e.hi.0) ^ (mt1 & u.hi.0);
+                            if b & 3 == 0 {
+                                // [attack-sumcheck W1] word-driven quad pass:
+                                // quads are 4-aligned in the word stream
+                                // (production bases are >= 2^6; a misaligned
+                                // base falls back to the per-pair loop
+                                // below), one u128 load covers 32 pairs.
+                                // Per quad v: g0..g3 = v&1, v>>1&1, v>>2&1,
+                                // v>>3&1; contributions g0:e, g0^g1:u to t0
+                                // and g2:e, g2^g3:u to t1 — the same XOR set
+                                // as the masked per-pair form; u is built
+                                // lazily (only both-parities-even quads skip
+                                // it).
+                                let y_lo = b + 4 * jstart;
+                                let y_hi = b + 4 * jend;
+                                let wi0 = y_lo >> 7;
+                                let wi1 = y_hi.div_ceil(128);
+                                for wi in wi0..wi1 {
+                                    let mut word = g[wi].0;
+                                    if word == 0 {
+                                        continue;
+                                    }
+                                    let wbase = (wi << 7) as usize;
+                                    while word != 0 {
+                                        let bit = word.trailing_zeros() as usize;
+                                        let v = ((word >> (bit & !3)) & 0xF) as usize;
+                                        word &= !((0xFu128) << (bit & !3));
+                                        let qy = wbase + (bit & !3);
+                                        if qy < y_lo || qy >= y_hi {
+                                            continue;
+                                        }
+                                        let j = (qy - b) >> 2;
+                                        let e = &ef.lo[j];
+                                        if e.lo.0 == 0 && e.hi.0 == 0 {
+                                            continue;
+                                        }
+                                        let g0 = v & 1;
+                                        let g1 = (v >> 1) & 1;
+                                        let g2 = (v >> 2) & 1;
+                                        let g3 = (v >> 3) & 1;
+                                        let need_u = ((g0 ^ g1) | (g2 ^ g3)) == 1;
+                                        let u = if need_u { c0v.mul(*e) } else { F256::ZERO };
+                                        if g0 == 1 {
+                                            t0.0 ^= e.lo.0;
+                                            t0.1 ^= e.hi.0;
+                                        }
+                                        if g0 ^ g1 == 1 {
+                                            t0.0 ^= u.lo.0;
+                                            t0.1 ^= u.hi.0;
+                                        }
+                                        if g2 == 1 {
+                                            t1.0 ^= e.lo.0;
+                                            t1.1 ^= e.hi.0;
+                                        }
+                                        if g2 ^ g3 == 1 {
+                                            t1.0 ^= u.lo.0;
+                                            t1.1 ^= u.hi.0;
+                                        }
+                                    }
+                                }
+                            } else {
+                                for j in jstart..jend {
+                                    let e = ef.lo[j];
+                                    let u = c0v.mul(e);
+                                    let y = b + 4 * j;
+                                    let g0 = gb(y) & 1;
+                                    let g1 = gb(y + 1) & 1;
+                                    let g2 = gb(y + 2) & 1;
+                                    let g3 = gb(y + 3) & 1;
+                                    let ms0 = 0u128.wrapping_sub(g0 as u128);
+                                    let mt0 = 0u128.wrapping_sub((g0 ^ g1) as u128);
+                                    let ms1 = 0u128.wrapping_sub(g2 as u128);
+                                    let mt1 = 0u128.wrapping_sub((g2 ^ g3) as u128);
+                                    t0.0 ^= (ms0 & e.lo.0) ^ (mt0 & u.lo.0);
+                                    t0.1 ^= (ms0 & e.hi.0) ^ (mt0 & u.hi.0);
+                                    t1.0 ^= (ms1 & e.lo.0) ^ (mt1 & u.lo.0);
+                                    t1.1 ^= (ms1 & e.hi.0) ^ (mt1 & u.hi.0);
+                                }
                             }
                         } else {
                             // [rate-2e18] h-factorized round 1:
@@ -763,51 +873,113 @@ fn blockwise_batch(
                                 let yh = b + (h << (t + 2));
                                 let (mut as0, mut at0) = ((0u128, 0u128), (0u128, 0u128));
                                 let (mut as1, mut at1) = ((0u128, 0u128), (0u128, 0u128));
-                                for l in 0..lt {
-                                    let y = yh + 4 * l;
-                                    let g0 = gb(y) & 1;
-                                    let g1 = gb(y + 1) & 1;
-                                    let g2 = gb(y + 2) & 1;
-                                    let g3 = gb(y + 3) & 1;
-                                    if g0 | g1 | g2 | g3 != 0 {
-                                        let e = &ef.lo[l];
-                                        if g0 == 1 {
-                                            as0.0 ^= e.lo.0;
-                                            as0.1 ^= e.hi.0;
+                                if b & 3 == 0 {
+                                    // [attack-sumcheck W1] word-driven quad
+                                    // pass (quads 4-aligned; each quad
+                                    // processed once — all four of its bits
+                                    // cleared together): v -> g0..g3; g0:e,
+                                    // g0^g1:e into at0, g2:e, g2^g3:e into
+                                    // at1 — the same conditional XORs as the
+                                    // per-l masked form (misaligned bases
+                                    // take the per-l loop below).
+                                    let blk_bits = lt << 2;
+                                    let wi0 = yh >> 7;
+                                    let wi1 = (yh + blk_bits).div_ceil(128);
+                                    for wi in wi0..wi1 {
+                                        let mut word = g[wi].0;
+                                        if word == 0 {
+                                            continue;
                                         }
-                                        if (g0 ^ g1) == 1 {
-                                            at0.0 ^= e.lo.0;
-                                            at0.1 ^= e.hi.0;
+                                        let wbase = (wi << 7) as usize;
+                                        while word != 0 {
+                                            let bit = word.trailing_zeros() as usize;
+                                            let v = ((word >> (bit & !3)) & 0xF) as usize;
+                                            word &= !((0xFu128) << (bit & !3));
+                                            let qy = wbase + (bit & !3);
+                                            if qy < yh || qy >= yh + blk_bits {
+                                                continue;
+                                            }
+                                            let l = (qy - yh) >> 2;
+                                            let e = &ef.lo[l];
+                                            let par = (v ^ (v >> 1)) & 0x5; // g0^g1 | g2^g3<<2
+                                            if v & 1 != 0 {
+                                                as0.0 ^= e.lo.0;
+                                                as0.1 ^= e.hi.0;
+                                            }
+                                            if par & 1 != 0 {
+                                                at0.0 ^= e.lo.0;
+                                                at0.1 ^= e.hi.0;
+                                            }
+                                            if (v >> 2) & 1 != 0 {
+                                                as1.0 ^= e.lo.0;
+                                                as1.1 ^= e.hi.0;
+                                            }
+                                            if par & 4 != 0 {
+                                                at1.0 ^= e.lo.0;
+                                                at1.1 ^= e.hi.0;
+                                            }
                                         }
-                                        if g2 == 1 {
-                                            as1.0 ^= e.lo.0;
-                                            as1.1 ^= e.hi.0;
-                                        }
-                                        if (g2 ^ g3) == 1 {
-                                            at1.0 ^= e.lo.0;
-                                            at1.1 ^= e.hi.0;
+                                    }
+                                } else {
+                                    for l in 0..lt {
+                                        let y = yh + 4 * l;
+                                        let g0 = gb(y) & 1;
+                                        let g1 = gb(y + 1) & 1;
+                                        let g2 = gb(y + 2) & 1;
+                                        let g3 = gb(y + 3) & 1;
+                                        if g0 | g1 | g2 | g3 != 0 {
+                                            let e = &ef.lo[l];
+                                            if g0 == 1 {
+                                                as0.0 ^= e.lo.0;
+                                                as0.1 ^= e.hi.0;
+                                            }
+                                            if (g0 ^ g1) == 1 {
+                                                at0.0 ^= e.lo.0;
+                                                at0.1 ^= e.hi.0;
+                                            }
+                                            if g2 == 1 {
+                                                as1.0 ^= e.lo.0;
+                                                as1.1 ^= e.hi.0;
+                                            }
+                                            if (g2 ^ g3) == 1 {
+                                                at1.0 ^= e.lo.0;
+                                                at1.1 ^= e.hi.0;
+                                            }
                                         }
                                     }
                                 }
+
                                 let hv = ef.hi[h];
                                 let ch = c0v.mul(hv);
                                 if as0.0 | as0.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(as0.0), hi: mfield::K(as0.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(as0.0),
+                                        hi: mfield::K(as0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if at0.0 | at0.1 != 0 {
-                                    let c = ch.mul(F256 { lo: mfield::K(at0.0), hi: mfield::K(at0.1) });
+                                    let c = ch.mul(F256 {
+                                        lo: mfield::K(at0.0),
+                                        hi: mfield::K(at0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if as1.0 | as1.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(as1.0), hi: mfield::K(as1.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(as1.0),
+                                        hi: mfield::K(as1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
                                 if at1.0 | at1.1 != 0 {
-                                    let c = ch.mul(F256 { lo: mfield::K(at1.0), hi: mfield::K(at1.1) });
+                                    let c = ch.mul(F256 {
+                                        lo: mfield::K(at1.0),
+                                        hi: mfield::K(at1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -828,18 +1000,38 @@ fn blockwise_batch(
                         if ef.hi.len() == 1 {
                             let mut acc0 = vec![(0u128, 0u128); kp];
                             let mut acc1 = vec![(0u128, 0u128); kp];
-                            for j in jstart..jend {
-                                let e = ef.lo[j];
-                                if e.lo.0 == 0 && e.hi.0 == 0 {
+                            // [attack-sumcheck W1] word-driven set-bit pass
+                            // over the work item's contiguous bit range:
+                            // bit y -> j = (y-b)>>(k+1), side = (y-b)>>k & 1,
+                            // p = (y-b) & (kp-1); same XOR set as the per-bit
+                            // `pbit` loop (zero e lanes skipped as before).
+                            let y_lo = b + (jstart << (k + 1));
+                            let y_hi = b + (jend << (k + 1));
+                            let wi0 = y_lo >> 7;
+                            let wi1 = y_hi.div_ceil(128);
+                            for wi in wi0..wi1 {
+                                let mut word = g[wi].0;
+                                if word == 0 {
                                     continue;
                                 }
-                                let y0 = b + ((2 * j) << k);
-                                for p in 0..kp {
-                                    if gb(y0 + p) & 1 == 1 {
+                                let wbase = (wi << 7) as usize;
+                                while word != 0 {
+                                    let bit = word.trailing_zeros() as usize;
+                                    word &= word - 1;
+                                    let y = wbase + bit;
+                                    if y < y_lo || y >= y_hi {
+                                        continue;
+                                    }
+                                    let rel = y - b;
+                                    let e = &ef.lo[rel >> (k + 1)];
+                                    if e.lo.0 == 0 && e.hi.0 == 0 {
+                                        continue;
+                                    }
+                                    let p = rel & (kp - 1);
+                                    if (rel >> k) & 1 == 0 {
                                         acc0[p].0 ^= e.lo.0;
                                         acc0[p].1 ^= e.hi.0;
-                                    }
-                                    if gb(y0 + kp + p) & 1 == 1 {
+                                    } else {
                                         acc1[p].0 ^= e.lo.0;
                                         acc1[p].1 ^= e.hi.0;
                                     }
@@ -848,12 +1040,18 @@ fn blockwise_batch(
                             for p in 0..kp {
                                 let ep = eqk[p];
                                 if acc0[p].0 | acc0[p].1 != 0 {
-                                    let c = ep.mul(F256 { lo: mfield::K(acc0[p].0), hi: mfield::K(acc0[p].1) });
+                                    let c = ep.mul(F256 {
+                                        lo: mfield::K(acc0[p].0),
+                                        hi: mfield::K(acc0[p].1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if acc1[p].0 | acc1[p].1 != 0 {
-                                    let c = ep.mul(F256 { lo: mfield::K(acc1[p].0), hi: mfield::K(acc1[p].1) });
+                                    let c = ep.mul(F256 {
+                                        lo: mfield::K(acc1[p].0),
+                                        hi: mfield::K(acc1[p].1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -870,18 +1068,39 @@ fn blockwise_batch(
                                     acc0[p] = (0, 0);
                                     acc1[p] = (0, 0);
                                 }
-                                for l in 0..lt {
-                                    let e = &ef.lo[l];
-                                    if e.lo.0 == 0 && e.hi.0 == 0 {
+                                // [attack-sumcheck W1] word-driven set-bit pass
+                                // over the h-block's contiguous bit range (the
+                                // old loop read every (l, p) bit via a `pbit`
+                                // call per bit): bit y maps to
+                                // l = (y-yh)>>(k+1), side = (y-yh)>>k & 1,
+                                // p = (y-yh) & (kp-1); zero e-lanes skipped as
+                                // before — the same XOR set per (side, p).
+                                let blk_bits = lt << (k + 1);
+                                let wi0 = yh >> 7;
+                                let wi1 = (yh + blk_bits).div_ceil(128);
+                                for wi in wi0..wi1 {
+                                    let mut word = g[wi].0;
+                                    if word == 0 {
                                         continue;
                                     }
-                                    let y0 = yh + (l << (k + 1));
-                                    for p in 0..kp {
-                                        if gb(y0 + p) & 1 == 1 {
+                                    let wbase = (wi << 7) as usize;
+                                    while word != 0 {
+                                        let bit = word.trailing_zeros() as usize;
+                                        word &= word - 1;
+                                        let y = wbase + bit;
+                                        if y < yh || y >= yh + blk_bits {
+                                            continue;
+                                        }
+                                        let rel = y - yh;
+                                        let e = &ef.lo[rel >> (k + 1)];
+                                        if e.lo.0 == 0 && e.hi.0 == 0 {
+                                            continue;
+                                        }
+                                        let p = rel & (kp - 1);
+                                        if (rel >> k) & 1 == 0 {
                                             acc0[p].0 ^= e.lo.0;
                                             acc0[p].1 ^= e.hi.0;
-                                        }
-                                        if gb(y0 + kp + p) & 1 == 1 {
+                                        } else {
                                             acc1[p].0 ^= e.lo.0;
                                             acc1[p].1 ^= e.hi.0;
                                         }
@@ -897,23 +1116,35 @@ fn blockwise_batch(
                                 for p in 0..kp {
                                     let eqp = eqk[p];
                                     if acc0[p].0 | acc0[p].1 != 0 {
-                                        let c = eqp.mul(F256 { lo: mfield::K(acc0[p].0), hi: mfield::K(acc0[p].1) });
+                                        let c = eqp.mul(F256 {
+                                            lo: mfield::K(acc0[p].0),
+                                            hi: mfield::K(acc0[p].1),
+                                        });
                                         s0.0 ^= c.lo.0;
                                         s0.1 ^= c.hi.0;
                                     }
                                     if acc1[p].0 | acc1[p].1 != 0 {
-                                        let c = eqp.mul(F256 { lo: mfield::K(acc1[p].0), hi: mfield::K(acc1[p].1) });
+                                        let c = eqp.mul(F256 {
+                                            lo: mfield::K(acc1[p].0),
+                                            hi: mfield::K(acc1[p].1),
+                                        });
                                         s1.0 ^= c.lo.0;
                                         s1.1 ^= c.hi.0;
                                     }
                                 }
                                 if s0.0 | s0.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(s0.0), hi: mfield::K(s0.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(s0.0),
+                                        hi: mfield::K(s0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if s1.0 | s1.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(s1.0), hi: mfield::K(s1.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(s1.0),
+                                        hi: mfield::K(s1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -962,12 +1193,18 @@ fn blockwise_batch(
                                 }
                                 let hv = ef.hi[h];
                                 if a0.0 | a0.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(a0.0), hi: mfield::K(a0.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(a0.0),
+                                        hi: mfield::K(a0.1),
+                                    });
                                     t0.0 ^= c.lo.0;
                                     t0.1 ^= c.hi.0;
                                 }
                                 if a1.0 | a1.1 != 0 {
-                                    let c = hv.mul(F256 { lo: mfield::K(a1.0), hi: mfield::K(a1.1) });
+                                    let c = hv.mul(F256 {
+                                        lo: mfield::K(a1.0),
+                                        hi: mfield::K(a1.1),
+                                    });
                                     t1.0 ^= c.lo.0;
                                     t1.1 ^= c.hi.0;
                                 }
@@ -1058,20 +1295,38 @@ fn blockwise_batch(
                     // eq(p, chals[0..k_mat]) over the set source bits
                     // (w<<k_mat)|p (masked XOR, no field muls — the same
                     // values as the old bind2 composition at k_mat == 2).
+                    // [attack-sumcheck W1] word-driven set-bit iteration:
+                    // one u128 load covers 128 source bits (zero words
+                    // skipped whole); same XOR set as the per-bit `pbit`
+                    // loop, which cost a call + shift per bit over the
+                    // whole component (~8 s of e16 wall on this one loop).
                     let b = base(i);
                     let n = 1usize << (li - k_mat);
                     let eqm = eq_table256(&chals[..k_mat]);
+                    let kp = 1usize << k_mat;
                     let mut tab = vec![F256::ZERO; n];
                     crate::commit::for_each_chunk_mut_parallel(&mut tab, |start, end, out| {
-                        for (w, slot) in (start..end).zip(out.iter_mut()) {
-                            let y0 = b + (w << k_mat);
-                            let mut acc = F256::ZERO;
-                            for p in 0..(1usize << k_mat) {
-                                if gb(y0 + p) & 1 == 1 {
-                                    acc = acc.add(eqm[p]);
-                                }
+                        let y_lo = b + (start << k_mat);
+                        let y_hi = b + (end << k_mat);
+                        let wi0 = y_lo >> 7;
+                        let wi1 = y_hi.div_ceil(128);
+                        for wi in wi0..wi1 {
+                            let mut word = g[wi].0;
+                            if word == 0 {
+                                continue;
                             }
-                            *slot = acc;
+                            let wbase = (wi << 7) as usize;
+                            while word != 0 {
+                                let bit = word.trailing_zeros() as usize;
+                                word &= word - 1;
+                                let y = wbase + bit;
+                                if y < y_lo || y >= y_hi {
+                                    continue;
+                                }
+                                let w = (y - b) >> k_mat;
+                                let slot = &mut out[w - start];
+                                *slot = slot.add(eqm[(y - b) & (kp - 1)]);
+                            }
                         }
                     });
                     tabs[i] = Some(tab);
@@ -1221,14 +1476,23 @@ pub fn prove_batch_with_cap_packed(
             cl = cl.add(a.mul(*v));
         }
         let cb = cl.canonical_bytes();
-        eprintln!("PBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}", claims.len(), cb[0], cb[1], cb[2], cb[3]);
+        eprintln!(
+            "PBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}",
+            claims.len(),
+            cb[0],
+            cb[1],
+            cb[2],
+            cb[3]
+        );
         let mut per_comp = vec![0usize; layout.n_components()];
         let mut claim_weight: u128 = 0;
         for &(i, _, _) in claims.iter() {
             per_comp[i] += 1;
             claim_weight += 1u128 << layout.log_len(i);
         }
-        let tot: u128 = (0..layout.n_components()).map(|i| 1u128 << layout.log_len(i)).sum();
+        let tot: u128 = (0..layout.n_components())
+            .map(|i| 1u128 << layout.log_len(i))
+            .sum();
         eprintln!(
             "PBATCH geom l={} comps={} sum_2^li={} claims_weight={} claims_per_comp(max/sum)={}/{}",
             layout.l(),
@@ -1239,9 +1503,20 @@ pub fn prove_batch_with_cap_packed(
             claims.len()
         );
     }
-    let (round_msgs, _chals, v_G) =
-        blockwise_batch(transcript, dom::MOSAIC, layout, g, claims, &alphas, tab_cap_log);
-    BatchOutput { r_G: _chals, v_G, round_msgs }
+    let (round_msgs, _chals, v_G) = blockwise_batch(
+        transcript,
+        dom::MOSAIC,
+        layout,
+        g,
+        claims,
+        &alphas,
+        tab_cap_log,
+    );
+    BatchOutput {
+        r_G: _chals,
+        v_G,
+        round_msgs,
+    }
 }
 
 /// Batching verifier: checks the rounds and the terminal identity
@@ -1279,7 +1554,14 @@ pub fn verify_batch(
             cl = cl.add(a.mul(*v));
         }
         let cb = cl.canonical_bytes();
-        eprintln!("VBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}", claims.len(), cb[0], cb[1], cb[2], cb[3]);
+        eprintln!(
+            "VBATCH claims={} claim={:02x}{:02x}{:02x}{:02x}",
+            claims.len(),
+            cb[0],
+            cb[1],
+            cb[2],
+            cb[3]
+        );
     }
     let mut r_G = Vec::with_capacity(layout.l());
     for (ri, cmsg) in round_msgs.iter().enumerate() {
@@ -1317,7 +1599,13 @@ pub fn verify_batch(
         if suf_len > 0 {
             let suffix = layout.suffix(*i);
             let suf_bits: Vec<F256> = (0..suf_len)
-                .map(|k| if (suffix >> k) & 1 == 1 { F256::ONE } else { F256::ZERO })
+                .map(|k| {
+                    if (suffix >> k) & 1 == 1 {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
+                })
                 .collect();
             term = term.mul(eq_points256(&suf_bits, &r_G[ll..]));
         }
@@ -1335,9 +1623,7 @@ pub fn verify_batch(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ringswitch::{
-        check_ringswitch, pack_bits, prove_ringswitch, F256_PACK_VARS,
-    };
+    use crate::ringswitch::{check_ringswitch, pack_bits, prove_ringswitch, F256_PACK_VARS};
     use mfield::K;
 
     fn splitmix(s: &mut u64) -> u64 {
@@ -1350,7 +1636,10 @@ mod tests {
     fn rand_f256(s: &mut u64) -> F256 {
         let lo = splitmix(s) as u128;
         let hi = splitmix(s) as u128;
-        F256 { lo: K(lo), hi: K(hi) }
+        F256 {
+            lo: K(lo),
+            hi: K(hi),
+        }
     }
 
     fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {
@@ -1373,7 +1662,9 @@ mod tests {
     #[test]
     fn blockwise_matches_materialized() {
         use crate::commit::set_encode_threads;
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut s = 0xB10C_5EED_u64;
         let mut done = 0;
         while done < 14 {
@@ -1435,7 +1726,10 @@ mod tests {
                 let mut h = h_table(&lay, &claims, &alphas);
                 let (msgs, chals, v_G) =
                     crate::ringswitch::sumcheck2_prove_bits_a(&mut tr, dom::MOSAIC, &g, &mut h);
-                assert_eq!(out_new.round_msgs, msgs, "msgs inst {done} threads {nthreads}");
+                assert_eq!(
+                    out_new.round_msgs, msgs,
+                    "msgs inst {done} threads {nthreads}"
+                );
                 assert_eq!(out_new.r_G, chals, "chals inst {done} threads {nthreads}");
                 assert_eq!(out_new.v_G, v_G, "v_G inst {done} threads {nthreads}");
 
@@ -1462,7 +1756,9 @@ mod tests {
     #[test]
     fn blockwise_capped_tabs_match_eager() {
         use crate::commit::set_encode_threads;
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut s = 0x5EED_C0_u64;
         let comps = vec![8usize, 7, 5, 3, 0];
         let lay = MosaicLayout::with_log_len(&comps, 9).unwrap();
@@ -1501,7 +1797,10 @@ mod tests {
                 let mut tc = Transcript::new("bw-cap");
                 absorb_statement(&mut tc, &claims);
                 let capped = prove_batch_with_cap(&mut tc, &lay, &g, &claims, cap);
-                assert_eq!(eager.round_msgs, capped.round_msgs, "msgs cap={cap} thr={nthreads}");
+                assert_eq!(
+                    eager.round_msgs, capped.round_msgs,
+                    "msgs cap={cap} thr={nthreads}"
+                );
                 assert_eq!(eager.r_G, capped.r_G, "chals cap={cap} thr={nthreads}");
                 assert_eq!(eager.v_G, capped.v_G, "v_G cap={cap} thr={nthreads}");
                 let mut tv = Transcript::new("bw-cap");
@@ -1540,7 +1839,9 @@ mod tests {
     #[test]
     fn blockwise_big_factorized_match_eager() {
         use crate::commit::set_encode_threads;
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let mut s = 0x5EED_B1_u64;
         let comps = vec![18usize, 12, 3];
         let lay = MosaicLayout::with_log_len(&comps, 20).unwrap();
@@ -1569,7 +1870,10 @@ mod tests {
                 let mut tc = Transcript::new("bw-big");
                 absorb_statement(&mut tc, &claims);
                 let capped = prove_batch_with_cap(&mut tc, &lay, &g, &claims, cap);
-                assert_eq!(eager.round_msgs, capped.round_msgs, "msgs cap={cap} thr={nthreads}");
+                assert_eq!(
+                    eager.round_msgs, capped.round_msgs,
+                    "msgs cap={cap} thr={nthreads}"
+                );
                 assert_eq!(eager.r_G, capped.r_G, "chals cap={cap} thr={nthreads}");
                 assert_eq!(eager.v_G, capped.v_G, "v_G cap={cap} thr={nthreads}");
                 let mut tv = Transcript::new("bw-big");
@@ -1613,7 +1917,13 @@ mod tests {
             let mut j = 0usize;
             while j < n {
                 let jbits: Vec<F256> = (0..m)
-                    .map(|b| if (j >> b) & 1 == 1 { F256::ONE } else { F256::ZERO })
+                    .map(|b| {
+                        if (j >> b) & 1 == 1 {
+                            F256::ONE
+                        } else {
+                            F256::ZERO
+                        }
+                    })
                     .collect();
                 assert_eq!(ef.at(j), mpoly::eq_points256(&pt, &jbits), "m={m} j={j}");
                 j += stride;
@@ -1785,7 +2095,10 @@ mod tests {
                 (f, sl) => panic!("outcome mismatch {comps:?} l {l}: {f:?} vs {sl:?}"),
             }
         }
-        assert!(checked > 300, "expected many differential cases, got {checked}");
+        assert!(
+            checked > 300,
+            "expected many differential cases, got {checked}"
+        );
     }
 
     /// build_g placement matches the registry bit-for-bit (and zero outside).
@@ -1825,7 +2138,9 @@ mod tests {
         for inst in 0..100u64 {
             let mut rng = s.wrapping_add(inst.wrapping_mul(0x9E37));
             let ncomp = 2 + (splitmix(&mut rng) as usize % 4);
-            let comps: Vec<usize> = (0..ncomp).map(|_| 2 + (splitmix(&mut rng) as usize % 4)).collect();
+            let comps: Vec<usize> = (0..ncomp)
+                .map(|_| 2 + (splitmix(&mut rng) as usize % 4))
+                .collect();
             let lay = MosaicLayout::with_log_len(&comps, 8).unwrap();
             let l = lay.l();
             let tables: Vec<Vec<u8>> = comps
@@ -1887,8 +2202,7 @@ mod tests {
         // materialized h_table folded at r_G — random-point equivalence.
         {
             let mut rng2 = rng.wrapping_mul(0x1234567) | 1;
-            let alphas: Vec<F256> =
-                (0..claims.len()).map(|_| rand_f256(&mut rng2)).collect();
+            let alphas: Vec<F256> = (0..claims.len()).map(|_| rand_f256(&mut rng2)).collect();
             let mut h = h_table(&lay, &claims, &alphas);
             mle_bind_all256(&mut h, &out.r_G);
             let mut direct = F256::ZERO;
@@ -1917,10 +2231,14 @@ mod tests {
         // wrong v_G rejected
         let mut tv = Transcript::new("mosaic-test");
         absorb_statement(&mut tv, &claims);
-        assert!(
-            verify_batch(&mut tv, &lay, &claims, &out.round_msgs, out.v_G.add(F256::ONE))
-                .is_err()
-        );
+        assert!(verify_batch(
+            &mut tv,
+            &lay,
+            &claims,
+            &out.round_msgs,
+            out.v_G.add(F256::ONE)
+        )
+        .is_err());
 
         // tamper: flip one bit of any component; dishonest transcript rejected
         for k in 0..comps.len() {
@@ -1966,7 +2284,9 @@ mod tests {
     #[test]
     fn batch_and_ringswitch_deterministic_across_threads() {
         use crate::commit::set_encode_threads;
-        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         let comps: Vec<usize> = vec![10, 10, 10, 10];
         let l = 12usize;
         let mut rng = 0xD11u64;
@@ -2043,8 +2363,7 @@ mod tests {
 
         let mut tv = Transcript::new("mosaic-e2e");
         absorb_statement(&mut tv, &claims);
-        verify_batch(&mut tv, &lay, &claims, &batch.round_msgs, batch.v_G)
-            .expect("batch verify");
+        verify_batch(&mut tv, &lay, &claims, &batch.round_msgs, batch.v_G).expect("batch verify");
         let (r_eval, v_eval) =
             check_ringswitch(&mut tv, &batch.r_G, batch.v_G, &rs).expect("ringswitch verify");
         assert_eq!(r_eval.len(), l - F256_PACK_VARS + 1);

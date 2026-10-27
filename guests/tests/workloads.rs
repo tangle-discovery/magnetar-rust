@@ -52,13 +52,21 @@ pub fn test_seeds() -> Vec<(&'static str, [u8; 32])> {
 
 /// Locate guests/bin relative to the test cwd (works from any crate dir).
 pub fn guests_bin() -> std::path::PathBuf {
-    for cand in ["guests/bin", "../../guests/bin", "../../../guests/bin", "../../../../guests/bin"] {
+    for cand in [
+        "guests/bin",
+        "../../guests/bin",
+        "../../../guests/bin",
+        "../../../../guests/bin",
+    ] {
         let p = std::path::PathBuf::from(cand);
         if p.join("fibonacci.elf").exists() {
             return p;
         }
     }
-    panic!("cannot locate guests/bin from cwd {:?}", std::env::current_dir());
+    panic!(
+        "cannot locate guests/bin from cwd {:?}",
+        std::env::current_dir()
+    );
 }
 
 pub fn elf_path(name: &str) -> std::path::PathBuf {
@@ -192,12 +200,30 @@ pub fn sha256_selfcheck() {
 // ---------------------------------------------------------------------------
 
 const KECCAK_RC: [u64; 24] = [
-    0x0000000000000001, 0x0000000000008082, 0x800000000000808a, 0x8000000080008000,
-    0x000000000000808b, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
-    0x000000000000008a, 0x0000000000000088, 0x0000000080008009, 0x000000008000000a,
-    0x000000008000808b, 0x800000000000008b, 0x8000000000008089, 0x8000000000008003,
-    0x8000000000008002, 0x8000000000000080, 0x000000000000800a, 0x800000008000000a,
-    0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008,
+    0x0000000000000001,
+    0x0000000000008082,
+    0x800000000000808a,
+    0x8000000080008000,
+    0x000000000000808b,
+    0x0000000080000001,
+    0x8000000080008081,
+    0x8000000000008009,
+    0x000000000000008a,
+    0x0000000000000088,
+    0x0000000080008009,
+    0x000000008000000a,
+    0x000000008000808b,
+    0x800000000000008b,
+    0x8000000000008089,
+    0x8000000000008003,
+    0x8000000000008002,
+    0x8000000000000080,
+    0x000000000000800a,
+    0x800000008000000a,
+    0x8000000080008081,
+    0x8000000000008080,
+    0x0000000080000001,
+    0x8000000080008008,
 ];
 
 // rotation offsets r[x][y], lane index = x + 5*y
@@ -484,9 +510,8 @@ pub fn expected_output(name: &str, seed: &[u8; 32]) -> Vec<u8> {
         }
         "erc20-transfer-from" => {
             let (from, to, amount, allowance) = token_state(&w);
-            let ok = ge256(&from, &amount)
-                && add256(&to, &amount).1 == 0
-                && ge256(&allowance, &amount);
+            let ok =
+                ge256(&from, &amount) && add256(&to, &amount).1 == 0 && ge256(&allowance, &amount);
             let (from, to, allowance) = if ok {
                 (
                     sub256(&from, &amount),
@@ -566,9 +591,9 @@ pub fn run_all(engine: &dyn Engine, max_cycles: u64) {
             .unwrap_or_else(|e| panic!("{}: cannot read {}: {e}", engine.name(), path.display()));
         for (seed_name, seed) in test_seeds() {
             let exp = expected_output(name, &seed);
-            let got = engine
-                .run(&elf, &seed, max_cycles)
-                .unwrap_or_else(|e| panic!("{} {name} [{seed_name}]: run failed: {e}", engine.name()));
+            let got = engine.run(&elf, &seed, max_cycles).unwrap_or_else(|e| {
+                panic!("{} {name} [{seed_name}]: run failed: {e}", engine.name())
+            });
             assert_eq!(
                 hex(&got),
                 hex(&exp),

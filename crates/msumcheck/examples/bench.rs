@@ -86,7 +86,10 @@ fn main() {
 
     assert_eq!(ser(&rps_a), ser(&rps_b), "round polynomials differ");
     assert_eq!(ser(&finals_a), ser(&finals_b), "final claims differ");
-    println!("determinism: 1-thread and {}-thread proves byte-identical", THREADS);
+    println!(
+        "determinism: 1-thread and {}-thread proves byte-identical",
+        THREADS
+    );
 
     // Field-multiplication count (see module comment).
     let per_half = (DEG + 1 - 2) * NFAC + (DEG + 1) * (NFAC - 1);

@@ -7,12 +7,12 @@
 //!      immediate (RAW), not the x0 register port — every negative-imm SLTI
 //!      row was misproven before the fix.
 //!   2. PASS rows (rd=0 register shifts, FENCE): the witness must set
-//!      TAKP[6] = ALU·OPOH[PASS] and TAKEN accordingly (sel.pass,
-//!      sel.imm, taken.bind).
+//!      TAKEN = 1 (the old TAKP[6] temp is gone; [DIET#1b] taken.alu binds
+//!      T = OPOH[PASS] on ALU rows) and SELS[7] = OPOH[PASS] (sel.imm1).
 
+use marith::r1cs::{build_z, check_row, Scalar, SparseR1cs};
 use mvm::elf::testutil::build_test_elf;
 use mvm::elf::{load, PF_R, PF_X};
-use marith::r1cs::{build_z, check_row, Scalar, SparseR1cs};
 
 fn check_all<T: Scalar>(
     which: &'static str,
@@ -55,12 +55,7 @@ const FENCE: u32 = 0x0FF0_000F;
 fn slti_negative_immediate_rows_satisfy() {
     // a7=2; a0=0; ecall; t0=a0 (input word 0); SLTI t1, t0, {-2048,-1,1,2047};
     // a0=t1; a1=8; a7=3; ecall (emit); a7=93; a0=0; ecall.
-    let mut words = vec![
-        addi(17, 0, 2),
-        addi(10, 0, 0),
-        ECALL,
-        addi(5, 10, 0),
-    ];
+    let mut words = vec![addi(17, 0, 2), addi(10, 0, 0), ECALL, addi(5, 10, 0)];
     for imm in [-2048i32, -1, 1, 2047] {
         words.push(addi(6, 5, imm));
         // slti rd=6 rs1=5 imm

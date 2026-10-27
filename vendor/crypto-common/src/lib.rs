@@ -24,8 +24,8 @@ pub use {generate::Generate, rand_core};
 
 use core::fmt;
 use hybrid_array::{
-    Array, ArraySize,
     typenum::{Diff, Sum, Unsigned},
+    Array, ArraySize,
 };
 
 #[cfg(feature = "rand_core")]

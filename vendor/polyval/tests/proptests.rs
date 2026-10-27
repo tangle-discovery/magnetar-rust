@@ -3,7 +3,7 @@
 #![cfg(all(any(unix, windows), feature = "hazmat"))]
 
 use polyval::{
-    BLOCK_SIZE, Block, KEY_SIZE, Polyval, hazmat::FieldElement, universal_hash::UniversalHash,
+    hazmat::FieldElement, universal_hash::UniversalHash, Block, Polyval, BLOCK_SIZE, KEY_SIZE,
 };
 use proptest::prelude::*;
 

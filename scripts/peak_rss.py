@@ -53,9 +53,16 @@ def main():
         proc.terminate()
         proc.wait()
         raise
+    proc.wait()
     t1 = time.monotonic()
+    # Child CPU (user+sys) from the kernel's own accounting — the honest
+    # per-run metric under host PSI contention (walls mix regimes).
+    import resource
+    ru = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu_ms = int((ru.ru_utime + ru.ru_stime) * 1000)
     print(f"PEAK_RSS_BYTES {peak}")
     print(f"WALL_MS {int((t1 - t0) * 1000)}")
+    print(f"CPU_MS {cpu_ms}")
     print(f"EXIT {proc.returncode}")
     return proc.returncode
 

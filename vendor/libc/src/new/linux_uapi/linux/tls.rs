@@ -1,10 +1,7 @@
 //! Header: `uapi/linux/tls.h`
 
 use crate::prelude::*;
-use crate::{
-    __u16,
-    __u8,
-};
+use crate::{__u16, __u8};
 
 pub const TLS_TX: c_int = 1;
 pub const TLS_RX: c_int = 2;

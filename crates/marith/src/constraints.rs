@@ -30,7 +30,10 @@
 //! # Family overview (s2, K packed)
 //!
 //! bmux.t1/t2/raw/neg, amux.d1/a, pc.wdel, rd.weff, rsel.select,
-//! store.old/src/wa/wa0, tape.bytes, outmux.selt×16, outmux.out.
+//! store.old/src/wa/wa0, outmux.seleq×16, outmux.zero. [DIET#1] the
+//! select-product families (load.selpt/kindpt, ecall.offp, tape.tapep,
+//! outmux.selt, tape.bytes) are select-equality rows now — same row counts
+//! per anchor, no product columns.
 
 /// Base of the s1 (F2 relation) id space.
 pub const S1_ID_BASE: u32 = 1_000_000;
@@ -57,7 +60,11 @@ pub struct ConstraintRegistry {
 
 impl ConstraintRegistry {
     pub fn new() -> Self {
-        ConstraintRegistry { entries: Vec::new(), n_s1: 0, n_s2: 0 }
+        ConstraintRegistry {
+            entries: Vec::new(),
+            n_s1: 0,
+            n_s2: 0,
+        }
     }
 
     /// Register one constraint; returns its stable id (base + index within
@@ -79,10 +86,18 @@ impl ConstraintRegistry {
         } else {
             id.checked_sub(S1_ID_BASE)?
         };
-        self.entries
-            .iter()
-            .find(|e| e.id - (if e.id >= S2_ID_BASE { S2_ID_BASE } else { S1_ID_BASE }) == idx
-                && (if id >= S2_ID_BASE { e.id >= S2_ID_BASE } else { e.id < S2_ID_BASE }))
+        self.entries.iter().find(|e| {
+            e.id - (if e.id >= S2_ID_BASE {
+                S2_ID_BASE
+            } else {
+                S1_ID_BASE
+            }) == idx
+                && (if id >= S2_ID_BASE {
+                    e.id >= S2_ID_BASE
+                } else {
+                    e.id < S2_ID_BASE
+                })
+        })
     }
 
     pub fn len(&self) -> usize {

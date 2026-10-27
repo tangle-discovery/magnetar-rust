@@ -1,6 +1,6 @@
 use crate::{
+    typenum::{Prod, Quot, Unsigned, U0},
     Array, ArraySize,
-    typenum::{Prod, Quot, U0, Unsigned},
 };
 use core::{
     mem::ManuallyDrop,
@@ -92,8 +92,8 @@ where
 mod test {
     use super::*;
     use crate::{
-        Array,
         sizes::{U2, U5},
+        Array,
     };
 
     #[test]

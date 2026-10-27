@@ -65,7 +65,7 @@ pub struct LeafMidstate {
     pend: [u8; 9],
 }
 
-const SHA256_IV: [u32; 8] = [
+pub(crate) const SHA256_IV: [u32; 8] = [
     0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
 ];
 
@@ -86,6 +86,27 @@ impl LeafMidstate {
         block[9..].copy_from_slice(&group[..55]);
         compress256(&mut self.h, &[block]);
         self.pend.copy_from_slice(&group[55..]);
+    }
+
+    /// [commit-residue multi-buffer] FOUR independent `absorb_group`
+    /// streams (four leaves' midstates, their four 64-byte groups)
+    /// interleaved through the multi-buffer SHA-NI compression — the
+    /// streaming encode's absorb wave. Midstates identical to four
+    /// sequential `absorb_group` calls (pinned by
+    /// `absorb_group_x4_matches_sequential`).
+    pub fn absorb_group_x4(states: &mut [LeafMidstate; 4], groups: &[[u8; 64]; 4]) {
+        let mut blocks = [[0u8; 64]; 4];
+        let mut h = [[0u32; 8]; 4];
+        for b in 0..4 {
+            blocks[b][..9].copy_from_slice(&states[b].pend);
+            blocks[b][9..].copy_from_slice(&groups[b][..55]);
+            h[b] = states[b].h;
+        }
+        crate::shani::compress256_x4(&mut h, &blocks);
+        for b in 0..4 {
+            states[b].h = h[b];
+            states[b].pend.copy_from_slice(&groups[b][55..]);
+        }
     }
 
     /// Finish and produce the leaf digest (padding + BE bit length of the
@@ -221,6 +242,47 @@ pub(crate) mod tests {
                     merkle_leaf(index, &row),
                     "n_groups={n_groups} index={index}"
                 );
+            }
+        }
+    }
+
+    /// [commit-residue multi-buffer] The interleaved 4-stream absorb
+    /// equals four sequential `absorb_group` calls, midstate for
+    /// midstate (chaining words AND pending bytes), through `finish`.
+    #[test]
+    fn absorb_group_x4_matches_sequential() {
+        use crate::merkle::merkle_leaf;
+        let mut rng = Rng::new(0x4C1F_2028);
+        for n_groups in [1usize, 3, 16] {
+            for _case in 0..8 {
+                let idx = [
+                    rng.next_u64(),
+                    rng.next_u64(),
+                    rng.next_u64(),
+                    rng.next_u64(),
+                ];
+                let mut states = [
+                    LeafMidstate::new(idx[0]),
+                    LeafMidstate::new(idx[1]),
+                    LeafMidstate::new(idx[2]),
+                    LeafMidstate::new(idx[3]),
+                ];
+                let mut rows: Vec<Vec<u8>> = (0..4).map(|_| Vec::new()).collect();
+                for _ in 0..n_groups {
+                    let mut groups = [[0u8; 64]; 4];
+                    for b in 0..4 {
+                        for g in groups[b].iter_mut() {
+                            *g = (rng.next_u64() >> 32) as u8;
+                        }
+                        rows[b].extend_from_slice(&groups[b]);
+                    }
+                    LeafMidstate::absorb_group_x4(&mut states, &groups);
+                }
+                for b in 0..4 {
+                    let got = states[b].finish(n_groups);
+                    let want = merkle_leaf(idx[b], &rows[b]);
+                    assert_eq!(got, want, "n_groups={n_groups} b={b}");
+                }
             }
         }
     }

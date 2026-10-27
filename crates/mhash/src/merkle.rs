@@ -32,6 +32,110 @@ pub fn merkle_node(l: &[u8; 32], r: &[u8; 32]) -> [u8; 32] {
     sha256(&buf)
 }
 
+/// [commit-residue multi-buffer] FOUR independent `merkle_leaf` streams
+/// (one per (index, value) pair) interleaved through the multi-buffer
+/// SHA-NI compression — the leaf wave of the encode path, where every
+/// row has the SAME length (the codeword row width), so all four
+/// streams are block-aligned together. Digests identical to four
+/// `merkle_leaf` calls (pinned by `merkle_leaf_x4_matches_merkle_leaf`).
+pub fn merkle_leaf_x4(index: [u64; 4], values: [&[u8]; 4]) -> [[u8; 32]; 4] {
+    let len = values[0].len();
+    assert!(
+        values.iter().all(|v| v.len() == len),
+        "merkle_leaf_x4 needs equal-length rows (the encode leaf wave shape)"
+    );
+    // Padded stream per leaf: 9-byte prefix || value || 0x80 || zeros ||
+    // be64 bit length — assembled block-by-block with slice copies (the
+    // per-block layout is identical across streams, only the bytes
+    // differ).
+    let total = 9 + len;
+    let nblocks = (total + 9 + 63) / 64;
+    let bits = (total as u64) * 8;
+    let mut h = [
+        crate::sha2::SHA256_IV,
+        crate::sha2::SHA256_IV,
+        crate::sha2::SHA256_IV,
+        crate::sha2::SHA256_IV,
+    ];
+    let mut blocks;
+    for t in 0..nblocks {
+        // Fresh zeroed blocks per compression (padding regions must not
+        // carry the previous block's bytes).
+        blocks = [[0u8; 64]; 4];
+        let lo = t * 64;
+        for i in 0..4 {
+            let blk = &mut blocks[i];
+            // 9-byte prefix (0x00 || be64 index) — only block 0 reaches it
+            if lo < 9 {
+                blk[0] = LEAF_PREFIX;
+                blk[1..9].copy_from_slice(&index[i].to_be_bytes());
+            }
+            // value bytes: stream range [max(lo,9), min(lo+64, 9+len))
+            let v_lo = lo.saturating_sub(9);
+            let v_hi = (lo + 64).saturating_sub(9).min(len);
+            if v_hi > v_lo {
+                let dst0 = (v_lo + 9) - lo;
+                blk[dst0..dst0 + (v_hi - v_lo)].copy_from_slice(&values[i][v_lo..v_hi]);
+            }
+            // 0x80 terminator at stream position `total`
+            if (lo..lo + 64).contains(&total) {
+                blk[total - lo] = 0x80;
+            }
+            // be64 bit length in the FINAL block's last 8 bytes (never
+            // overlaps the terminator: total%64 in [56,64) forces an
+            // extra block, so on the final block total%64 < 56)
+            if t == nblocks - 1 {
+                blk[56..].copy_from_slice(&bits.to_be_bytes());
+            }
+        }
+        crate::shani::compress256_x4(&mut h, &blocks);
+    }
+    let mut out = [[0u8; 32]; 4];
+    for (i, hh) in h.iter().enumerate() {
+        for (w, word) in hh.iter().enumerate() {
+            out[i][4 * w..4 * w + 4].copy_from_slice(&word.to_be_bytes());
+        }
+    }
+    out
+}
+
+/// [commit-residue multi-buffer] FOUR independent `merkle_node` streams
+/// interleaved: per node the 65-byte framed message is exactly two 64B
+/// blocks, so the wave is 2 x `compress256_x4`. Digests identical to
+/// four `merkle_node` calls (pinned by `merkle_node_x4_matches_
+/// merkle_node`).
+pub fn merkle_node_x4(l: [&[u8; 32]; 4], r: [&[u8; 32]; 4]) -> [[u8; 32]; 4] {
+    let mut h = [
+        crate::sha2::SHA256_IV,
+        crate::sha2::SHA256_IV,
+        crate::sha2::SHA256_IV,
+        crate::sha2::SHA256_IV,
+    ];
+    // Block 0: 0x01 || l || r[..31]
+    let mut blocks = [[0u8; 64]; 4];
+    for i in 0..4 {
+        blocks[i][0] = NODE_PREFIX;
+        blocks[i][1..33].copy_from_slice(l[i]);
+        blocks[i][33..].copy_from_slice(&r[i][..31]);
+    }
+    crate::shani::compress256_x4(&mut h, &blocks);
+    // Block 1: r[31..32] || 0x80 || zeros || be64(65*8 bits)
+    let mut blocks = [[0u8; 64]; 4];
+    for i in 0..4 {
+        blocks[i][0] = r[i][31];
+        blocks[i][1] = 0x80;
+        blocks[i][56..].copy_from_slice(&(65u64 * 8).to_be_bytes());
+    }
+    crate::shani::compress256_x4(&mut h, &blocks);
+    let mut out = [[0u8; 32]; 4];
+    for (i, hh) in h.iter().enumerate() {
+        for (w, word) in hh.iter().enumerate() {
+            out[i][4 * w..4 * w + 4].copy_from_slice(&word.to_be_bytes());
+        }
+    }
+    out
+}
+
 /// Build all levels bottom-up. Level 0 holds the leaf *digests*
 /// `merkle_leaf(i, leaves[i])`; every level with an odd number of nodes
 /// duplicates its last node before pairing; a single remaining node is the
@@ -127,6 +231,53 @@ mod tests {
             root,
             merkle_node(&merkle_leaf(0, &v0), &merkle_leaf(1, &v1))
         );
+    }
+
+    /// [commit-residue multi-buffer] The interleaved 4-stream leaf wave
+    /// equals four sequential `merkle_leaf` calls, at the encode's row
+    /// widths (multiples of 64 incl. 0-length edge) and awkward lengths
+    /// (tail pads, 55/56-byte boundaries), for distinct and equal
+    /// indices.
+    #[test]
+    fn merkle_leaf_x4_matches_merkle_leaf() {
+        let mut rng = Rng::new(0x4C1F_2026);
+        for len in [0usize, 1, 55, 56, 64, 65, 1024, 1029] {
+            for _case in 0..8 {
+                let vals: Vec<Vec<u8>> = (0..4).map(|_| rng.bytes(len)).collect();
+                let idx = [
+                    rng.next_u64(),
+                    rng.next_u64(),
+                    rng.next_u64(),
+                    rng.next_u64(),
+                ];
+                let got = merkle_leaf_x4(idx, [&vals[0], &vals[1], &vals[2], &vals[3]]);
+                for i in 0..4 {
+                    assert_eq!(got[i], merkle_leaf(idx[i], &vals[i]), "len={len} i={i}");
+                }
+            }
+        }
+    }
+
+    /// [commit-residue multi-buffer] The interleaved 4-stream node wave
+    /// equals four sequential `merkle_node` calls.
+    #[test]
+    fn merkle_node_x4_matches_merkle_node() {
+        let mut rng = Rng::new(0x4C1F_2027);
+        for _case in 0..64 {
+            let mut mk = || -> [u8; 32] {
+                let mut v = vec![0u8; 32];
+                for b in v.iter_mut() {
+                    *b = (rng.next_u64() >> 32) as u8;
+                }
+                v.try_into().unwrap()
+            };
+            let l = [mk(), mk(), mk(), mk()];
+            let r = [mk(), mk(), mk(), mk()];
+            let got = merkle_node_x4([&l[0], &l[1], &l[2], &l[3]], [&r[0], &r[1], &r[2], &r[3]]);
+            for i in 0..4 {
+                assert_eq!(got[i], merkle_node(&l[i], &r[i]), "case={_case} i={i}");
+            }
+        }
     }
 
     #[test]

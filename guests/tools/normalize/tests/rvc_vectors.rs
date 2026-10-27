@@ -4,9 +4,9 @@
 // Plus relocation checks: absolute branch/jump targets are preserved when
 // 16-bit instructions grow to 32 bits, and forbidden encodings reject loudly.
 
-use normalize::rvc::{expand_c, imm_b, imm_j, opcode, validate_rv64i, OP_BRANCH, OP_JAL};
-use normalize::rewrite::expand_text;
 use normalize::elf::{Phdr, Segment};
+use normalize::rewrite::expand_text;
+use normalize::rvc::{expand_c, imm_b, imm_j, opcode, validate_rv64i, OP_BRANCH, OP_JAL};
 
 const VECTORS: &[(u16, u32)] = &[
     // quadrant 0
@@ -65,7 +65,10 @@ const VECTORS: &[(u16, u32)] = &[
 fn expansion_vectors() {
     for &(c, want) in VECTORS {
         let got = expand_c(c).unwrap_or_else(|e| panic!("expand_c({c:#06x}): {e}"));
-        assert_eq!(got, want, "expand_c({c:#06x}) = {got:#010x}, want {want:#010x}");
+        assert_eq!(
+            got, want,
+            "expand_c({c:#06x}) = {got:#010x}, want {want:#010x}"
+        );
         // every expansion must itself validate as base RV64I
         validate_rv64i(want).unwrap_or_else(|e| panic!("vector {want:#010x} invalid: {e}"));
     }
@@ -112,11 +115,11 @@ fn rejects_forbidden() {
 #[test]
 fn relocation_preserves_targets() {
     let bytes: Vec<u8> = [
-        &0x4501u16.to_le_bytes()[..], // c.li a0, 0
-        &0x0001u16.to_le_bytes()[..], // c.nop
-        &0x0001u16.to_le_bytes()[..], // c.nop
-        &0xdd6du16.to_le_bytes()[..], // c.beqz a0, -6
-        &0xbfe5u16.to_le_bytes()[..], // c.j -8
+        &0x4501u16.to_le_bytes()[..],     // c.li a0, 0
+        &0x0001u16.to_le_bytes()[..],     // c.nop
+        &0x0001u16.to_le_bytes()[..],     // c.nop
+        &0xdd6du16.to_le_bytes()[..],     // c.beqz a0, -6
+        &0xbfe5u16.to_le_bytes()[..],     // c.j -8
         &0x00000073u32.to_le_bytes()[..], // ecall
     ]
     .concat();

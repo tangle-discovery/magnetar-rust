@@ -157,6 +157,105 @@ unsafe fn addmul_slice_pcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
     }
 }
 
+/// [commit-residue small-block ILP] Tail selector for `bf_pair4_x86`:
+/// how the high element of each pair is finished after t = lo + w*hi.
+#[derive(Clone, Copy)]
+pub enum BfTail {
+    /// hi' = t (sks = 0).
+    Zero,
+    /// hi' = t + hi (sks = 1 == x^0).
+    One,
+    /// hi' = t + hi * x^e (the measured sks regime at every tower level).
+    PowX(u32),
+}
+
+/// [commit-residue small-block ILP] The butterfly pair transform over
+/// FOUR consecutive blocks in ONE target_feature dispatch:
+/// `buf` holds exactly 4 blocks of 2*stride elements (block b =
+/// buf[b*2*stride..][..2*stride], lo/hi = its stride halves), and per
+/// pair j of block b
+///     t = lo[j] + w[b] * hi[j]   (mul skipped when w[b] = 0)
+///     lo[j] = t
+///     hi[j] = t <tail> hi[j]     (tail per `BfTail`)
+/// — the additive-FFT butterfly's small-stride pass with FOUR
+/// independent CLMUL chains in flight (fixed trip-4 b-loop, so LLVM
+/// unrolls it inside the feature boundary) instead of one call-per-mul
+/// scalar loop. Bit-for-bit equal to the elementwise scalar transform
+/// (pinned by `bf_pair4_matches_elementwise`).
+/// Safety: requires PCLMULQDQ (`clmul_available()`); `buf.len()` must
+/// equal 8*stride; `stride` < 16 is the intended regime (any length
+/// works bit-exactly).
+#[cfg(target_arch = "x86_64")]
+pub unsafe fn bf_pair4_x86(w: [u128; 4], tail: BfTail, buf: &mut [crate::K], stride: usize) {
+    debug_assert_eq!(buf.len(), 8 * stride);
+    unsafe { bf_pair4_pcl(w, tail, buf, stride) }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "pclmulqdq")]
+unsafe fn bf_pair4_pcl(w: [u128; 4], tail: BfTail, buf: &mut [crate::K], stride: usize) {
+    let two = stride << 1;
+    for j in 0..stride {
+        // Fixed trip 4: unrolled, four independent mul chains per j.
+        for b in 0..4 {
+            let i = b * two + j;
+            let x = buf[i].0;
+            let y = buf[i + stride].0;
+            // Safety: inside the pclmulqdq feature boundary.
+            let t = if w[b] != 0 {
+                x ^ unsafe { mul_pclmul_native(w[b], y) }
+            } else {
+                x
+            };
+            buf[i] = crate::K(t);
+            let h = match tail {
+                BfTail::Zero => t,
+                BfTail::One => t ^ y,
+                BfTail::PowX(e) => t ^ crate::K(y).mul_pow_x(e).0,
+            };
+            buf[i + stride] = crate::K(h);
+        }
+    }
+}
+
+/// Portable mirror of `bf_pair4_x86` (same transform via the dispatched
+/// `K::mul`); also the non-x86_64 implementation. Bit-for-bit equal to
+/// the x86 kernel on hosts that can run both (pinned together in tests).
+pub fn bf_pair4_portable(w: [u128; 4], tail: BfTail, buf: &mut [crate::K], stride: usize) {
+    let two = stride << 1;
+    debug_assert_eq!(buf.len(), 8 * stride);
+    for b in 0..4 {
+        for j in 0..stride {
+            let i = b * two + j;
+            let x = buf[i];
+            let y = buf[i + stride];
+            let t = if w[b] != 0 {
+                x.add(crate::K(w[b]).mul(y))
+            } else {
+                x
+            };
+            buf[i] = t;
+            buf[i + stride] = match tail {
+                BfTail::Zero => t,
+                BfTail::One => t.add(y),
+                BfTail::PowX(e) => t.add(y.mul_pow_x(e)),
+            };
+        }
+    }
+}
+
+/// Dispatching wrapper: the batched x86_64 kernel when PCLMULQDQ is
+/// detected, the portable mirror otherwise.
+pub fn bf_pair4(w: [u128; 4], tail: BfTail, buf: &mut [crate::K], stride: usize) {
+    #[cfg(target_arch = "x86_64")]
+    if clmul_available() {
+        // Safety: pclmulqdq detected by runtime detection.
+        unsafe { bf_pair4_x86(w, tail, buf, stride) };
+        return;
+    }
+    bf_pair4_portable(w, tail, buf, stride);
+}
+
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "vpclmulqdq")]
 pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
@@ -310,6 +409,83 @@ mod tests {
                 }
             }
             let _ = (a, b);
+        }
+    }
+
+    /// [commit-residue small-block ILP] The 4-block batched butterfly pair
+    /// transform equals the elementwise scalar transform bit-for-bit, for
+    /// every stride 1..=8 (the shipped regime), every tail kind, zero and
+    /// nonzero twiddles, and against the portable mirror on every host.
+    #[test]
+    fn bf_pair4_matches_elementwise() {
+        let mut s = 0xC0FF_EE01_2345_6789u128;
+        let mut next = move || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s
+        };
+        for stride in 1..=8usize {
+            for tail in [
+                BfTail::Zero,
+                BfTail::One,
+                BfTail::PowX(1),
+                BfTail::PowX(7),
+                BfTail::PowX(63),
+                BfTail::PowX(120),
+            ] {
+                for _case in 0..16 {
+                    let mut w = [0u128; 4];
+                    for wi in w.iter_mut() {
+                        // Mix zero, single-bit and dense twiddles.
+                        let r = next();
+                        *wi = match r % 8 {
+                            0 => 0,
+                            1 => 1,
+                            2 => 1u128 << (r % 127),
+                            _ => next(),
+                        };
+                    }
+                    let orig: Vec<crate::K> = (0..8 * stride).map(|_| crate::K(next())).collect();
+                    // Reference: the elementwise scalar transform.
+                    let mut want = orig.clone();
+                    let two = stride << 1;
+                    for b in 0..4 {
+                        for j in 0..stride {
+                            let i = b * two + j;
+                            let x = want[i];
+                            let y = want[i + stride];
+                            let t = if w[b] != 0 {
+                                x.add(crate::K(w[b]).mul(y))
+                            } else {
+                                x
+                            };
+                            want[i] = t;
+                            want[i + stride] = match tail {
+                                BfTail::Zero => t,
+                                BfTail::One => t.add(y),
+                                BfTail::PowX(e) => t.add(y.mul_pow_x(e)),
+                            };
+                        }
+                    }
+                    // Portable mirror (every host) ...
+                    let mut got = orig.clone();
+                    bf_pair4_portable(w, tail, &mut got, stride);
+                    assert_eq!(got, want, "portable stride={stride} case");
+                    // ... and the batched dispatch, which on x86_64 runs the
+                    // target_feature kernel.
+                    let mut got2 = orig.clone();
+                    bf_pair4(w, tail, &mut got2, stride);
+                    assert_eq!(got2, want, "dispatch stride={stride} case");
+                    #[cfg(target_arch = "x86_64")]
+                    if clmul_available() {
+                        let mut got3 = orig.clone();
+                        // Safety: pclmulqdq detected at runtime.
+                        unsafe { bf_pair4_x86(w, tail, &mut got3, stride) };
+                        assert_eq!(got3, want, "x86 kernel stride={stride} case");
+                    }
+                }
+            }
         }
     }
 

@@ -39,7 +39,7 @@ pub(crate) fn cmul_const(c: K, b: K) -> K {
 /// The kind of a tower constant, hoisted out of correction loops so the
 /// per-element work is branch-free (the per-call `cmul_const` branch is
 /// data-independent per loop but costs a test per element otherwise).
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub(crate) enum ConstKind {
     Zero,
     One,
@@ -593,6 +593,195 @@ pub(crate) fn eval_positions(
     }
 }
 
+// ---------------- twisted pruned multi-point eval (commit-residue) ----------------
+//
+// The descent form of the twist-invariant butterfly's lemmas (derivation
+// + hand checks: pages/magnetar-rust/work/prove-rate/commit-residue/
+// 02-twisteval.md). Evaluates the level-mu TENSOR polynomial
+// P = sum_b c_b prod_{i in bits(b)} g_i (the message IS the coefficient
+// array) at ONLY the target domain points {point(dom, q) : q in
+// `targets`}, with NO Taylor shifts, NO tensor->monomial staging and NO
+// scratch: the DFS works in place on the (mutated) coefficient buffer.
+//
+// Key identity (Lemmas T1-T3 on the page): at a trie node about to fold
+// level j (coefficient halves lo/hi of a level-(j+1) tensor poly, all
+// its targets sharing the codeword-position bits above j), the fold
+// constant is lambda = g_j(sum_{m in bits(q), m > j} tau_m) =
+// gt_w(targets[0] >> (j+1), gt_chain(j)) — the SAME twiddle table the
+// extend butterfly walks — and the child pair transform is exactly the
+// butterfly's: t = lo + lambda*hi into the low half, then
+// hi = t + sks_j*hi into the high half (sks_j single-bit at every
+// level 0..23, pinned). The e = dom - mu domain levels never shift
+// anything: the coset identity rides the twiddle for free.
+
+/// [commit-residue twist-eval] Twisted pruned multi-point evaluation of
+/// the TENSOR polynomial with coefficients `c` (len 2^mu, read-only) at
+/// `targets` (sorted ascending, deduped, every q < 2^dom, mu <= dom);
+/// `vals[i]` receives P(point(dom, targets[i])). `work` (len 2^mu) is
+/// the descent's scratch: at most one copy of `c` per V_mu-coset that
+/// holds targets (<= min(|targets|, 2^(dom-mu)) copies total — 8 at the
+/// engine's rate 1/8). Values identical to
+/// tensor_basis_into + eval_positions (pinned by
+/// `eval_positions_twisted_matches_eval_positions`), which is what the
+/// Tensor arm of `virtual_rows` ran before this kernel.
+pub(crate) fn eval_positions_twisted(
+    c: &[K],
+    work: &mut [K],
+    dom: u32,
+    targets: &[usize],
+    vals: &mut [K],
+) {
+    debug_assert!(c.len().is_power_of_two());
+    let mu = c.len().trailing_zeros();
+    debug_assert!(mu <= dom);
+    debug_assert_eq!(work.len(), c.len());
+    debug_assert_eq!(vals.len(), targets.len());
+    if c.len() == 1 || targets.is_empty() {
+        let v = c.first().copied().unwrap_or(K::ZERO);
+        vals.fill(v);
+        return;
+    }
+    twist_domain(c, work, dom, mu, targets, vals);
+}
+
+/// Domain levels (bits dom-1 .. mu): pure target partitioning, no
+/// transforms, no re-basing — the coset identity enters the descent
+/// through the twiddle (Lemma T3). `ell` counts the still-unsplit top
+/// bits (entry ell = dom; the split at a node is by bit ell-1; a leaf
+/// has ell = mu). At a V_mu-coset leaf the coefficient DFS restarts
+/// from a pristine copy of `c`.
+fn twist_domain(c: &[K], work: &mut [K], ell: u32, mu: u32, targets: &[usize], vals: &mut [K]) {
+    if targets.is_empty() {
+        return;
+    }
+    if ell == mu {
+        work.copy_from_slice(c);
+        twist_descend(work, mu - 1, targets, vals);
+        return;
+    }
+    let pp = targets.partition_point(|&q| (q >> (ell - 1)) & 1 == 0);
+    let (lo_t, hi_t) = targets.split_at(pp);
+    let (lo_v, hi_v) = vals.split_at_mut(pp);
+    twist_domain(c, work, ell - 1, mu, lo_t, lo_v);
+    twist_domain(c, work, ell - 1, mu, hi_t, hi_v);
+}
+
+/// DFS core of the coefficient levels: `c` (len 2^(j+1)) holds the
+/// coefficients of the live level-(j+1) tensor polynomial; `targets`
+/// (sorted, ALL sharing the position bits above j — the domain
+/// recursion above guarantees it at the entry, the bit-j split below
+/// maintains it) selects the live paths; `vals` is the parallel output
+/// slice.
+fn twist_descend(c: &mut [K], j: u32, targets: &[usize], vals: &mut [K]) {
+    debug_assert_eq!(c.len(), 1usize << (j + 1));
+    debug_assert_eq!(vals.len(), targets.len());
+    if targets.is_empty() {
+        return;
+    }
+    // The node's common twiddle: all targets share bits > j.
+    let chain = gt_chain(j);
+    let h = targets[0] >> (j + 1);
+    let lambda = gt_w(h, chain);
+    let sks = sks_consts()[j as usize];
+    let stride = 1usize << j;
+    // Split targets by bit j (sorted input => partition point).
+    let pp = targets.partition_point(|&q| (q >> j) & 1 == 0);
+    let (lo_t, hi_t) = targets.split_at(pp);
+    let (lo_v, hi_v) = vals.split_at_mut(pp);
+    let (lo, hi) = c.split_at_mut(stride);
+    let kind = const_kind(sks);
+    // t = lo + lambda*hi into the low half ALWAYS when lambda != 0 (the
+    // low half is the t-scratch the hi tail reads even when the lo
+    // child itself is dead; it is simply not recursed into then).
+    if lambda.0 != 0 {
+        K::addmul_slice(lambda, hi, lo);
+    }
+    if !hi_t.is_empty() {
+        // hi child = t + sks_j*hi (rides the single-bit tail).
+        match kind {
+            ConstKind::PowX(e) => {
+                for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                    *h_i = h_i.mul_pow_x(e) + *l_i;
+                }
+            }
+            ConstKind::One => {
+                for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                    *h_i = *h_i + *l_i;
+                }
+            }
+            ConstKind::Zero => {
+                for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                    *h_i = *l_i;
+                }
+            }
+            ConstKind::General(g) => {
+                for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                    *h_i = g.mul(*h_i) + *l_i;
+                }
+            }
+        }
+    }
+    if j == 0 {
+        // c = c_0 + c_1*g_0: the transform above wrote P at both points
+        // into the two size-1 halves.
+        if !lo_t.is_empty() {
+            lo_v.fill(lo[0]);
+        }
+        if !hi_t.is_empty() {
+            hi_v.fill(hi[0]);
+        }
+        return;
+    }
+    if !lo_t.is_empty() {
+        twist_descend(lo, j - 1, lo_t, lo_v);
+    }
+    if !hi_t.is_empty() {
+        twist_descend(hi, j - 1, hi_t, hi_v);
+    }
+}
+
+/// Exact general-mul count of `eval_positions_twisted` at shape
+/// (mu, dom, targets): the same trie the kernel walks (domain levels
+/// free; per live coefficient node 2^j muls unless lambda = 0; the hi
+/// fold rides the single-bit sks tail). With ALL 2^dom targets this
+/// equals `tensor_butterfly_mul_count(mu, dom - mu)` (pinned).
+pub(crate) fn twist_eval_mul_count(mu: u32, dom: u32, targets: &[usize]) -> u64 {
+    if mu == 0 || targets.is_empty() {
+        return 0;
+    }
+    fn domain(ell: u32, mu: u32, ts: &[usize], acc: &mut u64) {
+        if ts.is_empty() {
+            return;
+        }
+        if ell == mu {
+            coef(mu - 1, ts, acc);
+            return;
+        }
+        let pp = ts.partition_point(|&q| (q >> (ell - 1)) & 1 == 0);
+        domain(ell - 1, mu, &ts[..pp], acc);
+        domain(ell - 1, mu, &ts[pp..], acc);
+    }
+    fn coef(j: u32, ts: &[usize], acc: &mut u64) {
+        if ts.is_empty() {
+            return;
+        }
+        let chain = gt_chain(j);
+        let h = ts[0] >> (j + 1);
+        if gt_w(h, chain).0 != 0 {
+            *acc += 1u64 << j;
+        }
+        if j == 0 {
+            return;
+        }
+        let pp = ts.partition_point(|&q| (q >> j) & 1 == 0);
+        coef(j - 1, &ts[..pp], acc);
+        coef(j - 1, &ts[pp..], acc);
+    }
+    let mut total = 0u64;
+    domain(dom, mu, targets, &mut total);
+    total
+}
+
 /// [verify-time] THREE-polynomial additive-FFT eval over the COSET
 /// `coset + V_dom`, interleaved: `c` holds [P0 | P1 | P2] (each of 2^d <=
 /// 2^dom coefficients, immutable), writing each poly's 2^dom values into
@@ -1116,16 +1305,19 @@ pub fn rs_extend_rate_basis(vals: &[K], log_inv_rate: u32, basis: PcsBasis) -> V
     // interp + (2^e-1)x(Taylor shift + eval). Same poly, same points, same
     // positions: identical values (pinned by
     // rs_extend_matches_naive_lagrange_eval).
-    let coeffs = match basis {
-        PcsBasis::Lagrange => fft_interp(vals),
-        PcsBasis::Tensor => {
-            let n = vals.len();
-            let mut out = vec![K::ZERO; n];
-            let mut scratch = vec![K::ZERO; n / 2 + 1];
-            tensor_basis_into(vals, &mut out, &mut scratch);
-            out
-        }
-    };
+    //
+    // [kernel-parity] the Tensor arm takes the twist-invariant butterfly
+    // (tensor_butterfly_into): the message IS the tensor coefficient
+    // array, and the butterfly evaluates it on every coset with mu/2
+    // general muls per output element — no staging, no Taylor shifts.
+    // Values identical to the g-split path below (pinned by
+    // tensor_butterfly_matches_old_path).
+    if basis == PcsBasis::Tensor {
+        let mut out = vec![K::ZERO; vals.len() << log_inv_rate];
+        tensor_butterfly_into(vals, log_inv_rate, &mut out);
+        return out;
+    }
+    let coeffs = fft_interp(vals);
     eval_subspace(&coeffs, mu + log_inv_rate)
 }
 
@@ -1156,18 +1348,18 @@ pub(crate) fn rs_extend_rate_into(
     match basis {
         PcsBasis::Lagrange => {
             interp_into(vals, &mut interp_buf[..n], &mut interp_scratch[..2 * n]);
+            eval_into(
+                &interp_buf[..n],
+                mu + log_inv_rate,
+                out,
+                &mut eval_scratch[..(2 * log_inv_rate as usize + 4) * n],
+            );
         }
-        PcsBasis::Tensor => {
-            let (bt, _) = interp_scratch.split_at_mut(n / 2);
-            tensor_basis_into(vals, &mut interp_buf[..n], bt);
-        }
+        // [kernel-parity] in-place butterfly on `out` — the interp/eval
+        // scratch buffers are NOT touched (kept in the signature so
+        // callers' buffer contracts are unchanged).
+        PcsBasis::Tensor => tensor_butterfly_into(vals, log_inv_rate, out),
     }
-    eval_into(
-        &interp_buf[..n],
-        mu + log_inv_rate,
-        out,
-        &mut eval_scratch[..(2 * log_inv_rate as usize + 4) * n],
-    );
 }
 
 /// [scale-memory wall] buffer-carrying PARALLEL-leaf variant of
@@ -1177,6 +1369,10 @@ pub(crate) fn rs_extend_rate_into(
 /// for any `inner` (same leaf shifts, same per-leaf sequential descent —
 /// the structure is `eval_subspace`'s; pinned against the sequential path
 /// by `rs_extend_rate_into_matches_allocating_path_with_dirty_buffers`).
+/// [DIET#16] `eval_scratch` needs only 4*n at EVERY inner (both the
+/// sequential and the thread-0 branches run the 8-leaf loop, whose
+/// per-leaf descent uses <= 4*n; the monolithic (2*log_inv_rate+4)*n
+/// bound applies only to `rs_extend_rate_into`).
 pub(crate) fn rs_extend_rate_into_par(
     vals: &[K],
     log_inv_rate: u32,
@@ -1194,21 +1390,46 @@ pub(crate) fn rs_extend_rate_into_par(
         PcsBasis::Lagrange => {
             interp_into(vals, &mut interp_buf[..n], &mut interp_scratch[..2 * n]);
         }
+        // [kernel-parity] parallel butterfly, block-split per level
+        // (deterministic for any inner — disjoint blocks, identical ops);
+        // the interp/eval scratch buffers are not touched.
         PcsBasis::Tensor => {
-            let (bt, _) = interp_scratch.split_at_mut(n / 2);
-            tensor_basis_into(vals, &mut interp_buf[..n], bt);
+            tensor_butterfly_into_par(vals, log_inv_rate, out, inner);
+            return;
         }
     }
     let dom = mu + log_inv_rate;
     let leaves = 1usize << log_inv_rate;
     let threads = inner.max(1).min(leaves);
     if threads <= 1 {
-        eval_into(
-            &interp_buf[..n],
-            dom,
-            out,
-            &mut eval_scratch[..(2 * log_inv_rate as usize + 4) * n],
-        );
+        // [DIET#16] sequential path runs the SAME 8-leaf decomposition the
+        // parallel path uses (eval_subspace's structure: per leaf b, one
+        // Taylor shift of the interp poly by the XOR of the split constants
+        // set in b, then eval over V_mu) instead of the monolithic
+        // eval_into. Identical values and write order per leaf; the
+        // eval-scratch requirement drops from (2*log_inv_rate+4)*n to 4*n
+        // (pinned by rs_extend_rate_into_matches_allocating_path_with_
+        // dirty_buffers and the wave/streaming byte-identity pins).
+        // Buffers: poly/stmp carve the DEAD interp scratch (interp_into has
+        // returned); es carves eval_scratch — all disjoint.
+        let taus: Vec<K> = (mu..dom).map(tower::tau).collect();
+        let c: &[K] = &interp_buf[..n];
+        let (poly, rest) = interp_scratch.split_at_mut(n);
+        let (stmp, _) = rest.split_at_mut(n);
+        let es = &mut eval_scratch[..4 * n];
+        for (b, o) in out.chunks_mut(n).enumerate() {
+            let mut sh = K::ZERO;
+            for (i, &t) in taus.iter().enumerate() {
+                if (b >> i) & 1 == 1 {
+                    sh = sh + t;
+                }
+            }
+            poly.copy_from_slice(c);
+            if b != 0 {
+                shift_inplace(poly, sh, stmp);
+            }
+            eval_into(poly, mu, o, es);
+        }
         return;
     }
     let taus: Vec<K> = (mu..dom).map(tower::tau).collect();
@@ -1356,6 +1577,309 @@ pub(crate) fn sks_consts() -> &'static [K] {
             .map(|i| tower::g_eval(i, tower::tau(i)))
             .collect()
     })
+}
+
+// ---------------- tensor butterfly extend (kernel parity) ----------------
+//
+// The twist-invariant tensor butterfly (derivation + hand-checks:
+// pages/magnetar-rust/work/prove-rate/kernel-parity/00-derivation.md).
+// Evaluates the level-mu TENSOR polynomial P = sum_b v_b prod_{i in
+// bits(b)} g_i directly on every coset of V_mu inside D_{mu+e}: the
+// message IS the coefficient array, the per-block twiddle is the
+// GF(2)-linear image T = g_l(w) of the block's index bits (a running
+// XOR, no multiply), and each pair costs ONE general CLMUL (t = x +
+// T*y) plus one single-bit sks tail (mul_pow_x) — mu/2 muls per output
+// element total, replacing the g-split descent's Taylor shifts
+// ((mu-1)*mu/8 + (1 - 2^-e)*mu/2 per element) AND the interp staging
+// AND the eval scratch. Exact same values in the same V-index
+// positions (pinned by tensor_butterfly_matches_old_path).
+
+/// Butterfly twiddle chains: entry [l][j] = g_l(tau_{l+1+j}). Because
+/// g_l is linearized, the twiddle of any block path w is the XOR of
+/// these over w's set index bits — materialized by a running XOR while
+/// walking blocks, with zero field multiplications.
+pub(crate) fn gt_chain(l: u32) -> &'static [K] {
+    static CHAINS: [OnceLock<Vec<K>>; 33] = [const { OnceLock::new() }; 33];
+    CHAINS[l as usize].get_or_init(|| {
+        (1..=32u32)
+            .map(|j| tower::g_eval(l, tower::tau(l + j)))
+            .collect()
+    })
+}
+
+/// Initial twiddle for block-index `h0` at level `l` (direct XOR of the
+/// chain entries over h0's set bits — used to start an independent walk
+/// at any block, e.g. a thread's chunk boundary).
+#[inline]
+pub(crate) fn gt_w(h0: usize, chain: &[K]) -> K {
+    let mut w = K::ZERO;
+    let mut d = h0;
+    while d != 0 {
+        let j = d.trailing_zeros() as usize;
+        w = w + chain[j];
+        d &= d - 1;
+    }
+    w
+}
+
+/// One level pass of the butterfly over blocks [h0, h0+nblk): the
+/// caller hands in the SLICE holding exactly those blocks (contiguous,
+/// block-aligned: `buf.len() == nblk * two`), with `h0` the slice's
+/// GLOBAL block index (the twiddle walk's starting point). For each
+/// aligned block of `two` elements, fold pairs (p, p+stride) with
+/// t = out[p] + T*out[p+stride] (T = g_l(w), one CLMUL per pair unless
+/// T = 0) and out[p+stride] = t + sks_l * y (single-bit: mul_pow_x).
+/// Blocks are independent, so any block split is deterministic.
+///
+/// [commit-residue small-block ILP] stride < 16 levels process blocks
+/// in GROUPS OF FOUR through `mfield::intrinsics::bf_pair4` (one
+/// target_feature dispatch per group, four independent CLMUL chains in
+/// flight) instead of the per-block scalar loop with a call-per-mul;
+/// tail blocks (nblk % 4) and the degraded general-sks regime keep the
+/// scalar path. Values identical (pinned by
+/// `tensor_bf_pass_group4_matches_scalar`).
+fn tensor_bf_pass(buf: &mut [K], h0: usize, stride: usize, chain: &[K], sks: ConstKind) {
+    let two = stride << 1;
+    let nblk = buf.len() / two;
+    debug_assert_eq!(buf.len(), nblk * two);
+    // Tail-kind classification for the batched kernel (General never
+    // occurs on this tower — pinned sks_consts_all_single_bit — but the
+    // scalar fallback keeps it exact if a level ever degrades).
+    let batch_tail = match sks {
+        ConstKind::Zero => Some(mfield::intrinsics::BfTail::Zero),
+        ConstKind::One => Some(mfield::intrinsics::BfTail::One),
+        ConstKind::PowX(e) => Some(mfield::intrinsics::BfTail::PowX(e)),
+        ConstKind::General(_) => None,
+    };
+    // Running twiddle `w` = g_l(block `w_at`'s path); delta-advance by
+    // XOR of the chain entries over the bits that change between
+    // consecutive block indices. `h` walks group heads.
+    let mut w = gt_w(h0, chain);
+    let mut w_at = h0;
+    let mut h = h0;
+    let mut advance_to = |w: &mut K, w_at: &mut usize, hblk: usize| {
+        while *w_at < hblk {
+            let mut d = *w_at ^ (*w_at + 1);
+            while d != 0 {
+                let j = d.trailing_zeros() as usize;
+                *w = *w + chain[j];
+                d &= d - 1;
+            }
+            *w_at += 1;
+        }
+    };
+    // [small-block ILP] Groups of four small blocks: contiguous
+    // 8*stride-element spans, one batched dispatch per group.
+    if stride < 16 {
+        if let Some(tail) = batch_tail {
+            let groups = nblk / 4;
+            for _g in 0..groups {
+                let mut w4 = [w.0; 4];
+                for k in 1..4 {
+                    advance_to(&mut w, &mut w_at, h + k);
+                    w4[k] = w.0;
+                }
+                advance_to(&mut w, &mut w_at, h + 4);
+                let base = (h - h0) * two;
+                mfield::intrinsics::bf_pair4(w4, tail, &mut buf[base..base + 4 * two], stride);
+                h += 4;
+            }
+            // Fall through: remaining tail blocks run the scalar path.
+        }
+    }
+    for hblk in h..h0 + nblk {
+        advance_to(&mut w, &mut w_at, hblk);
+        let (lo, hi) = buf[(hblk - h0) * two..(hblk - h0 + 1) * two].split_at_mut(stride);
+        if stride < 16 {
+            // Fused scalar block (the K1 small-block pattern): one loop,
+            // the pair transform in registers.
+            match sks {
+                ConstKind::PowX(e) => {
+                    if w.0 != 0 {
+                        for j in 0..stride {
+                            let y = hi[j];
+                            let t = lo[j] + w.mul(y);
+                            lo[j] = t;
+                            hi[j] = t + y.mul_pow_x(e);
+                        }
+                    } else {
+                        for j in 0..stride {
+                            hi[j] = lo[j] + hi[j].mul_pow_x(e);
+                        }
+                    }
+                }
+                ConstKind::One => {
+                    if w.0 != 0 {
+                        for j in 0..stride {
+                            let y = hi[j];
+                            let t = lo[j] + w.mul(y);
+                            lo[j] = t;
+                            hi[j] = t + y;
+                        }
+                    } else {
+                        for j in 0..stride {
+                            hi[j] = lo[j] + hi[j];
+                        }
+                    }
+                }
+                kind => {
+                    // Zero (hi = t) or a general sks constant (degraded
+                    // count, still exact).
+                    let g = match kind {
+                        ConstKind::General(g) => Some(g),
+                        _ => None,
+                    };
+                    for j in 0..stride {
+                        let y = hi[j];
+                        let t = if w.0 != 0 { lo[j] + w.mul(y) } else { lo[j] };
+                        lo[j] = t;
+                        hi[j] = match g {
+                            Some(g) => t + g.mul(y),
+                            None => t,
+                        };
+                    }
+                }
+            }
+        } else {
+            // Two-pass big block: batched CLMUL dispatch (the K2 pattern,
+            // one target_feature call per slice) then the pow-x tail.
+            if w.0 != 0 {
+                K::addmul_slice(w, hi, lo);
+            }
+            match sks {
+                ConstKind::PowX(e) => {
+                    for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                        *h_i = h_i.mul_pow_x(e) + *l_i;
+                    }
+                }
+                ConstKind::One => {
+                    for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                        *h_i = *h_i + *l_i;
+                    }
+                }
+                ConstKind::Zero => {
+                    for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                        *h_i = *l_i;
+                    }
+                }
+                ConstKind::General(g) => {
+                    for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                        *h_i = g.mul(*h_i) + *l_i;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// [kernel-parity] The tensor-basis extend butterfly: writes the
+/// 2^{mu+log_inv_rate} codeword of the message `vals` (tensor
+/// coefficients, len 2^mu) into `out` IN PLACE — no interp staging, no
+/// Taylor shifts, no eval scratch. Values identical to the g-split
+/// encoder path (staging + `eval_subspace`); pinned by
+/// tensor_butterfly_matches_old_path and, through the wiring, by every
+/// Route-A tensor pin (tensor_encode_matches_naive_eval now exercises
+/// this kernel against naive Horner).
+pub(crate) fn tensor_butterfly_into(vals: &[K], log_inv_rate: u32, out: &mut [K]) {
+    let mu = vals.len().trailing_zeros();
+    let n = vals.len();
+    debug_assert_eq!(out.len(), n << log_inv_rate);
+    for blk in out.chunks_mut(n) {
+        blk.copy_from_slice(vals);
+    }
+    if mu == 0 {
+        return; // constant polynomial: every codeword slot is v_0
+    }
+    for l in (0..mu).rev() {
+        let stride = 1usize << l;
+        let chain = gt_chain(l);
+        let sks = const_kind(sks_consts()[l as usize]);
+        tensor_bf_pass(out, 0, stride, chain, sks);
+    }
+}
+
+/// Parallel variant of `tensor_butterfly_into`: each level pass splits
+/// its blocks across `inner` scoped threads (disjoint aligned block
+/// ranges, identical per-block operations — deterministic for any
+/// inner). Levels with fewer than 64 elements per block run
+/// sequentially (spawn overhead >= block work). Seeding the coset
+/// blocks is also parallel when inner > 1.
+pub(crate) fn tensor_butterfly_into_par(
+    vals: &[K],
+    log_inv_rate: u32,
+    out: &mut [K],
+    inner: usize,
+) {
+    let mu = vals.len().trailing_zeros();
+    let n = vals.len();
+    debug_assert_eq!(out.len(), n << log_inv_rate);
+    let threads = inner.max(1);
+    if threads <= 1 || mu == 0 {
+        tensor_butterfly_into(vals, log_inv_rate, out);
+        return;
+    }
+    let nblk = out.len() / n;
+    let chunk = nblk.div_ceil(threads.min(nblk));
+    std::thread::scope(|sc| {
+        for slot in out.chunks_mut(chunk * n) {
+            sc.spawn(move || {
+                for blk in slot.chunks_mut(n) {
+                    blk.copy_from_slice(vals);
+                }
+            });
+        }
+    });
+    for l in (0..mu).rev() {
+        let stride = 1usize << l;
+        let two = stride << 1;
+        let chain = gt_chain(l);
+        let sks = const_kind(sks_consts()[l as usize]);
+        let nblocks = out.len() / two;
+        let bchunk = nblocks.div_ceil(threads.min(nblocks));
+        if bchunk >= nblocks || stride < 64 {
+            tensor_bf_pass(out, 0, stride, chain, sks);
+            continue;
+        }
+        // block-aligned thread chunks (out.len() = nblocks*two splits
+        // exactly); each thread owns a disjoint slice and walks its own
+        // global-index twiddles.
+        let chunks: Vec<&mut [K]> = out.chunks_mut(bchunk * two).collect();
+        std::thread::scope(|sc| {
+            for (t, ch) in chunks.into_iter().enumerate() {
+                let h0 = t * bchunk;
+                sc.spawn(move || {
+                    tensor_bf_pass(ch, h0, stride, chain, sks);
+                });
+            }
+        });
+    }
+}
+
+/// Exact general-mul count of the butterfly at shape (mu, e): the same
+/// block walk the kernel runs (twiddle value from the real constants,
+/// sks classification), so it reports the zero-twiddle skips and any
+/// degraded (general-sks) level honestly. The reference model is
+/// mu * 2^{mu-1} per coset tree.
+pub(crate) fn tensor_butterfly_mul_count(mu: u32, log_inv_rate: u32) -> u64 {
+    if mu == 0 {
+        return 0;
+    }
+    let mut total: u64 = 0;
+    for l in (0..mu).rev() {
+        let stride = 1u64 << l;
+        let chain = gt_chain(l);
+        let sks = sks_consts()[l as usize];
+        let tail_general = !(sks.0.is_power_of_two() || sks.0 == 0) as u64;
+        let nblocks = 1u64 << (mu + log_inv_rate - l - 1);
+        for h in 0..nblocks {
+            let w = gt_w(h as usize, chain);
+            if w.0 != 0 {
+                total += stride;
+            }
+            total += tail_general * stride;
+        }
+    }
+    total
 }
 
 /// Tensor-basis message -> MONOMIAL coefficients: `out` (len n = 2^mu)
@@ -1695,6 +2219,92 @@ mod tests {
         }
     }
 
+    /// [commit-residue twist-eval] The twisted pruned multi-point eval
+    /// of the TENSOR polynomial equals the path the open leg ran before
+    /// the kernel (tensor_basis_into staging + eval_positions on the
+    /// monomial coefficients) at every target, across the shape grid
+    /// and target patterns: spread, clumped-in-one-coset, adjacent runs,
+    /// singletons and the dense all-targets case.
+    #[test]
+    fn eval_positions_twisted_matches_eval_positions() {
+        let mut s = 0x7E17_2026u64;
+        for &mu in [1u32, 2, 3, 4, 5, 6, 8, 10].iter() {
+            for &e in [0u32, 1, 2, 3].iter() {
+                let dom = mu + e;
+                let n = 1usize << mu;
+                let vals_c: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                // Old path: staging + eval_positions (the pre-kernel
+                // Tensor arm of virtual_rows, verbatim).
+                let mut staged = vec![K::ZERO; n];
+                let mut stg_scr = vec![K::ZERO; n / 2 + 1];
+                tensor_basis_into(&vals_c, &mut staged, &mut stg_scr);
+                let np = 1usize << dom;
+                let mut pscratch = vec![K::ZERO; (2 * e as usize + 4) * n];
+                let patterns: Vec<Vec<usize>> = vec![
+                    (0..37.min(np))
+                        .map(|_| (splitmix(&mut s) as usize) % np)
+                        .collect(),
+                    // one V_mu coset, spread inside it (fixed bits >= mu)
+                    {
+                        let b = (splitmix(&mut s) as usize) % (1usize << e);
+                        let base = b << mu;
+                        (0..9.min(n)).map(|i| base + (i * 7 + 1) % n).collect()
+                    },
+                    // adjacent run straddling nothing
+                    (0..8.min(np)).collect(),
+                    vec![0],
+                    vec![np - 1],
+                    (0..np).collect(),
+                ];
+                for mut targets in patterns {
+                    targets.sort_unstable();
+                    targets.dedup();
+                    let mut want = vec![K::ZERO; targets.len()];
+                    eval_positions(&staged, dom, &targets, &mut want, &mut pscratch.clone());
+                    let mut got = vec![K::ZERO; targets.len()];
+                    let mut work = vec![K::ZERO; n];
+                    eval_positions_twisted(&vals_c, &mut work, dom, &targets, &mut got);
+                    assert_eq!(
+                        got,
+                        want,
+                        "mu={mu} e={e} targets={:?}(len {})",
+                        &targets[..targets.len().min(8)],
+                        targets.len()
+                    );
+                }
+            }
+        }
+    }
+
+    /// [commit-residue twist-eval] Dense-tie: with ALL 2^dom targets the
+    /// twisted eval reproduces the tensor butterfly's codeword exactly
+    /// (same twiddle table, same transform — descent vs butterfly form),
+    /// and the mul-count walker equals tensor_butterfly_mul_count.
+    #[test]
+    fn eval_positions_twisted_dense_matches_butterfly() {
+        let mut s = 0x11E5_2026u64;
+        for &mu in [1u32, 2, 4, 6, 8].iter() {
+            for &e in [0u32, 1, 3].iter() {
+                let dom = mu + e;
+                let n = 1usize << mu;
+                let np = 1usize << dom;
+                let vals_c: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                let mut cw = vec![K::ZERO; np];
+                tensor_butterfly_into(&vals_c, e, &mut cw);
+                let targets: Vec<usize> = (0..np).collect();
+                let mut got = vec![K::ZERO; np];
+                let mut work = vec![K::ZERO; n];
+                eval_positions_twisted(&vals_c, &mut work, dom, &targets, &mut got);
+                assert_eq!(got, cw, "mu={mu} e={e}");
+                assert_eq!(
+                    twist_eval_mul_count(mu, dom, &targets),
+                    tensor_butterfly_mul_count(mu, e),
+                    "walker != butterfly count at mu={mu} e={e}"
+                );
+            }
+        }
+    }
+
     /// [verify-time] The interleaved triple Taylor shift equals three
     /// single `shift_inplace` calls, for every shift amount shape and
     /// poly size the fused kernel uses (plus random shifts).
@@ -1858,7 +2468,8 @@ mod tests {
                     let mut out = vec![K::ZERO; n << e];
                     let mut ib = vec![K::ZERO; n];
                     let mut is = vec![K::ZERO; 2 * n];
-                    let mut es = vec![K::ZERO; (2 * e as usize + 4) * n];
+                    // [DIET#16] pin the 4n eval-scratch minimum exactly
+                    let mut es = vec![K::ZERO; 4 * n];
                     rs_extend_rate_into_par(
                         &msg,
                         e,
@@ -1878,7 +2489,8 @@ mod tests {
                     let mut out = vec![K::ZERO; n << e];
                     let mut ib = vec![K::ZERO; n];
                     let mut is = vec![K::ZERO; 2 * n];
-                    let mut es = vec![K::ZERO; (2 * e as usize + 4) * n];
+                    // [DIET#16] pin the 4n eval-scratch minimum exactly
+                    let mut es = vec![K::ZERO; 4 * n];
                     rs_extend_rate_into_par(
                         &msg,
                         e,
@@ -2217,6 +2829,251 @@ mod tests {
                 let msg: Vec<K> = ext[..n].to_vec();
                 let ext2 = rs_extend_rate_basis(&msg, lir, PcsBasis::Lagrange);
                 assert_eq!(ext, ext2, "mu={mu} lir={lir}");
+            }
+        }
+    }
+
+    // ---------------- kernel-parity butterfly pins ----------------
+
+    /// [kernel-parity] The butterfly equals the OLD tensor encoder path
+    /// (staging + g-split descent with its Taylor shifts) element-for-
+    /// element, across the shape grid: same values, same positions.
+    #[test]
+    fn tensor_butterfly_matches_old_path() {
+        let mut s = 0x7A17_0000u64;
+        for mu in [1u32, 2, 3, 4, 5, 6, 8, 10] {
+            for lir in [0u32, 1, 2, 3] {
+                let n = 1usize << mu;
+                let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                // old path: tensor staging + subspace eval (the pre-kernel
+                // Tensor arm of rs_extend_rate_basis, verbatim)
+                let mut staged = vec![K::ZERO; n];
+                let mut stg_scr = vec![K::ZERO; n / 2 + 1];
+                tensor_basis_into(&vals, &mut staged, &mut stg_scr);
+                let want = eval_subspace(&staged, mu + lir);
+                let mut got = vec![K::ZERO; n << lir];
+                tensor_butterfly_into(&vals, lir, &mut got);
+                assert_eq!(got, want, "mu={mu} lir={lir}");
+            }
+        }
+    }
+
+    /// [kernel-parity] The twiddle walk's incremental XOR (gt_w / the
+    /// in-pass Gray walk) equals a DIRECT g_l evaluation at the path
+    /// point — the linearity identity the zero-mul twiddles stand on,
+    /// checked through independent code (g_eval on the reconstructed
+    /// point vs the cached chain XOR).
+    #[test]
+    fn gt_w_matches_direct_g_eval() {
+        for l in 0..=8u32 {
+            let chain = gt_chain(l);
+            for h in [0usize, 1, 2, 3, 5, 17, 127, 255, 1023, 4242] {
+                // path point of block h at level l: bit j of h is tau_{l+1+j}
+                let mut p = K::ZERO;
+                let mut d = h;
+                while d != 0 {
+                    let j = d.trailing_zeros() as u32;
+                    p = p + tower::tau(l + 1 + j);
+                    d &= d - 1;
+                }
+                assert_eq!(
+                    gt_w(h, chain),
+                    tower::g_eval(l, p),
+                    "l={l} h={h} (linearity of the twiddle chain)"
+                );
+            }
+        }
+    }
+
+    /// [kernel-parity] The analytic mul count: the walk's per-block twiddle
+    /// (via the INDEPENDENT direct g_eval at the path point) and sks
+    /// classification reproduce tensor_butterfly_mul_count exactly, and
+    /// the count sits at/below the mu/2-per-element model.
+    #[test]
+    fn tensor_butterfly_mul_model() {
+        for &(mu, lir) in [(4u32, 2u32), (6, 3), (8, 3), (10, 2)].iter() {
+            let count = tensor_butterfly_mul_count(mu, lir);
+            let mut want: u64 = 0;
+            for l in 0..mu {
+                let stride = 1u64 << l;
+                let nblocks = 1u64 << (mu + lir - l - 1);
+                let tail = {
+                    let s = sks_consts()[l as usize];
+                    (!(s.0.is_power_of_two() || s.0 == 0)) as u64
+                };
+                for h in 0..nblocks {
+                    let mut p = K::ZERO;
+                    let mut d = h as usize;
+                    while d != 0 {
+                        let j = d.trailing_zeros() as u32;
+                        p = p + tower::tau(l + 1 + j);
+                        d &= d - 1;
+                    }
+                    if tower::g_eval(l, p).0 != 0 {
+                        want += stride;
+                    }
+                    want += tail * stride;
+                }
+            }
+            assert_eq!(count, want, "mu={mu} lir={lir}");
+            let model = mu as u64 * (1u64 << (mu - 1)) * (1u64 << lir);
+            assert!(
+                count <= model,
+                "mu={mu} lir={lir}: count {count} exceeds the mu/2 model {model}"
+            );
+            eprintln!(
+                "MULMODEL mu={mu} lir={lir}: {count} general muls for {} out-el = {:.2}/el (model mu/2 = {:.1})",
+                1u64 << (mu + lir),
+                count as f64 / (1u64 << (mu + lir)) as f64,
+                mu as f64 / 2.0
+            );
+        }
+    }
+
+    /// [kernel-parity] The single-bit sks assumption the free tail stands
+    /// on, asserted over the whole engine envelope (mu+e <= 24).
+    #[test]
+    fn sks_consts_all_single_bit() {
+        for l in 0..24u32 {
+            let s = sks_consts()[l as usize];
+            assert!(
+                s.0 != 0 && s.0.is_power_of_two(),
+                "sks_{l} = {:032x} is not single-bit — the tail degrades to a general mul",
+                s.0
+            );
+        }
+    }
+
+    /// [kernel-parity] The parallel butterfly is deterministic across inner
+    /// counts and equals the sequential kernel (block-disjoint level
+    /// splits; also covered through rs_extend_rate_into_par wiring).
+    #[test]
+    fn tensor_butterfly_par_matches_sequential() {
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let mut s = 0xB17F_0017u64;
+        for mu in [8u32, 10, 12] {
+            for lir in [2u32, 3] {
+                let n = 1usize << mu;
+                let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+                let mut want = vec![K::ZERO; n << lir];
+                tensor_butterfly_into(&vals, lir, &mut want);
+                for &inner in [1usize, 2, 4, 8].iter() {
+                    let mut got = vec![K::ZERO; n << lir];
+                    tensor_butterfly_into_par(&vals, lir, &mut got, inner);
+                    assert_eq!(got, want, "mu={mu} lir={lir} inner={inner}");
+                }
+            }
+        }
+    }
+
+    /// [commit-residue small-block ILP] The group-of-4 batched pass
+    /// (bf_pair4 path) equals the per-block scalar loop (the landed
+    /// s17 pass, verbatim) element-for-element: every small stride,
+    /// offsets that exercise the h0 != 0 twiddle walk, block counts
+    /// that exercise the tail blocks (nblk % 4), and every sks tail
+    /// kind including the degraded General regime the kernel refuses
+    /// to batch.
+    #[test]
+    fn tensor_bf_pass_group4_matches_scalar() {
+        let mut s = 0x5A17_2026u64;
+        for stride in [1usize, 2, 4, 8] {
+            for nblk in [3usize, 4, 5, 7, 12, 33] {
+                for h0 in [0usize, 1, 5, 12] {
+                    // Real tower constants for a real level; stride 8 =>
+                    // level 3 etc. (the pass is level-agnostic).
+                    let l = stride.trailing_zeros();
+                    let chain = gt_chain(l);
+                    let sks = sks_consts()[l as usize];
+                    for kind in [
+                        ConstKind::Zero,
+                        ConstKind::One,
+                        const_kind(sks),
+                        ConstKind::General(K(0x00FF_EEDD_C0AA_1234_5678_9ABC_DEF0_1111u128)),
+                    ] {
+                        let two = stride << 1;
+                        let orig: Vec<K> = (0..nblk * two).map(|_| rand_k(&mut s)).collect();
+                        // Reference: the per-block scalar loop, verbatim
+                        // structure of the landed pass (all regimes), with
+                        // the twiddle walk on GLOBAL block indices.
+                        let mut want = orig.clone();
+                        let mut wref = gt_w(h0, chain);
+                        for hh in 0..nblk {
+                            let hgl = h0 + hh;
+                            if hh != 0 {
+                                let mut d = (hgl - 1) ^ hgl;
+                                while d != 0 {
+                                    let j = d.trailing_zeros() as usize;
+                                    wref = wref + chain[j];
+                                    d &= d - 1;
+                                }
+                            }
+                            let (lo, hi) = want[hh * two..(hh + 1) * two].split_at_mut(stride);
+                            match kind {
+                                ConstKind::PowX(e) => {
+                                    if wref.0 != 0 {
+                                        for j in 0..stride {
+                                            let y = hi[j];
+                                            let t = lo[j] + wref.mul(y);
+                                            lo[j] = t;
+                                            hi[j] = t + y.mul_pow_x(e);
+                                        }
+                                    } else {
+                                        for j in 0..stride {
+                                            hi[j] = lo[j] + hi[j].mul_pow_x(e);
+                                        }
+                                    }
+                                }
+                                ConstKind::One => {
+                                    if wref.0 != 0 {
+                                        for j in 0..stride {
+                                            let y = hi[j];
+                                            let t = lo[j] + wref.mul(y);
+                                            lo[j] = t;
+                                            hi[j] = t + y;
+                                        }
+                                    } else {
+                                        for j in 0..stride {
+                                            hi[j] = lo[j] + hi[j];
+                                        }
+                                    }
+                                }
+                                ConstKind::Zero => {
+                                    if wref.0 != 0 {
+                                        for j in 0..stride {
+                                            let t = lo[j] + wref.mul(hi[j]);
+                                            lo[j] = t;
+                                            hi[j] = t;
+                                        }
+                                    } else {
+                                        for j in 0..stride {
+                                            hi[j] = lo[j];
+                                        }
+                                    }
+                                }
+                                ConstKind::General(g) => {
+                                    for j in 0..stride {
+                                        let y = hi[j];
+                                        let t = if wref.0 != 0 {
+                                            lo[j] + wref.mul(y)
+                                        } else {
+                                            lo[j]
+                                        };
+                                        lo[j] = t;
+                                        hi[j] = t + g.mul(y);
+                                    }
+                                }
+                            }
+                        }
+                        let mut got = orig.clone();
+                        tensor_bf_pass(&mut got, h0, stride, chain, kind);
+                        assert_eq!(
+                            got, want,
+                            "stride={stride} nblk={nblk} h0={h0} kind={kind:?}"
+                        );
+                    }
+                }
             }
         }
     }

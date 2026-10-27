@@ -1,8 +1,8 @@
 {
-  "tag": "record/2026-10-26-magnetar-rust-20261022a-rc4",
-  "date": "2026-10-26",
+  "tag": "record/2026-10-27-magnetar-rust-20261022a-rc14",
+  "date": "2026-10-27",
   "runId": "magnetar-rust-20261022a",
-  "commit": "2adaf6dbf3970e26cab0708dea9020fa56364544",
+  "commit": "c646ca0ac50286a001017fbc76b5b1ffae95948f",
   "checker": "568d359caa857bfd96c51eaec14865be5041cdc11b903cea0dd4b902a78528da",
   "score": {
     "barDigest": "0e98249688c9dd7336040945fef43057b4356394ecf3ca990dd3d5477e2e5001",
@@ -10,7 +10,7 @@
     "condition": "the check's fibonacci ladder, 2^14 to 2^22 retired cycles, one jailed run per rung on the Lab host: each metric reads the largest rung measured, solved or not, and names its cycles",
     "metrics": {
       "rate_cps": {
-        "value": 1104,
+        "value": 2552,
         "cycles": 262144,
         "direction": "up",
         "target": {
@@ -21,7 +21,7 @@
         "precondition": false
       },
       "proof_bytes": {
-        "value": 844208,
+        "value": 777476,
         "cycles": 262144,
         "direction": "down",
         "target": {
@@ -31,7 +31,7 @@
         "precondition": false
       },
       "verify_ms": {
-        "value": 46.46,
+        "value": 38.9,
         "cycles": 262144,
         "direction": "down",
         "target": {
@@ -42,7 +42,7 @@
         "precondition": false
       },
       "rss_kib": {
-        "value": 6635724,
+        "value": 2614184,
         "cycles": 262144,
         "direction": "down",
         "target": {
@@ -58,10 +58,5 @@
     }
   },
   "link": "https://drew-gtr-pro.taild10bfc.ts.net:8770/run/magnetar-rust-20261022a",
-  "qualification": "uncalibrated",
-  "evidence": {
-    "nativeGate": "beelink2-c1ca6375c692b9c79ce2ef5ff62f33ed",
-    "metricsSha256": "b674c878c5227f6e554685617710f56a3a5eb8689ad956afcd319295eb176e8d",
-    "manualPromotion": "https://github.com/tangle-discovery/magnetar-rust/pull/1"
-  }
+  "qualification": "uncalibrated"
 }

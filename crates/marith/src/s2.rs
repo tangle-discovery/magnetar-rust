@@ -29,7 +29,14 @@ struct B2<'a> {
 }
 
 impl<'a> B2<'a> {
-    fn row(&mut self, name: &'static str, id: &'static str, a: Vec<(u32, u128)>, b: Vec<(u32, u128)>, c: Vec<(u32, u128)>) {
+    fn row(
+        &mut self,
+        name: &'static str,
+        id: &'static str,
+        a: Vec<(u32, u128)>,
+        b: Vec<(u32, u128)>,
+        c: Vec<(u32, u128)>,
+    ) {
         let idn = self.reg.register(S2_ID_BASE, name, id);
         self.rows.push(R1csRow { id: idn, a, b, c });
     }
@@ -43,7 +50,12 @@ impl<'a> B2<'a> {
     ) {
         let idn = self.reg.register(S2_ID_BASE, name, id);
         let one = self.one;
-        self.rows.push(R1csRow { id: idn, a, b: vec![(one, 1)], c });
+        self.rows.push(R1csRow {
+            id: idn,
+            a,
+            b: vec![(one, 1)],
+            c,
+        });
     }
 }
 
@@ -63,55 +75,53 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
     // enabled-by-default classes and are emitted for FULL.
     let _ = cfg;
     let mut reg = ConstraintRegistry::new();
-    let mut b = B2 { reg: &mut reg, rows: Vec::new(), one: zc.one };
+    let mut b = B2 {
+        reg: &mut reg,
+        rows: Vec::new(),
+        one: zc.one,
+    };
     let c = cols;
     let one = zc.one;
     let a_rom = c.a_rom;
 
     // ---- B-operand mux ----
-    // Σβ T1 = s_imm · Σβ IMM
+    // [witness-diet DIET#1b] T1/T2 product temps are GONE. s_imm = LOAD+
+    // STORE+AUIPC+JSEL+JSELA+JCOMP+RS2ZG is a disjoint-arm selector (each
+    // arm lives inside a distinct one-hot class lane, so s_imm ∈ {0,1} on
+    // the enforced domain), and RAW is bound by select-equality on both
+    // arms: s_imm = 1 → RAW = IMM; s_imm = 0 → RAW = RS2V. Identical
+    // accepting projection on the surviving columns (T1/T2 were determined
+    // by their rows anyway).
     // [wide-fuzz JALR-imm] JCOMP (class[JALR]·SUBOH[COMPUTE]) is an s_imm
     // arm: the JALR-COMPUTE row's temp is rs1v + imm, so its B-operand is
     // the immediate like any other immediate-form row.
+    let s_imm: Vec<(u32, u128)> = vec![
+        (c.fclass(class::LOAD), 1),
+        (c.fclass(class::STORE), 1),
+        (c.fclass(class::AUIPC), 1),
+        (c.a(ab::JSEL, 0), 1),
+        (c.a(ab::JSELA, 0), 1),
+        (c.a(ab::JCOMP, 0), 1),
+        (c.a(ab::RS2ZG, 0), 1),
+    ];
+    let mut s_imm_not = s_imm.clone();
+    s_imm_not.push((one, 1));
     b.row(
-        "bmux.t1",
-        "Σβ T1 = s_imm·Σβ IMM (s_imm = LOAD+STORE+AUIPC+JSEL+JSELA+JCOMP+RS2ZG)",
-        vec![
-            (c.fclass(class::LOAD), 1),
-            (c.fclass(class::STORE), 1),
-            (c.fclass(class::AUIPC), 1),
-            (c.a(ab::JSEL, 0), 1),
-            (c.a(ab::JSELA, 0), 1),
-            (c.a(ab::JCOMP, 0), 1),
-            (c.a(ab::RS2ZG, 0), 1),
-        ],
-        (0..64).map(|i| (c.fimm(i), beta(i))).collect(),
-        betas_mapped(c.a(ab::T1, 0), 64),
-    );
-    // Σβ T2 = s_imm · Σβ RS2V
-    b.row(
-        "bmux.t2",
-        "Σβ T2 = s_imm·Σβ RS2V (raw = s_imm ? imm : rs2v)",
-        vec![
-            (c.fclass(class::LOAD), 1),
-            (c.fclass(class::STORE), 1),
-            (c.fclass(class::AUIPC), 1),
-            (c.a(ab::JSEL, 0), 1),
-            (c.a(ab::JSELA, 0), 1),
-            (c.a(ab::JCOMP, 0), 1),
-            (c.a(ab::RS2ZG, 0), 1),
-        ],
-        (0..64).map(|i| (c.rs2v as u32 + i, beta(i))).collect(),
-        betas_mapped(c.a(ab::T2, 0), 64),
-    );
-    // Σβ RAW = Σβ T1 + Σβ T2 + Σβ RS2V
-    b.plin(
-        "bmux.raw",
-        "Σβ RAW = Σβ T1 + Σβ T2 + Σβ RS2V",
+        "bmux.seleq",
+        "s_imm·(Σβ RAW + Σβ IMM) = 0 (s_imm = LOAD+STORE+AUIPC+JSEL+JSELA+JCOMP+RS2ZG)",
+        s_imm,
         pk(c.a(ab::RAW, 0))
             .into_iter()
-            .chain(pk(c.a(ab::T1, 0)))
-            .chain(pk(c.a(ab::T2, 0)))
+            .chain((0..64).map(|i| (c.fimm(i), beta(i))))
+            .collect(),
+        vec![],
+    );
+    b.row(
+        "bmux.seleq0",
+        "(1⊕s_imm)·(Σβ RAW + Σβ RS2V) = 0 (raw = s_imm ? imm : rs2v)",
+        s_imm_not,
+        pk(c.a(ab::RAW, 0))
+            .into_iter()
             .chain(pk(c.rs2v as u32))
             .collect(),
         vec![],
@@ -121,10 +131,10 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         "bmux.neg",
         "Σβ(B⊕RAW) = neg·ONES (neg = OPOH[SUB]+[SUBW]+[SLT]+[SLTU]+class[BRANCH])",
         vec![
-            (c.a(ab::OPOH, crate::visa::op::SUB), 1),
-            (c.a(ab::OPOH, crate::visa::op::SUBW), 1),
-            (c.a(ab::OPOH, crate::visa::op::SLT), 1),
-            (c.a(ab::OPOH, crate::visa::op::SLTU), 1),
+            (c.fopoh(crate::visa::op::SUB), 1),
+            (c.fopoh(crate::visa::op::SUBW), 1),
+            (c.fopoh(crate::visa::op::SLT), 1),
+            (c.fopoh(crate::visa::op::SLTU), 1),
             (c.fclass(class::BRANCH), 1),
         ],
         vec![(one, ONES)],
@@ -135,38 +145,70 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
     );
 
     // ---- A-operand mux (AUIPC) ----
+    // [witness-diet DIET#1b] D1 product temp is GONE; class[AUIPC] is a
+    // one-hot class lane, so A is bound by select-equality on both arms:
+    // AUIPC → A = PC (low bits), else A = RS1V.
     b.row(
-        "amux.d1",
-        "Σβ D1 = class[AUIPC]·(Σβ RS1V + Σβ PC)",
+        "amux.seleq",
+        "class[AUIPC]·(Σβ A + Σβ PC) = 0",
         vec![(c.fclass(class::AUIPC), 1)],
         (0..64)
-            .map(|i| (c.rs1v as u32 + i, beta(i)))
+            .map(|i| (c.a(ab::A, i), beta(i)))
             .chain((0..32).map(|i| (c.fpc(i), beta(i))))
             .collect(),
-        betas_mapped(c.a(ab::D1, 0), 64),
+        vec![],
     );
-    b.plin(
-        "amux.a",
-        "Σβ A = Σβ RS1V + Σβ D1",
+    b.row(
+        "amux.seleq0",
+        "(1⊕class[AUIPC])·(Σβ A + Σβ RS1V) = 0",
+        vec![(one, 1), (c.fclass(class::AUIPC), 1)],
         pk(c.a(ab::A, 0))
             .into_iter()
             .chain(pk(c.rs1v as u32))
-            .chain(pk(c.a(ab::D1, 0)))
             .collect(),
         vec![],
     );
 
-    // ---- branch npc pair select into WDEL ----
-    b.row(
-        "pc.wdel",
-        "Σβ WDEL = TAKB·(Σβ NPC_T + Σβ NPC_NT)",
-        vec![(c.a(ab::TAKB, 0), 1)],
-        (0..a_rom)
-            .map(|i| (c.fnpc_t(i), beta(i)))
-            .chain((0..a_rom).map(|i| (c.fnpc_nt(i), beta(i))))
-            .collect(),
-        (0..a_rom).map(|i| (c.a(ab::WDEL, i), beta(i))).collect(),
-    );
+    // ---- branch npc pair select into state_out.pc ----
+    // [witness-diet DIET#1b] WDEL product temp is GONE. N = state_out.pc ⊕
+    // JSEQ ⊕ INC ⊕ JPC ⊕ JPCA is the (former s1 state.out_pc) linear form;
+    // OLD forced N = TAKB·(npc_t ⊕ npc_nt). The two select-equality rows
+    // bind N directly on both arms of the TAKB bit (the a_rom s1 rows move
+    // into these two packed rows' B-sides):
+    //   TAKB = 1 → N = npc_t ⊕ npc_nt;  TAKB = 0 → N = 0.
+    {
+        let mut n_t: Vec<(u32, u128)> = Vec::new();
+        let mut n_0: Vec<(u32, u128)> = Vec::new();
+        for i in 0..a_rom {
+            let base = [
+                c.st_out_pc(i),
+                c.a(ab::JSEQ, i),
+                c.a(ab::INC, i),
+                c.a(ab::JPC, i),
+                c.a(ab::JPCA, i),
+            ];
+            for col in base {
+                n_t.push((col, beta(i)));
+                n_0.push((col, beta(i)));
+            }
+            n_t.push((c.fnpc_t(i), beta(i)));
+            n_t.push((c.fnpc_nt(i), beta(i)));
+        }
+        b.row(
+            "pc.wdel",
+            "TAKB·(Σβ N + Σβ NPC_T + Σβ NPC_NT) = 0 (N = state_out.pc⊕JSEQ⊕INC⊕JPC⊕JPCA)",
+            vec![(c.a(ab::TAKB, 0), 1)],
+            n_t,
+            vec![],
+        );
+        b.row(
+            "pc.wdel0",
+            "(1⊕TAKB)·Σβ N = 0",
+            vec![(one, 1), (c.a(ab::TAKB, 0), 1)],
+            n_0,
+            vec![],
+        );
+    }
 
     // ---- rd write-enable select ----
     b.row(
@@ -178,15 +220,33 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
     );
 
     // ---- RSEL packed select (paper's b·D = OUT' form) ----
+    // [witness-diet DIET#1b] RSELT product temp is GONE. Source 11 is
+    // itself a 2-way data mux (RSELB ? shift_out : rs1v), so OUT on RSEL
+    // rows is bound by a GUARDED pair: the conjunction gate RSELG =
+    // SELS[11]·RSELB (s1 rsel.rselg; SELS[11] = class[RSEL] by s1
+    // sel.class) carries the outer select, then
+    //   RSELG → OUT = SHIFT_OUT;  (SELS[11] ⊕ RSELG) → OUT = RS1V.
+    // Off RSEL rows both A-sides are 0 (SELS[11] = 0 ⇒ RSELG = 0), so the
+    // pair is vacuous exactly where the old seleq[11] row was.
     b.row(
-        "rsel.select",
-        "Σβ RSELT = RSELB·(Σβ SHIFT_OUT + Σβ RS1V)  [feeds out-mux source 11]",
-        vec![(c.a(ab::RSELB, 0), 1)],
-        (0..64)
-            .map(|i| (c.shift_out as u32 + i, beta(i)))
-            .chain((0..64).map(|i| (c.rs1v as u32 + i, beta(i))))
+        "outmux.rsel1",
+        "RSELG·(Σβ SHIFT_OUT + Σβ OUT) = 0 (RSEL row, RSELB = 1)",
+        vec![(c.a(ab::RSELG, 0), 1)],
+        pk(c.shift_out as u32)
+            .into_iter()
+            .chain(pk(c.a(ab::OUT, 0)))
             .collect(),
-        betas_mapped(c.a(ab::RSELT, 0), 64),
+        vec![],
+    );
+    b.row(
+        "outmux.rsel0",
+        "(SELS[11]⊕RSELG)·(Σβ RS1V + Σβ OUT) = 0 (RSEL row, RSELB = 0)",
+        vec![(c.a(ab::SELS, 11), 1), (c.a(ab::RSELG, 0), 1)],
+        pk(c.rs1v as u32)
+            .into_iter()
+            .chain(pk(c.a(ab::OUT, 0)))
+            .collect(),
+        vec![],
     );
 
     // ---- store copy binds ----
@@ -194,14 +254,20 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         "store.old",
         "class[STORE]·(Σβ(store_copy.old ⊕ ram_r)) = 0",
         vec![(c.fclass(class::STORE), 1)],
-        pk(c.store_old(0)).into_iter().chain(pk(c.ram_r as u32)).collect(),
+        pk(c.store_old(0))
+            .into_iter()
+            .chain(pk(c.ram_r as u32))
+            .collect(),
         vec![],
     );
     b.row(
         "store.src",
         "class[STORE]·(Σβ(store_copy.src ⊕ rs2v)) = 0",
         vec![(c.fclass(class::STORE), 1)],
-        pk(c.store_src(0)).into_iter().chain(pk(c.rs2v as u32)).collect(),
+        pk(c.store_src(0))
+            .into_iter()
+            .chain(pk(c.rs2v as u32))
+            .collect(),
         vec![],
     );
     b.row(
@@ -220,17 +286,16 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         vec![],
     );
 
-    // ---- tape emission linear checks ----
-    // Σβ(TAPE.BYTES ⊕ TAPEP) = 0 (bytes = hasbyte-masked rs2v, s1 computes
-    // TAPEP; the packed bind lives here).
-    b.plin(
-        "tape.bytes",
-        "Σβ(TAPE.BYTES ⊕ TAPEP) = 0",
-        pk(c.tape_byte(0, 0)).into_iter().chain(pk(c.a(ab::TAPEP, 0))).collect(),
-        vec![],
-    );
+    // ---- tape emission ----
+    // [witness-diet DIET#1] TAPEP is gone: s1's tape.byte/tape.zero
+    // select-equality rows bind TAPE.BYTES to the hasbyte-masked rs2v
+    // directly (bit-level over F2); the packed bind is no longer needed.
 
-    // ---- packed out-mux: SELT[s] = SELS[s]·W_s, Σβ OUT = Σ_s Σβ SELT[s] ----
+    // ---- packed out-mux (select-equality): SELS[s]·(W_s ⊕ OUT) = 0,
+    // (1 ⊕ Σ_s SELS[s])·OUT = 0. [witness-diet DIET#1] No SELT columns:
+    // SELS is one-hot-or-zero on the enforced domain (products/lines of the
+    // Shout-bound one-hot class lanes and the eq4-bound OPOH), so the
+    // equality rows force OUT to the selected source word (or 0).
     let src: [Vec<(u32, u128)>; 16] = {
         let mut s0 = Vec::new();
         for i in 0..64 {
@@ -257,11 +322,9 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         let s8w = s0.clone();
         let s9w: Vec<(u32, u128)> = (0..64).map(|i| (c.a(ab::LDEXT, i), beta(i))).collect();
         let s10w: Vec<(u32, u128)> = (0..64).map(|i| (c.shift_out as u32 + i, beta(i))).collect();
-        let mut s11w = Vec::new();
-        for i in 0..64 {
-            s11w.push((c.rs1v as u32 + i, beta(i)));
-            s11w.push((c.a(ab::RSELT, i), beta(i)));
-        }
+        // [DIET#1b] source 11 (RSEL: RSELB ? shift_out : rs1v) is bound by
+        // outmux.rsel1/rsel0 above — no plain seleq row for it.
+        let s11w: Vec<(u32, u128)> = Vec::new();
         // JAL / JALR-COMMIT_SEL link: W_12 = IMM (the ROM constant
         // pc + 4 set at virt build time) — the LUI pattern. The old form
         // (packed PC + beta(2)) constrained the char-2 xor link.
@@ -272,26 +335,47 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
         }
         let s14w = vec![(one, 32)];
         let s15w: Vec<(u32, u128)> = (0..64).map(|i| (c.a(ab::ECIN, i), beta(i))).collect();
-        [s0, s1w, s2w, s3w, s4w, s5w, s6w, s7w, s8w, s9w, s10w, s11w, s12w, s13w, s14w, s15w]
+        [
+            s0, s1w, s2w, s3w, s4w, s5w, s6w, s7w, s8w, s9w, s10w, s11w, s12w, s13w, s14w, s15w,
+        ]
     };
     for (s, w) in src.iter().enumerate() {
+        if s == 11 {
+            continue; // [DIET#1b] the RSEL source: outmux.rsel1/rsel0 above
+        }
+        let mut bside = w.clone();
+        for i in 0..64 {
+            bside.push((c.a(ab::OUT, i), beta(i)));
+        }
         b.row(
-            "outmux.selt",
-            "Σβ SELT[s] = SELS[s]·W_s",
+            "outmux.seleq",
+            "SELS[s]·(Σβ W_s + Σβ OUT) = 0",
             vec![(c.a(ab::SELS, s as u32), 1)],
-            w.clone(),
-            (0..64).map(|i| (c.a(ab::SELT, s as u32 * 64 + i), beta(i))).collect(),
+            bside,
+            vec![],
         );
     }
     {
-        let mut a = pk(c.a(ab::OUT, 0));
+        let mut aside = vec![(one, 1u128)];
         for s in 0..16u32 {
-            a.extend(pk(c.a(ab::SELT, s * 64)));
+            aside.push((c.a(ab::SELS, s), 1));
         }
-        b.plin("outmux.out", "Σβ OUT = Σ_s Σβ SELT[s]", a, vec![]);
+        b.row(
+            "outmux.zero",
+            "(1 + Σ_s SELS[s])·Σβ OUT = 0",
+            aside,
+            (0..64).map(|i| (c.a(ab::OUT, i), beta(i))).collect(),
+            vec![],
+        );
     }
 
-    S2 { mats: SparseR1cs { rows: b.rows, next_rows: Vec::new() }, reg }
+    S2 {
+        mats: SparseR1cs {
+            rows: b.rows,
+            next_rows: Vec::new(),
+        },
+        reg,
+    }
 }
 
 fn betas_mapped(base: u32, n: u32) -> Vec<(u32, u128)> {

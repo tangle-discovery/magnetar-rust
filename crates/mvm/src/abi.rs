@@ -168,11 +168,17 @@ mod tests {
             (Fault::FetchMisaligned { pc: 0x1001 }, "pc=0x00001001"),
             (Fault::FetchOutsideImem { pc: 0x2000 }, "outside IMEM"),
             (
-                Fault::DecodeInvalid { pc: 0x10, word: 0xffffffff },
+                Fault::DecodeInvalid {
+                    pc: 0x10,
+                    word: 0xffffffff,
+                },
                 "0xffffffff",
             ),
             (Fault::LoadMisaligned { addr: 6, width: 4 }, "width=4"),
-            (Fault::StoreMisaligned { addr: 2, width: 2 }, "store misaligned"),
+            (
+                Fault::StoreMisaligned { addr: 2, width: 2 },
+                "store misaligned",
+            ),
             (Fault::StoreToImem { addr: 0x100 }, "IMEM"),
             (Fault::Ebreak { pc: 0x40 }, "ebreak"),
             (Fault::EcallInvalidA7 { a7: 5 }, "a7=0x0000000000000005"),
@@ -189,7 +195,10 @@ mod tests {
 
     #[test]
     fn outcome_accessors() {
-        let o: Outcome<()> = Outcome::Halted { cycles: 7, host: () };
+        let o: Outcome<()> = Outcome::Halted {
+            cycles: 7,
+            host: (),
+        };
         assert_eq!(o.cycles(), 7);
         assert_eq!(o.fault(), None);
         let o: Outcome<()> = Outcome::Faulted(Fault::OutputOverflow);

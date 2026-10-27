@@ -150,13 +150,16 @@ mod tests {
     #[test]
     fn monomials_reduce_exactly() {
         assert_eq!(mul(1u128 << 127, 2), 0x87); // x^128 ≡ x^7+x^2+x+1
-        assert_eq!(mul(1u128 << 127, 1u128 << 7), (1 << 13) | (1 << 8) | (1 << 7) | (1 << 6)); // x^134 = x^6·x^128
-        // x^255 = (x^128)^1 * x^127 ≡ x^134+x^129+x^128+x^127 -> folds again:
-        // let a = x^127, b = x^127: check against explicit poly arithmetic
+        assert_eq!(
+            mul(1u128 << 127, 1u128 << 7),
+            (1 << 13) | (1 << 8) | (1 << 7) | (1 << 6)
+        ); // x^134 = x^6·x^128
+           // x^255 = (x^128)^1 * x^127 ≡ x^134+x^129+x^128+x^127 -> folds again:
+           // let a = x^127, b = x^127: check against explicit poly arithmetic
         let a = 1u128 << 127;
         let m = mul(a, a); // x^254 = x^126*(x^128) ≡ x^133+x^128+x^127+x^126 -> ...
-        // compute expected by hand: x^254 = x^126·x^128 ≡ x^126·(x^7+x^2+x+1)
-        // = x^133+x^128+x^127+x^126; x^133 = x^5·x^128 ≡ x^12+x^7+x^6+x^5; x^128 ≡ x^7+x^2+x+1
+                           // compute expected by hand: x^254 = x^126·x^128 ≡ x^126·(x^7+x^2+x+1)
+                           // = x^133+x^128+x^127+x^126; x^133 = x^5·x^128 ≡ x^12+x^7+x^6+x^5; x^128 ≡ x^7+x^2+x+1
         let expected = (1u128 << 12)
             ^ (1u128 << 7)
             ^ (1u128 << 6)

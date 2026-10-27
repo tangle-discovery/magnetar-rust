@@ -199,7 +199,10 @@ pub fn prove_tape_final(
     let incp = trace.inc_table();
     let output = trace.output_bytes();
     let claim = final_memory_eval(r_k, &output);
-    let mut fs: Vec<Factor> = vec![Factor::Eq { tau: r_k.to_vec(), first_var: 0 }];
+    let mut fs: Vec<Factor> = vec![Factor::Eq {
+        tau: r_k.to_vec(),
+        first_var: 0,
+    }];
     for (i, c) in comps.iter().enumerate() {
         fs.push(Factor::Table(TableFactor::span(
             i,
@@ -215,7 +218,11 @@ pub fn prove_tape_final(
         products: vec![Product { factors: fs }],
     };
     let (sc, rho_star) = prove(&inst, challenges);
-    TapeProof { sc, rho_star, r_k: r_k.to_vec() }
+    TapeProof {
+        sc,
+        rho_star,
+        r_k: r_k.to_vec(),
+    }
 }
 
 /// Verifier: recomputes M̂_final itself from the public output bytes.
@@ -228,7 +235,10 @@ pub fn verify_tape_final(
     challenges: &mut dyn ChallengeSource,
 ) -> Result<(), &'static str> {
     let claim = final_memory_eval(&proof.r_k, output_bytes);
-    let mut fs: Vec<Factor> = vec![Factor::Eq { tau: proof.r_k.clone(), first_var: 0 }];
+    let mut fs: Vec<Factor> = vec![Factor::Eq {
+        tau: proof.r_k.clone(),
+        first_var: 0,
+    }];
     for i in 0..d {
         fs.push(Factor::Table(TableFactor::span(
             i,
@@ -237,7 +247,12 @@ pub fn verify_tape_final(
             vec![0u128; 1 << (a + n)],
         )));
     }
-    fs.push(Factor::Table(TableFactor::span(d, a, n, vec![0u128; 1 << n])));
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        a,
+        n,
+        vec![0u128; 1 << n],
+    )));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim,
@@ -357,7 +372,10 @@ pub fn prove_placing(
         products: vec![Product {
             factors: vec![
                 Factor::Table(TableFactor::span(2, 0, 3, wts.clone())),
-                Factor::Eq { tau: r_j.to_vec(), first_var: 3 },
+                Factor::Eq {
+                    tau: r_j.to_vec(),
+                    first_var: 3,
+                },
                 Factor::Table(TableFactor::span(0, 0, 3 + n, pb)),
             ],
         }],
@@ -386,7 +404,10 @@ pub fn verify_placing(
         products: vec![Product {
             factors: vec![
                 Factor::Table(TableFactor::span(2, 0, 3, wts)),
-                Factor::Eq { tau: r_j.to_vec(), first_var: 3 },
+                Factor::Eq {
+                    tau: r_j.to_vec(),
+                    first_var: 3,
+                },
                 Factor::Table(TableFactor::span(0, 0, 3 + n, vec![0u128; 1 << (3 + n)])),
             ],
         }],
@@ -406,7 +427,9 @@ mod tests {
     fn synth_tape(n: usize, a: usize, seed: u64) -> TapeTrace {
         let mut s = seed;
         let mut nxt = || {
-            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            s = s
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             (s >> 33) as usize
         };
         let mut emissions = Vec::new();
@@ -418,7 +441,12 @@ mod tests {
             for b in bytes.iter_mut() {
                 *b = (nxt() % 256) as u8;
             }
-            emissions.push(TapeEmission { bytes, off, len, valid });
+            emissions.push(TapeEmission {
+                bytes,
+                off,
+                len,
+                valid,
+            });
         }
         // append-only: consecutive emissions must tile the tape; off is DERIVED
         // (λ mod 8), not free — enforce consistency:
@@ -492,8 +520,7 @@ mod tests {
         let mut prior = RngSource::new(10);
         let r_j: Vec<K> = (0..n).map(|_| prior.challenge_field()).collect();
         let (proof, claim) = prove_placing(&trace, &r_j, &mut RngSource::new(43));
-        verify_placing(n, claim, &r_j, &proof, &mut RngSource::new(43))
-            .expect("placing verifies");
+        verify_placing(n, claim, &r_j, &proof, &mut RngSource::new(43)).expect("placing verifies");
         // claims against ground truth
         let emissions = &trace.emissions;
         let mut pb = vec![0u128; 1 << (3 + n)];
@@ -501,7 +528,11 @@ mod tests {
             let e = &emissions[j];
             for k in 0..8usize {
                 let in_range = e.valid && k >= e.off && k < e.off + e.len.min(8);
-                pb[(j << 3) | k] = if in_range { e.bytes[k - e.off] as u128 } else { 0 };
+                pb[(j << 3) | k] = if in_range {
+                    e.bytes[k - e.off] as u128
+                } else {
+                    0
+                };
             }
         }
         let cs = proof.sc.claims.iter().find(|c| c.id == 0).unwrap();
@@ -538,7 +569,11 @@ impl StateTapeWitness {
         let cycles = 1usize << self.n;
         let mut inc = Vec::with_capacity(cycles);
         for j in 0..cycles {
-            let next = if j + 1 < cycles { self.states[j + 1] } else { self.states[j] };
+            let next = if j + 1 < cycles {
+                self.states[j + 1]
+            } else {
+                self.states[j]
+            };
             inc.push(self.states[j] ^ next);
         }
         inc
@@ -587,7 +622,12 @@ pub fn verify_state_tape(
         num_vars: n,
         claim,
         products: vec![Product {
-            factors: vec![Factor::Table(TableFactor::span(0, 0, n, vec![0u128; 1 << n]))],
+            factors: vec![Factor::Table(TableFactor::span(
+                0,
+                0,
+                n,
+                vec![0u128; 1 << n],
+            ))],
         }],
     };
     let rho = verify(&inst, &proof.sc, challenges)?;
@@ -621,8 +661,14 @@ mod state_tape_tests {
         }
         let wit = StateTapeWitness { n, states, m0 };
         let proof = prove_state_tape(&wit, &mut crate::dep::transcript::RngSource::new(71));
-        verify_state_tape(n, wit.final_state(), m0, &proof, &mut crate::dep::transcript::RngSource::new(71))
-            .expect("state tape verifies");
+        verify_state_tape(
+            n,
+            wit.final_state(),
+            m0,
+            &proof,
+            &mut crate::dep::transcript::RngSource::new(71),
+        )
+        .expect("state tape verifies");
         // claim matches the increment column at ρ*
         let incs: Vec<K> = wit.incs().iter().map(|&v| v as K).collect();
         let c0 = proof.sc.claims.iter().find(|c| c.id == 0).unwrap();
@@ -638,7 +684,11 @@ mod state_tape_tests {
         .is_err());
         // tamper: flipping the FINAL state changes the telescope — the binding
         // must reject the honest public final state.
-        let mut bad = StateTapeWitness { n, states: wit.states.clone(), m0 };
+        let mut bad = StateTapeWitness {
+            n,
+            states: wit.states.clone(),
+            m0,
+        };
         let last = (1usize << n) - 1;
         bad.states[last] ^= 1;
         let proof_bad = prove_state_tape(&bad, &mut crate::dep::transcript::RngSource::new(72));

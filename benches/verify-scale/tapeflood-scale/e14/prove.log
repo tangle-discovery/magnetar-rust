@@ -1,142 +1,124 @@
 [c3-timing]       guest_exec     start 
-[c3-timing]         build_vs     0.170 s
+[c3-timing]         build_vs     0.365 s
 [c3-timing]      vs:z_tables     start 
-[c3-timing]         vs:outer     1.638 s
-[c3-timing]   vs:minner_prep     0.010 s
-[c3-timing]            vs:vw     0.036 s
-[c3-timing]          vs:segs     0.025 s
-[c3-timing]         prove_vs     1.709 s
-[c3-timing]      ram:presims     0.010 s
-[c3-timing]       ram:priors     0.007 s
-[c3-timing]       ram:i1i2i3     0.164 s
-[c3-timing]         ram:incw     0.098 s
+[c3-timing]         vs:outer     3.593 s
+[c3-timing]   vs:minner_prep     0.011 s
+[c3-timing]            vs:vw     0.016 s
+[c3-timing]          vs:segs     0.034 s
+[c3-timing]         prove_vs     3.656 s
+[c3-timing]      ram:presims     0.011 s
+[c3-timing]       ram:priors     0.011 s
+[c3-timing]       ram:i1i2i3     0.198 s
+[c3-timing]         ram:incw     0.092 s
 [c3-timing]     seq:comps[0]     0.000 s
-[c3-timing]    seq:onehot[0]     0.035 s
-[c3-timing]  seq:nonempty[0]     0.007 s
-[c3-timing]   seq:bitbind[0]     0.080 s
+[c3-timing]    seq:onehot[0]     0.058 s
+[c3-timing]  seq:nonempty[0]     0.014 s
+[c3-timing]   seq:bitbind[0]     0.039 s
 [c3-timing]     seq:comps[1]     0.000 s
-[c3-timing]    seq:onehot[1]     0.071 s
-[c3-timing]  seq:nonempty[1]     0.006 s
-[c3-timing]   seq:bitbind[1]     0.017 s
+[c3-timing]    seq:onehot[1]     0.057 s
+[c3-timing]  seq:nonempty[1]     0.014 s
+[c3-timing]   seq:bitbind[1]     0.023 s
 [c3-timing]     seq:comps[2]     0.000 s
-[c3-timing]    seq:onehot[2]     0.036 s
-[c3-timing]  seq:nonempty[2]     0.007 s
-[c3-timing]   seq:bitbind[2]     0.014 s
-[c3-timing]       twist_regs     0.003 s
+[c3-timing]    seq:onehot[2]     0.066 s
+[c3-timing]  seq:nonempty[2]     0.017 s
+[c3-timing]   seq:bitbind[2]     0.022 s
+[c3-timing]       twist_regs     0.004 s
 [c3-timing]      ram:presims     0.001 s
-[c3-timing]       ram:priors     0.008 s
-[c3-timing]       ram:i1i2i3     0.663 s
-[c3-timing]         ram:incw     0.075 s
-[c3-timing]     seq:comps[0]     0.020 s
-[c3-timing]    seq:onehot[0]     0.087 s
-[c3-timing]  seq:nonempty[0]     0.016 s
-[c3-timing]   seq:bitbind[0]     0.415 s
+[c3-timing]       ram:priors     0.005 s
+[c3-timing]       ram:i1i2i3     0.263 s
+[c3-timing]         ram:incw     0.077 s
+[c3-timing]     seq:comps[0]     0.022 s
+[c3-timing]    seq:onehot[0]     0.073 s
+[c3-timing]  seq:nonempty[0]     0.038 s
+[c3-timing]   seq:bitbind[0]     0.102 s
 [c3-timing]     seq:comps[1]     0.000 s
-[c3-timing]    seq:onehot[1]     0.171 s
-[c3-timing]  seq:nonempty[1]     0.015 s
-[c3-timing]   seq:bitbind[1]     0.543 s
-[c3-timing]        twist_ram     0.003 s
-[c3-timing]            tp:S1     0.429 s
-[c3-timing]            tp:S1     0.694 s
-[c3-timing]            tp:S1     0.322 s
-[c3-timing]            tp:S2     1.390 s
-[c3-timing]            tp:S3     8.254 s
-[c3-timing]            tp:S4     3.082 s
-[c3-timing]            tp:S4     0.527 s
-[c3-timing]            tp:S6     0.310 s
-[c3-timing]            tp:S7     0.210 s
-[c3-timing]             tape     0.007 s
+[c3-timing]    seq:onehot[1]     0.085 s
+[c3-timing]  seq:nonempty[1]     0.030 s
+[c3-timing]   seq:bitbind[1]     0.070 s
+[c3-timing]        twist_ram     0.004 s
+[c3-timing]            tp:S1     0.128 s
+[c3-timing]            tp:S1     0.149 s
+[c3-timing]            tp:S1     0.103 s
+[c3-timing]            tp:S2     1.347 s
+[c3-timing]            tp:S3    15.012 s
+[c3-timing]            tp:S4     3.183 s
+[c3-timing]            tp:S4     0.425 s
+[c3-timing]            tp:S6     0.164 s
+[c3-timing]            tp:S7     0.150 s
+[c3-timing]             tape     0.010 s
 [c3-timing]      ram:presims     0.000 s
 [c3-timing]       ram:priors     0.003 s
-[c3-timing]       ram:i1i2i3     0.039 s
-[c3-timing]         ram:incw     0.078 s
-[c3-timing]     seq:comps[0]     0.045 s
-[c3-timing]    seq:onehot[0]     0.014 s
-[c3-timing]  seq:nonempty[0]     0.002 s
-[c3-timing]   seq:bitbind[0]     0.014 s
+[c3-timing]       ram:i1i2i3     0.045 s
+[c3-timing]         ram:incw     0.029 s
+[c3-timing]     seq:comps[0]     0.008 s
+[c3-timing]    seq:onehot[0]     0.020 s
+[c3-timing]  seq:nonempty[0]     0.004 s
+[c3-timing]   seq:bitbind[0]     0.007 s
 [c3-timing]     seq:comps[1]     0.000 s
-[c3-timing]    seq:onehot[1]     0.014 s
-[c3-timing]  seq:nonempty[1]     0.009 s
-[c3-timing]   seq:bitbind[1]     0.006 s
+[c3-timing]    seq:onehot[1]     0.028 s
+[c3-timing]  seq:nonempty[1]     0.004 s
+[c3-timing]   seq:bitbind[1]     0.009 s
 [c3-timing]             scan     0.001 s
-[c3-timing]            state     0.014 s
-[c3-timing]        shift:lohi     0.130 s
-[c3-timing]        shift:u_r     0.059 s
-[c3-timing]        shift:o_r     0.025 s
-[c3-timing]        shift:j_r     0.005 s
-[c3-timing]            shift     0.253 s
-[c3-timing]            store     0.289 s
-[c3-timing]            shout     0.634 s
-[c3-timing]         assemble     0.011 s
-[c3-timing]      pcs:build_g     0.198 s
-[c3-timing]         pcs:pack     0.012 s
-[c3-timing]       pcs:commit     0.951 s
-[c3-timing]        pcs:batch     3.709 s
-[c3-timing]   pcs:ringswitch     0.372 s
+[c3-timing]            state     0.018 s
+[c3-timing]        shift:lohi     0.289 s
+[c3-timing]        shift:u_r     0.110 s
+[c3-timing]        shift:o_r     0.055 s
+[c3-timing]        shift:j_r     0.008 s
+[c3-timing]            shift     0.519 s
+[c3-timing]            store     0.456 s
+[c3-timing]            shout     0.968 s
+[c3-timing]         assemble     0.000 s
+[c3-timing]      pcs:build_g     0.420 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit     1.414 s
+[c3-timing]        pcs:batch     5.699 s
+[c3-timing]   pcs:ringswitch     0.261 s
 [mpcs-timing]     lig:m15n6:open-enter     start
 [mpcs-timing]            lig:fold-done     0.009 s
-[mpcs-timing]          lig:cm1-encoded     0.122 s
+[mpcs-timing]          lig:cm1-encoded     0.042 s
 [mpcs-timing]        lig:q0-open s=149     0.000 s
-[c3-timing]              pcs     0.599 s
-[mpcs-timing]      lig:m1n6:open-enter     0.502 s
+[c3-timing]              pcs     0.214 s
+[mpcs-timing]      lig:m1n6:open-enter     0.166 s
 [mpcs-timing]            lig:fold-done     0.000 s
 [mpcs-timing]         lig:q0-open s=16     0.000 s
-[c3-timing]         rom_open     0.035 s
-[mpcs-timing]      lig:m8n6:open-enter     0.263 s
-[mpcs-timing]            lig:fold-done     0.000 s
+[c3-timing]         rom_open     0.016 s
+[mpcs-timing]      lig:m8n6:open-enter     0.085 s
+[mpcs-timing]            lig:fold-done     0.001 s
 [mpcs-timing]        lig:q0-open s=149     0.000 s
-[c3-timing]        ram0_open     0.265 s
+[c3-timing]        ram0_open     0.076 s
 [c3-timing]        serialize     0.001 s
-[c3-timing]          v_parse     0.008 s
-[c3-timing]      v_verify_vs     0.016 s
-[c3-timing]     v_twist_regs     0.000 s
-[c3-timing]      v_twist_ram     0.000 s
-[c3-timing]           v_tape     0.005 s
+[c3-timing]          v_parse     0.006 s
+[c3-timing]      v_verify_vs     0.005 s
+[c3-timing]     v_twist_regs     0.001 s
+[c3-timing]      v_twist_ram     0.001 s
+[c3-timing]           v_tape     0.004 s
 [c3-timing]           v_scan     0.000 s
 [c3-timing]          v_state     0.000 s
-[c3-timing]          v_shift     0.005 s
+[c3-timing]          v_shift     0.001 s
 [c3-timing]          v_store     0.000 s
 [c3-timing]          v_shout     0.000 s
 [c3-timing]       v_assemble     0.000 s
 [c3-timing]     v_pcs_decode     0.000 s
-[mpcs-timing]              vpcs:layout     0.040 s
+[mpcs-timing]              vpcs:layout     0.023 s
 [mpcs-timing]         vpcs:claims_prep     0.000 s
 [mpcs-timing]              vpcs:params     0.000 s
-[mpcs-timing]       vpcs:claim_absorbs     0.001 s
-[mpcs-timing]        vpcs:mosaic_batch     0.000 s
+[mpcs-timing]       vpcs:claim_absorbs     0.004 s
+[mpcs-timing]        vpcs:mosaic_batch     0.001 s
 [mpcs-timing]          rs:setup+alphas     0.000 s
-[mpcs-timing]                rs:rounds     0.000 s
-[mpcs-timing]             rs:transpose     0.001 s
+[mpcs-timing]                rs:rounds     0.001 s
+[mpcs-timing]             rs:transpose     0.000 s
 [mpcs-timing]          vpcs:ringswitch     0.000 s
 [mpcs-timing]       lig0:queries s=149     0.000 s
-[mpcs-timing]       lig0:absorb+merkle     0.004 s
+[mpcs-timing]       lig0:absorb+merkle     0.003 s
 [mpcs-timing]     lig0:enforced+eqfold     0.000 s
 [mpcs-timing] lig1:rounds+queries s=149     0.000 s
-[mpcs-timing]       lig1:absorb+merkle     0.000 s
+[mpcs-timing]       lig1:absorb+merkle     0.002 s
 [mpcs-timing]     lig1:enforced+eqfold     0.000 s
 [mpcs-timing]          lig:finalrounds     0.000 s
-[mpcs-timing]        lag15:polys s=129     0.001 s
-[lag-fused] cosets 11 eval 0 ms post 0 ms
-[lag-fused] cosets 11 eval 1 ms post 0 ms
-[lag-fused] cosets 11 eval 0 ms post 0 ms
-[lag-fused] cosets 11 eval 0 ms post 0 ms
-[lag-fused] cosets 11 eval 0 ms post 0 ms
-[lag-fused] cosets 11 eval 0 ms post 0 ms
-[lag-fused] cosets 7 eval 0 ms post 0 ms
-[lag-fused] cosets 11 eval 0 ms post 0 ms
-[lag-fused] cosets 11 eval 1 ms post 0 ms
-[lag-fused] cosets 11 eval 4 ms post 0 ms
-[lag-fused] cosets 11 eval 16 ms post 0 ms
-[lag-fused] cosets 11 eval 0 ms post 19 ms
-[mpcs-timing]              lag15:fused     0.023 s
 [mpcs-timing]         lig:lag_sum k=15     0.000 s
-[mpcs-timing]        lag12:polys s=133     0.001 s
-[mpcs-timing]      lag12:ffts clen=256     0.005 s
-[mpcs-timing]         lag12:invert+psi     0.000 s
-[mpcs-timing]               lag12:fold     0.000 s
 [mpcs-timing]         lig:lag_sum k=12     0.000 s
 [mpcs-timing]            vpcs:ligerito     0.000 s
-[c3-timing]            v_pcs     0.038 s
+[c3-timing]            v_pcs     0.011 s
 [mpcs-timing]          rs:setup+alphas     0.000 s
 [mpcs-timing]                rs:rounds     0.000 s
 [mpcs-timing]             rs:transpose     0.000 s
@@ -149,20 +131,20 @@
 [mpcs-timing]          lag1:invert+psi     0.000 s
 [mpcs-timing]                lag1:fold     0.000 s
 [mpcs-timing]          lig:lag_sum k=1     0.000 s
-[c3-timing]       v_rom_open     0.000 s
+[c3-timing]       v_rom_open     0.001 s
 [mpcs-timing]          rs:setup+alphas     0.000 s
 [mpcs-timing]                rs:rounds     0.000 s
 [mpcs-timing]             rs:transpose     0.000 s
 [mpcs-timing]       lig0:queries s=149     0.000 s
-[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.002 s
 [mpcs-timing]     lig0:enforced+eqfold     0.000 s
 [mpcs-timing]          lig:finalrounds     0.000 s
-[mpcs-timing]         lag8:polys s=134     0.001 s
-[mpcs-timing]       lag8:ffts clen=256     0.004 s
+[mpcs-timing]         lag8:polys s=126     0.001 s
+[mpcs-timing]       lag8:ffts clen=128     0.000 s
 [mpcs-timing]          lag8:invert+psi     0.000 s
 [mpcs-timing]                lag8:fold     0.000 s
 [mpcs-timing]          lig:lag_sum k=8     0.000 s
-[c3-timing]      v_ram0_open     0.006 s
-PEAK_RSS_BYTES 1160458240
-WALL_MS 27424
+[c3-timing]      v_ram0_open     0.004 s
+PEAK_RSS_BYTES 1159303168
+WALL_MS 36428
 EXIT 0

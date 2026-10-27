@@ -8,7 +8,9 @@
 //! mhash merkle root.
 
 use mfield::K;
-use mhash::{merkle_leaf, merkle_node, merkle_verify, LeafMidstate};
+use mhash::{
+    merkle_leaf, merkle_leaf_x4, merkle_node, merkle_node_x4, merkle_verify, LeafMidstate,
+};
 
 /// All node levels of the digest tree, bottom-up: levels[0] = leaf digests,
 /// levels[i+1][j] = node(levels[i][2j], levels[i][2j+1]); odd levels duplicate
@@ -37,8 +39,28 @@ fn digest_tree_levels_from(mut cur: Vec<[u8; 32]>) -> Vec<Vec<[u8; 32]>> {
                 for (t, slot) in next.chunks_mut(chunk).enumerate() {
                     let base = t * chunk;
                     handles.push(scope.spawn(move || {
-                        for (j, out) in slot.iter_mut().enumerate() {
-                            let i = base + j;
+                        // [commit-residue multi-buffer] nodes hash in
+                        // interleaved 4-stream waves (merkle_node_x4):
+                        // identical digests.
+                        let quads = slot.len() / 4;
+                        for g in 0..quads {
+                            let mut l4: [&[u8; 32]; 4] = [&src[0]; 4];
+                            let mut r4: [&[u8; 32]; 4] = [&src[0]; 4];
+                            for k in 0..4usize {
+                                let i = base + 4 * g + k;
+                                let (li, ri) = if 2 * i + 1 < src.len() {
+                                    (&src[2 * i], &src[2 * i + 1])
+                                } else {
+                                    (&src[2 * i], &src[2 * i])
+                                };
+                                l4[k] = li;
+                                r4[k] = ri;
+                            }
+                            let digests = merkle_node_x4(l4, r4);
+                            slot[4 * g..4 * g + 4].copy_from_slice(&digests);
+                        }
+                        for (j, out) in slot[4 * quads..].iter_mut().enumerate() {
+                            let i = base + 4 * quads + j;
                             let (l, r) = if 2 * i + 1 < src.len() {
                                 (src[2 * i], src[2 * i + 1])
                             } else {
@@ -540,7 +562,13 @@ impl EncodedMatrix {
     /// a FULL second rate-1/8 extension per column to harvest 149 rows;
     /// identical values by the same tree, pinned by
     /// `eval_positions_matches_eval_into` + `streaming_encode_matches_
-    /// materialized`). Threads own COLUMN ranges (deterministic scatter).
+    /// materialized`).
+    /// [commit-residue twist-eval] the Tensor basis (prove-time
+    /// commitments) takes `eval_positions_twisted` instead — the twisted
+    /// descent of the kernel-parity butterfly, no staging, no eval
+    /// scratch (pinned by `eval_positions_twisted_matches_eval_
+    /// positions`); the Lagrange basis (preprocess) keeps the K4 path.
+    /// Threads own COLUMN ranges (deterministic scatter).
     fn virtual_rows(&self, T: &[K], queries: &[usize]) -> Vec<Vec<K>> {
         let n_cols = 1usize << self.nu;
         let col_len = 1usize << self.mu;
@@ -562,10 +590,11 @@ impl EncodedMatrix {
                     .expect("every query is in the target set")
             })
             .collect();
-        // Per-column footprint: gather n + interp (n + 2n) +
-        // eval_positions scratch (2*lir+4)n — the per-thread codeword
-        // buffer (rows_total) is GONE (K4 evaluates only the targets).
-        let per_col_k = (8 + 2 * lir as usize) * col_len;
+        // Per-column footprint: [DIET#19] one 12n pool per worker
+        // (gather n + interp_buf n + scratch 10n with the dead 2n interp
+        // scratch overlaid) — the per-thread codeword buffer (rows_total)
+        // is GONE (K4 evaluates only the targets).
+        let per_col_k = (6 + 2 * lir as usize) * col_len;
         let t = auto_threads();
         let budget_k = enc_wave_budget() / 16;
         let mut threads = t.min(n_cols).max(1);
@@ -588,33 +617,39 @@ impl EncodedMatrix {
                         continue;
                     }
                     handles.push(scope.spawn(move || {
-                        let mut interp_buf = vec![K::ZERO; col_len];
-                        let mut interp_scratch = vec![K::ZERO; 2 * col_len];
-                        let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * col_len];
+                        // [keccak-memory DIET#19] ONE pool per worker:
+                        // Lagrange basis: [col n | interp_buf n | scratch 10n]
+                        // (the interp phase borrows scratch[0..2n) as interp
+                        // scratch — dead once interp returns; the eval phase
+                        // uses the full 10n scratch region).
+                        // [commit-residue twist-eval] Tensor basis: the twisted
+                        // pruned eval needs NO staging and NO eval scratch —
+                        // pool = [col n | work n] (2n per worker, was 12n;
+                        // -0.8 GiB at 5 workers on mu=19 shapes), values
+                        // identical (pinned by eval_positions_twisted_
+                        // matches_eval_positions through this wiring).
+                        let twisted = matches!(self.basis, PcsBasis::Tensor);
+                        let pool_k = if twisted { 2 * col_len } else { 12 * col_len };
+                        let mut pool = vec![K::ZERO; pool_k];
                         let mut qvals = vec![K::ZERO; qtgt.len()];
-                        let mut col = vec![K::ZERO; col_len];
                         for c in c0..c1 {
+                            let (col, rest) = pool.split_at_mut(col_len);
                             for (r, dst) in col.iter_mut().enumerate() {
                                 *dst = T[r * n_cols + c];
                             }
-                            match self.basis {
-                                PcsBasis::Lagrange => crate::rs::interp_into(
-                                    &col,
-                                    &mut interp_buf,
-                                    &mut interp_scratch,
-                                ),
-                                PcsBasis::Tensor => {
-                                    let (bt, _) = interp_scratch.split_at_mut(col_len / 2);
-                                    crate::rs::tensor_basis_into(&col, &mut interp_buf, bt);
+                            if twisted {
+                                let (work, _) = rest.split_at_mut(col_len);
+                                crate::rs::eval_positions_twisted(col, work, dom, qtgt, &mut qvals);
+                            } else {
+                                let (interp_buf, scratch) = rest.split_at_mut(col_len);
+                                {
+                                    let (interp_scratch, _) = scratch.split_at_mut(2 * col_len);
+                                    crate::rs::interp_into(col, interp_buf, interp_scratch);
                                 }
+                                crate::rs::eval_positions(
+                                    interp_buf, dom, qtgt, &mut qvals, scratch,
+                                );
                             }
-                            crate::rs::eval_positions(
-                                &interp_buf,
-                                dom,
-                                qtgt,
-                                &mut qvals,
-                                &mut eval_scratch,
-                            );
                             for (tq, &qi) in qidx.iter().enumerate() {
                                 slot.push((tq, c, qvals[qi]));
                             }
@@ -734,6 +769,9 @@ fn encode_matrix_streaming(
     batch_rmark(&format!("enc:m{mu}n{nu}:stream-enter"));
     // Per-leaf midstates, parallel-init with each leaf's index prefix.
     let mut mid: Vec<LeafMidstate> = vec![LeafMidstate::new(0); rows_total];
+    // [keccak-memory attribution] alloc-boundary marks: mid / carousel+scratch
+    // are the commit-phase transient stack; per-wave marks follow below.
+    batch_rmark(&format!("enc:m{mu}n{nu}:mid-alloc"));
     for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
         for (q, m) in (start..end).zip(slot.iter_mut()) {
             *m = LeafMidstate::new(q as u64);
@@ -756,10 +794,10 @@ fn encode_matrix_streaming(
     // diet had dropped eval_subspace's parallelism).
     // [DIET#10] honest per-extender footprint: carousel rows_total K
     // (codeword) + the scratch tuple (col 1n + interp 1n + interp-scratch
-    // 2n + eval-scratch (2*lir+4)n) = rows_total + (8 + 2*lir)*n K. The
-    // old model counted rows_total + 3n and missed the scratch tuple
-    // entirely, so the budget check over-admitted columns.
-    let per_col_k = rows_total + (8 + 2 * log_inv_rate as usize) * col_len;
+    // 2n + eval-scratch 4n after DIET#16's 8-leaf sequential path) =
+    // rows_total + 8n K. The old model counted rows_total + 3n and missed
+    // the scratch tuple entirely, so the budget check over-admitted columns.
+    let per_col_k = rows_total + 8 * col_len;
     let per_leaf_thread_k = 6 * col_len; // poly + shift tmp + eval scratch
     let t = auto_threads();
     // [DIET#10] the digest tree materializes AFTER the waves (leaves +
@@ -793,7 +831,7 @@ fn encode_matrix_streaming(
     let wave = wave.min(n_cols);
     let inner = inner.max(1);
     let mut carousel: Vec<Vec<K>> = (0..wave).map(|_| vec![K::ZERO; rows_total]).collect();
-    let per_thread_k = 14 * col_len; // gather n + interp n + interp-scratch 2n + eval-scratch 10n
+    let per_thread_k = 8 * col_len; // [DIET#16] poly/stmp/es via the dead interp scratch + 4n eval scratch
     let extenders = wave;
     let mut scratch: Vec<(Vec<K>, Vec<K>, Vec<K>, Vec<K>)> = (0..extenders)
         .map(|_| {
@@ -801,10 +839,12 @@ fn encode_matrix_streaming(
                 vec![K::ZERO; col_len],
                 vec![K::ZERO; col_len],
                 vec![K::ZERO; 2 * col_len],
-                vec![K::ZERO; (2 * log_inv_rate as usize + 4) * col_len],
+                // [DIET#16] 4n eval scratch (rs_extend_rate_into_par's leaf loop)
+                vec![K::ZERO; 4 * col_len],
             )
         })
         .collect();
+    batch_rmark(&format!("enc:m{mu}n{nu}:car-scr-alloc"));
     let n_waves = n_cols / wave;
     if std::env::var("MAGNETAR_TIMING").is_ok() {
         eprintln!(
@@ -852,19 +892,40 @@ fn encode_matrix_streaming(
         // Absorb the wave in 4-column groups, in column order — the SAME
         // per-leaf byte stream as the 4-column carousel (leaf digest =
         // SHA over the row's columns in order), whatever the wave width.
+        // [commit-residue multi-buffer] leaves absorb in interleaved
+        // 4-stream waves (LeafMidstate::absorb_group_x4): identical
+        // midstates/digests, the SHA-NI pipelines filled four deep.
         for g4 in 0..(wave / 4) {
             let a = &carousel[4 * g4];
             let b = &carousel[4 * g4 + 1];
             let cc = &carousel[4 * g4 + 2];
             let d = &carousel[4 * g4 + 3];
             for_each_chunk_mut_parallel(&mut mid, |start, end, slot| {
+                let mut groups = [[0u8; 64]; 4];
+                let n = end - start;
+                let quads = n / 4;
+                for g in 0..quads {
+                    let base = 4 * g;
+                    let mut st4: [LeafMidstate; 4] = slot[base..base + 4].try_into().unwrap();
+                    for k in 0..4usize {
+                        let q = start + base + k;
+                        groups[k][0..16].copy_from_slice(&a[q].canonical_bytes());
+                        groups[k][16..32].copy_from_slice(&b[q].canonical_bytes());
+                        groups[k][32..48].copy_from_slice(&cc[q].canonical_bytes());
+                        groups[k][48..64].copy_from_slice(&d[q].canonical_bytes());
+                        st4[k] = slot[base + k];
+                    }
+                    LeafMidstate::absorb_group_x4(&mut st4, &groups);
+                    slot[base..base + 4].copy_from_slice(&st4);
+                }
                 let mut group = [0u8; 64];
-                for (q, m) in (start..end).zip(slot.iter_mut()) {
+                for k in 4 * quads..n {
+                    let q = start + k;
                     group[0..16].copy_from_slice(&a[q].canonical_bytes());
                     group[16..32].copy_from_slice(&b[q].canonical_bytes());
                     group[32..48].copy_from_slice(&cc[q].canonical_bytes());
                     group[48..64].copy_from_slice(&d[q].canonical_bytes());
-                    m.absorb_group(&group);
+                    slot[k].absorb_group(&group);
                 }
             });
         }
@@ -873,6 +934,7 @@ fn encode_matrix_streaming(
     }
     drop(carousel);
     drop(scratch);
+    batch_rmark(&format!("enc:m{mu}n{nu}:post-waves"));
     // [scale-memory] wall attribution: extend vs absorb split of the
     // streaming encode (MAGNETAR_TIMING prints it; the RSS marks stay
     // env-gated as before)
@@ -1006,9 +1068,31 @@ fn encode_matrix_materialized(
                 let base = t * chunk_rows;
                 let cols = &cols;
                 handles.push(scope.spawn(move || {
+                    // [commit-residue multi-buffer] rows hash in
+                    // interleaved 4-stream waves (merkle_leaf_x4):
+                    // identical digests, the SHA-NI pipelines filled
+                    // four deep; all rows have the same width so the
+                    // four streams stay block-aligned.
+                    let mut bufs: Vec<Vec<u8>> =
+                        (0..4).map(|_| Vec::with_capacity(n_cols * 16)).collect();
+                    let quads = slot.len() / 4;
+                    for g in 0..quads {
+                        let mut idx = [0u64; 4];
+                        for k in 0..4usize {
+                            let q = base + 4 * g + k;
+                            idx[k] = q as u64;
+                            bufs[k].clear();
+                            for c in 0..n_cols {
+                                bufs[k]
+                                    .extend_from_slice(&cols[c * rows_total + q].canonical_bytes());
+                            }
+                        }
+                        let digests = merkle_leaf_x4(idx, [&bufs[0], &bufs[1], &bufs[2], &bufs[3]]);
+                        slot[4 * g..4 * g + 4].copy_from_slice(&digests);
+                    }
                     let mut buf = Vec::with_capacity(n_cols * 16);
-                    for (i, leaf) in slot.iter_mut().enumerate() {
-                        let q = base + i;
+                    for (i, leaf) in slot[4 * quads..].iter_mut().enumerate() {
+                        let q = base + 4 * quads + i;
                         buf.clear();
                         for c in 0..n_cols {
                             buf.extend_from_slice(&cols[c * rows_total + q].canonical_bytes());
@@ -1083,6 +1167,15 @@ pub fn set_wave_budget_bytes(bytes: usize) {
 /// (absorb runs per 4-column group in column order; pinned by
 /// commit_deterministic_across_thread_counts and the new
 /// wave_width_byte_identical pin).
+/// [keccak-memory DIET#17] the limit is now the CLASS bar, not the host:
+/// min(cgroup limit, MAGNETAR_PROVE_CLASS_GIB, default 16 GiB) — a prove
+/// must hold the 16 GiB cgroup class even on an UNCAPPED 93 GiB host,
+/// because the wave/open-leg geometry chosen by the budget is what the
+/// in-band rows measure. Measured at rc10-class (5-worker slices) this
+/// changes NO chosen geometry (e20 wave 8x1, e21/e22 wave 4x1, open-leg
+/// threads = slice width); it holds the bar on wide slices where the old
+/// UNCAPPED clamp admitted up to 10 GiB of wave/open scratch. Same knob
+/// covers the open leg (virtual_rows threads cap against this budget).
 fn enc_wave_budget() -> usize {
     // [DIET#10 test hook] force a wave budget (0 restores the default
     // policy); used by wave_width_byte_identical to pin that the wave
@@ -1112,7 +1205,16 @@ fn enc_wave_budget() -> usize {
                 .map(|kb| kb * 1024)
         })
         .unwrap_or(0);
-    let limit = cgroup_mem_limit().unwrap_or(usize::MAX);
+    // [DIET#17] the prove's memory CLASS bar: the process never budgets
+    // scratch beyond this, regardless of the host's physical RAM. Env
+    // knob MAGNETAR_PROVE_CLASS_GIB (default 16); the cgroup limit, when
+    // finite, tightens it further.
+    let class_bar = std::env::var("MAGNETAR_PROVE_CLASS_GIB")
+        .ok()
+        .and_then(|s| s.parse::<usize>().ok())
+        .map(|g| g << 30)
+        .unwrap_or(16 << 30);
+    let limit = cgroup_mem_limit().unwrap_or(usize::MAX).min(class_bar);
     let avail = limit.saturating_sub(rss).saturating_sub(HEADROOM_B);
     avail.clamp(MIN_B, MAX_B)
 }
@@ -1339,9 +1441,9 @@ mod tests {
         set_stream_cols_max_bytes(1); // force streaming
         let queries: Vec<usize> = (0..13).map(|i| i * 4801 % (8usize << mu)).collect();
         let mut ref_root = None;
-        // per-column footprint at lir=3: rows_total + 14n = (8+14)*2^6 K
-        // entries -> force budgets that select each width in turn
-        let per_col_k = (8 + 14) * (1usize << mu);
+        // per-column footprint at lir=3 (post-DIET#16): rows_total + 8n
+        // = (8+8)*2^6 K entries -> force budgets that select each width
+        let per_col_k = (8 + 8) * (1usize << mu);
         for &w in &[4usize, 8, 16, 32] {
             // budget that admits exactly width w (wave w and below fit;
             // anything wider misses): w*per_col + w*1*6n fits, 2w does not
@@ -1372,6 +1474,35 @@ mod tests {
             }
         }
         set_wave_budget_bytes(0);
+        // [keccak-memory DIET#17 pin] the DEFAULT policy — now the
+        // class-bar-aware adaptive budget (min(cgroup, 16 GiB class) −
+        // VmRSS − headroom, clamped) — lands on SOME width in the same
+        // byte-identical family: encode with the default and require the
+        // same root/leaves/rows as every forced width above.
+        let m = encode_matrix(&T, mu, nu, 3);
+        let (r0, ref leaves0) = ref_root.expect("forced widths ran first");
+        assert_eq!(
+            m.root(),
+            r0,
+            "root differs under the DIET#17 default policy"
+        );
+        assert_eq!(
+            m.leaves(),
+            &leaves0[..],
+            "leaves differ under the DIET#17 default policy"
+        );
+        let opened = m.open_rows(&queries, &T);
+        for (t, &q) in queries.iter().enumerate() {
+            let rb: Vec<u8> = opened[t]
+                .0
+                .iter()
+                .flat_map(|k| k.canonical_bytes().to_vec())
+                .collect();
+            assert!(
+                verify_row(&r0, q, &rb, &opened[t].1),
+                "row verify fails under the DIET#17 default policy"
+            );
+        }
         set_stream_cols_max_bytes(0);
     }
 }

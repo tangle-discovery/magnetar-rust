@@ -1,0 +1,824 @@
+beelink-gate: request 1793067289-a9e41505718c queued for 522a701ebedc; the host pushes it and runs it on a Beelink
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-pz214jku/frontend.json
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-pz214jku/frontend.json
+beelink-gate: normal FIFO place reserved on both beelinks
+beelink-gate: probe diagnostic host=beelink1 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink1 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: auto chose beelink2 after 0s (beelink1: host=beelink1 state=busy cache=warm slots=1 load=60.07 limit=55.0 host_cpu=60.07 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1793067316.3674562,"some_avg10":60.07,"limit":55.0,"held":true,"reason":"host_psi","class_memory_some_avg10":2.68,"class_io_some_avg10":0.53} reason=host PSI some avg10 admission held; beelink2: host=beelink2 state=free cache=warm slots=1 load=26.04 limit=55.0 host_cpu=26.04 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1793067318.6125646,"some_avg10":26.04,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.02} reason=)
+beelink-gate: probe diagnostic host=beelink2 attempt=0 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: gate_id=beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0; reconnect with beelink-gate --attach beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0
+Running as unit: beelink-gate-beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0.service; invocation ID: 966b76c7a9ee4b01b45f0e4f87ec108b
+beelink-gate: submitted gate_id=beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793067321.3418534,"some_avg10":26.76,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.01}
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793067321.7118595,"some_avg10":26.76,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.01}
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793067322.109901,"some_avg10":26.76,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.01}
+beelink-gate: lock, host slot and admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793067322.109901,"some_avg10":26.76,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.01} admitted on beelink2 after 6s gate_id=beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793067322.8253615,"some_avg10":29.7,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.01}
+beelink-gate: fetching 522a701ebedc6437c53ec392228a08b437064841 and 2 tracking branch(es) into /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793067324.165856,"some_avg10":29.7,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.01}
+From github.com:tangle-discovery/magnetar-rust
+ * branch            522a701ebedc6437c53ec392228a08b437064841 -> FETCH_HEAD
+   7994b83..522a701  runs/magnetar-rust-20261022a/supervised-manager-8e20f37181f5 -> origin/runs/magnetar-rust-20261022a/supervised-manager-8e20f37181f5
+Previous HEAD position was ce631c0 diet12 fused twin z-walk: ONE shared instance-phase z-walk (xor_row_into folds) feeds both SparseOuter engines' matvec row loops at level>=1 — the fold rows are a pure function of the shared W view + suffix + the ONE shared instance challenge per round, so round messages are bit-identical (fusion preconditions asserted: same witness ptr, same suffix, same challenge seq); level-0/row/terminal rounds stay solo; pin sparse_outer_twin_fused_matches_pair (twin vs solo per engine, mixed thread counts); virtual.rs lockstep drives round_polynomial_twin when both engines are sparse-lazy
+HEAD is now at 522a701 witness-diet DIET#1b A/B: CPU_MS in peak_rss (RUSAGE_CHILDREN), paired wall+CPU ratios, per-run stage tables (PSI-confounded e16/e18 first pass showed 1.17-1.30x wall medians that mix contention regimes)
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: skipping dependency install for this check
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: placement handoff gate_id=beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0
+== build HEAD (isolated target dir)
+beelink-gate: running bash scripts/witness-diet/diet1b-ab.sh 18 4
+== fetch + build BASE ae94efb (isolated target dir + worktree)
+BASE resolved: ae94efb1e932d82ffc441a09bb17b1e3bd796116
+vk differs across versions (machine_constraint_hash moved by design)
+== interleaved A/B x4 at e18 (A=base main@ae94efb, B=diet1b HEAD)
+RUN A-base k=18 wall_ms=139027 cpu_ms=396908 peak_rss_bytes=2676379648 proof_bytes=781300 psi_cpu_some_avg10=avg10=31.15
+RUN B-diet k=18 wall_ms=174814 cpu_ms=397949 peak_rss_bytes=2676350976 proof_bytes=781364 psi_cpu_some_avg10=avg10=58.13
+RUN A-base k=18 wall_ms=172036 cpu_ms=416288 peak_rss_bytes=2676396032 proof_bytes=781300 psi_cpu_some_avg10=avg10=57.34
+RUN B-diet k=18 wall_ms=164737 cpu_ms=399814 peak_rss_bytes=2676596736 proof_bytes=781364 psi_cpu_some_avg10=avg10=49.90
+RUN A-base k=18 wall_ms=131234 cpu_ms=389258 peak_rss_bytes=2676396032 proof_bytes=781300 psi_cpu_some_avg10=avg10=33.90
+RUN B-diet k=18 wall_ms=117001 cpu_ms=384097 peak_rss_bytes=2676383744 proof_bytes=781364 psi_cpu_some_avg10=avg10=27.99
+RUN A-base k=18 wall_ms=125317 cpu_ms=372949 peak_rss_bytes=2676400128 proof_bytes=781300 psi_cpu_some_avg10=avg10=37.55
+RUN B-diet k=18 wall_ms=150570 cpu_ms=380466 peak_rss_bytes=2676408320 proof_bytes=781364 psi_cpu_some_avg10=avg10=89.69
+== verifies (last run each side)
+VERIFY head-self wall_ms=103
+VERIFY base-self wall_ms=107
+CROSS-VERSION base-proof-vs-head-vk: rejected (ok)
+MEDIAN base e18: wall_ms=135130 cpu_ms=393083 rss_gib=2.493 proof_kib=763.0 cyc_per_s=1,940
+MEDIAN head e18: wall_ms=157654 cpu_ms=391023 rss_gib=2.493 proof_kib=763.1 cyc_per_s=1,663
+PAIR 1: wall base/head = 0.795x  cpu base/head = 0.997x
+PAIR 2: wall base/head = 1.044x  cpu base/head = 1.041x
+PAIR 3: wall base/head = 1.122x  cpu base/head = 1.013x
+PAIR 4: wall base/head = 0.832x  cpu base/head = 0.980x
+SPEEDUP diet1b-vs-main e18: wall_median=0.857x cpu_median=1.005x cpu_pairs=['0.997', '1.041', '1.013', '0.980']
+RSS delta: +0.000 GiB (+0.0%)
+PROOF delta: +64 B (+0.01%)
+== stage tables (EVERY run per side; [c3-timing] seconds)
+-- base run1:
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     1.953 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    31.321 s
+[c3-timing]   vs:minner_prep     0.004 s
+[c3-timing]            vs:vw     0.041 s
+[c3-timing]          vs:segs     0.300 s
+[c3-timing]         prove_vs    31.667 s
+[c3-timing]      ram:presims     0.033 s
+[c3-timing]       ram:priors     0.115 s
+[c3-timing]       ram:i1i2i3     1.946 s
+[c3-timing]         ram:incw     1.564 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     0.767 s
+[c3-timing]  seq:nonempty[0]     0.156 s
+[c3-timing]   seq:bitbind[0]     0.221 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.783 s
+[c3-timing]  seq:nonempty[1]     0.143 s
+[c3-timing]   seq:bitbind[1]     0.232 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.558 s
+[c3-timing]  seq:nonempty[2]     0.111 s
+[c3-timing]   seq:bitbind[2]     0.145 s
+[c3-timing]       twist_regs     0.046 s
+[c3-timing]      ram:presims     0.003 s
+[c3-timing]       ram:priors     0.036 s
+[c3-timing]       ram:i1i2i3     2.311 s
+[c3-timing]         ram:incw     0.381 s
+[c3-timing]     seq:comps[0]     0.167 s
+[c3-timing]    seq:onehot[0]     1.033 s
+[c3-timing]  seq:nonempty[0]     0.284 s
+[c3-timing]   seq:bitbind[0]     0.794 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.979 s
+[c3-timing]  seq:nonempty[1]     0.349 s
+[c3-timing]   seq:bitbind[1]     0.768 s
+[c3-timing]        twist_ram     0.046 s
+[c3-timing]            tp:S1     1.538 s
+[c3-timing]            tp:S1     0.228 s
+[c3-timing]            tp:S1     0.021 s
+[c3-timing]            tp:S2     0.680 s
+[c3-timing]            tp:S3     0.805 s
+[c3-timing]            tp:S4     7.991 s
+[c3-timing]            tp:S4     4.122 s
+[c3-timing]            tp:S6     2.129 s
+[c3-timing]            tp:S7     7.017 s
+[c3-timing]             tape     0.056 s
+[c3-timing]      ram:presims     0.005 s
+[c3-timing]       ram:priors     0.039 s
+[c3-timing]       ram:i1i2i3     0.868 s
+[c3-timing]         ram:incw     1.875 s
+[c3-timing]     seq:comps[0]     0.468 s
+[c3-timing]    seq:onehot[0]     0.524 s
+[c3-timing]  seq:nonempty[0]     0.050 s
+[c3-timing]   seq:bitbind[0]     0.128 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.408 s
+[c3-timing]  seq:nonempty[1]     0.069 s
+[c3-timing]   seq:bitbind[1]     0.179 s
+[c3-timing]             scan     0.014 s
+[c3-timing]            state     0.513 s
+[c3-timing]        shift:lohi     0.040 s
+[c3-timing]        shift:u_r     1.438 s
+[c3-timing]        shift:o_r     0.161 s
+[c3-timing]        shift:j_r     0.069 s
+[c3-timing]            shift     2.397 s
+[c3-timing]            store     4.515 s
+[c3-timing]            shout    14.092 s
+[c3-timing]         assemble     0.005 s
+[c3-timing]      pcs:build_g     2.927 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit     7.360 s
+[c3-timing]        pcs:batch    22.437 s
+[c3-timing]   pcs:ringswitch     1.931 s
+[c3-timing]              pcs     5.852 s
+[c3-timing]         rom_open     0.072 s
+[c3-timing]        ram0_open     0.006 s
+[c3-timing]        serialize     0.001 s
+[c3-timing]          v_parse     0.017 s
+[c3-timing]      v_verify_vs     0.003 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.000 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[c3-timing]            v_pcs     0.003 s
+[c3-timing]       v_rom_open     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+-- base run2:
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     1.992 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    36.445 s
+[c3-timing]   vs:minner_prep     0.005 s
+[c3-timing]            vs:vw     0.048 s
+[c3-timing]          vs:segs     0.269 s
+[c3-timing]         prove_vs    36.768 s
+[c3-timing]      ram:presims     0.033 s
+[c3-timing]       ram:priors     0.102 s
+[c3-timing]       ram:i1i2i3     2.120 s
+[c3-timing]         ram:incw     2.771 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     0.843 s
+[c3-timing]  seq:nonempty[0]     0.166 s
+[c3-timing]   seq:bitbind[0]     0.412 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.918 s
+[c3-timing]  seq:nonempty[1]     0.146 s
+[c3-timing]   seq:bitbind[1]     0.438 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.879 s
+[c3-timing]  seq:nonempty[2]     0.207 s
+[c3-timing]   seq:bitbind[2]     0.388 s
+[c3-timing]       twist_regs     0.046 s
+[c3-timing]      ram:presims     0.003 s
+[c3-timing]       ram:priors     0.075 s
+[c3-timing]       ram:i1i2i3     5.248 s
+[c3-timing]         ram:incw     1.102 s
+[c3-timing]     seq:comps[0]     0.337 s
+[c3-timing]    seq:onehot[0]     1.486 s
+[c3-timing]  seq:nonempty[0]     0.379 s
+[c3-timing]   seq:bitbind[0]     1.842 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     1.336 s
+[c3-timing]  seq:nonempty[1]     0.411 s
+[c3-timing]   seq:bitbind[1]     1.684 s
+[c3-timing]        twist_ram     0.065 s
+[c3-timing]            tp:S1     2.540 s
+[c3-timing]            tp:S1     0.536 s
+[c3-timing]            tp:S1     0.102 s
+[c3-timing]            tp:S2     1.203 s
+[c3-timing]            tp:S3     1.053 s
+[c3-timing]            tp:S4    10.505 s
+[c3-timing]            tp:S4     4.989 s
+[c3-timing]            tp:S6     2.494 s
+[c3-timing]            tp:S7     7.898 s
+[c3-timing]             tape     0.170 s
+[c3-timing]      ram:presims     0.019 s
+[c3-timing]       ram:priors     0.227 s
+[c3-timing]       ram:i1i2i3     1.151 s
+[c3-timing]         ram:incw     1.339 s
+[c3-timing]     seq:comps[0]     0.449 s
+[c3-timing]    seq:onehot[0]     0.304 s
+[c3-timing]  seq:nonempty[0]     0.066 s
+[c3-timing]   seq:bitbind[0]     0.159 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.468 s
+[c3-timing]  seq:nonempty[1]     0.066 s
+[c3-timing]   seq:bitbind[1]     0.179 s
+[c3-timing]             scan     0.008 s
+[c3-timing]            state     0.352 s
+[c3-timing]        shift:lohi     0.043 s
+[c3-timing]        shift:u_r     1.736 s
+[c3-timing]        shift:o_r     0.282 s
+[c3-timing]        shift:j_r     0.082 s
+[c3-timing]            shift     2.713 s
+[c3-timing]            store     4.288 s
+[c3-timing]            shout    14.997 s
+[c3-timing]         assemble     0.005 s
+[c3-timing]      pcs:build_g     3.083 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit     8.753 s
+[c3-timing]        pcs:batch    29.246 s
+[c3-timing]   pcs:ringswitch     2.639 s
+[c3-timing]              pcs     7.535 s
+[c3-timing]         rom_open     0.093 s
+[c3-timing]        ram0_open     0.036 s
+[c3-timing]        serialize     0.001 s
+[c3-timing]          v_parse     0.029 s
+[c3-timing]      v_verify_vs     0.005 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.001 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[c3-timing]            v_pcs     0.008 s
+[c3-timing]       v_rom_open     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+-- base run3:
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     2.147 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    32.657 s
+[c3-timing]   vs:minner_prep     0.003 s
+[c3-timing]            vs:vw     0.044 s
+[c3-timing]          vs:segs     0.375 s
+[c3-timing]         prove_vs    33.082 s
+[c3-timing]      ram:presims     0.026 s
+[c3-timing]       ram:priors     0.105 s
+[c3-timing]       ram:i1i2i3     1.356 s
+[c3-timing]         ram:incw     1.819 s
+[c3-timing]     seq:comps[0]     0.004 s
+[c3-timing]    seq:onehot[0]     0.780 s
+[c3-timing]  seq:nonempty[0]     0.142 s
+[c3-timing]   seq:bitbind[0]     0.203 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.596 s
+[c3-timing]  seq:nonempty[1]     0.113 s
+[c3-timing]   seq:bitbind[1]     0.211 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.607 s
+[c3-timing]  seq:nonempty[2]     0.160 s
+[c3-timing]   seq:bitbind[2]     0.243 s
+[c3-timing]       twist_regs     0.034 s
+[c3-timing]      ram:presims     0.004 s
+[c3-timing]       ram:priors     0.040 s
+[c3-timing]       ram:i1i2i3     3.089 s
+[c3-timing]         ram:incw     1.007 s
+[c3-timing]     seq:comps[0]     0.278 s
+[c3-timing]    seq:onehot[0]     0.994 s
+[c3-timing]  seq:nonempty[0]     0.248 s
+[c3-timing]   seq:bitbind[0]     0.998 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     1.057 s
+[c3-timing]  seq:nonempty[1]     0.260 s
+[c3-timing]   seq:bitbind[1]     1.096 s
+[c3-timing]        twist_ram     0.053 s
+[c3-timing]            tp:S1     1.763 s
+[c3-timing]            tp:S1     0.225 s
+[c3-timing]            tp:S1     0.022 s
+[c3-timing]            tp:S2     0.666 s
+[c3-timing]            tp:S3     0.764 s
+[c3-timing]            tp:S4     6.636 s
+[c3-timing]            tp:S4     4.378 s
+[c3-timing]            tp:S6     2.503 s
+[c3-timing]            tp:S7     5.421 s
+[c3-timing]             tape     0.275 s
+[c3-timing]      ram:presims     0.005 s
+[c3-timing]       ram:priors     0.039 s
+[c3-timing]       ram:i1i2i3     0.441 s
+[c3-timing]         ram:incw     0.249 s
+[c3-timing]     seq:comps[0]     0.089 s
+[c3-timing]    seq:onehot[0]     0.212 s
+[c3-timing]  seq:nonempty[0]     0.042 s
+[c3-timing]   seq:bitbind[0]     0.076 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.211 s
+[c3-timing]  seq:nonempty[1]     0.041 s
+[c3-timing]   seq:bitbind[1]     0.084 s
+[c3-timing]             scan     0.007 s
+[c3-timing]            state     0.243 s
+[c3-timing]        shift:lohi     0.003 s
+[c3-timing]        shift:u_r     0.566 s
+[c3-timing]        shift:o_r     0.145 s
+[c3-timing]        shift:j_r     0.056 s
+[c3-timing]            shift     1.152 s
+[c3-timing]            store     2.730 s
+[c3-timing]            shout    11.017 s
+[c3-timing]         assemble     0.008 s
+[c3-timing]      pcs:build_g     3.194 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit     8.720 s
+[c3-timing]        pcs:batch    20.779 s
+[c3-timing]   pcs:ringswitch     2.783 s
+[c3-timing]              pcs     5.436 s
+[c3-timing]         rom_open     0.051 s
+[c3-timing]        ram0_open     0.010 s
+[c3-timing]        serialize     0.001 s
+[c3-timing]          v_parse     0.042 s
+[c3-timing]      v_verify_vs     0.004 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.001 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.002 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[c3-timing]            v_pcs     0.004 s
+[c3-timing]       v_rom_open     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+-- base run4:
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     1.755 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    27.231 s
+[c3-timing]   vs:minner_prep     0.007 s
+[c3-timing]            vs:vw     0.027 s
+[c3-timing]          vs:segs     0.264 s
+[c3-timing]         prove_vs    27.531 s
+[c3-timing]      ram:presims     0.029 s
+[c3-timing]       ram:priors     0.098 s
+[c3-timing]       ram:i1i2i3     1.369 s
+[c3-timing]         ram:incw     1.174 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     0.610 s
+[c3-timing]  seq:nonempty[0]     0.116 s
+[c3-timing]   seq:bitbind[0]     0.231 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.539 s
+[c3-timing]  seq:nonempty[1]     0.114 s
+[c3-timing]   seq:bitbind[1]     0.159 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.530 s
+[c3-timing]  seq:nonempty[2]     0.118 s
+[c3-timing]   seq:bitbind[2]     0.136 s
+[c3-timing]       twist_regs     0.037 s
+[c3-timing]      ram:presims     0.004 s
+[c3-timing]       ram:priors     0.038 s
+[c3-timing]       ram:i1i2i3     2.676 s
+[c3-timing]         ram:incw     0.505 s
+[c3-timing]     seq:comps[0]     0.195 s
+[c3-timing]    seq:onehot[0]     0.798 s
+[c3-timing]  seq:nonempty[0]     0.211 s
+[c3-timing]   seq:bitbind[0]     0.623 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.892 s
+[c3-timing]  seq:nonempty[1]     0.256 s
+[c3-timing]   seq:bitbind[1]     0.667 s
+[c3-timing]        twist_ram     0.058 s
+[c3-timing]            tp:S1     1.771 s
+[c3-timing]            tp:S1     0.214 s
+[c3-timing]            tp:S1     0.040 s
+[c3-timing]            tp:S2     0.649 s
+[c3-timing]            tp:S3     0.610 s
+[c3-timing]            tp:S4     6.484 s
+[c3-timing]            tp:S4     3.148 s
+[c3-timing]            tp:S6     2.056 s
+[c3-timing]            tp:S7     7.709 s
+[c3-timing]             tape     0.061 s
+[c3-timing]      ram:presims     0.007 s
+[c3-timing]       ram:priors     0.045 s
+[c3-timing]       ram:i1i2i3     0.680 s
+[c3-timing]         ram:incw     1.023 s
+[c3-timing]     seq:comps[0]     0.354 s
+[c3-timing]    seq:onehot[0]     0.330 s
+[c3-timing]  seq:nonempty[0]     0.075 s
+[c3-timing]   seq:bitbind[0]     0.152 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.325 s
+[c3-timing]  seq:nonempty[1]     0.061 s
+[c3-timing]   seq:bitbind[1]     0.155 s
+[c3-timing]             scan     0.010 s
+[c3-timing]            state     0.279 s
+[c3-timing]        shift:lohi     0.011 s
+[c3-timing]        shift:u_r     1.268 s
+[c3-timing]        shift:o_r     0.210 s
+[c3-timing]        shift:j_r     0.073 s
+[c3-timing]            shift     2.101 s
+[c3-timing]            store     4.085 s
+[c3-timing]            shout     8.750 s
+[c3-timing]         assemble     0.004 s
+[c3-timing]      pcs:build_g     2.392 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit     7.906 s
+[c3-timing]        pcs:batch    24.438 s
+[c3-timing]   pcs:ringswitch     2.343 s
+[c3-timing]              pcs     5.443 s
+[c3-timing]         rom_open     0.057 s
+[c3-timing]        ram0_open     0.007 s
+[c3-timing]        serialize     0.001 s
+[c3-timing]          v_parse     0.017 s
+[c3-timing]      v_verify_vs     0.003 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.001 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[c3-timing]            v_pcs     0.003 s
+[c3-timing]       v_rom_open     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+-- head run1:
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     1.991 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    35.412 s
+[c3-timing]   vs:minner_prep     0.014 s
+[c3-timing]            vs:vw     0.154 s
+[c3-timing]          vs:segs     0.503 s
+[c3-timing]         prove_vs    36.085 s
+[c3-timing]      ram:presims     0.045 s
+[c3-timing]       ram:priors     0.166 s
+[c3-timing]       ram:i1i2i3     2.763 s
+[c3-timing]         ram:incw     2.745 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     0.744 s
+[c3-timing]  seq:nonempty[0]     0.178 s
+[c3-timing]   seq:bitbind[0]     0.344 s
+[c3-timing]     seq:comps[1]     0.007 s
+[c3-timing]    seq:onehot[1]     1.129 s
+[c3-timing]  seq:nonempty[1]     0.206 s
+[c3-timing]   seq:bitbind[1]     0.392 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.760 s
+[c3-timing]  seq:nonempty[2]     0.146 s
+[c3-timing]   seq:bitbind[2]     0.671 s
+[c3-timing]       twist_regs     0.084 s
+[c3-timing]      ram:presims     0.004 s
+[c3-timing]       ram:priors     0.064 s
+[c3-timing]       ram:i1i2i3     7.381 s
+[c3-timing]         ram:incw     2.322 s
+[c3-timing]     seq:comps[0]     0.591 s
+[c3-timing]    seq:onehot[0]     1.165 s
+[c3-timing]  seq:nonempty[0]     0.332 s
+[c3-timing]   seq:bitbind[0]     2.410 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     1.457 s
+[c3-timing]  seq:nonempty[1]     0.327 s
+[c3-timing]   seq:bitbind[1]     1.598 s
+[c3-timing]        twist_ram     0.087 s
+[c3-timing]            tp:S1     2.387 s
+[c3-timing]            tp:S1     0.322 s
+[c3-timing]            tp:S1     0.045 s
+[c3-timing]            tp:S2     0.958 s
+[c3-timing]            tp:S3     1.129 s
+[c3-timing]            tp:S4    10.839 s
+[c3-timing]            tp:S4     4.133 s
+[c3-timing]            tp:S6     2.690 s
+[c3-timing]            tp:S7     7.106 s
+[c3-timing]             tape     0.091 s
+[c3-timing]      ram:presims     0.013 s
+[c3-timing]       ram:priors     0.056 s
+[c3-timing]       ram:i1i2i3     0.720 s
+[c3-timing]         ram:incw     1.275 s
+[c3-timing]     seq:comps[0]     0.311 s
+[c3-timing]    seq:onehot[0]     0.302 s
+[c3-timing]  seq:nonempty[0]     0.069 s
+[c3-timing]   seq:bitbind[0]     0.205 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.429 s
+[c3-timing]  seq:nonempty[1]     0.101 s
+[c3-timing]   seq:bitbind[1]     0.162 s
+[c3-timing]             scan     0.012 s
+[c3-timing]            state     0.499 s
+[c3-timing]        shift:lohi     0.034 s
+[c3-timing]        shift:u_r     2.420 s
+[c3-timing]        shift:o_r     0.203 s
+[c3-timing]        shift:j_r     0.098 s
+[c3-timing]            shift     3.444 s
+[c3-timing]            store     3.843 s
+[c3-timing]            shout    14.807 s
+[c3-timing]         assemble     0.001 s
+[c3-timing]      pcs:build_g     3.203 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit     9.410 s
+[c3-timing]        pcs:batch    30.307 s
+[c3-timing]   pcs:ringswitch     2.713 s
+[c3-timing]              pcs     6.667 s
+[c3-timing]         rom_open     0.145 s
+[c3-timing]        ram0_open     0.060 s
+[c3-timing]        serialize     0.001 s
+[c3-timing]          v_parse     0.029 s
+[c3-timing]      v_verify_vs     0.004 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.001 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[c3-timing]            v_pcs     0.005 s
+[c3-timing]       v_rom_open     0.001 s
+[c3-timing]      v_ram0_open     0.000 s
+-- head run2:
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     2.079 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    34.615 s
+[c3-timing]   vs:minner_prep     0.008 s
+[c3-timing]            vs:vw     0.014 s
+[c3-timing]          vs:segs     0.249 s
+[c3-timing]         prove_vs    34.887 s
+[c3-timing]      ram:presims     0.028 s
+[c3-timing]       ram:priors     0.107 s
+[c3-timing]       ram:i1i2i3     1.707 s
+[c3-timing]         ram:incw     1.423 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     0.617 s
+[c3-timing]  seq:nonempty[0]     0.126 s
+[c3-timing]   seq:bitbind[0]     0.229 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.562 s
+[c3-timing]  seq:nonempty[1]     0.117 s
+[c3-timing]   seq:bitbind[1]     0.169 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.600 s
+[c3-timing]  seq:nonempty[2]     0.187 s
+[c3-timing]   seq:bitbind[2]     0.259 s
+[c3-timing]       twist_regs     0.034 s
+[c3-timing]      ram:presims     0.003 s
+[c3-timing]       ram:priors     0.041 s
+[c3-timing]       ram:i1i2i3     4.316 s
+[c3-timing]         ram:incw     1.513 s
+[c3-timing]     seq:comps[0]     0.472 s
+[c3-timing]    seq:onehot[0]     0.941 s
+[c3-timing]  seq:nonempty[0]     0.227 s
+[c3-timing]   seq:bitbind[0]     0.915 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     1.009 s
+[c3-timing]  seq:nonempty[1]     0.281 s
+[c3-timing]   seq:bitbind[1]     1.090 s
+[c3-timing]        twist_ram     0.052 s
+[c3-timing]            tp:S1     1.504 s
+[c3-timing]            tp:S1     0.253 s
+[c3-timing]            tp:S1     0.040 s
+[c3-timing]            tp:S2     0.685 s
+[c3-timing]            tp:S3     0.754 s
+[c3-timing]            tp:S4     6.343 s
+[c3-timing]            tp:S4     5.524 s
+[c3-timing]            tp:S6     2.308 s
+[c3-timing]            tp:S7     7.433 s
+[c3-timing]             tape     0.070 s
+[c3-timing]      ram:presims     0.008 s
+[c3-timing]       ram:priors     0.041 s
+[c3-timing]       ram:i1i2i3     0.992 s
+[c3-timing]         ram:incw     1.819 s
+[c3-timing]     seq:comps[0]     1.210 s
+[c3-timing]    seq:onehot[0]     0.468 s
+[c3-timing]  seq:nonempty[0]     0.110 s
+[c3-timing]   seq:bitbind[0]     0.106 s
+[c3-timing]     seq:comps[1]     0.013 s
+[c3-timing]    seq:onehot[1]     0.410 s
+[c3-timing]  seq:nonempty[1]     0.145 s
+[c3-timing]   seq:bitbind[1]     0.230 s
+[c3-timing]             scan     0.009 s
+[c3-timing]            state     0.497 s
+[c3-timing]        shift:lohi     0.020 s
+[c3-timing]        shift:u_r     1.750 s
+[c3-timing]        shift:o_r     0.473 s
+[c3-timing]        shift:j_r     0.150 s
+[c3-timing]            shift     3.373 s
+[c3-timing]            store     8.343 s
+[c3-timing]            shout    14.889 s
+[c3-timing]         assemble     0.001 s
+[c3-timing]      pcs:build_g     2.589 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit     9.298 s
+[c3-timing]        pcs:batch    28.982 s
+[c3-timing]   pcs:ringswitch     3.809 s
+[c3-timing]              pcs     8.117 s
+[c3-timing]         rom_open     0.094 s
+[c3-timing]        ram0_open     0.036 s
+[c3-timing]        serialize     0.001 s
+[c3-timing]          v_parse     0.024 s
+[c3-timing]      v_verify_vs     0.003 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.000 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[c3-timing]            v_pcs     0.003 s
+[c3-timing]       v_rom_open     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+-- head run3:
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     1.756 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    30.806 s
+[c3-timing]   vs:minner_prep     0.003 s
+[c3-timing]            vs:vw     0.012 s
+[c3-timing]          vs:segs     0.277 s
+[c3-timing]         prove_vs    31.100 s
+[c3-timing]      ram:presims     0.033 s
+[c3-timing]       ram:priors     0.102 s
+[c3-timing]       ram:i1i2i3     1.259 s
+[c3-timing]         ram:incw     1.341 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     0.709 s
+[c3-timing]  seq:nonempty[0]     0.139 s
+[c3-timing]   seq:bitbind[0]     0.246 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.639 s
+[c3-timing]  seq:nonempty[1]     0.117 s
+[c3-timing]   seq:bitbind[1]     0.178 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.602 s
+[c3-timing]  seq:nonempty[2]     0.131 s
+[c3-timing]   seq:bitbind[2]     0.222 s
+[c3-timing]       twist_regs     0.031 s
+[c3-timing]      ram:presims     0.003 s
+[c3-timing]       ram:priors     0.044 s
+[c3-timing]       ram:i1i2i3     2.828 s
+[c3-timing]         ram:incw     0.908 s
+[c3-timing]     seq:comps[0]     0.324 s
+[c3-timing]    seq:onehot[0]     0.909 s
+[c3-timing]  seq:nonempty[0]     0.259 s
+[c3-timing]   seq:bitbind[0]     1.131 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.962 s
+[c3-timing]  seq:nonempty[1]     0.263 s
+[c3-timing]   seq:bitbind[1]     1.037 s
+[c3-timing]        twist_ram     0.054 s
+[c3-timing]            tp:S1     1.574 s
+[c3-timing]            tp:S1     0.202 s
+[c3-timing]            tp:S1     0.043 s
+[c3-timing]            tp:S2     1.122 s
+[c3-timing]            tp:S3     0.652 s
+[c3-timing]            tp:S4     6.004 s
+[c3-timing]            tp:S4     2.969 s
+[c3-timing]            tp:S6     1.403 s
+[c3-timing]            tp:S7     6.327 s
+[c3-timing]             tape     0.045 s
+[c3-timing]      ram:presims     0.005 s
+[c3-timing]       ram:priors     0.037 s
+[c3-timing]       ram:i1i2i3     0.590 s
+[c3-timing]         ram:incw     0.418 s
+[c3-timing]     seq:comps[0]     0.167 s
+[c3-timing]    seq:onehot[0]     0.279 s
+[c3-timing]  seq:nonempty[0]     0.061 s
+[c3-timing]   seq:bitbind[0]     0.122 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.298 s
+[c3-timing]  seq:nonempty[1]     0.057 s
+[c3-timing]   seq:bitbind[1]     0.091 s
+[c3-timing]             scan     0.011 s
+[c3-timing]            state     0.299 s
+[c3-timing]        shift:lohi     0.007 s
+[c3-timing]        shift:u_r     0.859 s
+[c3-timing]        shift:o_r     0.186 s
+[c3-timing]        shift:j_r     0.070 s
+[c3-timing]            shift     1.631 s
+[c3-timing]            store     3.761 s
+[c3-timing]            shout     8.236 s
+[c3-timing]         assemble     0.002 s
+[c3-timing]      pcs:build_g     2.241 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit     6.645 s
+[c3-timing]        pcs:batch    18.384 s
+[c3-timing]   pcs:ringswitch     1.744 s
+[c3-timing]              pcs     4.069 s
+[c3-timing]         rom_open     0.053 s
+[c3-timing]        ram0_open     0.008 s
+[c3-timing]        serialize     0.001 s
+[c3-timing]          v_parse     0.014 s
+[c3-timing]      v_verify_vs     0.003 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.000 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[c3-timing]            v_pcs     0.003 s
+[c3-timing]       v_rom_open     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+-- head run4:
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs     1.655 s
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    25.429 s
+[c3-timing]   vs:minner_prep     0.008 s
+[c3-timing]            vs:vw     0.042 s
+[c3-timing]          vs:segs     0.329 s
+[c3-timing]         prove_vs    25.809 s
+[c3-timing]      ram:presims     0.041 s
+[c3-timing]       ram:priors     0.135 s
+[c3-timing]       ram:i1i2i3     1.544 s
+[c3-timing]         ram:incw     1.472 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     0.575 s
+[c3-timing]  seq:nonempty[0]     0.116 s
+[c3-timing]   seq:bitbind[0]     0.264 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.575 s
+[c3-timing]  seq:nonempty[1]     0.116 s
+[c3-timing]   seq:bitbind[1]     0.154 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     0.549 s
+[c3-timing]  seq:nonempty[2]     0.118 s
+[c3-timing]   seq:bitbind[2]     0.160 s
+[c3-timing]       twist_regs     0.026 s
+[c3-timing]      ram:presims     0.003 s
+[c3-timing]       ram:priors     0.035 s
+[c3-timing]       ram:i1i2i3     1.929 s
+[c3-timing]         ram:incw     0.446 s
+[c3-timing]     seq:comps[0]     0.163 s
+[c3-timing]    seq:onehot[0]     0.763 s
+[c3-timing]  seq:nonempty[0]     0.224 s
+[c3-timing]   seq:bitbind[0]     0.759 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.845 s
+[c3-timing]  seq:nonempty[1]     0.239 s
+[c3-timing]   seq:bitbind[1]     0.814 s
+[c3-timing]        twist_ram     0.066 s
+[c3-timing]            tp:S1     1.432 s
+[c3-timing]            tp:S1     0.220 s
+[c3-timing]            tp:S1     0.027 s
+[c3-timing]            tp:S2     0.767 s
+[c3-timing]            tp:S3     0.809 s
+[c3-timing]            tp:S4     7.669 s
+[c3-timing]            tp:S4     4.071 s
+[c3-timing]            tp:S6     2.042 s
+[c3-timing]            tp:S7     6.697 s
+[c3-timing]             tape     0.052 s
+[c3-timing]      ram:presims     0.006 s
+[c3-timing]       ram:priors     0.055 s
+[c3-timing]       ram:i1i2i3     0.650 s
+[c3-timing]         ram:incw     0.728 s
+[c3-timing]     seq:comps[0]     0.285 s
+[c3-timing]    seq:onehot[0]     0.298 s
+[c3-timing]  seq:nonempty[0]     0.071 s
+[c3-timing]   seq:bitbind[0]     0.116 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     0.273 s
+[c3-timing]  seq:nonempty[1]     0.050 s
+[c3-timing]   seq:bitbind[1]     0.131 s
+[c3-timing]             scan     0.012 s
+[c3-timing]            state     0.313 s
+[c3-timing]        shift:lohi     0.023 s
+[c3-timing]        shift:u_r     1.173 s
+[c3-timing]        shift:o_r     0.178 s
+[c3-timing]        shift:j_r     0.064 s
+[c3-timing]            shift     1.972 s
+[c3-timing]            store     3.999 s
+[c3-timing]            shout    11.241 s
+[c3-timing]         assemble     0.001 s
+[c3-timing]      pcs:build_g     2.370 s
+[c3-timing]         pcs:pack     0.000 s
+[c3-timing]       pcs:commit    10.160 s
+[c3-timing]        pcs:batch    36.593 s
+[c3-timing]   pcs:ringswitch     6.041 s
+[c3-timing]              pcs    11.532 s
+[c3-timing]         rom_open     0.122 s
+[c3-timing]        ram0_open     0.069 s
+[c3-timing]        serialize     0.001 s
+[c3-timing]          v_parse     0.015 s
+[c3-timing]      v_verify_vs     0.003 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.001 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[c3-timing]            v_pcs     0.004 s
+[c3-timing]       v_rom_open     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+DIET1B-AB: DONE
+beelink-gate receipt: sha=522a701ebedc6437c53ec392228a08b437064841 install=no-install command=bash scripts/witness-diet/diet1b-ab.sh 18 4 exit=0 duration=1373s waited=6s host=beelink2 timed_out=0 watchdog=0 load=21.75 preview=none class=normal cpu_s=3458.9 node=v24.22.1 via node rebuild=none cpu_pressure=29.7 starved=0 cgroup=/beelinkgate.slice/beelinkgate-normal.slice/beelink-gate-beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0.service sparse=none checkout=warm workers=2 reaped=0 bundle=none host_cpu=29.7 gate_id=beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0
+beelink-gate timing: {"admission_wait": {"active_stage": null, "began_at": "2026-10-27T02:15:20.943750+00:00", "boundary": "lock_slot_admitted", "class": "normal", "clock_scope": "one native placement CLOCK_MONOTONIC; UTC is selection context only", "coverage": "complete", "early_remote_s": 0.573896, "exit": 0, "gate_id": "beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0", "host": "beelink2", "legacy_local_window_s": 0.680707, "observed_s": 1.254603, "outcome": "admitted", "placed_wait_s": 5, "reason": "", "remote_start_to_lock_slot_admitted_s": 1.254603, "repo": "github.com/tangle-discovery/magnetar-rust", "scope": "elapsed sequential stages include checks/probe and instrumentation overhead; not exclusive causal CPU attribution; carried launcher wait is unattributed", "sha": "522a701ebedc6437c53ec392228a08b437064841", "source": "native_admission_monotonic", "stages_s": {"capacity_lock": 0.046169, "capacity_writer": 0.0, "checkout_lock": 0.0, "checks": 1.208434, "fifo": 0.0, "host_psi": 0.0, "host_slot": 0.0, "unknown": 0.0}, "tainted": false, "terminal_outcome": "admitted", "terminal_reason": "", "unknown_tail": false, "updated_at": "2026-10-27T02:38:15.042190+00:00"}, "cache_lock_wait_ms": {"cleanup": 0, "precheck": 0}, "cache_prune_work_ms": {"cleanup": 0, "precheck": 0}, "cache_size_scans": {"cleanup": 0, "precheck": 0}, "canonical_typecheck_s": null, "capacity_claim_wait_ms": 100, "cleanup_s": 6, "command_s": 1363, "fetch_s": 1, "install_s": 0, "pre_command_s": 3, "prerequisite_build_s": null, "tests_s": null, "turbo_cache": {"location_source": "gate_environment", "requested_dir": "/home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust/.git/beelink-gate-turbo/v24.22.1", "runs": [], "source": "turbo_run_summary", "unreadable": 0}, "typecheck_s": null}
+beelink-gate: 1793067289-a9e41505718c exited 0 on beelink2 (gate beelink2-7a0586d8f8ddb3487ea5a49f43ff61e0); its build output stays there

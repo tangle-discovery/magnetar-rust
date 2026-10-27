@@ -1,9 +1,5 @@
 use crate::prelude::*;
-use crate::{
-    __s32,
-    __u16,
-    __u32,
-};
+use crate::{__s32, __u16, __u32};
 
 pub type sctp_assoc_t = __s32;
 

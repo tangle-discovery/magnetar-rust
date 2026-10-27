@@ -17,5 +17,5 @@ pub mod elf;
 pub mod interp;
 pub mod micro;
 pub mod rom;
-pub mod virt;
 mod sha256;
+pub mod virt;

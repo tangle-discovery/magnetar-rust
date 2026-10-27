@@ -1,4 +1,4 @@
-# MAGNETAR — handoff (C3 lineage; continuation run magnetar-rust-20261022a @ rc3 = 112c26573 — §11 is current, §1–§10 describe the inherited 21a @ rc102 base)
+# MAGNETAR — handoff (C3 lineage; continuation run magnetar-rust-20261022a @ rc10 = 3df9913d — §11/§11.1/§11.2 are current through rc10, §1–§10 describe the inherited 21a @ rc102 base)
 
 Clean-room Rust implementation of Magnetar (Setty, ePrint 2026/2423) from the
 paper text and cited works. This handoff is the account the commission
@@ -477,3 +477,50 @@ slice class disclosed per row); kernel ceilings measured: GF(2^128) mul
 **CHECK-DISPUTE open with the referee:** the vs:outer per-doubling
 clause wording (measured 1.92×/doubling dedicated; the disputed line
 spans two doublings) — `CHECK-DISPUTE.md`, dispute id c309bb08b9af.
+
+## 11.1 THE CHECK PASSED at rc6 (2026-10-26T16:34Z) — and the run continues
+
+Verdict on rc6 (7c8fbb6): "the check passed, and the pass is held …
+Nothing for you to fix; the run continues." The hidden verify-growth
+clause (rc2: 15.92×, clause ≤8×) was closed by Route A (warm growth
+1.14×/1.11×/1.41×, verify flat 14–17 ms) plus DIET#1. Releases past the
+pass continue under the raised bar (§ above): prove rate is the
+dominant remaining gap (~4,000× vs the paper's 7.2–8.7 M cyc/s),
+then proof size (~1.5–1.7× over), with verify closed and RSS on trend.
+Ladder in flight: DIET#1b/#2/#3 (s16), W1/W2 sum-check kernels (s15),
+e21/e22 breadth rows (s14: keccak e21 first-ever 2,4xx s; fib e21
+quiet 1,055.6 s / 13.77 GiB — the pre-Route-A projection beaten).
+
+## 11.2 Continuation releases rc8–rc9 (written 2026-10-27, root)
+
+| tag | commit | what landed | measured (four numbers where stated) |
+|---|---|---|---|
+| rc8 | 46292c8f | sum-check W1+W2 (s15, both MEASURED-TRUE byte-identical at 3 layers; the s7 lineage salvaged through two dead executors; the battery-masking INVALID closed) | W1 pcs:batch 1.787× e16 / 1.143× e18; W2 vs:outer 1.403× e16 / 1.251× e18; whole-prove CPU 1.140×/1.113×; e16 wall 50.8→46.2 s (+9.9% cyc/s); byteid 68/68 IDENTICAL vs rc7 |
+| rc9 | 502f2eee | witness-diet ladder COMPLETE (s16): DIET#1b small select products (content 7,362→7,064 bits/row-equiv) + DIET#2 ROM pre-decode = the paper's own §5.4 (content →6,944; proofs strictly −64 B at both scales; cm_rom+cols_rom vk move under fresh root sign-off) + DIET#3 honestly closed | verify flat 50/101 ms; RSS −2.3%/−0.8%; build_g 1.212×; committed-content trend 11,458 (rc5) → 7,362 (rc6) → 6,944 (rc9); endgame: content-parity COMPLETE, the log_t+12 cube target parity-unreachable (exact arithmetic recorded) |
+
+Check state: the release check PASSED (held) at rc6 and rc7; rc9's
+public gate green at 2026-10-27T04:06Z (verify 24.4 ms at probe scale),
+stage-6 verdict pending. The outside play check has not yet passed; its
+failing line is awaited as feedback. Prover-rate remains the dominant
+raised-bar gap: the next owned rungs are encoder kernel parity (the
+LCH14-style basis change, ledger item 7) and round-count slimming
+(F256→K), plus the keccak memory diet (e21 RSS 21.76 GiB) and the e22
+completion (needs quiet window or the landed memory work).
+
+### Measured at the check trace length and the largest length reached (rc9 code, beelink-gate, slice class disclosed per row)
+
+| workload | cycles | prove wall s | rate cyc/s | proof KiB | vk B | verify ms | peak RSS GiB |
+|---|---|---|---|---|---|---|---|
+| fibonacci (check scale 2^12) | 4,096 | ~15 | ~273 | 529.9 | 155 | 24.4 (cold, rc9 gate) | 0.47 |
+| fibonacci-scale | 2^20 | 776 | 1,351 | 936.3 | 155 | 51 (cold) / 16.31 (warm) | 7.0 |
+| fibonacci-scale (largest green) | 2^21 | 1,055.6 | 1,987 | 990.0 | 155 | 50 (cold) | 13.77 |
+| stream-copy-scale (largest green) | 2^21 | 1,289.2 | 1,628 | 1,049.7 | 155 | 53 (cold) | 13.78 |
+| keccak-f1600-scale (largest green) | 2^21 | 2,005.9 | 1,046 | 1,231.2 | 155 | 50 (cold) / 30.8 (warm) | 21.76 (uncapped class) |
+| fibonacci-scale | 2^18 | 142.6 (rc6) → 88.4 CPU s (rc8) | 1,838–2,082 | 763.0 | 155 | 101 (cold) | 3.24 (rc6) → 4.83 (rc7 wave model) |
+
+Trend vs paper Table 2/3 @ 2^22 (7.2–8.7 M cyc/s, ~599 KiB, 11–13 ms, ~6 GiB):
+rate 3,600–6,900× below (structural — the owned kernel-parity and
+round-slimming rungs); proof 1.65–2.05× over at 2^21; verify at the
+paper's own line (14–17 ms warm, flat in T); RSS 2.3–3.6× at 2^21
+(on trend per cycle; keccak-class tapes are the memory-diet target).
+The 2^22 rung is the open gap named in gaps.json.

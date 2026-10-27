@@ -181,7 +181,6 @@ impl WitnessBits {
     pub(crate) fn row_words(&self) -> usize {
         self.row_words
     }
-
 }
 
 // ===========================================================================
@@ -319,10 +318,7 @@ impl<'a> ZLazy<'a> {
         }
         lo.iter()
             .zip(hi.iter())
-            .map(|(&l, &h)| F256 {
-                lo: K(l),
-                hi: K(h),
-            })
+            .map(|(&l, &h)| F256 { lo: K(l), hi: K(h) })
             .collect()
     }
 
@@ -380,10 +376,7 @@ impl<'a> ZLazy<'a> {
                         }
                     }
                     for (k2, (&l, &h)) in lo.iter().zip(hi.iter()).enumerate() {
-                        blk[k2] = F256 {
-                            lo: K(l),
-                            hi: K(h),
-                        };
+                        blk[k2] = F256 { lo: K(l), hi: K(h) };
                     }
                 }));
             }
@@ -468,10 +461,7 @@ pub(crate) fn fold_segment_w(
     }
     lo.iter()
         .zip(hi.iter())
-        .map(|(&a, &b)| F256 {
-            lo: K(a),
-            hi: K(b),
-        })
+        .map(|(&a, &b)| F256 { lo: K(a), hi: K(b) })
         .collect()
 }
 
@@ -509,11 +499,15 @@ mod tests {
     #[test]
     fn from_packed_matches_from_bits() {
         let mut rng = XorShift::new(0xD1E7);
-        for (rows, w_vars) in
-            [(5usize, 128usize), (7, 130), (4, 96), (9, 257), (1, 1), (16, 8192)]
-        {
-            let byte_rows: Vec<Vec<u8>> =
-                (0..rows).map(|_| rand_bits(&mut rng, w_vars)).collect();
+        for (rows, w_vars) in [
+            (5usize, 128usize),
+            (7, 130),
+            (4, 96),
+            (9, 257),
+            (1, 1),
+            (16, 8192),
+        ] {
+            let byte_rows: Vec<Vec<u8>> = (0..rows).map(|_| rand_bits(&mut rng, w_vars)).collect();
             let expect = WitnessBits::from_bits(&byte_rows, w_vars);
             // marith's pack_row loop, verbatim (crate boundary: cannot
             // construct marith::trace::PackedBits here; the layout contract
@@ -532,7 +526,11 @@ mod tests {
             assert_eq!(got.w_vars(), expect.w_vars(), "w_vars {rows}x{w_vars}");
             for u in 0..rows {
                 for j in 0..w_vars {
-                    assert_eq!(got.bit(u, j), expect.bit(u, j), "bit {u},{j} of {rows}x{w_vars}");
+                    assert_eq!(
+                        got.bit(u, j),
+                        expect.bit(u, j),
+                        "bit {u},{j} of {rows}x{w_vars}"
+                    );
                 }
             }
         }
@@ -560,7 +558,11 @@ mod tests {
             // Reference chain: full per-instance z rows in F256 (w region
             // only — the suffix is a fold fixed point, checked at the end).
             let mut cur: Vec<Vec<F256>> = (0..q)
-                .map(|u| (0..w_vars).map(|j| F256::from_k(K(rows[u][j] as u128))).collect())
+                .map(|u| {
+                    (0..w_vars)
+                        .map(|j| F256::from_k(K(rows[u][j] as u128)))
+                        .collect()
+                })
                 .collect();
             for _ in 0..log_q {
                 let r = f256(&mut rng);
@@ -614,7 +616,10 @@ mod tests {
         assert_eq!(collected.len(), 9);
         for u in 0..9 {
             assert_eq!(collected[u].len(), 300);
-            assert_eq!(collected[u], rows[u].iter().map(|&b| b & 1).collect::<Vec<u8>>());
+            assert_eq!(
+                collected[u],
+                rows[u].iter().map(|&b| b & 1).collect::<Vec<u8>>()
+            );
         }
         // from_k_rows keeps only low bits
         let krows: Vec<Vec<K>> = rows
@@ -638,7 +643,9 @@ mod tests {
         let w = WitnessBits::from_bits(&rows, w_vars);
         let eqw: Vec<F256> = (0..q)
             .map(|_| {
-                F256::from_k(K((rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)))
+                F256::from_k(K(
+                    (rng.next_u64() as u128) | ((rng.next_u64() as u128) << 64)
+                ))
             })
             .collect();
         for (log_len, col0) in [(3usize, 40usize), (4, 64), (5, 0), (2, 132)] {

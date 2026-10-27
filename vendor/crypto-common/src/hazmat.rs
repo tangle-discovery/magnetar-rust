@@ -1,6 +1,7 @@
 use crate::array::{
-    Array, ArraySize, sizes,
-    typenum::{Diff, Prod, Sum, U1, U2, U4, U8, U16, Unsigned},
+    sizes,
+    typenum::{Diff, Prod, Sum, Unsigned, U1, U16, U2, U4, U8},
+    Array, ArraySize,
 };
 use core::{convert::TryInto, default::Default, fmt};
 
@@ -55,7 +56,7 @@ where
     /// # Errors
     /// If the serialized state could not be deserialized successfully.
     fn deserialize(serialized_state: &SerializedState<Self>)
-    -> Result<Self, DeserializeStateError>;
+        -> Result<Self, DeserializeStateError>;
 }
 
 macro_rules! impl_seializable_state_unsigned {

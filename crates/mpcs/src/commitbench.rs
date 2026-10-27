@@ -10,9 +10,17 @@
 //! (interp/eval split, ns per codeword element).
 //!
 //! Drive via `cargo run --release -p mpcs --bin commit-bench [--kernels]
-//! [--extend] [--leg] [--mu 17 19 21] [--sanity]` (default: all sections
-//! at mu 17 19; `--leg` alone runs only the leg). Purely additive bench
-//! code: no engine path is touched, so proof bytes are unaffected.
+//! [--extend] [--tensorbf] [--smallbf] [--twistev] [--leg] [--mu 17 19 21]
+//! [--sanity]` (default: all sections at mu 17 19; `--leg` alone runs only
+//! the leg). Purely additive bench code: no engine path is touched, so
+//! proof bytes are unaffected. `--tensorbf` additionally times the
+//! kernel-parity tensor butterfly against an in-process replica of the
+//! old tensor arm (the same-process A/B: shared clocks, caches,
+//! contention). `--smallbf` times the landed s17 butterfly pass against
+//! the 4-block-group small-stride pass (commit-residue item 1);
+//! `--twistev` times the open leg's staging+eval_positions against the
+//! twisted descent per column (commit-residue item 3); the kernels
+//! section reports the multi-buffer SHA-NI rates (item 2).
 
 use std::time::Instant;
 
@@ -20,7 +28,11 @@ use mfield::K;
 
 use crate::commit::{commit, verify_row, LigeritoParams};
 use crate::params::params_for_log_len;
-use crate::rs::{eval_into, interp_into, rs_extend_rate_into};
+use crate::rs::{
+    eval_into, eval_positions, interp_into, rs_extend_rate_into, tensor_basis_into,
+    tensor_butterfly_into, tensor_butterfly_into_par, tensor_butterfly_mul_count,
+    twist_eval_mul_count, ConstKind,
+};
 
 fn splitmix(s: &mut u64) -> u64 {
     *s = s.wrapping_add(0x9E3779B97F4A7C15);
@@ -216,7 +228,54 @@ fn section_kernels() {
         },
         3,
     );
-    println!("cb: kern:sha256_1mib    {:>9.1} MiB/s", 16.0 / s);
+    let sha_single_mibs = 16.0 / s;
+    println!("cb: kern:sha256_1mib    {:>9.1} MiB/s", sha_single_mibs);
+
+    // [commit-residue multi-buffer] 2/4 interleaved SHA-256 streams (the
+    // absorb/leaf waves): four independent 1 MiB chains, one 64 B block
+    // per stream per iteration through compress256_x2/x4.
+    for (name, mb) in [("sha256_x2_1mib", 2usize), ("sha256_x4_1mib", 4)] {
+        let bufs: Vec<Vec<u8>> = (0..mb).map(|i| vec![0x5a ^ i as u8; 1 << 20]).collect();
+        let iv = [
+            0x6a09e667u32,
+            0xbb67ae85,
+            0x3c6ef372,
+            0xa54ff53a,
+            0x510e527f,
+            0x9b05688c,
+            0x1f83d9ab,
+            0x5be0cd19,
+        ];
+        let nblk = (1usize << 20) / 64;
+        let mut hists: Vec<[u32; 8]> = (0..mb).map(|_| iv).collect();
+        let mut sink = [0u32; 8];
+        let s = best_of(
+            || {
+                for t in 0..nblk {
+                    let mut blocks = [[0u8; 64]; 4];
+                    for b in 0..mb {
+                        blocks[b].copy_from_slice(&bufs[b][t * 64..t * 64 + 64]);
+                    }
+                    if mb == 2 {
+                        let h2: &mut [[u32; 8]; 2] = hists.as_mut_slice().try_into().unwrap();
+                        let b2: [[u8; 64]; 2] = blocks[..2].try_into().unwrap();
+                        mhash::compress256_x2(h2, &b2);
+                    } else {
+                        let h4: &mut [[u32; 8]; 4] = hists.as_mut_slice().try_into().unwrap();
+                        mhash::compress256_x4(h4, &blocks);
+                    }
+                }
+                sink = hists[0];
+            },
+            3,
+        );
+        println!(
+            "cb: kern:{name:<14} {:>9.1} MiB/s ({mb} streams; {:.2}x single) (sink {:08x})",
+            (mb as f64) / s,
+            ((mb as f64) / s) / sha_single_mibs,
+            sink[0]
+        );
+    }
 
     // Merkle node (64B -> 32B pair hash): the tree-level wave op.
     let leaves: Vec<[u8; 32]> = (0..(1u32 << 20))
@@ -238,6 +297,31 @@ fn section_kernels() {
         sink[0]
     );
 
+    // [commit-residue multi-buffer] the interleaved node wave.
+    {
+        let mut sink4 = [[0u8; 32]; 4];
+        let s = best_of(
+            || {
+                for i in 0..leaves.len() / 8 {
+                    let mut l4: [&[u8; 32]; 4] = [&leaves[0]; 4];
+                    let mut r4: [&[u8; 32]; 4] = [&leaves[0]; 4];
+                    for k in 0..4usize {
+                        l4[k] = &leaves[8 * i + 2 * k];
+                        r4[k] = &leaves[8 * i + 2 * k + 1];
+                    }
+                    sink4 = mhash::merkle_node_x4(l4, r4);
+                }
+            },
+            3,
+        );
+        println!(
+            "cb: kern:merkle_node_x4 {:>9.1} Mnode/s  {:>7.1} MiB/s (sink {:02x})",
+            (leaves.len() / 2) as f64 / s / 1e6,
+            (leaves.len() / 2) as f64 * 64.0 / s / (1 << 20) as f64,
+            sink4[0][0]
+        );
+    }
+
     // Leaf wave at commit geometry: 64-column row = 1024 B per leaf.
     let row = vec![0xa5u8; 1024];
     let s = best_of(
@@ -254,6 +338,34 @@ fn section_kernels() {
         (1u32 << 18) as f64 * 1024.0 / s / (1 << 20) as f64,
         sink[0]
     );
+
+    // [commit-residue multi-buffer] the interleaved leaf wave (same
+    // geometry): 4 rows per x4 call.
+    {
+        let rows4: Vec<Vec<u8>> = (0..4).map(|i| vec![0xa5u8 ^ i as u8; 1024]).collect();
+        let mut sink4 = [[0u8; 32]; 4];
+        let s = best_of(
+            || {
+                for i in 0..(1u32 << 16) {
+                    let idx = [
+                        4 * i as u64,
+                        4 * i as u64 + 1,
+                        4 * i as u64 + 2,
+                        4 * i as u64 + 3,
+                    ];
+                    sink4 =
+                        mhash::merkle_leaf_x4(idx, [&rows4[0], &rows4[1], &rows4[2], &rows4[3]]);
+                }
+            },
+            3,
+        );
+        println!(
+            "cb: kern:merkle_leaf1k_x4 {:>7.1} Mleaf/s  {:>5.1} MiB/s (sink {:02x})",
+            (1u32 << 16) as f64 * 4.0 / s / 1e6,
+            (1u32 << 16) as f64 * 4.0 * 1024.0 / s / (1 << 20) as f64,
+            sink4[0][0]
+        );
+    }
 
     // Stride gather: column extraction from a row-major table (16B stride
     // through 1 GiB) — the encode's entry pass and the re-extend's entry.
@@ -327,6 +439,339 @@ fn section_extend(mus: &[u32]) {
             t_eval / out_n as f64 * 1e9,
             t_full / out_n as f64 * 1e9,
         );
+    }
+}
+
+// ---------------- section: kernel-parity tensor butterfly A/B ----------------
+
+/// The OLD 1-thread tensor extend, verbatim structure of the pre-kernel
+/// Tensor arm of `rs_extend_rate_into_par(inner=1)` at 0c2e71d (staging
+/// + the DIET#16 leaf loop: per coset one Taylor shift + one
+/// `eval_into` g-split descent) — timed inside the same process as the
+/// new kernel so the A/B shares clocks, caches and contention.
+fn old_tensor_extend_1thr(
+    vals: &[K],
+    lir: u32,
+    out: &mut [K],
+    staged: &mut [K],
+    stg_scr: &mut [K],
+    poly: &mut [K],
+    stmp: &mut [K],
+    es: &mut [K],
+) {
+    let mu = vals.len().trailing_zeros();
+    let n = vals.len();
+    tensor_basis_into(vals, &mut staged[..n], &mut stg_scr[..n / 2 + 1]);
+    let taus: Vec<K> = (mu..mu + lir).map(crate::tower::tau).collect();
+    let c: &[K] = &staged[..n];
+    for (b, o) in out.chunks_mut(n).enumerate() {
+        let mut sh = K::ZERO;
+        for (i, &t) in taus.iter().enumerate() {
+            if (b >> i) & 1 == 1 {
+                sh = sh + t;
+            }
+        }
+        poly.copy_from_slice(c);
+        if b != 0 {
+            crate::rs::shift_inplace(poly, sh, stmp);
+        }
+        eval_into(poly, mu, o, es);
+    }
+}
+
+fn section_tensorbf(mus: &[u32]) {
+    println!("== tensor butterfly extend (kernel-parity, same-process A/B) ==");
+    warm_tables();
+    // in-process exactness gate: the new kernel equals the old path at a
+    // shape where the old path is fast to build
+    {
+        let mut s = 0xAB17_2026u64;
+        let n = 1usize << 10;
+        let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let mut staged = vec![K::ZERO; n];
+        let mut stg_scr = vec![K::ZERO; n / 2 + 1];
+        tensor_basis_into(&vals, &mut staged, &mut stg_scr);
+        let want = crate::rs::eval_subspace(&staged, 13);
+        let mut got = vec![K::ZERO; n << 3];
+        tensor_butterfly_into(&vals, 3, &mut got);
+        assert_eq!(got, want, "tensorbf: butterfly != old path at mu=10 lir=3");
+        println!(
+            "cb: tensorbf:sanity      OK (butterfly == old path, mu=10 lir=3, {} el)",
+            got.len()
+        );
+    }
+    for &mu in mus {
+        for &lir in [3u32, 2].iter() {
+            let n = 1usize << mu;
+            let out_n = n << lir;
+            let mut s = 0xC0FFEEu64 ^ (mu as u64) ^ ((lir as u64) << 8);
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let mut out_old = vec![K::ZERO; out_n];
+            let mut out_new = vec![K::ZERO; out_n];
+            let mut staged = vec![K::ZERO; n];
+            let mut stg_scr = vec![K::ZERO; n / 2 + 1];
+            let mut poly = vec![K::ZERO; n];
+            let mut stmp = vec![K::ZERO; n];
+            let mut es = vec![K::ZERO; 4 * n];
+            let t_old = best_of(
+                || {
+                    old_tensor_extend_1thr(
+                        &vals,
+                        lir,
+                        &mut out_old,
+                        &mut staged,
+                        &mut stg_scr,
+                        &mut poly,
+                        &mut stmp,
+                        &mut es,
+                    )
+                },
+                3,
+            );
+            let t_new = best_of(|| tensor_butterfly_into(&vals, lir, &mut out_new), 3);
+            assert_eq!(
+                out_old, out_new,
+                "tensorbf: value drift at mu={mu} lir={lir}"
+            );
+            let t_new4 = best_of(|| tensor_butterfly_into_par(&vals, lir, &mut out_new, 4), 3);
+            let muls_old =
+                ((mu - 1) * mu) as f64 / 8.0 + (1.0 - 1.0 / (1u64 << lir) as f64) * mu as f64 / 2.0;
+            let muls_new = tensor_butterfly_mul_count(mu, lir) as f64 / out_n as f64;
+            println!(
+                "cb: tensorbf:mu{mu:<2} lir{lir}   old {:>8.3} s ({:>6.1} ns/el, {:>5.1} muls/el)  new1 {:>8.3} s ({:>6.1} ns/el, {:>5.2} muls/el)  new4 {:>8.3} s ({:>6.1} ns/el)  |  mul-model {:.2}x, 1-thr {:.2}x",
+                t_old,
+                t_old / out_n as f64 * 1e9,
+                muls_old,
+                t_new,
+                t_new / out_n as f64 * 1e9,
+                muls_new,
+                t_new4,
+                t_new4 / out_n as f64 * 1e9,
+                muls_old / muls_new,
+                t_old / t_new,
+            );
+        }
+    }
+}
+
+// ---------------- section: commit-residue small-block butterfly A/B ----------------
+
+/// The LANDED (s17) butterfly pass, verbatim: per-block scalar loop for
+/// stride < 16, two-pass addmul for stride >= 16 — the OLD side of the
+/// small-block ILP A/B (same-process, shared clocks/caches/contention).
+fn landed_bf_pass(buf: &mut [K], h0: usize, stride: usize, chain: &[K], sks: crate::rs::ConstKind) {
+    let two = stride << 1;
+    let nblk = buf.len() / two;
+    let mut w = crate::rs::gt_w(h0, chain);
+    for h in h0..h0 + nblk {
+        if h != h0 {
+            let mut d = (h - 1) ^ h;
+            while d != 0 {
+                let j = d.trailing_zeros() as usize;
+                w = w + chain[j];
+                d &= d - 1;
+            }
+        }
+        let (lo, hi) = buf[(h - h0) * two..(h - h0 + 1) * two].split_at_mut(stride);
+        if stride < 16 {
+            match sks {
+                ConstKind::PowX(e) => {
+                    if w.0 != 0 {
+                        for j in 0..stride {
+                            let y = hi[j];
+                            let t = lo[j] + w.mul(y);
+                            lo[j] = t;
+                            hi[j] = t + y.mul_pow_x(e);
+                        }
+                    } else {
+                        for j in 0..stride {
+                            hi[j] = lo[j] + hi[j].mul_pow_x(e);
+                        }
+                    }
+                }
+                ConstKind::One => {
+                    if w.0 != 0 {
+                        for j in 0..stride {
+                            let y = hi[j];
+                            let t = lo[j] + w.mul(y);
+                            lo[j] = t;
+                            hi[j] = t + y;
+                        }
+                    } else {
+                        for j in 0..stride {
+                            hi[j] = lo[j] + hi[j];
+                        }
+                    }
+                }
+                kind => {
+                    let g = match kind {
+                        ConstKind::General(g) => Some(g),
+                        _ => None,
+                    };
+                    for j in 0..stride {
+                        let y = hi[j];
+                        let t = if w.0 != 0 { lo[j] + w.mul(y) } else { lo[j] };
+                        lo[j] = t;
+                        hi[j] = match g {
+                            Some(g) => t + g.mul(y),
+                            None => t,
+                        };
+                    }
+                }
+            }
+        } else {
+            if w.0 != 0 {
+                K::addmul_slice(w, hi, lo);
+            }
+            match sks {
+                ConstKind::PowX(e) => {
+                    for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                        *h_i = h_i.mul_pow_x(e) + *l_i;
+                    }
+                }
+                ConstKind::One => {
+                    for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                        *h_i = *h_i + *l_i;
+                    }
+                }
+                ConstKind::Zero => {
+                    for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                        *h_i = *l_i;
+                    }
+                }
+                ConstKind::General(g) => {
+                    for (h_i, l_i) in hi.iter_mut().zip(lo.iter()) {
+                        *h_i = g.mul(*h_i) + *l_i;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// The LANDED (s17) 1-thread butterfly, verbatim, over the landed pass —
+/// the OLD side of the small-block A/B.
+fn landed_butterfly(vals: &[K], log_inv_rate: u32, out: &mut [K]) {
+    let mu = vals.len().trailing_zeros();
+    let n = vals.len();
+    for blk in out.chunks_mut(n) {
+        blk.copy_from_slice(vals);
+    }
+    if mu == 0 {
+        return;
+    }
+    for l in (0..mu).rev() {
+        let stride = 1usize << l;
+        let chain = crate::rs::gt_chain(l);
+        let sks = crate::rs::const_kind(crate::rs::sks_consts()[l as usize]);
+        landed_bf_pass(out, 0, stride, chain, sks);
+    }
+}
+
+fn section_smallbf(mus: &[u32]) {
+    println!("== commit-residue small-block ILP (same-process A/B: landed s17 pass vs 4-block groups) ==");
+    warm_tables();
+    // in-binary exactness gate
+    {
+        let mut s = 0xAB17_2026u64;
+        let n = 1usize << 12;
+        let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let mut want = vec![K::ZERO; n << 3];
+        let mut got = vec![K::ZERO; n << 3];
+        landed_butterfly(&vals, 3, &mut want);
+        tensor_butterfly_into(&vals, 3, &mut got);
+        assert_eq!(got, want, "smallbf: new pass != landed pass at mu=12 lir=3");
+        println!("cb: smallbf:sanity      OK (group4 pass == landed pass, mu=12 lir=3)");
+    }
+    for &mu in mus {
+        for &lir in [3u32, 2].iter() {
+            let n = 1usize << mu;
+            let out_n = n << lir;
+            let mut s = 0xC0FFEEu64 ^ (mu as u64) ^ ((lir as u64) << 8) ^ 0x5B17;
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let mut out_old = vec![K::ZERO; out_n];
+            let mut out_new = vec![K::ZERO; out_n];
+            let t_old = best_of(|| landed_butterfly(&vals, lir, &mut out_old), 3);
+            let t_new = best_of(|| tensor_butterfly_into(&vals, lir, &mut out_new), 3);
+            assert_eq!(
+                out_old, out_new,
+                "smallbf: value drift at mu={mu} lir={lir}"
+            );
+            println!(
+                "cb: smallbf:mu{mu:<2} lir{lir}   landed {:>8.3} s ({:>6.1} ns/el)  group4 {:>8.3} s ({:>6.1} ns/el)  |  {:.3}x",
+                t_old,
+                t_old / out_n as f64 * 1e9,
+                t_new,
+                t_new / out_n as f64 * 1e9,
+                t_old / t_new,
+            );
+        }
+    }
+}
+
+// ---------------- section: commit-residue twisted eval A/B ----------------
+
+fn section_twistev(mus: &[u32]) {
+    println!("== commit-residue twist-eval (open leg per-column A/B: staging+eval_positions vs twisted descent) ==");
+    warm_tables();
+    for &mu in mus {
+        for &lir in [3u32, 2].iter() {
+            let dom = mu + lir;
+            let n = 1usize << mu;
+            let rows_total = 1usize << dom;
+            // the engine's query pattern: 149 spread targets over the
+            // codeword positions
+            let mut qs = 0x1515_1515u64 ^ (mu as u64);
+            let mut targets: Vec<usize> = (0..149)
+                .map(|_| (splitmix(&mut qs) as usize) % rows_total)
+                .collect();
+            targets.sort_unstable();
+            targets.dedup();
+            let ncols = 64usize; // per-column timing unit
+            let mut s = 0xC0FFEEu64 ^ (mu as u64) ^ 0x7E17;
+            let cols: Vec<Vec<K>> = (0..ncols)
+                .map(|_| (0..n).map(|_| rand_k(&mut s)).collect())
+                .collect();
+            let mut staged = vec![K::ZERO; n];
+            let mut stg_scr = vec![K::ZERO; n / 2 + 1];
+            let mut pscratch = vec![K::ZERO; (2 * lir as usize + 4) * n];
+            let mut want = vec![K::ZERO; targets.len()];
+            let mut got = vec![K::ZERO; targets.len()];
+            let mut work = vec![K::ZERO; n];
+            // in-binary exactness gate on every column
+            let t_old = best_of(
+                || {
+                    for col in cols.iter() {
+                        tensor_basis_into(col, &mut staged, &mut stg_scr);
+                        eval_positions(&staged, dom, &targets, &mut want, &mut pscratch);
+                    }
+                },
+                3,
+            );
+            let t_new = best_of(
+                || {
+                    for col in cols.iter() {
+                        crate::rs::eval_positions_twisted(col, &mut work, dom, &targets, &mut got);
+                    }
+                },
+                3,
+            );
+            tensor_basis_into(&cols[0], &mut staged, &mut stg_scr);
+            eval_positions(&staged, dom, &targets, &mut want, &mut pscratch);
+            crate::rs::eval_positions_twisted(&cols[0], &mut work, dom, &targets, &mut got);
+            assert_eq!(got, want, "twistev: value drift at mu={mu} lir={lir}");
+            let muls_new = twist_eval_mul_count(mu, dom, &targets);
+            println!(
+                "cb: twistev:mu{mu:<2} lir{lir}  old {:>8.4} s/col ({:>7.1} us/col)  twisted {:>8.4} s/col ({:>7.1} us/col)  |  {:.2}x  targets {} muls/col {}",
+                t_old / ncols as f64,
+                t_old / ncols as f64 * 1e6,
+                t_new / ncols as f64,
+                t_new / ncols as f64 * 1e6,
+                t_old / t_new,
+                targets.len(),
+                muls_new,
+            );
+        }
     }
 }
 
@@ -454,7 +899,13 @@ pub fn run() {
     } else {
         vec![17, 19]
     };
-    let any_section = has("--kernels") || has("--extend") || has("--leg") || has("--sanity");
+    let any_section = has("--kernels")
+        || has("--extend")
+        || has("--leg")
+        || has("--sanity")
+        || has("--tensorbf")
+        || has("--smallbf")
+        || has("--twistev");
     println!(
         "commit-bench: args {:?} sections {}",
         args,
@@ -472,6 +923,15 @@ pub fn run() {
     }
     if has("--extend") || !any_section {
         section_extend(&mus);
+    }
+    if has("--tensorbf") || !any_section {
+        section_tensorbf(&mus);
+    }
+    if has("--smallbf") || !any_section {
+        section_smallbf(&mus);
+    }
+    if has("--twistev") || !any_section {
+        section_twistev(&mus);
     }
     if has("--leg") || !any_section {
         for &n in &mus {

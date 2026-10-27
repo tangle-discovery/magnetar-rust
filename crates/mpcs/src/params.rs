@@ -287,7 +287,10 @@ fn extend_schedule(sched: &mut Vec<(u32, u32)>, out: &mut Vec<Vec<(u32, u32)>>) 
 /// admissible schedules, the lexicographically first one minimizing
 /// [`modeled_bytes_per_opening`] at `queries = QUERIES`.
 pub fn params_for_log_len(n: u32) -> LigeritoParams {
-    assert!(n >= 6, "tables shorter than 2^6 K-elements are not supported");
+    assert!(
+        n >= 6,
+        "tables shorter than 2^6 K-elements are not supported"
+    );
     assert!(
         n <= MAX_LOG_LEN,
         "n = {n} outside the proven envelope: R <= 3 covers n <= {MAX_LOG_LEN} (row-15 union at S = {QUERIES} over <= {MAX_PARTIAL_LEVELS} partial levels = 2^-120.36; docs/SOUNDNESS.md ENVELOPE EXTENSION)"
@@ -394,10 +397,7 @@ mod tests {
                 shift_left(&mut rhs, 120);
                 let exact = geq(&lhs, &rhs);
                 let f = provable_bits(queries, e) >= 120.0;
-                assert_eq!(
-                    exact, f,
-                    "e = {e}, S = {queries}: integer and f64 disagree"
-                );
+                assert_eq!(exact, f, "e = {e}, S = {queries}: integer and f64 disagree");
             }
         }
     }
@@ -425,7 +425,10 @@ mod tests {
     /// must be exactly the smallest S clearing BOTH bars.
     #[test]
     fn queries_meet_derived_minimum() {
-        assert!(QUERIES >= MIN_QUERIES, "engine S below the per-level minimum");
+        assert!(
+            QUERIES >= MIN_QUERIES,
+            "engine S below the per-level minimum"
+        );
         let bits = provable_bits(QUERIES, LOG_INV_RATE);
         assert!(
             bits >= 120.0,
@@ -464,7 +467,11 @@ mod tests {
     fn schedule_constraints_hold_for_8_to_36() {
         for n in 8..=MAX_LOG_LEN {
             let p = params_for_log_len(n);
-            assert_eq!(p.log_inv_rate, LOG_INV_RATE, "declared rate everywhere (n = {})", n);
+            assert_eq!(
+                p.log_inv_rate, LOG_INV_RATE,
+                "declared rate everywhere (n = {})",
+                n
+            );
             assert_eq!(p.queries, QUERIES, "n = {}", n);
             assert!(!p.dims.is_empty(), "n = {}", n);
             let (mu0, nu0) = p.dims[0];
@@ -568,7 +575,8 @@ mod tests {
         let rom31 = params_for_log_len(31);
         assert_eq!(partial_levels(&rom31), 3);
         // worst-case proof union G(4) + ROM(3) + RAM0(3) = 10
-        let l = partial_levels(&g36) + partial_levels(&rom31) + partial_levels(&params_for_log_len(33));
+        let l =
+            partial_levels(&g36) + partial_levels(&rom31) + partial_levels(&params_for_log_len(33));
         assert_eq!(l, MAX_PARTIAL_LEVELS);
         let units = rs_proximity_units(l, QUERIES, LOG_INV_RATE);
         assert!(units <= 256.0, "{units:.1} units exceeds the budget");
@@ -607,13 +615,19 @@ mod tests {
         assert!(cr0 <= 256.0, "CR-only R=0 total {cr0:.1} units exceeds 256");
         // CR-only with two opened levels is over budget — the declared gap.
         let cr2 = 2.0 * QUERIES as f64 + rs_proximity_units(2, QUERIES, LOG_INV_RATE);
-        assert!(cr2 > 256.0, "expected the CR-only multi-level gap: {cr2:.1} units");
+        assert!(
+            cr2 > 256.0,
+            "expected the CR-only multi-level gap: {cr2:.1} units"
+        );
         // Field rows at the worst EXTENDED envelope corner (l = 43, l' = 35,
         // mu0 = 30, S = QUERIES, R = 3) over F256 stay negligible:
         // (2l+1) + (2l'+2) + (2*mu0 + S*(R+1) + R + 2) units of 2^-256
         // = 87 + 72 + 661 = 820 <= 2^-246.4.
         let field_units = (2 * 43 + 1) + (2 * 35 + 2) + (2 * 30 + QUERIES * 4 + 3 + 2);
-        assert!(field_units < (1usize << 13), "field rows negligible: {field_units}");
+        assert!(
+            field_units < (1usize << 13),
+            "field rows negligible: {field_units}"
+        );
     }
 
     #[test]
@@ -676,7 +690,7 @@ mod tests {
             (34, 923040),
             (35, 1008960),
             (36, 1099648),
-                ];
+        ];
         for &(n, bytes) in expected {
             assert_eq!(
                 modeled_bytes_per_opening(&params_for_log_len(n)),
@@ -691,7 +705,11 @@ mod tests {
     fn growth_12_to_14_under_1_5x() {
         let b12 = modeled_bytes_per_opening(&params_for_log_len(12));
         let b14 = modeled_bytes_per_opening(&params_for_log_len(14));
-        assert!(3 * b12 > 2 * b14, "b14/b12 = {} must stay under 1.5", b14 as f64 / b12 as f64);
+        assert!(
+            3 * b12 > 2 * b14,
+            "b14/b12 = {} must stay under 1.5",
+            b14 as f64 / b12 as f64
+        );
     }
 
     #[test]

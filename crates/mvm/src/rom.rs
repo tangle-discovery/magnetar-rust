@@ -154,8 +154,14 @@ impl RomRow {
 
     /// Row width in bits: 178 + 2*a (docs §2; D4 widened registers to 6-bit
     /// cell indices and dropped sel_snap; D5 adds the is_block_head MSB).
+    /// [witness-diet DIET#2, s13-gen2 2026-10-27] +36 pre-decoded one-hot
+    /// bits (opoh 16, condoh 8, suboh 4, ldkoh 8) appended after
+    /// is_block_head — the paper's own layout (SS5.4 l.1564-1567: "the
+    /// bytecode row stores the routing index in two shorter one-hot
+    /// fields"); Shout authenticates them with the rest of the row, and the
+    /// s1 eq-decode trees die (they pinned public constants).
     pub fn width_bits(a_rom: u32) -> usize {
-        178 + 2 * a_rom as usize
+        214 + 2 * a_rom as usize
     }
 
     /// Bit `i` of the fixed-width row serialization (LSB-first layout of
@@ -169,6 +175,23 @@ impl RomRow {
                 0
             }
         };
+        // [DIET#2] pre-decoded one-hots: EXACT functions of the serialized
+        // row bits (fields masked to their serialized widths, gated by the
+        // row's own class lanes), so the decode property holds by
+        // construction and needs no witness tree. u64::MAX = "gate off"
+        // (never equals a lane index).
+        let oh = |hit: u64, lo: usize, w: usize| -> u8 {
+            if i >= lo && i < lo + w {
+                (hit == (i - lo) as u64) as u8
+            } else {
+                0
+            }
+        };
+        let op = (self.op as u64) & 15;
+        let cond = (self.cond as u64) & 7;
+        let jsub = (self.jalr_sub as u64) & 3;
+        let ldk = (self.ldk as u64) & 7;
+        let gate = |on: bool, v: u64| if on { v } else { u64::MAX };
         let mut b = get(1u64 << self.class, 0, 16)
             | get(self.rd as u64, 16, 6)
             | get(self.rs1 as u64, 22, 6)
@@ -185,14 +208,20 @@ impl RomRow {
             | get(self.jalr_sub as u64, 142 + 2 * a, 2)
             | get(self.retire as u64, 144 + 2 * a, 1)
             | get(self.pc as u64, 145 + 2 * a, 32)
-            | get(self.is_block_head as u64, 177 + 2 * a, 1);
+            | get(self.is_block_head as u64, 177 + 2 * a, 1)
+            | oh(op, 178 + 2 * a, 16)
+            | oh(gate(self.class == class_lane::BRANCH, cond), 194 + 2 * a, 8)
+            | oh(gate(self.class == class_lane::JALR, jsub), 202 + 2 * a, 4)
+            | oh(gate(self.class == class_lane::LOAD, ldk), 206 + 2 * a, 8);
         b &= 1;
         b
     }
 
     /// Full fixed-width serialization (docs §2 layout).
     pub fn to_bits(&self, a_rom: u32) -> Vec<u8> {
-        (0..Self::width_bits(a_rom)).map(|i| self.bits_at(i, a_rom)).collect()
+        (0..Self::width_bits(a_rom))
+            .map(|i| self.bits_at(i, a_rom))
+            .collect()
     }
 }
 
@@ -280,7 +309,10 @@ impl core::fmt::Display for RomError {
         use RomError::*;
         match *self {
             NpcOutOfRange { row, npc } => {
-                write!(f, "ROM self-check: npc {npc} of row {row} outside the table")
+                write!(
+                    f,
+                    "ROM self-check: npc {npc} of row {row} outside the table"
+                )
             }
             HaltNotSelfLoop { row, npc } => {
                 write!(f, "ROM self-check: HALT row {row} npc {npc} != own index")
@@ -291,13 +323,19 @@ impl core::fmt::Display for RomError {
             ),
             BadClass { row, class } => write!(f, "ROM self-check: row {row} class {class} >= 16"),
             BadSelector { row } => write!(f, "ROM self-check: row {row} selector not one-hot"),
-            StraySelector { row } => write!(f, "ROM self-check: row {row} non-shift class carries selector bits"),
+            StraySelector { row } => write!(
+                f,
+                "ROM self-check: row {row} non-shift class carries selector bits"
+            ),
             BadAluOp { row, op } => write!(f, "ROM self-check: row {row} alu_op {op} undefined"),
             BadCond { row, cond } => write!(f, "ROM self-check: row {row} cond {cond} > 5"),
             BadLdk { row, ldk } => write!(f, "ROM self-check: row {row} ldk {ldk} > 6"),
             BadJalrSub { row, sub } => write!(f, "ROM self-check: row {row} jalr_sub {sub} > 2"),
             ReservedCell { row, field } => {
-                write!(f, "ROM self-check: row {row} register field {field} names a reserved cell")
+                write!(
+                    f,
+                    "ROM self-check: row {row} register field {field} names a reserved cell"
+                )
             }
         }
     }
@@ -374,25 +412,40 @@ impl Rom {
         for (i, r) in self.rows.iter().enumerate() {
             let i = i as u32;
             if r.class >= 16 {
-                return Err(RomError::BadClass { row: i as usize, class: r.class });
+                return Err(RomError::BadClass {
+                    row: i as usize,
+                    class: r.class,
+                });
             }
             // D4 cell convention: 0..31 architectural, 32 tmp (rs2/rs1 port
             // only), 33..63 reserved-zero — no row may name a reserved cell,
             // and rd never names tmp explicitly.
             if r.rd > TMP_CELL {
-                return Err(RomError::ReservedCell { row: i as usize, field: r.rd });
+                return Err(RomError::ReservedCell {
+                    row: i as usize,
+                    field: r.rd,
+                });
             }
             if r.rs1 > TMP_CELL || r.rs2 > TMP_CELL || r.rd == TMP_CELL {
-                return Err(RomError::ReservedCell { row: i as usize, field: r.rd.max(r.rs1).max(r.rs2) });
+                return Err(RomError::ReservedCell {
+                    row: i as usize,
+                    field: r.rd.max(r.rs1).max(r.rs2),
+                });
             }
             if r.npc_nt > n || r.npc_t > n {
-                return Err(RomError::NpcOutOfRange { row: i as usize, npc: r.npc_nt.max(r.npc_t) });
+                return Err(RomError::NpcOutOfRange {
+                    row: i as usize,
+                    npc: r.npc_nt.max(r.npc_t),
+                });
             }
             let is_halt = r.class == class_lane::HALT;
             let is_ecall = r.class == class_lane::ECALL;
             if is_halt {
                 if r.npc_nt != i || r.npc_t != i {
-                    return Err(RomError::HaltNotSelfLoop { row: i as usize, npc: r.npc_nt });
+                    return Err(RomError::HaltNotSelfLoop {
+                        row: i as usize,
+                        npc: r.npc_nt,
+                    });
                 }
             } else if is_ecall {
                 // ECALL rows: only the taken slot may name HALT (the 93/a0==0
@@ -414,22 +467,34 @@ impl Rom {
             match r.class {
                 x if x == class_lane::ALU || x == class_lane::OPW => {
                     if r.op > alu_op::PASS {
-                        return Err(RomError::BadAluOp { row: i as usize, op: r.op });
+                        return Err(RomError::BadAluOp {
+                            row: i as usize,
+                            op: r.op,
+                        });
                     }
                 }
                 x if x == class_lane::BRANCH => {
                     if r.cond > cond::BGEU {
-                        return Err(RomError::BadCond { row: i as usize, cond: r.cond });
+                        return Err(RomError::BadCond {
+                            row: i as usize,
+                            cond: r.cond,
+                        });
                     }
                 }
                 x if x == class_lane::LOAD => {
                     if r.ldk > ldk::LWU {
-                        return Err(RomError::BadLdk { row: i as usize, ldk: r.ldk });
+                        return Err(RomError::BadLdk {
+                            row: i as usize,
+                            ldk: r.ldk,
+                        });
                     }
                 }
                 x if x == class_lane::JALR => {
                     if r.jalr_sub > jalr_sub::COMMIT_ADD {
-                        return Err(RomError::BadJalrSub { row: i as usize, sub: r.jalr_sub });
+                        return Err(RomError::BadJalrSub {
+                            row: i as usize,
+                            sub: r.jalr_sub,
+                        });
                     }
                 }
                 _ => {}
@@ -446,9 +511,10 @@ mod tests {
     #[test]
     fn row_bit_layout_matches_spec_ranges() {
         // docs §2 (D4+D5): a_rom = 4 ⇒ width 178 + 8 = 186 bits; spot-check
-        // fields at their shifted positions.
+        // fields at their shifted positions. [witness-diet DIET#2, s13-gen2
+        // 2026-10-27] +36 pre-decoded one-hot bits ⇒ width 214 + 8 = 222.
         let a = 4u32;
-        assert_eq!(RomRow::width_bits(a), 186);
+        assert_eq!(RomRow::width_bits(a), 222);
         let mut r = RomRow::zeroed(class_lane::STORE);
         r.width = 3; // SD
         r.rs2 = 5;
@@ -464,10 +530,97 @@ mod tests {
         assert_eq!(r.bits_at(130 + 2 * a as usize + 1, a), 1); // width bit 1
         assert_eq!(r.bits_at(0, a), 0); // not ALU lane
         assert_eq!(r.bits_at(177 + 2 * a as usize, a), 1); // is_block_head MSB
+                                                           // [DIET#2] pre-decoded one-hots: op 0 ⇒ opoh lane 0 (ungated
+                                                           // exact-one); a STORE row ⇒ condoh/suboh/ldkoh all-zero (gates off).
+        let opoh0 = 178 + 2 * a as usize;
+        assert_eq!(r.bits_at(opoh0, a), 1);
+        assert_eq!(r.bits_at(opoh0 + 7, a), 0);
+        let condoh0 = 194 + 2 * a as usize;
+        for k in 0..8 {
+            assert_eq!(r.bits_at(condoh0 + k, a), 0);
+        }
+        let suboh0 = 202 + 2 * a as usize;
+        for k in 0..4 {
+            assert_eq!(r.bits_at(suboh0 + k, a), 0);
+        }
+        let ldkoh0 = 206 + 2 * a as usize;
+        for k in 0..8 {
+            assert_eq!(r.bits_at(ldkoh0 + k, a), 0);
+        }
+        // gated decode on its own class: a BRANCH row with cond 3 ⇒
+        // condoh lane 3 fires.
+        let mut br = RomRow::zeroed(class_lane::BRANCH);
+        br.cond = 3;
+        assert_eq!(br.bits_at(194 + 2 * a as usize + 3, a), 1);
+        assert_eq!(br.bits_at(194 + 2 * a as usize + 2, a), 0);
         // full serialization width and a round-trip spot check
         let bits = r.to_bits(a);
-        assert_eq!(bits.len(), 186);
+        assert_eq!(bits.len(), 222);
         assert_eq!(bits[145 + 2 * a as usize + 20], 1); // pc bit 20
+    }
+
+    #[test]
+    fn diet2_predecode_is_exact_decode_of_serialized_fields() {
+        // The pre-decoded one-hots are EXACTLY the eq-decodes of the
+        // serialized row bits (fields masked to serialized width), gated
+        // by the row's own class lanes — the property the s1 eq-trees used
+        // to pin on the witness side (s13-gen2, DIET#2).
+        let a = 6u32;
+        let mut checks = 0;
+        for class in 0u8..16 {
+            for op in [0u8, 1, 7, 15, 16, 39] {
+                for cond in [0u8, 3, 7, 9] {
+                    for js in [0u8, 2, 5] {
+                        for ldk in [0u8, 4, 7, 11] {
+                            let mut r = RomRow::zeroed(class);
+                            r.op = op;
+                            r.cond = cond;
+                            r.jalr_sub = js;
+                            r.ldk = ldk;
+                            for k in 0..16u16 {
+                                let want = ((op & 15) == k as u8) as u8;
+                                assert_eq!(
+                                    r.bits_at(178 + 2 * a as usize + k as usize, a),
+                                    want,
+                                    "opoh class={class} op={op} k={k}"
+                                );
+                                checks += 1;
+                            }
+                            for k in 0..8u16 {
+                                let want =
+                                    (class == class_lane::BRANCH && (cond & 7) == k as u8) as u8;
+                                assert_eq!(
+                                    r.bits_at(194 + 2 * a as usize + k as usize, a),
+                                    want,
+                                    "condoh class={class} cond={cond} k={k}"
+                                );
+                                checks += 1;
+                            }
+                            for k in 0..4u16 {
+                                let want = (class == class_lane::JALR && (js & 3) == k as u8) as u8;
+                                assert_eq!(
+                                    r.bits_at(202 + 2 * a as usize + k as usize, a),
+                                    want,
+                                    "suboh class={class} js={js} k={k}"
+                                );
+                                checks += 1;
+                            }
+                            for k in 0..8u16 {
+                                let want =
+                                    (class == class_lane::LOAD && (ldk & 7) == k as u8) as u8;
+                                assert_eq!(
+                                    r.bits_at(206 + 2 * a as usize + k as usize, a),
+                                    want,
+                                    "ldkoh class={class} ldk={ldk} k={k}"
+                                );
+                                checks += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assert!(checks > 1000);
     }
 
     #[test]

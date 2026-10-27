@@ -1,0 +1,1 @@
+attempt=2 in-band prove-cap 2450s outcome=timeout_2450s on beelink2 (gate beelink2-a9dd45); killed INSIDE pcs:commit (build_vs+prove_vs+twist+shout 137s+build_g 95.6s+pack done; commit unfinished); VmHWM 16.92 GiB; e22 needs ~2,600-3,200s at this load — in-band fits only a genuinely quiet window (cap <=~2,550 by the ~2,834s watchdog)

@@ -1,0 +1,60 @@
+beelink-gate: request 1793091771-a8d8fa2b8dde queued for af908613916d; the host pushes it and runs it on a Beelink
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-zc1jzkqi/frontend.json
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-zc1jzkqi/frontend.json
+beelink-gate: normal FIFO place reserved on both beelinks
+beelink-gate: probe diagnostic host=beelink1 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink1 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: auto chose beelink2 after 0s (beelink1: host=beelink1 state=free cache=warm slots=4 load=9.25 limit=55.0 host_cpu=9.25 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1793091781.1608863,"some_avg10":9.25,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.0,"host_io_some_avg10":0.43,"io_limit":12} reason=; beelink2: host=beelink2 state=free cache=warm slots=4 load=3.5 limit=55.0 host_cpu=3.5 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1793091783.9180365,"some_avg10":3.5,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.04,"host_io_some_avg10":1.61,"io_limit":12} reason=)
+beelink-gate: probe diagnostic host=beelink2 attempt=0 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: gate_id=beelink2-67ade568d506c00f43fcc9211bd07f4e; reconnect with beelink-gate --attach beelink2-67ade568d506c00f43fcc9211bd07f4e
+Running as unit: beelink-gate-beelink2-67ade568d506c00f43fcc9211bd07f4e.service; invocation ID: 8942d439d89b466bbb944830e366ac8d
+beelink-gate: submitted gate_id=beelink2-67ade568d506c00f43fcc9211bd07f4e
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793091787.270601,"some_avg10":3.59,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.03,"host_io_some_avg10":1.32,"io_limit":12}
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793091787.704532,"some_avg10":5.11,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.03,"host_io_some_avg10":1.08,"io_limit":12}
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793091788.119695,"some_avg10":5.11,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.03,"host_io_some_avg10":1.08,"io_limit":12}
+beelink-gate: lock, host slot and admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793091788.119695,"some_avg10":5.11,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.03,"host_io_some_avg10":1.08,"io_limit":12} admitted on beelink2 after 5s gate_id=beelink2-67ade568d506c00f43fcc9211bd07f4e
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793091788.6480467,"some_avg10":5.11,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.03,"host_io_some_avg10":1.08,"io_limit":12}
+beelink-gate: fetching af908613916d3cbd2209f8355431ddcff1f7e9f9 and 2 tracking branch(es) into /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793091789.8985934,"some_avg10":4.91,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.03,"host_io_some_avg10":0.88,"io_limit":12}
+Removing benches/scale/kkmem-d17-18-kk-e21/
+From github.com:tangle-discovery/magnetar-rust
+ * branch            af908613916d3cbd2209f8355431ddcff1f7e9f9 -> FETCH_HEAD
+   af70755..af90861  runs/magnetar-rust-20261022a/supervised-manager-013c2ab292e2 -> origin/runs/magnetar-rust-20261022a/supervised-manager-013c2ab292e2
+Previous HEAD position was af70755 kkmem-diet battery (DIET#17+#18): G1-G5 asserted per the measurement-validity rule, base 363f9a5 isolated worktree, per-side CARGO_TARGET_DIR, pin greps, G6 e18 disclosure incl. store-xfold marks
+HEAD is now at af90861 DIET#19: virtual_rows per-worker pool 14n->12n (interp scratch overlaid on the eval scratch region, dead-phase overlap; honest per_col model (6+2*lir)n); -0.6 GiB at 5 workers e21/e22 open leg
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: skipping dependency install for this check
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: placement handoff gate_id=beelink2-67ade568d506c00f43fcc9211bd07f4e
+beelink-gate: running bash scripts/kkmem-diet-battery.sh
+== G2 build HEAD (DIET#17+#18)
+    Finished `release` profile [optimized] target(s) in 41.93s
+== G1 base worktree 363f9a5 + build (isolated target)
+    Finished `release` profile [optimized] target(s) in 41.80s
+== G3 byteid both sides (fixed seed; each side its own binaries)
+byteid rows: 51
+G3 BYTEID_IDENTICAL vs 363f9a5
+== G4 cargo test at HEAD
+G4 test rc=0 ok-lines=57
+== G5 selfcheck at HEAD
+PASS verify time 23ms -> 20ms (<=8x)
+=== RESULT
+PASS=14 FAIL=0 SKIP=0
+== G6 disclosure: e18 fib HEAD prove stage marks (geometry MAY change; identity gated in G3)
+[c3-rss2]     st:xfold-pre VmRSS 378348 KiB VmHWM 1129976 KiB
+[c3-rss2]   st:xfold-alloc VmRSS 846176 KiB VmHWM 1129976 KiB
+[c3-rss2] st:u-rounds-done VmRSS 578116 KiB VmHWM 1129976 KiB
+[mpcs-timing]            enc:wave-geom wave=32x1 of 64 cols (per-col 64 MiB, per-leaf-thread 24 MiB)
+[mpcs-timing]         enc:stream-split     4.639 s (groups=16 extend=4210791us absorb=428496us)
+PEAK_RSS_BYTES 2678059008
+WALL_MS 76563
+EXIT 0
+kkmem-diet-battery: ALL GATES GREEN (G1-G5 asserted, G6 disclosed)
+beelink-gate receipt: sha=af908613916d3cbd2209f8355431ddcff1f7e9f9 install=no-install command=bash scripts/kkmem-diet-battery.sh exit=0 duration=580s waited=5s host=beelink2 timed_out=0 watchdog=0 load=11.22 preview=none class=normal cpu_s=1714.5 node=v24.22.1 via node rebuild=none cpu_pressure=4.91 starved=0 cgroup=/beelinkgate.slice/beelinkgate-normal.slice/beelink-gate-beelink2-67ade568d506c00f43fcc9211bd07f4e.service sparse=none checkout=warm workers=4 reaped=0 bundle=none host_cpu=4.91 gate_id=beelink2-67ade568d506c00f43fcc9211bd07f4e
+beelink-gate timing: {"admission_wait": {"active_stage": null, "began_at": "2026-10-27T09:03:06.735625+00:00", "boundary": "lock_slot_admitted", "class": "normal", "clock_scope": "one native placement CLOCK_MONOTONIC; UTC is selection context only", "coverage": "complete", "early_remote_s": 0.728062, "exit": 0, "gate_id": "beelink2-67ade568d506c00f43fcc9211bd07f4e", "host": "beelink2", "legacy_local_window_s": 0.733201, "observed_s": 1.461263, "outcome": "admitted", "placed_wait_s": 4, "reason": "", "remote_start_to_lock_slot_admitted_s": 1.461263, "repo": "github.com/tangle-discovery/magnetar-rust", "scope": "elapsed sequential stages include checks/probe and instrumentation overhead; not exclusive causal CPU attribution; carried launcher wait is unattributed", "sha": "af908613916d3cbd2209f8355431ddcff1f7e9f9", "source": "native_admission_monotonic", "stages_s": {"capacity_lock": 0.047788, "capacity_writer": 0.0, "checkout_lock": 0.0, "checks": 1.413475, "fifo": 0.0, "host_psi": 0.0, "host_slot": 0.0, "unknown": 0.0}, "tainted": false, "terminal_outcome": "admitted", "terminal_reason": "", "unknown_tail": false, "updated_at": "2026-10-27T09:12:48.803872+00:00"}, "cache_lock_wait_ms": {"cleanup": 0, "precheck": 0}, "cache_prune_work_ms": {"cleanup": 0, "precheck": 0}, "cache_size_scans": {"cleanup": 0, "precheck": 0}, "canonical_typecheck_s": null, "capacity_claim_wait_ms": 108, "cleanup_s": 3, "command_s": 574, "fetch_s": 1, "install_s": 0, "pre_command_s": 3, "prerequisite_build_s": null, "tests_s": null, "turbo_cache": {"location_source": "gate_environment", "requested_dir": "/home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust/.git/beelink-gate-turbo/v24.22.1", "runs": [], "source": "turbo_run_summary", "unreadable": 0}, "typecheck_s": null}
+beelink-gate: 1793091771-a8d8fa2b8dde exited 0 on beelink2 (gate beelink2-67ade568d506c00f43fcc9211bd07f4e); its build output stays there

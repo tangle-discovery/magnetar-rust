@@ -1,0 +1,330 @@
+beelink-gate: request 1793088651-c3fb795c761e queued for af70755a706c; the host pushes it and runs it on a Beelink
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-bycaw3z5/frontend.json
+beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-bycaw3z5/frontend.json
+beelink-gate: normal FIFO place reserved on both beelinks
+beelink-gate: probe diagnostic host=beelink1 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink1 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=remote_probe result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: auto chose beelink2 after 0s (beelink1: host=beelink1 state=busy cache=warm slots=4 load=35.04 limit=55.0 host_cpu=35.04 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1793088663.2012205,"some_avg10":35.04,"limit":55.0,"held":true,"reason":"host_io_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":5.42,"host_io_some_avg10":18.04,"io_limit":12} reason=host PSI some avg10 admission held; beelink2: host=beelink2 state=free cache=warm slots=3 load=47.2 limit=55.0 host_cpu=47.2 next=- recovered=0 admission=host-psi capacity={"mode":"host_psi","metric":"some_avg10","observed_at":1793088666.17477,"some_avg10":47.2,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.01,"host_io_some_avg10":4.9,"io_limit":12} reason=)
+beelink-gate: probe diagnostic host=beelink2 attempt=0 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
+beelink-gate: gate_id=beelink2-32a33aa76554a678836fc9304dc87bd0; reconnect with beelink-gate --attach beelink2-32a33aa76554a678836fc9304dc87bd0
+Running as unit: beelink-gate-beelink2-32a33aa76554a678836fc9304dc87bd0.service; invocation ID: 23647542dca8474bb445dbd0dd967316
+beelink-gate: submitted gate_id=beelink2-32a33aa76554a678836fc9304dc87bd0
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793088670.1482513,"some_avg10":50.38,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.0,"host_io_some_avg10":5.26,"io_limit":12}
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793088670.8141122,"some_avg10":50.38,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.0,"host_io_some_avg10":5.26,"io_limit":12}
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793088671.5127351,"some_avg10":51.76,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.0,"host_io_some_avg10":4.85,"io_limit":12}
+beelink-gate: lock, host slot and admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793088671.5127351,"some_avg10":51.76,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.0,"host_io_some_avg10":4.85,"io_limit":12} admitted on beelink2 after 7s gate_id=beelink2-32a33aa76554a678836fc9304dc87bd0
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793088672.5359623,"some_avg10":51.76,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.0,"host_io_some_avg10":4.85,"io_limit":12}
+beelink-gate: fetching af70755a706c68b0f46d124312b4cc1128d436c3 and 2 tracking branch(es) into /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust
+beelink-gate: admission {"mode":"host_psi","metric":"some_avg10","observed_at":1793088674.550809,"some_avg10":52.53,"limit":55.0,"held":false,"reason":"host_psi","class_memory_some_avg10":0.0,"class_io_some_avg10":0.0,"host_io_some_avg10":4.69,"io_limit":12}
+From github.com:tangle-discovery/magnetar-rust
+ * branch            af70755a706c68b0f46d124312b4cc1128d436c3 -> FETCH_HEAD
+Removing selfcheck-build.log
+Removing target/
+HEAD is now at af70755 kkmem-diet battery (DIET#17+#18): G1-G5 asserted per the measurement-validity rule, base 363f9a5 isolated worktree, per-side CARGO_TARGET_DIR, pin greps, G6 e18 disclosure incl. store-xfold marks
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: skipping dependency install for this check
+=== breadth-rung keccak-f1600-scale e21 tag=kkmem-d17-18-kk-e21 tmo=2600s
+host=Linux 6.18.54.1-microsoft-standard-WSL2 x86_64 cpu=Intel(R) Core(TM) Ultra 9 285H
+beelink-gate: disk_floor_gib in /home/drew/.config/beelink-gate/limits is retired and ignored; admission is free - live reservations - request >= the lifecycle minimum
+beelink-gate: placement handoff gate_id=beelink2-32a33aa76554a678836fc9304dc87bd0
+beelink-gate: running bash scripts/breadth-rung.sh keccak-f1600-scale 21 kkmem-d17-18-kk-e21 2600
+cores=16 cgroup_mem=max psi_cpu=avg10=52.25
+avg10=0.00
+               total        used        free      shared  buff/cache   available
+Mem:              93          18           5           0          72          75
+git=af70755a706c68b0f46d124312b4cc1128d436c3
+=== build (release, offline, locked)
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `mprove` (bin "witness-check") generated 1 warning (run `cargo fix --bin "witness-check" -p mprove` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2m 34s
+=== bench-scale2 rung keccak-f1600-scale e21 (prove timeout 2600s, 1 verify repeat)
+guest keccak-f1600-scale e21: prove LAUNCHED detached (runner pid 494458 -> /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust/benches/scale/kkmem-d17-18-kk-e21/run/keccak-f1600-scale.21/runner.sh, timeout 2600s, log /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust/benches/scale/kkmem-d17-18-kk-e21/logs/keccak-f1600-scale.21.prove.log)
+=== bench-scale2: rows in /home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust/benches/scale/kkmem-d17-18-kk-e21/summary.csv
+=== breadth-rung: bench rc=0 (0 only if outcome=ok)
+--- summary.csv
+guest,point_log2t,log2T_actual,prove_wall_s,prove_peak_rss_gib,proof_bytes,verify_wall_ms,cycles_per_s,outcome,retired,cycles_per_s_retired
+keccak-f1600-scale,21,21,1053.808,13.676,1212284,101,1990,ok,2051096,1946
+--- README (host line)
+# tag=kkmem-d17-18-kk-e21 git=af70755a706c68b0f46d124312b4cc1128d436c3 (untagged) host=Linux 6.18.54.1-microsoft-standard-WSL2 x86_64 cpu=Intel(R) Core(TM) Ultra 9 285H cores=16 cgroup_mem=max harness=scripts/bench-scale2.sh seed=cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2
+--- prove.log stage marks (timing/RSS/wave)
+PROVE_START_EPOCH 1793088832
+[c3-timing]       guest_exec     start 
+[c3-rss]       guest_exec VmRSS 301072 KiB VmHWM 301072 KiB
+[c3-timing]         build_vs    15.703 s
+[c3-rss]         build_vs VmRSS 1350612 KiB VmHWM 1777524 KiB
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer   151.259 s
+[c3-timing]   vs:minner_prep     0.004 s
+[c3-timing]            vs:vw     0.030 s
+[c3-timing]          vs:segs     1.528 s
+[c3-timing]         prove_vs   152.856 s
+[c3-rss]         prove_vs VmRSS 1351588 KiB VmHWM 1777524 KiB
+[c3-rss]   packed_witness VmRSS 1351652 KiB VmHWM 1777524 KiB
+[c3-timing]      ram:presims     0.224 s
+[c3-rss2]      ram:presims VmRSS 1614084 KiB VmHWM 1777524 KiB
+[c3-timing]       ram:priors     1.283 s
+[c3-rss2]       ram:priors VmRSS 1663568 KiB VmHWM 1777524 KiB
+[c3-timing]       ram:i1i2i3     8.035 s
+[c3-rss2]       ram:i1i2i3 VmRSS 1696636 KiB VmHWM 1990244 KiB
+[c3-timing]         ram:incw     3.321 s
+[c3-rss2]         ram:incw VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-rss2]     seq:comps[0] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]    seq:onehot[0]     4.147 s
+[c3-rss2]    seq:onehot[0] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]  seq:nonempty[0]     0.976 s
+[c3-rss2]  seq:nonempty[0] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]   seq:bitbind[0]     0.911 s
+[c3-rss2]   seq:bitbind[0] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-rss2]     seq:comps[1] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]    seq:onehot[1]     3.874 s
+[c3-rss2]    seq:onehot[1] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]  seq:nonempty[1]     0.901 s
+[c3-rss2]  seq:nonempty[1] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]   seq:bitbind[1]     0.904 s
+[c3-rss2]   seq:bitbind[1] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-rss2]     seq:comps[2] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]    seq:onehot[2]     3.970 s
+[c3-rss2]    seq:onehot[2] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]  seq:nonempty[2]     0.916 s
+[c3-rss2]  seq:nonempty[2] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]   seq:bitbind[2]     1.029 s
+[c3-rss2]   seq:bitbind[2] VmRSS 1696636 KiB VmHWM 2391132 KiB
+[c3-timing]       twist_regs     0.515 s
+[c3-rss]       twist_regs VmRSS 1593416 KiB VmHWM 2391132 KiB
+[c3-timing]      ram:presims     0.045 s
+[c3-rss2]      ram:presims VmRSS 1626364 KiB VmHWM 2391132 KiB
+[c3-timing]       ram:priors     0.400 s
+[c3-rss2]       ram:priors VmRSS 1659140 KiB VmHWM 2391132 KiB
+[c3-timing]       ram:i1i2i3    22.315 s
+[c3-rss2]       ram:i1i2i3 VmRSS 1692164 KiB VmHWM 2391132 KiB
+[c3-timing]         ram:incw     1.914 s
+[c3-rss2]         ram:incw VmRSS 1692164 KiB VmHWM 2401772 KiB
+[c3-timing]     seq:comps[0]     0.672 s
+[c3-rss2]     seq:comps[0] VmRSS 1692164 KiB VmHWM 2471384 KiB
+[c3-timing]    seq:onehot[0]     6.720 s
+[c3-rss2]    seq:onehot[0] VmRSS 1692164 KiB VmHWM 2471384 KiB
+[c3-timing]  seq:nonempty[0]     2.307 s
+[c3-rss2]  seq:nonempty[0] VmRSS 1692164 KiB VmHWM 2471384 KiB
+[c3-timing]   seq:bitbind[0]     3.863 s
+[c3-rss2]   seq:bitbind[0] VmRSS 1692164 KiB VmHWM 2471384 KiB
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-rss2]     seq:comps[1] VmRSS 1692164 KiB VmHWM 2471384 KiB
+[c3-timing]    seq:onehot[1]     6.459 s
+[c3-rss2]    seq:onehot[1] VmRSS 1692164 KiB VmHWM 2471384 KiB
+[c3-timing]  seq:nonempty[1]     1.936 s
+[c3-rss2]  seq:nonempty[1] VmRSS 1692164 KiB VmHWM 2471384 KiB
+[c3-timing]   seq:bitbind[1]     3.735 s
+[c3-rss2]   seq:bitbind[1] VmRSS 1692164 KiB VmHWM 2471384 KiB
+[c3-timing]        twist_ram     0.448 s
+[c3-rss]        twist_ram VmRSS 2395992 KiB VmHWM 2493444 KiB
+[c3-rss]      tape_tables VmRSS 2587200 KiB VmHWM 2668124 KiB
+[c3-timing]            tp:S1     3.467 s
+[c3-rss]            tp:S1 VmRSS 2587720 KiB VmHWM 2668124 KiB
+[c3-timing]            tp:S1     0.125 s
+[c3-rss]            tp:S1 VmRSS 2587960 KiB VmHWM 2668124 KiB
+[c3-timing]            tp:S1     0.124 s
+[c3-rss]            tp:S1 VmRSS 2588132 KiB VmHWM 2668124 KiB
+[c3-timing]            tp:S2     5.337 s
+[c3-rss]            tp:S2 VmRSS 2588740 KiB VmHWM 5771168 KiB
+[c3-timing]            tp:S3     5.464 s
+[c3-rss]            tp:S3 VmRSS 2588796 KiB VmHWM 5771168 KiB
+[c3-timing]            tp:S4    41.963 s
+[c3-rss]            tp:S4 VmRSS 2588956 KiB VmHWM 5771168 KiB
+[c3-timing]            tp:S4     2.086 s
+[c3-rss]            tp:S4 VmRSS 2589056 KiB VmHWM 5771168 KiB
+[c3-timing]            tp:S6    11.620 s
+[c3-rss]            tp:S6 VmRSS 2588964 KiB VmHWM 5771168 KiB
+[c3-timing]            tp:S7     0.275 s
+[c3-rss]            tp:S7 VmRSS 2588968 KiB VmHWM 5771168 KiB
+[c3-timing]             tape     0.399 s
+[c3-rss]             tape VmRSS 2588960 KiB VmHWM 5771168 KiB
+[c3-timing]      ram:presims     0.142 s
+[c3-rss2]      ram:presims VmRSS 2638280 KiB VmHWM 5771168 KiB
+[c3-timing]       ram:priors     0.357 s
+[c3-rss2]       ram:priors VmRSS 2671056 KiB VmHWM 5771168 KiB
+[c3-timing]       ram:i1i2i3     4.737 s
+[c3-rss2]       ram:i1i2i3 VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]         ram:incw     3.476 s
+[c3-rss2]         ram:incw VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]     seq:comps[0]     1.686 s
+[c3-rss2]     seq:comps[0] VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]    seq:onehot[0]     2.987 s
+[c3-rss2]    seq:onehot[0] VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]  seq:nonempty[0]     0.509 s
+[c3-rss2]  seq:nonempty[0] VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]   seq:bitbind[0]     1.080 s
+[c3-rss2]   seq:bitbind[0] VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-rss2]     seq:comps[1] VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]    seq:onehot[1]     2.539 s
+[c3-rss2]    seq:onehot[1] VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]  seq:nonempty[1]     0.511 s
+[c3-rss2]  seq:nonempty[1] VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]   seq:bitbind[1]     0.938 s
+[c3-rss2]   seq:bitbind[1] VmRSS 2703832 KiB VmHWM 5771168 KiB
+[c3-timing]             scan     0.060 s
+[c3-rss]             scan VmRSS 2606420 KiB VmHWM 5771168 KiB
+[c3-timing]            state     3.533 s
+[c3-rss]            state VmRSS 2753920 KiB VmHWM 5771168 KiB
+[c3-timing]        shift:lohi    13.028 s
+[c3-timing]        shift:u_r     5.686 s
+[c3-timing]        shift:o_r     2.462 s
+[c3-timing]        shift:j_r     0.579 s
+[c3-timing]            shift    28.577 s
+[c3-rss]            shift VmRSS 2794900 KiB VmHWM 5771168 KiB
+[c3-rss2]     st:xfold-pre VmRSS 2950580 KiB VmHWM 5771168 KiB
+[c3-rss2]   st:xfold-alloc VmRSS 5324804 KiB VmHWM 5771168 KiB
+[c3-rss2] st:u-rounds-done VmRSS 5014124 KiB VmHWM 5771168 KiB
+[c3-timing]            store    30.656 s
+[c3-rss]            store VmRSS 2852300 KiB VmHWM 5771168 KiB
+[c3-rss]         shout:H1 VmRSS 3592088 KiB VmHWM 5771168 KiB
+[c3-rss]         shout:H2 VmRSS 3592104 KiB VmHWM 5771168 KiB
+[c3-rss]         shout:H3 VmRSS 3592108 KiB VmHWM 5771168 KiB
+[c3-rss]         shout:H4 VmRSS 3592116 KiB VmHWM 5771168 KiB
+[c3-rss]         shout:H5 VmRSS 3592204 KiB VmHWM 5771168 KiB
+[c3-rss]         shout:H6 VmRSS 3592208 KiB VmHWM 5771168 KiB
+[c3-timing]            shout    68.360 s
+[c3-rss]            shout VmRSS 3428264 KiB VmHWM 5771168 KiB
+[c3-timing]         assemble     0.103 s
+[c3-rss]         assemble VmRSS 3428492 KiB VmHWM 5771168 KiB
+[c3-timing]      pcs:build_g    25.203 s
+[c3-rss]      pcs:build_g VmRSS 5420972 KiB VmHWM 7327616 KiB
+[c3-timing]         pcs:pack     0.145 s
+[c3-rss]         pcs:pack VmRSS 5420972 KiB VmHWM 7327616 KiB
+[mpcs-timing]            enc:wave-geom wave=4x1 of 64 cols (per-col 1024 MiB, per-leaf-thread 384 MiB)
+[c3-timing]       pcs:commit   260.146 s
+[c3-rss]       pcs:commit VmRSS 7518128 KiB VmHWM 11056384 KiB
+[c3-timing]        pcs:batch   119.843 s
+[c3-rss]        pcs:batch VmRSS 7518416 KiB VmHWM 11056384 KiB
+[c3-timing]   pcs:ringswitch    23.669 s
+[c3-rss]   pcs:ringswitch VmRSS 7518732 KiB VmHWM 11056384 KiB
+[c3-timing]              pcs   151.903 s
+[c3-rss]              pcs VmRSS 1222716 KiB VmHWM 14340524 KiB
+[c3-timing]         rom_open     0.474 s
+[c3-timing]        ram0_open     0.047 s
+[c3-timing]        serialize     0.006 s
+[c3-rss]        serialize VmRSS 1240908 KiB VmHWM 14340524 KiB
+[c3-timing]          v_parse     0.272 s
+[c3-timing]      v_verify_vs     0.012 s
+[c3-timing]     v_twist_regs     0.001 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.001 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.001 s
+[c3-timing]            v_pcs     0.004 s
+[c3-timing]       v_rom_open     0.003 s
+[c3-timing]      v_ram0_open     0.000 s
+PEAK_RSS_BYTES 14684696576
+WALL_MS 1053808
+EXIT 0
+PROVE_END_EPOCH 1793089901
+--- prove.log raw tail
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]         lag8:polys s=129     0.001 s
+[mpcs-timing]       lag8:ffts clen=256     0.001 s
+[mpcs-timing]          lag8:invert+psi     0.000 s
+[mpcs-timing]                lag8:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=8     0.000 s
+[c3-timing]       v_rom_open     0.003 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[mpcs-timing]                lag0:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+PEAK_RSS_BYTES 14684696576
+WALL_MS 1053808
+CPU_MS 4219488
+EXIT 0
+PROVE_END_EPOCH 1793089901
+--- verify0.log
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.006 s
+[c3-timing]     v_twist_regs     0.000 s
+[c3-timing]      v_twist_ram     0.000 s
+[c3-timing]           v_tape     0.000 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.001 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[mpcs-timing]              vpcs:layout     start
+[mpcs-timing]         vpcs:claims_prep     0.000 s
+[mpcs-timing]              vpcs:params     0.000 s
+[mpcs-timing]       vpcs:claim_absorbs     0.001 s
+[mpcs-timing]        vpcs:mosaic_batch     0.001 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]          vpcs:ringswitch     0.005 s
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing] lig1:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig1:absorb+merkle     0.000 s
+[mpcs-timing]     lig1:enforced+eqfold     0.000 s
+[mpcs-timing] lig2:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig2:absorb+merkle     0.000 s
+[mpcs-timing]     lig2:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]         lig:lag_sum k=22     0.003 s
+[mpcs-timing]         lig:lag_sum k=18     0.000 s
+[mpcs-timing]         lig:lag_sum k=15     0.000 s
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[c3-timing]            v_pcs     0.011 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.004 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]         lag8:polys s=129     0.000 s
+[mpcs-timing]       lag8:ffts clen=256     0.000 s
+[mpcs-timing]          lag8:invert+psi     0.000 s
+[mpcs-timing]                lag8:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=8     0.000 s
+[c3-timing]       v_rom_open     0.006 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[mpcs-timing]                lag0:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[c3-timing]      v_ram0_open     0.000 s
+[verify-warm] run 1/1 30.14 ms ACCEPT
+--- runner status: 0
+=== breadth-rung done rc=0 at 2026-10-27T08:31:48Z
+guest keccak-f1600-scale e21: outcome=ok log2T=21 retired=2051096 prove=1053808ms rss=14684696576B proof=1212284B verify_med=101ms
+beelink-gate receipt: sha=af70755a706c68b0f46d124312b4cc1128d436c3 install=no-install command=bash scripts/breadth-rung.sh keccak-f1600-scale 21 kkmem-d17-18-kk-e21 2600 exit=0 duration=1241s waited=7s host=beelink2 timed_out=0 watchdog=0 load=30.62 preview=none class=normal cpu_s=4372.8 node=v24.22.1 via node rebuild=none cpu_pressure=52.53 starved=0 cgroup=/beelinkgate.slice/beelinkgate-normal.slice/beelink-gate-beelink2-32a33aa76554a678836fc9304dc87bd0.service sparse=none checkout=warm workers=1 reaped=0 bundle=none host_cpu=52.53 gate_id=beelink2-32a33aa76554a678836fc9304dc87bd0
+beelink-gate timing: {"admission_wait": {"active_stage": null, "began_at": "2026-10-27T08:11:09.553304+00:00", "boundary": "lock_slot_admitted", "class": "normal", "clock_scope": "one native placement CLOCK_MONOTONIC; UTC is selection context only", "coverage": "complete", "early_remote_s": 0.866416, "exit": 0, "gate_id": "beelink2-32a33aa76554a678836fc9304dc87bd0", "host": "beelink2", "legacy_local_window_s": 1.233773, "observed_s": 2.100189, "outcome": "admitted", "placed_wait_s": 6, "reason": "", "remote_start_to_lock_slot_admitted_s": 2.100189, "repo": "github.com/tangle-discovery/magnetar-rust", "scope": "elapsed sequential stages include checks/probe and instrumentation overhead; not exclusive causal CPU attribution; carried launcher wait is unattributed", "sha": "af70755a706c68b0f46d124312b4cc1128d436c3", "source": "native_admission_monotonic", "stages_s": {"capacity_lock": 0.059164, "capacity_writer": 0.0, "checkout_lock": 0.0, "checks": 2.041025, "fifo": 0.0, "host_psi": 0.0, "host_slot": 0.0, "unknown": 0.0}, "tainted": false, "terminal_outcome": "admitted", "terminal_reason": "", "unknown_tail": false, "updated_at": "2026-10-27T08:31:52.345902+00:00"}, "cache_lock_wait_ms": {"cleanup": 0, "precheck": 0}, "cache_prune_work_ms": {"cleanup": 0, "precheck": 0}, "cache_size_scans": {"cleanup": 0, "precheck": 0}, "canonical_typecheck_s": null, "capacity_claim_wait_ms": 140, "cleanup_s": 3, "command_s": 1233, "fetch_s": 1, "install_s": 0, "pre_command_s": 5, "prerequisite_build_s": null, "tests_s": null, "turbo_cache": {"location_source": "gate_environment", "requested_dir": "/home/drew/.cache/beelink-gate/github.com/tangle-discovery/magnetar-rust/.git/beelink-gate-turbo/v24.22.1", "runs": [], "source": "turbo_run_summary", "unreadable": 0}, "typecheck_s": null}
+beelink-gate: 1793088651-c3fb795c761e exited 0 on beelink2 (gate beelink2-32a33aa76554a678836fc9304dc87bd0); its build output stays there

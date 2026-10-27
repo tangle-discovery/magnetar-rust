@@ -28,6 +28,39 @@ equals the achieved total; if < 120, say so there and here.
 | 16 | Fiat–Shamir (QROM) multiplier | — | ≤ N_ch draws | — | multiplier ≤ N_ch ≤ 3μ0+128+S(R+1) = 225 at n=17 | pcs-design §4 (count below) |
 
 
+## Dated note — witness-diet DIET#1 (s13, 2026-10-26): select-equality rows, m and ℓ shrink
+
+DIET#1 removed the five one-hot select-product witness families (OFFP 2048,
+SELT 1024, LDSELPT 512, LDPT 448, TAPEP 64; 4,096 bits/row) from the
+committed G. The R1CS reshapes them as select-equality rows
+(sel·(x⊕anchor)=0 plus the (1⊕Σsel)·anchor=0 zero case); the s1/s2 matrices
+change (machine_constraint_hash moves — vk moves by design), but the row
+STRUCTURE of the ledger is unchanged and every geometry-dependent price
+moves DOWN:
+
+- Rows 1–3 (VS): m = 2·2^12 = 8,192 → 2·2^11 = 4,096 (z width halves,
+  w_vars 8,192 → 4,096; q unchanged). Rounds 33 → 32 (outer), 13 → 12
+  (inner); errors 3·33/2^128 → 3·32/2^128 and 2·13/2^128 → 2·12/2^128.
+- Rows 12–13 (mosaic batch, ring switch): ℓ = log_t+14 → log_t+13 (e20:
+  34 → 33); ℓ′ = ℓ−8 follows.
+- Row 14: μ0 from params_for_log_len(ℓ−8) one step smaller; S, rate
+  unchanged.
+- Row 15: same S/rate unique-decoding bound; the derived N_LVL per proof
+  recomputes from the smaller table (equal or fewer partial levels).
+- Row 16: N_ch ≤ 3μ0+128+S(R+1) shrinks with μ0.
+- Rows 4–11 (all memory arguments): UNTOUCHED — aux geometry, instance
+  counts, rounds, degrees identical.
+
+Same-language argument (why the reshape is not a new reduction): each
+family's selector is one-hot-or-zero on the enforced domain (OPOH eq4,
+LDSEL eq3, LDKOH eq3, OH32 eq5 + OFFLO gate, TAPEOH eq4 + emit3 gate,
+SELS = products/lines of the Shout-bound one-hot class lanes and OPOH);
+on that domain sel·(x⊕a)=0 ∧ (1⊕Σsel)·a=0 forces a = Σ sel·x exactly, and
+off the domain the new form accepts a SUBSET (multi-hot selectors with
+unequal sources become unsatisfiable). Committed values are unchanged
+bit-for-bit on every surviving column (pinned by the marith gate suite);
+only the four anchors' constraint plumbing changed.
+
 Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
 - Rows 4–6 counts are exact for the wired instances (regs a=5/d=1/p=2; RAM
   a=24/d=4/p=1; tape a_t=17/d=2) at n=20: I2/I3/I1 each a+n rounds; the value
@@ -70,6 +103,80 @@ Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
   bit-flip tamper rejection on every aux vector.
 
 Total ε_stat = Σ rows 1–13. Overall = ε_stat + ε_PCS (rows 14–15) + FS loss.
+
+## Dated note — witness-diet DIET#2 (s13-gen2, 2026-10-27): ROM pre-decode, the instruction one-hots leave the witness
+
+DIET#2 moves the four instruction-derived one-hot decodes (OPOH/CONDOH/
+SUBOH/LDKOH + their eq-decode trees, 120 witness bits/row) out of the
+committed G and into the PUBLIC ROM row: the serialized row widens
+178+2a → 214+2a with four pre-decoded one-hot fields (opoh 16 ungated
+eq4; condoh 8 = class[BRANCH]·eq3; suboh 4 = class[JALR]·eq2; ldkoh 8 =
+class[LOAD]·eq3 — exact functions of the serialized row bits, gated by
+the row's own class lanes), Shout-authenticated against cm_rom. This is
+the paper's own layout (§5.4 l.1564-1567). Content 7,064 → 6,944
+bits/row-equiv; w_vars STAYS 4,096, ℓ STAYS log_t+13.
+
+- Rows 1–3 (VS): m unchanged (w_vars unchanged); rounds/errors as before.
+- Rows 12–14, 16: ℓ, μ0, S unchanged. Row 15 unchanged.
+- Rows 4–11: UNTOUCHED except row 11 (BinaryShout): the authenticated
+  table widens by 36 bits/row — SAME rounds (the (d+1)·(a+n) point
+  instances and degree are width-independent), same error bound
+  5·36·5/|K|; the ROM opening (row-15-adjacent digest equations) rides
+  the same unique-decoding radius. Net: row 11 numerically IDENTICAL.
+- Net R1CS rows: s1 −120 rows (the four tree families: 16·4 + 8·3 + 4·2
+  + 8·3 = 120); s2 unchanged. No ledger row is driven by the row count.
+
+Soundness direction: the moved bits were DETERMINED witnesses (each tree
+node the C-side of its product row) whose values are pure functions of
+PUBLIC ROM constants; they are now public BY CONSTRUCTION (the
+preprocess table carries them; the verifier's own Shout instance
+authenticates them). No accepting set changes on any surviving column —
+this is not a new reduction, it is the REMOVAL of witness columns whose
+values the ROM already determined publicly.
+
+SCOPE NOTE (the fresh-call item): the standing DIET#1 ruling freezes the
+vk beyond machine_constraint_hash. DIET#2 moves cm_rom (the committed
+table widens) and cols_rom (178+2a → 214+2a) in the vk. Rows are all
+FLAT/DOWN, but the LANDING needs a fresh root sign-off on those two vk
+fields; this note documents the soundness content of that request.
+
+## Dated note — witness-diet DIET#1b (s13-gen2, 2026-10-27): small product temps die, every ledger row FLAT
+
+DIET#1b removes the seven small select-product witness blocks (T1/T2/D1
+192, TAKP 8, RSELT 64, WDEL 32, WEFFP 3 = 299 bits/row; net −298 after the
++1 RSELG gate bit) from the committed G, under the standing DIET#1 ruling
+(review/witness-diet-diet1-signoff.md; machine_constraint_hash moves, all
+else byte-identical). This is a CONTENT rung: committed cube content
+7,362 → 7,064 bits/row-equiv, w_vars STAYS 4,096 and mosaic ℓ STAYS
+log_t+13 (ℓ falls only below the 4,096 content boundary, which this rung
+does not cross).
+
+- Rows 1–3 (VS): m = 2·2^11 = 4,096 UNCHANGED (w_vars unchanged); rounds
+  32/12 and errors exactly as after DIET#1.
+- Rows 12–13: ℓ = log_t+13 UNCHANGED; ℓ′ = ℓ−8 follows.
+- Rows 14–16: μ0, S, rate UNCHANGED (params_for_log_len(ℓ−8) same step).
+- Rows 4–11 (memory arguments): UNTOUCHED — aux geometry identical.
+- Net R1CS rows: s1 −(a_rom+4) −... = −5 at a_rom=6 (state.out_pc folded
+  into two packed s2 rows; takp/weffp/sel.pass replaced by select-equality
+  pairs); s2 flat. NO ledger row is driven by the R1CS row count (only by
+  w_vars, ℓ, aux geometry), so the table above is unchanged.
+
+Same-language argument (stronger than DIET#1's): for bmux (T1/T2), amux
+(D1), wdel (WDEL) and taken/weff (TAKP/WEFFP), the removed product columns
+were DETERMINED by their rows (C-sides), and each selector is a BIT (a
+linear form evaluating to 0 or 1: s_imm, class[AUIPC], TAKB, or the
+disjoint-arm selectors {CONDOH[0..6), class[ALU]} and {EOH[k1], EOH[k2]});
+on a bit-valued selector the two-arm select-equality pair
+(s·(anchor⊕x₁)=0, (1⊕s)·(anchor⊕x₂)=0) is IDENTICALLY equivalent to the
+old product+linear form on the surviving columns — the accepting
+projections agree everywhere, not just on the one-hot domain. For the RSEL
+arm (outmux source 11 = RSELB ? shift_out : rs1v, a data mux under the
+SELS[11] outer select), the conjunction SELS[11]·RSELB is pinned by ONE
+new product row onto the new bit RSELG, and the guarded pair (RSELG →
+OUT = shift_out; SELS[11]⊕RSELG → OUT = rs1v) is vacuous wherever
+SELS[11] = 0 (RSELG = 0 forced), exactly matching the old seleq[11] row's
+guard; op = PASS can occur on non-ALU rows in the ROM, so the sel.imm and
+taken.alu arms case-split on class[ALU] rather than on OPOH[PASS].
 
 ## Honest total as of h+7 (core lead, from the table above)
 
@@ -794,3 +901,47 @@ prove-time commitment roots and proof bytes (fresh byteid baseline
 recorded with this landing). What must NOT move: vk bytes (cm_ROM/
 cm_RAM0 preprocess commitments stay Lagrange-basis) and the public json —
 both asserted byte-identical across the landing battery.
+
+## RS-0 RECOMPUTE (round-slim s19, 2026-10-27): per-round degree schedules — tape row 3,111 -> 1,652 units, Shout row 900 -> 430; every affected row moves DOWN
+
+Dated note per the ledger rule (rows monotone DOWN; no row moves up; the
+D6 recompute paragraphs above stand as history where superseded).
+
+The compact sum-check engine and its verifiers now use the TRUE per-round
+degree d_r = max over products of #{factors whose pos covers cube variable
+r} instead of the uniform rounds x max-deg product: the prover emits d_r+1
+coefficients per round (the coefficients above d_r were exactly zero), the
+verifier enforces the same schedule derived from public structure
+(FacKind::Base/Derived pos, PubTab positions for Public, the ROM cube
+prefix for Rom; sc_round_degs), and the knowledge error of every
+compact-engine row is now quoted as Sum_r d_r/|K| — the paper's Lemma-2
+per-round accounting — which is at most the old term termwise. Byte
+effects: proofs only (tighter round messages; ~2% smaller at e16/e18);
+vk and public byte-identical (battery-classified; fresh baseline
+benches/byteid/baseline-rs0.sha).
+
+- TwistTape row: 3,111 -> 1,652 units of 2^-256 at the worst envelope
+  (lt=20, lq=20, tape_alloc=7), pinned in-tree by
+  tape_round_degree_schedules_pinned: per-SC Sum d_r in wire order
+  [S1v 50, S1c 95, S1t 76, S2n 531, S3n 603, S4b 63, S4c 104, S6' 78,
+  S7 52] replacing [75, 120, 96, 1081, 1300, 87, 132, 116, 104]. The two
+  structural rows: S2n 47 rounds x deg 23 -> Sum d_r 531 (d = 2 on the
+  q-rounds — the largest-support rounds — 21 on j/u, 2 on l); S3n 50 x 26
+  -> 603 (d = 3 on q, 2 on b, 23 on j/u, 2 on l).
+- Shout row: 900 -> 430 units at the same envelope (H1 105 unchanged,
+  H2 105 -> 70, H3 72 -> 48, H4 105 unchanged, H5 84 -> 56, H6 69 -> 46;
+  H1/H4 carry eq over the full cube + OHF^2/OHF-value products, d_r = 3;
+  the encoding stages are degree-2 per round).
+- FLIP field total: 8,877 -> 6,948 units of 2^-256 (still ~2^-243.4 at
+  the F256 scale) — NEGLIGIBLE, dominated by the binding terms exactly as
+  before. Rows 1-3 (VS), the twist I/oh/ne/bb bespoke walks (already
+  per-phase degrees), Router/State, and rows 12-16 are UNCHANGED.
+- Measured landing (fib e16/e18 interleaved paired-CPU A/B N=3, gates
+  beelink2-feef1c2f45b7abdffb5f1b1c446ef6ed battery + rs0-ab 16/3 +
+  rs0-ab 18/3): whole-prove CPU pairs e16 [1.071, 0.996, 0.983] /
+  e18 [0.970, 0.998, 1.020] (neutral-to-positive, host floor +-4%);
+  proof bytes -14,560 B (-1.97%) at e16 and -15,584 B (-1.99%) at e18;
+  RSS flat; verify flat; vk identical; cross-version rejection holds
+  (uniform-era proofs fail the per-round length check, DegreeTooHigh
+  class). Stage-local walls (e16 run-1): tp:S2 3.4x, tp:S3 1.6x,
+  tp:S4 1.6x, tp:S6 1.9x faster.

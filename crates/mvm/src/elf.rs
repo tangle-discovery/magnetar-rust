@@ -94,7 +94,9 @@ impl Program {
     /// Is `pc` inside some X segment range (any byte of the range, alignment
     /// and span not considered)?
     pub fn in_xseg(&self, pc: u32) -> bool {
-        self.xsegs.iter().any(|&(b, l)| pc >= b && pc < b.wrapping_add(l))
+        self.xsegs
+            .iter()
+            .any(|&(b, l)| pc >= b && pc < b.wrapping_add(l))
     }
 
     /// Does the byte range `[addr, addr+width)` intersect any X range?
@@ -148,7 +150,10 @@ impl core::fmt::Display for ElfError {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         use ElfError::*;
         match *self {
-            TooShort => write!(f, "ELF rejected: file shorter than the 64-byte ELF64 header"),
+            TooShort => write!(
+                f,
+                "ELF rejected: file shorter than the 64-byte ELF64 header"
+            ),
             BadMagic => write!(f, "ELF rejected: bad magic (not \\x7fELF)"),
             NotElf64 => write!(f, "ELF rejected: EI_CLASS != ELFCLASS64"),
             NotLittleEndian => write!(f, "ELF rejected: EI_DATA != ELFDATA2LSB (big-endian)"),
@@ -156,25 +161,43 @@ impl core::fmt::Display for ElfError {
             NotExec => write!(f, "ELF rejected: e_type != ET_EXEC"),
             BadMachine => write!(f, "ELF rejected: e_machine != 243 (RISC-V)"),
             BadVersion => write!(f, "ELF rejected: e_version != 1"),
-            FlagsNotZero => write!(f, "ELF rejected: e_flags != 0 (compressed/float ABIs forbidden)"),
+            FlagsNotZero => write!(
+                f,
+                "ELF rejected: e_flags != 0 (compressed/float ABIs forbidden)"
+            ),
             BadPhentsize => write!(f, "ELF rejected: e_phentsize != 56"),
             BadPhoff => write!(f, "ELF rejected: e_phoff/e_phnum out of file bounds"),
             EntryTooHigh => write!(f, "ELF rejected: e_entry >= 2^32"),
             UnknownSegmentType { p_type, index } => {
-                write!(f, "ELF rejected: phdr[{index}] p_type=0x{p_type:08x} is not PT_LOAD/PT_NULL")
+                write!(
+                    f,
+                    "ELF rejected: phdr[{index}] p_type=0x{p_type:08x} is not PT_LOAD/PT_NULL"
+                )
             }
             SegmentTooBig { index } => write!(f, "ELF rejected: phdr[{index}] p_memsz > 64 MiB"),
             SegmentTooLarge { index } => {
-                write!(f, "ELF rejected: phdr[{index}] p_vaddr+p_memsz exceeds 2^32")
+                write!(
+                    f,
+                    "ELF rejected: phdr[{index}] p_vaddr+p_memsz exceeds 2^32"
+                )
             }
             FileszMemsz { index } => write!(f, "ELF rejected: phdr[{index}] p_filesz > p_memsz"),
             FileTruncated { index } => {
-                write!(f, "ELF rejected: phdr[{index}] p_offset+p_filesz exceeds file length")
+                write!(
+                    f,
+                    "ELF rejected: phdr[{index}] p_offset+p_filesz exceeds file length"
+                )
             }
             BadAlign { index, align } => {
-                write!(f, "ELF rejected: phdr[{index}] p_align=0x{align:x} not 0 or power of two")
+                write!(
+                    f,
+                    "ELF rejected: phdr[{index}] p_align=0x{align:x} not 0 or power of two"
+                )
             }
-            Overlap { i, j } => write!(f, "ELF rejected: PT_LOAD[{i}] and PT_LOAD[{j}] vaddr ranges overlap"),
+            Overlap { i, j } => write!(
+                f,
+                "ELF rejected: PT_LOAD[{i}] and PT_LOAD[{j}] vaddr ranges overlap"
+            ),
         }
     }
 }
@@ -199,7 +222,9 @@ impl<'a> Reader<'a> {
     }
     fn u64at(&self, off: usize) -> Result<u64, ElfError> {
         let b = self.buf.get(off..off + 8).ok_or(ElfError::TooShort)?;
-        Ok(u64::from_le_bytes([b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]]))
+        Ok(u64::from_le_bytes([
+            b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7],
+        ]))
     }
 }
 
@@ -299,9 +324,18 @@ pub fn load(bytes: &[u8]) -> Result<Program, ElfError> {
             return Err(ElfError::FileTruncated { index: i });
         }
         if p_align != 0 && !p_align.is_power_of_two() {
-            return Err(ElfError::BadAlign { index: i, align: p_align });
+            return Err(ElfError::BadAlign {
+                index: i,
+                align: p_align,
+            });
         }
-        segs.push(Seg { vaddr: p_vaddr, filesz: p_filesz, memsz: p_memsz, offset: p_offset, flags: p_flags });
+        segs.push(Seg {
+            vaddr: p_vaddr,
+            filesz: p_filesz,
+            memsz: p_memsz,
+            offset: p_offset,
+            flags: p_flags,
+        });
     }
 
     // Pairwise non-overlap over the memsz ranges.
@@ -328,8 +362,7 @@ pub fn load(bytes: &[u8]) -> Result<Program, ElfError> {
         let base = s.vaddr as u32;
         let mut contents = vec![0u8; s.memsz as usize];
         let off = s.offset as usize;
-        contents[..s.filesz as usize]
-            .copy_from_slice(&bytes[off..off + s.filesz as usize]);
+        contents[..s.filesz as usize].copy_from_slice(&bytes[off..off + s.filesz as usize]);
         if s.flags & PF_X != 0 {
             prog.xsegs.push((base, s.memsz as u32));
             prog.ximgs.push((base, contents));
@@ -380,8 +413,12 @@ pub mod testutil {
         pub fn s_type(imm: i32, rs2: u8, rs1: u8, f3: u32, op: u32) -> u32 {
             debug_assert!((-2048..=2047).contains(&imm));
             let i = imm as u32;
-            ((i >> 5) << 25) | (reg(rs2) << 20) | (reg(rs1) << 15) | (f3 << 12)
-                | ((i & 0x1f) << 7) | op
+            ((i >> 5) << 25)
+                | (reg(rs2) << 20)
+                | (reg(rs1) << 15)
+                | (f3 << 12)
+                | ((i & 0x1f) << 7)
+                | op
         }
         pub fn b_type(imm: i32, rs2: u8, rs1: u8, f3: u32, op: u32) -> u32 {
             debug_assert!((-4096..=4094).contains(&imm) && imm % 2 == 0);
@@ -464,8 +501,10 @@ pub mod testutil {
     /// Same as [`build_test_elf`] but each segment may carry `p_memsz > len`
     /// (a BSS tail): pass `(vaddr, flags, bytes, memsz)`.
     pub fn build_test_elf_bss(entry: u32, segs: &[(u32, u32, Vec<u8>, u64)]) -> Vec<u8> {
-        let simple: Vec<(u32, u32, Vec<u8>)> =
-            segs.iter().map(|(v, f, b, _)| (*v, *f, b.clone())).collect();
+        let simple: Vec<(u32, u32, Vec<u8>)> = segs
+            .iter()
+            .map(|(v, f, b, _)| (*v, *f, b.clone()))
+            .collect();
         let mut out = build_test_elf(entry, &simple);
         for (i, (_, _, _, memsz)) in segs.iter().enumerate() {
             let p = 64 + 56 * i + 40;
@@ -535,7 +574,13 @@ mod tests {
         let elf = build_test_elf(0x1000, &[(0x1000, PF_X, code(&[0x13]))]);
         let mut bad = elf.clone();
         bad[64..68].copy_from_slice(&4u32.to_le_bytes()); // PT_NOTE
-        assert_eq!(load(&bad).unwrap_err(), ElfError::UnknownSegmentType { p_type: 4, index: 0 });
+        assert_eq!(
+            load(&bad).unwrap_err(),
+            ElfError::UnknownSegmentType {
+                p_type: 4,
+                index: 0
+            }
+        );
         // PT_NULL is fine.
         let mut null = elf;
         null[64..68].copy_from_slice(&PT_NULL.to_le_bytes());

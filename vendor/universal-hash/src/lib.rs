@@ -9,13 +9,14 @@
 #![warn(missing_docs, rust_2018_idioms, missing_debug_implementations)]
 
 pub use common::{
-    self, Block, Key, KeyInit, ParBlocks, Reset, array,
+    self, array,
     typenum::{self, consts},
+    Block, Key, KeyInit, ParBlocks, Reset,
 };
 
 use common::{
-    BlockSizeUser, ParBlocksSizeUser,
     array::{Array, ArraySize},
+    BlockSizeUser, ParBlocksSizeUser,
 };
 use core::slice;
 use ctutils::CtEq;

@@ -16,10 +16,7 @@ fn main() -> ExitCode {
     }
     let prog = std::fs::read(&args[1]).expect("read elf");
     let seed = mprove::audit::decode_hex64(&args[2]).expect("seed hex");
-    let cycles: u64 = args
-        .get(3)
-        .and_then(|s| s.parse().ok())
-        .unwrap_or(4096);
+    let cycles: u64 = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(4096);
     match run(&prog, seed, cycles) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
@@ -38,8 +35,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
     {
         let log_t = (records.len() as u64).next_power_of_two().trailing_zeros();
         let words = mprove::preprocess::ram0_word_list(&elf)?;
-        let mut cells: std::collections::HashMap<usize, u64> =
-            std::collections::HashMap::new();
+        let mut cells: std::collections::HashMap<usize, u64> = std::collections::HashMap::new();
         for (k, &wv) in words.iter().enumerate() {
             if wv != 0 {
                 cells.insert(k, wv);
@@ -49,9 +45,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
         let mut bad = 0;
         for (j, rec) in records.iter().enumerate() {
             let c = rec.row.class;
-            let read_cell = |cells: &std::collections::HashMap<usize, u64>,
-                             real: u64|
-             -> u64 {
+            let read_cell = |cells: &std::collections::HashMap<usize, u64>, real: u64| -> u64 {
                 let m = (real & !7) >> 3;
                 let m = (m as usize) & ((1usize << mprove::memwire::RAM_A) - 1);
                 cells.get(&m).copied().unwrap_or(0)
@@ -69,17 +63,23 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
                     let real = rec.ram_wa as u64;
                     let model_old = read_cell(&cells, real);
                     if model_old != rec.store_copy.0 {
-                        println!("RAMDIFF row {j} STORE real={real:#x} engine_old={:#x} model_old={:#x}", rec.store_copy.0, model_old);
+                        println!(
+                            "RAMDIFF row {j} STORE real={real:#x} engine_old={:#x} model_old={:#x}",
+                            rec.store_copy.0, model_old
+                        );
                         bad += 1;
                     }
                     if (model_old ^ rec.store_copy.1) != rec.ram_wv
                         && rec.store_copy.1 != rec.ram_wv ^ model_old
                     {
-                        println!("RAMDIFF row {j} STORE new: engine_wv={:#x} model_new={:#x}", rec.ram_wv, model_old ^ rec.store_copy.1);
+                        println!(
+                            "RAMDIFF row {j} STORE new: engine_wv={:#x} model_new={:#x}",
+                            rec.ram_wv,
+                            model_old ^ rec.store_copy.1
+                        );
                         bad += 1;
                     }
-                    let m = ((real & !7) >> 3) as usize
-                        & ((1usize << mprove::memwire::RAM_A) - 1);
+                    let m = ((real & !7) >> 3) as usize & ((1usize << mprove::memwire::RAM_A) - 1);
                     cells.insert(m, rec.ram_wv);
                 }
                 _ => {}
@@ -89,9 +89,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
             return Err(format!("{bad} RAM model/engine row mismatches"));
         }
     }
-    let dual = mprove::protocol3::build_dual_with_records(
-        &exp, &records, seed, 30,
-    )?;
+    let dual = mprove::protocol3::build_dual_with_records(&exp, &records, seed, 30)?;
     // marith z = w | 1 | x(256); x from the public input poly
     let bits = marith::layout::Layout::public_input_poly(&seed);
     let total = dual.layout.total_cols() as usize;
