@@ -540,7 +540,13 @@ impl EncodedMatrix {
     /// a FULL second rate-1/8 extension per column to harvest 149 rows;
     /// identical values by the same tree, pinned by
     /// `eval_positions_matches_eval_into` + `streaming_encode_matches_
-    /// materialized`). Threads own COLUMN ranges (deterministic scatter).
+    /// materialized`).
+    /// [commit-residue twist-eval] the Tensor basis (prove-time
+    /// commitments) takes `eval_positions_twisted` instead — the twisted
+    /// descent of the kernel-parity butterfly, no staging, no eval
+    /// scratch (pinned by `eval_positions_twisted_matches_eval_
+    /// positions`); the Lagrange basis (preprocess) keeps the K4 path.
+    /// Threads own COLUMN ranges (deterministic scatter).
     fn virtual_rows(&self, T: &[K], queries: &[usize]) -> Vec<Vec<K>> {
         let n_cols = 1usize << self.nu;
         let col_len = 1usize << self.mu;
@@ -588,46 +594,51 @@ impl EncodedMatrix {
                     if c0 >= c1 {
                         continue;
                     }
-                    handles.push(scope.spawn(move || {
-                        // [keccak-memory DIET#19] ONE pool per worker:
-                        // [col n | interp_buf n | scratch 10n]. The interp
-                        // phase borrows scratch[0..2n) as interp_scratch
-                        // (dead once interp returns); the eval phase uses
-                        // the FULL 10n scratch region and overwrites those
-                        // dead bytes — the phases never hold live values
-                        // simultaneously. Per-worker scratch drops from 14n
-                        // to 12n K (-0.6 GiB at 5 workers, e21/e22 shapes)
-                        // with identical values: interp_buf and the eval
-                        // input are the same bytes as before, and
-                        // eval_positions gets the same-length scratch
-                        // (only its dead-prefix contents differ, which it
-                        // never reads before writing).
-                        let mut pool = vec![K::ZERO; 12 * col_len];
-                        let mut qvals = vec![K::ZERO; qtgt.len()];
-                        for c in c0..c1 {
-                            let (col, rest) = pool.split_at_mut(col_len);
+                handles.push(scope.spawn(move || {
+                    // [keccak-memory DIET#19] ONE pool per worker:
+                    // Lagrange basis: [col n | interp_buf n | scratch 10n]
+                    // (the interp phase borrows scratch[0..2n) as interp
+                    // scratch — dead once interp returns; the eval phase
+                    // uses the full 10n scratch region).
+                    // [commit-residue twist-eval] Tensor basis: the twisted
+                    // pruned eval needs NO staging and NO eval scratch —
+                    // pool = [col n | work n] (2n per worker, was 12n;
+                    // -0.8 GiB at 5 workers on mu=19 shapes), values
+                    // identical (pinned by eval_positions_twisted_
+                    // matches_eval_positions through this wiring).
+                    let twisted = matches!(self.basis, PcsBasis::Tensor);
+                    let pool_k = if twisted { 2 * col_len } else { 12 * col_len };
+                    let mut pool = vec![K::ZERO; pool_k];
+                    let mut qvals = vec![K::ZERO; qtgt.len()];
+                    for c in c0..c1 {
+                        let (col, rest) = pool.split_at_mut(col_len);
+                        for (r, dst) in col.iter_mut().enumerate() {
+                            *dst = T[r * n_cols + c];
+                        }
+                        if twisted {
+                            let (work, _) = rest.split_at_mut(col_len);
+                            crate::rs::eval_positions_twisted(
+                                col, work, dom, qtgt, &mut qvals,
+                            );
+                        } else {
                             let (interp_buf, scratch) = rest.split_at_mut(col_len);
-                            for (r, dst) in col.iter_mut().enumerate() {
-                                *dst = T[r * n_cols + c];
-                            }
                             {
                                 let (interp_scratch, _) = scratch.split_at_mut(2 * col_len);
-                                match self.basis {
-                                    PcsBasis::Lagrange => {
-                                        crate::rs::interp_into(col, interp_buf, interp_scratch)
-                                    }
-                                    PcsBasis::Tensor => {
-                                        let (bt, _) = interp_scratch.split_at_mut(col_len / 2);
-                                        crate::rs::tensor_basis_into(col, interp_buf, bt);
-                                    }
-                                }
+                                crate::rs::interp_into(col, interp_buf, interp_scratch);
                             }
-                            crate::rs::eval_positions(interp_buf, dom, qtgt, &mut qvals, scratch);
-                            for (tq, &qi) in qidx.iter().enumerate() {
-                                slot.push((tq, c, qvals[qi]));
-                            }
+                            crate::rs::eval_positions(
+                                interp_buf,
+                                dom,
+                                qtgt,
+                                &mut qvals,
+                                scratch,
+                            );
                         }
-                    }));
+                        for (tq, &qi) in qidx.iter().enumerate() {
+                            slot.push((tq, c, qvals[qi]));
+                        }
+                    }
+                }));
                 }
                 for h in handles {
                     h.join().expect("virtual row worker panicked");
