@@ -21,6 +21,9 @@ echo "== build HEAD (isolated target dir)"
 echo "== build BASE $BASE_REF (isolated target dir + worktree)"
 BASE_SHA=$(git -C "$ROOT" rev-parse --verify "$BASE_REF^{commit}" 2>/dev/null) || { echo "RS3-SB FAIL base ref" >&2; exit 1; }
 git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/sb-base-fetch.log" 2>&1 || { echo "RS3-SB FAIL base worktree" >&2; exit 1; }
+# identical HARNESS code both sides: cherry-pick the shout-only knob onto
+# the base worktree (metrics-harness-only commit; no protocol change)
+git -C "$W/base" -c user.email=sb@local -c user.name=sb cherry-pick -n "$1" >>"$LOGS/sb-base-fetch.log" 2>&1 || { echo "RS3-SB FAIL base harness cherry-pick" >&2; exit 1; }
 ( cd "$W/base" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$W/base-target" \
     cargo build --release --offline --locked --bin magnetar-stage-bench >"$LOGS/sb-base-build.log" 2>&1 ) \
     || { echo "RS3-SB FAIL base build" >&2; exit 1; }
