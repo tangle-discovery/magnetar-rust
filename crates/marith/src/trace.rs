@@ -447,9 +447,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
 
         // taken
         let cond_flags = [eq12, 1 ^ eq12, lt, 1 ^ lt, ltu, 1 ^ ltu];
-        // PASS rows carry TAKP[6]=1 (s1 sel.pass), so taken.bind forces their
-        // TAKEN flag to 1; harmless: TAKB masks taken by BRANCH|JAL|ECALL
-        // classes only. (fresh-ELF battery: rd=0 register shifts, FENCE.)
+        // PASS rows carry taken.alu's T = OPOH[PASS] = 1, so their TAKEN
+        // flag is 1; harmless: TAKB masks taken by BRANCH|JAL|ECALL classes
+        // only. (fresh-ELF battery: rd=0 register shifts, FENCE.)
+        // [DIET#1b] the old TAKP[6] product temp is gone.
         let psp_row = cb(class::ALU) & opoh(op::PASS);
         let taken = if c == class::BRANCH {
             cond_flags[(row.cond as usize).min(5)]
@@ -467,7 +468,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         );
 
         let takb = taken & (cb(class::BRANCH) | cb(class::JAL) | cb(class::ECALL));
-        let wdel = if takb != 0 { (row.npc_t ^ row.npc_nt) as u64 } else { 0 };
         let dtgt1 = ((rec.micro_pc as u64) + 1) & ((1u64 << a) - 1);
         let dtgt2 = if c == class::JALR && row.jalr_sub != 0 as u8 {
             records.get(cycle + 1).map(|nx| nx.micro_pc as u64).unwrap_or(0)
@@ -521,9 +521,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         put(&mut r, cols.a(alu_bits::A, 0) as u64, a_op, 64);
         put(&mut r, cols.a(alu_bits::B, 0) as u64, b_op, 64);
         put(&mut r, cols.a(alu_bits::RAW, 0) as u64, raw, 64);
-        put(&mut r, cols.a(alu_bits::T1, 0) as u64, s_imm.wrapping_mul(imm), 64);
-        put(&mut r, cols.a(alu_bits::T2, 0) as u64, s_imm.wrapping_mul(rs2v), 64);
-        put(&mut r, cols.a(alu_bits::D1, 0) as u64, cb(class::AUIPC).wrapping_mul(rs1v ^ row.pc as u64), 64);
+        // [witness-diet DIET#1b] T1/T2/D1 product temps are gone (s2
+        // bmux.seleq/bmux.seleq0/amux.seleq/amux.seleq0 bind RAW and A by
+        // select-equality on the s_imm / class[AUIPC] arms).
         r[cols.a(alu_bits::CIN, 0) as usize] = cin as u8;
         {
             let mut cv = 0u64;
@@ -650,19 +650,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             put(&mut r, cols.a(alu_bits::SELS, 0) as u64, v, 16);
         }
         put(&mut r, cols.a(alu_bits::OUT, 0) as u64, out, 64);
-        {
-            let mut v = 0u64;
-            for k in 0..6 {
-                let condoh_k = (c == class::BRANCH && row.cond as usize == k) as u64;
-                v |= (condoh_k * cond_flags[k]) << k;
-            }
-            // bit 6 is the PASS select temp (s1 sel.pass: TAKP[6] =
-            // ALU·OPOH[PASS]) — fresh-ELF battery: rd=0 register shifts and
-            // FENCE emit PASS rows and the witness never set this bit.
-            v |= psp << 6;
-            v |= cb(class::JAL) << 7;
-            put(&mut r, cols.a(alu_bits::TAKP, 0) as u64, v, 8);
-        }
+        // [witness-diet DIET#1b] TAKP is gone: flags.TAKEN is bound by s1
+        // taken.eq/taken.alu/taken.zero select-equality (the PASS arm is
+        // class[ALU]·OPOH[PASS], folded into taken.alu).
         r[cols.a(alu_bits::TAKJ, 0) as usize] =
             (cb(class::JALR) * (((row.jalr_sub as u64) >= 1) as u64)) as u8;
         r[cols.a(alu_bits::TAKB, 0) as usize] = takb as u8;
@@ -676,7 +666,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                     if k == j { rselb as u8 } else { 0 };
             }
         }
-        put(&mut r, cols.a(alu_bits::RSELT, 0) as u64, rselt, 64);
+        // [DIET#1b] RSELT is gone; the guarded arm bit RSELG = SELS[11]·RSELB
+        // carries the outer select for s2 outmux.rsel1/rsel0.
+        r[cols.a(alu_bits::RSELG, 0) as usize] =
+            ((c == class::RSEL) as u64 & rselb) as u8;
         r[cols.a(alu_bits::JSEL, 0) as usize] = jsel as u8;
         r[cols.a(alu_bits::JSELA, 0) as usize] = jsela as u8;
         put(&mut r, cols.a(alu_bits::JPC, 0) as u64, jpc, 32);
@@ -709,7 +702,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             }
             put(&mut r, cols.a(alu_bits::RCARRY, 0) as u64, v, 32);
         }
-        put(&mut r, cols.a(alu_bits::WDEL, 0) as u64, wdel, 32);
+        // [DIET#1b] WDEL is gone (s2 pc.wdel/pc.wdel0 bind state_out.pc by
+        // TAKB select-equality; the trace's state_out write below already
+        // carries the same npc delta).
         {
             // KINDZ: 57 leaves ¬rs1v_{7+i}, i=0..56; root = node 55.
             let leaves: Vec<u8> = (7..64).map(|i| (1 ^ ((rs1v >> i) & 1)) as u8).collect();
@@ -772,13 +767,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                     r4[k] & (emit3 != 0) as u8;
             }
         }
-        {
-            let cec = cb(class::ECALL);
-            r[cols.a(alu_bits::WEFFP, 0) as usize] = (cec & eoh[1]) as u8;
-            r[cols.a(alu_bits::WEFFP, 0) as usize + 1] = (cec & eoh[2]) as u8;
-            r[cols.a(alu_bits::WEFFP, 0) as usize + 2] = 0;
-        }
-        // [witness-diet DIET#1] TAPEP products are gone (s1 tape.byte/
+        // [DIET#1b] WEFFP is gone: flags.WEFF is bound by s1
+        // weff.k1/k2/zero select-equality; the flags row below carries the
+        // same value. TAPEP products are gone too (DIET#1: s1 tape.byte/
         // tape.zero bind TAPE.BYTES by mask select-equality).
 
         // flags
