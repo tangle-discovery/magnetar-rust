@@ -3,7 +3,7 @@ fn main(){
     println!("a_rom,logT,log_output_padded,mosaic_log_bits,G_params_log,dims,queries_total,row_K_elements,merkle_parent_hashes,tensor_factor_steps,proof_ligerito_bytes");
     for a in [6,15] {
         for lt in 3..=24 {
-            for lo in [0,13,16,20] {
+            for lo in [0,3,13,16,20] {
                 let extra=mprove::c3::stage_extra_lens(lt,lo,a);
                 let (_,_,l)=mprove::pcs::mosaic_layout_for(a,lt,&extra).unwrap();
                 let p=mpcs::params::params_for_log_len((l-7) as u32);
@@ -19,7 +19,7 @@ fn main(){
             }
         }
     }
-    println!("GEOMETRY_PASS supported_logT=3..24 a_rom=6,15 output_logs=0,13,16,20 count=176");
+    println!("GEOMETRY_PASS supported_logT=3..24 a_rom=6,15 output_logs=0,3,13,16,20 count=220");
     for a in [6,15] {for lt in [3,20] {
         let (d,_,w)=mprove::protocol3::build_dual_relation(a,lt).unwrap();
         let mut nnz=0;
