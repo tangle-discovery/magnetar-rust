@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "61d2074f4efc17b6b190c1bf6d0526405e1095b8ba74e49f4d756e5a7e94c88a",
+    "--cycles",
+    "4096"
+  ],
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "wall_s": 0.003737211227416992,
+  "cpu_user_s": 0.0,
+  "cpu_system_s": 0.0030919999999999997,
+  "children_cumulative_maxrss_kib": 20352,
+  "exit": 0
+}

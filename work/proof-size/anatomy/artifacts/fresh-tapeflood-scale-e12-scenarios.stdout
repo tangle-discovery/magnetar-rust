@@ -1,0 +1,7 @@
+{
+  "accepted": 1,
+  "exact_slice_roundtrip": true,
+  "proof_sha256": "ebfd4e094c3c636b57e061291ad98aa1381b27f202d49e28e3132d2ddb06efb3",
+  "rejected": 1712,
+  "result": "ANATOMY_SCENARIOS_PASS"
+}

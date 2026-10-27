@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "/home/agent/repo/scripts/proof-anatomy.py",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/proof.bin",
+    "--vk",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/vk.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/public.json",
+    "--ranges"
+  ],
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "wall_s": 0.05026555061340332,
+  "cpu_user_s": 0.033647000000000205,
+  "cpu_system_s": 0.015833999999999904,
+  "children_cumulative_maxrss_kib": 492384,
+  "exit": 0
+}

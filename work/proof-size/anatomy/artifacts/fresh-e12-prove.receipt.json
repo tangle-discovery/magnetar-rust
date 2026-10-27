@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "--input",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/proof.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/public.json"
+  ],
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "wall_s": 6.448807954788208,
+  "cpu_user_s": 14.337357,
+  "cpu_system_s": 2.645108,
+  "children_cumulative_maxrss_kib": 492384,
+  "exit": 0
+}

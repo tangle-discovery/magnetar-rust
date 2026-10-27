@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/guests/scale/bin/tapeflood-scale.e12.elf",
+    "--input",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-tapeflood-scale-e12/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-tapeflood-scale-e12/proof.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-tapeflood-scale-e12/public.json"
+  ],
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "wall_s": 15.61630892753601,
+  "cpu_user_s": 28.773173,
+  "cpu_system_s": 2.704617,
+  "children_cumulative_maxrss_kib": 505216,
+  "exit": 0
+}

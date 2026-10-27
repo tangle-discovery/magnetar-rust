@@ -1,0 +1,72 @@
+[
+  {
+    "path": "benches/scale/diet6-rebase/README.txt",
+    "bytes": 307,
+    "sha256": "1a28134c9cf0f443b80fe7f5b701438b5df8f6c6a94a4d39e3a7541cb929ca78",
+    "git_blob": "445444f6898ce414a659a150881f92472e3dc820",
+    "last_commit": "ea6df6cd38529ee600816bd7b89933245eb8b2dc"
+  },
+  {
+    "path": "benches/scale/diet6-rebase/summary.csv",
+    "bytes": 338,
+    "sha256": "53a8fe67b849dff375706beb757925a128bfc88681d766c31df8558f574fbc37",
+    "git_blob": "54e4348f234372ac2bd0b1b9446210da6f8b4681",
+    "last_commit": "55d83bd59c13de49f7195eb1de091c443769c98c"
+  },
+  {
+    "path": "benches/scale/diet6-rebase/logs/fibonacci-scale.20.prove.log",
+    "bytes": 8136,
+    "sha256": "797cf962d74c4289fe01aae309763be73678b99badeffcce3d4bd4dcd70a462b",
+    "git_blob": "cdbe7c4052f3e01e6fd5c6e0daa8e9db5521b582",
+    "last_commit": "55d83bd59c13de49f7195eb1de091c443769c98c"
+  },
+  {
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/proof.bin",
+    "bytes": 956804,
+    "sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a",
+    "git_blob": "2007e52a1e9d4601829568d4a64326ac3ccffbda",
+    "last_commit": "55d83bd59c13de49f7195eb1de091c443769c98c"
+  },
+  {
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/seed.bin",
+    "bytes": 32,
+    "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+    "git_blob": "641f3c89b82569765626e86bbdd1ada0fca22dcb",
+    "last_commit": "ea6df6cd38529ee600816bd7b89933245eb8b2dc"
+  },
+  {
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/public.json",
+    "bytes": 187,
+    "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+    "git_blob": "5f9033882edd917bb6d5b791fdc7ec97712dccda",
+    "last_commit": "55d83bd59c13de49f7195eb1de091c443769c98c"
+  },
+  {
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/vk.bin",
+    "bytes": 155,
+    "sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+    "git_blob": "8bd77a83bab27b95fcfa83b5a2ae49a69cb10ac6",
+    "last_commit": "ea6df6cd38529ee600816bd7b89933245eb8b2dc"
+  },
+  {
+    "path": "guests/scale/bin/fibonacci-scale.e20.elf",
+    "bytes": 4228,
+    "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+    "git_blob": "331dab2cab01709733057e76cbd78a72f36f4599",
+    "last_commit": "f0fa07de117bf06f17f4f5db56b270903b585d3b"
+  },
+  {
+    "path": "benches/v6/run/fibonacci-scale.e20/proof.bin",
+    "bytes": 956804,
+    "sha256": "cb761f3639a0b88abce3b84133e006c76bab51429deb6b0a5029ead1ee5df95c",
+    "git_blob": "ffa8874a14b2206fd998edc184075e43523cdf64",
+    "last_commit": "cb5cca07b2fdebcdc13854ce5c2a5d2ccc52426c"
+  },
+  {
+    "path": "benches/v6/run/memrotate-scale.e20/proof.bin",
+    "bytes": 956804,
+    "sha256": "d464ba6e1add5ef5cdb4fdaf965538821617f9c6f66479e0cfcbee898791c239",
+    "git_blob": "f9adeab4aad68b899f508f7487f84231a6b41a80",
+    "last_commit": "cb5cca07b2fdebcdc13854ce5c2a5d2ccc52426c"
+  }
+]

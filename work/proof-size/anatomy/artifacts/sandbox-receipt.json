@@ -1,0 +1,13 @@
+{
+  "id": "sandbox-b61c4add34ff",
+  "filesystemIncarnationId": "ef4f548d-a795-4f4a-8dd8-1f40204df864",
+  "filesystemIncarnationProvenance": "fresh",
+  "filesystemIncarnationReadiness": "ready",
+  "status": "running",
+  "createdAt": "2026-10-27T21:42:50.988Z",
+  "resources": {
+    "cpuCores": 8,
+    "memoryMB": 16384,
+    "diskGB": 100
+  }
+}

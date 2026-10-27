@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "/home/agent/repo/scripts/proof-anatomy.py",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-tapeflood-scale-e12/proof.bin",
+    "--vk",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-tapeflood-scale-e12/vk.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-tapeflood-scale-e12/public.json",
+    "--ranges"
+  ],
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "wall_s": 0.0533750057220459,
+  "cpu_user_s": 0.03491999999999962,
+  "cpu_system_s": 0.014965999999999813,
+  "children_cumulative_maxrss_kib": 505216,
+  "exit": 0
+}

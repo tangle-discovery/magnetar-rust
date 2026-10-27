@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/scale/bin/tapeflood-scale.e12.elf",
+    "7c3ad38efd2e4d133532879d8f095ba7dd940288911d8ed8eea9c4d8a7ca5cc8",
+    "--cycles",
+    "4096"
+  ],
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "wall_s": 0.008606672286987305,
+  "cpu_user_s": 0.0009989999999999999,
+  "cpu_system_s": 0.0019979999999999998,
+  "children_cumulative_maxrss_kib": 26268,
+  "exit": 0
+}

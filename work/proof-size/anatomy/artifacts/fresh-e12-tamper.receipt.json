@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/tampered.bin",
+    "--public",
+    "/home/agent/repo/work/proof-size/anatomy/artifacts/fresh-e12/public.json"
+  ],
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "wall_s": 0.06608772277832031,
+  "cpu_user_s": 0.04928600000000216,
+  "cpu_system_s": 0.016094000000000275,
+  "children_cumulative_maxrss_kib": 1084804,
+  "exit": 1
+}

@@ -1,0 +1,51 @@
+{
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "workload": "fibonacci-scale",
+  "cycles_flag": 4096,
+  "seed_hex": "61d2074f4efc17b6b190c1bf6d0526405e1095b8ba74e49f4d756e5a7e94c88a",
+  "seed_sha256": "4a860dc3fc3453226a134a74c3e48b255ec2f5d406de62d8f4d1eb954d55bf08",
+  "elf_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+  "binaries": {
+    "magnetar-prove": "766ee9c3a9b2c34f965716c154567df003ed9a41908ac555874d318cdd68591f",
+    "magnetar-verify": "61011dd3a639a97ecdee550f42f12234514b3bf7e7ee5a63811b9b24ada3fbb8",
+    "magnetar-preprocess": "dd804d22d619baef063f60d954c73bb8ac996fc9f27b598149eb8d30e8906a1e",
+    "rvrun": "bfeca5fb535f3175bcc60f808c3b9ec3bd40e3876716af9e79cac0995152dbf4"
+  },
+  "hardware_cpu": "model name\t: AMD EPYC-Genoa Processor",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cgroup": {
+    "memory.max": "17179869184",
+    "cpu.max": "800000 100000",
+    "cpuset.cpus.effective": "0-11"
+  },
+  "security_parameters": {
+    "queries": 149,
+    "rate": 0.125
+  },
+  "composed_security": "UNKNOWN; independent PCS audit pending",
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "proof_sha256": "46f3754b18f3b10f7406ae9fee3789bbfbc65f25c26df134b68cd8edabc93d53",
+  "proof_bytes": 661912,
+  "public_sha256": "2ecab8a19a0223386c4578433e784277f0e6a558a74259036df5fefcb22c3830",
+  "vk_sha256": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+  "result": "HONEST_ACCEPTED_OUTPUT_MATCHED_STRUCTURAL_SCENARIOS_PASS"
+}

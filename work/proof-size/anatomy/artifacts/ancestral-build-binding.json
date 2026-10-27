@@ -1,0 +1,25 @@
+{
+  "reported_source": "8c23ae4c71cc275f7bd0620b6081d53868bf5dd5",
+  "source_provenance": "native README; original binary UNKNOWN",
+  "rebuilt_binary_sha256": "a0048c1feef7b5eafe7142b0cf63d8b2eb5511aefe9256302fde8ef8412e9672",
+  "rebuild_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "work/proof-size/anatomy/ancestral-source/Cargo.toml",
+    "-p",
+    "mprove",
+    "--bin",
+    "magnetar-verify"
+  ],
+  "rebuild_source_archive_sha256": "5e82779a9c852f6067c9eba9593204cdcd5c709a30cde67bb3cc9f5edded315d",
+  "original_prover_binary_sha256": "UNKNOWN",
+  "original_toolchain": "UNKNOWN",
+  "original_build_flags": "UNKNOWN",
+  "25b_exact_link": "UNKNOWN",
+  "fresh_host": "AMD EPYC-Genoa; see sandbox-receipt.json / build-binding.json",
+  "inherited_host": "AMD Ryzen AI MAX+395,24 cores,16GiB cgroup; native README only"
+}
