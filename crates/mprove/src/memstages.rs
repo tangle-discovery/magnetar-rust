@@ -4329,9 +4329,9 @@ mod pubtab_tests {
                 scalar,
             } => {
                 assert_eq!(
-                    scalar,
+                    *scalar,
                     F256::ONE,
-                    "test materialize: scalar arm covered by eqat_scalar_pin"
+                    "test materialize: scalar arm covered by pubtab_shapes_match_materialized"
                 );
                 expand_to(&eq_table(point), positions, cube)
             }
