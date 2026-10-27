@@ -1,0 +1,3923 @@
+{
+  "sha": "4affab454735d54e78156880b3b44e38dcbf765c",
+  "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/4affab454735d54e78156880b3b44e38dcbf765c",
+  "tree": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0a4d21580096e2a08a6d3f88aecbdf1d62cf66f1",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/0a4d21580096e2a08a6d3f88aecbdf1d62cf66f1"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "db9e63dcd33b928d8c4b935066f64905753a11e5",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/db9e63dcd33b928d8c4b935066f64905753a11e5"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22cf3eaad10d9d740aff19a50032c8703541d329",
+      "size": 2145,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/22cf3eaad10d9d740aff19a50032c8703541d329"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08d15c51ad7831ea8120f61c3fe2259cb1e3488b",
+      "size": 10,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/08d15c51ad7831ea8120f61c3fe2259cb1e3488b"
+    },
+    {
+      "path": ".gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f8416f7261f28b199f5c8fc00f257dcae725f14",
+      "size": 100,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0f8416f7261f28b199f5c8fc00f257dcae725f14"
+    },
+    {
+      "path": ".travis.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04938c5cb6cdf0b334dd6f9c71a766878a639706",
+      "size": 3283,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/04938c5cb6cdf0b334dd6f9c71a766878a639706"
+    },
+    {
+      "path": "CI",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "87a16629b379cd4c3a4c3737c5fbf3b8631bafe3",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/87a16629b379cd4c3a4c3737c5fbf3b8631bafe3"
+    },
+    {
+      "path": "CI/Dockerfile.ci",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c40ca53a1a4e59e75004926caa0b3734c5cc52a",
+      "size": 5360,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3c40ca53a1a4e59e75004926caa0b3734c5cc52a"
+    },
+    {
+      "path": "CI/ci_tests.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cea494a1453208b8998c5bbc9f2453b2e52a23e",
+      "size": 14461,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2cea494a1453208b8998c5bbc9f2453b2e52a23e"
+    },
+    {
+      "path": "CI/cortexm_layout.ld",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a081f4cf88445eb832ff3d148e281f6d2ff68227",
+      "size": 148,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a081f4cf88445eb832ff3d148e281f6d2ff68227"
+    },
+    {
+      "path": "CI/qemu_semihosting_exit.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b93f34ff20fd2d8d81f86c47910ca72d400792a4",
+      "size": 346,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b93f34ff20fd2d8d81f86c47910ca72d400792a4"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97855192a4fe35c9cab4ed4f38769ebe311c7a4b",
+      "size": 11874,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/97855192a4fe35c9cab4ed4f38769ebe311c7a4b"
+    },
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf58eb2abe1e59f7912bf2e5f50b16fdc8d2f82d",
+      "size": 66,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bf58eb2abe1e59f7912bf2e5f50b16fdc8d2f82d"
+    },
+    {
+      "path": "Makefile.build",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49f701e4d5feb884ce87fe482bc16dfd85d80cd2",
+      "size": 10269,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/49f701e4d5feb884ce87fe482bc16dfd85d80cd2"
+    },
+    {
+      "path": "Makefile.ci",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "862b008cd4e18dff7d2ffa4eb2dd6ee7087578fe",
+      "size": 490,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/862b008cd4e18dff7d2ffa4eb2dd6ee7087578fe"
+    },
+    {
+      "path": "README.markdown",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "664e0dd1b9c990b0660e198e415516af588d70c3",
+      "size": 18414,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/664e0dd1b9c990b0660e198e415516af588d70c3"
+    },
+    {
+      "path": "Standalone",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1d36d393cca630c339811cb823bfa79e2ba6e0e0",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/1d36d393cca630c339811cb823bfa79e2ba6e0e0"
+    },
+    {
+      "path": "Standalone/CompactFIPS202",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ae598c08c3bc2805ddc772c9aa72a48a93705952",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ae598c08c3bc2805ddc772c9aa72a48a93705952"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/C",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f8324f056f741a6d75b4d6764744cae9279910f8",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/f8324f056f741a6d75b4d6764744cae9279910f8"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/C/Keccak-compact-test.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25e1f9e504a303a084c3cd6a8b065fe7a895b03b",
+      "size": 20661,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/25e1f9e504a303a084c3cd6a8b065fe7a895b03b"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/C/Keccak-more-compact.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7531d9b47417d571e76d0e7e833df8ccae4963de",
+      "size": 2411,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7531d9b47417d571e76d0e7e833df8ccae4963de"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/C/Keccak-readable-and-compact.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8932ecb6a2455341cea192f3e6cb12295170944",
+      "size": 12558,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b8932ecb6a2455341cea192f3e6cb12295170944"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/C/TweetableFIPS202-stub.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e37943d74f10ec262c4a934f83baf72e2afdd1f8",
+      "size": 1672,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e37943d74f10ec262c4a934f83baf72e2afdd1f8"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/C/TweetableFIPS202.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68c2f2190a91eb53d65e4fe6c4cb0ae0631e8ff1",
+      "size": 1537,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/68c2f2190a91eb53d65e4fe6c4cb0ae0631e8ff1"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/C/TweetableFIPS202.tweets",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3c12a4cb29c9da03020d3233f661c231b038c8f",
+      "size": 987,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f3c12a4cb29c9da03020d3233f661c231b038c8f"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/C/genKAT.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a13a00379294c65e4585e40e111b0aec5e3fee5",
+      "size": 8820,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/8a13a00379294c65e4585e40e111b0aec5e3fee5"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/Python",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "47031b2c88342680f08468ce5104a4765732da88",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/47031b2c88342680f08468ce5104a4765732da88"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/Python/CompactFIPS202-test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82fdd7beb32c6acd9f758fb1c00a6f61c45afad2",
+      "size": 3159,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/82fdd7beb32c6acd9f758fb1c00a6f61c45afad2"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/Python/CompactFIPS202.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b9608fc01852ea94182139890beca21b61b677a",
+      "size": 3715,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0b9608fc01852ea94182139890beca21b61b677a"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/Python/CompactFIPS202_numpy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41512ee53ab7812b0d258fd6e875836dcef397d2",
+      "size": 5164,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/41512ee53ab7812b0d258fd6e875836dcef397d2"
+    },
+    {
+      "path": "Standalone/CompactFIPS202/Python/KeccakSum.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cb6b33d70c46eb29742562f389e5082b44fd6f6",
+      "size": 1965,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5cb6b33d70c46eb29742562f389e5082b44fd6f6"
+    },
+    {
+      "path": "Standalone/KangarooTwelve",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "31cfbc27668eefd25d7fd39a434a576bd2da3543",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/31cfbc27668eefd25d7fd39a434a576bd2da3543"
+    },
+    {
+      "path": "Standalone/KangarooTwelve/Rust",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1c086e9d4ae4f2a07b18ab8eb8d59385134e11f9",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/1c086e9d4ae4f2a07b18ab8eb8d59385134e11f9"
+    },
+    {
+      "path": "Standalone/KangarooTwelve/Rust/k12.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfb59b04e27e7099892d74c29ad5c319727190c8",
+      "size": 11008,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/dfb59b04e27e7099892d74c29ad5c319727190c8"
+    },
+    {
+      "path": "doc",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0c9ce472952d1a45de6c4914ec07fc3c4790b4ed",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/0c9ce472952d1a45de6c4914ec07fc3c4790b4ed"
+    },
+    {
+      "path": "doc/HOWTO-customize.build",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69f02edb65f320c2b0edee197f19cbc59208fdc9",
+      "size": 5204,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/69f02edb65f320c2b0edee197f19cbc59208fdc9"
+    },
+    {
+      "path": "doc/KeccakDuplex-documentation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "029d05240c2832d61e21e1046bf26f058613da4a",
+      "size": 10009,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/029d05240c2832d61e21e1046bf26f058613da4a"
+    },
+    {
+      "path": "doc/KeccakOD-documentation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc8a58740bb63f50660b12d213396617c9f2e241",
+      "size": 7413,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cc8a58740bb63f50660b12d213396617c9f2e241"
+    },
+    {
+      "path": "doc/KeccakPRG-documentation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24ea3be40aec5b2363566a481a72aaa36069bc6e",
+      "size": 4829,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/24ea3be40aec5b2363566a481a72aaa36069bc6e"
+    },
+    {
+      "path": "doc/KeccakSponge-documentation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a220cf5554b5e99144c5d603b680cd8fa36b91ee",
+      "size": 6822,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a220cf5554b5e99144c5d603b680cd8fa36b91ee"
+    },
+    {
+      "path": "doc/Low level model",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cd2cfc5d562b210368d6bb7a14a6dc9a7fc1374c",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/cd2cfc5d562b210368d6bb7a14a6dc9a7fc1374c"
+    },
+    {
+      "path": "doc/Low level model/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba077a4031add5b3a04384f8b9cfc414efbf47dd",
+      "size": 4,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ba077a4031add5b3a04384f8b9cfc414efbf47dd"
+    },
+    {
+      "path": "doc/Low level model/makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c67191da4e3704a2f8f4f4247a2d93d38bbccf91",
+      "size": 867,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c67191da4e3704a2f8f4f4247a2d93d38bbccf91"
+    },
+    {
+      "path": "doc/Low level model/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8b2039c57705ee59559a65d4191204cb6128c7b9",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/8b2039c57705ee59559a65d4191204cb6128c7b9"
+    },
+    {
+      "path": "doc/Low level model/src/Exception.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1cddfc920d2dacd345a2389b6361480f69e943e",
+      "size": 977,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c1cddfc920d2dacd345a2389b6361480f69e943e"
+    },
+    {
+      "path": "doc/Low level model/src/Keccak-p.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3ae5fcfa5fce07e1bf6ace1a8ec77fcd9379cf1",
+      "size": 5190,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b3ae5fcfa5fce07e1bf6ace1a8ec77fcd9379cf1"
+    },
+    {
+      "path": "doc/Low level model/src/Keccak-p.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "133665d1a90b9531c17e432a55d2596ea83b9034",
+      "size": 11682,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/133665d1a90b9531c17e432a55d2596ea83b9034"
+    },
+    {
+      "path": "doc/Low level model/src/Permutations.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41a9be307443a76688f14d69c45a5278bdabe8f4",
+      "size": 1747,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/41a9be307443a76688f14d69c45a5278bdabe8f4"
+    },
+    {
+      "path": "doc/Low level model/src/PlSnP.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa5431b3fc07e0aa6a9ad745c8ac74c6924b36c6",
+      "size": 7326,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/fa5431b3fc07e0aa6a9ad745c8ac74c6924b36c6"
+    },
+    {
+      "path": "doc/Low level model/src/PlSnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f2e62a762f901a3ec6989e20851a132258238fb",
+      "size": 2815,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7f2e62a762f901a3ec6989e20851a132258238fb"
+    },
+    {
+      "path": "doc/Low level model/src/SnP.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a2ea2f4af7994bf457e22913766b18b98d7d096",
+      "size": 5065,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6a2ea2f4af7994bf457e22913766b18b98d7d096"
+    },
+    {
+      "path": "doc/Low level model/src/SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6fd50a037973427bce5211cc5fad1bed6714fd1",
+      "size": 2351,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f6fd50a037973427bce5211cc5fad1bed6714fd1"
+    },
+    {
+      "path": "doc/Low level model/src/Xoodoo.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ebe8cf6c3fc2973047b8dce87acf1b3929b3d1d",
+      "size": 13571,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6ebe8cf6c3fc2973047b8dce87acf1b3929b3d1d"
+    },
+    {
+      "path": "doc/Low level model/src/Xoodoo.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "380a47ce0617a17d0d0b32b7980ca5c33b0ecffd",
+      "size": 11880,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/380a47ce0617a17d0d0b32b7980ca5c33b0ecffd"
+    },
+    {
+      "path": "doc/Low level model/src/main.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15706839b08a0ac204d02ea621f6f34506dfa62b",
+      "size": 11133,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/15706839b08a0ac204d02ea621f6f34506dfa62b"
+    },
+    {
+      "path": "doc/PlSnP-documentation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6e1db1d41f79228445ae9f742fc11690a2ff452",
+      "size": 18617,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b6e1db1d41f79228445ae9f742fc11690a2ff452"
+    },
+    {
+      "path": "doc/ShakingUpAE-documentation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9ae7ecf0697907ea04066ec61cddad9b77a4310",
+      "size": 10803,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a9ae7ecf0697907ea04066ec61cddad9b77a4310"
+    },
+    {
+      "path": "doc/SnP-documentation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef6b1f10ac43d21205674557fd6d1274384847ac",
+      "size": 22617,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ef6b1f10ac43d21205674557fd6d1274384847ac"
+    },
+    {
+      "path": "doc/Xoodyak-documentation.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cccc19dbb54e0ece6ec846256ac6dd5f1994d909",
+      "size": 4261,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cccc19dbb54e0ece6ec846256ac6dd5f1994d909"
+    },
+    {
+      "path": "doc/figures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "673d434a25b15fcbdb1d82dfdb853dd25ff7b887",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/673d434a25b15fcbdb1d82dfdb853dd25ff7b887"
+    },
+    {
+      "path": "doc/figures/Layers.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "106bc3f04ab3549f467a23e3e1c225d26beca0b7",
+      "size": 60591,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/106bc3f04ab3549f467a23e3e1c225d26beca0b7"
+    },
+    {
+      "path": "doc/figures/Layers.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79d0e9af8f9790c9d0f4b0a5bddbe0f02ec6c401",
+      "size": 5691,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/79d0e9af8f9790c9d0f4b0a5bddbe0f02ec6c401"
+    },
+    {
+      "path": "doc/figures/ParallelLayers.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "980fa77e255c07caae48af0f00ab9d5d823a9dbd",
+      "size": 56575,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/980fa77e255c07caae48af0f00ab9d5d823a9dbd"
+    },
+    {
+      "path": "doc/figures/ParallelLayers.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae49ba234222abec3c315e60b77aeb54757f7a74",
+      "size": 5193,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ae49ba234222abec3c315e60b77aeb54757f7a74"
+    },
+    {
+      "path": "doc/logo",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "25a7bbb08639250cbb45edd0ff0dad28b100f6c6",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/25a7bbb08639250cbb45edd0ff0dad28b100f6c6"
+    },
+    {
+      "path": "doc/logo/XKCP-Anna-banner.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "716014c4531b85b147547e92fcb5ce6d3a650202",
+      "size": 19552,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/716014c4531b85b147547e92fcb5ce6d3a650202"
+    },
+    {
+      "path": "lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6dd07ec4577c192ce0eb841e2c3bd4761f8e1ed6",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/6dd07ec4577c192ce0eb841e2c3bd4761f8e1ed6"
+    },
+    {
+      "path": "lib/HighLevel.build",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2c4498709c845cb3374a1a85178df9d9cb4385a",
+      "size": 5662,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e2c4498709c845cb3374a1a85178df9d9cb4385a"
+    },
+    {
+      "path": "lib/LowLevel.build",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4d8e4bc4a374ebc87e8f1b8b817509ae14e41aa",
+      "size": 32893,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f4d8e4bc4a374ebc87e8f1b8b817509ae14e41aa"
+    },
+    {
+      "path": "lib/common",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "92325f952710077529d972c09a87eeb9232850c2",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/92325f952710077529d972c09a87eeb9232850c2"
+    },
+    {
+      "path": "lib/common/PlSnP-common.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfe5b1c42cc811e3b6b495c86e409fc18e8d1201",
+      "size": 750,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bfe5b1c42cc811e3b6b495c86e409fc18e8d1201"
+    },
+    {
+      "path": "lib/common/SnP-common.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80e8a3185ce89b2443b20ef08035ea05bb9c94a3",
+      "size": 801,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/80e8a3185ce89b2443b20ef08035ea05bb9c94a3"
+    },
+    {
+      "path": "lib/common/align.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82ad2f90516cd4e9975c641a5f284a8cb90c1bd6",
+      "size": 873,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/82ad2f90516cd4e9975c641a5f284a8cb90c1bd6"
+    },
+    {
+      "path": "lib/common/brg_endian.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c640b90ea64d1437ffdacda51de1725ac956911",
+      "size": 5638,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7c640b90ea64d1437ffdacda51de1725ac956911"
+    },
+    {
+      "path": "lib/common/load-store.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "822a581c27ebe68bebc8a3d0afdc516c9aa0926c",
+      "size": 1319,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/822a581c27ebe68bebc8a3d0afdc516c9aa0926c"
+    },
+    {
+      "path": "lib/common/xkcp-memcmp.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6c11a15e3844f636d62692229e43f4ef0b8ff7b",
+      "size": 359,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f6c11a15e3844f636d62692229e43f4ef0b8ff7b"
+    },
+    {
+      "path": "lib/high",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "949ac95309b84443cefa44c441babfe69822dbd5",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/949ac95309b84443cefa44c441babfe69822dbd5"
+    },
+    {
+      "path": "lib/high/KangarooTwelve",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4ecc359dec7a22d8e4bf0e1b3241b2b53fd88682",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/4ecc359dec7a22d8e4bf0e1b3241b2b53fd88682"
+    },
+    {
+      "path": "lib/high/KangarooTwelve/KangarooTwelve.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1851842789fababb971088d62d6a2b323ee2b0bd",
+      "size": 15253,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1851842789fababb971088d62d6a2b323ee2b0bd"
+    },
+    {
+      "path": "lib/high/KangarooTwelve/KangarooTwelve.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de1f1b80753fb995ab956807046f0f10ba963b30",
+      "size": 5068,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/de1f1b80753fb995ab956807046f0f10ba963b30"
+    },
+    {
+      "path": "lib/high/Keccak",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f4e497cf5629bac0dcafbc102019f5e62514ce8f",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/f4e497cf5629bac0dcafbc102019f5e62514ce8f"
+    },
+    {
+      "path": "lib/high/Keccak/FIPS202",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6492fd38fa55a6ae884d2a06c8501a5ea43c66e6",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/6492fd38fa55a6ae884d2a06c8501a5ea43c66e6"
+    },
+    {
+      "path": "lib/high/Keccak/FIPS202/KeccakHash.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c660f94076ae9db2adb659de92e5d78b9f00cc6d",
+      "size": 3341,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c660f94076ae9db2adb659de92e5d78b9f00cc6d"
+    },
+    {
+      "path": "lib/high/Keccak/FIPS202/KeccakHash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e99d99dbc08abb18cac9438fc2f8107e3f41e774",
+      "size": 5766,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e99d99dbc08abb18cac9438fc2f8107e3f41e774"
+    },
+    {
+      "path": "lib/high/Keccak/FIPS202/SimpleFIPS202.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "837afa977bda1908c8a4ecda7a89cc6f10646610",
+      "size": 1722,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/837afa977bda1908c8a4ecda7a89cc6f10646610"
+    },
+    {
+      "path": "lib/high/Keccak/FIPS202/SimpleFIPS202.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec4644030d547b5d70a134ff692ca2c184847d64",
+      "size": 3210,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ec4644030d547b5d70a134ff692ca2c184847d64"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakDuplex.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53535fc85820cbd864b8ee32cb34d41b92c825b4",
+      "size": 995,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/53535fc85820cbd864b8ee32cb34d41b92c825b4"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakDuplex.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb449c9f2e4f1c28014ec6464c00c8c70e7c60a3",
+      "size": 2453,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bb449c9f2e4f1c28014ec6464c00c8c70e7c60a3"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakDuplex.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdacc0af962f3acfeb0be3e6f377215f363041eb",
+      "size": 7615,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cdacc0af962f3acfeb0be3e6f377215f363041eb"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakOD.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "231d9e4be3f1f2d6aa63c33b3c282310fe1e82a5",
+      "size": 3498,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/231d9e4be3f1f2d6aa63c33b3c282310fe1e82a5"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakOD.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8905d63233acfe13431089cf1a08f4943caf6a2f",
+      "size": 2473,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/8905d63233acfe13431089cf1a08f4943caf6a2f"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakOD.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77f79dc50bcd32ec5290280dbbc25f30bb1dbb73",
+      "size": 6868,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/77f79dc50bcd32ec5290280dbbc25f30bb1dbb73"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakSponge.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a3b321aee64a13a8d61799aab6a8264a20e47c5",
+      "size": 1116,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6a3b321aee64a13a8d61799aab6a8264a20e47c5"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakSponge.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43c2a6f0d785e1aab49b35b8b2a5631f07845723",
+      "size": 1943,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/43c2a6f0d785e1aab49b35b8b2a5631f07845723"
+    },
+    {
+      "path": "lib/high/Keccak/KeccakSponge.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cc948a2317218bcd1162c97bebc557aec707a72",
+      "size": 11132,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4cc948a2317218bcd1162c97bebc557aec707a72"
+    },
+    {
+      "path": "lib/high/Keccak/PRG",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c7dc7837e8366d0f7a085e94807d1d3093880d7a",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/c7dc7837e8366d0f7a085e94807d1d3093880d7a"
+    },
+    {
+      "path": "lib/high/Keccak/PRG/KeccakPRG.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fcb25e3145b3ded693565426bc9a8d6d9391397",
+      "size": 843,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5fcb25e3145b3ded693565426bc9a8d6d9391397"
+    },
+    {
+      "path": "lib/high/Keccak/PRG/KeccakPRG.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69b8e21adf160ea51b1056e3e52ce9f637e2fa0a",
+      "size": 1656,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/69b8e21adf160ea51b1056e3e52ce9f637e2fa0a"
+    },
+    {
+      "path": "lib/high/Keccak/PRG/KeccakPRG.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7771572b1aef245a9e8669d95d7f8e0e436fda0",
+      "size": 4749,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f7771572b1aef245a9e8669d95d7f8e0e436fda0"
+    },
+    {
+      "path": "lib/high/Keccak/SP800-185",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2d19cd5b43646565f175676f986504dbcac2eb04",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/2d19cd5b43646565f175676f986504dbcac2eb04"
+    },
+    {
+      "path": "lib/high/Keccak/SP800-185/SP800-185.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00d0b9be0cdff2477612a22aa2c70d471fd16136",
+      "size": 2181,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/00d0b9be0cdff2477612a22aa2c70d471fd16136"
+    },
+    {
+      "path": "lib/high/Keccak/SP800-185/SP800-185.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5c153b9a6864a12fad0b134a19545bc5a048512",
+      "size": 32508,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/d5c153b9a6864a12fad0b134a19545bc5a048512"
+    },
+    {
+      "path": "lib/high/Keccak/SP800-185/SP800-185.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d66dd7bc2f86577f0971e1028e11cd12c787819",
+      "size": 22123,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6d66dd7bc2f86577f0971e1028e11cd12c787819"
+    },
+    {
+      "path": "lib/high/Kravatte",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2236ecdc85d29bfcc013ceabebdf36ad26baa0af",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/2236ecdc85d29bfcc013ceabebdf36ad26baa0af"
+    },
+    {
+      "path": "lib/high/Kravatte/Kravatte.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68b8b01381b66515c980a4b201098953fdd9dada",
+      "size": 19353,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/68b8b01381b66515c980a4b201098953fdd9dada"
+    },
+    {
+      "path": "lib/high/Kravatte/Kravatte.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfafb56566e4953d00179df07825de8e3f44e5de",
+      "size": 5100,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/dfafb56566e4953d00179df07825de8e3f44e5de"
+    },
+    {
+      "path": "lib/high/Kravatte/KravatteModes.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92b8aa9a49700f41cde725cb9a31fa273f687d2d",
+      "size": 20548,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/92b8aa9a49700f41cde725cb9a31fa273f687d2d"
+    },
+    {
+      "path": "lib/high/Kravatte/KravatteModes.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26fb0d2bc6a507d98cc55acba4c7df5f309271bb",
+      "size": 11997,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/26fb0d2bc6a507d98cc55acba4c7df5f309271bb"
+    },
+    {
+      "path": "lib/high/ShakingUpAE",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "25965db01fe275aa65723135e342ed73bd48e614",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/25965db01fe275aa65723135e342ed73bd48e614"
+    },
+    {
+      "path": "lib/high/ShakingUpAE/ShakingUpAE.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ec4767bbd0a8b5a0266c72137ceab1babf66007",
+      "size": 1408,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1ec4767bbd0a8b5a0266c72137ceab1babf66007"
+    },
+    {
+      "path": "lib/high/ShakingUpAE/ShakingUpAE.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a51e7f79dd07db4c06760df47766b76e013308fa",
+      "size": 4092,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a51e7f79dd07db4c06760df47766b76e013308fa"
+    },
+    {
+      "path": "lib/high/ShakingUpAE/ShakingUpAE.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be5fa1ffc26ed43dd837b310e50ad41a1bd01d88",
+      "size": 14606,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/be5fa1ffc26ed43dd837b310e50ad41a1bd01d88"
+    },
+    {
+      "path": "lib/high/TurboSHAKE",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "102aea834cd221a3e4c324b5d2de38bce3e3dd6a",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/102aea834cd221a3e4c324b5d2de38bce3e3dd6a"
+    },
+    {
+      "path": "lib/high/TurboSHAKE/TurboSHAKE.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e58ffe9b73622e8ff89d9ebbddb55466815ee05b",
+      "size": 2444,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e58ffe9b73622e8ff89d9ebbddb55466815ee05b"
+    },
+    {
+      "path": "lib/high/TurboSHAKE/TurboSHAKE.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "045d264a27a87f575d588358c93f99046afa7ecc",
+      "size": 1634,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/045d264a27a87f575d588358c93f99046afa7ecc"
+    },
+    {
+      "path": "lib/high/Xoodyak",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b77b2f57870996af6d0f0644ec30498261ee2f63",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/b77b2f57870996af6d0f0644ec30498261ee2f63"
+    },
+    {
+      "path": "lib/high/Xoodyak/Cyclist.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fca7dbbabbc7f7edf2c176d3db3434ca06fa074",
+      "size": 2911,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5fca7dbbabbc7f7edf2c176d3db3434ca06fa074"
+    },
+    {
+      "path": "lib/high/Xoodyak/Cyclist.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5ed1c1088537b6929f27c2edcb8de34fcb4c13c",
+      "size": 12297,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a5ed1c1088537b6929f27c2edcb8de34fcb4c13c"
+    },
+    {
+      "path": "lib/high/Xoodyak/Xoodyak-parameters.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8c34d88fa89639190acbcb7776a3f9499d2a471",
+      "size": 780,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a8c34d88fa89639190acbcb7776a3f9499d2a471"
+    },
+    {
+      "path": "lib/high/Xoodyak/Xoodyak.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5407dc717f80948e69ddd30213f861c00da58c0",
+      "size": 1492,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c5407dc717f80948e69ddd30213f861c00da58c0"
+    },
+    {
+      "path": "lib/high/Xoodyak/Xoodyak.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3843336a83485850492efa6cb1781b4f8d6629d",
+      "size": 896,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c3843336a83485850492efa6cb1781b4f8d6629d"
+    },
+    {
+      "path": "lib/high/Xoofff",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "63490547e5ea912c7598fadd11af520352de106f",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/63490547e5ea912c7598fadd11af520352de106f"
+    },
+    {
+      "path": "lib/high/Xoofff/Xoofff.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42f1ce4954b9bef5b57e8fe9c41243a51b59772c",
+      "size": 22454,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/42f1ce4954b9bef5b57e8fe9c41243a51b59772c"
+    },
+    {
+      "path": "lib/high/Xoofff/Xoofff.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9313cfba38a88026d41af2250faf84a792a539f8",
+      "size": 5123,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9313cfba38a88026d41af2250faf84a792a539f8"
+    },
+    {
+      "path": "lib/high/Xoofff/XoofffModes.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98d4de196fe1c8e9e3499e5a41b7812608a5406d",
+      "size": 18323,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/98d4de196fe1c8e9e3499e5a41b7812608a5406d"
+    },
+    {
+      "path": "lib/high/Xoofff/XoofffModes.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1bf81eb1faa769c67e46b66d69ab3b9a872a15f",
+      "size": 11678,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/d1bf81eb1faa769c67e46b66d69ab3b9a872a15f"
+    },
+    {
+      "path": "lib/high/common",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c4fb242b71401eda7167247ac59f3d8a4835d9a7",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/c4fb242b71401eda7167247ac59f3d8a4835d9a7"
+    },
+    {
+      "path": "lib/high/common/Phases.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55efb8a951919b50add83a7eaf62c16a228f1512",
+      "size": 586,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/55efb8a951919b50add83a7eaf62c16a228f1512"
+    },
+    {
+      "path": "lib/low",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2e08baac5fcbe0fdf29646b2b0c5339664fe3a46",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/2e08baac5fcbe0fdf29646b2b0c5339664fe3a46"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba45db30415dc01f57d8b295afc976e84412ed91",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ba45db30415dc01f57d8b295afc976e84412ed91"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv7A-NEON",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bac99e9feb33757402255ceababfd19c69f0caed",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/bac99e9feb33757402255ceababfd19c69f0caed"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv7A-NEON/KeccakP-1600-inplace-pl2-armv7a-neon-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9eae812f2c3c51a994e4f4e4349bb5e27e62a0ea",
+      "size": 45374,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9eae812f2c3c51a994e4f4e4349bb5e27e62a0ea"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv7A-NEON/KeccakP-1600-inplace-pl2-armv7a-neon-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3732bbf0d7e79728daac93076ea902266198781",
+      "size": 45930,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e3732bbf0d7e79728daac93076ea902266198781"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv7A-NEON/KeccakP-1600-times2-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8d459ca714a164848e4d21d09564bbf71e54c82",
+      "size": 3460,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e8d459ca714a164848e4d21d09564bbf71e54c82"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv8A",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5faefa1f33c60b254faffae16fd7204f10b2cb3d",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/5faefa1f33c60b254faffae16fd7204f10b2cb3d"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv8A/KeccakP-1600-inplace-pl2-armv8a-neon.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7798933236d924faf40f6cc24a79b7d462c4175d",
+      "size": 51519,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7798933236d924faf40f6cc24a79b7d462c4175d"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv8A/KeccakP-1600-times2-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "899efaea5c46990325bf21b5f3caa122acfd85ef",
+      "size": 4047,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/899efaea5c46990325bf21b5f3caa122acfd85ef"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv8A/KeccakP-1600-times2-armv8a-neon.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55d4abf9326b921b889ce7b544c8dff65fea9e80",
+      "size": 36803,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/55d4abf9326b921b889ce7b544c8dff65fea9e80"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/ARMv8A/KeccakP-1600-times2-x2-v84a-asm.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af4fcedd248031b6fc5666914bc3a6d431f389d2",
+      "size": 6932,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/af4fcedd248031b6fc5666914bc3a6d431f389d2"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/AVX512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "98b7193de7a286b64a3bbd758234c9dcbb6d151c",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/98b7193de7a286b64a3bbd758234c9dcbb6d151c"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/AVX512/KeccakP-1600-times2-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00226a15f487701656e39429637f2d1069c82e29",
+      "size": 27639,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/00226a15f487701656e39429637f2d1069c82e29"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/AVX512/KeccakP-1600-times2-AVX512.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8872da5314600747bb89b9adf1815ec07518ca1",
+      "size": 4154,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a8872da5314600747bb89b9adf1815ec07518ca1"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/AVX512/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "37d4534878d7b96f0fedb8d4c50125fb6ae3e49a",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/37d4534878d7b96f0fedb8d4c50125fb6ae3e49a"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/AVX512/SnP/KeccakP-1600-times2-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf02361c4445cc3c65474068064706c6eac1d0ce",
+      "size": 2772,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cf02361c4445cc3c65474068064706c6eac1d0ce"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/SIMD128",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3a723d4b2d70c64dbc96d23059e628e6698ad25b",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/3a723d4b2d70c64dbc96d23059e628e6698ad25b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/SIMD128/KeccakP-1600-times2-SIMD128.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27b9655146ed516b6e03cd0caee602e8404fccd5",
+      "size": 34055,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/27b9655146ed516b6e03cd0caee602e8404fccd5"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/SIMD128/KeccakP-1600-times2-SIMD128.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff6c8ce5f3e7dffbcf85e80b392d3e3956c84ae5",
+      "size": 3975,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ff6c8ce5f3e7dffbcf85e80b392d3e3956c84ae5"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/SIMD128/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "535a9f92c71a11c607045f559a19f1110ae5ca03",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/535a9f92c71a11c607045f559a19f1110ae5ca03"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times2/SIMD128/SnP/KeccakP-1600-times2-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72fa95cf3d71e9b2bca3abe4c710dfb023e54992",
+      "size": 2807,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/72fa95cf3d71e9b2bca3abe4c710dfb023e54992"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4792df20bc159721b87c70cec861a9cb7852920b",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/4792df20bc159721b87c70cec861a9cb7852920b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/ARMv8A",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2ac69acd15ce571eec20dee4512f7262f2a71043",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/2ac69acd15ce571eec20dee4512f7262f2a71043"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/ARMv8A/KeccakP-1600-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2e63ef650830e9a5653d51fe80fbfa43128d2cb",
+      "size": 4378,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e2e63ef650830e9a5653d51fe80fbfa43128d2cb"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/ARMv8A/KeccakP-1600-times4-armv8a.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d8c2634497e067b5f7a2ced8c9fd831fef74668",
+      "size": 4523,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7d8c2634497e067b5f7a2ced8c9fd831fef74668"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/ARMv8A/KeccakP-1600-times4-x4-v84a-asm.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ca1c8ef59c94dd7ae85bf9525c6710a966e84a2",
+      "size": 32643,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1ca1c8ef59c94dd7ae85bf9525c6710a966e84a2"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/ARMv8A/KeccakP-1600-times4-x4-v8a-asm.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10f1e92e9a2fbeae604cf8ec96ddce8990f5fa45",
+      "size": 35455,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/10f1e92e9a2fbeae604cf8ec96ddce8990f5fa45"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f32d435064bb1191421a67b2b0e05ee861d39501",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/f32d435064bb1191421a67b2b0e05ee861d39501"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX2/KeccakP-1600-times4-AVX2.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68bef587fa7009cf40a377ea4dea376d5a9a86f7",
+      "size": 63170,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/68bef587fa7009cf40a377ea4dea376d5a9a86f7"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX2/KeccakP-1600-times4-AVX2.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "807d8e0d77f8f5b978e59a135b9ac7645bf54a85",
+      "size": 4514,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/807d8e0d77f8f5b978e59a135b9ac7645bf54a85"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX2/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "436c84de8fa365a9cbe2065e804abce4c7d16ce7",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/436c84de8fa365a9cbe2065e804abce4c7d16ce7"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX2/SnP/KeccakP-1600-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e9e5d7d7cb9a91e3b72e14d2f4b2d56e6d30c9b",
+      "size": 2965,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4e9e5d7d7cb9a91e3b72e14d2f4b2d56e6d30c9b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "59daffc425731c03431aed34e7106da2b5bbcf76",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/59daffc425731c03431aed34e7106da2b5bbcf76"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX512/KeccakP-1600-times4-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f318b1bf2f1aa1407eed20f862f7fa6e8d6b2b4b",
+      "size": 28441,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f318b1bf2f1aa1407eed20f862f7fa6e8d6b2b4b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX512/KeccakP-1600-times4-AVX512.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "529c610404280ec203047951eac1ceec8459666b",
+      "size": 4154,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/529c610404280ec203047951eac1ceec8459666b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX512/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "96740031acf5a9b5c2f271ce981890a19ee6f1d7",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/96740031acf5a9b5c2f271ce981890a19ee6f1d7"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/AVX512/SnP/KeccakP-1600-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "858c85a6543588728062eb98c4a0b97705139cc3",
+      "size": 2772,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/858c85a6543588728062eb98c4a0b97705139cc3"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/fallback-on1",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5cff28934f49c5fb72b7b2d0895e5de6fcdf69bf",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/5cff28934f49c5fb72b7b2d0895e5de6fcdf69bf"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/fallback-on1/KeccakP-1600-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86465bf4e5e1c63d188fdd549f235f81fcb32d6f",
+      "size": 3314,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/86465bf4e5e1c63d188fdd549f235f81fcb32d6f"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times4/fallback-on1/KeccakP-1600-times4-on1.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f7507f38b63b600fd58ac516df6121fab574601",
+      "size": 1638,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7f7507f38b63b600fd58ac516df6121fab574601"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times8",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e3f52bcf27a355151a33d17036609e4e3a433f5e",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/e3f52bcf27a355151a33d17036609e4e3a433f5e"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times8/AVX512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2e1df94bff8980efc2f0c7e25d46f9114f761f0e",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/2e1df94bff8980efc2f0c7e25d46f9114f761f0e"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times8/AVX512/KeccakP-1600-times8-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07429183e997b1dd46b0d1bb90c9c65ec289f98b",
+      "size": 52549,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/07429183e997b1dd46b0d1bb90c9c65ec289f98b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times8/AVX512/KeccakP-1600-times8-AVX512.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed4f660d3791d1f1f87f18c6b5588293244e4dd5",
+      "size": 4513,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ed4f660d3791d1f1f87f18c6b5588293244e4dd5"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times8/AVX512/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d4a1370decc9d22b93db3a477823fa51eb9101fe",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/d4a1370decc9d22b93db3a477823fa51eb9101fe"
+    },
+    {
+      "path": "lib/low/KeccakP-1600-times8/AVX512/SnP/KeccakP-1600-times8-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "126aae987efa2e21104a36ace923cfed176edf4f",
+      "size": 2934,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/126aae987efa2e21104a36ace923cfed176edf4f"
+    },
+    {
+      "path": "lib/low/KeccakP-1600",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a16e2bda64cd3692202e9b40b03d6fbf3140eaa0",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/a16e2bda64cd3692202e9b40b03d6fbf3140eaa0"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0d41a44f01ac7c5078c8f3dac2b03bafba725b08",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/0d41a44f01ac7c5078c8f3dac2b03bafba725b08"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a4b3839c1c0d1b7ec79cd0484a84f17462a72d5",
+      "size": 2649,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7a4b3839c1c0d1b7ec79cd0484a84f17462a72d5"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-inplace-32bi-armv6m-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba3686dbf90d14a28b07d04790168bbe23917f57",
+      "size": 49727,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ba3686dbf90d14a28b07d04790168bbe23917f57"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-inplace-32bi-armv6m-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64b6f51f6fa20511e64072d4ecdd58e3bc789cd7",
+      "size": 49923,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/64b6f51f6fa20511e64072d4ecdd58e3bc789cd7"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-inplace-32bi-armv7a-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deb5e4d44357e91119ba3e5a83b2b8eec9a33891",
+      "size": 39265,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/deb5e4d44357e91119ba3e5a83b2b8eec9a33891"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-inplace-32bi-armv7a-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b152cecebb6c0700b443b12601645a415c839e6c",
+      "size": 39450,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b152cecebb6c0700b443b12601645a415c839e6c"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-inplace-32bi-armv7m-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "500871ed15114319abde982dbb0406ef42201666",
+      "size": 37457,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/500871ed15114319abde982dbb0406ef42201666"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-inplace-32bi-armv7m-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0cd032597acd1bed1b577533ebd1d4765036a3b",
+      "size": 37667,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/d0cd032597acd1bed1b577533ebd1d4765036a3b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-u1-32bi-armv6m-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e290896c2ea8c69c71827aee7f980df9ea218aee",
+      "size": 37831,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e290896c2ea8c69c71827aee7f980df9ea218aee"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-u1-32bi-armv6m-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38a28ed523ce912baed8afd7b46d42dcbdd7bd9f",
+      "size": 37892,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/38a28ed523ce912baed8afd7b46d42dcbdd7bd9f"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-u2-32bi-armv6m-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c30c99c78ce749fb0b0b2b6447d9a670c91863a",
+      "size": 38058,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0c30c99c78ce749fb0b0b2b6447d9a670c91863a"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARM/KeccakP-1600-u2-32bi-armv6m-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bafda1ae824ee9c507dc3a57c85a883854afb9e",
+      "size": 38140,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2bafda1ae824ee9c507dc3a57c85a883854afb9e"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv7A-NEON",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "63e926faa7d6abcee972a9e78a7a01e0190ca0cb",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/63e926faa7d6abcee972a9e78a7a01e0190ca0cb"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv7A-NEON/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07c0ef9b0e430a4ed8ef42c0d1593e73fc35d0a3",
+      "size": 2910,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/07c0ef9b0e430a4ed8ef42c0d1593e73fc35d0a3"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv7A-NEON/KeccakP-1600-armv7a-le-neon-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c862cba4ca4b21fbf02e54b0a9439ae0b6e20ac",
+      "size": 24823,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7c862cba4ca4b21fbf02e54b0a9439ae0b6e20ac"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv7A-NEON/KeccakP-1600-armv7a-le-neon-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f504d0c50b43d084166b6739ba7de287b33d19d8",
+      "size": 25196,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f504d0c50b43d084166b6739ba7de287b33d19d8"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A-SHA3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c27117421049bdc5256cff422542b43a5e17119b",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/c27117421049bdc5256cff422542b43a5e17119b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A-SHA3/KeccakP-1600-v84a.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f89bfd5b3ccc751821848c63f013701065d05f12",
+      "size": 2629,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f89bfd5b3ccc751821848c63f013701065d05f12"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A-SHA3/KeccakP-1600-x1-v84a-asm.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae1325fbc4624446538cf21911102b765e30a98f",
+      "size": 6392,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ae1325fbc4624446538cf21911102b765e30a98f"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A-SHA3/KeccakP-1600-x1-v84a.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d819492d12a792c4670e5d2da591be1236fe66f4",
+      "size": 2805,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/d819492d12a792c4670e5d2da591be1236fe66f4"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A-SHA3/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1930c8ccfa79d9e0748176c08475cf695e1fe8d7",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/1930c8ccfa79d9e0748176c08475cf695e1fe8d7"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A-SHA3/SnP/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dad79f7677e8d566061e19ed3b602b2eb76ea397",
+      "size": 2813,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/dad79f7677e8d566061e19ed3b602b2eb76ea397"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f3a1ce0a6eca5bb92b1369e99ce2904f98443b0b",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/f3a1ce0a6eca5bb92b1369e99ce2904f98443b0b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bce1f7096eaa29b9affb5d13a61f2e92e6c7f374",
+      "size": 2306,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bce1f7096eaa29b9affb5d13a61f2e92e6c7f374"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ARMv8A/KeccakP-1600-armv8a-neon.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f0eb641f5959abc8d888c472225a3eabcfc3559",
+      "size": 21582,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/8f0eb641f5959abc8d888c472225a3eabcfc3559"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVR8",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "983ab92772a6877deafbf1d711a1ba416f40a4b7",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/983ab92772a6877deafbf1d711a1ba416f40a4b7"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVR8/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dde7a034b52c8f59b9e5d3bac47021922d15a9af",
+      "size": 2663,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/dde7a034b52c8f59b9e5d3bac47021922d15a9af"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVR8/KeccakP-1600-avr8-compact.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85b15d60bbc96bb38de39dd92d5e07b7ee4476ed",
+      "size": 19382,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/85b15d60bbc96bb38de39dd92d5e07b7ee4476ed"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVR8/KeccakP-1600-avr8-fast.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdb902c44fa878d7ca085bcf73895c585e4acb30",
+      "size": 28229,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/fdb902c44fa878d7ca085bcf73895c585e4acb30"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "89f906021b8aec4a1b7fa103c3a997b0b5303ab6",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/89f906021b8aec4a1b7fa103c3a997b0b5303ab6"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX2/KeccakP-1600-AVX2.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "371974b9c04937d416f9ee20004f4d624550c8c4",
+      "size": 2819,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/371974b9c04937d416f9ee20004f4d624550c8c4"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX2/KeccakP-1600-AVX2.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c732d4a303b7cbfedbad8c079b0b5e9eb8f6e28",
+      "size": 43149,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4c732d4a303b7cbfedbad8c079b0b5e9eb8f6e28"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX2/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cb567ddc3b104f4de597376b5190cc7fb70df46d",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/cb567ddc3b104f4de597376b5190cc7fb70df46d"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX2/SnP/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5842bbfdc0df96dc94228a5cf08bc6cbcdc4030f",
+      "size": 2384,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5842bbfdc0df96dc94228a5cf08bc6cbcdc4030f"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ca7c1201dd76297fbdeca4cf1967d1d326e0bab3",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ca7c1201dd76297fbdeca4cf1967d1d326e0bab3"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX512/C",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c3ef615d8a9e548567825f4134b8a026aac301bc",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/c3ef615d8a9e548567825f4134b8a026aac301bc"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX512/C/KeccakP-1600-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e2c80474d72f50a6fa32354f84df9d0d79d2afb",
+      "size": 15888,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6e2c80474d72f50a6fa32354f84df9d0d79d2afb"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX512/C/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72a5ffff1ff8f051efaba6ec518ea70e83c45420",
+      "size": 2946,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/72a5ffff1ff8f051efaba6ec518ea70e83c45420"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX512/KeccakP-1600-AVX512.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e27cd8f90c6e82d1e16ade0b4d857f125bbe9f3b",
+      "size": 2661,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e27cd8f90c6e82d1e16ade0b4d857f125bbe9f3b"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX512/KeccakP-1600-AVX512.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02cd7e312cc1a7616431c4a350597242ec33e30c",
+      "size": 38824,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/02cd7e312cc1a7616431c4a350597242ec33e30c"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX512/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "041c7c7d42649dae388f7c86b1c8d8cbeb84eefe",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/041c7c7d42649dae388f7c86b1c8d8cbeb84eefe"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/AVX512/SnP/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c9b8aa1dd306a85e9413ebf20a6573af6b63551",
+      "size": 2419,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3c9b8aa1dd306a85e9413ebf20a6573af6b63551"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/XOP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fcede2f8eb9bc248fd1fc243f533dfa4454a43b4",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/fcede2f8eb9bc248fd1fc243f533dfa4454a43b4"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/XOP/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "986a37d565f4856d7d34ccf8cafd8843508d2c67",
+      "size": 3005,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/986a37d565f4856d7d34ccf8cafd8843508d2c67"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/XOP/KeccakP-1600-XOP.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0398f394c690692dae3e788d073069474fd6e0df",
+      "size": 16517,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0398f394c690692dae3e788d073069474fd6e0df"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/common",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c135798e64030d33de38029c933e1aa1723d9f10",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/c135798e64030d33de38029c933e1aa1723d9f10"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/common/KeccakP-1600-64.macros",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96895d9b87ec7ec5f1df21a1027c7d24f1e883af",
+      "size": 22940,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/96895d9b87ec7ec5f1df21a1027c7d24f1e883af"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/common/KeccakP-1600-unrolling.macros",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f72002262b2ef661a84ca496ad1d13191637786",
+      "size": 9730,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9f72002262b2ef661a84ca496ad1d13191637786"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/compact",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b07ad4617f2914c99020cfd0260139711204bd48",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/b07ad4617f2914c99020cfd0260139711204bd48"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/compact/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9294725507a202c43129a226d296cbb7f7db177f",
+      "size": 2568,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9294725507a202c43129a226d296cbb7f7db177f"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/compact/KeccakP-1600-compact64.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54e8f776da4ab1e4436598871de8f4ec441e8e86",
+      "size": 13334,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/54e8f776da4ab1e4436598871de8f4ec441e8e86"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/plain-32bits-inplace",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ecc347d32cd31999d622fb50e80a8de2cfe43ef6",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ecc347d32cd31999d622fb50e80a8de2cfe43ef6"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/plain-32bits-inplace/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b356344401b7befa605b54ba0eb5d96fd6dccf5e",
+      "size": 2636,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b356344401b7befa605b54ba0eb5d96fd6dccf5e"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/plain-32bits-inplace/KeccakP-1600-inplace32BI.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2ffdc7ffdecae8a8f1cab5e41a1cbbc3fb65d87",
+      "size": 42674,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c2ffdc7ffdecae8a8f1cab5e41a1cbbc3fb65d87"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/plain-64bits",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "681f5b79e226a70cd64c20f7dcfb5ce37f102005",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/681f5b79e226a70cd64c20f7dcfb5ce37f102005"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/plain-64bits/KeccakP-1600-opt64.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa5c095f8ea5eeaa3bf87e56653c6235ddf0dc10",
+      "size": 34258,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/aa5c095f8ea5eeaa3bf87e56653c6235ddf0dc10"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/plain-64bits/KeccakP-1600-plain64.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6395fa90426aa5ab478202bb5d0d06d694a6db25",
+      "size": 4210,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6395fa90426aa5ab478202bb5d0d06d694a6db25"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/plain-64bits/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6e4d59840e4290cf0237f23225b1abe61c334219",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/6e4d59840e4290cf0237f23225b1abe61c334219"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/plain-64bits/SnP/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b774af0e5c5a10cadc939674196baf805242abcb",
+      "size": 2684,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b774af0e5c5a10cadc939674196baf805242abcb"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-32bits",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b6232d089b1043e62b7379d2584df98fba848323",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/b6232d089b1043e62b7379d2584df98fba848323"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-32bits/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "835e282410d9d89394e184c0f561aef1f919c65f",
+      "size": 2664,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/835e282410d9d89394e184c0f561aef1f919c65f"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-32bits/KeccakP-1600-reference.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f03b02eae74fb86d90756df8ec072d4f9a406458",
+      "size": 729,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f03b02eae74fb86d90756df8ec072d4f9a406458"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-32bits/KeccakP-1600-reference32BI.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da12dfb0cd675e4beb198ad56c1791f0625daf25",
+      "size": 18473,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/da12dfb0cd675e4beb198ad56c1791f0625daf25"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-64bits",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1a904f50c8cb83d67349eb2baae48aa7e1fe68c9",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/1a904f50c8cb83d67349eb2baae48aa7e1fe68c9"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d1e32096a14b5f162b511fd9342d08c1d957a8c",
+      "size": 2636,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9d1e32096a14b5f162b511fd9342d08c1d957a8c"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-reference.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "869e8a65339b960769a80e9ba1da7de5dbbe0c69",
+      "size": 10622,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/869e8a65339b960769a80e9ba1da7de5dbbe0c69"
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-reference.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f03b02eae74fb86d90756df8ec072d4f9a406458",
+      "size": 729,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f03b02eae74fb86d90756df8ec072d4f9a406458"
+    },
+    {
+      "path": "lib/low/Xoodoo-times16",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c4a2acc71b5043c60e9ae3c1a4d2082cb854b809",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/c4a2acc71b5043c60e9ae3c1a4d2082cb854b809"
+    },
+    {
+      "path": "lib/low/Xoodoo-times16/AVX512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6496efc6a058efc9c32a9476e85644c7c6e82a4c",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/6496efc6a058efc9c32a9476e85644c7c6e82a4c"
+    },
+    {
+      "path": "lib/low/Xoodoo-times16/AVX512/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ab632731faef33d56299220328d065ba8cb7c657",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ab632731faef33d56299220328d065ba8cb7c657"
+    },
+    {
+      "path": "lib/low/Xoodoo-times16/AVX512/SnP/Xoodoo-times16-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8ded069208c8118df493023b05dfc1bdbd5caf5",
+      "size": 2397,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f8ded069208c8118df493023b05dfc1bdbd5caf5"
+    },
+    {
+      "path": "lib/low/Xoodoo-times16/AVX512/Xoodoo-times16-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8d41c3c394ebf414c5ee01e06da82863e9b9254",
+      "size": 38254,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a8d41c3c394ebf414c5ee01e06da82863e9b9254"
+    },
+    {
+      "path": "lib/low/Xoodoo-times16/AVX512/Xoodoo-times16-AVX512.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dc290bba2622f3bd34c32b16c553b27e09b92f6",
+      "size": 3320,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/8dc290bba2622f3bd34c32b16c553b27e09b92f6"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0fa0ef6696e18fc5308b62055fedd0f9045d998b",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/0fa0ef6696e18fc5308b62055fedd0f9045d998b"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/ARMv7A-NEON",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "47280fcd67c3b7affdd8180d4115f59ccda60c69",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/47280fcd67c3b7affdd8180d4115f59ccda60c69"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/ARMv7A-NEON/Xoodoo-times4-ARMv7A.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "555e3e3f215a0d49d3218dc5885067f6a5635818",
+      "size": 35527,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/555e3e3f215a0d49d3218dc5885067f6a5635818"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/ARMv7A-NEON/Xoodoo-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05daa1ef7d5a0dcbead124fb2a83e5c7c61b2e81",
+      "size": 3398,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/05daa1ef7d5a0dcbead124fb2a83e5c7c61b2e81"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/AVX512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "70d61d344798f4bd76ec0126123b31e2fddfd262",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/70d61d344798f4bd76ec0126123b31e2fddfd262"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/AVX512/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "950b1556a44540075fb436574e8e07267b7d63df",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/950b1556a44540075fb436574e8e07267b7d63df"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/AVX512/SnP/Xoodoo-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fd6e27d5e76de55feee82f946166540d923b572",
+      "size": 2381,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fd6e27d5e76de55feee82f946166540d923b572"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/AVX512/Xoodoo-times4-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdc8ed44f1e399246ef162eba64a63cf4ce96890",
+      "size": 32868,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/fdc8ed44f1e399246ef162eba64a63cf4ce96890"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/AVX512/Xoodoo-times4-AVX512.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a13c9b411cc9113bd97975a22654dcb302c45d05",
+      "size": 3399,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a13c9b411cc9113bd97975a22654dcb302c45d05"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/SSSE3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "323b50b48f17ab23c5ffbb72a79c2b2f286a6a6b",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/323b50b48f17ab23c5ffbb72a79c2b2f286a6a6b"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/SSSE3/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "61afefca112cb372642be9f68938128a913ba771",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/61afefca112cb372642be9f68938128a913ba771"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/SSSE3/SnP/Xoodoo-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4182c75c6c048a652f4877fb2ad904a8deb0901d",
+      "size": 2242,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4182c75c6c048a652f4877fb2ad904a8deb0901d"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/SSSE3/Xoodoo-times4-SSSE3.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e614b09f2e88a6dc30c931c60f58382fd4beecda",
+      "size": 21780,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e614b09f2e88a6dc30c931c60f58382fd4beecda"
+    },
+    {
+      "path": "lib/low/Xoodoo-times4/SSSE3/Xoodoo-times4-SSSE3.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57bc37b4a9029d306763cad6f2b3998e200a32bd",
+      "size": 2867,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/57bc37b4a9029d306763cad6f2b3998e200a32bd"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3770fa9cea0cd5454568ede0b16ea07d56539c20",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/3770fa9cea0cd5454568ede0b16ea07d56539c20"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6a010f1ec751b77a385e4eb81a406456f0d67a69",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/6a010f1ec751b77a385e4eb81a406456f0d67a69"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX2/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cd543d69978222fb415ce9c753bd0a55406c078c",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/cd543d69978222fb415ce9c753bd0a55406c078c"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX2/SnP/Xoodoo-times8-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4be094cb367daf1109a941f3b85cf9eb94f62af",
+      "size": 2333,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c4be094cb367daf1109a941f3b85cf9eb94f62af"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX2/Xoodoo-times8-AVX2.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d523e5e9c0f70cfeead44c6cd61fb27ed99b31e",
+      "size": 43990,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5d523e5e9c0f70cfeead44c6cd61fb27ed99b31e"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX2/Xoodoo-times8-AVX2.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e70651268976d361998f27f57ffa13d7f745a3ae",
+      "size": 3241,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e70651268976d361998f27f57ffa13d7f745a3ae"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a785741a32fe44f76ece8be2b715749648af247a",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/a785741a32fe44f76ece8be2b715749648af247a"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX512/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0e75bfa4ba0d5fd9b1eaf12b54ffeb4788513a77",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/0e75bfa4ba0d5fd9b1eaf12b54ffeb4788513a77"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX512/SnP/Xoodoo-times8-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3611c7756f84f3e2beb54f2f926a9b87a1cb3fb9",
+      "size": 2381,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3611c7756f84f3e2beb54f2f926a9b87a1cb3fb9"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX512/Xoodoo-times8-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e37a7017e25efb57fbca8b938425a1b1521940a",
+      "size": 35277,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0e37a7017e25efb57fbca8b938425a1b1521940a"
+    },
+    {
+      "path": "lib/low/Xoodoo-times8/AVX512/Xoodoo-times8-AVX512.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "056f403c96310b82d20e0c3cf35323b446f679c8",
+      "size": 3399,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/056f403c96310b82d20e0c3cf35323b446f679c8"
+    },
+    {
+      "path": "lib/low/Xoodoo",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba7222e07cc9eaabec98737e20dd1190ebeeb767",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ba7222e07cc9eaabec98737e20dd1190ebeeb767"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2ced585158acb2fab98a258ef1f4eed07d05fc12",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/2ced585158acb2fab98a258ef1f4eed07d05fc12"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodoo-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d861aec2147b352091cfde86a6ef311f5e0b74",
+      "size": 2902,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/52d861aec2147b352091cfde86a6ef311f5e0b74"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodoo-u1-armv6m-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50e401b25d995dcbc8e543b47693efc7187a70bd",
+      "size": 28896,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/50e401b25d995dcbc8e543b47693efc7187a70bd"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodoo-u1-armv6m-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69472b6c79677168e4560c6e75656e60cc8523ce",
+      "size": 29300,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/69472b6c79677168e4560c6e75656e60cc8523ce"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodoo-uf-armv6-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "928365307bf590ba03b50170fe589933dbdf6089",
+      "size": 22338,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/928365307bf590ba03b50170fe589933dbdf6089"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodoo-uf-armv6-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84a02a97c0875f46c91ff1942fe58f41e9d4c710",
+      "size": 22554,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/84a02a97c0875f46c91ff1942fe58f41e9d4c710"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodoo-uf-armv7m-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bf528f054b2b0b0c39992ea421749920e6e31c8",
+      "size": 22370,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9bf528f054b2b0b0c39992ea421749920e6e31c8"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodoo-uf-armv7m-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91550f98a32ef0e36d1045f7976749a080206f2f",
+      "size": 22606,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/91550f98a32ef0e36d1045f7976749a080206f2f"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodyak-u1-armv6m-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41981b0e71312833b436631d8b5fc216ce18f005",
+      "size": 32899,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/41981b0e71312833b436631d8b5fc216ce18f005"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodyak-u1-armv6m-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "994affa5e27d084ada6d6780a53206a4ffffea58",
+      "size": 33167,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/994affa5e27d084ada6d6780a53206a4ffffea58"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodyak-uf-armv6-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f754d7bd555d0e3d5bf30ef9df47f4da35ffcce",
+      "size": 16966,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9f754d7bd555d0e3d5bf30ef9df47f4da35ffcce"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodyak-uf-armv6-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa3edbcb4a4c239dbf704b68008789a9b844aa5f",
+      "size": 17106,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/aa3edbcb4a4c239dbf704b68008789a9b844aa5f"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodyak-uf-armv7m-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c3a2ac15bedf10d409682263b266713614432f1",
+      "size": 16996,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4c3a2ac15bedf10d409682263b266713614432f1"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARM/Xoodyak-uf-armv7m-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f14b74530e07ff45cff96a3b6f2beb2da7739d04",
+      "size": 17156,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f14b74530e07ff45cff96a3b6f2beb2da7739d04"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARMv7A-NEON",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed109bbfa3c4e42de3f496a4759a02f5a828cf39",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ed109bbfa3c4e42de3f496a4759a02f5a828cf39"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARMv7A-NEON/Xoodoo-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a063925d8b912493e516afbc47f59e34afd90d4",
+      "size": 3082,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0a063925d8b912493e516afbc47f59e34afd90d4"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARMv7A-NEON/Xoodoo-uf-armv7a-neon-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6f272d9454f0d8e16cee3717a507685ede91aff",
+      "size": 14623,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e6f272d9454f0d8e16cee3717a507685ede91aff"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARMv7A-NEON/Xoodoo-uf-armv7a-neon-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a67f835467b6cf2679784e397a166833f6129c31",
+      "size": 14871,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a67f835467b6cf2679784e397a166833f6129c31"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARMv7A-NEON/Xoodyak-uf-armv7a-neon-le-armcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdba889e09989181618b19f93b270f3635c7c696",
+      "size": 11609,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cdba889e09989181618b19f93b270f3635c7c696"
+    },
+    {
+      "path": "lib/low/Xoodoo/ARMv7A-NEON/Xoodyak-uf-armv7a-neon-le-gcc.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6453dcaf0c12cd6169403f939501e41acc56aba6",
+      "size": 11762,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6453dcaf0c12cd6169403f939501e41acc56aba6"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVR8",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7a66f0c415c8a99556b07466a07043f51531d0c8",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/7a66f0c415c8a99556b07466a07043f51531d0c8"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVR8/Xoodoo-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afdf0c16b96364112291db8c2bea5e9b88bf1c70",
+      "size": 2426,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/afdf0c16b96364112291db8c2bea5e9b88bf1c70"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVR8/Xoodoo-avr8-u1.s",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6efcb974cf4c718ea74290b108477fc55456e6b3",
+      "size": 29300,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6efcb974cf4c718ea74290b108477fc55456e6b3"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVX512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ee20fdffc86e90d38a6cd461f02d48e7d2cdb6cf",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ee20fdffc86e90d38a6cd461f02d48e7d2cdb6cf"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVX512/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4f3f9f8ecca600e1bccfdffd3bc2caa6bb771bcf",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/4f3f9f8ecca600e1bccfdffd3bc2caa6bb771bcf"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVX512/SnP/Xoodoo-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bcd2e7ad314100d0fc58bd5a8b4e40e5983c98f",
+      "size": 2556,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6bcd2e7ad314100d0fc58bd5a8b4e40e5983c98f"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVX512/Xoodoo-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ccf3fd682316ef659619ba750f831dc0090a6c8",
+      "size": 15295,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/8ccf3fd682316ef659619ba750f831dc0090a6c8"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVX512/Xoodoo-AVX512.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df06b3a80e3ea497103e01e40ceebaea79dc3700",
+      "size": 3043,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/df06b3a80e3ea497103e01e40ceebaea79dc3700"
+    },
+    {
+      "path": "lib/low/Xoodoo/AVX512/Xoodyak-AVX512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80f25568543d7a83d3c8c214455b1ce3a6be3467",
+      "size": 11262,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/80f25568543d7a83d3c8c214455b1ce3a6be3467"
+    },
+    {
+      "path": "lib/low/Xoodoo/SSSE3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ef17734e72521a6058c21aa9a351153134e1b2af",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ef17734e72521a6058c21aa9a351153134e1b2af"
+    },
+    {
+      "path": "lib/low/Xoodoo/SSSE3/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1941f59b97bbcd79f36b042c940ebeed3a3d4004",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/1941f59b97bbcd79f36b042c940ebeed3a3d4004"
+    },
+    {
+      "path": "lib/low/Xoodoo/SSSE3/SnP/Xoodoo-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ffc54512dd4794f33d54f38be2d569aca2c7614",
+      "size": 2434,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/8ffc54512dd4794f33d54f38be2d569aca2c7614"
+    },
+    {
+      "path": "lib/low/Xoodoo/SSSE3/Xoodoo-SSSE3.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71ecc173df1327cdf48cd643053cfd276fe39ef6",
+      "size": 9419,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/71ecc173df1327cdf48cd643053cfd276fe39ef6"
+    },
+    {
+      "path": "lib/low/Xoodoo/SSSE3/Xoodoo-SSSE3.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71f2d7e6ec701aa5f120280d3d762eabc0d8d33b",
+      "size": 2756,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/71f2d7e6ec701aa5f120280d3d762eabc0d8d33b"
+    },
+    {
+      "path": "lib/low/Xoodoo/SSSE3/Xoodyak-SSSE3.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ec9a72d86b3aca01d7729e932e5ab19a89d8dbb",
+      "size": 11407,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6ec9a72d86b3aca01d7729e932e5ab19a89d8dbb"
+    },
+    {
+      "path": "lib/low/Xoodoo/Xoodoo.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bcb8e734ca793d7f4670a9e2cedf438dd6b352d",
+      "size": 1928,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1bcb8e734ca793d7f4670a9e2cedf438dd6b352d"
+    },
+    {
+      "path": "lib/low/Xoodoo/plain",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1c014a1bcdfcc547614b8598403ef28ab7ffe9dc",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/1c014a1bcdfcc547614b8598403ef28ab7ffe9dc"
+    },
+    {
+      "path": "lib/low/Xoodoo/plain/SnP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6b554a23ff2825fd575a61b69784411f6108ca07",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/6b554a23ff2825fd575a61b69784411f6108ca07"
+    },
+    {
+      "path": "lib/low/Xoodoo/plain/SnP/Xoodoo-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8b984171f0c994bd05c7e28ea8fde8ff6b61543",
+      "size": 2426,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b8b984171f0c994bd05c7e28ea8fde8ff6b61543"
+    },
+    {
+      "path": "lib/low/Xoodoo/plain/Xoodoo-plain.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba19ff89012fccdb1b424052cfdf3806f06ae3f7",
+      "size": 13232,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ba19ff89012fccdb1b424052cfdf3806f06ae3f7"
+    },
+    {
+      "path": "lib/low/Xoodoo/plain/Xoodoo-plain.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b0ef926f48e1cfc0b444c1d4a8fa2760cd9cb27",
+      "size": 2571,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1b0ef926f48e1cfc0b444c1d4a8fa2760cd9cb27"
+    },
+    {
+      "path": "lib/low/Xoodoo/plain/Xoodyak-plain.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6f91a5e4d30a4818059623414440a7b83fa3f05",
+      "size": 4180,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f6f91a5e4d30a4818059623414440a7b83fa3f05"
+    },
+    {
+      "path": "lib/low/Xoodoo/ref",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "101ba183ab387cc3d421ad56b20d9e520a416bf6",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/101ba183ab387cc3d421ad56b20d9e520a416bf6"
+    },
+    {
+      "path": "lib/low/Xoodoo/ref/Xoodoo-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85e41a625c316890f0c90644e5497d114c2df6da",
+      "size": 2429,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/85e41a625c316890f0c90644e5497d114c2df6da"
+    },
+    {
+      "path": "lib/low/Xoodoo/ref/Xoodoo-reference.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7afcbd89be9eef01144c402cb49f6fc58b4ff47a",
+      "size": 7039,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7afcbd89be9eef01144c402cb49f6fc58b4ff47a"
+    },
+    {
+      "path": "lib/low/aarch64-dispatch",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "adb93c3ec210493decec9035c555b4ccd6af64a3",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/adb93c3ec210493decec9035c555b4ccd6af64a3"
+    },
+    {
+      "path": "lib/low/aarch64-dispatch/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ad7d4d386081ff01c17988df9d44e9cb58da3a1",
+      "size": 3730,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3ad7d4d386081ff01c17988df9d44e9cb58da3a1"
+    },
+    {
+      "path": "lib/low/aarch64-dispatch/aarch64-dispatch.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5d351efd3e7d529563e44925d9e9dff663a601f",
+      "size": 8522,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c5d351efd3e7d529563e44925d9e9dff663a601f"
+    },
+    {
+      "path": "lib/low/aarch64-dispatch/aarch64-dispatch.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da26a4d0c5a07f6455ececdc93de9a7996f5cc70",
+      "size": 784,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/da26a4d0c5a07f6455ececdc93de9a7996f5cc70"
+    },
+    {
+      "path": "lib/low/common",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9108c6a499033bc44399fb9f7c9f197ca0104a32",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/9108c6a499033bc44399fb9f7c9f197ca0104a32"
+    },
+    {
+      "path": "lib/low/common/PlSnP-Fallback.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b95bc562a005175ed25a551361baa5d75710daa",
+      "size": 10298,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2b95bc562a005175ed25a551361baa5d75710daa"
+    },
+    {
+      "path": "lib/low/common/SIMD-types.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a98e2c55b5ac3bee0b2d8bfe6d949bfe8ba927ac",
+      "size": 1001,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a98e2c55b5ac3bee0b2d8bfe6d949bfe8ba927ac"
+    },
+    {
+      "path": "lib/low/common/SnP-Relaned.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddd6df928c42cde05f7a1d78075545d11189b221",
+      "size": 6572,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ddd6df928c42cde05f7a1d78075545d11189b221"
+    },
+    {
+      "path": "lib/low/common/SnP-implementations.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9d1e40eed9735d4b0862e20630c74dedff0b87a",
+      "size": 6155,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a9d1e40eed9735d4b0862e20630c74dedff0b87a"
+    },
+    {
+      "path": "lib/low/common/SnP-implementations.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45d2b042bd98fa70a6b31ce2ee0fc10164f41a3f",
+      "size": 574,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/45d2b042bd98fa70a6b31ce2ee0fc10164f41a3f"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "efc06cdadbf0e2ed89c03c319675fba72e09cc67",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/efc06cdadbf0e2ed89c03c319675fba72e09cc67"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/KeccakP-1600-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c7403cebede50d81af08348ce29c498b31e975d",
+      "size": 3436,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/8c7403cebede50d81af08348ce29c498b31e975d"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/KeccakP-1600-times2-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2724627d14c1ca06b1351245068c21abd0a7ce52",
+      "size": 3979,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2724627d14c1ca06b1351245068c21abd0a7ce52"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/KeccakP-1600-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dea589d5bb080f1847149686e74638710916070",
+      "size": 3975,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1dea589d5bb080f1847149686e74638710916070"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/KeccakP-1600-times8-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74f90ee4cbf73af5c9d35038032cf7c4366367d5",
+      "size": 3879,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/74f90ee4cbf73af5c9d35038032cf7c4366367d5"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/Xoodoo-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7163465e37179b6c3e3907bf56cfa92430b9de5b",
+      "size": 2626,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7163465e37179b6c3e3907bf56cfa92430b9de5b"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/Xoodoo-times16-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc9835489563a8a2c4e39d9ce3a301906a1fb50b",
+      "size": 2960,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bc9835489563a8a2c4e39d9ce3a301906a1fb50b"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/Xoodoo-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96762819fde6b7d9e24e4e02aa5c740663b44281",
+      "size": 3010,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/96762819fde6b7d9e24e4e02aa5c740663b44281"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/Xoodoo-times8-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b8f1b6f34a12a19e53390c6c1e4a49ad2b2069e",
+      "size": 3008,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9b8f1b6f34a12a19e53390c6c1e4a49ad2b2069e"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/x86-64-dispatch.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efb48113d78fc2644d0dca3b219ca3cf800b93fb",
+      "size": 67650,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/efb48113d78fc2644d0dca3b219ca3cf800b93fb"
+    },
+    {
+      "path": "lib/low/x86-64-dispatch/x86-64-dispatch.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1442332c506a5e9c90fcaedbbd8f17f6073d063a",
+      "size": 797,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1442332c506a5e9c90fcaedbbd8f17f6073d063a"
+    },
+    {
+      "path": "support",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "02ae9812a814cb1f5f5ed450ac8c79a3616a826e",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/02ae9812a814cb1f5f5ed450ac8c79a3616a826e"
+    },
+    {
+      "path": "support/XKCBuild",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "8b7c5dac2db3af33447b20183802de79130ecb5a"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9038b36fb8603388860febb30b3e966c3d5e212e",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/9038b36fb8603388860febb30b3e966c3d5e212e"
+    },
+    {
+      "path": "tests/Benchmarks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c687bea30b49f50225940e0931be11c194c9432d",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/c687bea30b49f50225940e0931be11c194c9432d"
+    },
+    {
+      "path": "tests/Benchmarks/main.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed4da9cc2a2c4dc6aa26b18af39f80ea1d304a12",
+      "size": 8761,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ed4da9cc2a2c4dc6aa26b18af39f80ea1d304a12"
+    },
+    {
+      "path": "tests/Benchmarks/testPerformance.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f9934bf98dfa4c60accc5e8635a379966668998",
+      "size": 44454,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4f9934bf98dfa4c60accc5e8635a379966668998"
+    },
+    {
+      "path": "tests/Benchmarks/testPerformance.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a23827d0ae2329d6680c2642869fafc3af49d03",
+      "size": 792,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0a23827d0ae2329d6680c2642869fafc3af49d03"
+    },
+    {
+      "path": "tests/Benchmarks/testXooPerformance.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed5d15a24885379a2267fb16dcc18ae6bd32961a",
+      "size": 19544,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ed5d15a24885379a2267fb16dcc18ae6bd32961a"
+    },
+    {
+      "path": "tests/Benchmarks/testXooPerformance.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e272de27bc18890915ef1e1be8166976c38665a",
+      "size": 551,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6e272de27bc18890915ef1e1be8166976c38665a"
+    },
+    {
+      "path": "tests/Benchmarks/timing.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04decd68d62e9ad88e7c05e541dcf0ddfdf53fb8",
+      "size": 1348,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/04decd68d62e9ad88e7c05e541dcf0ddfdf53fb8"
+    },
+    {
+      "path": "tests/Benchmarks/timing.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6a35c9dcb743b133ac1a719b94f1c0284f01e14",
+      "size": 10796,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e6a35c9dcb743b133ac1a719b94f1c0284f01e14"
+    },
+    {
+      "path": "tests/Benchmarks/timingPlSnP.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c3065c0d1295088d4adeb48a6b1144a0c910792",
+      "size": 9628,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6c3065c0d1295088d4adeb48a6b1144a0c910792"
+    },
+    {
+      "path": "tests/Benchmarks/timingSnP.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ad110d57b42338e25fd689db282367d50a756ad",
+      "size": 4681,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1ad110d57b42338e25fd689db282367d50a756ad"
+    },
+    {
+      "path": "tests/Benchmarks/timingSponge.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2049a1e23c091c7a1063c75ec83602f679357cad",
+      "size": 3333,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2049a1e23c091c7a1063c75ec83602f679357cad"
+    },
+    {
+      "path": "tests/Benchmarks/timingXooPlSnP.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5170d82003c750bcea204eed477fb83b28217edf",
+      "size": 2379,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5170d82003c750bcea204eed477fb83b28217edf"
+    },
+    {
+      "path": "tests/Benchmarks/timingXooSnP.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "252f8b780413e600cd1f5da0d2337c89763ee15a",
+      "size": 2174,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/252f8b780413e600cd1f5da0d2337c89763ee15a"
+    },
+    {
+      "path": "tests/MemoryAlignment",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5b7ab1881e4e7209b2fd308655118175ce32001e",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/5b7ab1881e4e7209b2fd308655118175ce32001e"
+    },
+    {
+      "path": "tests/MemoryAlignment/misalign-test.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44616f433b2341f4a62834735ae5181b1f6fe026",
+      "size": 4419,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/44616f433b2341f4a62834735ae5181b1f6fe026"
+    },
+    {
+      "path": "tests/MemoryAlignment/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "3f4214a20a964be5b5c505b9fc799f644fceaf73",
+      "size": 1562,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3f4214a20a964be5b5c505b9fc799f644fceaf73"
+    },
+    {
+      "path": "tests/NIST_LWC",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d6de2c7e392994d2f5a0c33ce03d43b5b46b9909",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/d6de2c7e392994d2f5a0c33ce03d43b5b46b9909"
+    },
+    {
+      "path": "tests/NIST_LWC/NIST_LWC.build",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "089e1b206282ec43ab1aee2f734b025236700f89",
+      "size": 1751,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/089e1b206282ec43ab1aee2f734b025236700f89"
+    },
+    {
+      "path": "tests/NIST_LWC/crypto_aead.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2ca9b0a90ee103e45b535005fd1ce6405dd11f7",
+      "size": 505,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e2ca9b0a90ee103e45b535005fd1ce6405dd11f7"
+    },
+    {
+      "path": "tests/NIST_LWC/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0632591a47a4231877c1ccefa1da13de93a7db4e",
+      "size": 94,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0632591a47a4231877c1ccefa1da13de93a7db4e"
+    },
+    {
+      "path": "tests/NIST_LWC/genkat_aead.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "666df241a33d5544b2a706ec519b06f32e054918",
+      "size": 5289,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/666df241a33d5544b2a706ec519b06f32e054918"
+    },
+    {
+      "path": "tests/NIST_LWC/genkat_aead_c89.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "175747751758d416b881283a25dd2da9a4628faa",
+      "size": 5310,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/175747751758d416b881283a25dd2da9a4628faa"
+    },
+    {
+      "path": "tests/NIST_LWC/genkat_hash.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba7c74923ae9c8f1321c808fa3ce55a5af3a1240",
+      "size": 4011,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ba7c74923ae9c8f1321c808fa3ce55a5af3a1240"
+    },
+    {
+      "path": "tests/NIST_LWC/genkat_hash_c89.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f66ccd5203d5f1517cbafc8057350aa77a5e1875",
+      "size": 4028,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f66ccd5203d5f1517cbafc8057350aa77a5e1875"
+    },
+    {
+      "path": "tests/SUPERCOP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "53ec3d6cdc84f4e6373b518863d229f760aaebee",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/53ec3d6cdc84f4e6373b518863d229f760aaebee"
+    },
+    {
+      "path": "tests/SUPERCOP/KangarooTwelve",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f538504a7a48ee17098016d98313a52ad6ba2c1c",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/f538504a7a48ee17098016d98313a52ad6ba2c1c"
+    },
+    {
+      "path": "tests/SUPERCOP/KangarooTwelve/K12.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d70633b51b389ecd8e8944bb30ed16114a9d3867",
+      "size": 884,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/d70633b51b389ecd8e8944bb30ed16114a9d3867"
+    },
+    {
+      "path": "tests/SUPERCOP/KangarooTwelve/KeccakP-1600-times2-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb2f5ecfe80471da1b4537a77be784d316f61d5f",
+      "size": 110,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/eb2f5ecfe80471da1b4537a77be784d316f61d5f"
+    },
+    {
+      "path": "tests/SUPERCOP/KangarooTwelve/KeccakP-1600-times4-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb2f5ecfe80471da1b4537a77be784d316f61d5f",
+      "size": 110,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/eb2f5ecfe80471da1b4537a77be784d316f61d5f"
+    },
+    {
+      "path": "tests/SUPERCOP/KangarooTwelve/KeccakP-1600-times8-SnP.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb2f5ecfe80471da1b4537a77be784d316f61d5f",
+      "size": 110,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/eb2f5ecfe80471da1b4537a77be784d316f61d5f"
+    },
+    {
+      "path": "tests/SUPERCOP/KangarooTwelve/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a48ce709025da19ff9ba1d263b84efb37844ef16",
+      "size": 52,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a48ce709025da19ff9ba1d263b84efb37844ef16"
+    },
+    {
+      "path": "tests/SUPERCOP/KangarooTwelve/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fea92a26d462d8c39a16dc32b567a13bfebdb48",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fea92a26d462d8c39a16dc32b567a13bfebdb48"
+    },
+    {
+      "path": "tests/SUPERCOP/KangarooTwelve/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0592c8ee44b281817fbb10558ef78c119037f534",
+      "size": 1599,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0592c8ee44b281817fbb10558ef78c119037f534"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-224",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "beaba09c90c5ae9eb17e948f5070b44f53bcd4ad",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/beaba09c90c5ae9eb17e948f5070b44f53bcd4ad"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-224/SHA3-224.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4b69cd3594ad0791cdf6b1cec6c6c07919ea165",
+      "size": 858,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c4b69cd3594ad0791cdf6b1cec6c6c07919ea165"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-224/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2143c7c5a79b11872aedf31e524a6a5fbe4c87f4",
+      "size": 51,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2143c7c5a79b11872aedf31e524a6a5fbe4c87f4"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-224/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fea92a26d462d8c39a16dc32b567a13bfebdb48",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fea92a26d462d8c39a16dc32b567a13bfebdb48"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-224/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6658c3954df832441cb733ff6f13f5d9a43c5a05",
+      "size": 958,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6658c3954df832441cb733ff6f13f5d9a43c5a05"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-256",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "81ed30ac4f3414dcbbc9f93108d6e708f1ad8dfa",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/81ed30ac4f3414dcbbc9f93108d6e708f1ad8dfa"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-256/SHA3-256.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c42ffd2bb56476242ec79178120747c9f337c22b",
+      "size": 858,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c42ffd2bb56476242ec79178120747c9f337c22b"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-256/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfffb25281d37088e41aaf8815d87a49cd596ae3",
+      "size": 51,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cfffb25281d37088e41aaf8815d87a49cd596ae3"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-256/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fea92a26d462d8c39a16dc32b567a13bfebdb48",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fea92a26d462d8c39a16dc32b567a13bfebdb48"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-256/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78054e2f703e2517c938ac56715ca282b3b2adae",
+      "size": 972,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/78054e2f703e2517c938ac56715ca282b3b2adae"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-384",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b726b79248ac03feee7b8fa1aa1d719d600f499f",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/b726b79248ac03feee7b8fa1aa1d719d600f499f"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-384/SHA3-384.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea40e6b51505d55b6368f22974735612f9211527",
+      "size": 857,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ea40e6b51505d55b6368f22974735612f9211527"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-384/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d939afd6dbd45eefc181d94d189621e2c83f7a9",
+      "size": 51,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3d939afd6dbd45eefc181d94d189621e2c83f7a9"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-384/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fea92a26d462d8c39a16dc32b567a13bfebdb48",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fea92a26d462d8c39a16dc32b567a13bfebdb48"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-384/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb2c77223ef22e3c07aa4970b66834474e7dd18d",
+      "size": 1036,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cb2c77223ef22e3c07aa4970b66834474e7dd18d"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-512",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4171f11f5099d6e1a57fd0e9dafe1faa17237d25",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/4171f11f5099d6e1a57fd0e9dafe1faa17237d25"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-512/SHA3-512.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b315825eb1800ff258079fa97398882e5627f469",
+      "size": 858,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b315825eb1800ff258079fa97398882e5627f469"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-512/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63ab0a83bdb74b47776df01a23367a01f3561c63",
+      "size": 51,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/63ab0a83bdb74b47776df01a23367a01f3561c63"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-512/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fea92a26d462d8c39a16dc32b567a13bfebdb48",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fea92a26d462d8c39a16dc32b567a13bfebdb48"
+    },
+    {
+      "path": "tests/SUPERCOP/SHA3-512/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88a4a0d48ab16ac84f8330b4b9171ee1db08de90",
+      "size": 1100,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/88a4a0d48ab16ac84f8330b4b9171ee1db08de90"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE128",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "16049039e961d9d04ab153101d9a1b64c62796b7",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/16049039e961d9d04ab153101d9a1b64c62796b7"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE128/SHAKE128.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "275f3517131a88fd7c26f76e6b8af1dea45b6836",
+      "size": 859,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/275f3517131a88fd7c26f76e6b8af1dea45b6836"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE128/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a48ce709025da19ff9ba1d263b84efb37844ef16",
+      "size": 52,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a48ce709025da19ff9ba1d263b84efb37844ef16"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE128/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fea92a26d462d8c39a16dc32b567a13bfebdb48",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fea92a26d462d8c39a16dc32b567a13bfebdb48"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE128/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39baa1a21eed5084255654aa2db97f95c12a2cc0",
+      "size": 1517,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/39baa1a21eed5084255654aa2db97f95c12a2cc0"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE256",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e2c96d1b98a68e79ac380c4d4b10364a350fffb0",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/e2c96d1b98a68e79ac380c4d4b10364a350fffb0"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE256/SHAKE256.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdb39ead2759a702930b1c36c74ef4b80b2405fb",
+      "size": 859,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bdb39ead2759a702930b1c36c74ef4b80b2405fb"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE256/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a157bc5888ce96f26a8b71c46acdd9fe27839b20",
+      "size": 52,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a157bc5888ce96f26a8b71c46acdd9fe27839b20"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE256/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fea92a26d462d8c39a16dc32b567a13bfebdb48",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fea92a26d462d8c39a16dc32b567a13bfebdb48"
+    },
+    {
+      "path": "tests/SUPERCOP/SHAKE256/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "265affc85d9adcc2a598628eeb9203e1cdbdfb29",
+      "size": 1389,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/265affc85d9adcc2a598628eeb9203e1cdbdfb29"
+    },
+    {
+      "path": "tests/SUPERCOP/SUPERCOP.build",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfe885d65b09c3142c095c5bda609d26f17b056b",
+      "size": 5653,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cfe885d65b09c3142c095c5bda609d26f17b056b"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ef809b0e890070ab43acab1740c68eed2a06ba42",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/ef809b0e890070ab43acab1740c68eed2a06ba42"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ceda96dc53992771334687a28d82d69107bf58e",
+      "size": 153,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4ceda96dc53992771334687a28d82d69107bf58e"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead/crypto_aead.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5829d08d307c019f714e9afba9bb633efa13f1",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bb5829d08d307c019f714e9afba9bb633efa13f1"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead/encrypt.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30903348311b5877ade2d4341ccc59572d3a223a",
+      "size": 2529,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/30903348311b5877ade2d4341ccc59572d3a223a"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d05d6c8219293f04978b1d235f09d3bcdaa51973",
+      "size": 1307,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/d05d6c8219293f04978b1d235f09d3bcdaa51973"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead_round3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c013a300a2bf9484579c5f006ef1d3811140c97d",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/c013a300a2bf9484579c5f006ef1d3811140c97d"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead_round3/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ceda96dc53992771334687a28d82d69107bf58e",
+      "size": 153,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4ceda96dc53992771334687a28d82d69107bf58e"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead_round3/crypto_aead.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5829d08d307c019f714e9afba9bb633efa13f1",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bb5829d08d307c019f714e9afba9bb633efa13f1"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead_round3/encrypt.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "199b719c3988e636798172294e75ea285cda7176",
+      "size": 2449,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/199b719c3988e636798172294e75ea285cda7176"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_aead_round3/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4e3db369f445cbd812127d37ae9150e27fcdf0a",
+      "size": 1307,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/d4e3db369f445cbd812127d37ae9150e27fcdf0a"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_hash",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d85eb10328ee5a8d39566927563d451ce0ed8838",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/d85eb10328ee5a8d39566927563d451ce0ed8838"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_hash/api.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8060d2b3233e4a755d969a5f61c52a588f3165f7",
+      "size": 31,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/8060d2b3233e4a755d969a5f61c52a588f3165f7"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_hash/crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fea92a26d462d8c39a16dc32b567a13bfebdb48",
+      "size": 36,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0fea92a26d462d8c39a16dc32b567a13bfebdb48"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_hash/hash.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5955de5a9df2e31c2a4509ce51a3a45dac046cec",
+      "size": 1165,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5955de5a9df2e31c2a4509ce51a3a45dac046cec"
+    },
+    {
+      "path": "tests/SUPERCOP/Xoodyak_hash/selftest.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dce71b67b28b95f3ccc2dae22aa29463377ee25a",
+      "size": 966,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/dce71b67b28b95f3ccc2dae22aa29463377ee25a"
+    },
+    {
+      "path": "tests/SUPERCOP/test_crypto_aead.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1b8a11e8f06bfa6752687da90a7da9a8d8a5779",
+      "size": 3633,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/a1b8a11e8f06bfa6752687da90a7da9a8d8a5779"
+    },
+    {
+      "path": "tests/SUPERCOP/test_crypto_aead.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbea5156e687570f6d073aea6450244dfe1e43cb",
+      "size": 812,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/bbea5156e687570f6d073aea6450244dfe1e43cb"
+    },
+    {
+      "path": "tests/SUPERCOP/test_crypto_hash.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd84d28ebf0369247ca5680e3a3241a93182d92c",
+      "size": 1403,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/dd84d28ebf0369247ca5680e3a3241a93182d92c"
+    },
+    {
+      "path": "tests/SUPERCOP/test_crypto_hash.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faa684587b954c0ee7d507710b9115257fe8da2b",
+      "size": 614,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/faa684587b954c0ee7d507710b9115257fe8da2b"
+    },
+    {
+      "path": "tests/TestVectors",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "377c57cac1ad647fe7f1d5af54afcee86e7284cc",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/377c57cac1ad647fe7f1d5af54afcee86e7284cc"
+    },
+    {
+      "path": "tests/TestVectors/KangarooTwelve.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8b6fc3bdadb5a34ae3f43026c1e35b20fe447f2",
+      "size": 2480,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b8b6fc3bdadb5a34ae3f43026c1e35b20fe447f2"
+    },
+    {
+      "path": "tests/TestVectors/KeccakDuplexIntermediateValues_r1026c574.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc9eb48a9cb2a87f7e463f3c8397d41e8e643e1c",
+      "size": 23741,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cc9eb48a9cb2a87f7e463f3c8397d41e8e643e1c"
+    },
+    {
+      "path": "tests/TestVectors/KeccakDuplexIntermediateValues_r1027c573.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbe397ff6d0c9dfc0b6e45fdf322535879159cb3",
+      "size": 23744,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/dbe397ff6d0c9dfc0b6e45fdf322535879159cb3"
+    },
+    {
+      "path": "tests/TestVectors/KeccakF-1600-IntermediateValues.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d2b1bc0b68c15548e8993959ba947f051d67f9f",
+      "size": 110491,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5d2b1bc0b68c15548e8993959ba947f051d67f9f"
+    },
+    {
+      "path": "tests/TestVectors/KeccakF-1600-IntermediateValues32BI.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9af3af0f5eabddfa9a43535a5296ad1089ab1c51",
+      "size": 116621,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9af3af0f5eabddfa9a43535a5296ad1089ab1c51"
+    },
+    {
+      "path": "tests/TestVectors/KeccakF-200-IntermediateValues.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25d5974d694a72652c8771d7f0b39c44246a6c39",
+      "size": 18743,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/25d5974d694a72652c8771d7f0b39c44246a6c39"
+    },
+    {
+      "path": "tests/TestVectors/KeccakF-400-IntermediateValues.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb2e86854a71a4a173aa25ae553483930789c46e",
+      "size": 31125,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/eb2e86854a71a4a173aa25ae553483930789c46e"
+    },
+    {
+      "path": "tests/TestVectors/KeccakF-800-IntermediateValues.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59392fc89ad84845e332345c48632c3a176ee8bd",
+      "size": 55847,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/59392fc89ad84845e332345c48632c3a176ee8bd"
+    },
+    {
+      "path": "tests/TestVectors/KeccakSpongeIntermediateValues_SHA3-224.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11854817208a8e46378e78a717998fb2381b45c9",
+      "size": 60844,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/11854817208a8e46378e78a717998fb2381b45c9"
+    },
+    {
+      "path": "tests/TestVectors/KeccakSpongeIntermediateValues_SHA3-256.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0c8c2b62ecafe7a730187730785b41439a140d5",
+      "size": 60760,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c0c8c2b62ecafe7a730187730785b41439a140d5"
+    },
+    {
+      "path": "tests/TestVectors/KeccakSpongeIntermediateValues_SHA3-384.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7b05d71de6ccabee0620a7cae020acd3a185476",
+      "size": 61699,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e7b05d71de6ccabee0620a7cae020acd3a185476"
+    },
+    {
+      "path": "tests/TestVectors/KeccakSpongeIntermediateValues_SHA3-512.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e9f2d5db3cbcc9d983caec00b011e246e51678a",
+      "size": 66463,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3e9f2d5db3cbcc9d983caec00b011e246e51678a"
+    },
+    {
+      "path": "tests/TestVectors/KeccakSpongeIntermediateValues_SHAKE128.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4da7c419b3d09380bfd13ce1dddba68fde0f501",
+      "size": 98315,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b4da7c419b3d09380bfd13ce1dddba68fde0f501"
+    },
+    {
+      "path": "tests/TestVectors/KeccakSpongeIntermediateValues_SHAKE256.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c42aa4854d7e6bd415fe222feac6c0fcfbf490f1",
+      "size": 97643,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c42aa4854d7e6bd415fe222feac6c0fcfbf490f1"
+    },
+    {
+      "path": "tests/TestVectors/KeccakSpongeIntermediateValues_r1344c256.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5415f3178bc0ec08fdd5037e961100ec9a1189c",
+      "size": 80624,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/d5415f3178bc0ec08fdd5037e961100ec9a1189c"
+    },
+    {
+      "path": "tests/TestVectors/LWC_AEAD_KAT_128_128.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c12de15825eee31bec5634bd1bc681f61e16793",
+      "size": 260253,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7c12de15825eee31bec5634bd1bc681f61e16793"
+    },
+    {
+      "path": "tests/TestVectors/LWC_HASH_KAT_256.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c3e544ae76fa3ffbde6d07450fb0a8ae954b0a7",
+      "size": 1141768,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4c3e544ae76fa3ffbde6d07450fb0a8ae954b0a7"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43d8f7b7e232944b44226ce11691772e80c1848d",
+      "size": 580163,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/43d8f7b7e232944b44226ce11691772e80c1848d"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_Keccakr144c256.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d36676dd0e76acc4ed78c9512203eda554df3e7",
+      "size": 2685379,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2d36676dd0e76acc4ed78c9512203eda554df3e7"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_Keccakr240c160.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "538fee7cb95b0d1b94ce3538e3712df98e9928fc",
+      "size": 2685379,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/538fee7cb95b0d1b94ce3538e3712df98e9928fc"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_Keccakr288c512.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41f3f1cbc2641127f4380e8ae955dc005a43362e",
+      "size": 2685379,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/41f3f1cbc2641127f4380e8ae955dc005a43362e"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_Keccakr40c160.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcffb8e95d3bef43d9d8ac52e7b68b61fd08172b",
+      "size": 2685378,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/fcffb8e95d3bef43d9d8ac52e7b68b61fd08172b"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_Keccakr544c256.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "417c879f8c31f0001018b7e7251c7bc2537ddb46",
+      "size": 2685379,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/417c879f8c31f0001018b7e7251c7bc2537ddb46"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_Keccakr640c160.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b6cd36e3b186ff01b8678c5f258aa727f647e56",
+      "size": 2685379,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5b6cd36e3b186ff01b8678c5f258aa727f647e56"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_SHA3-224.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0714a25e32b73ab3fc45cbe77a45e210ea9bdb77",
+      "size": 690697,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/0714a25e32b73ab3fc45cbe77a45e210ea9bdb77"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_SHA3-256.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e5758f7307247af32880715667a27e572fbd394",
+      "size": 707081,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2e5758f7307247af32880715667a27e572fbd394"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_SHA3-384.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a6b18fa36c3d11acc7d9fc96b8ded15af791ff9",
+      "size": 772616,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/5a6b18fa36c3d11acc7d9fc96b8ded15af791ff9"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_SHA3-512.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b8ece6f892aee102988c72bf0d52a1e5d26094d",
+      "size": 838153,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3b8ece6f892aee102988c72bf0d52a1e5d26094d"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_SHAKE128.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dec3890c67f4b804f6853ae83a1f9a679b6550dd",
+      "size": 2685438,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/dec3890c67f4b804f6853ae83a1f9a679b6550dd"
+    },
+    {
+      "path": "tests/TestVectors/ShortMsgKAT_SHAKE256.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2898ced070185d8a73d3cdb0e42cc78ffba703d0",
+      "size": 2685438,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2898ced070185d8a73d3cdb0e42cc78ffba703d0"
+    },
+    {
+      "path": "tests/UnitTests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cb2b3ecd6b0127db4f237bf2cc0d7008f00edeec",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/cb2b3ecd6b0127db4f237bf2cc0d7008f00edeec"
+    },
+    {
+      "path": "tests/UnitTests/UT.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf7f5475b356dcc1eebcd7a5c87798431f50f2ab",
+      "size": 1931,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/cf7f5475b356dcc1eebcd7a5c87798431f50f2ab"
+    },
+    {
+      "path": "tests/UnitTests/UT.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31e12649fe967b33e626aac6d5ea0dbd10ea389a",
+      "size": 1389,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/31e12649fe967b33e626aac6d5ea0dbd10ea389a"
+    },
+    {
+      "path": "tests/UnitTests/displayIntermediateValues.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b73d87f05c4f31ac686aa0981b1d4f0d68fe5e53",
+      "size": 5339,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b73d87f05c4f31ac686aa0981b1d4f0d68fe5e53"
+    },
+    {
+      "path": "tests/UnitTests/displayIntermediateValues.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccfbb7a05416576fe841af9215166d5ed14d7b90",
+      "size": 1242,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ccfbb7a05416576fe841af9215166d5ed14d7b90"
+    },
+    {
+      "path": "tests/UnitTests/genKAT.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2501f9ebd1072e4af99e46c2315b26b91196d9d",
+      "size": 9943,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c2501f9ebd1072e4af99e46c2315b26b91196d9d"
+    },
+    {
+      "path": "tests/UnitTests/genKAT.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e773e9452fec6b5bf7ae4d24833910fc2db455cf",
+      "size": 2207,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e773e9452fec6b5bf7ae4d24833910fc2db455cf"
+    },
+    {
+      "path": "tests/UnitTests/main.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fddd16033a86a5247048156050f65285670df3b8",
+      "size": 23738,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/fddd16033a86a5247048156050f65285670df3b8"
+    },
+    {
+      "path": "tests/UnitTests/testDuplex.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dd087ce394212a6fe15ed44c4a6bb07f5c38d06",
+      "size": 17906,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6dd087ce394212a6fe15ed44c4a6bb07f5c38d06"
+    },
+    {
+      "path": "tests/UnitTests/testDuplex.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be4ffa97994940299498001a169f57ae8dd9a261",
+      "size": 606,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/be4ffa97994940299498001a169f57ae8dd9a261"
+    },
+    {
+      "path": "tests/UnitTests/testDuplex.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90dfd11e79d719864509ee9e7f044a83abd344f3",
+      "size": 8183,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/90dfd11e79d719864509ee9e7f044a83abd344f3"
+    },
+    {
+      "path": "tests/UnitTests/testKangarooTwelve.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ab81ae4d678e6a5fada805973c5d2374916483e",
+      "size": 13686,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3ab81ae4d678e6a5fada805973c5d2374916483e"
+    },
+    {
+      "path": "tests/UnitTests/testKangarooTwelve.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72dc88c9ee99c96031fef4ccc9a07c364f9854ea",
+      "size": 631,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/72dc88c9ee99c96031fef4ccc9a07c364f9854ea"
+    },
+    {
+      "path": "tests/UnitTests/testKravatte.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b63f0355a7c4e55c7809c6bfebadf78f6d17cb63",
+      "size": 10122,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/b63f0355a7c4e55c7809c6bfebadf78f6d17cb63"
+    },
+    {
+      "path": "tests/UnitTests/testKravatte.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e196ea26735249dd0a0b42e0f922f8537014acd5",
+      "size": 585,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e196ea26735249dd0a0b42e0f922f8537014acd5"
+    },
+    {
+      "path": "tests/UnitTests/testKravatteModes.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c2238f77994af4274a0f29bc9a84254dfca3b11",
+      "size": 29983,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3c2238f77994af4274a0f29bc9a84254dfca3b11"
+    },
+    {
+      "path": "tests/UnitTests/testKravatteModes.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72eadc0f529f0c69b3ae99f763f37b9fb85f1ca6",
+      "size": 600,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/72eadc0f529f0c69b3ae99f763f37b9fb85f1ca6"
+    },
+    {
+      "path": "tests/UnitTests/testPRG.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f020b8301a39d4460a7bf3baa72a586da91330f3",
+      "size": 8453,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/f020b8301a39d4460a7bf3baa72a586da91330f3"
+    },
+    {
+      "path": "tests/UnitTests/testPRG.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de390e12da674cb9c4b2ed594b9bbba8b710bdcb",
+      "size": 594,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/de390e12da674cb9c4b2ed594b9bbba8b710bdcb"
+    },
+    {
+      "path": "tests/UnitTests/testPRG.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8db936030b66b30ca3ca6f7c9d011a7c62dd7db",
+      "size": 7501,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/c8db936030b66b30ca3ca6f7c9d011a7c62dd7db"
+    },
+    {
+      "path": "tests/UnitTests/testPermutations.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62b85f4fb327f1b02ba7065aceb2a80c0ef894ec",
+      "size": 14125,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/62b85f4fb327f1b02ba7065aceb2a80c0ef894ec"
+    },
+    {
+      "path": "tests/UnitTests/testPermutations.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61c09b9a2f5d8b87526ed221c65ea56b3d7e0d8d",
+      "size": 567,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/61c09b9a2f5d8b87526ed221c65ea56b3d7e0d8d"
+    },
+    {
+      "path": "tests/UnitTests/testPlSnP.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6864a939898fd63d53c4bc0fcdd5e6fc07df46cc",
+      "size": 21982,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6864a939898fd63d53c4bc0fcdd5e6fc07df46cc"
+    },
+    {
+      "path": "tests/UnitTests/testSP800-185.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e667913f796494c7af7bb096c10dfde69e2411d",
+      "size": 73092,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/2e667913f796494c7af7bb096c10dfde69e2411d"
+    },
+    {
+      "path": "tests/UnitTests/testSP800-185.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e84cf06480fe3ebc260cd7208526ee0dd795fa3",
+      "size": 589,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4e84cf06480fe3ebc260cd7208526ee0dd795fa3"
+    },
+    {
+      "path": "tests/UnitTests/testShakingUpAE.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f3481f8c1714f8b9cd17093cd0f74c56da88373",
+      "size": 12433,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7f3481f8c1714f8b9cd17093cd0f74c56da88373"
+    },
+    {
+      "path": "tests/UnitTests/testShakingUpAE.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b88f1b372f9389a6dd3b78bd6cecd69dfcca4f4",
+      "size": 597,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/9b88f1b372f9389a6dd3b78bd6cecd69dfcca4f4"
+    },
+    {
+      "path": "tests/UnitTests/testSnP.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d7bc516a8c661dfad5532a9d1cae2124a468472",
+      "size": 11997,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/3d7bc516a8c661dfad5532a9d1cae2124a468472"
+    },
+    {
+      "path": "tests/UnitTests/testSnPnominal.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4702ddccdf64b1c5674c9ce6759a9c3cbbf2b89b",
+      "size": 8818,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/4702ddccdf64b1c5674c9ce6759a9c3cbbf2b89b"
+    },
+    {
+      "path": "tests/UnitTests/testSponge.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58a3c5a3634067a4fe68b3fda82e287708b5e99b",
+      "size": 15168,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/58a3c5a3634067a4fe68b3fda82e287708b5e99b"
+    },
+    {
+      "path": "tests/UnitTests/testSponge.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "280b3ecd592db2f7f79a78dece1dada2a8e21332",
+      "size": 606,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/280b3ecd592db2f7f79a78dece1dada2a8e21332"
+    },
+    {
+      "path": "tests/UnitTests/testSponge.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7330f66c80c1791fea388ee8f28e5d0bb9ed6ac",
+      "size": 7083,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/e7330f66c80c1791fea388ee8f28e5d0bb9ed6ac"
+    },
+    {
+      "path": "tests/UnitTests/testXooMain.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "891f75a40754d98c562e8349951e28810777fff9",
+      "size": 6769,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/891f75a40754d98c562e8349951e28810777fff9"
+    },
+    {
+      "path": "tests/UnitTests/testXoodyak.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef03b6d8ac92b77781dd4c4dabfcbc4c40eff0e2",
+      "size": 1587,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/ef03b6d8ac92b77781dd4c4dabfcbc4c40eff0e2"
+    },
+    {
+      "path": "tests/UnitTests/testXoodyak.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "644eb58c026c52c63e86a8edd63c73ca226d572c",
+      "size": 582,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/644eb58c026c52c63e86a8edd63c73ca226d572c"
+    },
+    {
+      "path": "tests/UnitTests/testXoodyakHash.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39ad2702fce3265f5cec263b0043120056c90910",
+      "size": 3831,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/39ad2702fce3265f5cec263b0043120056c90910"
+    },
+    {
+      "path": "tests/UnitTests/testXoodyakKeyed.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb55d637686121efaf42eee42c90278e472b3be3",
+      "size": 9674,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/eb55d637686121efaf42eee42c90278e472b3be3"
+    },
+    {
+      "path": "tests/UnitTests/testXoofff.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee719558bb275bf4f30789dfaf6b1cfc6afb7a9",
+      "size": 10742,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/aee719558bb275bf4f30789dfaf6b1cfc6afb7a9"
+    },
+    {
+      "path": "tests/UnitTests/testXoofff.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a0b61fd1a1233230dbf5cef14b40e24347de2a2",
+      "size": 577,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7a0b61fd1a1233230dbf5cef14b40e24347de2a2"
+    },
+    {
+      "path": "tests/UnitTests/testXoofffModes.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90139b3aceea8d1026c3fa2b0f311942323cc816",
+      "size": 29977,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/90139b3aceea8d1026c3fa2b0f311942323cc816"
+    },
+    {
+      "path": "tests/UnitTests/testXoofffModes.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09b41cc585b3df66fc1b236adef77dbdf6680f53",
+      "size": 592,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/09b41cc585b3df66fc1b236adef77dbdf6680f53"
+    },
+    {
+      "path": "usage-example.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6295932621d776f7b0a579179e59a2d92ecd9bca",
+      "size": 51668,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/6295932621d776f7b0a579179e59a2d92ecd9bca"
+    },
+    {
+      "path": "util",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "47721b0a51e9b3c8e1b9a1f0dcf1eab1f6cd43b7",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/47721b0a51e9b3c8e1b9a1f0dcf1eab1f6cd43b7"
+    },
+    {
+      "path": "util/KeccakSum",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "24d7af10220c2995a1546b129abdf1cbb9a22d64",
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/trees/24d7af10220c2995a1546b129abdf1cbb9a22d64"
+    },
+    {
+      "path": "util/KeccakSum/KeccakSum.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81f11d4186f19ddd613a6fcfeef532850175316d",
+      "size": 20068,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/81f11d4186f19ddd613a6fcfeef532850175316d"
+    },
+    {
+      "path": "util/KeccakSum/base64.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7596473432d3474ae8ac488735706cc00f347d7d",
+      "size": 2982,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/7596473432d3474ae8ac488735706cc00f347d7d"
+    },
+    {
+      "path": "util/KeccakSum/base64.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1856a26396e08caa1b792e6e73fbaef94b3515fd",
+      "size": 354,
+      "url": "https://api.github.com/repos/XKCP/XKCP/git/blobs/1856a26396e08caa1b792e6e73fbaef94b3515fd"
+    }
+  ],
+  "truncated": false
+}

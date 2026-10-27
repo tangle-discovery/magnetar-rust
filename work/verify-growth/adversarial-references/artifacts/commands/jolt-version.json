@@ -1,0 +1,25 @@
+{
+  "name": "jolt-version",
+  "argv": [
+    "work/verify-growth/adversarial-references/tools/jolt/target/release/jolt-emu",
+    "--version"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:53Z",
+  "exit": 0,
+  "elapsed_s": 0.003301858901977539,
+  "child_user_s": 0.0013339999999999997,
+  "child_system_s": 0.0013340000000000001,
+  "child_cumulative_highwater_rss_kib": 16768,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/jolt-version.stdout",
+    "bytes": 13,
+    "sha256": "3ae1408ce9e575755b0027c6856eae099f4f79cba91685bca7c0a2b6bed185ac"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/jolt-version.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

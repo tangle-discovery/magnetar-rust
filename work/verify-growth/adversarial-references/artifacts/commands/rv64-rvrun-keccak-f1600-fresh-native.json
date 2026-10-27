@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-keccak-f1600-fresh-native",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/keccak-f1600.elf",
+    "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:36Z",
+  "exit": 0,
+  "elapsed_s": 0.0022513866424560547,
+  "child_user_s": 0.0,
+  "child_system_s": 0.0016410000000000036,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-keccak-f1600-fresh-native.stdout",
+    "bytes": 401,
+    "sha256": "fdc93fcb3ee129f9a6fefed3976023b116e55cb5fcd60733c0fdd426cfe1bb50"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-keccak-f1600-fresh-native.stderr",
+    "bytes": 13,
+    "sha256": "0a4d3b72831ba4040857daf60b38d8c9339130bbba781cac259351840ecbeabb"
+  }
+}

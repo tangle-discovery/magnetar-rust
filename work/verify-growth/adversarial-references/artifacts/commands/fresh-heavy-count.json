@@ -1,0 +1,26 @@
+{
+  "name": "fresh-heavy-count",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/fresh-output-heavy.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:41:55Z",
+  "exit": 0,
+  "elapsed_s": 0.0031280517578125,
+  "child_user_s": 0.001024000000000136,
+  "child_system_s": 0.0010229999999999961,
+  "child_cumulative_highwater_rss_kib": 81732,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-count.stdout",
+    "bytes": 12103,
+    "sha256": "e08d674b4071d3276cd7e82bc0b9f799b43cdbc130d0a0511a8d580ed41c91eb"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-count.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

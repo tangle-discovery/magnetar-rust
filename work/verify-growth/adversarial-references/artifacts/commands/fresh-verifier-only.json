@@ -1,0 +1,32 @@
+{
+  "name": "fresh-verifier-only",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "honest.proof",
+    "--public",
+    "honest.json"
+  ],
+  "cwd": "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/verifier-only",
+  "started_utc": "2026-10-27T21:41:54Z",
+  "exit": 0,
+  "elapsed_s": 0.04972720146179199,
+  "child_user_s": 0.030883000000000216,
+  "child_system_s": 0.016936000000000062,
+  "child_cumulative_highwater_rss_kib": 81732,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-verifier-only.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-verifier-only.stderr",
+    "bytes": 38,
+    "sha256": "01510071fea767da2ced423d6a6b5e18169e3ebb121a459d1be9693fd85d631d"
+  }
+}

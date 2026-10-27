@@ -1,0 +1,87 @@
+{
+  "instrument": "QEMU rv64 user 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/tools/qemu/usr/bin/qemu-riscv64",
+    "-cpu",
+    "rv64",
+    "-g",
+    "/tmp/qemu-abi-xe6pgy7u/debug.sock",
+    "/tmp/qemu-abi-xe6pgy7u/guest.elf"
+  ],
+  "elf": {
+    "path": "guests/pointer-chase.elf",
+    "bytes": 8192,
+    "sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c"
+  },
+  "seed_hex": "a5beafc3e995c13ba451d44c2c1b1e351e4035041c1ecafb7c3c37837ee41fdf",
+  "seed_sha256": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
+  "output_hex": "0000000000000000",
+  "output_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+  "elapsed_s": 0.18515113699993435,
+  "ecalls": [
+    {
+      "pc": 65548,
+      "a7": 2,
+      "a0": 0,
+      "a1": 0
+    },
+    {
+      "pc": 65568,
+      "a7": 2,
+      "a0": 8,
+      "a1": 0
+    },
+    {
+      "pc": 65588,
+      "a7": 2,
+      "a0": 16,
+      "a1": 0
+    },
+    {
+      "pc": 65608,
+      "a7": 2,
+      "a0": 24,
+      "a1": 0
+    },
+    {
+      "pc": 65712,
+      "a7": 3,
+      "a0": 0,
+      "a1": 8
+    },
+    {
+      "pc": 65728,
+      "a7": 93,
+      "a0": 0,
+      "a1": 0
+    }
+  ],
+  "ecall_sites": [
+    65548,
+    65568,
+    65588,
+    65608,
+    65712,
+    65728
+  ],
+  "entry": 65536,
+  "segments": [
+    {
+      "flags": 5,
+      "offset": 4096,
+      "vaddr": 65536,
+      "filesz": 200,
+      "memsz": 200
+    },
+    {
+      "flags": 6,
+      "offset": 8192,
+      "vaddr": 131072,
+      "filesz": 0,
+      "memsz": 32
+    }
+  ],
+  "initialization": "mmap 2MiB stack at0xffe00000; zero all GPRs, sp=0xfffff000, pc=e_entry",
+  "adapter_scope": "delivered ELF code unmodified; custom ECALLs and initial state only; no retired count measured",
+  "stderr": ""
+}

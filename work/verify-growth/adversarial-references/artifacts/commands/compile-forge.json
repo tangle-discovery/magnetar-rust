@@ -1,0 +1,37 @@
+{
+  "name": "compile-forge",
+  "argv": [
+    "rustc",
+    "--edition=2021",
+    "-O",
+    "-C",
+    "panic=abort",
+    "work/verify-growth/adversarial-references/native-forge.rs",
+    "-L",
+    "dependency=target/release/deps",
+    "--extern",
+    "mprove=target/release/libmprove.rlib",
+    "--extern",
+    "mvm=target/release/libmvm.rlib",
+    "-o",
+    "work/verify-growth/adversarial-references/artifacts/native-forge"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:41:47Z",
+  "exit": 0,
+  "elapsed_s": 5.606672286987305,
+  "child_user_s": 19.521593,
+  "child_system_s": 0.5589,
+  "child_cumulative_highwater_rss_kib": 389328,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/compile-forge.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/compile-forge.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

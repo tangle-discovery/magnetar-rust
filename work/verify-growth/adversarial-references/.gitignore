@@ -1,0 +1,12 @@
+/tools/
+/artifacts/*.html
+/artifacts/rustup-init.sh
+/artifacts/native-forge
+/artifacts/native-count
+/artifacts/native/*.bin
+/artifacts/native/*.elf
+/artifacts/native/*.proof
+/artifacts/native/*jail/
+/artifacts/*.elf
+/artifacts/qemu/*.bin
+__pycache__/

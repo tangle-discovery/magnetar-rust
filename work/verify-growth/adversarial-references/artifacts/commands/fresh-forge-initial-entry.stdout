@@ -1,0 +1,3 @@
+COUNTS retired=243 padded=256 first_halted_row=243 virtual_before_halt=243
+FORGE honest_entry=0 decoy_entry=26 honest_output=505ada04e99f4c3e forged_output=0000000000000000
+FORGED_PROOF_PRODUCED

@@ -1,0 +1,29 @@
+{
+  "name": "qemu-fibonacci-pilot",
+  "argv": [
+    "python3",
+    "work/verify-growth/adversarial-references/qemu_abi.py",
+    "guests/fibonacci.elf",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "--receipt",
+    "work/verify-growth/adversarial-references/artifacts/qemu-fibonacci-zero.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:42:46Z",
+  "exit": 1,
+  "elapsed_s": 0.08441972732543945,
+  "child_user_s": 0.056093,
+  "child_system_s": 0.024653,
+  "child_cumulative_highwater_rss_kib": 19456,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/qemu-fibonacci-pilot.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/qemu-fibonacci-pilot.stderr",
+    "bytes": 662,
+    "sha256": "4ab1c610da5e5553e210a8838a6cbaf13005cef9e4ecc66b91f4f5f3b8d0bf3c"
+  }
+}

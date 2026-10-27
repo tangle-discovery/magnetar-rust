@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-erc20-mixed-block-zero",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/erc20-mixed-block.elf",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:39Z",
+  "exit": 0,
+  "elapsed_s": 0.002263784408569336,
+  "child_user_s": 0.0,
+  "child_system_s": 0.0013859999999999983,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-erc20-mixed-block-zero.stdout",
+    "bytes": 273,
+    "sha256": "a58555db812a606b71a2a5d6a4603e6e205f77c602e38f3e84f779164d6fd0d4"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-erc20-mixed-block-zero.stderr",
+    "bytes": 12,
+    "sha256": "c152d679a8472d79d4f0decfcb2606c2fe6c3f4b6df06eb9c1f9592642fa8b94"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "instrument": "QEMU rv64 user 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/tools/qemu/usr/bin/qemu-riscv64",
+    "-cpu",
+    "rv64",
+    "-g",
+    "/tmp/qemu-abi-ydn6l4q_/debug.sock",
+    "/tmp/qemu-abi-ydn6l4q_/guest.elf"
+  ],
+  "elf": {
+    "path": "guests/sha256.elf",
+    "bytes": 19328,
+    "sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8"
+  },
+  "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "seed_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+  "output_hex": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+  "output_sha256": "71ca5049661b67d2babaf306cd9bc8090a93324c2d4ff1bb12a371a02cc23eb8",
+  "elapsed_s": 0.05940180999994027,
+  "ecalls": [
+    {
+      "pc": 65632,
+      "a7": 2,
+      "a0": 0,
+      "a1": 0
+    },
+    {
+      "pc": 65744,
+      "a7": 2,
+      "a0": 8,
+      "a1": 0
+    },
+    {
+      "pc": 65848,
+      "a7": 2,
+      "a0": 16,
+      "a1": 0
+    },
+    {
+      "pc": 65988,
+      "a7": 2,
+      "a0": 24,
+      "a1": 0
+    },
+    {
+      "pc": 80380,
+      "a7": 3,
+      "a0": 6873462867028580015,
+      "a1": 8
+    },
+    {
+      "pc": 80500,
+      "a7": 3,
+      "a0": 11512153968604787901,
+      "a1": 8
+    },
+    {
+      "pc": 80620,
+      "a7": 3,
+      "a0": 6696472562654818066,
+      "a1": 8
+    },
+    {
+      "pc": 80744,
+      "a7": 3,
+      "a0": 5854852038124444567,
+      "a1": 8
+    },
+    {
+      "pc": 80760,
+      "a7": 93,
+      "a0": 0,
+      "a1": 0
+    }
+  ],
+  "ecall_sites": [
+    65632,
+    65744,
+    65848,
+    65988,
+    80380,
+    80500,
+    80620,
+    80744,
+    80760
+  ],
+  "entry": 65536,
+  "segments": [
+    {
+      "flags": 5,
+      "offset": 4096,
+      "vaddr": 65536,
+      "filesz": 15232,
+      "memsz": 15232
+    }
+  ],
+  "initialization": "mmap 2MiB stack at0xffe00000; zero all GPRs, sp=0xfffff000, pc=e_entry",
+  "adapter_scope": "delivered ELF code unmodified; custom ECALLs and initial state only; no retired count measured",
+  "stderr": ""
+}

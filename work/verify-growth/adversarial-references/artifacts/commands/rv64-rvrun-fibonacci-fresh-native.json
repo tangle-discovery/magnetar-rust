@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-fibonacci-fresh-native",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/fibonacci.elf",
+    "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:35Z",
+  "exit": 0,
+  "elapsed_s": 0.0030982494354248047,
+  "child_user_s": 0.0,
+  "child_system_s": 0.0026549999999999994,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-fibonacci-fresh-native.stdout",
+    "bytes": 17,
+    "sha256": "0a1719c64541e6569f3edd4f209c9d4032795a663e2540fb19d66f404fb7c7ff"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-fibonacci-fresh-native.stderr",
+    "bytes": 12,
+    "sha256": "3317b8817385726a73641d17d2799955745feca4288abaaccb62fdd227d47cba"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-lz4-decode-fresh-second",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/lz4-decode.elf",
+    "a5beafc3e995c13ba451d44c2c1b1e351e4035041c1ecafb7c3c37837ee41fdf",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:42Z",
+  "exit": 0,
+  "elapsed_s": 0.0039021968841552734,
+  "child_user_s": 0.0012949999999999906,
+  "child_system_s": 0.0012950000000000461,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-lz4-decode-fresh-second.stdout",
+    "bytes": 65,
+    "sha256": "ccc6e5f586d8837c36dd80d402ba840d60781ce26c7f8d25db0d1eeb8eb6257a"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-lz4-decode-fresh-second.stderr",
+    "bytes": 12,
+    "sha256": "bcd431bce50ec210f2c4648d01693901828dc66bd2e5c300b5a4e295f3d922ea"
+  }
+}

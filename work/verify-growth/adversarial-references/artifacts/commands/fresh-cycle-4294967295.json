@@ -1,0 +1,32 @@
+{
+  "name": "fresh-cycle-4294967295",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+    "--cycles",
+    "4294967295",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:41:55Z",
+  "exit": 0,
+  "elapsed_s": 0.04688692092895508,
+  "child_user_s": 0.03496600000000005,
+  "child_system_s": 0.010988999999999916,
+  "child_cumulative_highwater_rss_kib": 81732,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4294967295.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4294967295.stderr",
+    "bytes": 38,
+    "sha256": "553559d18510403cc66e9c3dd459f9af27c9e840dd5e940e51215a45537c8874"
+  }
+}

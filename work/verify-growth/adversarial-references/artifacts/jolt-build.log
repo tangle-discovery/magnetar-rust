@@ -1,0 +1,233 @@
+warning: /home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/crates/jolt-prover/Cargo.toml: `default-features` is ignored for jolt-kernels, since `default-features` was not specified for `workspace.dependencies.jolt-kernels`, this could become a hard error in the future
+warning: /home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/crates/jolt-prover/Cargo.toml: `default-features` is ignored for jolt-poly, since `default-features` was not specified for `workspace.dependencies.jolt-poly`, this could become a hard error in the future
+warning: /home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/crates/jolt-prover/Cargo.toml: `default-features` is ignored for jolt-profiling, since `default-features` was not specified for `workspace.dependencies.jolt-profiling`, this could become a hard error in the future
+warning: /home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/crates/jolt-kernels/Cargo.toml: `default-features` is ignored for jolt-poly, since `default-features` was not specified for `workspace.dependencies.jolt-poly`, this could become a hard error in the future
+    Updating git repository `https://github.com/a16z/arkworks-algebra`
+    Updating `kellnr` index
+    Updating git repository `https://github.com/LayerZero-Labs/akita.git`
+    Updating git submodule `https://github.com/malb/lattice-estimator.git`
+    Updating git repository `https://github.com/LayerZero-Labs/ZeroOS.git`
+    Updating git repository `https://github.com/paradigmxyz/reth`
+    Updating git repository `https://github.com/arkworks-rs/spongefish`
+ Downloading crates ...
+  Downloaded addr2line v0.27.1 (registry `kellnr`)
+  Downloaded adler2 v2.0.1 (registry `kellnr`)
+  Downloaded aho-corasick v1.1.4 (registry `kellnr`)
+  Downloaded allocative v0.3.6 (registry `kellnr`)
+  Downloaded allocative_derive v0.3.6 (registry `kellnr`)
+  Downloaded anstream v1.0.0 (registry `kellnr`)
+  Downloaded anstyle v1.0.14 (registry `kellnr`)
+  Downloaded anstyle-parse v1.0.0 (registry `kellnr`)
+  Downloaded anstyle-query v1.1.5 (registry `kellnr`)
+  Downloaded ark-std v0.5.0 (registry `kellnr`)
+  Downloaded arrayvec v0.7.6 (registry `kellnr`)
+  Downloaded autocfg v1.5.0 (registry `kellnr`)
+  Downloaded cfg-if v1.0.5 (registry `kellnr`)
+  Downloaded clap v4.6.7 (registry `kellnr`)
+  Downloaded clap_builder v4.6.7 (registry `kellnr`)
+  Downloaded clap_derive v4.6.7 (registry `kellnr`)
+  Downloaded clap_lex v1.0.0 (registry `kellnr`)
+  Downloaded cobs v0.3.0 (registry `kellnr`)
+  Downloaded colorchoice v1.0.4 (registry `kellnr`)
+  Downloaded cpp_demangle v0.5.1 (registry `kellnr`)
+  Downloaded crc32fast v1.5.0 (registry `kellnr`)
+  Downloaded crossbeam-deque v0.8.6 (registry `kellnr`)
+  Downloaded crossbeam-epoch v0.9.20 (registry `kellnr`)
+  Downloaded crossbeam-utils v0.8.21 (registry `kellnr`)
+  Downloaded crypto-common v0.1.7 (registry `kellnr`)
+  Downloaded ctor v1.0.7 (registry `kellnr`)
+  Downloaded derive_more v2.1.1 (registry `kellnr`)
+  Downloaded derive_more-impl v2.1.1 (registry `kellnr`)
+  Downloaded digest v0.10.7 (registry `kellnr`)
+  Downloaded either v1.15.0 (registry `kellnr`)
+  Downloaded embedded-io v0.4.0 (registry `kellnr`)
+  Downloaded embedded-io v0.6.1 (registry `kellnr`)
+  Downloaded equivalent v1.0.2 (registry `kellnr`)
+  Downloaded fallible-iterator v0.3.0 (registry `kellnr`)
+  Downloaded flate2 v1.1.9 (registry `kellnr`)
+  Downloaded fnv v1.0.7 (registry `kellnr`)
+  Downloaded foldhash v0.2.0 (registry `kellnr`)
+  Downloaded generic-array v0.14.7 (registry `kellnr`)
+  Downloaded getrandom v0.2.17 (registry `kellnr`)
+  Downloaded getrandom v0.3.4 (registry `kellnr`)
+  Downloaded gimli v0.34.0 (registry `kellnr`)
+  Downloaded hashbrown v0.17.0 (registry `kellnr`)
+  Downloaded heck v0.5.0 (registry `kellnr`)
+  Downloaded indexmap v2.14.0 (registry `kellnr`)
+  Downloaded inventory v0.3.25 (registry `kellnr`)
+  Downloaded is_terminal_polyfill v1.70.2 (registry `kellnr`)
+  Downloaded itertools v0.15.0 (registry `kellnr`)
+  Downloaded itoa v1.0.17 (registry `kellnr`)
+  Downloaded lazy_static v1.5.0 (registry `kellnr`)
+  Downloaded libc v0.2.190 (registry `kellnr`)
+  Downloaded linktime-proc-macro v0.2.0 (registry `kellnr`)
+  Downloaded link-section v0.18.2 (registry `kellnr`)
+  Downloaded log v0.4.34 (registry `kellnr`)
+  Downloaded matchers v0.2.0 (registry `kellnr`)
+  Downloaded memchr v2.8.0 (registry `kellnr`)
+  Downloaded memmap2 v0.9.11 (registry `kellnr`)
+  Downloaded miniz_oxide v0.8.9 (registry `kellnr`)
+  Downloaded nu-ansi-term v0.50.3 (registry `kellnr`)
+  Downloaded num-bigint v0.4.6 (registry `kellnr`)
+  Downloaded num-integer v0.1.47 (registry `kellnr`)
+  Downloaded num-traits v0.2.19 (registry `kellnr`)
+  Downloaded once_cell v1.21.3 (registry `kellnr`)
+  Downloaded object v0.40.0 (registry `kellnr`)
+  Downloaded pin-project-lite v0.2.17 (registry `kellnr`)
+  Downloaded paste v1.0.15 (registry `kellnr`)
+  Downloaded postcard v1.1.3 (registry `kellnr`)
+  Downloaded ppv-lite86 v0.2.21 (registry `kellnr`)
+  Downloaded quote v1.0.47 (registry `kellnr`)
+  Downloaded proc-macro2 v1.0.107 (registry `kellnr`)
+  Downloaded rand v0.8.7 (registry `kellnr`)
+  Downloaded rand_chacha v0.3.1 (registry `kellnr`)
+  Downloaded rand_core v0.6.4 (registry `kellnr`)
+  Downloaded rayon v1.12.0 (registry `kellnr`)
+  Downloaded rayon-core v1.13.0 (registry `kellnr`)
+  Downloaded regex-automata v0.4.18 (registry `kellnr`)
+  Downloaded regex-syntax v0.8.11 (registry `kellnr`)
+  Downloaded rustc-demangle v0.1.27 (registry `kellnr`)
+  Downloaded rustc_version v0.4.1 (registry `kellnr`)
+  Downloaded ruzstd v0.9.1 (registry `kellnr`)
+  Downloaded semver v1.0.27 (registry `kellnr`)
+  Downloaded serde v1.0.229 (registry `kellnr`)
+  Downloaded serde_core v1.0.229 (registry `kellnr`)
+  Downloaded serde_derive v1.0.229 (registry `kellnr`)
+  Downloaded serde_json v1.0.151 (registry `kellnr`)
+  Downloaded sharded-slab v0.1.7 (registry `kellnr`)
+  Downloaded simd-adler32 v0.3.8 (registry `kellnr`)
+  Downloaded smallvec v1.15.2 (registry `kellnr`)
+  Downloaded stable_deref_trait v1.2.1 (registry `kellnr`)
+  Downloaded strsim v0.11.1 (registry `kellnr`)
+  Downloaded strum v0.28.0 (registry `kellnr`)
+  Downloaded strum_macros v0.28.0 (registry `kellnr`)
+  Downloaded syn v2.0.119 (registry `kellnr`)
+  Downloaded thiserror v2.0.20 (registry `kellnr`)
+  Downloaded syn v3.0.9 (registry `kellnr`)
+  Downloaded thread_local v1.1.9 (registry `kellnr`)
+  Downloaded thiserror-impl v2.0.20 (registry `kellnr`)
+  Downloaded tracing-attributes v0.1.31 (registry `kellnr`)
+  Downloaded tracing v0.1.44 (registry `kellnr`)
+  Downloaded tracing-log v0.2.0 (registry `kellnr`)
+  Downloaded tracing-core v0.1.36 (registry `kellnr`)
+  Downloaded twox-hash v2.1.2 (registry `kellnr`)
+  Downloaded tracing-subscriber v0.3.23 (registry `kellnr`)
+  Downloaded typed-arena v2.0.2 (registry `kellnr`)
+  Downloaded typenum v1.20.1 (registry `kellnr`)
+  Downloaded utf8parse v0.2.2 (registry `kellnr`)
+  Downloaded unicode-ident v1.0.24 (registry `kellnr`)
+  Downloaded version_check v0.9.5 (registry `kellnr`)
+  Downloaded zerocopy v0.8.40 (registry `kellnr`)
+  Downloaded zmij v1.0.21 (registry `kellnr`)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling zerocopy v0.8.40
+   Compiling autocfg v1.5.0
+   Compiling version_check v0.9.5
+   Compiling serde_core v1.0.229
+   Compiling rand_core v0.6.4
+   Compiling libc v0.2.190
+   Compiling typenum v1.20.1
+   Compiling thiserror v2.0.20
+   Compiling generic-array v0.14.7
+   Compiling num-traits v0.2.19
+   Compiling serde v1.0.229
+   Compiling heck v0.5.0
+   Compiling crossbeam-utils v0.8.21
+   Compiling crc32fast v1.5.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.9
+   Compiling num-integer v0.1.47
+   Compiling crossbeam-epoch v0.9.20
+   Compiling crypto-common v0.1.7
+   Compiling adler2 v2.0.1
+   Compiling simd-adler32 v0.3.8
+   Compiling foldhash v0.2.0
+   Compiling digest v0.10.7
+   Compiling hashbrown v0.17.0
+   Compiling miniz_oxide v0.8.9
+   Compiling num-bigint v0.4.6
+   Compiling link-section v0.18.2
+   Compiling arrayvec v0.7.6
+   Compiling equivalent v1.0.2
+   Compiling linktime-proc-macro v0.2.0
+   Compiling once_cell v1.21.3
+   Compiling twox-hash v2.1.2
+   Compiling allocative v0.3.6
+   Compiling memchr v2.8.0
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling ruzstd v0.9.1
+   Compiling ctor v1.0.7
+   Compiling tracing-core v0.1.36
+   Compiling indexmap v2.14.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling flate2 v1.1.9
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling getrandom v0.3.4
+   Compiling serde_derive v1.0.229
+   Compiling rand_chacha v0.3.1
+   Compiling thiserror-impl v2.0.20
+   Compiling colorchoice v1.0.4
+   Compiling rand v0.8.7
+   Compiling anstyle v1.0.14
+   Compiling rayon-core v1.13.0
+   Compiling cpp_demangle v0.5.1
+   Compiling anstyle-query v1.1.5
+   Compiling regex-syntax v0.8.11
+   Compiling zmij v1.0.21
+   Compiling ark-std v0.5.0
+   Compiling anstream v1.0.0
+   Compiling object v0.40.0
+   Compiling ark-serialize-derive v0.5.0 (https://github.com/a16z/arkworks-algebra?branch=dev%2Ftwist-shout#b8f0f512)
+   Compiling allocative_derive v0.3.6
+   Compiling ark-serialize v0.5.0 (https://github.com/a16z/arkworks-algebra?branch=dev%2Ftwist-shout#b8f0f512)
+   Compiling strum_macros v0.28.0
+   Compiling tracing-attributes v0.1.31
+   Compiling crossbeam-deque v0.8.6
+   Compiling smallvec v1.15.2
+   Compiling regex-automata v0.4.18
+   Compiling clap_lex v1.0.0
+   Compiling pin-project-lite v0.2.17
+   Compiling lazy_static v1.5.0
+   Compiling either v1.15.0
+   Compiling paste v1.0.15
+   Compiling strsim v0.11.1
+   Compiling serde_json v1.0.151
+   Compiling log v0.4.34
+   Compiling tracing-log v0.2.0
+   Compiling strum v0.28.0
+   Compiling clap_builder v4.6.7
+   Compiling sharded-slab v0.1.7
+   Compiling tracing v0.1.44
+   Compiling common v0.2.0 (/home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/common)
+   Compiling jolt-riscv v0.1.0 (/home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/crates/jolt-riscv)
+   Compiling matchers v0.2.0
+   Compiling cobs v0.3.0
+   Compiling derive_more-impl v2.1.1
+   Compiling clap_derive v4.6.7
+   Compiling getrandom v0.2.17
+   Compiling memmap2 v0.9.11
+   Compiling thread_local v1.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling itoa v1.0.17
+   Compiling typed-arena v2.0.2
+   Compiling rustc-demangle v0.1.27
+   Compiling embedded-io v0.6.1
+   Compiling gimli v0.34.0
+   Compiling nu-ansi-term v0.50.3
+   Compiling postcard v1.1.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling clap v4.6.7
+   Compiling jolt-platform v0.1.0 (/home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/jolt-platform)
+   Compiling derive_more v2.1.1
+   Compiling jolt-program v0.1.0 (/home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/crates/jolt-program)
+   Compiling rayon v1.12.0
+   Compiling addr2line v0.27.1
+   Compiling itertools v0.15.0
+   Compiling fnv v1.0.7
+   Compiling inventory v0.3.25
+   Compiling tracer v0.2.0 (/home/agent/repo/work/verify-growth/adversarial-references/tools/jolt/tracer)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1m 16s

@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 33.19 ms REJECT
+magnetar-verify: REJECT — ring switch: ringswitch: eq check failed (s inconsistent with claimed v)

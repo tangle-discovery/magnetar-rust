@@ -1,0 +1,1473 @@
+[
+  {
+    "name": "fresh-preprocess",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/repo/guests/fibonacci.elf",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:52Z",
+    "exit": 0,
+    "elapsed_s": 0.02082538604736328,
+    "child_user_s": 0.009745,
+    "child_system_s": 0.014615999999999999,
+    "child_cumulative_highwater_rss_kib": 17920,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-preprocess.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-preprocess.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-honest-prove",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/guests/fibonacci.elf",
+      "--input",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:52Z",
+    "exit": 0,
+    "elapsed_s": 1.3644237518310547,
+    "child_user_s": 1.386464,
+    "child_system_s": 0.622346,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-honest-prove.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-honest-prove.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-honest-verify",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 0,
+    "elapsed_s": 0.05592918395996094,
+    "child_user_s": 0.04324899999999987,
+    "child_system_s": 0.012068999999999996,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-honest-verify.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-honest-verify.stderr",
+      "bytes": 38,
+      "sha256": "63911d94b688f8514905a6f4f2e43d1d25e25d3abd80c1cb4bf8f6773b652727"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-verifier-only",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "honest.proof",
+      "--public",
+      "honest.json"
+    ],
+    "cwd": "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/verifier-only",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 0,
+    "elapsed_s": 0.04972720146179199,
+    "child_user_s": 0.030883000000000216,
+    "child_system_s": 0.016936000000000062,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-verifier-only.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-verifier-only.stderr",
+      "bytes": 38,
+      "sha256": "01510071fea767da2ced423d6a6b5e18169e3ebb121a459d1be9693fd85d631d"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-00-offset-0",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.0038254261016845703,
+    "child_user_s": 0.0,
+    "child_system_s": 0.001726999999999923,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-00-offset-0.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-00-offset-0.stderr",
+      "bytes": 38,
+      "sha256": "2a5b6d3222b0c9e8f9ffee147dda6e8ed119e8fa5bbfbdece728f6926514a9d1"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-01-offset-4",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.005864143371582031,
+    "child_user_s": 0.0009559999999999569,
+    "child_system_s": 0.002867000000000064,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-01-offset-4.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-01-offset-4.stderr",
+      "bytes": 42,
+      "sha256": "be7b82db2f0d0ff1d19c24e863311d5a1d18dc485abbb6274fa28f0d00243220"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-02-offset-8",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.020401477813720703,
+    "child_user_s": 0.008842000000000017,
+    "child_system_s": 0.009824999999999973,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-02-offset-8.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-02-offset-8.stderr",
+      "bytes": 86,
+      "sha256": "3717826170c0c49a5447f9586b435f24ba31672d82106722ba189f43890566f1"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-03-offset-12",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.03144407272338867,
+    "child_user_s": 0.018236999999999837,
+    "child_system_s": 0.012158000000000002,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-03-offset-12.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-03-offset-12.stderr",
+      "bytes": 111,
+      "sha256": "913adb62464b106a00e8d4930ac750cd01b162d377f6730c9e3b7fd83407eea3"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-04-offset-16",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.009335517883300781,
+    "child_user_s": 0.005782000000000176,
+    "child_system_s": 0.002890999999999977,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-04-offset-16.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-04-offset-16.stderr",
+      "bytes": 81,
+      "sha256": "c9d261e8739eafedc93419c2a4e00bc203290852eccdec38caed778ca7ff93bc"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-05-offset-31",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.0183413028717041,
+    "child_user_s": 0.00788600000000006,
+    "child_system_s": 0.008871999999999991,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-05-offset-31.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-05-offset-31.stderr",
+      "bytes": 94,
+      "sha256": "70f6b9483c7a4db9bad3d9cd99cb2fa42fcb40e4423ef124ca721e5f7046ef2c"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-06-offset-29080",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.024291038513183594,
+    "child_user_s": 0.0160199999999997,
+    "child_system_s": 0.007008000000000014,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-06-offset-29080.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-06-offset-29080.stderr",
+      "bytes": 94,
+      "sha256": "b5f98657cfab5478e88bd8c21873eb53314efa4ac3ab40b16ee904bc1189752e"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-07-offset-58161",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.012181520462036133,
+    "child_user_s": 0.005323000000000189,
+    "child_system_s": 0.005322999999999967,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-07-offset-58161.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-07-offset-58161.stderr",
+      "bytes": 93,
+      "sha256": "c2c1344475ba5b3e93c28d85c574f6198b5ce7075232549a0b4b4256dbe2caec"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-08-offset-87242",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.030559062957763672,
+    "child_user_s": 0.016369000000000078,
+    "child_system_s": 0.012277000000000093,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-08-offset-87242.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-08-offset-87242.stderr",
+      "bytes": 94,
+      "sha256": "60945a098c8223752487495630d54a615a8672909671e62cfd34b4def6d21ef8"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-09-offset-116323",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.012858390808105469,
+    "child_user_s": 0.006092999999999904,
+    "child_system_s": 0.006092999999999904,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-09-offset-116323.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-09-offset-116323.stderr",
+      "bytes": 94,
+      "sha256": "79f672d3ae22215ce74aa6119f0337099d26a361a7fe3c3810c509551b3f3b86"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-10-offset-145404",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.01584625244140625,
+    "child_user_s": 0.011187000000000058,
+    "child_system_s": 0.0040680000000000716,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-10-offset-145404.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-10-offset-145404.stderr",
+      "bytes": 119,
+      "sha256": "5a98df57c8f0ec36156be1e1549d428bc6b324c2f4db99983ce2739c0f131345"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-11-offset-174485",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.029449939727783203,
+    "child_user_s": 0.01693100000000003,
+    "child_system_s": 0.011950999999999934,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-11-offset-174485.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-11-offset-174485.stderr",
+      "bytes": 121,
+      "sha256": "a55206df3fe58b54b78c6565bed794bb76709e89b29788a6131f9222079fd448"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-12-offset-203566",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.013666868209838867,
+    "child_user_s": 0.009404999999999886,
+    "child_system_s": 0.003762000000000043,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-12-offset-203566.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-12-offset-203566.stderr",
+      "bytes": 94,
+      "sha256": "6751543ec7ead66275ba9c9d539c1f0481974303db968ac9cabbc0ff04573af4"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-13-offset-232647",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.0382084846496582,
+    "child_user_s": 0.027520999999999907,
+    "child_system_s": 0.009828999999999977,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-13-offset-232647.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-13-offset-232647.stderr",
+      "bytes": 139,
+      "sha256": "e3b242dea815228ae499fdca0e86e5a7889c9d79bb38f5c27afd19db974e423a"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-14-offset-261728",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.03862261772155762,
+    "child_user_s": 0.03440600000000016,
+    "child_system_s": 0.0030360000000000387,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-14-offset-261728.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-14-offset-261728.stderr",
+      "bytes": 98,
+      "sha256": "14b2ab853dc9021f23502603f3f28b0fe26e1127f0e6f7f63ec6231c9e1aad96"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-15-offset-290809",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.02567124366760254,
+    "child_user_s": 0.020556999999999936,
+    "child_system_s": 0.003915000000000002,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-15-offset-290809.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-15-offset-290809.stderr",
+      "bytes": 98,
+      "sha256": "2a6728e3d9a134c7d35c4bbdf3f08587f2d862a55aac6418a504c7a44b8d2641"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-16-offset-319890",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.025592327117919922,
+    "child_user_s": 0.023536,
+    "child_system_s": 0.0010240000000000249,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-16-offset-319890.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-16-offset-319890.stderr",
+      "bytes": 98,
+      "sha256": "a724fa6da6a9d1c05c195489b72249d5e787e5c8aa0065cf91f5711699003950"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-17-offset-348971",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.0259859561920166,
+    "child_user_s": 0.01967500000000011,
+    "child_system_s": 0.004917999999999978,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-17-offset-348971.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-17-offset-348971.stderr",
+      "bytes": 98,
+      "sha256": "e7e027c804d238971b0d41c4cec3f08dce9ee186938402aa3781d41c63611705"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-18-offset-378052",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:54Z",
+    "exit": 1,
+    "elapsed_s": 0.02598118782043457,
+    "child_user_s": 0.022942999999999714,
+    "child_system_s": 0.001994999999999969,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-18-offset-378052.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-18-offset-378052.stderr",
+      "bytes": 98,
+      "sha256": "bd7c52b3cadd41a10b70645e1866cafd6a1a330b28638f39317cccde8c7050d4"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-19-offset-407133",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.025701284408569336,
+    "child_user_s": 0.01565200000000022,
+    "child_system_s": 0.008805000000000063,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-19-offset-407133.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-19-offset-407133.stderr",
+      "bytes": 98,
+      "sha256": "102f68dabfdcab3ba32cebce44767b1dc3694f2bb782635365614eecca0924cd"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-20-offset-436214",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.02553105354309082,
+    "child_user_s": 0.019193999999999933,
+    "child_system_s": 0.005050999999999917,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-20-offset-436214.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-20-offset-436214.stderr",
+      "bytes": 98,
+      "sha256": "0edf44f2f5890900820cf3be5750f925f2dda4842a679002463e7ab11795e4c5"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-21-offset-465295",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.03571939468383789,
+    "child_user_s": 0.026544000000000123,
+    "child_system_s": 0.007865000000000011,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-21-offset-465295.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-21-offset-465295.stderr",
+      "bytes": 103,
+      "sha256": "112ef3fcc43616732b845f46b1589c31a7ad67136e4633504b2532523ef29e43"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-corrupt-22-offset-494375",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.03584742546081543,
+    "child_user_s": 0.026308999999999916,
+    "child_system_s": 0.008095000000000074,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-22-offset-494375.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-22-offset-494375.stderr",
+      "bytes": 103,
+      "sha256": "c36574acd707eaf7f5752173f91fd0c8d596ff14d01a085adcc486a342ec76fd"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-mutate-output",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/output-mutated.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.012070417404174805,
+    "child_user_s": 0.010013999999999967,
+    "child_system_s": 0.0010009999999999186,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-output.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-output.stderr",
+      "bytes": 120,
+      "sha256": "803010c525dcba951f91f211e87dfc00a7f64bdda318814989bfffe8a96e44c1"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-mutate-input",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/input-mutated.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.018832683563232422,
+    "child_user_s": 0.010858999999999952,
+    "child_system_s": 0.0069110000000000005,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-input.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-input.stderr",
+      "bytes": 94,
+      "sha256": "5414c16381b3ce8c85ff41947fb1fc656be424daf15bddd25f100834c61840b1"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-other-key",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/repo/guests/hot-cell-increment.elf",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/other-vk.bin"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.015444040298461914,
+    "child_user_s": 0.0061350000000000016,
+    "child_system_s": 0.01329199999999997,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-other-key.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-other-key.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-cross-key",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/other-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.003945350646972656,
+    "child_user_s": 0.0,
+    "child_system_s": 0.0029840000000000977,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cross-key.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cross-key.stderr",
+      "bytes": 85,
+      "sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-cycle-0",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "0",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.002587556838989258,
+    "child_user_s": 0.0009850000000000136,
+    "child_system_s": 0.0009849999999999026,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-0.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-0.stderr",
+      "bytes": 62,
+      "sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-cycle-1",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "1",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.055029869079589844,
+    "child_user_s": 0.04152200000000006,
+    "child_system_s": 0.012852000000000086,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-1.stderr",
+      "bytes": 38,
+      "sha256": "06a163d3f2a566259dc580e123767f2fdbe7f74af582e7c209392742a07282cb"
+    },
+    "expected": 1,
+    "matched": false
+  },
+  {
+    "name": "fresh-cycle-4095",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4095",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.0475916862487793,
+    "child_user_s": 0.031770999999999994,
+    "child_system_s": 0.014892999999999934,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4095.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4095.stderr",
+      "bytes": 38,
+      "sha256": "4a9b87431b338b54d6e15d8bab4da2d1ac8401508d3d126678e6eeeda04da454"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-cycle-8192",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.04243898391723633,
+    "child_user_s": 0.028729000000000005,
+    "child_system_s": 0.012879000000000085,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-8192.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-8192.stderr",
+      "bytes": 38,
+      "sha256": "802d45f00895cb09b158b89fb68ae1a69a9616a22ea55826526fa0b31427aa66"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-cycle-1048576",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.03505229949951172,
+    "child_user_s": 0.02821600000000002,
+    "child_system_s": 0.006045999999999996,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-1048576.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-1048576.stderr",
+      "bytes": 38,
+      "sha256": "df44988508aabdb43063070764908bccdb0fe6efbdf7e6536cb7bc6167c3f047"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-cycle-4294967295",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+      "--cycles",
+      "4294967295",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.04688692092895508,
+    "child_user_s": 0.03496600000000005,
+    "child_system_s": 0.010988999999999916,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4294967295.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4294967295.stderr",
+      "bytes": 38,
+      "sha256": "553559d18510403cc66e9c3dd459f9af27c9e840dd5e940e51215a45537c8874"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-count-fibonacci",
+    "argv": [
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+      "/home/agent/repo/guests/fibonacci.elf",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.005342006683349609,
+    "child_user_s": 0.0009779999999999234,
+    "child_system_s": 0.0029330000000000744,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-count-fibonacci.stdout",
+      "bytes": 99,
+      "sha256": "d78c2aec26b9f1929c7672d40d606c1e174d167f27ad4b1a383f9641f737879d"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-count-fibonacci.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-forge-initial-entry",
+    "argv": [
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+      "/home/agent/repo/guests/fibonacci.elf",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.44737720489501953,
+    "child_user_s": 0.3204020000000001,
+    "child_system_s": 0.3539589999999999,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forge-initial-entry.stdout",
+      "bytes": 195,
+      "sha256": "35b9f42caa3f8f17541dd0d7d4211dd1d3a56ed2b988aab0da2b4ed218cb2c43"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forge-initial-entry.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-forged-entry-verifier",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/forged-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/forged.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/forged.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 1,
+    "elapsed_s": 0.032489776611328125,
+    "child_user_s": 0.020899999999999697,
+    "child_system_s": 0.009952000000000183,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forged-entry-verifier.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forged-entry-verifier.stderr",
+      "bytes": 119,
+      "sha256": "b08ce6a81fd0d89492836b6e2d23772cb2970e0034e43647694ca2033a8a8195"
+    },
+    "expected": 1,
+    "matched": true
+  },
+  {
+    "name": "fresh-heavy-count",
+    "argv": [
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/fresh-output-heavy.elf",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.0031280517578125,
+    "child_user_s": 0.001024000000000136,
+    "child_system_s": 0.0010229999999999961,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-count.stdout",
+      "bytes": 12103,
+      "sha256": "e08d674b4071d3276cd7e82bc0b9f799b43cdbc130d0a0511a8d580ed41c91eb"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-count.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-heavy-preprocess",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/fresh-output-heavy.elf",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy-vk.bin"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 0.01665949821472168,
+    "child_user_s": 0.006228000000000122,
+    "child_system_s": 0.016192999999999902,
+    "child_cumulative_highwater_rss_kib": 81732,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-preprocess.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-preprocess.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-heavy-prove",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/fresh-output-heavy.elf",
+      "--input",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:41:55Z",
+    "exit": 0,
+    "elapsed_s": 19.995892763137817,
+    "child_user_s": 43.466606,
+    "child_system_s": 3.1254009999999997,
+    "child_cumulative_highwater_rss_kib": 504532,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-prove.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-prove.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected": 0,
+    "matched": true
+  },
+  {
+    "name": "fresh-heavy-verify",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy.proof",
+      "--public",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy.json"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:42:15Z",
+    "exit": 0,
+    "elapsed_s": 0.04598212242126465,
+    "child_user_s": 0.03096800000000144,
+    "child_system_s": 0.013986000000000054,
+    "child_cumulative_highwater_rss_kib": 504532,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-verify.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-verify.stderr",
+      "bytes": 38,
+      "sha256": "a23e7b8539fab64e9f53ba6b8b22d4ad9e89a7befe253187f05057f01a833189"
+    },
+    "expected": 0,
+    "matched": true
+  }
+]

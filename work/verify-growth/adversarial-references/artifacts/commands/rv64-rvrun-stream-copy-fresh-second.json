@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-stream-copy-fresh-second",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/stream-copy.elf",
+    "a5beafc3e995c13ba451d44c2c1b1e351e4035041c1ecafb7c3c37837ee41fdf",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:41Z",
+  "exit": 0,
+  "elapsed_s": 0.002489805221557617,
+  "child_user_s": 0.0007199999999999984,
+  "child_system_s": 0.0007190000000000252,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-stream-copy-fresh-second.stdout",
+    "bytes": 65,
+    "sha256": "e1a36a7746a36497d1f9765e376ce79aeaeeb3aaf267fec1d417e22b3574cf7a"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-stream-copy-fresh-second.stderr",
+    "bytes": 11,
+    "sha256": "954254e9816e2e5266a898d127f1c651712169292f2eade227f81f00760409c6"
+  }
+}

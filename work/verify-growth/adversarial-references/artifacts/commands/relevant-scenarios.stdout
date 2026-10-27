@@ -1,0 +1,47 @@
+
+running 2 tests
+test pass_rows_satisfy ... ok
+test slti_negative_immediate_rows_satisfy ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test driver_equivalence_with_mmem_engine ... ok
+test shout_roundtrip_and_tamper ... ok
+test twist_state_bindings_and_tamper ... ok
+test twist_tape_roundtrip_and_tamper ... ok
+test stage_proofs_wire_roundtrip_and_tamper ... ok
+test mosaic_standalone_roundtrip_and_tamper ... ok
+test router_store_consumes_fresh_claim_and_tamper ... ok
+test twist_ram_roundtrip_and_tamper ... ok
+test twist_regs_roundtrip_and_full_tamper ... ok
+test router_shift_roundtrip_and_tamper ... ok
+test full_pipeline_stage_order_ledger_and_determinism ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.82s
+
+
+running 13 tests
+test g_table_closed_form_equivalence ... ok
+test onehot_nonempty_sparse_matches_materialized ... ok
+test sparse_matches_dense_driver ... ok
+test state_roundtrip_and_full_tamper ... ok
+test store_roundtrip_and_full_tamper ... ok
+test store_sparse_matches_dense ... ok
+test regs_roundtrip_and_full_tamper ... ok
+test ram0_opening_binds_iota_claims ... ok
+test routers_at_n10_roundtrip ... ok
+test shift_roundtrip_and_full_tamper ... ok
+test fibonacci_witness_roundtrip ... ok
+test ram_roundtrip_and_full_tamper ... ok
+test shift_sparse_matches_dense ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.65s
+
+
+running 1 test
+test shift_out_segment_matches_router_for_every_guest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

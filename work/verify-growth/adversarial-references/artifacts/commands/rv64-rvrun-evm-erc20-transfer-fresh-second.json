@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-evm-erc20-transfer-fresh-second",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/evm-erc20-transfer.elf",
+    "a5beafc3e995c13ba451d44c2c1b1e351e4035041c1ecafb7c3c37837ee41fdf",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:43Z",
+  "exit": 0,
+  "elapsed_s": 0.0018718242645263672,
+  "child_user_s": 0.0,
+  "child_system_s": 0.0014140000000000263,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-evm-erc20-transfer-fresh-second.stdout",
+    "bytes": 145,
+    "sha256": "f4c1e8db2341fc32e1941d810b4ad056a7a736a78960e3181c532a75d7eebaf1"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-evm-erc20-transfer-fresh-second.stderr",
+    "bytes": 13,
+    "sha256": "f9d0a29dbc0a8cc7cd6c20b77302696b19c4af4c3f9ec55a57a139310eb55e8a"
+  }
+}

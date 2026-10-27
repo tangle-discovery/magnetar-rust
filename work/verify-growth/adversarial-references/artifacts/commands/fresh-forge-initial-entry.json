@@ -1,0 +1,27 @@
+{
+  "name": "fresh-forge-initial-entry",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/fibonacci.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:41:55Z",
+  "exit": 0,
+  "elapsed_s": 0.44737720489501953,
+  "child_user_s": 0.3204020000000001,
+  "child_system_s": 0.3539589999999999,
+  "child_cumulative_highwater_rss_kib": 81732,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forge-initial-entry.stdout",
+    "bytes": 195,
+    "sha256": "35b9f42caa3f8f17541dd0d7d4211dd1d3a56ed2b988aab0da2b4ed218cb2c43"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forge-initial-entry.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

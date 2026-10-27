@@ -1,0 +1,25 @@
+{
+  "name": "fresh-landlock-verify",
+  "argv": [
+    "python3",
+    "work/verify-growth/adversarial-references/landlock_verify.py"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:35Z",
+  "exit": 0,
+  "elapsed_s": 0.1032717227935791,
+  "child_user_s": 0.069988,
+  "child_system_s": 0.030429,
+  "child_cumulative_highwater_rss_kib": 17920,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-landlock-verify.stdout",
+    "bytes": 33,
+    "sha256": "1e21112594aee4f8274e0507e973f6c024a61af4f49db380b71f5df8eccb35bf"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-landlock-verify.stderr",
+    "bytes": 38,
+    "sha256": "33f944423df1d6001ad146b18989feba9be9a6a4d96c48e4338b987669596541"
+  }
+}

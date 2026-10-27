@@ -1,0 +1,104 @@
+{
+  "seed.bin": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+    "bytes": 32,
+    "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+  },
+  "vk.bin": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+    "bytes": 155,
+    "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+  },
+  "results.json": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/results.json",
+    "bytes": 58252,
+    "sha256": "2423e1509096c63edd0590d5c0fa3862927bec7cc8901dd14b861b3a7c41003f"
+  },
+  "honest.proof": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+    "bytes": 494376,
+    "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+  },
+  "honest.json": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+    "bytes": 187,
+    "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+  },
+  "corrupted.proof": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+    "bytes": 494376,
+    "sha256": "7ee5451e91d9fd3594b7cf771f9dc98c7ba3f85bb2dfb09cb57cfff883c5dc1e"
+  },
+  "output-mutated.json": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/output-mutated.json",
+    "bytes": 186,
+    "sha256": "84e60eaa90dc7b2001f1db3c574ed5727f6af0d3f4677a7e1bb3d0e35e38e8f2"
+  },
+  "input-mutated.json": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/input-mutated.json",
+    "bytes": 186,
+    "sha256": "0c6b3e5a1e39b5c9e2c98b38af1c090634c52485a911a6b7d4c8dec48e0ce0e0"
+  },
+  "other-vk.bin": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/other-vk.bin",
+    "bytes": 155,
+    "sha256": "a38c147c294c11e91226eaf307fc5e6cd0f412487c95532daaa501e99e66d51f"
+  },
+  "forged.proof": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/forged.proof",
+    "bytes": 383948,
+    "sha256": "d82d1b3a189e794572e8105f4ed4964217a99b02fdd34e2f4c3d6327aba545c2"
+  },
+  "forged.json": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/forged.json",
+    "bytes": 186,
+    "sha256": "e582bcc5d0f787e89a1924a0189fefd680d668c97f93b8b7b08cdc727ba84727"
+  },
+  "forged-vk.bin": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/forged-vk.bin",
+    "bytes": 155,
+    "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+  },
+  "fresh-output-heavy.elf": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/fresh-output-heavy.elf",
+    "bytes": 4148,
+    "sha256": "c5e309362d91f2a7f26918064b92485cc57cd8990618263a680a19315d403e4b"
+  },
+  "heavy-vk.bin": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/heavy-vk.bin",
+    "bytes": 155,
+    "sha256": "8dd706cebd0464b712c943f00881b4507010ac0d424b4f8d5b7c0d1932f1710e"
+  },
+  "heavy.proof": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/heavy.proof",
+    "bytes": 681764,
+    "sha256": "8dc8cc603bcd5bc124a51383ca374533f2c195d814241152d33457ae9a7d5723"
+  },
+  "heavy.json": {
+    "path": "work/verify-growth/adversarial-references/artifacts/native/heavy.json",
+    "bytes": 12187,
+    "sha256": "b5c667d078ad5175cfd3e1f8d2e7108e314efb7ed32feebe001d26dfe952a4bf"
+  },
+  "binaries": [
+    {
+      "path": "target/release/magnetar-preprocess",
+      "bytes": 1331928,
+      "sha256": "a6d5abf7ac811eb0eccd93777b3105ecbdbff7f6aaa5373476e839151b282fb9"
+    },
+    {
+      "path": "target/release/magnetar-prove",
+      "bytes": 3581872,
+      "sha256": "d8df771b2f65096b587cb68f8999fc0ac8d1c11a65492f540e4e4622ccd434fb"
+    },
+    {
+      "path": "target/release/magnetar-verify",
+      "bytes": 1874176,
+      "sha256": "488f956dac0985dedf7f9ff71d05ecee3416e1f20b669a3963e0f9ba89ab3870"
+    },
+    {
+      "path": "target/release/rvrun",
+      "bytes": 487304,
+      "sha256": "43886582429160c054c5e143de06fdb06791e20d1d5bd91eabf27ccaa6b0c890"
+    }
+  ]
+}

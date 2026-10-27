@@ -1,0 +1,108 @@
+{
+  "instrument": "QEMU rv64 user 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/tools/qemu/usr/bin/qemu-riscv64",
+    "-cpu",
+    "rv64",
+    "-g",
+    "/tmp/qemu-abi-vbcbll_o/debug.sock",
+    "/tmp/qemu-abi-vbcbll_o/guest.elf"
+  ],
+  "elf": {
+    "path": "guests/varint-decode.elf",
+    "bytes": 8192,
+    "sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652"
+  },
+  "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "seed_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+  "output_hex": "ffffffffffffff00ffffffffffffff00ffffffffffffff00ffffffffffffff00",
+  "output_sha256": "e12d2a65632cae391ff3f485961a7b38d43cb8fb990a68a771f6d09ce22381a3",
+  "elapsed_s": 0.17091752400006044,
+  "ecalls": [
+    {
+      "pc": 65556,
+      "a7": 2,
+      "a0": 0,
+      "a1": 0
+    },
+    {
+      "pc": 65576,
+      "a7": 2,
+      "a0": 8,
+      "a1": 0
+    },
+    {
+      "pc": 65596,
+      "a7": 2,
+      "a0": 16,
+      "a1": 0
+    },
+    {
+      "pc": 65616,
+      "a7": 2,
+      "a0": 24,
+      "a1": 0
+    },
+    {
+      "pc": 65912,
+      "a7": 3,
+      "a0": 72057594037927935,
+      "a1": 8
+    },
+    {
+      "pc": 65960,
+      "a7": 3,
+      "a0": 72057594037927935,
+      "a1": 8
+    },
+    {
+      "pc": 66008,
+      "a7": 3,
+      "a0": 72057594037927935,
+      "a1": 8
+    },
+    {
+      "pc": 66052,
+      "a7": 3,
+      "a0": 72057594037927935,
+      "a1": 8
+    },
+    {
+      "pc": 66068,
+      "a7": 93,
+      "a0": 0,
+      "a1": 0
+    }
+  ],
+  "ecall_sites": [
+    65556,
+    65576,
+    65596,
+    65616,
+    65912,
+    65960,
+    66008,
+    66052,
+    66068
+  ],
+  "entry": 65536,
+  "segments": [
+    {
+      "flags": 5,
+      "offset": 4096,
+      "vaddr": 65536,
+      "filesz": 540,
+      "memsz": 540
+    },
+    {
+      "flags": 6,
+      "offset": 8192,
+      "vaddr": 131072,
+      "filesz": 0,
+      "memsz": 48
+    }
+  ],
+  "initialization": "mmap 2MiB stack at0xffe00000; zero all GPRs, sp=0xfffff000, pc=e_entry",
+  "adapter_scope": "delivered ELF code unmodified; custom ECALLs and initial state only; no retired count measured",
+  "stderr": ""
+}

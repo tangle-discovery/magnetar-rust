@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-hot-cell-increment-ff",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/hot-cell-increment.elf",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:39Z",
+  "exit": 0,
+  "elapsed_s": 0.004027843475341797,
+  "child_user_s": 0.0009110000000000229,
+  "child_system_s": 0.0018219999999999903,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-hot-cell-increment-ff.stdout",
+    "bytes": 17,
+    "sha256": "69438a1b681b65bb19ef0a089a8a0a3455b7f0948e30b4a0b3960932c9f5f36e"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-hot-cell-increment-ff.stderr",
+    "bytes": 11,
+    "sha256": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41"
+  }
+}

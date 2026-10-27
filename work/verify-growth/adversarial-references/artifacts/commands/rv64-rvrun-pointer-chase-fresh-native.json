@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-pointer-chase-fresh-native",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/pointer-chase.elf",
+    "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:36Z",
+  "exit": 0,
+  "elapsed_s": 0.003384828567504883,
+  "child_user_s": 0.0,
+  "child_system_s": 0.0024969999999999992,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-pointer-chase-fresh-native.stdout",
+    "bytes": 17,
+    "sha256": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-pointer-chase-fresh-native.stderr",
+    "bytes": 12,
+    "sha256": "a9f3a9e85add4fee5ed28c8309184856f26b6c6ca877263891dad44bfebb3a2a"
+  }
+}

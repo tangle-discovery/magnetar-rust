@@ -1,0 +1,28 @@
+{
+  "name": "rv64-rvrun-erc20-transfer-from-ff",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/erc20-transfer-from.elf",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "--cycles",
+    "1000000"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:44:41Z",
+  "exit": 0,
+  "elapsed_s": 0.002002716064453125,
+  "child_user_s": 0.0,
+  "child_system_s": 0.0014550000000000396,
+  "child_cumulative_highwater_rss_kib": 18944,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-erc20-transfer-from-ff.stdout",
+    "bytes": 209,
+    "sha256": "d62c8b9767d18ed90486ef6e356c1a98b23bc41af683f85eeaf274bc26739cd6"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-erc20-transfer-from-ff.stderr",
+    "bytes": 11,
+    "sha256": "1521fb921e9523739c67e50a6ac93e46ded230e6414eb7c55889827f599c2b5a"
+  }
+}

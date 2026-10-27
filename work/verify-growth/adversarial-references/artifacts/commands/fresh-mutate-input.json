@@ -1,0 +1,32 @@
+{
+  "name": "fresh-mutate-input",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/input-mutated.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:41:55Z",
+  "exit": 1,
+  "elapsed_s": 0.018832683563232422,
+  "child_user_s": 0.010858999999999952,
+  "child_system_s": 0.0069110000000000005,
+  "child_cumulative_highwater_rss_kib": 81732,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-input.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-input.stderr",
+    "bytes": 94,
+    "sha256": "5414c16381b3ce8c85ff41947fb1fc656be424daf15bddd25f100834c61840b1"
+  }
+}
