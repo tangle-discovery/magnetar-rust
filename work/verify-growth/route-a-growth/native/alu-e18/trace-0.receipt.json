@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/home/agent/repo/work/verify-growth/route-a-growth/count_trace",
+    "/home/agent/repo/work/verify-growth/route-a-growth/native/alu-e18/guest.elf",
+    "/home/agent/repo/work/verify-growth/route-a-growth/native/seed.bin",
+    "262144"
+  ],
+  "cwd": "/home/agent/repo",
+  "env": {
+    "CARGO_HOME": "/home/agent/.cargo",
+    "MAGNETAR_THREADS": "6",
+    "RAYON_NUM_THREADS": "6",
+    "RUSTC_WORKSPACE_WRAPPER": "",
+    "RUSTC_WRAPPER": "",
+    "RUSTUP_HOME": "/home/agent/.rustup"
+  },
+  "exit_code": 0,
+  "extra_env": {},
+  "peak_rss_kib": 21120,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "dab75ab56321934fc1ebd4387a818f50fa51df09ce330505795209e53b642db7",
+  "system_s": 0.002025,
+  "timestamp_utc": "2026-10-27T21:38:48.830881+00:00",
+  "user_s": 0.015194,
+  "wall_ms": 17.852998
+}

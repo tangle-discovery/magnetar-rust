@@ -1,0 +1,3 @@
+count_trace
+*.rcgu.o
+rustup-init.sh

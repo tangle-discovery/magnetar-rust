@@ -1,0 +1,27 @@
+commit 2adaf6dbf3970e26cab0708dea9020fa56364544
+Merge: c912f1c 351562e
+Author:     Discovery agents <discovery-agents@users.noreply.github.com>
+AuthorDate: Mon Oct 26 08:01:49 2026 +0000
+Commit:     Discovery agents <discovery-agents@users.noreply.github.com>
+CommitDate: Mon Oct 26 08:01:49 2026 +0000
+
+    INTEGRATE route A (tensor subspace-monomial encoder basis — the paper's own basis; rc4 measurement candidate): encoder+decoder+dual rows, soundness note (rows 12-16 unchanged in substance), fresh byteid baseline (vk+public IDENTICAL to rc2, proofs moved by design), battery GREEN (selfcheck 14/14, tamper 98/0, tests). Phase-3a warm-ladder + prove-A/B evidence in flight, lands as rc5.
+
+ benches/byteid/baseline-routea.sha |  51 +++++
+ crates/mpcs/src/bench.rs           |   6 +-
+ crates/mpcs/src/bin/ligbench.rs    |   1 +
+ crates/mpcs/src/commit.rs          | 113 +++++++++--
+ crates/mpcs/src/commitbench.rs     |   1 +
+ crates/mpcs/src/evalarg.rs         | 287 +++++++++++++++++++---------
+ crates/mpcs/src/params.rs          |  11 ++
+ crates/mpcs/src/rs.rs              | 377 ++++++++++++++++++++++++++++++++++++-
+ crates/mprove/src/pcs.rs           |  23 ++-
+ crates/mprove/src/preprocess.rs    |   7 +-
+ docs/SOUNDNESS.md                  |  25 +++
+ scripts/routea-ab-walls.sh         |  76 ++++++++
+ scripts/routea-gate1.sh            |  62 ++++++
+ scripts/routea-gate2.sh            | 168 +++++++++++++++++
+ scripts/routea-gate3a.sh           | 118 ++++++++++++
+ scripts/routea-probe.sh            |   7 +
+ scripts/routea-prove-rungs.sh      |  70 +++++++
+ 17 files changed, 1267 insertions(+), 136 deletions(-)

@@ -1,0 +1,5 @@
+prepared e12: {'requested_cycles': 4096, 'retired': 3141, 'virtual_executed': 3141, 'first_halted_state_after': 3141, 'first_halted_record_index': 3141, 'padded_T': 4096, 'output_length': 8, 'output': '1d123ceaa19d2b69'}
+prepared e14: {'requested_cycles': 16384, 'retired': 11727, 'virtual_executed': 11727, 'first_halted_state_after': 11727, 'first_halted_record_index': 11727, 'padded_T': 16384, 'output_length': 8, 'output': '17a753c756145a89'}
+prepared e16: {'requested_cycles': 65536, 'retired': 46057, 'virtual_executed': 46057, 'first_halted_state_after': 46057, 'first_halted_record_index': 46057, 'padded_T': 65536, 'output_length': 8, 'output': '43219e3e2d343b72'}
+prepared e18: {'requested_cycles': 262144, 'retired': 183372, 'virtual_executed': 183372, 'first_halted_state_after': 183372, 'first_halted_record_index': 183372, 'padded_T': 262144, 'output_length': 8, 'output': 'dba89a186fdb194b'}
+prepared e20: {'requested_cycles': 1048576, 'retired': 732652, 'virtual_executed': 732652, 'first_halted_state_after': 732652, 'first_halted_record_index': 732652, 'padded_T': 1048576, 'output_length': 8, 'output': 'b9abf39a0b39a541'}

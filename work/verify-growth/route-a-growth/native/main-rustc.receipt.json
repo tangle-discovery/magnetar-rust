@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "rustc",
+    "-vV"
+  ],
+  "cwd": "/home/agent/route-a-exact-main",
+  "env": {
+    "CARGO_HOME": "/home/agent/.cargo",
+    "MAGNETAR_THREADS": "6",
+    "RAYON_NUM_THREADS": "6",
+    "RUSTC_WORKSPACE_WRAPPER": "",
+    "RUSTC_WRAPPER": "",
+    "RUSTUP_HOME": "/home/agent/.rustup"
+  },
+  "exit_code": 0,
+  "extra_env": {},
+  "peak_rss_kib": 76176,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "cae60fd35dea4f1b72721c2d08ba1223ab08ad2176cd9aca106563a30908a4e0",
+  "system_s": 0.026008,
+  "timestamp_utc": "2026-10-27T21:38:46.862549+00:00",
+  "user_s": 0.006000999999999999,
+  "wall_ms": 30.946932
+}

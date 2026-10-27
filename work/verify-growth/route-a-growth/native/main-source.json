@@ -1,0 +1,14 @@
+{
+  "Cargo.lock_sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+  "Cargo.toml_sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+  "binaries": {
+    "magnetar-preprocess": "c65fdf650bb79daea0b70d951424ed4add31f84d047cd88bedb0615151a1af37",
+    "magnetar-prove": "3deb4bb41b577d119ac8ed3519f11ae90eff4271307438ca50455877acc14e62",
+    "magnetar-verify": "82d0f4d112d29e2c2041953dc0dd236844cf28bb77a3251f213e68efecb3630e",
+    "normalize": "4bceace90e0c7f2d6eb1cdec402fbd05cd1b29fc56499933f80e42e6c36cc0a9",
+    "rvrun": "43886582429160c054c5e143de06fdb06791e20d1d5bd91eabf27ccaa6b0c890"
+  },
+  "branch": "detached",
+  "source": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "worktree": "/home/agent/route-a-exact-main"
+}

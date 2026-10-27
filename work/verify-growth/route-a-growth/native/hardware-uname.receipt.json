@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "uname",
+    "-a"
+  ],
+  "cwd": "/home/agent/repo",
+  "env": {
+    "CARGO_HOME": "/home/agent/.cargo",
+    "MAGNETAR_THREADS": "6",
+    "RAYON_NUM_THREADS": "6",
+    "RUSTC_WORKSPACE_WRAPPER": "",
+    "RUSTC_WRAPPER": "",
+    "RUSTUP_HOME": "/home/agent/.rustup"
+  },
+  "exit_code": 0,
+  "extra_env": {},
+  "peak_rss_kib": 19456,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "7c3229310c5adee19cfe4ee53a8463c9d1c8bcbb1526217213d92a1682f26e7c",
+  "system_s": 0.002843,
+  "timestamp_utc": "2026-10-27T21:38:31.651565+00:00",
+  "user_s": 0.0,
+  "wall_ms": 3.181456
+}

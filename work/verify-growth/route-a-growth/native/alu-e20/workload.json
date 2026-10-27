@@ -1,0 +1,17 @@
+{
+  "ELF_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "first_halted_record_index": 732652,
+  "first_halted_state_after": 732652,
+  "guest_source_sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1",
+  "iterations": 146525,
+  "output": "b9abf39a0b39a541",
+  "output_length": 8,
+  "padded_T": 1048576,
+  "requested_cycles": 1048576,
+  "retired": 732652,
+  "seed_hex": "9acd2d8540d66f3c9fb9493943ebbb3f1c9ff53a9df70c704759e0182ad9934e",
+  "seed_sha256": "b3618443eade9929037fcc71e6e6d7b8dba2be32041fa60f015778ddc108b83f",
+  "shape": "ALU fibonacci-scale",
+  "trace_scope": "virtual_executed excludes HALT padding; padded_T includes first HALT record",
+  "virtual_executed": 732652
+}

@@ -1,0 +1,25 @@
+
+running 5 tests
+test evalarg::tests::lag_tensor_identity_holds_for_rank1_rows ... ok
+test rs::tests::tensor_basis_matches_naive_monomial ... ok
+test rs::tests::tensor_row_matches_encoder ... ok
+test rs::tests::tensor_same_code_as_lagrange ... ok
+test rs::tests::tensor_encode_matches_naive_eval ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+

@@ -1,0 +1,55 @@
+commit 112c26573e242ca91f60ab1f885e1ca956c6faac
+Merge: 05da041 5ea70c1
+Author:     Discovery agents <discovery-agents@users.noreply.github.com>
+AuthorDate: Sun Oct 25 18:18:07 2026 +0000
+Commit:     Discovery agents <discovery-agents@users.noreply.github.com>
+CommitDate: Sun Oct 25 18:18:07 2026 +0000
+
+    INTEGRATE verify-lagfold byte-identical kernels (fused-lag 4-acc dot, chunked Montgomery invert — two wrong formulas caught by pins pre-release, dynamic work-stealing coset cursor; warm in-process verify mode + compute-only growth harness). Gates 1792946630 GREEN: 8 pins, 56 test lines ok, byteid IDENTICAL 51 rows, selfcheck 14/14. A/B vs main: e20 verify 0.787-0.820x, lag21 fold 1.44x. The Θ(2^k) obstruction proven (2x2-minor defect); Route A (tensor basis) specced for rc3.
+
+ benches/verify-scale/WARM-LADDER-lagfold.md        |  42 ++
+ .../stream-copy-scale/e12/preprocess.log           |   0
+ .../verify-scale/stream-copy-scale/e12/proof.bin   | Bin 0 -> 723000 bytes
+ .../verify-scale/stream-copy-scale/e12/prove.log   | 158 +++++++
+ .../verify-scale/stream-copy-scale/e12/public.json |   1 +
+ .../verify-scale/stream-copy-scale/e12/seed.bin    |   1 +
+ .../stream-copy-scale/e12/verify-timing.log        |  67 +++
+ benches/verify-scale/stream-copy-scale/e12/vk.bin  | Bin 0 -> 155 bytes
+ .../stream-copy-scale/e20/preprocess.log           |   0
+ .../verify-scale/stream-copy-scale/e20/proof.bin   | Bin 0 -> 1019896 bytes
+ .../verify-scale/stream-copy-scale/e20/prove.log   | 198 +++++++++
+ .../verify-scale/stream-copy-scale/e20/public.json |   1 +
+ .../verify-scale/stream-copy-scale/e20/seed.bin    |   1 +
+ .../stream-copy-scale/e20/verify-timing.log        | 105 +++++
+ benches/verify-scale/stream-copy-scale/e20/vk.bin  | Bin 0 -> 155 bytes
+ .../tapeflood-scale/e12/preprocess.log             |   0
+ benches/verify-scale/tapeflood-scale/e12/proof.bin | Bin 0 -> 907984 bytes
+ benches/verify-scale/tapeflood-scale/e12/prove.log | 158 +++++++
+ .../verify-scale/tapeflood-scale/e12/public.json   |   1 +
+ benches/verify-scale/tapeflood-scale/e12/seed.bin  |   1 +
+ .../tapeflood-scale/e12/verify-timing.log          |  67 +++
+ benches/verify-scale/tapeflood-scale/e12/vk.bin    | Bin 0 -> 155 bytes
+ .../tapeflood-scale/e14/preprocess.log             |   0
+ benches/verify-scale/tapeflood-scale/e14/proof.bin | Bin 0 -> 939752 bytes
+ benches/verify-scale/tapeflood-scale/e14/prove.log | 168 ++++++++
+ .../verify-scale/tapeflood-scale/e14/public.json   |   1 +
+ benches/verify-scale/tapeflood-scale/e14/seed.bin  |   1 +
+ .../tapeflood-scale/e14/verify-timing.log          |  77 ++++
+ benches/verify-scale/tapeflood-scale/e14/vk.bin    | Bin 0 -> 155 bytes
+ .../tapeflood-scale/e16/preprocess.log             |   0
+ benches/verify-scale/tapeflood-scale/e16/proof.bin | Bin 0 -> 988552 bytes
+ benches/verify-scale/tapeflood-scale/e16/prove.log | 168 ++++++++
+ .../verify-scale/tapeflood-scale/e16/public.json   |   1 +
+ benches/verify-scale/tapeflood-scale/e16/seed.bin  |   1 +
+ .../tapeflood-scale/e16/verify-timing.log          |  77 ++++
+ benches/verify-scale/tapeflood-scale/e16/vk.bin    | Bin 0 -> 155 bytes
+ benches/verify-scale/warm-ladder-42da8b0.csv       |  11 +
+ crates/mpcs/src/evalarg.rs                         | 464 +++++++++++++++++----
+ crates/mpcs/src/prof.rs                            |   7 +
+ crates/mprove/src/bin/magnetar-verify.rs           |  34 +-
+ scripts/ab-verify.sh                               |  81 ++++
+ scripts/lagfold-battery.sh                         | 164 ++++++++
+ scripts/verify-warm-heavy.sh                       |  65 +++
+ scripts/verify-warm.sh                             | 146 +++++++
+ scripts/warm4-job.sh                               |  24 ++
+ 45 files changed, 2213 insertions(+), 78 deletions(-)

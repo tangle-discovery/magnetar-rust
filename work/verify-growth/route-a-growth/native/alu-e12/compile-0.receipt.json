@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "rustc",
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+    "-C",
+    "panic=abort",
+    "-C",
+    "code-model=small",
+    "--target",
+    "riscv64imac-unknown-none-elf",
+    "-C",
+    "link-arg=-T/home/agent/route-a-exact-main/guests/link.ld",
+    "-C",
+    "link-arg=--build-id=none",
+    "/home/agent/route-a-exact-main/guests/scale/src/fibonacci-scale/main.rs",
+    "-o",
+    "/home/agent/repo/work/verify-growth/route-a-growth/native/alu-e12/guest.raw.elf"
+  ],
+  "cwd": "/home/agent/route-a-exact-main",
+  "env": {
+    "CARGO_HOME": "/home/agent/.cargo",
+    "MAGNETAR_THREADS": "6",
+    "RAYON_NUM_THREADS": "6",
+    "RUSTC_WORKSPACE_WRAPPER": "",
+    "RUSTC_WRAPPER": "",
+    "RUSTUP_HOME": "/home/agent/.rustup"
+  },
+  "exit_code": 0,
+  "extra_env": {
+    "SCALE_ITERS": "623"
+  },
+  "peak_rss_kib": 175152,
+  "stderr_sha256": "f6496be23d654084f2b343cb74c34f4447c4744f78c9857f7a47546243f16270",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "system_s": 0.085103,
+  "timestamp_utc": "2026-10-27T21:38:48.048813+00:00",
+  "user_s": 0.13436499999999998,
+  "wall_ms": 211.356217
+}
