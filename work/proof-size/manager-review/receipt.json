@@ -1,0 +1,613 @@
+{
+  "25b_ancestry": "UNKNOWN",
+  "actual_cost": "UNKNOWN",
+  "composed_soundness": "UNKNOWN",
+  "fixtures": [
+    {
+      "artifact_commit": "1c4a22cf09cec49f8dfa434f786ad00bc5e11672",
+      "categories": {
+        "F128": 253456,
+        "F256": 120224,
+        "K-in-F256": 270528,
+        "claim-id": 508,
+        "digest": 303296,
+        "framing": 8776,
+        "header": 16
+      },
+      "fixture": "inherited-diet6",
+      "key_sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+      "log2_T": 20,
+      "new_crypto_verification": false,
+      "new_generation": false,
+      "openings": {
+        "G": {
+          "bit_table_log": 34,
+          "bytes": 546508,
+          "end": 908200,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 21,
+              "nu": 6,
+              "path_bytes": 114432,
+              "queries": 149,
+              "row_bytes": 152576
+            },
+            {
+              "columns": 16,
+              "mu": 18,
+              "nu": 3,
+              "path_bytes": 100128,
+              "queries": 149,
+              "row_bytes": 38144
+            },
+            {
+              "columns": 16,
+              "mu": 15,
+              "nu": 3,
+              "path_bytes": 85824,
+              "queries": 149,
+              "row_bytes": 38144
+            }
+          ],
+          "ligerito_bytes": 531360,
+          "start": 361692
+        },
+        "RAM0": {
+          "bit_table_log": 13,
+          "bytes": 19404,
+          "end": 956804,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 0,
+              "nu": 6,
+              "path_bytes": 768,
+              "queries": 8,
+              "row_bytes": 8192
+            }
+          ],
+          "ligerito_bytes": 8992,
+          "start": 937400
+        },
+        "ROM": {
+          "bit_table_log": 14,
+          "bytes": 29196,
+          "end": 937400,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 1,
+              "nu": 6,
+              "path_bytes": 2048,
+              "queries": 16,
+              "row_bytes": 16384
+            }
+          ],
+          "ligerito_bytes": 18560,
+          "start": 908204
+        }
+      },
+      "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/",
+      "public_sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+      "retired": 732652,
+      "sections": [
+        {
+          "bytes": 12216,
+          "end": 12236,
+          "name": "VS",
+          "start": 20
+        },
+        {
+          "bytes": 96560,
+          "end": 108800,
+          "name": "TwistRegs",
+          "start": 12240
+        },
+        {
+          "bytes": 118204,
+          "end": 227008,
+          "name": "TwistRam",
+          "start": 108804
+        },
+        {
+          "bytes": 51800,
+          "end": 278812,
+          "name": "Tape",
+          "start": 227012
+        },
+        {
+          "bytes": 43820,
+          "end": 322636,
+          "name": "TapeScan",
+          "start": 278816
+        },
+        {
+          "bytes": 2344,
+          "end": 324984,
+          "name": "State",
+          "start": 322640
+        },
+        {
+          "bytes": 7936,
+          "end": 332924,
+          "name": "RouterShift",
+          "start": 324988
+        },
+        {
+          "bytes": 8524,
+          "end": 341452,
+          "name": "RouterStore",
+          "start": 332928
+        },
+        {
+          "bytes": 20232,
+          "end": 361688,
+          "name": "Shout",
+          "start": 341456
+        },
+        {
+          "bytes": 595112,
+          "end": 956804,
+          "name": "Mosaic",
+          "start": 361692
+        }
+      ],
+      "serialized_bytes": 956804,
+      "sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a"
+    },
+    {
+      "artifact_commit": "1c4a22cf09cec49f8dfa434f786ad00bc5e11672",
+      "categories": {
+        "F128": 215312,
+        "F256": 100128,
+        "K-in-F256": 198336,
+        "claim-id": 508,
+        "digest": 141152,
+        "framing": 6460,
+        "header": 16
+      },
+      "fixture": "anatomy-fresh-e12",
+      "key_sha256": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+      "log2_T": 12,
+      "nested_scenarios": {
+        "accepted": 1,
+        "exact_slice_roundtrip": true,
+        "proof_sha256": "46f3754b18f3b10f7406ae9fee3789bbfbc65f25c26df134b68cd8edabc93d53",
+        "rejected": 1690,
+        "result": "ANATOMY_SCENARIOS_PASS"
+      },
+      "new_crypto_verification": false,
+      "new_generation": false,
+      "openings": {
+        "G": {
+          "bit_table_log": 26,
+          "bytes": 343660,
+          "end": 613308,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 13,
+              "nu": 6,
+              "path_bytes": 76288,
+              "queries": 149,
+              "row_bytes": 152576
+            },
+            {
+              "columns": 16,
+              "mu": 10,
+              "nu": 3,
+              "path_bytes": 61984,
+              "queries": 149,
+              "row_bytes": 38144
+            }
+          ],
+          "ligerito_bytes": 330304,
+          "start": 269648
+        },
+        "RAM0": {
+          "bit_table_log": 13,
+          "bytes": 19404,
+          "end": 661912,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 0,
+              "nu": 6,
+              "path_bytes": 768,
+              "queries": 8,
+              "row_bytes": 8192
+            }
+          ],
+          "ligerito_bytes": 8992,
+          "start": 642508
+        },
+        "ROM": {
+          "bit_table_log": 14,
+          "bytes": 29196,
+          "end": 642508,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 1,
+              "nu": 6,
+              "path_bytes": 2048,
+              "queries": 16,
+              "row_bytes": 16384
+            }
+          ],
+          "ligerito_bytes": 18560,
+          "start": 613312
+        }
+      },
+      "path": "work/proof-size/anatomy/artifacts/fresh-e12/",
+      "public_sha256": "2ecab8a19a0223386c4578433e784277f0e6a558a74259036df5fefcb22c3830",
+      "retired": 3141,
+      "sections": [
+        {
+          "bytes": 10104,
+          "end": 10124,
+          "name": "VS",
+          "start": 20
+        },
+        {
+          "bytes": 67216,
+          "end": 77344,
+          "name": "TwistRegs",
+          "start": 10128
+        },
+        {
+          "bytes": 91516,
+          "end": 168864,
+          "name": "TwistRam",
+          "start": 77348
+        },
+        {
+          "bytes": 40972,
+          "end": 209840,
+          "name": "Tape",
+          "start": 168868
+        },
+        {
+          "bytes": 30700,
+          "end": 240544,
+          "name": "TapeScan",
+          "start": 209844
+        },
+        {
+          "bytes": 1832,
+          "end": 242380,
+          "name": "State",
+          "start": 240548
+        },
+        {
+          "bytes": 6368,
+          "end": 248752,
+          "name": "RouterShift",
+          "start": 242384
+        },
+        {
+          "bytes": 5932,
+          "end": 254688,
+          "name": "RouterStore",
+          "start": 248756
+        },
+        {
+          "bytes": 14952,
+          "end": 269644,
+          "name": "Shout",
+          "start": 254692
+        },
+        {
+          "bytes": 392264,
+          "end": 661912,
+          "name": "Mosaic",
+          "start": 269648
+        }
+      ],
+      "serialized_bytes": 661912,
+      "sha256": "46f3754b18f3b10f7406ae9fee3789bbfbc65f25c26df134b68cd8edabc93d53"
+    },
+    {
+      "artifact_commit": "1c4a22cf09cec49f8dfa434f786ad00bc5e11672",
+      "categories": {
+        "F128": 376080,
+        "F256": 130592,
+        "K-in-F256": 198336,
+        "claim-id": 508,
+        "digest": 195904,
+        "framing": 6548,
+        "header": 16
+      },
+      "fixture": "anatomy-fresh-tapeflood-e12",
+      "key_sha256": "b984ad261b3728f0adc4dd9b2976fc5221a6b9e83f68804f02039af849e8de74",
+      "log2_T": 12,
+      "new_crypto_verification": false,
+      "new_generation": false,
+      "openings": {
+        "G": {
+          "bit_table_log": 26,
+          "bytes": 343660,
+          "end": 640980,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 13,
+              "nu": 6,
+              "path_bytes": 76288,
+              "queries": 149,
+              "row_bytes": 152576
+            },
+            {
+              "columns": 16,
+              "mu": 10,
+              "nu": 3,
+              "path_bytes": 61984,
+              "queries": 149,
+              "row_bytes": 38144
+            }
+          ],
+          "ligerito_bytes": 330304,
+          "start": 297320
+        },
+        "RAM0": {
+          "bit_table_log": 21,
+          "bytes": 218028,
+          "end": 907984,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 8,
+              "nu": 6,
+              "path_bytes": 52448,
+              "queries": 149,
+              "row_bytes": 152576
+            }
+          ],
+          "ligerito_bytes": 205824,
+          "start": 689956
+        },
+        "ROM": {
+          "bit_table_log": 15,
+          "bytes": 48972,
+          "end": 689956,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 2,
+              "nu": 6,
+              "path_bytes": 5120,
+              "queries": 32,
+              "row_bytes": 32768
+            }
+          ],
+          "ligerito_bytes": 38112,
+          "start": 640984
+        }
+      },
+      "path": "work/proof-size/anatomy/artifacts/fresh-tapeflood-scale-e12/",
+      "public_sha256": "a50d11bfe08e2873e6c7bb4856ef8ae16488bec2af027ad21b0171ce9f2fbdbe",
+      "retired": 3997,
+      "sections": [
+        {
+          "bytes": 10104,
+          "end": 10124,
+          "name": "VS",
+          "start": 20
+        },
+        {
+          "bytes": 67216,
+          "end": 77344,
+          "name": "TwistRegs",
+          "start": 10128
+        },
+        {
+          "bytes": 91516,
+          "end": 168864,
+          "name": "TwistRam",
+          "start": 77348
+        },
+        {
+          "bytes": 68116,
+          "end": 236984,
+          "name": "Tape",
+          "start": 168868
+        },
+        {
+          "bytes": 30700,
+          "end": 267688,
+          "name": "TapeScan",
+          "start": 236988
+        },
+        {
+          "bytes": 1832,
+          "end": 269524,
+          "name": "State",
+          "start": 267692
+        },
+        {
+          "bytes": 6368,
+          "end": 275896,
+          "name": "RouterShift",
+          "start": 269528
+        },
+        {
+          "bytes": 5932,
+          "end": 281832,
+          "name": "RouterStore",
+          "start": 275900
+        },
+        {
+          "bytes": 15480,
+          "end": 297316,
+          "name": "Shout",
+          "start": 281836
+        },
+        {
+          "bytes": 610664,
+          "end": 907984,
+          "name": "Mosaic",
+          "start": 297320
+        }
+      ],
+      "serialized_bytes": 907984,
+      "sha256": "ebfd4e094c3c636b57e061291ad98aa1381b27f202d49e28e3132d2ddb06efb3"
+    },
+    {
+      "artifact_commit": "46c37fe9417f5f51c0eff7033248be5d76d699c6",
+      "categories": {
+        "F128": 177168,
+        "F256": 88992,
+        "K-in-F256": 162240,
+        "claim-id": 508,
+        "digest": 60064,
+        "framing": 5388,
+        "header": 16
+      },
+      "fixture": "manager-fresh-small",
+      "key_sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392",
+      "log2_T": 8,
+      "new_crypto_verification": false,
+      "new_generation": false,
+      "openings": {
+        "G": {
+          "bit_table_log": 22,
+          "bytes": 223148,
+          "end": 445772,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 9,
+              "nu": 6,
+              "path_bytes": 57216,
+              "queries": 149,
+              "row_bytes": 152576
+            }
+          ],
+          "ligerito_bytes": 210688,
+          "start": 222624
+        },
+        "RAM0": {
+          "bit_table_log": 13,
+          "bytes": 19404,
+          "end": 494376,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 0,
+              "nu": 6,
+              "path_bytes": 768,
+              "queries": 8,
+              "row_bytes": 8192
+            }
+          ],
+          "ligerito_bytes": 8992,
+          "start": 474972
+        },
+        "ROM": {
+          "bit_table_log": 14,
+          "bytes": 29196,
+          "end": 474972,
+          "levels": [
+            {
+              "columns": 64,
+              "mu": 1,
+              "nu": 6,
+              "path_bytes": 2048,
+              "queries": 16,
+              "row_bytes": 16384
+            }
+          ],
+          "ligerito_bytes": 18560,
+          "start": 445776
+        }
+      },
+      "path": "benches/proof-size/manager-baseline-1066fdf/",
+      "public_sha256": "efada3526151b93345400ae7dc0e205511672e50c632e8c644bf012372c434f1",
+      "retired": 198,
+      "sections": [
+        {
+          "bytes": 9048,
+          "end": 9068,
+          "name": "VS",
+          "start": 20
+        },
+        {
+          "bytes": 52544,
+          "end": 61616,
+          "name": "TwistRegs",
+          "start": 9072
+        },
+        {
+          "bytes": 78172,
+          "end": 139792,
+          "name": "TwistRam",
+          "start": 61620
+        },
+        {
+          "bytes": 34556,
+          "end": 174352,
+          "name": "Tape",
+          "start": 139796
+        },
+        {
+          "bytes": 24140,
+          "end": 198496,
+          "name": "TapeScan",
+          "start": 174356
+        },
+        {
+          "bytes": 1576,
+          "end": 200076,
+          "name": "State",
+          "start": 198500
+        },
+        {
+          "bytes": 5584,
+          "end": 205664,
+          "name": "RouterShift",
+          "start": 200080
+        },
+        {
+          "bytes": 4636,
+          "end": 210304,
+          "name": "RouterStore",
+          "start": 205668
+        },
+        {
+          "bytes": 12312,
+          "end": 222620,
+          "name": "Shout",
+          "start": 210308
+        },
+        {
+          "bytes": 271752,
+          "end": 494376,
+          "name": "Mosaic",
+          "start": 222624
+        }
+      ],
+      "serialized_bytes": 494376,
+      "sha256": "d7619321f1906ab2d36e9f0810a5d979fd9f24726022bfc473b30c888f9ff4d6"
+    }
+  ],
+  "machine": "x86_64",
+  "parser_commit": "1c4a22cf09cec49f8dfa434f786ad00bc5e11672",
+  "parser_sha256": "22b30157819ea8d9055cfae81201a3027de6329389423e8dc0c26c5899c9ce3a",
+  "python": "3.13.5",
+  "result": "MANAGER_BYTE_RECHECK_PASS",
+  "same_length_distinct_artifacts": [
+    {
+      "bytes": 956804,
+      "path": "benches/v6/run/fibonacci-scale.e20/proof.bin",
+      "sha256": "cb761f3639a0b88abce3b84133e006c76bab51429deb6b0a5029ead1ee5df95c"
+    },
+    {
+      "bytes": 956804,
+      "path": "benches/v6/run/memrotate-scale.e20/proof.bin",
+      "sha256": "d464ba6e1add5ef5cdb4fdaf965538821617f9c6f66479e0cfcbee898791c239"
+    }
+  ],
+  "separate_top_framing_negative_cases": 3,
+  "size_gain": "NOT_CLAIMED"
+}

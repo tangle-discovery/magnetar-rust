@@ -1,0 +1,149 @@
+{
+  "coefficient_sum": 4866,
+  "conservative_union_certificate_bits": 115.75147939506157,
+  "demonstrated_forgery": false,
+  "existing_ledger_units_repriced_at_128": {
+    "RouterShift": 164,
+    "RouterStore": 192,
+    "State": 20,
+    "TapeScan": 588,
+    "TwistRam": 2216,
+    "TwistRegs": 1686
+  },
+  "ledger_regime": "log2_T=20",
+  "observation": "live memory/router sum-checks use K128; ledger claims allF256",
+  "parameter_changes": false,
+  "required_next_action": "independent audit plus root-coordinated field/order repair",
+  "result": "LIVE_K128_LEDGER_MISMATCH",
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "source_evidence": [
+    {
+      "matches": [
+        {
+          "line": 559,
+          "pattern": "let mut regs = memwire::twist_stage_prove("
+        },
+        {
+          "line": 1052,
+          "pattern": "memwire::twist_stage_verify("
+        },
+        {
+          "line": 1121,
+          "pattern": "state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)"
+        },
+        {
+          "line": 1126,
+          "pattern": "shift_stage_verify(&mut ts, lt, &shift_proof)"
+        }
+      ],
+      "path": "crates/mprove/src/c3.rs",
+      "sha256": "a94efbb335a7f03826baa99f1e639f6f8c64bfb8a6d9c74e2ff88ad8b018c41a"
+    },
+    {
+      "matches": [
+        {
+          "line": 50,
+          "pattern": "sc_verify_bound, BoundSc, OnehotSc"
+        },
+        {
+          "line": 108,
+          "pattern": "pub(crate) type K = u128;"
+        },
+        {
+          "line": 123,
+          "pattern": "pub(crate) fn challenge_fld("
+        },
+        {
+          "line": 124,
+          "pattern": "tr.challenge_field(d).0"
+        }
+      ],
+      "path": "crates/mprove/src/memwire.rs",
+      "sha256": "192d4d48cbe18a3204a4e2eb8af25b04a945b4de2a39537cb8078ffa543b322f"
+    },
+    {
+      "matches": [
+        {
+          "line": 33,
+          "pattern": "sc_verify_bound, BoundSc"
+        },
+        {
+          "line": 34,
+          "pattern": "StageClaim, K"
+        }
+      ],
+      "path": "crates/mprove/src/memwire_stages.rs",
+      "sha256": "b7932bfcb5d03acf7d900e6ac7adae621f02c137e7cd05a9e87c15733e8cadbd"
+    },
+    {
+      "matches": [
+        {
+          "line": 43,
+          "pattern": "type K = u128;"
+        },
+        {
+          "line": 98,
+          "pattern": "pub rho: Vec<K>"
+        },
+        {
+          "line": 344,
+          "pattern": "pub fn sc_verify_bound("
+        },
+        {
+          "line": 66,
+          "pattern": "tr.challenge_field(d).0"
+        },
+        {
+          "line": 333,
+          "pattern": "let r = challenge_fld(tr, d);"
+        }
+      ],
+      "path": "crates/mprove/src/memstages_stages.rs",
+      "sha256": "b8712739d7d115a847519927618cea8c3e545ce6ba0a7a139087af844b10e16c"
+    },
+    {
+      "matches": [
+        {
+          "line": 22,
+          "pattern": "use super::field::{"
+        },
+        {
+          "line": 69,
+          "pattern": "pub struct RoundMsg(pub Vec<K>);"
+        }
+      ],
+      "path": "crates/mmem/src/dep/sumcheck.rs",
+      "sha256": "e7919951843fa3104861723b02e2735ef6edf05950315d690f81422e8068a78c"
+    },
+    {
+      "matches": [
+        {
+          "line": 10,
+          "pattern": "pub type K = u128;"
+        }
+      ],
+      "path": "crates/mmem/src/dep/field.rs",
+      "sha256": "b270716568b39d08d2bc9a3b3ec9be20bc6b4a683734cb555f255329ebf341f9"
+    },
+    {
+      "matches": [
+        {
+          "line": 285,
+          "pattern": "Per D6 all Fiat-Shamir challenges and all sum-check arithmetic run over F256"
+        },
+        {
+          "line": 384,
+          "pattern": "Every field-row term is coeff"
+        },
+        {
+          "line": 385,
+          "pattern": "quoted in units of 2^-256"
+        }
+      ],
+      "path": "docs/SOUNDNESS.md",
+      "sha256": "d375a69e098b54c4ff0c8f5b9a3dfb6114dd22b4f19cf4df711ce7bb394983b9"
+    }
+  ],
+  "tape_and_shout_compact_engine": "separate F256 path; not included here",
+  "true_security_bits": "UNKNOWN"
+}
