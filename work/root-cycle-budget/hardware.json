@@ -1,0 +1,36 @@
+{
+  "kind": "native execution environment",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "hostname": "7cb0f4a6e1ed",
+  "os_cpu_count": 8,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu": {
+    "vendor_id": "AuthenticAMD",
+    "model name": "AMD EPYC-Genoa Processor",
+    "siblings": "12",
+    "cpu cores": "12"
+  },
+  "/sys/fs/cgroup/cpu.max": "800000 100000",
+  "/sys/fs/cgroup/memory.max": "17179869184",
+  "/sys/fs/cgroup/cpuset.cpus.effective": "0-11",
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\nbinary: rustc\ncommit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb\ncommit-date: 2025-11-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.91.1\nLLVM version: 21.1.2\n",
+  "binary_sha256": {
+    "magnetar-verify": "871ce92b2983ce25f77e3674291aa6bdc7ea891fe737f7aebf8d65a0f64c9951",
+    "magnetar-preprocess": "d2a05db91c56dba03ce9e0ced937afca845bc99b0a4116508783e887fba01326",
+    "magnetar-prove": "237e9a77a29ddb1f4c8d16627c404c153507e427c39b843fe5162dd1648e9bf2",
+    "magnetar-stage-bench": "939a224774cb338d5e7fe2e7d208fd955097882e4f6701edd918da956e4a3b89"
+  }
+}

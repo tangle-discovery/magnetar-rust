@@ -590,6 +590,39 @@ pub fn run_micro_trace_from(
     start_micro_pc: u32,
     on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
 ) -> Result<MicroEnd, Fault> {
+    run_micro_trace_from_limits(
+        prog, exp, input, max_virtual_cycles, start_micro_pc, None, on_step,
+    )
+}
+
+/// Run with independent virtual-row and retired-RV64I limits. Expansion may
+/// need several virtual rows for one retired instruction. Once `max_retired`
+/// instructions have retired, only halted-state padding remains permitted.
+/// Existing virtual-cycle APIs retain their original behavior.
+pub fn run_micro_with_from_retired_limit(
+    prog: &Program,
+    exp: &Expansion,
+    input: [u8; 32],
+    max_virtual_cycles: u64,
+    start_micro_pc: u32,
+    max_retired: u64,
+    on_step: &mut dyn FnMut(&StepRecord),
+) -> Result<MicroEnd, Fault> {
+    run_micro_trace_from_limits(
+        prog, exp, input, max_virtual_cycles, start_micro_pc, Some(max_retired),
+        &mut |r, _| on_step(r),
+    )
+}
+
+fn run_micro_trace_from_limits(
+    prog: &Program,
+    exp: &Expansion,
+    input: [u8; 32],
+    max_virtual_cycles: u64,
+    start_micro_pc: u32,
+    max_retired: Option<u64>,
+    on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
+) -> Result<MicroEnd, Fault> {
     let halt = exp.halt_micro_pc();
     let mut cpu = Cpu {
         prog,
@@ -631,6 +664,11 @@ pub fn run_micro_trace_from(
                 });
             }
             continue;
+        }
+        if max_retired.is_some_and(|limit| cpu.retired as u64 >= limit) {
+            return Ok(MicroEnd::NotHalted {
+                cycles, retired: cpu.retired, output: cpu.output,
+            });
         }
         let (rec, next) = cpu.step()?;
         cpu.micro_pc = next;
