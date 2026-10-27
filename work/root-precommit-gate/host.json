@@ -1,0 +1,27 @@
+{
+  "source_base": "799cc9cd3c39e2004b710437735cda1532974b0e",
+  "candidate_patch": "6e3ea4129cf2b6c5c037c99265e30b54dd7badf6",
+  "dirty_candidate": true,
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-11"
+  },
+  "timings_are_performance_comparison": false
+}

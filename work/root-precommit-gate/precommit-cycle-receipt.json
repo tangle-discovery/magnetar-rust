@@ -1,0 +1,27 @@
+{
+  "scope": "native cycle-budget scenarios, not a speed benchmark",
+  "source": "799cc9cd3c39e2004b710437735cda1532974b0e",
+  "source_dirty": false,
+  "binary_sha256": {
+    "magnetar-preprocess": "c5c8976f4025ef890eeadbe099855caea9056c9fb73cd68be76884e5d013a9ee",
+    "magnetar-verify": "19f57c2d15e612ee0418b90f33b1bf1f83a3dfc5135804f2860b1d0210da19c9",
+    "magnetar-stage-bench": "e31d02587134bb4188885a46aff2bdde9d95f05bcd6b5c99a1c463e021bf876d",
+    "magnetar-prove": "b0eab8be1d90b71dcb3eac18eef0fcfd19b9782c411df2f282f35ddd2d181acf"
+  },
+  "fixture_sha256": {
+    "seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "exit8.elf": "2fc9a5996dfe0d17d20d221dc0a6a6d54fc9047f80e0e495d5885d02c3109f6a",
+    "exit8.vk": "212335797911d2968c994dabf71b9b4fc5649d32a3f30599fabef8290df4bfff",
+    "exit8-prove-8.proof": "02f9ee0707d7d8ee719963f74df3d78a7358d4d1547860793b0d06617e8bcc9a",
+    "exit8-prove-9.proof": "02f9ee0707d7d8ee719963f74df3d78a7358d4d1547860793b0d06617e8bcc9a",
+    "forged-retired.proof": "eb4107dc5dde0aff19f07e1ecd66c7963a84219c04f76c75f358cd06b61556c1",
+    "expanded6.elf": "80c55d09e5c30e1e8130666f3f8b92661c773396f1ce2906816cc2c470526c37",
+    "expanded6.vk": "2e741c3a38d6ee14bcc5593809d48533fd82e43c10d7cef45eed2ba0b10b859c",
+    "expanded6-prove-6.proof": "28e5d159f651cb0e81c61e01b3fd790492a3d2b392dfc6620c9e5dc50fdd4ead",
+    "corrupt.proof": "461147b5c6875b0d4f64897e16952b51982332125c82c325b403b83db82c5d40",
+    "nonhalting.elf": "c52d5e3a732c1f2982f6b8d63c9f8a28cdb2e1679d4452ab0b47f545d0ce2c7b",
+    "nonhalting.vk": "f0aab4fe37b23746a8c9efa4e2a0d9258d62eb698e9fee6ce691dbef15629fa8"
+  },
+  "checks": 23,
+  "pass_": true
+}

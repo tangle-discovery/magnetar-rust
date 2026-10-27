@@ -77,7 +77,7 @@
       "fiat-shamir-standard-hash",
       "security-bits"
     ],
-    "evidence": "Current source c3.rs constructs fresh C3 transcript and runs prove_vs atlines507-508, then allmemory/router/Shout reductions, then calls prove_pcs at858. pcs.rs commitsG at625 and first absorbs cm_G at629. Mounted paper Construction3 step1(lines1665-1668) and overviewstep2(lines401-403) require cm_G before anyverifier challenge; Spartan knowledge reduction also assumes witness commitment before tau(lines810-825). This is a direct protocol-order mismatch, not a demonstrated concrete forgery or an externally settled soundness estimate. Required construction/security claims stay open until corrected and independently checked."
+    "evidence": "Inherited a19cd9f called Virtual Spartan and memory reductions before committing cm_G, contrary to paper Construction 3 step 1. Checked corrective patch6e3ea41 is integrated at6c5daabe27353457379e5f03f3e2cee51cad00fb: immutable complete direct/auxiliary witness is committed before the first reduction challenge; a versioned common prover/verifier prefix binds canonical key, input, output, trace/retired header and cm_G. Root offline build,57groups513passed/0failed/2ignored,23nativecycle scenarios,11freshbinding commands and selfcheck14/14 pass on byte-identical candidate source. Independent source/constraint/Landlock audit is pending with s4, and corrected true2^20 memory/cost is UNKNOWN. This source-order repair is separate from still-open round/terminal Fiat-Shamir absorption and field/RAM/security composition; no full120-bit certificate or global acceptance claimed."
   },
   {
     "id": "live-k128-security-ledger-mismatch",
