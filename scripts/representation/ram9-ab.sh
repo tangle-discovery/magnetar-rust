@@ -26,8 +26,15 @@ echo "== build HEAD (isolated target dir)"
     >"$LOGS/ab-head-build.log" 2>&1 ) || { echo "RAM9-AB FAIL head build" >&2; exit 1; }
 
 echo "== build BASE $BASE_REF (isolated target dir + worktree)"
-BASE_SHA=$(git -C "$ROOT" rev-parse --verify "$BASE_REF^{commit}" 2>/dev/null) || { echo "RAM9-AB FAIL base ref" >&2; exit 1; }
+BASE_SHA=$(git -C "$ROOT" rev-parse --verify "$BASE_REF^{commit}" 2>/dev/null || echo "$BASE_REF")
 echo "BASE resolved: $BASE_SHA"
+# cold/shallow gate checkout: ensure the base object exists first
+if ! git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+  git -C "$ROOT" fetch origin "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 \
+    || git -C "$ROOT" fetch --unshallow origin >>"$LOGS/ab-base-fetch.log" 2>&1 \
+    || true
+fi
+git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || { echo "RAM9-AB FAIL base object not reachable" >&2; exit 1; }
 git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 || { echo "RAM9-AB FAIL base worktree" >&2; exit 1; }
 ( cd "$W/base" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$W/base-target" \
     cargo build --release --offline --locked >"$LOGS/ab-base-build.log" 2>&1 ) || { echo "RAM9-AB FAIL base build" >&2; exit 1; }

@@ -25,6 +25,13 @@ tail -1 "$OUTROOT/head-build.log"
 
 if [ ! -d "$BW/.git" ]; then
   echo "== base worktree $BASE_SHA + build (isolated target)"
+  # cold/shallow gate checkout: ensure the base object exists first
+  if ! git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+    git -C "$ROOT" fetch origin "$BASE_SHA" >>"$OUTROOT/base-wt.log" 2>&1 \
+      || git -C "$ROOT" fetch --unshallow origin >>"$OUTROOT/base-wt.log" 2>&1 \
+      || true
+  fi
+  git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || { echo "ram9-rungs: base object $BASE_SHA not reachable"; exit 1; }
   git -C "$ROOT" worktree remove --force "$BW" >/dev/null 2>&1 || true
   git -C "$ROOT" worktree add --detach "$BW" "$BASE_SHA" >"$OUTROOT/base-wt.log" 2>&1 || { echo "ram9-rungs: base worktree FAILED"; exit 1; }
   ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" cargo build --release --offline --locked ) >"$OUTROOT/base-build.log" 2>&1 || { tail -5 "$OUTROOT/base-build.log"; echo "ram9-rungs: BASE BUILD FAILED"; exit 1; }

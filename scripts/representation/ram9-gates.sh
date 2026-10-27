@@ -44,6 +44,14 @@ cargo build --release --offline --locked >"$LOGS/head-build.log" 2>&1 || { tail 
 tail -1 "$LOGS/head-build.log"
 
 echo "== G1 base worktree $BASE_SHA + build (isolated target)"
+# the gate checkout may be cold and shallow: make sure the base commit
+# object exists locally before the worktree add (fetch it if not).
+if ! git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+  git -C "$ROOT" fetch origin "$BASE_SHA" >>"$LOGS/wt.log" 2>&1 \
+    || git -C "$ROOT" fetch --unshallow origin >>"$LOGS/wt.log" 2>&1 \
+    || true
+fi
+git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || fail "G1 base object $BASE_SHA not reachable"
 git worktree remove --force "$BW" >/dev/null 2>&1
 git worktree add --detach "$BW" "$BASE_SHA" >"$LOGS/wt.log" 2>&1 || fail "G1 worktree add"
 ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" cargo build --release --offline --locked ) >"$LOGS/base-build.log" 2>&1 || { tail -20 "$LOGS/base-build.log"; fail "G1 base build"; }
