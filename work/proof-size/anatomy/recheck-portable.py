@@ -3,7 +3,9 @@
 import base64
 import hashlib
 import json
+import lzma
 from pathlib import Path
+import struct
 import sys
 
 
@@ -14,7 +16,17 @@ def fenced(path,language):
 def main():
     ns={'__name__':'portable_byte_parser'}
     exec(compile(fenced(sys.argv[2],'python'),sys.argv[2],'exec'),ns)
-    inputs=json.loads(fenced(sys.argv[3],'json'))
+    packet=lzma.decompress(base64.b85decode(fenced(sys.argv[3],'text').strip()))
+    meta_len=struct.unpack_from('<I',packet)[0]
+    inputs=json.loads(packet[4:4+meta_len])
+    offset=4+meta_len
+    for name in ('native','calibration','scale'):
+        length=struct.unpack_from('<I',packet,offset)[0]
+        offset+=4
+        inputs[name]['proof_raw']=packet[offset:offset+length]
+        offset+=length
+    if offset!=len(packet):
+        raise RuntimeError('artifact packet length mismatch')
     expected={
         'native':(956804,2269,'e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a'),
         'calibration':(661912,1690,'46f3754b18f3b10f7406ae9fee3789bbfbc65f25c26df134b68cd8edabc93d53'),
@@ -23,7 +35,7 @@ def main():
     rejected=0
     for name,(size,cases,digest) in expected.items():
         v=inputs[name]
-        proof=base64.b64decode(v['proof_base64'],validate=True)
+        proof=v['proof_raw']
         vk=base64.b64decode(v['vk_base64'],validate=True)
         if hashlib.sha256(proof).hexdigest()!=digest:
             raise RuntimeError(name+': proof digest mismatch')
