@@ -562,10 +562,11 @@ impl EncodedMatrix {
                     .expect("every query is in the target set")
             })
             .collect();
-        // Per-column footprint: gather n + interp (n + 2n) +
-        // eval_positions scratch (2*lir+4)n — the per-thread codeword
-        // buffer (rows_total) is GONE (K4 evaluates only the targets).
-        let per_col_k = (8 + 2 * lir as usize) * col_len;
+        // Per-column footprint: [DIET#19] one 12n pool per worker
+        // (gather n + interp_buf n + scratch 10n with the dead 2n interp
+        // scratch overlaid) — the per-thread codeword buffer (rows_total)
+        // is GONE (K4 evaluates only the targets).
+        let per_col_k = (6 + 2 * lir as usize) * col_len;
         let t = auto_threads();
         let budget_k = enc_wave_budget() / 16;
         let mut threads = t.min(n_cols).max(1);
@@ -588,33 +589,40 @@ impl EncodedMatrix {
                         continue;
                     }
                     handles.push(scope.spawn(move || {
-                        let mut interp_buf = vec![K::ZERO; col_len];
-                        let mut interp_scratch = vec![K::ZERO; 2 * col_len];
-                        let mut eval_scratch = vec![K::ZERO; (2 * lir as usize + 4) * col_len];
+                        // [keccak-memory DIET#19] ONE pool per worker:
+                        // [col n | interp_buf n | scratch 10n]. The interp
+                        // phase borrows scratch[0..2n) as interp_scratch
+                        // (dead once interp returns); the eval phase uses
+                        // the FULL 10n scratch region and overwrites those
+                        // dead bytes — the phases never hold live values
+                        // simultaneously. Per-worker scratch drops from 14n
+                        // to 12n K (-0.6 GiB at 5 workers, e21/e22 shapes)
+                        // with identical values: interp_buf and the eval
+                        // input are the same bytes as before, and
+                        // eval_positions gets the same-length scratch
+                        // (only its dead-prefix contents differ, which it
+                        // never reads before writing).
+                        let mut pool = vec![K::ZERO; 12 * col_len];
                         let mut qvals = vec![K::ZERO; qtgt.len()];
-                        let mut col = vec![K::ZERO; col_len];
                         for c in c0..c1 {
+                            let (col, rest) = pool.split_at_mut(col_len);
+                            let (interp_buf, scratch) = rest.split_at_mut(col_len);
                             for (r, dst) in col.iter_mut().enumerate() {
                                 *dst = T[r * n_cols + c];
                             }
-                            match self.basis {
-                                PcsBasis::Lagrange => crate::rs::interp_into(
-                                    &col,
-                                    &mut interp_buf,
-                                    &mut interp_scratch,
-                                ),
-                                PcsBasis::Tensor => {
-                                    let (bt, _) = interp_scratch.split_at_mut(col_len / 2);
-                                    crate::rs::tensor_basis_into(&col, &mut interp_buf, bt);
+                            {
+                                let (interp_scratch, _) = scratch.split_at_mut(2 * col_len);
+                                match self.basis {
+                                    PcsBasis::Lagrange => {
+                                        crate::rs::interp_into(col, interp_buf, interp_scratch)
+                                    }
+                                    PcsBasis::Tensor => {
+                                        let (bt, _) = interp_scratch.split_at_mut(col_len / 2);
+                                        crate::rs::tensor_basis_into(col, interp_buf, bt);
+                                    }
                                 }
                             }
-                            crate::rs::eval_positions(
-                                &interp_buf,
-                                dom,
-                                qtgt,
-                                &mut qvals,
-                                &mut eval_scratch,
-                            );
+                            crate::rs::eval_positions(interp_buf, dom, qtgt, &mut qvals, scratch);
                             for (tq, &qi) in qidx.iter().enumerate() {
                                 slot.push((tq, c, qvals[qi]));
                             }
