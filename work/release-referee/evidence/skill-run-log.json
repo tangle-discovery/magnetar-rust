@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "skill-run-log",
+    "/be-ambitious",
+    "--target",
+    "Independent release audit of 5af9214 and a19cd9f",
+    "--verdict",
+    "PARTIAL",
+    "--next",
+    "/stop"
+  ],
+  "error": "[Errno 2] No such file or directory: 'skill-run-log'",
+  "status": "unavailable; skill applied in state.md; no logger success claimed"
+}

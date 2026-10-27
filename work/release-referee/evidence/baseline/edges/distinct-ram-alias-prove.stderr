@@ -1,0 +1,1 @@
+magnetar-prove: store at real word 0x8000400 aliases RAM cell 0x400 already held by real word 0x400 (addresses differing by a multiple of 2^30 bytes cannot be distinguished by the memory argument)

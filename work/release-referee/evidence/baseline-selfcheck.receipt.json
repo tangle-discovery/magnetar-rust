@@ -1,0 +1,18 @@
+{
+  "name": "baseline-selfcheck",
+  "argv": [
+    "bash",
+    "scripts/selfcheck.sh"
+  ],
+  "cwd": "/home/agent/audit-build/baseline",
+  "started_utc": "2026-10-27T21:41:10.498531+00:00",
+  "exit_code": 0,
+  "elapsed_s": 3.9340439020000417,
+  "cpu_user_s": 3.202109,
+  "cpu_system_s": 2.578119,
+  "maxrss_kib": 163092,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "31a204309c10ac4ada2c71ae1cf9d056f5dce799d6a7a19a1aa491a4be536262",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "landlock": false
+}

@@ -1,0 +1,25 @@
+{
+  "name": "integration/verify-cross-key-aligned-identity",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/integration/jail/verify",
+    "--vk",
+    "vk-other.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "cross-public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/integration/jail",
+  "started_utc": "2026-10-27T21:41:34.532554+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.047934844999986126,
+  "cpu_user_s": 0.034832,
+  "cpu_system_s": 0.010947,
+  "maxrss_kib": 14060,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b4972dce09a27358478138ddd28f325d2faae61f94c3e54d443e3a07f9673852",
+  "landlock": true
+}

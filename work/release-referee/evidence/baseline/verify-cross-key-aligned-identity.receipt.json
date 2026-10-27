@@ -1,0 +1,25 @@
+{
+  "name": "baseline/verify-cross-key-aligned-identity",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/baseline/jail/verify",
+    "--vk",
+    "vk-other.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "cross-public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/baseline/jail",
+  "started_utc": "2026-10-27T21:41:36.794191+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.06119742599997835,
+  "cpu_user_s": 0.043775,
+  "cpu_system_s": 0.015917999999999998,
+  "maxrss_kib": 16224,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "2b61b447790ea6f2487652074b010d4b776d332de267433ec294fa67ab6331e5",
+  "landlock": true
+}

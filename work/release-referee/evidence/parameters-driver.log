@@ -1,0 +1,5 @@
+root-parameter-script: exit=0 wall=0.042s cpu=0.041s rss=19840KiB
+parameter-canary-mismatch: exit=1 wall=0.047s cpu=0.046s rss=19968KiB
+parameter-canary-nan: exit=1 wall=0.037s cpu=0.037s rss=19968KiB
+parameter-canary-overdeclare: exit=1 wall=0.037s cpu=0.037s rss=19968KiB
+INDEPENDENT_QUERY_ARITHMETIC_REPRODUCED

@@ -1,0 +1,25 @@
+{
+  "name": "integration/verify-honest",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/integration/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/integration/jail",
+  "started_utc": "2026-10-27T21:41:34.168773+00:00",
+  "exit_code": 0,
+  "elapsed_s": 0.04387368900000865,
+  "cpu_user_s": 0.027934999999999998,
+  "cpu_system_s": 0.014965,
+  "maxrss_kib": 14052,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "f97910b61677a2e8eab2368e5c6f7b79de2d00b89385fbac419782a85472ebe9",
+  "landlock": true
+}

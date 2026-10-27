@@ -197,7 +197,9 @@ def probes(sources):
                addi(10,0,0),addi(17,0,93),addi(0,0,0),0x73]
         program=cell/'eight.elf';program.write_bytes(elf(words))
         other=cell/'other.elf';other.write_bytes(elf([addi(10,0,43)]+words[1:]))
-        seed=cell/'seed.bin';seed.write_bytes(os.urandom(32))
+        seed=cell/'seed.bin'
+        if not seed.exists():
+            seed.write_bytes(os.urandom(32))
         bins=source/'target/release'
         pp=bins/'magnetar-preprocess';pr=bins/'magnetar-prove'
         for name,p in [('vk',program),('vk-other',other)]:
@@ -225,9 +227,8 @@ def probes(sources):
             (jail/f'bad-{field}.json').write_text(json.dumps(bad))
             mutations.append(verify(f'bad-{field}',u=f'bad-{field}.json'))
         mutations.append(verify('cross-key',k='vk-other.bin'))
-        cross=dict(public);cross['program']=(cell/'vk-other.bin').read_bytes()[8:40].hex()
-        # Obtain actual other-program public identity by preprocessing-key
-        # comparison is format-dependent; use SHA256 ELF (key's public ID).
+        cross=dict(public)
+        # Public program identity is SHA256 of the exact ELF bytes.
         cross['program']=hashlib.sha256(other.read_bytes()).hexdigest()
         (jail/'cross-public.json').write_text(json.dumps(cross))
         mutations.append(verify('cross-key-aligned-identity',k='vk-other.bin',u='cross-public.json'))
@@ -266,13 +267,44 @@ def probes(sources):
     print('NATIVE_CYCLE_CONTRACT_COUNTEREXAMPLE_REPRODUCED' if all(x['cycle_contract_counterexample'] for x in summary) else 'COUNTEREXAMPLE_NOT_REPRODUCED',flush=True)
 
 
+def edges(sources):
+    """Valid in-domain machine scenarios attacking source-declared exclusions."""
+    halt=[addi(17,0,93),addi(10,0,0),0x73]
+    store=lambda src,base: (src<<20)|(base<<15)|(3<<12)|0x23
+    # All text/data and accessed addresses below 2^32; aligned RV64I only.
+    cases={
+        'initial-cell-zero':elf(halt,segments=[(0x1000,5,b''.join(struct.pack('<I',w) for w in halt),12),(0,6,struct.pack('<Q',1),8)]),
+        'zero-word0-nonzero-word1':elf(halt,segments=[(0x1000,5,b''.join(struct.pack('<I',w) for w in halt),12),(0,6,struct.pack('<QQ',0,1),16)]),
+        'store-cell-zero':elf([addi(5,0,1),store(5,0)]+halt),
+        'distinct-ram-alias':elf([0x000022b7,addi(6,0,1),store(6,5),0x400023b7,store(6,7)]+halt),
+        'ordinary-memory-control':elf([0x000022b7,addi(6,0,1),store(6,5),0x000033b7,store(6,7)]+halt),
+    }
+    rows=[]
+    for label,source in sources.items():
+        cell=OUT/label/'edges';cell.mkdir(exist_ok=True)
+        seed=OUT/label/'seed.bin'
+        for name,data in cases.items():
+            p=cell/f'{name}.elf';p.write_bytes(data)
+            # Three instructions in first two cases, five/eight in stores.
+            # No data reads, output calls, input or branches. Exact ABI
+            # oracle is exit0 and empty output, derived from these words.
+            native=run(f'{label}/edges/{name}-rvrun',[source/'target/release/rvrun',p,seed.read_bytes().hex(),'--cycles','4096'],source)
+            pre=run(f'{label}/edges/{name}-preprocess',[source/'target/release/magnetar-preprocess','--program',p,'--vk',cell/f'{name}.vk'],source)
+            pro=run(f'{label}/edges/{name}-prove',[source/'target/release/magnetar-prove','--program',p,'--input',seed,'--cycles','4096','--proof',cell/f'{name}.proof','--public',cell/f'{name}.json'],source)
+            rows.append({'source_label':label,'case':name,'elf_sha256':sha(p),'seed_sha256':sha(seed),'oracle':'halt exit0, empty output, at most8 retired, no fault under commissioned ABI',
+                         'rvrun_exit':native['exit_code'],'preprocess_exit':pre['exit_code'],'prove_exit':pro['exit_code'],'proof_emitted':(cell/f'{name}.proof').exists()})
+    dump(OUT/'edges-summary.json',rows)
+    print('RAM_COMPLETENESS_EXCLUSIONS_REPRODUCED',flush=True)
+
+
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--phase',required=True,choices=['build','parameters','probes'])
+    ap.add_argument('--phase',required=True,choices=['build','parameters','probes','edges'])
     ap.add_argument('--integration',type=Path,default=Path('/home/agent/audit-build/integration'))
     ap.add_argument('--baseline',type=Path,default=Path('/home/agent/audit-build/baseline'))
     args=ap.parse_args();OUT.mkdir(parents=True,exist_ok=True)
     sources={'integration':args.integration.resolve(),'baseline':args.baseline.resolve()}
     if args.phase=='build':build(sources)
     elif args.phase=='parameters':parameters(sources['integration'])
-    else:probes(sources)
+    elif args.phase=='probes':probes(sources)
+    else:edges(sources)

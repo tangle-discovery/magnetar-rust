@@ -1,0 +1,1 @@
+magnetar-prove: store at 0x0 makes RAM cell 0 nonzero; cell 0 is the memory model's default port on non-memory rows (unprovable)

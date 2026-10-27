@@ -1,0 +1,25 @@
+{
+  "name": "baseline/verify-cycles-0",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/baseline/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "0",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/baseline/jail",
+  "started_utc": "2026-10-27T21:41:36.452498+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.004965693000031024,
+  "cpu_user_s": 0.000954,
+  "cpu_system_s": 0.0028629999999999997,
+  "maxrss_kib": 16224,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b02d74696263440e2d4b946a66d6931ea14eb58529d7840e780631ffff1f43eb",
+  "landlock": true
+}

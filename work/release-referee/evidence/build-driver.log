@@ -1,0 +1,7 @@
+rustc: exit=0 wall=0.019s cpu=0.019s rss=76112KiB
+integration-source: exit=0 wall=0.004s cpu=0.003s rss=19840KiB
+integration-build: exit=0 wall=18.788s cpu=135.220s rss=563156KiB
+integration-selfcheck: exit=0 wall=4.059s cpu=5.958s rss=163244KiB
+baseline-source: exit=0 wall=0.003s cpu=0.003s rss=23296KiB
+baseline-build: exit=0 wall=19.133s cpu=136.896s rss=557132KiB
+baseline-selfcheck: exit=0 wall=3.934s cpu=5.780s rss=163092KiB

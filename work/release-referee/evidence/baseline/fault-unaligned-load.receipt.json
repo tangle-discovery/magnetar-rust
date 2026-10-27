@@ -1,0 +1,27 @@
+{
+  "name": "baseline/fault-unaligned-load",
+  "argv": [
+    "/home/agent/audit-build/baseline/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/work/release-referee/evidence/baseline/unaligned-load.elf",
+    "--input",
+    "/home/agent/repo/work/release-referee/evidence/baseline/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/release-referee/evidence/baseline/unaligned-load.proof",
+    "--public",
+    "/home/agent/repo/work/release-referee/evidence/baseline/unaligned-load.json"
+  ],
+  "cwd": "/home/agent/audit-build/baseline",
+  "started_utc": "2026-10-27T21:41:37.063580+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.017765166999993198,
+  "cpu_user_s": 0.006004,
+  "cpu_system_s": 0.019215,
+  "maxrss_kib": 25136,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "6531cd8062cd974c50133b3229b1a7651cb122d425f441045d934816e7f5a4c0",
+  "landlock": false
+}

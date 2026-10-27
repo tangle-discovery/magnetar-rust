@@ -1,0 +1,4 @@
+argv=["git", "diff", "--stat", "5af9214", "5a0224f", "--", "."]
+exit=0
+ handoff.md | 38 +++++++++++++++++++-------------------
+ 1 file changed, 19 insertions(+), 19 deletions(-)

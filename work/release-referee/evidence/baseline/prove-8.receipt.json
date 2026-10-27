@@ -1,0 +1,27 @@
+{
+  "name": "baseline/prove-8",
+  "argv": [
+    "/home/agent/audit-build/baseline/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/work/release-referee/evidence/baseline/eight.elf",
+    "--input",
+    "/home/agent/repo/work/release-referee/evidence/baseline/seed.bin",
+    "--cycles",
+    "8",
+    "--proof",
+    "/home/agent/repo/work/release-referee/evidence/baseline/p-8.bin",
+    "--public",
+    "/home/agent/repo/work/release-referee/evidence/baseline/public-8.json"
+  ],
+  "cwd": "/home/agent/audit-build/baseline",
+  "started_utc": "2026-10-27T21:41:35.819741+00:00",
+  "exit_code": 0,
+  "elapsed_s": 0.5645491849999758,
+  "cpu_user_s": 0.417317,
+  "cpu_system_s": 0.468029,
+  "maxrss_kib": 33236,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "landlock": false
+}

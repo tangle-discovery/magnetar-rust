@@ -1,0 +1,25 @@
+{
+  "name": "integration/verify-bad-output",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/integration/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "bad-output.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/integration/jail",
+  "started_utc": "2026-10-27T21:41:34.509214+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.015408085999979448,
+  "cpu_user_s": 0.006937,
+  "cpu_system_s": 0.006937,
+  "maxrss_kib": 13820,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "bf01fb28d85ba0dc6465c3cbf04ea9bd40ece5c4cd130715dc0a5d67e4c8fc76",
+  "landlock": true
+}

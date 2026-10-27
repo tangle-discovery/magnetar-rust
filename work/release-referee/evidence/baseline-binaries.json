@@ -1,0 +1,14 @@
+{
+  "magnetar-prove": {
+    "sha256": "df5db5f17f3ae4d949df55c278996d2eabd989a28cc65c20dc818ccc5a004de6",
+    "bytes": 3582104
+  },
+  "magnetar-preprocess": {
+    "sha256": "7f5e9ae713347daa1da041505706e2eb938d1ead09a1d25bc1fa2e8926c04b6b",
+    "bytes": 1331928
+  },
+  "magnetar-verify": {
+    "sha256": "1386dc50516527d023f5919ed9e87179de6b9e709c9689995f2aba499e259032",
+    "bytes": 1874160
+  }
+}

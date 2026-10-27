@@ -1,0 +1,32 @@
+[
+  {
+    "name": "ebreak",
+    "exit_code": 1,
+    "proof_emitted": false
+  },
+  {
+    "name": "exit-nonzero",
+    "exit_code": 1,
+    "proof_emitted": false
+  },
+  {
+    "name": "output-zero",
+    "exit_code": 1,
+    "proof_emitted": false
+  },
+  {
+    "name": "output-nine",
+    "exit_code": 1,
+    "proof_emitted": false
+  },
+  {
+    "name": "store-code",
+    "exit_code": 1,
+    "proof_emitted": false
+  },
+  {
+    "name": "unaligned-load",
+    "exit_code": 1,
+    "proof_emitted": false
+  }
+]

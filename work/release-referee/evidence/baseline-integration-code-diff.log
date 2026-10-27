@@ -1,0 +1,2 @@
+argv=["git", "diff", "--stat", "a19cd9f", "5af9214", "--", "crates", "Cargo.toml", "Cargo.lock", ".cargo", "vendor", "guests", "scripts/selfcheck.sh"]
+exit=0

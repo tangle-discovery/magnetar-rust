@@ -1,0 +1,11 @@
+{
+  "captured_at_utc": "2026-10-27T21:48:36.501779+00:00",
+  "native_commands": 99,
+  "sum_command_wall_s": 51.473311686000216,
+  "sum_command_cpu_s": 291.70813899999996,
+  "maximum_command_ru_maxrss_kib": 563156,
+  "peak_semantics": "maximum Linux wait4 ru_maxrss, not a summed concurrent process-group RSS or stage-local peak",
+  "toolchain_install_wall_cpu_rss": "UNMEASURED; successful setup log retained",
+  "agent_token_and_subscription_dollar_cost": "UNKNOWN; native executor billing/profile receipt not exposed",
+  "performance_comparison": "No speedup inferred; only correctness and falsification, single observations on allocated AMD EPYC-Genoa sandbox, affinity12/quota8/memory16GiB."
+}

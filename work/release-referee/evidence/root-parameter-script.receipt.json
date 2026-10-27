@@ -1,0 +1,18 @@
+{
+  "name": "root-parameter-script",
+  "argv": [
+    "python3",
+    "scripts/audit-parameters.py"
+  ],
+  "cwd": "/home/agent/audit-build/integration",
+  "started_utc": "2026-10-27T21:40:49.602697+00:00",
+  "exit_code": 0,
+  "elapsed_s": 0.041763242999991235,
+  "cpu_user_s": 0.029828,
+  "cpu_system_s": 0.010936999999999999,
+  "maxrss_kib": 19840,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "2a7af4d608446d6aea06657f196580b99b18acf0ec1c3f0379ba74256712ac69",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "landlock": false
+}
