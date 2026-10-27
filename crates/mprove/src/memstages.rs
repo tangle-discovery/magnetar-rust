@@ -4178,8 +4178,7 @@ mod shout_tests {
             .collect();
         let mut sums = Vec::new();
         for i in 0..4 {
-            let (nv, kinds, tabs) =
-                shout_sc_spec(i, &st, 4, 5, pc_code, fetch_code, &gam, &mut ts);
+            let (nv, kinds, tabs) = shout_sc_spec(i, &st, 4, 5, pc_code, fetch_code, &gam, &mut ts);
             let rd = sc_round_degs(&kinds, nv, nv, &tabs);
             sums.push(rd.iter().sum::<usize>());
         }
