@@ -39,7 +39,7 @@ def main():
     elif sys.argv[1]=='main':
         header='---\nkind: evidence\nstatus: UNKNOWN\nreview_pdf_sources: [{"url":"https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA3-256_Msg0.pdf","page":37,"sha256":"72c5a5d37ed639058421b0a292775605a6be1631cfc4c156a2fb4739e68f8e9c"}]\n---\n'
         text=header+(ARM/'README.md').read_text()
-        text+='\nPublished rerunnable scripts, matrices, full receipts and native proof archive: [artifact index](adversarial-references/artifacts/index.md).\n'
+        text+='\nPublished rerunnable scripts, matrices, full receipts and native proof archive: [artifact inventory](adversarial-references/artifacts/archive-inventory.md).\n'
         print(json.dumps({'path':PREFIX+'.md','text':text}))
     elif sys.argv[1]=='index':
         text='---\nkind: evidence\nstatus: UNKNOWN\n---\n# Adversarial-reference artifact index\n\n'
@@ -53,7 +53,7 @@ def main():
         text+=f'Extract each following page\'s fenced base64 text to a file with its link label. Run `python3 work/verify-growth/adversarial-references/unpack_evidence.py --parts <part-directory> --root <repo-root>`. The script verifies the archive and every restored file SHA256. Extraction was actually rerun and printed `EVIDENCE_RESTORED {manifest["uncompressed_files"]} files SHA256 MATCH`.\n\n'
         for p in sorted((ARM/'evidence').glob('native-evidence.tar.gz.b64.part*')):
             text+=f'- [{p.name}]({p.name}.md)\n'
-        print(json.dumps({'path':PREFIX+'/artifacts/index.md','text':text}))
+        print(json.dumps({'path':PREFIX+'/artifacts/archive-inventory.md','text':text}))
     else: raise ValueError(sys.argv[1])
 
 if __name__=='__main__': main()
