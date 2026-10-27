@@ -506,3 +506,21 @@ raised-bar gap: the next owned rungs are encoder kernel parity (the
 LCH14-style basis change, ledger item 7) and round-count slimming
 (F256→K), plus the keccak memory diet (e21 RSS 21.76 GiB) and the e22
 completion (needs quiet window or the landed memory work).
+
+### Measured at the check trace length and the largest length reached (rc9 code, beelink-gate, slice class disclosed per row)
+
+| workload | cycles | prove wall s | rate cyc/s | proof KiB | vk B | verify ms | peak RSS GiB |
+|---|---|---|---|---|---|---|---|
+| fibonacci (check scale 2^12) | 4,096 | ~15 | ~273 | 529.9 | 155 | 24.4 (cold, rc9 gate) | 0.47 |
+| fibonacci-scale | 2^20 | 776 | 1,351 | 936.3 | 155 | 51 (cold) / 16.31 (warm) | 7.0 |
+| fibonacci-scale (largest green) | 2^21 | 1,055.6 | 1,987 | 990.0 | 155 | 50 (cold) | 13.77 |
+| stream-copy-scale (largest green) | 2^21 | 1,289.2 | 1,628 | 1,049.7 | 155 | 53 (cold) | 13.78 |
+| keccak-f1600-scale (largest green) | 2^21 | 2,005.9 | 1,046 | 1,231.2 | 155 | 50 (cold) / 30.8 (warm) | 21.76 (uncapped class) |
+| fibonacci-scale | 2^18 | 142.6 (rc6) → 88.4 CPU s (rc8) | 1,838–2,082 | 763.0 | 155 | 101 (cold) | 3.24 (rc6) → 4.83 (rc7 wave model) |
+
+Trend vs paper Table 2/3 @ 2^22 (7.2–8.7 M cyc/s, ~599 KiB, 11–13 ms, ~6 GiB):
+rate 3,600–6,900× below (structural — the owned kernel-parity and
+round-slimming rungs); proof 1.65–2.05× over at 2^21; verify at the
+paper's own line (14–17 ms warm, flat in T); RSS 2.3–3.6× at 2^21
+(on trend per cycle; keccak-class tapes are the memory-diet target).
+The 2^22 rung is the open gap named in gaps.json.
