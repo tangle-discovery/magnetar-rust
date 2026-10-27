@@ -1,0 +1,405 @@
+{
+  "kind": "development-probe",
+  "status": "PASS_DEVELOPMENT_PROBES",
+  "source": "1066fdf00c15df93957de76d843b7c9e9e5676e2",
+  "branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-5a209db6c6b7",
+  "git_status": "?? benches/proof-size/",
+  "script_sha256": "81782545f0fd38e8a631a1b27657fd0bffd8cb04d9b9d507787263ed76ab43d5",
+  "cargo_lock_sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+  "program": {
+    "path": "/home/agent/repo/guests/fibonacci.elf",
+    "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+  },
+  "cross_program": {
+    "path": "/home/agent/repo/guests/hot-cell-increment.elf",
+    "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb"
+  },
+  "seed_hex": "72e240886220bf2e51422b19962b77ba216c5d30c62e12f3342e0e0646d9bb0a",
+  "seed_sha256": "64b6c07708f1bf20103dd2a67353065115bae0e6035d1ded317de9a4f03ecd22",
+  "cycles_argument": 4096,
+  "parameters_declared": {
+    "security_bits": 120,
+    "security_bits_target": 120,
+    "parameters": {
+      "queries": 149,
+      "rate": 0.125
+    },
+    "security_bits_note": "PROVABLE 120 BITS (operator ruling 2026-10-20, paper section 6.1 unique-decoding bound): the RS proximity query test has per-query error (1+rho)/2, so one committed level's S queries carry error ((1+rho)/2)^S and provable_bits = S*log2(2/(1+rho)). Declared parameters: parameters.queries = 149, parameters.rate = 1/8 (0.125) -> 123.68 provable bits per level (the pre-rc10 S=64 at rate 1/4 carried 43.4 under the same bound; the retired row-15 form (R+1)*4^-S was optimistic vs the provable unique-decoding radius). docs/SOUNDNESS.md row 15 composes per-level errors by the union bound over every query-bearing level of a proof (MosaicPCS G opening + ROM/RAM0 openings vs the preprocess keys; at most 10 partial levels at the n<=36 envelope corner \u2014 extended 2026-10-21 from n<=33/9 levels, R<=3 admitted at 34..=36 with the n<=33 schedules frozen byte-identical; levels whose codeword is fully revealed contribute nothing): 10*((1+rho)/2)^149 = 200.9*2^-128 = 2^-120.36 at the extended envelope corner (180.9*2^-128 = 2^-120.48 at the frozen n<=33 corner); at the worst DEPLOYED shape (sha256-merkle-path@4096: G n=23 R=1 + ROM n=14 + RAM0 fully revealed = 3 partial levels) 3*2^-123.68 = 2^-120.70; field rows <= 2^-243.2 (FLIP RECOMPUTE, GF(2^256) challenges). Merkle binding under the declared ROM/QROM framing <= 2^-240.9 (digest-equation union 149*(102+69+69) draws at the extended corner). DECLARED GAP: the CR-only framing ((opened rows)*2^-128) clears 2^-120 only for single-partial-level proofs (fibonacci: 169*2^-128 = 2^-120.58); multi-level proofs open ~455 rows and the CR-only union alone is 2^-119.82 \u2014 the ROM framing is the declared model, consistent with the ledger's QROM charter (Fiat-Shamir via SHA-256). ENGINE = Construction 3 (the C3 flip, core-4 2026-10-18): Virtual Spartan (marith dual R1CS) -> TwistRegs/TwistRam/TwistTape + tape-scan link -> TwistState -> Routers -> Shout -> one MosaicPCS (ring switch + Ligerito) commitment over GF(2^256) challenges binding every segment/aux claim to cm_G, with cm_ROM/cm_RAM0 openings vs the preprocess keys; full-pipeline e2e + tamper on the guest battery (15 workloads; lz4-decode proves and verifies since the JAL-link fix \u2014 SOUNDNESS.md 'RESOLVED'). Prover cost vs the audit scheme remains the follow-up hillclimb per the director's soundness-first ruling; the rate/query trade-off table is in pages/magnetar-rust/work/security-params/params.md (rate 1/4/S=182: proofs +12% at equal verify; rate 1/16/S=136: slower verify AND prove; rate 1/8/S=149: smallest proofs at equal verify time). Parameters are engine constants (crates/mpcs/src/params.rs, QUERIES=149, LOG_INV_RATE=3), pinned equal to this declaration by test; the verifier DERIVES the bound from the vk-derived LigeritoParams and rejects any configuration below 120 provable bits (mprove/pcs.rs check_derived_security).",
+    "build": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "preprocess": [
+      "target/release/magnetar-preprocess"
+    ],
+    "prover": [
+      "target/release/magnetar-prove"
+    ],
+    "verifier": [
+      "target/release/magnetar-verify"
+    ],
+    "guests": {
+      "fibonacci": "guests/fibonacci.elf",
+      "hot-cell-increment": "guests/hot-cell-increment.elf",
+      "stream-copy": "guests/stream-copy.elf",
+      "pointer-chase": "guests/pointer-chase.elf",
+      "binary-search": "guests/binary-search.elf",
+      "radix-sort-u64": "guests/radix-sort-u64.elf",
+      "lz4-decode": "guests/lz4-decode.elf",
+      "varint-decode": "guests/varint-decode.elf",
+      "sha256": "guests/sha256.elf",
+      "keccak-f1600": "guests/keccak-f1600.elf",
+      "sha256-merkle-path": "guests/sha256-merkle-path.elf",
+      "erc20-transfer": "guests/erc20-transfer.elf",
+      "erc20-transfer-from": "guests/erc20-transfer-from.elf",
+      "erc20-mixed-block": "guests/erc20-mixed-block.elf",
+      "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
+    }
+  },
+  "composed_security_audit": "PENDING; parameters alone are not a certificate",
+  "binary_sha256": {
+    "preprocess": "dd804d22d619baef063f60d954c73bb8ac996fc9f27b598149eb8d30e8906a1e",
+    "prove": "766ee9c3a9b2c34f965716c154567df003ed9a41908ac555874d318cdd68591f",
+    "verify": "61011dd3a639a97ecdee550f42f12234514b3bf7e7ee5a63811b9b24ada3fbb8"
+  },
+  "hardware": {
+    "uname": [
+      "Linux",
+      "9e09093b0e71",
+      "6.8.0-101-generic",
+      "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "cpuset_effective": "0-11"
+  },
+  "env_overrides": {},
+  "commands": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/vk.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 0,
+      "wall_seconds": 0.07958822697401047
+    },
+    {
+      "name": "prove",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/proof.bin",
+        "--public",
+        "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 0,
+      "wall_seconds": 3.1224894300103188
+    },
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 0,
+      "wall_seconds": 0.11073102429509163
+    },
+    {
+      "name": "flip-0",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "mutated.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.002253696322441101
+    },
+    {
+      "name": "flip-4",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "mutated.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.0029696710407733917
+    },
+    {
+      "name": "flip-16",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "mutated.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.009905193001031876
+    },
+    {
+      "name": "flip-247188",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "mutated.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.05403785780072212
+    },
+    {
+      "name": "flip-494375",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "mutated.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.10169687122106552
+    },
+    {
+      "name": "truncated",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "mutated.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.017928816378116608
+    },
+    {
+      "name": "trailing",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "mutated.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.009609363973140717
+    },
+    {
+      "name": "wrong-output",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "bad-public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.028991736471652985
+    },
+    {
+      "name": "wrong-input",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "bad-public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.0201309435069561
+    },
+    {
+      "name": "preprocess-cross",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/repo/guests/hot-cell-increment.elf",
+        "--vk",
+        "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only/cross-vk.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 0,
+      "wall_seconds": 0.04769299551844597
+    },
+    {
+      "name": "cross-key",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "cross-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/repo/benches/proof-size/manager-baseline-1066fdf/verify-only",
+      "returncode": 1,
+      "wall_seconds": 0.005010094493627548
+    }
+  ],
+  "checks": [
+    {
+      "name": "preprocess",
+      "passed": true
+    },
+    {
+      "name": "prove",
+      "passed": true
+    },
+    {
+      "name": "fibonacci-reference",
+      "passed": true
+    },
+    {
+      "name": "honest",
+      "passed": true
+    },
+    {
+      "name": "flip-0",
+      "passed": true
+    },
+    {
+      "name": "flip-4",
+      "passed": true
+    },
+    {
+      "name": "flip-16",
+      "passed": true
+    },
+    {
+      "name": "flip-247188",
+      "passed": true
+    },
+    {
+      "name": "flip-494375",
+      "passed": true
+    },
+    {
+      "name": "truncated",
+      "passed": true
+    },
+    {
+      "name": "trailing",
+      "passed": true
+    },
+    {
+      "name": "wrong-output",
+      "passed": true
+    },
+    {
+      "name": "wrong-input",
+      "passed": true
+    },
+    {
+      "name": "preprocess-cross",
+      "passed": true
+    },
+    {
+      "name": "cross-key",
+      "passed": true
+    }
+  ],
+  "actual_cost": "UNKNOWN",
+  "verifier_isolation": "separate directory; not an OS filesystem jail",
+  "proof_bytes": 494376,
+  "proof_sha256": "d7619321f1906ab2d36e9f0810a5d979fd9f24726022bfc473b30c888f9ff4d6",
+  "vk_bytes": 155,
+  "vk_sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392",
+  "proof_header": {
+    "version": 1,
+    "log2_t": 8,
+    "retired_header": 198
+  },
+  "public_sha256": "efada3526151b93345400ae7dc0e205511672e50c632e8c644bf012372c434f1"
+}
