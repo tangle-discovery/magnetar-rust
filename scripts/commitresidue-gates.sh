@@ -12,7 +12,7 @@ set -uo pipefail
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 1
 export CARGO_TARGET_DIR=$PWD/target
 T=$CARGO_TARGET_DIR/release
-BASE_REF=89019d7   # rc12 fork point (this attack's base)
+BASE_REF=6a3538c8   # rc13 fork point — the attack was byte-identical vs its rc12 base; rc13 RS-0 moved proofs by design between that base and the merge, so the identity base is rc13
 WT=/tmp/cr-base
 FAILS=0
 
