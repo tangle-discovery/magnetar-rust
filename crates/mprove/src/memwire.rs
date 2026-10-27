@@ -2508,7 +2508,7 @@ mod ram_reslice_tests {
                 u += inst_units(&bitbind_inst_v_pub(a, d, n, &rho, 0));
             }
             u += (p + 1) * d * 4 * n; // ∆⋆
-            u += (p + 1) * d * 2 * (w + n); // nonempty
+            u += (p + 1) * d * (w + 2 * n); // nonempty (u-rounds deg 1, j-rounds deg 2)
             u
         };
         let d3 = family_units(3);
