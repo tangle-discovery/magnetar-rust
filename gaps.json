@@ -67,5 +67,16 @@
       "fiat-shamir-standard-hash"
     ],
     "evidence": "Exact rational unique-decoding query union at149/rate1/8/10partial levels gives120.359246690 bits. That arithmetic does not certify actual code reductions, Merkle binding under its declared hash model or Fiat-Shamir/QROM losses. Independent actual-code PCS rows12-16 audit is active under proof-size; outside settled full-proof120-bit conclusion is UNKNOWN."
+  },
+  {
+    "id": "commit-before-challenge-order",
+    "claims": [
+      "mosaic-pcs",
+      "binary-spartan",
+      "virtual-spartan",
+      "fiat-shamir-standard-hash",
+      "security-bits"
+    ],
+    "evidence": "Current source c3.rs constructs fresh C3 transcript and runs prove_vs atlines507-508, then allmemory/router/Shout reductions, then calls prove_pcs at858. pcs.rs commitsG at625 and first absorbs cm_G at629. Mounted paper Construction3 step1(lines1665-1668) and overviewstep2(lines401-403) require cm_G before anyverifier challenge; Spartan knowledge reduction also assumes witness commitment before tau(lines810-825). This is a direct protocol-order mismatch, not a demonstrated concrete forgery or an externally settled soundness estimate. Required construction/security claims stay open until corrected and independently checked."
   }
 ]

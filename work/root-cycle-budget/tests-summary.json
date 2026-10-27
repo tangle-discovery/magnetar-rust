@@ -1,0 +1,15 @@
+{
+  "source": "085343bc94d1f16d408f513e0a9e73d06d89ddf5",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "groups": 57,
+  "passed": 512,
+  "failed": 0,
+  "ignored": 2,
+  "scope": "development suite, not independent Lab acceptance"
+}
