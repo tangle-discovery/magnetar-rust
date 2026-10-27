@@ -13,10 +13,14 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MODE="${1:?launch|poll}"
 WAIT_S="${2:-9000}"
 BASE_SHA="${RAM9_BASE:-0740305}"
-OUTROOT=/tmp/ram9-rungs
-BW=/tmp/ram9-rungs-base
+# PERSISTENT root (gate services run with ephemeral tmpfs /tmp — anything
+# under /tmp dies with the service; the breadth-e22 convention is the
+# shared /home/drew/.cache/beelink-gate tree, which detached runners and
+# later poll requests can both reach).
+OUTROOT="${RAM9_OUT_ROOT:-/home/drew/.cache/beelink-gate/ram9-rungs}"
+BW="$OUTROOT/base-worktree"
 
-echo "=== ram9-rungs $MODE base=$BASE_SHA wait=$WAIT_S at $(date -u +%FT%TZ)"
+echo "=== ram9-rungs $MODE base=$BASE_SHA wait=$WAIT_S out=$OUTROOT at $(date -u +%FT%TZ)"
 mkdir -p "$OUTROOT/head" "$OUTROOT/base"
 
 echo "== build HEAD"
@@ -43,25 +47,41 @@ launch)
   echo "== launch HEAD rungs (fib e22 + keccak e21, detached)"
   ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag ram9-head --out-dir "$OUTROOT/head" \
-      --guests "fibonacci-scale keccak-f1600-scale" --points "22 21" \
-      --detached "22 21" --timeout-s 9000 --repeats 3 --skip-build )
+      --guests "fibonacci-scale" --points "22" \
+      --detached "22" --timeout-s 9000 --repeats 3 --skip-build )
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-head --out-dir "$OUTROOT/head" \
+      --guests "keccak-f1600-scale" --points "21" \
+      --detached "21" --timeout-s 9000 --repeats 3 --skip-build )
   echo "== launch BASE rungs (rc15, detached)"
   ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag ram9-base --out-dir "$OUTROOT/base" \
-      --guests "fibonacci-scale keccak-f1600-scale" --points "22 21" \
-      --detached "22 21" --timeout-s 9000 --repeats 3 --skip-build )
+      --guests "fibonacci-scale" --points "22" \
+      --detached "22" --timeout-s 9000 --repeats 3 --skip-build )
+  ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-base --out-dir "$OUTROOT/base" \
+      --guests "keccak-f1600-scale" --points "21" \
+      --detached "21" --timeout-s 9000 --repeats 3 --skip-build )
   echo "=== ram9-rungs: launched. Poll later with: ram9-rungs.sh poll $WAIT_S"
   ;;
 poll)
   echo "== poll HEAD rungs"
   ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag ram9-head --out-dir "$OUTROOT/head" \
-      --guests "fibonacci-scale keccak-f1600-scale" --points "22 21" \
+      --guests "fibonacci-scale" --points "22" \
+      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-head --out-dir "$OUTROOT/head" \
+      --guests "keccak-f1600-scale" --points "21" \
       --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
   echo "== poll BASE rungs"
   ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag ram9-base --out-dir "$OUTROOT/base" \
-      --guests "fibonacci-scale keccak-f1600-scale" --points "22 21" \
+      --guests "fibonacci-scale" --points "22" \
+      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+  ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-base --out-dir "$OUTROOT/base" \
+      --guests "keccak-f1600-scale" --points "21" \
       --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
   echo "== summaries"
   for side in head base; do
