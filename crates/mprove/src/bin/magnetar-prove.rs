@@ -8,6 +8,7 @@
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
+    mprove::profile::mark("cli_start");
     // [scale-memory DIET#5] glibc's DYNAMIC mmap threshold ratchets toward
     // 32 MiB as the stage transients are freed, so every later <=32 MiB
     // allocation comes off the arena and freed churn stays resident for the
@@ -102,19 +103,25 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
         mprove::engine::Scheme::Construction3 => {
             let elf = mvm::elf::load(&prog).map_err(|e| format!("load {program}: {e}"))?;
             let vk = mprove::preprocess::preprocess(&elf)?.vk;
+            mprove::profile::mark("cli_preprocess");
             let p = mprove::c3::prove_c3(&elf, &seed, cycles as u64)?;
+            mprove::profile::mark("cli_proof_return");
             let bytes = mprove::c3::c3_to_bytes(&p);
+            mprove::profile::mark("cli_wire");
             // Same rule as the audit path: never ship an artifact the jailed
             // verifier would reject.
             mprove::c3::verify_c3(&vk, &seed, &p.output, &bytes)
                 .map_err(|e| format!("internal: self-check failed: {e}"))?;
+            mprove::profile::mark("cli_self_verify");
             let pj = mprove::wire::PublicJson {
                 program_hex: mprove::audit::hex(&vk.program_sha256),
                 input_hex: mprove::audit::hex(&seed),
                 output_hex: mprove::audit::hex(&p.output),
             };
             std::fs::write(proof, &bytes).map_err(|e| format!("write {proof}: {e}"))?;
-            std::fs::write(public, pj.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+            std::fs::write(public, pj.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))?;
+            mprove::profile::mark("cli_write");
+            Ok(())
         }
     }
 }

@@ -249,6 +249,7 @@ fn assemble_claims(
 /// per-stage wall time of prove_c3 to stderr. Zero cost when unset
 /// (one env read per mark; marks are few).
 pub(crate) fn tmark(label: &str) {
+    crate::profile::mark(label);
     use std::sync::Mutex;
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);
@@ -401,6 +402,12 @@ pub fn prove_c3(
         crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
             .map_err(|e| format!("guest run: {e}"))?;
     tmark("guest_exec");
+    if crate::profile::enabled() {
+        let first_halt = records.iter().position(|r| r.halted).ok_or("profile: no halt")?;
+        eprintln!("[profile-work] {{\"retired\":{},\"virtual_before_padding\":{},\"first_halted_row_inclusive\":{},\"padded\":{},\"requested_cycles\":{},\"declared_workers\":{}}}",
+            records[first_halt].retired, first_halt, first_halt + 1,
+            records.len(), budget, crate::fill_threads());
+    }
     rmark("guest_exec");
     prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
 }
@@ -497,6 +504,13 @@ pub fn prove_c3_with_records(
         }
     }
     let mut sys = build_vs_with_records(prog, &records, input)?;
+    if crate::profile::enabled() {
+        eprintln!("[profile-work] {{\"stage\":\"build_vs\",\"simd_instances\":{},\"base_rows_padded\":{},\"witness_columns\":{},\"witness_bits\":{},\"rom_log_cells\":{},\"bin_matrix_nnz\":{},\"field_matrix_nnz\":{}}}",
+            1usize << sys.dual.log_q(), 1usize << sys.dual.log_m(),
+            sys.w_rows.w_vars(), (sys.w_rows.rows() as u128) * sys.w_rows.w_vars() as u128, sys.a_rom,
+            sys.dual.bin.base.a.nnz()+sys.dual.bin.base.b.nnz()+sys.dual.bin.base.c.nnz(),
+            sys.dual.fld.base.a.nnz()+sys.dual.fld.base.b.nnz()+sys.dual.fld.base.c.nnz());
+    }
     tmark("build_vs");
     rmark("build_vs");
     let retired = records
@@ -867,6 +881,10 @@ pub fn prove_c3_with_records(
     tmark("pcs");
     rmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
+    if crate::profile::enabled() {
+        eprintln!("[profile-work] {{\"stage\":\"rom_open\",\"table_bits\":{},\"evaluation_claims\":{},\"packed_log_len\":{}}}",
+            rom_bits.len(), rom_claims.len(), rom_log - 7);
+    }
     let (rom_open, _cm) = crate::pcs::open_bit_table_claims(
         &rom_bits,
         &rom_claims,
@@ -881,6 +899,10 @@ pub fn prove_c3_with_records(
         .iter()
         .map(|(p, v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
         .collect();
+    if crate::profile::enabled() {
+        eprintln!("[profile-work] {{\"stage\":\"ram0_open\",\"table_bits\":{},\"evaluation_claims\":{},\"packed_log_len\":{}}}",
+            ram0_bits.len(), iota_f.len(), ram0_log - 7);
+    }
     let (ram0_open, _cm0) =
         crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
     tmark("ram0_open");

@@ -622,6 +622,13 @@ pub fn prove_pcs(
         return Err(format!("packed table too small for ring switch (l={l})"));
     }
     let params = params_for_log_len((l - PACK_VARS) as u32);
+    if crate::profile::enabled() {
+        let dims = params.dims.iter().map(|(mu, nu)| format!("[{mu},{nu}]")).collect::<Vec<_>>().join(",");
+        eprintln!("[profile-work] {{\"stage\":\"pcs\",\"mosaic_bits\":{},\"packed_field_elements\":{},\"components\":{},\"evaluation_claims\":{},\"packed_log_len\":{},\"queries_per_level\":{},\"log_inv_rate\":{},\"schedule_log_dims\":[{}],\"top_encoded_elements\":{}}}",
+            1u128 << l, g.len(), ml.n_components(), claims.len(), l - PACK_VARS,
+            params.queries, params.log_inv_rate, dims,
+            1u128 << (params.dims[0].0 + params.dims[0].1 + params.log_inv_rate));
+    }
     let (cm_g, matrix) = mpcs::commit::commit(&g, &params);
     crate::c3::tmark("pcs:commit");
     crate::c3::rmark("pcs:commit");

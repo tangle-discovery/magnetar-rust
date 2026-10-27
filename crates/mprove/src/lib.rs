@@ -10,6 +10,7 @@ pub mod c3;
 pub mod engine;
 pub mod pcs;
 pub mod preprocess;
+pub mod profile;
 pub mod protocol3;
 pub mod memstages;
 pub mod memstages_stages;
