@@ -30,7 +30,7 @@ use crate::memwire_stages::{
 };
 use crate::pcs::{
     bit_table_opening_from_bytes, bit_table_opening_to_bytes, check_derived_proof_union,
-    open_bit_table_claims, pcs_proof_from_bytes, pcs_proof_to_bytes, prove_pcs,
+    open_bit_table_claims, pcs_proof_from_bytes, pcs_proof_to_bytes, prepare_pcs, prove_prepared_pcs,
     verify_bit_table_claims, verify_pcs, PcsProof,
 };
 use crate::protocol3::{build_vs_with_records, prove_vs, verify_vs, vs_proof_from_bytes, vs_proof_to_bytes};
@@ -41,7 +41,81 @@ use mfield::tower256::F256;
 use mhash::dom;
 use mhash::transcript::Transcript;
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-precommit-v2";
+
+/// One canonical public prefix for prover, verifier, and the prover's VS
+/// replay. The exact eventual witness root is fixed before any challenge.
+fn c3_transcript(
+    vk: &Vk, log_t: u32, retired: u32, input: &[u8; 32], output: &[u8], cm_g: &[u8; 32],
+) -> Transcript {
+    let mut ts = Transcript::new(C3_TRANSCRIPT);
+    ts.absorb_bytes(dom::PROOF_INIT, &vk.to_bytes());
+    ts.absorb_u32(dom::PROOF_INIT, log_t);
+    ts.absorb_u32(dom::PROOF_INIT, retired);
+    ts.absorb_bytes(dom::VSI, input);
+    ts.absorb_bytes(dom::VSO, output);
+    ts.absorb_bytes(dom::PCS, cm_g);
+    ts
+}
+
+/// Deterministic counterparts of memwire's component/increment builders.
+/// These tables depend only on the execution, never on a Fiat-Shamir draw.
+/// They are prepared before reductions; stage code later reconstructs the
+/// same tables to produce claims. No field/hash primitive interface changes.
+fn fixed_twist_aux(
+    trace: &mmem::twist::TwistTrace, a: usize, d: usize, regs: bool, inc_code: u32,
+) -> Vec<(u32, crate::pcs::ExtraTab)> {
+    let w = a / d;
+    let base = if regs { memwire::AUX_OH_RS1 } else { memwire::AUX_OH_RAMR };
+    let mut aux = Vec::new();
+    for (s, seq) in trace.read_addrs.iter().chain(std::iter::once(&trace.write_addrs)).enumerate() {
+        for i in 0..d {
+            let mut bits = msumcheck::BitTab::zeroed(1usize << (w + trace.n));
+            for (j, &addr) in seq.iter().enumerate() {
+                bits.set_bit((j << w) | ((addr >> (i * w)) & ((1usize << w) - 1)));
+            }
+            aux.push((base + (s * d + i) as u32, crate::pcs::ExtraTab::Packed(bits)));
+        }
+    }
+    let mut inc = msumcheck::BitTab::zeroed(64usize << trace.n);
+    for (j, word) in trace.incs.iter().enumerate() {
+        for b in 0..64 {
+            if (word >> b) & 1 != 0 { inc.set_bit((j << 6) | b); }
+        }
+    }
+    aux.push((inc_code, crate::pcs::ExtraTab::Packed(inc)));
+    aux
+}
+
+fn fixed_mosaic_aux(
+    sys: &crate::protocol3::VsSystem, records: &[mvm::micro::StepRecord], output: &[u8],
+) -> Result<Vec<(u32, crate::pcs::ExtraTab)>, String> {
+    let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+    let tape_base = layout.col_base(marith::layout::SegId::Tape) as usize;
+    let tt = build_tape_tables(&sys.w_rows, tape_base, output, sys.log_t)?;
+    let n = sys.log_t as usize;
+    let t = 1usize << n;
+    let scan = mmem::twist::TwistTrace {
+        n, a: 1, read_addrs: vec![vec![0; t]], write_addrs: vec![0; t],
+        incs: tt.f_off.iter().zip(&tt.f_offs).map(|(a, b)| a.0 as u64 ^ b.0 as u64).collect(),
+        m0: vec![0; 2],
+    };
+    let lens = crate::memstages::tape_component_lens(sys.log_t, tt.log_l2);
+    let mut extra: Vec<_> = tt.bits.into_iter().zip(lens.iter()).map(|(bits, (code, _))| {
+        (*code, crate::pcs::ExtraTab::Packed(std::sync::Arc::try_unwrap(bits).unwrap_or_else(|arc| (*arc).clone())))
+    }).collect();
+    let pc = layout.col_base(marith::layout::SegId::Pc) as usize;
+    let fetch = layout.col_base(marith::layout::SegId::Fetch) as usize;
+    let (_, pc_bits) = shout_witness_bits(&sys.w_rows, sys.a_rom, sys.log_t, pc, fetch);
+    extra.push((crate::memstages::AUX_OHF, crate::pcs::ExtraTab::Ohf {
+        sup: build_ohf_support(&pc_bits, sys.a_rom, sys.log_t), log_len: n + sys.a_rom as usize,
+    }));
+    let mem = memwire::build_mem_witness(records, sys.log_t);
+    extra.extend(fixed_twist_aux(&mem.regs, memwire::REGS_A, memwire::REGS_D, true, memwire::AUX_INC_REGS));
+    extra.extend(fixed_twist_aux(&mem.ram, memwire::RAM_A, memwire::RAM_D, false, memwire::AUX_INC_RAM));
+    extra.extend(fixed_twist_aux(&scan, 1, 1, false, memwire::AUX_INC_SCAN));
+    Ok(extra)
+}
 
 pub struct C3Proof {
     pub log2_t: u32,
@@ -504,13 +578,19 @@ pub fn prove_c3_with_records(
         .find(|r| r.halted)
         .ok_or("no halted record")?
         .retired;
-    let mut ts = Transcript::new(C3_TRANSCRIPT);
+    let fixed_extra = fixed_mosaic_aux(&sys, &records, &out)?;
+    let fixed_lens: Vec<_> = fixed_extra.iter().map(|(code, table)| (*code, table.log_len())).collect();
+    let prepared_pcs = prepare_pcs(&sys.w_rows, sys.a_rom, sys.log_t, fixed_extra)?;
+    let cm_g = prepared_pcs.commitment();
+    let vk = crate::preprocess::preprocess(prog)?.vk;
+    let mut ts = c3_transcript(&vk, sys.log_t, retired as u32, input, &out, &cm_g);
+    tmark("witness_commit");
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
     tmark("prove_vs");
     rmark("prove_vs");
     ts.absorb_bytes(dom::VSO, &out);
     let vs_claims = {
-        let mut tv = Transcript::new(C3_TRANSCRIPT);
+        let mut tv = c3_transcript(&vk, sys.log_t, retired as u32, input, &out, &cm_g);
         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
     };
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
@@ -853,17 +933,15 @@ pub fn prove_c3_with_records(
     // [scale-memory] the old path moved a byte-per-bit w_bits copy in here
     // and dropped it at G-build; readers now stream off the packed words.
     drop(records);
-    let log_t_sys = sys.log_t;
-    let a_rom_sys = sys.a_rom;
-    let pcs = prove_pcs(
-        std::mem::take(&mut sys.w_rows),
-        a_rom_sys,
-        log_t_sys,
-        extra,
-        &vs_claims,
-        &stage_claims,
-        &mut ts,
-    )?;
+    if extra_lens != fixed_lens {
+        return Err("post-reduction components differ from fixed commitment layout".into());
+    }
+    // Open the exact immutable pre-challenge G; never commit a new witness
+    // after learning the reduction challenges. The later auxiliary tables
+    // are proof scratch and are no longer needed.
+    drop(extra);
+    drop(std::mem::take(&mut sys.w_rows));
+    let pcs = prove_prepared_pcs(prepared_pcs, &vs_claims, &stage_claims, &mut ts)?;
     tmark("pcs");
     rmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
@@ -1020,7 +1098,9 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         return Err("trace length out of supported range".into());
     }
     let a_rom = vk.log_rows_rom;
-    let mut ts = Transcript::new(C3_TRANSCRIPT);
+    let cm_g: [u8; 32] = p.mosaic_section.get(..32)
+        .ok_or("missing initial Mosaic commitment")?.try_into().map_err(|_| "invalid Mosaic root")?;
+    let mut ts = c3_transcript(vk, log_t, p.retired, input, output, &cm_g);
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     tmark("v_verify_vs");
@@ -1213,6 +1293,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
         .map_err(|e| format!("pcs split: {e}"))?;
     let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
+    if pcs.cm_g != cm_g { return Err("Mosaic root differs from transcript prefix".into()); }
     tmark("v_pcs_decode");
     verify_pcs(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
     tmark("v_pcs");
@@ -1258,6 +1339,51 @@ mod tests {
     fn vk_of(prog: &mvm::elf::Program) -> Vk {
         let pp = crate::preprocess::preprocess(prog).unwrap();
         pp.vk
+    }
+
+    /// The first reduction draw must already depend on the eventual root
+    /// and the whole public statement. This guards the precommit contract,
+    /// independently of a later PCS rejection of a corrupted proof.
+    #[test]
+    fn first_challenge_binds_commitment_and_public_statement() {
+        let vk = vk_of(&load_fib());
+        let input = [0x17; 32];
+        let output = [0x25; 8];
+        let root = [0x39; 32];
+        let draw = |key: &Vk, log_t, retired, inp: &[u8; 32], out: &[u8], cm: &[u8; 32]| {
+            c3_transcript(key, log_t, retired, inp, out, cm)
+                .challenge_field256(dom::VS_TAU_BIN).canonical_bytes()
+        };
+        let first = draw(&vk, 12, 193, &input, &output, &root);
+        assert_eq!(first, draw(&vk, 12, 193, &input, &output, &root));
+        for i in 0..32 {
+            let mut changed = root;
+            changed[i] ^= 1;
+            assert_ne!(first, draw(&vk, 12, 193, &input, &output, &changed));
+            let mut changed = input;
+            changed[i] ^= 1;
+            assert_ne!(first, draw(&vk, 12, 193, &changed, &output, &root));
+        }
+        for i in 0..output.len() {
+            let mut changed = output;
+            changed[i] ^= 1;
+            assert_ne!(first, draw(&vk, 12, 193, &input, &changed, &root));
+        }
+        assert_ne!(first, draw(&vk, 13, 193, &input, &output, &root));
+        assert_ne!(first, draw(&vk, 12, 194, &input, &output, &root));
+        // Every decodable byte mutation of the canonical key is bound,
+        // including program, ROM/RAM0 roots, entry, and machine config.
+        let bytes = vk.to_bytes();
+        let mut tested = 0;
+        for i in 0..bytes.len() {
+            let mut changed = bytes.clone();
+            changed[i] ^= 1;
+            if let Ok(key) = Vk::from_bytes(&changed) {
+                assert_ne!(first, draw(&key, 12, 193, &input, &output, &root));
+                tested += 1;
+            }
+        }
+        assert!(tested >= 128);
     }
 
     #[test]

@@ -383,14 +383,43 @@ pub struct PcsProof {
     pub lig: LigeritoProof,
 }
 
-/// Prover side. `ts` must be the SAME transcript object the VS stage used
-/// (stage order binding); the statement (cm_G + claims) is absorbed here.
-/// The `extra` mosaic tables are MOVED in (callers keep only their lengths).
-/// [scale-memory] the witness is MOVED in (by value) and DROPPED right after
-/// `build_g_direct` — its packed bits are 2^(log_t + log_w_vars)/8 bytes
-/// (1 GiB at T=2^20, w_vars=2^13) that the commit/open leg no longer holds.
-/// The bits are placed from the packed words exactly as before, so every
-/// downstream byte is unchanged.
+/// Fixed witness commitment prepared before any Construction 3 challenge.
+/// Private fields prevent replacing the committed table between reductions
+/// and opening. This context retains the existing encoded matrix cache.
+pub struct PreparedPcs {
+    ml: MosaicLayout,
+    codes: Vec<u32>,
+    g: Vec<K>,
+    params: LigeritoParams,
+    matrix: mpcs::commit::EncodedMatrix,
+    cm_g: [u8; 32],
+    log_t: u32,
+}
+
+impl PreparedPcs {
+    pub fn commitment(&self) -> [u8; 32] { self.cm_g }
+}
+
+/// Deterministic witness preparation. No transcript or evaluation claims
+/// are accepted here: the complete witness must be fixed before challenges.
+pub fn prepare_pcs(
+    w_bits: &mspartan::WitnessBits,
+    a_rom: u32,
+    log_t: u32,
+    extra: Vec<(u32, ExtraTab)>,
+) -> Result<PreparedPcs, String> {
+    let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.log_len())).collect();
+    let (ml, expected_codes, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
+    if l < PACK_VARS + 1 { return Err(format!("packed table too small for ring switch (l={l})")); }
+    let (g, codes) = build_g_direct(w_bits, a_rom, log_t, extra, &ml)?;
+    if codes != expected_codes { return Err("prepared PCS component order mismatch".into()); }
+    let params = params_for_log_len((l - PACK_VARS) as u32);
+    let (cm_g, matrix) = mpcs::commit::commit(&g, &params);
+    Ok(PreparedPcs { ml, codes, g, params, matrix, cm_g, log_t })
+}
+
+/// Standalone PCS convenience API. Construction 3 uses prepare_pcs before
+/// its reductions and passes that exact context to prove_prepared_pcs.
 pub fn prove_pcs(
     w_bits: mspartan::WitnessBits,
     a_rom: u32,
@@ -400,20 +429,23 @@ pub fn prove_pcs(
     stage_claims: &[(u32, Vec<F256>, F256)],
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
-    let lens: Vec<(u32, usize)> = extra
-        .iter()
-        .map(|(c, b)| (*c, b.log_len()))
-        .collect();
-    let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
-    // [scale-memory] g IS the packed committed table (128 bits/K — the old
-    // byte-per-bit table was 8x this): the commit input, the batch's and
-    // ringswitch's read source, and the Ligerito prover's `t` — one
-    // allocation end to end instead of byte-table + p_g + chop copies.
-    let (g, codes) = build_g_direct(&w_bits, a_rom, log_t, extra, &ml)?;
-    // [scale-memory] the packed witness is dead once G is built: free it
-    // before the commit leg (1 GiB at T=2^20) instead of holding it through
-    // commit + batch + ringswitch + open like the old borrow did.
+    let prepared = prepare_pcs(&w_bits, a_rom, log_t, extra)?;
     drop(w_bits);
+    prove_prepared_pcs(prepared, vs_claims, stage_claims, ts)
+}
+
+/// Open only the immutable table that was committed before reductions.
+/// The late PCS statement deliberately echoes its root beside its claims;
+/// Construction 3 has already bound the same root in its initial prefix.
+pub fn prove_prepared_pcs(
+    prepared: PreparedPcs,
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    ts: &mut Transcript,
+) -> Result<PcsProof, String> {
+    let PreparedPcs { ml, codes, g, params, matrix, cm_g, log_t } = prepared;
+    let l = ml.l();
+    let codes2 = codes.clone();
     let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         // [scale-memory] debug-only byte views (unpacked from the packed G);
@@ -593,10 +625,10 @@ pub fn prove_pcs(
             );
         }
     }
-    // [scale-memory] G was built directly (build_g_direct) — no per-component
-    // copies to fold or free.
-    crate::c3::tmark("pcs:build_g");
-    crate::c3::rmark("pcs:build_g");
+    // The table was built and committed before the reductions. This mark
+    // measures only the post-reduction claim preparation above.
+    crate::c3::tmark("pcs:claims");
+    crate::c3::rmark("pcs:claims");
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         let mut hist = std::collections::BTreeMap::new();
         for i in 0..ml.n_components() {
@@ -616,15 +648,13 @@ pub fn prove_pcs(
     }
     // [scale-memory] p_g == g (the packed build IS pack_bits of the byte
     // table); no repack copy, no byte table.
-    crate::c3::tmark("pcs:pack");
-    crate::c3::rmark("pcs:pack");
+    crate::c3::tmark("pcs:prepared");
+    crate::c3::rmark("pcs:prepared");
     if l < PACK_VARS + 1 {
         return Err(format!("packed table too small for ring switch (l={l})"));
     }
-    let params = params_for_log_len((l - PACK_VARS) as u32);
-    let (cm_g, matrix) = mpcs::commit::commit(&g, &params);
-    crate::c3::tmark("pcs:commit");
-    crate::c3::rmark("pcs:commit");
+    // The fixed table and matrix were committed in prepare_pcs, before
+    // any Construction 3 challenge. Do not rebuild or replace them here.
     // Statement absorb (F256 framing: 32-byte lo||hi per field, D6).
     ts.absorb_bytes(dom::PCS, &cm_g);
     for (i, r_i, v_i) in &claims {
