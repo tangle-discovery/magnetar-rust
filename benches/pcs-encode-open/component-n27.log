@@ -1,0 +1,54 @@
+params n=27 dims=[(21, 6), (18, 3), (15, 3)] queries=149 log_inv_rate=3 basis=Tensor seed=20261027
+sparse k=0 terms=1 one=1 powx=0 general=0
+sparse k=1 terms=2 one=2 powx=0 general=0
+sparse k=2 terms=3 one=2 powx=0 general=1
+sparse k=3 terms=4 one=4 powx=0 general=0
+sparse k=4 terms=5 one=2 powx=0 general=3
+sparse k=5 terms=6 one=4 powx=0 general=2
+sparse k=6 terms=7 one=4 powx=0 general=3
+sparse k=7 terms=8 one=8 powx=0 general=0
+sparse k=8 terms=9 one=2 powx=0 general=7
+sparse k=9 terms=10 one=4 powx=0 general=6
+sparse k=10 terms=11 one=4 powx=0 general=7
+sparse k=11 terms=12 one=8 powx=0 general=4
+sparse k=12 terms=13 one=4 powx=0 general=9
+sparse k=13 terms=14 one=8 powx=0 general=6
+sparse k=14 terms=15 one=8 powx=0 general=7
+sparse k=15 terms=16 one=16 powx=0 general=0
+sparse k=16 terms=17 one=2 powx=0 general=15
+sparse k=17 terms=18 one=4 powx=0 general=14
+sparse k=18 terms=19 one=4 powx=0 general=15
+sparse k=19 terms=20 one=8 powx=0 general=12
+sparse k=20 terms=21 one=4 powx=0 general=17
+sparse k=21 terms=22 one=8 powx=0 general=14
+table sha256=bced170c6773268dc64dcc29eb4d367d0547b7ba92d7f4d3cde1d27a05a2c258 elements=134217728 VmHWM:	 2100936 kB VmRSS:	 2100936 kB
+[mpcs-timing]            enc:wave-geom wave=8x1 of 64 cols (per-col 704 MiB, per-leaf-thread 192 MiB)
+[mpcs-timing]         enc:stream-split    66.572 s (groups=16 extend=64666369us absorb=1905171us)
+phase=commit wall_s=71.086021982 cpu_s=519.510000 cpu_per_wall=7.308188 streamed=true rows=16777216 cols=64 root=e195e4af86aac0664ccdce730dd03ffd4d1e52370cb6eb203392c483a062f13c VmHWM:	10489504 kB VmRSS:	 3150268 kB
+[mpcs-timing]     lig:m21n6:open-enter     start
+[mpcs-timing]            lig:fold-done     0.310 s
+[mpcs-timing]          lig:cm1-encoded     2.308 s
+[mpcs-timing]        lig:q0-open s=149     0.006 s
+phase=open wall_s=50.184109386 cpu_s=280.290000 cpu_per_wall=5.585234 proof_bytes=531360 proof_sha256=80ae367d22c10d74ad4c4636cd87bb0265563e2d96286a091c87d56a5f300a3d VmHWM:	10489504 kB VmRSS:	 2359808 kB
+opened level=0 rows=149 row_elements=9536 path_hashes=3576
+opened level=1 rows=149 row_elements=2384 path_hashes=3129
+opened level=2 rows=149 row_elements=2384 path_hashes=2682
+[mpcs-timing]       lig0:queries s=149    47.560 s
+[mpcs-timing]       lig0:absorb+merkle     0.001 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing] lig1:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig1:absorb+merkle     0.000 s
+[mpcs-timing]     lig1:enforced+eqfold     0.000 s
+[mpcs-timing] lig2:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig2:absorb+merkle     0.000 s
+[mpcs-timing]     lig2:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]         lig:lag_sum k=21     0.000 s
+[mpcs-timing]         lig:lag_sum k=18     0.000 s
+[mpcs-timing]         lig:lag_sum k=15     0.000 s
+phase=verify wall_s=0.002901369 cpu_s=0.000000
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.001 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]       lig0:queries s=149     0.000 s
+PCS_PROBE_OK honest=true wrong_value=false changed_row=false

@@ -1,0 +1,40 @@
+params n=20 dims=[(14, 6), (11, 3)] queries=149 log_inv_rate=3 basis=Tensor seed=20261027
+sparse k=0 terms=1 one=1 powx=0 general=0
+sparse k=1 terms=2 one=2 powx=0 general=0
+sparse k=2 terms=3 one=2 powx=0 general=1
+sparse k=3 terms=4 one=4 powx=0 general=0
+sparse k=4 terms=5 one=2 powx=0 general=3
+sparse k=5 terms=6 one=4 powx=0 general=2
+sparse k=6 terms=7 one=4 powx=0 general=3
+sparse k=7 terms=8 one=8 powx=0 general=0
+sparse k=8 terms=9 one=2 powx=0 general=7
+sparse k=9 terms=10 one=4 powx=0 general=6
+sparse k=10 terms=11 one=4 powx=0 general=7
+sparse k=11 terms=12 one=8 powx=0 general=4
+sparse k=12 terms=13 one=4 powx=0 general=9
+sparse k=13 terms=14 one=8 powx=0 general=6
+sparse k=14 terms=15 one=8 powx=0 general=7
+table sha256=c4162aec3ab01f7a09e6e4f2c61ff3fca88ca4cdc97002442067b5f0e13825aa elements=1048576 VmHWM:	   20128 kB VmRSS:	   20128 kB
+phase=commit wall_s=0.413268392 cpu_s=2.530000 cpu_per_wall=6.121930 streamed=false rows=131072 cols=64 root=32d55ff395f91ccb790e581c4c31bf1df7036edbfaf4f3973ba815e0dc4f38bf VmHWM:	  180316 kB VmRSS:	  160136 kB
+[mpcs-timing]     lig:m14n6:open-enter     start
+[mpcs-timing]            lig:fold-done     0.005 s
+[mpcs-timing]          lig:cm1-encoded     0.021 s
+[mpcs-timing]        lig:q0-open s=149     0.000 s
+phase=open wall_s=0.125068726 cpu_s=0.260000 cpu_per_wall=2.078857 proof_bytes=339936 proof_sha256=ff92a5c04f620c7faf9382ccddbc68a53dd028863c948dffa0d0c5b6623f5ef7 VmHWM:	  180316 kB VmRSS:	   70244 kB
+opened level=0 rows=149 row_elements=9536 path_hashes=2533
+opened level=1 rows=149 row_elements=2384 path_hashes=2086
+[mpcs-timing]       lig0:queries s=149     0.099 s
+[mpcs-timing]       lig0:absorb+merkle     0.001 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing] lig1:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig1:absorb+merkle     0.000 s
+[mpcs-timing]     lig1:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]         lig:lag_sum k=14     0.000 s
+[mpcs-timing]         lig:lag_sum k=11     0.000 s
+phase=verify wall_s=0.001813890 cpu_s=0.000000
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.001 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]       lig0:queries s=149     0.000 s
+PCS_PROBE_OK honest=true wrong_value=false changed_row=false

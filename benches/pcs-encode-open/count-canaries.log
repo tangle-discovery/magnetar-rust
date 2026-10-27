@@ -1,0 +1,6 @@
+complete: accepted
+missing-completion: rejected
+nonfinite-wall: rejected
+missing-opened-row: rejected
+wrong-shape: rejected
+PCS_COUNT_CANARIES_OK

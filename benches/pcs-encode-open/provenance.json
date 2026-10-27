@@ -1,0 +1,43 @@
+{
+  "date_utc": "2026-10-27T21:36:55Z",
+  "head": "5af9214c884fd58273f079c423131d06de7b937e",
+  "branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-5013f00bfc4b",
+  "protocol_source": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 0\ncpu cores\t: 12\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "RUSTFLAGS": "",
+  "binary_and_input_sha256": {
+    "target/release/examples/pcs_work_probe": "6133ad4780eae244e64366c9cd8659cb034fd839746c1f2184ff912f81f42466",
+    "target/release/examples/pcs_geometry": "7363bb450165c30ddc79797e4ab553f75ecb8f6e18f07be289cd934f5b604190",
+    "target/release/magnetar-prove": "57783b92e594c4b5a67552f3172624611b807b88d40d19f65ba958f1acae6dc2",
+    "target/release/magnetar-verify": "5bfbeca1b81be6dcaa7681d08877053a9878943718290bd4517319f018fc3cd5",
+    "target/release/magnetar-preprocess": "3ce8f5cf665c5c6196d825df68662217b52b1e6cdccf332f06bcde7285515102",
+    "guests/scale/bin/fibonacci-scale.e20.elf": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+    "benches/pcs-encode-open/seed.bin": "aacf3e53d9453a46018038694f7fa7a7e59816b5812cbd950ac4c92a49d17c7a"
+  },
+  "geometry_seed_hex": "bd4933616aa73f517a9870a370d7fcaa8174cfa145fba358841d64ab404266cd",
+  "source_files_unchanged_from_a19cd9f": true,
+  "allocated_cpu_quota": 8,
+  "component_achieved_parallelism": "commit=7.308188 open=5.585234 process CPU / elapsed; 10ms CPU resolution",
+  "rss_semantics": "VmHWM is cumulative process high water; VmRSS sampled at phase end. Not stage-local peaks.",
+  "co_tenancy": "Local selfcheck finished before large component launch; small scenario and property checks overlapped part of component run. Other host tenancy UNKNOWN. No paper comparison or performance gain inferred.",
+  "actual_full_prover_stage_cost": "UNKNOWN; synthetic component input matches actual traced geometry only",
+  "actual_dollar_cost": "UNKNOWN"
+}

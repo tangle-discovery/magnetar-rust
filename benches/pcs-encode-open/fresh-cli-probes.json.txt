@@ -1,0 +1,199 @@
+{
+  "seed_hex": "13598519ed8d52ef91a77cd7893cfc2755479fda5368a00a9896b377f6b3bf92",
+  "seed_sha256": "b47734a3566ea3c17c786771d27d5109529ff3897efb8401877745f20478cf0e",
+  "source_head": "5af9214c884fd58273f079c423131d06de7b937e",
+  "commands": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/repo/guests/bin/fibonacci.elf",
+        "--vk",
+        "/home/agent/repo/target/pcs-cli-probes/vk.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 0,
+      "wall_s": 0.029286609999985558,
+      "cpu_s": 0.039323,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "prove-fresh",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/repo/guests/bin/fibonacci.elf",
+        "--input",
+        "/home/agent/repo/target/pcs-cli-probes/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/target/pcs-cli-probes/proof.bin",
+        "--public",
+        "/home/agent/repo/target/pcs-cli-probes/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 0,
+      "wall_s": 1.5497223419999955,
+      "cpu_s": 2.913965,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "program-absent-verify",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "4096"
+      ],
+      "cwd": "/home/agent/repo/target/pcs-cli-probes/jail",
+      "returncode": 0,
+      "wall_s": 0.054856145000030665,
+      "cpu_s": 0.05459000000000014,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 50.73 ms ACCEPT\n"
+    },
+    {
+      "name": "flip-0",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/target/pcs-cli-probes/vk.bin",
+        "--cycles",
+        "4096",
+        "--public",
+        "/home/agent/repo/target/pcs-cli-probes/public.json",
+        "--proof",
+        "/home/agent/repo/target/pcs-cli-probes/bad.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 1,
+      "wall_s": 0.003759478000006311,
+      "cpu_s": 0.003537999999999819,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 bad magic\n"
+    },
+    {
+      "name": "flip-247188",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/target/pcs-cli-probes/vk.bin",
+        "--cycles",
+        "4096",
+        "--public",
+        "/home/agent/repo/target/pcs-cli-probes/public.json",
+        "--proof",
+        "/home/agent/repo/target/pcs-cli-probes/bad.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 1,
+      "wall_s": 0.051001046999999744,
+      "cpu_s": 0.050634999999999764,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 45.99 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "name": "flip-494375",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/target/pcs-cli-probes/vk.bin",
+        "--cycles",
+        "4096",
+        "--public",
+        "/home/agent/repo/target/pcs-cli-probes/public.json",
+        "--proof",
+        "/home/agent/repo/target/pcs-cli-probes/bad.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 1,
+      "wall_s": 0.03424805200006631,
+      "cpu_s": 0.0338390000000004,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 31.69 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+    },
+    {
+      "name": "wrong-output",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/target/pcs-cli-probes/vk.bin",
+        "--proof",
+        "/home/agent/repo/target/pcs-cli-probes/proof.bin",
+        "--cycles",
+        "4096",
+        "--public",
+        "/home/agent/repo/target/pcs-cli-probes/bad-public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 1,
+      "wall_s": 0.01097722299994075,
+      "cpu_s": 0.010623999999999967,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 8.80 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n"
+    },
+    {
+      "name": "other-preprocess",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/repo/guests/bin/stream-copy.elf",
+        "--vk",
+        "/home/agent/repo/target/pcs-cli-probes/other-vk.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 0,
+      "wall_s": 0.022649197999953685,
+      "cpu_s": 0.02968899999999941,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cross-key",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/target/pcs-cli-probes/other-vk.bin",
+        "--proof",
+        "/home/agent/repo/target/pcs-cli-probes/proof.bin",
+        "--cycles",
+        "4096",
+        "--public",
+        "/home/agent/repo/target/pcs-cli-probes/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "returncode": 1,
+      "wall_s": 0.00196781399995416,
+      "cpu_s": 0.0015910000000003421,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    }
+  ],
+  "hashes": {
+    "guests/scale/bin/fibonacci-scale.e12.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "guests/bin/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "guests/bin/stream-copy.elf": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+    "target/release/magnetar-preprocess": "3ce8f5cf665c5c6196d825df68662217b52b1e6cdccf332f06bcde7285515102",
+    "target/release/magnetar-verify": "5bfbeca1b81be6dcaa7681d08877053a9878943718290bd4517319f018fc3cd5",
+    "target/release/magnetar-stage-bench": "9a13a2d8ab0b2ab5588e68c7f50457e8dd62d48572dbef738a20ae765d2b7666",
+    "target/release/magnetar-prove": "57783b92e594c4b5a67552f3172624611b807b88d40d19f65ba958f1acae6dc2"
+  },
+  "public": {
+    "program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "input": "13598519ed8d52ef91a77cd7893cfc2755479fda5368a00a9896b377f6b3bf92",
+    "output": "9435c3ec444e55d1"
+  },
+  "independent_fibonacci_output_matches": true,
+  "proof_bytes": 494376,
+  "proof_sha256": "0999ccac8bd3386be9e8d95e99705ba4967fc18342b3a40760275764ba5c5186"
+}
+PCS_CLI_PROBES_OK

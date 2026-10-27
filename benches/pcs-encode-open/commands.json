@@ -1,0 +1,132 @@
+{
+  "commands_executed_from_repo": [
+    [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mpcs",
+      "--example",
+      "pcs_work_probe",
+      "-p",
+      "mprove",
+      "--example",
+      "pcs_geometry"
+    ],
+    [
+      "target/release/examples/pcs_geometry",
+      "guests/scale/bin/fibonacci-scale.e20.elf",
+      "benches/pcs-encode-open/seed.bin",
+      "1048576"
+    ],
+    [
+      "target/release/examples/pcs_work_probe",
+      "20",
+      "20261027"
+    ],
+    [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    [
+      "target/release/examples/pcs_work_probe",
+      "27",
+      "20261027"
+    ],
+    [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mpcs",
+      "--test",
+      "mosaic_pcs_e2e"
+    ],
+    [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mpcs",
+      "--lib"
+    ],
+    [
+      "python3",
+      "scripts/pcs-cli-probes.py"
+    ],
+    [
+      "python3",
+      "scripts/pcs-work-count.py",
+      "benches/pcs-encode-open/geometry-e20.log",
+      "benches/pcs-encode-open/component-n27.log"
+    ],
+    [
+      "python3",
+      "scripts/pcs-count-canaries.py"
+    ]
+  ],
+  "cargo_environment": {
+    "CARGO_HOME": "/home/agent/.cargo",
+    "RUSTUP_HOME": "/home/agent/.rustup",
+    "RUSTC_WRAPPER": "",
+    "PATH_prefix": "/home/agent/.cargo/bin"
+  },
+  "component_environment": {
+    "MAGNETAR_TIMING": "1"
+  },
+  "selfcheck_environment": {
+    "GUEST_ELF": "/home/agent/repo/guests/bin/fibonacci.elf",
+    "GUEST_ELF2": "/home/agent/repo/guests/bin/stream-copy.elf"
+  },
+  "failed_operations": [
+    {
+      "command": "cargo build --release --offline --locked",
+      "error": "/bin/bash: line 1: cargo: command not found",
+      "exit": 127
+    },
+    {
+      "command": "skill-run-log /be-ambitious --target PCS encoding/opening in a19cd9f --verdict PARTIAL --next /stop",
+      "error": "/bin/bash: line 1: skill-run-log: command not found",
+      "exit": 127
+    },
+    {
+      "command": "sh /home/agent/rustup-init.sh -y --profile minimal --default-toolchain stable --no-modify-path",
+      "error": "could not create bin directory: '/home/agent/.sidecar/state/supervisor-cache/.cargo/bin': Permission denied (os error 13)",
+      "remediation": "explicit supported home-scoped CARGO_HOME and RUSTUP_HOME; install succeeded"
+    },
+    {
+      "command": "cargo build --release --offline --locked with home-scoped Rust",
+      "error": "could not execute process sccache ... rustc -vV; No such file or directory (os error 2)",
+      "remediation": "explicit empty RUSTC_WRAPPER; build succeeded"
+    },
+    {
+      "command": "cargo +stable check --offline --locked -p binius-math",
+      "cwd": "/home/agent/references/binius64",
+      "error": "no matching package named `rand` found; required by binius-arith-bench",
+      "exit": 101
+    },
+    {
+      "command": "curl --fail --location --max-time 30 https://eprint.iacr.org/2025/1187.pdf -o /home/agent/references/ligerito.pdf",
+      "error": "curl: (22) The requested URL returned error: 403",
+      "exit": 22
+    }
+  ],
+  "report_blocked": {
+    "tool": "exec_command",
+    "error": "unknown-tool: no tool named exec_command is served to you, so there is nothing to probe; call the tools you were given",
+    "effect": "Rust toolchain gap worked around locally; no continuing native build blocker"
+  }
+}
