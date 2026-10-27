@@ -11,7 +11,9 @@ use core::ops::{Deref, DerefMut};
 /// ```
 #[macro_export]
 macro_rules! map {
-    ($opt:expr, $mapper:path) => {{ $crate::CtOption::new($mapper($opt.to_inner_unchecked()), $opt.is_some()) }};
+    ($opt:expr, $mapper:path) => {{
+        $crate::CtOption::new($mapper($opt.to_inner_unchecked()), $opt.is_some())
+    }};
 }
 
 /// Helper macro for providing behavior like the [`CtOption::unwrap_or`] combinator that works in
@@ -693,7 +695,11 @@ mod tests {
         // Don't actually use this! It's just a test function implemented in variable-time
         #[allow(clippy::trivially_copy_pass_by_ref)]
         const fn select_vartime(a: &u8, b: &u8, choice: Choice) -> u8 {
-            if choice.to_bool_vartime() { *b } else { *a }
+            if choice.to_bool_vartime() {
+                *b
+            } else {
+                *a
+            }
         }
 
         assert_eq!(

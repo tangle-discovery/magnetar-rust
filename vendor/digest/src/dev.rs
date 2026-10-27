@@ -58,9 +58,9 @@ macro_rules! hash_serialization_test {
         #[test]
         fn $name() {
             use digest::{
-                Digest,
-                common::{BlockSizeUser, hazmat::SerializableState},
+                common::{hazmat::SerializableState, BlockSizeUser},
                 typenum::Unsigned,
+                Digest,
             };
 
             let mut h = <$hasher>::new();
@@ -92,9 +92,9 @@ macro_rules! hash_rt_outsize_serialization_test {
         #[test]
         fn $name() {
             use digest::{
-                Digest, Update, VariableOutput,
-                common::{BlockSizeUser, hazmat::SerializableState},
+                common::{hazmat::SerializableState, BlockSizeUser},
                 typenum::Unsigned,
+                Digest, Update, VariableOutput,
             };
             const HASH_OUTPUT_SIZE: usize = <$hasher>::MAX_OUTPUT_SIZE - 1;
 

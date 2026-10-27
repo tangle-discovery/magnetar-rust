@@ -18,16 +18,7 @@ pub(super) fn compress(state: &mut [u64; 8], blocks: &[[u8; 128]]) {
         let gh_orig = gh;
 
         // Load the message block into vectors, assuming little endianness.
-        let [
-            mut s0,
-            mut s1,
-            mut s2,
-            mut s3,
-            mut s4,
-            mut s5,
-            mut s6,
-            mut s7,
-        ] = load_block(block);
+        let [mut s0, mut s1, mut s2, mut s3, mut s4, mut s5, mut s6, mut s7] = load_block(block);
 
         // Rounds 0 and 1
         let mut initial_sum = vaddq_u64(s0, rk(0));

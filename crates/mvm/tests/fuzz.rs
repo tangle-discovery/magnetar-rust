@@ -84,7 +84,11 @@ fn valid_elfs() -> Vec<Vec<u8>> {
         build_test_elf(
             0x1000,
             &[
-                (0x1000, PF_X | PF_R, words(&[e::ECALL, e::i_type(0, 0, 0, 10, e::OP_IMM)])),
+                (
+                    0x1000,
+                    PF_X | PF_R,
+                    words(&[e::ECALL, e::i_type(0, 0, 0, 10, e::OP_IMM)]),
+                ),
                 (0x2000, PF_W | PF_R, vec![0u8; 64]),
             ],
         ),
@@ -155,7 +159,8 @@ fn fuzz_loader_never_panics() {
                 let input = [rng.byte(); 32];
                 let r = run(&prog, input, 64);
                 match r {
-                    Ok(_) | Err(
+                    Ok(_)
+                    | Err(
                         Fault::FetchMisaligned { .. }
                         | Fault::FetchOutsideImem { .. }
                         | Fault::DecodeInvalid { .. }
@@ -173,7 +178,10 @@ fn fuzz_loader_never_panics() {
             Err(_) => rejected += 1,
         }
     }
-    assert!(loaded > 100, "only {loaded} loaded (mutations too destructive?)");
+    assert!(
+        loaded > 100,
+        "only {loaded} loaded (mutations too destructive?)"
+    );
     assert!(rejected > 100, "only {rejected} rejected");
 }
 
@@ -181,7 +189,10 @@ fn fuzz_loader_never_panics() {
 fn fuzz_differential_more_seeds() {
     // Same generator family as the conformance suite, different seeds, and
     // a denser risky mix; compares final state OR exact fault.
-    for (seed, risky_every) in [(0x57a7_1_0dd_baad_f00du64, 3u32), (0xc0ff_ee42_dead_10ccu64, 2u32)] {
+    for (seed, risky_every) in [
+        (0x57a7_1_0dd_baad_f00du64, 3u32),
+        (0xc0ff_ee42_dead_10ccu64, 2u32),
+    ] {
         let mut rng = Rng(seed);
         for seq in 0..400u32 {
             let risky = seq % risky_every == 0;
@@ -198,7 +209,11 @@ fn fuzz_differential_more_seeds() {
                     assert_eq!(last.pc, r.pc, "seed {seed} seq {seq}: final pc");
                     assert_eq!(last.halted, halted, "seed {seed} seq {seq}: halted");
                     assert_eq!(end.cycles(), cycles, "seed {seed} seq {seq}: cycles");
-                    assert_eq!(end.output(), r.output.as_slice(), "seed {seed} seq {seq}: output");
+                    assert_eq!(
+                        end.output(),
+                        r.output.as_slice(),
+                        "seed {seed} seq {seq}: output"
+                    );
                 }
                 Err(f) => {
                     let rf = r.run(64).expect_err("ref must fault too");
@@ -250,17 +265,38 @@ fn gen_word(rng: &mut Rng, abs_idx: usize, risky: bool) -> u32 {
         }
         30..=59 => {
             let (f3, f7) = OP_TABLE[rng.below(OP_TABLE.len() as u64) as usize];
-            e::r_type(f7, rng.below(32) as u8, rng.below(32) as u8, f3, rd(rng), e::OP)
+            e::r_type(
+                f7,
+                rng.below(32) as u8,
+                rng.below(32) as u8,
+                f3,
+                rd(rng),
+                e::OP,
+            )
         }
         60..=79 => match rng.below(9) {
-            0 => e::i_type(rng.below(64) as i32, rng.below(32) as u8, 1, rd(rng), e::OP_IMM),
-            1 => e::i_type(rng.below(64) as i32, rng.below(32) as u8, 5, rd(rng), e::OP_IMM),
-            2 => (0b010000u32 << 26)
-                | ((rng.below(64) as u32) << 20)
-                | ((rng.below(32) as u32) << 15)
-                | (5 << 12)
-                | ((rd(rng) as u32) << 7)
-                | e::OP_IMM,
+            0 => e::i_type(
+                rng.below(64) as i32,
+                rng.below(32) as u8,
+                1,
+                rd(rng),
+                e::OP_IMM,
+            ),
+            1 => e::i_type(
+                rng.below(64) as i32,
+                rng.below(32) as u8,
+                5,
+                rd(rng),
+                e::OP_IMM,
+            ),
+            2 => {
+                (0b010000u32 << 26)
+                    | ((rng.below(64) as u32) << 20)
+                    | ((rng.below(32) as u32) << 15)
+                    | (5 << 12)
+                    | ((rd(rng) as u32) << 7)
+                    | e::OP_IMM
+            }
             _ => {
                 let f3 = [0u32, 2, 3, 4, 6, 7][rng.below(6) as usize];
                 let imm = rng.below(4096) as i32 - 2048;
@@ -268,15 +304,35 @@ fn gen_word(rng: &mut Rng, abs_idx: usize, risky: bool) -> u32 {
             }
         },
         80..=87 => match rng.below(4) {
-            0 => e::i_type(rng.below(4096) as i32 - 2048, rng.below(32) as u8, 0, rd(rng), e::OP_IMM_32),
-            1 => e::i_type(rng.below(32) as i32, rng.below(32) as u8, 1, rd(rng), e::OP_IMM_32),
-            2 => e::i_type(rng.below(32) as i32, rng.below(32) as u8, 5, rd(rng), e::OP_IMM_32),
-            _ => (0b0100000u32 << 25)
-                | ((rng.below(32) as u32) << 20)
-                | ((rng.below(32) as u32) << 15)
-                | (5 << 12)
-                | ((rd(rng) as u32) << 7)
-                | e::OP_IMM_32,
+            0 => e::i_type(
+                rng.below(4096) as i32 - 2048,
+                rng.below(32) as u8,
+                0,
+                rd(rng),
+                e::OP_IMM_32,
+            ),
+            1 => e::i_type(
+                rng.below(32) as i32,
+                rng.below(32) as u8,
+                1,
+                rd(rng),
+                e::OP_IMM_32,
+            ),
+            2 => e::i_type(
+                rng.below(32) as i32,
+                rng.below(32) as u8,
+                5,
+                rd(rng),
+                e::OP_IMM_32,
+            ),
+            _ => {
+                (0b0100000u32 << 25)
+                    | ((rng.below(32) as u32) << 20)
+                    | ((rng.below(32) as u32) << 15)
+                    | (5 << 12)
+                    | ((rd(rng) as u32) << 7)
+                    | e::OP_IMM_32
+            }
         },
         88..=91 => e::u_type(
             rng.below(0x10_0000) as u32,
@@ -292,7 +348,11 @@ fn gen_word(rng: &mut Rng, abs_idx: usize, risky: bool) -> u32 {
         98 if risky => {
             let back = rng.below(abs_idx as u64 + 1) as i32;
             let fwd = rng.below((TOTAL as u64) - abs_idx as u64) as i32;
-            let imm = if rng.below(2) == 0 { -4 * back } else { 4 * fwd };
+            let imm = if rng.below(2) == 0 {
+                -4 * back
+            } else {
+                4 * fwd
+            };
             if rng.below(2) == 0 {
                 let f3 = [0u32, 1, 4, 5, 6, 7][rng.below(6) as usize];
                 e::b_type(imm, rng.below(32) as u8, rng.below(32) as u8, f3, e::BRANCH)
@@ -303,7 +363,13 @@ fn gen_word(rng: &mut Rng, abs_idx: usize, risky: bool) -> u32 {
         99 if risky => match rng.below(4) {
             0 => e::ECALL,
             1 => e::EBREAK,
-            2 => e::i_type(rng.below(64) as i32 - 32, rng.below(32) as u8, 0, rng.below(32) as u8, e::JALR),
+            2 => e::i_type(
+                rng.below(64) as i32 - 32,
+                rng.below(32) as u8,
+                0,
+                rng.below(32) as u8,
+                e::JALR,
+            ),
             _ => 0x0000_0013,
         },
         _ => 0x0000_0013,
@@ -335,7 +401,10 @@ fn gen_program(rng: &mut Rng, risky: bool) -> Program {
     let words: Vec<u8> = w.iter().flat_map(|x| x.to_le_bytes()).collect();
     let elf = build_test_elf(
         0x1000,
-        &[(0x1000, PF_X | PF_R, words), (0x2000, PF_W | PF_R, vec![0u8; 64])],
+        &[
+            (0x1000, PF_X | PF_R, words),
+            (0x2000, PF_W | PF_R, vec![0u8; 64]),
+        ],
     );
     load(&elf).unwrap()
 }

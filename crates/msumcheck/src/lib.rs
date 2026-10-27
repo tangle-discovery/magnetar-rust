@@ -76,7 +76,6 @@ impl std::error::Error for SumcheckError {}
 /// and the verifier takes max_deg as a parameter.
 pub const MAX_PRODUCT_FACTORS: usize = 40;
 
-
 /// Prover state: products of factor tables (embedded to F256), bound round
 /// by round.
 #[derive(Debug)]
@@ -156,7 +155,10 @@ impl SumcheckBuilder {
     /// Native-F256 fallible constructor.
     pub fn try_new256(products: Vec<Vec<Vec<F256>>>) -> Result<Self, SumcheckError> {
         validate_shape(&products)?;
-        Ok(SumcheckBuilder { products, threads: 1 })
+        Ok(SumcheckBuilder {
+            products,
+            threads: 1,
+        })
     }
 
     /// Set the worker-thread count for `round_polynomial`/`bind`
@@ -295,12 +297,7 @@ fn bind_vec(t: &mut Vec<F256>, r: F256) {
 /// Bounds are `f(2i) + t*(f(2i) + f(2i+1))` — exactly `(1-t)*f(0-side) +
 /// t*f(1-side)` in characteristic 2, including t = 0 and t = 1.
 #[inline]
-fn accumulate_round_contribs(
-    products: &[Vec<Vec<F256>>],
-    i: usize,
-    tt: &[F256],
-    acc: &mut [F256],
-) {
+fn accumulate_round_contribs(products: &[Vec<Vec<F256>>], i: usize, tt: &[F256], acc: &mut [F256]) {
     let e = 2 * i;
     for prod in products {
         let d = prod.len();
@@ -694,7 +691,8 @@ impl R1csEqCheck {
             let mut a = Vec::with_capacity(half);
             let mut b = Vec::with_capacity(half);
             let mut c3 = Vec::with_capacity(half);
-            let f = |k0: K, k1: K| F256::from_k(k0).add(c.mul(F256::from_k(k0).add(F256::from_k(k1))));
+            let f =
+                |k0: K, k1: K| F256::from_k(k0).add(c.mul(F256::from_k(k0).add(F256::from_k(k1))));
             if self.threads <= 1 {
                 for i in 0..half {
                     a.push(f(self.az0[2 * i], self.az0[2 * i + 1]));
@@ -763,11 +761,7 @@ impl R1csEqCheck {
     /// Consume: terminal (vA, vB, vC) at the fully bound point.
     pub fn finish(self) -> [F256; 3] {
         assert_eq!(self.az.len() + self.az0.len(), 1);
-        [
-            self.factor_a(0),
-            self.factor_b(0),
-            self.factor_c(0),
-        ]
+        [self.factor_a(0), self.factor_b(0), self.factor_c(0)]
     }
 
     /// The evaluation pass: per chunk (of R1CS_EQ_PAIRS pairs) generate
@@ -811,9 +805,8 @@ impl R1csEqCheck {
             }
         };
 
-        let process_block =
-            |c0: usize, c1: usize| -> [F256; 4] {
-                let mut acc = [F256::ZERO; 4];
+        let process_block = |c0: usize, c1: usize| -> [F256; 4] {
+            let mut acc = [F256::ZERO; 4];
             for ci in c0..c1 {
                 let p0 = ci * R1CS_EQ_PAIRS;
                 let p1 = (p0 + R1CS_EQ_PAIRS).min(half);
@@ -889,9 +882,7 @@ impl R1csEqCheck {
         };
 
         let blocks: Vec<[F256; 4]> = if threads <= 1 {
-            (0..n_chunks)
-                .map(|ci| process_block(ci, ci + 1))
-                .collect()
+            (0..n_chunks).map(|ci| process_block(ci, ci + 1)).collect()
         } else {
             let cpt = n_chunks.div_ceil(threads);
             let mut b: Vec<[F256; 4]> = Vec::with_capacity(threads);
@@ -961,7 +952,6 @@ mod tests {
         }
     }
 
-
     /// The fused R1CS eq engine must produce BIT-IDENTICAL round
     /// polynomials, terminal values, and eq terminal to the generic
     /// SumcheckBuilder over products [[Az,Bz,eq],[Cz,eq]] on identical
@@ -985,10 +975,7 @@ mod tests {
                     bz.iter().map(|&k| F256::from_k(k)).collect(),
                     eqt.clone(),
                 ],
-                vec![
-                    cz.iter().map(|&k| F256::from_k(k)).collect(),
-                    eqt,
-                ],
+                vec![cz.iter().map(|&k| F256::from_k(k)).collect(), eqt],
             ])
             .with_threads(threads);
             let mut fus = R1csEqCheck::new_k(az, bz, cz, tau).with_threads(threads);
@@ -1064,13 +1051,22 @@ mod tests {
             let claimed = brute_total(&products);
             let b = SumcheckBuilder::new(products.clone());
             assert_eq!(b.num_rounds(), vars);
-            assert_eq!(b.max_degree(), products.iter().map(|p| p.len()).max().unwrap());
+            assert_eq!(
+                b.max_degree(),
+                products.iter().map(|p| p.len()).max().unwrap()
+            );
             assert_eq!(b.total(), claimed);
 
             let (rps, finals) = prove(products, &mut XorShift(0xFACE_0001), DOM).unwrap();
-            let challenges =
-                verify(claimed, &rps, b.max_degree(), rebuilt_final(&finals), &mut XorShift(0xFACE_0001), DOM)
-                    .expect("honest proof must verify");
+            let challenges = verify(
+                claimed,
+                &rps,
+                b.max_degree(),
+                rebuilt_final(&finals),
+                &mut XorShift(0xFACE_0001),
+                DOM,
+            )
+            .expect("honest proof must verify");
             assert_eq!(challenges.len(), vars);
 
             // Closing identity: each final claim is the multilinear
@@ -1099,11 +1095,19 @@ mod tests {
             let vars = 2 + (next() % 7) as usize; // 2..=8
             let products: Vec<Vec<Vec<F256>>> = vec![
                 vec![
-                    (0..(1usize << vars)).map(|_| rand_f256(&mut next)).collect(),
-                    (0..(1usize << vars)).map(|_| rand_f256(&mut next)).collect(),
-                    (0..(1usize << vars)).map(|_| rand_f256(&mut next)).collect(),
+                    (0..(1usize << vars))
+                        .map(|_| rand_f256(&mut next))
+                        .collect(),
+                    (0..(1usize << vars))
+                        .map(|_| rand_f256(&mut next))
+                        .collect(),
+                    (0..(1usize << vars))
+                        .map(|_| rand_f256(&mut next))
+                        .collect(),
                 ],
-                vec![(0..(1usize << vars)).map(|_| rand_f256(&mut next)).collect()],
+                vec![(0..(1usize << vars))
+                    .map(|_| rand_f256(&mut next))
+                    .collect()],
             ];
             let originals = products.clone();
             let mut b = SumcheckBuilder::new256(products);
@@ -1116,9 +1120,15 @@ mod tests {
                 b.bind(ts.challenge_field256(DOM));
             }
             let finals = b.finish();
-            let challenges =
-                verify(claimed, &rps, 3, rebuilt_final(&finals), &mut XorShift(0xF256_0001), DOM)
-                    .unwrap();
+            let challenges = verify(
+                claimed,
+                &rps,
+                3,
+                rebuilt_final(&finals),
+                &mut XorShift(0xF256_0001),
+                DOM,
+            )
+            .unwrap();
             // Closing identity: each final claim equals the F256 factor
             // table folded at the challenge point.
             for (j, prod) in originals.iter().enumerate() {
@@ -1144,7 +1154,10 @@ mod tests {
         let mut next = rng(0xBAD_C0DE_0002);
         let vars = 4;
         let products: Vec<Vec<Vec<K>>> = vec![
-            vec![rand_table(1 << vars, &mut next), rand_table(1 << vars, &mut next)],
+            vec![
+                rand_table(1 << vars, &mut next),
+                rand_table(1 << vars, &mut next),
+            ],
             vec![rand_table(1 << vars, &mut next)],
         ];
         let claimed = brute_total(&products);
@@ -1164,20 +1177,44 @@ mod tests {
         }
 
         // Wrong claimed sum.
-        assert!(verify(claimed.add(F256::ONE), &rps, max_deg, fin, &mut XorShift(0x51EE_0002), DOM).is_err());
+        assert!(verify(
+            claimed.add(F256::ONE),
+            &rps,
+            max_deg,
+            fin,
+            &mut XorShift(0x51EE_0002),
+            DOM
+        )
+        .is_err());
 
         // Over-long round polynomial.
         let mut long = rps.clone();
         let last = long.last_mut().unwrap();
         last.push(F256::from_k(K(42)));
         assert_eq!(
-            verify(claimed, &long, max_deg, fin, &mut XorShift(0x51EE_0002), DOM).unwrap_err(),
+            verify(
+                claimed,
+                &long,
+                max_deg,
+                fin,
+                &mut XorShift(0x51EE_0002),
+                DOM
+            )
+            .unwrap_err(),
             SumcheckError::DegreeTooHigh
         );
 
         // Wrong rebuilt final.
         assert_eq!(
-            verify(claimed, &rps, max_deg, fin.add(F256::ONE), &mut XorShift(0x51EE_0002), DOM).unwrap_err(),
+            verify(
+                claimed,
+                &rps,
+                max_deg,
+                fin.add(F256::ONE),
+                &mut XorShift(0x51EE_0002),
+                DOM
+            )
+            .unwrap_err(),
             SumcheckError::FinalMismatch
         );
     }
@@ -1192,9 +1229,15 @@ mod tests {
         let claimed = brute_total(&products);
         let (rps, finals) = prove(products.clone(), &mut XorShift(0x0F1E_0003), DOM).unwrap();
         assert_eq!(rps[0].len(), 6); // c_0..c_5
-        let challenges =
-            verify(claimed, &rps, 5, rebuilt_final(&finals), &mut XorShift(0x0F1E_0003), DOM)
-                .unwrap();
+        let challenges = verify(
+            claimed,
+            &rps,
+            5,
+            rebuilt_final(&finals),
+            &mut XorShift(0x0F1E_0003),
+            DOM,
+        )
+        .unwrap();
         for (i, f) in products[0].iter().enumerate() {
             assert_eq!(mle_eval256(f, &challenges), finals[0][i]);
         }
@@ -1225,8 +1268,15 @@ mod tests {
         assert_eq!(b.total(), brute);
 
         let (rps, finals) = prove(products, &mut XorShift(0xE0E0_0004), DOM).unwrap();
-        verify(brute, &rps, 4, rebuilt_final(&finals), &mut XorShift(0xE0E0_0004), DOM)
-            .expect("eq-form proof must verify");
+        verify(
+            brute,
+            &rps,
+            4,
+            rebuilt_final(&finals),
+            &mut XorShift(0xE0E0_0004),
+            DOM,
+        )
+        .expect("eq-form proof must verify");
     }
 
     /// Test 6 (builder side): bind layout sanity — r = 0 keeps even-index
@@ -1243,7 +1293,9 @@ mod tests {
             assert_eq!(f.len(), 32);
             assert_eq!(
                 *f,
-                (0..32).map(|i| F256::from_k(tables[k][2 * i])).collect::<Vec<_>>()
+                (0..32)
+                    .map(|i| F256::from_k(tables[k][2 * i]))
+                    .collect::<Vec<_>>()
             );
         }
         let mut b = SumcheckBuilder::new(vec![tables.clone()]);
@@ -1252,7 +1304,9 @@ mod tests {
             let f = &t[0];
             assert_eq!(
                 *f,
-                (0..32).map(|i| F256::from_k(tables[k][2 * i + 1])).collect::<Vec<_>>()
+                (0..32)
+                    .map(|i| F256::from_k(tables[k][2 * i + 1]))
+                    .collect::<Vec<_>>()
             );
         }
 
@@ -1311,8 +1365,15 @@ mod tests {
         assert_eq!(ser(&rps_st), ser(&rps_mt));
         assert_eq!(ser(&finals_st), ser(&finals_mt));
         // And it verifies.
-        verify(claimed, &rps_mt, 3, rebuilt_final(&finals_mt), &mut XorShift(0x9001_0006), DOM)
-            .unwrap();
+        verify(
+            claimed,
+            &rps_mt,
+            3,
+            rebuilt_final(&finals_mt),
+            &mut XorShift(0x9001_0006),
+            DOM,
+        )
+        .unwrap();
     }
 
     #[test]

@@ -16,11 +16,7 @@ mod bits {
     pub(crate) mod signum_generic;
     #[cfg(target_os = "linux")]
     pub(crate) use super::sysdeps::unix::linux::bits::{
-        sigaction,
-        signum_arch,
-        socket,
-        statvfs,
-        types,
+        sigaction, signum_arch, socket, statvfs, types,
     };
 }
 

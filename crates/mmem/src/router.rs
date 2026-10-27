@@ -74,14 +74,32 @@ pub fn rsh_support() -> Vec<(usize, usize)> {
         let hhi = m;
         // sll: o = u + m (u = o - m when o >= m); o < m <- zero source
         for o in 0..64usize {
-            let idx_sll = o | ((ShiftKind::Sll as usize) << 6) | (hhi << 8)
-                | (if o >= m { (o - m) << 14 } else { ZERO_SOURCE << 14 });
+            let idx_sll = o
+                | ((ShiftKind::Sll as usize) << 6)
+                | (hhi << 8)
+                | (if o >= m {
+                    (o - m) << 14
+                } else {
+                    ZERO_SOURCE << 14
+                });
             v.push((idx_sll, 1));
-            let idx_srl = o | ((ShiftKind::Srl as usize) << 6) | (hhi << 8)
-                | (if o + m < 64 { (o + m) << 14 } else { ZERO_SOURCE << 14 });
+            let idx_srl = o
+                | ((ShiftKind::Srl as usize) << 6)
+                | (hhi << 8)
+                | (if o + m < 64 {
+                    (o + m) << 14
+                } else {
+                    ZERO_SOURCE << 14
+                });
             v.push((idx_srl, 1));
-            let idx_sra = o | ((ShiftKind::Sra as usize) << 6) | (hhi << 8)
-                | (if o + m < 64 { (o + m) << 14 } else { SIGN_SOURCE << 14 });
+            let idx_sra = o
+                | ((ShiftKind::Sra as usize) << 6)
+                | (hhi << 8)
+                | (if o + m < 64 {
+                    (o + m) << 14
+                } else {
+                    SIGN_SOURCE << 14
+                });
             v.push((idx_sra, 1));
         }
     }
@@ -130,10 +148,7 @@ pub struct ShiftRouterWitness {
 
 /// Build the X table (65 sources padded to 128 entries per cycle, LSB-first:
 /// entry (u, j) at index u | j<<7) and the one-hot Qlo/Qhi tables.
-pub fn shift_tables(
-    w: &ShiftRouterWitness,
-    n: usize,
-) -> (Vec<K>, Vec<K>, Vec<K>, Vec<K>) {
+pub fn shift_tables(w: &ShiftRouterWitness, n: usize) -> (Vec<K>, Vec<K>, Vec<K>, Vec<K>) {
     let cycles = 1usize << n;
     assert_eq!(w.src.len(), cycles);
     assert_eq!(w.routing.len(), cycles);
@@ -188,8 +203,14 @@ pub fn prove_shifts(
         claim,
         products: vec![Product {
             factors: vec![
-                Factor::Eq { tau: r_o.to_vec(), first_var: 0 },
-                Factor::Eq { tau: r_j.to_vec(), first_var: js },
+                Factor::Eq {
+                    tau: r_o.to_vec(),
+                    first_var: 0,
+                },
+                Factor::Eq {
+                    tau: r_j.to_vec(),
+                    first_var: js,
+                },
                 Factor::Table(TableFactor {
                     id: 0, // X
                     vars: (14..14 + SH_U).chain(js..js + n).collect(),
@@ -205,7 +226,12 @@ pub fn prove_shifts(
                     vars: (8..8 + SH_HHI).chain(js..js + n).collect(),
                     vals: qhi,
                 }),
-                Factor::Table(TableFactor::span(3, 0, SH_O + SH_HLO + SH_HHI + SH_U, rsh_table().to_vec())),
+                Factor::Table(TableFactor::span(
+                    3,
+                    0,
+                    SH_O + SH_HLO + SH_HHI + SH_U,
+                    rsh_table().to_vec(),
+                )),
             ],
         }],
     };
@@ -229,8 +255,14 @@ pub fn verify_shifts(
         claim,
         products: vec![Product {
             factors: vec![
-                Factor::Eq { tau: r_o.to_vec(), first_var: 0 },
-                Factor::Eq { tau: r_j.to_vec(), first_var: js },
+                Factor::Eq {
+                    tau: r_o.to_vec(),
+                    first_var: 0,
+                },
+                Factor::Eq {
+                    tau: r_j.to_vec(),
+                    first_var: js,
+                },
                 Factor::Table(TableFactor {
                     id: 0,
                     vars: (14..14 + SH_U).chain(js..js + n).collect(),
@@ -247,7 +279,12 @@ pub fn verify_shifts(
                     vals: vec![0u128; 1 << (SH_HHI + n)],
                 }),
                 // Rsh is PUBLIC: the verifier supplies its value at ρ* itself.
-                Factor::Table(TableFactor::span(3, 0, SH_O + SH_HLO + SH_HHI + SH_U, rsh.clone())),
+                Factor::Table(TableFactor::span(
+                    3,
+                    0,
+                    SH_O + SH_HLO + SH_HHI + SH_U,
+                    rsh.clone(),
+                )),
             ],
         }],
     };
@@ -404,10 +441,7 @@ pub fn store_inc(w: &StoreRouterWitness, j: usize) -> u64 {
     w.old[j] ^ new
 }
 
-pub fn store_tables(
-    w: &StoreRouterWitness,
-    n: usize,
-) -> (Vec<K>, Vec<K>) {
+pub fn store_tables(w: &StoreRouterWitness, n: usize) -> (Vec<K>, Vec<K>) {
     let cycles = 1usize << n;
     let mut x = vec![0u128; 1 << (ST_U + n)];
     let mut q = vec![0u128; 1 << (ST_H + n)];
@@ -477,7 +511,10 @@ pub fn prove_stores(
     }
     let claim = eval_mle(&inc, &r_j);
     let mut fs: Vec<Factor> = vec![
-        Factor::Eq { tau: r_j.to_vec(), first_var: js },
+        Factor::Eq {
+            tau: r_j.to_vec(),
+            first_var: js,
+        },
         Factor::Table(TableFactor {
             id: 0,
             vars: (ST_H..ST_H + ST_U).chain(js..js + n).collect(),
@@ -535,7 +572,10 @@ pub fn verify_stores(
 ) -> Result<(), &'static str> {
     let js = ST_H + ST_U + ST_A;
     let mut fs: Vec<Factor> = vec![
-        Factor::Eq { tau: r_j.to_vec(), first_var: js },
+        Factor::Eq {
+            tau: r_j.to_vec(),
+            first_var: js,
+        },
         Factor::Table(TableFactor {
             id: 0,
             vars: (ST_H..ST_H + ST_U).chain(js..js + n).collect(),
@@ -645,7 +685,9 @@ mod tests {
         let mut s = seed;
         (0..len)
             .map(|_| {
-                s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                s = s
+                    .wrapping_mul(6364136223846793005)
+                    .wrapping_add(1442695040888963407);
                 s
             })
             .collect()
@@ -658,7 +700,12 @@ mod tests {
         for _ in 0..20 {
             s = s.wrapping_mul(6364136223846793005).wrapping_add(7);
             let src = s;
-            for kind in [ShiftKind::None, ShiftKind::Sll, ShiftKind::Srl, ShiftKind::Sra] {
+            for kind in [
+                ShiftKind::None,
+                ShiftKind::Sll,
+                ShiftKind::Srl,
+                ShiftKind::Sra,
+            ] {
                 for m in [0usize, 1, 5, 31, 63] {
                     let want = apply_shift(kind, m, src);
                     let mut got: u64 = 0;
@@ -746,7 +793,15 @@ mod tests {
             .expect("shifts verifies");
         check_shift_claims(&wit, n, &proof).expect("shift claims ok");
         // tamper: wrong claim
-        assert!(verify_shifts(&r_o, &r_j, n, add(claim, 1), &proof, &mut RngSource::new(21)).is_err());
+        assert!(verify_shifts(
+            &r_o,
+            &r_j,
+            n,
+            add(claim, 1),
+            &proof,
+            &mut RngSource::new(21)
+        )
+        .is_err());
         // tamper: flip a source bit in a cycle whose routing USES it (a None
         // cycle's sources do not affect Y — flipping there is invisible to the
         // router by design; the committed X table is checked by the PCS).
@@ -760,7 +815,10 @@ mod tests {
             ShiftKind::Sll => 63 - muse.min(63), // maps to output 63
             _ => 63,                             // srl/sra: u=63 maps to 63-m
         };
-        let mut bad = ShiftRouterWitness { src: wit.src.clone(), routing: wit.routing.clone() };
+        let mut bad = ShiftRouterWitness {
+            src: wit.src.clone(),
+            routing: wit.routing.clone(),
+        };
         bad.src[juse] ^= 1 << bit;
         let (proof_bad, y_bad) = prove_shifts(&bad, &r_o, &r_j, n, &mut RngSource::new(22));
         let mut ytb = vec![0u128; 1 << (SH_O + n)];
@@ -795,7 +853,12 @@ mod tests {
                 [(s & 1) as u8, ((s >> 1) & 1) as u8, ((s >> 2) & 1) as u8]
             })
             .collect();
-        let wit = StoreRouterWitness { old, src, width, lowbits };
+        let wit = StoreRouterWitness {
+            old,
+            src,
+            width,
+            lowbits,
+        };
         let mut prior = RngSource::new(6);
         let r_o: Vec<K> = (0..64).map(|_| prior.challenge_field()).collect();
         let r_j: Vec<K> = (0..n).map(|_| prior.challenge_field()).collect();
@@ -828,7 +891,15 @@ mod tests {
             assert_eq!(cl.value, expected);
         }
         // tamper: wrong claim
-        assert!(verify_stores(&r_o, &r_j, n, add(claim, 1), &proof, &mut RngSource::new(31)).is_err());
+        assert!(verify_stores(
+            &r_o,
+            &r_j,
+            n,
+            add(claim, 1),
+            &proof,
+            &mut RngSource::new(31)
+        )
+        .is_err());
         // tamper: a flipped lowbit in the witness — the eq-binding selects the
         // wrong routing, so the honest claim no longer verifies
         let mut lied = StoreRouterWitness {
@@ -850,10 +921,7 @@ mod tests {
                 col[j] = wit.lowbits[j][t] as u128;
             }
             let lb_val = eval_mle(&col, &proof_lie.rho_star[js..]);
-            let expected = add(
-                add(1, proof_lie.rho_star[ST_H + ST_U + t]),
-                lb_val,
-            );
+            let expected = add(add(1, proof_lie.rho_star[ST_H + ST_U + t]), lb_val);
             let cl = proof_lie.sc.claims.iter().find(|c| c.id == 3 + t).unwrap();
             if cl.value != expected {
                 low_ok = false;
@@ -894,10 +962,7 @@ mod closed_form_tests {
                     }
                     let mut e = crate::dep::mle::eq(
                         &r_h,
-                        &[
-                            K::from(((h >> 0) & 1) as u8),
-                            K::from(((h >> 1) & 1) as u8),
-                        ],
+                        &[K::from(((h >> 0) & 1) as u8), K::from(((h >> 1) & 1) as u8)],
                     );
                     e = mul(
                         e,

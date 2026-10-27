@@ -37,12 +37,12 @@ pub mod bench;
 pub mod commit;
 pub mod commitbench;
 pub mod evalarg;
-pub mod mosaic;
-pub mod params;
-pub mod prof;
 #[cfg(test)]
 mod lagbench;
+pub mod mosaic;
+pub mod params;
 pub mod preprocess;
+pub mod prof;
 pub mod ringswitch;
 pub mod rs;
 pub mod tower;

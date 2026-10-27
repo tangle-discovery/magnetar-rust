@@ -21,11 +21,12 @@ fn main() {
         std::process::exit(2);
     }
     let bytes = std::fs::read(&args[1]).expect("read elf");
-    let logs: Vec<u32> = args[2..]
-        .iter()
-        .map(|s| s.parse().expect("log2"))
-        .collect();
-    let logs = if logs.is_empty() { vec![12, 13, 14, 15, 16] } else { logs };
+    let logs: Vec<u32> = args[2..].iter().map(|s| s.parse().expect("log2")).collect();
+    let logs = if logs.is_empty() {
+        vec![12, 13, 14, 15, 16]
+    } else {
+        logs
+    };
     let input = [0u8; 32];
     let prog = mvm::elf::load(&bytes).expect("load elf");
     let exp = mvm::virt::expand(&prog).expect("expand");
@@ -64,16 +65,23 @@ fn main() {
             Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
             _ => Vec::new(),
         };
-        let tt = match mprove::memstages::build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t) {
+        let tt = match mprove::memstages::build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)
+        {
             Ok(t) => t,
             Err(e) => {
                 println!("tape\t{}\t{}\tERR\t{}", args[1], log, e);
                 continue;
             }
         };
-        let mut tape_tab = msumcheck::BitTab::zeroed((1usize << tape_alloc) * (1usize << sys.log_t));
+        let mut tape_tab =
+            msumcheck::BitTab::zeroed((1usize << tape_alloc) * (1usize << sys.log_t));
         for i in 0..tape_tab.bits {
-            if sys.w_rows.bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))) & 1 == 1 {
+            if sys
+                .w_rows
+                .bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1)))
+                & 1
+                == 1
+            {
                 tape_tab.set_bit(i);
             }
         }
@@ -128,10 +136,33 @@ fn main() {
         .expect("prove_shout");
         let t4 = Instant::now();
         let t = 1u64 << sys.log_t;
-        println!("build_vs\t{}\t{}\t{}\t{}", args[1], log, (t1 - t0).as_millis(), t);
-        println!("prove_vs\t{}\t{}\t{}\t{}", args[1], log, (t2 - t1).as_millis(), t);
-        println!("prove_tape\t{}\t{}\t{}\t{}", args[1], log, (t3 - t2).as_millis(), t);
-        println!("prove_shout\t{}\t{}\t{}\t{}", args[1], log, (t4 - t3).as_millis(), t);
+        println!(
+            "build_vs\t{}\t{}\t{}\t{}",
+            args[1],
+            log,
+            (t1 - t0).as_millis(),
+            t
+        );
+        println!(
+            "prove_vs\t{}\t{}\t{}\t{}",
+            args[1],
+            log,
+            (t2 - t1).as_millis(),
+            t
+        );
+        println!(
+            "prove_tape\t{}\t{}\t{}\t{}",
+            args[1],
+            log,
+            (t3 - t2).as_millis(),
+            t
+        );
+        println!(
+            "prove_shout\t{}\t{}\t{}\t{}",
+            args[1],
+            log,
+            (t4 - t3).as_millis(),
+            t
+        );
     }
 }
-

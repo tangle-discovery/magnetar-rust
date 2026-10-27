@@ -1,6 +1,6 @@
 //! Support for CPU feature autodetection with a portable pure Rust fallback.
 
-use crate::{Block, Key, ParBlocks, Tag, field_element::FieldElement};
+use crate::{field_element::FieldElement, Block, Key, ParBlocks, Tag};
 
 #[cfg_attr(target_arch = "aarch64", path = "intrinsics/armv8.rs")]
 #[cfg_attr(

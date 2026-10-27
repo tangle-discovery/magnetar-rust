@@ -206,25 +206,62 @@ pub fn decode(w: u32) -> Result<Inst, String> {
     let f3 = funct3(w);
     let f7 = funct7(w);
     Ok(match op {
-        0x37 => Inst::Lui { rd: rd(w), imm: imm_u(w) },
-        0x17 => Inst::AuiPc { rd: rd(w), imm: imm_u(w) },
-        0x6f => Inst::Jal { rd: rd(w), imm: imm_j(w) },
+        0x37 => Inst::Lui {
+            rd: rd(w),
+            imm: imm_u(w),
+        },
+        0x17 => Inst::AuiPc {
+            rd: rd(w),
+            imm: imm_u(w),
+        },
+        0x6f => Inst::Jal {
+            rd: rd(w),
+            imm: imm_j(w),
+        },
         0x67 => {
             if f3 != 0 {
                 return Err(bad(w, "JALR funct3 != 0"));
             }
-            Inst::Jalr { rd: rd(w), rs1: rs1(w), imm: imm_i(w) }
+            Inst::Jalr {
+                rd: rd(w),
+                rs1: rs1(w),
+                imm: imm_i(w),
+            }
         }
         0x63 => {
             let imm = imm_b(w);
             let (r1, r2) = (rs1(w), rs2(w));
             match f3 {
-                0 => Inst::Beq { rs1: r1, rs2: r2, imm },
-                1 => Inst::Bne { rs1: r1, rs2: r2, imm },
-                4 => Inst::Blt { rs1: r1, rs2: r2, imm },
-                5 => Inst::Bge { rs1: r1, rs2: r2, imm },
-                6 => Inst::Bltu { rs1: r1, rs2: r2, imm },
-                7 => Inst::Bgeu { rs1: r1, rs2: r2, imm },
+                0 => Inst::Beq {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
+                1 => Inst::Bne {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
+                4 => Inst::Blt {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
+                5 => Inst::Bge {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
+                6 => Inst::Bltu {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
+                7 => Inst::Bgeu {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
                 _ => return Err(bad(w, "branch funct3 010/011 reserved")),
             }
         }
@@ -232,13 +269,41 @@ pub fn decode(w: u32) -> Result<Inst, String> {
             let (d, r1) = (rd(w), rs1(w));
             let imm = imm_i(w);
             match f3 {
-                0 => Inst::Lb { rd: d, rs1: r1, imm },
-                1 => Inst::Lh { rd: d, rs1: r1, imm },
-                2 => Inst::Lw { rd: d, rs1: r1, imm },
-                3 => Inst::Ld { rd: d, rs1: r1, imm },
-                4 => Inst::Lbu { rd: d, rs1: r1, imm },
-                5 => Inst::Lhu { rd: d, rs1: r1, imm },
-                6 => Inst::Lwu { rd: d, rs1: r1, imm },
+                0 => Inst::Lb {
+                    rd: d,
+                    rs1: r1,
+                    imm,
+                },
+                1 => Inst::Lh {
+                    rd: d,
+                    rs1: r1,
+                    imm,
+                },
+                2 => Inst::Lw {
+                    rd: d,
+                    rs1: r1,
+                    imm,
+                },
+                3 => Inst::Ld {
+                    rd: d,
+                    rs1: r1,
+                    imm,
+                },
+                4 => Inst::Lbu {
+                    rd: d,
+                    rs1: r1,
+                    imm,
+                },
+                5 => Inst::Lhu {
+                    rd: d,
+                    rs1: r1,
+                    imm,
+                },
+                6 => Inst::Lwu {
+                    rd: d,
+                    rs1: r1,
+                    imm,
+                },
                 _ => return Err(bad(w, "load funct3 111 reserved")),
             }
         }
@@ -246,31 +311,83 @@ pub fn decode(w: u32) -> Result<Inst, String> {
             let (r1, r2) = (rs1(w), rs2(w));
             let imm = imm_s(w);
             match f3 {
-                0 => Inst::Sb { rs1: r1, rs2: r2, imm },
-                1 => Inst::Sh { rs1: r1, rs2: r2, imm },
-                2 => Inst::Sw { rs1: r1, rs2: r2, imm },
-                3 => Inst::Sd { rs1: r1, rs2: r2, imm },
+                0 => Inst::Sb {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
+                1 => Inst::Sh {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
+                2 => Inst::Sw {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
+                3 => Inst::Sd {
+                    rs1: r1,
+                    rs2: r2,
+                    imm,
+                },
                 _ => return Err(bad(w, "store funct3 >= 100 reserved")),
             }
         }
         0x13 => {
             let (d, r1) = (rd(w), rs1(w));
             match f3 {
-                0 => Inst::Addi { rd: d, rs1: r1, imm: imm_i32(w) },
-                2 => Inst::Slti { rd: d, rs1: r1, imm: imm_i32(w) },
-                3 => Inst::Sltiu { rd: d, rs1: r1, imm: imm_i32(w) },
-                4 => Inst::Xori { rd: d, rs1: r1, imm: imm_i32(w) },
-                6 => Inst::Ori { rd: d, rs1: r1, imm: imm_i32(w) },
-                7 => Inst::Andi { rd: d, rs1: r1, imm: imm_i32(w) },
+                0 => Inst::Addi {
+                    rd: d,
+                    rs1: r1,
+                    imm: imm_i32(w),
+                },
+                2 => Inst::Slti {
+                    rd: d,
+                    rs1: r1,
+                    imm: imm_i32(w),
+                },
+                3 => Inst::Sltiu {
+                    rd: d,
+                    rs1: r1,
+                    imm: imm_i32(w),
+                },
+                4 => Inst::Xori {
+                    rd: d,
+                    rs1: r1,
+                    imm: imm_i32(w),
+                },
+                6 => Inst::Ori {
+                    rd: d,
+                    rs1: r1,
+                    imm: imm_i32(w),
+                },
+                7 => Inst::Andi {
+                    rd: d,
+                    rs1: r1,
+                    imm: imm_i32(w),
+                },
                 1 => {
                     if funct6(w) != 0 {
                         return Err(bad(w, "SLLI funct6 != 0 (or non-RV64 shamt)"));
                     }
-                    Inst::Slli { rd: d, rs1: r1, shamt: shamt6(w) }
+                    Inst::Slli {
+                        rd: d,
+                        rs1: r1,
+                        shamt: shamt6(w),
+                    }
                 }
                 5 => match funct6(w) {
-                    0 => Inst::Srli { rd: d, rs1: r1, shamt: shamt6(w) },
-                    0b010000 => Inst::Srai { rd: d, rs1: r1, shamt: shamt6(w) },
+                    0 => Inst::Srli {
+                        rd: d,
+                        rs1: r1,
+                        shamt: shamt6(w),
+                    },
+                    0b010000 => Inst::Srai {
+                        rd: d,
+                        rs1: r1,
+                        shamt: shamt6(w),
+                    },
                     _ => return Err(bad(w, "SRLI/SRAI funct6 reserved")),
                 },
                 _ => unreachable!(),
@@ -279,35 +396,94 @@ pub fn decode(w: u32) -> Result<Inst, String> {
         0x33 => {
             let (d, r1, r2) = (rd(w), rs1(w), rs2(w));
             if f7 != 0 && f7 != 0b0100000 {
-                return Err(bad(w, "OP funct7 not in base set (M-extension is rejected)"));
+                return Err(bad(
+                    w,
+                    "OP funct7 not in base set (M-extension is rejected)",
+                ));
             }
             match (f3, f7) {
-                (0, 0) => Inst::Add { rd: d, rs1: r1, rs2: r2 },
-                (0, 0b0100000) => Inst::Sub { rd: d, rs1: r1, rs2: r2 },
-                (1, 0) => Inst::Sll { rd: d, rs1: r1, rs2: r2 },
-                (2, 0) => Inst::Slt { rd: d, rs1: r1, rs2: r2 },
-                (3, 0) => Inst::Sltu { rd: d, rs1: r1, rs2: r2 },
-                (4, 0) => Inst::Xor { rd: d, rs1: r1, rs2: r2 },
-                (5, 0) => Inst::Srl { rd: d, rs1: r1, rs2: r2 },
-                (5, 0b0100000) => Inst::Sra { rd: d, rs1: r1, rs2: r2 },
-                (6, 0) => Inst::Or { rd: d, rs1: r1, rs2: r2 },
-                (7, 0) => Inst::And { rd: d, rs1: r1, rs2: r2 },
+                (0, 0) => Inst::Add {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (0, 0b0100000) => Inst::Sub {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (1, 0) => Inst::Sll {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (2, 0) => Inst::Slt {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (3, 0) => Inst::Sltu {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (4, 0) => Inst::Xor {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (5, 0) => Inst::Srl {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (5, 0b0100000) => Inst::Sra {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (6, 0) => Inst::Or {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (7, 0) => Inst::And {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
                 _ => return Err(bad(w, "OP SUB/SRA funct7 only valid for ADD/SRL positions")),
             }
         }
         0x1b => {
             let (d, r1) = (rd(w), rs1(w));
             match f3 {
-                0 => Inst::Addiw { rd: d, rs1: r1, imm: imm_i32(w) },
+                0 => Inst::Addiw {
+                    rd: d,
+                    rs1: r1,
+                    imm: imm_i32(w),
+                },
                 1 => {
                     if f7 != 0 {
                         return Err(bad(w, "SLLIW imm[11:5] != 0 (shamt bit 6 set)"));
                     }
-                    Inst::Slliw { rd: d, rs1: r1, imm: imm_i32(w) }
+                    Inst::Slliw {
+                        rd: d,
+                        rs1: r1,
+                        imm: imm_i32(w),
+                    }
                 }
                 5 => match f7 {
-                    0 => Inst::Srliw { rd: d, rs1: r1, imm: imm_i32(w) },
-                    0b0100000 => Inst::Sraiw { rd: d, rs1: r1, imm: imm_i32(w) },
+                    0 => Inst::Srliw {
+                        rd: d,
+                        rs1: r1,
+                        imm: imm_i32(w),
+                    },
+                    0b0100000 => Inst::Sraiw {
+                        rd: d,
+                        rs1: r1,
+                        imm: imm_i32(w),
+                    },
                     _ => return Err(bad(w, "SRLIW/SRAIW imm[11:5] reserved (shamt bit 6 set)")),
                 },
                 _ => return Err(bad(w, "OP-IMM-32 funct3 not in base set")),
@@ -316,20 +492,46 @@ pub fn decode(w: u32) -> Result<Inst, String> {
         0x3b => {
             let (d, r1, r2) = (rd(w), rs1(w), rs2(w));
             if f7 != 0 && f7 != 0b0100000 {
-                return Err(bad(w, "OP-32 funct7 not in base set (M-extension W ops rejected)"));
+                return Err(bad(
+                    w,
+                    "OP-32 funct7 not in base set (M-extension W ops rejected)",
+                ));
             }
             match (f3, f7) {
-                (0, 0) => Inst::Addw { rd: d, rs1: r1, rs2: r2 },
-                (0, 0b0100000) => Inst::Subw { rd: d, rs1: r1, rs2: r2 },
-                (1, 0) => Inst::Sllw { rd: d, rs1: r1, rs2: r2 },
-                (5, 0) => Inst::Srlw { rd: d, rs1: r1, rs2: r2 },
-                (5, 0b0100000) => Inst::Sraw { rd: d, rs1: r1, rs2: r2 },
+                (0, 0) => Inst::Addw {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (0, 0b0100000) => Inst::Subw {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (1, 0) => Inst::Sllw {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (5, 0) => Inst::Srlw {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
+                (5, 0b0100000) => Inst::Sraw {
+                    rd: d,
+                    rs1: r1,
+                    rs2: r2,
+                },
                 _ => return Err(bad(w, "OP-32 SUBW/SRAW funct7 positions only")),
             }
         }
         0x0f => {
             if f3 != 0 {
-                return Err(bad(w, "opcode 0x0F funct3 != 0 (FENCE.I/Zifencei rejected)"));
+                return Err(bad(
+                    w,
+                    "opcode 0x0F funct3 != 0 (FENCE.I/Zifencei rejected)",
+                ));
             }
             Inst::Fence
         }
@@ -356,8 +558,7 @@ mod tests {
     use super::*;
 
     fn enc_r(f7: u32, r2: u8, r1: u8, f3: u32, d: u8, op: u32) -> u32 {
-        (f7 << 25) | ((r2 as u32) << 20) | ((r1 as u32) << 15) | (f3 << 12)
-            | ((d as u32) << 7) | op
+        (f7 << 25) | ((r2 as u32) << 20) | ((r1 as u32) << 15) | (f3 << 12) | ((d as u32) << 7) | op
     }
     fn enc_i(imm: i32, r1: u8, f3: u32, d: u8, op: u32) -> u32 {
         (((imm as u32) & 0xfff) << 20) | ((r1 as u32) << 15) | (f3 << 12) | ((d as u32) << 7) | op
@@ -368,7 +569,10 @@ mod tests {
         // lui x1, 0x80000 => imm = 0xffffffff80000000
         assert_eq!(
             decode((0x80000u32 << 12) | (1 << 7) | 0x37),
-            Ok(Inst::Lui { rd: 1, imm: 0xffff_ffff_8000_0000u64 as i64 })
+            Ok(Inst::Lui {
+                rd: 1,
+                imm: 0xffff_ffff_8000_0000u64 as i64
+            })
         );
         assert_eq!(
             decode((0xfffffu32 << 12) | (1 << 7) | 0x37),
@@ -377,11 +581,29 @@ mod tests {
         // addi x1, x0, -1
         assert_eq!(
             decode(enc_i(-1, 0, 0, 1, 0x13)),
-            Ok(Inst::Addi { rd: 1, rs1: 0, imm: -1 })
+            Ok(Inst::Addi {
+                rd: 1,
+                rs1: 0,
+                imm: -1
+            })
         );
         // addi x1, x0, 2047 / -2048
-        assert_eq!(decode(enc_i(2047, 0, 0, 1, 0x13)).unwrap(), Inst::Addi { rd: 1, rs1: 0, imm: 2047 });
-        assert_eq!(decode(enc_i(-2048, 0, 0, 1, 0x13)).unwrap(), Inst::Addi { rd: 1, rs1: 0, imm: -2048 });
+        assert_eq!(
+            decode(enc_i(2047, 0, 0, 1, 0x13)).unwrap(),
+            Inst::Addi {
+                rd: 1,
+                rs1: 0,
+                imm: 2047
+            }
+        );
+        assert_eq!(
+            decode(enc_i(-2048, 0, 0, 1, 0x13)).unwrap(),
+            Inst::Addi {
+                rd: 1,
+                rs1: 0,
+                imm: -2048
+            }
+        );
         // jal x0, -4: 21-bit imm 0x1ffffc => imm[20]=1, imm[19:12]=0xff,
         // imm[11]=1, imm[10:1]=0x3fe
         let jal_m4: u32 = (0b1 << 31) | (0x3fe << 21) | (1 << 20) | (0xff << 12) | (0 << 7) | 0x6f;
@@ -390,16 +612,31 @@ mod tests {
             other => panic!("{other:?}"),
         }
         // branch imm -4: imm[12]=1,imm[11]=1,imm[10:5]=111111,imm[4:1]=10
-        let beq_m4: u32 = (0b1 << 31) | (0b111111 << 25) | (0 << 20) | (0 << 15)
-            | (0 << 12) | (0b1110 << 8) | (1 << 7) | 0x63;
+        let beq_m4: u32 = (0b1 << 31)
+            | (0b111111 << 25)
+            | (0 << 20)
+            | (0 << 15)
+            | (0 << 12)
+            | (0b1110 << 8)
+            | (1 << 7)
+            | 0x63;
         match decode(beq_m4).unwrap() {
-            Inst::Beq { rs1: 0, rs2: 0, imm } => assert_eq!(imm, -4),
+            Inst::Beq {
+                rs1: 0,
+                rs2: 0,
+                imm,
+            } => assert_eq!(imm, -4),
             other => panic!("{other:?}"),
         }
         // store imm -4: imm[11:5]=1111111, imm[4:0]=11100
-        let sw_m4: u32 = (0b1111111 << 25) | (0 << 20) | (0 << 15) | (2 << 12) | (0b11100 << 7) | 0x23;
+        let sw_m4: u32 =
+            (0b1111111 << 25) | (0 << 20) | (0 << 15) | (2 << 12) | (0b11100 << 7) | 0x23;
         match decode(sw_m4).unwrap() {
-            Inst::Sw { rs1: 0, rs2: 0, imm } => assert_eq!(imm, -4),
+            Inst::Sw {
+                rs1: 0,
+                rs2: 0,
+                imm,
+            } => assert_eq!(imm, -4),
             other => panic!("{other:?}"),
         }
     }
@@ -408,15 +645,36 @@ mod tests {
     fn shifts_take_full_shamt() {
         // slli x1, x2, 63 => funct6=0, shamt=63
         let slli63 = (0u32 << 26) | (63 << 20) | (2 << 15) | (1 << 12) | (1 << 7) | 0x13;
-        assert_eq!(decode(slli63).unwrap(), Inst::Slli { rd: 1, rs1: 2, shamt: 63 });
+        assert_eq!(
+            decode(slli63).unwrap(),
+            Inst::Slli {
+                rd: 1,
+                rs1: 2,
+                shamt: 63
+            }
+        );
         let srai1 = (0b010000u32 << 26) | (1 << 20) | (2 << 15) | (5 << 12) | (1 << 7) | 0x13;
-        assert_eq!(decode(srai1).unwrap(), Inst::Srai { rd: 1, rs1: 2, shamt: 1 });
+        assert_eq!(
+            decode(srai1).unwrap(),
+            Inst::Srai {
+                rd: 1,
+                rs1: 2,
+                shamt: 1
+            }
+        );
         // slli with funct6 bit set is invalid in RV64.
         let slli_bad = (1u32 << 31) | (63 << 20) | (2 << 15) | (1 << 12) | (1 << 7) | 0x13;
         assert!(decode(slli_bad).is_err());
         // slliw shamt 5 bits only; bit 6 set (imm[11:5] != 0) rejected.
         let slliw31 = (31 << 20) | (2 << 15) | (1 << 12) | (1 << 7) | 0x1b;
-        assert_eq!(decode(slliw31).unwrap(), Inst::Slliw { rd: 1, rs1: 2, imm: 31 });
+        assert_eq!(
+            decode(slliw31).unwrap(),
+            Inst::Slliw {
+                rd: 1,
+                rs1: 2,
+                imm: 31
+            }
+        );
         let slliw32 = (32 << 20) | (2 << 15) | (1 << 12) | (1 << 7) | 0x1b;
         assert!(decode(slliw32).is_err());
     }
@@ -469,9 +727,9 @@ mod tests {
     fn every_base_opcode_decodes() {
         // one word per opcode class, ensuring no false rejections.
         let words = [
-            0x0000_1037u32, // lui x0? rd=2 -> lui x2, 0x10
-            0x0000_1017,    // auipc
-            0x0000_006f,    // jal x0, 0
+            0x0000_1037u32,          // lui x0? rd=2 -> lui x2, 0x10
+            0x0000_1017,             // auipc
+            0x0000_006f,             // jal x0, 0
             enc_i(0, 1, 0, 1, 0x67), // jalr
             enc_i(0, 1, 0, 1, 0x03), // lb
             enc_i(0, 1, 1, 1, 0x03), // lh
@@ -484,35 +742,35 @@ mod tests {
             (0 << 25) | (2 << 20) | (1 << 15) | (1 << 12) | (0 << 7) | 0x23, // sh
             (0 << 25) | (2 << 20) | (1 << 15) | (2 << 12) | (0 << 7) | 0x23, // sw
             (0 << 25) | (2 << 20) | (1 << 15) | (3 << 12) | (0 << 7) | 0x23, // sd
-            enc_i(0, 1, 0, 1, 0x13),  // addi
-            enc_i(0, 1, 2, 1, 0x13),  // slti
-            enc_i(0, 1, 3, 1, 0x13),  // sltiu
-            enc_i(0, 1, 4, 1, 0x13),  // xori
-            enc_i(0, 1, 6, 1, 0x13),  // ori
-            enc_i(0, 1, 7, 1, 0x13),  // andi
-            enc_i(0, 1, 1, 1, 0x13),  // slli (shamt 0)
+            enc_i(0, 1, 0, 1, 0x13), // addi
+            enc_i(0, 1, 2, 1, 0x13), // slti
+            enc_i(0, 1, 3, 1, 0x13), // sltiu
+            enc_i(0, 1, 4, 1, 0x13), // xori
+            enc_i(0, 1, 6, 1, 0x13), // ori
+            enc_i(0, 1, 7, 1, 0x13), // andi
+            enc_i(0, 1, 1, 1, 0x13), // slli (shamt 0)
             (0b010000 << 26) | (0 << 20) | (1 << 15) | (5 << 12) | (1 << 7) | 0x13, // srai
-            enc_r(0, 2, 1, 0, 3, 0x33),  // add
+            enc_r(0, 2, 1, 0, 3, 0x33), // add
             enc_r(0b0100000, 2, 1, 0, 3, 0x33), // sub
-            enc_r(0, 2, 1, 1, 3, 0x33),  // sll
-            enc_r(0, 2, 1, 2, 3, 0x33),  // slt
-            enc_r(0, 2, 1, 3, 3, 0x33),  // sltu
-            enc_r(0, 2, 1, 4, 3, 0x33),  // xor
-            enc_r(0, 2, 1, 5, 3, 0x33),  // srl
+            enc_r(0, 2, 1, 1, 3, 0x33), // sll
+            enc_r(0, 2, 1, 2, 3, 0x33), // slt
+            enc_r(0, 2, 1, 3, 3, 0x33), // sltu
+            enc_r(0, 2, 1, 4, 3, 0x33), // xor
+            enc_r(0, 2, 1, 5, 3, 0x33), // srl
             enc_r(0b0100000, 2, 1, 5, 3, 0x33), // sra
-            enc_r(0, 2, 1, 6, 3, 0x33),  // or
-            enc_r(0, 2, 1, 7, 3, 0x33),  // and
-            enc_i(0, 1, 0, 1, 0x1b),    // addiw
+            enc_r(0, 2, 1, 6, 3, 0x33), // or
+            enc_r(0, 2, 1, 7, 3, 0x33), // and
+            enc_i(0, 1, 0, 1, 0x1b), // addiw
             (31 << 20) | (1 << 15) | (1 << 12) | (1 << 7) | 0x1b, // slliw shamt=31
             (0b0100000 << 25) | (31 << 20) | (1 << 15) | (5 << 12) | (1 << 7) | 0x1b, // sraiw
-            enc_r(0, 2, 1, 0, 3, 0x3b),  // addw
+            enc_r(0, 2, 1, 0, 3, 0x3b), // addw
             enc_r(0b0100000, 2, 1, 0, 3, 0x3b), // subw
-            enc_r(0, 2, 1, 1, 3, 0x3b),  // sllw
-            enc_r(0, 2, 1, 5, 3, 0x3b),  // srlw
+            enc_r(0, 2, 1, 1, 3, 0x3b), // sllw
+            enc_r(0, 2, 1, 5, 3, 0x3b), // srlw
             enc_r(0b0100000, 2, 1, 5, 3, 0x3b), // sraw
-            0x0ff0_000f,                 // fence
-            0x0000_0073,                 // ecall
-            0x0010_0073,                 // ebreak
+            0x0ff0_000f,             // fence
+            0x0000_0073,             // ecall
+            0x0010_0073,             // ebreak
         ];
         for w in words {
             assert!(decode(w).is_ok(), "should decode 0x{w:08x}");

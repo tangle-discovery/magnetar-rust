@@ -65,7 +65,8 @@ pub extern "C" fn _start() -> ! {
                 break; // last sequence: literals only
             }
             // match offset (LE16)
-            let off = (unsafe { *bp.add(ip) } as usize) | ((unsafe { *bp.add(ip + 1) } as usize) << 8);
+            let off =
+                (unsafe { *bp.add(ip) } as usize) | ((unsafe { *bp.add(ip + 1) } as usize) << 8);
             ip += 2;
             // match length: low nibble + 4 (commission convention), with
             // 255-extension support for generality

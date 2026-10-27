@@ -10,7 +10,7 @@ use crate::types::ParFn1600;
 
 use core::{arch::aarch64::*, array};
 #[cfg(feature = "parallel")]
-use hybrid_array::{Array, typenum::U2};
+use hybrid_array::{typenum::U2, Array};
 
 /// AArch64 backend implemented using the SHA3 extension.
 pub(crate) struct Backend;

@@ -30,8 +30,8 @@ use mhash::transcript::Transcript;
 use mpoly::{eq_table, mle_eval};
 
 use crate::memstages::{
-    as_k, expand_to, fac, fresh_point, ones, pref, pow2_u_i, rep_u, sc_prove,
-    sc_verify, FacKind, Factor, ScProof, ScSpec,
+    as_k, expand_to, fac, fresh_point, ones, pow2_u_i, pref, rep_u, sc_prove, sc_verify, FacKind,
+    Factor, ScProof, ScSpec,
 };
 
 pub const AUX_VBIT: u32 = 110;
@@ -82,7 +82,9 @@ pub fn build_regs_witness(
     let t = 1usize << log_t as usize;
     let wb = |u: usize, c: usize| -> u8 { (w_bits[u].get(c).copied().unwrap_or(0) & 1) as u8 };
     let idx6 = |u: usize, off: usize| -> usize {
-        (0..6).map(|i| (wb(u, fetch_base + off + i) as usize) << i).sum()
+        (0..6)
+            .map(|i| (wb(u, fetch_base + off + i) as usize) << i)
+            .sum()
     };
     let rd_cell = |u: usize| -> usize {
         let r = idx6(u, RD_OFF);
@@ -128,7 +130,13 @@ pub fn build_regs_witness(
             }
         }
     }
-    RegsWitness { vbit, vpre, ohr1, ohr2, ohw }
+    RegsWitness {
+        vbit,
+        vpre,
+        ohr1,
+        ohr2,
+        ohw,
+    }
 }
 
 /// INITVAL(j, b) public table over the (u, j, b)-cube: cell 2 low 16 bits set.
@@ -179,7 +187,9 @@ pub fn prove_regs(
     let cube_ub = lt + 6;
     let wb = |u: usize, c: usize| -> u8 { (w_bits[u].get(c).copied().unwrap_or(0) & 1) as u8 };
     // gamma over the 64 value bits
-    let gam: Vec<K> = (0..64usize).map(|_| ts.challenge_field(dom::TWIST)).collect();
+    let gam: Vec<K> = (0..64usize)
+        .map(|_| ts.challenge_field(dom::TWIST))
+        .collect();
     // derived tables
     let val = |base: usize| -> Vec<K> {
         (0..t)
@@ -234,7 +244,13 @@ pub fn prove_regs(
             .map(|idx| {
                 let u = idx & (t - 1);
                 let b = idx >> lt;
-                let base = if code == rs_code { rs1v_base } else if code == rs2_code { rs2v_base } else { rdv_base };
+                let base = if code == rs_code {
+                    rs1v_base
+                } else if code == rs2_code {
+                    rs2v_base
+                } else {
+                    rdv_base
+                };
                 K(wb(u, base + b) as u128)
             })
             .collect();
@@ -244,8 +260,16 @@ pub fn prove_regs(
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, db.clone()), fac(FacKind::Derived, rep)],
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(code, seg_positions.clone()), segbits), fac(FacKind::Public, gb.clone())],
+                vec![
+                    fac(FacKind::Public, eq_u.clone()),
+                    fac(FacKind::Public, db.clone()),
+                    fac(FacKind::Derived, rep),
+                ],
+                vec![
+                    fac(FacKind::Public, eq_u.clone()),
+                    fac(FacKind::Base(code, seg_positions.clone()), segbits),
+                    fac(FacKind::Public, gb.clone()),
+                ],
             ],
             public_tabs: vec![eq_u.clone(), eq_u, db, gb],
             drivers: Vec::new(),
@@ -262,7 +286,9 @@ pub fn prove_regs(
         let db: Vec<K> = (0..(1usize << cube))
             .map(|idx| if idx >> cube_uj == 0 { K::ONE } else { K::ZERO })
             .collect();
-        let gb: Vec<K> = (0..(1usize << cube)).map(|idx| gam[idx >> cube_uj]).collect();
+        let gb: Vec<K> = (0..(1usize << cube))
+            .map(|idx| gam[idx >> cube_uj])
+            .collect();
         let bk = as_k(bits);
         let rep = expand_to(tab, &(0..cube_uj).collect::<Vec<_>>(), cube);
         let spec = ScSpec {
@@ -270,8 +296,16 @@ pub fn prove_regs(
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![
-                vec![fac(FacKind::Public, eq_uj.clone()), fac(FacKind::Public, db.clone()), fac(FacKind::Derived, rep)],
-                vec![fac(FacKind::Public, eq_uj.clone()), fac(FacKind::Base(code, pref(cube)), bk), fac(FacKind::Public, gb.clone())],
+                vec![
+                    fac(FacKind::Public, eq_uj.clone()),
+                    fac(FacKind::Public, db.clone()),
+                    fac(FacKind::Derived, rep),
+                ],
+                vec![
+                    fac(FacKind::Public, eq_uj.clone()),
+                    fac(FacKind::Base(code, pref(cube)), bk),
+                    fac(FacKind::Public, gb.clone()),
+                ],
             ],
             public_tabs: vec![eq_uj.clone(), eq_uj, db, gb],
             drivers: Vec::new(),
@@ -295,8 +329,16 @@ pub fn prove_regs(
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, du.clone()), fac(FacKind::Base(AUX_VPRE, pref(cube)), bk)],
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Public, du.clone()), fac(FacKind::Public, initv.clone())],
+                vec![
+                    fac(FacKind::Public, eqt.clone()),
+                    fac(FacKind::Public, du.clone()),
+                    fac(FacKind::Base(AUX_VPRE, pref(cube)), bk),
+                ],
+                vec![
+                    fac(FacKind::Public, eqt.clone()),
+                    fac(FacKind::Public, du.clone()),
+                    fac(FacKind::Public, initv.clone()),
+                ],
             ],
             public_tabs: vec![eqt.clone(), eqt, du.clone(), du, initv],
             drivers: Vec::new(),
@@ -319,10 +361,24 @@ pub fn prove_regs(
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, vg2.clone())],
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Derived, vpg2.clone())],
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Base(AUX_OHW, pref(cube)), wrk.clone()), fac(FacKind::Derived, vg2)],
-                vec![fac(FacKind::Public, eqt.clone()), fac(FacKind::Base(AUX_OHW, pref(cube)), wrk), fac(FacKind::Derived, rdg_rep)],
+                vec![
+                    fac(FacKind::Public, eqt.clone()),
+                    fac(FacKind::Derived, vg2.clone()),
+                ],
+                vec![
+                    fac(FacKind::Public, eqt.clone()),
+                    fac(FacKind::Derived, vpg2.clone()),
+                ],
+                vec![
+                    fac(FacKind::Public, eqt.clone()),
+                    fac(FacKind::Base(AUX_OHW, pref(cube)), wrk.clone()),
+                    fac(FacKind::Derived, vg2),
+                ],
+                vec![
+                    fac(FacKind::Public, eqt.clone()),
+                    fac(FacKind::Base(AUX_OHW, pref(cube)), wrk),
+                    fac(FacKind::Derived, rdg_rep),
+                ],
             ],
             public_tabs: vec![eqt.clone(), eqt.clone(), eqt.clone(), eqt],
             drivers: Vec::new(),
@@ -346,8 +402,16 @@ pub fn prove_regs(
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Base(code, pref(cube)), ohk), fac(FacKind::Derived, vpg.clone())],
-                vec![fac(FacKind::Public, eq_u.clone()), fac(FacKind::Public, dj.clone()), fac(FacKind::Derived, tab_rep)],
+                vec![
+                    fac(FacKind::Public, eq_u.clone()),
+                    fac(FacKind::Base(code, pref(cube)), ohk),
+                    fac(FacKind::Derived, vpg.clone()),
+                ],
+                vec![
+                    fac(FacKind::Public, eq_u.clone()),
+                    fac(FacKind::Public, dj.clone()),
+                    fac(FacKind::Derived, tab_rep),
+                ],
             ],
             public_tabs: vec![eq_u.clone(), eq_u, dj],
             drivers: Vec::new(),
@@ -359,10 +423,7 @@ pub fn prove_regs(
     // ---- G4: one-hot identities + index/write/retire ties ----
     // G4a: boolean + row-sum identities for OHR1/OHR2 (sum = 1) and OHW
     //      (sum = retire).
-    for (oh, code, sum_one) in [
-        (&wit.ohr1, AUX_OHR1, true),
-        (&wit.ohr2, AUX_OHR2, true),
-    ] {
+    for (oh, code, sum_one) in [(&wit.ohr1, AUX_OHR1, true), (&wit.ohr2, AUX_OHR2, true)] {
         let cube = cube_uj;
         let pu = fresh_point(lt, ts);
         let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);
@@ -378,9 +439,20 @@ pub fn prove_regs(
             claim: K::ZERO,
             domv: dom::TWIST,
             products: vec![
-                vec![fac(FacKind::Public, e1.clone()), fac(FacKind::Base(code, pref(cube)), ohk.clone()), fac(FacKind::Base(code, pref(cube)), ohk.clone())],
-                vec![fac(FacKind::Public, e2.clone()), fac(FacKind::Base(code, pref(cube)), ohk)],
-                vec![fac(FacKind::Public, e3.clone()), fac(FacKind::Public, dj.clone()), fac(FacKind::Public, ones(cube))],
+                vec![
+                    fac(FacKind::Public, e1.clone()),
+                    fac(FacKind::Base(code, pref(cube)), ohk.clone()),
+                    fac(FacKind::Base(code, pref(cube)), ohk.clone()),
+                ],
+                vec![
+                    fac(FacKind::Public, e2.clone()),
+                    fac(FacKind::Base(code, pref(cube)), ohk),
+                ],
+                vec![
+                    fac(FacKind::Public, e3.clone()),
+                    fac(FacKind::Public, dj.clone()),
+                    fac(FacKind::Public, ones(cube)),
+                ],
             ],
             public_tabs: vec![e1.clone(), e2.clone(), e3, dj, ones(cube)],
             drivers: Vec::new(),

@@ -4,9 +4,11 @@
 
 use normalize::elf;
 
-fn hex(b: &[u8]) -> String { b.iter().map(|x| format!("{x:02x}")).collect() }
-use normalize::rvc::{enc_b, enc_i, enc_j, enc_r, enc_s, enc_u, expand_c};
+fn hex(b: &[u8]) -> String {
+    b.iter().map(|x| format!("{x:02x}")).collect()
+}
 use normalize::rewrite;
+use normalize::rvc::{enc_b, enc_i, enc_j, enc_r, enc_s, enc_u, expand_c};
 
 struct Rng(u64);
 impl Rng {
@@ -54,11 +56,30 @@ fn gen_program(rng: &mut Rng) -> Vec<SlotKind> {
                 // OP register
                 let f3 = rng.below(8) as u32;
                 let f7 = match f3 {
-                    0 => if rng.below(2) == 0 { 0 } else { 0x20 },
-                    5 => if rng.below(2) == 0 { 0 } else { 0x20 },
+                    0 => {
+                        if rng.below(2) == 0 {
+                            0
+                        } else {
+                            0x20
+                        }
+                    }
+                    5 => {
+                        if rng.below(2) == 0 {
+                            0
+                        } else {
+                            0x20
+                        }
+                    }
                     _ => 0,
                 };
-                slots.push(SlotKind::W(enc_r(0x33, rng.below(32) as u32, f3, rng.below(32) as u32, rng.below(32) as u32, f7)));
+                slots.push(SlotKind::W(enc_r(
+                    0x33,
+                    rng.below(32) as u32,
+                    f3,
+                    rng.below(32) as u32,
+                    rng.below(32) as u32,
+                    f7,
+                )));
             }
             4 => {
                 // OP-IMM (shifts built with legal funct6)
@@ -67,11 +88,21 @@ fn gen_program(rng: &mut Rng) -> Vec<SlotKind> {
                     rng.below(64) as i32
                 } else if f3 == 5 {
                     let sh = rng.below(64) as i32;
-                    if rng.below(2) == 0 { sh } else { sh | 0x400 }
+                    if rng.below(2) == 0 {
+                        sh
+                    } else {
+                        sh | 0x400
+                    }
                 } else {
                     (rng.next() as i32) >> 20
                 };
-                slots.push(SlotKind::W(enc_i(0x13, rng.below(32) as u32, f3, rng.below(32) as u32, imm)));
+                slots.push(SlotKind::W(enc_i(
+                    0x13,
+                    rng.below(32) as u32,
+                    f3,
+                    rng.below(32) as u32,
+                    imm,
+                )));
             }
             5 => {
                 // load or store
@@ -79,7 +110,13 @@ fn gen_program(rng: &mut Rng) -> Vec<SlotKind> {
                 let f3 = *[1u32, 2, 3, 0, 5, 6, 4].get(rng.below(7) as usize).unwrap();
                 let imm = (rng.next() as i32) >> 24;
                 if is_load {
-                    slots.push(SlotKind::W(enc_i(0x03, rng.below(32) as u32, f3, rng.below(32) as u32, imm)));
+                    slots.push(SlotKind::W(enc_i(
+                        0x03,
+                        rng.below(32) as u32,
+                        f3,
+                        rng.below(32) as u32,
+                        imm,
+                    )));
                 } else {
                     let sf3 = match f3 {
                         3 => 3,
@@ -87,7 +124,13 @@ fn gen_program(rng: &mut Rng) -> Vec<SlotKind> {
                         1 => 1,
                         _ => 0,
                     };
-                    slots.push(SlotKind::W(enc_s(0x23, sf3, rng.below(32) as u32, rng.below(32) as u32, imm)));
+                    slots.push(SlotKind::W(enc_s(
+                        0x23,
+                        sf3,
+                        rng.below(32) as u32,
+                        rng.below(32) as u32,
+                        imm,
+                    )));
                 }
             }
             6 => {
@@ -103,17 +146,44 @@ fn gen_program(rng: &mut Rng) -> Vec<SlotKind> {
                 match rng.below(5) {
                     0 => slots.push(SlotKind::W(0x0000_0073)), // ecall
                     1 => slots.push(SlotKind::W(0x0000_000f)), // fence
-                    2 => slots.push(SlotKind::W(enc_u(0x37, rng.below(32) as u32, rng.next() as i32))), // lui
-                    3 => slots.push(SlotKind::W(enc_r(0x3b, rng.below(32) as u32, 0, rng.below(32) as u32, rng.below(32) as u32, 0))), // addw
-                    _ => slots.push(SlotKind::W(enc_i(0x1b, rng.below(32) as u32, 0, rng.below(32) as u32, (rng.next() as i32) >> 20))), // addiw
+                    2 => slots.push(SlotKind::W(enc_u(
+                        0x37,
+                        rng.below(32) as u32,
+                        rng.next() as i32,
+                    ))), // lui
+                    3 => slots.push(SlotKind::W(enc_r(
+                        0x3b,
+                        rng.below(32) as u32,
+                        0,
+                        rng.below(32) as u32,
+                        rng.below(32) as u32,
+                        0,
+                    ))), // addw
+                    _ => slots.push(SlotKind::W(enc_i(
+                        0x1b,
+                        rng.below(32) as u32,
+                        0,
+                        rng.below(32) as u32,
+                        (rng.next() as i32) >> 20,
+                    ))), // addiw
                 }
             }
             _ => {
                 // OP-IMM-32 shifts
                 let f3 = if rng.below(2) == 0 { 1 } else { 5 };
                 let sh = rng.below(32) as i32;
-                let imm = if f3 == 5 && rng.below(2) == 0 { sh | 0x400 } else { sh };
-                slots.push(SlotKind::W(enc_i(0x1b, rng.below(32) as u32, f3, rng.below(32) as u32, imm)));
+                let imm = if f3 == 5 && rng.below(2) == 0 {
+                    sh | 0x400
+                } else {
+                    sh
+                };
+                slots.push(SlotKind::W(enc_i(
+                    0x1b,
+                    rng.below(32) as u32,
+                    f3,
+                    rng.below(32) as u32,
+                    imm,
+                )));
             }
         }
     }
@@ -150,7 +220,8 @@ fn assemble(slots: &[SlotKind], rng: &mut Rng) -> Vec<u8> {
                 if h & 3 != 3 {
                     buf[off..off + 2].copy_from_slice(&h.to_le_bytes());
                 } else {
-                    buf[off..off + 2].copy_from_slice(&0x0001u16.to_le_bytes()); // c.nop
+                    buf[off..off + 2].copy_from_slice(&0x0001u16.to_le_bytes());
+                    // c.nop
                 }
             }
             SlotKind::W(w) => {
@@ -191,7 +262,7 @@ fn build_raw_elf(text: Vec<u8>, data: Vec<u8>) -> Vec<u8> {
     out[52..54].copy_from_slice(&64u16.to_le_bytes());
     out[54..56].copy_from_slice(&56u16.to_le_bytes());
     out[56..58].copy_from_slice(&2u16.to_le_bytes()); // phnum
-    // phdr 0: RX text
+                                                      // phdr 0: RX text
     let mut ph = |off: usize, ty: u32, fl: u32, fo: u64, va: u64, fsz: u64, msz: u64| {
         out[off..off + 4].copy_from_slice(&ty.to_le_bytes());
         out[off + 4..off + 8].copy_from_slice(&fl.to_le_bytes());
@@ -201,7 +272,15 @@ fn build_raw_elf(text: Vec<u8>, data: Vec<u8>) -> Vec<u8> {
         out[off + 40..off + 48].copy_from_slice(&msz.to_le_bytes());
     };
     ph(64, 1, 5, 0x1000, BASE, text.len() as u64, text.len() as u64);
-    ph(120, 1, 6, 0x2000, DATA, data.len() as u64, data.len() as u64 + 256);
+    ph(
+        120,
+        1,
+        6,
+        0x2000,
+        DATA,
+        data.len() as u64,
+        data.len() as u64 + 256,
+    );
     out[0x1000..0x1000 + text.len()].copy_from_slice(&text);
     out[0x2000..0x2000 + data.len()].copy_from_slice(&data);
     out

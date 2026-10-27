@@ -72,7 +72,7 @@ where
 
 #[cfg(test)]
 mod tests {
-    use crate::{Array, sizes::U3};
+    use crate::{sizes::U3, Array};
     type A = Array<u8, U3>;
 
     #[test]

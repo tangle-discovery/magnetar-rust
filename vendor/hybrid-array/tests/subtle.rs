@@ -2,7 +2,7 @@
 
 #![cfg(feature = "subtle")]
 
-use hybrid_array::{Array, typenum::U3};
+use hybrid_array::{typenum::U3, Array};
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq};
 
 #[test]

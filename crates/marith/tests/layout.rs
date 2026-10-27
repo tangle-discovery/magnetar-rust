@@ -68,10 +68,17 @@ fn assert_layout_invariants(l: &Layout) {
     assert!(sub_cover.iter().all(|&b| b), "subcube partition exact");
     // Non-padding subcubes cover exactly the segments' owned ranges.
     assert_eq!(
-        l.seg_subcubes().iter().map(|sc| 1u64 << sc.log_len).sum::<u64>(),
+        l.seg_subcubes()
+            .iter()
+            .map(|sc| 1u64 << sc.log_len)
+            .sum::<u64>(),
         l.segs
             .iter()
-            .map(|s| if marith::layout::is_pinned(s.id) { s.alloc as u64 } else { s.width as u64 })
+            .map(|s| if marith::layout::is_pinned(s.id) {
+                s.alloc as u64
+            } else {
+                s.width as u64
+            })
             .sum::<u64>(),
         "segment subcube coverage"
     );
@@ -90,7 +97,14 @@ fn assert_layout_invariants(l: &Layout) {
     // Contract widths.
     assert_eq!(l.a_ram, 30);
     assert_eq!(l.width(SegId::RamWa), 30);
-    for s in [SegId::Rs1v, SegId::Rs2v, SegId::Rdv, SegId::RamR, SegId::RamWv, SegId::ShiftOut] {
+    for s in [
+        SegId::Rs1v,
+        SegId::Rs2v,
+        SegId::Rdv,
+        SegId::RamR,
+        SegId::RamWv,
+        SegId::ShiftOut,
+    ] {
         assert_eq!(l.width(s), 64);
     }
     assert_eq!(l.width(SegId::Pc), l.a_rom);
@@ -158,7 +172,11 @@ fn documented_total_for_reference_shape() {
 
 #[test]
 fn serialization_round_trip() {
-    for l in [Layout::new(8, 30, 6), Layout::new(12, 30, 10), Layout::new(16, 30, 20)] {
+    for l in [
+        Layout::new(8, 30, 6),
+        Layout::new(12, 30, 10),
+        Layout::new(16, 30, 20),
+    ] {
         let s = l.to_string();
         assert!(s.starts_with("{\"version\":2"));
         let back = Layout::parse(&s).expect("round trip");
@@ -191,14 +209,19 @@ fn public_input_poly_layout() {
     assert_eq!(x.len(), 256);
     assert_eq!(&x[0..8], &[1, 0, 1, 0, 0, 1, 0, 1]); // 0xa5 LE bits
     assert_eq!(&x[248..256], &[0, 1, 0, 1, 1, 0, 1, 0]); // 0x5a
-    // zero input → all-zero
-    assert!(Layout::public_input_poly(&[0u8; 32]).iter().all(|&b| b == 0));
+                                                         // zero input → all-zero
+    assert!(Layout::public_input_poly(&[0u8; 32])
+        .iter()
+        .all(|&b| b == 0));
 }
 
 #[test]
 fn boundary_forms() {
     let l = Layout::new(12, 30, 10);
-    let spec = BoundarySpec { entry_micro_pc: 0x123, final_retired: 77 };
+    let spec = BoundarySpec {
+        entry_micro_pc: 0x123,
+        final_retired: 77,
+    };
     let init = l.initial_bounds(&spec);
     assert_eq!(init.len(), 12);
     for (i, b) in init.iter().enumerate() {
@@ -231,20 +254,33 @@ fn s1_s2_registries_dense_and_documented() {
     let s1 = build_s1(&cols, &cfg, &zc);
     let s2 = build_s2(&cols, &cfg, &zc);
     // every row id resolves to info with the right base and a nonempty identity
-    let check = |ids: std::vec::Vec<u32>, reg: &marith::constraints::ConstraintRegistry, base: u32| {
-        let mut seen = std::collections::HashSet::new();
-        for id in ids {
-            assert!(id >= base);
-            assert!(seen.insert(id), "duplicate constraint id {id}");
-            let info = reg.info(id).expect("registry entry");
-            assert_eq!(info.id, id);
-            assert!(!info.name.is_empty());
-            assert!(!info.identity.is_empty());
-        }
-    };
-    check(s1.mats.rows.iter().map(|r| r.id).collect(), &s1.reg, 1_000_000);
-    check(s1.mats.next_rows.iter().map(|r| r.id).collect(), &s1.reg, 1_000_000);
-    check(s2.mats.rows.iter().map(|r| r.id).collect(), &s2.reg, 2_000_000);
+    let check =
+        |ids: std::vec::Vec<u32>, reg: &marith::constraints::ConstraintRegistry, base: u32| {
+            let mut seen = std::collections::HashSet::new();
+            for id in ids {
+                assert!(id >= base);
+                assert!(seen.insert(id), "duplicate constraint id {id}");
+                let info = reg.info(id).expect("registry entry");
+                assert_eq!(info.id, id);
+                assert!(!info.name.is_empty());
+                assert!(!info.identity.is_empty());
+            }
+        };
+    check(
+        s1.mats.rows.iter().map(|r| r.id).collect(),
+        &s1.reg,
+        1_000_000,
+    );
+    check(
+        s1.mats.next_rows.iter().map(|r| r.id).collect(),
+        &s1.reg,
+        1_000_000,
+    );
+    check(
+        s2.mats.rows.iter().map(|r| r.id).collect(),
+        &s2.reg,
+        2_000_000,
+    );
     assert!(!s1.reg.table().is_empty());
     assert!(s1.reg.table().lines().count() >= s1.mats.num_rows());
 }
@@ -261,7 +297,10 @@ fn s1_s2_matrices_deterministic() {
             let l = Layout::new(a_rom, 30, 10);
             let cols = Cols::new(l);
             let zc = ZCols::new(a_rom, cols.layout.total_cols());
-            (build_s1(&cols, &MachineConfig::FULL, &zc), build_s2(&cols, &MachineConfig::FULL, &zc))
+            (
+                build_s1(&cols, &MachineConfig::FULL, &zc),
+                build_s2(&cols, &MachineConfig::FULL, &zc),
+            )
         };
         let (m1a, m2a) = build();
         let (m1b, m2b) = build();

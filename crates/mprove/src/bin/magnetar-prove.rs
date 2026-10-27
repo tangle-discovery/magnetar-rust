@@ -55,21 +55,20 @@ fn main() -> ExitCode {
             }
         }
     }
-    let (program, input, cycles, proof, public) =
-        match (program, input, cycles, proof, public) {
-            (Some(a), Some(b), Some(c), Some(d), Some(e))
-                if !a.is_empty() && !b.is_empty() && !d.is_empty() && !e.is_empty() =>
-            {
-                (a, b, c, d, e)
-            }
-            _ => {
-                eprintln!(
-                    "usage: magnetar-prove --program P.elf --input seed.bin --cycles N \
+    let (program, input, cycles, proof, public) = match (program, input, cycles, proof, public) {
+        (Some(a), Some(b), Some(c), Some(d), Some(e))
+            if !a.is_empty() && !b.is_empty() && !d.is_empty() && !e.is_empty() =>
+        {
+            (a, b, c, d, e)
+        }
+        _ => {
+            eprintln!(
+                "usage: magnetar-prove --program P.elf --input seed.bin --cycles N \
                      --proof out.bin --public out.json"
-                );
-                return ExitCode::from(2);
-            }
-        };
+            );
+            return ExitCode::from(2);
+        }
+    };
     match run(&program, &input, cycles, &proof, &public) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
@@ -97,7 +96,8 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
             mprove::audit::verify(&out.vk.to_bytes(), cycles, &out.proof, &out.public)
                 .map_err(|e| format!("internal: self-check failed: {e}"))?;
             std::fs::write(proof, &out.proof).map_err(|e| format!("write {proof}: {e}"))?;
-            std::fs::write(public, out.public.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+            std::fs::write(public, out.public.to_json() + "\n")
+                .map_err(|e| format!("write {public}: {e}"))
         }
         mprove::engine::Scheme::Construction3 => {
             let elf = mvm::elf::load(&prog).map_err(|e| format!("load {program}: {e}"))?;

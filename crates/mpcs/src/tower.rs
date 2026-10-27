@@ -25,9 +25,9 @@ const CACHE_MAX: u32 = 17;
 
 struct TowerData {
     tau: [K; 128],
-    e: [K; 128], // tau_k^2 = tau_k + e_k, e_k in V_k
+    e: [K; 128],   // tau_k^2 = tau_k + e_k, e_k in V_k
     tr_mask: u128, // absolute trace of x = parity(x & tr_mask)
-    w: [K; 129], // W_0 .. W_128
+    w: [K; 129],   // W_0 .. W_128
 }
 
 static TOWER: OnceLock<TowerData> = OnceLock::new();
@@ -61,7 +61,12 @@ fn build_tower() -> TowerData {
     for k in 0..129 {
         w[k] = K(hex128(consts::W[k]));
     }
-    TowerData { tau, e, tr_mask: hex128(consts::TR_MASK), w }
+    TowerData {
+        tau,
+        e,
+        tr_mask: hex128(consts::TR_MASK),
+        w,
+    }
 }
 
 /// Reduced-basis span over GF(2): pivot bit p stores a vector with MSB p.
@@ -71,7 +76,9 @@ struct Span {
 
 impl Span {
     fn new() -> Self {
-        Span { red: vec![0u128; 128] }
+        Span {
+            red: vec![0u128; 128],
+        }
     }
     fn reduce(&self, mut v: u128) -> u128 {
         while v != 0 {
@@ -154,7 +161,11 @@ pub fn solve_as(e: K) -> Option<K> {
         let (coeffs, rhs) = rows[ri];
         // sum over already-fixed vars + free vars (0).
         let mut acc = rhs;
-        let higher = if col == 127 { 0u128 } else { !((1u128 << (col + 1)) - 1) };
+        let higher = if col == 127 {
+            0u128
+        } else {
+            !((1u128 << (col + 1)) - 1)
+        };
         let mut m = coeffs & higher; // only higher cols can be set in x
         m &= x;
         acc ^= m.count_ones() as u8 & 1;
@@ -412,8 +423,7 @@ pub fn index_of(k: u32, x: K) -> Option<u64> {
         }
     }
     let target = x.0;
-    (0..(1u64 << k))
-        .find(|&j| point(k, j).0 == target)
+    (0..(1u64 << k)).find(|&j| point(k, j).0 == target)
 }
 
 /// Frobenius permutation pi_k[j] = V_k-index of (point j)^2.
@@ -423,9 +433,7 @@ pub fn pi(k: u32) -> Vec<u32> {
     for (i, &p) in pts.iter().enumerate() {
         map.insert(p.0, i as u32);
     }
-    pts.iter()
-        .map(|&p| map[&frob1(p.0)])
-        .collect()
+    pts.iter().map(|&p| map[&frob1(p.0)]).collect()
 }
 
 #[cfg(test)]
@@ -451,7 +459,6 @@ mod tests {
         assert_eq!(a.tr_mask, t.tr_mask);
     }
 
-
     fn rand_k(s: &mut u64) -> K {
         K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
@@ -467,7 +474,8 @@ mod tests {
                 let sq = p.square();
                 assert!(
                     index_of(k, sq).is_some(),
-                    "square of {:032x} left V_{k}", sq.0
+                    "square of {:032x} left V_{k}",
+                    sq.0
                 );
             }
         }
@@ -476,7 +484,10 @@ mod tests {
     #[test]
     fn tau_not_in_vk() {
         for k in 1..=16u32 {
-            assert!(index_of(k, tau(k)).is_none(), "tau_{k} must not be in V_{k}");
+            assert!(
+                index_of(k, tau(k)).is_none(),
+                "tau_{k} must not be in V_{k}"
+            );
             // AS relation with e_k in V_k
             let e = e_const(k);
             assert!(index_of(k, e).is_some(), "e_{k} must be in V_{k}");
@@ -620,7 +631,9 @@ mod gen_tool {
             format!(
                 "pub(crate) const {name}: [&str; {}] = [\n{}];\n\n",
                 v.len(),
-                v.iter().map(|k| format!("    \"{:032x}\",\n", k.0)).collect::<String>()
+                v.iter()
+                    .map(|k| format!("    \"{:032x}\",\n", k.0))
+                    .collect::<String>()
             )
         };
         let out = format!(
@@ -630,6 +643,10 @@ mod gen_tool {
             arr("W", &d.w),
             d.tr_mask
         );
-        std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/src/tower_consts.rs"), out).unwrap();
+        std::fs::write(
+            concat!(env!("CARGO_MANIFEST_DIR"), "/src/tower_consts.rs"),
+            out,
+        )
+        .unwrap();
     }
 }

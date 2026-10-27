@@ -127,7 +127,9 @@ pub fn parse(b: &[u8]) -> Result<Elf, String> {
         if p_type != PT_LOAD {
             continue;
         }
-        let end = p_offset.checked_add(p_filesz).ok_or("p_offset+p_filesz overflow")?;
+        let end = p_offset
+            .checked_add(p_filesz)
+            .ok_or("p_offset+p_filesz overflow")?;
         if end > b.len() as u64 {
             return Err(format!(
                 "segment {i} file range [{p_offset:#x},{end:#x}) exceeds file size {:#x}",
@@ -140,7 +142,12 @@ pub fn parse(b: &[u8]) -> Result<Elf, String> {
         if p_memsz > 64 << 20 {
             return Err(format!("segment {i}: p_memsz {p_memsz} > 64 MiB"));
         }
-        if p_vaddr >= 1 << 32 || p_vaddr.checked_add(p_memsz).map(|e| e > 1 << 32).unwrap_or(true) {
+        if p_vaddr >= 1 << 32
+            || p_vaddr
+                .checked_add(p_memsz)
+                .map(|e| e > 1 << 32)
+                .unwrap_or(true)
+        {
             return Err(format!("segment {i} not below 2^32"));
         }
         let bytes = b[p_offset as usize..end as usize].to_vec();
@@ -216,7 +223,7 @@ pub fn build(entry: u64, segs: &[Segment]) -> Vec<u8> {
     out[52..54].copy_from_slice(&64u16.to_le_bytes()); // e_ehsize
     out[54..56].copy_from_slice(&56u16.to_le_bytes()); // e_phentsize
     out[56..58].copy_from_slice(&(phnum as u16).to_le_bytes()); // e_phnum
-    // e_shoff=0, e_shentsize=0, e_shnum=0, e_shstrndx=0 already zero.
+                                                                // e_shoff=0, e_shentsize=0, e_shnum=0, e_shstrndx=0 already zero.
 
     for (i, s) in sorted.iter().enumerate() {
         let off = 64 + i * 56;

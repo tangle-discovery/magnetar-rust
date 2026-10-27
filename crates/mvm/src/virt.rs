@@ -39,26 +39,80 @@ pub enum VInst {
     /// [`crate::rom::alu_op`] code. The register-shift prologue row is
     /// `AND, imm_form, rd=x0, rs1=shift.rs2, imm=63|31` (writes SHAMT into
     /// the tmp cell).
-    Alu { op: u8, rd: u8, rs1: u8, rs2: u8, imm: i64, imm_form: bool },
-    Lui { rd: u8, imm: u64 },
-    Auipc { rd: u8, imm: i64, pc: u32 },
-    Load { kind: u8, rd: u8, rs1: u8, imm: i64 },
-    Store { width: u8, rs1: u8, rs2: u8, imm: i64 },
+    Alu {
+        op: u8,
+        rd: u8,
+        rs1: u8,
+        rs2: u8,
+        imm: i64,
+        imm_form: bool,
+    },
+    Lui {
+        rd: u8,
+        imm: u64,
+    },
+    Auipc {
+        rd: u8,
+        imm: i64,
+        pc: u32,
+    },
+    Load {
+        kind: u8,
+        rd: u8,
+        rs1: u8,
+        imm: i64,
+    },
+    Store {
+        width: u8,
+        rs1: u8,
+        rs2: u8,
+        imm: i64,
+    },
     /// Static-routing shift (SLLI/SRLI/SRAI/SLLIW/SRLIW/SRAIW).
-    ShiftI { kind: u8, amount: u8, rd: u8, rs1: u8 },
+    ShiftI {
+        kind: u8,
+        amount: u8,
+        rd: u8,
+        rs1: u8,
+    },
     /// Packed-select micro-step of a register shift: `rdv = bit j of SHAMT ?
     /// routing(kind, 2^j)(rs1v) : rs1v`. The selector source is the tmp
     /// cell: `rs2 = 32` reads tmp, which the block's AND prologue loaded
     /// with the masked block-entry shamt (docs §1.5, D4).
-    Rsel { kind: u8, j: u8, rd: u8, rs1: u8, rs2: u8 },
-    Branch { cond: u8, rs1: u8, rs2: u8, imm: i64, pc: u32 },
-    Jal { rd: u8, imm: i64, pc: u32 },
+    Rsel {
+        kind: u8,
+        j: u8,
+        rd: u8,
+        rs1: u8,
+        rs2: u8,
+    },
+    Branch {
+        cond: u8,
+        rs1: u8,
+        rs2: u8,
+        imm: i64,
+        pc: u32,
+    },
+    Jal {
+        rd: u8,
+        imm: i64,
+        pc: u32,
+    },
     /// JALR pair member: `sub` is a [`crate::rom::jalr_sub`] code. For
     /// COMMIT_SEL, `rs1` is the t register (= rd); for COMMIT_ADD (rd = x0),
     /// `rs1` is the original base register and `imm` its offset.
-    Jalr { sub: u8, rd: u8, rs1: u8, imm: i64 },
-    Ecall { pc: u32 },
-    Fault { pc: u32 },
+    Jalr {
+        sub: u8,
+        rd: u8,
+        rs1: u8,
+        imm: i64,
+    },
+    Ecall {
+        pc: u32,
+    },
+    Fault {
+        pc: u32,
+    },
     Pad,
     Halt,
 }
@@ -167,78 +221,355 @@ use crate::decode::{decode, Inst};
 fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionError> {
     let bad = || ExpansionError::DecodeInvalid { pc, word: w };
     match decode(w).map_err(|_| bad())? {
-        Inst::Lui { rd, imm } => out.push(VInst::Lui { rd, imm: imm as u64 }),
+        Inst::Lui { rd, imm } => out.push(VInst::Lui {
+            rd,
+            imm: imm as u64,
+        }),
         Inst::AuiPc { rd, imm } => out.push(VInst::Auipc { rd, imm, pc }),
         Inst::Jal { rd, imm } => out.push(VInst::Jal { rd, imm, pc }),
         Inst::Jalr { rd, rs1, imm } => {
             if rd != 0 {
-                out.push(VInst::Jalr { sub: jalr_sub::COMPUTE, rd, rs1, imm });
-                out.push(VInst::Jalr { sub: jalr_sub::COMMIT_SEL, rd, rs1: rd, imm: 0 });
+                out.push(VInst::Jalr {
+                    sub: jalr_sub::COMPUTE,
+                    rd,
+                    rs1,
+                    imm,
+                });
+                out.push(VInst::Jalr {
+                    sub: jalr_sub::COMMIT_SEL,
+                    rd,
+                    rs1: rd,
+                    imm: 0,
+                });
             } else {
-                out.push(VInst::Jalr { sub: jalr_sub::COMPUTE, rd: 0, rs1, imm });
-                out.push(VInst::Jalr { sub: jalr_sub::COMMIT_ADD, rd: 0, rs1, imm });
+                out.push(VInst::Jalr {
+                    sub: jalr_sub::COMPUTE,
+                    rd: 0,
+                    rs1,
+                    imm,
+                });
+                out.push(VInst::Jalr {
+                    sub: jalr_sub::COMMIT_ADD,
+                    rd: 0,
+                    rs1,
+                    imm,
+                });
             }
         }
-        Inst::Beq { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BEQ, rs1, rs2, imm, pc }),
-        Inst::Bne { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BNE, rs1, rs2, imm, pc }),
-        Inst::Blt { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BLT, rs1, rs2, imm, pc }),
-        Inst::Bge { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BGE, rs1, rs2, imm, pc }),
-        Inst::Bltu { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BLTU, rs1, rs2, imm, pc }),
-        Inst::Bgeu { rs1, rs2, imm } => out.push(VInst::Branch { cond: cond::BGEU, rs1, rs2, imm, pc }),
-        Inst::Lb { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LB, rd, rs1, imm }),
-        Inst::Lh { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LH, rd, rs1, imm }),
-        Inst::Lw { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LW, rd, rs1, imm }),
-        Inst::Ld { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LD, rd, rs1, imm }),
-        Inst::Lbu { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LBU, rd, rs1, imm }),
-        Inst::Lhu { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LHU, rd, rs1, imm }),
-        Inst::Lwu { rd, rs1, imm } => out.push(VInst::Load { kind: ldk::LWU, rd, rs1, imm }),
-        Inst::Sb { rs1, rs2, imm } => out.push(VInst::Store { width: 0, rs1, rs2, imm }),
-        Inst::Sh { rs1, rs2, imm } => out.push(VInst::Store { width: 1, rs1, rs2, imm }),
-        Inst::Sw { rs1, rs2, imm } => out.push(VInst::Store { width: 2, rs1, rs2, imm }),
-        Inst::Sd { rs1, rs2, imm } => out.push(VInst::Store { width: 3, rs1, rs2, imm }),
-        Inst::Addi { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::ADD, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
-        Inst::Slti { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::SLT, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
-        Inst::Sltiu { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::SLTU, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
-        Inst::Xori { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::XOR, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
-        Inst::Ori { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::OR, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
-        Inst::Andi { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::AND, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
-        Inst::Slli { rd, rs1, shamt } => out.push(VInst::ShiftI { kind: shift_kind::SLL, amount: shamt, rd, rs1 }),
-        Inst::Srli { rd, rs1, shamt } => out.push(VInst::ShiftI { kind: shift_kind::SRL, amount: shamt, rd, rs1 }),
-        Inst::Srai { rd, rs1, shamt } => out.push(VInst::ShiftI { kind: shift_kind::SRA, amount: shamt, rd, rs1 }),
-        Inst::Add { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::ADD, rd, rs1, rs2, imm: 0, imm_form: false }),
-        Inst::Sub { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::SUB, rd, rs1, rs2, imm: 0, imm_form: false }),
-        Inst::Xor { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::XOR, rd, rs1, rs2, imm: 0, imm_form: false }),
-        Inst::Or { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::OR, rd, rs1, rs2, imm: 0, imm_form: false }),
-        Inst::And { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::AND, rd, rs1, rs2, imm: 0, imm_form: false }),
-        Inst::Slt { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::SLT, rd, rs1, rs2, imm: 0, imm_form: false }),
-        Inst::Sltu { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::SLTU, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Beq { rs1, rs2, imm } => out.push(VInst::Branch {
+            cond: cond::BEQ,
+            rs1,
+            rs2,
+            imm,
+            pc,
+        }),
+        Inst::Bne { rs1, rs2, imm } => out.push(VInst::Branch {
+            cond: cond::BNE,
+            rs1,
+            rs2,
+            imm,
+            pc,
+        }),
+        Inst::Blt { rs1, rs2, imm } => out.push(VInst::Branch {
+            cond: cond::BLT,
+            rs1,
+            rs2,
+            imm,
+            pc,
+        }),
+        Inst::Bge { rs1, rs2, imm } => out.push(VInst::Branch {
+            cond: cond::BGE,
+            rs1,
+            rs2,
+            imm,
+            pc,
+        }),
+        Inst::Bltu { rs1, rs2, imm } => out.push(VInst::Branch {
+            cond: cond::BLTU,
+            rs1,
+            rs2,
+            imm,
+            pc,
+        }),
+        Inst::Bgeu { rs1, rs2, imm } => out.push(VInst::Branch {
+            cond: cond::BGEU,
+            rs1,
+            rs2,
+            imm,
+            pc,
+        }),
+        Inst::Lb { rd, rs1, imm } => out.push(VInst::Load {
+            kind: ldk::LB,
+            rd,
+            rs1,
+            imm,
+        }),
+        Inst::Lh { rd, rs1, imm } => out.push(VInst::Load {
+            kind: ldk::LH,
+            rd,
+            rs1,
+            imm,
+        }),
+        Inst::Lw { rd, rs1, imm } => out.push(VInst::Load {
+            kind: ldk::LW,
+            rd,
+            rs1,
+            imm,
+        }),
+        Inst::Ld { rd, rs1, imm } => out.push(VInst::Load {
+            kind: ldk::LD,
+            rd,
+            rs1,
+            imm,
+        }),
+        Inst::Lbu { rd, rs1, imm } => out.push(VInst::Load {
+            kind: ldk::LBU,
+            rd,
+            rs1,
+            imm,
+        }),
+        Inst::Lhu { rd, rs1, imm } => out.push(VInst::Load {
+            kind: ldk::LHU,
+            rd,
+            rs1,
+            imm,
+        }),
+        Inst::Lwu { rd, rs1, imm } => out.push(VInst::Load {
+            kind: ldk::LWU,
+            rd,
+            rs1,
+            imm,
+        }),
+        Inst::Sb { rs1, rs2, imm } => out.push(VInst::Store {
+            width: 0,
+            rs1,
+            rs2,
+            imm,
+        }),
+        Inst::Sh { rs1, rs2, imm } => out.push(VInst::Store {
+            width: 1,
+            rs1,
+            rs2,
+            imm,
+        }),
+        Inst::Sw { rs1, rs2, imm } => out.push(VInst::Store {
+            width: 2,
+            rs1,
+            rs2,
+            imm,
+        }),
+        Inst::Sd { rs1, rs2, imm } => out.push(VInst::Store {
+            width: 3,
+            rs1,
+            rs2,
+            imm,
+        }),
+        Inst::Addi { rd, rs1, imm } => out.push(VInst::Alu {
+            op: alu_op::ADD,
+            rd,
+            rs1,
+            rs2: 0,
+            imm: imm as i64,
+            imm_form: true,
+        }),
+        Inst::Slti { rd, rs1, imm } => out.push(VInst::Alu {
+            op: alu_op::SLT,
+            rd,
+            rs1,
+            rs2: 0,
+            imm: imm as i64,
+            imm_form: true,
+        }),
+        Inst::Sltiu { rd, rs1, imm } => out.push(VInst::Alu {
+            op: alu_op::SLTU,
+            rd,
+            rs1,
+            rs2: 0,
+            imm: imm as i64,
+            imm_form: true,
+        }),
+        Inst::Xori { rd, rs1, imm } => out.push(VInst::Alu {
+            op: alu_op::XOR,
+            rd,
+            rs1,
+            rs2: 0,
+            imm: imm as i64,
+            imm_form: true,
+        }),
+        Inst::Ori { rd, rs1, imm } => out.push(VInst::Alu {
+            op: alu_op::OR,
+            rd,
+            rs1,
+            rs2: 0,
+            imm: imm as i64,
+            imm_form: true,
+        }),
+        Inst::Andi { rd, rs1, imm } => out.push(VInst::Alu {
+            op: alu_op::AND,
+            rd,
+            rs1,
+            rs2: 0,
+            imm: imm as i64,
+            imm_form: true,
+        }),
+        Inst::Slli { rd, rs1, shamt } => out.push(VInst::ShiftI {
+            kind: shift_kind::SLL,
+            amount: shamt,
+            rd,
+            rs1,
+        }),
+        Inst::Srli { rd, rs1, shamt } => out.push(VInst::ShiftI {
+            kind: shift_kind::SRL,
+            amount: shamt,
+            rd,
+            rs1,
+        }),
+        Inst::Srai { rd, rs1, shamt } => out.push(VInst::ShiftI {
+            kind: shift_kind::SRA,
+            amount: shamt,
+            rd,
+            rs1,
+        }),
+        Inst::Add { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::ADD,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
+        Inst::Sub { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::SUB,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
+        Inst::Xor { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::XOR,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
+        Inst::Or { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::OR,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
+        Inst::And { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::AND,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
+        Inst::Slt { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::SLT,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
+        Inst::Sltu { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::SLTU,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
         Inst::Sll { rd, rs1, rs2 } => push_reg_shift(shift_kind::SLL, rd, rs1, rs2, out),
         Inst::Srl { rd, rs1, rs2 } => push_reg_shift(shift_kind::SRL, rd, rs1, rs2, out),
         Inst::Sra { rd, rs1, rs2 } => push_reg_shift(shift_kind::SRA, rd, rs1, rs2, out),
-        Inst::Addiw { rd, rs1, imm } => out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: imm as i64, imm_form: true }),
+        Inst::Addiw { rd, rs1, imm } => out.push(VInst::Alu {
+            op: alu_op::ADDW,
+            rd,
+            rs1,
+            rs2: 0,
+            imm: imm as i64,
+            imm_form: true,
+        }),
         Inst::Slliw { rd, rs1, imm } => {
             // SLLIW: 64-bit left shift, then sext32 (2 rows).
             let amount = (imm as u32 & 0x1f) as u8;
-            out.push(VInst::ShiftI { kind: shift_kind::SLL, amount, rd, rs1 });
-            out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1: rd, rs2: 0, imm: 0, imm_form: true });
+            out.push(VInst::ShiftI {
+                kind: shift_kind::SLL,
+                amount,
+                rd,
+                rs1,
+            });
+            out.push(VInst::Alu {
+                op: alu_op::ADDW,
+                rd,
+                rs1: rd,
+                rs2: 0,
+                imm: 0,
+                imm_form: true,
+            });
         }
         Inst::Srliw { rd, rs1, imm } => {
             // SRLIW: its own routing (kind SRLW), 1 row.
             let amount = (imm as u32 & 0x1f) as u8;
-            out.push(VInst::ShiftI { kind: shift_kind::SRLW, amount, rd, rs1 });
+            out.push(VInst::ShiftI {
+                kind: shift_kind::SRLW,
+                amount,
+                rd,
+                rs1,
+            });
         }
         Inst::Sraiw { rd, rs1, imm } => {
             // SRAIW: sext32 FIRST, then 64-bit arithmetic shift (2 rows).
             let amount = (imm as u32 & 0x1f) as u8;
-            out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: 0, imm_form: true });
-            out.push(VInst::ShiftI { kind: shift_kind::SRA, amount, rd, rs1: rd });
+            out.push(VInst::Alu {
+                op: alu_op::ADDW,
+                rd,
+                rs1,
+                rs2: 0,
+                imm: 0,
+                imm_form: true,
+            });
+            out.push(VInst::ShiftI {
+                kind: shift_kind::SRA,
+                amount,
+                rd,
+                rs1: rd,
+            });
         }
-        Inst::Addw { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2, imm: 0, imm_form: false }),
-        Inst::Subw { rd, rs1, rs2 } => out.push(VInst::Alu { op: alu_op::SUBW, rd, rs1, rs2, imm: 0, imm_form: false }),
+        Inst::Addw { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::ADDW,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
+        Inst::Subw { rd, rs1, rs2 } => out.push(VInst::Alu {
+            op: alu_op::SUBW,
+            rd,
+            rs1,
+            rs2,
+            imm: 0,
+            imm_form: false,
+        }),
         Inst::Sllw { rd, rs1, rs2 } => push_reg_shift_w(shift_kind::SLL, rd, rs1, rs2, out),
         Inst::Srlw { rd, rs1, rs2 } => push_reg_shift_w(shift_kind::SRLW, rd, rs1, rs2, out),
         Inst::Sraw { rd, rs1, rs2 } => push_reg_shift_w(shift_kind::SRA, rd, rs1, rs2, out),
-        Inst::Fence => out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true }),
+        Inst::Fence => out.push(VInst::Alu {
+            op: alu_op::PASS,
+            rd: 0,
+            rs1: 0,
+            rs2: 0,
+            imm: 0,
+            imm_form: true,
+        }),
         Inst::Ecall => out.push(VInst::Ecall { pc }),
         Inst::Ebreak => out.push(VInst::Fault { pc }),
     }
@@ -252,10 +583,24 @@ fn decode_into(w: u32, pc: u32, out: &mut Vec<VInst>) -> Result<(), ExpansionErr
 /// result is discarded) collapse to a SINGLE PASS row (lead addendum).
 fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
     if rd == 0 {
-        out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
+        out.push(VInst::Alu {
+            op: alu_op::PASS,
+            rd: 0,
+            rs1: 0,
+            rs2: 0,
+            imm: 0,
+            imm_form: true,
+        });
         return;
     }
-    out.push(VInst::Alu { op: alu_op::AND, rd: 0, rs1: rs2, rs2: 0, imm: 63, imm_form: true });
+    out.push(VInst::Alu {
+        op: alu_op::AND,
+        rd: 0,
+        rs1: rs2,
+        rs2: 0,
+        imm: 63,
+        imm_form: true,
+    });
     for j in 0u8..6 {
         out.push(VInst::Rsel {
             kind,
@@ -271,11 +616,32 @@ fn push_reg_shift(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
 /// then `op` with the tmp operand.
 fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
     if rd == 0 {
-        out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
+        out.push(VInst::Alu {
+            op: alu_op::PASS,
+            rd: 0,
+            rs1: 0,
+            rs2: 0,
+            imm: 0,
+            imm_form: true,
+        });
         return;
     }
-    out.push(VInst::Alu { op: alu_op::XOR, rd: 0, rs1: rs2, rs2: 0, imm: -1, imm_form: true });
-    out.push(VInst::Alu { op, rd, rs1: TMP_CELL, rs2: rs1, imm: 0, imm_form: false });
+    out.push(VInst::Alu {
+        op: alu_op::XOR,
+        rd: 0,
+        rs1: rs2,
+        rs2: 0,
+        imm: -1,
+        imm_form: true,
+    });
+    out.push(VInst::Alu {
+        op,
+        rd,
+        rs1: TMP_CELL,
+        rs2: rs1,
+        imm: 0,
+        imm_form: false,
+    });
 }
 
 /// W register-shift block (docs §1.5, D4+D6): the RISC-V spec pins W
@@ -288,13 +654,34 @@ fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
 /// the leading sext). rd=x0 collapses to a single PASS row.
 fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
     if rd == 0 {
-        out.push(VInst::Alu { op: alu_op::PASS, rd: 0, rs1: 0, rs2: 0, imm: 0, imm_form: true });
+        out.push(VInst::Alu {
+            op: alu_op::PASS,
+            rd: 0,
+            rs1: 0,
+            rs2: 0,
+            imm: 0,
+            imm_form: true,
+        });
         return;
     }
     let sext_first = kind == shift_kind::SRA;
-    out.push(VInst::Alu { op: alu_op::AND, rd: 0, rs1: rs2, rs2: 0, imm: 31, imm_form: true });
+    out.push(VInst::Alu {
+        op: alu_op::AND,
+        rd: 0,
+        rs1: rs2,
+        rs2: 0,
+        imm: 31,
+        imm_form: true,
+    });
     if sext_first {
-        out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1, rs2: 0, imm: 0, imm_form: true });
+        out.push(VInst::Alu {
+            op: alu_op::ADDW,
+            rd,
+            rs1,
+            rs2: 0,
+            imm: 0,
+            imm_form: true,
+        });
     }
     for j in 0u8..5 {
         out.push(VInst::Rsel {
@@ -306,7 +693,14 @@ fn push_reg_shift_w(kind: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
         });
     }
     if !sext_first {
-        out.push(VInst::Alu { op: alu_op::ADDW, rd, rs1: rd, rs2: 0, imm: 0, imm_form: true });
+        out.push(VInst::Alu {
+            op: alu_op::ADDW,
+            rd,
+            rs1: rd,
+            rs2: 0,
+            imm: 0,
+            imm_form: true,
+        });
     }
 }
 
@@ -347,8 +741,7 @@ pub fn expand(prog: &Program) -> Result<Expansion, ExpansionError> {
             }
             live_end -= 4;
         }
-        let pad_rows: Vec<u32> = ((live_end as u32..len)
-            .step_by(4))
+        let pad_rows: Vec<u32> = ((live_end as u32..len).step_by(4))
             .map(|off| base.wrapping_add(off))
             .collect();
         let mut off = 0u32;
@@ -363,7 +756,7 @@ pub fn expand(prog: &Program) -> Result<Expansion, ExpansionError> {
                     blocks.push(BlockInfo { pc, start, len: 1 });
                 }
                 if let Some(start) = blocks.last().map(|b| b.start) {
-                        pc_to_block.insert(pc, start);
+                    pc_to_block.insert(pc, start);
                 }
                 off += 4;
                 continue;
@@ -376,7 +769,11 @@ pub fn expand(prog: &Program) -> Result<Expansion, ExpansionError> {
             if blen == 0 {
                 return Err(ExpansionError::DecodeInvalid { pc, word });
             }
-            blocks.push(BlockInfo { pc, start, len: blen });
+            blocks.push(BlockInfo {
+                pc,
+                start,
+                len: blen,
+            });
             pc_to_block.insert(pc, start);
             off += 4;
         }
@@ -435,7 +832,14 @@ fn build_rows(vinsts: &[VInst], blocks: &[BlockInfo], a_rom: u32) -> Vec<RomRow>
                 _ => (ft, None),
             };
             match v {
-                VInst::Alu { op, rd, rs1, rs2, imm, imm_form } => {
+                VInst::Alu {
+                    op,
+                    rd,
+                    rs1,
+                    rs2,
+                    imm,
+                    imm_form,
+                } => {
                     r.op = *op;
                     r.rd = *rd;
                     r.rs1 = *rs1;
@@ -457,24 +861,42 @@ fn build_rows(vinsts: &[VInst], blocks: &[BlockInfo], a_rom: u32) -> Vec<RomRow>
                     r.rs1 = *rs1;
                     r.imm = *imm as u64;
                 }
-                VInst::Store { width, rs1, rs2, imm } => {
+                VInst::Store {
+                    width,
+                    rs1,
+                    rs2,
+                    imm,
+                } => {
                     r.width = *width;
                     r.rs1 = *rs1;
                     r.rs2 = *rs2;
                     r.imm = *imm as u64;
                 }
-                VInst::ShiftI { kind, amount, rd, rs1 } => {
+                VInst::ShiftI {
+                    kind,
+                    amount,
+                    rd,
+                    rs1,
+                } => {
                     r.rd = *rd;
                     r.rs1 = *rs1;
                     r.set_routing(*kind, *amount);
                 }
-                VInst::Rsel { kind, j, rd, rs1, rs2 } => {
+                VInst::Rsel {
+                    kind,
+                    j,
+                    rd,
+                    rs1,
+                    rs2,
+                } => {
                     r.rd = *rd;
                     r.rs1 = *rs1;
                     r.rs2 = *rs2;
                     r.set_routing(*kind, 1u8 << *j);
                 }
-                VInst::Branch { cond: c, rs1, rs2, .. } => {
+                VInst::Branch {
+                    cond: c, rs1, rs2, ..
+                } => {
                     r.cond = *c;
                     r.rs1 = *rs1;
                     r.rs2 = *rs2;
@@ -552,7 +974,12 @@ mod tests {
         // nop; sll(reg); ecall; ebreak.
         let nop = 0x00000013u32;
         // sll x10, x5, x11: f7=0, rs2=11, rs1=5, f3=1, rd=10, op=0x33
-        let sll = (0b0000000u32 << 25) | (11u32 << 20) | (5u32 << 15) | (1u32 << 12) | (10u32 << 7) | 0x33;
+        let sll = (0b0000000u32 << 25)
+            | (11u32 << 20)
+            | (5u32 << 15)
+            | (1u32 << 12)
+            | (10u32 << 7)
+            | 0x33;
         let ecall = 0x00000073u32;
         let ebreak = 0x00100073u32;
         let p = one_seg(&[nop, sll, ecall, ebreak], 0x1000);
@@ -574,11 +1001,24 @@ mod tests {
         // the discarded write stores SHAMT into tmp) + 6 RSEL with rs2=32.
         assert!(matches!(
             e.vinsts[1],
-            VInst::Alu { op: crate::rom::alu_op::AND, imm_form: true, rd: 0, rs1: 11, imm: 63, .. }
+            VInst::Alu {
+                op: crate::rom::alu_op::AND,
+                imm_form: true,
+                rd: 0,
+                rs1: 11,
+                imm: 63,
+                ..
+            }
         ));
         for j in 0..6u8 {
             match e.vinsts[2 + j as usize] {
-                VInst::Rsel { kind, j: jj, rd, rs1, rs2 } => {
+                VInst::Rsel {
+                    kind,
+                    j: jj,
+                    rd,
+                    rs1,
+                    rs2,
+                } => {
                     assert_eq!(kind, shift_kind::SLL);
                     assert_eq!(jj, j);
                     assert_eq!(rd, 10);
@@ -590,13 +1030,20 @@ mod tests {
         }
         // rd = x0 register shift collapses to a single PASS row (D4 lead
         // addendum): sll x0, x5, x11 -> PASS imm=0, rd=x0, retire=1.
-        let sll0 = (0b0000000u32 << 25) | (11u32 << 20) | (5u32 << 15) | (1u32 << 12) | (0u32 << 7) | 0x33;
+        let sll0 =
+            (0b0000000u32 << 25) | (11u32 << 20) | (5u32 << 15) | (1u32 << 12) | (0u32 << 7) | 0x33;
         let p0 = one_seg(&[sll0, 0x00000073], 0x1000);
         let e0 = expand(&p0).unwrap();
         assert_eq!(e0.blocks[0].len, 1);
         assert!(matches!(
             e0.vinsts[0],
-            VInst::Alu { op: crate::rom::alu_op::PASS, rd: 0, imm: 0, imm_form: true, .. }
+            VInst::Alu {
+                op: crate::rom::alu_op::PASS,
+                rd: 0,
+                imm: 0,
+                imm_form: true,
+                ..
+            }
         ));
         assert!(e0.rows[0].retire);
         // W register shift (D4+D6): AND 31 prologue + 5 RSEL (rs2=32) + sext.
@@ -606,11 +1053,24 @@ mod tests {
         assert_eq!(ew.blocks[0].len, 7);
         assert!(matches!(
             ew.vinsts[0],
-            VInst::Alu { op: crate::rom::alu_op::AND, imm_form: true, rd: 0, rs1: 11, imm: 31, .. }
+            VInst::Alu {
+                op: crate::rom::alu_op::AND,
+                imm_form: true,
+                rd: 0,
+                rs1: 11,
+                imm: 31,
+                ..
+            }
         ));
         for j in 0..5u8 {
             match ew.vinsts[1 + j as usize] {
-                VInst::Rsel { kind, j: jj, rs2, rs1, .. } => {
+                VInst::Rsel {
+                    kind,
+                    j: jj,
+                    rs2,
+                    rs1,
+                    ..
+                } => {
                     assert_eq!(kind, shift_kind::SRLW);
                     assert_eq!(jj, j);
                     assert_eq!(rs2, 32);
@@ -621,7 +1081,14 @@ mod tests {
         }
         assert!(matches!(
             ew.vinsts[6],
-            VInst::Alu { op: crate::rom::alu_op::ADDW, imm_form: true, rd: 10, rs1: 10, imm: 0, .. }
+            VInst::Alu {
+                op: crate::rom::alu_op::ADDW,
+                imm_form: true,
+                rd: 10,
+                rs1: 10,
+                imm: 0,
+                ..
+            }
         ));
     }
 
@@ -632,13 +1099,37 @@ mod tests {
         let p = one_seg(&[0x00000013, w, 0x00000073], 0x1000);
         let e = expand(&p).unwrap();
         assert_eq!(e.blocks[1].len, 2);
-        assert!(matches!(e.vinsts[1], VInst::Jalr { sub: jalr_sub::COMPUTE, rd: 0, rs1: 5, imm: 8 }));
-        assert!(matches!(e.vinsts[2], VInst::Jalr { sub: jalr_sub::COMMIT_ADD, rd: 0, rs1: 5, imm: 8 }));
+        assert!(matches!(
+            e.vinsts[1],
+            VInst::Jalr {
+                sub: jalr_sub::COMPUTE,
+                rd: 0,
+                rs1: 5,
+                imm: 8
+            }
+        ));
+        assert!(matches!(
+            e.vinsts[2],
+            VInst::Jalr {
+                sub: jalr_sub::COMMIT_ADD,
+                rd: 0,
+                rs1: 5,
+                imm: 8
+            }
+        ));
         // jalr x1, x5, 8 → COMMIT_SEL with treg=rd=1
         let w2 = (8u32 << 20) | (5u32 << 15) | (0u32 << 12) | (1u32 << 7) | 0x67;
         let p2 = one_seg(&[0x00000013, w2, 0x00000073], 0x1000);
         let e2 = expand(&p2).unwrap();
-        assert!(matches!(e2.vinsts[2], VInst::Jalr { sub: jalr_sub::COMMIT_SEL, rd: 1, rs1: 1, .. }));
+        assert!(matches!(
+            e2.vinsts[2],
+            VInst::Jalr {
+                sub: jalr_sub::COMMIT_SEL,
+                rd: 1,
+                rs1: 1,
+                ..
+            }
+        ));
     }
 
     #[test]
@@ -658,7 +1149,10 @@ mod tests {
         let p = one_seg(&[0xffff_ffffu32, 0x00000073], 0x1000);
         assert!(matches!(
             expand(&p),
-            Err(ExpansionError::DecodeInvalid { pc: 0x1000, word: 0xffff_ffff })
+            Err(ExpansionError::DecodeInvalid {
+                pc: 0x1000,
+                word: 0xffff_ffff
+            })
         ));
     }
 }

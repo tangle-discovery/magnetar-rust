@@ -16,7 +16,11 @@ pub struct Fault {
 
 impl std::fmt::Display for Fault {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "fault at pc={:#x} cycle={}: {}", self.pc, self.cycle, self.msg)
+        write!(
+            f,
+            "fault at pc={:#x} cycle={}: {}",
+            self.pc, self.cycle, self.msg
+        )
     }
 }
 
@@ -33,14 +37,18 @@ struct Mem {
 
 impl Mem {
     fn new() -> Self {
-        Mem { pages: HashMap::new() }
+        Mem {
+            pages: HashMap::new(),
+        }
     }
     #[inline]
     fn page_of(addr: u64) -> (u32, usize) {
         ((addr >> 12) as u32, (addr & 0xfff) as usize)
     }
     fn page_mut(&mut self, idx: u32) -> &mut [u8; 4096] {
-        self.pages.entry(idx).or_insert_with(|| Box::new([0u8; 4096]))
+        self.pages
+            .entry(idx)
+            .or_insert_with(|| Box::new([0u8; 4096]))
     }
     fn read_byte(&self, addr: u64) -> u8 {
         let (p, o) = Self::page_of(addr);
@@ -108,7 +116,11 @@ impl Machine {
     }
 
     fn fault(&self, cycle: u64, msg: impl Into<String>) -> Fault {
-        Fault { pc: self.pc, cycle, msg: msg.into() }
+        Fault {
+            pc: self.pc,
+            cycle,
+            msg: msg.into(),
+        }
     }
 
     fn fetch(&self) -> Result<u32, Fault> {
@@ -130,7 +142,11 @@ impl Machine {
 
     #[inline]
     fn rreg(&self, i: usize) -> u64 {
-        if i == 0 { 0 } else { self.regs[i] }
+        if i == 0 {
+            0
+        } else {
+            self.regs[i]
+        }
     }
 
     fn load(&self, addr: u64, n: u64, signed: bool, cycle: u64) -> Result<u64, Fault> {
@@ -234,13 +250,13 @@ impl Machine {
                 }
                 0x03 => {
                     let (n, signed) = match f3 {
-                        0 => (1u64, true),   // LB
-                        1 => (2, true),      // LH
-                        2 => (4, true),      // LW
-                        4 => (1, false),     // LBU
-                        5 => (2, false),     // LHU
-                        6 => (4, false),     // LWU
-                        3 => (8, true),      // LD
+                        0 => (1u64, true), // LB
+                        1 => (2, true),    // LH
+                        2 => (4, true),    // LW
+                        4 => (1, false),   // LBU
+                        5 => (2, false),   // LHU
+                        6 => (4, false),   // LWU
+                        3 => (8, true),    // LD
                         _ => return Err(self.fault(cycle, format!("load funct3={f3}"))),
                     };
                     let v = self.load(a.wrapping_add(imm_i(w) as u64), n, signed, cycle)?;
@@ -304,9 +320,7 @@ impl Machine {
                         (0x20, 5) => ((a as i64) >> sh) as u64,
                         (0, 6) => a | b,
                         (0, 7) => a & b,
-                        _ => {
-                            return Err(self.fault(cycle, format!("OP f7={f7:#x} f3={f3} (M?)")))
-                        }
+                        _ => return Err(self.fault(cycle, format!("OP f7={f7:#x} f3={f3} (M?)"))),
                     };
                     self.wreg(rd_i, v);
                 }
@@ -343,7 +357,9 @@ impl Machine {
                         (0, 5) => sext(((a as u32) >> sh) as u64, 32),
                         (0x20, 5) => sext((((a as u32) as i32 >> sh) as u32) as u64, 32),
                         _ => {
-                            return Err(self.fault(cycle, format!("OP-32 f7={f7:#x} f3={f3} (M32?)")))
+                            return Err(
+                                self.fault(cycle, format!("OP-32 f7={f7:#x} f3={f3} (M32?)"))
+                            )
                         }
                     };
                     self.wreg(rd_i, v);
@@ -374,9 +390,8 @@ impl Machine {
                         }
                         3 => {
                             if !(1..=8).contains(&a1) {
-                                return Err(
-                                    self.fault(cycle, format!("ECALL 3 with a1={a1} outside 1..=8"))
-                                );
+                                return Err(self
+                                    .fault(cycle, format!("ECALL 3 with a1={a1} outside 1..=8")));
                             }
                             if self.output.len() + a1 as usize > 1 << 20 {
                                 return Err(self.fault(cycle, "output exceeds 1 MiB"));
@@ -411,6 +426,10 @@ impl Machine {
 
 pub fn run(elf_bytes: &[u8], input: &[u8; 32], max_cycles: u64) -> Result<RunOutcome, Fault> {
     Machine::new(elf_bytes, input)
-        .map_err(|e| Fault { pc: 0, cycle: 0, msg: format!("load: {e}") })?
+        .map_err(|e| Fault {
+            pc: 0,
+            cycle: 0,
+            msg: format!("load: {e}"),
+        })?
         .run(max_cycles)
 }

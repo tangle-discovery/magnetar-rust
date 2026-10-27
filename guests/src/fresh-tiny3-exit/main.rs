@@ -5,4 +5,6 @@
 mod common;
 use common::exit0;
 #[no_mangle]
-pub extern "C" fn _start() -> ! { exit0() }
+pub extern "C" fn _start() -> ! {
+    exit0()
+}

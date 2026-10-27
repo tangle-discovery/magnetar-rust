@@ -8,8 +8,8 @@ use crate::r1cs::R1cs;
 use crate::{dom, ChallengeSource, ScBridge, SpartanError};
 use mfield::tower256::F256;
 use mfield::K;
-use msumcheck::{SumcheckBuilder, SumcheckVerifier};
 use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
+use msumcheck::{SumcheckBuilder, SumcheckVerifier};
 
 /// SIMD R1CS: `base` applied to q = 2^log_q instance-witness pairs.
 #[derive(Clone, Debug)]
@@ -118,10 +118,7 @@ pub(crate) fn fold_instances_bits(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> 
                         }
                     }
                 }
-                for (slot, (&l, &h)) in blk
-                    .iter_mut()
-                    .zip(acc_lo.iter().zip(acc_hi.iter()))
-                {
+                for (slot, (&l, &h)) in blk.iter_mut().zip(acc_lo.iter().zip(acc_hi.iter())) {
                     *slot = F256 { lo: K(l), hi: K(h) };
                 }
             }));
@@ -230,7 +227,9 @@ impl SimdR1cs {
     ) -> Result<SimdProof, SpartanError> {
         let n = self.rounds();
         let z = self.z_tables(w_rows, x_rows)?;
-        let tau: Vec<F256> = (0..n).map(|_| ts.challenge_field256(dom::SIMD_TAU)).collect();
+        let tau: Vec<F256> = (0..n)
+            .map(|_| ts.challenge_field256(dom::SIMD_TAU))
+            .collect();
         let [az, bz, cz] = self.block_tables(&z);
         let eqt = eq_table256(&tau);
         // Outer sum-check over the block-diagonal rows: products [[Az,Bz,eq],[Cz,eq]]
@@ -302,7 +301,9 @@ impl SimdR1cs {
         if proof.outer.len() != n || proof.inner.len() != self.base.log_m {
             return Err(SpartanError::BadShape);
         }
-        let tau: Vec<F256> = (0..n).map(|_| ts.challenge_field256(dom::SIMD_TAU)).collect();
+        let tau: Vec<F256> = (0..n)
+            .map(|_| ts.challenge_field256(dom::SIMD_TAU))
+            .collect();
         let mut sv = SumcheckVerifier::new(F256::ZERO, n);
         for p in &proof.outer {
             sv.round_with(&mut ScBridge { inner: ts }, dom::SIMD_OUTER, p, 3)?;
@@ -349,8 +350,8 @@ mod tests {
     use super::*;
     use crate::r1cs::{Mat, SparseMat};
     use crate::XorShift;
-    use mfield::K as F;
     use mfield::tower256::F256;
+    use mfield::K as F;
 
     struct Rec<S> {
         inner: S,

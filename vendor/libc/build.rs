@@ -1,15 +1,8 @@
 use std::env::VarError;
-use std::process::{
-    Command,
-    Output,
-};
+use std::process::{Command, Output};
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering::Relaxed;
-use std::{
-    env,
-    fmt,
-    str,
-};
+use std::{env, fmt, str};
 
 /// All possible cfgs that may be set. Used for check-cfg as well as self checks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]

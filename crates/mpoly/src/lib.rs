@@ -27,10 +27,10 @@ pub fn eq_table(r: &[K]) -> Vec<K> {
         let len = t.len();
         t.resize(len * 2, K::ZERO);
         let one_minus = K::ONE.add(rj); // 1 - rj in characteristic 2
-        // Variable j occupies bit j of the index: the old table (variables
-        // 0..j-1 in the low bits) is scaled by (1 - r_j) in place, and a copy
-        // shifted up by `len` (bit j set) is scaled by r_j. Reverse order so
-        // reads of t[i] precede the in-place write.
+                                        // Variable j occupies bit j of the index: the old table (variables
+                                        // 0..j-1 in the low bits) is scaled by (1 - r_j) in place, and a copy
+                                        // shifted up by `len` (bit j set) is scaled by r_j. Reverse order so
+                                        // reads of t[i] precede the in-place write.
         for i in (0..len).rev() {
             let a = t[i];
             t[i] = a.mul(one_minus);
@@ -216,7 +216,11 @@ pub struct SparseMatrix {
 
 impl SparseMatrix {
     pub fn zero(rows: usize, cols: usize) -> Self {
-        SparseMatrix { rows, cols, entries: Vec::new() }
+        SparseMatrix {
+            rows,
+            cols,
+            entries: Vec::new(),
+        }
     }
 
     /// Build from unsorted entries `(row, col, value)`; panics on
@@ -249,8 +253,14 @@ impl SparseMatrix {
     /// The eq tables are computed once and indexed per entry (bit-identical
     /// to per-entry `eq_eval`, which they equal at Boolean points).
     pub fn eval(&self, rrow: &[K], rcol: &[K]) -> K {
-        debug_assert_eq!(rrow.len(), self.rows.max(1).next_power_of_two().trailing_zeros() as usize);
-        debug_assert_eq!(rcol.len(), self.cols.max(1).next_power_of_two().trailing_zeros() as usize);
+        debug_assert_eq!(
+            rrow.len(),
+            self.rows.max(1).next_power_of_two().trailing_zeros() as usize
+        );
+        debug_assert_eq!(
+            rcol.len(),
+            self.cols.max(1).next_power_of_two().trailing_zeros() as usize
+        );
         let er = eq_table(rrow);
         let ec = eq_table(rcol);
         let mut acc = K::ZERO;
@@ -274,8 +284,14 @@ impl SparseMatrix {
     /// [`Self::eval`] at F256 points: entries are embedded via `from_k` and
     /// the eq tables are computed over F256.
     pub fn eval256(&self, rrow: &[F256], rcol: &[F256]) -> F256 {
-        debug_assert_eq!(rrow.len(), self.rows.max(1).next_power_of_two().trailing_zeros() as usize);
-        debug_assert_eq!(rcol.len(), self.cols.max(1).next_power_of_two().trailing_zeros() as usize);
+        debug_assert_eq!(
+            rrow.len(),
+            self.rows.max(1).next_power_of_two().trailing_zeros() as usize
+        );
+        debug_assert_eq!(
+            rcol.len(),
+            self.cols.max(1).next_power_of_two().trailing_zeros() as usize
+        );
         let er = eq_table256(rrow);
         let ec = eq_table256(rcol);
         self.eval256_with(&er, &ec)
@@ -426,9 +442,7 @@ mod tests {
             }
             // Boolean points: eq_points(a, x) == eq_eval(a, x) packed LSB-first.
             for x in 0..(1u64 << k) {
-                let xb: Vec<K> = (0..k)
-                    .map(|j| K::from_bool((x >> j) & 1 == 1))
-                    .collect();
+                let xb: Vec<K> = (0..k).map(|j| K::from_bool((x >> j) & 1 == 1)).collect();
                 assert_eq!(eq_points(&a, &xb), eq_eval(&a, x), "k={k} x={x}");
             }
         }
@@ -575,7 +589,8 @@ mod tests {
                 for (c, &v) in row.iter().enumerate() {
                     if !v.is_zero() {
                         direct = direct.add(
-                            v.mul(eq_eval(&rrow, r as u64)).mul(eq_eval(&rcol, c as u64)),
+                            v.mul(eq_eval(&rrow, r as u64))
+                                .mul(eq_eval(&rcol, c as u64)),
                         );
                     }
                 }
@@ -670,7 +685,10 @@ mod tests {
                     k
                 );
                 // F256-table fold path agrees.
-                assert_eq!(mle_eval256(&table, &point), fold_table256(&embedded, &point));
+                assert_eq!(
+                    mle_eval256(&table, &point),
+                    fold_table256(&embedded, &point)
+                );
             }
         }
         // F128-embedding spot check: a from_k point on a K table equals the
@@ -684,7 +702,10 @@ mod tests {
             "embedded-point eval must equal embedded K eval"
         );
         // The embedded value must genuinely live in K.
-        assert_eq!(mle_eval256(&table, &p256).to_k(), Some(mle_eval(&table, &pk)));
+        assert_eq!(
+            mle_eval256(&table, &p256).to_k(),
+            Some(mle_eval(&table, &pk))
+        );
     }
 
     #[test]
@@ -696,7 +717,10 @@ mod tests {
             let mut t = eq_table256(&r);
             eq_bind256(&mut t, r0);
             let factor = r0.mul(r[0]).add(F256::ONE.add(r0).mul(F256::ONE.add(r[0])));
-            let expected: Vec<F256> = eq_table256(&r[1..]).iter().map(|&v| v.mul(factor)).collect();
+            let expected: Vec<F256> = eq_table256(&r[1..])
+                .iter()
+                .map(|&v| v.mul(factor))
+                .collect();
             assert_eq!(t, expected);
             // eq_points256(a, b) == MLE of eq_table256(a) at b (naive).
             let a: Vec<F256> = (0..k).map(|_| rand_f256(&mut next)).collect();

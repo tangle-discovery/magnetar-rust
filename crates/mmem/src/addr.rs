@@ -91,20 +91,25 @@ pub fn expand_component(comp: &Component, i: usize, w: usize, a: usize, n: usize
 
 /// Common factor list: eq(r_k) over [0,a), eq(r_j) over [a,a+n), components
 /// expanded to full-cube tables (ids 0..d).
-fn factors_for(
-    comps: &[Component],
-    r_k: &[K],
-    r_j: &[K],
-    a: usize,
-    n: usize,
-) -> Vec<Factor> {
+fn factors_for(comps: &[Component], r_k: &[K], r_j: &[K], a: usize, n: usize) -> Vec<Factor> {
     let d = comps.len();
     let w = a / d;
     let mut fs = Vec::with_capacity(d + 2);
-    fs.push(Factor::Eq { tau: r_k.to_vec(), first_var: 0 });
-    fs.push(Factor::Eq { tau: r_j.to_vec(), first_var: a });
+    fs.push(Factor::Eq {
+        tau: r_k.to_vec(),
+        first_var: 0,
+    });
+    fs.push(Factor::Eq {
+        tau: r_j.to_vec(),
+        first_var: a,
+    });
     for (i, c) in comps.iter().enumerate() {
-        fs.push(Factor::Table(TableFactor::span(i, 0, expand_component(c, i, w, a, n).len().trailing_zeros() as usize, expand_component(c, i, w, a, n))));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            expand_component(c, i, w, a, n).len().trailing_zeros() as usize,
+            expand_component(c, i, w, a, n),
+        )));
     }
     fs
 }
@@ -205,12 +210,28 @@ pub fn prove_bitbind(
         }
         bits.push(eval_mle(&jt, rho));
     }
-    let claim: K = bits.iter().zip(gamma.iter()).fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
+    let claim: K = bits
+        .iter()
+        .zip(gamma.iter())
+        .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
     let mut fs = Vec::with_capacity(d + 2);
-    fs.push(Factor::Eq { tau: rho.to_vec(), first_var: a });
-    fs.push(Factor::Table(TableFactor::span(d, 0, wtab.len().trailing_zeros() as usize, wtab)));
+    fs.push(Factor::Eq {
+        tau: rho.to_vec(),
+        first_var: a,
+    });
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        0,
+        wtab.len().trailing_zeros() as usize,
+        wtab,
+    )));
     for (i, c) in comps.iter().enumerate() {
-        fs.push(Factor::Table(TableFactor::span(i, 0, expand_component(c, i, w, a, n).len().trailing_zeros() as usize, expand_component(c, i, w, a, n))));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            expand_component(c, i, w, a, n).len().trailing_zeros() as usize,
+            expand_component(c, i, w, a, n),
+        )));
     }
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -218,7 +239,13 @@ pub fn prove_bitbind(
         products: vec![Product { factors: fs }],
     };
     let (sc, rho_star) = prove(&inst, challenges);
-    BitBindProof { sc, rho: rho.to_vec(), rho_star, gamma, bits }
+    BitBindProof {
+        sc,
+        rho: rho.to_vec(),
+        rho_star,
+        gamma,
+        bits,
+    }
 }
 
 /// Verify B: the sum-check, the W claim against its closed form, and the γ-combo
@@ -248,10 +275,23 @@ pub fn verify_bitbind(
         wtab[k] = acc;
     }
     let mut fs = Vec::with_capacity(d + 2);
-    fs.push(Factor::Eq { tau: proof.rho.clone(), first_var: a });
-    fs.push(Factor::Table(TableFactor::span(d, 0, wtab.clone().len().trailing_zeros() as usize, wtab.clone())));
+    fs.push(Factor::Eq {
+        tau: proof.rho.clone(),
+        first_var: a,
+    });
+    fs.push(Factor::Table(TableFactor::span(
+        d,
+        0,
+        wtab.clone().len().trailing_zeros() as usize,
+        wtab.clone(),
+    )));
     for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize, vec![0u128; 1 << (a + n)])));
+        fs.push(Factor::Table(TableFactor::span(
+            i,
+            0,
+            vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize,
+            vec![0u128; 1 << (a + n)],
+        )));
     }
     let claim: K = proof
         .bits
@@ -301,7 +341,9 @@ mod tests {
         for _ in 0..d {
             let mut c = vec![0u128; 1 << (w + n)];
             for j in 0..(1usize << n) {
-                s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                s = s
+                    .wrapping_mul(6364136223846793005)
+                    .wrapping_add(1442695040888963407);
                 let u = ((s >> 33) as usize) % (1usize << w);
                 c[(j << w) | u] = 1;
             }
@@ -328,10 +370,13 @@ mod tests {
         let ej = crate::dep::mle::eq_table(&r_j);
         let mut brute = 0u128;
         for idx in 0..(1usize << (a + n)) {
-            brute = crate::dep::field::add(brute, crate::dep::field::mul(
-                crate::dep::field::mul(ek[idx & ((1 << a) - 1)], ej[idx >> a]),
-                full[idx],
-            ));
+            brute = crate::dep::field::add(
+                brute,
+                crate::dep::field::mul(
+                    crate::dep::field::mul(ek[idx & ((1 << a) - 1)], ej[idx >> a]),
+                    full[idx],
+                ),
+            );
         }
         assert_eq!(value, brute, "claim convention mismatch");
         let claim = FullAddressClaim { r_k, r_j, value };
@@ -374,9 +419,6 @@ mod tests {
         sub_pt.extend(proof2.rho_star[a..].iter().copied());
         assert_ne!(c0.value, eval_mle(&comps[0], &sub_pt));
     }
-
-
-
 
     #[test]
     fn bitbind_roundtrip_and_lie() {

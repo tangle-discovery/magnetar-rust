@@ -1136,9 +1136,7 @@ fn enc_wave_budget() -> usize {
         .and_then(|s| s.parse::<usize>().ok())
         .map(|g| g << 30)
         .unwrap_or(16 << 30);
-    let limit = cgroup_mem_limit()
-        .unwrap_or(usize::MAX)
-        .min(class_bar);
+    let limit = cgroup_mem_limit().unwrap_or(usize::MAX).min(class_bar);
     let avail = limit.saturating_sub(rss).saturating_sub(HEADROOM_B);
     avail.clamp(MIN_B, MAX_B)
 }
@@ -1405,7 +1403,11 @@ mod tests {
         // same root/leaves/rows as every forced width above.
         let m = encode_matrix(&T, mu, nu, 3);
         let (r0, ref leaves0) = ref_root.expect("forced widths ran first");
-        assert_eq!(m.root(), r0, "root differs under the DIET#17 default policy");
+        assert_eq!(
+            m.root(),
+            r0,
+            "root differs under the DIET#17 default policy"
+        );
         assert_eq!(
             m.leaves(),
             &leaves0[..],

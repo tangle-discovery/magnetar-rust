@@ -2,7 +2,7 @@ use hybrid_array::{Array, ArraySize};
 use rand_core::{CryptoRng, TryCryptoRng};
 
 #[cfg(feature = "getrandom")]
-use getrandom::{SysRng, rand_core::UnwrapErr};
+use getrandom::{rand_core::UnwrapErr, SysRng};
 
 /// Secure random generation.
 pub trait Generate: Sized {

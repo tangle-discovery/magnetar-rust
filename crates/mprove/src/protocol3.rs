@@ -13,9 +13,9 @@
 //! The rejection below is retained verbatim — it is the soundness gate for
 //! any future relation regression.
 
+use marith::layout::Layout;
 use mfield::tower256::F256;
 use mfield::K;
-use marith::layout::Layout;
 
 /// Run the guest's VIRTUAL (micro) execution, collecting per-cycle records
 /// up to and including the halting cycle (padding to T happens in the trace
@@ -72,10 +72,11 @@ fn run_guest_inner(
     let mut budget = budget.max(1);
     loop {
         let mut records = Vec::new();
-        let end = mvm::micro::run_micro_with_from(prog, exp, input, budget, start_micro_pc, &mut |r| {
-            records.push(r.clone())
-        })
-        .map_err(|f| format!("guest fault: {f:?}"))?;
+        let end =
+            mvm::micro::run_micro_with_from(prog, exp, input, budget, start_micro_pc, &mut |r| {
+                records.push(r.clone())
+            })
+            .map_err(|f| format!("guest fault: {f:?}"))?;
         match end {
             mvm::micro::MicroEnd::Halted { output, .. } => {
                 // Fresh-ELF battery edge: a guest whose halting ECALL
@@ -179,7 +180,10 @@ pub fn build_dual_with_records(
 /// v2.1/v2.2 soundness gate over a marith relation: refuses Remark-4
 /// next_rows and boundary-constant column references. Returns the count of
 /// offending items (0 = clean) so callers can report precisely.
-pub fn v22_violations(mats: &marith::r1cs::SparseR1cs<u128>, zc: &marith::r1cs::ZCols) -> (usize, usize) {
+pub fn v22_violations(
+    mats: &marith::r1cs::SparseR1cs<u128>,
+    zc: &marith::r1cs::ZCols,
+) -> (usize, usize) {
     let x_end = zc.x0 + marith::layout::Layout::PUBLIC_INPUT_BITS;
     let mut bc_refs = 0usize;
     for row in &mats.rows {
@@ -250,11 +254,15 @@ pub fn convert_marith(
     let w_vars = w_cols as usize;
     let m = 2 * w_vars;
     if !m.is_power_of_two() {
-        return Err(format!("m = {m} not a power of two (layout total_cols not pow2)"));
+        return Err(format!(
+            "m = {m} not a power of two (layout total_cols not pow2)"
+        ));
     }
     // The 256 public-input bits must fit the (1,x) half: |x| <= w_vars-1.
     if (marith::layout::Layout::PUBLIC_INPUT_BITS as usize) > w_vars - 1 {
-        return Err(format!("256 input bits exceed (1,x) half of width {w_vars}"));
+        return Err(format!(
+            "256 input bits exceed (1,x) half of width {w_vars}"
+        ));
     }
     if rows > m {
         return Err(format!("row count {rows} exceeds m = {m}"));
@@ -319,9 +327,15 @@ mod tests {
         let v2 = v22_violations(&dual.s2.mats, &zc);
         assert_eq!(v1, (0, 0), "s1 must be v2.1/v2.2-clean");
         assert_eq!(v2, (0, 0), "s2 must be v2.1/v2.2-clean");
-        assert!(dual.s1.mats.next_rows.is_empty(), "raw s1 must carry no next_rows");
+        assert!(
+            dual.s1.mats.next_rows.is_empty(),
+            "raw s1 must carry no next_rows"
+        );
         assert!(convert_marith(&s1w, &zc).is_ok(), "s1 must convert");
-        assert!(convert_marith(&dual.s2.mats, &zc).is_ok(), "s2 must convert");
+        assert!(
+            convert_marith(&dual.s2.mats, &zc).is_ok(),
+            "s2 must convert"
+        );
         let (_, seg, w) = build_dual_relation(dual.layout.a_rom, dual.log_t).expect("full dual");
         assert!(w > 0);
         assert!(seg.log_cols() > 0);
@@ -383,7 +397,11 @@ mod tests {
         let bin = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
         let nz_rows = |r: &mspartan::r1cs::R1cs| {
             let mut s = std::collections::BTreeSet::new();
-            for m in [r.mat(mspartan::r1cs::Mat::A), r.mat(mspartan::r1cs::Mat::B), r.mat(mspartan::r1cs::Mat::C)] {
+            for m in [
+                r.mat(mspartan::r1cs::Mat::A),
+                r.mat(mspartan::r1cs::Mat::B),
+                r.mat(mspartan::r1cs::Mat::C),
+            ] {
                 s.extend(m.entries.iter().map(|&(row, _, _)| row));
             }
             s.len()
@@ -430,7 +448,10 @@ mod tests {
             b: vec![(1, 1)],
             c: vec![(2, 1)],
         };
-        let mats = SparseR1cs { rows: vec![row], next_rows: vec![] };
+        let mats = SparseR1cs {
+            rows: vec![row],
+            next_rows: vec![],
+        };
         let r1cs = convert_marith(&mats, &zc).expect("clean relation converts");
         // Witness: w = [1, 1, 2? no — bits only in real life, but K-valued
         // works for the dense check] pick w0=1, w1=x0bit+2, w2=w0*w1.
@@ -455,7 +476,6 @@ mod tests {
         assert!(!r1cs.sat(&w_bad, &x_full));
     }
 }
-
 
 // ===========================================================================
 // STEP B: Virtual Spartan assembly over the FULL dual system. Since the
@@ -523,7 +543,10 @@ fn x_row(input32: &[u8; 32], x_vars: usize) -> Vec<K> {
 /// Build the dual relation (bin, fld) from public parameters ONLY — used by
 /// both the prover and the jailed verifier (matrices are a pure function of
 /// (a_rom, log_t); vk.machine_config_hash pins the marith revision).
-pub fn build_dual_relation(a_rom: u32, log_t: u32) -> Result<(DualRelations, SegmentLayout, u32), String> {
+pub fn build_dual_relation(
+    a_rom: u32,
+    log_t: u32,
+) -> Result<(DualRelations, SegmentLayout, u32), String> {
     let layout = Layout::new(a_rom, 30, log_t);
     let cols = marith::cols::Cols::new(layout.clone());
     let zc = marith::r1cs::ZCols::new(a_rom, layout.total_cols());
@@ -600,10 +623,7 @@ pub fn build_vs_with_records(
     build_vs_from_dual(dual_sys, input)
 }
 
-fn build_vs_from_dual(
-    mut dual_sys: DualSystem,
-    input: &[u8; 32],
-) -> Result<VsSystem, String> {
+fn build_vs_from_dual(mut dual_sys: DualSystem, input: &[u8; 32]) -> Result<VsSystem, String> {
     let log_t = dual_sys.log_t;
     let a_rom = dual_sys.layout.a_rom;
     let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;
@@ -613,8 +633,7 @@ fn build_vs_from_dual(
     // [scale-memory DIET#6] the trace arrives ALREADY packed — the words move
     // into WitnessBits with zero repacking (identical layout, pinned by
     // from_packed_matches_from_bits).
-    let (words, row_words, rows, pv) =
-        std::mem::take(&mut dual_sys.w_bits).into_parts();
+    let (words, row_words, rows, pv) = std::mem::take(&mut dual_sys.w_bits).into_parts();
     debug_assert_eq!(pv, w_vars as usize);
     let w_rows = mspartan::WitnessBits::from_packed(words, row_words, rows, pv);
     drop(dual_sys);
@@ -833,8 +852,15 @@ mod vs_tests {
         let (_, seg13, w13) = build_dual_relation(8, 13).expect("log_t=13");
         assert_eq!(w9, w13, "w_vars must not depend on log_t");
         assert_eq!(
-            seg9.segments.iter().map(|s| (s.id, s.log_len, s.suffix, s.padding)).collect::<Vec<_>>(),
-            seg13.segments.iter().map(|s| (s.id, s.log_len, s.suffix, s.padding)).collect::<Vec<_>>(),
+            seg9.segments
+                .iter()
+                .map(|s| (s.id, s.log_len, s.suffix, s.padding))
+                .collect::<Vec<_>>(),
+            seg13
+                .segments
+                .iter()
+                .map(|s| (s.id, s.log_len, s.suffix, s.padding))
+                .collect::<Vec<_>>(),
         );
     }
 
@@ -854,12 +880,15 @@ mod vs_tests {
         assert_eq!(vs_proof_to_bytes(&proof2), bytes);
         let mut ts_v = Transcript::new("magnetar-m3-vs");
         let t2 = std::time::Instant::now();
-        let claims = verify_vs(sys.a_rom, sys.log_t, &input, &proof2, &mut ts_v)
-            .expect("verify_vs");
+        let claims =
+            verify_vs(sys.a_rom, sys.log_t, &input, &proof2, &mut ts_v).expect("verify_vs");
         let t_verify = t2.elapsed();
         assert_eq!(
             claims.iter().map(|c| (c.poly, c.value)).collect::<Vec<_>>(),
-            _claims_p.iter().map(|c| (c.poly, c.value)).collect::<Vec<_>>(),
+            _claims_p
+                .iter()
+                .map(|c| (c.poly, c.value))
+                .collect::<Vec<_>>(),
             "prover/verifier claim values must agree"
         );
         // Ledger wiring: every claim recorded and discharged at its consumer.
@@ -903,9 +932,7 @@ mod vs_tests {
 /// Deterministic serialization of a sparse relation (row-major, id + sorted
 /// entries, LE u128 coefficients). Used for the machine-config hash: the
 /// jailed verifier rebuilds the same bytes from (a_rom, log_t).
-pub fn serialize_sparse<T: Copy + Into<u128>>(
-    mats: &marith::r1cs::SparseR1cs<T>,
-) -> Vec<u8> {
+pub fn serialize_sparse<T: Copy + Into<u128>>(mats: &marith::r1cs::SparseR1cs<T>) -> Vec<u8> {
     let mut b = Vec::new();
     put_u32(&mut b, mats.rows.len() as u32);
     put_u32(&mut b, mats.next_rows.len() as u32);
@@ -965,7 +992,11 @@ mod hash_tests {
         buf.extend_from_slice(&6u32.to_le_bytes());
         buf.extend_from_slice(&serialize_sparse(&s1_9.mats));
         buf.extend_from_slice(&serialize_sparse(&s2_9.mats));
-        assert_eq!(h0, mhash::sha2::sha256(&buf), "s1/s2 rows must not depend on log_t");
+        assert_eq!(
+            h0,
+            mhash::sha2::sha256(&buf),
+            "s1/s2 rows must not depend on log_t"
+        );
         // Different machine (a_rom) hashes differently.
         assert_ne!(h0, machine_constraint_hash(8));
     }

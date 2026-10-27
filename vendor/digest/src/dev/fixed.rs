@@ -1,4 +1,4 @@
-use crate::{Digest, FixedOutput, FixedOutputReset, HashMarker, dev::TestVector};
+use crate::{dev::TestVector, Digest, FixedOutput, FixedOutputReset, HashMarker};
 
 /// Fixed-output resettable digest test via the `Digest` trait
 pub fn fixed_reset_test<D: FixedOutputReset + Clone + Default + HashMarker>(
