@@ -546,35 +546,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         }
         put(&mut r, cols.a(alu_bits::ANDT, 0) as u64, andt, 64);
 
-        // decodes (internals + roots)
-        {
-            let (i4, r4) = decode_tree(row.op as u64, 4);
-            for (k, v) in i4.iter().enumerate() {
-                r[cols.a(alu_bits::OPOH_TREE, 0) as usize + k] = *v;
-            }
-            for (k, v) in r4.iter().enumerate() {
-                r[cols.a(alu_bits::OPOH, 0) as usize + k] = *v;
-            }
-        }
-        {
-            // CONDOH: decode gated by class BRANCH
-            let (i3, r3) = decode_tree(row.cond as u64, 3);
-            for (k, v) in i3.iter().enumerate() {
-                r[cols.a(alu_bits::CONDOH_TREE, 0) as usize + k] = *v;
-            }
-            for (k, v) in r3.iter().enumerate() {
-                r[cols.a(alu_bits::CONDOH, 0) as usize + k] = v & (c == class::BRANCH) as u8;
-            }
-        }
-        {
-            let (i2, r2) = decode_tree(row.jalr_sub as u64, 2);
-            for (k, v) in i2.iter().enumerate() {
-                r[cols.a(alu_bits::SUBOH_TREE, 0) as usize + k] = *v;
-            }
-            for (k, v) in r2.iter().enumerate() {
-                r[cols.a(alu_bits::SUBOH, 0) as usize + k] = v & (c == class::JALR) as u8;
-            }
-        }
+        // decodes: [DIET#2] OPOH/CONDOH/SUBOH/LDKOH (+trees) are GONE from
+        // the witness — they ride the PUBLIC ROM row now (fetch segment,
+        // copied verbatim from row.to_bits above, Shout-authenticated).
         for (k, v) in eq0_tree6(row.rd as u64).iter().enumerate() {
             r[cols.a(alu_bits::WEO, 0) as usize + k] = *v;
         }
@@ -582,15 +556,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             r[cols.a(alu_bits::RS2Z, 0) as usize + k] = *v;
         }
         r[cols.a(alu_bits::RS2ZG, 0) as usize] = rs2zg as u8;
-        {
-            let (i3, r3) = decode_tree(row.ldk as u64, 3);
-            for (k, v) in i3.iter().enumerate() {
-                r[cols.a(alu_bits::LDKOH_TREE, 0) as usize + k] = *v;
-            }
-            for (k, v) in r3.iter().enumerate() {
-                r[cols.a(alu_bits::LDKOH, 0) as usize + k] = v & (c == class::LOAD) as u8;
-            }
-        }
         {
             // LDSEL: eq3 of sum low bits, gated by class LOAD
             let (i3, r3) = decode_tree(sum & 7, 3);

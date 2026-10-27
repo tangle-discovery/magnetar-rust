@@ -93,9 +93,13 @@ pub mod ecall_kind {
 /// Relative offsets inside the fetch segment = the ROM row serialization of
 /// docs §2 (D4+D5): class[16] rd[6] rs1[6] rs2[6] imm[64] npc_nt[a] npc_t[a]
 /// hlo[16] hhi[16] width[2] op[4] cond[3] ldk[3] jalr_sub[2] retire[1]
-/// pc[32] is_block_head[1]; total width 178 + 2·a (sel_snap dropped in D4;
-/// the RSEL selector reads the tmp cell through the rs2 port; D5 adds the
-/// is_block_head MSB consumed by the memory lead's gated by-pc instance).
+/// pc[32] is_block_head[1] opoh[16] condoh[8] suboh[4] ldkoh[8]; total width
+/// 214 + 2·a (sel_snap dropped in D4; the RSEL selector reads the tmp cell
+/// through the rs2 port; D5 adds the is_block_head MSB consumed by the
+/// memory lead's gated by-pc instance; [DIET#2, s13-gen2 2026-10-27] the
+/// four pre-decoded one-hot fields ride the PUBLIC ROM row per paper
+/// SS5.4 l.1564-1567 — the s1 eq-decode trees and their witness columns
+/// die).
 #[derive(Clone, Copy, Debug)]
 pub struct FetchOfs {
     pub class: u32,
@@ -115,6 +119,12 @@ pub struct FetchOfs {
     pub retire: u32,
     pub pc: u32,
     pub is_block_head: u32,
+    /// [DIET#2] pre-decoded one-hots (exact functions of the serialized
+    /// op/cond/jalr_sub/ldk bits, gated by the row's own class lanes).
+    pub opoh: u32,
+    pub condoh: u32,
+    pub suboh: u32,
+    pub ldkoh: u32,
     pub width_total: u32,
 }
 
@@ -139,7 +149,11 @@ impl FetchOfs {
             retire: 144 + 2 * a,
             pc: 145 + 2 * a,
             is_block_head: 177 + 2 * a,
-            width_total: 178 + 2 * a,
+            opoh: 178 + 2 * a,
+            condoh: 194 + 2 * a,
+            suboh: 202 + 2 * a,
+            ldkoh: 206 + 2 * a,
+            width_total: 214 + 2 * a,
         }
     }
 }
@@ -157,12 +171,14 @@ impl FetchOfs {
 /// | M1 | 64 | A_i·B_i (maj product) |
 /// | MACT | 64 | c_i·(A_i⊕B_i) (maj product) |
 /// | ANDT | 64 | rs1v_i·RAW_i (and/or logic leaf) |
-/// | OPOH | 16 | one-hot decode of the 4-bit op field |
-/// | CONDOH | 8 | one-hot decode of the 3-bit cond field |
-/// | SUBOH | 4 | one-hot decode of the 2-bit jalr_sub field |
-/// | WEO | 4 | rd≠0 or-tree internals |
-/// | LDKOH | 8 | one-hot decode of the 3-bit ldk field |
-/// | LDSEL | 8 | load byte-select one-hot over addr[0..3) |
+/// | (opoh/condoh/suboh/ldkoh + trees) | (removed) | [DIET#2] the
+/// instruction-derived one-hot decodes are PRE-DECODED FIELDS of the public
+/// ROM row (fetch segment, Shout-authenticated); the s1 eq-decode trees and
+/// their witness columns are gone |
+/// | WEO | 4 | rd≠0 or-tree internals (rd is a ROM field but the eq0 tree
+/// stays a witness decode for now — the audit did not rank it) |
+/// | LDSEL | 8 | load byte-select one-hot over addr[0..3) (DATA-derived:
+/// eq3 of the SUM low bits — stays a witness decode) |
 /// | LSELB | 64 | selected load bytes (byte k at bits 8k) |
 /// | LDEXT | 64 | load result after width-truncate + extension |
 /// | EQ12 | 63 | eq(rs1v, rs2v) AND-tree (root = bit 62) |
@@ -203,46 +219,44 @@ pub mod alu_bits {
     pub const M1: u32 = 321; // 64
     pub const MACT: u32 = 385; // 64
     pub const ANDT: u32 = 449; // 64
-    pub const OPOH_TREE: u32 = 513; // 48
-    pub const OPOH: u32 = 561; // 16
-    pub const CONDOH_TREE: u32 = 577; // 16
-    pub const CONDOH: u32 = 593; // 8
-    pub const SUBOH_TREE: u32 = 601; // 4
-    pub const SUBOH: u32 = 605; // 4
-    pub const WEO: u32 = 609; // 4 (rd≠0 or-tree; WE = WEO[3])
-    pub const RS2Z: u32 = 613; // 5 (6-bit rs2==0 tree; root = RS2Z[4])
-    pub const RS2ZG: u32 = 618; // 1 (RS2Z ∧ (ALU∨OPW))
-    pub const LDKOH_TREE: u32 = 619; // 16
-    pub const LDKOH: u32 = 635; // 8
-    pub const LDSEL_TREE: u32 = 643; // 16
-    pub const LDSEL: u32 = 659; // 8
-    pub const LSELB: u32 = 667; // 64
-    pub const LDEXT: u32 = 731; // 64
-    pub const EQ12: u32 = 795; // 63 (root = EQ12[62])
-    pub const EQ2Z: u32 = 858; // 63 (root = EQ2Z[62])
-    pub const SGN: u32 = 921; // 1
-    pub const LT1: u32 = 922; // 1
-    pub const LT2: u32 = 923; // 1
-    pub const SELS: u32 = 924; // 16
-    pub const TAKJ: u32 = 940; // 1
-    pub const TAKB: u32 = 941; // 1
-    pub const EXIT93: u32 = 942; // 1
-    pub const HLATCH: u32 = 943; // 1
-    pub const RSELB: u32 = 944; // 1
-    pub const RSELBT: u32 = 945; // 6
-    pub const RSELG: u32 = 951; // 1 (SELS[11]·RSELB — [DIET#1b] RSEL arm gate)
-    pub const JSEL: u32 = 952; // 1
-    pub const JSELA: u32 = 953; // 1
-    pub const JPC: u32 = 954; // 32
-    pub const JPCA: u32 = 986; // 32
-    pub const RCARRY: u32 = 1018; // 32
-    pub const KINDZ: u32 = 1050; // 56
-    pub const KINDEQ: u32 = 1106; // 24 (4 kinds × 6; root_k = KINDEQ[6k+5])
-    pub const OFFZ: u32 = 1130; // 57
-    pub const OFFLO: u32 = 1187; // 1
-    pub const OH32_TREE: u32 = 1188; // 128
-    pub const OH32: u32 = 1316; // 32
-    pub const OHR: u32 = 1348; // 32
+    // [witness-diet DIET#2, s13-gen2 2026-10-27] OPOH_TREE (48), OPOH (16),
+    // CONDOH_TREE (16), CONDOH (8), SUBOH_TREE (4), SUBOH (4), LDKOH_TREE
+    // (16), LDKOH (8) = 120 bits are GONE: the instruction-derived one-hots
+    // are pre-decoded fields of the PUBLIC ROM row (fetch columns
+    // FetchOfs::opoh/condoh/suboh/ldkoh, Shout-authenticated vs cm_rom);
+    // every s1/s2 consumer reads the fetch one-hots directly.
+    pub const WEO: u32 = 513; // 4 (rd≠0 or-tree; WE = WEO[3])
+    pub const RS2Z: u32 = 517; // 5 (6-bit rs2==0 tree; root = RS2Z[4])
+    pub const RS2ZG: u32 = 522; // 1 (RS2Z ∧ (ALU∨OPW))
+    pub const LDSEL_TREE: u32 = 523; // 16
+    pub const LDSEL: u32 = 539; // 8
+    pub const LSELB: u32 = 547; // 64
+    pub const LDEXT: u32 = 611; // 64
+    pub const EQ12: u32 = 675; // 63 (root = EQ12[62])
+    pub const EQ2Z: u32 = 738; // 63 (root = EQ2Z[62])
+    pub const SGN: u32 = 801; // 1
+    pub const LT1: u32 = 802; // 1
+    pub const LT2: u32 = 803; // 1
+    pub const SELS: u32 = 804; // 16
+    pub const TAKJ: u32 = 820; // 1
+    pub const TAKB: u32 = 821; // 1
+    pub const EXIT93: u32 = 822; // 1
+    pub const HLATCH: u32 = 823; // 1
+    pub const RSELB: u32 = 824; // 1
+    pub const RSELBT: u32 = 825; // 6
+    pub const RSELG: u32 = 831; // 1 (SELS[11]·RSELB — [DIET#1b] RSEL arm gate)
+    pub const JSEL: u32 = 832; // 1
+    pub const JSELA: u32 = 833; // 1
+    pub const JPC: u32 = 834; // 32
+    pub const JPCA: u32 = 866; // 32
+    pub const RCARRY: u32 = 898; // 32
+    pub const KINDZ: u32 = 930; // 56
+    pub const KINDEQ: u32 = 986; // 24 (4 kinds × 6; root_k = KINDEQ[6k+5])
+    pub const OFFZ: u32 = 1010; // 57
+    pub const OFFLO: u32 = 1067; // 1
+    pub const OH32_TREE: u32 = 1068; // 128
+    pub const OH32: u32 = 1196; // 32
+    pub const OHR: u32 = 1228; // 32
     // [witness-diet DIET#1, s13 2026-10-26] OFFP (2048), TAPEP (64),
     // LDSELPT (512), LDPT (448), SELT (1024) are GONE: the five one-hot
     // select-product families were replaced by select-equality constraints
@@ -258,22 +272,22 @@ pub mod alu_bits {
     // (RAW, A, state_out.pc, OUT, flags.TAKEN, flags.WEFF); the RSEL arm
     // needs its guarded conjunction SELS[11]·RSELB, kept as the ONE new
     // bit RSELG above (+1). Net: 298 bits/row leave the committed G.
-    pub const ECIN: u32 = 1380; // 64
-    pub const EC_A1: u32 = 1444; // 64 (ecall a1 third port, pending rs3v)
-    pub const TAPEOH_TREE: u32 = 1508; // 24
-    pub const TAPEOH: u32 = 1532; // 8 (one-hot of LEN value 1..=8)
-    pub const LDWD: u32 = 1540; // 64 (the selected 8-byte window)
-    pub const OUT: u32 = 1604; // 64 (final out-mux output word)
-    pub const JSEQ: u32 = 1668; // 32 (sequential npc gated by ¬class[JALR])
-    pub const DTGT1: u32 = 1700; // 32 (pc+1 increment result, a_rom bits used)
-    pub const DTGT2: u32 = 1732; // 32 (dynamic JALR target micro-pc; Shout Q2 binds it)
-    pub const JPCM: u32 = 1764; // 32 ((JSEL∨JSELA)·DTGT2)
-    pub const PCINC: u32 = 1796; // 32 (pc+1 carries)
-    pub const JCOMP: u32 = 1828; // 1 (class[JALR]·SUBOH[COMPUTE])
-    pub const INC: u32 = 1829; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
-    pub const RETNE: u32 = 1861; // 1 ((1⊕class[JALR])·RETIRE)
-    pub const INCG: u32 = 1862; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    pub const WIDTH: u32 = 1863;
+    pub const ECIN: u32 = 1260; // 64
+    pub const EC_A1: u32 = 1324; // 64 (ecall a1 third port, pending rs3v)
+    pub const TAPEOH_TREE: u32 = 1388; // 24
+    pub const TAPEOH: u32 = 1412; // 8 (one-hot of LEN value 1..=8)
+    pub const LDWD: u32 = 1420; // 64 (the selected 8-byte window)
+    pub const OUT: u32 = 1484; // 64 (final out-mux output word)
+    pub const JSEQ: u32 = 1548; // 32 (sequential npc gated by ¬class[JALR])
+    pub const DTGT1: u32 = 1580; // 32 (pc+1 increment result, a_rom bits used)
+    pub const DTGT2: u32 = 1612; // 32 (dynamic JALR target micro-pc; Shout Q2 binds it)
+    pub const JPCM: u32 = 1644; // 32 ((JSEL∨JSELA)·DTGT2)
+    pub const PCINC: u32 = 1676; // 32 (pc+1 carries)
+    pub const JCOMP: u32 = 1708; // 1 (class[JALR]·SUBOH[COMPUTE])
+    pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
+    pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
+    pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
+    pub const WIDTH: u32 = 1743;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -360,8 +374,12 @@ mod tests {
             assert_eq!(f.jalr_sub + 2, f.retire);
             assert_eq!(f.retire + 1, f.pc);
             assert_eq!(f.pc + 32, f.is_block_head);
-            assert_eq!(f.is_block_head + 1, f.width_total);
-            assert_eq!(f.width_total, 178 + 2 * a);
+            assert_eq!(f.is_block_head + 1, f.opoh);
+            assert_eq!(f.opoh + 16, f.condoh);
+            assert_eq!(f.condoh + 8, f.suboh);
+            assert_eq!(f.suboh + 4, f.ldkoh);
+            assert_eq!(f.ldkoh + 8, f.width_total);
+            assert_eq!(f.width_total, 214 + 2 * a);
         }
     }
 
@@ -378,17 +396,11 @@ mod tests {
             (M1, 64),
             (MACT, 64),
             (ANDT, 64),
-            (OPOH_TREE, 48),
-            (OPOH, 16),
-            (CONDOH_TREE, 16),
-            (CONDOH, 8),
-            (SUBOH_TREE, 4),
-            (SUBOH, 4),
+            // [DIET#2] OPOH_TREE/OPOH/CONDOH_TREE/CONDOH/SUBOH_TREE/SUBOH/
+            // LDKOH_TREE/LDKOH (120 bits) are gone — fetch (ROM) columns.
             (WEO, 4),
             (RS2Z, 5),
             (RS2ZG, 1),
-            (LDKOH_TREE, 16),
-            (LDKOH, 8),
             (LDSEL_TREE, 16),
             (LDSEL, 8),
             (LSELB, 64),

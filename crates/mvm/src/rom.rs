@@ -154,8 +154,14 @@ impl RomRow {
 
     /// Row width in bits: 178 + 2*a (docs §2; D4 widened registers to 6-bit
     /// cell indices and dropped sel_snap; D5 adds the is_block_head MSB).
+    /// [witness-diet DIET#2, s13-gen2 2026-10-27] +36 pre-decoded one-hot
+    /// bits (opoh 16, condoh 8, suboh 4, ldkoh 8) appended after
+    /// is_block_head — the paper's own layout (SS5.4 l.1564-1567: "the
+    /// bytecode row stores the routing index in two shorter one-hot
+    /// fields"); Shout authenticates them with the rest of the row, and the
+    /// s1 eq-decode trees die (they pinned public constants).
     pub fn width_bits(a_rom: u32) -> usize {
-        178 + 2 * a_rom as usize
+        214 + 2 * a_rom as usize
     }
 
     /// Bit `i` of the fixed-width row serialization (LSB-first layout of
@@ -169,6 +175,23 @@ impl RomRow {
                 0
             }
         };
+        // [DIET#2] pre-decoded one-hots: EXACT functions of the serialized
+        // row bits (fields masked to their serialized widths, gated by the
+        // row's own class lanes), so the decode property holds by
+        // construction and needs no witness tree. u64::MAX = "gate off"
+        // (never equals a lane index).
+        let oh = |hit: u64, lo: usize, w: usize| -> u8 {
+            if i >= lo && i < lo + w {
+                (hit == (i - lo) as u64) as u8
+            } else {
+                0
+            }
+        };
+        let op = (self.op as u64) & 15;
+        let cond = (self.cond as u64) & 7;
+        let jsub = (self.jalr_sub as u64) & 3;
+        let ldk = (self.ldk as u64) & 7;
+        let gate = |on: bool, v: u64| if on { v } else { u64::MAX };
         let mut b = get(1u64 << self.class, 0, 16)
             | get(self.rd as u64, 16, 6)
             | get(self.rs1 as u64, 22, 6)
@@ -185,7 +208,11 @@ impl RomRow {
             | get(self.jalr_sub as u64, 142 + 2 * a, 2)
             | get(self.retire as u64, 144 + 2 * a, 1)
             | get(self.pc as u64, 145 + 2 * a, 32)
-            | get(self.is_block_head as u64, 177 + 2 * a, 1);
+            | get(self.is_block_head as u64, 177 + 2 * a, 1)
+            | oh(op, 178 + 2 * a, 16)
+            | oh(gate(self.class == class_lane::BRANCH, cond), 194 + 2 * a, 8)
+            | oh(gate(self.class == class_lane::JALR, jsub), 202 + 2 * a, 4)
+            | oh(gate(self.class == class_lane::LOAD, ldk), 206 + 2 * a, 8);
         b &= 1;
         b
     }

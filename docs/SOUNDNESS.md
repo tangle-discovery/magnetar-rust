@@ -104,6 +104,42 @@ Notes on rows 4–11 (memory lead; details and derivations in docs/MMEM.md):
 
 Total ε_stat = Σ rows 1–13. Overall = ε_stat + ε_PCS (rows 14–15) + FS loss.
 
+## Dated note — witness-diet DIET#2 (s13-gen2, 2026-10-27): ROM pre-decode, the instruction one-hots leave the witness
+
+DIET#2 moves the four instruction-derived one-hot decodes (OPOH/CONDOH/
+SUBOH/LDKOH + their eq-decode trees, 120 witness bits/row) out of the
+committed G and into the PUBLIC ROM row: the serialized row widens
+178+2a → 214+2a with four pre-decoded one-hot fields (opoh 16 ungated
+eq4; condoh 8 = class[BRANCH]·eq3; suboh 4 = class[JALR]·eq2; ldkoh 8 =
+class[LOAD]·eq3 — exact functions of the serialized row bits, gated by
+the row's own class lanes), Shout-authenticated against cm_rom. This is
+the paper's own layout (§5.4 l.1564-1567). Content 7,064 → 6,944
+bits/row-equiv; w_vars STAYS 4,096, ℓ STAYS log_t+13.
+
+- Rows 1–3 (VS): m unchanged (w_vars unchanged); rounds/errors as before.
+- Rows 12–14, 16: ℓ, μ0, S unchanged. Row 15 unchanged.
+- Rows 4–11: UNTOUCHED except row 11 (BinaryShout): the authenticated
+  table widens by 36 bits/row — SAME rounds (the (d+1)·(a+n) point
+  instances and degree are width-independent), same error bound
+  5·36·5/|K|; the ROM opening (row-15-adjacent digest equations) rides
+  the same unique-decoding radius. Net: row 11 numerically IDENTICAL.
+- Net R1CS rows: s1 −120 rows (the four tree families: 16·4 + 8·3 + 4·2
+  + 8·3 = 120); s2 unchanged. No ledger row is driven by the row count.
+
+Soundness direction: the moved bits were DETERMINED witnesses (each tree
+node the C-side of its product row) whose values are pure functions of
+PUBLIC ROM constants; they are now public BY CONSTRUCTION (the
+preprocess table carries them; the verifier's own Shout instance
+authenticates them). No accepting set changes on any surviving column —
+this is not a new reduction, it is the REMOVAL of witness columns whose
+values the ROM already determined publicly.
+
+SCOPE NOTE (the fresh-call item): the standing DIET#1 ruling freezes the
+vk beyond machine_constraint_hash. DIET#2 moves cm_rom (the committed
+table widens) and cols_rom (178+2a → 214+2a) in the vk. Rows are all
+FLAT/DOWN, but the LANDING needs a fresh root sign-off on those two vk
+fields; this note documents the soundness content of that request.
+
 ## Dated note — witness-diet DIET#1b (s13-gen2, 2026-10-27): small product temps die, every ledger row FLAT
 
 DIET#1b removes the seven small select-product witness blocks (T1/T2/D1
