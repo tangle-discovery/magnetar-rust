@@ -1,0 +1,72 @@
+{
+  "runtime_code_commit": "6e3ea4129cf2b6c5c037c99265e30b54dd7badf6",
+  "runtime_code_hashes": {
+    "crates/mprove/src/c3.rs": "0abaff6b187f3df2ab20648bdf6b2cb51a683b416fbc6b7d413fa2584d326a16",
+    "crates/mprove/src/pcs.rs": "793ef5bf099abd781c493594b5cfb479252e63a2ccb3c99a0f196cbf87d322e9"
+  },
+  "build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "environment": "PATH=/home/agent/.cargo/bin:$PATH CARGO_HOME=/home/agent/.cargo RUSTUP_HOME=/home/agent/.rustup RUSTC_WRAPPER="
+  },
+  "full_tests": {
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "groups": 57,
+    "passed": 513,
+    "failed": 0,
+    "ignored": 2
+  },
+  "selfcheck": {
+    "command": "bash scripts/selfcheck.sh",
+    "exit_code": 0,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "first_attempt": {
+      "exit_code": 1,
+      "functional_passed": 13,
+      "build_failure": "cargo not found because recovered home toolchain PATH not propagated; exact stderr retained"
+    },
+    "growth_limit": "short actual trace; nominal cycle flags do not establish true growth"
+  },
+  "native_binding_scenarios": {
+    "commands": 12,
+    "status": "SCENARIOS_PASS",
+    "retired": 233,
+    "padded": 256,
+    "proof_bytes": 494376,
+    "input_matched_repeat": true,
+    "proof_identity_on_repeat": true,
+    "legacy_domain_rejected": true,
+    "program_absent_jail": false
+  },
+  "strict_cycle_budget_scenarios": {
+    "command": "python3 scripts/check-cycle-budget.py --out work/prover-rate/artifacts/precommit-cycle-budget",
+    "exit_code": 0,
+    "scenarios": 23
+  },
+  "unresolved": [
+    "mspartan/msumcheck message and six-terminal absorption repair remains separate",
+    "actual-field composed soundness not established",
+    "peer RAM/address/F256 integration pending",
+    "corrected honest true 2^20 capacity/profile not run",
+    "full independent SOLVED gate UNKNOWN",
+    "c309bb08b9af remains OPEN"
+  ],
+  "performance_gain_claimed": false,
+  "actual_cost": "UNKNOWN",
+  "push_failure": "GitHub App repository credential unavailable; owner: tangle-discovery-plays; exit128; report_blocked(native exec_command) returned unknown-tool"
+}

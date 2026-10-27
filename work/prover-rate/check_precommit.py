@@ -16,6 +16,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=pathlib.Path, required=True)
+    parser.add_argument("--seed", type=pathlib.Path, help="32-byte seed for an exact-input rerun; default is fresh")
     parser.add_argument("--legacy-baseline", type=pathlib.Path)
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[2]
@@ -39,7 +40,9 @@ def main():
     bins = root / "target/release"
     program = root / "guests/fibonacci.elf"
     other = root / "guests/hot-cell-increment.elf"
-    seed = os.urandom(32); (out / "seed.bin").write_bytes(seed)
+    seed = args.seed.read_bytes() if args.seed else os.urandom(32)
+    if len(seed) != 32: raise ValueError("seed must contain exactly 32 bytes")
+    (out / "seed.bin").write_bytes(seed)
     run("preprocess", [bins / "magnetar-preprocess", "--program", program, "--vk", out / "vk.bin"], True)
     run("prove", [bins / "magnetar-prove", "--program", program, "--input", out / "seed.bin", "--cycles", "4096", "--proof", out / "proof.bin", "--public", out / "public.json"], True)
     public = json.loads((out / "public.json").read_text())

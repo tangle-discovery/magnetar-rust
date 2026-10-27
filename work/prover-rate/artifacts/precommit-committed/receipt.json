@@ -1,0 +1,222 @@
+{
+  "status": "SCENARIOS_PASS",
+  "source": "6e3ea4129cf2b6c5c037c99265e30b54dd7badf6",
+  "source_hashes": {
+    "crates/mprove/src/c3.rs": "0abaff6b187f3df2ab20648bdf6b2cb51a683b416fbc6b7d413fa2584d326a16",
+    "crates/mprove/src/pcs.rs": "793ef5bf099abd781c493594b5cfb479252e63a2ccb3c99a0f196cbf87d322e9"
+  },
+  "binaries": {
+    "magnetar-prove": "5bac3d47a20dff0a7c4824f1ef443e84ef77384508012097f864d964994bd45b",
+    "magnetar-verify": "ea0e76a5d65e56358c6ce51af93f7ab271fb26ccf5add70b04b7dbf12aba001c",
+    "magnetar-preprocess": "66480a3b0ad58a27f75fa16f17f6cdf574bf10a0afa80cc47f8531cb1fcae8c1"
+  },
+  "commands": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/vk.bin"
+      ],
+      "returncode": 0,
+      "expected_accept": true,
+      "pass": true
+    },
+    {
+      "name": "prove",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/proof.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/public.json"
+      ],
+      "returncode": 0,
+      "expected_accept": true,
+      "pass": true
+    },
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/proof.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/public.json"
+      ],
+      "returncode": 0,
+      "expected_accept": true,
+      "pass": true
+    },
+    {
+      "name": "changed_commitment",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/changed_commitment.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/public.json"
+      ],
+      "returncode": 1,
+      "expected_accept": false,
+      "pass": true
+    },
+    {
+      "name": "changed_vs_message",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/changed_vs_message.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/public.json"
+      ],
+      "returncode": 1,
+      "expected_accept": false,
+      "pass": true
+    },
+    {
+      "name": "changed_retired",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/changed_retired.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/public.json"
+      ],
+      "returncode": 1,
+      "expected_accept": false,
+      "pass": true
+    },
+    {
+      "name": "changed_output",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/proof.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/changed_output.json"
+      ],
+      "returncode": 1,
+      "expected_accept": false,
+      "pass": true
+    },
+    {
+      "name": "changed_input",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/proof.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/changed_input.json"
+      ],
+      "returncode": 1,
+      "expected_accept": false,
+      "pass": true
+    },
+    {
+      "name": "preprocess_other",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/repo/guests/hot-cell-increment.elf",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/other-vk.bin"
+      ],
+      "returncode": 0,
+      "expected_accept": true,
+      "pass": true
+    },
+    {
+      "name": "cross_key",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/other-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/proof.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/public.json"
+      ],
+      "returncode": 1,
+      "expected_accept": false,
+      "pass": true
+    },
+    {
+      "name": "truncated_commitment",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/truncated.bin",
+        "--public",
+        "/home/agent/repo/work/prover-rate/artifacts/precommit-committed/public.json"
+      ],
+      "returncode": 1,
+      "expected_accept": false,
+      "pass": true
+    },
+    {
+      "name": "legacy_domain_rejected",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/prover-rate-readback/restored/baseline/probes/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/prover-rate-readback/restored/baseline/proof.bin",
+        "--public",
+        "/home/agent/prover-rate-readback/restored/baseline/public.json"
+      ],
+      "returncode": 1,
+      "expected_accept": false,
+      "pass": true
+    }
+  ],
+  "soundness_certified": false,
+  "program_absent_jail": false,
+  "seed_sha256": "66a16f4d45928c0ef83786e71c5c6382bbc955fd1007409fe164837642291507",
+  "program_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "retired": 233,
+  "padded": 256,
+  "proof_bytes": 494376,
+  "proof_sha256": "1b079dd3fe7e908418d2664e23c70b230eb5842c0df9e5ef059920ff6b8e0b59",
+  "independent_fibonacci_output": "fa3bdc17f6e3c970"
+}

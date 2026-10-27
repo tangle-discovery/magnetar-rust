@@ -1,0 +1,29 @@
+{
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cgroup": {
+    "cpu.max": "800000 100000\n",
+    "memory.max": "17179869184\n",
+    "cpuset.cpus.effective": "0-11\n"
+  },
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "rustc": "1.91.1",
+  "scope": "Corrective functional checks; not a performance comparison",
+  "source_files": {
+    "crates/mprove/src/c3.rs": "0abaff6b187f3df2ab20648bdf6b2cb51a683b416fbc6b7d413fa2584d326a16",
+    "crates/mprove/src/pcs.rs": "793ef5bf099abd781c493594b5cfb479252e63a2ccb3c99a0f196cbf87d322e9"
+  }
+}
