@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "skill-run-log",
+    "/be-ambitious",
+    "--target",
+    "Recover and independently recheck exact 6c5daab corrective native evidence",
+    "--verdict",
+    "PARTIAL",
+    "--next",
+    "/stop"
+  ],
+  "exit_code": null,
+  "error": "[Errno 2] No such file or directory: 'skill-run-log'",
+  "status": "EXECUTABLE_UNAVAILABLE"
+}

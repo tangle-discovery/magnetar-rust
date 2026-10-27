@@ -1,0 +1,105 @@
+{
+  "target": "6c5daabe27353457379e5f03f3e2cee51cad00fb",
+  "current_head": "a970dccfc030404fbe958bb8f2933e69aebdf2de",
+  "exact_target_source_checks": 14,
+  "checks": [
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "target_sha256": "0abaff6b187f3df2ab20648bdf6b2cb51a683b416fbc6b7d413fa2584d326a16",
+      "expected_sha256": "0abaff6b187f3df2ab20648bdf6b2cb51a683b416fbc6b7d413fa2584d326a16",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "target_sha256": "793ef5bf099abd781c493594b5cfb479252e63a2ccb3c99a0f196cbf87d322e9",
+      "expected_sha256": "793ef5bf099abd781c493594b5cfb479252e63a2ccb3c99a0f196cbf87d322e9",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mprove/src/memwire.rs",
+      "target_sha256": "192d4d48cbe18a3204a4e2eb8af25b04a945b4de2a39537cb8078ffa543b322f",
+      "expected_sha256": "192d4d48cbe18a3204a4e2eb8af25b04a945b4de2a39537cb8078ffa543b322f",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mprove/src/protocol3.rs",
+      "target_sha256": "0ae67830c3da5c0a96aaeea7d0e27cb4f0909c1701b485267ce7c5cd3eb3e76b",
+      "expected_sha256": "0ae67830c3da5c0a96aaeea7d0e27cb4f0909c1701b485267ce7c5cd3eb3e76b",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mprove/src/bin/magnetar-verify.rs",
+      "target_sha256": "03e941458d331c3100b5c430f512e6773652bf70872ed4e086d25c516d5f8948",
+      "expected_sha256": "03e941458d331c3100b5c430f512e6773652bf70872ed4e086d25c516d5f8948",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mprove/src/bin/magnetar-prove.rs",
+      "target_sha256": "c26d2a76ee9319a2b81aaf9c2e616d2ef2bec214836d73f8ab852f3d825d72bc",
+      "expected_sha256": "c26d2a76ee9319a2b81aaf9c2e616d2ef2bec214836d73f8ab852f3d825d72bc",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mprove/src/memstages.rs",
+      "target_sha256": "ea591dae369b58adceb7f0451127c0297ff79fbaf1f5d98dab8acfd6527af663",
+      "expected_sha256": "ea591dae369b58adceb7f0451127c0297ff79fbaf1f5d98dab8acfd6527af663",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "target_sha256": "f06668423a8fd6151954e1389d6c4c8a523cc4b7d395d57595f10813d8c49b33",
+      "expected_sha256": "f06668423a8fd6151954e1389d6c4c8a523cc4b7d395d57595f10813d8c49b33",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mspartan/src/lib.rs",
+      "target_sha256": "ecfc7b69b1a3117b38f250239006fbf448a4dcd903a3486e17f383ced9109007",
+      "expected_sha256": "ecfc7b69b1a3117b38f250239006fbf448a4dcd903a3486e17f383ced9109007",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mhash/src/transcript.rs",
+      "target_sha256": "2574691c9f28516169a4a83e0673d0d0ba264c25f71428a1730b1d1fa621dc54",
+      "expected_sha256": "2574691c9f28516169a4a83e0673d0d0ba264c25f71428a1730b1d1fa621dc54",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mpcs/src/commit.rs",
+      "target_sha256": "e1017e1c7f6355ec17c6d0af2c7bc73f154556a0e7aba19112ba654d687e75e9",
+      "expected_sha256": "e1017e1c7f6355ec17c6d0af2c7bc73f154556a0e7aba19112ba654d687e75e9",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "crates/mpcs/src/evalarg.rs",
+      "target_sha256": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec",
+      "expected_sha256": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec",
+      "target_matches": true,
+      "current_matches": true
+    },
+    {
+      "path": "gaps.json",
+      "target_sha256": "a1be968e8f63c7a75bcd53663f8b7d872842610b933e491a91cf1f924d9c3993",
+      "expected_sha256": "a1be968e8f63c7a75bcd53663f8b7d872842610b933e491a91cf1f924d9c3993",
+      "target_matches": true,
+      "current_matches": false
+    },
+    {
+      "path": "CHECK-DISPUTE.md",
+      "target_sha256": "d79e052cea0cb0bf4cf030ece145ca5b381e40472fed903614ca375835b6110f",
+      "expected_sha256": "d79e052cea0cb0bf4cf030ece145ca5b381e40472fed903614ca375835b6110f",
+      "target_matches": true,
+      "current_matches": true
+    }
+  ]
+}

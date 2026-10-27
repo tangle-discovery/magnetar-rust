@@ -1,0 +1,33 @@
+{
+  "source": "6c5daabe27353457379e5f03f3e2cee51cad00fb",
+  "audited_checkout": "1e725dc9ae74a604947a9436164c6de7f5dbc210",
+  "strict_budget_checks": 23,
+  "precommit_native_commands": 11,
+  "jailed_verifier_checks": 21,
+  "denied_elf_paths_per_verifier": 448,
+  "tests_passed": 513,
+  "tests_ignored": 2,
+  "result": "PASS",
+  "overall_security": "UNKNOWN",
+  "scope": "Corrective partial audit; no external release or full FS/F256/RAM security certification"
+}
+CORRECTIVE_EVIDENCE_ASSESSED
+CALIBRATION_REJECTED missing-command
+CALIBRATION_REJECTED nonfinite-cost
+CALIBRATION_REJECTED false-rejection
+CALIBRATION_REJECTED omitted-denial
+CORRECTIVE_ASSESSOR_CALIBRATED_4_OF_4
+{
+  "target": "6c5daabe27353457379e5f03f3e2cee51cad00fb",
+  "archive_sha256": "4997df823abf69f70be324a5d2b2b2ec5545e51680da7badff1f421f6f59f6e6",
+  "archived_files_verified": 258,
+  "source_snapshots_verified": 14,
+  "git_target_checked": true,
+  "current_snapshot_differences": [
+    "gaps.json"
+  ],
+  "exact_denied_path_sets_verified": 21,
+  "native_commands_newly_executed": 0,
+  "overall_security": "UNKNOWN"
+}
+CHECKED_CORRECTIVE_RECOVERY

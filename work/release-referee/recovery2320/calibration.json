@@ -1,0 +1,14 @@
+[
+  {
+    "case": "missing-packet",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "CORRECTIVE_RECOVERY_REJECTED: [Errno 2] No such file or directory: '/home/agent/review/tmpwoaqea4t/pages/magnetar-rust-sandbox/work/release-referee/artifacts/native-packet-00.json.md'\n"
+  },
+  {
+    "case": "damaged-payload",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "CORRECTIVE_RECOVERY_REJECTED: \n"
+  }
+]
