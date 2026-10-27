@@ -49,11 +49,12 @@ prove_one() { # <bin> <tag> <outdir>
     "$BIN/magnetar-prove" --program "$ELF" --input "$W/seed.bin" \
     --cycles "$CYCLES" --proof "$D/proof.bin" --public "$D/public.json" \
     > "$D/prove.log" 2>&1 || { echo "DIET1B-AB FAIL $TAG prove" >&2; exit 1; }
-  local WALL RSS PSI
+  local WALL RSS PSI CPU
   WALL=$(grep '^WALL_MS' "$D/prove.log" | tail -1 | cut -d' ' -f2)
   RSS=$(grep '^PEAK_RSS_BYTES' "$D/prove.log" | tail -1 | cut -d' ' -f2)
+  CPU=$(grep '^CPU_MS' "$D/prove.log" | tail -1 | cut -d' ' -f2)
   PSI=$(awk '/^some/ {print $2}' /proc/pressure/cpu 2>/dev/null || echo "?")
-  echo "RUN $TAG k=$K wall_ms=$WALL peak_rss_bytes=$RSS proof_bytes=$(stat -c%s "$D/proof.bin") psi_cpu_some_avg10=$PSI"
+  echo "RUN $TAG k=$K wall_ms=$WALL cpu_ms=$CPU peak_rss_bytes=$RSS proof_bytes=$(stat -c%s "$D/proof.bin") psi_cpu_some_avg10=$PSI"
 }
 verify_one() { # <bin> <vk> <dir> <tag>
   local BIN="$1" VK="$2" D="$3" TAG="$4"
@@ -92,25 +93,36 @@ python3 - "$W" "$K" <<'EOF'
 import sys, glob, statistics
 w = sys.argv[1]; k = sys.argv[2]
 def nums(side):
-    walls, rsses, pbytes = [], [], []
-    for d in sorted(glob.glob(f"{w}/{side}/run*")):
+    walls, cpus, rsses, pbytes = [], [], [], []
+    for d in sorted(glob.glob(f"{w}/{side}/run*"), key=lambda p: int(p.split("run")[-1])):
         log = open(f"{d}/prove.log").read()
         wall = int(log.split("WALL_MS ")[1].split("\n")[0]) if "WALL_MS " in log else None
+        cpu = int(log.split("CPU_MS ")[1].split("\n")[0]) if "CPU_MS " in log else None
         rss = int(log.split("PEAK_RSS_BYTES ")[1].split("\n")[0])
-        walls.append(wall); rsses.append(rss)
+        walls.append(wall); cpus.append(cpu); rsses.append(rss)
         pbytes.append(len(open(f"{d}/proof.bin","rb").read()))
-    return walls, rsses, pbytes
-for side in ("base", "head"):
-    walls, rss, pb = nums(side)
+    return walls, cpus, rsses, pbytes
+bw, bc, br, bp = nums("base"); hw, hc, hr, hp = nums("head")
+for side, walls, cpus, rss, pb in (("base", bw, bc, br, bp), ("head", hw, hc, hr, hp)):
     med = statistics.median(walls)
-    print(f"MEDIAN {side} e{k}: wall_ms={med:.0f} rss_gib={statistics.median(rss)/2**30:.3f} proof_kib={statistics.median(pb)/1024:.1f} cyc_per_s={2**int(k)*1000.0/med:,.0f}")
-bw, br, bp = nums("base"); hw, hr, hp = nums("head")
-print(f"SPEEDUP diet1b-vs-main e{k}: {statistics.median(bw)/statistics.median(hw):.3f}x")
+    medc = statistics.median(cpus) if cpus[0] is not None else -1
+    print(f"MEDIAN {side} e{k}: wall_ms={med:.0f} cpu_ms={medc:.0f} rss_gib={statistics.median(rss)/2**30:.3f} proof_kib={statistics.median(pb)/1024:.1f} cyc_per_s={2**int(k)*1000.0/med:,.0f}")
+if hc[0] is not None and len(bw) == len(hw):
+    ratios = [b/h for b, h in zip(bw, hw) if h]
+    cratios = [b/h for b, h in zip(bc, hc) if h]
+    for i, (r, cr) in enumerate(zip(ratios, cratios), 1):
+        print(f"PAIR {i}: wall base/head = {r:.3f}x  cpu base/head = {cr:.3f}x")
+    print(f"SPEEDUP diet1b-vs-main e{k}: wall_median={statistics.median(bw)/statistics.median(hw):.3f}x cpu_median={statistics.median(bc)/statistics.median(hc):.3f}x cpu_pairs={[f'{r:.3f}' for r in cratios]}")
+else:
+    print(f"SPEEDUP diet1b-vs-main e{k}: wall_median={statistics.median(bw)/statistics.median(hw):.3f}x")
 print(f"RSS delta: {(statistics.median(hr)-statistics.median(br))/2**30:+.3f} GiB ({100*(statistics.median(hr)/statistics.median(br)-1):+.1f}%)")
 print(f"PROOF delta: {statistics.median(hp)-statistics.median(bp):+.0f} B ({100*(statistics.median(hp)/statistics.median(bp)-1):+.2f}%)")
 EOF
-echo "== stage tables (last run per side; [c3-timing] seconds)"
-echo "-- A-base:"; grep '\[c3-timing\]' "$W/base/run$ITERS/prove.log" || true
-echo "-- B-diet:"; grep '\[c3-timing\]' "$W/head/run$ITERS/prove.log" || true
+echo "== stage tables (EVERY run per side; [c3-timing] seconds)"
+for side in base head; do
+  for i in $(seq 1 "$ITERS"); do
+    echo "-- $side run$i:"; grep '\[c3-timing\]' "$W/$side/run$i/prove.log" || true
+  done
+done
 git -C "$ROOT" worktree remove --force "$W/base" >/dev/null 2>&1 || true
 echo "DIET1B-AB: DONE"
