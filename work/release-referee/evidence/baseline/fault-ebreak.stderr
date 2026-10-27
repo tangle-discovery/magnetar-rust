@@ -1,0 +1,1 @@
+magnetar-prove: guest run: guest fault: Ebreak { pc: 4096 }

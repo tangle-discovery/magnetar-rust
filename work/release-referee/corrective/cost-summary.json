@@ -1,0 +1,9 @@
+{
+  "command_receipts": 33,
+  "sum_command_wall_s": 452.2134987004101,
+  "sum_command_cpu_s": 1930.4707139999998,
+  "maximum_command_wait4_rss_kib": 4846628,
+  "rss_semantics": "maximum per-command Linux wait4 ru_maxrss including waited descendants; not sum of simultaneous RSS",
+  "timing_scope": "local correctness audit; tests/probes partly concurrent; not a benchmark or cross-machine speedup",
+  "monetary_cost": "UNKNOWN"
+}

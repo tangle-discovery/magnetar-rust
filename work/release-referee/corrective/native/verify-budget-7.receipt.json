@@ -1,0 +1,25 @@
+{
+  "name": "native/verify-budget-7",
+  "argv": [
+    "/home/agent/repo/work/release-referee/corrective/native/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "7",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/corrective/native/jail",
+  "started_utc": "2026-10-27T23:06:39.011888+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.019292164593935013,
+  "cpu_user_s": 0.006696,
+  "cpu_system_s": 0.00861,
+  "maxrss_kib": 13720,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "efcc880ff9ac0c5f64fcc37a84f1b39fcbd99f2c15b056ad7e7342e1727295ec",
+  "landlock": true
+}

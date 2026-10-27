@@ -1,0 +1,130 @@
+{
+  "source": "1e725dc9ae74a604947a9436164c6de7f5dbc210",
+  "outcomes": [
+    {
+      "name": "verify-budget-0",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "verify-budget-1",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "verify-budget-7",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "verify-budget-8",
+      "accept": true,
+      "exit_code": 0
+    },
+    {
+      "name": "verify-budget-9",
+      "accept": true,
+      "exit_code": 0
+    },
+    {
+      "name": "verify-budget-1048576",
+      "accept": true,
+      "exit_code": 0
+    },
+    {
+      "name": "verify-budget-4294967295",
+      "accept": true,
+      "exit_code": 0
+    },
+    {
+      "name": "changed-root",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "changed-vs",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "changed-retired-low",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "changed-retired-high",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "changed-log-t",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "truncated",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "appended",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "changed-program",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "changed-input",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "changed-output",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "changed-key",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "cross-key",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "cross-key-matched-identity",
+      "accept": false,
+      "exit_code": 1
+    },
+    {
+      "name": "legacy-transcript-rejected",
+      "accept": false,
+      "exit_code": 1
+    }
+  ],
+  "forbidden_count": 448,
+  "proof_sha256": "9b5e6ffc45bc450204adde0b789b04ec5c83ceee319395ad5b1ec484f296bc83",
+  "proof_bytes": 410844,
+  "key_bytes": 155,
+  "oracle_retired": 8,
+  "proof_retired": 8,
+  "program_words": [
+    "02a00513",
+    "00100593",
+    "00300893",
+    "00000073",
+    "00000513",
+    "05d00893",
+    "00000013",
+    "00000073"
+  ],
+  "seed_hex": "bce279dbf35fb765a9e5be6e9d4dee157ddd2a819c9af237f50103545ce9c52b",
+  "strict_budget": "PASS",
+  "precommit_binding_scenarios": "PASS",
+  "overall_security": "UNKNOWN"
+}

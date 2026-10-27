@@ -1,0 +1,21 @@
+[
+  {
+    "case": "missing-command",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "AUDIT_EVIDENCE_REJECTED: [Errno 2] No such file or directory: '/home/agent/repo/work/release-referee/tmpw4pecdcf/evidence/integration/verify-honest.receipt.json'\n"
+  },
+  {
+    "case": "nonfinite-cost",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "AUDIT_EVIDENCE_REJECTED: ('integration/verify-honest', 'elapsed_s', nan)\n"
+  },
+  {
+    "case": "omitted-stage",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "AUDIT_EVIDENCE_REJECTED: ('integration-selfcheck', 'stdout')\n"
+  }
+]
+AUDIT_INSTRUMENT_CALIBRATED_3_OF_3

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-10-27T21:58:51.574840+00:00",
+  "tool": "knowledge_record",
+  "proposal_file": "work/release-referee/final-proposal.txt",
+  "proposal_bytes": 1175017,
+  "proposal_sha256": "c31673cbe63162d3f4823c95140bf948de0a1e12a65b50771a65d1fd2e1da9fd",
+  "expectedPageDigests": {
+    "pages/magnetar-rust-sandbox/review/open-blockers.md": "sha256:8d41baeae810aa8d1144aa3f74d1e50aaaa3dc6a1fe84191f3c6840dcb3fe4a2",
+    "pages/magnetar-rust-sandbox/work/release-referee/state.md": "sha256:0ee9acc35edfb2c0e51b47be041012dc1d248c89704c133dd375b471d0188664",
+    "pages/magnetar-rust-sandbox/work/release-referee/run.py.md": "sha256:a2eab7345498d997a99cf5893a46459d1f5c22066626d7c8e3a2563a74e75b1d"
+  },
+  "error": "tool call failed for agent-runtime-coordination/knowledge_record: timed out awaiting tools/call after 300s",
+  "status": "failed transport; mutation state unknown, do not infer success"
+}

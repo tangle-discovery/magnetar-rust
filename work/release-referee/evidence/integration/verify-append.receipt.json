@@ -1,0 +1,25 @@
+{
+  "name": "integration/verify-append",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/integration/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "append.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/integration/jail",
+  "started_utc": "2026-10-27T21:41:34.650576+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.019495994999999766,
+  "cpu_user_s": 0.0049629999999999995,
+  "cpu_system_s": 0.012905,
+  "maxrss_kib": 16208,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "a66f710c60380b57dbeea5c0e33af2c50ab17d54fb0c9564a69e26ce165e97c3",
+  "landlock": true
+}

@@ -1,0 +1,27 @@
+{
+  "target": "6c5daabe27353457379e5f03f3e2cee51cad00fb",
+  "audited_checkout": "1e725dc9ae74a604947a9436164c6de7f5dbc210",
+  "implementation_diff_empty": true,
+  "requested_patch_diff_empty": true,
+  "snapshot_sha256": {
+    "crates/mprove/src/c3.rs": "0abaff6b187f3df2ab20648bdf6b2cb51a683b416fbc6b7d413fa2584d326a16",
+    "crates/mprove/src/pcs.rs": "793ef5bf099abd781c493594b5cfb479252e63a2ccb3c99a0f196cbf87d322e9",
+    "crates/mprove/src/memwire.rs": "192d4d48cbe18a3204a4e2eb8af25b04a945b4de2a39537cb8078ffa543b322f",
+    "crates/mprove/src/protocol3.rs": "0ae67830c3da5c0a96aaeea7d0e27cb4f0909c1701b485267ce7c5cd3eb3e76b",
+    "crates/mprove/src/bin/magnetar-verify.rs": "03e941458d331c3100b5c430f512e6773652bf70872ed4e086d25c516d5f8948",
+    "crates/mprove/src/bin/magnetar-prove.rs": "c26d2a76ee9319a2b81aaf9c2e616d2ef2bec214836d73f8ab852f3d825d72bc",
+    "crates/mprove/src/memstages.rs": "ea591dae369b58adceb7f0451127c0297ff79fbaf1f5d98dab8acfd6527af663",
+    "crates/mspartan/src/virtual.rs": "f06668423a8fd6151954e1389d6c4c8a523cc4b7d395d57595f10813d8c49b33",
+    "crates/mspartan/src/lib.rs": "ecfc7b69b1a3117b38f250239006fbf448a4dcd903a3486e17f383ced9109007",
+    "crates/mhash/src/transcript.rs": "2574691c9f28516169a4a83e0673d0d0ba264c25f71428a1730b1d1fa621dc54",
+    "crates/mpcs/src/commit.rs": "e1017e1c7f6355ec17c6d0af2c7bc73f154556a0e7aba19112ba654d687e75e9",
+    "crates/mpcs/src/evalarg.rs": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec",
+    "gaps.json": "a1be968e8f63c7a75bcd53663f8b7d872842610b933e491a91cf1f924d9c3993",
+    "CHECK-DISPUTE.md": "d79e052cea0cb0bf4cf030ece145ca5b381e40472fed903614ca375835b6110f"
+  },
+  "retained_evidence_commit": "de9857e6fa1f4b34bfd35abde846203656aca7f3",
+  "all_claims": 40,
+  "required_claims": 36,
+  "external_claim_settlement": "UNKNOWN",
+  "dispute_c309bb08b9af": "OPEN"
+}

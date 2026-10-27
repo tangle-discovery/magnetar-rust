@@ -1,0 +1,25 @@
+{
+  "name": "baseline/verify-append",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/baseline/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "append.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/baseline/jail",
+  "started_utc": "2026-10-27T21:41:36.894073+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.016701892000014595,
+  "cpu_user_s": 0.00783,
+  "cpu_system_s": 0.00783,
+  "maxrss_kib": 17220,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "dd6ae3d086c8f18f2008c64141d89c07433e46666f2ca49213346e011a705a5c",
+  "landlock": true
+}

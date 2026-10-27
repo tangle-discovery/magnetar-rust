@@ -1,0 +1,46 @@
+{
+  "inputs/repository.md": {
+    "sha256": "58aee6077a026ba46cf932207643a40528d41c58465793b1df492226ac8d570a",
+    "bytes": 1583
+  },
+  "inputs/commission.md": {
+    "sha256": "06777e1fd1d60a147ff92ec395fa7ff0d7810b232aa3d4ba9bfc8a4fdd3362e5",
+    "bytes": 32810
+  },
+  "inputs/previous.md": {
+    "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "bytes": 3303
+  },
+  "inputs/claims.json": {
+    "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "bytes": 17720
+  },
+  "inputs/sources/handoff.md": {
+    "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "bytes": 17921
+  },
+  "inputs/sources/v6-battery.md": {
+    "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+    "bytes": 5265
+  },
+  "inputs/sources/gaps.json.md": {
+    "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+    "bytes": 2955
+  },
+  "inputs/sources/open-blockers.md": {
+    "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+    "bytes": 1905
+  },
+  "inputs/sources/provenance.json": {
+    "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+    "bytes": 1007
+  },
+  "inputs/sources/magnetar-2026-2423.txt": {
+    "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "bytes": 139274
+  },
+  "inputs/profile-examples/codex.json": {
+    "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+    "bytes": 1593
+  }
+}

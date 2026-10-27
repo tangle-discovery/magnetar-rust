@@ -1,0 +1,27 @@
+{
+  "name": "native/prove-7",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/work/release-referee/corrective/native/eight.elf",
+    "--input",
+    "/home/agent/repo/work/release-referee/corrective/native/seed.bin",
+    "--cycles",
+    "7",
+    "--proof",
+    "/home/agent/repo/work/release-referee/corrective/native/proof-7.bin",
+    "--public",
+    "/home/agent/repo/work/release-referee/corrective/native/public-7.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T23:06:36.842248+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.04439971596002579,
+  "cpu_user_s": 0.010809,
+  "cpu_system_s": 0.006176999999999999,
+  "maxrss_kib": 19328,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "4070d770db2ce977113e5909eeb263d73e6e89f5dfbf5ba74b8388a203e5a3bf",
+  "landlock": false
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "skill-run-log",
+    "/be-ambitious",
+    "--target",
+    "Independent corrective release audit of strict budget and precommit",
+    "--verdict",
+    "PARTIAL",
+    "--next",
+    "/stop"
+  ],
+  "status": "unavailable; applied in recovery.md; no logger success claimed",
+  "error": "[Errno 2] No such file or directory: 'skill-run-log'"
+}

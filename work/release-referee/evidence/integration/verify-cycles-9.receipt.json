@@ -1,0 +1,25 @@
+{
+  "name": "integration/verify-cycles-9",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/integration/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "9",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/integration/jail",
+  "started_utc": "2026-10-27T21:41:34.353411+00:00",
+  "exit_code": 0,
+  "elapsed_s": 0.03693724900000461,
+  "cpu_user_s": 0.023958,
+  "cpu_system_s": 0.011979,
+  "maxrss_kib": 13840,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "4181154a8995c6f1463e775230b2c165a32d75b4259f74f11414b628c4beb44d",
+  "landlock": true
+}

@@ -1,0 +1,21 @@
+{
+  "name": "test",
+  "argv": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T23:05:15.326068+00:00",
+  "exit_code": 0,
+  "elapsed_s": 408.9059088714421,
+  "cpu_user_s": 1624.409841,
+  "cpu_system_s": 57.172981,
+  "maxrss_kib": 4846628,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "3de6035d9f0c4f3a58317035a03d6ff1e610090bf3883761b652cd7028b18a2a",
+  "stderr_sha256": "e5091b0f6452017434ceb3a800e0f96164cafb3f528c70fb749ebc877307c44b",
+  "landlock": false
+}

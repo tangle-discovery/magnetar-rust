@@ -1,0 +1,25 @@
+{
+  "name": "native/changed-log-t",
+  "argv": [
+    "/home/agent/repo/work/release-referee/corrective/native/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "changed-log-t.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/corrective/native/jail",
+  "started_utc": "2026-10-27T23:06:39.600264+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.028475161641836166,
+  "cpu_user_s": 0.01652,
+  "cpu_system_s": 0.010688999999999999,
+  "maxrss_kib": 14800,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "0d3872105f8a511709f655ed5dae0f729b3b60340711efcb5665d41f1404235b",
+  "landlock": true
+}

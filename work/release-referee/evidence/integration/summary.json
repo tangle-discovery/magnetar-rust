@@ -1,0 +1,46 @@
+{
+  "source": "5af9214c884fd58273f079c423131d06de7b937e",
+  "program_sha256": "60be56aa31ebda14181f1dbc67110f39169287cc93c320ab2d68c017b7e604a2",
+  "program_words": [
+    "02a00513",
+    "00100593",
+    "00300893",
+    "00000073",
+    "00000513",
+    "05d00893",
+    "00000013",
+    "00000073"
+  ],
+  "seed_hex": "86aa4e27fd9a24221ae3aed3d1e50f11376cffb284ba3bf16b3cd001493c7226",
+  "seed_sha256": "7c05de53250238bc3aa6697709964b774caba82c39abe43eb1bf4c8f7ec30f2d",
+  "retired_oracle": 8,
+  "proof_retired": 8,
+  "padded_virtual_rows": 16,
+  "key_bytes": 155,
+  "proof_bytes": 410844,
+  "proofs_identical_at_flags_1_8_4096": true,
+  "honest_program_denied_accept": true,
+  "cycle_verify_exit_codes": {
+    "0": 1,
+    "1": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "1048576": 0,
+    "4294967295": 0
+  },
+  "rejection_exit_codes": {
+    "integration/verify-bad-program": 1,
+    "integration/verify-bad-input": 1,
+    "integration/verify-bad-output": 1,
+    "integration/verify-cross-key": 1,
+    "integration/verify-cross-key-aligned-identity": 1,
+    "integration/verify-flip-middle": 1,
+    "integration/verify-truncate": 1,
+    "integration/verify-append": 1,
+    "integration/verify-retired": 1,
+    "integration/verify-trace": 1
+  },
+  "cycle_contract_counterexample": true,
+  "all_mutations_rejected": true
+}

@@ -1,0 +1,27 @@
+{
+  "name": "baseline/fault-ebreak",
+  "argv": [
+    "/home/agent/audit-build/baseline/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/work/release-referee/evidence/baseline/ebreak.elf",
+    "--input",
+    "/home/agent/repo/work/release-referee/evidence/baseline/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/release-referee/evidence/baseline/ebreak.proof",
+    "--public",
+    "/home/agent/repo/work/release-referee/evidence/baseline/ebreak.json"
+  ],
+  "cwd": "/home/agent/audit-build/baseline",
+  "started_utc": "2026-10-27T21:41:36.975813+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.015958987999965757,
+  "cpu_user_s": 0.005422,
+  "cpu_system_s": 0.01735,
+  "maxrss_kib": 25136,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "1e38d27e3c11db763bd235e9c8d6bf24e4fbeb0cba465d09eb73538251287db0",
+  "landlock": false
+}

@@ -1,0 +1,25 @@
+{
+  "name": "baseline/verify-trace",
+  "argv": [
+    "/home/agent/repo/work/release-referee/evidence/baseline/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "trace.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/evidence/baseline/jail",
+  "started_utc": "2026-10-27T21:41:36.948372+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.02019012699997802,
+  "cpu_user_s": 0.007137999999999999,
+  "cpu_system_s": 0.011217,
+  "maxrss_kib": 17224,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "0c29a66c98380ab12b35e35bbffefc059f7acec78b47578179690f3776da2dda",
+  "landlock": true
+}

@@ -1,0 +1,27 @@
+{
+  "name": "integration/fault-store-code",
+  "argv": [
+    "/home/agent/audit-build/integration/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/work/release-referee/evidence/integration/store-code.elf",
+    "--input",
+    "/home/agent/repo/work/release-referee/evidence/integration/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/release-referee/evidence/integration/store-code.proof",
+    "--public",
+    "/home/agent/repo/work/release-referee/evidence/integration/store-code.json"
+  ],
+  "cwd": "/home/agent/audit-build/integration",
+  "started_utc": "2026-10-27T21:41:34.796767+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.008191675000034593,
+  "cpu_user_s": 0.00273,
+  "cpu_system_s": 0.010010999999999999,
+  "maxrss_kib": 23328,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "8d4bd40b6f1fcd802d4277db3ef7670afb02bc67937027b58a1d9b4c5d44cf83",
+  "landlock": false
+}

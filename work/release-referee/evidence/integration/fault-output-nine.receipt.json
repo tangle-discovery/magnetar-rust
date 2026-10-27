@@ -1,0 +1,27 @@
+{
+  "name": "integration/fault-output-nine",
+  "argv": [
+    "/home/agent/audit-build/integration/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/work/release-referee/evidence/integration/output-nine.elf",
+    "--input",
+    "/home/agent/repo/work/release-referee/evidence/integration/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/work/release-referee/evidence/integration/output-nine.proof",
+    "--public",
+    "/home/agent/repo/work/release-referee/evidence/integration/output-nine.json"
+  ],
+  "cwd": "/home/agent/audit-build/integration",
+  "started_utc": "2026-10-27T21:41:34.785097+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.011092517999998108,
+  "cpu_user_s": 0.0029969999999999997,
+  "cpu_system_s": 0.013989999999999999,
+  "maxrss_kib": 23328,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "729fc1f841771568df91a28063ce26d65b0b7139fbea983fa6e435eae01454e9",
+  "landlock": false
+}

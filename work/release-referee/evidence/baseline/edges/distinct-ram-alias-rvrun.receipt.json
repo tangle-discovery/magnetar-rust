@@ -1,0 +1,21 @@
+{
+  "name": "baseline/edges/distinct-ram-alias-rvrun",
+  "argv": [
+    "/home/agent/audit-build/baseline/target/release/rvrun",
+    "/home/agent/repo/work/release-referee/evidence/baseline/edges/distinct-ram-alias.elf",
+    "07ee6000cc1c354499435b0ceb419cf9370b1fa255a2378a47ef9011f75782eb",
+    "--cycles",
+    "4096"
+  ],
+  "cwd": "/home/agent/audit-build/baseline",
+  "started_utc": "2026-10-27T21:43:51.766190+00:00",
+  "exit_code": 0,
+  "elapsed_s": 0.0016680130000850113,
+  "cpu_user_s": 0.000668,
+  "cpu_system_s": 0.000668,
+  "maxrss_kib": 20096,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "stderr_sha256": "6b803e429ace26cd55c7490cfced70198f9300a7531a728b975ac28794a4b6f3",
+  "landlock": false
+}

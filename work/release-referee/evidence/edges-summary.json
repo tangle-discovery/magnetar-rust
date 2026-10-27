@@ -1,0 +1,112 @@
+[
+  {
+    "source_label": "integration",
+    "case": "initial-cell-zero",
+    "elf_sha256": "264fa5b480aa66c8b55c2fd6b3d229b4f66cf7d1911b8d6da82b8a18befe28dc",
+    "seed_sha256": "7c05de53250238bc3aa6697709964b774caba82c39abe43eb1bf4c8f7ec30f2d",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 1,
+    "proof_emitted": false
+  },
+  {
+    "source_label": "integration",
+    "case": "zero-word0-nonzero-word1",
+    "elf_sha256": "024d338765bc069613acd1d5407cce86196e8fffbbfdcf345f962ab184f0bcbb",
+    "seed_sha256": "7c05de53250238bc3aa6697709964b774caba82c39abe43eb1bf4c8f7ec30f2d",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 1,
+    "proof_emitted": false
+  },
+  {
+    "source_label": "integration",
+    "case": "store-cell-zero",
+    "elf_sha256": "8e47198ee5fc9d024c19ee6e70e31a3d529889c5cf646176bbdc6963477bf18e",
+    "seed_sha256": "7c05de53250238bc3aa6697709964b774caba82c39abe43eb1bf4c8f7ec30f2d",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 1,
+    "proof_emitted": false
+  },
+  {
+    "source_label": "integration",
+    "case": "distinct-ram-alias",
+    "elf_sha256": "0a0d4393bc2506cbea537e4ad8d0c08855b44266ee5bd8b8c09c5ac325b9487d",
+    "seed_sha256": "7c05de53250238bc3aa6697709964b774caba82c39abe43eb1bf4c8f7ec30f2d",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 1,
+    "proof_emitted": false
+  },
+  {
+    "source_label": "integration",
+    "case": "ordinary-memory-control",
+    "elf_sha256": "90063d92ead063e9b30eb9d14e762fac86f6c827555fe8635921d686467c86d6",
+    "seed_sha256": "7c05de53250238bc3aa6697709964b774caba82c39abe43eb1bf4c8f7ec30f2d",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 0,
+    "proof_emitted": true
+  },
+  {
+    "source_label": "baseline",
+    "case": "initial-cell-zero",
+    "elf_sha256": "264fa5b480aa66c8b55c2fd6b3d229b4f66cf7d1911b8d6da82b8a18befe28dc",
+    "seed_sha256": "a4c628748da1e2417e101515b9acaa66871325f131a4776d5276ba85abfa05e9",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 1,
+    "proof_emitted": false
+  },
+  {
+    "source_label": "baseline",
+    "case": "zero-word0-nonzero-word1",
+    "elf_sha256": "024d338765bc069613acd1d5407cce86196e8fffbbfdcf345f962ab184f0bcbb",
+    "seed_sha256": "a4c628748da1e2417e101515b9acaa66871325f131a4776d5276ba85abfa05e9",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 1,
+    "proof_emitted": false
+  },
+  {
+    "source_label": "baseline",
+    "case": "store-cell-zero",
+    "elf_sha256": "8e47198ee5fc9d024c19ee6e70e31a3d529889c5cf646176bbdc6963477bf18e",
+    "seed_sha256": "a4c628748da1e2417e101515b9acaa66871325f131a4776d5276ba85abfa05e9",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 1,
+    "proof_emitted": false
+  },
+  {
+    "source_label": "baseline",
+    "case": "distinct-ram-alias",
+    "elf_sha256": "0a0d4393bc2506cbea537e4ad8d0c08855b44266ee5bd8b8c09c5ac325b9487d",
+    "seed_sha256": "a4c628748da1e2417e101515b9acaa66871325f131a4776d5276ba85abfa05e9",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 1,
+    "proof_emitted": false
+  },
+  {
+    "source_label": "baseline",
+    "case": "ordinary-memory-control",
+    "elf_sha256": "90063d92ead063e9b30eb9d14e762fac86f6c827555fe8635921d686467c86d6",
+    "seed_sha256": "a4c628748da1e2417e101515b9acaa66871325f131a4776d5276ba85abfa05e9",
+    "oracle": "halt exit0, empty output, at most8 retired, no fault under commissioned ABI",
+    "rvrun_exit": 0,
+    "preprocess_exit": 0,
+    "prove_exit": 0,
+    "proof_emitted": true
+  }
+]

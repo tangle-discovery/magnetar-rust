@@ -1,0 +1,59 @@
+{
+  "instruments_on_path": {
+    "qemu-riscv64": null,
+    "qemu-riscv64-static": null,
+    "spike": null,
+    "evm": null,
+    "geth": null,
+    "cargo-prove": null,
+    "cargo-jolt": null,
+    "jolt": null,
+    "cargo-sp1": null
+  },
+  "scope": "Local allocated sandbox only. PATH absence is not proof that no other environment has receipts. Current integration/mounted source and Knowledge inventory supplies no completed four-instrument evidence.",
+  "required_count": 36,
+  "reference_requirements": [
+    {
+      "id": "reference-fips-hashes",
+      "section": "\u00a76.1, Table 1",
+      "claim": "The sha256, sha256-merkle-path and keccak-f1600 workloads' outputs equal the FIPS 180-4 SHA-256 and FIPS 202 Keccak-f[1600] results: NIST test vectors hold for the guests' implementations.",
+      "regime": "NIST SHA-256 and FIPS 202 Keccak/SHA-3 test vectors, run on the delivered guests and compared byte for byte; the check's own Python is not the reference",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "reference-evm",
+      "section": "\u00a76.1, Table 1",
+      "claim": "The erc20-transfer, erc20-transfer-from, erc20-mixed-block and evm-erc20-transfer workloads' outputs equal a real EVM's on the same inputs.",
+      "regime": "revm or geth's evm tool on the same calldata and storage, outputs compared byte for byte; the check's own Python EVM is not the reference",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "reference-rv64i",
+      "section": "\u00a72.1",
+      "claim": "Each guest's execution follows the RISC-V RV64I specification: the official Spike simulator (or rv64 QEMU) reaches the same output as the check's Python interpreter.",
+      "regime": "every delivered guest ELF on the check's inputs, run through Spike or rv64 QEMU beside the check's interpreter",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "reference-second-zkvm",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Another zkVM proving the same guests reaches the same public outputs.",
+      "regime": "SP1 or Jolt on RV64IM over the same guests and inputs, comparing outputs only",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    }
+  ],
+  "receipt_inventory_time_utc": "2026-10-27T21:46:04.047677+00:00",
+  "knowledge_read": {
+    "page_id": "magnetar-rust-sandbox-work-verify-growth-adversarial-references",
+    "pageDigest": "sha256:29d50111832da789c7281a99314fc07a78d23c4eae15e082386f3a931b1cfd7c",
+    "status": "active installation/adapters, no completed comparison reported at read"
+  }
+}

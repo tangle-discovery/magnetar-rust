@@ -1,0 +1,23 @@
+{
+  "omitted_reproducible_copies": [
+    "work/release-referee/evidence/baseline/jail/verify",
+    "work/release-referee/evidence/baseline/jail/vk.bin",
+    "work/release-referee/evidence/baseline/jail/vk-other.bin",
+    "work/release-referee/evidence/baseline/jail/proof.bin",
+    "work/release-referee/evidence/baseline/jail/flip-middle.bin",
+    "work/release-referee/evidence/baseline/jail/truncate.bin",
+    "work/release-referee/evidence/baseline/jail/append.bin",
+    "work/release-referee/evidence/baseline/jail/retired.bin",
+    "work/release-referee/evidence/baseline/jail/trace.bin",
+    "work/release-referee/evidence/integration/jail/verify",
+    "work/release-referee/evidence/integration/jail/vk.bin",
+    "work/release-referee/evidence/integration/jail/vk-other.bin",
+    "work/release-referee/evidence/integration/jail/proof.bin",
+    "work/release-referee/evidence/integration/jail/flip-middle.bin",
+    "work/release-referee/evidence/integration/jail/truncate.bin",
+    "work/release-referee/evidence/integration/jail/append.bin",
+    "work/release-referee/evidence/integration/jail/retired.bin",
+    "work/release-referee/evidence/integration/jail/trace.bin"
+  ],
+  "reason": "Copied native verifier binaries and mutated jail proof copies reconstruct from exact source and run.py; original proofs, inputs, output/key, all native logs and receipts are retained."
+}

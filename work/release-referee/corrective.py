@@ -37,6 +37,7 @@ def build():
         result=run(name,argv)
         if result['exit_code'] != 0: raise RuntimeError(f'{name}: exit {result["exit_code"]}')
     shutil.copytree(ROOT/'work/root-cycle-budget/check',OUT/'cycle-check',dirs_exist_ok=True)
+    shutil.copytree(HERE/'precommit-check',OUT/'precommit-check',dirs_exist_ok=True)
     dump(OUT/'source.json',dict(source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
          recovered='de9857e6fa1f4b34bfd35abde846203656aca7f3',
          requested_patch='6e3ea4129cf2b6c5c037c99265e30b54dd7badf6',
@@ -69,7 +70,7 @@ def probes():
     jail=cell/'jail';jail.mkdir(exist_ok=True)
     for p,name in [(bins/'magnetar-verify','verify'),(cell/'proof-8.bin','proof.bin'),(cell/'public-8.json','public.json'),
                    (cell/'vk.bin','vk.bin'),(cell/'other-vk.bin','other-vk.bin')]: shutil.copy2(p,jail/name)
-    forbidden=list(OUT.rglob('*.elf'))+list((ROOT/'guests').rglob('*.elf'))
+    forbidden=sorted(ROOT.rglob('*.elf'))
     assert program in forbidden and other in forbidden and ROOT/'guests/fibonacci.elf' in forbidden
     dump(OUT/'forbidden-programs.json',[str(p) for p in forbidden])
     outcomes=[]

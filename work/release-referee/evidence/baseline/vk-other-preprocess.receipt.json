@@ -1,0 +1,21 @@
+{
+  "name": "baseline/vk-other-preprocess",
+  "argv": [
+    "/home/agent/audit-build/baseline/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/work/release-referee/evidence/baseline/other.elf",
+    "--vk",
+    "/home/agent/repo/work/release-referee/evidence/baseline/vk-other.bin"
+  ],
+  "cwd": "/home/agent/audit-build/baseline",
+  "started_utc": "2026-10-27T21:41:34.830366+00:00",
+  "exit_code": 0,
+  "elapsed_s": 0.007644762999973409,
+  "cpu_user_s": 0.004412,
+  "cpu_system_s": 0.007722,
+  "maxrss_kib": 23328,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "landlock": false
+}

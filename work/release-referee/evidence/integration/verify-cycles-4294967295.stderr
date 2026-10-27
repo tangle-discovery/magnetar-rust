@@ -1,0 +1,4 @@
+LANDLOCK_DENIED_PROGRAM /home/agent/repo/work/release-referee/evidence/integration/eight.elf
+LANDLOCK_DENIED_PROGRAM /home/agent/repo/work/release-referee/evidence/integration/other.elf
+LANDLOCK_DENIED_PROGRAM /home/agent/audit-build/integration/guests/fibonacci.elf
+[verify-warm] run 1/1 33.96 ms ACCEPT

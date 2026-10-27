@@ -1,0 +1,2 @@
+info: downloading installer
+error: could not create bin directory: '/home/agent/.sidecar/state/supervisor-cache/.cargo/bin': Permission denied (os error 13)

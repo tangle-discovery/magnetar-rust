@@ -1,0 +1,22 @@
+{
+  "source": "1e725dc9ae74a604947a9436164c6de7f5dbc210",
+  "recovered": "de9857e6fa1f4b34bfd35abde846203656aca7f3",
+  "requested_patch": "6e3ea4129cf2b6c5c037c99265e30b54dd7badf6",
+  "source_hashes": {
+    "crates/mprove/src/c3.rs": "0abaff6b187f3df2ab20648bdf6b2cb51a683b416fbc6b7d413fa2584d326a16",
+    "crates/mprove/src/pcs.rs": "793ef5bf099abd781c493594b5cfb479252e63a2ccb3c99a0f196cbf87d322e9",
+    "crates/mprove/src/memwire.rs": "192d4d48cbe18a3204a4e2eb8af25b04a945b4de2a39537cb8078ffa543b322f",
+    "crates/mprove/src/protocol3.rs": "0ae67830c3da5c0a96aaeea7d0e27cb4f0909c1701b485267ce7c5cd3eb3e76b",
+    "crates/mprove/src/bin/magnetar-verify.rs": "03e941458d331c3100b5c430f512e6773652bf70872ed4e086d25c516d5f8948",
+    "crates/mhash/src/transcript.rs": "2574691c9f28516169a4a83e0673d0d0ba264c25f71428a1730b1d1fa621dc54",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "gaps.json": "a1be968e8f63c7a75bcd53663f8b7d872842610b933e491a91cf1f924d9c3993",
+    "CHECK-DISPUTE.md": "d79e052cea0cb0bf4cf030ece145ca5b381e40472fed903614ca375835b6110f"
+  },
+  "binaries": {
+    "magnetar-prove": "5bac3d47a20dff0a7c4824f1ef443e84ef77384508012097f864d964994bd45b",
+    "magnetar-verify": "ea0e76a5d65e56358c6ce51af93f7ab271fb26ccf5add70b04b7dbf12aba001c",
+    "magnetar-preprocess": "66480a3b0ad58a27f75fa16f17f6cdf574bf10a0afa80cc47f8531cb1fcae8c1"
+  },
+  "scope": "Native corrective behavior only; full FS/F256/RAM repair and 120-bit security UNKNOWN"
+}

@@ -1,0 +1,367 @@
+{
+  "required_count": 36,
+  "total_count": 40,
+  "gate": "Lab exit0 AND SOLVED, all36 required claims settled, no required gap; not reached by this leaf",
+  "claims": [
+    {
+      "id": "security-bits",
+      "required": true,
+      "kind": "computed",
+      "regime": "unique-decoding radius, proven proximity gaps for Reed-Solomon codes only (ePrint 2026/2423 ref [5]); no conjectured bound",
+      "leaf_status": "query-arithmetic-reproduced",
+      "evidence": "independent-parameters.json: exact unique-decoding computation, manifest/engine match; no full soundness certification.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "rv64i-harvard",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "every RV64I base instruction the check's generated programs use, one cycle per retired instruction",
+      "leaf_status": "concrete-contract-and-completeness-counterexamples",
+      "evidence": "probes-summary.json and edges-summary.json; cycle budget ignored and allowed RAM cases unprovable on both revisions.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "virtual-instructions",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "the expansion is fixed by the program alone; the prover cannot choose it",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "simd-r1cs",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "both relations over the same trace, no per-cycle commitment",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "binary-spartan",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "sum-check soundness over the stated binary field, counted in the security derivation",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "virtual-spartan",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "virtual segments checked by the arguments that prove them, never by a commitment",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "twist-registers",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "one-hot address components pinned by constraint, not assumed",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "twist-ram",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "one-hot address components pinned by constraint, not assumed",
+      "leaf_status": "concrete-domain-completeness-counterexamples",
+      "evidence": "edges-summary.json; reserved cell0 and 2^30-byte alias exclusions; no dishonest proof claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "shout-bytecode",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "lookups into the preprocessed table only",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "router-shifts",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "every RV64I shift, including the word variants",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "router-subword-stores",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "every RV64I store width, naturally aligned",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "mosaic-pcs",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "one commitment per proof",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "ring-switching",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "batching and ring-switching errors counted in the security derivation",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "ligerito-evaluation",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "Reed-Solomon proximity within the unique-decoding radius, as security-bits states",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "fiat-shamir-standard-hash",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "every challenge derived from a transcript of every prover message",
+      "leaf_status": "unsettled-in-this-leaf",
+      "evidence": "Source inspected at component boundaries; no comprehensive independent proof/reviewer settlement is claimed.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "verifying-key",
+      "required": true,
+      "kind": "measured",
+      "regime": "the check's 4096-byte cap; key made with no input",
+      "leaf_status": "sampled-native-pass",
+      "evidence": "155-byte keys, program-only preprocess on generated distinct ELFs; no external claim settlement.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "succinct-verifier",
+      "required": true,
+      "kind": "measured",
+      "regime": "program absent from the verifier; byte-flip, wrong-output and cross-program probes; 2^12 to 2^20 cycles",
+      "leaf_status": "binding-probes-pass-budget-fails-growth-unsettled",
+      "evidence": "Landlock genuine program read denial + honest accept; 10 mutations reject per revision; N1 accepts retired8; selfcheck growth reuses same short execution.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-fibonacci",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-hot-cell-increment",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-stream-copy",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-pointer-chase",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-binary-search",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-radix-sort-u64",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-lz4-decode",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-varint-decode",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-sha256",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-keccak-f1600",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-sha256-merkle-path",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-erc20-transfer",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-erc20-transfer-from",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-erc20-mixed-block",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "correctness-evm-erc20-transfer",
+      "required": true,
+      "kind": "measured",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "leaf_status": "root-reported-native15-not-independently-repeated-all",
+      "evidence": "Root handoff claims15 accepted and11 Python-model matches. This leaf independently tests additional generated ELFs; hidden inputs and four references are separate.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "reference-fips-hashes",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "NIST SHA-256 and FIPS 202 Keccak/SHA-3 test vectors, run on the delivered guests and compared byte for byte; the check's own Python is not the reference",
+      "leaf_status": "qualifying-receipt-missing-at-inventory",
+      "evidence": "reference-inventory.json and read Knowledge adversarial-references digest29d501...; no external verdict.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "reference-evm",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "revm or geth's evm tool on the same calldata and storage, outputs compared byte for byte; the check's own Python EVM is not the reference",
+      "leaf_status": "qualifying-receipt-missing-at-inventory",
+      "evidence": "reference-inventory.json and read Knowledge adversarial-references digest29d501...; no external verdict.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "reference-rv64i",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "every delivered guest ELF on the check's inputs, run through Spike or rv64 QEMU beside the check's interpreter",
+      "leaf_status": "qualifying-receipt-missing-at-inventory",
+      "evidence": "reference-inventory.json and read Knowledge adversarial-references digest29d501...; no external verdict.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "reference-second-zkvm",
+      "required": true,
+      "kind": "reviewed",
+      "regime": "SP1 or Jolt on RV64IM over the same guests and inputs, comparing outputs only",
+      "leaf_status": "qualifying-receipt-missing-at-inventory",
+      "evidence": "reference-inventory.json and read Knowledge adversarial-references digest29d501...; no external verdict.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "rate-table3",
+      "required": false,
+      "kind": "measured",
+      "regime": "the paper's 12 performance cores of an M4 Max MacBook Pro, 128 GiB; a release measures on the reference machine (proposed: GTR on 12 cpuset-reserved cores), median of three runs after a warm-up, 120-bit configuration, and reports raw numbers and the ratio to the paper, labelled with its own hardware",
+      "leaf_status": "provisional-unmeasured-or-unreviewed",
+      "evidence": "No fresh matched paper-scale benchmark/outside expert certificate in this leaf. Non-required does not cancel requested hillclimb.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "proof-verify-table2",
+      "required": false,
+      "kind": "measured",
+      "regime": "the paper's 12 performance cores of an M4 Max MacBook Pro, 128 GiB; a release measures on the reference machine (proposed: GTR on 12 cpuset-reserved cores), median of three runs after a warm-up, 120-bit configuration, and reports raw numbers and the ratio to the paper, labelled with its own hardware",
+      "leaf_status": "provisional-unmeasured-or-unreviewed",
+      "evidence": "No fresh matched paper-scale benchmark/outside expert certificate in this leaf. Non-required does not cancel requested hillclimb.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "rate-opt-table8",
+      "required": false,
+      "kind": "measured",
+      "regime": "the paper's 12 performance cores of an M4 Max MacBook Pro, 128 GiB; a release measures on the reference machine (proposed: GTR on 12 cpuset-reserved cores), median of three runs after a warm-up, 120-bit configuration, and reports raw numbers and the ratio to the paper, labelled with its own hardware",
+      "leaf_status": "provisional-unmeasured-or-unreviewed",
+      "evidence": "No fresh matched paper-scale benchmark/outside expert certificate in this leaf. Non-required does not cancel requested hillclimb.",
+      "external_settlement": "UNKNOWN"
+    },
+    {
+      "id": "outside-soundness-review",
+      "required": false,
+      "kind": "reviewed",
+      "regime": "an outside expert not yet named; the model-family claims auditor is not this reviewer",
+      "leaf_status": "provisional-unmeasured-or-unreviewed",
+      "evidence": "No fresh matched paper-scale benchmark/outside expert certificate in this leaf. Non-required does not cancel requested hillclimb.",
+      "external_settlement": "UNKNOWN"
+    }
+  ]
+}

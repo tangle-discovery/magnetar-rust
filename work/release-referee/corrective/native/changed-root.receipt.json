@@ -1,0 +1,25 @@
+{
+  "name": "native/changed-root",
+  "argv": [
+    "/home/agent/repo/work/release-referee/corrective/native/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "changed-root.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/corrective/native/jail",
+  "started_utc": "2026-10-27T23:06:39.438264+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.05225423350930214,
+  "cpu_user_s": 0.014903,
+  "cpu_system_s": 0.012773999999999999,
+  "maxrss_kib": 14004,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "86f2f00e5be3362eaf792a0024ad106df8437986d31cdf36a048eb40f6aa3b88",
+  "landlock": true
+}

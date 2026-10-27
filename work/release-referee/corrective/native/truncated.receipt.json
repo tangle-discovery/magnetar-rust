@@ -1,0 +1,25 @@
+{
+  "name": "native/truncated",
+  "argv": [
+    "/home/agent/repo/work/release-referee/corrective/native/jail/verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "8",
+    "--proof",
+    "truncated.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/repo/work/release-referee/corrective/native/jail",
+  "started_utc": "2026-10-27T23:06:39.631005+00:00",
+  "exit_code": 1,
+  "elapsed_s": 0.020296331495046616,
+  "cpu_user_s": 0.010778,
+  "cpu_system_s": 0.007838,
+  "maxrss_kib": 15604,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "044d3c007d6a7d2e6f4ce439d21d2489277f2148793f460998a776d4ab07fcfe",
+  "landlock": true
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-00.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective.py.md",
+    "bytes": 7942
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-01.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/assess_corrective.py.md",
+    "bytes": 5553
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-02.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source-audit.md",
+    "bytes": 4634
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-03.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/gaps.json.md",
+    "bytes": 8499
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-04.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/CHECK-DISPUTE.md.md",
+    "bytes": 3813
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-05.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mpcs/src/commit.rs.md",
+    "bytes": 55644
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-06.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mpcs/src/evalarg.rs.md",
+    "bytes": 114918
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-07.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mhash/src/transcript.rs.md",
+    "bytes": 21688
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-08.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mspartan/src/virtual.rs.md",
+    "bytes": 37618
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-09.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mspartan/src/lib.rs.md",
+    "bytes": 15544
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-10.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/c3.rs.md",
+    "bytes": 84538
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-11.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/pcs.rs.md",
+    "bytes": 59541
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-12.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/memwire.rs.md",
+    "bytes": 84676
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-13.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/protocol3.rs.md",
+    "bytes": 40652
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-14.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/memstages.rs.md",
+    "bytes": 145131
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-15.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/bin/magnetar-verify.rs.md",
+    "bytes": 6127
+  },
+  {
+    "file": "/home/agent/repo/work/release-referee/publication/source-16.txt",
+    "path": "pages/magnetar-rust-sandbox/work/release-referee/corrective/source/crates/mprove/src/bin/magnetar-prove.rs.md",
+    "bytes": 5737
+  }
+]

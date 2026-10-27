@@ -1,0 +1,18 @@
+{
+  "name": "integration-selfcheck",
+  "argv": [
+    "bash",
+    "scripts/selfcheck.sh"
+  ],
+  "cwd": "/home/agent/audit-build/integration",
+  "started_utc": "2026-10-27T21:40:47.295218+00:00",
+  "exit_code": 0,
+  "elapsed_s": 4.059017265000023,
+  "cpu_user_s": 3.304302,
+  "cpu_system_s": 2.654054,
+  "maxrss_kib": 163244,
+  "rss_semantics": "Linux wait4 ru_maxrss for command including waited descendants; not sum of simultaneous process RSS",
+  "stdout_sha256": "5250fe4a7f6a7374d7b7c075fce93a8b5b099991b7431bf1051d13036dfc540d",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "landlock": false
+}

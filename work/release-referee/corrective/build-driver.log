@@ -1,0 +1,5 @@
+rustc: exit=0 wall=0.012s cpu=0.012s rss=76176KiB
+build: exit=0 wall=38.021s cpu=243.494s rss=560612KiB
+test: exit=0 wall=408.906s cpu=1681.583s rss=4846628KiB
+cycle-check: exit=0 wall=1.146s cpu=1.577s rss=33092KiB
+precommit-check: exit=0 wall=1.040s cpu=1.731s rss=81324KiB
