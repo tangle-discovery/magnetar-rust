@@ -258,7 +258,7 @@ mod tests {
     fn merkle_node_x4_matches_merkle_node() {
         let mut rng = Rng::new(0x4C1F_2027);
         for _case in 0..64 {
-            let mk = || -> [u8; 32] {
+            let mut mk = || -> [u8; 32] {
                 let mut v = vec![0u8; 32];
                 for b in v.iter_mut() {
                     *b = (rng.next_u64() >> 32) as u8;
