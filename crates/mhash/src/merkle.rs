@@ -57,8 +57,11 @@ pub fn merkle_leaf_x4(index: [u64; 4], values: [&[u8]; 4]) -> [[u8; 32]; 4] {
         crate::sha2::SHA256_IV,
         crate::sha2::SHA256_IV,
     ];
-    let mut blocks = [[0u8; 64]; 4];
+    let mut blocks;
     for t in 0..nblocks {
+        // Fresh zeroed blocks per compression (padding regions must not
+        // carry the previous block's bytes).
+        blocks = [[0u8; 64]; 4];
         let lo = t * 64;
         for i in 0..4 {
             let blk = &mut blocks[i];
