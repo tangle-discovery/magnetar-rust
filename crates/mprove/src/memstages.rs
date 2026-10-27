@@ -4190,13 +4190,6 @@ mod shout_tests {
         );
         assert_eq!(sums.iter().sum::<usize>(), 252);
     }
-        assert_eq!(
-            sums,
-            vec![105, 48, 56, 46],
-            "shout Sum d_r schedules at lt=20,a_rom=15 (merged H124, H3, H5, H6 wire order)"
-        );
-        assert_eq!(sums.iter().sum::<usize>(), 255);
-    }
 
     /// [RS-3] The char-2 cancellation the merged H1 arm relies on: the
     /// old H1's two identical [eq, ohf] products contribute X + X = 0
