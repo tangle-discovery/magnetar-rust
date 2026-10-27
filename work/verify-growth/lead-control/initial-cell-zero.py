@@ -14,6 +14,7 @@ import subprocess
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--out', default='work/verify-growth/lead-control/initial-cell-zero')
+parser.add_argument('--seed-hex', help='Exact public 32-byte seed for independent reruns')
 args = parser.parse_args()
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -32,7 +33,12 @@ elf[0x1000:0x1000+len(code)] = code
 elf[0x2000] = 1
 (out/'guest.elf').write_bytes(elf)
 (out/'guest.S').write_text('addi a0,zero,0\naddi a7,zero,93\necall\n# non-X PT_LOAD at address0 contains LE64(1)\n')
-if not (out/'seed.bin').exists():
+if args.seed_hex is not None:
+    seed = bytes.fromhex(args.seed_hex)
+    if len(seed) != 32:
+        raise SystemExit('--seed-hex requires exactly32 bytes')
+    (out/'seed.bin').write_bytes(seed)
+elif not (out/'seed.bin').exists():
     (out/'seed.bin').write_bytes(os.urandom(32))
 rows = []
 commands = [
