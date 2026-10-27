@@ -37,6 +37,8 @@ Inherited dispute `c309bb08b9af` stays open-with-external-referee. Its 2^14-to2^
 
 Programmatic inline hydration is locally usable. All four inherited source files exactly match supplied provenance hashes and byte counts; mounted and repository paper text agree, and mounted be-ambitious matches the canonical skill. [Resource receipts](evidence/mounted-resources.json.md) record every examined input. Commission/claims/previous/root-plan digests are receiver receipts because no independent sender manifest was supplied. No fallback refusal was observed. Effective executor/model/subscription materialization receipts remain unavailable. Runtime Knowledge tools appeared after initial discovery; digest-checked publication subsequently succeeded. No private credentials are captured.
 
+The three published JSON packets restore an independent directory with every assessor input, including exact native stdout/stderr and both original proofs. `restore.py` validates SHA-256 before writing; a fresh restoration passed the assessor (`evidence/packet-restore.log.md`). No manual transcription is needed.
+
 Rerun from the checked-out audit branch, after a home-scoped Rust1.91.1 toolchain is installed:
 
 ```sh
@@ -51,3 +53,10 @@ python3 work/release-referee/assess.py --calibrate
 ```
 
 Reuse already-created worktrees or pass explicit paths. Existing saved seeds are retained. The assessor prints `AUDIT_EVIDENCE_ASSESSED`; missing command receipts, nonfinite costs and omitted stages each reject in its three calibration canaries. This instrument reports this audit's evidence, never the commission's acceptance verdict. The unchanged Lab gate and outside claim reviewers alone settle release acceptance.
+
+Packet-only recheck after extracting the code fences into their named files:
+
+```sh
+python3 work/release-referee/restore.py --destination work/release-referee/restored-recheck
+python3 work/release-referee/assess.py --evidence work/release-referee/restored-recheck
+```

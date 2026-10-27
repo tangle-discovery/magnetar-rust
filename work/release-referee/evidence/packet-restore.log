@@ -1,0 +1,17 @@
+RESTORED_NATIVE_EVIDENCE commands=99 proofs=2; SHA256 validated
+{
+  "assessment": "useful independent evidence; release acceptance NOT established",
+  "revisions": 2,
+  "offline_builds": 2,
+  "selfchecks_14_of_14": 2,
+  "program_denied_honest_accepts": 2,
+  "mutations_rejected": 20,
+  "fault_controls_rejected": 12,
+  "budget_counterexamples": 2,
+  "ram_completeness_failure_cases": 8,
+  "ram_positive_controls": 2,
+  "required_claims": 36,
+  "external_verdict": "UNKNOWN",
+  "dispute_c309bb08b9af": "OPEN"
+}
+AUDIT_EVIDENCE_ASSESSED

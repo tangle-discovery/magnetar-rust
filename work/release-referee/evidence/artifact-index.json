@@ -998,8 +998,8 @@
     },
     {
       "path": "evidence/exact-inputs.json",
-      "bytes": 19936,
-      "sha256": "31c168d910d3069b1b981e443e7e28bdcdb9f9c3ed8321da8c4a981ba6a7106b"
+      "bytes": 23047,
+      "sha256": "88d7af7e24cd171f4bfe8d25f22d3ad8cbb2fe5843fcb7f9a877e4f701bd310c"
     },
     {
       "path": "evidence/hardware.json",
@@ -1970,6 +1970,11 @@
       "path": "evidence/native-evidence.json",
       "bytes": 211620,
       "sha256": "e076e1747416c329b82d0d2526d454f1a43344dd92585c41bd2ef4de8f354aaa"
+    },
+    {
+      "path": "evidence/packet-restore.log",
+      "bytes": 534,
+      "sha256": "dc61e24e9213f74f502f7e32105e745dc75db4314bdf49e5fbee9a11aec99f17"
     },
     {
       "path": "evidence/parameter-canary-mismatch.receipt.json",
