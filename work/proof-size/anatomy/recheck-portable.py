@@ -16,7 +16,12 @@ def fenced(path,language):
 def main():
     ns={'__name__':'portable_byte_parser'}
     exec(compile(fenced(sys.argv[2],'python'),sys.argv[2],'exec'),ns)
-    packet=lzma.decompress(base64.b85decode(fenced(sys.argv[3],'text').strip()))
+    manifest=json.loads(fenced(sys.argv[3],'json'))
+    parent=Path(sys.argv[3]).parent
+    encoded=''.join(fenced(parent/name,'text').strip() for name in manifest['parts'])
+    if hashlib.sha256(encoded.encode()).hexdigest()!=manifest['encoded_sha256']:
+        raise RuntimeError('artifact packet digest mismatch')
+    packet=lzma.decompress(base64.b85decode(encoded))
     meta_len=struct.unpack_from('<I',packet)[0]
     inputs=json.loads(packet[4:4+meta_len])
     offset=4+meta_len

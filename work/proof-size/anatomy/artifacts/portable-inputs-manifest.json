@@ -1,0 +1,21 @@
+{
+  "encoding": "xz of u32 metadata length + JSON metadata + three u32-length-prefixed exact proofs, base85",
+  "parts": [
+    "portable-inputs-00.txt.md",
+    "portable-inputs-01.txt.md",
+    "portable-inputs-02.txt.md",
+    "portable-inputs-03.txt.md",
+    "portable-inputs-04.txt.md",
+    "portable-inputs-05.txt.md",
+    "portable-inputs-06.txt.md",
+    "portable-inputs-07.txt.md",
+    "portable-inputs-08.txt.md",
+    "portable-inputs-09.txt.md",
+    "portable-inputs-10.txt.md",
+    "portable-inputs-11.txt.md",
+    "portable-inputs-12.txt.md",
+    "portable-inputs-13.txt.md",
+    "portable-inputs-14.txt.md"
+  ],
+  "encoded_sha256": "aed52ac58fc14bda3a0c91997a3f90f6e2bfce64af6b17780ab2ee4bd45c227e"
+}
