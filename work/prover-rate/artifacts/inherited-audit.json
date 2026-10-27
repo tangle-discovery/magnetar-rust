@@ -1,0 +1,22 @@
+{
+  "kind": "inherited-evidence-audit",
+  "new_measurement": false,
+  "source_sha": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "rc3": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+  "rc3_cargo_toml": "[workspace]\nresolver = \"2\"\nmembers = [\"crates/mfield\", \"crates/mhash\", \"crates/mpoly\", \"crates/msumcheck\", \"crates/mpcs\", \"crates/mspartan\", \"crates/mmem\", \"crates/mvm\", \"crates/marith\", \"crates/mprove\", \"guests/tools/normalize\"]\n\n[workspace.dependencies]\n# vendored (vendor/rayon 1.12.0 + rayon-core 1.13.0 + crossbeam-deque/-epoch/-utils,\n# either, libc); adopted rc103 for the proving-rate program: work-stealing\n# row-block parallelism inside the (previously serial) sparse sum-check\n# provers \u2014 see docs/library-choices.md. MIT OR Apache-2.0.\nrayon = \"1.12.0\"\n\n[workspace.package]\nversion = \"0.1.0\"\nedition = \"2021\"\nlicense = \"MIT OR Apache-2.0\"\n\n[profile.release]\nopt-level = 3\nlto = \"thin\"\ncodegen-units = 4\npanic = \"abort\"\n",
+  "historical_actual_build_flags": "UNKNOWN; configured source opt-level3 established",
+  "vs_outer_s": {
+    "12": 0.353,
+    "14": 1.216,
+    "16": 4.482
+  },
+  "step_ratio_14_to_16": 3.685855263157895,
+  "geometric_ratio_per_doubling": 1.9198581362063956,
+  "dispute_c309bb08b9af": "OPEN",
+  "rc125_e21_cycles_per_s": 895.6829247458785,
+  "rc2_e20_inherited_wall_s": 1127.955,
+  "rc2_e20_cycles_per_s": 929.625738615459,
+  "rc2_ratio_to_fibonacci_e20_7_54M": 8110.790920257567,
+  "rc2_ratio_to_headline_floor_7_2M": 7745.0523376464835,
+  "scope": "Inherited CLI wall includes more than Table3 proof generation; hardware differs. Ratios describe raw observations only."
+}
