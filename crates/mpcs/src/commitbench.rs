@@ -10,9 +10,12 @@
 //! (interp/eval split, ns per codeword element).
 //!
 //! Drive via `cargo run --release -p mpcs --bin commit-bench [--kernels]
-//! [--extend] [--leg] [--mu 17 19 21] [--sanity]` (default: all sections
-//! at mu 17 19; `--leg` alone runs only the leg). Purely additive bench
-//! code: no engine path is touched, so proof bytes are unaffected.
+//! [--extend] [--tensorbf] [--leg] [--mu 17 19 21] [--sanity]` (default:
+//! all sections at mu 17 19; `--leg` alone runs only the leg). Purely
+//! additive bench code: no engine path is touched, so proof bytes are
+//! unaffected. `--tensorbf` additionally times the kernel-parity tensor
+//! butterfly against an in-process replica of the old tensor arm (the
+//! same-process A/B: shared clocks, caches, contention).
 
 use std::time::Instant;
 
@@ -20,7 +23,10 @@ use mfield::K;
 
 use crate::commit::{commit, verify_row, LigeritoParams};
 use crate::params::params_for_log_len;
-use crate::rs::{eval_into, interp_into, rs_extend_rate_into};
+use crate::rs::{
+    eval_into, interp_into, rs_extend_rate_into, tensor_basis_into, tensor_butterfly_into,
+    tensor_butterfly_into_par, tensor_butterfly_mul_count,
+};
 
 fn splitmix(s: &mut u64) -> u64 {
     *s = s.wrapping_add(0x9E3779B97F4A7C15);
@@ -330,6 +336,118 @@ fn section_extend(mus: &[u32]) {
     }
 }
 
+// ---------------- section: kernel-parity tensor butterfly A/B ----------------
+
+/// The OLD 1-thread tensor extend, verbatim structure of the pre-kernel
+/// Tensor arm of `rs_extend_rate_into_par(inner=1)` at 0c2e71d (staging
+/// + the DIET#16 leaf loop: per coset one Taylor shift + one
+/// `eval_into` g-split descent) — timed inside the same process as the
+/// new kernel so the A/B shares clocks, caches and contention.
+fn old_tensor_extend_1thr(
+    vals: &[K],
+    lir: u32,
+    out: &mut [K],
+    staged: &mut [K],
+    stg_scr: &mut [K],
+    poly: &mut [K],
+    stmp: &mut [K],
+    es: &mut [K],
+) {
+    let mu = vals.len().trailing_zeros();
+    let n = vals.len();
+    tensor_basis_into(vals, &mut staged[..n], &mut stg_scr[..n / 2 + 1]);
+    let taus: Vec<K> = (mu..mu + lir).map(crate::tower::tau).collect();
+    let c: &[K] = &staged[..n];
+    for (b, o) in out.chunks_mut(n).enumerate() {
+        let mut sh = K::ZERO;
+        for (i, &t) in taus.iter().enumerate() {
+            if (b >> i) & 1 == 1 {
+                sh = sh + t;
+            }
+        }
+        poly.copy_from_slice(c);
+        if b != 0 {
+            crate::rs::shift_inplace(poly, sh, stmp);
+        }
+        eval_into(poly, mu, o, es);
+    }
+}
+
+fn section_tensorbf(mus: &[u32]) {
+    println!("== tensor butterfly extend (kernel-parity, same-process A/B) ==");
+    warm_tables();
+    // in-process exactness gate: the new kernel equals the old path at a
+    // shape where the old path is fast to build
+    {
+        let mut s = 0xAB17_2026u64;
+        let n = 1usize << 10;
+        let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+        let mut staged = vec![K::ZERO; n];
+        let mut stg_scr = vec![K::ZERO; n / 2 + 1];
+        tensor_basis_into(&vals, &mut staged, &mut stg_scr);
+        let want = crate::rs::eval_subspace(&staged, 13);
+        let mut got = vec![K::ZERO; n << 3];
+        tensor_butterfly_into(&vals, 3, &mut got);
+        assert_eq!(got, want, "tensorbf: butterfly != old path at mu=10 lir=3");
+        println!(
+            "cb: tensorbf:sanity      OK (butterfly == old path, mu=10 lir=3, {} el)",
+            got.len()
+        );
+    }
+    for &mu in mus {
+        for &lir in [3u32, 2].iter() {
+            let n = 1usize << mu;
+            let out_n = n << lir;
+            let mut s = 0xC0FFEEu64 ^ (mu as u64) ^ ((lir as u64) << 8);
+            let vals: Vec<K> = (0..n).map(|_| rand_k(&mut s)).collect();
+            let mut out_old = vec![K::ZERO; out_n];
+            let mut out_new = vec![K::ZERO; out_n];
+            let mut staged = vec![K::ZERO; n];
+            let mut stg_scr = vec![K::ZERO; n / 2 + 1];
+            let mut poly = vec![K::ZERO; n];
+            let mut stmp = vec![K::ZERO; n];
+            let mut es = vec![K::ZERO; 4 * n];
+            let t_old = best_of(
+                || {
+                    old_tensor_extend_1thr(
+                        &vals,
+                        lir,
+                        &mut out_old,
+                        &mut staged,
+                        &mut stg_scr,
+                        &mut poly,
+                        &mut stmp,
+                        &mut es,
+                    )
+                },
+                2,
+            );
+            let t_new = best_of(|| tensor_butterfly_into(&vals, lir, &mut out_new), 2);
+            assert_eq!(
+                out_old, out_new,
+                "tensorbf: value drift at mu={mu} lir={lir}"
+            );
+            let t_new4 = best_of(|| tensor_butterfly_into_par(&vals, lir, &mut out_new, 4), 2);
+            let muls_old =
+                ((mu - 1) * mu) as f64 / 8.0 + (1.0 - 1.0 / (1u64 << lir) as f64) * mu as f64 / 2.0;
+            let muls_new = tensor_butterfly_mul_count(mu, lir) as f64 / out_n as f64;
+            println!(
+                "cb: tensorbf:mu{mu:<2} lir{lir}   old {:>8.3} s ({:>6.1} ns/el, {:>5.1} muls/el)  new1 {:>8.3} s ({:>6.1} ns/el, {:>5.2} muls/el)  new4 {:>8.3} s ({:>6.1} ns/el)  |  mul-model {:.2}x, 1-thr {:.2}x",
+                t_old,
+                t_old / out_n as f64 * 1e9,
+                muls_old,
+                t_new,
+                t_new / out_n as f64 * 1e9,
+                muls_new,
+                t_new4,
+                t_new4 / out_n as f64 * 1e9,
+                muls_old / muls_new,
+                t_old / t_new,
+            );
+        }
+    }
+}
+
 // ---------------- section: the commit leg ----------------
 
 /// One leg shape: n_index = log2(table length in K elements) — the prove
@@ -454,7 +572,8 @@ pub fn run() {
     } else {
         vec![17, 19]
     };
-    let any_section = has("--kernels") || has("--extend") || has("--leg") || has("--sanity");
+    let any_section =
+        has("--kernels") || has("--extend") || has("--leg") || has("--sanity") || has("--tensorbf");
     println!(
         "commit-bench: args {:?} sections {}",
         args,
@@ -472,6 +591,9 @@ pub fn run() {
     }
     if has("--extend") || !any_section {
         section_extend(&mus);
+    }
+    if has("--tensorbf") || !any_section {
+        section_tensorbf(&mus);
     }
     if has("--leg") || !any_section {
         for &n in &mus {
