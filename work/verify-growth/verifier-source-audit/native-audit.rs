@@ -107,8 +107,14 @@ fn basis_oracle() {
                     let factored=(0..mu as usize).fold(F256::ONE, |z,i|z*(F256::ONE+c[i]+c[i]*F256::from_k(K(peval(&basis[1<<i],x)))));
                     assert_eq!(dense,factored,"dual mu={mu} e={e}");
                     if mu>=2 && x==0 {
-                        // Degraded dual always adds 1 to one coordinate.
-                        let bad=dense+F256::ONE;
+                        // Re-run the same comparison after corrupting production
+                        // row coordinate 1, instead of adding a verdict constant.
+                        let mut bad=F256::ZERO;
+                        for b in 0..n {
+                            let rb=if b==1 {row[b]+K::ONE} else {row[b]};
+                            let eq=(0..mu as usize).fold(F256::ONE,|z,i|z*eq_bit(c[i],b>>i&1));
+                            bad=bad+eq*F256::from_k(rb);
+                        }
                         assert_ne!(bad,factored); canary_failures+=1;
                     }
                 }

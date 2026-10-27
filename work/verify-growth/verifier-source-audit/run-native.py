@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compile the audit against the offline release and execute it. Run in repo root."""
-import json, os, pathlib, subprocess, hashlib
+import json, os, pathlib, subprocess, hashlib,sys
 root=pathlib.Path(__file__).resolve().parents[3]
 os.chdir(root)
 arm=pathlib.Path('work/verify-growth/verifier-source-audit')
@@ -11,11 +11,14 @@ def run(argv, name):
         p=subprocess.run(argv,env=env,stdout=f,stderr=subprocess.STDOUT)
     assert p.returncode==0,(argv,p.returncode)
 run(['cargo','build','--release','--offline','--locked'],'build-release.log')
-commands={}
-hashes={}
-for binary in ['native-audit','output-audit','trace-audit','geometry-audit']:
+old=json.loads((arm/'artifacts/native-receipt.json').read_text()) if (arm/'artifacts/native-receipt.json').exists() else {}
+commands=old.get('compile_commands',{})
+hashes=old.get('binary_sha256',{})
+selected=sys.argv[1:] or ['native-audit','output-audit','trace-audit','geometry-audit']
+assert set(selected)<=set(['native-audit','output-audit','trace-audit','geometry-audit'])
+for binary in selected:
     cmd=['rustc','--edition=2021','-C','opt-level=3','-C','panic=abort','-L','dependency=target/release/deps',str(arm/(binary+'.rs')),'-o',str(arm/'artifacts'/binary)]
-    for name in ['mfield','mhash','mpcs','msumcheck','mprove','mvm']:
+    for name in ['mfield','mhash','mpcs','msumcheck','mspartan','mprove','mvm']:
         lib='target/release/lib'+name+'.rlib'
         assert pathlib.Path(lib).exists(),lib
         cmd+=['--extern',name+'='+lib]

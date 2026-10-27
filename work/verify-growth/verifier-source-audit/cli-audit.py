@@ -78,6 +78,9 @@ for i in range(2):
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 bound={str(p):sha(p) for p in dest.rglob('*') if p.is_file() and p.suffix in ['.bin','.elf','.json']}
 bound.update({str(p):sha(p) for p in bins.values()})
+bound.update({str(p):sha(p) for p in programs.values()})
+bound[str(root/'target/release/rvrun')]=sha(root/'target/release/rvrun')
+bound[str(root/arm/'artifacts/trace-audit')]=sha(root/arm/'artifacts/trace-audit')
 receipt={'status':'OBSERVED_OPEN_CYCLE_BINDING','source':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'hardware':{'uname':platform.uname()._asdict(),'cpuinfo':pathlib.Path('/proc/cpuinfo').read_text(),'cpu.max':pathlib.Path('/sys/fs/cgroup/cpu.max').read_text(),'memory.max':pathlib.Path('/sys/fs/cgroup/memory.max').read_text(),'affinity':sorted(os.sched_getaffinity(0))},'seed_hex':seed.hex(),'cases':cases,'sha256':bound,'commands':commands,'scope':'Fresh independent formula outputs plus internal rvrun comparison; does not settle external reference-* claims or full soundness. No actual 2^20 prove, no 8x growth claim.'}
 (dest/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print('NATIVE_SPOTS_PASS honest=2 mutation_rejections=12 independent_formula_outputs=2; CYCLE_BINDING_OPEN positive_flags_all_accept')

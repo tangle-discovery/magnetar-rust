@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-10-27T22:15:54.136432+00:00",
+  "head": "4428e759dd27956bd5b9ae5025d67eb8ccc1accf",
+  "repo": "https://github.com/binius-zk/binius64",
+  "files": {
+    "Cargo.toml": {
+      "url": "https://raw.githubusercontent.com/binius-zk/binius64/4428e759dd27956bd5b9ae5025d67eb8ccc1accf/Cargo.toml",
+      "sha256": "abc554f6497c12901ae68f0945d382be6b4027754b0b0869e53bb668d1271b91",
+      "bytes": 3340
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/binius-zk/binius64/4428e759dd27956bd5b9ae5025d67eb8ccc1accf/README.md",
+      "sha256": "435a399f2e90fb75685b16402a6dce5c16a20922af23873fcf7a126bf2e32de7",
+      "bytes": 8155
+    },
+    "crates/field/src/lib.rs": {
+      "url": "https://raw.githubusercontent.com/binius-zk/binius64/4428e759dd27956bd5b9ae5025d67eb8ccc1accf/crates/field/src/lib.rs",
+      "sha256": "c60ade1ec256c311aec6c1ec315f24d60e20d6e975133e2dd402457d940b43bf",
+      "bytes": 1348
+    }
+  },
+  "adoption": "UNTRIED; licence and representation audit before measured adoption; no performance claim",
+  "assessment": {
+    "Binius64": "Official successor to archived Binius; dual Apache-2.0/MIT per fetched README/Cargo manifest. Field-isomorphism adapters, performance, offline closure and full soundness compatibility UNTRIED. Reopen inherited no-candidate dismissal; no library adopted here."
+  }
+}

@@ -94,7 +94,10 @@
     "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-retired.bin": "78482af507bb82838b656aa061f275621509eae222efaace14e5711af68fb8db",
     "/home/agent/repo/target/release/magnetar-preprocess": "a6d5abf7ac811eb0eccd93777b3105ecbdbff7f6aaa5373476e839151b282fb9",
     "/home/agent/repo/target/release/magnetar-prove": "d8df771b2f65096b587cb68f8999fc0ac8d1c11a65492f540e4e4622ccd434fb",
-    "/home/agent/repo/target/release/magnetar-verify": "488f956dac0985dedf7f9ff71d05ecee3416e1f20b669a3963e0f9ba89ab3870"
+    "/home/agent/repo/target/release/magnetar-verify": "488f956dac0985dedf7f9ff71d05ecee3416e1f20b669a3963e0f9ba89ab3870",
+    "/home/agent/repo/guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "/home/agent/repo/target/release/rvrun": "43886582429160c054c5e143de06fdb06791e20d1d5bd91eabf27ccaa6b0c890",
+    "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/trace-audit": "b5b7331045c964cb06996c81830c95f9e4bac8d3482f3fe5313404ede2daaeef"
   },
   "commands": [
     {

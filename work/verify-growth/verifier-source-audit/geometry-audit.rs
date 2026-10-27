@@ -15,9 +15,15 @@ fn main(){
                     sf+=s*mu as usize;
                 }
                 let b=16*sk+32*sh+96*p.dims[0].0 as usize+32*(p.dims.len()-1)+32;
-                println!("{a},{lt},{lo},{l},{},{:?},{sq},{sk},{sh},{sf},{b}",(l-7),p.dims);
+                println!("{a},{lt},{lo},{l},{},\"{:?}\",{sq},{sk},{sh},{sf},{b}",(l-7),p.dims);
             }
         }
     }
     println!("GEOMETRY_PASS supported_logT=3..24 a_rom=6,15 output_logs=0,13,16,20 count=176");
+    for a in [6,15] {for lt in [3,20] {
+        let (d,_,w)=mprove::protocol3::build_dual_relation(a,lt).unwrap();
+        let mut nnz=0;
+        for t in [&d.bin,&d.fld] {for m in [mspartan::r1cs::Mat::A,mspartan::r1cs::Mat::B,mspartan::r1cs::Mat::C] {nnz+=t.base.mat(m).entries.len();}}
+        println!("BASE_MATRIX a_rom={a} logT={lt} m={} w_vars={w} six_matrix_nnz={nnz} verifier_shared_eq_elements={}",d.bin.base.m(),3*d.bin.base.m());
+    }}
 }
