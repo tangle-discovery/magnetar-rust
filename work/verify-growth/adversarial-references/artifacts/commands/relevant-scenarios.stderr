@@ -13,8 +13,7 @@ warning: function `addmul_slice_vpcl` is never used
     |                      ^^^^^^^^^^^^^^^^^
 
 warning: `mfield` (lib) generated 2 warnings
-   Compiling typenum v1.20.1
-   Compiling mfield v0.1.0 (/home/agent/repo/crates/mfield)
+warning: `mfield` (lib) generated 2 warnings (2 duplicates)
 warning: function `push_complement` is never used
    --> crates/mvm/src/virt.rs:272:4
     |
@@ -23,24 +22,193 @@ warning: function `push_complement` is never used
     |
     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
-warning: `mvm` (lib) generated 1 warning
-warning: unused variable: `k`
-    --> crates/msumcheck/src/compact.rs:1325:24
-     |
-1325 |                 .map(|(k, &p)| p - r - 1)
-     |                        ^
-     |
-     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-help: if this is intentional, prefix it with an underscore
-     |
-1325 |                 .map(|(_k, &p)| p - r - 1)
-     |                        +
-help: you might have meant to pattern match on the similarly named constant `R1CS_EQ_PAIRS`
-     |
-1325 -                 .map(|(k, &p)| p - r - 1)
-1325 +                 .map(|(R1CS_EQ_PAIRS, &p)| p - r - 1)
-     |
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/addr.rs:30:23
+   |
+30 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+warning: unused import: `mul`
+  --> crates/mmem/src/router.rs:40:30
+   |
+40 | use crate::dep::field::{add, mul, K};
+   |                              ^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:140:5
+    |
+140 |     w: usize,
+    |     ^
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+help: if this is intentional, prefix it with an underscore
+    |
+140 |     _w: usize,
+    |     +
+help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
+    |
+140 -     w: usize,
+140 +     tape::TAPE_SEG_VARS: usize,
+    |
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:183:5
+    |
+183 |     w: usize,
+    |     ^
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+183 |     _w: usize,
+    |     +
+help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
+    |
+183 -     w: usize,
+183 +     tape::TAPE_SEG_VARS: usize,
+    |
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:124:9
+    |
+124 |     let w = a / d;
+    |         ^
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+124 |     let _w = a / d;
+    |         +
+help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
+    |
+124 -     let w = a / d;
+124 +     let tape::TAPE_SEG_VARS = a / d;
+    |
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:235:9
+    |
+235 |     let w = a / d;
+    |         ^
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+235 |     let _w = a / d;
+    |         +
+help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
+    |
+235 -     let w = a / d;
+235 +     let tape::TAPE_SEG_VARS = a / d;
+    |
+
+warning: unused variable: `r_j`
+   --> crates/mmem/src/twist.rs:418:5
+    |
+418 |     r_j: &[K],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/twist.rs:453:13
+    |
+453 |     let (a, n) = (trace.a, trace.n);
+    |             ^
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+453 |     let (a, _n) = (trace.a, trace.n);
+    |             +
+help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
+    |
+453 -     let (a, n) = (trace.a, trace.n);
+453 +     let (a, tape::TAPE_SEG_VARS) = (trace.a, trace.n);
+    |
+
+warning: value assigned to `want` is never read
+   --> crates/mmem/src/twist.rs:470:21
+    |
+470 |             let mut want: K = 0;
+    |                     ^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:171:5
+    |
+171 |     n: usize,
+    |     ^
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+171 |     _n: usize,
+    |     +
+help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
+    |
+171 -     n: usize,
+171 +     tape::TAPE_SEG_VARS: usize,
+    |
+
+warning: value assigned to `jt` is never read
+   --> crates/mmem/src/shout.rs:222:21
+    |
+222 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
+    |                     ^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:474:5
+    |
+474 |     n: usize,
+    |     ^
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+474 |     _n: usize,
+    |     +
+help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
+    |
+474 -     n: usize,
+474 +     tape::TAPE_SEG_VARS: usize,
+    |
+
+warning: unused variable: `n`
+   --> crates/mmem/src/tape.rs:259:13
+    |
+259 |     let (a, n, d) = (trace.a, trace.n, comps.len());
+    |             ^
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+259 |     let (a, _n, d) = (trace.a, trace.n, comps.len());
+    |             +
+help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
+    |
+259 -     let (a, n, d) = (trace.a, trace.n, comps.len());
+259 +     let (a, tape::TAPE_SEG_VARS, d) = (trace.a, trace.n, comps.len());
+    |
+
+warning: `mvm` (lib) generated 1 warning
+warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 12 suggestions)
 warning: unnecessary parentheses around assigned value
    --> crates/marith/src/trace.rs:915:22
     |
@@ -61,6 +229,27 @@ warning: function `betas` is never used
    |    ^^^^^
    |
    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+warning: `mvm` (lib) generated 1 warning (1 duplicate)
+warning: `marith` (lib) generated 2 warnings (2 duplicates)
+warning: `mmem` (lib) generated 15 warnings (15 duplicates)
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1325:24
+     |
+1325 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+help: if this is intentional, prefix it with an underscore
+     |
+1325 |                 .map(|(_k, &p)| p - r - 1)
+     |                        +
+help: you might have meant to pattern match on the similarly named constant `R1CS_EQ_PAIRS`
+     |
+1325 -                 .map(|(k, &p)| p - r - 1)
+1325 +                 .map(|(R1CS_EQ_PAIRS, &p)| p - r - 1)
+     |
 
 warning: unused doc comment
    --> crates/mpcs/src/commit.rs:676:1
@@ -353,195 +542,8 @@ warning: variable `r_G` should have a snake case name
 1284 |     let mut r_G = Vec::with_capacity(layout.l());
      |             ^^^ help: convert the identifier to snake case: `r_g`
 
-warning: unused imports: `eq_table` and `eq`
-  --> crates/mmem/src/addr.rs:30:23
-   |
-30 | use crate::dep::mle::{eq, eq_table, eval_mle};
-   |                       ^^  ^^^^^^^^
-   |
-   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: unnecessary parentheses around function argument
-   --> crates/mmem/src/twist.rs:252:17
-    |
-252 |                 (a + n),
-    |                 ^     ^
-    |
-    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
-help: remove these parentheses
-    |
-252 -                 (a + n),
-252 +                 a + n,
-    |
-
-warning: unused import: `mul`
-  --> crates/mmem/src/router.rs:40:30
-   |
-40 | use crate::dep::field::{add, mul, K};
-   |                              ^^^
-
-warning: unused imports: `eq_table` and `eq`
-  --> crates/mmem/src/router.rs:41:23
-   |
-41 | use crate::dep::mle::{eq, eq_table, eval_mle};
-   |                       ^^  ^^^^^^^^
-
-warning: unused variable: `w`
-   --> crates/mmem/src/onehot.rs:140:5
-    |
-140 |     w: usize,
-    |     ^
-    |
-    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-help: if this is intentional, prefix it with an underscore
-    |
-140 |     _w: usize,
-    |     +
-help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
-    |
-140 -     w: usize,
-140 +     tape::TAPE_SEG_VARS: usize,
-    |
-
-warning: unused variable: `w`
-   --> crates/mmem/src/onehot.rs:183:5
-    |
-183 |     w: usize,
-    |     ^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-183 |     _w: usize,
-    |     +
-help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
-    |
-183 -     w: usize,
-183 +     tape::TAPE_SEG_VARS: usize,
-    |
-
-warning: unused variable: `w`
-   --> crates/mmem/src/addr.rs:124:9
-    |
-124 |     let w = a / d;
-    |         ^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-124 |     let _w = a / d;
-    |         +
-help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
-    |
-124 -     let w = a / d;
-124 +     let tape::TAPE_SEG_VARS = a / d;
-    |
-
-warning: unused variable: `w`
-   --> crates/mmem/src/addr.rs:235:9
-    |
-235 |     let w = a / d;
-    |         ^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-235 |     let _w = a / d;
-    |         +
-help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
-    |
-235 -     let w = a / d;
-235 +     let tape::TAPE_SEG_VARS = a / d;
-    |
-
-warning: unused variable: `r_j`
-   --> crates/mmem/src/twist.rs:418:5
-    |
-418 |     r_j: &[K],
-    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
-
-warning: unused variable: `n`
-   --> crates/mmem/src/twist.rs:453:13
-    |
-453 |     let (a, n) = (trace.a, trace.n);
-    |             ^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-453 |     let (a, _n) = (trace.a, trace.n);
-    |             +
-help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
-    |
-453 -     let (a, n) = (trace.a, trace.n);
-453 +     let (a, tape::TAPE_SEG_VARS) = (trace.a, trace.n);
-    |
-
-warning: value assigned to `want` is never read
-   --> crates/mmem/src/twist.rs:470:21
-    |
-470 |             let mut want: K = 0;
-    |                     ^^^^
-    |
-    = help: maybe it is overwritten before being read?
-    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused variable: `n`
-   --> crates/mmem/src/shout.rs:171:5
-    |
-171 |     n: usize,
-    |     ^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-171 |     _n: usize,
-    |     +
-help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
-    |
-171 -     n: usize,
-171 +     tape::TAPE_SEG_VARS: usize,
-    |
-
-warning: value assigned to `jt` is never read
-   --> crates/mmem/src/shout.rs:222:21
-    |
-222 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
-    |                     ^^
-    |
-    = help: maybe it is overwritten before being read?
-
-warning: unused variable: `n`
-   --> crates/mmem/src/shout.rs:474:5
-    |
-474 |     n: usize,
-    |     ^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-474 |     _n: usize,
-    |     +
-help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
-    |
-474 -     n: usize,
-474 +     tape::TAPE_SEG_VARS: usize,
-    |
-
-warning: unused variable: `n`
-   --> crates/mmem/src/tape.rs:259:13
-    |
-259 |     let (a, n, d) = (trace.a, trace.n, comps.len());
-    |             ^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-259 |     let (a, _n, d) = (trace.a, trace.n, comps.len());
-    |             +
-help: you might have meant to pattern match on the similarly named constant `TAPE_SEG_VARS`
-    |
-259 -     let (a, n, d) = (trace.a, trace.n, comps.len());
-259 +     let (a, tape::TAPE_SEG_VARS, d) = (trace.a, trace.n, comps.len());
-    |
-
 warning: `msumcheck` (lib) generated 1 warning (run `cargo fix --lib -p msumcheck` to apply 1 suggestion)
-warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
 warning: `mpcs` (lib) generated 35 warnings (run `cargo fix --lib -p mpcs` to apply 7 suggestions)
-warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 12 suggestions)
 warning: unused import: `mle_eval256`
   --> crates/mspartan/src/simd.rs:12:68
    |
@@ -588,12 +590,9 @@ warning: methods `block_insts` and `materialize_w` are never used
 291 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
     |                   ^^^^^^^^^^^^^
 
-   Compiling cpufeatures v0.3.0
-   Compiling cfg-if v1.0.5
-   Compiling crossbeam-utils v0.8.23
 warning: `mspartan` (lib) generated 5 warnings (run `cargo fix --lib -p mspartan` to apply 3 suggestions)
-   Compiling either v1.19.0
-   Compiling mvm v0.1.0 (/home/agent/repo/crates/mvm)
+warning: `msumcheck` (lib) generated 1 warning (1 duplicate)
+warning: `mpcs` (lib) generated 35 warnings (35 duplicates)
 warning: unused import: `TapeStageProof`
   --> crates/mprove/src/c3.rs:22:30
    |
@@ -1228,7 +1227,7 @@ warning: variable `r_G` should have a snake case name
      |         ^^^ help: convert the identifier to snake case: `r_g`
 
 warning: `mprove` (lib) generated 70 warnings (run `cargo fix --lib -p mprove` to apply 41 suggestions)
-   Compiling libc v0.2.191
+warning: `mspartan` (lib) generated 5 warnings (5 duplicates)
 warning: unused variable: `log_t`
   --> crates/mprove/src/bin/witness-check.rs:39:13
    |
@@ -1237,40 +1236,8 @@ warning: unused variable: `log_t`
    |
    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
-warning: `mprove` (bin "witness-check") generated 1 warning
-   Compiling mpoly v0.1.0 (/home/agent/repo/crates/mpoly)
-warning: `mfield` (lib) generated 2 warnings (2 duplicates)
-   Compiling mmem v0.1.0 (/home/agent/repo/crates/mmem)
-   Compiling marith v0.1.0 (/home/agent/repo/crates/marith)
-   Compiling crossbeam-epoch v0.9.21
-   Compiling hybrid-array v0.4.15
-   Compiling crossbeam-deque v0.8.8
-warning: `mvm` (lib) generated 1 warning (1 duplicate)
-   Compiling rayon-core v1.13.0
-warning: `mmem` (lib) generated 15 warnings (15 duplicates)
-   Compiling block-buffer v0.12.0
-   Compiling crypto-common v0.2.1
-   Compiling rayon v1.12.0
-warning: `marith` (lib) generated 2 warnings (2 duplicates)
-   Compiling digest v0.11.3
-   Compiling sha2 v0.11.1
-   Compiling mhash v0.1.0 (/home/agent/repo/crates/mhash)
-   Compiling msumcheck v0.1.0 (/home/agent/repo/crates/msumcheck)
-   Compiling mpcs v0.1.0 (/home/agent/repo/crates/mpcs)
-   Compiling mspartan v0.1.0 (/home/agent/repo/crates/mspartan)
-warning: `msumcheck` (lib) generated 1 warning (1 duplicate)
-   Compiling mprove v0.1.0 (/home/agent/repo/crates/mprove)
-warning: `mspartan` (lib) generated 5 warnings (5 duplicates)
-warning: `mpcs` (lib) generated 35 warnings (35 duplicates)
 warning: `mprove` (lib) generated 70 warnings (70 duplicates)
-warning: unused variable: `nc`
-   --> crates/mprove/tests/memwire_props.rs:547:9
-    |
-547 |     let nc = 1usize << n;
-    |         ^^ help: if this is intentional, prefix it with an underscore: `_nc`
-    |
-    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
+warning: `mprove` (bin "witness-check") generated 1 warning
 warning: unused variable: `output`
    --> crates/mprove/tests/memstages_props.rs:797:9
     |
@@ -1295,9 +1262,17 @@ warning: variable does not need to be mutable
     |
     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
 
+warning: unused variable: `nc`
+   --> crates/mprove/tests/memwire_props.rs:547:9
+    |
+547 |     let nc = 1usize << n;
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_nc`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
 warning: `mprove` (test "memstages_props") generated 3 warnings (run `cargo fix --test "memstages_props"` to apply 1 suggestion)
 warning: `mprove` (test "memwire_props") generated 1 warning
-    Finished `release` profile [optimized] target(s) in 22.43s
+    Finished `release` profile [optimized] target(s) in 0.11s
      Running tests/fresh_witness.rs (target/release/deps/fresh_witness-e5d0b2513b0c651d)
      Running tests/memstages_props.rs (target/release/deps/memstages_props-602ab8a3d1be22e7)
      Running tests/memwire_props.rs (target/release/deps/memwire_props-1dc0ba3a374c5f90)

@@ -1,0 +1,32 @@
+{
+  "name": "all-verify-sha256",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.vk",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:16Z",
+  "exit": 0,
+  "elapsed_s": 0.05430293083190918,
+  "child_user_s": 0.04128000000000043,
+  "child_system_s": 0.012081999999999482,
+  "child_cumulative_highwater_rss_kib": 623272,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-sha256.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-sha256.stderr",
+    "bytes": 38,
+    "sha256": "ce62d00925c462e32fe922329021c7509a15a6eff67e8ad300f086e37e37ad43"
+  }
+}

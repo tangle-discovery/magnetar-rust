@@ -1,0 +1,26 @@
+{
+  "name": "all-count-hot-cell-increment",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/hot-cell-increment.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:54:56Z",
+  "exit": 0,
+  "elapsed_s": 0.0030646324157714844,
+  "child_user_s": 0.0,
+  "child_system_s": 0.0018960000000001198,
+  "child_cumulative_highwater_rss_kib": 81384,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-hot-cell-increment.stdout",
+    "bytes": 95,
+    "sha256": "3971d81cb4446a4ec42183e94f08998f2ac864a757875f5ef260a7f516f015d7"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-hot-cell-increment.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

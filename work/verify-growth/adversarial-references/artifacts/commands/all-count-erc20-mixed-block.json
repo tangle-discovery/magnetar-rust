@@ -1,0 +1,26 @@
+{
+  "name": "all-count-erc20-mixed-block",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/erc20-mixed-block.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:56:13Z",
+  "exit": 0,
+  "elapsed_s": 0.006688833236694336,
+  "child_user_s": 0.002074999999990723,
+  "child_system_s": 0.003114000000000061,
+  "child_cumulative_highwater_rss_kib": 1937904,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-mixed-block.stdout",
+    "bytes": 356,
+    "sha256": "1e147a3065a726fb6ac0874b41e6332d3842b0e266fe6d1b092f66a91a3e3246"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-mixed-block.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

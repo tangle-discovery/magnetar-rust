@@ -1,0 +1,72 @@
+{
+  "name": "erc20-mixed-block-zero-tx7",
+  "evm_version": "1.17.10-stable-1df30b18",
+  "bytecode": "600035600052602035602052604035604052600051546060526020515460805260405160605110610053576040516080510160a05260805160a0511061005357604051606051036000515560a05160205155005b60006000fd",
+  "calldata": "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "pre_storage": {
+    "0": "0",
+    "1": "0",
+    "2": "0",
+    "3": "0"
+  },
+  "post_storage": {
+    "0": "0",
+    "1": "0",
+    "2": "0",
+    "3": "0"
+  },
+  "success": true,
+  "geth_dump": {
+    "root": "44face6f1a7231aa7ce780a2a619f7c926b64fd0b4cc638fb110445a5adf3bfb",
+    "accounts": {
+      "0x0000000000000000000000000000000000000010": {
+        "balance": "0",
+        "nonce": 0,
+        "root": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+        "codeHash": "0x79737d097035662a4c819d1020b4bf5792b931211b306b6e6c9c6870704af2fe",
+        "code": "0x600035600052602035602052604035604052600051546060526020515460805260405160605110610053576040516080510160a05260805160a0511061005357604051606051036000515560a05160205155005b60006000fd",
+        "address": "0x0000000000000000000000000000000000000010",
+        "key": "0x90b0d289ea211dca8e020c9cc8c5d6ba2f416fe15fa692b47184a4b946b2214d"
+      }
+    }
+  },
+  "geth_trailer": "\n\n",
+  "command": {
+    "name": "geth-erc20-mixed-block-zero-tx7",
+    "argv": [
+      "/home/agent/repo/work/verify-growth/adversarial-references/tools/geth-alltools-linux-amd64-1.17.10-1df30b18/evm",
+      "run",
+      "--dump",
+      "--prestate",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/evm/erc20-mixed-block-zero-tx7-prestate.json",
+      "--receiver",
+      "0x0000000000000000000000000000000000000010",
+      "--input",
+      "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "600035600052602035602052604035604052600051546060526020515460805260405160605110610053576040516080510160a05260805160a0511061005357604051606051036000515560a05160205155005b60006000fd"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:56:26Z",
+    "exit": 0,
+    "elapsed_s": 0.027018308639526367,
+    "child_user_s": 0.015491000000000033,
+    "child_system_s": 0.019065,
+    "child_cumulative_highwater_rss_kib": 30748,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-erc20-mixed-block-zero-tx7.stdout",
+      "bytes": 772,
+      "sha256": "ce2fbc2268202745115fc133a2dc8858f998c4ac5648106d6a01a7f2d1883edc"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-erc20-mixed-block-zero-tx7.stderr",
+      "bytes": 349,
+      "sha256": "254f35aa8c6c46e1e6766ddb1099a686896a536099fac14ccf54d6a7d14d0a4f"
+    }
+  },
+  "prestate": {
+    "path": "work/verify-growth/adversarial-references/artifacts/evm/erc20-mixed-block-zero-tx7-prestate.json",
+    "bytes": 1107,
+    "sha256": "f4ab498ee4bf1a612bcd9aaef98c7d3e2280c7a3576ab765890bbd02b918b732"
+  }
+}

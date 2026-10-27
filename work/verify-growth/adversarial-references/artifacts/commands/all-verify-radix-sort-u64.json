@@ -1,0 +1,32 @@
+{
+  "name": "all-verify-radix-sort-u64",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.vk",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:01Z",
+  "exit": 0,
+  "elapsed_s": 0.0382084846496582,
+  "child_user_s": 0.030255000000000365,
+  "child_system_s": 0.0070589999999999264,
+  "child_cumulative_highwater_rss_kib": 81736,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-radix-sort-u64.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-radix-sort-u64.stderr",
+    "bytes": 38,
+    "sha256": "dc6f9121bb8e7732137096c09c8d79756e81a98c6b3c54ce043d8388f803248d"
+  }
+}

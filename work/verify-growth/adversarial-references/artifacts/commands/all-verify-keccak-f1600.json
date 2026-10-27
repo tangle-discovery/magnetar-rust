@@ -1,0 +1,32 @@
+{
+  "name": "all-verify-keccak-f1600",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.vk",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:32Z",
+  "exit": 0,
+  "elapsed_s": 0.041008949279785156,
+  "child_user_s": 0.03316499999999678,
+  "child_system_s": 0.007802999999999116,
+  "child_cumulative_highwater_rss_kib": 995516,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-keccak-f1600.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-keccak-f1600.stderr",
+    "bytes": 38,
+    "sha256": "4b34ece763859216a30465c017cf2ab29a378de0c61e81cfa9be83406cd0c3ca"
+  }
+}

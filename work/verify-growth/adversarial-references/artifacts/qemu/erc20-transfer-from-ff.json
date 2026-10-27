@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-u97t91cx/debug.sock",
-    "/tmp/qemu-abi-u97t91cx/guest.elf"
+    "/tmp/qemu-abi-ccmti_hh/debug.sock",
+    "/tmp/qemu-abi-ccmti_hh/guest.elf"
   ],
   "elf": {
     "path": "guests/erc20-transfer-from.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
   "output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "output_sha256": "183b1f5d11c746f8ec03fc32919ab9f7bd6525a98e5194148ff327f6c0df4ae7",
-  "elapsed_s": 0.06676179499993395,
+  "elapsed_s": 0.0663652009998259,
   "ecalls": [
     {
       "pc": 65572,

@@ -1,0 +1,3 @@
+INFO [10-27|21:56:27.811] Persisted trie from memory database      nodes=4 size=443.00B time="9.77µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [10-27|21:56:27.812] Trie dumping started                     root=f7320e..1fd7b8
+INFO [10-27|21:56:27.812] Trie dumping complete                    accounts=1 elapsed="120.952µs"

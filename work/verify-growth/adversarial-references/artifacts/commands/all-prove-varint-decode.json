@@ -1,0 +1,34 @@
+{
+  "name": "all-prove-varint-decode",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/guests/varint-decode.elf",
+    "--input",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:03Z",
+  "exit": 0,
+  "elapsed_s": 3.251755952835083,
+  "child_user_s": 5.982935000000001,
+  "child_system_s": 1.759093,
+  "child_cumulative_highwater_rss_kib": 165220,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-varint-decode.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-varint-decode.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

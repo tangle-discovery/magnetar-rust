@@ -1,0 +1,36 @@
+{
+  "xkcp_source": {
+    "path": "work/verify-growth/adversarial-references/artifacts/XKCP-Keccak-readable-and-compact.c",
+    "bytes": 12558,
+    "sha256": "7d25b518f28b4b9be141495dde205621fdb528e880596ef9507d30ba1b937dc9"
+  },
+  "xkcp_library": {
+    "path": "work/verify-growth/adversarial-references/tools/libxkcp-reference.so",
+    "bytes": 15680,
+    "sha256": "8cc4160bb35ee2063ef51e5423c8845e620fa0bba05bc5a4febec3ba879b8ac2"
+  },
+  "nist_sha256_vectors": {
+    "path": "work/verify-growth/adversarial-references/artifacts/SHA256ShortMsg.rsp",
+    "bytes": 10299,
+    "sha256": "75e1cb83994638481808e225b9eb0c1ebd0c232d952ac42b61abce6363be283c"
+  },
+  "keccak_team_zero_kat": {
+    "path": "work/verify-growth/adversarial-references/artifacts/KeccakF-1600-IntermediateValues.txt",
+    "bytes": 110491,
+    "sha256": "db0947545a5d91c20b2105aac75fac430deafe0ccaecb660af60044244df30d4"
+  },
+  "nist_sha3_empty_expected": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+  "nist_sha3_empty_actual": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+  "nist_pdf": {
+    "path": "work/verify-growth/adversarial-references/tools/SHA3-256_Msg0.pdf",
+    "bytes": 73980,
+    "sha256": "72c5a5d37ed639058421b0a292775605a6be1631cfc4c156a2fb4739e68f8e9c"
+  },
+  "nist_pdf_page": 37,
+  "nist_raw_permutation_input": "0600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "nist_raw_permutation_output": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a5266beb7346bf3e26695ccca215987ff89bab376577bd9803b316afc55bdde28cc8ee4f1193dac03e934e4c1ec3a1978791ee8af23a987c2331f6001e34a68215fe7099e467e2e28b8b682c2d21e7dd14e43afadd2e050f0b089a96afbf675531ef1fa3260b9c6c2b2a155f0d34d6863b2c28e988b3908d926d30b3e90103f911798474d6634fc3358de8f071a5c712b79973651927c0b145eebbdaaa7437385e5707bfb0e6e1392",
+  "nist_raw_permutation_external_equal": true,
+  "sha256_kats": 65,
+  "raw_keccak_zero_equal": true,
+  "caveat": "NIST SHA3 padded 200B state cannot be supplied by 32B raw-permutation guest ABI; direct NIST raw-state guest vector remains UNKNOWN. No SHA3-padding substitution claimed."
+}

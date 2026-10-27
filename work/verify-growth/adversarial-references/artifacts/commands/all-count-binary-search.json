@@ -1,0 +1,26 @@
+{
+  "name": "all-count-binary-search",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/binary-search.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:00Z",
+  "exit": 0,
+  "elapsed_s": 0.0030646324157714844,
+  "child_user_s": 0.0,
+  "child_system_s": 0.002315000000000289,
+  "child_cumulative_highwater_rss_kib": 81736,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-binary-search.stdout",
+    "bytes": 95,
+    "sha256": "176f85c795c552cabcb1bd939e9717c32f42814fb46e29478568babdced3bb5a"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-binary-search.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

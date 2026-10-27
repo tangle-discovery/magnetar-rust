@@ -1,0 +1,27 @@
+{
+  "name": "fips-merkle-branch-0-hash3",
+  "argv": [
+    "openssl",
+    "dgst",
+    "-sha256",
+    "-binary"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:56:23Z",
+  "exit": 0,
+  "elapsed_s": 0.0055577754974365234,
+  "child_user_s": 0.002956000000000014,
+  "child_system_s": 0.0019710000000000005,
+  "child_cumulative_highwater_rss_kib": 19968,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fips-merkle-branch-0-hash3.stdout",
+    "bytes": 32,
+    "sha256": "a59e818de7bd9c4b29ad8eee119349cda37e08e10729cfc5f9b9a90de27db476"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/fips-merkle-branch-0-hash3.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-q2ncvt33/debug.sock",
-    "/tmp/qemu-abi-q2ncvt33/guest.elf"
+    "/tmp/qemu-abi-0vyxklv1/debug.sock",
+    "/tmp/qemu-abi-0vyxklv1/guest.elf"
   ],
   "elf": {
     "path": "guests/varint-decode.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91",
   "output_hex": "5bbd4017dc3b8a0049153f590cac6e00786d97e8dc644f004ac02a66b6953b00",
   "output_sha256": "064354c348aa4a5bfc4cca7c06805d55ab948f0ffb95bfde71b82e3d69f30f30",
-  "elapsed_s": 0.04266969700006484,
+  "elapsed_s": 0.0773773370001436,
   "ecalls": [
     {
       "pc": 65556,

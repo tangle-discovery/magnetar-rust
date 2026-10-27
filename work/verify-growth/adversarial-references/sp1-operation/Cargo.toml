@@ -1,0 +1,14 @@
+[package]
+name = "magnetar-reference-sp1-operation"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+sp1-core-executor = { path = "../tools/sp1/crates/core/executor" }
+
+[profile.release]
+opt-level = 3
+debug = false

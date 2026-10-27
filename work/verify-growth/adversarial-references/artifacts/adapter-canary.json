@@ -1,0 +1,22 @@
+{
+  "elf": {
+    "path": "work/verify-growth/adversarial-references/artifacts/abi-canary.elf",
+    "bytes": 4232,
+    "sha256": "132cbc5cd63dbdc01e313020b3e2298887a271363fe94b51df8eec2f6983155e"
+  },
+  "seed_hex": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+  "expected": "200000000000000000f0ffff000000000000000000000000990000000000000000000000000000005bbd40",
+  "qemu": "200000000000000000f0ffff000000000000000000000000990000000000000000000000000000005bbd40",
+  "native_interpreter": "200000000000000000f0ffff000000000000000000000000990000000000000000000000000000005bbd40",
+  "degraded_oracle": "210000000000000000f0ffff000000000000000000000000990000000000000000000000000000005bbd40",
+  "correct_control": true,
+  "degraded_control_rejected": true,
+  "coverage": [
+    "ECALL1 length",
+    "ECALL2 offset31 zeropad",
+    "ECALL2 offset32 zero",
+    "ECALL3 3bytes and8bytes",
+    "initial GPRs",
+    "initial SP"
+  ]
+}

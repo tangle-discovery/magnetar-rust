@@ -1,0 +1,25 @@
+{
+  "name": "qemu-version",
+  "argv": [
+    "work/verify-growth/adversarial-references/tools/qemu/usr/bin/qemu-riscv64",
+    "--version"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:52:20Z",
+  "exit": 0,
+  "elapsed_s": 0.006181955337524414,
+  "child_user_s": 0.003286,
+  "child_system_s": 0.0021909999999999985,
+  "child_cumulative_highwater_rss_kib": 16896,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/qemu-version.stdout",
+    "bytes": 133,
+    "sha256": "e011deaed4e0bb6d37ebae0bc160687013fe79ebf76d7c9e3d503ce68790ddee"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/qemu-version.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

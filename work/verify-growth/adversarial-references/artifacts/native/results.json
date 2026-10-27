@@ -9,12 +9,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/vk.bin"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:52Z",
+    "started_utc": "2026-10-27T21:54:29Z",
     "exit": 0,
-    "elapsed_s": 0.02082538604736328,
-    "child_user_s": 0.009745,
-    "child_system_s": 0.014615999999999999,
-    "child_cumulative_highwater_rss_kib": 17920,
+    "elapsed_s": 0.03440046310424805,
+    "child_user_s": 0.008437,
+    "child_system_s": 0.034801000000000006,
+    "child_cumulative_highwater_rss_kib": 17536,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-preprocess.stdout",
@@ -45,12 +45,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:52Z",
+    "started_utc": "2026-10-27T21:54:29Z",
     "exit": 0,
-    "elapsed_s": 1.3644237518310547,
-    "child_user_s": 1.386464,
-    "child_system_s": 0.622346,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 1.1574392318725586,
+    "child_user_s": 1.273511,
+    "child_system_s": 0.6621429999999999,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-honest-prove.stdout",
@@ -79,12 +79,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:30Z",
     "exit": 0,
-    "elapsed_s": 0.05592918395996094,
-    "child_user_s": 0.04324899999999987,
-    "child_system_s": 0.012068999999999996,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.036263465881347656,
+    "child_user_s": 0.02555200000000002,
+    "child_system_s": 0.009828000000000059,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-honest-verify.stdout",
@@ -94,10 +94,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-honest-verify.stderr",
       "bytes": 38,
-      "sha256": "63911d94b688f8514905a6f4f2e43d1d25e25d3abd80c1cb4bf8f6773b652727"
+      "sha256": "15e741ee84c13c658d847005ce949f286235937332b08413723452554277c433"
     },
     "expected": 0,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-verifier-only",
@@ -113,12 +131,12 @@
       "honest.json"
     ],
     "cwd": "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/verifier-only",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.04972720146179199,
-    "child_user_s": 0.030883000000000216,
-    "child_system_s": 0.016936000000000062,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.03562593460083008,
+    "child_user_s": 0.024170000000000025,
+    "child_system_s": 0.010070999999999941,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-verifier-only.stdout",
@@ -128,7 +146,7 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-verifier-only.stderr",
       "bytes": 38,
-      "sha256": "01510071fea767da2ced423d6a6b5e18169e3ebb121a459d1be9693fd85d631d"
+      "sha256": "ed07d6168ce170c2e7afa0b4271fcc4c86dbf588ce3d5236bf170af73dd94c1e"
     },
     "expected": 0,
     "matched": true
@@ -147,12 +165,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.0038254261016845703,
+    "elapsed_s": 0.002554178237915039,
     "child_user_s": 0.0,
-    "child_system_s": 0.001726999999999923,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "child_system_s": 0.0016169999999999796,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-00-offset-0.stdout",
@@ -165,7 +183,25 @@
       "sha256": "2a5b6d3222b0c9e8f9ffee147dda6e8ed119e8fa5bbfbdece728f6926514a9d1"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "fa73854ed90bd255632ad5b962098f5dd5aed3dea160850391800e6ad09de281"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-01-offset-4",
@@ -181,12 +217,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.005864143371582031,
-    "child_user_s": 0.0009559999999999569,
-    "child_system_s": 0.002867000000000064,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.002486705780029297,
+    "child_user_s": 0.0,
+    "child_system_s": 0.0016880000000000228,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-01-offset-4.stdout",
@@ -199,7 +235,25 @@
       "sha256": "be7b82db2f0d0ff1d19c24e863311d5a1d18dc485abbb6274fa28f0d00243220"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "5c122633a229b1cadcd485b876323e246eea97acafabb668a2f3d98ebd4cff64"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-02-offset-8",
@@ -215,12 +269,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.020401477813720703,
-    "child_user_s": 0.008842000000000017,
-    "child_system_s": 0.009824999999999973,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.00836634635925293,
+    "child_user_s": 0.0063830000000000275,
+    "child_system_s": 0.001064000000000065,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-02-offset-8.stdout",
@@ -229,11 +283,29 @@
     },
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-02-offset-8.stderr",
-      "bytes": 86,
-      "sha256": "3717826170c0c49a5447f9586b435f24ba31672d82106722ba189f43890566f1"
+      "bytes": 85,
+      "sha256": "346e596d3f7bfd6bba93b06f9865b544e4038a147ea07090e0546c35823bb968"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "f4303fee5de40a304113e770b20f901713365d3514e9e62eb7f1887589d30a38"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-03-offset-12",
@@ -249,12 +321,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.03144407272338867,
-    "child_user_s": 0.018236999999999837,
-    "child_system_s": 0.012158000000000002,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.014504432678222656,
+    "child_user_s": 0.00939599999999996,
+    "child_system_s": 0.0041759999999999575,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-03-offset-12.stdout",
@@ -264,10 +336,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-03-offset-12.stderr",
       "bytes": 111,
-      "sha256": "913adb62464b106a00e8d4930ac750cd01b162d377f6730c9e3b7fd83407eea3"
+      "sha256": "59e2d1bc05a6e68fdb568a226f0b8f5a434406410fd81787e4283395a2371d9e"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "14bcedf28a74cdc5d8164297ece79fdf6b7603b8c550c84d3d428bb37fa8d62b"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-04-offset-16",
@@ -283,12 +373,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.009335517883300781,
-    "child_user_s": 0.005782000000000176,
-    "child_system_s": 0.002890999999999977,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.009110689163208008,
+    "child_user_s": 0.0019970000000000265,
+    "child_system_s": 0.005989000000000022,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-04-offset-16.stdout",
@@ -298,10 +388,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-04-offset-16.stderr",
       "bytes": 81,
-      "sha256": "c9d261e8739eafedc93419c2a4e00bc203290852eccdec38caed778ca7ff93bc"
+      "sha256": "392c7699c537cf9fc6cacb6cb80d9a12b7ca66bc58b670177fc35194bd84195e"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "b30ec3a88c0c0f5d211295c7bd20f6b2ec7b575057eb7eec2a3d7f2022b77bae"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-05-offset-31",
@@ -317,12 +425,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.0183413028717041,
-    "child_user_s": 0.00788600000000006,
-    "child_system_s": 0.008871999999999991,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.008652448654174805,
+    "child_user_s": 0.005655999999999883,
+    "child_system_s": 0.0018859999999999433,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-05-offset-31.stdout",
@@ -331,11 +439,29 @@
     },
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-05-offset-31.stderr",
-      "bytes": 94,
-      "sha256": "70f6b9483c7a4db9bad3d9cd99cb2fa42fcb40e4423ef124ca721e5f7046ef2c"
+      "bytes": 93,
+      "sha256": "8cfd9d610afeef1900613faf0ebc36c7232f43f0b28fbbe8c783e8d81d89a472"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "6d0ea25996fd3ce7c2bffb27aca89695ffd21d509f632045f1f5ce9721cfab33"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-06-offset-29080",
@@ -351,12 +477,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.024291038513183594,
-    "child_user_s": 0.0160199999999997,
-    "child_system_s": 0.007008000000000014,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.020447969436645508,
+    "child_user_s": 0.012633000000000116,
+    "child_system_s": 0.0068030000000000035,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-06-offset-29080.stdout",
@@ -366,10 +492,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-06-offset-29080.stderr",
       "bytes": 94,
-      "sha256": "b5f98657cfab5478e88bd8c21873eb53314efa4ac3ab40b16ee904bc1189752e"
+      "sha256": "cc658c0ae52eaca35b6f4ffae8ffc1b7ba2fedf556f546b34a31792afe345c78"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "3163c6dcf0ad1c5ca5f6a4ecbb9c6e0b08c0212a5c9df62464a3634c26696c2e"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-07-offset-58161",
@@ -385,12 +529,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.012181520462036133,
-    "child_user_s": 0.005323000000000189,
-    "child_system_s": 0.005322999999999967,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.011705875396728516,
+    "child_user_s": 0.006875999999999882,
+    "child_system_s": 0.003928000000000043,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-07-offset-58161.stdout",
@@ -400,10 +544,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-07-offset-58161.stderr",
       "bytes": 93,
-      "sha256": "c2c1344475ba5b3e93c28d85c574f6198b5ce7075232549a0b4b4256dbe2caec"
+      "sha256": "a82441e9ddbbf0eca289f8554a0bb75fd756b3110189d0fe1e660fc0c176e1d1"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "be058c9b488ba496db6e8ae24a2a4110c64306c11556bbe47f5582ebd3d5045a"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-08-offset-87242",
@@ -419,12 +581,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.030559062957763672,
-    "child_user_s": 0.016369000000000078,
-    "child_system_s": 0.012277000000000093,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.01907515525817871,
+    "child_user_s": 0.008018999999999998,
+    "child_system_s": 0.01002499999999995,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-08-offset-87242.stdout",
@@ -434,10 +596,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-08-offset-87242.stderr",
       "bytes": 94,
-      "sha256": "60945a098c8223752487495630d54a615a8672909671e62cfd34b4def6d21ef8"
+      "sha256": "9c3cecad86dbfd2e3fd5deaaa52e8d7e10b9bbc0a71834b009f2efb63a28fd1b"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "bf9a7a0b93e2f1b56da1d4266a71d49167be89edac126dbc66201cc7a2852d6c"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-09-offset-116323",
@@ -453,12 +633,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.012858390808105469,
-    "child_user_s": 0.006092999999999904,
-    "child_system_s": 0.006092999999999904,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.012837886810302734,
+    "child_user_s": 0.009040000000000159,
+    "child_system_s": 0.0030130000000000434,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-09-offset-116323.stdout",
@@ -468,10 +648,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-09-offset-116323.stderr",
       "bytes": 94,
-      "sha256": "79f672d3ae22215ce74aa6119f0337099d26a361a7fe3c3810c509551b3f3b86"
+      "sha256": "2072bfbe0436451958d10cb8448846f4a6328009feb478a40292e59e0c504503"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "9dedb1b1c24c9e976a27ecdf2aa1fbe39526697a9d4e88884173d6eeb2f2a065"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-10-offset-145404",
@@ -487,12 +685,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.01584625244140625,
-    "child_user_s": 0.011187000000000058,
-    "child_system_s": 0.0040680000000000716,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.022800207138061523,
+    "child_user_s": 0.01690999999999998,
+    "child_system_s": 0.004973000000000005,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-10-offset-145404.stdout",
@@ -502,10 +700,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-10-offset-145404.stderr",
       "bytes": 119,
-      "sha256": "5a98df57c8f0ec36156be1e1549d428bc6b324c2f4db99983ce2739c0f131345"
+      "sha256": "a197b8efcf7ecdc1bca13896a0ab210b7d9abdad79e70618b3f515a3beea10f6"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "124f071fed175124163cad3708ea1352104e8af3dc007b06e0fd580b4e02e742"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-11-offset-174485",
@@ -521,12 +737,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.029449939727783203,
-    "child_user_s": 0.01693100000000003,
-    "child_system_s": 0.011950999999999934,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.019038915634155273,
+    "child_user_s": 0.009678999999999993,
+    "child_system_s": 0.008711999999999942,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-11-offset-174485.stdout",
@@ -536,10 +752,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-11-offset-174485.stderr",
       "bytes": 121,
-      "sha256": "a55206df3fe58b54b78c6565bed794bb76709e89b29788a6131f9222079fd448"
+      "sha256": "3bc09e47cfea9172a59803a0c5b601fb4e6218b518efb0e82c20bd363ba0ab7f"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "dfe8b9f12f5261aa69cbf7d7dbd16ce1743e4af227cb9a0c73d651ecd14424b4"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-12-offset-203566",
@@ -555,12 +789,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.013666868209838867,
-    "child_user_s": 0.009404999999999886,
-    "child_system_s": 0.003762000000000043,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.024438142776489258,
+    "child_user_s": 0.016846999999999834,
+    "child_system_s": 0.006937000000000082,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-12-offset-203566.stdout",
@@ -570,10 +804,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-12-offset-203566.stderr",
       "bytes": 94,
-      "sha256": "6751543ec7ead66275ba9c9d539c1f0481974303db968ac9cabbc0ff04573af4"
+      "sha256": "6e2417c0541508b158f768003eea67db8435a6d4e9e35ba37debbfcf033f9575"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "614b858589cbdac74c20e8eadcd82a3e027f34b64471fe5501a7781d38d1cabe"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-13-offset-232647",
@@ -589,12 +841,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.0382084846496582,
-    "child_user_s": 0.027520999999999907,
-    "child_system_s": 0.009828999999999977,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.019133329391479492,
+    "child_user_s": 0.012599000000000027,
+    "child_system_s": 0.005815000000000015,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-13-offset-232647.stdout",
@@ -604,10 +856,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-13-offset-232647.stderr",
       "bytes": 139,
-      "sha256": "e3b242dea815228ae499fdca0e86e5a7889c9d79bb38f5c27afd19db974e423a"
+      "sha256": "74a79f6216ffd3de40f8406cf95159844a45dce05023d3dad5a062b3f2c18347"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "6c1b9db163a26d2b9ecea27f7ec2e78653c35091ea7062a7c34fd05be6c73b6f"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-14-offset-261728",
@@ -623,12 +893,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.03862261772155762,
-    "child_user_s": 0.03440600000000016,
-    "child_system_s": 0.0030360000000000387,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.03123950958251953,
+    "child_user_s": 0.022173,
+    "child_system_s": 0.008062999999999931,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-14-offset-261728.stdout",
@@ -638,10 +908,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-14-offset-261728.stderr",
       "bytes": 98,
-      "sha256": "14b2ab853dc9021f23502603f3f28b0fe26e1127f0e6f7f63ec6231c9e1aad96"
+      "sha256": "1199ced25fe4d2333d8e5a374aaa0d5562466ce5e6af3330ca04f6384d96b06c"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "c5fd283f25653fd6124942c8ee8b53b58e51788bc6bf26723525b98ea93547ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-15-offset-290809",
@@ -657,12 +945,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.02567124366760254,
-    "child_user_s": 0.020556999999999936,
-    "child_system_s": 0.003915000000000002,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.026941537857055664,
+    "child_user_s": 0.020086000000000048,
+    "child_system_s": 0.006025000000000058,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-15-offset-290809.stdout",
@@ -672,10 +960,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-15-offset-290809.stderr",
       "bytes": 98,
-      "sha256": "2a6728e3d9a134c7d35c4bbdf3f08587f2d862a55aac6418a504c7a44b8d2641"
+      "sha256": "aef24a827db46dbc7637a7f5816869df5ef2916b3e60886391f31dc5bfec0745"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "550f464d31ed3927dbb17026f6bedbb72117e64cd6b0cd585ddfaa7b435d893c"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-16-offset-319890",
@@ -691,12 +997,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.025592327117919922,
-    "child_user_s": 0.023536,
-    "child_system_s": 0.0010240000000000249,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.025849103927612305,
+    "child_user_s": 0.02008299999999985,
+    "child_system_s": 0.005020999999999942,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-16-offset-319890.stdout",
@@ -706,10 +1012,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-16-offset-319890.stderr",
       "bytes": 98,
-      "sha256": "a724fa6da6a9d1c05c195489b72249d5e787e5c8aa0065cf91f5711699003950"
+      "sha256": "ea884e2f0897f65e35428a3dbd523c510ac9dd37418a968cc3e194921702302d"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "c301fc8b61702e81f57351497e39f94d8d525845b22b1a80f4308f7eb5598500"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-17-offset-348971",
@@ -725,12 +1049,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.0259859561920166,
-    "child_user_s": 0.01967500000000011,
-    "child_system_s": 0.004917999999999978,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.024877309799194336,
+    "child_user_s": 0.02223900000000012,
+    "child_system_s": 0.0020219999999999683,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-17-offset-348971.stdout",
@@ -740,10 +1064,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-17-offset-348971.stderr",
       "bytes": 98,
-      "sha256": "e7e027c804d238971b0d41c4cec3f08dce9ee186938402aa3781d41c63611705"
+      "sha256": "0edf44f2f5890900820cf3be5750f925f2dda4842a679002463e7ab11795e4c5"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "00709a0d8e4d47ea54674c45955a7d5f1d9424ea8b7874cd04c681b3954e3d20"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-18-offset-378052",
@@ -759,12 +1101,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:54Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.02598118782043457,
-    "child_user_s": 0.022942999999999714,
-    "child_system_s": 0.001994999999999969,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.026446819305419922,
+    "child_user_s": 0.01972700000000005,
+    "child_system_s": 0.00591800000000009,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-18-offset-378052.stdout",
@@ -774,10 +1116,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-18-offset-378052.stderr",
       "bytes": 98,
-      "sha256": "bd7c52b3cadd41a10b70645e1866cafd6a1a330b28638f39317cccde8c7050d4"
+      "sha256": "294660c9bad44e2020725115d17d1fe8227800a08f8efb77485f01e64f6461f0"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "53e6a6f0836ae03e240a7f10bd0fd6d53f1581c9328cd3d65efd80e2d5275000"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-19-offset-407133",
@@ -793,12 +1153,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.025701284408569336,
-    "child_user_s": 0.01565200000000022,
-    "child_system_s": 0.008805000000000063,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.02711343765258789,
+    "child_user_s": 0.024294999999999956,
+    "child_system_s": 0.0020249999999999435,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-19-offset-407133.stdout",
@@ -808,10 +1168,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-19-offset-407133.stderr",
       "bytes": 98,
-      "sha256": "102f68dabfdcab3ba32cebce44767b1dc3694f2bb782635365614eecca0924cd"
+      "sha256": "d6967b34b137d615f5c377394dee4031c99b97aafe3d10f089b1176d51c70b7f"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "3cb7fefbd934ccec780e10fe489c3d3aca005851dd831408e0678d1fbbfe0b6b"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-20-offset-436214",
@@ -827,12 +1205,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.02553105354309082,
-    "child_user_s": 0.019193999999999933,
-    "child_system_s": 0.005050999999999917,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.0255734920501709,
+    "child_user_s": 0.01889300000000005,
+    "child_system_s": 0.005966000000000027,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-20-offset-436214.stdout",
@@ -842,10 +1220,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-20-offset-436214.stderr",
       "bytes": 98,
-      "sha256": "0edf44f2f5890900820cf3be5750f925f2dda4842a679002463e7ab11795e4c5"
+      "sha256": "ebb7cb98021a0c3e00ed57c7a7d1dc68be6bef65d8457b7a4ea21c942762299d"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "d1d1ba466c046743254c0442dee96cc7f47321dafcab6704eb9aab99246c5f8f"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-21-offset-465295",
@@ -861,12 +1257,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.03571939468383789,
-    "child_user_s": 0.026544000000000123,
-    "child_system_s": 0.007865000000000011,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.03833484649658203,
+    "child_user_s": 0.026797999999999877,
+    "child_system_s": 0.009924999999999962,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-21-offset-465295.stdout",
@@ -876,10 +1272,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-21-offset-465295.stderr",
       "bytes": 103,
-      "sha256": "112ef3fcc43616732b845f46b1589c31a7ad67136e4633504b2532523ef29e43"
+      "sha256": "c6b7e260c083ba6cde1ac7d863cd495cb3419e590806ae2720480ad4edb1ee05"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "a1f66a547207d24d668c07859d90dea82f1cdded555451010d2c25de6984ad87"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-corrupt-22-offset-494375",
@@ -895,12 +1309,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.03584742546081543,
-    "child_user_s": 0.026308999999999916,
-    "child_system_s": 0.008095000000000074,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.037070274353027344,
+    "child_user_s": 0.029265000000000096,
+    "child_system_s": 0.00706400000000007,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-22-offset-494375.stdout",
@@ -910,10 +1324,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-corrupt-22-offset-494375.stderr",
       "bytes": 103,
-      "sha256": "c36574acd707eaf7f5752173f91fd0c8d596ff14d01a085adcc486a342ec76fd"
+      "sha256": "ae56e0cca59f43cbd461d7d3ae985670a897c7e1243feccea0d93fa2283be41d"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/corrupted.proof",
+        "bytes": 494376,
+        "sha256": "7ee5451e91d9fd3594b7cf771f9dc98c7ba3f85bb2dfb09cb57cfff883c5dc1e"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-mutate-output",
@@ -929,12 +1361,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/output-mutated.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.012070417404174805,
-    "child_user_s": 0.010013999999999967,
-    "child_system_s": 0.0010009999999999186,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.012029647827148438,
+    "child_user_s": 0.00813700000000006,
+    "child_system_s": 0.003050999999999915,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-output.stdout",
@@ -944,10 +1376,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-output.stderr",
       "bytes": 120,
-      "sha256": "803010c525dcba951f91f211e87dfc00a7f64bdda318814989bfffe8a96e44c1"
+      "sha256": "156dd30b9331d3ef1459f164e61d555833e40cd318d9396c3c08bcf24366f887"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/output-mutated.json",
+        "bytes": 186,
+        "sha256": "84e60eaa90dc7b2001f1db3c574ed5727f6af0d3f4677a7e1bb3d0e35e38e8f2"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-mutate-input",
@@ -963,12 +1413,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/input-mutated.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.018832683563232422,
-    "child_user_s": 0.010858999999999952,
-    "child_system_s": 0.0069110000000000005,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.008512735366821289,
+    "child_user_s": 0.00448599999999999,
+    "child_system_s": 0.0033650000000000624,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-input.stdout",
@@ -977,11 +1427,29 @@
     },
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-input.stderr",
-      "bytes": 94,
-      "sha256": "5414c16381b3ce8c85ff41947fb1fc656be424daf15bddd25f100834c61840b1"
+      "bytes": 93,
+      "sha256": "df4fbad619df30dbe02ca5d920bde363c0661a0806eb906be7b7bbbb37af54c7"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/input-mutated.json",
+        "bytes": 186,
+        "sha256": "0c6b3e5a1e39b5c9e2c98b38af1c090634c52485a911a6b7d4c8dec48e0ce0e0"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-other-key",
@@ -993,12 +1461,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/other-vk.bin"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.015444040298461914,
-    "child_user_s": 0.0061350000000000016,
-    "child_system_s": 0.01329199999999997,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.010096311569213867,
+    "child_user_s": 0.0,
+    "child_system_s": 0.01207999999999998,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-other-key.stdout",
@@ -1027,12 +1495,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.003945350646972656,
+    "elapsed_s": 0.0020258426666259766,
     "child_user_s": 0.0,
-    "child_system_s": 0.0029840000000000977,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "child_system_s": 0.0015129999999999866,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cross-key.stdout",
@@ -1045,7 +1513,25 @@
       "sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/other-vk.bin",
+        "bytes": 155,
+        "sha256": "a38c147c294c11e91226eaf307fc5e6cd0f412487c95532daaa501e99e66d51f"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-cycle-0",
@@ -1061,12 +1547,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 1,
-    "elapsed_s": 0.002587556838989258,
-    "child_user_s": 0.0009850000000000136,
-    "child_system_s": 0.0009849999999999026,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.0022013187408447266,
+    "child_user_s": 0.0008809999999999096,
+    "child_system_s": 0.0008810000000000207,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-0.stdout",
@@ -1079,7 +1565,25 @@
       "sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 0
+    }
   },
   {
     "name": "fresh-cycle-1",
@@ -1095,12 +1599,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.055029869079589844,
-    "child_user_s": 0.04152200000000006,
-    "child_system_s": 0.012852000000000086,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.03444051742553711,
+    "child_user_s": 0.025800000000000045,
+    "child_system_s": 0.00793900000000003,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-1.stdout",
@@ -1110,10 +1614,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-1.stderr",
       "bytes": 38,
-      "sha256": "06a163d3f2a566259dc580e123767f2fdbe7f74af582e7c209392742a07282cb"
+      "sha256": "2c39f9bea52267beec64ebbdf43e9c5c0579b75cdb322646f1eda4da158501b8"
     },
     "expected": 1,
-    "matched": false
+    "matched": false,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 1
+    }
   },
   {
     "name": "fresh-cycle-4095",
@@ -1129,12 +1651,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.0475916862487793,
-    "child_user_s": 0.031770999999999994,
-    "child_system_s": 0.014892999999999934,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.0354306697845459,
+    "child_user_s": 0.025549000000000044,
+    "child_system_s": 0.00919700000000001,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4095.stdout",
@@ -1144,10 +1666,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4095.stderr",
       "bytes": 38,
-      "sha256": "4a9b87431b338b54d6e15d8bab4da2d1ac8401508d3d126678e6eeeda04da454"
+      "sha256": "208ccdb20e774016615ab27662aa6af670360c4fe72b6e5baddace6703f7100c"
     },
     "expected": 0,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4095
+    }
   },
   {
     "name": "fresh-cycle-8192",
@@ -1163,12 +1703,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.04243898391723633,
-    "child_user_s": 0.028729000000000005,
-    "child_system_s": 0.012879000000000085,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.03484678268432617,
+    "child_user_s": 0.028224999999999945,
+    "child_system_s": 0.006047999999999942,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-8192.stdout",
@@ -1178,10 +1718,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-8192.stderr",
       "bytes": 38,
-      "sha256": "802d45f00895cb09b158b89fb68ae1a69a9616a22ea55826526fa0b31427aa66"
+      "sha256": "3c5425eec14021dce7e6d8c8bb04440f582df4207474d201cf464e8b9abc33e6"
     },
     "expected": 0,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 8192
+    }
   },
   {
     "name": "fresh-cycle-1048576",
@@ -1197,12 +1755,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.03505229949951172,
-    "child_user_s": 0.02821600000000002,
-    "child_system_s": 0.006045999999999996,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.03562569618225098,
+    "child_user_s": 0.024724999999999886,
+    "child_system_s": 0.009890999999999983,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-1048576.stdout",
@@ -1212,10 +1770,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-1048576.stderr",
       "bytes": 38,
-      "sha256": "df44988508aabdb43063070764908bccdb0fe6efbdf7e6536cb7bc6167c3f047"
+      "sha256": "128985feaafc188250edfbea868e51a5bedf40379199ed4ad824530296dcc6c1"
     },
     "expected": 0,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 1048576
+    }
   },
   {
     "name": "fresh-cycle-4294967295",
@@ -1231,12 +1807,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.04688692092895508,
-    "child_user_s": 0.03496600000000005,
-    "child_system_s": 0.010988999999999916,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.03553652763366699,
+    "child_user_s": 0.024666999999999994,
+    "child_system_s": 0.009866000000000041,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4294967295.stdout",
@@ -1246,10 +1822,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-4294967295.stderr",
       "bytes": 38,
-      "sha256": "553559d18510403cc66e9c3dd459f9af27c9e840dd5e940e51215a45537c8874"
+      "sha256": "0c6e5d87d036c6886d49335245a566bfca0a60e31318a92bcd5cabbd2d7f66dc"
     },
     "expected": 0,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",
+        "bytes": 494376,
+        "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/honest.json",
+        "bytes": 187,
+        "sha256": "749d490a51c70bcdaa54539b958f38b2ceeb7fad39fe77262d849db8f5897b8a"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4294967295
+    }
   },
   {
     "name": "fresh-count-fibonacci",
@@ -1259,12 +1853,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.005342006683349609,
-    "child_user_s": 0.0009779999999999234,
-    "child_system_s": 0.0029330000000000744,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.002928495407104492,
+    "child_user_s": 0.0017680000000002138,
+    "child_system_s": 0.0,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-count-fibonacci.stdout",
@@ -1288,12 +1882,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:31Z",
     "exit": 0,
-    "elapsed_s": 0.44737720489501953,
-    "child_user_s": 0.3204020000000001,
-    "child_system_s": 0.3539589999999999,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.3393971920013428,
+    "child_user_s": 0.2544999999999997,
+    "child_system_s": 0.267722,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forge-initial-entry.stdout",
@@ -1322,12 +1916,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/forged.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:32Z",
     "exit": 1,
-    "elapsed_s": 0.032489776611328125,
-    "child_user_s": 0.020899999999999697,
-    "child_system_s": 0.009952000000000183,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.015907764434814453,
+    "child_user_s": 0.009579000000000448,
+    "child_system_s": 0.005746999999999947,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forged-entry-verifier.stdout",
@@ -1337,10 +1931,28 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forged-entry-verifier.stderr",
       "bytes": 119,
-      "sha256": "b08ce6a81fd0d89492836b6e2d23772cb2970e0034e43647694ca2033a8a8195"
+      "sha256": "b55b958616801b8633245fdf3c1c0132932bc4dcbf372a1f6ee85a3a523b6b51"
     },
     "expected": 1,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/forged.proof",
+        "bytes": 383948,
+        "sha256": "d82d1b3a189e794572e8105f4ed4964217a99b02fdd34e2f4c3d6327aba545c2"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/forged.json",
+        "bytes": 186,
+        "sha256": "e582bcc5d0f787e89a1924a0189fefd680d668c97f93b8b7b08cdc727ba84727"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/forged-vk.bin",
+        "bytes": 155,
+        "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+      },
+      "cycles_argument": 4096
+    }
   },
   {
     "name": "fresh-heavy-count",
@@ -1350,12 +1962,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:32Z",
     "exit": 0,
-    "elapsed_s": 0.0031280517578125,
-    "child_user_s": 0.001024000000000136,
-    "child_system_s": 0.0010229999999999961,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.002604246139526367,
+    "child_user_s": 0.002070999999999934,
+    "child_system_s": 0.0,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-count.stdout",
@@ -1380,12 +1992,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy-vk.bin"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:32Z",
     "exit": 0,
-    "elapsed_s": 0.01665949821472168,
-    "child_user_s": 0.006228000000000122,
-    "child_system_s": 0.016192999999999902,
-    "child_cumulative_highwater_rss_kib": 81732,
+    "elapsed_s": 0.008559942245483398,
+    "child_user_s": 0.0021839999999997417,
+    "child_system_s": 0.00982800000000017,
+    "child_cumulative_highwater_rss_kib": 81364,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-preprocess.stdout",
@@ -1416,12 +2028,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:41:55Z",
+    "started_utc": "2026-10-27T21:54:32Z",
     "exit": 0,
-    "elapsed_s": 19.995892763137817,
-    "child_user_s": 43.466606,
-    "child_system_s": 3.1254009999999997,
-    "child_cumulative_highwater_rss_kib": 504532,
+    "elapsed_s": 14.154165983200073,
+    "child_user_s": 47.682885,
+    "child_system_s": 3.431173,
+    "child_cumulative_highwater_rss_kib": 504624,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-prove.stdout",
@@ -1450,12 +2062,12 @@
       "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy.json"
     ],
     "cwd": "/home/agent/repo",
-    "started_utc": "2026-10-27T21:42:15Z",
+    "started_utc": "2026-10-27T21:54:46Z",
     "exit": 0,
-    "elapsed_s": 0.04598212242126465,
-    "child_user_s": 0.03096800000000144,
-    "child_system_s": 0.013986000000000054,
-    "child_cumulative_highwater_rss_kib": 504532,
+    "elapsed_s": 0.05006861686706543,
+    "child_user_s": 0.03605799999999704,
+    "child_system_s": 0.013020000000000032,
+    "child_cumulative_highwater_rss_kib": 504624,
     "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
     "stdout": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-verify.stdout",
@@ -1465,9 +2077,27 @@
     "stderr": {
       "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-verify.stderr",
       "bytes": 38,
-      "sha256": "a23e7b8539fab64e9f53ba6b8b22d4ad9e89a7befe253187f05057f01a833189"
+      "sha256": "d4986238b4d03f393c166744320cf08e3927cae21aa6cfd73fcd3df3251ac6c8"
     },
     "expected": 0,
-    "matched": true
+    "matched": true,
+    "bound_inputs": {
+      "proof": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/heavy.proof",
+        "bytes": 681764,
+        "sha256": "8dc8cc603bcd5bc124a51383ca374533f2c195d814241152d33457ae9a7d5723"
+      },
+      "public": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/heavy.json",
+        "bytes": 12187,
+        "sha256": "b5c667d078ad5175cfd3e1f8d2e7108e314efb7ed32feebe001d26dfe952a4bf"
+      },
+      "vk": {
+        "path": "work/verify-growth/adversarial-references/artifacts/native/heavy-vk.bin",
+        "bytes": 155,
+        "sha256": "8dd706cebd0464b712c943f00881b4507010ac0d424b4f8d5b7c0d1932f1710e"
+      },
+      "cycles_argument": 4096
+    }
   }
 ]

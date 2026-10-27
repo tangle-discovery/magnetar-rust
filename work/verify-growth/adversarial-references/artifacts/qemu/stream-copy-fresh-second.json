@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-tokdih4d/debug.sock",
-    "/tmp/qemu-abi-tokdih4d/guest.elf"
+    "/tmp/qemu-abi-1826jmh0/debug.sock",
+    "/tmp/qemu-abi-1826jmh0/guest.elf"
   ],
   "elf": {
     "path": "guests/stream-copy.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
   "output_hex": "a5beafc3e995c13ba451d44c2c1b1e351e4035041c1ecafb7c3c37837ee41fdf",
   "output_sha256": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
-  "elapsed_s": 0.18025774900002034,
+  "elapsed_s": 0.042437356999926124,
   "ecalls": [
     {
       "pc": 65548,

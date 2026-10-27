@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-s9mv5gw3/debug.sock",
-    "/tmp/qemu-abi-s9mv5gw3/guest.elf"
+    "/tmp/qemu-abi-pswycoyt/debug.sock",
+    "/tmp/qemu-abi-pswycoyt/guest.elf"
   ],
   "elf": {
     "path": "guests/radix-sort-u64.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91",
   "output_hex": "49153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b995bbd4017dc3b8ac9",
   "output_sha256": "c41ef1e25bed32f99a5a31ea0083ff71f04923bacf8f9dac72bf49bfa28fb8bd",
-  "elapsed_s": 0.040844964000029904,
+  "elapsed_s": 0.04448665900008564,
   "ecalls": [
     {
       "pc": 65548,

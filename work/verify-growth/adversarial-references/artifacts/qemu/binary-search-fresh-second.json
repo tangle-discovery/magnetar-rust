@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-1znwrxtv/debug.sock",
-    "/tmp/qemu-abi-1znwrxtv/guest.elf"
+    "/tmp/qemu-abi-vh0hb8t7/debug.sock",
+    "/tmp/qemu-abi-vh0hb8t7/guest.elf"
   ],
   "elf": {
     "path": "guests/binary-search.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
   "output_hex": "0200000000000000",
   "output_sha256": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
-  "elapsed_s": 0.03621469600000182,
+  "elapsed_s": 0.036244536000140215,
   "ecalls": [
     {
       "pc": 65548,

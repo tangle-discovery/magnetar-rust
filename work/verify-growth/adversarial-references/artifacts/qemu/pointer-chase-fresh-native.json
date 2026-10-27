@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-mf3qvp3e/debug.sock",
-    "/tmp/qemu-abi-mf3qvp3e/guest.elf"
+    "/tmp/qemu-abi-x9t3omgt/debug.sock",
+    "/tmp/qemu-abi-x9t3omgt/guest.elf"
   ],
   "elf": {
     "path": "guests/pointer-chase.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91",
   "output_hex": "0300000000000000",
   "output_sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
-  "elapsed_s": 0.04251377399998546,
+  "elapsed_s": 0.0374002839998866,
   "ecalls": [
     {
       "pc": 65548,

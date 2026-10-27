@@ -12,12 +12,12 @@
     "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/input-mutated.json"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:41:55Z",
+  "started_utc": "2026-10-27T21:54:31Z",
   "exit": 1,
-  "elapsed_s": 0.018832683563232422,
-  "child_user_s": 0.010858999999999952,
-  "child_system_s": 0.0069110000000000005,
-  "child_cumulative_highwater_rss_kib": 81732,
+  "elapsed_s": 0.008512735366821289,
+  "child_user_s": 0.00448599999999999,
+  "child_system_s": 0.0033650000000000624,
+  "child_cumulative_highwater_rss_kib": 81364,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-input.stdout",
@@ -26,7 +26,7 @@
   },
   "stderr": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-mutate-input.stderr",
-    "bytes": 94,
-    "sha256": "5414c16381b3ce8c85ff41947fb1fc656be424daf15bddd25f100834c61840b1"
+    "bytes": 93,
+    "sha256": "df4fbad619df30dbe02ca5d920bde363c0661a0806eb906be7b7bbbb37af54c7"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "name": "all-count-erc20-transfer-from",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/erc20-transfer-from.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:56:09Z",
+  "exit": 0,
+  "elapsed_s": 0.0031282901763916016,
+  "child_user_s": 0.0,
+  "child_system_s": 0.0017849999999981492,
+  "child_cumulative_highwater_rss_kib": 1937904,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-transfer-from.stdout",
+    "bytes": 291,
+    "sha256": "280094f6c260091b51e7851e18b2e57f084d07a43926749c3fa4b133d2b77543"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-transfer-from.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

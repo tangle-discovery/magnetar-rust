@@ -1,0 +1,143 @@
+{
+  "instrument": "QEMU rv64 user 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/tools/qemu/usr/bin/qemu-riscv64",
+    "-cpu",
+    "rv64",
+    "-g",
+    "/tmp/qemu-abi-chgvkxru/debug.sock",
+    "/tmp/qemu-abi-chgvkxru/guest.elf"
+  ],
+  "elf": {
+    "path": "guests/evm-erc20-transfer.elf",
+    "bytes": 12712,
+    "sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0"
+  },
+  "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "seed_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+  "output_hex": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "output_sha256": "4c749e7f0677987cfa721eaa2b63d95445988f5730566377155a26159e78dbd8",
+  "elapsed_s": 0.08474038400004247,
+  "ecalls": [
+    {
+      "pc": 65644,
+      "a7": 2,
+      "a0": 0,
+      "a1": 0
+    },
+    {
+      "pc": 65696,
+      "a7": 2,
+      "a0": 8,
+      "a1": 0
+    },
+    {
+      "pc": 65732,
+      "a7": 2,
+      "a0": 16,
+      "a1": 0
+    },
+    {
+      "pc": 65752,
+      "a7": 2,
+      "a0": 24,
+      "a1": 0
+    },
+    {
+      "pc": 69984,
+      "a7": 3,
+      "a0": 1,
+      "a1": 8
+    },
+    {
+      "pc": 70000,
+      "a7": 3,
+      "a0": 0,
+      "a1": 8
+    },
+    {
+      "pc": 70016,
+      "a7": 3,
+      "a0": 0,
+      "a1": 8
+    },
+    {
+      "pc": 70032,
+      "a7": 3,
+      "a0": 0,
+      "a1": 8
+    },
+    {
+      "pc": 70048,
+      "a7": 3,
+      "a0": 0,
+      "a1": 8
+    },
+    {
+      "pc": 70064,
+      "a7": 3,
+      "a0": 18446744073709551614,
+      "a1": 8
+    },
+    {
+      "pc": 70080,
+      "a7": 3,
+      "a0": 18446744073709551615,
+      "a1": 8
+    },
+    {
+      "pc": 70096,
+      "a7": 3,
+      "a0": 18446744073709551615,
+      "a1": 8
+    },
+    {
+      "pc": 70112,
+      "a7": 3,
+      "a0": 18446744073709551615,
+      "a1": 8
+    },
+    {
+      "pc": 70128,
+      "a7": 93,
+      "a0": 0,
+      "a1": 0
+    }
+  ],
+  "ecall_sites": [
+    65644,
+    65696,
+    65732,
+    65752,
+    69984,
+    70000,
+    70016,
+    70032,
+    70048,
+    70064,
+    70080,
+    70096,
+    70112,
+    70128
+  ],
+  "entry": 65536,
+  "segments": [
+    {
+      "flags": 5,
+      "offset": 4096,
+      "vaddr": 65536,
+      "filesz": 4640,
+      "memsz": 4640
+    },
+    {
+      "flags": 6,
+      "offset": 12288,
+      "vaddr": 131072,
+      "filesz": 424,
+      "memsz": 1040
+    }
+  ],
+  "initialization": "mmap 2MiB stack at0xffe00000; zero all GPRs, sp=0xfffff000, pc=e_entry",
+  "adapter_scope": "delivered ELF code unmodified; custom ECALLs and initial state only; no retired count measured",
+  "stderr": ""
+}

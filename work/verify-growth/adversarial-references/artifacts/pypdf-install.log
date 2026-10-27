@@ -1,0 +1,6 @@
+WARNING: The directory '/home/agent/.sidecar/state/supervisor-cache/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting pypdf
+  Downloading pypdf-6.21.3-py3-none-any.whl.metadata (7.6 kB)
+Downloading pypdf-6.21.3-py3-none-any.whl (409 kB)
+Installing collected packages: pypdf
+Successfully installed pypdf-6.21.3

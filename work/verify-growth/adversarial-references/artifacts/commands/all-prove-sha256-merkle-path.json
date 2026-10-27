@@ -1,0 +1,34 @@
+{
+  "name": "all-prove-sha256-merkle-path",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/guests/sha256-merkle-path.elf",
+    "--input",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:32Z",
+  "exit": 0,
+  "elapsed_s": 33.735517740249634,
+  "child_user_s": 130.435466,
+  "child_system_s": 8.175918,
+  "child_cumulative_highwater_rss_kib": 1937904,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-sha256-merkle-path.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-sha256-merkle-path.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

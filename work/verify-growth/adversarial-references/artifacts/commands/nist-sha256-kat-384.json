@@ -1,0 +1,27 @@
+{
+  "name": "nist-sha256-kat-384",
+  "argv": [
+    "openssl",
+    "dgst",
+    "-sha256",
+    "-binary"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:56:22Z",
+  "exit": 0,
+  "elapsed_s": 0.009923934936523438,
+  "child_user_s": 0.0028559999999999974,
+  "child_system_s": 0.005709999999999993,
+  "child_cumulative_highwater_rss_kib": 19200,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/nist-sha256-kat-384.stdout",
+    "bytes": 32,
+    "sha256": "54a63911d95d7674f8899b440c0147c8f32841639b7d99a15f08602078434033"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/nist-sha256-kat-384.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

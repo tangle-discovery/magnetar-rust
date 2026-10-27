@@ -1,0 +1,66 @@
+# Fresh native bindings and independent output references
+
+This arm tests the executable source of `a19cd9f35a8602ae5b0e06485a71b82483afcb20`; it changes no production Rust, guest, protocol, parameter or transcript code. Its scripts, receipts and source snapshots are under this directory. Required-claim settlement is **UNKNOWN**: the changed-cycle probe reproduces a false-bound acceptance, direct NIST raw-state coverage remains partial, and neither installed second zkVM accepts the delivered ELF unchanged.
+
+Owner: Runtime `magnetar-rust-sandbox-20261027f:s2:s2`, sandbox `sandbox-f38c4cfc12a4`, hostname `81955288ade0`, configured branch `runs/magnetar-rust-sandbox-20261027f/sandbox-f38c4cfc12a4`. Initial HEAD `5a0224f4b7f714699fd5c75c78426de6ec4e82cc`; executable-source diff from a19cd9f is empty. First checked evidence commit `aab4a9cd820e8cb3961d7587b5042a5192d57f13` was pushed through the configured disco refspec. See `artifacts/hardware.json` and command JSON for each later execution's source context. Actual financial cost is UNKNOWN.
+
+## Decision and method
+
+Field: zero-knowledge proof engineering. The hypothesis is that the native proof binds program, input, output and initial state while independent implementations produce the same guest outputs. The strongest rival is that apparent correctness comes from shared interpreter assumptions or a verifier ignoring part of the public statement. Pair every attack with an honest proof; count retired, virtual and padded rows; calibrate each reference adapter; retain every mismatch.
+
+Raw material: the full mounted commissioning ABI, claims, previous, paper, handoff, battery, provenance, gaps, blocker ledger and root plan; actual delivered ELFs; native proof bytes; primary QEMU/geth/Jolt/SP1/OpenSSL/XKCP sources and NIST vectors. Methods: offline locked release Cargo, independent native CLIs, Linux Landlock, records-injectable forged execution, QEMU GDB ECALL interception, SHA-256 artifact binding, NIST known answers and actual geth storage transitions. Outside pass line: honest exit0, all specified false-statement rejections, keys <=4096B, and exact independently executed output bytes for each claimed case. Any false acceptance or missing independent case remains a gap.
+
+```text
+Start from current a19cd9f executable source and the complete commissioning ABI. Run fresh honest and corruption, public mutation, cross-key, changed-cycle, forged-initial-state and output-heavy native scenarios. Build offline release, run properties/scenarios and selfcheck. Operate the four named reference instruments, check adapter assumptions against primary sources and compare identical ELF/input or calldata/storage bytes. Preserve commands, hashes, actual trace counts and hardware. Report per-claim coverage and exact failures; retain open disputes and do not treat internal Python as an independent reference.
+```
+
+## Observed native results
+
+`artifacts/native/results.json` binds each verifier invocation to its proof, key, public-instance hashes and cycle argument. `artifacts/native/hashes.json` binds binaries, ELF, seed and all produced proofs. The fresh seed SHA-256 is `9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91`; exact bytes are in the public JSON and evidence archive.
+
+| Probe | Actual result |
+|---|---|
+| Honest Fibonacci | Prove0, verify0; 243 retired, 243 virtual rows before halted repeat, 256 padded rows; 494376B proof; 155B key |
+| Proof corruption | All23 sampled one-bit corruptions rejected, including header, interior and final byte; this is sampled coverage, not an exhaustive byte sweep |
+| Public output / public input mutations | Both rejected |
+| Cross-key | Fibonacci proof rejected against hot-cell-increment key |
+| Forged initial entry | Re-enter at micro-PC26 instead of0; skip computation and emit eight zero bytes instead of `505ada04e99f4c3e`; an internally consistent 383948B proof is produced and the separate native verifier rejects it at Mosaic batch round0 |
+| Changed cycle argument | `--cycles 0` rejected; **`--cycles 1` accepted for the 243-retired execution**; 4095,8192,1048576,4294967295 also accepted. This is an observed contract mismatch, not a passing binding result |
+| Program-absent verifier | Landlock ABI4 denies reading the delivered Fibonacci ELF; the calibrated wrapper then execs a copied native verifier, which accepts with only key/proof/public accessible under the workspace. Library paths are separately allowed |
+| Fresh output-heavy ELF | 3013 retired /3013 virtual rows before halted repeat /4096 padded; 6008 output bytes; prove0/verify0; 681764B proof; 155B key; arithmetic output and QEMU output both match |
+| Every delivered workload | Fresh proofs and native verification for all15 at a65536 retired-cycle ceiling, each key155B; all15 public outputs equal independent QEMU outputs |
+
+The generated output-heavy ELF SHA-256 is `c5e309362d91f2a7f26918064b92485cc57cd8990618263a680a19315d403e4b`; its source generator is `native_probes.py`. The forged-state harness links unchanged optimized release libraries using `rustc -O -C panic=abort`; `native-forge.rs` is a committed, meaningful attack scenario, not a verifier mock.
+
+`artifacts/workload-proofs/matrix.json` contains exact guest/seed/ELF/key/proof hashes, native commands and all trace counts. Keccak retires7038 instructions and Merkle-path32653 on this seed. A65536 ceiling covers these honest controls; this does not repair the root-owned4096-cycle discrepancy. The `first_halted_row` counter counts virtual records preceding the halted repeat, and is distinct from the retired-instruction counter and padded vector length.
+
+## Reference inventory and claim coverage
+
+| Required claim / instrument | Actual version and primary source | License inspected | Operation and coverage |
+|---|---|---|---|
+| `reference-rv64i`: rv64 QEMU | QEMU10.0.13, Debian `1:10.0.13+ds-0+deb13u1`; [exact package](https://deb.debian.org/debian/pool/main/q/qemu/qemu-user_10.0.13+ds-0+deb13u1_amd64.deb), [source receipt](https://deb.debian.org/debian/pool/main/q/qemu/qemu_10.0.13+ds-0+deb13u1.dsc) | QEMU emulator GPL-2.0; component notices retained in `qemu-license.txt` | Installed and operated. All15 delivered ELFs on two fresh seeds, zero and ff:60/60 equal the in-tree native interpreter; the new6008B ELF also matches:61/61. All15 fresh native proof outputs match QEMU. The hidden check's own Python interpreter/hidden inputs are unavailable here; its verdict remains UNKNOWN |
+| `reference-fips-hashes`: NIST CAVP + OpenSSL | [NIST byte-oriented SHAVS vectors](https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/secure-hashing), `SHA256ShortMsg.rsp`; OpenSSL3.5.7, Debian build2026-09-29 | OpenSSL Apache-2.0; NIST publication has no separate software license located | OpenSSL passes all65 short-message KATs. Delivered SHA256 guest on the actual NIST256-bit message equals its digest. Merkle guest matches OpenSSL's five hashes on seven inputs, covering all four branch orientations |
+| `reference-fips-hashes`: XKCP + FIPS202 | XKCP C source `4affab454735d54e78156880b3b44e38dcbf765c`; [readable C implementation](https://github.com/XKCP/XKCP/blob/4affab454735d54e78156880b3b44e38dcbf765c/Standalone/CompactFIPS202/C/Keccak-readable-and-compact.c), [NIST SHA3 empty-message example](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA3-256_Msg0.pdf#page=37) | C source CC0-1.0 waiver; source notices retained | External C permutation matches all200 NIST output-state bytes for the padded empty block and the Keccak-team zero-state KAT. Delivered raw Keccak guest matches C on seven seeds. **Direct delivery of NIST's padded200B initial state to this32B-seed raw guest is not supported**; no padding substitution is claimed. Required row remains PARTIAL pending reviewer acceptance/additional direct guest coverage |
+| `reference-evm`: geth `evm` | `1.17.10-stable-1df30b18`; [official archive](https://gethstore.blob.core.windows.net/builds/geth-alltools-linux-amd64-1.17.10-1df30b18.tar.gz), [runner source](https://github.com/ethereum/go-ethereum/blob/v1.17.10/cmd/evm/runner.go) | GPL-3.0-or-later for executable; license retained | Actual calldata/storage execution: all four token guests on five seeds20/20 byte-equal. Six controls cover success, insufficient balance, overflow, allowance failure/success, fixed bytecode modulo arithmetic. Every mixed-block case executes8 ordered geth calls, carrying actual returned storage. No Python EVM is used |
+| `reference-second-zkvm`: Jolt | Official source `629b7d95913d38b4946443a8761d391350939ea8`; tracer0.2.0 built with Rust1.95 | Repo MIT/Apache-2.0; tracer package MIT | Installed/built and actually invoked on the unchanged delivered Fibonacci ELF. Exit101: failed to decode word0xffffffff at0x10000. Loader copies section data only at/above0x80000000; delivered normalized ELF has PT_LOAD at0x10000 and no section headers. ECALL traps to mtvec rather than the commission ABI. Output coverage0/15, UNKNOWN |
+| `reference-second-zkvm`: SP1 | CLI6.10.0 and official executor `d83ed91f96701209613720708f36ffce0e98ed33`; focused operation runner built with Rust1.95 | MIT/Apache-2.0 | Actual original ELF/seed load exits101: `ELF has a segment that is below the STACK_TOP`, elf.rs267; STACK_TOP=0x78000000. CLI vkey also exits1, `setup task failed`. No relocation, recompilation to another ISA, changed guest, or proof is counted. Output coverage0/15, UNKNOWN |
+
+Tool archives, executables, source files and NIST PDF hashes are in `artifacts/instrument-hashes.json` and `artifacts/tool-pins.json`. Detailed per-input evidence: `artifacts/qemu/matrix.json`, `artifacts/fips/guest-comparisons.json`, `artifacts/fips/instrument-calibration.json`, `artifacts/evm/comparisons.json`, plus every command's stdout/stderr/argv receipt under `artifacts/commands/`.
+
+## Adapter scope
+
+QEMU executes each delivered ELF's unchanged instruction bytes. Its GDB stub intercepts only ECALL sites and supplies the commission's effects for a7=1,2,3,93. The harness first maps the ABI stack with a Linux mmap call, then resets all GPRs, SP and entry PC before execution. It copies the same ELF bytes into a temporary executable file because QEMU refuses the repository's non-executable file mode. QEMU's rv64 CPU supports a superset of RV64I; Magnetar's unchanged strict gate checks delivered instruction words. No guest instructions are translated or emulated in Python.
+
+`adapter_canary.py` exercises initial zero registers/SP, input length32, input offset31 right-padding, offset32 zero and3/8-byte output. The correct vector passes and a one-byte degraded oracle is rejected. The adapter is validated for these delivered ELFs and generated probes; it is not a claim of complete emulation of all arbitrary sparse zero-filled Harvard memory layouts.
+
+Geth executes the commission's exact fixed bytecode for evm-erc20-transfer. The three checked-token workloads use independently assembled checked EVM bytecode with the same seed-derived values, calldata and storage. The assembler's six controls validate stack ordering, rollback and overflow distinctions. Python performs encoding and byte comparison; geth determines success and post-state. The external tooling is audit-only and adds no dependency to production Cargo.
+
+## Checks and reproduction
+
+Executed: offline/locked optimized release build;27 scenarios/properties across fresh_witness, memstages_props, memwire_props, shift_witness_prop; both mvm workload tests; `bash scripts/selfcheck.sh`14PASS/0FAIL/0SKIP. Selfcheck's flag-only fixed trace does **not** establish real verifier growth. No speed gain, paper-scale result or full SOLVED verdict is claimed.
+
+To establish the pinned local reference tools, run `python3 work/verify-growth/adversarial-references/bootstrap_references.py`; add `--second-zkvm` to rebuild the two exact operation probes. This fetches audit tools; the production build still runs offline. Then run `bash work/verify-growth/adversarial-references/rerun.sh` from the repo root. The replay reproduces the positive-cycle defect; exit0 from the replay means evidence reproduced, not correctness-gate acceptance. NIST PDF extraction and source snapshots are retained as input artifacts. Native proof/key/seed/ELF files are preserved in the evidence archive.
+
+Failed operations are evidence: initial Cargo absent; inherited Rustup cache permission denied; QEMU attempt to disable A while leaving Zawrs enabled rejected; first QEMU guest load failed until executable mode was set; initial Rust harness compile needed panic=abort. Both report_blocked calls for native tool failures returned coordinator `unknown-tool` for exec_command, so no infrastructure remedy was claimed. Exact errors remain in command logs and `initial-failures.json`.
+
+Retain Route A22a caveats, rc3 `112c26573e242ca91f60ab1f885e1ca956c6faac`, main a19cd9f containing2adaf6d, and open `c309bb08b9af`. Root owns cycle-contract resolution, global gaps and soundness analysis. Inherited public15/15 is not SOLVED. Next useful work is a documented same-ELF/custom-ABI second-zkVM adapter accepted by its proving machine and direct raw FIPS202 guest coverage; unsupported conversions do not close either gap.

@@ -12,12 +12,12 @@
     "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:41:55Z",
+  "started_utc": "2026-10-27T21:54:31Z",
   "exit": 0,
-  "elapsed_s": 0.04243898391723633,
-  "child_user_s": 0.028729000000000005,
-  "child_system_s": 0.012879000000000085,
-  "child_cumulative_highwater_rss_kib": 81732,
+  "elapsed_s": 0.03484678268432617,
+  "child_user_s": 0.028224999999999945,
+  "child_system_s": 0.006047999999999942,
+  "child_cumulative_highwater_rss_kib": 81364,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-8192.stdout",
@@ -27,6 +27,6 @@
   "stderr": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-cycle-8192.stderr",
     "bytes": 38,
-    "sha256": "802d45f00895cb09b158b89fb68ae1a69a9616a22ea55826526fa0b31427aa66"
+    "sha256": "3c5425eec14021dce7e6d8c8bb04440f582df4207474d201cf464e8b9abc33e6"
   }
 }

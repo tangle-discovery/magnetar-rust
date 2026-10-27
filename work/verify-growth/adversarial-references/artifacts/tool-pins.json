@@ -1,0 +1,41 @@
+{
+  "jolt_source": "629b7d95913d38b4946443a8761d391350939ea8",
+  "sp1_source": "d83ed91f96701209613720708f36ffce0e98ed33",
+  "downloads": [
+    {
+      "url": "https://deb.debian.org/debian/pool/main/q/qemu/qemu-user_10.0.13+ds-0+deb13u1_amd64.deb",
+      "local": "tools/qemu-user.deb",
+      "sha256": "ca6ede739327a20ae5a3498230c8a3a9a072c586e131bc6bcc1201eb1725e336"
+    },
+    {
+      "url": "https://gethstore.blob.core.windows.net/builds/geth-alltools-linux-amd64-1.17.10-1df30b18.tar.gz",
+      "local": "tools/geth-alltools.tar.gz",
+      "sha256": "f991c32e5b7bb68db97a1b06d50c7c06f6aa9ae84d8f6f9b2301dc02cad2a7cf"
+    },
+    {
+      "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_amd64.tar.gz",
+      "local": "tools/sp1-cli.tar.gz",
+      "sha256": "10394a834a0ab325b3736a74d0b7087274f2c6a66e2b38f96ecf3e9ecdf9e7b5"
+    },
+    {
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/shs/shabytetestvectors.zip",
+      "local": "tools/shabytetestvectors.zip",
+      "sha256": "929ef80b7b3418aca026643f6f248815913b60e01741a44bba9e118067f4c9b8"
+    },
+    {
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA3-256_Msg0.pdf",
+      "local": "tools/SHA3-256_Msg0.pdf",
+      "sha256": "72c5a5d37ed639058421b0a292775605a6be1631cfc4c156a2fb4739e68f8e9c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/XKCP/XKCP/4affab454735d54e78156880b3b44e38dcbf765c/Standalone/CompactFIPS202/C/Keccak-readable-and-compact.c",
+      "local": "artifacts/XKCP-Keccak-readable-and-compact.c",
+      "sha256": "7d25b518f28b4b9be141495dde205621fdb528e880596ef9507d30ba1b937dc9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/XKCP/XKCP/4affab454735d54e78156880b3b44e38dcbf765c/tests/TestVectors/KeccakF-1600-IntermediateValues.txt",
+      "local": "artifacts/KeccakF-1600-IntermediateValues.txt",
+      "sha256": "db0947545a5d91c20b2105aac75fac430deafe0ccaecb660af60044244df30d4"
+    }
+  ]
+}

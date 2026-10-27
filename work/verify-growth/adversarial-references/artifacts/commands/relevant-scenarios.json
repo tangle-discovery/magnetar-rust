@@ -18,21 +18,21 @@
     "shift_witness_prop"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:41:48Z",
+  "started_utc": "2026-10-27T21:56:28Z",
   "exit": 0,
-  "elapsed_s": 33.964585304260254,
-  "child_user_s": 101.26752499999999,
-  "child_system_s": 6.727392,
-  "child_cumulative_highwater_rss_kib": 574116,
+  "elapsed_s": 11.423642873764038,
+  "child_user_s": 14.426902,
+  "child_system_s": 1.1050870000000002,
+  "child_cumulative_highwater_rss_kib": 159864,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/relevant-scenarios.stdout",
     "bytes": 1683,
-    "sha256": "e9b048c4accef9e45eb00962e9ebc07cd129a175829a99ffbf2f2b620ffe8040"
+    "sha256": "fa08fc09be413741b1ef1f02230fb931e911c45fa89463e24428446d7018a88a"
   },
   "stderr": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/relevant-scenarios.stderr",
-    "bytes": 44191,
-    "sha256": "48db866f898eb575320c7da028066d37b17583598198a6b622e0b80c7c3a4624"
+    "bytes": 43130,
+    "sha256": "ad812fbb31ffecc159f28030552042d3ecf8abec685b84ca1a014ec171bc8aca"
   }
 }

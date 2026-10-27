@@ -1,0 +1,66 @@
+{
+  "kind": "evidence",
+  "assessment": "UNKNOWN: not full correctness acceptance",
+  "source_base": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "source_receipt_head": "aab4a9cd820e8cb3961d7587b5042a5192d57f13",
+  "branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-f38c4cfc12a4",
+  "production_diff_to_base_exit": 0,
+  "sandbox": "sandbox-f38c4cfc12a4",
+  "hostname": "81955288ade0",
+  "native": {
+    "commands": 44,
+    "sampled_corruptions_rejected": 23,
+    "forged_entry_rejected": true,
+    "cycle1_false_acceptance": true,
+    "heavy_output_bytes": 6008,
+    "keys_max_bytes": 155
+  },
+  "claims": {
+    "reference-rv64i": {
+      "instrument_established": true,
+      "matching_cases": 61,
+      "total": 61,
+      "workloads": 15,
+      "native_proof_qemu_matches": 15,
+      "hidden_check_python": "unavailable"
+    },
+    "reference-evm": {
+      "instrument_established": true,
+      "matching_cases": 20,
+      "total": 20,
+      "workloads": 4,
+      "controls": 6
+    },
+    "reference-fips-hashes": {
+      "instrument_established": true,
+      "sha256_nist_kats": 65,
+      "guest_matches": 15,
+      "guest_cases": 15,
+      "nist_raw_state_direct_guest_coverage": "UNKNOWN: 200B padded state not expressible through delivered32B seed ABI",
+      "assessment": "PARTIAL"
+    },
+    "reference-second-zkvm": {
+      "instrument_established": false,
+      "installed_operated": [
+        "Jolt tracer0.2.0",
+        "SP1 CLI6.10.0 + official executor"
+      ],
+      "output_comparison_cases": 0,
+      "assessment": "UNKNOWN",
+      "jolt_error": "\nthread 'main' (31105) panicked at tracer/src/emulator/cpu.rs:1465:5:\nFailed to decode instruction: word=0xffffffff, address=0x10000, compressed=true: Unknown opcode\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "sp1_error": "\nthread 'main' (109622) panicked at src/main.rs:10:39:\nSP1 ELF loader: ELF has a segment that is below the STACK_TOP\n\nLocation:\n    /home/agent/repo/work/verify-growth/adversarial-references/tools/sp1/crates/core/executor/src/disassembler/elf.rs:267:13\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+    }
+  },
+  "checks": {
+    "release_offline_locked": 0,
+    "mprove_property_scenario_tests": 27,
+    "mvm_workload_tests": 2,
+    "selfcheck": "14PASS0FAIL0SKIP"
+  },
+  "retained_open": [
+    "c309bb08b9af",
+    "root-owned cycle contract"
+  ],
+  "actual_cost": "UNKNOWN",
+  "performance_gain": "not claimed"
+}

@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 14.21 ms REJECT
+[verify-warm] run 1/1 5.74 ms REJECT
 magnetar-verify: REJECT — vs verify: BadShape

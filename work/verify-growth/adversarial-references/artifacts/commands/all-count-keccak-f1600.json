@@ -1,0 +1,26 @@
+{
+  "name": "all-count-keccak-f1600",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/keccak-f1600.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:32Z",
+  "exit": 0,
+  "elapsed_s": 0.013048410415649414,
+  "child_user_s": 0.00717199999999707,
+  "child_system_s": 0.005123000000001099,
+  "child_cumulative_highwater_rss_kib": 995516,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-keccak-f1600.stdout",
+    "bytes": 487,
+    "sha256": "6f7f849538e4947331680f1ed415c4be337acc153df648b84d4cb1f8961d1524"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-keccak-f1600.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

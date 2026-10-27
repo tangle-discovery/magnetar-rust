@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 13.45 ms REJECT
+[verify-warm] run 1/1 18.80 ms REJECT
 magnetar-verify: REJECT — mosaic batch: mosaic batch: round 0 sum check failed

@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-cj4pb2jg/debug.sock",
-    "/tmp/qemu-abi-cj4pb2jg/guest.elf"
+    "/tmp/qemu-abi-9p8piysq/debug.sock",
+    "/tmp/qemu-abi-9p8piysq/guest.elf"
   ],
   "elf": {
     "path": "guests/hot-cell-increment.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91",
   "output_hex": "74153f590cac6e0c",
   "output_sha256": "87fd5fd9b0e232242058f2745a6385a325587c29b34d3dca4a91ff092888895b",
-  "elapsed_s": 0.2107606099999657,
+  "elapsed_s": 0.03443538999999873,
   "ecalls": [
     {
       "pc": 65548,

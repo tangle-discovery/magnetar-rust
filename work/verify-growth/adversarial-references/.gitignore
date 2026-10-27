@@ -9,4 +9,9 @@
 /artifacts/native/*jail/
 /artifacts/*.elf
 /artifacts/qemu/*.bin
+/artifacts/workload-proofs/*.vk
+/artifacts/workload-proofs/*.proof
+/sp1-operation/target/
+/evidence/native-evidence.tar.gz.b64.part*
+/evidence/replay-check/
 __pycache__/

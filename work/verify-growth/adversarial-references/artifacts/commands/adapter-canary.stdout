@@ -1,0 +1,2 @@
+qemu-canary-rvrun: exit=0 wall=0.004s
+ADAPTER_CANARY correct=PASS degraded=REJECT

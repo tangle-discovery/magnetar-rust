@@ -1,0 +1,26 @@
+{
+  "name": "all-count-sha256",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/sha256.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:16Z",
+  "exit": 0,
+  "elapsed_s": 0.004937410354614258,
+  "child_user_s": 0.0020840000000035275,
+  "child_system_s": 0.0020839999999999748,
+  "child_cumulative_highwater_rss_kib": 623272,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-sha256.stdout",
+    "bytes": 151,
+    "sha256": "540ad0b88415954fff5f743b52dfb1790e81edd0f43edb87d7f272aa73651655"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-sha256.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

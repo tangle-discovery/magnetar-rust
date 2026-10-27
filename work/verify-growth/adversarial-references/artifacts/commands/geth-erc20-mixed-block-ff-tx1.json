@@ -1,0 +1,33 @@
+{
+  "name": "geth-erc20-mixed-block-ff-tx1",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/tools/geth-alltools-linux-amd64-1.17.10-1df30b18/evm",
+    "run",
+    "--dump",
+    "--prestate",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/evm/erc20-mixed-block-ff-tx1-prestate.json",
+    "--receiver",
+    "0x0000000000000000000000000000000000000010",
+    "--input",
+    "0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000ff",
+    "600035600052602035602052604035604052600051546060526020515460805260405160605110610053576040516080510160a05260805160a0511061005357604051606051036000515560a05160205155005b60006000fd"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:56:26Z",
+  "exit": 0,
+  "elapsed_s": 0.03281545639038086,
+  "child_user_s": 0.018678000000000083,
+  "child_system_s": 0.02075399999999994,
+  "child_cumulative_highwater_rss_kib": 30748,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-erc20-mixed-block-ff-tx1.stdout",
+    "bytes": 1454,
+    "sha256": "2751245a1d95b14332cd03b08ea5800f0337ae4cce4cf5be2cd7d98fafe9cb49"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-erc20-mixed-block-ff-tx1.stderr",
+    "bytes": 351,
+    "sha256": "4cafbd76e69b9c6ca35174b504f17fc0d12009f6bb8b4122768b84376a86135b"
+  }
+}

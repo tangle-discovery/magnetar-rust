@@ -11,8 +11,8 @@
   },
   "results.json": {
     "path": "work/verify-growth/adversarial-references/artifacts/native/results.json",
-    "bytes": 58252,
-    "sha256": "2423e1509096c63edd0590d5c0fa3862927bec7cc8901dd14b861b3a7c41003f"
+    "bytes": 83664,
+    "sha256": "035e28251e4b6ac667fc5143cde60acb7f4efe3af69408c9e8cb9804755ec39e"
   },
   "honest.proof": {
     "path": "work/verify-growth/adversarial-references/artifacts/native/honest.proof",

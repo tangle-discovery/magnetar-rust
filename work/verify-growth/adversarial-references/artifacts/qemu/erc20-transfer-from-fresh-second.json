@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-fur8ldxt/debug.sock",
-    "/tmp/qemu-abi-fur8ldxt/guest.elf"
+    "/tmp/qemu-abi-9kg5ejh_/debug.sock",
+    "/tmp/qemu-abi-9kg5ejh_/guest.elf"
   ],
   "elf": {
     "path": "guests/erc20-transfer-from.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
   "output_hex": "0100000000000000877e7abfcd77f73f27159dc9ad36fe5578818540328808c0d8ea623652c901aac29109514839e8309b7c6c879a02eada22fbe646687ae11a4a10841016b1df705efc017f62c655e3288278406bb1a15cfe92248942855cf979ee60b7ef02acc6",
   "output_sha256": "2c7f561f40494fabdea88fa5cf2cb14da8b3862c0461d2d35da4ba879b0f10c3",
-  "elapsed_s": 0.08267200599993885,
+  "elapsed_s": 0.06853538400014259,
   "ecalls": [
     {
       "pc": 65572,

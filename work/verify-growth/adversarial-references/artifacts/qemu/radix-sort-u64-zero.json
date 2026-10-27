@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-jcwv560k/debug.sock",
-    "/tmp/qemu-abi-jcwv560k/guest.elf"
+    "/tmp/qemu-abi-ui1yy9u0/debug.sock",
+    "/tmp/qemu-abi-ui1yy9u0/guest.elf"
   ],
   "elf": {
     "path": "guests/radix-sort-u64.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
   "output_hex": "0000000000000000000000000000000000000000000000000000000000000000",
   "output_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
-  "elapsed_s": 0.06891699000004792,
+  "elapsed_s": 0.07743735600001855,
   "ecalls": [
     {
       "pc": 65548,

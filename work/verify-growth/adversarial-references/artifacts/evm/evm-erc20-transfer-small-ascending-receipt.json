@@ -1,0 +1,72 @@
+{
+  "name": "evm-erc20-transfer-small-ascending",
+  "evm_version": "1.17.10-stable-1df30b18",
+  "bytecode": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+  "calldata": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000003000000000000006400000000000000050000000000000002",
+  "pre_storage": {
+    "0": "31385508676933403819859511849880209007493866669404837642340",
+    "1": "627710173538668076385280354155371333927589310971709711450115"
+  },
+  "post_storage": {
+    "0": "12554203470773361494323906888163363412757105872467365199970",
+    "1": "646541478744828118710815959117088179522326071768647183892485"
+  },
+  "success": true,
+  "geth_dump": {
+    "root": "f7320e87cac1ce0ea4aadc50803459e0fcebfa41ac23e213589854f12b1fd7b8",
+    "accounts": {
+      "0x0000000000000000000000000000000000000010": {
+        "balance": "0",
+        "nonce": 0,
+        "root": "0x4c98e95bdc6c0a1ba3c759a689a5f275b8a8682983b1e903528b53168bfa7b4c",
+        "codeHash": "0x5d5296b7ef68f96e18ed2a910978193a723c969b06661454de5c783cfe18fdd2",
+        "code": "0x60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage": {
+          "0x0000000000000000000000000000000000000000000000000000000000000000": "01ffffffffffffff9dfffffffffffffffe0000000000000062",
+          "0x0000000000000000000000000000000000000000000000000000000000000001": "67000000000000006900000000000000070000000000000005"
+        },
+        "address": "0x0000000000000000000000000000000000000010",
+        "key": "0x90b0d289ea211dca8e020c9cc8c5d6ba2f416fe15fa692b47184a4b946b2214d"
+      }
+    }
+  },
+  "geth_trailer": "\n\n",
+  "command": {
+    "name": "geth-evm-erc20-transfer-small-ascending",
+    "argv": [
+      "/home/agent/repo/work/verify-growth/adversarial-references/tools/geth-alltools-linux-amd64-1.17.10-1df30b18/evm",
+      "run",
+      "--dump",
+      "--prestate",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/evm/evm-erc20-transfer-small-ascending-prestate.json",
+      "--receiver",
+      "0x0000000000000000000000000000000000000010",
+      "--input",
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000003000000000000006400000000000000050000000000000002",
+      "60403560003554818110601d5781900360003555602035540160203555005b60006000fd"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:56:27Z",
+    "exit": 0,
+    "elapsed_s": 0.036414146423339844,
+    "child_user_s": 0.026653000000000038,
+    "child_system_s": 0.02085899999999996,
+    "child_cumulative_highwater_rss_kib": 30924,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-evm-erc20-transfer-small-ascending.stdout",
+      "bytes": 985,
+      "sha256": "e983cd51a19fd2245a881d89fdc98d05437942ea1ac2df2482be8c7b73df784e"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-evm-erc20-transfer-small-ascending.stderr",
+      "bytes": 349,
+      "sha256": "bca127467503499d383ff7a3e3b01d593d95fcf4bdb77674c55eb3582b12b0c1"
+    }
+  },
+  "prestate": {
+    "path": "work/verify-growth/adversarial-references/artifacts/evm/evm-erc20-transfer-small-ascending-prestate.json",
+    "bytes": 811,
+    "sha256": "b23cab04485008a7dbc221eeb69286e4a4986f3f2b254481b7b461beb1983fc0"
+  }
+}

@@ -5,17 +5,17 @@
     "scripts/selfcheck.sh"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:40:35Z",
+  "started_utc": "2026-10-27T21:56:40Z",
   "exit": 0,
-  "elapsed_s": 4.478466510772705,
-  "child_user_s": 3.579946,
-  "child_system_s": 2.966205,
-  "child_cumulative_highwater_rss_kib": 163388,
+  "elapsed_s": 4.6446568965911865,
+  "child_user_s": 3.759023,
+  "child_system_s": 3.041799,
+  "child_cumulative_highwater_rss_kib": 163200,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/selfcheck.stdout",
     "bytes": 794,
-    "sha256": "61c9e704d7609f727913e2f5af1d274297f8a539fae9a622b2b2123e6bec8a13"
+    "sha256": "db50f1762ea96cd720d2124f9425324df572d903a917ac6de80b9e1624841bc7"
   },
   "stderr": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/selfcheck.stderr",

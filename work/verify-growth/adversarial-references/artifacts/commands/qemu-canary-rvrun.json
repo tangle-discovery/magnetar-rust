@@ -1,0 +1,28 @@
+{
+  "name": "qemu-canary-rvrun",
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/abi-canary.elf",
+    "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+    "--cycles",
+    "4096"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:54:46Z",
+  "exit": 0,
+  "elapsed_s": 0.003506898880004883,
+  "child_user_s": 0.0012979999999999997,
+  "child_system_s": 0.0012970000000000013,
+  "child_cumulative_highwater_rss_kib": 19840,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/qemu-canary-rvrun.stdout",
+    "bytes": 87,
+    "sha256": "c8a9d58fdb20b37b62dac6029865a69479e9c886007c233df29d115d0577fa90"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/qemu-canary-rvrun.stderr",
+    "bytes": 11,
+    "sha256": "8a1773b021af0636b72c5a8543ea078c7466a149d4657c50fdc998e79b3bfdce"
+  }
+}

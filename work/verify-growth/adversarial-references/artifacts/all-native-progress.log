@@ -1,0 +1,76 @@
+all-preprocess-fibonacci: exit=0 wall=0.032s
+all-prove-fibonacci: exit=0 wall=1.441s
+all-verify-fibonacci: exit=0 wall=0.041s
+all-count-fibonacci: exit=0 wall=0.003s
+fibonacci MATCH
+all-preprocess-hot-cell-increment: exit=0 wall=0.015s
+all-prove-hot-cell-increment: exit=0 wall=0.658s
+all-verify-hot-cell-increment: exit=0 wall=0.045s
+all-count-hot-cell-increment: exit=0 wall=0.003s
+hot-cell-increment MATCH
+all-preprocess-stream-copy: exit=0 wall=0.022s
+all-prove-stream-copy: exit=0 wall=0.814s
+all-verify-stream-copy: exit=0 wall=0.037s
+all-count-stream-copy: exit=0 wall=0.003s
+stream-copy MATCH
+all-preprocess-pointer-chase: exit=0 wall=0.024s
+all-prove-pointer-chase: exit=0 wall=1.492s
+all-verify-pointer-chase: exit=0 wall=0.059s
+all-count-pointer-chase: exit=0 wall=0.003s
+pointer-chase MATCH
+all-preprocess-binary-search: exit=0 wall=0.030s
+all-prove-binary-search: exit=0 wall=1.016s
+all-verify-binary-search: exit=0 wall=0.035s
+all-count-binary-search: exit=0 wall=0.005s
+binary-search MATCH
+all-preprocess-radix-sort-u64: exit=0 wall=0.044s
+all-prove-radix-sort-u64: exit=0 wall=1.279s
+all-verify-radix-sort-u64: exit=0 wall=0.036s
+all-count-radix-sort-u64: exit=0 wall=0.003s
+radix-sort-u64 MATCH
+all-preprocess-lz4-decode: exit=0 wall=0.034s
+all-prove-lz4-decode: exit=0 wall=2.339s
+all-verify-lz4-decode: exit=0 wall=0.042s
+all-count-lz4-decode: exit=0 wall=0.003s
+lz4-decode MATCH
+all-preprocess-varint-decode: exit=0 wall=0.036s
+all-prove-varint-decode: exit=0 wall=3.276s
+all-verify-varint-decode: exit=0 wall=0.061s
+all-count-varint-decode: exit=0 wall=0.003s
+varint-decode MATCH
+all-preprocess-sha256: exit=0 wall=0.101s
+all-prove-sha256: exit=0 wall=9.544s
+all-verify-sha256: exit=0 wall=0.041s
+all-count-sha256: exit=0 wall=0.005s
+sha256 MATCH
+all-preprocess-keccak-f1600: exit=0 wall=0.134s
+all-prove-keccak-f1600: exit=0 wall=15.226s
+all-verify-keccak-f1600: exit=0 wall=0.068s
+all-count-keccak-f1600: exit=0 wall=0.006s
+keccak-f1600 MATCH
+all-preprocess-sha256-merkle-path: exit=0 wall=0.099s
+all-prove-sha256-merkle-path: exit=0 wall=32.919s
+all-verify-sha256-merkle-path: exit=0 wall=0.044s
+all-count-sha256-merkle-path: exit=0 wall=0.036s
+sha256-merkle-path MATCH
+all-preprocess-erc20-transfer: exit=0 wall=0.038s
+all-prove-erc20-transfer: exit=0 wall=1.253s
+all-verify-erc20-transfer: exit=0 wall=0.036s
+all-count-erc20-transfer: exit=0 wall=0.002s
+erc20-transfer MATCH
+all-preprocess-erc20-transfer-from: exit=0 wall=0.058s
+all-prove-erc20-transfer-from: exit=0 wall=1.851s
+all-verify-erc20-transfer-from: exit=0 wall=0.051s
+all-count-erc20-transfer-from: exit=0 wall=0.005s
+erc20-transfer-from MATCH
+all-preprocess-erc20-mixed-block: exit=0 wall=0.029s
+all-prove-erc20-mixed-block: exit=0 wall=3.109s
+all-verify-erc20-mixed-block: exit=0 wall=0.061s
+all-count-erc20-mixed-block: exit=0 wall=0.003s
+erc20-mixed-block MATCH
+all-preprocess-evm-erc20-transfer: exit=0 wall=0.100s
+all-prove-evm-erc20-transfer: exit=0 wall=8.711s
+all-verify-evm-erc20-transfer: exit=0 wall=0.063s
+all-count-evm-erc20-transfer: exit=0 wall=0.007s
+evm-erc20-transfer MATCH
+ALL_NATIVE_QEMU 15/15 MATCH

@@ -1,0 +1,26 @@
+{
+  "name": "all-count-stream-copy",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/stream-copy.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:54:57Z",
+  "exit": 0,
+  "elapsed_s": 0.0030586719512939453,
+  "child_user_s": 0.0009250000000000647,
+  "child_system_s": 0.0009260000000002044,
+  "child_cumulative_highwater_rss_kib": 81384,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-stream-copy.stdout",
+    "bytes": 143,
+    "sha256": "db32b1970fd9a20030f5fe90409d5f322dfb8f373a7c99559cefa4c34ea6e18c"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-stream-copy.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

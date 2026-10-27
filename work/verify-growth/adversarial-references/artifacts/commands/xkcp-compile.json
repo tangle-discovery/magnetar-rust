@@ -1,0 +1,31 @@
+{
+  "name": "xkcp-compile",
+  "argv": [
+    "gcc",
+    "-shared",
+    "-fPIC",
+    "-O2",
+    "-DLITTLE_ENDIAN",
+    "work/verify-growth/adversarial-references/artifacts/XKCP-Keccak-readable-and-compact.c",
+    "-o",
+    "work/verify-growth/adversarial-references/tools/libxkcp-reference.so"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:52:20Z",
+  "exit": 0,
+  "elapsed_s": 0.12935924530029297,
+  "child_user_s": 0.084755,
+  "child_system_s": 0.04394100000000001,
+  "child_cumulative_highwater_rss_kib": 36072,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/xkcp-compile.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/xkcp-compile.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

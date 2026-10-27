@@ -1,0 +1,32 @@
+{
+  "name": "all-verify-stream-copy",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.vk",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:54:57Z",
+  "exit": 0,
+  "elapsed_s": 0.03577613830566406,
+  "child_user_s": 0.02767599999999959,
+  "child_system_s": 0.0069189999999998975,
+  "child_cumulative_highwater_rss_kib": 81384,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-stream-copy.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-stream-copy.stderr",
+    "bytes": 38,
+    "sha256": "1b3eb7b926da49551259ff42e3d541ac15b706d9e3533e66b8cf6bc2ec56bee3"
+  }
+}

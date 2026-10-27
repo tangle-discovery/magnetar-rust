@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-5db0e36x/debug.sock",
-    "/tmp/qemu-abi-5db0e36x/guest.elf"
+    "/tmp/qemu-abi-r01s0ftf/debug.sock",
+    "/tmp/qemu-abi-r01s0ftf/guest.elf"
   ],
   "elf": {
     "path": "guests/fibonacci.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
   "output_hex": "0000000000000000",
   "output_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-  "elapsed_s": 0.15998561300000347,
+  "elapsed_s": 0.031694358999857286,
   "ecalls": [
     {
       "pc": 65548,

@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 8.95 ms REJECT
+[verify-warm] run 1/1 9.12 ms REJECT
 magnetar-verify: REJECT — non-canonical field element

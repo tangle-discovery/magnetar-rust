@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-s2p40xg1/debug.sock",
-    "/tmp/qemu-abi-s2p40xg1/guest.elf"
+    "/tmp/qemu-abi-549puq_t/debug.sock",
+    "/tmp/qemu-abi-549puq_t/guest.elf"
   ],
   "elf": {
     "path": "guests/sha256.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
   "output_hex": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
   "output_sha256": "2dadf736deee4c9606e09b9ff8892a71da61228dcad0e85c6480dd3def58159e",
-  "elapsed_s": 0.08394247000001087,
+  "elapsed_s": 0.05534793900005752,
   "ecalls": [
     {
       "pc": 65632,

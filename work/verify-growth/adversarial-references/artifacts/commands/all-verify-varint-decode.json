@@ -1,0 +1,32 @@
+{
+  "name": "all-verify-varint-decode",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.vk",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:07Z",
+  "exit": 0,
+  "elapsed_s": 0.03868913650512695,
+  "child_user_s": 0.029285999999999035,
+  "child_system_s": 0.008077999999999363,
+  "child_cumulative_highwater_rss_kib": 165220,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-varint-decode.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-varint-decode.stderr",
+    "bytes": 38,
+    "sha256": "23d19496c6900540062c6798f1d7d91691615373c41542990c34e900c12ad74c"
+  }
+}

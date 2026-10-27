@@ -1,0 +1,28 @@
+{
+  "name": "all-preprocess-varint-decode",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/guests/varint-decode.elf",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.vk"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:03Z",
+  "exit": 0,
+  "elapsed_s": 0.028730154037475586,
+  "child_user_s": 0.016482999999999137,
+  "child_system_s": 0.02230100000000057,
+  "child_cumulative_highwater_rss_kib": 112216,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-varint-decode.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-varint-decode.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

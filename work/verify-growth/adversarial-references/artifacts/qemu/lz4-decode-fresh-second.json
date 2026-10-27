@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-y1krnlik/debug.sock",
-    "/tmp/qemu-abi-y1krnlik/guest.elf"
+    "/tmp/qemu-abi-xx96cijk/debug.sock",
+    "/tmp/qemu-abi-xx96cijk/guest.elf"
   ],
   "elf": {
     "path": "guests/lz4-decode.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
   "output_hex": "a5beafc3e995c13ba5beafc3e995c13ba5beafc3a451d44c2c1b1e351e403504",
   "output_sha256": "0bfba38421ac50b23d8c4b03dc87fd2e0ca7311948e5e5b46de4b836fcf98df2",
-  "elapsed_s": 0.16563420900001802,
+  "elapsed_s": 0.0415585949999695,
   "ecalls": [
     {
       "pc": 65624,

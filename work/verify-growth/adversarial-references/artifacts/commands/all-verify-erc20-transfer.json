@@ -1,0 +1,32 @@
+{
+  "name": "all-verify-erc20-transfer",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.vk",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:56:07Z",
+  "exit": 0,
+  "elapsed_s": 0.040322303771972656,
+  "child_user_s": 0.030049999999988586,
+  "child_system_s": 0.00901500000000155,
+  "child_cumulative_highwater_rss_kib": 1937904,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-erc20-transfer.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-erc20-transfer.stderr",
+    "bytes": 38,
+    "sha256": "25748310c4d40ff5e55ce2953bc5d4a1db332d6c5b6f33fcf301b0199761809c"
+  }
+}

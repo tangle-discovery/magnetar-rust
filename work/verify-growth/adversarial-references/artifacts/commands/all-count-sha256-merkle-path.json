@@ -1,0 +1,26 @@
+{
+  "name": "all-count-sha256-merkle-path",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/sha256-merkle-path.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:56:06Z",
+  "exit": 0,
+  "elapsed_s": 0.017827272415161133,
+  "child_user_s": 0.010334000000000287,
+  "child_system_s": 0.006199999999999761,
+  "child_cumulative_highwater_rss_kib": 1937904,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-sha256-merkle-path.stdout",
+    "bytes": 155,
+    "sha256": "1c2407e721e9aa902a7317361d3cd9d4731748f8571e79c5d34099783989673b"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-sha256-merkle-path.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

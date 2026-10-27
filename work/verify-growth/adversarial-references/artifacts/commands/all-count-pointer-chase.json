@@ -1,0 +1,26 @@
+{
+  "name": "all-count-pointer-chase",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/pointer-chase.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:54:59Z",
+  "exit": 0,
+  "elapsed_s": 0.0032248497009277344,
+  "child_user_s": 0.0008939999999997283,
+  "child_system_s": 0.0008930000000000327,
+  "child_cumulative_highwater_rss_kib": 81736,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-pointer-chase.stdout",
+    "bytes": 99,
+    "sha256": "76c2312f3fa11bacf8d0e85f9c0518b6803fefbbc32aa50b93c4507bcf54e301"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-pointer-chase.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

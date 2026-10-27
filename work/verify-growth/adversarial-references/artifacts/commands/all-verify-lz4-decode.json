@@ -1,0 +1,32 @@
+{
+  "name": "all-verify-lz4-decode",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.vk",
+    "--cycles",
+    "65536",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.proof",
+    "--public",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:03Z",
+  "exit": 0,
+  "elapsed_s": 0.0649409294128418,
+  "child_user_s": 0.045604000000000866,
+  "child_system_s": 0.01824099999999973,
+  "child_cumulative_highwater_rss_kib": 112216,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-lz4-decode.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-lz4-decode.stderr",
+    "bytes": 38,
+    "sha256": "4c7c511f261b6c79b1957e73d1700b6e5ef170938650c64ea8703d10739f09a8"
+  }
+}

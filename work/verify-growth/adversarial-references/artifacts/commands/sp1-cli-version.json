@@ -1,0 +1,26 @@
+{
+  "name": "sp1-cli-version",
+  "argv": [
+    "work/verify-growth/adversarial-references/tools/cargo-prove",
+    "prove",
+    "--version"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:47:59Z",
+  "exit": 0,
+  "elapsed_s": 0.0028433799743652344,
+  "child_user_s": 0.001527,
+  "child_system_s": 0.0015269999999999997,
+  "child_cumulative_highwater_rss_kib": 17024,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/sp1-cli-version.stdout",
+    "bytes": 57,
+    "sha256": "4fcda4c1cbe616b666a5782abfc9c238ca08804fe466ca96953afef220cd986e"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/sp1-cli-version.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -8,12 +8,12 @@
     "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy-vk.bin"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:41:55Z",
+  "started_utc": "2026-10-27T21:54:32Z",
   "exit": 0,
-  "elapsed_s": 0.01665949821472168,
-  "child_user_s": 0.006228000000000122,
-  "child_system_s": 0.016192999999999902,
-  "child_cumulative_highwater_rss_kib": 81732,
+  "elapsed_s": 0.008559942245483398,
+  "child_user_s": 0.0021839999999997417,
+  "child_system_s": 0.00982800000000017,
+  "child_cumulative_highwater_rss_kib": 81364,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-preprocess.stdout",

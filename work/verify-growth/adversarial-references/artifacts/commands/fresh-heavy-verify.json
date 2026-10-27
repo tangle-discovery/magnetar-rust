@@ -12,12 +12,12 @@
     "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/heavy.json"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:42:15Z",
+  "started_utc": "2026-10-27T21:54:46Z",
   "exit": 0,
-  "elapsed_s": 0.04598212242126465,
-  "child_user_s": 0.03096800000000144,
-  "child_system_s": 0.013986000000000054,
-  "child_cumulative_highwater_rss_kib": 504532,
+  "elapsed_s": 0.05006861686706543,
+  "child_user_s": 0.03605799999999704,
+  "child_system_s": 0.013020000000000032,
+  "child_cumulative_highwater_rss_kib": 504624,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-verify.stdout",
@@ -27,6 +27,6 @@
   "stderr": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-heavy-verify.stderr",
     "bytes": 38,
-    "sha256": "a23e7b8539fab64e9f53ba6b8b22d4ad9e89a7befe253187f05057f01a833189"
+    "sha256": "d4986238b4d03f393c166744320cf08e3927cae21aa6cfd73fcd3df3251ac6c8"
   }
 }

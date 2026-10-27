@@ -1,0 +1,33 @@
+{
+  "name": "geth-evm-erc20-transfer-fresh-second",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/tools/geth-alltools-linux-amd64-1.17.10-1df30b18/evm",
+    "run",
+    "--dump",
+    "--prestate",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/evm/evm-erc20-transfer-fresh-second-prestate.json",
+    "--receiver",
+    "0x0000000000000000000000000000000000000010",
+    "--input",
+    "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001351e1b2c4cd451a43bc195e9c3afbea5df1fe47e83373c7cfbca1e1c0435401e",
+    "60403560003554818110601d5781900360003555602035540160203555005b60006000fd"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:56:28Z",
+  "exit": 0,
+  "elapsed_s": 0.035602569580078125,
+  "child_user_s": 0.01940099999999978,
+  "child_system_s": 0.025527999999999995,
+  "child_cumulative_highwater_rss_kib": 30924,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-evm-erc20-transfer-fresh-second.stdout",
+    "bytes": 1013,
+    "sha256": "4287c4ad34de0d2bd55626589931e76389d610e430129bdc4cbe86b90b3f1e51"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-evm-erc20-transfer-fresh-second.stderr",
+    "bytes": 350,
+    "sha256": "b8fbd03745fdd3900df3c80289fdaff525a6d7c4e73f30ce0a40519ac7a101bc"
+  }
+}

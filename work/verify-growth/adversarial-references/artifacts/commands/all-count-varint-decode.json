@@ -1,0 +1,26 @@
+{
+  "name": "all-count-varint-decode",
+  "argv": [
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+    "/home/agent/repo/guests/varint-decode.elf",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:07Z",
+  "exit": 0,
+  "elapsed_s": 0.003149747848510742,
+  "child_user_s": 0.0,
+  "child_system_s": 0.002059000000000921,
+  "child_cumulative_highwater_rss_kib": 165220,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-varint-decode.stdout",
+    "bytes": 148,
+    "sha256": "65c38adaf1b0196799ae0b43d4722175645e26380b15da44881e94335f2f9d3a"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-varint-decode.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

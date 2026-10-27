@@ -5,8 +5,8 @@
     "-cpu",
     "rv64",
     "-g",
-    "/tmp/qemu-abi-omcxe2ra/debug.sock",
-    "/tmp/qemu-abi-omcxe2ra/guest.elf"
+    "/tmp/qemu-abi-9j16ul1d/debug.sock",
+    "/tmp/qemu-abi-9j16ul1d/guest.elf"
   ],
   "elf": {
     "path": "guests/keccak-f1600.elf",
@@ -17,7 +17,7 @@
   "seed_sha256": "078eb343d80523a8ea1e18de2e7a5eb939dcbce4567d2a8d27727c8078d371ed",
   "output_hex": "9c7d081b0a952770e8280f10bf62fdb71df629d683525899a662b7d7e8935e3e1df5bf37a76deec636c0b41bb7a686668431bf34c892bec96c9552e5486a77dbf25dfe9b3aaf9a7931c64472a3a10163d1e9144f5d75b8a9064d9cd2394534045dc07ff762526f7265cb0a72a53e029f0e4d5dc35500f76aca6897fa38285b7bfcea35a2292821edb58a994f18abb72eebd0577df1ababb51c057e8d73350c62e76e374022c41b46a3ff961438ab48eba4a4987003858129a6413162b02f0c8ec3ab328c5f6817fb",
   "output_sha256": "662243ce04ac1adf5334dccebada142d60da57c02b7079ec0d62de16cec1120a",
-  "elapsed_s": 0.14381974200000514,
+  "elapsed_s": 0.23441058599996722,
   "ecalls": [
     {
       "pc": 65572,

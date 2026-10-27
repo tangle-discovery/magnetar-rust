@@ -1,0 +1,7 @@
+
+thread 'main' (109622) panicked at src/main.rs:10:39:
+SP1 ELF loader: ELF has a segment that is below the STACK_TOP
+
+Location:
+    /home/agent/repo/work/verify-growth/adversarial-references/tools/sp1/crates/core/executor/src/disassembler/elf.rs:267:13
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

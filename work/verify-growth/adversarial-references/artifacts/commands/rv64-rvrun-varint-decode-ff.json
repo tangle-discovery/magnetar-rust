@@ -8,12 +8,12 @@
     "1000000"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:44:40Z",
+  "started_utc": "2026-10-27T21:54:50Z",
   "exit": 0,
-  "elapsed_s": 0.003159761428833008,
-  "child_user_s": 0.0011169999999999791,
-  "child_system_s": 0.0011170000000000346,
-  "child_cumulative_highwater_rss_kib": 18944,
+  "elapsed_s": 0.0034601688385009766,
+  "child_user_s": 0.0009029999999999871,
+  "child_system_s": 0.001807000000000003,
+  "child_cumulative_highwater_rss_kib": 18688,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/rv64-rvrun-varint-decode-ff.stdout",

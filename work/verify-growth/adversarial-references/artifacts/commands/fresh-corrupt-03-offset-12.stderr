@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 26.42 ms REJECT
+[verify-warm] run 1/1 11.65 ms REJECT
 magnetar-verify: REJECT — TwistState: state round 0 does not telescope

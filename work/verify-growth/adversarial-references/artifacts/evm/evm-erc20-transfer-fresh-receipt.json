@@ -1,0 +1,72 @@
+{
+  "name": "evm-erc20-transfer-fresh",
+  "evm_version": "1.17.10-stable-1df30b18",
+  "bytecode": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+  "calldata": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c6eac0c593f1549c98a3bdc1740bd5b993b95b6662ac04a1b4f64dce8976d78",
+  "pre_storage": {
+    "0": "69309143087737087857309155828727464319859274874924159024778744142072190647643",
+    "1": "91159120596847503584482698366187614153271412896438803706745356494162477651273"
+  },
+  "post_storage": {
+    "0": "63685848294322516073647486304400369690741142272746249563976589585118994714595",
+    "1": "96782415390262075368144367890514708782389545498616713167547511051115673584321"
+  },
+  "success": true,
+  "geth_dump": {
+    "root": "25644235fcf69db3d00c0a534f80293632791af9e963affb69cb1a9f34555dfa",
+    "accounts": {
+      "0x0000000000000000000000000000000000000010": {
+        "balance": "0",
+        "nonce": 0,
+        "root": "0xa6c94982d90a8508a6ceadebd0fcf1fc11656ba643eba55b8daf5a85d424ad9d",
+        "codeHash": "0x5d5296b7ef68f96e18ed2a910978193a723c969b06661454de5c783cfe18fdd2",
+        "code": "0x60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage": {
+          "0x0000000000000000000000000000000000000000000000000000000000000000": "8ccce9aa0cebab0051c52900d156b01c73331655f31454ffae3ad6ff2ea94fe3",
+          "0x0000000000000000000000000000000000000000000000000000000000000001": "d5f8e7e8707fd2a562c5d1927d6b7da5b48afa934ec22dc227be10e941d682c1"
+        },
+        "address": "0x0000000000000000000000000000000000000010",
+        "key": "0x90b0d289ea211dca8e020c9cc8c5d6ba2f416fe15fa692b47184a4b946b2214d"
+      }
+    }
+  },
+  "geth_trailer": "\n\n",
+  "command": {
+    "name": "geth-evm-erc20-transfer-fresh",
+    "argv": [
+      "/home/agent/repo/work/verify-growth/adversarial-references/tools/geth-alltools-linux-amd64-1.17.10-1df30b18/evm",
+      "run",
+      "--dump",
+      "--prestate",
+      "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/evm/evm-erc20-transfer-fresh-prestate.json",
+      "--receiver",
+      "0x0000000000000000000000000000000000000010",
+      "--input",
+      "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c6eac0c593f1549c98a3bdc1740bd5b993b95b6662ac04a1b4f64dce8976d78",
+      "60403560003554818110601d5781900360003555602035540160203555005b60006000fd"
+    ],
+    "cwd": "/home/agent/repo",
+    "started_utc": "2026-10-27T21:56:25Z",
+    "exit": 0,
+    "elapsed_s": 0.037567138671875,
+    "child_user_s": 0.021816999999999975,
+    "child_system_s": 0.023895,
+    "child_cumulative_highwater_rss_kib": 30748,
+    "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+    "stdout": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-evm-erc20-transfer-fresh.stdout",
+      "bytes": 1013,
+      "sha256": "93a5360e14d9efaf3e3e73181f83ccad0b3bda0ac978df51f9f0f5ffd3e7cd4f"
+    },
+    "stderr": {
+      "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-evm-erc20-transfer-fresh.stderr",
+      "bytes": 349,
+      "sha256": "468ad1ddb550ce6f2c0a5969374624033aabc2a082a3f70579fecd14f16981e4"
+    }
+  },
+  "prestate": {
+    "path": "work/verify-growth/adversarial-references/artifacts/evm/evm-erc20-transfer-fresh-prestate.json",
+    "bytes": 811,
+    "sha256": "dc9843ba7a5ba62f7c50285ff9c8f54279f6b91bfe1dec1ca2349e570c54a1bd"
+  }
+}

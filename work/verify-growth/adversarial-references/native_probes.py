@@ -41,7 +41,11 @@ def main():
     assert vk.stat().st_size <= 4096
     check('fresh-honest-prove', [BIN/'magnetar-prove','--program',guest,'--input',seed,'--cycles','4096','--proof',proof,'--public',public])
     def verify(name, p=proof, pub=public, key=vk, cycles=4096, expected=1):
-        return check(name,[BIN/'magnetar-verify','--vk',key,'--cycles',str(cycles),'--proof',p,'--public',pub],expected)
+        bindings={'proof':sha(p),'public':sha(pub),'vk':sha(key),'cycles_argument':cycles}
+        result=check(name,[BIN/'magnetar-verify','--vk',key,'--cycles',str(cycles),'--proof',p,'--public',pub],expected)
+        rows[-1]['bound_inputs']=bindings
+        save(OUT/'results.json',rows)
+        return result
     verify('fresh-honest-verify', expected=0)
     # Verifier-only directory contains no program files. Stronger filesystem jail
     # support is separately probed; this alone is not an OS access restriction.

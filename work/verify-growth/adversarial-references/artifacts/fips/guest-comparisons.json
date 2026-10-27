@@ -1,0 +1,290 @@
+[
+  {
+    "guest": "sha256",
+    "vector": "NIST CAVP SHA256ShortMsg Len256",
+    "seed_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "expected": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+    "actual": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+    "equal": true
+  },
+  {
+    "guest": "sha256-merkle-path",
+    "seed_label": "nist256",
+    "seed_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "OpenSSL SHA256, calibrated on all65 NIST short-message vectors",
+    "sha256_calls": [
+      {
+        "input_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+        "output_hex": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4"
+      },
+      {
+        "input_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9500",
+        "output_hex": "f8c9316f5465850225752e600dce9058a633fce26812fe9c06a43e61fab772cd"
+      },
+      {
+        "input_hex": "f8c9316f5465850225752e600dce9058a633fce26812fe9c06a43e61fab772cd4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+        "output_hex": "8fc2d8d3b663652e3d73b53e88fa38f57bd9e8168aede12bcc786575de359896"
+      },
+      {
+        "input_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9501",
+        "output_hex": "429c028c6801c999ef45e11276ffd2fb0862446394614f2930f90d1565187c53"
+      },
+      {
+        "input_hex": "8fc2d8d3b663652e3d73b53e88fa38f57bd9e8168aede12bcc786575de359896429c028c6801c999ef45e11276ffd2fb0862446394614f2930f90d1565187c53",
+        "output_hex": "834b913be38a18df56892452ad13557befacdb5b5d90e02b39bf57c0d473d69a"
+      }
+    ],
+    "expected": "834b913be38a18df56892452ad13557befacdb5b5d90e02b39bf57c0d473d69a",
+    "actual": "834b913be38a18df56892452ad13557befacdb5b5d90e02b39bf57c0d473d69a",
+    "equal": true
+  },
+  {
+    "guest": "keccak-f1600",
+    "seed_label": "nist256",
+    "seed_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "XKCP C raw Keccak-f1600, zero-state KAT + NIST SHA3-empty calibration",
+    "expected": "87b1f43dfeed84b98a7da1149b55813e3f0b1afbb46979fac5a3f71df233ce033defd34ff96db3428b0e1d53392b76e2770460a53416109fc88dd7a91d53d611ff5f96b2a382e7be8ffe5c2b741f58de2513c7f7ab059b05b9045386007e70741aa709da5e31699c67fff2df57abd80b17c8b2418887c6a50c7eb1523a794604c858a5ef4c36e2f67265a712cc469d1f0437c9bc037e1d9eade2afe74c090f7a8efec2d958c0df949246bb98fcee9d558df5aa9a70efd313193e17fb79d8aba789c8629d035202a3",
+    "actual": "87b1f43dfeed84b98a7da1149b55813e3f0b1afbb46979fac5a3f71df233ce033defd34ff96db3428b0e1d53392b76e2770460a53416109fc88dd7a91d53d611ff5f96b2a382e7be8ffe5c2b741f58de2513c7f7ab059b05b9045386007e70741aa709da5e31699c67fff2df57abd80b17c8b2418887c6a50c7eb1523a794604c858a5ef4c36e2f67265a712cc469d1f0437c9bc037e1d9eade2afe74c090f7a8efec2d958c0df949246bb98fcee9d558df5aa9a70efd313193e17fb79d8aba789c8629d035202a3",
+    "equal": true
+  },
+  {
+    "guest": "sha256-merkle-path",
+    "seed_label": "zero",
+    "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "reference": "OpenSSL SHA256, calibrated on all65 NIST short-message vectors",
+    "sha256_calls": [
+      {
+        "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "output_hex": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+      },
+      {
+        "input_hex": "000000000000000000000000000000000000000000000000000000000000000000",
+        "output_hex": "7f9c9e31ac8256ca2f258583df262dbc7d6f68f2a03043d5c99a4ae5a7396ce9"
+      },
+      {
+        "input_hex": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f29257f9c9e31ac8256ca2f258583df262dbc7d6f68f2a03043d5c99a4ae5a7396ce9",
+        "output_hex": "7273abf9a86f310c832f3ddb0a288f49c10eae755fa8ae660aa369de7ddce1bd"
+      },
+      {
+        "input_hex": "000000000000000000000000000000000000000000000000000000000000000001",
+        "output_hex": "1fd4247443c9440cb3c48c28851937196bc156032d70a96c98e127ecb347e45f"
+      },
+      {
+        "input_hex": "7273abf9a86f310c832f3ddb0a288f49c10eae755fa8ae660aa369de7ddce1bd1fd4247443c9440cb3c48c28851937196bc156032d70a96c98e127ecb347e45f",
+        "output_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+      }
+    ],
+    "expected": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+    "actual": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+    "equal": true
+  },
+  {
+    "guest": "keccak-f1600",
+    "seed_label": "zero",
+    "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "reference": "XKCP C raw Keccak-f1600, zero-state KAT + NIST SHA3-empty calibration",
+    "expected": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+    "actual": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+    "equal": true
+  },
+  {
+    "guest": "sha256-merkle-path",
+    "seed_label": "fresh",
+    "seed_hex": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+    "reference": "OpenSSL SHA256, calibrated on all65 NIST short-message vectors",
+    "sha256_calls": [
+      {
+        "input_hex": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+        "output_hex": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+      },
+      {
+        "input_hex": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b9900",
+        "output_hex": "197913ac432e32695d4d4a2caac9983e556d85d3e71c8e1b2ac724d5cf9deb4a"
+      },
+      {
+        "input_hex": "197913ac432e32695d4d4a2caac9983e556d85d3e71c8e1b2ac724d5cf9deb4a9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91",
+        "output_hex": "b9b3a28e6994c05b9fef517017fb5cebef72e54c94b677bc78f0d1e0dada7de0"
+      },
+      {
+        "input_hex": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b9901",
+        "output_hex": "f96910df1fbdaf6bb298f961f153b82b21a0dec7af72d16280054685b7968f57"
+      },
+      {
+        "input_hex": "f96910df1fbdaf6bb298f961f153b82b21a0dec7af72d16280054685b7968f57b9b3a28e6994c05b9fef517017fb5cebef72e54c94b677bc78f0d1e0dada7de0",
+        "output_hex": "929ecf2ef4693c7529f121cd257f05b619662dd82d7fd847ed409d04fd5926ac"
+      }
+    ],
+    "expected": "929ecf2ef4693c7529f121cd257f05b619662dd82d7fd847ed409d04fd5926ac",
+    "actual": "929ecf2ef4693c7529f121cd257f05b619662dd82d7fd847ed409d04fd5926ac",
+    "equal": true
+  },
+  {
+    "guest": "keccak-f1600",
+    "seed_label": "fresh",
+    "seed_hex": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+    "reference": "XKCP C raw Keccak-f1600, zero-state KAT + NIST SHA3-empty calibration",
+    "expected": "ad1bee8c4b54b31cf51fc78e50467fcb99e88c9abe735044364bd747969e9b68ddb68d0afc6c2794b229b4a222e16cb0819973a5b59e6f651ba7eaabc73d63b6e20ff877d17025c6fa3489b1c939d4c9372c18c971b37a0795756bb2156d126767f03314800eb4aca364b0cd3d90aec852763f85d3132e45df9ec6898b4df2c4b8d76eb3e34da703588c4108530adc91d3d59c30b1a21d2be353ac2453a6e9ee5fad5330b97002aa17683b1e55e4f98ba7e5006ac728001d2e14dfeecd782ff97dc09d33c4b18780",
+    "actual": "ad1bee8c4b54b31cf51fc78e50467fcb99e88c9abe735044364bd747969e9b68ddb68d0afc6c2794b229b4a222e16cb0819973a5b59e6f651ba7eaabc73d63b6e20ff877d17025c6fa3489b1c939d4c9372c18c971b37a0795756bb2156d126767f03314800eb4aca364b0cd3d90aec852763f85d3132e45df9ec6898b4df2c4b8d76eb3e34da703588c4108530adc91d3d59c30b1a21d2be353ac2453a6e9ee5fad5330b97002aa17683b1e55e4f98ba7e5006ac728001d2e14dfeecd782ff97dc09d33c4b18780",
+    "equal": true
+  },
+  {
+    "guest": "sha256-merkle-path",
+    "seed_label": "branch-0",
+    "seed_hex": "08fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "OpenSSL SHA256, calibrated on all65 NIST short-message vectors",
+    "sha256_calls": [
+      {
+        "input_hex": "08fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+        "output_hex": "8f684027c770088bb21b6445b609ef9dab73a9f0076822c215832cac21c5e0d1"
+      },
+      {
+        "input_hex": "08fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9500",
+        "output_hex": "f7176767f3d0c4b070f0aed159754b9870157a898894fcdf6997985a55e5be8f"
+      },
+      {
+        "input_hex": "8f684027c770088bb21b6445b609ef9dab73a9f0076822c215832cac21c5e0d1f7176767f3d0c4b070f0aed159754b9870157a898894fcdf6997985a55e5be8f",
+        "output_hex": "6224b7d40295a062a0dcba0597c0656459815651519eb622e7c764fc2c4ea228"
+      },
+      {
+        "input_hex": "08fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9501",
+        "output_hex": "bfe46a684aec7258fb0cf6a437369266bcfc87f75f894edcb3f60a92fd80d82a"
+      },
+      {
+        "input_hex": "6224b7d40295a062a0dcba0597c0656459815651519eb622e7c764fc2c4ea228bfe46a684aec7258fb0cf6a437369266bcfc87f75f894edcb3f60a92fd80d82a",
+        "output_hex": "8b87a90eafd2fbff9e89be56cf8248ce69e919c68dff1f5008b6fbdf80fc1d56"
+      }
+    ],
+    "expected": "8b87a90eafd2fbff9e89be56cf8248ce69e919c68dff1f5008b6fbdf80fc1d56",
+    "actual": "8b87a90eafd2fbff9e89be56cf8248ce69e919c68dff1f5008b6fbdf80fc1d56",
+    "equal": true
+  },
+  {
+    "guest": "keccak-f1600",
+    "seed_label": "branch-0",
+    "seed_hex": "08fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "XKCP C raw Keccak-f1600, zero-state KAT + NIST SHA3-empty calibration",
+    "expected": "4aae4182a97db56e3b9d2863f965748cd1542f8946156ba768fe5742d68a8fd6b6cba3f3802d46f1f079d05347420dab41f73a895dbd9f6c5b54307e409e48dad1d572dfddf3d46c0abf336296d9ac41d447396606b169370bf90436a25a4611d14a9de347b8d0fd44aed8bda92f58f0a8ae9f2e5a13ceb0b573e9260788449788f411044219d31ebe2be5da11e0f21995fe2d38c21b81bd85ad4268a1556be2f92147296e505aef914ceb9ef0363949394919f382e15ac7f50494b17b60143afd716283471498cf",
+    "actual": "4aae4182a97db56e3b9d2863f965748cd1542f8946156ba768fe5742d68a8fd6b6cba3f3802d46f1f079d05347420dab41f73a895dbd9f6c5b54307e409e48dad1d572dfddf3d46c0abf336296d9ac41d447396606b169370bf90436a25a4611d14a9de347b8d0fd44aed8bda92f58f0a8ae9f2e5a13ceb0b573e9260788449788f411044219d31ebe2be5da11e0f21995fe2d38c21b81bd85ad4268a1556be2f92147296e505aef914ceb9ef0363949394919f382e15ac7f50494b17b60143afd716283471498cf",
+    "equal": true
+  },
+  {
+    "guest": "sha256-merkle-path",
+    "seed_label": "branch-1",
+    "seed_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "OpenSSL SHA256, calibrated on all65 NIST short-message vectors",
+    "sha256_calls": [
+      {
+        "input_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+        "output_hex": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4"
+      },
+      {
+        "input_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9500",
+        "output_hex": "f8c9316f5465850225752e600dce9058a633fce26812fe9c06a43e61fab772cd"
+      },
+      {
+        "input_hex": "f8c9316f5465850225752e600dce9058a633fce26812fe9c06a43e61fab772cd4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+        "output_hex": "8fc2d8d3b663652e3d73b53e88fa38f57bd9e8168aede12bcc786575de359896"
+      },
+      {
+        "input_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9501",
+        "output_hex": "429c028c6801c999ef45e11276ffd2fb0862446394614f2930f90d1565187c53"
+      },
+      {
+        "input_hex": "8fc2d8d3b663652e3d73b53e88fa38f57bd9e8168aede12bcc786575de359896429c028c6801c999ef45e11276ffd2fb0862446394614f2930f90d1565187c53",
+        "output_hex": "834b913be38a18df56892452ad13557befacdb5b5d90e02b39bf57c0d473d69a"
+      }
+    ],
+    "expected": "834b913be38a18df56892452ad13557befacdb5b5d90e02b39bf57c0d473d69a",
+    "actual": "834b913be38a18df56892452ad13557befacdb5b5d90e02b39bf57c0d473d69a",
+    "equal": true
+  },
+  {
+    "guest": "keccak-f1600",
+    "seed_label": "branch-1",
+    "seed_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "XKCP C raw Keccak-f1600, zero-state KAT + NIST SHA3-empty calibration",
+    "expected": "87b1f43dfeed84b98a7da1149b55813e3f0b1afbb46979fac5a3f71df233ce033defd34ff96db3428b0e1d53392b76e2770460a53416109fc88dd7a91d53d611ff5f96b2a382e7be8ffe5c2b741f58de2513c7f7ab059b05b9045386007e70741aa709da5e31699c67fff2df57abd80b17c8b2418887c6a50c7eb1523a794604c858a5ef4c36e2f67265a712cc469d1f0437c9bc037e1d9eade2afe74c090f7a8efec2d958c0df949246bb98fcee9d558df5aa9a70efd313193e17fb79d8aba789c8629d035202a3",
+    "actual": "87b1f43dfeed84b98a7da1149b55813e3f0b1afbb46979fac5a3f71df233ce033defd34ff96db3428b0e1d53392b76e2770460a53416109fc88dd7a91d53d611ff5f96b2a382e7be8ffe5c2b741f58de2513c7f7ab059b05b9045386007e70741aa709da5e31699c67fff2df57abd80b17c8b2418887c6a50c7eb1523a794604c858a5ef4c36e2f67265a712cc469d1f0437c9bc037e1d9eade2afe74c090f7a8efec2d958c0df949246bb98fcee9d558df5aa9a70efd313193e17fb79d8aba789c8629d035202a3",
+    "equal": true
+  },
+  {
+    "guest": "sha256-merkle-path",
+    "seed_label": "branch-2",
+    "seed_hex": "0afc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "OpenSSL SHA256, calibrated on all65 NIST short-message vectors",
+    "sha256_calls": [
+      {
+        "input_hex": "0afc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+        "output_hex": "505f113033096530c903ff0c2d3829b7583c4add2c4879c3f7b23c2aab019576"
+      },
+      {
+        "input_hex": "0afc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9500",
+        "output_hex": "e90823c08ec97457ade94577a2f1415e996228c1c757d83e5471cfa50b8b0af2"
+      },
+      {
+        "input_hex": "505f113033096530c903ff0c2d3829b7583c4add2c4879c3f7b23c2aab019576e90823c08ec97457ade94577a2f1415e996228c1c757d83e5471cfa50b8b0af2",
+        "output_hex": "fd6e163fdff3a2b95a5a9be3401589f8333100002f5b20cb84db7a6c6f031fa2"
+      },
+      {
+        "input_hex": "0afc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9501",
+        "output_hex": "df3328a4aed834ceba23eda72ac8824a856dbbd288d47c20108bda0c22220249"
+      },
+      {
+        "input_hex": "df3328a4aed834ceba23eda72ac8824a856dbbd288d47c20108bda0c22220249fd6e163fdff3a2b95a5a9be3401589f8333100002f5b20cb84db7a6c6f031fa2",
+        "output_hex": "fb9ac0a32a5b54e1c288f1621398322b0b19ed299be87d1d376d4b045d2867a3"
+      }
+    ],
+    "expected": "fb9ac0a32a5b54e1c288f1621398322b0b19ed299be87d1d376d4b045d2867a3",
+    "actual": "fb9ac0a32a5b54e1c288f1621398322b0b19ed299be87d1d376d4b045d2867a3",
+    "equal": true
+  },
+  {
+    "guest": "keccak-f1600",
+    "seed_label": "branch-2",
+    "seed_hex": "0afc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "XKCP C raw Keccak-f1600, zero-state KAT + NIST SHA3-empty calibration",
+    "expected": "672891dfbab70ce282db017ce86666baf9080f19c03f52aa5d9af70a91a1355db8d855401fe832d8420da65f2e6593b21c386fa3c216e982a936af2374fdef6bee05eb6602a5eff2eaee613257d5a13c9592bb080030be8050865a2bb2e78aa9ad961852507907fb32dc317ff214b0e9735eeee289094ff9b0a1e556e0a2f5300e47458760817ec70083d4e0fe15edf2a184ef924a4e7c2f9aba04051279ac0d06eb665fa210c477702de663ea845c3f412cd85dda5b4eeb22ffa02271051dcaeda417833540adbc",
+    "actual": "672891dfbab70ce282db017ce86666baf9080f19c03f52aa5d9af70a91a1355db8d855401fe832d8420da65f2e6593b21c386fa3c216e982a936af2374fdef6bee05eb6602a5eff2eaee613257d5a13c9592bb080030be8050865a2bb2e78aa9ad961852507907fb32dc317ff214b0e9735eeee289094ff9b0a1e556e0a2f5300e47458760817ec70083d4e0fe15edf2a184ef924a4e7c2f9aba04051279ac0d06eb665fa210c477702de663ea845c3f412cd85dda5b4eeb22ffa02271051dcaeda417833540adbc",
+    "equal": true
+  },
+  {
+    "guest": "sha256-merkle-path",
+    "seed_label": "branch-3",
+    "seed_hex": "0bfc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "OpenSSL SHA256, calibrated on all65 NIST short-message vectors",
+    "sha256_calls": [
+      {
+        "input_hex": "0bfc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+        "output_hex": "e666f679096b9f725d71f8d4fce52b3b421742c3d8b0076164f58b9c0aa5f815"
+      },
+      {
+        "input_hex": "0bfc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9500",
+        "output_hex": "3ce4a944c19825330bb3c1ff920539636e4f794ff12d6f138498c4a0d8905fbd"
+      },
+      {
+        "input_hex": "3ce4a944c19825330bb3c1ff920539636e4f794ff12d6f138498c4a0d8905fbde666f679096b9f725d71f8d4fce52b3b421742c3d8b0076164f58b9c0aa5f815",
+        "output_hex": "b04448970d9d74ed30eabf0b7e756fa2dff046527d5a4aedec02a30b8713e61c"
+      },
+      {
+        "input_hex": "0bfc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b9501",
+        "output_hex": "f3c9e6082674c7e34ef94edcc70b69a13cbc0b98299fcae6700f2d658d31f67a"
+      },
+      {
+        "input_hex": "f3c9e6082674c7e34ef94edcc70b69a13cbc0b98299fcae6700f2d658d31f67ab04448970d9d74ed30eabf0b7e756fa2dff046527d5a4aedec02a30b8713e61c",
+        "output_hex": "a06bde495c9956582be53fbeeadd284a4d13a232ae670764d3dc195edea6124a"
+      }
+    ],
+    "expected": "a06bde495c9956582be53fbeeadd284a4d13a232ae670764d3dc195edea6124a",
+    "actual": "a06bde495c9956582be53fbeeadd284a4d13a232ae670764d3dc195edea6124a",
+    "equal": true
+  },
+  {
+    "guest": "keccak-f1600",
+    "seed_label": "branch-3",
+    "seed_hex": "0bfc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "reference": "XKCP C raw Keccak-f1600, zero-state KAT + NIST SHA3-empty calibration",
+    "expected": "1328c579acdf8b8836fab207833f3463bd6abfe7ed0259ba5e8e64de00615aedaa499b80530ce7b5c0f3324b660d73b2daf077e328f46905eb94e357ef4d3a2f5b6f0b48d259a9df3176b5f8ebcdacf06a35bc1e22a4e187d2c2a9067fc67798577348f28fed5cf96a6185ef892d0f2cdc27889f51c3cc0c37f54d3edd31cc1ea64b73e7f0989ca9e7bf7b2beeaf36cf0800b69053391ffd2f470c1f6c04e6abbc85a40f815f7ddb0e82521aa0272dbdf23d1a3ab8225767860ca06d11061753c5f4a88ae9b51b72",
+    "actual": "1328c579acdf8b8836fab207833f3463bd6abfe7ed0259ba5e8e64de00615aedaa499b80530ce7b5c0f3324b660d73b2daf077e328f46905eb94e357ef4d3a2f5b6f0b48d259a9df3176b5f8ebcdacf06a35bc1e22a4e187d2c2a9067fc67798577348f28fed5cf96a6185ef892d0f2cdc27889f51c3cc0c37f54d3edd31cc1ea64b73e7f0989ca9e7bf7b2beeaf36cf0800b69053391ffd2f470c1f6c04e6abbc85a40f815f7ddb0e82521aa0272dbdf23d1a3ab8225767860ca06d11061753c5f4a88ae9b51b72",
+    "equal": true
+  }
+]

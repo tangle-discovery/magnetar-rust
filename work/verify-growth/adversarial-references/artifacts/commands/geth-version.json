@@ -1,0 +1,25 @@
+{
+  "name": "geth-version",
+  "argv": [
+    "work/verify-growth/adversarial-references/tools/geth-alltools-linux-amd64-1.17.10-1df30b18/evm",
+    "--version"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:52:20Z",
+  "exit": 0,
+  "elapsed_s": 0.03391003608703613,
+  "child_user_s": 0.019992,
+  "child_system_s": 0.02199,
+  "child_cumulative_highwater_rss_kib": 28848,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-version.stdout",
+    "bytes": 36,
+    "sha256": "d82e25ce411d4552921461643ecc51e27f1414339ca954eebd705b294e437f6e"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/geth-version.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

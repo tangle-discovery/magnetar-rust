@@ -17,12 +17,12 @@
     "work/verify-growth/adversarial-references/artifacts/native-forge"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:41:47Z",
+  "started_utc": "2026-10-27T21:54:24Z",
   "exit": 0,
-  "elapsed_s": 5.606672286987305,
-  "child_user_s": 19.521593,
-  "child_system_s": 0.5589,
-  "child_cumulative_highwater_rss_kib": 389328,
+  "elapsed_s": 4.877640008926392,
+  "child_user_s": 18.879873,
+  "child_system_s": 0.644075,
+  "child_cumulative_highwater_rss_kib": 345012,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/compile-forge.stdout",

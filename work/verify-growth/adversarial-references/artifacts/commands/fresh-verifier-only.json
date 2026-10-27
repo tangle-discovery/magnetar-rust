@@ -12,12 +12,12 @@
     "honest.json"
   ],
   "cwd": "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/verifier-only",
-  "started_utc": "2026-10-27T21:41:54Z",
+  "started_utc": "2026-10-27T21:54:31Z",
   "exit": 0,
-  "elapsed_s": 0.04972720146179199,
-  "child_user_s": 0.030883000000000216,
-  "child_system_s": 0.016936000000000062,
-  "child_cumulative_highwater_rss_kib": 81732,
+  "elapsed_s": 0.03562593460083008,
+  "child_user_s": 0.024170000000000025,
+  "child_system_s": 0.010070999999999941,
+  "child_cumulative_highwater_rss_kib": 81364,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-verifier-only.stdout",
@@ -27,6 +27,6 @@
   "stderr": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-verifier-only.stderr",
     "bytes": 38,
-    "sha256": "01510071fea767da2ced423d6a6b5e18169e3ebb121a459d1be9693fd85d631d"
+    "sha256": "ed07d6168ce170c2e7afa0b4271fcc4c86dbf588ce3d5236bf170af73dd94c1e"
   }
 }

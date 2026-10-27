@@ -12,12 +12,12 @@
     "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/forged.json"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:41:55Z",
+  "started_utc": "2026-10-27T21:54:32Z",
   "exit": 1,
-  "elapsed_s": 0.032489776611328125,
-  "child_user_s": 0.020899999999999697,
-  "child_system_s": 0.009952000000000183,
-  "child_cumulative_highwater_rss_kib": 81732,
+  "elapsed_s": 0.015907764434814453,
+  "child_user_s": 0.009579000000000448,
+  "child_system_s": 0.005746999999999947,
+  "child_cumulative_highwater_rss_kib": 81364,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forged-entry-verifier.stdout",
@@ -27,6 +27,6 @@
   "stderr": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-forged-entry-verifier.stderr",
     "bytes": 119,
-    "sha256": "b08ce6a81fd0d89492836b6e2d23772cb2970e0034e43647694ca2033a8a8195"
+    "sha256": "b55b958616801b8633245fdf3c1c0132932bc4dcbf372a1f6ee85a3a523b6b51"
   }
 }

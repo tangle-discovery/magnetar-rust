@@ -57,6 +57,11 @@ def hardware():
             "source_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
             "branch": subprocess.check_output(["git", "branch", "--show-current"], cwd=REPO, text=True).strip(),
             "source_base": "a19cd9f35a8602ae5b0e06485a71b82483afcb20", "actual_cost": "UNKNOWN"}
+    check=subprocess.run(['git','diff','--exit-code',data['source_base'],'--','crates','guests',
+                         'Cargo.toml','Cargo.lock','.cargo','vendor'],cwd=REPO,capture_output=True,text=True)
+    data['production_diff_to_source_base_exit']=check.returncode
+    data['production_diff_to_source_base']=check.stdout
+    data['production_diff_check_stderr']=check.stderr
     for path in ["/proc/cpuinfo", "/sys/fs/cgroup/cpu.max", "/sys/fs/cgroup/memory.max",
                  "/sys/fs/cgroup/cpuset.cpus.effective"]:
         try: data[path] = Path(path).read_text()

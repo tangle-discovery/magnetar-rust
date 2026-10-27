@@ -1,0 +1,2297 @@
+[
+  {
+    "guest": "fibonacci",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "505ada04e99f4c3e"
+    },
+    "trace_count_stdout": "COUNTS retired=243 padded=256 first_halted_row=243 virtual_before_halt=243\noutput=505ada04e99f4c3e\n",
+    "elf": {
+      "path": "guests/fibonacci.elf",
+      "bytes": 4232,
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/fibonacci.vk",
+      "bytes": 155,
+      "sha256": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/fibonacci.proof",
+      "bytes": 494376,
+      "sha256": "4088e33a7bf084b43234189ff2a3aef100a62f9fd6d98408158ac08b313fe5ca"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-fibonacci",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/fibonacci.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/fibonacci.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:53Z",
+        "exit": 0,
+        "elapsed_s": 0.01619410514831543,
+        "child_user_s": 0.004674,
+        "child_system_s": 0.018699,
+        "child_cumulative_highwater_rss_kib": 17024,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-fibonacci.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-fibonacci.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-fibonacci",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/fibonacci.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/fibonacci.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/fibonacci.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:53Z",
+        "exit": 0,
+        "elapsed_s": 1.677513837814331,
+        "child_user_s": 2.011105,
+        "child_system_s": 0.896677,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-fibonacci.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-fibonacci.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-fibonacci",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/fibonacci.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/fibonacci.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/fibonacci.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:55Z",
+        "exit": 0,
+        "elapsed_s": 0.05395030975341797,
+        "child_user_s": 0.039442999999999895,
+        "child_system_s": 0.013147999999999938,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-fibonacci.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-fibonacci.stderr",
+          "bytes": 38,
+          "sha256": "3534bb1fdb0581fdaf8bf79dcb59bdc478a723e5cf9d9b93d69a6672c0019ccd"
+        }
+      },
+      {
+        "name": "all-count-fibonacci",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/fibonacci.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:55Z",
+        "exit": 0,
+        "elapsed_s": 0.0029306411743164062,
+        "child_user_s": 0.0018329999999999735,
+        "child_system_s": 0.0,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-fibonacci.stdout",
+          "bytes": 99,
+          "sha256": "d78c2aec26b9f1929c7672d40d606c1e174d167f27ad4b1a383f9641f737879d"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-fibonacci.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "hot-cell-increment",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "74153f590cac6e0c"
+    },
+    "trace_count_stdout": "COUNTS retired=27 padded=32 first_halted_row=27 virtual_before_halt=27\noutput=74153f590cac6e0c\n",
+    "elf": {
+      "path": "guests/hot-cell-increment.elf",
+      "bytes": 4208,
+      "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/hot-cell-increment.vk",
+      "bytes": 155,
+      "sha256": "a38c147c294c11e91226eaf307fc5e6cd0f412487c95532daaa501e99e66d51f"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/hot-cell-increment.proof",
+      "bytes": 433524,
+      "sha256": "36ab46c5fee4e8fc3574a9aa259616c191e92279a7895d12c6d50368f64c9721"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-hot-cell-increment",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/hot-cell-increment.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/hot-cell-increment.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:55Z",
+        "exit": 0,
+        "elapsed_s": 0.01935124397277832,
+        "child_user_s": 0.003858000000000139,
+        "child_system_s": 0.022184000000000093,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-hot-cell-increment.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-hot-cell-increment.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-hot-cell-increment",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/hot-cell-increment.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/hot-cell-increment.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/hot-cell-increment.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:55Z",
+        "exit": 0,
+        "elapsed_s": 0.7481119632720947,
+        "child_user_s": 0.6171619999999995,
+        "child_system_s": 0.5997909999999999,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-hot-cell-increment.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-hot-cell-increment.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-hot-cell-increment",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/hot-cell-increment.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/hot-cell-increment.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/hot-cell-increment.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:56Z",
+        "exit": 0,
+        "elapsed_s": 0.03735828399658203,
+        "child_user_s": 0.028123000000000342,
+        "child_system_s": 0.008035000000000014,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-hot-cell-increment.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-hot-cell-increment.stderr",
+          "bytes": 38,
+          "sha256": "921b7fb3a65f177eab89f7fff3b6dcc30ea3e985a79faf370f88b8366426dbaa"
+        }
+      },
+      {
+        "name": "all-count-hot-cell-increment",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/hot-cell-increment.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:56Z",
+        "exit": 0,
+        "elapsed_s": 0.0030646324157714844,
+        "child_user_s": 0.0,
+        "child_system_s": 0.0018960000000001198,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-hot-cell-increment.stdout",
+          "bytes": 95,
+          "sha256": "3971d81cb4446a4ec42183e94f08998f2ac864a757875f5ef260a7f516f015d7"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-hot-cell-increment.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "stream-copy",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99"
+    },
+    "trace_count_stdout": "COUNTS retired=49 padded=64 first_halted_row=49 virtual_before_halt=49\noutput=5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99\n",
+    "elf": {
+      "path": "guests/stream-copy.elf",
+      "bytes": 8192,
+      "sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.vk",
+      "bytes": 155,
+      "sha256": "a039b5e78c5a665c5e914495376b01583158a682526c04370705ade748e84bae"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.proof",
+      "bytes": 465056,
+      "sha256": "cff4283e03762eede4452c62175fb5ab99595c727ec665d5e3850442d75f4882"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-stream-copy",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/stream-copy.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:56Z",
+        "exit": 0,
+        "elapsed_s": 0.023662567138671875,
+        "child_user_s": 0.008495999999999615,
+        "child_system_s": 0.024638999999999855,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-stream-copy.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-stream-copy.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-stream-copy",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/stream-copy.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:56Z",
+        "exit": 0,
+        "elapsed_s": 1.0179061889648438,
+        "child_user_s": 1.0288070000000005,
+        "child_system_s": 0.7406190000000001,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-stream-copy.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-stream-copy.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-stream-copy",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/stream-copy.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:57Z",
+        "exit": 0,
+        "elapsed_s": 0.03577613830566406,
+        "child_user_s": 0.02767599999999959,
+        "child_system_s": 0.0069189999999998975,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-stream-copy.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-stream-copy.stderr",
+          "bytes": 38,
+          "sha256": "1b3eb7b926da49551259ff42e3d541ac15b706d9e3533e66b8cf6bc2ec56bee3"
+        }
+      },
+      {
+        "name": "all-count-stream-copy",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/stream-copy.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:57Z",
+        "exit": 0,
+        "elapsed_s": 0.0030586719512939453,
+        "child_user_s": 0.0009250000000000647,
+        "child_system_s": 0.0009260000000002044,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-stream-copy.stdout",
+          "bytes": 143,
+          "sha256": "db32b1970fd9a20030f5fe90409d5f322dfb8f373a7c99559cefa4c34ea6e18c"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-stream-copy.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "pointer-chase",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "0300000000000000"
+    },
+    "trace_count_stdout": "COUNTS retired=163 padded=256 first_halted_row=163 virtual_before_halt=163\noutput=0300000000000000\n",
+    "elf": {
+      "path": "guests/pointer-chase.elf",
+      "bytes": 8192,
+      "sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/pointer-chase.vk",
+      "bytes": 155,
+      "sha256": "ccf6927e6c5703982119ab6fac3ebc269244e47cbf7c857c14e4ab496e9bab35"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/pointer-chase.proof",
+      "bytes": 494376,
+      "sha256": "feb7ec351662d0db59c1205d747c614ee75ff193d1e0a56215ea6b1964e57bd9"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-pointer-chase",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/pointer-chase.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/pointer-chase.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:57Z",
+        "exit": 0,
+        "elapsed_s": 0.03200531005859375,
+        "child_user_s": 0.008534000000000042,
+        "child_system_s": 0.03129099999999996,
+        "child_cumulative_highwater_rss_kib": 81384,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-pointer-chase.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-pointer-chase.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-pointer-chase",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/pointer-chase.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/pointer-chase.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/pointer-chase.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:57Z",
+        "exit": 0,
+        "elapsed_s": 1.4956378936767578,
+        "child_user_s": 1.8828910000000003,
+        "child_system_s": 0.9806719999999998,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-pointer-chase.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-pointer-chase.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-pointer-chase",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/pointer-chase.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/pointer-chase.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/pointer-chase.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:59Z",
+        "exit": 0,
+        "elapsed_s": 0.0620882511138916,
+        "child_user_s": 0.047547999999999924,
+        "child_system_s": 0.012878000000000167,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-pointer-chase.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-pointer-chase.stderr",
+          "bytes": 38,
+          "sha256": "61508acef84a601a5ee56a74d58267c39c54e8d375d07e2e560eb2a03acd206b"
+        }
+      },
+      {
+        "name": "all-count-pointer-chase",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/pointer-chase.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:59Z",
+        "exit": 0,
+        "elapsed_s": 0.0032248497009277344,
+        "child_user_s": 0.0008939999999997283,
+        "child_system_s": 0.0008930000000000327,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-pointer-chase.stdout",
+          "bytes": 99,
+          "sha256": "76c2312f3fa11bacf8d0e85f9c0518b6803fefbbc32aa50b93c4507bcf54e301"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-pointer-chase.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "binary-search",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "0200000000000000"
+    },
+    "trace_count_stdout": "COUNTS retired=61 padded=64 first_halted_row=61 virtual_before_halt=61\noutput=0200000000000000\n",
+    "elf": {
+      "path": "guests/binary-search.elf",
+      "bytes": 8192,
+      "sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/binary-search.vk",
+      "bytes": 155,
+      "sha256": "eca04fe63e3fe51484d2a4510bc3de1aba7d9ba743d7dd77d7dec650da2af2ff"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/binary-search.proof",
+      "bytes": 480992,
+      "sha256": "fc7d094dc17c5b96410b2476d3fea5943468b015b868232eea35932ebde20467"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-binary-search",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/binary-search.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/binary-search.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:59Z",
+        "exit": 0,
+        "elapsed_s": 0.0498805046081543,
+        "child_user_s": 0.04126199999999969,
+        "child_system_s": 0.017844000000000193,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-binary-search.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-binary-search.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-binary-search",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/binary-search.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/binary-search.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/binary-search.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:54:59Z",
+        "exit": 0,
+        "elapsed_s": 1.0787250995635986,
+        "child_user_s": 0.9932840000000001,
+        "child_system_s": 0.7259009999999995,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-binary-search.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-binary-search.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-binary-search",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/binary-search.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/binary-search.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/binary-search.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:00Z",
+        "exit": 0,
+        "elapsed_s": 0.03807663917541504,
+        "child_user_s": 0.026102999999999987,
+        "child_system_s": 0.011044000000000054,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-binary-search.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-binary-search.stderr",
+          "bytes": 38,
+          "sha256": "46325158cf5dd99f554fae76918ec7de5f102fe69f098ca789760c8579ff4047"
+        }
+      },
+      {
+        "name": "all-count-binary-search",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/binary-search.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:00Z",
+        "exit": 0,
+        "elapsed_s": 0.0030646324157714844,
+        "child_user_s": 0.0,
+        "child_system_s": 0.002315000000000289,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-binary-search.stdout",
+          "bytes": 95,
+          "sha256": "176f85c795c552cabcb1bd939e9717c32f42814fb46e29478568babdced3bb5a"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-binary-search.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "radix-sort-u64",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "49153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b995bbd4017dc3b8ac9"
+    },
+    "trace_count_stdout": "COUNTS retired=67 padded=128 first_halted_row=67 virtual_before_halt=67\noutput=49153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b995bbd4017dc3b8ac9\n",
+    "elf": {
+      "path": "guests/radix-sort-u64.elf",
+      "bytes": 4368,
+      "sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.vk",
+      "bytes": 155,
+      "sha256": "760e949c56181f4dccfd30d4f314697a164bcccb35ab9f650e4d5e3c74971461"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.proof",
+      "bytes": 502332,
+      "sha256": "d7472f8fff6f23bca3921440ec4e92bbd6e46a3dd632f8b387a1e3d50c6706bf"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-radix-sort-u64",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/radix-sort-u64.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:00Z",
+        "exit": 0,
+        "elapsed_s": 0.02687358856201172,
+        "child_user_s": 0.015571000000000446,
+        "child_system_s": 0.02043600000000012,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-radix-sort-u64.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-radix-sort-u64.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-radix-sort-u64",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/radix-sort-u64.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:00Z",
+        "exit": 0,
+        "elapsed_s": 1.1674888134002686,
+        "child_user_s": 1.2807629999999994,
+        "child_system_s": 0.7481289999999996,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-radix-sort-u64.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-radix-sort-u64.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-radix-sort-u64",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/radix-sort-u64.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:01Z",
+        "exit": 0,
+        "elapsed_s": 0.0382084846496582,
+        "child_user_s": 0.030255000000000365,
+        "child_system_s": 0.0070589999999999264,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-radix-sort-u64.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-radix-sort-u64.stderr",
+          "bytes": 38,
+          "sha256": "dc6f9121bb8e7732137096c09c8d79756e81a98c6b3c54ce043d8388f803248d"
+        }
+      },
+      {
+        "name": "all-count-radix-sort-u64",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/radix-sort-u64.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:01Z",
+        "exit": 0,
+        "elapsed_s": 0.0022842884063720703,
+        "child_user_s": 0.0008429999999997051,
+        "child_system_s": 0.0008430000000005933,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-radix-sort-u64.stdout",
+          "bytes": 144,
+          "sha256": "e9ac8fdcbcfa21dbd2034c1ffac547226ec41a3af0d73b67cb3bc1c4c38d3a1c"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-radix-sort-u64.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "lz4-decode",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "5bbd4017dc3b8ac95bbd4017dc3b8ac95bbd401749153f590cac6e0c786d97e8"
+    },
+    "trace_count_stdout": "COUNTS retired=414 padded=512 first_halted_row=416 virtual_before_halt=416\noutput=5bbd4017dc3b8ac95bbd4017dc3b8ac95bbd401749153f590cac6e0c786d97e8\n",
+    "elf": {
+      "path": "guests/lz4-decode.elf",
+      "bytes": 8192,
+      "sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.vk",
+      "bytes": 155,
+      "sha256": "49433605868c9b52917dfd2d3ca90cfed7e2e507dda684adeb5de15e6f7ceaa0"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.proof",
+      "bytes": 577060,
+      "sha256": "020e7661975dc64f60fca44f380231f40c510cb02d88f7afd6a54e5e2cb36967"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-lz4-decode",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/lz4-decode.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:01Z",
+        "exit": 0,
+        "elapsed_s": 0.03845715522766113,
+        "child_user_s": 0.02489100000000022,
+        "child_system_s": 0.021904000000000146,
+        "child_cumulative_highwater_rss_kib": 81736,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-lz4-decode.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-lz4-decode.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-lz4-decode",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/lz4-decode.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:01Z",
+        "exit": 0,
+        "elapsed_s": 2.168365240097046,
+        "child_user_s": 3.059775,
+        "child_system_s": 1.297046,
+        "child_cumulative_highwater_rss_kib": 112216,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-lz4-decode.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-lz4-decode.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-lz4-decode",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/lz4-decode.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:03Z",
+        "exit": 0,
+        "elapsed_s": 0.0649409294128418,
+        "child_user_s": 0.045604000000000866,
+        "child_system_s": 0.01824099999999973,
+        "child_cumulative_highwater_rss_kib": 112216,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-lz4-decode.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-lz4-decode.stderr",
+          "bytes": 38,
+          "sha256": "4c7c511f261b6c79b1957e73d1700b6e5ef170938650c64ea8703d10739f09a8"
+        }
+      },
+      {
+        "name": "all-count-lz4-decode",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/lz4-decode.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:03Z",
+        "exit": 0,
+        "elapsed_s": 0.003103017807006836,
+        "child_user_s": 0.0,
+        "child_system_s": 0.002050999999999803,
+        "child_cumulative_highwater_rss_kib": 112216,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-lz4-decode.stdout",
+          "bytes": 147,
+          "sha256": "d9738b0ef0e77495c9457094037d2ebecb726a73b288a6cbdb5e5e707da3bee1"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-lz4-decode.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "varint-decode",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "5bbd4017dc3b8a0049153f590cac6e00786d97e8dc644f004ac02a66b6953b00"
+    },
+    "trace_count_stdout": "COUNTS retired=638 padded=1024 first_halted_row=830 virtual_before_halt=830\noutput=5bbd4017dc3b8a0049153f590cac6e00786d97e8dc644f004ac02a66b6953b00\n",
+    "elf": {
+      "path": "guests/varint-decode.elf",
+      "bytes": 8192,
+      "sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.vk",
+      "bytes": 155,
+      "sha256": "9daa35381fabfe49899cebbaef7937c43a6d6d009b9dd07880bb096087d4429c"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.proof",
+      "bytes": 594032,
+      "sha256": "c05bb989defb5385088bc277b91845997644fddbbefeb85868c0f45e294d7d7f"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-varint-decode",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/varint-decode.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:03Z",
+        "exit": 0,
+        "elapsed_s": 0.028730154037475586,
+        "child_user_s": 0.016482999999999137,
+        "child_system_s": 0.02230100000000057,
+        "child_cumulative_highwater_rss_kib": 112216,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-varint-decode.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-varint-decode.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-varint-decode",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/varint-decode.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:03Z",
+        "exit": 0,
+        "elapsed_s": 3.251755952835083,
+        "child_user_s": 5.982935000000001,
+        "child_system_s": 1.759093,
+        "child_cumulative_highwater_rss_kib": 165220,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-varint-decode.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-varint-decode.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-varint-decode",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/varint-decode.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:07Z",
+        "exit": 0,
+        "elapsed_s": 0.03868913650512695,
+        "child_user_s": 0.029285999999999035,
+        "child_system_s": 0.008077999999999363,
+        "child_cumulative_highwater_rss_kib": 165220,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-varint-decode.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-varint-decode.stderr",
+          "bytes": 38,
+          "sha256": "23d19496c6900540062c6798f1d7d91691615373c41542990c34e900c12ad74c"
+        }
+      },
+      {
+        "name": "all-count-varint-decode",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/varint-decode.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:07Z",
+        "exit": 0,
+        "elapsed_s": 0.003149747848510742,
+        "child_user_s": 0.0,
+        "child_system_s": 0.002059000000000921,
+        "child_cumulative_highwater_rss_kib": 165220,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-varint-decode.stdout",
+          "bytes": 148,
+          "sha256": "65c38adaf1b0196799ae0b43d4722175645e26380b15da44881e94335f2f9d3a"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-varint-decode.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "sha256",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "trace_count_stdout": "COUNTS retired=3807 padded=4096 first_halted_row=3825 virtual_before_halt=3825\noutput=9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91\n",
+    "elf": {
+      "path": "guests/sha256.elf",
+      "bytes": 19328,
+      "sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.vk",
+      "bytes": 155,
+      "sha256": "91a47a1b0a2f0345ded02ac9a6d41672b86cbdfde41063de7c4b616f31c6c95c"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.proof",
+      "bytes": 854060,
+      "sha256": "81319a84c5b91420d7ee39e11b5e896e569276b226f7e204e051fdecb9d97419"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-sha256",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/sha256.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:07Z",
+        "exit": 0,
+        "elapsed_s": 0.08571505546569824,
+        "child_user_s": 0.08962000000000003,
+        "child_system_s": 0.026051999999999964,
+        "child_cumulative_highwater_rss_kib": 165220,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-sha256.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-sha256.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-sha256",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/sha256.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:07Z",
+        "exit": 0,
+        "elapsed_s": 9.417644023895264,
+        "child_user_s": 21.174073999999997,
+        "child_system_s": 3.325056,
+        "child_cumulative_highwater_rss_kib": 623272,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-sha256.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-sha256.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-sha256",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:16Z",
+        "exit": 0,
+        "elapsed_s": 0.05430293083190918,
+        "child_user_s": 0.04128000000000043,
+        "child_system_s": 0.012081999999999482,
+        "child_cumulative_highwater_rss_kib": 623272,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-sha256.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-sha256.stderr",
+          "bytes": 38,
+          "sha256": "ce62d00925c462e32fe922329021c7509a15a6eff67e8ad300f086e37e37ad43"
+        }
+      },
+      {
+        "name": "all-count-sha256",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/sha256.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:16Z",
+        "exit": 0,
+        "elapsed_s": 0.004937410354614258,
+        "child_user_s": 0.0020840000000035275,
+        "child_system_s": 0.0020839999999999748,
+        "child_cumulative_highwater_rss_kib": 623272,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-sha256.stdout",
+          "bytes": 151,
+          "sha256": "540ad0b88415954fff5f743b52dfb1790e81edd0f43edb87d7f272aa73651655"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-sha256.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "keccak-f1600",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "ad1bee8c4b54b31cf51fc78e50467fcb99e88c9abe735044364bd747969e9b68ddb68d0afc6c2794b229b4a222e16cb0819973a5b59e6f651ba7eaabc73d63b6e20ff877d17025c6fa3489b1c939d4c9372c18c971b37a0795756bb2156d126767f03314800eb4aca364b0cd3d90aec852763f85d3132e45df9ec6898b4df2c4b8d76eb3e34da703588c4108530adc91d3d59c30b1a21d2be353ac2453a6e9ee5fad5330b97002aa17683b1e55e4f98ba7e5006ac728001d2e14dfeecd782ff97dc09d33c4b18780"
+    },
+    "trace_count_stdout": "COUNTS retired=7038 padded=8192 first_halted_row=7040 virtual_before_halt=7040\noutput=ad1bee8c4b54b31cf51fc78e50467fcb99e88c9abe735044364bd747969e9b68ddb68d0afc6c2794b229b4a222e16cb0819973a5b59e6f651ba7eaabc73d63b6e20ff877d17025c6fa3489b1c939d4c9372c18c971b37a0795756bb2156d126767f03314800eb4aca364b0cd3d90aec852763f85d3132e45df9ec6898b4df2c4b8d76eb3e34da703588c4108530adc91d3d59c30b1a21d2be353ac2453a6e9ee5fad5330b97002aa17683b1e55e4f98ba7e5006ac728001d2e14dfeecd782ff97dc09d33c4b18780\n",
+    "elf": {
+      "path": "guests/keccak-f1600.elf",
+      "bytes": 30248,
+      "sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.vk",
+      "bytes": 155,
+      "sha256": "3ebec86bf70df5cda62480431bbecdfde305064a9915d25da44aa002f188d006"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.proof",
+      "bytes": 900128,
+      "sha256": "478a619f7389af4201929259ca141ffe7ee557242abf226b8630f400afcb2949"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-keccak-f1600",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/keccak-f1600.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:16Z",
+        "exit": 0,
+        "elapsed_s": 0.09849071502685547,
+        "child_user_s": 0.10685099999999892,
+        "child_system_s": 0.04019199999999934,
+        "child_cumulative_highwater_rss_kib": 623272,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-keccak-f1600.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-keccak-f1600.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-keccak-f1600",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/keccak-f1600.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:16Z",
+        "exit": 0,
+        "elapsed_s": 15.383652925491333,
+        "child_user_s": 42.536388,
+        "child_system_s": 4.978282,
+        "child_cumulative_highwater_rss_kib": 995516,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-keccak-f1600.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-keccak-f1600.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-keccak-f1600",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:32Z",
+        "exit": 0,
+        "elapsed_s": 0.041008949279785156,
+        "child_user_s": 0.03316499999999678,
+        "child_system_s": 0.007802999999999116,
+        "child_cumulative_highwater_rss_kib": 995516,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-keccak-f1600.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-keccak-f1600.stderr",
+          "bytes": 38,
+          "sha256": "4b34ece763859216a30465c017cf2ab29a378de0c61e81cfa9be83406cd0c3ca"
+        }
+      },
+      {
+        "name": "all-count-keccak-f1600",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/keccak-f1600.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:32Z",
+        "exit": 0,
+        "elapsed_s": 0.013048410415649414,
+        "child_user_s": 0.00717199999999707,
+        "child_system_s": 0.005123000000001099,
+        "child_cumulative_highwater_rss_kib": 995516,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-keccak-f1600.stdout",
+          "bytes": 487,
+          "sha256": "6f7f849538e4947331680f1ed415c4be337acc153df648b84d4cb1f8961d1524"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-keccak-f1600.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "sha256-merkle-path",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "929ecf2ef4693c7529f121cd257f05b619662dd82d7fd847ed409d04fd5926ac"
+    },
+    "trace_count_stdout": "COUNTS retired=32653 padded=32768 first_halted_row=32670 virtual_before_halt=32670\noutput=929ecf2ef4693c7529f121cd257f05b619662dd82d7fd847ed409d04fd5926ac\n",
+    "elf": {
+      "path": "guests/sha256-merkle-path.elf",
+      "bytes": 23508,
+      "sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.vk",
+      "bytes": 155,
+      "sha256": "a39ace3f4ea402674f0d2c33ecaf3e185dffb74400948bc8037625dfe85060f2"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.proof",
+      "bytes": 934752,
+      "sha256": "eaaa3775241d5910e4334d8324173708851ffed63a6598edfd8c8acbfcefa89b"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-sha256-merkle-path",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/sha256-merkle-path.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:32Z",
+        "exit": 0,
+        "elapsed_s": 0.10319900512695312,
+        "child_user_s": 0.1137599999999992,
+        "child_system_s": 0.029420999999999253,
+        "child_cumulative_highwater_rss_kib": 995516,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-sha256-merkle-path.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-sha256-merkle-path.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-sha256-merkle-path",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/sha256-merkle-path.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:55:32Z",
+        "exit": 0,
+        "elapsed_s": 33.735517740249634,
+        "child_user_s": 130.435466,
+        "child_system_s": 8.175918,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-sha256-merkle-path.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-sha256-merkle-path.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-sha256-merkle-path",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/sha256-merkle-path.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:06Z",
+        "exit": 0,
+        "elapsed_s": 0.06818509101867676,
+        "child_user_s": 0.055518000000006396,
+        "child_system_s": 0.01233800000000329,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-sha256-merkle-path.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-sha256-merkle-path.stderr",
+          "bytes": 38,
+          "sha256": "1b7873beb3c21c9be7c16a858a9dc40fd605703662aeb1f43adc0f92ec6e15b5"
+        }
+      },
+      {
+        "name": "all-count-sha256-merkle-path",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/sha256-merkle-path.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:06Z",
+        "exit": 0,
+        "elapsed_s": 0.017827272415161133,
+        "child_user_s": 0.010334000000000287,
+        "child_system_s": 0.006199999999999761,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-sha256-merkle-path.stdout",
+          "bytes": 155,
+          "sha256": "1c2407e721e9aa902a7317361d3cd9d4731748f8571e79c5d34099783989673b"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-sha256-merkle-path.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "erc20-transfer",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "0100000000000000e34fa92effd63aaeff5414f3551633731cb056d10029c55100abeb0caae9cc8cc182d641e910be27c22dc24e93fa8ab4a57d6b7d92d1c562a5d27f70e8e7f8d5"
+    },
+    "trace_count_stdout": "COUNTS retired=103 padded=128 first_halted_row=103 virtual_before_halt=103\noutput=0100000000000000e34fa92effd63aaeff5414f3551633731cb056d10029c55100abeb0caae9cc8cc182d641e910be27c22dc24e93fa8ab4a57d6b7d92d1c562a5d27f70e8e7f8d5\n",
+    "elf": {
+      "path": "guests/erc20-transfer.elf",
+      "bytes": 4548,
+      "sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.vk",
+      "bytes": 155,
+      "sha256": "4dfc225e8c4e11aa3c0582383ba9e82417fa7d7926c7f53c5a9d5dad2991ade1"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.proof",
+      "bytes": 507340,
+      "sha256": "a81d1208d28d017df663bc240b237d4d30e9acd2c5111d0896aa9cb014b972b8"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-erc20-transfer",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/erc20-transfer.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:06Z",
+        "exit": 0,
+        "elapsed_s": 0.05125689506530762,
+        "child_user_s": 0.03667899999999236,
+        "child_system_s": 0.02567499999999967,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-erc20-transfer.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-erc20-transfer.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-erc20-transfer",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/erc20-transfer.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:06Z",
+        "exit": 0,
+        "elapsed_s": 1.3643429279327393,
+        "child_user_s": 1.6230090000000246,
+        "child_system_s": 0.8570479999999989,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-erc20-transfer.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-erc20-transfer.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-erc20-transfer",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:07Z",
+        "exit": 0,
+        "elapsed_s": 0.040322303771972656,
+        "child_user_s": 0.030049999999988586,
+        "child_system_s": 0.00901500000000155,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-erc20-transfer.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-erc20-transfer.stderr",
+          "bytes": 38,
+          "sha256": "25748310c4d40ff5e55ce2953bc5d4a1db332d6c5b6f33fcf301b0199761809c"
+        }
+      },
+      {
+        "name": "all-count-erc20-transfer",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/erc20-transfer.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:07Z",
+        "exit": 0,
+        "elapsed_s": 0.0030372142791748047,
+        "child_user_s": 0.0010269999999934498,
+        "child_system_s": 0.0010269999999970025,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-transfer.stdout",
+          "bytes": 227,
+          "sha256": "666a580c06ea79ac167988b12ec75131bb97a98a16cb8806356bba58d4cd46d5"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-transfer.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "erc20-transfer-from",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "0100000000000000e34fa92effd63aaeff5414f3551633731cb056d10029c55100abeb0caae9cc8cc182d641e910be27c22dc24e93fa8ab4a57d6b7d92d1c562a5d27f70e8e7f8d5d252937dd930ec7d11fd15b125a64e30ee57fe413070e4422e58588fd0b8e00e"
+    },
+    "trace_count_stdout": "COUNTS retired=137 padded=256 first_halted_row=137 virtual_before_halt=137\noutput=0100000000000000e34fa92effd63aaeff5414f3551633731cb056d10029c55100abeb0caae9cc8cc182d641e910be27c22dc24e93fa8ab4a57d6b7d92d1c562a5d27f70e8e7f8d5d252937dd930ec7d11fd15b125a64e30ee57fe413070e4422e58588fd0b8e00e\n",
+    "elf": {
+      "path": "guests/erc20-transfer-from.elf",
+      "bytes": 4720,
+      "sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer-from.vk",
+      "bytes": 155,
+      "sha256": "1f9b180416e3b8ff68da6d264046cce38cf42682d93135ef0c3f48476f453880"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer-from.proof",
+      "bytes": 565224,
+      "sha256": "86ff845948d0e9a91a12d4a9e284a14b930e7bc9ce0c08f817e004c50d2ded99"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-erc20-transfer-from",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/erc20-transfer-from.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer-from.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:07Z",
+        "exit": 0,
+        "elapsed_s": 0.038022518157958984,
+        "child_user_s": 0.03219300000000658,
+        "child_system_s": 0.01494700000000293,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-erc20-transfer-from.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-erc20-transfer-from.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-erc20-transfer-from",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/erc20-transfer-from.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer-from.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer-from.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:07Z",
+        "exit": 0,
+        "elapsed_s": 1.8076353073120117,
+        "child_user_s": 2.5188500000000147,
+        "child_system_s": 1.0415839999999967,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-erc20-transfer-from.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-erc20-transfer-from.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-erc20-transfer-from",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer-from.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer-from.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-transfer-from.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:09Z",
+        "exit": 0,
+        "elapsed_s": 0.03712153434753418,
+        "child_user_s": 0.027672999999992953,
+        "child_system_s": 0.007906000000001967,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-erc20-transfer-from.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-erc20-transfer-from.stderr",
+          "bytes": 38,
+          "sha256": "08860ddbfba3af88fb9d225bfa5a232d83f88f5e113344c37bd6e378d1d41cbb"
+        }
+      },
+      {
+        "name": "all-count-erc20-transfer-from",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/erc20-transfer-from.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:09Z",
+        "exit": 0,
+        "elapsed_s": 0.0031282901763916016,
+        "child_user_s": 0.0,
+        "child_system_s": 0.0017849999999981492,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-transfer-from.stdout",
+          "bytes": 291,
+          "sha256": "280094f6c260091b51e7851e18b2e57f084d07a43926749c3fa4b133d2b77543"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-transfer-from.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "erc20-mixed-block",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "ff0000000000000004bd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b9988153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b995bbd4017dc3b8ac9a66d97e8dc644f1b4ac02a66b6953b995bbd4017dc3b8ac949153f590cac6e0c34c02a66b6953b995bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b"
+    },
+    "trace_count_stdout": "COUNTS retired=560 padded=1024 first_halted_row=608 virtual_before_halt=608\noutput=ff0000000000000004bd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b9988153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b995bbd4017dc3b8ac9a66d97e8dc644f1b4ac02a66b6953b995bbd4017dc3b8ac949153f590cac6e0c34c02a66b6953b995bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b\n",
+    "elf": {
+      "path": "guests/erc20-mixed-block.elf",
+      "bytes": 8192,
+      "sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-mixed-block.vk",
+      "bytes": 155,
+      "sha256": "b635017883914698996bbc44e02f5c87c2654afd87077998f3c0935c9d08bf3e"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-mixed-block.proof",
+      "bytes": 602312,
+      "sha256": "3d546ad2698a4b87c3895850c0dc5f15b16b437e7c92b143eb89b9ac8702d3ea"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-erc20-mixed-block",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/erc20-mixed-block.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-mixed-block.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:09Z",
+        "exit": 0,
+        "elapsed_s": 0.0606539249420166,
+        "child_user_s": 0.04720000000000368,
+        "child_system_s": 0.025652000000000896,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-erc20-mixed-block.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-erc20-mixed-block.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-erc20-mixed-block",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/erc20-mixed-block.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-mixed-block.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-mixed-block.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:09Z",
+        "exit": 0,
+        "elapsed_s": 3.289073944091797,
+        "child_user_s": 6.153534999999977,
+        "child_system_s": 1.6669850000000004,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-erc20-mixed-block.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-erc20-mixed-block.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-erc20-mixed-block",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-mixed-block.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-mixed-block.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/erc20-mixed-block.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:12Z",
+        "exit": 0,
+        "elapsed_s": 0.04488968849182129,
+        "child_user_s": 0.032491000000021586,
+        "child_system_s": 0.011168000000001399,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-erc20-mixed-block.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-erc20-mixed-block.stderr",
+          "bytes": 38,
+          "sha256": "1dd712b0ea59a9406eb7abf4850eb4791e9d9cb8f57a24dd6adf5d556315db5b"
+        }
+      },
+      {
+        "name": "all-count-erc20-mixed-block",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/erc20-mixed-block.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:13Z",
+        "exit": 0,
+        "elapsed_s": 0.006688833236694336,
+        "child_user_s": 0.002074999999990723,
+        "child_system_s": 0.003114000000000061,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-mixed-block.stdout",
+          "bytes": 356,
+          "sha256": "1e147a3065a726fb6ac0874b41e6332d3842b0e266fe6d1b092f66a91a3e3246"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-erc20-mixed-block.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  {
+    "guest": "evm-erc20-transfer",
+    "equal_qemu": true,
+    "cycles_argument": 65536,
+    "public": {
+      "program": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "input": "5bbd4017dc3b8ac949153f590cac6e0c786d97e8dc644f1b4ac02a66b6953b99",
+      "output": "0100000000000000e34fa92effd63aaeff5414f3551633731cb056d10029c55100abeb0caae9cc8cc182d641e910be27c22dc24e93fa8ab4a57d6b7d92d1c562a5d27f70e8e7f8d5"
+    },
+    "trace_count_stdout": "COUNTS retired=2490 padded=4096 first_halted_row=2510 virtual_before_halt=2510\noutput=0100000000000000e34fa92effd63aaeff5414f3551633731cb056d10029c55100abeb0caae9cc8cc182d641e910be27c22dc24e93fa8ab4a57d6b7d92d1c562a5d27f70e8e7f8d5\n",
+    "elf": {
+      "path": "guests/evm-erc20-transfer.elf",
+      "bytes": 12712,
+      "sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0"
+    },
+    "vk": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/evm-erc20-transfer.vk",
+      "bytes": 155,
+      "sha256": "0fa91dbd32f35fd0dd5d448011d5f66f2c9650337cfa3147c96b4bec2693af4e"
+    },
+    "proof": {
+      "path": "work/verify-growth/adversarial-references/artifacts/workload-proofs/evm-erc20-transfer.proof",
+      "bytes": 1052716,
+      "sha256": "cc893c9b0528eb77d70cd91a58f37387f42e6384804cd581ebb4e8665de43dab"
+    },
+    "seed": {
+      "path": "work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+      "bytes": 32,
+      "sha256": "9f04548f28ce5d59c252d47ab70351c7fc93e8ed8fe0738ecb14a555e1b32b91"
+    },
+    "commands": [
+      {
+        "name": "all-preprocess-evm-erc20-transfer",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/repo/guests/evm-erc20-transfer.elf",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/evm-erc20-transfer.vk"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:13Z",
+        "exit": 0,
+        "elapsed_s": 0.07838129997253418,
+        "child_user_s": 0.09876500000001442,
+        "child_system_s": 0.03846599999999967,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-evm-erc20-transfer.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-evm-erc20-transfer.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-prove-evm-erc20-transfer",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/repo/guests/evm-erc20-transfer.elf",
+          "--input",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/evm-erc20-transfer.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/evm-erc20-transfer.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:13Z",
+        "exit": 0,
+        "elapsed_s": 8.633293867111206,
+        "child_user_s": 19.310149999999993,
+        "child_system_s": 3.528579999999998,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-evm-erc20-transfer.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-prove-evm-erc20-transfer.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "all-verify-evm-erc20-transfer",
+        "argv": [
+          "/home/agent/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/evm-erc20-transfer.vk",
+          "--cycles",
+          "65536",
+          "--proof",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/evm-erc20-transfer.proof",
+          "--public",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/evm-erc20-transfer.json"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:21Z",
+        "exit": 0,
+        "elapsed_s": 0.07681155204772949,
+        "child_user_s": 0.05388600000000565,
+        "child_system_s": 0.0225330000000028,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-evm-erc20-transfer.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-verify-evm-erc20-transfer.stderr",
+          "bytes": 38,
+          "sha256": "c8a0ede94e5630d21a71e3e40f14528300961deb26a4d47c19bd7bf39236f47c"
+        }
+      },
+      {
+        "name": "all-count-evm-erc20-transfer",
+        "argv": [
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native-forge",
+          "/home/agent/repo/guests/evm-erc20-transfer.elf",
+          "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/seed.bin"
+        ],
+        "cwd": "/home/agent/repo",
+        "started_utc": "2026-10-27T21:56:21Z",
+        "exit": 0,
+        "elapsed_s": 0.006603240966796875,
+        "child_user_s": 0.0009139999999945303,
+        "child_system_s": 0.0045699999999975205,
+        "child_cumulative_highwater_rss_kib": 1937904,
+        "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+        "stdout": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-evm-erc20-transfer.stdout",
+          "bytes": 231,
+          "sha256": "f14abf6cda5948d0fb0a8d27434a6d64b9db8bf7131c10116044b3ca9b893969"
+        },
+        "stderr": {
+          "path": "work/verify-growth/adversarial-references/artifacts/commands/all-count-evm-erc20-transfer.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  }
+]

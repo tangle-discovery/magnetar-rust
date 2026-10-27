@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 5.12 ms REJECT
+[verify-warm] run 1/1 4.96 ms REJECT
 magnetar-verify: REJECT — truncated input

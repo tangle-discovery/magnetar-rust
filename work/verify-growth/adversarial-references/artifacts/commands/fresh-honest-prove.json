@@ -14,12 +14,12 @@
     "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/native/honest.json"
   ],
   "cwd": "/home/agent/repo",
-  "started_utc": "2026-10-27T21:41:52Z",
+  "started_utc": "2026-10-27T21:54:29Z",
   "exit": 0,
-  "elapsed_s": 1.3644237518310547,
-  "child_user_s": 1.386464,
-  "child_system_s": 0.622346,
-  "child_cumulative_highwater_rss_kib": 81732,
+  "elapsed_s": 1.1574392318725586,
+  "child_user_s": 1.273511,
+  "child_system_s": 0.6621429999999999,
+  "child_cumulative_highwater_rss_kib": 81364,
   "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
   "stdout": {
     "path": "work/verify-growth/adversarial-references/artifacts/commands/fresh-honest-prove.stdout",

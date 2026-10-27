@@ -1,0 +1,47 @@
+[
+  {
+    "path": "work/verify-growth/adversarial-references/tools/qemu-user.deb",
+    "bytes": 71089852,
+    "sha256": "ca6ede739327a20ae5a3498230c8a3a9a072c586e131bc6bcc1201eb1725e336"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/tools/qemu/usr/bin/qemu-riscv64",
+    "bytes": 14821328,
+    "sha256": "f2bb9b35eb97fc6b67c43a65d944ea9dcd7b1908df95faf28cea68511e762dc5"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/tools/geth-alltools.tar.gz",
+    "bytes": 58324310,
+    "sha256": "f991c32e5b7bb68db97a1b06d50c7c06f6aa9ae84d8f6f9b2301dc02cad2a7cf"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/tools/geth-alltools-linux-amd64-1.17.10-1df30b18/evm",
+    "bytes": 42001080,
+    "sha256": "d8cfddad15a8c601e7b069bc5973ad073dbc2d632b8c5ab50e513ef27c53d6da"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/tools/jolt/target/release/jolt-emu",
+    "bytes": 7986400,
+    "sha256": "0faa2d511ced06841c0a86b9e0551aa498be4cb3623d31b01baa91e84f45aafb"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/tools/cargo-prove",
+    "bytes": 59475352,
+    "sha256": "b015a9bfc0114814f9a12735d6c4b13b78f2cad59e5e804160734156a3207759"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/tools/libxkcp-reference.so",
+    "bytes": 15680,
+    "sha256": "8cc4160bb35ee2063ef51e5423c8845e620fa0bba05bc5a4febec3ba879b8ac2"
+  },
+  {
+    "path": "work/verify-growth/adversarial-references/tools/SHA3-256_Msg0.pdf",
+    "bytes": 73980,
+    "sha256": "72c5a5d37ed639058421b0a292775605a6be1631cfc4c156a2fb4739e68f8e9c"
+  },
+  {
+    "path": "/usr/bin/openssl",
+    "bytes": 1103304,
+    "sha256": "acc10176d038aeb7b2a77d9ec972ac2985857a7191f7aecb7c54ef0e2c7e9549"
+  }
+]

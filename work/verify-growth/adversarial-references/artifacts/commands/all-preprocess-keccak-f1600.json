@@ -1,0 +1,28 @@
+{
+  "name": "all-preprocess-keccak-f1600",
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/guests/keccak-f1600.elf",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/adversarial-references/artifacts/workload-proofs/keccak-f1600.vk"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:55:16Z",
+  "exit": 0,
+  "elapsed_s": 0.09849071502685547,
+  "child_user_s": 0.10685099999999892,
+  "child_system_s": 0.04019199999999934,
+  "child_cumulative_highwater_rss_kib": 623272,
+  "rss_semantics": "cumulative child-process highwater, not stage-local RSS",
+  "stdout": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-keccak-f1600.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "work/verify-growth/adversarial-references/artifacts/commands/all-preprocess-keccak-f1600.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
