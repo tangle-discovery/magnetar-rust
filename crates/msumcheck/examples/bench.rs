@@ -22,6 +22,9 @@ const DOM: u32 = 0x100;
 /// two stream steps (lo then hi).
 struct Ts(u128);
 impl ChallengeSource for Ts {
+    // Fixed coins isolate arithmetic costs; not a cryptographic transcript.
+    fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
+
     fn challenge_field(&mut self, _dom: u32) -> K {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 7;

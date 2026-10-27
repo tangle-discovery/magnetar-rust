@@ -77,7 +77,9 @@ pub struct VirtualProof {
 /// Construction 2 prover. Challenge-draw order (mirrored by the verifier):
 /// tau_bin (s+log_m), tau_fld (s+log_m); per outer round: one VS_RINST
 /// challenge for instance rounds, VS_RROW_BIN then VS_RROW_FLD for row
-/// rounds; six VS_ALPHA; log_m VS_INNER.
+/// rounds; six VS_ALPHA; log_m VS_INNER. Each pair of outer messages is
+/// absorbed before either round coin, all six terminal values before alpha,
+/// and each inner message before its coin. Output claims are absorbed last.
 /// Outer-engine selector: the dense fused engine (default) or the
 /// sparse-outer engine (MAGNETAR_SPARSE_OUTER=1). Both produce
 /// bit-identical round polynomials and terminals.
@@ -192,6 +194,10 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     for i in 0..n {
         let p0 = engines[0].round_polynomial();
         let p1 = engines[1].round_polynomial();
+        // Both lockstep messages must be fixed before either coin is drawn,
+        // including when the two relations share an instance-coordinate coin.
+        ts.absorb_fields256(dom::VS_RROW_BIN, &p0);
+        ts.absorb_fields256(dom::VS_RROW_FLD, &p1);
         outer[0].push(p0.clone());
         outer[1].push(p1.clone());
         if i < s {
@@ -218,6 +224,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         [f0[0], f0[1], f0[2]],
         [f1[0], f1[1], f1[2]],
     ];
+    let terminals: Vec<F256> = v.iter().flatten().copied().collect();
+    ts.absorb_fields256(dom::VS_ALPHA, &terminals);
     // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
     let mut alpha = [[F256::ZERO; 3]; 2];
     for t in 0..2 {
@@ -311,7 +319,9 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let mut inner = Vec::with_capacity(log_m);
     let mut ry: Vec<F256> = Vec::with_capacity(log_m);
     for _ in 0..log_m {
-        inner.push(eng.round_polynomial());
+        let p = eng.round_polynomial();
+        ts.absorb_fields256(dom::VS_INNER, &p);
+        inner.push(p);
         let r = ts.challenge_field256(dom::VS_INNER);
         eng.bind(r);
         ry.push(r);
@@ -359,6 +369,10 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         });
     }
     crate::vs_tmark("vs:segs");
+    // Output evaluation claims are also prover messages. Bind them before
+    // the next reduction samples batching coefficients or query points.
+    ts.absorb_fields256(dom::VS_INNER, &[v_w]);
+    ts.absorb_fields256(dom::VS_INNER, &v_seg);
     Ok(VirtualProof {
         outer,
         v,
@@ -413,6 +427,8 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     for i in 0..n {
         sv[0].verify_sum(&proof.outer[0][i], 3)?;
         sv[1].verify_sum(&proof.outer[1][i], 3)?;
+        ts.absorb_fields256(dom::VS_RROW_BIN, &proof.outer[0][i]);
+        ts.absorb_fields256(dom::VS_RROW_FLD, &proof.outer[1][i]);
         if i < s {
             let r = ts.challenge_field256(dom::VS_RINST);
             sv[0].fold(&proof.outer[0][i], r);
@@ -438,6 +454,8 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
         }
     }
     // Step 3: alpha coefficients and v*.
+    let terminals: Vec<F256> = proof.v.iter().flatten().copied().collect();
+    ts.absorb_fields256(dom::VS_ALPHA, &terminals);
     let mut alpha = [[F256::ZERO; 3]; 2];
     for t in 0..2 {
         for mi in 0..3 {
@@ -496,6 +514,8 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     if acc != proof.v_w {
         return Err(SpartanError::SegmentMismatch);
     }
+    ts.absorb_fields256(dom::VS_INNER, &[proof.v_w]);
+    ts.absorb_fields256(dom::VS_INNER, &proof.v_seg);
     // Step 8: output claims for non-padding segments.
     let mut claims = Vec::new();
     for (i, seg) in layout.segments.iter().enumerate() {
@@ -675,6 +695,10 @@ mod tests {
             log: Vec<F256>,
         }
         impl<S: ChallengeSource> ChallengeSource for Rec<S> {
+            fn absorb_fields256(&mut self, dom: u32, fields: &[F256]) {
+                self.inner.absorb_fields256(dom, fields);
+            }
+
             fn challenge_field(&mut self, dom: u32) -> F {
                 self.inner.challenge_field(dom)
             }

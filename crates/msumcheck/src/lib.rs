@@ -24,19 +24,40 @@ pub use compact::{prove_compact, prove_compact_hinted, BitTab, ByteSrc, CFactor}
 
 use parallel::{par_bind_chunks, par_fill};
 
-/// Fiat-Shamir challenge source. `challenge_field256` is the D6-canonical
+/// Fiat-Shamir message sink and challenge source. `challenge_field256` is the D6-canonical
 /// draw used by every prover/verifier here; `challenge_field` is the legacy
 /// K view kept for old callers (for transcript-backed sources it is the low
 /// half of the SAME digest).
 pub trait ChallengeSource {
     fn challenge_field(&mut self, dom: u32) -> K;
     fn challenge_field256(&mut self, dom: u32) -> F256;
+    /// Bind one ordered prover message, including its arity, before the
+    /// corresponding challenge. Required: a cryptographic source must not
+    /// silently discard messages. Interactive test/replay sources may
+    /// explicitly ignore them when replaying externally sampled coins.
+    fn absorb_fields256(&mut self, dom: u32, fields: &[F256]);
 }
 
 /// mhash transcripts are challenge sources: both views read the same
 /// MAGNETAR-CHAL digest (lo = legacy K), so `challenge_field256(dom).lo ==
 /// challenge_field(dom)` per draw.
+/// Canonical field-message framing without changing the hash primitive:
+/// absorb the F256-encoded arity, then each canonical F256 word under dom.
+/// This is a protocol transcript migration; old challenge streams differ.
+/// Callers own statement/commitment binding before the first challenge and
+/// terminal-message binding before control passes to the next reduction.
+pub fn absorb_transcript_fields(ts: &mut mhash::Transcript, dom: u32, fields: &[F256]) {
+    ts.absorb_field256(dom, F256::from_k(K(fields.len() as u128)));
+    for &field in fields {
+        ts.absorb_field256(dom, field);
+    }
+}
+
 impl ChallengeSource for mhash::Transcript {
+    fn absorb_fields256(&mut self, dom: u32, fields: &[F256]) {
+        absorb_transcript_fields(self, dom, fields);
+    }
+
     fn challenge_field(&mut self, dom: u32) -> K {
         mhash::Transcript::challenge_field(self, dom)
     }
@@ -425,7 +446,7 @@ impl SumcheckVerifier {
     }
 
     /// Generic-challenges variant of [`SumcheckVerifier::round`] (Amendment
-    /// v2.2 ruling 6): check the round polynomial, sample `r` (F256) from
+    /// v2.2 ruling 6): check and absorb the round polynomial, sample `r` (F256) from
     /// `ts` under `dom`, fold the running claim with `r`, return `r`.
     pub fn round_with<S: ChallengeSource>(
         &mut self,
@@ -435,6 +456,7 @@ impl SumcheckVerifier {
         max_deg: usize,
     ) -> Result<F256, SumcheckError> {
         self.verify_sum(round_poly, max_deg)?;
+        ts.absorb_fields256(dom, round_poly);
         let r = ts.challenge_field256(dom);
         self.fold(round_poly, r);
         Ok(r)
@@ -447,6 +469,9 @@ impl SumcheckVerifier {
     /// Split out for lockstep verifiers that sample one challenge for
     /// several relations (ruling 6).
     pub fn verify_sum(&self, round_poly: &[F256], max_deg: usize) -> Result<(), SumcheckError> {
+        if self.rounds_left == 0 {
+            return Err(SumcheckError::BadShape);
+        }
         if round_poly.len() != max_deg + 1 {
             return Err(SumcheckError::DegreeTooHigh);
         }
@@ -485,6 +510,9 @@ impl SumcheckVerifier {
     /// evaluations must equal the last round polynomial evaluated at the last
     /// challenge.
     pub fn final_check(&self, rebuilt_final: F256) -> Result<(), SumcheckError> {
+        if self.rounds_left != 0 {
+            return Err(SumcheckError::BadShape);
+        }
         if rebuilt_final == self.running {
             Ok(())
         } else {
@@ -519,6 +547,7 @@ pub fn prove(
     let mut rps = Vec::with_capacity(rounds);
     for _ in 0..rounds {
         let rp = b.round_polynomial();
+        ts.absorb_fields256(dom, &rp);
         rps.push(rp);
         let r = ts.challenge_field256(dom);
         b.bind(r);
@@ -529,6 +558,9 @@ pub fn prove(
 /// Verify driver for tests and protocol composition: replays round
 /// polynomials (F256), checks the closing identity, returns the challenges
 /// (var0-first, i.e. LSB-first — the multilinear evaluation point).
+/// The caller must check the number of rounds against the public polynomial
+/// dimension and absorb any transmitted factor terminals before downstream
+/// challenges; `rebuilt_final` alone does not encode their ordered tuple.
 pub fn verify(
     claimed_sum: F256,
     round_polys: &[Vec<F256>],
@@ -927,6 +959,9 @@ mod tests {
     /// stream steps (lo then hi); the legacy K draw is one step.
     struct XorShift(u128);
     impl ChallengeSource for XorShift {
+        // Interactive arithmetic tests: coins are sampled independently.
+        fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
+
         fn challenge_field(&mut self, _dom: u32) -> K {
             self.0 ^= self.0 << 13;
             self.0 ^= self.0 >> 7;
@@ -1413,13 +1448,14 @@ mod tests {
         }
         direct.final_check(rebuilt_final(&finals)).unwrap();
 
-        // Lockstep replay: check first, then fold with the SAME challenge
+        // Lockstep replay: check, absorb, then fold with the SAME challenge
         // the direct path sampled (drawn here from a recording-free clone
         // of the stream by re-running round by round).
         let mut ts_b = XorShift(0x5417_0008);
         let mut lock = SumcheckVerifier::new(claimed, vars);
         for rp in &rps {
             lock.verify_sum(rp, 2).unwrap();
+            ts_b.absorb_fields256(DOM, rp);
             let r = ts_b.challenge_field256(DOM);
             lock.fold(rp, r);
         }

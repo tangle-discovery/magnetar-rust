@@ -41,6 +41,9 @@ fn rand_k(rng: &mut TsXor) -> K {
 }
 
 impl ChallengeSource for TsXor {
+    // Interactive arithmetic tests: not a cryptographic transcript.
+    fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
+
     fn challenge_field(&mut self, dom: u32) -> K {
         self.ctr = self.ctr.wrapping_add(1);
         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);

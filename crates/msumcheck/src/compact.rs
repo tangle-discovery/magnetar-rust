@@ -1498,6 +1498,7 @@ pub fn prove_compact_hinted(
                 dense_idx.len()
             );
         }
+        ts.absorb_fields256(dom, &rp);
         let c = ts.challenge_field256(dom);
         for f in pool.iter_mut() {
             f.bind(c, r);
@@ -1595,7 +1596,9 @@ pub(crate) mod ref_engine {
         let mut b = SumcheckBuilder::try_new(mat)?.with_threads(threads.max(1));
         let mut rounds = Vec::with_capacity(num_vars);
         for _ in 0..num_vars {
-            rounds.push(b.round_polynomial());
+            let rp = b.round_polynomial();
+            ts.absorb_fields256(dom, &rp);
+            rounds.push(rp);
             b.bind(ts.challenge_field256(dom));
         }
         let finals = b.finish();
@@ -1610,6 +1613,8 @@ mod tests {
 
     struct Ts;
     impl ChallengeSource for Ts {
+        // Interactive arithmetic/reference replay; not a Fiat-Shamir source.
+        fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
         fn challenge_field(&mut self, _d: u32) -> K {
             K(0x9E3779B97F4A7C15)
         }
@@ -1643,6 +1648,8 @@ mod tests {
     fn lazy_byte_h3_shape() {
         struct TsSeq(u64);
         impl ChallengeSource for TsSeq {
+            // Interactive arithmetic/reference replay; not a Fiat-Shamir source.
+            fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
             fn challenge_field(&mut self, _d: u32) -> K {
                 self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
                 K(self.0 as u128)
@@ -1757,6 +1764,8 @@ mod tests {
     fn lazy_byte_binds_match_eager() {
         struct TsSeq(u64);
         impl ChallengeSource for TsSeq {
+            // Interactive arithmetic/reference replay; not a Fiat-Shamir source.
+            fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
             fn challenge_field(&mut self, _d: u32) -> K {
                 self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
                 K(self.0 as u128)
@@ -2523,6 +2532,8 @@ mod shape_tests {
 
     struct TsC;
     impl ChallengeSource for TsC {
+        // Interactive arithmetic/reference replay; not a Fiat-Shamir source.
+        fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
         fn challenge_field(&mut self, _d: u32) -> K { K(0x9E3779B97F4A7C15) }
         fn challenge_field256(&mut self, _d: u32) -> F256 {
             F256 { lo: K(0x1234_5678_9abc_def0), hi: K(0x0fed_cba9_8765_4321) }
@@ -2629,6 +2640,8 @@ mod shape_tests {
             .collect();
         struct Ts5;
         impl ChallengeSource for Ts5 {
+            // Interactive arithmetic/reference replay; not a Fiat-Shamir source.
+            fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
             fn challenge_field(&mut self, _d: u32) -> K { K(0x9E3779B97F4A7C15) }
             fn challenge_field256(&mut self, _d: u32) -> F256 {
                 F256 { lo: K(0x1234_5678_9abc_def0), hi: K(0x0fed_cba9_8765_4321) }
@@ -2750,11 +2763,15 @@ mod shape_tests {
         ]];
         struct Ts4;
         impl ChallengeSource for Ts4 {
+            // Interactive arithmetic/reference replay; not a Fiat-Shamir source.
+            fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
             fn challenge_field(&mut self, _d: u32) -> K { K(1) }
             fn challenge_field256(&mut self, _d: u32) -> F256 { F256::from_k(K(7)) }
         }
         struct Ts4b;
         impl ChallengeSource for Ts4b {
+            // Interactive arithmetic/reference replay; not a Fiat-Shamir source.
+            fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
             fn challenge_field(&mut self, _d: u32) -> K { K(1) }
             fn challenge_field256(&mut self, _d: u32) -> F256 { F256::from_k(K(7)) }
         }
@@ -2854,6 +2871,8 @@ mod shape_tests {
             .collect();
         struct Ts3;
         impl ChallengeSource for Ts3 {
+            // Interactive arithmetic/reference replay; not a Fiat-Shamir source.
+            fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
             fn challenge_field(&mut self, _d: u32) -> K { K(1) }
             fn challenge_field256(&mut self, _d: u32) -> F256 { F256::from_k(K(7)) }
         }

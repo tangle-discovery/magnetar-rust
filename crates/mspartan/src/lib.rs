@@ -51,10 +51,16 @@ pub use msumcheck::engine_threads;
 pub trait ChallengeSource {
     fn challenge_field(&mut self, dom: u32) -> K;
     fn challenge_field256(&mut self, dom: u32) -> F256;
+    /// Bind an arity-framed ordered prover message before its challenge.
+    fn absorb_fields256(&mut self, dom: u32, fields: &[F256]);
 }
 
 /// mhash transcripts are challenge sources.
 impl ChallengeSource for mhash::Transcript {
+    fn absorb_fields256(&mut self, dom: u32, fields: &[F256]) {
+        msumcheck::absorb_transcript_fields(self, dom, fields);
+    }
+
     fn challenge_field(&mut self, dom: u32) -> K {
         mhash::Transcript::challenge_field(self, dom)
     }
@@ -187,6 +193,10 @@ pub(crate) struct ScBridge<'a, S: ?Sized> {
 }
 
 impl<S: ChallengeSource + ?Sized> msumcheck::ChallengeSource for ScBridge<'_, S> {
+    fn absorb_fields256(&mut self, dom: u32, fields: &[F256]) {
+        self.inner.absorb_fields256(dom, fields);
+    }
+
     fn challenge_field(&mut self, dom: u32) -> K {
         self.inner.challenge_field(dom)
     }
@@ -243,6 +253,9 @@ impl XorShift {
 
 #[cfg(test)]
 impl ChallengeSource for XorShift {
+    // Interactive arithmetic tests: fixed coins are not Fiat-Shamir.
+    fn absorb_fields256(&mut self, _dom: u32, _fields: &[F256]) {}
+
     fn challenge_field(&mut self, dom: u32) -> K {
         self.ctr = self.ctr.wrapping_add(1);
         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
