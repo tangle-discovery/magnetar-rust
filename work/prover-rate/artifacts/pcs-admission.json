@@ -1,0 +1,13 @@
+{
+  "workerId": "magnetar-rust-sandbox-20261027f:s0:s2",
+  "assignmentId": "key:prover-rate-pcs-encode-open-content-v3",
+  "identity": {
+    "profileDigest": "sha256:23b1c3e2d430390daac4c68e01a823d07c68b94189ee34cace905de40d6ef9a9",
+    "taskDigest": "sha256:47cb2c4df18772e41f4ad50106260e9e312da7dfd0043b11164cb53a5a3494f7"
+  },
+  "continuity": "fresh",
+  "status": "acquiring",
+  "live": 3,
+  "queued": 0,
+  "freeSlots": 10
+}

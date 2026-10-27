@@ -1,0 +1,1 @@
+["rustc", "--edition=2021", "-C", "opt-level=3", "-C", "panic=abort", "work/prover-rate/trace_metadata.rs", "-L", "dependency=target/release/deps", "--extern", "mvm=target/release/deps/libmvm-89d1785a042bf1ae.rlib", "--extern", "mprove=target/release/deps/libmprove-42bcdcd915d94845.rlib", "-o", "work/prover-rate/artifacts/trace_metadata"]

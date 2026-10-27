@@ -1,0 +1,90 @@
+{
+  "schema": "prover-rate-command-v1",
+  "argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "cwd": "/home/agent/repo",
+  "started_utc": "2026-10-27T21:24:37.629223+00:00",
+  "source_sha": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "bound_files_before": {
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+  },
+  "platform": "Linux-6.8.0-101-generic-x86_64-with-glibc2.41",
+  "cpuinfo": {
+    "visible_processors": 12,
+    "first_processor": {
+      "processor": "0",
+      "vendor_id": "GenuineIntel",
+      "cpu family": "6",
+      "model": "158",
+      "model name": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+      "stepping": "10",
+      "microcode": "0xfa",
+      "cpu MHz": "4301.137",
+      "cache size": "12288 KB",
+      "physical id": "0",
+      "siblings": "12",
+      "core id": "0",
+      "cpu cores": "6",
+      "apicid": "0",
+      "initial apicid": "0",
+      "fpu": "yes",
+      "fpu_exception": "yes",
+      "cpuid level": "22",
+      "wp": "yes",
+      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user",
+      "vmx flags": "vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec",
+      "bugs": "cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape",
+      "bogomips": "6399.96",
+      "clflush size": "64",
+      "cache_alignment": "64",
+      "address sizes": "39 bits physical, 48 bits virtual",
+      "power management": ""
+    }
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cgroup_cpu_max": "800000 100000\n",
+  "cgroup_memory_max": "17179869184\n",
+  "cgroup_cpuset": "0-11\n",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/agent/repo/target",
+    "RUSTC_WRAPPER": "",
+    "RUSTUP_HOME": "/home/agent/.rustup",
+    "CARGO_HOME": "/home/agent/.cargo",
+    "CARGO_HTTP_CHECK_REVOKE": "false",
+    "CARGO_REGISTRIES_CRATES_IO_PROTOCOL": "sparse",
+    "CARGO_REGISTRIES_CRATES_IO_INDEX": "sparse+http://kellnr:8000/api/v1/cratesio/"
+  },
+  "rss_sample_interval_s": 0.02,
+  "rss_semantics": "sampled /proc/PID/status VmRSS of this command only; samples may miss transients",
+  "wait4_semantics": "Linux wait4 for this one child: CPU includes waited descendants; ru_maxrss is maximum KiB, not sum, and not a difference of cumulative child maxima",
+  "exit_code": 0,
+  "elapsed_s": 31.799483850598335,
+  "process_tree_user_s": 219.332846,
+  "process_tree_system_s": 6.37397,
+  "process_tree_cpu_s": 225.706816,
+  "cpu_over_wall": 7.09781382177224,
+  "wait4_peak_rss_kib": 564632,
+  "bound_files_after": {
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+  }
+}
