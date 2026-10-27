@@ -2727,7 +2727,7 @@ fn tape_sc_num_vars(i: usize, st: &TapeStage, tape_alloc: usize) -> usize {
         6 => s4c_cube,
         7 => lt + 9,
         _ => lt + 6,
-    };
+    }
 }
 
 /// Verifier: replay the whole stage. Returns the mosaic claims.
