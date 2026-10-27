@@ -1,0 +1,31 @@
+{
+  "archive": "work/proof-size/mosaic/artifacts/knowledge-packet.tar.xz",
+  "bytes": 4168372,
+  "sha256": "252d0ac7e2cb5f5bf71fede4e36bffc679cb3c70ddc1c091dac17fecdc7b6641",
+  "page_count": 16,
+  "page_sha256": {
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/anatomy-parser.py.md": "7d0b9b95a55cd0aba448c4bec5d0547f49967fe7bbf8338a31776b1d870b7287",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/build-binding.json.md": "99a9a705fcb13fad3d5452597ea2faf7301361d40d5fca7e41fd19d7a49fab00",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/fixtures.json.md": "2f1545448d042c74754919c47d40d40a17a28a283ea52fff167c5666438dae8a",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/manifest.json.md": "43d1b3aebfe1619718c18de05642196542648354e72a08a5dfc54d4e777a550d",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/native-build-source.tar.xz.b64.md": "a665441deeab0e9942354907691c91fa6749577ecefc03947c272d1b642c8cbd",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/publication-receipt.json.md": "48e935ad85dc26f9b24395ac8d5f552b9a0e31dfc1eb3e057eb5b9307827763e",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/recheck.py.md": "93163f69297c4786a28a3c3be14ac318e153d816db2b1e210833319521b4b54e",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/sandbox-receipt.json.md": "26209cbbc7c4aa31fe011b34768e2a8d2c68107d8f748ca1f1719067b5990ff8",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/artifacts/trace-count.rs.md": "115fd6b157053c30d19c2fd0b1efd5d6685e78f32a51061d526d555392e009ad",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/audit.py.md": "3cdabcea17440dce48b690a66e2db4d2ab9daae792d30377e949027b079b3c45",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/common_path.rs.md": "2a996b6f6068615cef7dc765b7c4b0a7a4570e2b31df6d125904d357dd82b490",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/lossless-transport.md": "43a0db8d599b8cf92dc7e4750a1f15825b4312b12238f63de5afcb15f07c8329",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/multiproof-api.md": "00f3f01fdc13d44c883043322333da509cdc27bdafab5b313526d06b9e0c3cb1",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/prepare_packet.py.md": "bce24a2a8784c902edbdfdcb3248fac01f77e1c00d8e660a26a11882cc18922d",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/run_pipeline.py.md": "ef2dd1b5e5f9545def27c0d42c19327494473bac414da45e882815b781e3b07d",
+    "pages/magnetar-rust-sandbox/work/proof-size/mosaic/state.md": "41b69a35ed4cf1e331c25309d9cb8e34ed60dabfe9218174c8a18265511f2dc6"
+  },
+  "checked_code_commit": "2b5a45a3cf167634bcef6d24d6ac7f57927e0ec0",
+  "worker_ref": "refs/disco/magnetar-rust-sandbox-20261027f/sandbox-679fd0496944",
+  "knowledge_publication_status": "FINAL_ATOMIC_PROPOSAL_AND_REPORT_BLOCKED_BOTH_FAILED_HTTP404; prior seven code pages published successfully",
+  "exact_error": "Transport send error: unexpected server response: HTTP 404",
+  "full_gate": "UNKNOWN",
+  "composed_security": "UNKNOWN",
+  "dispute_c309bb08b9af": "OPEN"
+}
