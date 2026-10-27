@@ -1,0 +1,20 @@
+---
+kind: process
+---
+# Independent release referee — partial state
+
+Started 2026-10-27 21:36 UTC in the allocated sandbox, branch `runs/magnetar-rust-sandbox-20261027f/sandbox-9c205fa64c96`. Leaf audit only; no spawning or monitoring. Target integration `5af9214c884fd58273f079c423131d06de7b937e`, baseline `a19cd9f35a8602ae5b0e06485a71b82483afcb20`. Initial checkout `5a0224f` changes only handoff after integration; Rust/build/vendor/guests/selfcheck are identical to baseline by Git diff. No implementation changes are planned.
+
+Field: zero-knowledge proof engineering. Decision: can this exact deliverable meet the unchanged commission? Hypothesis: existing selfcheck acceptance does not settle cycle-budget semantics or independent-reference requirements. Strongest rival: actual cryptographic verification binds N despite the apparent ignored flag. Decisive observation: native C3 CLI accepts an honest proof with `--cycles 1` although the bound execution retires more than one instruction. This is a falsification probe, not an attempt to change the check.
+
+Expert moves: reproduce source before reviewing claims; separate statement/ABI counterexamples from cryptographic forgery; recompute rational query error independently and calibrate the instrument with degraded values. Raw materials: full mounted commission/claims/previous/root plan, source papers, integration/baseline sources, native proof bytes and logs. Methods: offline Cargo build, native selfcheck, independent ELF generator/retired-count oracle, a verifier working directory containing only binary/key/proof/public data, field-by-field adversarial CLI probes, exact Fraction/Decimal arithmetic. Outside gate: only the Lab's exit 0 plus SOLVED with all 36 required claims settled passes. This leaf cannot provide an external settled verdict. Passing selfcheck/public15 or typed120 is insufficient.
+
+```text
+Audit integration 5af9214 and baseline a19cd9f against the full mounted commission. Reproduce the offline build and native CLIs, independently compute query parameters, and use exact generated RV64I executions to attack the cycle statement and binding. Preserve c309bb08b9af without inferring an outside verdict. Inventory the four mandated reference instruments and receipts. Publish source/input/hardware/native costs and an explicit open-blocker ledger; report any unavailable capability while continuing independent tests. Credit no SOLVED without the unchanged outside acceptance gate.
+```
+
+Dependency order and kill criteria: (1) validate mounted resources/source identity, stop source attribution if hashes differ; (2) recompute required regimes/parameters, no performance tuning with an open required gap; (3) reproduce build/selfcheck and CLI acceptance/rejection, treat any acceptance outside ABI as a release blocker; (4) inventory mandated independent references and actual honest-trace growth, never substitute flag-only growth or Python outputs; (5) publish assessed evidence and exact reruns, retaining outside uncertainty.
+
+Early observations: mounted resources are readable. `evidence/mounted-resources.json` records receiver digests and inherited provenance checks. No Rust executable is initially on PATH; installing Rust 1.91.1 into home caches with a logged setup command. Runtime Knowledge/read/record/report_blocked/submit_result tools are absent from the exposed tool catalogue (only local execution and general tools exposed). Current remote page digests consequently cannot yet be obtained; local page proposals will not be represented as published. Investigating a supported bridge while continuing tests. All execution remains in this sandbox. Subscription/model are declared by assignment; an effective profile/seat billing receipt is not exposed. Monetary cost UNKNOWN.
+
+Open work: native build/selfcheck, independent CLI countercases, exact parameter arithmetic, required-reference receipt inventory, final ledger and publication. Inherited `check-dispute-c309bb08b9af` remains open-with-referee. No external ruling received.
