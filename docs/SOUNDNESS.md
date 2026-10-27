@@ -945,3 +945,46 @@ benches/byteid/baseline-rs0.sha).
   (uniform-era proofs fail the per-round length check, DegreeTooHigh
   class). Stage-local walls (e16 run-1): tp:S2 3.4x, tp:S3 1.6x,
   tp:S4 1.6x, tp:S6 1.9x faster.
+
+## RS-3 RECOMPUTE (round-slim s21, 2026-10-27): H1+H2+H4 merged into ONE same-cube sum-check — Shout row DOWN 160 units (H124 265 -> 105); every affected row moves DOWN
+
+Dated note per the ledger rule (rows monotone DOWN; no row moves up).
+
+The three shout sum-checks that share the (u: log_t, m: a_rom) cube —
+H1 (one-hot: OHF^2 + delta_0), H2 (value tie OHF*MF = PF), H4
+(pointwise fetch-row = ROM-row) — are now ONE sum-check over that same
+cube: each arm keeps EXACTLY its old summand at its own fresh eq point,
+batched by the F256 challenges alpha2/alpha4 (drawn after the points,
+before the rounds; they ride the arm's eq factors as CFactor::Eq.scalar,
+positions unchanged). Deviation survival d1 + alpha2*d2 + alpha4*d4 = 0
+is a degree-1 polynomial in two independent F256 challenges: <= 2^-256
+(Schwartz-Zippel). The old H1's two identical [eq, ohf] products cancel
+identically in characteristic 2 (X + X = 0 in every round coefficient
+and the rebuilt final; pinned in-tree by h1_char2_cancellation_pinned)
+and are dropped — the summand is unchanged as a polynomial. Instances
+6 -> 4; shout rounds 180 -> 110.
+
+- Shout row: H1+H2+H4 = 265 -> 105 units (Sum d_r = 3 on u- and
+  m-rounds; d = 3: eq + OHF + the arm's second table). Pinned in-tree
+  by shout_round_degree_schedules_pinned at lt=20, a_rom=15, pcav=4,
+  fav=5: [105, 48, 53, 46] = 252 vs the pre-merge wire's as-measured
+  [90, 70, 48, 105, 53, 46] = 412. TWO STALE FIGURES IN THE RS-0 NOTE
+  CORRECTED by that same measurement: H1 is 90 (u-rounds 3, m-rounds 2
+  — "H1 105 unchanged" was a hand figure), and H5 is 53 at this
+  envelope (its top b-rounds sit at degree 1 whenever
+  fetch_alloc_vars < lw; H5's number is layout-dependent). H2/H3/H4/H6
+  confirmed exact. The -160-unit merge delta is layout-independent.
+- FLIP field total: 6,948 -> 6,770 units of 2^-256 on the corrected
+  basis (6,948 - 430 + 412 - 160), still ~2^-243.4 at the F256 scale —
+  dominated by the binding terms exactly as before. No other row moves.
+- Byte effects: proofs only (fresh transcript order after gam + 4 shout
+  SCs + tighter round messages: -5,064 B at e16 / -5,528 B at e18,
+  deterministic); vk and public byte-identical (battery-classified,
+  fresh baseline benches/byteid/baseline-rs3.sha).
+- Measured landing (battery gate beelink2-45cf497e09060cdb7da703804e2c8e89
+  GREEN G1-G6; whole-prove rs3-ab 16/3 + 18/3 at a hot slice — NOT
+  decision-grade: unchanged stages (tp:S2/S3/S4) swung +30-50% with
+  shout, PSI 13-49; stage-local PSI-gated rs3-stagebench-ab 5/5:
+  e18 shout pairs 1.095/1.041/1.059 head-faster on the 3 clean pairs,
+  e16 neutral 0.85-1.15; predicted band 0.65-0.85x was a MISS,
+  reported on the result page).
