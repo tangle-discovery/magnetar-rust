@@ -219,11 +219,21 @@ one() { # <bin> <tag>
   echo "$OUT18" | awk -v t="$TAG" -v p="$PSI" '{ print "SB " t " log="$3 " shout_ms=" $4 " psi=" p }'
 }
 
+psi_now() { awk '/^some/ {print $2}' /proc/pressure/cpu 2>/dev/null | sed 's/avg10=//' || echo 99; }
+
 echo "== interleaved shout-stage A/B x$ITERS at e16+e18 (A=base rc14, B=rs3 HEAD)"
+echo "== PSI-GATED (s13-gen2 lesson): each pair waits up to 420 s for some-avg10 < ${SB_PSI_MAX:-15}"
+: > "$W/sb-raw.txt"
 for i in $(seq 1 "$ITERS"); do
+  WAITED=0
+  while [ "$(psi_now)" \> "${SB_PSI_MAX:-15}" ] 2>/dev/null; do
+    [ "$WAITED" -ge 420 ] && break
+    sleep 15; WAITED=$((WAITED + 15))
+  done
+  echo "== pair $i starting at psi=$(psi_now) (waited ${WAITED}s)"
   one "$BB" "A-base"
   one "$HB" "B-rs3"
-done | tee "$W/sb-raw.txt"
+done | tee -a "$W/sb-raw.txt"
 
 python3 - "$W/sb-raw.txt" <<'EOF'
 import sys, statistics
