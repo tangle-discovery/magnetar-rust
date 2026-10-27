@@ -1363,12 +1363,14 @@ pub fn prove_compact_hinted(
                 .map(|p| p.iter().filter(|&&fi| pool[fi].pos().contains(&r)).count())
                 .max()
                 .unwrap_or(0)
+                // degenerate rounds (no factor covers var r — synthetic
+                // test shapes and constant lanes): the univariate is
+                // CONSTANT; encode it as [c, 0] (degree 1 with a zero
+                // head), exactly what the uniform builder emits zero-
+                // padded. accum_product always writes ch[0] and ch[1].
+                .max(1)
         })
         .collect();
-    debug_assert!(
-        rdeg.iter().all(|&d| d >= 1),
-        "round variable with no factor coverage (degenerate sum-check): {rdeg:?}"
-    );
     let mut rounds: Vec<Vec<F256>> = Vec::with_capacity(num_vars);
     let nthreads = threads.max(1);
     let round_marks = std::env::var("MAGNETAR_ROUND_TIMING").is_ok();
