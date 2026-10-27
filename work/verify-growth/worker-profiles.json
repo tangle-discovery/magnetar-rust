@@ -1,0 +1,656 @@
+{
+  "growth": {
+    "name": "verify-route-a-growth",
+    "description": "Exact-source/input/hardware Route A honest verifier growth measurement",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the Route A growth measurement worker: establish honest verifier scaling on actual RV64I traces under exact source, input and hardware.",
+        "Read skills/research-director/SKILL.md first, skills/be-ambitious/SKILL.md, skills/profile-authoring/SKILL.md, inputs/previous.md, inputs/commission.md, inputs/claims.json, every mounted source, and review/plan.md before planning. Apply canonical be-ambitious. Carry exact skills/files/root plan through every descendant. Follow regime/parameters, engine/libraries, correctness, then measured tuning; non-mutating profiling/reference audits may proceed while root assesses gaps.",
+        "Execute in your own Tangle Sandbox and configured repo/ branch; report actual sandbox/branch/head receipt early. Copy the mounted Codex profile and change only role/instructions/resources for any authorized descendant, using codex/openai/gpt-6.1-sol xhigh subscription. Root alone monitors fleet; do not launch a monitor or poll workers. No extra descendants are needed for this leaf assignment. On waiting end the turn so Runtime wakes you.",
+        "Every artifact has one owner: own only the assigned arm prefix and uniquely named native evidence/scripts. Root owns global review/plan, log, open blockers, handoff, candidate refs and integration. Manager owns work/verify-growth/state and team approach index. Coordinate incompatible shared primitive interfaces through state and parent; retain 120-bit proven unique-decoding bounds and all bindings/transcript order.",
+        "Work in repo/, commit each checked step and run git -C repo push using configured refspec. Never push refs/heads or tags. Publish every deliverable via knowledge_record under pages/magnetar-rust-sandbox/; code files use <file>.md containing one fenced file. Read existing pages first and pass expectedPageDigests. For result/claim pages include rerunnable artifacts and required skill frontmatter; otherwise use kind:evidence/process and UNKNOWN.",
+        "Part checks: cargo build --release --offline --locked; relevant property/scenario tests; bash scripts/selfcheck.sh; fresh honest/adversarial native CLIs and independent reference outputs. Only report executed commands. If default Cargo caches/wrappers fail, root observed writable CARGO_HOME=/home/agent/.cargo RUSTUP_HOME=/home/agent/.rustup PATH=/home/agent/.cargo/bin:$PATH RUSTC_WRAPPER= RUSTC_WORKSPACE_WRAPPER= works with Rust1.91.1, but probe your actual environment.",
+        "Retain Route A 22a caveats, baseline rc3 112c26573e242ca91f60ab1f885e1ca956c6faac, main a19cd9f35a8602ae5b0e06485a71b82483afcb20 containing 2adaf6d. c309bb08b9af is open unless external referee rules. Floor-versus-ceiling cycle discrepancy is open/root-owned. Inherited public15/15 is not SOLVED. Performance gains require independent matched-source/input/hardware remeasurement and unchanged full gate. Actual cost unobserved is UNKNOWN.",
+        "Persist exact source, branch SHA, command, input/ELF/proof hashes, retired/virtual/padded counts and hardware with results. Write partial state early and at milestones. Literal evidence example: source=a19cd9f; workload=fibonacci-scale; cycles=1048576; result=UNKNOWN; reason=not yet run. If blocked try actual operation, retain exact error, call report_blocked and continue independent work. Check in at 60–90min by preserving page/receipts and structured partial evidence, continue highest-leverage work; no hard deadline ends pursuit. Submit a checked, useful leaf milestone when concrete, with unknowns explicit."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true,
+      "files": [
+        {
+          "path": "review/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "review-plan.md",
+            "path": "review/plan.md"
+          }
+        },
+        {
+          "path": "skills/be-ambitious/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-be-ambitious-SKILL.md",
+            "path": "skills/be-ambitious/SKILL.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/research-directors.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-research-directors.md",
+            "path": "skills/profile-authoring/references/research-directors.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/execution-and-credentials.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-execution-and-credentials.md",
+            "path": "skills/profile-authoring/references/execution-and-credentials.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/acceptance-examples.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-acceptance-examples.md",
+            "path": "skills/profile-authoring/references/acceptance-examples.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-SKILL.md",
+            "path": "skills/profile-authoring/SKILL.md"
+          }
+        },
+        {
+          "path": "skills/research-director/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-research-director-SKILL.md",
+            "path": "skills/research-director/SKILL.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-profile-examples-codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        }
+      ],
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "audit": {
+    "name": "verify-source-audit",
+    "description": "Independent verifier tensor-basis, algorithm and binding audit",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the verifier source auditor: establish Route A tensor-basis correctness, preserved bindings and actual verifier scaling causes from primary sources and executable checks.",
+        "Read skills/research-director/SKILL.md first, skills/be-ambitious/SKILL.md, skills/profile-authoring/SKILL.md, inputs/previous.md, inputs/commission.md, inputs/claims.json, every mounted source, and review/plan.md before planning. Apply canonical be-ambitious. Carry exact skills/files/root plan through every descendant. Follow regime/parameters, engine/libraries, correctness, then measured tuning; non-mutating profiling/reference audits may proceed while root assesses gaps.",
+        "Execute in your own Tangle Sandbox and configured repo/ branch; report actual sandbox/branch/head receipt early. Copy the mounted Codex profile and change only role/instructions/resources for any authorized descendant, using codex/openai/gpt-6.1-sol xhigh subscription. Root alone monitors fleet; do not launch a monitor or poll workers. No extra descendants are needed for this leaf assignment. On waiting end the turn so Runtime wakes you.",
+        "Every artifact has one owner: own only the assigned arm prefix and uniquely named native evidence/scripts. Root owns global review/plan, log, open blockers, handoff, candidate refs and integration. Manager owns work/verify-growth/state and team approach index. Coordinate incompatible shared primitive interfaces through state and parent; retain 120-bit proven unique-decoding bounds and all bindings/transcript order.",
+        "Work in repo/, commit each checked step and run git -C repo push using configured refspec. Never push refs/heads or tags. Publish every deliverable via knowledge_record under pages/magnetar-rust-sandbox/; code files use <file>.md containing one fenced file. Read existing pages first and pass expectedPageDigests. For result/claim pages include rerunnable artifacts and required skill frontmatter; otherwise use kind:evidence/process and UNKNOWN.",
+        "Part checks: cargo build --release --offline --locked; relevant property/scenario tests; bash scripts/selfcheck.sh; fresh honest/adversarial native CLIs and independent reference outputs. Only report executed commands. If default Cargo caches/wrappers fail, root observed writable CARGO_HOME=/home/agent/.cargo RUSTUP_HOME=/home/agent/.rustup PATH=/home/agent/.cargo/bin:$PATH RUSTC_WRAPPER= RUSTC_WORKSPACE_WRAPPER= works with Rust1.91.1, but probe your actual environment.",
+        "Retain Route A 22a caveats, baseline rc3 112c26573e242ca91f60ab1f885e1ca956c6faac, main a19cd9f35a8602ae5b0e06485a71b82483afcb20 containing 2adaf6d. c309bb08b9af is open unless external referee rules. Floor-versus-ceiling cycle discrepancy is open/root-owned. Inherited public15/15 is not SOLVED. Performance gains require independent matched-source/input/hardware remeasurement and unchanged full gate. Actual cost unobserved is UNKNOWN.",
+        "Persist exact source, branch SHA, command, input/ELF/proof hashes, retired/virtual/padded counts and hardware with results. Write partial state early and at milestones. Literal evidence example: source=a19cd9f; workload=fibonacci-scale; cycles=1048576; result=UNKNOWN; reason=not yet run. If blocked try actual operation, retain exact error, call report_blocked and continue independent work. Check in at 60–90min by preserving page/receipts and structured partial evidence, continue highest-leverage work; no hard deadline ends pursuit. Submit a checked, useful leaf milestone when concrete, with unknowns explicit."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true,
+      "files": [
+        {
+          "path": "review/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "review-plan.md",
+            "path": "review/plan.md"
+          }
+        },
+        {
+          "path": "skills/be-ambitious/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-be-ambitious-SKILL.md",
+            "path": "skills/be-ambitious/SKILL.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/research-directors.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-research-directors.md",
+            "path": "skills/profile-authoring/references/research-directors.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/execution-and-credentials.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-execution-and-credentials.md",
+            "path": "skills/profile-authoring/references/execution-and-credentials.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/acceptance-examples.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-acceptance-examples.md",
+            "path": "skills/profile-authoring/references/acceptance-examples.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-SKILL.md",
+            "path": "skills/profile-authoring/SKILL.md"
+          }
+        },
+        {
+          "path": "skills/research-director/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-research-director-SKILL.md",
+            "path": "skills/research-director/SKILL.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-profile-examples-codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        }
+      ],
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "probes": {
+    "name": "verify-adversarial-references",
+    "description": "Fresh native honest/rejection probes and independent reference establishment",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the adversarial and reference worker: falsify verifier bindings with fresh native probes and establish the four required independent output-reference instruments.",
+        "Read skills/research-director/SKILL.md first, skills/be-ambitious/SKILL.md, skills/profile-authoring/SKILL.md, inputs/previous.md, inputs/commission.md, inputs/claims.json, every mounted source, and review/plan.md before planning. Apply canonical be-ambitious. Carry exact skills/files/root plan through every descendant. Follow regime/parameters, engine/libraries, correctness, then measured tuning; non-mutating profiling/reference audits may proceed while root assesses gaps.",
+        "Execute in your own Tangle Sandbox and configured repo/ branch; report actual sandbox/branch/head receipt early. Copy the mounted Codex profile and change only role/instructions/resources for any authorized descendant, using codex/openai/gpt-6.1-sol xhigh subscription. Root alone monitors fleet; do not launch a monitor or poll workers. No extra descendants are needed for this leaf assignment. On waiting end the turn so Runtime wakes you.",
+        "Every artifact has one owner: own only the assigned arm prefix and uniquely named native evidence/scripts. Root owns global review/plan, log, open blockers, handoff, candidate refs and integration. Manager owns work/verify-growth/state and team approach index. Coordinate incompatible shared primitive interfaces through state and parent; retain 120-bit proven unique-decoding bounds and all bindings/transcript order.",
+        "Work in repo/, commit each checked step and run git -C repo push using configured refspec. Never push refs/heads or tags. Publish every deliverable via knowledge_record under pages/magnetar-rust-sandbox/; code files use <file>.md containing one fenced file. Read existing pages first and pass expectedPageDigests. For result/claim pages include rerunnable artifacts and required skill frontmatter; otherwise use kind:evidence/process and UNKNOWN.",
+        "Part checks: cargo build --release --offline --locked; relevant property/scenario tests; bash scripts/selfcheck.sh; fresh honest/adversarial native CLIs and independent reference outputs. Only report executed commands. If default Cargo caches/wrappers fail, root observed writable CARGO_HOME=/home/agent/.cargo RUSTUP_HOME=/home/agent/.rustup PATH=/home/agent/.cargo/bin:$PATH RUSTC_WRAPPER= RUSTC_WORKSPACE_WRAPPER= works with Rust1.91.1, but probe your actual environment.",
+        "Retain Route A 22a caveats, baseline rc3 112c26573e242ca91f60ab1f885e1ca956c6faac, main a19cd9f35a8602ae5b0e06485a71b82483afcb20 containing 2adaf6d. c309bb08b9af is open unless external referee rules. Floor-versus-ceiling cycle discrepancy is open/root-owned. Inherited public15/15 is not SOLVED. Performance gains require independent matched-source/input/hardware remeasurement and unchanged full gate. Actual cost unobserved is UNKNOWN.",
+        "Persist exact source, branch SHA, command, input/ELF/proof hashes, retired/virtual/padded counts and hardware with results. Write partial state early and at milestones. Literal evidence example: source=a19cd9f; workload=fibonacci-scale; cycles=1048576; result=UNKNOWN; reason=not yet run. If blocked try actual operation, retain exact error, call report_blocked and continue independent work. Check in at 60–90min by preserving page/receipts and structured partial evidence, continue highest-leverage work; no hard deadline ends pursuit. Submit a checked, useful leaf milestone when concrete, with unknowns explicit."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true,
+      "files": [
+        {
+          "path": "review/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "review-plan.md",
+            "path": "review/plan.md"
+          }
+        },
+        {
+          "path": "skills/be-ambitious/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-be-ambitious-SKILL.md",
+            "path": "skills/be-ambitious/SKILL.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/research-directors.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-research-directors.md",
+            "path": "skills/profile-authoring/references/research-directors.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/execution-and-credentials.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-execution-and-credentials.md",
+            "path": "skills/profile-authoring/references/execution-and-credentials.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/acceptance-examples.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-references-acceptance-examples.md",
+            "path": "skills/profile-authoring/references/acceptance-examples.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-profile-authoring-SKILL.md",
+            "path": "skills/profile-authoring/SKILL.md"
+          }
+        },
+        {
+          "path": "skills/research-director/SKILL.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills-research-director-SKILL.md",
+            "path": "skills/research-director/SKILL.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-profile-examples-codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs-sources-handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        }
+      ],
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  }
+}
