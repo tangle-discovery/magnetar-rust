@@ -201,7 +201,7 @@ index 14639aa..2bbbf92 100755
 2.39.5
 
 KNOBEOF
-git -C "$W/base" apply "$W/sb-knob.patch" >>"$LOGS/sb-base-fetch.log" 2>&1 || { echo "RS3-SB FAIL base harness patch" >&2; exit 1; }
+git -C "$W/base" apply --include="crates/mprove/src/bin/magnetar-stage-bench.rs" "$W/sb-knob.patch" >>"$LOGS/sb-base-fetch.log" 2>&1 || { echo "RS3-SB FAIL base harness patch" >&2; exit 1; }
 ( cd "$W/base" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$W/base-target" \
     cargo build --release --offline --locked --bin magnetar-stage-bench >"$LOGS/sb-base-build.log" 2>&1 ) \
     || { echo "RS3-SB FAIL base build" >&2; exit 1; }
