@@ -26,13 +26,16 @@ git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/sb-base-fetc
     || { echo "RS3-SB FAIL base build" >&2; exit 1; }
 
 HB="$W/head-target/release"; BB="$W/base-target/release"
-ELF="$ROOT/guests/committed/fibonacci.elf"
+ELF16="$ROOT/guests/scale/bin/fibonacci-scale.e16.elf"
+ELF18="$ROOT/guests/scale/bin/fibonacci-scale.e18.elf"
 one() { # <bin> <tag>
   local BIN="$1" TAG="$2" PSI
   PSI=$(awk '/^some/ {print $2}' /proc/pressure/cpu 2>/dev/null || echo "?")
-  local OUT
-  OUT=$(env MAGNETAR_THREADS=6 "$BIN/magnetar-stage-bench" "$ELF" 16 18 2>/dev/null | grep '^prove_shout')
-  echo "$OUT" | awk -v t="$TAG" -v p="$PSI" '{ print "SB " t " log="$3 " shout_ms=" $4 " psi=" p }'
+  local OUT16 OUT18
+  OUT16=$(env MAGNETAR_THREADS=6 MAGNETAR_SB_SHOUT_ONLY=1 "$BIN/magnetar-stage-bench" "$ELF16" 16 2>/dev/null | grep '^prove_shout')
+  OUT18=$(env MAGNETAR_THREADS=6 MAGNETAR_SB_SHOUT_ONLY=1 "$BIN/magnetar-stage-bench" "$ELF18" 18 2>/dev/null | grep '^prove_shout')
+  echo "$OUT16" | awk -v t="$TAG" -v p="$PSI" '{ print "SB " t " log="$3 " shout_ms=" $4 " psi=" p }'
+  echo "$OUT18" | awk -v t="$TAG" -v p="$PSI" '{ print "SB " t " log="$3 " shout_ms=" $4 " psi=" p }'
 }
 
 echo "== interleaved shout-stage A/B x$ITERS at e16+e18 (A=base rc14, B=rs3 HEAD)"

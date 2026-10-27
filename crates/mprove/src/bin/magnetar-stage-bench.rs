@@ -30,6 +30,11 @@ fn main() {
     let input = [0u8; 32];
     let prog = mvm::elf::load(&bytes).expect("load elf");
     let exp = mvm::virt::expand(&prog).expect("expand");
+    // [RS-3] shout-only mode: skip prove_vs/prove_tape (their outputs are
+    // unused by the shout stage) so interleaved shout A/Bs fit in one
+    // gate request at scale shapes (metrics-harness knob; no protocol
+    // surface changes).
+    let shout_only = std::env::var("MAGNETAR_SB_SHOUT_ONLY").is_ok();
 
     println!("stage\tguest\tlog2_T\tms\tretired");
     for log in logs {
@@ -43,59 +48,68 @@ fn main() {
             }
         };
         let t1 = Instant::now();
-        let mut ts = mhash::transcript::Transcript::new("stage-bench");
-        let (_vs_proof, _) = match mprove::protocol3::prove_vs(&sys, &input, &mut ts) {
-            Ok(p) => p,
-            Err(e) => {
-                println!("prove_vs\t{}\t{}\tERR\t{}", args[1], log, e);
-                continue;
-            }
+        let t2 = if shout_only {
+            t1
+        } else {
+            let mut ts = mhash::transcript::Transcript::new("stage-bench");
+            let (_vs_proof, _) = match mprove::protocol3::prove_vs(&sys, &input, &mut ts) {
+                Ok(p) => p,
+                Err(e) => {
+                    println!("prove_vs\t{}\t{}\tERR\t{}", args[1], log, e);
+                    continue;
+                }
+            };
+            Instant::now()
         };
-        let t2 = Instant::now();
         let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
-        let tape_spec = layout
-            .segs
-            .iter()
-            .find(|s| s.id == marith::layout::SegId::Tape)
-            .cloned()
-            .unwrap();
-        let tape_base = tape_spec.base as usize;
-        let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-        let out = match mvm::micro::run_micro(&prog, &exp, input, budget) {
-            Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
-            _ => Vec::new(),
-        };
-        let tt = match mprove::memstages::build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)
-        {
-            Ok(t) => t,
-            Err(e) => {
-                println!("tape\t{}\t{}\tERR\t{}", args[1], log, e);
-                continue;
+        let t3 = if shout_only {
+            t2
+        } else {
+            let tape_spec = layout
+                .segs
+                .iter()
+                .find(|s| s.id == marith::layout::SegId::Tape)
+                .cloned()
+                .unwrap();
+            let tape_base = tape_spec.base as usize;
+            let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
+            let out = match mvm::micro::run_micro(&prog, &exp, input, budget) {
+                Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
+                _ => Vec::new(),
+            };
+            let tt =
+                match mprove::memstages::build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)
+                {
+                    Ok(t) => t,
+                    Err(e) => {
+                        println!("tape\t{}\t{}\tERR\t{}", args[1], log, e);
+                        continue;
+                    }
+                };
+            let mut tape_tab =
+                msumcheck::BitTab::zeroed((1usize << tape_alloc) * (1usize << sys.log_t));
+            for i in 0..tape_tab.bits {
+                if sys
+                    .w_rows
+                    .bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1)))
+                    & 1
+                    == 1
+                {
+                    tape_tab.set_bit(i);
+                }
             }
+            let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
+            let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
+            let (_tape_proof, _claims) = mprove::memstages::prove_tape(
+                &tt,
+                marith::layout::SegId::Tape.code(),
+                tape_alloc,
+                &tape_bits,
+                &mut ts2,
+            )
+            .expect("prove_tape");
+            Instant::now()
         };
-        let mut tape_tab =
-            msumcheck::BitTab::zeroed((1usize << tape_alloc) * (1usize << sys.log_t));
-        for i in 0..tape_tab.bits {
-            if sys
-                .w_rows
-                .bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1)))
-                & 1
-                == 1
-            {
-                tape_tab.set_bit(i);
-            }
-        }
-        let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
-        let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
-        let (_tape_proof, _claims) = mprove::memstages::prove_tape(
-            &tt,
-            marith::layout::SegId::Tape.code(),
-            tape_alloc,
-            &tape_bits,
-            &mut ts2,
-        )
-        .expect("prove_tape");
-        let t3 = Instant::now();
         let pc_spec = layout
             .segs
             .iter()
