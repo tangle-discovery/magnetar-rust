@@ -1,5 +1,5 @@
 {
-  "status": "PARTIAL_CHECKED",
+  "status": "CHECKED_LEAF_MILESTONE_GLOBAL_UNKNOWN",
   "sandbox": "sandbox-52fb2a988e20",
   "branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-52fb2a988e20",
   "checked_source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
@@ -16,9 +16,42 @@
     "VS plus tape and shout generic sumchecks lack per-message absorbs"
   ],
   "pending": [
-    "final source complexity table",
-    "root security remediation",
-    "independent matched performance remeasurement"
+    "root transcript and commitment-order remediation",
+    "root cycle-budget remediation or referee ruling",
+    "independent matched-source/input/hardware whole-pipeline remeasurement",
+    "sibling-owned true 2^12 to 2^20 growth ladder",
+    "external reference-* and full SOLVED gate"
   ],
-  "cost": "UNKNOWN"
+  "cost": "UNKNOWN",
+  "checked_utc": "2026-10-27T22:19:29.507422+00:00",
+  "evidence_head_before_checkpoint": "ac13318d8601cfcada947f239e0e29b271d4be36",
+  "completed": [
+    "independent tensor basis encoder, inverse and dual oracle",
+    "mixed-dimension scenario pins",
+    "hash and public binding audit",
+    "exact stage and geometry work units",
+    "offline build, properties, selfcheck, fresh CLIs",
+    "measured output-fold research comparator and architecture refutation criteria"
+  ],
+  "rerun_commands": [
+    [
+      "python3",
+      "work/verify-growth/verifier-source-audit/run-native.py"
+    ],
+    [
+      "python3",
+      "work/verify-growth/verifier-source-audit/source-audit.py"
+    ],
+    [
+      "python3",
+      "work/verify-growth/verifier-source-audit/cli-audit.py"
+    ]
+  ],
+  "environment_errors": [
+    "env: \u2018cargo\u2019: No such file or directory (127); corrected by home-scoped Rust1.91.1 install",
+    "rustup first attempt: could not create bin directory: '/home/agent/.sidecar/state/supervisor-cache/.cargo/bin': Permission denied (os error 13); corrected CARGO_HOME and RUSTUP_HOME",
+    "git commit initially refused missing author identity; set local repository identity then committed/pushed",
+    "Ligerito paper PDF web fetch:403 Forbidden; report_blocked(web__run) returned unknown-tool; full Magnetar text and mounted Julia reference used, exact external Ligerito wording UNKNOWN",
+    "skill-run-log: command not found; required skill application and rewrite preserved in Knowledge"
+  ]
 }
