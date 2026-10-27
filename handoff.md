@@ -1,4 +1,4 @@
-# MAGNETAR — handoff (C3 lineage; continuation run magnetar-rust-20261022a @ rc3 = 112c26573 — §11 is current, §1–§10 describe the inherited 21a @ rc102 base)
+# MAGNETAR — handoff (C3 lineage; continuation run magnetar-rust-20261022a @ rc10 = 3df9913d — §11/§11.1/§11.2 are current through rc10, §1–§10 describe the inherited 21a @ rc102 base)
 
 Clean-room Rust implementation of Magnetar (Setty, ePrint 2026/2423) from the
 paper text and cited works. This handoff is the account the commission
