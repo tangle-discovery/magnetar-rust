@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/home/agent/route-a-rc3/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/work/verify-growth/route-a-growth/native/alu-e12/guest.elf",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/route-a-growth/native/alu-e14/rc3/wrong-vk.bin"
+  ],
+  "cwd": "/home/agent/repo",
+  "env": {
+    "CARGO_HOME": "/home/agent/.cargo",
+    "MAGNETAR_THREADS": "6",
+    "RAYON_NUM_THREADS": "6",
+    "RUSTC_WORKSPACE_WRAPPER": "",
+    "RUSTC_WRAPPER": "",
+    "RUSTUP_HOME": "/home/agent/.rustup"
+  },
+  "exit_code": 0,
+  "extra_env": {},
+  "peak_rss_kib": 22164,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "system_s": 0.027580999999999998,
+  "timestamp_utc": "2026-10-27T21:40:41.398118+00:00",
+  "user_s": 0.0036769999999999997,
+  "wall_ms": 25.097516
+}

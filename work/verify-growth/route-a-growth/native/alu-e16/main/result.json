@@ -1,0 +1,42 @@
+{
+  "ELF_sha256": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+  "assessment": "observed; independent same-host rerun pending",
+  "compute_median_ms": 14.75,
+  "compute_runs_ms_including_warmup": [
+    36.53,
+    15.57,
+    14.6,
+    14.75,
+    14.91,
+    14.55
+  ],
+  "first_halted_record_index": 46057,
+  "first_halted_state_after": 46057,
+  "guest_source_sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1",
+  "iterations": 9206,
+  "output": "43219e3e2d343b72",
+  "output_length": 8,
+  "padded_T": 65536,
+  "process_start_median_ms": 38.743282,
+  "process_start_ms": [
+    39.113441,
+    38.434982,
+    38.743282,
+    41.958934,
+    38.040503
+  ],
+  "proof_bytes": 748360,
+  "proof_sha256": "35db555e1decddd77edf039a86aad42449dead22f92e843233a68e864e246092",
+  "public_sha256": "9d7d087ff13d88e88ea3d42b1e76736d3e2ef474e5a9eb543223d2dc91adcabd",
+  "requested_cycles": 65536,
+  "retired": 46057,
+  "seed_hex": "9acd2d8540d66f3c9fb9493943ebbb3f1c9ff53a9df70c704759e0182ad9934e",
+  "seed_sha256": "b3618443eade9929037fcc71e6e6d7b8dba2be32041fa60f015778ddc108b83f",
+  "shape": "ALU fibonacci-scale",
+  "side": "main",
+  "source": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "trace_scope": "virtual_executed excludes HALT padding; padded_T includes first HALT record",
+  "virtual_executed": 46057,
+  "vk_bytes": 155,
+  "vk_sha256": "4b46e4daae85189c791b8b33fbafd2611ed79c25bc6a4f84866c55d1847e2bf8"
+}

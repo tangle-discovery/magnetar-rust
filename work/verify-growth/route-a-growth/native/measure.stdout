@@ -1,0 +1,16 @@
+start prove main e12
+complete main e12: process=37.043ms compute=14.010ms bytes=661912
+start prove rc3 e12
+complete rc3 e12: process=63.915ms compute=19.430ms bytes=661912
+GROWTH {"main": {"reason": "fresh e12/e20 pair incomplete", "result": "UNKNOWN"}, "rc3": {"reason": "fresh e12/e20 pair incomplete", "result": "UNKNOWN"}}
+start prove main e14
+complete main e14: process=36.837ms compute=14.050ms bytes=705136
+start prove rc3 e14
+complete rc3 e14: process=67.290ms compute=26.340ms bytes=705136
+GROWTH {"main": {"reason": "fresh e12/e20 pair incomplete", "result": "UNKNOWN"}, "rc3": {"reason": "fresh e12/e20 pair incomplete", "result": "UNKNOWN"}}
+start prove main e16
+complete main e16: process=38.743ms compute=14.750ms bytes=748360
+start prove rc3 e16
+complete rc3 e16: process=69.252ms compute=40.480ms bytes=748360
+GROWTH {"main": {"reason": "fresh e12/e20 pair incomplete", "result": "UNKNOWN"}, "rc3": {"reason": "fresh e12/e20 pair incomplete", "result": "UNKNOWN"}}
+start prove main e18

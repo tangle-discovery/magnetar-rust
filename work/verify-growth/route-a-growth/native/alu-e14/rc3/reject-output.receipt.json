@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/home/agent/route-a-rc3/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/work/verify-growth/route-a-growth/native/alu-e14/rc3/vk.bin",
+    "--cycles",
+    "16384",
+    "--proof",
+    "/home/agent/repo/work/verify-growth/route-a-growth/native/alu-e14/rc3/proof.bin",
+    "--public",
+    "/home/agent/repo/work/verify-growth/route-a-growth/native/alu-e14/rc3/public.bad.json"
+  ],
+  "cwd": "/home/agent/repo",
+  "env": {
+    "CARGO_HOME": "/home/agent/.cargo",
+    "MAGNETAR_THREADS": "6",
+    "RAYON_NUM_THREADS": "6",
+    "RUSTC_WORKSPACE_WRAPPER": "",
+    "RUSTC_WRAPPER": "",
+    "RUSTUP_HOME": "/home/agent/.rustup"
+  },
+  "exit_code": 1,
+  "extra_env": {},
+  "peak_rss_kib": 22164,
+  "stderr_sha256": "96ce971c952cd3813f5c7ffb9d2a191232d7aa23ef9b8d798e26800840257422",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "system_s": 0.010197999999999999,
+  "timestamp_utc": "2026-10-27T21:40:41.470350+00:00",
+  "user_s": 0.012237999999999999,
+  "wall_ms": 23.053061
+}

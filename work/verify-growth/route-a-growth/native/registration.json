@@ -1,0 +1,76 @@
+{
+  "owner": "route-a-growth",
+  "sandbox": "sandbox-9f6c036cf38d",
+  "delivery_branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-9f6c036cf38d",
+  "registration_utc": "2026-10-27T21:42:14.492665+00:00",
+  "commands_executed": [
+    [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    [
+      "cargo",
+      "test",
+      "-p",
+      "mpcs",
+      "--release",
+      "--offline",
+      "--locked",
+      "tensor"
+    ],
+    [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    [
+      "python3",
+      "work/verify-growth/route-a-growth/run_growth.py",
+      "hardware"
+    ],
+    [
+      "python3",
+      "work/verify-growth/route-a-growth/run_growth.py",
+      "build"
+    ],
+    [
+      "python3",
+      "work/verify-growth/route-a-growth/run_growth.py",
+      "prepare"
+    ],
+    [
+      "python3",
+      "work/verify-growth/route-a-growth/run_growth.py",
+      "measure"
+    ]
+  ],
+  "native_measure_script_sha256": "ee81eaa729888fae53ff8fa0c12e141c525cd00cee14325b33190955460f863d",
+  "tests": {
+    "mpcs_tensor": "5 PASS",
+    "main_selfcheck": "14 PASS / 0 FAIL / 0 SKIP"
+  },
+  "known_unknowns": [
+    "Independent same-host remeasurement pending",
+    "Full Lab gate UNKNOWN",
+    "Actual seat/dollar cost UNKNOWN",
+    "Knowledge publication pending missing Runtime tools"
+  ],
+  "runtime_tools_exposed": [
+    "exec_command",
+    "apply_patch",
+    "web",
+    "clock",
+    "goals",
+    "MCP resources",
+    "image"
+  ],
+  "publication_error": "knowledge_read/knowledge_record/report_blocked/submit_result not present in ALL_TOOLS; tangle context --json returns HTTP403 A current line turn is required",
+  "environment_issues": [
+    "Initial cargo absent; official Rust 1.91.1 installed in supported home caches",
+    "Offline build launched from /home/agent did not discover repository vendored config; corrected cwd passed",
+    "Trace helper first link required panic=abort; corrected and passed",
+    "Inherited handoff under a19 is handoff.md; recent branch moved copy to docs/history/handoff-22a.md"
+  ]
+}
