@@ -1433,15 +1433,20 @@ fn gt_w(h0: usize, chain: &[K]) -> K {
     w
 }
 
-/// One level pass of the butterfly over blocks [h0, h1): for each
+/// One level pass of the butterfly over blocks [h0, h0+nblk): the
+/// caller hands in the SLICE holding exactly those blocks (contiguous,
+/// block-aligned: `buf.len() == nblk * two`), with `h0` the slice's
+/// GLOBAL block index (the twiddle walk's starting point). For each
 /// aligned block of `two` elements, fold pairs (p, p+stride) with
 /// t = out[p] + T*out[p+stride] (T = g_l(w), one CLMUL per pair unless
 /// T = 0) and out[p+stride] = t + sks_l * y (single-bit: mul_pow_x).
-/// Blocks are independent, so any [h0, h1) split is deterministic.
-fn tensor_bf_pass(out: &mut [K], h0: usize, h1: usize, stride: usize, chain: &[K], sks: ConstKind) {
+/// Blocks are independent, so any block split is deterministic.
+fn tensor_bf_pass(buf: &mut [K], h0: usize, stride: usize, chain: &[K], sks: ConstKind) {
     let two = stride << 1;
+    let nblk = buf.len() / two;
+    debug_assert_eq!(buf.len(), nblk * two);
     let mut w = gt_w(h0, chain);
-    for h in h0..h1 {
+    for h in h0..h0 + nblk {
         if h != h0 {
             let mut d = (h - 1) ^ h;
             while d != 0 {
@@ -1450,7 +1455,7 @@ fn tensor_bf_pass(out: &mut [K], h0: usize, h1: usize, stride: usize, chain: &[K
                 d &= d - 1;
             }
         }
-        let (lo, hi) = out[h * two..h * two + two].split_at_mut(stride);
+        let (lo, hi) = buf[(h - h0) * two..(h - h0 + 1) * two].split_at_mut(stride);
         if stride < 16 {
             // Fused scalar block (the K1 small-block pattern): one loop,
             // the pair transform in registers.
@@ -1555,7 +1560,7 @@ pub(crate) fn tensor_butterfly_into(vals: &[K], log_inv_rate: u32, out: &mut [K]
         let stride = 1usize << l;
         let chain = gt_chain(l);
         let sks = const_kind(sks_consts()[l as usize]);
-        tensor_bf_pass(out, 0, out.len() / (stride << 1), stride, chain, sks);
+        tensor_bf_pass(out, 0, stride, chain, sks);
     }
 }
 
@@ -1592,21 +1597,24 @@ pub(crate) fn tensor_butterfly_into_par(
     });
     for l in (0..mu).rev() {
         let stride = 1usize << l;
-        if stride < 64 {
-            let chain = gt_chain(l);
-            let sks = const_kind(sks_consts()[l as usize]);
-            tensor_bf_pass(out, 0, out.len() / (stride << 1), stride, chain, sks);
-            continue;
-        }
-        let nblocks = out.len() / (stride << 1);
-        let bchunk = nblocks.div_ceil(threads.min(nblocks));
+        let two = stride << 1;
         let chain = gt_chain(l);
         let sks = const_kind(sks_consts()[l as usize]);
+        let nblocks = out.len() / two;
+        let bchunk = nblocks.div_ceil(threads.min(nblocks));
+        if bchunk >= nblocks || stride < 64 {
+            tensor_bf_pass(out, 0, stride, chain, sks);
+            continue;
+        }
+        // block-aligned thread chunks (out.len() = nblocks*two splits
+        // exactly); each thread owns a disjoint slice and walks its own
+        // global-index twiddles.
+        let chunks: Vec<&mut [K]> = out.chunks_mut(bchunk * two).collect();
         std::thread::scope(|sc| {
-            for h0 in (0..nblocks).step_by(bchunk) {
-                let h1 = (h0 + bchunk).min(nblocks);
+            for (t, ch) in chunks.into_iter().enumerate() {
+                let h0 = t * bchunk;
                 sc.spawn(move || {
-                    tensor_bf_pass(out, h0, h1, stride, chain, sks);
+                    tensor_bf_pass(ch, h0, stride, chain, sks);
                 });
             }
         });
