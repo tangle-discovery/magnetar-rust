@@ -1,0 +1,772 @@
+{
+  "status": "OBSERVED_OPEN_CYCLE_BINDING",
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "hardware": {
+    "uname": {
+      "system": "Linux",
+      "node": "e1f62697a381",
+      "release": "6.8.0-147-generic",
+      "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 0\ncpu cores\t: 12\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 1\ncpu cores\t: 12\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 2\ncpu cores\t: 12\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 3\ncpu cores\t: 12\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 4\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 4\ncpu cores\t: 12\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 5\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 5\ncpu cores\t: 12\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 6\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 6\ncpu cores\t: 12\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 7\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 7\ncpu cores\t: 12\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 8\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 8\ncpu cores\t: 12\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 9\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 9\ncpu cores\t: 12\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 10\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 10\ncpu cores\t: 12\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 11\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2399.978\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 11\ncpu cores\t: 12\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4799.95\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\n",
+    "cpu.max": "800000 100000\n",
+    "memory.max": "17179869184\n",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "seed_hex": "6bd97da420420d44feed5fb63ba14dd2a895905913c4e39e243e80b4bcf2f056",
+  "cases": [
+    {
+      "name": "fibonacci",
+      "trace": {
+        "retired": 163,
+        "virtual_nonhalted_rows": 163,
+        "first_halted_index": 163,
+        "minimum_rows_including_halt": 164,
+        "padded_rows": 256,
+        "a_rom": 6,
+        "output_bytes": 8,
+        "proof_header_log2T": 8
+      },
+      "reference_output": "eec6adce70f2925c",
+      "vk_bytes": 155,
+      "proof_bytes": 494376,
+      "public": {
+        "program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+        "input": "6bd97da420420d44feed5fb63ba14dd2a895905913c4e39e243e80b4bcf2f056",
+        "output": "eec6adce70f2925c"
+      }
+    },
+    {
+      "name": "fresh-seed-echo",
+      "trace": {
+        "retired": 27,
+        "virtual_nonhalted_rows": 27,
+        "first_halted_index": 27,
+        "minimum_rows_including_halt": 28,
+        "padded_rows": 32,
+        "a_rom": 5,
+        "output_bytes": 32,
+        "proof_header_log2T": 5
+      },
+      "reference_output": "6bd97da420420d44feed5fb63ba14dd2a895905913c4e39e243e80b4bcf2f056",
+      "vk_bytes": 155,
+      "proof_bytes": 437764,
+      "public": {
+        "program": "77bf9d874023afa31830a5a55ac4acee40634f5c55a76a557685c5b00b24ffd1",
+        "input": "6bd97da420420d44feed5fb63ba14dd2a895905913c4e39e243e80b4bcf2f056",
+        "output": "6bd97da420420d44feed5fb63ba14dd2a895905913c4e39e243e80b4bcf2f056"
+      }
+    }
+  ],
+  "sha256": {
+    "work/verify-growth/verifier-source-audit/artifacts/cli/seed.bin": "a65aff49d62b35ced46a27c420111917896aa3e58bbb2f2b212847a97593f424",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo.elf": "77bf9d874023afa31830a5a55ac4acee40634f5c55a76a557685c5b00b24ffd1",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin": "f6a3085b6037e0bb7842e3f67d63c4f1414eb0df6a461b9508cbbaebf4765f52",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json": "dfda61d3db6f8293adb681e56956473c361269631fe7b0a3295260ef9663829d",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-input.json": "06e06a91d4fe0e62271bc7adcce60ce81e0dd0107a5990a6bfe820745ac5c141",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-output.json": "62270782c617056ba48ecc294e9e354cb74c1eac80cb6f6c6aa571048e34a8a4",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-program.json": "298cf155e5fc80aa6c0d3a583a7b8337d16df6e9990222911bf4ec14a00d32c5",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-proof.bin": "df302b4fe22d11418052496584364b5d248ef6fc2870edae738ff339cfdd0fa5",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-retired.bin": "ba230fad57ae4adac89d12bbb0ef004c5cd8524b6512c46393547b86e9155b89",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin": "e8ed400854f0bffba5cb59f0326d8c9c447c237ebcd2cf39a1cc84f1da57713f",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin": "cb9a2fdb238eb28374a49903994ee78bc229c78a41fbadade0d451dddd88966d",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json": "f4df46a063e4f221029d6a3bdca2c233be1e43c1abeed29d039865f7991b3daf",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-input.json": "a860855bceafc0c070f6efcba15c24152b2a1f625a4180e160e45ca965b842a0",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-output.json": "742240ff8a8f41a9d896d35d7bc026d527527626b8cac6946a6138a1c1850a79",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-program.json": "f34d3340db548672edede6d0fc75464cbb0d6ea3eb33faedac915e57c773be57",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-proof.bin": "5040e7a6d9866b621361c2395517f361bb80058599517990dbffa15226717398",
+    "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-retired.bin": "78482af507bb82838b656aa061f275621509eae222efaace14e5711af68fb8db",
+    "/home/agent/repo/target/release/magnetar-preprocess": "a6d5abf7ac811eb0eccd93777b3105ecbdbff7f6aaa5373476e839151b282fb9",
+    "/home/agent/repo/target/release/magnetar-prove": "d8df771b2f65096b587cb68f8999fc0ac8d1c11a65492f540e4e4622ccd434fb",
+    "/home/agent/repo/target/release/magnetar-verify": "488f956dac0985dedf7f9ff71d05ecee3416e1f20b669a3963e0f9ba89ab3870"
+  },
+  "commands": [
+    {
+      "label": "fibonacci-preprocess",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-preprocess",
+        "--program",
+        "guests/fibonacci.elf",
+        "--vk",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.03135399000029793,
+      "child_cpu_s": 0.042606,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "fibonacci-prove",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-prove",
+        "--program",
+        "guests/fibonacci.elf",
+        "--input",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 1.6350814639999953,
+      "child_cpu_s": 3.023946,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "fibonacci-rvrun",
+      "argv": [
+        "/home/agent/repo/target/release/rvrun",
+        "guests/fibonacci.elf",
+        "6bd97da420420d44feed5fb63ba14dd2a895905913c4e39e243e80b4bcf2f056",
+        "--cycles",
+        "4096"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.0017490689997430309,
+      "child_cpu_s": 0.0012279999999997848,
+      "stdout": "eec6adce70f2925c\n",
+      "stderr": "cycles: 163\n"
+    },
+    {
+      "label": "fibonacci-trace",
+      "argv": [
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/trace-audit",
+        "guests/fibonacci.elf",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/seed.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.004001457999947888,
+      "child_cpu_s": 0.003525999999999696,
+      "stdout": "{\"retired\":163,\"virtual_nonhalted_rows\":163,\"first_halted_index\":163,\"minimum_rows_including_halt\":164,\"padded_rows\":256,\"a_rom\":6,\"output_bytes\":8}\n",
+      "stderr": ""
+    },
+    {
+      "label": "fibonacci-honest-profile",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/no-program",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8",
+        "MAGNETAR_TIMING": "1",
+        "MAGNETAR_VERIFY_REPEAT": "4"
+      },
+      "rc": 0,
+      "wall_s": 0.10294049000003724,
+      "child_cpu_s": 0.10213199999999989,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.016 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.003 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.003 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.001 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.008 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=9     0.005 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.023 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/4 54.59 ms ACCEPT\n[c3-timing]          v_parse     0.002 s\n[c3-timing]      v_verify_vs     0.005 s\n[c3-timing]     v_twist_regs     0.000 s\n[c3-timing]      v_twist_ram     0.000 s\n[c3-timing]           v_tape     0.001 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.001 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.001 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.000 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=9     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.003 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 2/4 14.93 ms ACCEPT\n[c3-timing]          v_parse     0.001 s\n[c3-timing]      v_verify_vs     0.005 s\n[c3-timing]     v_twist_regs     0.000 s\n[c3-timing]      v_twist_ram     0.000 s\n[c3-timing]           v_tape     0.001 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.001 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     0.010 s\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.001 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.000 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=9     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.003 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 3/4 14.13 ms ACCEPT\n[c3-timing]          v_parse     0.001 s\n[c3-timing]      v_verify_vs     0.005 s\n[c3-timing]     v_twist_regs     0.000 s\n[c3-timing]      v_twist_ram     0.000 s\n[c3-timing]           v_tape     0.001 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.001 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     0.010 s\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.001 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.000 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=9     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.003 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 4/4 14.04 ms ACCEPT\n"
+    },
+    {
+      "label": "fibonacci-bad-input",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-input.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.00876127900028223,
+      "child_cpu_s": 0.008226999999999984,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.03 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "label": "fibonacci-bad-output",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-output.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.011891852999724506,
+      "child_cpu_s": 0.011313999999999713,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 9.29 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n"
+    },
+    {
+      "label": "fibonacci-bad-program",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-program.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.004238787999838678,
+      "child_cpu_s": 0.003766999999999854,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    },
+    {
+      "label": "fibonacci-bad-proof",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.033686961000057636,
+      "child_cpu_s": 0.03323700000000007,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 30.97 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+    },
+    {
+      "label": "fibonacci-bad-retired",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/bad-retired.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.013142169000275317,
+      "child_cpu_s": 0.012649000000000021,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 10.70 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 0 does not telescope\n"
+    },
+    {
+      "label": "fibonacci-cycles-0",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.003922807999970246,
+      "child_cpu_s": 0.003521999999999803,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 cycles must be a positive integer\n"
+    },
+    {
+      "label": "fibonacci-cycles-1",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.05932992699990791,
+      "child_cpu_s": 0.058890999999999805,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 55.67 ms ACCEPT\n"
+    },
+    {
+      "label": "fibonacci-cycles-1048576",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.034619084999576444,
+      "child_cpu_s": 0.034114999999999784,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 31.24 ms ACCEPT\n"
+    },
+    {
+      "label": "fibonacci-cycles-4294967295",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "4294967295",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.034818126000118355,
+      "child_cpu_s": 0.034162000000000026,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 31.78 ms ACCEPT\n"
+    },
+    {
+      "label": "fresh-seed-echo-preprocess",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-preprocess",
+        "--program",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo.elf",
+        "--vk",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.014390114999969228,
+      "child_cpu_s": 0.022006000000000303,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "fresh-seed-echo-prove",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-prove",
+        "--program",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo.elf",
+        "--input",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.869532079000237,
+      "child_cpu_s": 1.4379989999999996,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "fresh-seed-echo-rvrun",
+      "argv": [
+        "/home/agent/repo/target/release/rvrun",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo.elf",
+        "6bd97da420420d44feed5fb63ba14dd2a895905913c4e39e243e80b4bcf2f056",
+        "--cycles",
+        "4096"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.0017623180001464789,
+      "child_cpu_s": 0.0012330000000000396,
+      "stdout": "6bd97da420420d44feed5fb63ba14dd2a895905913c4e39e243e80b4bcf2f056\n",
+      "stderr": "cycles: 27\n"
+    },
+    {
+      "label": "fresh-seed-echo-trace",
+      "argv": [
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/trace-audit",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo.elf",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/seed.bin"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.0043078590001641714,
+      "child_cpu_s": 0.003849999999999909,
+      "stdout": "{\"retired\":27,\"virtual_nonhalted_rows\":27,\"first_halted_index\":27,\"minimum_rows_including_halt\":28,\"padded_rows\":32,\"a_rom\":5,\"output_bytes\":32}\n",
+      "stderr": ""
+    },
+    {
+      "label": "fresh-seed-echo-honest-profile",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/no-program",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8",
+        "MAGNETAR_TIMING": "1",
+        "MAGNETAR_VERIFY_REPEAT": "4"
+      },
+      "rc": 0,
+      "wall_s": 0.1043823169998177,
+      "child_cpu_s": 0.10369599999999979,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.017 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.003 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.004 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.001 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.011 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.004 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=6     0.004 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.024 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/4 57.23 ms ACCEPT\n[c3-timing]          v_parse     0.002 s\n[c3-timing]      v_verify_vs     0.005 s\n[c3-timing]     v_twist_regs     0.000 s\n[c3-timing]      v_twist_ram     0.000 s\n[c3-timing]           v_tape     0.001 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.001 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.001 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.000 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=6     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.003 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 2/4 14.85 ms ACCEPT\n[c3-timing]          v_parse     0.001 s\n[c3-timing]      v_verify_vs     0.005 s\n[c3-timing]     v_twist_regs     0.000 s\n[c3-timing]      v_twist_ram     0.000 s\n[c3-timing]           v_tape     0.001 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.001 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     0.010 s\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.001 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.000 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=6     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.003 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 3/4 13.48 ms ACCEPT\n[c3-timing]          v_parse     0.001 s\n[c3-timing]      v_verify_vs     0.005 s\n[c3-timing]     v_twist_regs     0.000 s\n[c3-timing]      v_twist_ram     0.000 s\n[c3-timing]           v_tape     0.001 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.001 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     0.010 s\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.001 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.000 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=6     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.003 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 4/4 13.78 ms ACCEPT\n"
+    },
+    {
+      "label": "fresh-seed-echo-bad-input",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-input.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.024290758000006463,
+      "child_cpu_s": 0.02381399999999978,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 19.01 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "label": "fresh-seed-echo-bad-output",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-output.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.027263382000001002,
+      "child_cpu_s": 0.026677000000000284,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 22.52 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n"
+    },
+    {
+      "label": "fresh-seed-echo-bad-program",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-program.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.003848046999792132,
+      "child_cpu_s": 0.0033320000000003347,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    },
+    {
+      "label": "fresh-seed-echo-bad-proof",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.035349847999896156,
+      "child_cpu_s": 0.034791999999999934,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 32.14 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+    },
+    {
+      "label": "fresh-seed-echo-bad-retired",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/bad-retired.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.013229029999820341,
+      "child_cpu_s": 0.012609000000000092,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 10.87 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 0 does not telescope\n"
+    },
+    {
+      "label": "fresh-seed-echo-cycles-0",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.004321539000102348,
+      "child_cpu_s": 0.003846000000000238,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 cycles must be a positive integer\n"
+    },
+    {
+      "label": "fresh-seed-echo-cycles-1",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.05988256800037561,
+      "child_cpu_s": 0.05930100000000005,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 55.34 ms ACCEPT\n"
+    },
+    {
+      "label": "fresh-seed-echo-cycles-1048576",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.06312347199991564,
+      "child_cpu_s": 0.06254900000000063,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 58.56 ms ACCEPT\n"
+    },
+    {
+      "label": "fresh-seed-echo-cycles-4294967295",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "4294967295",
+        "--proof",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "/home/agent/repo/work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 0,
+      "wall_s": 0.03502939800000604,
+      "child_cpu_s": 0.03442899999999982,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 31.43 ms ACCEPT\n"
+    },
+    {
+      "label": "fibonacci-cross-key",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/proof.bin",
+        "--public",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.002095060000101512,
+      "child_cpu_s": 0.0015380000000000393,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    },
+    {
+      "label": "fresh-seed-echo-cross-key",
+      "argv": [
+        "/home/agent/repo/target/release/magnetar-verify",
+        "--vk",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fibonacci/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/proof.bin",
+        "--public",
+        "work/verify-growth/verifier-source-audit/artifacts/cli/fresh-seed-echo/public.json"
+      ],
+      "cwd": "/home/agent/repo",
+      "env_overrides": {
+        "MAGNETAR_THREADS": "8"
+      },
+      "rc": 1,
+      "wall_s": 0.0026656420000108483,
+      "child_cpu_s": 0.002372000000000263,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    }
+  ],
+  "scope": "Fresh independent formula outputs plus internal rvrun comparison; does not settle external reference-* claims or full soundness. No actual 2^20 prove, no 8x growth claim."
+}

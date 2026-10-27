@@ -1,0 +1,12 @@
+output_bytes,padded_bytes,dense_ms_median,stream_ms_median,dense_alloc_bytes,stream_alloc_bytes,dense_alloc_calls,stream_alloc_calls
+0,1,0.000310,0.000560,264,0,3,0
+1,1,0.000310,0.000570,264,0,3,0
+7,8,0.001530,0.001090,2112,0,3,0
+8,8,0.001550,0.001110,2112,0,3,0
+9,16,0.002990,0.001330,4224,0,3,0
+31,32,0.005810,0.002930,8448,0,3,0
+127,128,0.021890,0.010530,33792,0,3,0
+4097,8192,4.712001,0.471792,2162688,0,3,0
+65536,65536,16.313543,2.554791,17301504,0,3,0
+1048576,1048576,227.922981,33.480089,276824064,0,3,0
+OUTPUT_ORACLE_PASS sizes=10 random_and_boolean_points no_product_edit_no_whole_pipeline_gain_claim

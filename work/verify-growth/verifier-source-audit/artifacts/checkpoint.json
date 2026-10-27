@@ -1,0 +1,24 @@
+{
+  "status": "PARTIAL_CHECKED",
+  "sandbox": "sandbox-52fb2a988e20",
+  "branch": "runs/magnetar-rust-sandbox-20261027f/sandbox-52fb2a988e20",
+  "checked_source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "a19cd9f_crate_diff": "",
+  "paper_sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+  "skill_sha256": {
+    "research-director": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d",
+    "be-ambitious": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "profile-authoring": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+  },
+  "known_gaps": [
+    "C3 positive cycles flags unbound",
+    "commitment after VS challenges",
+    "VS plus tape and shout generic sumchecks lack per-message absorbs"
+  ],
+  "pending": [
+    "final source complexity table",
+    "root security remediation",
+    "independent matched performance remeasurement"
+  ],
+  "cost": "UNKNOWN"
+}

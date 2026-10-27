@@ -1,0 +1,10 @@
+artifacts/native-audit
+artifacts/output-audit
+artifacts/trace-audit
+artifacts/geometry-audit
+artifacts/rustup-init.sh
+artifacts/cli/**/*.bin
+artifacts/cli/*.bin
+artifacts/cli/*.elf
+artifacts/cli/*/*.json
+artifacts/cli/*.log
