@@ -420,14 +420,14 @@ fn section_tensorbf(mus: &[u32]) {
                         &mut es,
                     )
                 },
-                2,
+                3,
             );
-            let t_new = best_of(|| tensor_butterfly_into(&vals, lir, &mut out_new), 2);
+            let t_new = best_of(|| tensor_butterfly_into(&vals, lir, &mut out_new), 3);
             assert_eq!(
                 out_old, out_new,
                 "tensorbf: value drift at mu={mu} lir={lir}"
             );
-            let t_new4 = best_of(|| tensor_butterfly_into_par(&vals, lir, &mut out_new, 4), 2);
+            let t_new4 = best_of(|| tensor_butterfly_into_par(&vals, lir, &mut out_new, 4), 3);
             let muls_old =
                 ((mu - 1) * mu) as f64 / 8.0 + (1.0 - 1.0 / (1u64 << lir) as f64) * mu as f64 / 2.0;
             let muls_new = tensor_butterfly_mul_count(mu, lir) as f64 / out_n as f64;

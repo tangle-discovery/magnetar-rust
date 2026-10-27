@@ -30,7 +30,7 @@ if [ "$TEST_RC" = 0 ] && [ "$OK_LINES" -ge 57 ] && [ "$BAD_LINES" = 0 ]; then no
 
 echo "==KPG-S2b kernel pins (nocapture evidence)"
 PIN_RC=0; cargo test --release --offline --locked tensor_butterfly -- --nocapture >/tmp/kp-pins.log 2>&1 || PIN_RC=$?
-PIN_OK=$(grep -cE '^tensor_butterfly[^ ]* ... ok' /tmp/kp-pins.log); PIN_OK=${PIN_OK:-0}
+PIN_OK=$(grep -cE '^test .*(tensor_butterfly|gt_w|mul_model).* \.\.\. ok' /tmp/kp-pins.log); PIN_OK=${PIN_OK:-0}
 MULMODEL=$(grep -c '^MULMODEL' /tmp/kp-pins.log); MULMODEL=${MULMODEL:-0}
 echo "EVIDENCE kernel-pins rc=$PIN_RC pin_ok_lines=$PIN_OK mulmodel_lines=$MULMODEL"
 grep '^MULMODEL' /tmp/kp-pins.log || true
@@ -39,12 +39,16 @@ SKS_RC=0; cargo test --release --offline --locked sks_consts_all_single_bit -- -
 echo "EVIDENCE sks-single-bit rc=$SKS_RC"
 if [ "$SKS_RC" = 0 ]; then note_pass "sks single-bit (free tail regime)"; else tail -10 /tmp/kp-sks.log; note_fail "sks single-bit — tail degrades to general muls (count model adjusts)"; fi
 
-echo "==KPG-S3 commitbench --tensorbf (same-process old-vs-new A/B, mu 16/19/20)"
+echo "==KPG-S3 commitbench --tensorbf (same-process old-vs-new A/B, mu 16/19/20; TWO passes at different windows)"
 BENCH_RC=0; "$T/commit-bench" --tensorbf --mu 16 19 20 >/tmp/kp-tensorbf.log 2>&1 || BENCH_RC=$?
 TB_ROWS=$(grep -c '^cb: tensorbf:mu' /tmp/kp-tensorbf.log); TB_ROWS=${TB_ROWS:-0}
-echo "EVIDENCE tensorbf rc=$BENCH_RC rows=$TB_ROWS"
+echo "EVIDENCE tensorbf pass-1 rc=$BENCH_RC rows=$TB_ROWS"
 grep -E '^cb: tensorbf' /tmp/kp-tensorbf.log || true
-if [ "$BENCH_RC" = 0 ] && grep -q 'tensorbf:sanity      OK' /tmp/kp-tensorbf.log && [ "$TB_ROWS" -ge 6 ]; then note_pass "tensorbf A/B (sanity OK + $TB_ROWS shape rows)"; else tail -10 /tmp/kp-tensorbf.log; note_fail "tensorbf A/B"; fi
+BENCH2_RC=0; "$T/commit-bench" --tensorbf --mu 16 19 20 >/tmp/kp-tensorbf2.log 2>&1 || BENCH2_RC=$?
+TB2_ROWS=$(grep -c '^cb: tensorbf:mu' /tmp/kp-tensorbf2.log); TB2_ROWS=${TB2_ROWS:-0}
+echo "EVIDENCE tensorbf pass-2 rc=$BENCH2_RC rows=$TB2_ROWS"
+grep -E '^cb: tensorbf:mu' /tmp/kp-tensorbf2.log || true
+if [ "$BENCH_RC" = 0 ] && grep -q 'tensorbf:sanity      OK' /tmp/kp-tensorbf.log && [ "$TB_ROWS" -ge 6 ] && [ "$BENCH2_RC" = 0 ] && [ "$TB2_ROWS" -ge 6 ]; then note_pass "tensorbf A/B (sanity OK + $TB_ROWS+$TB2_ROWS shape rows over 2 passes)"; else tail -10 /tmp/kp-tensorbf.log; note_fail "tensorbf A/B"; fi
 
 echo "==KPG-S4 selfcheck (asserted 14/14)"
 SC_RC=0; bash scripts/selfcheck.sh >/tmp/kp-selfcheck.log 2>&1 || SC_RC=$?
