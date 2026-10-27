@@ -1,0 +1,44 @@
+{
+  "kind": "evidence",
+  "source": "7b3c632ab7a7ae9a6e145df3d2ec4631d86930f7",
+  "executable_tree_matches": "085343bc94d1f16d408f513e0a9e73d06d89ddf5",
+  "host": "12499902908e",
+  "kernel": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpus_online": 8,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\nbinary: rustc\ncommit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb\ncommit-date: 2025-11-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.91.1\nLLVM version: 21.1.2\n",
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "build_finished_line": "    Finished `release` profile [optimized] target(s) in 20.05s",
+  "gate": "UNKNOWN",
+  "fresh_full_suite": "NOT_REPEATED; executable source unchanged from prior085343b512pass0fail2ignored",
+  "cpu.max": "800000 100000",
+  "memory.max": "17179869184",
+  "cpuset.cpus.effective": "0-11",
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "binary_sha256": {
+    "magnetar-preprocess": "d2a05db91c56dba03ce9e0ced937afca845bc99b0a4116508783e887fba01326",
+    "magnetar-prove": "237e9a77a29ddb1f4c8d16627c404c153507e427c39b843fe5162dd1648e9bf2",
+    "magnetar-verify": "871ce92b2983ce25f77e3674291aa6bdc7ea891fe737f7aebf8d65a0f64c9951"
+  },
+  "cycle_result": "CYCLE_BUDGET_OK 23 native scenarios\n",
+  "selfcheck_result": "=== 1. offline build (cargo build --release --offline --locked)\nPASS offline build\nPASS CLI binaries present\n=== 2. flag surface: preprocess/prove/verify\nPASS preprocess\nPASS vk < 4096 B (155)\nPASS prove 2^12\nPASS verify\n=== 2b. declared parameters -> provable bits (section 6.1)\n149 queries at rate 0.125: 123.68 provable bits per level ((1+rho)/2 per query, unique-decoding radius)\nPASS declared parameters reach 120 provable bits (123.681175)\n=== 3. jail-verify (verifier sees only vk+proof+public)\nPASS jail-verify accepts\n=== 4. rejection probes\nPASS all 16 single-byte flips rejected\nPASS tampered output rejected\nPASS cross-key rejected\n=== 5. scaling probes\nPASS prove 2^14\nPASS proof growth 2^12->2^14 = 1.0x (<4x)\nPASS verify time 41ms -> 50ms (<=8x)\n=== RESULT\nPASS=14 FAIL=0 SKIP=0\n"
+}

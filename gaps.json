@@ -23,7 +23,7 @@
       "correctness-keccak-f1600",
       "correctness-sha256-merkle-path"
     ],
-    "evidence": "Baseline5a0224f accepts8retirements at--cycles1 (root and independent referee reproduced). Working strict-budget patch now passes23native scenarios, same honest proof bytes retained, lower-budget old proof rejected. Full tests and independent rerun pending. Delivered keccak7038 and SHA Merkle32651retirements exceed4096; strict implementation rejects at4096. These guests need compatible-budget acceptance/optimization before the unchanged workload gate can pass; no floor reinterpretation or external ruling inferred."
+    "evidence": "Strict retired<=N correction085343b (root integration3a83fe8) passed23native scenarios and full512/0/2 development tests on its recorded host. Independent exact-patch Landlock rerun pending. Baseline proof bytes are unchanged, old8-instruction proof rejectsN1/acceptsN8. Delivered keccak7038 and SHA256-Merkle32651retirements exceed4096; strict prover rejects them at4096. Guest budget compatibility is still required; no floor reinterpretation or altered check."
   },
   {
     "id": "independent-reference-evidence",
@@ -33,7 +33,7 @@
       "reference-rv64i",
       "reference-second-zkvm"
     ],
-    "evidence": "Initial 2026-10-27 inventory of repository/native receipts and Knowledge found no qualifying completed comparisons for all delivered guests using the four required instruments: named NIST vectors, revm/geth, Spike/QEMU, and SP1/Jolt. In-tree independent Python/reference tests and inherited public15/15 are useful but do not establish these distinct reviewed claims. Verify-growth team owns reproduction and evidence; reviewer verdict is UNKNOWN."
+    "evidence": "Verify-growth1cf4242/c8f1787 records QEMU RV64 outputs61/61 and15fresh proof outputs matchingQEMU; geth4token guests20/20 plus boundary controls; NIST/OpenSSL SHA256 and XKCP Keccak with explicit seed/state scope caveats. Root has read team checkpoint, not independently rerun all instruments. SP1/Jolt rejected unchanged deliveredELF; second-zkVM0/15 remainsUNKNOWN. FIPS fullstate scopePARTIAL pending reviewer; reference claims not closed solely by these reported counts."
   },
   {
     "id": "ram-cell-zero-completeness",
@@ -78,5 +78,26 @@
       "security-bits"
     ],
     "evidence": "Current source c3.rs constructs fresh C3 transcript and runs prove_vs atlines507-508, then allmemory/router/Shout reductions, then calls prove_pcs at858. pcs.rs commitsG at625 and first absorbs cm_G at629. Mounted paper Construction3 step1(lines1665-1668) and overviewstep2(lines401-403) require cm_G before anyverifier challenge; Spartan knowledge reduction also assumes witness commitment before tau(lines810-825). This is a direct protocol-order mismatch, not a demonstrated concrete forgery or an externally settled soundness estimate. Required construction/security claims stay open until corrected and independently checked."
+  },
+  {
+    "id": "live-k128-security-ledger-mismatch",
+    "claims": [
+      "security-bits",
+      "twist-registers",
+      "twist-ram",
+      "router-shifts",
+      "router-subword-stores"
+    ],
+    "evidence": "Actual-source audit b0a75a8: memwire.rs and memstages_stages.rs use K=u128 and Transcript::challenge_field, mmem dep/field.rs uses u128. Registers,RAM,tape-scan,state,shift,store live reductions therefore useGF(2^128), although SOUNDNESS D6 prices allfieldrows2^-256. Existing coefficients4866 atlogT20 repriced at2^-128 give115.751479395-bit conservative union certificate beforePCS/FS, below120. This is not a forgery or tight security upper bound; true overall securityUNKNOWN. F256migration and independent composed audit assigned before tuning."
+  },
+  {
+    "id": "virtual-spartan-fs-message-binding",
+    "claims": [
+      "binary-spartan",
+      "virtual-spartan",
+      "fiat-shamir-standard-hash",
+      "security-bits"
+    ],
+    "evidence": "Actual mspartan::ChallengeSource lacks absorption methods; virtual.rs draws instance/row challenges after computing round polynomials without absorbing them and draws VS_ALPHA before absorbing sixterminalvalues. Source-audit worker62cb150 and manager independently confirm. SHA256 use alone does not establish message-bound Fiat-Shamir; no concrete whole-system forgery claimed. Prover-rate owns coordinated transcript correction and verifier replay before dependent tuning."
   }
 ]

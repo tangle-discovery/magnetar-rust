@@ -1,0 +1,420 @@
+[
+  {
+    "name": "exit8-preprocess",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.elf",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk"
+    ],
+    "elapsed_s": 0.020636539999941306,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "exit8-prove-0",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.elf",
+      "--input",
+      "/home/agent/repo/work/root-recovery/cycle-check/seed.bin",
+      "--cycles",
+      "0",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-0.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-0.json"
+    ],
+    "elapsed_s": 0.003572945000087202,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "exit8-prove-1",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.elf",
+      "--input",
+      "/home/agent/repo/work/root-recovery/cycle-check/seed.bin",
+      "--cycles",
+      "1",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-1.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-1.json"
+    ],
+    "elapsed_s": 0.014928956999938237,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "exit8-prove-7",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.elf",
+      "--input",
+      "/home/agent/repo/work/root-recovery/cycle-check/seed.bin",
+      "--cycles",
+      "7",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-7.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-7.json"
+    ],
+    "elapsed_s": 0.020464459999857354,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "exit8-prove-8",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.elf",
+      "--input",
+      "/home/agent/repo/work/root-recovery/cycle-check/seed.bin",
+      "--cycles",
+      "8",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.json"
+    ],
+    "elapsed_s": 0.512828441000238,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "exit8-verify-0",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk",
+      "--cycles",
+      "0",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.json"
+    ],
+    "elapsed_s": 0.002865730999928928,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "exit8-verify-1",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk",
+      "--cycles",
+      "1",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.json"
+    ],
+    "elapsed_s": 0.004199597000024369,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "exit8-verify-7",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk",
+      "--cycles",
+      "7",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.json"
+    ],
+    "elapsed_s": 0.001890127000024222,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "exit8-verify-8",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk",
+      "--cycles",
+      "8",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.json"
+    ],
+    "elapsed_s": 0.043327947999841854,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "exit8-verify-9",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk",
+      "--cycles",
+      "9",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.json"
+    ],
+    "elapsed_s": 0.048224446999938664,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "exit8-verify-1048576",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.json"
+    ],
+    "elapsed_s": 0.06253034199971808,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "exit8-prove-9",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.elf",
+      "--input",
+      "/home/agent/repo/work/root-recovery/cycle-check/seed.bin",
+      "--cycles",
+      "9",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-9.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-9.json"
+    ],
+    "elapsed_s": 0.6031207609999001,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "forged-retired",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk",
+      "--cycles",
+      "1",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/forged-retired.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8-prove-8.json"
+    ],
+    "elapsed_s": 0.03410994199975903,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "expanded6-preprocess",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6.elf",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6.vk"
+    ],
+    "elapsed_s": 0.01839086200016027,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "expanded6-prove-5",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6.elf",
+      "--input",
+      "/home/agent/repo/work/root-recovery/cycle-check/seed.bin",
+      "--cycles",
+      "5",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-5.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-5.json"
+    ],
+    "elapsed_s": 0.021118061999914062,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "expanded6-prove-6",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6.elf",
+      "--input",
+      "/home/agent/repo/work/root-recovery/cycle-check/seed.bin",
+      "--cycles",
+      "6",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.json"
+    ],
+    "elapsed_s": 0.5148626690001947,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "expanded6-verify-6",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6.vk",
+      "--cycles",
+      "6",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.json"
+    ],
+    "elapsed_s": 0.04372739000018555,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "expanded6-verify-5",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6.vk",
+      "--cycles",
+      "5",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.json"
+    ],
+    "elapsed_s": 0.002457070000218664,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "cross-key",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/exit8.vk",
+      "--cycles",
+      "8",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.json"
+    ],
+    "elapsed_s": 0.004085196000232827,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "wrong-output",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6.vk",
+      "--cycles",
+      "6",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/wrong-output.json"
+    ],
+    "elapsed_s": 0.026676672999656148,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "proof-byte-flip",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6.vk",
+      "--cycles",
+      "6",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/corrupt.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/expanded6-prove-6.json"
+    ],
+    "elapsed_s": 0.03507475600008547,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  },
+  {
+    "name": "nonhalting-preprocess",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/nonhalting.elf",
+      "--vk",
+      "/home/agent/repo/work/root-recovery/cycle-check/nonhalting.vk"
+    ],
+    "elapsed_s": 0.009883688000172697,
+    "returncode": 0,
+    "expected_accept": true,
+    "pass_": true
+  },
+  {
+    "name": "nonhalting-prove-8",
+    "argv": [
+      "/home/agent/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/repo/work/root-recovery/cycle-check/nonhalting.elf",
+      "--input",
+      "/home/agent/repo/work/root-recovery/cycle-check/seed.bin",
+      "--cycles",
+      "8",
+      "--proof",
+      "/home/agent/repo/work/root-recovery/cycle-check/nonhalting-prove-8.proof",
+      "--public",
+      "/home/agent/repo/work/root-recovery/cycle-check/nonhalting-prove-8.json"
+    ],
+    "elapsed_s": 0.013617033000173251,
+    "returncode": 1,
+    "expected_accept": false,
+    "pass_": true
+  }
+]
