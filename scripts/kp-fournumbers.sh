@@ -8,7 +8,7 @@
 # proof sha IDENTICAL base-vs-head per scale.
 set -u
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || { echo "KP4N-FAIL: no root" >&2; exit 1; }
-BASE_SHA=0c2e71d
+BASE_SHA="${KP4N_BASE:-0c2e71d}"
 WT=/tmp/kp4n-base
 die() { echo "KP4N-FAIL: $*" >&2; exit 1; }
 ok() { echo "KP4N-OK $*"; }
