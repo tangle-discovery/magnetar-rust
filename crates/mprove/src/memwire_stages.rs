@@ -1755,3 +1755,59 @@ pub fn store_stage_from_bytes(bytes: &[u8]) -> Result<StoreStageProof, String> {
     }
     Ok(StoreStageProof { sc, lb })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// [keccak-memory DIET#18 pin] the half-lazy u-round fold is EXACTLY
+    /// the old materialized path: materializing the 128 (old,src) bits and
+    /// binding with `bind_leading` equals the inline round-0 build the
+    /// diet uses (born at half length), and both shapes bind identically
+    /// afterwards. Any drift of either side (bind shape lo + r*(hi+lo),
+    /// bit order old=lo-64 / src=hi-64) fails here before it can move a
+    /// proof byte.
+    #[test]
+    fn store_xfold_half_lazy_matches_materialized() {
+        let mut s = 0x9E3779B97F4A7C15u64;
+        for _ in 0..8 {
+            s = s.wrapping_add(0xBF58476D1CE4E5B9);
+            let old = s;
+            let src = s.wrapping_mul(0x94D049BB133111EB);
+            let bits = |u: usize| -> K {
+                if u < 64 {
+                    ((old >> u) & 1) as u128
+                } else {
+                    ((src >> (u - 64)) & 1) as u128
+                }
+            };
+            let r0 = (s ^ (s >> 31)) as u128;
+            // old path: full 128-wide materialization, one bind_leading
+            let mut mat: Vec<K> = (0..128).map(bits).collect();
+            mmem::dep::mle::bind_leading(&mut mat, r0);
+            // new path: the inline half-length build
+            let mut lazy: Vec<K> = (0..64usize)
+                .map(|e| {
+                    let lo = bits(2 * e);
+                    let hi = bits(2 * e + 1);
+                    add(lo, mul(r0, add(hi, lo)))
+                })
+                .collect();
+            assert_eq!(
+                mat, lazy,
+                "half-lazy round-0 fold drifted from bind_leading"
+            );
+            // later rounds: both shapes bind with the same helper and stay
+            // equal element-for-element
+            for rd in 1..7 {
+                let r = ((s >> rd) ^ (s << rd)) as u128;
+                mmem::dep::mle::bind_leading(&mut mat, r);
+                mmem::dep::mle::bind_leading(&mut lazy, r);
+                assert_eq!(mat, lazy, "round {rd} bind diverged");
+                if mat.is_empty() {
+                    break;
+                }
+            }
+        }
+    }
+}
