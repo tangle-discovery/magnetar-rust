@@ -21,5 +21,32 @@
   "original_build_flags": "UNKNOWN",
   "25b_exact_link": "UNKNOWN",
   "fresh_host": "AMD EPYC-Genoa; see sandbox-receipt.json / build-binding.json",
-  "inherited_host": "AMD Ryzen AI MAX+395,24 cores,16GiB cgroup; native README only"
+  "inherited_host": "AMD Ryzen AI MAX+395,24 cores,16GiB cgroup; native README only",
+  "explicit_api_verdict": [
+    "ANCESTRAL_C3_API_ACCEPTED",
+    "ANCESTRAL_C3_API_TAMPER_REJECTED: bit-table Ligerito argument rejected"
+  ],
+  "api_diagnostic_source_sha256": "80a611f5f7d53a97872b4737994ecca60acff7c16a3e25075869a402fd796f1d",
+  "api_diagnostic_binary_sha256": "dbb3b3f422c50694b4f07984f6a839b26735a8fc5085a137049f3c155d041728",
+  "api_library_sha256": "1f01c017122f0505e461c89000f0f88e34fa5e513a2b477914cd95762d89547b",
+  "api_compile_argv": [
+    "rustc",
+    "--edition=2021",
+    "-O",
+    "-C",
+    "panic=abort",
+    "work/proof-size/anatomy/ancestral-verify.rs",
+    "--extern",
+    "mprove=work/proof-size/anatomy/ancestral-target/release/deps/libmprove-42bcdcd915d94845.rlib",
+    "-L",
+    "dependency=work/proof-size/anatomy/ancestral-target/release/deps",
+    "-o",
+    "work/proof-size/anatomy/artifacts/ancestral-verify"
+  ],
+  "api_rerun_argv": [
+    "work/proof-size/anatomy/artifacts/ancestral-verify",
+    "benches/scale/diet6-rebase/run/fibonacci-scale.20/vk.bin",
+    "benches/scale/diet6-rebase/run/fibonacci-scale.20/proof.bin",
+    "benches/scale/diet6-rebase/run/fibonacci-scale.20/public.json"
+  ]
 }

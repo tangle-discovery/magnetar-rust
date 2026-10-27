@@ -1,0 +1,21 @@
+{
+  "source": "5a0224f4b7f714699fd5c75c78426de6ec4e82cc",
+  "diagnostic_source_sha256": "c8cd563cfd0e367c250b0f3ad6b644cc44d9b13730696381651ace074e8c8f99",
+  "diagnostic_binary_sha256": "6745626f47a5191ed8162c415e031ba2edb0c2d803b5d6f499b4b516e7efd474",
+  "mvm_library_sha256": "f5860ab8b72ad25f9f393681cadaee8d1f4c0dee24909c06db820962e9c022ba",
+  "semantics": "virtual_transition_cycles is first record index with halted=true; virtual_rows_through_first_halt adds the mandatory halted record; padded_T rounds the latter to next power of two with floor8",
+  "compile_argv": [
+    "rustc",
+    "--edition=2021",
+    "-O",
+    "-C",
+    "panic=abort",
+    "work/proof-size/anatomy/trace-count.rs",
+    "--extern",
+    "mvm=target/release/libmvm.rlib",
+    "-L",
+    "dependency=target/release/deps",
+    "-o",
+    "work/proof-size/anatomy/artifacts/trace-count"
+  ]
+}
