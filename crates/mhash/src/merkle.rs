@@ -44,7 +44,10 @@ pub fn merkle_leaf_x4(index: [u64; 4], values: [&[u8]; 4]) -> [[u8; 32]; 4] {
         values.iter().all(|v| v.len() == len),
         "merkle_leaf_x4 needs equal-length rows (the encode leaf wave shape)"
     );
-    // Padded stream: 9-byte prefix || value || 0x80 || zeros || be64 bits.
+    // Padded stream per leaf: 9-byte prefix || value || 0x80 || zeros ||
+    // be64 bit length — assembled block-by-block with slice copies (the
+    // per-block layout is identical across streams, only the bytes
+    // differ).
     let total = 9 + len;
     let nblocks = (total + 9 + 63) / 64;
     let bits = (total as u64) * 8;
@@ -54,30 +57,30 @@ pub fn merkle_leaf_x4(index: [u64; 4], values: [&[u8]; 4]) -> [[u8; 32]; 4] {
         crate::sha2::SHA256_IV,
         crate::sha2::SHA256_IV,
     ];
-    let stream_byte = |i: usize, p: usize| -> u8 {
-        let idx = index[i];
-        match p {
-            0 => LEAF_PREFIX,
-            1..=8 => (idx >> (8 * (8 - p) as u64)) as u8,
-            _ => {
-                let vp = p - 9;
-                if vp < len {
-                    values[i][vp]
-                } else if vp == len {
-                    0x80
-                } else {
-                    0
-                }
-            }
-        }
-    };
+    let mut blocks = [[0u8; 64]; 4];
     for t in 0..nblocks {
-        let mut blocks = [[0u8; 64]; 4];
-        for (i, blk) in blocks.iter_mut().enumerate() {
-            for (j, byte) in blk.iter_mut().enumerate() {
-                *byte = stream_byte(i, t * 64 + j);
+        let lo = t * 64;
+        for i in 0..4 {
+            let blk = &mut blocks[i];
+            // 9-byte prefix (0x00 || be64 index) — only block 0 reaches it
+            if lo < 9 {
+                blk[0] = LEAF_PREFIX;
+                blk[1..9].copy_from_slice(&index[i].to_be_bytes());
             }
-            // last block: the be64 bit length occupies bytes 56..64
+            // value bytes: stream range [max(lo,9), min(lo+64, 9+len))
+            let v_lo = lo.saturating_sub(9);
+            let v_hi = (lo + 64).saturating_sub(9).min(len);
+            if v_hi > v_lo {
+                let dst0 = (v_lo + 9) - lo;
+                blk[dst0..dst0 + (v_hi - v_lo)].copy_from_slice(&values[i][v_lo..v_hi]);
+            }
+            // 0x80 terminator at stream position `total`
+            if (lo..lo + 64).contains(&total) {
+                blk[total - lo] = 0x80;
+            }
+            // be64 bit length in the FINAL block's last 8 bytes (never
+            // overlaps the terminator: total%64 in [56,64) forces an
+            // extra block, so on the final block total%64 < 56)
             if t == nblocks - 1 {
                 blk[56..].copy_from_slice(&bits.to_be_bytes());
             }
