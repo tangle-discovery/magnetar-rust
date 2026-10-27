@@ -1,0 +1,106 @@
+{
+  "status": "OBSERVED_INHERITED_LATE_COMMIT",
+  "proof_of_forgery": false,
+  "repair_certified": false,
+  "source_sha": "6cf84f2f2334398e4a047a0266369a61ad84a969",
+  "source_files_sha256": {
+    "crates/mprove/src/c3.rs": "a94efbb335a7f03826baa99f1e639f6f8c64bfb8a6d9c74e2ff88ad8b018c41a",
+    "crates/mprove/src/pcs.rs": "eb1591418d0f7c8841276cb5d8e7864ad62a4df995bbf14a74436766e82339c5",
+    "crates/mprove/src/protocol3.rs": "c0bbde8e8a7833c19f417c601f31afa193272b6532adc3e7db8ba0ce2a333ce5",
+    "crates/mprove/src/memwire.rs": "192d4d48cbe18a3204a4e2eb8af25b04a945b4de2a39537cb8078ffa543b322f",
+    "crates/mprove/src/memstages.rs": "ea591dae369b58adceb7f0451127c0297ff79fbaf1f5d98dab8acfd6527af663"
+  },
+  "references": {
+    "prover_vs": {
+      "path": "crates/mprove/src/c3.rs",
+      "function": "prove_c3_with_records",
+      "line": 508,
+      "source": "let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;"
+    },
+    "prover_replay_genesis": {
+      "path": "crates/mprove/src/c3.rs",
+      "function": "prove_c3_with_records",
+      "line": 513,
+      "source": "let mut tv = Transcript::new(C3_TRANSCRIPT);"
+    },
+    "prover_pcs": {
+      "path": "crates/mprove/src/c3.rs",
+      "function": "prove_c3_with_records",
+      "line": 858,
+      "source": "let pcs = prove_pcs("
+    },
+    "pcs_commit": {
+      "path": "crates/mprove/src/pcs.rs",
+      "function": "prove_pcs",
+      "line": 625,
+      "source": "let (cm_g, matrix) = mpcs::commit::commit(&g, &params);"
+    },
+    "pcs_absorb": {
+      "path": "crates/mprove/src/pcs.rs",
+      "function": "prove_pcs",
+      "line": 629,
+      "source": "ts.absorb_bytes(dom::PCS, &cm_g);"
+    },
+    "vs_reduction": {
+      "path": "crates/mprove/src/protocol3.rs",
+      "function": "prove_vs",
+      "line": 648,
+      "source": "let proof = virtual_spartan_prove(&sys.dual, &sys.seg, ts, &sys.w_rows, &sys.x)"
+    },
+    "verifier_vs": {
+      "path": "crates/mprove/src/c3.rs",
+      "function": "verify_c3",
+      "line": 1025,
+      "source": "let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;"
+    },
+    "verifier_pcs_decode": {
+      "path": "crates/mprove/src/c3.rs",
+      "function": "verify_c3",
+      "line": 1215,
+      "source": "let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;"
+    },
+    "verifier_pcs": {
+      "path": "crates/mprove/src/c3.rs",
+      "function": "verify_c3",
+      "line": 1217,
+      "source": "verify_pcs(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;"
+    },
+    "verifier_absorb": {
+      "path": "crates/mprove/src/pcs.rs",
+      "function": "verify_pcs",
+      "line": 760,
+      "source": "ts.absorb_bytes(dom::PCS, &proof.cm_g);"
+    },
+    "twist_first_challenge": {
+      "path": "crates/mprove/src/memwire.rs",
+      "function": "twist_stage_prove",
+      "line": 1378,
+      "source": "let q = challenge_vec(tr, dom::TWIST, 6);"
+    },
+    "twist_deterministic_component": {
+      "path": "crates/mprove/src/memwire.rs",
+      "function": "twist_stage_prove",
+      "line": 1607,
+      "source": "comp_reg.push((comp_base + (s * d + i) as u32, comp_bits(&seqs[s], i, w, n)));"
+    },
+    "twist_deterministic_increment": {
+      "path": "crates/mprove/src/memwire.rs",
+      "function": "twist_stage_prove",
+      "line": 1611,
+      "source": "let inc_table = inc_bits(&trace.incs, n);"
+    },
+    "tape_builder": {
+      "path": "crates/mprove/src/memstages.rs",
+      "function": "build_tape_tables",
+      "line": 299,
+      "source": "let t = 1usize << log_t;"
+    }
+  },
+  "vs_statement_absorbs": [
+    "ts.absorb_u32(dom::VSO, a_rom);",
+    "ts.absorb_u32(dom::VSO, log_t);",
+    "ts.absorb_bytes(dom::VSO, input32);"
+  ],
+  "scope": "Named inherited call path and manually reviewed deterministic witness inputs; no whole-program dataflow or soundness proof.",
+  "next_required": "Root-coordinated pre-challenge commitment and identical verifier/internal-replay prefix, followed by independent transcript/security review."
+}

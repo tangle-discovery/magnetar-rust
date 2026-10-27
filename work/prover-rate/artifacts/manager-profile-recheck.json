@@ -1,0 +1,178 @@
+{
+  "status": "ARTIFACT_RECHECK_PASS",
+  "prover_rerun": false,
+  "source": "a19cd9f35a8602ae5b0e06485a71b82483afcb20",
+  "binary_sha256": "ccd2721ff56cf63924051fece3052f575cfba043ca46e9a389d2290bd42c970b",
+  "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "seed_sha256": "035f17ef06acd86628681997c259bdef32117aed27b906376a0d495e28dd7486",
+  "proof_sha256": "a49149334b9d7988637e82c6e586933678c04d6bfbe0c8e746596074d0163e47",
+  "proof_bytes": 958808,
+  "trace": {
+    "retired": 732652,
+    "virtual_before_padding": 732652,
+    "first_halted_row_inclusive": 732653,
+    "padded": 1048576,
+    "requested_cycles": 1048576,
+    "output": "8a1ae30be0e0a6e1"
+  },
+  "wall_s": 1140.369806439,
+  "cpu_s": 5346.285747,
+  "padded_rows_per_s": 919.5052289873914,
+  "retired_instructions_per_s": 642.4687814980224,
+  "raw_paper_e20_fib_ratio": 8200.062122869549,
+  "raw_7_2M_floor_ratio": 7830.298048363496,
+  "ratios_are_hardware_normalized": false,
+  "process_peak_kib": 9197044,
+  "sampled_peak_kib": 9197532,
+  "rss_methods_difference_kib": 488,
+  "top_stage_intervals": [
+    {
+      "stage": "build_vs",
+      "wall_s": 21.245587342,
+      "cpu_estimate_s": 21.24,
+      "cpu_per_wall": 0.9997370116481102,
+      "sampled_local_peak_kib": 1274648,
+      "cumulative_hwm_end_kib": 1274640
+    },
+    {
+      "stage": "prove_vs",
+      "wall_s": 167.554940125,
+      "cpu_estimate_s": 1025.93,
+      "cpu_per_wall": 6.122946892730418,
+      "sampled_local_peak_kib": 1245388,
+      "cumulative_hwm_end_kib": 1274640
+    },
+    {
+      "stage": "twist_regs",
+      "wall_s": 22.242424015,
+      "cpu_estimate_s": 43.92000000000007,
+      "cpu_per_wall": 1.9746049248220876,
+      "sampled_local_peak_kib": 1642592,
+      "cumulative_hwm_end_kib": 1642348
+    },
+    {
+      "stage": "twist_ram",
+      "wall_s": 28.793897045,
+      "cpu_estimate_s": 91.86999999999989,
+      "cpu_per_wall": 3.190606671143631,
+      "sampled_local_peak_kib": 1767892,
+      "cumulative_hwm_end_kib": 1767064
+    },
+    {
+      "stage": "tape",
+      "wall_s": 104.844342844,
+      "cpu_estimate_s": 616.78,
+      "cpu_per_wall": 5.8828162137247535,
+      "sampled_local_peak_kib": 3921624,
+      "cumulative_hwm_end_kib": 3921440
+    },
+    {
+      "stage": "scan",
+      "wall_s": 9.278832886,
+      "cpu_estimate_s": 20.13000000000011,
+      "cpu_per_wall": 2.1694538793098066,
+      "sampled_local_peak_kib": 2137840,
+      "cumulative_hwm_end_kib": 3921440
+    },
+    {
+      "stage": "state",
+      "wall_s": 1.227513313,
+      "cpu_estimate_s": 1.2200000000000273,
+      "cpu_per_wall": 0.9938792411288718,
+      "sampled_local_peak_kib": 1979144,
+      "cumulative_hwm_end_kib": 3921440
+    },
+    {
+      "stage": "shift",
+      "wall_s": 7.418724373,
+      "cpu_estimate_s": 27.059999999999945,
+      "cpu_per_wall": 3.647527342905902,
+      "sampled_local_peak_kib": 2047936,
+      "cumulative_hwm_end_kib": 3921440
+    },
+    {
+      "stage": "store",
+      "wall_s": 16.21019411,
+      "cpu_estimate_s": 16.200000000000045,
+      "cpu_per_wall": 0.9993711296773636,
+      "sampled_local_peak_kib": 4344444,
+      "cumulative_hwm_end_kib": 4351804
+    },
+    {
+      "stage": "shout",
+      "wall_s": 38.048618886,
+      "cpu_estimate_s": 226.62999999999988,
+      "cpu_per_wall": 5.956326579921892,
+      "sampled_local_peak_kib": 3919504,
+      "cumulative_hwm_end_kib": 4351804
+    },
+    {
+      "stage": "assemble",
+      "wall_s": 0.005952228,
+      "cpu_estimate_s": 0.010000000000218279,
+      "cpu_per_wall": 1.680043170425978,
+      "sampled_local_peak_kib": 2298576,
+      "cumulative_hwm_end_kib": 4351804
+    },
+    {
+      "stage": "pcs",
+      "wall_s": 723.091035104,
+      "cpu_estimate_s": 3254.8899999999994,
+      "cpu_per_wall": 4.501355765711932,
+      "sampled_local_peak_kib": 9197532,
+      "cumulative_hwm_end_kib": 9197044
+    },
+    {
+      "stage": "rom_open",
+      "wall_s": 0.122772608,
+      "cpu_estimate_s": 0.12000000000080036,
+      "cpu_per_wall": 0.9774167214954035,
+      "sampled_local_peak_kib": 1910140,
+      "cumulative_hwm_end_kib": 9197044
+    },
+    {
+      "stage": "ram0_open",
+      "wall_s": 0.008940046,
+      "cpu_estimate_s": 0.009999999999308784,
+      "cpu_per_wall": 1.1185624771179907,
+      "sampled_local_peak_kib": 630876,
+      "cumulative_hwm_end_kib": 9197044
+    },
+    {
+      "stage": "serialize",
+      "wall_s": 0.000234295,
+      "cpu_estimate_s": 0.0,
+      "cpu_per_wall": 0.0,
+      "sampled_local_peak_kib": 630916,
+      "cumulative_hwm_end_kib": 9197044
+    }
+  ],
+  "reconciliation": {
+    "captured_wall_s": 1140.226280461,
+    "captured_cpu_estimate_s": 5346.139999999999,
+    "unmarked_wall_s": 0.1435259780000706,
+    "unmarked_cpu_estimate_s": 0.14574700000048324
+  },
+  "limitations": [
+    "external stderr-arrival stage boundaries; CPU quantized to 10ms and observer latency unbounded",
+    "sampled stage-local RSS is a lower bound; VmHWM is cumulative",
+    "artifact recheck is not independent native remeasurement or a soundness certificate"
+  ],
+  "archive_sha256": "29c5eb7a827109d0f8e7e063b8c1b62a13893551ca3860db866f3f64cbe75aa1",
+  "manifest_files_checked": 29,
+  "canaries_rejected": {
+    "nonfinite_cpu": "invalid total cpu_s",
+    "incomplete_process": "incomplete/failed process",
+    "missing_pcs_stage": "missing/duplicate required stage",
+    "truncated_proof": "proof header",
+    "false_trace_length": "proof trace mismatch"
+  },
+  "independent_reference": {
+    "status": "PYTHON_REFERENCE_AGREES",
+    "interpreter_sha256": "f06da7637ee33f1fe8ed3bab23fb2a8a102a20123e56864fe340cc8477269b2a",
+    "retired": 732652,
+    "output": "8a1ae30be0e0a6e1",
+    "reference_wall_s": 0.6868463050000173,
+    "official_spike_or_qemu_claim_settled": false
+  }
+}
