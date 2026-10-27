@@ -488,7 +488,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             (flags_bits::LTU, true),
         ];
         // T-form (B-side of every row below): TAKEN ⊕ JAL ⊕ TAKJ ⊕ EXIT93 ⊕ FAULT.
-        let mut tform = vec![
+        let tform = vec![
             c.fl(flags_bits::TAKEN),
             c.fclass(class::JAL),
             c.a(ab::TAKJ, 0),
@@ -940,7 +940,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             "weff.k1",
             "EOH[GET_LEN]·(W ⊕ 1) = 0 (W = WEFF ⊕ Σwriting-classes)",
             vec![e1],
-            w_one,
+            w_one.clone(),
         );
         b.zeq(
             "weff.k2",
