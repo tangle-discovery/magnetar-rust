@@ -1135,7 +1135,7 @@ the emit cycles (~|out|/8 points — strictly smaller than the EQM+scan
 support it replaces); the tp:* profile marks vanish; the OWT adds one
 store-class walk (11 factor columns over T).
 
-## RC19 SHADOW WINDOW (representation s26, 2026-10-28; the rc17/18 hidden-crash class fixed; derivation work/prove-rate/representation/10-shadow-window-derivation.md): rows 4-13 RISE ~+458 units, F256-absorbed; TOTAL <= 2^-120.36 UNCHANGED
+## RC19 SHADOW WINDOW (representation s26, 2026-10-28; the rc17/18 hidden-crash class fixed; derivation work/prove-rate/representation/10-shadow-window-derivation.md): rows 4-13 RISE ~+1,948 units, F256-absorbed; TOTAL <= 2^-120.36 UNCHANGED
 
 Dated note per the ledger rule (rows monotone DOWN or F256-absorbed with
 the total unchanged; the stage-1/2 amendments stand).
@@ -1163,10 +1163,12 @@ every guest.
   LAMW/SW are BIT-PINNED by s1 (emit.lampin/swpin) — integral digits are
   the root of the binding argument (fractional placements could otherwise
   mix words across emissions; the bit-pins close it).
-- SOUNDNESS: rows 4-13 field units RISE by ~+458 of 2^-256 (the family
-  obligations; the old OWT's 10n telescope becomes 7n) — F256-ABSORBED
-  (the stage-1 amendment class; family totals ~7,926 -> ~8,384 units
-  approx 2^-243.5 at the F256 scale), still BELOW the pre-stage-2 9,902.
+- SOUNDNESS: rows 4-13 field units RISE by ~+1,948 of 2^-256 (12 Delta-star
+  at 4n = 960, 12 nonempty at (3+2n) = 516, 2 bitbind at (a+n)(d+1) = 532,
+  telescope 7n = 140, minus the old OWT's 10n = 200; a=18, n=20) —
+  F256-ABSORBED (the stage-1 amendment class; family totals ~7,926 ->
+  ~9,874 units, still BELOW the pre-stage-2 9,902 at approx 2^-243.3 on
+  the F256 scale).
   TOTAL <= 2^-120.36 UNCHANGED (row 15 untouched). Output binding is
   STRONGER than stage 2: then, a guest could write the window and only
   the exclusion tree stood against XOR-correction; now there is nothing
