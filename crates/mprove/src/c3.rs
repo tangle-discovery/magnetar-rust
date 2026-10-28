@@ -595,6 +595,14 @@ pub fn prove_c3_with_records(
         if shown == 0 {
             eprintln!("SHADOW-DIFF clean");
         }
+        {
+            use mvm::micro::StepRecord as _SR;
+            let _ = &_SR::zero;
+        }
+        let pwcol: Vec<u8> = (0..8).map(|j| (shadow_wit.pw[j] >> 1) & 1).collect::<Vec<u64>>() .iter().map(|&x| x as u8).collect();
+        eprintln!("WIT-PWBIT1 u0..8 = {pwcol:?}");
+        let lamcol: Vec<u8> = (0..8).map(|j| shadow_wit.seq0[j] as u8).collect();
+        eprintln!("WIT-SEQ0 u0..8 = {lamcol:?}");
     }
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,
