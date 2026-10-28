@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# stage2-base-rungs.sh — the rc15 BASE side of the stage-1 rungs, FOREGROUND
+# stage2-base-rungs.sh — the rc16 BASE side of the stage-2 rungs, FOREGROUND
 # (one gate request; detached runners get reaped when the gate service
 # exits, and per-invocation summary.csv rewrites lose rows — this prints
 # the four numbers straight to stdout and never detaches).
-# Rows: fibonacci-scale e22 + keccak-f1600-scale e21 at BASE 0740305.
+# Rows: fibonacci-scale e22 + keccak-f1600-scale e21 at BASE f9944305 (rc16).
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BASE_SHA="${STAGE2_BASE:-f9944305}"
-OUTROOT="${RAM9_OUT_ROOT:-/home/drew/.cache/beelink-gate/ram9-rungs}"
+OUTROOT="${STAGE2_OUT_ROOT:-/home/drew/.cache/beelink-gate/stage2-rungs-fg}"
 BW="$OUTROOT/base-worktree"
 W="$OUTROOT/base-fg"; mkdir -p "$W"
 SEED_HEX="c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222"
