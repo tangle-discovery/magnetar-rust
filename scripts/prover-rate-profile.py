@@ -63,7 +63,11 @@ def summarize(events, ticks, completed):
     result = []
     for row in rows:
         intervals = row.pop("intervals")
-        native = [e["native_wall_s"] for e in intervals]
+        # VS has its own static clock; the shift submarks use independent
+        # local Instants. Their top-level c3 marks already include all that
+        # work. Only the remaining labels share c3::tmark's interval clock.
+        native = [e["native_wall_s"] for e in intervals
+                  if not e["label"].startswith(("vs:", "shift:"))]
         samples = [s for e in intervals for s in e["samples"]]
         start = intervals[0]["cpu_start"]
         end = intervals[-1]["cpu_end"]
@@ -84,7 +88,7 @@ def summarize(events, ticks, completed):
             row["cpu_s_estimate"] / row["receipt_wall_s"]
             if row["cpu_s_estimate"] is not None and row["receipt_wall_s"] > 0 else None)
         result.append(row)
-    return dict(complete=completed, stages=result,
+    return dict(complete=completed, stages=result, attribution_version=2,
                 dangling_subintervals=[e["label"] for e in pending])
 
 
@@ -196,6 +200,8 @@ def record(args):
 def main():
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--replay", action="store_true",
+                   help="recompute attribution from preserved native events; does not run the CLI")
     a.add_argument("--bind", type=Path, action="append", default=[])
     a.add_argument("--proof", type=Path)
     a.add_argument("--public", type=Path)
@@ -205,6 +211,16 @@ def main():
     args = a.parse_args()
     if not math.isfinite(args.interval) or not 0.001 <= args.interval <= 1:
         a.error("--interval must be finite in [0.001,1] seconds")
+    if args.replay:
+        report_path = args.out / "report.json"
+        report = json.loads(report_path.read_text())
+        events = json.loads((args.out / "events.json").read_text())
+        identity = json.loads((args.out / "identity.json").read_text())
+        report.update(summarize(events, identity["clock_ticks"], report["complete"]))
+        report["replayed_events_sha256"] = sha(args.out / "events.json")
+        report_path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+        print("REPLAYED_ATTRIBUTION_VERSION_2")
+        return 0
     return record(args)
 
 
