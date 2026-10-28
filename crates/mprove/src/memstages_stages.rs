@@ -53,6 +53,25 @@ fn f256_to_k(x: F256) -> K {
     x.to_k().expect("ledger claims embed K canonically").0
 }
 
+/// Simple dims schedule for a 2^n K-element table (preprocess.rs shape).
+pub fn toy_commit_params(len: usize) -> LigeritoParams {
+    assert!(len.is_power_of_two() && len >= 64);
+    let mut dims: Vec<(u32, u32)> = Vec::new();
+    let mut cur = len.trailing_zeros();
+    while cur > 6 {
+        let nu = cur / 2;
+        let mu = cur - nu;
+        dims.push((mu, nu));
+        cur = mu;
+    }
+    if dims.is_empty() {
+        let nu = cur / 2;
+        let mu = cur - nu;
+        dims.push((mu, nu));
+    }
+    LigeritoParams::new(dims, 16)
+}
+
 fn put_k(b: &mut Vec<u8>, v: K) {
     b.extend_from_slice(&FK(v).canonical_bytes());
 }
@@ -2929,7 +2948,7 @@ pub fn owt_fold_out(out: &[u8], rho_k: &[K]) -> K {
     let mut acc: K = 0;
     for (wk, &w) in words.iter().enumerate() {
         if w != 0 && eqw[wk] != 0 {
-            acc = add(acc, mul(eqw[wk], w));
+            acc = add(acc, mul(eqw[wk], w as u128));
         }
     }
     acc
@@ -2949,7 +2968,7 @@ fn owt_eq_at(rho: &[K], idx: usize) -> K {
 pub fn owt_public_claim(out: &[u8], rho_k: &[K], h_star: u64) -> K {
     let mut v = owt_fold_out(out, rho_k);
     if let Some(wl) = owt_last_word(out.len()) {
-        v = add(v, mul(owt_eq_at(rho_k, wl), h_star));
+        v = add(v, mul(owt_eq_at(rho_k, wl), h_star as u128));
     }
     v
 }
