@@ -1050,8 +1050,8 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 let c_n = c.em(eb::CT, i);
                 b.prod(
                     "emit.swc",
-                    "(emit3·X_i)·c_i = CT[i] (the add's carry bit)",
-                    vec![emit3, x_i],
+                    "X_i·c_i = CT[i] (the carry chain; c_0 = CO, which vanishes off emit — UNGATED: the chain self-gates)",
+                    vec![x_i],
                     vec![c_i],
                     c_n,
                 );
