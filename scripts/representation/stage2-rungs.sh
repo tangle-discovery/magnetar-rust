@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # stage2-rungs.sh — the kkmem-class breadth rungs for REPRESENTATION
-# STAGE 1 (d=3 -> 9): fib e22 (the ruling's projection row: rc15 peak
-# 13.925 GiB -> [7.5, 9.5] GiB) and keccak-f1600 e21/padded-22 (the
-# honest fork shape: l stays log_t+13 there, so the win is the aux
-# generator tables only). BOTH SIDES paired on the same host: HEAD
-# (this worktree) and BASE 0740305 (rc15, isolated worktree). Proves run
+# STAGE 2 (the tape retirement): fib e22 and keccak-f1600 e21/padded-22
+# — the ruling's rows. The STAGE-2 PROJECTION: keccak-class STEPS
+# l = log_t+13 -> +12 (the stage-1 flat resolves), so its peak (which
+# sits in the open leg) should drop hard; fib stays +12, winning the
+# tape/scan generator tables + the tp:S2 transient. BOTH SIDES paired
+# on the same host: HEAD (this worktree) and BASE f9944305 (rc16). Proves run
 # DETACHED under setsid (survives gate requests); artifacts OUTSIDE the
 # worktrees. RSS is the headline column; wall disclosed per run.
 # Usage: stage2-rungs.sh launch|poll [wait-s]
@@ -12,7 +13,7 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MODE="${1:?launch|poll}"
 WAIT_S="${2:-9000}"
-BASE_SHA="${STAGE2_BASE:-0740305}"
+BASE_SHA="${STAGE2_BASE:-f9944305}"
 # PERSISTENT root (gate services run with ephemeral tmpfs /tmp — anything
 # under /tmp dies with the service; the breadth-e22 convention is the
 # shared /home/drew/.cache/beelink-gate tree, which detached runners and
