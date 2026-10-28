@@ -3861,12 +3861,12 @@ mod owt_tests {
 
     fn cols() -> ShadowCols {
         ShadowCols {
-            alu_log: 11,
-            lamw: marith::visa::alu_bits::LAMW,
-            sw: marith::visa::alu_bits::SW,
-            pw: marith::visa::alu_bits::PW,
-            ow: marith::visa::alu_bits::OW,
-            alu_code: 7777,
+            alu_log: 8,
+            lamw: marith::visa::emit_bits::LAMW,
+            sw: marith::visa::emit_bits::SW,
+            pw: marith::visa::emit_bits::PW,
+            ow: marith::visa::emit_bits::OW,
+            alu_code: marith::layout::SegId::Emit.code(),
         }
     }
 

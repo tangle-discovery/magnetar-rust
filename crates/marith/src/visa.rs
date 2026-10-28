@@ -471,20 +471,33 @@ mod tests {
             (INC, 32),
             (RETNE, 1),
             (INCG, 1),
-            (OH8A, 8),
             (OH8A_TREE, 16),
-            (CO, 1),
-            (LAMW, 20),
-            (SW, 17),
-            (CT, 17),
-            (AW, 64),
-            (OW, 64),
-            (PW, 64),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();
         for w in sorted.windows(2) {
             assert!(w[0].0 + w[0].1 <= w[1].0, "alu block overlap at {}", w[0].0);
+        }
+        assert_eq!(blocks.iter().map(|b| b.1).sum::<u32>(), WIDTH);
+    }
+
+    #[test]
+    fn emit_blocks_disjoint_and_tight() {
+        use super::emit_bits::*;
+        let blocks = [
+            (OH8A, 8),
+            (CO, 1),
+            (LAMW, 20),
+            (SW, 17),
+            (CT, 17),
+            (AW, 64),
+            (PW, 64),
+            (OW, 64),
+        ];
+        let mut sorted = blocks.to_vec();
+        sorted.sort();
+        for w in sorted.windows(2) {
+            assert!(w[0].0 + w[0].1 <= w[1].0, "emit block overlap at {}", w[0].0);
         }
         assert_eq!(blocks.iter().map(|b| b.1).sum::<u32>(), WIDTH);
     }

@@ -140,12 +140,12 @@ fn shadow_wit_of(tp: &TapeTrace) -> mprove::memstages_stages::ShadowWitness {
 
 fn shadow_cols_synth() -> mprove::memstages_stages::ShadowCols {
     mprove::memstages_stages::ShadowCols {
-        alu_log: 11,
-        lamw: marith::visa::alu_bits::LAMW,
-        sw: marith::visa::alu_bits::SW,
-        pw: marith::visa::alu_bits::PW,
-        ow: marith::visa::alu_bits::OW,
-        alu_code: marith::layout::SegId::Alu.code(),
+        alu_log: 8,
+        lamw: marith::visa::emit_bits::LAMW,
+        sw: marith::visa::emit_bits::SW,
+        pw: marith::visa::emit_bits::PW,
+        ow: marith::visa::emit_bits::OW,
+        alu_code: marith::layout::SegId::Emit.code(),
     }
 }
 

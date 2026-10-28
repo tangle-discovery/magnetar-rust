@@ -76,12 +76,12 @@ fn main() {
             let shadow_wit = mprove::memstages_stages::shadow_witness(&records, sys.log_t);
             let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
             let alu_alloc = mprove::memstages_stages::ShadowCols {
-                alu_log: 11,
-                lamw: marith::visa::alu_bits::LAMW,
-                sw: marith::visa::alu_bits::SW,
-                pw: marith::visa::alu_bits::PW,
-                ow: marith::visa::alu_bits::OW,
-                alu_code: marith::layout::SegId::Alu.code(),
+                alu_log: 8,
+                lamw: marith::visa::emit_bits::LAMW,
+                sw: marith::visa::emit_bits::SW,
+                pw: marith::visa::emit_bits::PW,
+                ow: marith::visa::emit_bits::OW,
+                alu_code: marith::layout::SegId::Emit.code(),
             };
             let _ = mprove::memstages_stages::owt_stage_prove(
                 &mut ts2,

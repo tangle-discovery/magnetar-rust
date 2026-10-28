@@ -25,7 +25,7 @@ use crate::cols::Cols;
 use crate::constraints::{ConstraintRegistry, S1_ID_BASE};
 use crate::layout::flags_bits;
 use crate::r1cs::{R1csRow, SparseR1cs, ZCols};
-use crate::visa::{alu_bits as ab, class, ecall_kind, jsubc, op, MachineConfig};
+use crate::visa::{alu_bits as ab, class, emit_bits as eb, ecall_kind, jsubc, op, MachineConfig};
 
 struct B1<'a> {
     reg: &'a mut ConstraintRegistry,
@@ -909,9 +909,9 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         for ap in 0..8u32 {
             let leaf = |bb: &B1, j: u32| -> Vec<u32> {
                 if (ap >> j) & 1 == 1 {
-                    vec![c.a(ab::LAMW, j)]
+                    vec![c.em(eb::LAMW, j)]
                 } else {
-                    vec![bb.one, c.a(ab::LAMW, j)]
+                    vec![bb.one, c.em(eb::LAMW, j)]
                 }
             };
             let (l0, l1) = (leaf(&b, 0), leaf(&b, 1));
@@ -925,7 +925,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 "OH8A[a'] = emit3·eq3(λ[0:3],a')",
                 vec![emit3],
                 vec![t1],
-                c.a(ab::OH8A, ap),
+                c.em(eb::OH8A, ap),
             );
         }
         // AW: the len-masked emission word (a0 = rs2v bytes [0,n), zero
@@ -940,13 +940,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                     "emit.aw",
                     "OHN_i·(rs2v_b ⊕ AW_b) = 0",
                     hi.clone(),
-                    vec![c.rs2v as u32 + col, c.a(ab::AW, col)],
+                    vec![c.rs2v as u32 + col, c.em(eb::AW, col)],
                 );
                 b.zeq(
                     "emit.awz",
                     "(1⊕OHN_i)·AW_b = 0",
                     nhi.clone(),
-                    vec![c.a(ab::AW, col)],
+                    vec![c.em(eb::AW, col)],
                 );
             }
         }
@@ -960,8 +960,8 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                         b.zeq(
                             "emit.pw",
                             "OH8A[a']·(PW_{a'+i,b} ⊕ AW_{i,b}) = 0",
-                            vec![c.a(ab::OH8A, ap)],
-                            vec![c.a(ab::PW, 8 * (ap + i) + bit), c.a(ab::AW, 8 * i + bit)],
+                            vec![c.em(eb::OH8A, ap)],
+                            vec![c.em(eb::PW, 8 * (ap + i) + bit), c.em(eb::AW, 8 * i + bit)],
                         );
                     }
                 }
@@ -970,10 +970,10 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                         b.zeq(
                             "emit.ow",
                             "OH8A[a']·(OW_{i,b} ⊕ AW_{8-a'+i,b}) = 0",
-                            vec![c.a(ab::OH8A, ap)],
+                            vec![c.em(eb::OH8A, ap)],
                             vec![
-                                c.a(ab::OW, 8 * i + bit),
-                                c.a(ab::AW, 8 * (8 - ap + i) + bit),
+                                c.em(eb::OW, 8 * i + bit),
+                                c.em(eb::AW, 8 * (8 - ap + i) + bit),
                             ],
                         );
                     }
@@ -984,8 +984,8 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                     b.zeq(
                         "emit.ow0",
                         "OH8A[0]·OW_b = 0 (a=0: no overflow)",
-                        vec![c.a(ab::OH8A, 0)],
-                        vec![c.a(ab::OW, bit)],
+                        vec![c.em(eb::OH8A, 0)],
+                        vec![c.em(eb::OW, bit)],
                     );
                 }
             }
@@ -993,7 +993,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         // CO: the crossing bit [a+n > 8], bound per a' by the length
         // compare [n ≥ 9−a'] = Σ_{k=9−a'..8} TAPEOH[k−1], and zero off emit.
         for ap in 0..8u32 {
-            let mut form = vec![c.a(ab::CO, 0)];
+            let mut form = vec![c.em(eb::CO, 0)];
             if ap >= 1 {
                 for slot in (8 - ap)..8u32 {
                     form.push(c.a(ab::TAPEOH, slot));
@@ -1002,7 +1002,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             b.zeq(
                 "emit.co",
                 "OH8A[a']·(CO ⊕ [n ≥ 9-a']) = 0",
-                vec![c.a(ab::OH8A, ap)],
+                vec![c.em(eb::OH8A, ap)],
                 form,
             );
         }
@@ -1010,14 +1010,14 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             "emit.co0",
             "(1⊕emit3)·CO = 0",
             vec![b.one, emit3],
-            vec![c.a(ab::CO, 0)],
+            vec![c.em(eb::CO, 0)],
         );
         // [rc19] the λW BIT-PINS: λW_i ∈ {0,1} — integral address bits
         // are the root of the shadow family's binding argument (the comps
         // decode the columns; fractional digits could otherwise mix words
         // across emissions).
         for i in 0..20u32 {
-            let lam_i = c.a(ab::LAMW, i);
+            let lam_i = c.em(eb::LAMW, i);
             b.prod(
                 "emit.lampin",
                 "λW_i² = λW_i (the λW bit-pin)",
@@ -1031,12 +1031,12 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         // 0 off emit. X_i = λW bit 3+i; c_0 = CO; s_i = X_i ⊕ c_i;
         // c_{i+1} = X_i·c_i (CT[i] = c_{i+1}; CT[16] unused — pinned 0).
         for i in 0..17u32 {
-            let x_i = c.a(ab::LAMW, 3 + i);
-            let s_i = c.a(ab::SW, i);
+            let x_i = c.em(eb::LAMW, 3 + i);
+            let s_i = c.em(eb::SW, i);
             let c_i = if i == 0 {
-                c.a(ab::CO, 0)
+                c.em(eb::CO, 0)
             } else {
-                c.a(ab::CT, i - 1)
+                c.em(eb::CT, i - 1)
             };
             let mut form = vec![s_i, x_i];
             form.push(c_i);
@@ -1047,7 +1047,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 form,
             );
             if i < 16 {
-                let c_n = c.a(ab::CT, i);
+                let c_n = c.em(eb::CT, i);
                 b.prod(
                     "emit.swc",
                     "(emit3·X_i)·c_i = CT[i] (the add's carry bit)",
@@ -1059,14 +1059,14 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                     "emit.swc0",
                     "(1⊕emit3)·CT_i = 0",
                     vec![b.one, emit3],
-                    vec![c.a(ab::CT, i)],
+                    vec![c.em(eb::CT, i)],
                 );
             } else {
                 b.zeq(
                     "emit.swc1",
                     "emit3·CT_16 = 0 (the final carry has no sum bit)",
                     vec![emit3],
-                    vec![c.a(ab::CT, 16)],
+                    vec![c.em(eb::CT, 16)],
                 );
             }
             b.zeq(
@@ -1075,7 +1075,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 vec![b.one, emit3],
                 vec![s_i],
             );
-            let sw_i = c.a(ab::SW, i);
+            let sw_i = c.em(eb::SW, i);
             b.prod(
                 "emit.swpin",
                 "SW_i² = SW_i (the SW bit-pin)",

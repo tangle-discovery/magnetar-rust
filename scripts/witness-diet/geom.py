@@ -70,6 +70,9 @@ SEGS_TAPE2 = [
     ("store_copy", lambda a: 128, False),
     ("lowbits", lambda a: 6, False),
     ("inc_state", lambda a: a + 33, True),
+    # [rc19 shadow window] the emit aux's pinned segment (the shadow
+    # output stage claims its columns): 255 used bits.
+    ("emit", lambda a: 255, True),
 ]
 VIRTUAL = {"pc", "fetch", "rs1v", "rs2v", "rdv", "ram_r", "ram_wa", "ram_wv",
            "shift_out", "state_in", "state_out"}
@@ -280,10 +283,11 @@ if __name__ == "__main__":
         # waste keep l = log_t+13 (the honest pow2-rounding fork)?
         ram_d = 9
     elif diet == "ram9-tape2":
-        # [rc19 shadow window] alu carries the emit aux: +271
-        # (OH8A 8 + tree 16 + CO 1 + LAMW 20 + SW 17 + CT 17 + AW 64 +
-        # OW 64 + PW 64); HW 64 + OHW 8 + WEX 9 died with the RAM window
-        alu = 2014
+        # [rc19 shadow window] the emit aux MOVED to the pinned Emit
+        # segment (255 bits, alloc 256): OH8A 8 + CO 1 + LAMW 20 + SW 17 +
+        # CT 17 + AW 64 + OW 64 + PW 64; the alu keeps only OH8A_TREE 16
+        # (HW 64 + OHW 8 + WEX 9 died with the RAM window)
+        alu = 1759
         # [representation stage 2 / M2, ruling review/repr-stage2-signoff.md]
         # Tape retirement ON TOP of the landed stage-1 geometry: the tape
         # segment (pinned, 128 alloc cols), the 13 tape aux comps (~640/row)

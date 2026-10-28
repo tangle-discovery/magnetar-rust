@@ -708,13 +708,14 @@ pub fn prove_c3_with_records(
         .find(|s| s.id == marith::layout::SegId::Alu)
         .cloned()
         .unwrap();
+    let _ = alu_spec;
     let shadow_cols = crate::memstages_stages::ShadowCols {
-        alu_log: alu_spec.alloc.trailing_zeros() as usize,
-        lamw: marith::visa::alu_bits::LAMW,
-        sw: marith::visa::alu_bits::SW,
-        pw: marith::visa::alu_bits::PW,
-        ow: marith::visa::alu_bits::OW,
-        alu_code: marith::layout::SegId::Alu.code(),
+        alu_log: 8, // the Emit segment's 256-col pinned subcube
+        lamw: marith::visa::emit_bits::LAMW,
+        sw: marith::visa::emit_bits::SW,
+        pw: marith::visa::emit_bits::PW,
+        ow: marith::visa::emit_bits::OW,
+        alu_code: marith::layout::SegId::Emit.code(),
     };
     let owt = crate::memstages_stages::owt_stage_prove(
         &mut ts,
@@ -1119,13 +1120,14 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .find(|s| s.id == marith::layout::SegId::Alu)
         .cloned()
         .unwrap();
+    let _ = alu_spec_v;
     let shadow_cols_v = crate::memstages_stages::ShadowCols {
-        alu_log: alu_spec_v.alloc.trailing_zeros() as usize,
-        lamw: marith::visa::alu_bits::LAMW,
-        sw: marith::visa::alu_bits::SW,
-        pw: marith::visa::alu_bits::PW,
-        ow: marith::visa::alu_bits::OW,
-        alu_code: marith::layout::SegId::Alu.code(),
+        alu_log: 8,
+        lamw: marith::visa::emit_bits::LAMW,
+        sw: marith::visa::emit_bits::SW,
+        pw: marith::visa::emit_bits::PW,
+        ow: marith::visa::emit_bits::OW,
+        alu_code: marith::layout::SegId::Emit.code(),
     };
     let owt_proof = crate::memstages_stages::owt_from_bytes(&p.owt_section)?;
     let owt_claims_v = crate::memstages_stages::owt_stage_verify(

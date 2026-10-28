@@ -19,7 +19,7 @@
 
 use crate::cols::Cols;
 use crate::layout::{flags_bits, Layout};
-use crate::visa::{alu_bits, class, jsubc, op};
+use crate::visa::{alu_bits, class, emit_bits, jsubc, op};
 use mvm::micro::StepRecord;
 
 /// Auxiliary witness vectors (produced for the memory arguments; not read by
@@ -796,7 +796,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // HW (the pending word) and WEX (the window-exclusion tree) DIED
         // with the RAM window: emissions append into the executor-side
         // SHADOW buffer (no RAM read/write, no pending, no exclusion).
-        put(&mut r, cols.a(alu_bits::LAMW, 0) as u64, rec.lam as u64, 20);
+        put(&mut r, cols.em(emit_bits::LAMW, 0) as u64, rec.lam as u64, 20);
         // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2) over the
         // λ low bits — UNGATED (the s1 tree rows are ungated; λ = 0 on
         // non-emit rows makes every lane's eq3 well-defined, root gated).
@@ -823,10 +823,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             let a0w = rs2v; // the emission value (the remapped rs2v = a0)
                             // OH8A one-hot of a
             for k in 0..8u32 {
-                r[cols.a(alu_bits::OH8A, k) as usize] = (k == ap) as u8;
+                r[cols.em(emit_bits::OH8A, k) as usize] = (k == ap) as u8;
             }
             // CO crossing
-            r[cols.a(alu_bits::CO, 0) as usize] = (ap as u32 + n > 8) as u8;
+            r[cols.em(emit_bits::CO, 0) as usize] = (ap as u32 + n > 8) as u8;
             // SW: the shadow overflow-target word = (λ>>3) + CO (the
             // seq-1 address witness; the crossing emission's overflow
             // bytes land at word (λ>>3)+1), with CT the add's carry
@@ -839,17 +839,17 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 for i in 0..17u32 {
                     let xi = (x >> i) & 1;
                     let si = xi ^ carry;
-                    r[cols.a(alu_bits::SW, i) as usize] = si as u8;
+                    r[cols.em(emit_bits::SW, i) as usize] = si as u8;
                     carry = xi & carry;
                     if i < 16 {
-                        r[cols.a(alu_bits::CT, i) as usize] = carry as u8;
+                        r[cols.em(emit_bits::CT, i) as usize] = carry as u8;
                     }
                 }
             }
             // AW: a0 bytes [0,n)
             for i in 0..8u32 {
                 for bit in 0..8u32 {
-                    r[cols.a(alu_bits::AW, 8 * i + bit) as usize] = if i < n {
+                    r[cols.em(emit_bits::AW, 8 * i + bit) as usize] = if i < n {
                         ((a0w >> (8 * i + bit)) & 1) as u8
                     } else {
                         0
@@ -860,8 +860,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for b in 0..8u32 {
                 let src_i = b as i64 - ap as i64;
                 for bit in 0..8u32 {
-                    r[cols.a(alu_bits::PW, 8 * b + bit) as usize] = if src_i >= 0 && src_i < 8 {
-                        r[cols.a(alu_bits::AW, 8 * (src_i as u32) + bit) as usize]
+                    r[cols.em(emit_bits::PW, 8 * b + bit) as usize] = if src_i >= 0 && src_i < 8 {
+                        r[cols.em(emit_bits::AW, 8 * (src_i as u32) + bit) as usize]
                     } else {
                         0
                     };
@@ -871,8 +871,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for i in 0..8u32 {
                 let src_i = 8 - ap + i;
                 for bit in 0..8u32 {
-                    r[cols.a(alu_bits::OW, 8 * i + bit) as usize] = if src_i < 8 {
-                        r[cols.a(alu_bits::AW, 8 * src_i + bit) as usize]
+                    r[cols.em(emit_bits::OW, 8 * i + bit) as usize] = if src_i < 8 {
+                        r[cols.em(emit_bits::AW, 8 * src_i + bit) as usize]
                     } else {
                         0
                     };
