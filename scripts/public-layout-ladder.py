@@ -96,11 +96,25 @@ def main():
         with stdout.open("wb") as so, stderr.open("wb") as se:
             p = subprocess.Popen(["taskset", "-c", ",".join(map(str, affinity)), *argv],
                                  cwd=cwd, env=env | (extra or {}), stdout=so, stderr=se)
-            _, status, ru = os.wait4(p.pid, 0)
+            peak_threads = 0
+            thread_affinity = {}
+            while True:
+                try:
+                    tids = list(Path(f"/proc/{p.pid}/task").iterdir())
+                    peak_threads = max(peak_threads, len(tids))
+                    if len(tids) > len(thread_affinity):
+                        thread_affinity = {t.name: sorted(os.sched_getaffinity(int(t.name))) for t in tids}
+                except (FileNotFoundError, ProcessLookupError):
+                    pass
+                waited, status, ru = os.wait4(p.pid, os.WNOHANG)
+                if waited:
+                    break
+                time.sleep(0.001)
             p.returncode = os.waitstatus_to_exitcode(status)
         r = {"argv": argv, "cwd": str(cwd), "rc": p.returncode,
              "wall_ms": (time.monotonic_ns()-start)/1e6,
              "cpu_ms": (ru.ru_utime+ru.ru_stime)*1000, "maxrss_KiB": ru.ru_maxrss,
+             "sampled_peak_threads": peak_threads, "sampled_thread_affinities": thread_affinity,
              "stdout_path": str(stdout), "stderr_path": str(stderr), "stderr": stderr.read_text(errors="replace")}
         records.append(r)
         write(out/"native.json", records)
@@ -160,7 +174,8 @@ def main():
         samples = [run(f"e{k}-timed-{i}", base, jail) for i in range(3)]
         row.update(reader(samples), honest=True, rejection={"byte_flip_positions": positions, "wrong_output": True, "cross_key": True},
                    status="MEASURED" if log_t == k else "TRACE_MISMATCH")
-        run(f"e{k}-profile", base, jail, {"MAGNETAR_PUBLIC_LAYOUT_PROFILE": "1"})
+        profile = run(f"e{k}-profile", base, jail, {"MAGNETAR_PUBLIC_LAYOUT_PROFILE": "1", "MAGNETAR_VERIFY_REPEAT": "4"})
+        assert profile["rc"] == 0 and profile["stderr"].count(" ms ACCEPT") == 4
         write(out/"summary.json", rows)
         print(json.dumps(row), flush=True)
     print("ladder complete; missing rungs remain UNKNOWN", flush=True)
