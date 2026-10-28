@@ -8,11 +8,13 @@ The exact manifest build `cargo build --release --offline --locked` passed on th
 
 The new `scripts/references/check_hash_guests.py --prove --out <directory>` passed five actual preprocess/prove/verify scenarios: a NIST CAVP SHA-256 256-bit-message response, the Keccak creators' full 200-byte zero-permutation answer, and three SHA-256 Merkle paths compared with platform hashlib anchored to that NIST response. The fixture names its original URLs, hashes and vector scope. The Keccak vector is an XKCP reference vector, not a NIST validation certificate. A deliberately false known-answer fixture is rejected. This is output-conformance evidence; outside claims review remains required.
 
-The new `scripts/references/probe_abi_regimes.py --out <directory>` passes its honest control and **fails three required contract cases** on the inherited engine:
+The new `scripts/references/probe_abi_regimes.py --out <directory>` passes its honest control and **fails four required contract cases** on the inherited engine:
 
 - `--cycles 1` emits and verifies a Fibonacci proof with 108 retired instructions; the current ABI requires a ceiling. The inherited implementation uses an adaptive budget.
 - A legal store/load at address zero executes and emits LE64(1), but the prover rejects it because cell zero is reserved for dummy accesses.
 - Distinct mutable data addresses `0x10000000` and `0x50000000` execute and emit LE64(1), LE64(2), but the prover rejects them because its memory argument aliases word addresses separated by 1 GiB.
+
+A fourth case is a verified wrong-output error: a legal guest loads its first instruction as data; the reference emits `b702010000000000`, but the prover emits zero and the separate verifier accepts. The inherited loader excludes PF_X images from initial data memory, contrary to the current ABI. Archived25b already contains fix `d9a96c2` for this and `a4bbf51` for cell zero; the memory worker is adapting them to current interfaces. Historical fixes are candidates until current checks pass.
 
 The RAM guards prevent dishonest aliasing but leave valid programs unsupported. These findings are now declared in gaps.json against the required claims they affect. Missing exact external-engine comparisons are also declared. Root reordered work: correctness and regime closure precede optimization mutations; exact baseline measurement and source/cost analysis continue concurrently.
 

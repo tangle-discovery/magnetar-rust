@@ -39,5 +39,13 @@
       "reference-second-zkvm"
     ],
     "evidence": "The inherited tree supplies own independent reference interpreters and workload models, but no reproduced actual revm/geth, official Spike/rv64 QEMU or second-zkVM proving comparison was located in the root source/evidence audit. These required exact external-engine regimes remain unsettled. Separate root-owned Runtime workers are executing reference work; their placement, partial comparisons and blockers are retained under references/. The in-tree own models and public correctness pass do not settle these claims."
+  },
+  {
+    "id": "instruction-image-data-initialization",
+    "claims": [
+      "rv64i-harvard",
+      "twist-ram"
+    ],
+    "evidence": "VERIFIED WRONG-OUTPUT SEMANTICS on inherited main9a945f6: legal instruction-image-data ELF loads its first instruction as data. Reference output is b702010000000000 (LE64(0x000102b7)), but prover emits output0000000000000000 and the separate key-only verifier ACCEPTS. Source elf.rs puts PF_X images only in ximgs, not dsegs/RAM0, contrary to the current Guest ABI initialization from PT_LOAD segment contents. scripts/references/probe_abi_regimes.py now records this as contract failure without losing the report. Prior archived25b fix d9a96c291365adedf1eca7478467c3378cfbf686 (later main6cbfd79) addresses this; memory worker owns current-source adaptation and retesting. No closure inferred from historical tests."
   }
 ]

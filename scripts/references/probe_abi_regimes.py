@@ -39,8 +39,11 @@ def main():
                        asm('ld', 'a0', 0, 't1'), *emit(), *halt)
     cases = [('control', ROOT/'guests/fibonacci.elf', 4096, True, '0000000000000000'),
              ('cycle-ceiling', ROOT/'guests/fibonacci.elf', 1, False, None)]
+    text_code = words(asm('lui', 't0', 0x10), asm('lwu', 'a0', 0, 't0'), *emit(), *halt)
     for name, code, expected in [('ram-cell-zero', zero_code, '0100000000000000'),
-                                 ('ram-address-alias', alias_code, '01000000000000000200000000000000')]:
+                                 ('ram-address-alias', alias_code, '01000000000000000200000000000000'),
+                                 ('instruction-image-data', text_code,
+                                  int.from_bytes(text_code[:4], 'little').to_bytes(8, 'little').hex())]:
         elf = out/(name+'.elf')
         write_elf(elf, [{'vaddr':0x10000, 'data':code, 'flags':5, 'align':1}], 0x10000)
         cases.append((name, elf, 64, True, expected))
@@ -66,18 +69,22 @@ def main():
                   '--proof', work/'proof.bin', '--public', work/'public.json'], 'prove')
         verified = None
         retired = None
+        output_agrees = None
+        proof_output = None
         if p.returncode == 0:
             retired = int.from_bytes((work/'proof.bin').read_bytes()[12:16], 'little')
             v = call([bins/'magnetar-verify', '--vk', work/'vk.bin', '--cycles', cycles,
                       '--proof', work/'proof.bin', '--public', work/'public.json'], 'verify')
             verified = v.returncode == 0
             public = json.loads((work/'public.json').read_text())
-            assert public['output'] == ref.stdout.strip(), name
-        passed = (p.returncode == 0 and verified) if should_prove else p.returncode != 0
+            proof_output = public['output']
+            output_agrees = proof_output == ref.stdout.strip()
+        passed = (p.returncode == 0 and verified and output_agrees) if should_prove else p.returncode != 0
         row = {'case':name, 'elf_sha256':hashlib.sha256(elf.read_bytes()).hexdigest(),
                'cycles_requested':cycles, 'retired_in_proof':retired,
                'reference_output':ref.stdout.strip(), 'expected_prove':should_prove,
                'prove_exit':p.returncode, 'verify_accepts':verified, 'contract_pass':passed,
+               'proof_output':proof_output, 'output_matches_reference':output_agrees,
                'prove_error':p.stderr.strip(), 'commands':commands}
         rows.append(row)
         print(f"ABI_REGIME {name} contract_pass={passed} prove_exit={p.returncode} retired={retired}", flush=True)
