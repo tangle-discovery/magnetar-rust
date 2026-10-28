@@ -801,6 +801,25 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // of λ[0:3]), OHW (window lanes), CO (crossing), AW (len-masked
         // a0), PW (placed at lanes), OW (overflow view), and the λ adder
         // carry chain — all bound by s1 emit.* rows.
+        // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2) over the
+        // λ low bits — UNGATED (the s1 tree rows are ungated; λ = 0 on
+        // non-emit rows makes every lane's eq3 well-defined, root gated).
+        {
+            let lam_bits = rec.lam as u64;
+            for k in 0..8u32 {
+                let lb = |j: u32| -> u8 {
+                    if ((k >> j) & 1) == 1 {
+                        ((lam_bits >> j) & 1) as u8
+                    } else {
+                        1 - ((lam_bits >> j) & 1) as u8
+                    }
+                };
+                let t0 = lb(0) & lb(1);
+                let t1 = t0 & lb(2);
+                r[cols.a(alu_bits::OH8A_TREE, k * 2) as usize] = t0;
+                r[cols.a(alu_bits::OH8A_TREE, k * 2 + 1) as usize] = t1;
+            }
+        }
         if emit3 != 0 {
             let lam_in = rec.lam as u64;
             let ap = (lam_in & 7) as u32; // a
@@ -809,21 +828,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             // OH8A one-hot of a
             for k in 0..8u32 {
                 r[cols.a(alu_bits::OH8A, k) as usize] = (k == ap) as u8;
-            }
-            // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2)
-            for k in 0..8u32 {
-                let l = |j: u32| ((k >> j) & 1) == 1;
-                let lb = |j: u32| -> u8 {
-                    if l(j) {
-                        ((lam_in >> j) & 1) as u8
-                    } else {
-                        1 - ((lam_in >> j) & 1) as u8
-                    }
-                };
-                let t0 = lb(0) & lb(1);
-                let t1 = t0 & lb(2);
-                r[cols.a(alu_bits::OH8A_TREE, k * 2) as usize] = t0;
-                r[cols.a(alu_bits::OH8A_TREE, k * 2 + 1) as usize] = t1;
             }
             // OHW window [a, min(a+n,8))
             for b in 0..8u32 {
