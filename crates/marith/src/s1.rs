@@ -1015,13 +1015,12 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             }
         }
         // CO: the crossing bit [a+n > 8], bound per a' by the length
-        // compare [n ≥ 9-a'] = Σ_{k≥9-a'} TAPEOH[k-1], and zero off emit.
+        // compare [n ≥ 9−a'] = Σ_{k=9−a'..8} TAPEOH[k−1], and zero off emit.
         for ap in 0..8u32 {
-            let t = 9usize.saturating_sub(ap as usize);
             let mut form = vec![c.a(ab::CO, 0)];
-            if t <= 7 {
-                for k in t..8u32 {
-                    form.push(c.a(ab::TAPEOH, k as u32));
+            if ap >= 1 {
+                for slot in (8 - ap)..8u32 {
+                    form.push(c.a(ab::TAPEOH, slot));
                 }
             }
             b.zeq(
