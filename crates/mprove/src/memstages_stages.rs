@@ -3671,9 +3671,11 @@ mod owt_tests {
                 "bit flip {i} must reject"
             );
         }
-        // empty output: no H-term, all-zero window.
+        // empty output: no H-term, all-zero window (zero increments).
+        let zero_addrs = vec![0usize; addrs.len()];
+        let zero_incs = vec![0u64; incs.len()];
         let mut ts = fake_tr(9);
-        let o0 = owt_stage_prove(&mut ts, &addrs, &incs, &[], n as u32, 0);
+        let o0 = owt_stage_prove(&mut ts, &zero_addrs, &zero_incs, &[], n as u32, 0);
         let mut tv = fake_tr(9);
         assert!(owt_stage_verify(&mut tv, &[], n as u32, &o0.proof).is_ok());
     }
