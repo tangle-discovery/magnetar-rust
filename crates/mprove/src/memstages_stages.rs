@@ -3303,8 +3303,8 @@ pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
 mod owt_tests {
     use super::*;
 
-    fn fake_tr(seed: u64) -> Transcript {
-        Transcript::new(&seed.to_le_bytes())
+    fn fake_tr(_seed: u64) -> Transcript {
+        Transcript::new("owt-test")
     }
 
     /// Round-trip + exactness + the full tamper matrix (page 05's P2 pin).
@@ -3384,7 +3384,7 @@ mod owt_tests {
         }
         // empty output: no H-term, all-zero window.
         let mut ts = fake_tr(9);
-        let o0 = owt_stage_prove(&mut ts, &addrs, &[], n as u32, 0);
+        let o0 = owt_stage_prove(&mut ts, &addrs, &incs, &[], n as u32, 0);
         let mut tv = fake_tr(9);
         assert!(owt_stage_verify(&mut tv, &[], n as u32, &o0.proof).is_ok());
     }
