@@ -876,48 +876,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                     };
                 }
             }
-            // NY + the λ carry chain
-            for i in 0..4u32 {
-                r[cols.a(alu_bits::NY, i) as usize] = ((a1 >> i) & 1) as u8;
-            }
-            r[cols.a(alu_bits::LCARRY, 0) as usize] = 0;
-            let lam_out = rec.lam_out as u64;
-            for i in 0..20u32 {
-                let carry_in = ((r[cols.a(alu_bits::LCARRY, i) as usize] as u64) & 1) == 1
-                    || (i == 0 && false);
-                let _ = carry_in;
-                let x = (lam_in >> i) & 1;
-                let y = if i < 4 { (a1 >> i) & 1 } else { 0 };
-                let c = (lam_out >> i) & 1;
-                let sum_xy = x ^ y;
-                if i < 4 {
-                    let lca = sum_xy & ((lam_out >> i) & 1 ^ 0) & 0; // computed below
-                    let _ = lca;
-                    // recompute properly: carry_out = maj(x,y,c_in)
-                    let c_in = if i == 0 {
-                        0u64
-                    } else {
-                        ((r[cols.a(alu_bits::LCARRY, i) as usize] as u64) & 1)
-                    };
-                    let ca = sum_xy & c_in;
-                    let cb = x & y;
-                    let carry_out = ca ^ cb;
-                    r[cols.a(alu_bits::LCA, i) as usize] = ca as u8;
-                    r[cols.a(alu_bits::LCB, i) as usize] = cb as u8;
-                    if i + 1 <= 20 {
-                        r[cols.a(alu_bits::LCARRY, i + 1) as usize] = carry_out as u8;
-                    }
-                    let expect = x ^ y ^ c_in;
-                    debug_assert_eq!(c, expect, "emit λ adder bit {i}");
-                } else {
-                    let c_in = ((r[cols.a(alu_bits::LCARRY, i) as usize] as u64) & 1);
-                    let carry_out = x & c_in;
-                    if i + 1 <= 20 {
-                        r[cols.a(alu_bits::LCARRY, i + 1) as usize] = carry_out as u8;
-                    }
-                    debug_assert_eq!(c, x ^ c_in, "emit λ carry bit {i}");
-                }
-            }
         }
 
         debug_assert_eq!(rdv_seg, if weff != 0 { out } else { 0 });
