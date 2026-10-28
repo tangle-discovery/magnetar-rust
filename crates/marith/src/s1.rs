@@ -1021,7 +1021,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             let mut form = vec![c.a(ab::CO)];
             if t <= 7 {
                 for k in t..8u32 {
-                    form.push(c.a(ab::TAPEOH, k));
+                    form.push(c.a(ab::TAPEOH, k as u32));
                 }
             }
             b.zeq(
@@ -1035,20 +1035,20 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             "emit.co0",
             "(1⊕emit3)·CO = 0",
             vec![b.one, emit3],
-            vec![c.a(ab::CO)],
+            vec![c.a(ab::CO, 0)],
         );
         // the pending update: H' = CO ? OW : (emit3 ? 0 : H).
         for bit in 0..64u32 {
             b.zeq(
                 "emit.holdx",
                 "CO·(H'_b ⊕ OW_b) = 0 (crossing: flush-view becomes pending)",
-                vec![c.a(ab::CO)],
+                vec![c.a(ab::CO, 0)],
                 vec![c.st_out_hold(bit), c.a(ab::OW, bit)],
             );
             b.zeq(
                 "emit.hold0",
                 "(emit3⊕CO)·H'_b = 0 (emit without crossing: pending clears)",
-                vec![emit3, c.a(ab::CO)],
+                vec![emit3, c.a(ab::CO, 0)],
                 vec![c.st_out_hold(bit)],
             );
             b.zeq(

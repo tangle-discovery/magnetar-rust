@@ -808,7 +808,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             let a0w = rec.rs2v; // the emission value (ports remapped)
             // OH8A one-hot of a
             for k in 0..8u32 {
-                r[cols.a(ab::OH8A, k) as usize] = (k == ap) as u8;
+                r[cols.a(alu_bits::OH8A, k) as usize] = (k == ap) as u8;
             }
             // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2)
             for k in 0..8u32 {
@@ -822,20 +822,20 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 };
                 let t0 = lb(0) & lb(1);
                 let t1 = t0 & lb(2);
-                r[cols.a(ab::OH8A_TREE, k * 2) as usize] = t0;
-                r[cols.a(ab::OH8A_TREE, k * 2 + 1) as usize] = t1;
+                r[cols.a(alu_bits::OH8A_TREE, k * 2) as usize] = t0;
+                r[cols.a(alu_bits::OH8A_TREE, k * 2 + 1) as usize] = t1;
             }
             // OHW window [a, min(a+n,8))
             for b in 0..8u32 {
-                r[cols.a(ab::OHW, b) as usize] =
+                r[cols.a(alu_bits::OHW, b) as usize] =
                     (b >= ap && (b - ap) < n && b < 8) as u8;
             }
             // CO crossing
-            r[cols.a(ab::CO, 0) as usize] = (ap as u32 + n > 8) as u8;
+            r[cols.a(alu_bits::CO, 0) as usize] = (ap as u32 + n > 8) as u8;
             // AW: a0 bytes [0,n)
             for i in 0..8u32 {
                 for bit in 0..8u32 {
-                    r[cols.a(ab::AW, 8 * i + bit) as usize] = if i < n {
+                    r[cols.a(alu_bits::AW, 8 * i + bit) as usize] = if i < n {
                         ((a0w >> (8 * i + bit)) & 1) as u8
                     } else {
                         0
@@ -846,8 +846,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for b in 0..8u32 {
                 let src_i = b as i64 - ap as i64;
                 for bit in 0..8u32 {
-                    r[cols.a(ab::PW, 8 * b + bit) as usize] = if src_i >= 0 && src_i < 8 {
-                        r[cols.a(ab::AW, 8 * (src_i as u32) + bit) as usize]
+                    r[cols.a(alu_bits::PW, 8 * b + bit) as usize] = if src_i >= 0 && src_i < 8 {
+                        r[cols.a(alu_bits::AW, 8 * (src_i as u32) + bit) as usize]
                     } else {
                         0
                     };
@@ -857,8 +857,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for i in 0..8u32 {
                 let src_i = 8 - ap + i;
                 for bit in 0..8u32 {
-                    r[cols.a(ab::OW, 8 * i + bit) as usize] = if src_i < 8 {
-                        r[cols.a(ab::AW, 8 * src_i + bit) as usize]
+                    r[cols.a(alu_bits::OW, 8 * i + bit) as usize] = if src_i < 8 {
+                        r[cols.a(alu_bits::AW, 8 * src_i + bit) as usize]
                     } else {
                         0
                     };
@@ -866,12 +866,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             }
             // NY + the λ carry chain
             for i in 0..4u32 {
-                r[cols.a(ab::NY, i) as usize] = ((a1 >> i) & 1) as u8;
+                r[cols.a(alu_bits::NY, i) as usize] = ((a1 >> i) & 1) as u8;
             }
-            r[cols.a(ab::LCARRY, 0) as usize] = 0;
+            r[cols.a(alu_bits::LCARRY, 0) as usize] = 0;
             let lam_out = rec.lam_out as u64;
             for i in 0..20u32 {
-                let carry_in = ((r[cols.a(ab::LCARRY, i) as usize] as u64) & 1) == 1
+                let carry_in = ((r[cols.a(alu_bits::LCARRY, i) as usize] as u64) & 1) == 1
                     || (i == 0 && false);
                 let _ = carry_in;
                 let x = (lam_in >> i) & 1;
@@ -885,23 +885,23 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                     let c_in = if i == 0 {
                         0u64
                     } else {
-                        ((r[cols.a(ab::LCARRY, i) as usize] as u64) & 1)
+                        ((r[cols.a(alu_bits::LCARRY, i) as usize] as u64) & 1)
                     };
                     let ca = sum_xy & c_in;
                     let cb = x & y;
                     let carry_out = ca ^ cb;
-                    r[cols.a(ab::LCA, i) as usize] = ca as u8;
-                    r[cols.a(ab::LCB, i) as usize] = cb as u8;
+                    r[cols.a(alu_bits::LCA, i) as usize] = ca as u8;
+                    r[cols.a(alu_bits::LCB, i) as usize] = cb as u8;
                     if i + 1 <= 20 {
-                        r[cols.a(ab::LCARRY, i + 1) as usize] = carry_out as u8;
+                        r[cols.a(alu_bits::LCARRY, i + 1) as usize] = carry_out as u8;
                     }
                     let expect = x ^ y ^ c_in;
                     debug_assert_eq!(c, expect, "emit λ adder bit {i}");
                 } else {
-                    let c_in = ((r[cols.a(ab::LCARRY, i) as usize] as u64) & 1);
+                    let c_in = ((r[cols.a(alu_bits::LCARRY, i) as usize] as u64) & 1);
                     let carry_out = x & c_in;
                     if i + 1 <= 20 {
-                        r[cols.a(ab::LCARRY, i + 1) as usize] = carry_out as u8;
+                        r[cols.a(alu_bits::LCARRY, i + 1) as usize] = carry_out as u8;
                     }
                     debug_assert_eq!(c, x ^ c_in, "emit λ carry bit {i}");
                 }
