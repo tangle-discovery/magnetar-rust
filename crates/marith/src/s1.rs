@@ -934,9 +934,9 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         for ap in 0..8u32 {
             let leaf = |bb: &B1, j: u32| -> Vec<u32> {
                 if (ap >> j) & 1 == 1 {
-                    vec![c.st_in_lam(j)]
+                    vec![c.a(ab::LAMW, j)]
                 } else {
-                    vec![bb.one, c.st_in_lam(j)]
+                    vec![bb.one, c.a(ab::LAMW, j)]
                 }
             };
             let (l0, l1) = (leaf(&b, 0), leaf(&b, 1));
@@ -1064,87 +1064,6 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             vec![b.one, emit3],
             vec![c.a(ab::CO, 0)],
         );
-        // the pending update: H' = CO ? OW : (emit3 ? 0 : H).
-        for bit in 0..64u32 {
-            b.zeq(
-                "emit.holdx",
-                "CO·(H'_b ⊕ OW_b) = 0 (crossing: flush-view becomes pending)",
-                vec![c.a(ab::CO, 0)],
-                vec![c.st_out_hold(bit), c.a(ab::OW, bit)],
-            );
-            b.zeq(
-                "emit.hold0",
-                "(emit3⊕CO)·H'_b = 0 (emit without crossing: pending clears)",
-                vec![emit3, c.a(ab::CO, 0)],
-                vec![c.st_out_hold(bit)],
-            );
-            b.zeq(
-                "emit.holdc",
-                "(1⊕emit3)·(H'_b ⊕ H_b) = 0 (non-emit: pending carries)",
-                vec![b.one, emit3],
-                vec![c.st_out_hold(bit), c.st_in_hold(bit)],
-            );
-        }
-        // λ += n adder: NY_i = emit3·EC_A1_i (i<4), the maj carry chain,
-        // and state_out.λ_i = λ_i ⊕ NY_i ⊕ LCARRY_i.
-        for i in 0..4u32 {
-            b.prod(
-                "emit.ny",
-                "NY_i = emit3·EC_A1_i",
-                vec![emit3],
-                vec![c.a(ab::EC_A1, i)],
-                c.a(ab::NY, i),
-            );
-        }
-        b.lin(
-            "emit.lc0",
-            "LCARRY[0] = 0",
-            vec![c.a(ab::LCARRY, 0)],
-            vec![],
-        );
-        for i in 0..4u32 {
-            b.prod(
-                "emit.lca",
-                "LCA_i = (λ_i ⊕ NY_i)·LCARRY_i",
-                vec![c.st_in_lam(i), c.a(ab::NY, i)],
-                vec![c.a(ab::LCARRY, i)],
-                c.a(ab::LCA, i),
-            );
-            b.prod(
-                "emit.lcb",
-                "LCB_i = λ_i·NY_i",
-                vec![c.st_in_lam(i)],
-                vec![c.a(ab::NY, i)],
-                c.a(ab::LCB, i),
-            );
-            b.lin(
-                "emit.lc",
-                "LCARRY[i+1] = LCA_i ⊕ LCB_i",
-                vec![c.a(ab::LCARRY, i + 1), c.a(ab::LCA, i), c.a(ab::LCB, i)],
-                vec![],
-            );
-        }
-        for i in 4..20u32 {
-            b.prod(
-                "emit.lc",
-                "LCARRY[i+1] = λ_i·LCARRY_i (NY=0 above bit 3)",
-                vec![c.st_in_lam(i)],
-                vec![c.a(ab::LCARRY, i)],
-                c.a(ab::LCARRY, i + 1),
-            );
-        }
-        for i in 0..20u32 {
-            let mut form = vec![c.st_out_lam(i), c.st_in_lam(i), c.a(ab::LCARRY, i)];
-            if i < 4 {
-                form.push(c.a(ab::NY, i));
-            }
-            b.lin(
-                "emit.lam",
-                "state_out.λ_i = λ_i ⊕ NY_i ⊕ LCARRY_i",
-                form,
-                vec![],
-            );
-        }
         // the src mix: src_b = old_b ⊕ H_b below a; PW_b on the window;
         // old_b above. selA_b = [b < a] = Σ_{a'>b} OH8A[a'].
         for lane in 0..8u32 {
@@ -1168,7 +1087,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                     vec![
                         c.store_src(col),
                         c.store_old(col),
-                        c.st_in_hold(col),
+                        c.a(ab::HW, col),
                     ],
                 );
                 b.zeq(
@@ -1202,9 +1121,9 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         for i in 3..20u32 {
             b.zeq(
                 "emit.wa",
-                "emit3·(ram_wa_i ⊕ λ_i) = 0",
+                "emit3·(ram_wa_i ⊕ λW_i) = 0",
                 vec![emit3],
-                vec![c.ram_wa as u32 + i, c.st_in_lam(i)],
+                vec![c.ram_wa as u32 + i, c.a(ab::LAMW, i)],
             );
         }
         for i in 20..29u32 {
@@ -1373,12 +1292,8 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             c.st_in_pc(k)
         } else if k == a_rom {
             c.st_in_halted()
-        } else if k < a_rom + 33 {
-            c.st_in_retired(k - a_rom - 1)
-        } else if k < a_rom + 53 {
-            c.st_in_lam(k - a_rom - 33)
         } else {
-            c.st_in_hold(k - a_rom - 53)
+            c.st_in_retired(k - a_rom - 1)
         }
     };
     let st_out_bit = |k: u32| {
@@ -1386,15 +1301,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             c.st_out_pc(k)
         } else if k == a_rom {
             c.st_out_halted()
-        } else if k < a_rom + 33 {
-            c.st_out_retired(k - a_rom - 1)
-        } else if k < a_rom + 53 {
-            c.st_out_lam(k - a_rom - 33)
         } else {
-            c.st_out_hold(k - a_rom - 53)
+            c.st_out_retired(k - a_rom - 1)
         }
     };
-    for k in 0..(a_rom + 117) {
+    for k in 0..(a_rom + 33) {
         b.lin(
             "state.inc",
             "inc.state_k = state_in_k ⊕ state_out_k",

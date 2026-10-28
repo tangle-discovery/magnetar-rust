@@ -2,7 +2,7 @@
 //! index in a W row, derived from the Layout + visa offsets. Shared by the
 //! trace builder (writes), s1/s2 builders (reference), and the gate.
 
-use crate::layout::{flags_bits, state_extra_bits, Layout, SegId};
+use crate::layout::{flags_bits, Layout, SegId};
 use crate::visa::{alu_bits, FetchOfs};
 
 #[derive(Clone, Debug)]
@@ -174,18 +174,5 @@ impl Cols {
     }
     pub fn width_mode(&self, i: u32) -> u32 {
         self.lowbits as u32 + 3 + i
-    }
-    // [repr stage 2] state extra sub-word: λ (20) | H (64) at a_rom+33.
-    pub fn st_in_lam(&self, i: u32) -> u32 {
-        self.state_in + self.a_rom + 33 + state_extra_bits::LAM + i
-    }
-    pub fn st_out_lam(&self, i: u32) -> u32 {
-        self.state_out + self.a_rom + 33 + state_extra_bits::LAM + i
-    }
-    pub fn st_in_hold(&self, i: u32) -> u32 {
-        self.state_in + self.a_rom + 33 + state_extra_bits::HOLD + i
-    }
-    pub fn st_out_hold(&self, i: u32) -> u32 {
-        self.state_out + self.a_rom + 33 + state_extra_bits::HOLD + i
     }
 }

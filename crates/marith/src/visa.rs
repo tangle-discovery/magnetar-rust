@@ -287,27 +287,27 @@ pub mod alu_bits {
     pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
     pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
     pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    // [repr stage 2] the emit-store aux: OH8A is the emit-gated one-hot of
-    // a = state_in.λ[0:3] (tree in OH8A_TREE); OHW is the store-window lane
-    // indicator [a ≤ b < min(a+n,8)]; AW is the len-masked emission word
-    // (a0's bytes [0,n), zero above — bound from rs2v by OHN masks, the
-    // retired tape.byte/zero pattern retargeted); OW is the overflow view
-    // (a0's bytes [8-a, n) at lanes [0, m)); CO is the crossing bit
-    // [a+n > 8]; LCARRY/CA/CB are the λ += n carry chain; WD2 decodes the
-    // ROM width mode's third bit for the 3-bit lowbits width field.
+    // [repr stage 2] the emit-store aux. The running output length λW and
+    // the pending word HW are PLAIN PER-ROW WITNESS (no state channel, no
+    // cross-row chain): the OWT's random-point fold of the output window
+    // against out' is position-exact, so misplacement, duplication AND
+    // permutation of emission bytes all break it — the λ chain and the H
+    // chain are subsumed (the retired scan link's duty included). OH8A is
+    // the emit-gated one-hot of a = λW[0:3] (tree in OH8A_TREE); OHW is
+    // the store-window lane indicator; AW is the len-masked emission word
+    // (the retired tape.byte/zero pattern retargeted); PW/OW its lane and
+    // overflow views; CO the crossing bit; WEX the window-exclusion tree.
     pub const OH8A: u32 = 1743; // 8
     pub const OH8A_TREE: u32 = 1751; // 16 (2 eq-tree bits per lane)
     pub const OHW: u32 = 1767; // 8
     pub const CO: u32 = 1775; // 1
-    pub const LCARRY: u32 = 1776; // 21 (carry INTO λ bit i)
-    pub const LCA: u32 = 1797; // 4 (maj temps bits 0..3)
-    pub const LCB: u32 = 1801; // 4
-    pub const NY: u32 = 1805; // 4 (emit3·EC_A1_i, i<4 — n ≤ 8)
-    pub const AW: u32 = 1809; // 64 (len-masked emission word)
-    pub const OW: u32 = 1873; // 64 (overflow view)
-    pub const PW: u32 = 1937; // 64 (placed emission word at lanes)
-    pub const WEX: u32 = 2001; // 9 (the output-window exclusion tree)
-    pub const WIDTH: u32 = 2010;
+    pub const LAMW: u32 = 1776; // 20 (the running output length λ, row-local)
+    pub const HW: u32 = 1796; // 64 (the pending overflow word, row-local)
+    pub const AW: u32 = 1860; // 64 (len-masked emission word)
+    pub const OW: u32 = 1924; // 64 (overflow view)
+    pub const PW: u32 = 1988; // 64 (placed emission word at lanes)
+    pub const WEX: u32 = 2052; // 9 (the output-window exclusion tree)
+    pub const WIDTH: u32 = 2061;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -469,10 +469,8 @@ mod tests {
             (OH8A_TREE, 16),
             (OHW, 8),
             (CO, 1),
-            (LCARRY, 21),
-            (LCA, 4),
-            (LCB, 4),
-            (NY, 4),
+            (LAMW, 20),
+            (HW, 64),
             (AW, 64),
             (OW, 64),
             (PW, 64),

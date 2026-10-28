@@ -254,14 +254,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 Some(next) => (next.micro_pc as u64, next.halted as u64),
                 None => (rec.micro_pc as u64, 1u64),
             };
-            // [repr stage 2] the extra sub-word (λ_out | H_out) rides the
-            // state channel; the telescope binds λ_final = |out| publicly
-            // and the OWT validates the final pending word H.
-            ((pc_o & ((1u64 << a) - 1))
-                | (hal_o << a)
-                | ((rec.retired as u64) << (a + 1)))
-                | ((rec.lam_out as u64) << (a + 33))
-                | (rec.hold_out << (a + 53))
+            (pc_o & ((1u64 << a) - 1)) | (hal_o << a) | ((rec.retired as u64) << (a + 1))
         })
         .collect();
     let mut aux = AuxVectors::new(t);
@@ -801,6 +794,11 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // of λ[0:3]), OHW (window lanes), CO (crossing), AW (len-masked
         // a0), PW (placed at lanes), OW (overflow view), and the λ adder
         // carry chain — all bound by s1 emit.* rows.
+        // [repr stage 2] λW (the running output length) and HW (the pending
+        // word) are row-local witness — the OWT's position-exact window fold
+        // is the binding (misplaced/duplicated/permuted bytes all break it).
+        put(&mut r, cols.a(alu_bits::LAMW, 0) as u64, rec.lam as u64, 20);
+        put(&mut r, cols.a(alu_bits::HW, 0) as u64, rec.hold, 64);
         // WEX: the output-window exclusion tree over the row's ram_wa bits
         // (bit 29 ∧ bits 20..28 zero) — filled on EVERY row (ungated rows).
         {
@@ -928,36 +926,13 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // st_in.retired is the PRE-cycle counter (== flags.retired), so the
         // increment chain retired_{j+1} = retired_j + retire_j holds on the
         // segments; `retired` (line above) is exactly the pre value.
-        let st_in = ((rec.micro_pc as u64 & ((1u64 << a) - 1))
+        let st_in = (rec.micro_pc as u64 & ((1u64 << a) - 1))
             | ((rec.halted as u64) << a)
-            | (retired << (a + 1)))
-            | ((rec.lam as u64) << (a + 33))
-            | (rec.hold << (a + 53));
+            | (retired << (a + 1));
         let st_out = state_out_word[cycle];
-        put(&mut r, cols.state_in as u64, st_in & ((1u64 << (a + 33)) - 1), a + 33);
-        put(&mut r, cols.state_out as u64, st_out & ((1u64 << (a + 33)) - 1), a + 33);
-        put(
-            &mut r,
-            cols.inc_state as u64,
-            (st_in ^ st_out) & ((1u64 << (a + 33)) - 1),
-            a + 33,
-        );
-        // [repr stage 2] the extra sub-word lives past 64 packed bits:
-        // fill λ/H bits explicitly (state_in/out AND inc_state's extra bits).
-        for i in 0..20u32 {
-            let li = ((rec.lam >> i) & 1) as u8;
-            let lo = ((rec.lam_out >> i) & 1) as u8;
-            r[cols.st_in_lam(i) as usize] = li;
-            r[cols.st_out_lam(i) as usize] = lo;
-            r[cols.st_inc(cols.a_rom + 33 + i) as usize] = li ^ lo;
-        }
-        for i in 0..64u32 {
-            let hi = ((rec.hold >> i) & 1) as u8;
-            let ho = ((rec.hold_out >> i) & 1) as u8;
-            r[cols.st_in_hold(i) as usize] = hi;
-            r[cols.st_out_hold(i) as usize] = ho;
-            r[cols.st_inc(cols.a_rom + 33 + 20 + i) as usize] = hi ^ ho;
-        }
+        put(&mut r, cols.state_in as u64, st_in, a + 33);
+        put(&mut r, cols.state_out as u64, st_out, a + 33);
+        put(&mut r, cols.inc_state as u64, st_in ^ st_out, a + 33);
 
         w.pack_row(cycle, &r);
 
