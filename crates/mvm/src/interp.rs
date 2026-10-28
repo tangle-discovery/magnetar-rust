@@ -11,10 +11,10 @@
 //!   wraps; conforming programs never rely on it).
 //! - Stores fault with `StoreToImem` if ANY byte of `[addr, addr+width)`
 //!   intersects a PF_X range. Check order: alignment first, then IMEM.
-//! - Harvard memory: loads read the data image (dsegs) with zero fill for
-//!   every byte below 2^32, INCLUDING at X-range addresses — data reads
-//!   never see IMEM bytes. Stores outside loaded dsegs write into a sparse
-//!   zero-initialized shadow (the whole space is RAM, "zero-init").
+//! - Harvard memory: instruction fetch uses the immutable executable image.
+//!   The separate data image (dsegs) starts from every PT_LOAD, including
+//!   executable segment bytes, with zero fill elsewhere below 2^32. Stores
+//!   into X ranges fault; stores outside loaded dsegs use a sparse shadow.
 //! - W-suffix ops compute in u32 and SIGN-extend to 64. SRA/SLTI/BLT signed.
 //!   Register-form shifts use `shamt & 63` (W-forms `& 31`).
 //! - `JALR` target = `(rs1 + imm) & !1` (64-bit). AUIPC is the FULL 64-bit
@@ -140,7 +140,7 @@ impl Machine {
         &self.x
     }
 
-    /// Read one data byte (dseg, else hole, else 0). Never IMEM.
+    /// Read one data byte (initial PT_LOAD image, sparse overlay, else 0).
     #[inline]
     fn byte(&self, addr: u32) -> u8 {
         for &(base, ref bytes) in &self.dmem {

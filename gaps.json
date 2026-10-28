@@ -16,20 +16,12 @@
     "evidence": "UPDATED 2026-10-27 at rc12: THE 2^22 RUNG IS GREEN IN-BAND (the previously-open item): fibonacci-scale 2^22 true-trace 1,113.3 s / 13.925 GiB / 1,025,124 B / 50 ms verify (gate 1793093178) \u2014 was three in-band timeouts at rc5-class code; keccak-f1600 2^21 12.930 GiB (the 16 GiB class bar crossed with 3.1 GiB margin, gate 1793092385); fib 2^21 1,055.6 s / 13.77 GiB; stream-copy 2^21 1,289.2 s / 13.78 GiB. The memory program is complete through DIET#19 (all byte-identical; batteries green). What this gap still names is now only the ANCHOR-PROVISIONALITY of the Table-2/3/8 claims: the reference machine is undecided (commission: 'a number measured on a reference machine is provisional until Drew names that machine'), and our rates at the largest green rungs (1,046-2,082 cyc/s) remain 3,600-6,900x below the paper's anchors with the structural program on record (content-parity complete at 6,944 bits/row-equiv; kernel-parity K5 landed at rc11; round-count slimming unowned). Honest model finding (recorded, ledger-handed-off): the paper's ~6 GiB RSS at 2^22 is NOT reachable in the current representation (packed table g ~4.29 GiB at 2^21-row-equiv + digest tree ~2 GiB + one 12n scratch floor the open leg near 11-12 GiB at e22); going lower needs a witness/commitment representation change (root-level scope). Proof bytes flat in T (+2-7% per doubling) \u2014 succinctness never in question. Historical record: rc103-era every-2^20+-OOM (superseded 2026-10-26); rc10-era 2^22-three-timeouts (superseded this entry)."
   },
   {
-    "id": "cycle-budget-ceiling",
-    "claims": [
-      "rv64i-harvard",
-      "succinct-verifier"
-    ],
-    "evidence": "NEW CURRENT-COMMISSION REGIME GAP, reproduced on exact inherited main 9a945f651e3b2f2e1b1e78901c497ea10b9872e5: scripts/references/probe_abi_regimes.py control proves/verifies fibonacci correctly, but --cycles 1 also exits 0 and emits a verified proof with retired=108. The commission requires exit within --cycles N; inherited prover auto-doubles and the C3 verifier does not enforce this ceiling. Proof execution itself is consistent; the CLI statement does not enforce the current budget contract. Root owns resolution; no parameter weakening or premature speed changes."
-  },
-  {
     "id": "ram-full-abi-coverage",
     "claims": [
       "rv64i-harvard",
       "twist-ram"
     ],
-    "evidence": "NEW COMPLETENESS GAPS, real legal-ELF scenarios in scripts/references/probe_abi_regimes.py on inherited main 9a945f6: reference execution of store/load address zero emits LE64(1), prover rejects because RAM cell0 is reserved for dummy ports; reference execution of distinct data cells 0x10000000 and0x50000000 emits LE64(1)||LE64(2), prover rejects because addresses differing by2^30 bytes alias in its27-bit word-address mapping. These rejection guards preserve soundness but exclude valid programs under the full below-2^32 mutable-data ABI. Prover-rate memory worker owns protocol coverage repair before tuning."
+    "evidence": "PARTIALLY REPAIRED, independently rerun on candidate23c5e3b: cell-zero store/load now proves and verifies; seven directed code-at-zero/partial-word/subword/default-port scenarios also pass honest and sampled rejection probes. Runtime address coverage remains OPEN: legal distinct cells0x10000000 and0x50000000 still cause a clean proving refusal due to RAM_A=27 word-address truncation. The alias guard is prover-side; full malicious-prover soundness for the unrestricted ABI is not settled by that guard. scripts/references/probe_abi_regimes.py still exits1 on this case. No speed tuning or full-ABI claim."
   },
   {
     "id": "external-reference-coverage",
@@ -44,9 +36,10 @@
     "id": "instruction-image-data-initialization",
     "claims": [
       "rv64i-harvard",
-      "twist-ram"
+      "twist-ram",
+      "verifying-key"
     ],
-    "evidence": "VERIFIED WRONG-OUTPUT SEMANTICS on inherited main9a945f6: legal instruction-image-data ELF loads its first instruction as data. Reference output is b702010000000000 (LE64(0x000102b7)), but prover emits output0000000000000000 and the separate key-only verifier ACCEPTS. Source elf.rs puts PF_X images only in ximgs, not dsegs/RAM0, contrary to the current Guest ABI initialization from PT_LOAD segment contents. scripts/references/probe_abi_regimes.py now records this as contract failure without losing the report. Prior archived25b fix d9a96c291365adedf1eca7478467c3378cfbf686 (later main6cbfd79) addresses this; memory worker owns current-source adaptation and retesting. No closure inferred from historical tests."
+    "evidence": "PARTIALLY REPAIRED on candidate23c5e3b using worker1fc05b9: the exact inherited instruction-image-data probe now outputs b702010000000000 and verifies; all PT_LOAD bytes including PF_X seed dsegs and therefore interpreter/witness/RAM0, while fetch and store-to-IMEM restrictions stay separate. Full required initialization coverage remains OPEN: scripts/memory-recovery-check.py independently executes legal high-initial-data-gap and high-executable-image-gap at0x10000000, but preprocessing refuses nonzero image words at/above RAM0_MAX_WORDS=2^25. The dense initial-image window excludes valid below-2^32 PT_LOADs. Keep this required gap until the full ABI is covered; focused regression success alone does not close rv64i-harvard or twist-ram."
   },
   {
     "id": "pcs-query-u32-envelope",
