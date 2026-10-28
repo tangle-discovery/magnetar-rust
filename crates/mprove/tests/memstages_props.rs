@@ -929,14 +929,14 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
         ram_p.n_messages(),
         owt_p
             .proof
-            .sc
+            .tel
             .sc
             .rounds
             .iter()
             .map(|r| r.0.len())
             .sum::<usize>()
-            + owt_p.proof.sc.sc.claims.len()
-            + 64,
+            + owt_p.proof.tel.sc.claims.len()
+            + 128,
         state_p.n_messages(),
         shift_p.n_messages(),
         store_p.n_messages(),
