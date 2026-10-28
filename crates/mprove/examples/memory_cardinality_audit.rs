@@ -13,11 +13,16 @@ struct RequestAudit;
 static ACTIVE: AtomicBool = AtomicBool::new(false);
 static MAX_REQUEST: AtomicUsize = AtomicUsize::new(0);
 static REQUESTS: AtomicUsize = AtomicUsize::new(0);
+static KERNEL_BYTES: AtomicUsize = AtomicUsize::new(0);
+static KERNEL_SIZED_REQUESTS: AtomicUsize = AtomicUsize::new(0);
 
 fn record(size: usize) {
     if ACTIVE.load(Ordering::Relaxed) {
         MAX_REQUEST.fetch_max(size, Ordering::Relaxed);
         REQUESTS.fetch_add(1, Ordering::Relaxed);
+        if size == KERNEL_BYTES.load(Ordering::Relaxed) {
+            KERNEL_SIZED_REQUESTS.fetch_add(1, Ordering::Relaxed);
+        }
     }
 }
 
@@ -92,6 +97,8 @@ fn main() {
     let codes = vec![SegId::RamR.code(), SegId::RamWv.code()];
     let domain = "memory-cardinality-audit-v1";
     let mut tr = Transcript::new(domain);
+    let kernel_bytes = distinct * distinct * std::mem::size_of::<u128>();
+    KERNEL_BYTES.store(kernel_bytes, Ordering::Relaxed);
     // Atomic allocation accounting adds overhead: these timings are not
     // the exact CLI release profile and cannot establish a speed gain.
     let rss_start = rss_kib("VmRSS:");
@@ -104,6 +111,7 @@ fn main() {
     let cpu = cpu_seconds() - cpu_start;
     let largest = MAX_REQUEST.load(Ordering::Relaxed);
     let requests = REQUESTS.load(Ordering::Relaxed);
+    let kernel_requests = KERNEL_SIZED_REQUESTS.load(Ordering::Relaxed);
     let rss_end = rss_kib("VmRSS:");
     let hwm = rss_kib("VmHWM:");
 
@@ -119,11 +127,10 @@ fn main() {
     assert!(bad.flip_message(0));
     let mut tb = Transcript::new(domain);
     assert!(twist_stage_verify(&mut tb, &params, &codes, &bad).is_err(), "degraded stage accepted");
-    let kernel_bytes = distinct * distinct * std::mem::size_of::<u128>();
     // I2 and I3 each allocate one R*W kernel per address round.
     let kernel_entries = 2 * RAM_A * distinct * distinct;
     println!(
-        "{{\"schema\":1,\"t\":{t},\"distinct_read\":{distinct},\"distinct_write\":{distinct},\"a\":{RAM_A},\"d\":{RAM_D},\"p\":1,\"stage_wall_s\":{wall:.9},\"stage_cpu_s\":{cpu:.9},\"cpu_per_wall\":{:.6},\"rss_start_kib\":{rss_start},\"rss_end_kib\":{rss_end},\"process_hwm_through_stage_kib\":{hwm},\"largest_stage_allocation_request_bytes\":{largest},\"stage_allocation_requests\":{requests},\"source_kernel_bytes\":{kernel_bytes},\"source_kernel_entries_across_i2_i3\":{kernel_entries},\"stage_wire_bytes\":{},\"claims\":{},\"roundtrip\":true,\"first_message_corruption_rejected\":true}}",
+        "{{\"schema\":1,\"t\":{t},\"distinct_read\":{distinct},\"distinct_write\":{distinct},\"a\":{RAM_A},\"d\":{RAM_D},\"p\":1,\"stage_wall_s\":{wall:.9},\"stage_cpu_s\":{cpu:.9},\"cpu_per_wall\":{:.6},\"rss_start_kib\":{rss_start},\"rss_end_kib\":{rss_end},\"process_hwm_through_stage_kib\":{hwm},\"largest_stage_allocation_request_bytes\":{largest},\"stage_allocation_requests\":{requests},\"kernel_sized_stage_allocation_requests\":{kernel_requests},\"source_kernel_bytes\":{kernel_bytes},\"source_kernel_entries_across_i2_i3\":{kernel_entries},\"stage_wire_bytes\":{},\"claims\":{},\"roundtrip\":true,\"first_message_corruption_rejected\":true}}",
         cpu / wall, wire.len(), claims.len()
     );
 }

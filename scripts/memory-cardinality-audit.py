@@ -31,6 +31,7 @@ def checked_row(row, n, distinct):
             raise ValueError(key)
     for key in ("rss_start_kib", "rss_end_kib", "process_hwm_through_stage_kib",
                 "largest_stage_allocation_request_bytes", "stage_allocation_requests",
+                "kernel_sized_stage_allocation_requests",
                 "stage_wire_bytes", "claims"):
         value = row[key]
         if type(value) is not int or value <= 0:
@@ -55,6 +56,7 @@ def selftest():
                stage_wall_s=1.0, stage_cpu_s=1.0, cpu_per_wall=1.0,
                rss_start_kib=1, rss_end_kib=1, process_hwm_through_stage_kib=1,
                largest_stage_allocation_request_bytes=64, stage_allocation_requests=1,
+               kernel_sized_stage_allocation_requests=54,
                source_kernel_bytes=64, source_kernel_entries_across_i2_i3=216,
                stage_wire_bytes=1, claims=1, roundtrip=True,
                first_message_corruption_rejected=True)
