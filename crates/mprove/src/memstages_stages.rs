@@ -3359,11 +3359,13 @@ pub struct ShadowWitness {
     pub ow: Vec<u64>,
 }
 
-/// Build the shadow witness from the micro-executor records: λW/SW are
-/// the witness columns' sources (rec.lam; SW = (λ>>3)+CO on emit rows),
-/// PW/OW the contribution views of the emission value (rec.rs2v = a0 on
-/// ECALL rows).
-pub fn shadow_witness(records: &[mvm::micro::StepRecord], log_t: u32) -> ShadowWitness {
+/// Build the shadow witness from the micro-executor records + the trace's
+/// a0 words: λW/SW are the witness columns' sources (rec.lam; SW =
+/// (λ>>3)+CO on emit rows), PW/OW the contribution views of the emission
+/// value. NOTE a0 comes from `a0s` (the trace's remapped Rs2v = x[10] on
+/// ECALL rows) — the StepRecord's own rs2v is the RAW register read of the
+/// expanded row's rs2 field, NOT the ABI's a0.
+pub fn shadow_witness(records: &[mvm::micro::StepRecord], a0s: &[u64], log_t: u32) -> ShadowWitness {
     let t = 1usize << log_t as usize;
     let mut seq0 = vec![0usize; t];
     let mut seq1 = vec![0usize; t];
@@ -3376,7 +3378,7 @@ pub fn shadow_witness(records: &[mvm::micro::StepRecord], log_t: u32) -> ShadowW
             let a = (rec.lam & 7) as usize;
             let crossing = a + n > 8;
             seq1[j] = ((rec.lam >> 3) as usize) + usize::from(crossing);
-            let a0 = rec.rs2v;
+            let a0 = a0s[j];
             // PW: a0's bytes [0, min(n, 8-a)) placed at lanes [a, 8).
             for i in 0..n {
                 let lane = a + i;

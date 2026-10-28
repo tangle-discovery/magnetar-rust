@@ -567,7 +567,19 @@ pub fn prove_c3_with_records(
     let mut w_mem = memwire::build_mem_witness(&records, sys.log_t);
     // [rc19] the shadow output stage's witness (λW/SW/PW/OW from the
     // records) — built before the twist stages consume w_mem (independent).
-    let shadow_wit = crate::memstages_stages::shadow_witness(&records, sys.log_t);
+    let rs2v_base0 = layout.col_base(marith::layout::SegId::Rs2v) as usize;
+    let a0s: Vec<u64> = (0..t)
+        .map(|j| {
+            let mut w = 0u64;
+            for b in 0..64 {
+                w |= ((sys.w_rows.bit_padded(j, rs2v_base0 + b) & 1) as u64) << b;
+            }
+            w
+        })
+        .collect();
+    let shadow_wit = crate::memstages_stages::shadow_witness(&records, &a0s, sys.log_t);
+    let _ = std::env::var("MAGNETAR_SHADOW_DIFF").is_ok();
+    #[allow(clippy::needless_range_loop)]
     if std::env::var("MAGNETAR_SHADOW_DIFF").is_ok() {
         let lay0 = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
         let ebase = lay0.col_base(marith::layout::SegId::Emit) as usize;
