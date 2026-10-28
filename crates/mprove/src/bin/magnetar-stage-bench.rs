@@ -66,7 +66,14 @@ fn main() {
             t2
         } else {
             // [repr stage 2] the tape stage retired; the OWT replaces it.
-            let out = match mvm::micro::run_micro(&prog, &exp, input, budget) {
+            let mut records: Vec<mvm::micro::StepRecord> = Vec::new();
+            let out = match mvm::micro::run_micro_with(
+                &prog,
+                &exp,
+                input,
+                budget,
+                &mut |r| records.push(r.clone()),
+            ) {
                 Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
                 _ => Vec::new(),
             };
