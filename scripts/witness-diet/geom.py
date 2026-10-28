@@ -48,8 +48,11 @@ SEGS = [
     ("tape", lambda a: 69, True),
     ("inc_state", lambda a: a + 33, True),
 ]
-# stage-2 (tape retirement) segment table: tape gone, lowbits 6,
-# state family a+117 (halted|retired|lambda(20)|H(64)).
+# stage-2 (tape retirement) segment table: tape gone, lowbits 6, alu
+# carries the emit-store aux (one-hots + λW/HW + AW/OW/PW + WEX = +318).
+# The STATE FAMILY IS UNCHANGED — λ/H are row-local alu witness (the OWT's
+# position-exact fold subsumes both chains), which keeps packed_end under
+# the 4,096 column cube at a_rom <= 12 (the a+117 state form blew it).
 SEGS_TAPE2 = [
     ("pc", lambda a: a, True),
     ("fetch", lambda a: FETCH_FIXED_W + 2 * a, True),
@@ -60,13 +63,13 @@ SEGS_TAPE2 = [
     ("ram_wa", lambda a: A_RAM, True),
     ("ram_wv", lambda a: 64, False),
     ("shift_out", lambda a: 64, False),
-    ("state_in", lambda a: a + 117, True),
-    ("state_out", lambda a: a + 117, True),
+    ("state_in", lambda a: a + 33, True),
+    ("state_out", lambda a: a + 33, True),
     ("alu", lambda a: ALU_WIDTH, False),
     ("flags", lambda a: FLAGS_WIDTH, False),
     ("store_copy", lambda a: 128, False),
     ("lowbits", lambda a: 6, False),
-    ("inc_state", lambda a: a + 117, True),
+    ("inc_state", lambda a: a + 33, True),
 ]
 VIRTUAL = {"pc", "fetch", "rs1v", "rs2v", "rdv", "ram_r", "ram_wa", "ram_wv",
            "shift_out", "state_in", "state_out"}
@@ -147,16 +150,15 @@ def extras_lens(log_t, log_l2, a_rom, ram_d=3):
 
 
 def extras_lens_tape2(log_t, log_l2, a_rom, ram_d=9):
-    """[repr stage 2] tape aux comps + scan aux GONE; the emit rows add ONE
-    consolidated aux comp (t+5): the two 8-lane one-hots (OH8A decode of
-    lambda's low 3 bits, OH8W the emission window) + the lambda carry chain
-    (~20 bits) + the width compare. The OWT adds NOTHING (it claims the
-    existing OH_RAMW comps + IncW columns)."""
+    """[repr stage 2] tape aux comps + scan aux GONE; the emit rows' aux
+    (one-hots + lambdaW/HW + AW/OW/PW + WEX = +318 bits/row) rides the ALU
+    SEGMENT (algebraic width 1743 -> 2061, passed as alu_width), so extras
+    add NOTHING. The OWT adds NOTHING (it claims the existing OH_RAMW comps
+    + IncW columns)."""
     out = []
     out.append((109, log_t + a_rom))  # AUX_OHF
     out += twist_aux_lens(log_t, 6, 2, 2, "inc_regs")   # TwistRegs
     out += twist_aux_lens(log_t, 27, ram_d, 1, "inc_ram")  # TwistRam
-    out.append(("emit_aux", log_t + 5))
     return out
 
 
@@ -275,6 +277,9 @@ if __name__ == "__main__":
         # waste keep l = log_t+13 (the honest pow2-rounding fork)?
         ram_d = 9
     elif diet == "ram9-tape2":
+        # alu carries the emit aux: +318 (OH8A 8 + tree 16 + OHW 8 + CO 1 +
+        # LAMW 20 + HW 64 + AW 64 + OW 64 + PW 64 + WEX 9)
+        alu = 2061
         # [representation stage 2 / M2, ruling review/repr-stage2-signoff.md]
         # Tape retirement ON TOP of the landed stage-1 geometry: the tape
         # segment (pinned, 128 alloc cols), the 13 tape aux comps (~640/row)
