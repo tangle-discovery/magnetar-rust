@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/references/evm/results/current/mixed-partial-erc20-transfer-from.proof/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/references/evm/results/current/mixed-partial-erc20-transfer-from.proof/proof.bin",
+    "--public",
+    "/home/agent/repo/references/evm/results/current/mixed-partial-erc20-transfer-from.proof/public.json"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 33.46 ms ACCEPT\n",
+  "elapsed_s": 0.0356634221971035
+}

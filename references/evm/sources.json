@@ -1,0 +1,71 @@
+{
+  "packages": [
+    {
+      "package": "revm-19.7.0",
+      "vcs": {
+        "git": {
+          "sha1": "0f035fe685576410f851bf035d321a021477bc84"
+        },
+        "path_in_vcs": "crates/revm"
+      },
+      "license": "license = \"MIT\"",
+      "upstream": "https://github.com/bluealloy/revm",
+      "crate_sha256": "c175ecec83bba464aa8406502fe5bf670491c2ace81a153264891d43bc7fa332"
+    },
+    {
+      "package": "revm-interpreter-15.2.0",
+      "vcs": {
+        "git": {
+          "sha1": "bd961b7ad0ca04cbc3005af25c7bd000f8bed6aa"
+        },
+        "path_in_vcs": "crates/interpreter"
+      },
+      "license": "license = \"MIT\"",
+      "upstream": "https://github.com/bluealloy/revm",
+      "crate_sha256": "7dcab7ef2064057acfc84731205f4bc77f4ec1b35630800b26ff6a185731c5ab"
+    },
+    {
+      "package": "revm-primitives-15.2.0",
+      "vcs": {
+        "git": {
+          "sha1": "bd961b7ad0ca04cbc3005af25c7bd000f8bed6aa"
+        },
+        "path_in_vcs": "crates/primitives"
+      },
+      "license": "license = \"MIT\"",
+      "upstream": "https://github.com/bluealloy/revm",
+      "crate_sha256": "f0f987564210317706def498421dfba2ae1af64a8edce82c6102758b48133fcb"
+    },
+    {
+      "package": "revm-precompile-16.2.0",
+      "vcs": {
+        "git": {
+          "sha1": "0f035fe685576410f851bf035d321a021477bc84"
+        },
+        "path_in_vcs": "crates/precompile"
+      },
+      "license": "license = \"MIT\"",
+      "upstream": "https://github.com/bluealloy/revm",
+      "crate_sha256": "99743c3a2cac341084cc15ac74286c4bf34a0941ebf60aa420cfdb9f81f72f9f"
+    }
+  ],
+  "engine_spec": "CANCUN",
+  "gas_limit_per_call": 1000000,
+  "gas_price": 0,
+  "contract_address": "0000000000000000000000000000000000000100",
+  "caller_address": "0000000000000000000000000000000000000200",
+  "rust_engine_initial": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+  "rust_magnetar": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+  "source_commit": "78eda1ac0075c716474c47a012ddc5bb3341bc25",
+  "binaries": {
+    "references/evm/engine/target/release/magnetar-revm-reference": "b4566ac52ee2c726ae69e3f5c24d841108cb4487b249aa9bfb67171d833ff6d0",
+    "target/release/rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+    "target/release/magnetar-preprocess": "f9f3c52398ba04c2b5724c59dac416c8ca3d326c385a57a9e08ce1fed624790d",
+    "target/release/magnetar-prove": "eff9707c3e14b2de0d9f106c3afa422155d161a0295c90a6020bc8b4dcab7f7d",
+    "target/release/magnetar-verify": "d9aaa06ecfeb12e8383e87de7760b8ff0c9261e2a4da97be7654c3e479f02255"
+  },
+  "platform": "Linux-6.8.0-101-generic-x86_64-with-glibc2.41",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                10\nCPU(s) scaling MHz:                      93%\nCPU max MHz:                             4600.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6399.96\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                1.5 MiB (6 instances)\nL3 cache:                                12 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             KVM: Mitigation: VMX disabled\nVulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable\nVulnerability Mds:                       Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "cgroup_memory_max": "17179869184",
+  "cgroup_cpu_max": "800000 100000"
+}

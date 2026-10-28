@@ -1,0 +1,42 @@
+[
+  {
+    "mutation": "missing-row",
+    "rejected": true,
+    "error": "missing or extra row"
+  },
+  {
+    "mutation": "empty-output",
+    "rejected": true,
+    "error": "byte mismatch"
+  },
+  {
+    "mutation": "nan-gas",
+    "rejected": true,
+    "error": "native engine result mismatch"
+  },
+  {
+    "mutation": "missing-call",
+    "rejected": true,
+    "error": "native engine result mismatch"
+  },
+  {
+    "mutation": "missing-storage",
+    "rejected": true,
+    "error": "native engine result mismatch"
+  },
+  {
+    "mutation": "self-verdict",
+    "rejected": true,
+    "error": "byte mismatch"
+  },
+  {
+    "mutation": "missing-proof",
+    "rejected": true,
+    "error": "missing proof row"
+  },
+  {
+    "mutation": "wrong-proof-output",
+    "rejected": true,
+    "error": "public mismatch"
+  }
+]

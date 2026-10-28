@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/guests/erc20-transfer-from.elf",
+    "--vk",
+    "/home/agent/repo/references/evm/results/full/mixed-partial-erc20-transfer-from.proof/vk.bin"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "elapsed_s": 0.03706600144505501
+}

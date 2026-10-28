@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/home/agent/repo/references/evm/engine/target/release/magnetar-revm-reference"
+  ],
+  "returncode": 0,
+  "stdout": "{\"calls\":[{\"gas_used\":31832,\"result\":\"Success { reason: Stop, gas_used: 31832, gas_refunded: 0, logs: [], output: Call(0x) }\",\"return_hex\":\"\",\"storage_hex\":{\"0\":\"138176b6bdbe37e319493dca12984cfeec7e89494241c81ce6b6c235ed67b301\",\"1\":\"bbfd60ee36b3c825cf7ed7a4f4720008e8c8156f070a4d07d5469eb8494c1524\"},\"success\":true}],\"engine\":\"revm\",\"spec\":\"CANCUN\",\"version\":\"19.7.0\"}\n",
+  "stderr": "",
+  "elapsed_s": 0.0017287395894527435,
+  "stdin": "{\"code_hex\": \"60403560003554818110601d5781900360003555602035540160203555005b60006000fd\", \"storage_hex\": {\"0\": \"b9d39b4b2e09a6962ef47a23d900a671a6522494704b6eb315ab3c59c6685972\", \"1\": \"15ab3c59c6685972b9d39b4b2e09a6962ef47a23d900a671a6522494704b6eb3\"}, \"calldata_hex\": [\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6522494704b6eb315ab3c59c6685972b9d39b4b2e09a6962ef47a23d900a671\"]}\n"
+}

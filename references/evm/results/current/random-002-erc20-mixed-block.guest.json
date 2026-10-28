@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/erc20-mixed-block.elf",
+    "45c36f81fd3afc04969d0d6bcb3ca87e572b94efe7658f68ee293e238dd3f025"
+  ],
+  "returncode": 0,
+  "stdout": "ff0000000000000088c26f81fd3afc04969d0d6bcb3ca87e572b94efe7658f68ee293e238dd3f025db9d0d6bcb3ca87e572b94efe7658f68ee293e238dd3f02545c36f81fd3afc04e92a94efe7658f68ee293e238dd3f02545c36f81fd3afc04969d0d6bcb3ca87ed42a3e238dd3f02545c36f81fd3afc04969d0d6bcb3ca87e572b94efe7658f68\n",
+  "stderr": "cycles: 560\n",
+  "elapsed_s": 0.0017802976071834564
+}

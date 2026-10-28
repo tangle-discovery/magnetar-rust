@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/references/evm/results/current/mixed-partial-erc20-transfer.proof/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/references/evm/results/current/mixed-partial-erc20-transfer.proof/corrupt-proof.bin",
+    "--public",
+    "/home/agent/repo/references/evm/results/current/mixed-partial-erc20-transfer.proof/public.json"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 21.73 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+  "elapsed_s": 0.023680299520492554
+}

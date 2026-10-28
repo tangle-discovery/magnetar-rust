@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/guests/evm-erc20-transfer.elf",
+    "--input",
+    "/home/agent/repo/references/evm/results/current/recipient-overflow-evm-erc20-transfer.proof/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/references/evm/results/current/recipient-overflow-evm-erc20-transfer.proof/proof.bin",
+    "--public",
+    "/home/agent/repo/references/evm/results/current/recipient-overflow-evm-erc20-transfer.proof/public.json"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "elapsed_s": 5.311615578830242
+}

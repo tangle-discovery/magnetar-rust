@@ -104,7 +104,8 @@ def oracle(name, seed):
 def seeds(count):
     m = (1 << 64)-1
     cases = [('zero', bytes(32)), ('all-ff', bytes([255])*32), ('incrementing', bytes(range(32))),
-             ('mixed-partial', bytes([0])+bytes([255])*31)]
+             ('mixed-balanced', bytes([0])+bytes([255])*31),
+             ('mixed-partial', bytes([255])*8+bytes([254])+bytes([255])*23)]
     for label, words in [('success', [5, 1, 2, 4]), ('insufficient', [1, 9, 2, 3]),
                          ('recipient-overflow', [m, 1, 2, m]), ('allowance-only', [2, 5, 1, 9]),
                          ('equal-from-amount', [1, 2, 1, 2])]:
@@ -201,7 +202,7 @@ def main():
                 print(f"EVM_PROOF {'PASS' if pr['agree'] else 'FAIL'} {stem}",flush=True)
             # Preserve partial results after every actual case, including failures.
             (args.out/'results.json').write_text(json.dumps({**metadata,'rows':rows,'proofs':proofs,'failures':failures},indent=2)+'\n')
-    assert len(rows) == 4*(9+args.random)
+    assert len(rows) == 4*len(seeds(args.random))
     print(f"EVM_REFERENCE_{'FAIL' if failures else 'PASS'} cases={len(rows)} proofs={len(proofs)} failures={len(failures)}")
     return int(bool(failures))
 

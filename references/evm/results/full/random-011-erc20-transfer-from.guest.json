@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/erc20-transfer-from.elf",
+    "10adf9221c9d781cc302d4d710324e30575932af384ffbef88d02a85682a0a36"
+  ],
+  "returncode": 0,
+  "stdout": "0100000000000000b953c773e34d7d2c3a32a952a80744fa46ac388c1cb282d3c5cd56ad57f8bb051a5c068749814920e0295d34a1790526997d24a884c78252d3afcdfa2ccfc64c3177f8d52fdb0e4687dcce9db3726ee6b255dab4f494d51394565ed7271dadbf\n",
+  "stderr": "cycles: 137\n",
+  "elapsed_s": 0.0012535788118839264
+}

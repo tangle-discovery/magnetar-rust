@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/references/evm/results/full/recipient-overflow-erc20-mixed-block.proof/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/references/evm/results/full/recipient-overflow-erc20-mixed-block.proof/proof.bin",
+    "--public",
+    "/home/agent/repo/references/evm/results/full/recipient-overflow-erc20-mixed-block.proof/public.json"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 34.88 ms ACCEPT\n",
+  "elapsed_s": 0.037180982530117035
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/erc20-mixed-block.elf",
+    "fffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffffff"
+  ],
+  "returncode": 0,
+  "stdout": "fe00000000000000fe00000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffffffffffffffffff\n",
+  "stderr": "cycles: 542\n",
+  "elapsed_s": 0.001132529228925705
+}

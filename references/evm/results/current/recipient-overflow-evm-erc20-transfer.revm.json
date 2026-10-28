@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/home/agent/repo/references/evm/engine/target/release/magnetar-revm-reference"
+  ],
+  "returncode": 0,
+  "stdout": "{\"calls\":[{\"gas_used\":31676,\"result\":\"Success { reason: Stop, gas_used: 31676, gas_refunded: 0, logs: [], output: Call(0x) }\",\"return_hex\":\"\",\"storage_hex\":{\"0\":\"fffffffffffffffd00000000000000020000000000000002fffffffffffffffd\",\"1\":\"0000000000000001ffffffffffffffff00000000000000010000000000000003\"},\"success\":true}],\"engine\":\"revm\",\"spec\":\"CANCUN\",\"version\":\"19.7.0\"}\n",
+  "stderr": "",
+  "elapsed_s": 0.0014246106147766113,
+  "stdin": "{\"code_hex\": \"60403560003554818110601d5781900360003555602035540160203555005b60006000fd\", \"storage_hex\": {\"0\": \"ffffffffffffffff00000000000000020000000000000001ffffffffffffffff\", \"1\": \"ffffffffffffffffffffffffffffffff00000000000000020000000000000001\"}, \"calldata_hex\": [\"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000001ffffffffffffffffffffffffffffffff0000000000000002\"]}\n"
+}

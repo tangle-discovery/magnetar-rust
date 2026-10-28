@@ -1,0 +1,157 @@
+EVM_CASE PASS zero-erc20-transfer scenarios=success
+EVM_CASE PASS zero-erc20-transfer-from scenarios=success
+EVM_CASE PASS zero-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS zero-evm-erc20-transfer scenarios=success
+EVM_CASE PASS all-ff-erc20-transfer scenarios=overflow
+EVM_CASE PASS all-ff-erc20-transfer-from scenarios=overflow
+EVM_CASE PASS all-ff-erc20-mixed-block scenarios=overflow,overflow,overflow,overflow,overflow,overflow,overflow,overflow
+EVM_CASE PASS all-ff-evm-erc20-transfer scenarios=success
+EVM_CASE PASS incrementing-erc20-transfer scenarios=success
+EVM_CASE PASS incrementing-erc20-transfer-from scenarios=success
+EVM_CASE PASS incrementing-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS incrementing-evm-erc20-transfer scenarios=success
+EVM_CASE PASS mixed-balanced-erc20-transfer scenarios=overflow
+EVM_CASE PASS mixed-balanced-erc20-transfer-from scenarios=overflow
+EVM_CASE PASS mixed-balanced-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS mixed-balanced-evm-erc20-transfer scenarios=success
+EVM_CASE PASS mixed-partial-erc20-transfer scenarios=overflow
+EVM_PROOF PASS mixed-partial-erc20-transfer
+EVM_CASE PASS mixed-partial-erc20-transfer-from scenarios=overflow
+EVM_PROOF PASS mixed-partial-erc20-transfer-from
+EVM_CASE PASS mixed-partial-erc20-mixed-block scenarios=overflow,success,success,success,success,success,success,success
+EVM_PROOF PASS mixed-partial-erc20-mixed-block
+EVM_CASE PASS mixed-partial-evm-erc20-transfer scenarios=success
+EVM_PROOF PASS mixed-partial-evm-erc20-transfer
+EVM_CASE PASS success-erc20-transfer scenarios=success
+EVM_PROOF PASS success-erc20-transfer
+EVM_CASE PASS success-erc20-transfer-from scenarios=success
+EVM_PROOF PASS success-erc20-transfer-from
+EVM_CASE PASS success-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_PROOF PASS success-erc20-mixed-block
+EVM_CASE PASS success-evm-erc20-transfer scenarios=success
+EVM_PROOF PASS success-evm-erc20-transfer
+EVM_CASE PASS insufficient-erc20-transfer scenarios=insufficient
+EVM_PROOF PASS insufficient-erc20-transfer
+EVM_CASE PASS insufficient-erc20-transfer-from scenarios=insufficient
+EVM_PROOF PASS insufficient-erc20-transfer-from
+EVM_CASE PASS insufficient-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_PROOF PASS insufficient-erc20-mixed-block
+EVM_CASE PASS insufficient-evm-erc20-transfer scenarios=insufficient
+EVM_PROOF PASS insufficient-evm-erc20-transfer
+EVM_CASE PASS recipient-overflow-erc20-transfer scenarios=overflow
+EVM_PROOF PASS recipient-overflow-erc20-transfer
+EVM_CASE PASS recipient-overflow-erc20-transfer-from scenarios=overflow
+EVM_PROOF PASS recipient-overflow-erc20-transfer-from
+EVM_CASE PASS recipient-overflow-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_PROOF PASS recipient-overflow-erc20-mixed-block
+EVM_CASE PASS recipient-overflow-evm-erc20-transfer scenarios=success
+EVM_PROOF PASS recipient-overflow-evm-erc20-transfer
+EVM_CASE PASS allowance-only-erc20-transfer scenarios=success
+EVM_PROOF PASS allowance-only-erc20-transfer
+EVM_CASE PASS allowance-only-erc20-transfer-from scenarios=allowance
+EVM_PROOF PASS allowance-only-erc20-transfer-from
+EVM_CASE PASS allowance-only-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_PROOF PASS allowance-only-erc20-mixed-block
+EVM_CASE PASS allowance-only-evm-erc20-transfer scenarios=success
+EVM_PROOF PASS allowance-only-evm-erc20-transfer
+EVM_CASE PASS equal-from-amount-erc20-transfer scenarios=success
+EVM_CASE PASS equal-from-amount-erc20-transfer-from scenarios=allowance
+EVM_CASE PASS equal-from-amount-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS equal-from-amount-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-000-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-000-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-000-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-000-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-001-erc20-transfer scenarios=overflow
+EVM_CASE PASS random-001-erc20-transfer-from scenarios=overflow
+EVM_CASE PASS random-001-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-001-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-002-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-002-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-002-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-002-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-003-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-003-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-003-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-003-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-004-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-004-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-004-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-004-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-005-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-005-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-005-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-005-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-006-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-006-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-006-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-006-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-007-erc20-transfer scenarios=overflow
+EVM_CASE PASS random-007-erc20-transfer-from scenarios=overflow
+EVM_CASE PASS random-007-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-007-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-008-erc20-transfer scenarios=success
+EVM_CASE PASS random-008-erc20-transfer-from scenarios=allowance
+EVM_CASE PASS random-008-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-008-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-009-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-009-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-009-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-009-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-010-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-010-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-010-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-010-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-011-erc20-transfer scenarios=success
+EVM_CASE PASS random-011-erc20-transfer-from scenarios=success
+EVM_CASE PASS random-011-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-011-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-012-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-012-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-012-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-012-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-013-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-013-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-013-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-013-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-014-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-014-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-014-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-014-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-015-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-015-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-015-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-015-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-016-erc20-transfer scenarios=success
+EVM_CASE PASS random-016-erc20-transfer-from scenarios=success
+EVM_CASE PASS random-016-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-016-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-017-erc20-transfer scenarios=success
+EVM_CASE PASS random-017-erc20-transfer-from scenarios=allowance
+EVM_CASE PASS random-017-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-017-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-018-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-018-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-018-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-018-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-019-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-019-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-019-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-019-evm-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-020-erc20-transfer scenarios=overflow
+EVM_CASE PASS random-020-erc20-transfer-from scenarios=overflow
+EVM_CASE PASS random-020-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-020-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-021-erc20-transfer scenarios=success
+EVM_CASE PASS random-021-erc20-transfer-from scenarios=allowance
+EVM_CASE PASS random-021-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-021-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-022-erc20-transfer scenarios=success
+EVM_CASE PASS random-022-erc20-transfer-from scenarios=success
+EVM_CASE PASS random-022-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-022-evm-erc20-transfer scenarios=success
+EVM_CASE PASS random-023-erc20-transfer scenarios=insufficient
+EVM_CASE PASS random-023-erc20-transfer-from scenarios=insufficient
+EVM_CASE PASS random-023-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS random-023-evm-erc20-transfer scenarios=insufficient
+EVM_REFERENCE_PASS cases=136 proofs=20 failures=0

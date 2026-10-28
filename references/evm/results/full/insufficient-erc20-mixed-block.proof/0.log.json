@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/guests/erc20-mixed-block.elf",
+    "--vk",
+    "/home/agent/repo/references/evm/results/full/insufficient-erc20-mixed-block.proof/vk.bin"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "elapsed_s": 0.02324414625763893
+}

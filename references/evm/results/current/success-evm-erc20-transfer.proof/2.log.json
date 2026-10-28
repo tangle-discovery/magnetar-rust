@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/repo/references/evm/results/current/success-evm-erc20-transfer.proof/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/references/evm/results/current/success-evm-erc20-transfer.proof/proof.bin",
+    "--public",
+    "/home/agent/repo/references/evm/results/current/success-evm-erc20-transfer.proof/public.json"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 70.76 ms ACCEPT\n",
+  "elapsed_s": 0.07483943924307823
+}

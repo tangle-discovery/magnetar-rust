@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/rvrun",
+    "/home/agent/repo/guests/erc20-transfer.elf",
+    "0200000000000000050000000000000001000000000000000900000000000000"
+  ],
+  "returncode": 0,
+  "stdout": "01000000000000000100000000000000fcfffffffffffffffeffffffffffffff030000000000000006000000000000000a000000000000000b000000000000000700000000000000\n",
+  "stderr": "cycles: 103\n",
+  "elapsed_s": 0.0017172247171401978
+}

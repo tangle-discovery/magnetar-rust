@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/repo/guests/erc20-transfer-from.elf",
+    "--input",
+    "/home/agent/repo/references/evm/results/full/allowance-only-erc20-transfer-from.proof/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/repo/references/evm/results/full/allowance-only-erc20-transfer-from.proof/proof.bin",
+    "--public",
+    "/home/agent/repo/references/evm/results/full/allowance-only-erc20-transfer-from.proof/public.json"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "elapsed_s": 0.6231835521757603
+}

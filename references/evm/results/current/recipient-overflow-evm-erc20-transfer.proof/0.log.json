@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/agent/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/repo/guests/evm-erc20-transfer.elf",
+    "--vk",
+    "/home/agent/repo/references/evm/results/current/recipient-overflow-evm-erc20-transfer.proof/vk.bin"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "elapsed_s": 0.05842193216085434
+}
