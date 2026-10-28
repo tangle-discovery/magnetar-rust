@@ -169,6 +169,13 @@ def main():
         assert run(f"e{k}-wrong-output", argv, jail)["rc"] != 0
         argv = list(base); argv[2] = str(other)
         assert run(f"e{k}-cross-key", argv, jail)["rc"] != 0
+        # Also bypass the superficial public program-string mismatch. This
+        # requires rejection through the other key's actual cryptographic data.
+        crosspub = json.loads(public.read_text())
+        crosspub["program"] = other.read_bytes()[11:43].hex()
+        write(jail/"cross-public.json", crosspub)
+        argv[8] = "cross-public.json"
+        assert run(f"e{k}-cross-key-relabelled", argv, jail)["rc"] != 0
         # Full CLI wall/CPU: separate warmup, then three measured processes.
         assert run(f"e{k}-warmup", base, jail)["rc"] == 0
         samples = [run(f"e{k}-timed-{i}", base, jail) for i in range(3)]
