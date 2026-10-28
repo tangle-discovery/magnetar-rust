@@ -76,6 +76,14 @@ fn f256_words(x: F256) -> [K; 2] {
     [x.lo.0, x.hi.0]
 }
 
+fn flip_f256_limb(x: &mut F256, limb: usize) {
+    if limb % 2 == 0 {
+        x.lo = FK(x.lo.0 ^ 1);
+    } else {
+        x.hi = FK(x.hi.0 ^ (1 << 100));
+    }
+}
+
 fn put_k(b: &mut Vec<u8>, v: K) {
     b.extend_from_slice(&FK(v).canonical_bytes());
 }
