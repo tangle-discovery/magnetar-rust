@@ -724,8 +724,8 @@ fn store_sparse_matches_dense() {
         .fold(0, mmem::dep::field::add);
     let mut tr = Transcript::new(TS);
     let out = store_stage_prove(&mut tr, &w, &fq, &fj, claim, n);
-    // dense reference
-    let jj = 12;
+    // dense reference ([repr stage 2] h block 3 bits: jj = 13)
+    let jj = 13;
     let num_vars = jj + n;
     let xv: Vec<u128> = (0..nc)
         .flat_map(|j| {
@@ -745,6 +745,7 @@ fn store_sparse_matches_dense() {
     // Wb/Ab tables: vals[(j<<1)|h] = (1 + h + bit) mod 2
     let mut wb0v = vec![0u128; nc << 1];
     let mut wb1v = vec![0u128; nc << 1];
+    let mut wb2v = vec![0u128; nc << 1];
     let mut ab0v = vec![0u128; nc << 1];
     let mut ab1v = vec![0u128; nc << 1];
     let mut ab2v = vec![0u128; nc << 1];
@@ -752,13 +753,14 @@ fn store_sparse_matches_dense() {
         for h in 0..2usize {
             wb0v[(j << 1) | h] = ((1 + h + wb(j, 0) as usize) & 1) as u128;
             wb1v[(j << 1) | h] = ((1 + h + wb(j, 1) as usize) & 1) as u128;
+            wb2v[(j << 1) | h] = ((1 + h + wb(j, 2) as usize) & 1) as u128;
             ab0v[(j << 1) | h] = ((1 + h + ab(j, 0) as usize) & 1) as u128;
             ab1v[(j << 1) | h] = ((1 + h + ab(j, 1) as usize) & 1) as u128;
             ab2v[(j << 1) | h] = ((1 + h + ab(j, 2) as usize) & 1) as u128;
         }
     }
-    let mut rcv = vec![0u128; 1 << 12];
-    for h in 0..4usize {
+    let mut rcv = vec![0u128; 1 << 13];
+    for h in 0..8usize {
         for u in 0..128usize {
             for a in 0..8usize {
                 let v = if u < 64 {
@@ -776,7 +778,7 @@ fn store_sparse_matches_dense() {
                         wts[(u - 64) + 8 * a]
                     }
                 };
-                rcv[h | (u << 2) | (a << 9)] = v;
+                rcv[h | (u << 3) | (a << 10)] = v;
             }
         }
     }
@@ -788,7 +790,7 @@ fn store_sparse_matches_dense() {
             factors: vec![
                 Factor::Table(TableFactor {
                     id: 0,
-                    vars: (2..9).chain(jj..jj + n).collect(),
+                    vars: (3..10).chain(jj..jj + n).collect(),
                     vals: xv,
                 }),
                 Factor::Table(TableFactor {
@@ -815,9 +817,18 @@ fn store_sparse_matches_dense() {
                     vals: wb1v,
                 }),
                 Factor::Table(TableFactor {
+                    id: 8,
+                    vars: {
+                        let mut v = vec![2usize];
+                        v.extend(jj..jj + n);
+                        v
+                    },
+                    vals: wb2v,
+                }),
+                Factor::Table(TableFactor {
                     id: 4,
                     vars: {
-                        let mut v = vec![9usize];
+                        let mut v = vec![10usize];
                         v.extend(jj..jj + n);
                         v
                     },
@@ -826,7 +837,7 @@ fn store_sparse_matches_dense() {
                 Factor::Table(TableFactor {
                     id: 5,
                     vars: {
-                        let mut v = vec![10usize];
+                        let mut v = vec![11usize];
                         v.extend(jj..jj + n);
                         v
                     },
@@ -835,7 +846,7 @@ fn store_sparse_matches_dense() {
                 Factor::Table(TableFactor {
                     id: 6,
                     vars: {
-                        let mut v = vec![11usize];
+                        let mut v = vec![12usize];
                         v.extend(jj..jj + n);
                         v
                     },
@@ -843,7 +854,7 @@ fn store_sparse_matches_dense() {
                 }),
                 Factor::Table(TableFactor {
                     id: 7,
-                    vars: (0..12).collect(),
+                    vars: (0..13).collect(),
                     vals: rcv,
                 }),
                 Factor::Eq {
