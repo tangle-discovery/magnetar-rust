@@ -801,6 +801,16 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // of λ[0:3]), OHW (window lanes), CO (crossing), AW (len-masked
         // a0), PW (placed at lanes), OW (overflow view), and the λ adder
         // carry chain — all bound by s1 emit.* rows.
+        // WEX: the output-window exclusion tree over the row's ram_wa bits
+        // (bit 29 ∧ bits 20..28 zero) — filled on EVERY row (ungated rows).
+        {
+            let wa30 = (rec.ram_wa as u64) & ((1u64 << 30) - 1);
+            let mut prev = ((wa30 >> 29) & 1) as u8;
+            for i in (20..29u32).rev() {
+                prev &= 1 - ((wa30 >> i) as u8 & 1);
+                r[cols.a(alu_bits::WEX, i - 20) as usize] = prev;
+            }
+        }
         // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2) over the
         // λ low bits — UNGATED (the s1 tree rows are ungated; λ = 0 on
         // non-emit rows makes every lane's eq3 well-defined, root gated).
