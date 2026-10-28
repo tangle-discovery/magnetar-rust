@@ -22,6 +22,7 @@
 //! index/selector claims → Shout; Î/ROM claims → Mosaic openings.
 
 use crate::ledger::{ClaimLedger, Stage};
+use crate::memwire::fk256;
 use crate::wire::{put_u32, SectionReader, WireError};
 use mfield::tower256::F256;
 use mfield::K as FK;
