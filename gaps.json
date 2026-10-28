@@ -47,5 +47,20 @@
       "twist-ram"
     ],
     "evidence": "VERIFIED WRONG-OUTPUT SEMANTICS on inherited main9a945f6: legal instruction-image-data ELF loads its first instruction as data. Reference output is b702010000000000 (LE64(0x000102b7)), but prover emits output0000000000000000 and the separate key-only verifier ACCEPTS. Source elf.rs puts PF_X images only in ximgs, not dsegs/RAM0, contrary to the current Guest ABI initialization from PT_LOAD segment contents. scripts/references/probe_abi_regimes.py now records this as contract failure without losing the report. Prior archived25b fix d9a96c291365adedf1eca7478467c3378cfbf686 (later main6cbfd79) addresses this; memory worker owns current-source adaptation and retesting. No closure inferred from historical tests."
+  },
+  {
+    "id": "pcs-query-u32-envelope",
+    "claims": [
+      "ligerito-evaluation",
+      "succinct-verifier"
+    ],
+    "evidence": "Proposed required envelope gap, independently source-audited by verify-growth team: sample_queries narrows row count to u32; admitted n35/n36 shapes have 2^32/2^33 codeword rows, cast to zero and panic in challenge_u32. Tensor worker preserved executed failing regression and candidate dd98b8c with two passing parity/wide-domain tests. Root independent review/full-scale coverage and integration remain pending; no dishonest-acceptance inference."
+  },
+  {
+    "id": "proof-byteflip-accepted-e15",
+    "claims": [
+      "succinct-verifier"
+    ],
+    "evidence": "Urgent reported rejection-contract gap from tensor worker on exact main9a945f6: 702416B Fibonacci e15 proof, byte43901 XOR1 mutation reportedly ACCEPTED by unmodified verifier. Original/mutant pair and native raw receipts were not exported before assigned-box access was lost; Hamming-one confirmation, section localization and independent rerun remain UNKNOWN. This is a reported accepted corruption, not evidence of a false execution or output; repair/reproduction required before promotion."
   }
 ]
