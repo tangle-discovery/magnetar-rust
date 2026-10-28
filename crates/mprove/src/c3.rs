@@ -565,6 +565,10 @@ pub fn prove_c3_with_records(
     }
     // ---- STAGE 2: TwistRegs ----
     let mut w_mem = memwire::build_mem_witness(&records, sys.log_t);
+    // [repr stage 2] the OWT reads the RAM write sequence (addresses +
+    // packed increments) — capture before the twist stages consume w_mem.
+    let owt_addrs = w_mem.ram.write_addrs.clone();
+    let owt_incs = w_mem.ram.incs.clone();
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,
         d: memwire::REGS_D,
@@ -703,8 +707,8 @@ pub fn prove_c3_with_records(
     let mut log_l2 = 0u32;
     let owt = crate::memstages_stages::owt_stage_prove(
         &mut ts,
-        &w_mem.ram.write_addrs,
-        &w_mem.ram.incs,
+        &owt_addrs,
+        &owt_incs,
         &out,
         log_t as u32,
         h_star,
