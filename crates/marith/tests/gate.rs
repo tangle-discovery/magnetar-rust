@@ -514,9 +514,20 @@ fn gate_detects_tampering() {
     assert!(count_failures(w) > 0, "halted tamper must be detected");
 
     let mut w = t.w_bits.clone();
-    // flip a tape byte bit on the emit row (cycle 3)
-    w.xor_bit(3, cols.tape_byte(0, 0) as usize);
-    assert!(count_failures(w) > 0, "tape tamper must be detected");
+    // [repr stage 2] flip the emit store's src bit 0 on the emit row
+    // (cycle 3) — the emission byte the router places into the window.
+    w.xor_bit(3, cols.store_src(0) as usize);
+    assert!(count_failures(w) > 0, "emit-src tamper must be detected");
+
+    let mut w = t.w_bits.clone();
+    // flip the pending word H bit on the emit row (the state channel).
+    w.xor_bit(3, cols.st_in_hold(0) as usize);
+    assert!(count_failures(w) > 0, "pending-H tamper must be detected");
+
+    let mut w = t.w_bits.clone();
+    // flip λ bit 0 on the emit row (the running output length).
+    w.xor_bit(3, cols.st_in_lam(0) as usize);
+    assert!(count_failures(w) > 0, "lambda tamper must be detected");
 
     let mut w = t.w_bits.clone();
     // flip rdv bit on the write row (cycle 2)
