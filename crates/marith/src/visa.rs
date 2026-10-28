@@ -293,27 +293,38 @@ pub mod alu_bits {
                                 // position-exact, so misplacement, duplication AND permutation of
                                 // emission bytes all break it. OH8A is the emit-gated one-hot of
                                 // a = λW[0:3] (tree in OH8A_TREE); AW is the len-masked emission
-                                // word (the retired tape.byte/zero pattern retargeted); PW/OW its
-                                // in-word and overflow CONTRIBUTION views (the shadow family's
-                                // telescoped values); CO the crossing bit. [rc19] HW (the pending
-                                // word), OHW and WEX (the store-window machinery)
-                                // window-exclusion tree) DIED with the RAM window: emissions
-                                // append into the executor-side SHADOW buffer (no RAM read/write,
-                                // no pending, no exclusion — guest memory is flat). NEW: SW (the
-                                // overflow target word = (λW>>3)+CO's 17-bit sum, the shadow
-                                // seq-1 address witness) and CT (its carry-chain temps) — both
-                                // BIT-PINNED and emit-gated so the shadow comps' digits decode
-                                // integral columns (the binding argument's root).
-    pub const OH8A: u32 = 1743; // 8
-    pub const OH8A_TREE: u32 = 1751; // 16 (2 eq-tree bits per lane)
-    pub const CO: u32 = 1767; // 1
-    pub const LAMW: u32 = 1768; // 20 (the running output length λ, row-local)
-    pub const SW: u32 = 1788; // 17 (the shadow overflow-target word, row-local)
-    pub const CT: u32 = 1805; // 17 (SW's add carry-chain temps)
-    pub const AW: u32 = 1822; // 64 (len-masked emission word)
-    pub const OW: u32 = 1886; // 64 (in-word overflow contribution view)
-    pub const PW: u32 = 1950; // 64 (placed in-word contribution view)
-    pub const WIDTH: u32 = 2014;
+                                // [rc19 shadow window] the emit aux MOVED to its own PINNED
+                                // Emit segment (claimable by the shadow output stage's
+                                // discharge claims — the unpinned Alu splits into mixed
+                                // subcubes no stage claim can name). Only OH8A_TREE stays
+                                // here (an s1-internal temp, never claimed); HW (the pending
+                                // word), OHW and WEX DIED with the RAM window.
+    pub const OH8A_TREE: u32 = 1743; // 16 (2 eq-tree bits per lane)
+    pub const WIDTH: u32 = 1759;
+}
+
+/// [rc19 shadow window] The EMIT segment's bit blocks (a PINNED 256-col
+/// subcube): the emission's address/value witness, moved off the unpinned
+/// Alu so the shadow output stage can claim the columns (the v_t discharge
+/// + the telescope's PW/OW value claims land here as mosaic claims).
+pub mod emit_bits {
+    /// OH8A: the emit-gated one-hot of a = λW[0:3].
+    pub const OH8A: u32 = 0; // 8
+    /// CO: the crossing bit [a+n > 8].
+    pub const CO: u32 = 8; // 1
+    /// LAMW: the running output length λ (row-local witness).
+    pub const LAMW: u32 = 9; // 20
+    /// SW: the shadow overflow-target word = (λW>>3) + CO (row-local).
+    pub const SW: u32 = 29; // 17
+    /// CT: SW's add carry-chain temps.
+    pub const CT: u32 = 46; // 17
+    /// AW: the len-masked emission word (a0's bytes [0,n)).
+    pub const AW: u32 = 63; // 64
+    /// PW: the in-word contribution view (lanes [a, min(a+n,8))).
+    pub const PW: u32 = 127; // 64
+    /// OW: the overflow contribution view (lanes [0, a+n-8)).
+    pub const OW: u32 = 191; // 64
+    pub const WIDTH: u32 = 255;
 }
 
 /// Machine config: which classes the emitted matrices cover.
