@@ -11,6 +11,7 @@ import re
 import shutil
 import statistics
 import struct
+import subprocess
 import sys
 
 from reproduction_native import clean_env, digest, run, save
@@ -125,6 +126,9 @@ def selftest():
 def main(a):
     work=Path(a.work).resolve();src=Path(a.source_dir).resolve();binary=src/'target/release'
     out=work/a.label;out.mkdir(parents=True,exist_ok=True)
+    actual=subprocess.check_output(['git','-C',str(src),'rev-parse','HEAD'],text=True).strip()
+    assert actual==SOURCES[a.label], f'wrong frozen source: {actual}'
+    assert not subprocess.check_output(['git','-C',str(src),'diff','--name-only'],text=True).strip(), 'dirty tracked source'
     cpus=sorted(os.sched_getaffinity(0))[:4]
     env=clean_env();env['MAGNETAR_TIMING']='1'
     seed=work/'seed.bin';seed.write_bytes(bytes.fromhex(SEED))
@@ -132,7 +136,10 @@ def main(a):
     if not verifier.exists():shutil.copy2(binary/'magnetar-verify',verifier)
     # Restrict file reads, not merely cwd. All program source and ELF locations denied.
     allow=[str(verifier.parent),'/usr/lib','/lib','/lib64','/nix/store','/etc/ld.so.cache','/dev/null','/proc']
-    binder={'source':SOURCES[a.label],'binaries':{n:digest(binary/n) for n in ('magnetar-preprocess','magnetar-prove','magnetar-verify','rvrun')},
+    binder={'source':actual,'tree':subprocess.check_output(['git','-C',str(src),'rev-parse','HEAD^{tree}'],text=True).strip(),
+            'manifest':digest(src/'magnetar.json'),'cargo_toml':digest(src/'Cargo.toml'),'cargo_lock':digest(src/'Cargo.lock'),
+            'release_profile':{'opt-level':3,'lto':'thin','codegen-units':4,'panic':'abort','RUSTFLAGS':'unset'},
+            'binaries':{n:digest(binary/n) for n in ('magnetar-preprocess','magnetar-prove','magnetar-verify','rvrun')},
             'seed_hex':SEED,'seed':digest(seed),'cpus':cpus,'env':env,'jail':allow}
     save(out/'binder.json',binder)
     rows=[]
