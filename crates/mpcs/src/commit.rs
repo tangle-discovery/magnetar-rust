@@ -702,6 +702,9 @@ pub fn encode_matrix_basis(
 ) -> EncodedMatrix {
     let n_cols = 1usize << nu;
     let rows_total = (1usize << log_inv_rate) << mu;
+    let _span = crate::tensor_prof::Span::new("encode_matrix",
+        if matches!(basis, PcsBasis::Tensor) { "tensor" } else { "lagrange" },
+        mu as usize, 0, (n_cols * rows_total) as u64, "encoded_symbols", 0);
     if n_cols * rows_total * 16 > stream_cols_max() {
         return encode_matrix_streaming(T, mu, nu, log_inv_rate, basis);
     }

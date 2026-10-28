@@ -68,10 +68,24 @@ fn codeword_rows(params: &LigeritoParams, level: usize) -> usize {
 }
 
 fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {
+    assert!(n > 0, "query domain must be nonempty");
     assert!(s <= n, "cannot draw {s} distinct queries from {n} rows");
     let mut set = std::collections::BTreeSet::new();
     while set.len() < s {
-        set.insert(tr.challenge_u32(dom::PCS, n as u32) as usize);
+        let q = if let Ok(n32) = u32::try_from(n) {
+            // Preserve all representable historical query transcripts.
+            tr.challenge_u32(dom::PCS, n32) as usize
+        } else {
+            // The admitted n=35/36 schedules have 2^32/2^33 rows.
+            // Narrowing those lengths to u32 used to pass zero and panic.
+            // Codeword domains are powers of two: masking a uniform digest
+            // gives an exactly uniform index, with no modulo bias. Only
+            // these previously unusable shapes use the full-digest tag;
+            // one draw per attempt and the without-replacement law remain.
+            assert!(n.is_power_of_two(), "wide query domain must be a power of two");
+            (tr.challenge_field256(dom::PCS).lo.0 as usize) & (n - 1)
+        };
+        set.insert(q);
     }
     set.into_iter().collect()
 }
@@ -168,6 +182,9 @@ fn enforced_from_rows_paired(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256
 /// the result is identical for any group width or thread count.
 fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256, basis: PcsBasis) {
     let mu = g.len().trailing_zeros();
+    let _span = crate::tensor_prof::Span::new("prover_g_rows", basis_name(basis),
+        mu as usize, xs.len(), xs.len() as u64 * g.len() as u64,
+        "row_symbols", xs.len() as u64 * g.len() as u64);
     let build_row = |x: K| match basis {
         PcsBasis::Lagrange => lagrange_row(x, mu),
         PcsBasis::Tensor => tensor_row(x, mu),
@@ -528,6 +545,8 @@ pub fn verify(
         tr.absorb_bytes(dom::PCS, &proof.roots[0]);
     }
     let s0 = query_count(params, 0);
+    let level_span = crate::tensor_prof::Span::new("verify_rows", basis_name(params.basis),
+        mu0 as usize, s0, (s0 * matrix_cols(params, 0)) as u64, "opened_row_symbols", 0);
     let q0 = match sample_queries_capped(tr, codeword_rows(params, 0), s0) {
         Some(q) => q,
         None => return false,
@@ -576,6 +595,7 @@ pub fn verify(
     let enforced0 = enforced_from_rows(&proof.rows[0], &eqfold, alpha0);
     let mut claim = lambda.mul(v).add(enforced0);
     crate::prof::mark("lig0:enforced+eqfold");
+    drop(level_span);
 
     let mut round_idx = 0usize;
     let mut challenges: Vec<F256> = Vec::new();
@@ -598,6 +618,8 @@ pub fn verify(
         }
         let em_rows = codeword_rows(params, i);
         let si = query_count(params, i);
+        let level_span = crate::tensor_prof::Span::new("verify_rows", basis_name(params.basis),
+            mui as usize, si, (si * matrix_cols(params, i)) as u64, "opened_row_symbols", 0);
         let qi = match sample_queries_capped(tr, em_rows, si) {
             Some(q) => q,
             None => return false,
@@ -643,6 +665,7 @@ pub fn verify(
             basis: params.basis,
         });
         claim = claim.add(beta.mul(enforced));
+        drop(level_span);
     }
 
     // Final rounds.
@@ -1092,10 +1115,18 @@ fn lag_level_sum_tensor(lvl: &LagLevel, c: &[F256]) -> F256 {
 /// (`lag_level_sum_tensor`); Lagrange keeps the rational-fold machinery
 /// below (the preprocess bit-table commitments).
 fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
+    let tensor = matches!(lvl.basis, PcsBasis::Tensor);
+    let _span = crate::tensor_prof::Span::new("verify_lag", basis_name(lvl.basis),
+        lvl.k, lvl.xs.len(), if tensor { (lvl.xs.len() * lvl.k) as u64 }
+        else { 1u64 << lvl.k }, if tensor { "rank_factors" } else { "domain_points" }, 0);
     match lvl.basis {
         PcsBasis::Tensor => lag_level_sum_tensor(lvl, c),
         PcsBasis::Lagrange => lag_level_sum_lagrange(lvl, c),
     }
+}
+
+fn basis_name(basis: PcsBasis) -> &'static str {
+    match basis { PcsBasis::Tensor => "tensor", PcsBasis::Lagrange => "lagrange" }
 }
 
 /// Non-delta rows (x outside V_k) are combined into the single rational
@@ -1440,6 +1471,46 @@ impl LigeritoProof {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Exercise the actual query sampler without allocating a codeword.
+    /// The declared envelope includes 2^32 and 2^33 top-level row domains.
+    #[test]
+    fn query_sampler_covers_declared_envelope() {
+        for n in 6..=crate::params::MAX_LOG_LEN {
+            let p = crate::params::params_for_log_len(n);
+            for level in 0..p.dims.len() {
+                let rows = codeword_rows(&p, level);
+                let count = query_count(&p, level);
+                let mut tr = Transcript::new("tensor-query-envelope");
+                let q = sample_queries(&mut tr, rows, count);
+                assert_eq!(q.len(), count, "n={n} level={level}");
+                assert!(q.iter().all(|&x| x < rows));
+                assert!(q.windows(2).all(|w| w[0] < w[1]));
+                if rows >= (1usize << 32) {
+                    assert!(q.iter().any(|&x| x >= rows / 2), "missing high bit");
+                }
+            }
+        }
+    }
+
+    /// Protect every preexisting, representable sampler domain and its
+    /// following challenge: fixing the wide corner must not move old proofs.
+    #[test]
+    fn query_sampler_legacy_transcript_unchanged() {
+        for bits in [3u32, 7, 8, 15, 24, 28, 31] {
+            let n = 1usize << bits;
+            let s = 149.min(n);
+            let mut got = Transcript::new("tensor-query-legacy");
+            let mut old = Transcript::new("tensor-query-legacy");
+            let q = sample_queries(&mut got, n, s);
+            let mut reference = std::collections::BTreeSet::new();
+            while reference.len() < s {
+                reference.insert(old.challenge_u32(dom::PCS, n as u32) as usize);
+            }
+            assert_eq!(q, reference.into_iter().collect::<Vec<_>>());
+            assert_eq!(got.challenge_field256(dom::PCS), old.challenge_field256(dom::PCS));
+        }
+    }
     use crate::commit::{commit, set_encode_threads};
 
     /// The chunk-parallel Montgomery inversion must produce exact inverses

@@ -263,6 +263,7 @@ fn assemble_claims(
 /// per-stage wall time of prove_c3 to stderr. Zero cost when unset
 /// (one env read per mark; marks are few).
 pub(crate) fn tmark(label: &str) {
+    mpcs::tensor_prof::mark(label);
     use std::sync::Mutex;
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);
@@ -407,6 +408,8 @@ pub fn prove_c3(
     input: &[u8; 32],
     budget: u64,
 ) -> Result<C3Proof, String> {
+    mpcs::tensor_prof::begin();
+    let _span = mpcs::tensor_prof::Span::new("prove_c3", "mixed", 0, 0, 1, "full_prove", 0);
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     // Floor semantics shared with protocol3::run_guest: double the budget
     // (up to 2^24) until the guest halts; prove at the halting power of two.
@@ -1051,6 +1054,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
 
 /// Jailed verification: vk (Construction 3 flavor) + proof + public input.
 pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Result<(), String> {
+    mpcs::tensor_prof::begin();
     if vk.flags & 1 != 1 {
         return Err("vk is not a Construction 3 key".into());
     }

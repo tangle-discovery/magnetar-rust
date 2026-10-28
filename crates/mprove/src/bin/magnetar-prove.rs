@@ -7,7 +7,13 @@
 
 use std::process::ExitCode;
 
+#[global_allocator]
+static ALLOC: mpcs::tensor_prof::CountingAllocator = mpcs::tensor_prof::CountingAllocator;
+
 fn main() -> ExitCode {
+    mpcs::tensor_prof::init();
+    mpcs::tensor_prof::mark("prove_cli_start");
+    let _span = mpcs::tensor_prof::Span::new("prove_cli", "mixed", 0, 0, 1, "full_cli", 0);
     // [scale-memory DIET#5] glibc's DYNAMIC mmap threshold ratchets toward
     // 32 MiB as the stage transients are freed, so every later <=32 MiB
     // allocation comes off the arena and freed churn stays resident for the

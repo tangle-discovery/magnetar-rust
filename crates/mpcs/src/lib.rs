@@ -46,3 +46,4 @@ pub mod prof;
 pub mod ringswitch;
 pub mod rs;
 pub mod tower;
+pub mod tensor_prof;

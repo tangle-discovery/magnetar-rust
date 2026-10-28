@@ -5,7 +5,11 @@
 
 use std::process::ExitCode;
 
+#[global_allocator]
+static ALLOC: mpcs::tensor_prof::CountingAllocator = mpcs::tensor_prof::CountingAllocator;
+
 fn main() -> ExitCode {
+    mpcs::tensor_prof::init();
     let mut vk: Option<String> = None;
     let mut cycles: Option<u32> = None;
     let mut proof: Option<String> = None;
@@ -102,6 +106,8 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
                 .unwrap_or(1);
             let mut last_err = None;
             for i in 1..=reps {
+                let _span = mpcs::tensor_prof::Span::new("verify_c3", "mixed", log2_t as usize,
+                    0, 1, "full_verify", 0);
                 let t0 = std::time::Instant::now();
                 let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes);
                 let ms = t0.elapsed().as_secs_f64() * 1e3;
