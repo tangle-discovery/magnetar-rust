@@ -1507,7 +1507,7 @@ pub fn store_stage_prove(
         eqj,
     ];
     for _ in 0..n {
-        let (msg, r) = j_round(tr, dom::ROUTER, &mut arrays, rc_const, 10);
+        let (msg, r) = j_round(tr, dom::ROUTER, &mut arrays, rc_const, 9);
         rounds.push(RoundMsg(msg));
         rho.push(r);
     }
