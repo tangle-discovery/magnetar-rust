@@ -1154,14 +1154,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             vec![],
         );
     }
-    for i in 0..2u32 {
-        b.lin(
-            "bind.widthmode",
-            "lowbits.w_i ⊕ ROM width_i = 0",
-            vec![c.width_mode(i), c.fwidth(i)],
-            vec![],
-        );
-    }
+    // [rc19] bind.widthmode DELETED — it was LATENT-BROKEN for SW stores
+    // since stage 2 (the witness carries the ROUTER form w-1 = (1<<width)-1,
+    // which differs from width's own bits at width=2; every committed guest
+    // stores SD, so nothing tripped it — found by the rc19 high-data
+    // generator class). The width field is pinned by the ROUTER's own
+    // increment identity (stage 2's design note): an over/under-claimed
+    // width routes the wrong lane count and mismatches IncW.
 
     // ---------- v2.1 state tape (replaces Remark-4 next rows) ----------
     // The circuit references ONLY its own row: state_out = transition(row),
