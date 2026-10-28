@@ -47,11 +47,11 @@ def build(vaddr, seed):
     for v, n in emits:
         code += li32(10, v)
         code.append(addi(11, 0, n))
-        code.append(addi(7, 0, 3))
+        code.append(addi(17, 0, 3))
         code.append(ecall())
         model += v.to_bytes(8, 'little')[:n]
     code += li32(10, 0)
-    code.append(addi(7, 0, 93))
+    code.append(addi(17, 0, 93))
     code.append(ecall())
     insns = b''.join(struct.pack('<I', w & 0xffffffff) for w in code)
     return insns, model.hex()

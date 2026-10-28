@@ -33,13 +33,13 @@ def emit_len_prog(vaddr, v1, v2):
         addi(13, 0, 0x9d),           # a3 = sanity (unused)
         addi(10, 0, v1 & 0xfff),     # a0 = emission value 1
         addi(11, 0, 3),              # a1 = length 3
-        addi(7, 0, 3),               # a7 = ECALL-3
+        addi(17, 0, 3),              # a7 = x17 = ECALL-3
         ecall(),                     # emit(v1, 3) at λ=0
         addi(10, 0, v2 & 0xfff),     # a0 = emission value 2
         addi(11, 0, 8),              # a1 = length 8
         ecall(),                     # emit(v2, 8) at λ=3 — CROSSING (a=3, a+n=11)
         addi(10, 0, 0),              # a0 = 0
-        addi(7, 0, 93),              # a7 = ECALL-93
+        addi(17, 0, 93),             # a7 = x17 = ECALL-93
         ecall(),
     ]
     return b''.join(struct.pack('<I', w & 0xffffffff) for w in code)
