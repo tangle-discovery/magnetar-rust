@@ -26,7 +26,7 @@ fi
 printf '%s' "$SEED_HEX" | python3 -c 'import sys; h=sys.stdin.read().strip(); open(sys.argv[1],"wb").write(bytes.fromhex(h))' "$W/seed.bin"
 
 row() { # <elf> <cycles> <tag>
-  local ELF="$BW/$1" CYCLES="$2" TAG="$3" D="$W/$TAG"
+  local ELF="$BW/$1"; local CYCLES="$2"; local TAG="$3"; local D="$W/$TAG"
   mkdir -p "$D"
   PSI=$(awk '/^some/ {print $2}' /proc/pressure/cpu 2>/dev/null || echo "?")
   echo "--- prove $TAG (psi=$PSI)"
