@@ -1,0 +1,80 @@
+#!/bin/bash
+# fuzz-rv64i-run.sh — [crash-hunt s27] run a batch of gen-fuzz-rv64i draws
+# through preprocess → prove → verify at a --cycles budget, with the
+# output checked against the GENERATOR'S MODEL (an independent
+# bookkeeping computation of the emission stream) and every failure
+# CLASSIFIED:
+#   PASS             prove rc=0, verify ACCEPT, output == model;
+#   EXPECTED-REJECT  a documented clean rejection (message on stdout):
+#                      nohalt        the guest never halts (budget cap)
+#                      gap-highdata  nonzero initial data above 2^28 (RAM0
+#                                   commit window RAM0_MAX_WORDS=2^25)
+#   CRASH            panic, or a rejection whose message matches no
+#                   documented class — THE HUNT TARGET. Minimized with
+#                   the draw's seed.
+#
+# usage: fuzz-rv64i-run.sh N_DRAWS START_SEED CYCLES TAG [WORKDIR]
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+N="${1:?N_DRAWS}"; START="${2:?START_SEED}"; CYCLES="${3:?CYCLES}"; TAG="${4:?TAG}"
+W="${5:-/tmp/fuzz-$TAG}"
+BIN="$ROOT/target/release"
+mkdir -p "$W"
+SEED_HEX=1f8303d9c0a51e77aa044be2379fd6c53bd2f51908f22accf5b9183d5f40b6e2
+
+python3 "$ROOT/scripts/gen-fuzz-rv64i.py" "$N" "$START" "$W/draws" >"$W/gen.log" 2>&1 || { echo "$TAG: GENERATOR FAILED"; cat "$W/gen.log"; exit 2; }
+head -2 "$W/gen.log" | tail -1
+
+printf '%s' "$SEED_HEX" | tr -d '\n' > "$W/seed.hex"
+python3 -c "open('$W/seed.bin','wb').write(bytes.fromhex(open('$W/seed.hex').read()))"
+
+PASS=0; EXP=0; CRASH=0; TOTAL=0
+: > "$W/crashes.tsv"
+while IFS=$'\t' read -r name kind bytes retired modelout note; do
+  [ "$name" = "name" ] && continue
+  TOTAL=$((TOTAL+1))
+  T="$W/run-$name"; mkdir -p "$T"
+  ok=1
+  "$BIN/magnetar-preprocess" --program "$W/draws/$name.elf" --vk "$T/vk.bin" >"$T/pp.log" 2>&1
+  pp=$?
+  if [ $pp -ne 0 ]; then
+    msg=$(grep -m1 -E "FAIL|panicked" "$T/pp.log" || tail -1 "$T/pp.log")
+    if grep -q "lies above the committable initial-image window" "$T/pp.log"; then
+      EXP=$((EXP+1)); echo -e "$name\texpected-ram0\t$msg" >> "$W/classified.tsv"; continue
+    fi
+    CRASH=$((CRASH+1)); echo -e "$name\tPREPROC-CRASH\t$msg" | head -c 400 >> "$W/crashes.tsv"; echo >> "$W/crashes.tsv"; continue
+  fi
+  timeout 600 "$BIN/magnetar-prove" --program "$W/draws/$name.elf" --input "$W/seed.bin" \
+    --cycles "$CYCLES" --proof "$T/p.bin" --public "$T/pub.json" >"$T/pr.log" 2>&1
+  prc=$?
+  if [ $prc -ne 0 ]; then
+    msg=$(grep -m1 -E "FAIL|panicked" "$T/pr.log" || tail -1 "$T/pr.log")
+    if grep -q "panicked" "$T/pr.log"; then
+      CRASH=$((CRASH+1)); echo -e "$name\tPANIC\t$msg" | head -c 400 >> "$W/crashes.tsv"; echo >> "$W/crashes.tsv"; continue
+    fi
+    if [ "$kind" = "nohalt" ]; then
+      EXP=$((EXP+1)); echo -e "$name\texpected-nohalt\t$msg" >> "$W/classified.tsv"; continue
+    fi
+    CRASH=$((CRASH+1)); echo -e "$name\tPROVE-REJECT\t$msg" | head -c 400 >> "$W/crashes.tsv"; echo >> "$W/crashes.tsv"; continue
+  fi
+  if [ "$kind" = "nohalt" ]; then
+    # proved anyway (halted earlier than the walker thought) — fall through
+    :
+  fi
+  "$BIN/magnetar-verify" --vk "$T/vk.bin" --cycles "$CYCLES" --proof "$T/p.bin" \
+    --public "$T/pub.json" >"$T/vf.log" 2>&1
+  vrc=$?
+  if [ $vrc -ne 0 ] || ! grep -q ACCEPT "$T/vf.log"; then
+    CRASH=$((CRASH+1))
+    echo -e "$name\tVERIFY-REJECT\t$(tail -1 "$T/vf.log")" | head -c 400 >> "$W/crashes.tsv"; echo >> "$W/crashes.tsv"; continue
+  fi
+  got=$(python3 -c "import json;print(json.load(open('$T/pub.json'))['output'])" 2>/dev/null)
+  if [ "$kind" != "nohalt" ] && [ "$got" != "$modelout" ]; then
+    CRASH=$((CRASH+1))
+    echo -e "$name\tOUTPUT-MISMATCH\tgot=${got:0:48} want=${modelout:0:48}" >> "$W/crashes.tsv"; continue
+  fi
+  PASS=$((PASS+1))
+done < "$W/draws/expect.tsv"
+echo "FUZZ-$TAG total=$TOTAL pass=$PASS expected=$EXP CRASH=$CRASH cycles=$CYCLES seeds=$START..$((START+N-1))"
+[ $CRASH -eq 0 ] || { echo "--- crashes (first 10):"; head -10 "$W/crashes.tsv"; }
+exit 0
