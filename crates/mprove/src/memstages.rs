@@ -242,6 +242,34 @@ pub fn pow2_u_i(cube: usize, lt: usize, per: usize) -> Vec<K> {
     v
 }
 
+pub fn sc_to_bytes(sc: &ScProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, sc.rounds.len() as u32);
+    for r in &sc.rounds {
+        put_u32(&mut b, r.len() as u32);
+        put_fields256(&mut b, r);
+    }
+    put_u32(&mut b, sc.finals.len() as u32);
+    put_fields256(&mut b, &sc.finals);
+    b
+}
+
+pub fn sc_from_bytes(bytes: &[u8]) -> Result<ScProof, String> {
+    let mut sr = SectionReader::new(bytes);
+    let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    let mut rounds = Vec::with_capacity(n);
+    for _ in 0..n {
+        let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        rounds.push(sr.fields256(m).map_err(|e| e.to_string())?);
+    }
+    let m = sr.u32().map_err(|e| e.to_string())? as usize;
+    let finals = sr.fields256(m).map_err(|e| e.to_string())?;
+    if !sr.done() {
+        return Err("trailing bytes in sumcheck".into());
+    }
+    Ok(ScProof { rounds, finals })
+}
+
 /// Prefix positions 0..n (factor's own vars are the cube's low vars).
 pub fn pref(n: usize) -> Vec<usize> {
     (0..n).collect()

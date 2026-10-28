@@ -763,7 +763,7 @@ pub fn prove_c3_with_records(
         &ram.claims,
         &ram.proof,
         log_words,
-        &owt_claims,
+        &owt.claims,
         &state.rho,
         &state.cols,
         &shift.r_o,
@@ -1055,7 +1055,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     tmark("v_twist_ram");
     // OWT ([repr stage 2]): the output channel's public binding.
     let owt_proof = crate::memstages_stages::owt_from_bytes(&p.owt_section)?;
-    let owt_claims =
+    let owt_claims_v =
         crate::memstages_stages::owt_stage_verify(&mut ts, output, log_t, &owt_proof)
             .map_err(|e| format!("Owt: {e}"))?;
     tmark("v_owt");
@@ -1128,7 +1128,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &ram_claims,
         &ram_proof,
         log_words,
-        &owt.claims,
+        &owt_claims_v,
         &state_rho,
         &state_cols,
         &sh.r_o,
