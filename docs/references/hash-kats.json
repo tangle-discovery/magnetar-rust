@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sources": {
+    "sha256": {
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/shs/shabytetestvectors.zip",
+      "archive_sha256": "929ef80b7b3418aca026643f6f248815913b60e01741a44bba9e118067f4c9b8",
+      "member": "shabytetestvectors/SHA256ShortMsg.rsp",
+      "response_sha256": "75e1cb83994638481808e225b9eb0c1ebd0c232d952ac42b61abce6363be283c",
+      "case": "Len = 256"
+    },
+    "keccak": {
+      "url": "https://raw.githubusercontent.com/XKCP/XKCP/master/tests/TestVectors/KeccakF-1600-IntermediateValues.txt",
+      "sha256": "db0947545a5d91c20b2105aac75fac430deafe0ccaecb660af60044244df30d4",
+      "case": "Example with the all-zero input; first State after permutation; Keccak creators test vector (not a NIST CAVP certificate)"
+    }
+  },
+  "cases": [
+    {
+      "id": "nist-sha256-256-bit",
+      "guest": "sha256",
+      "seed": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+      "output": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4"
+    },
+    {
+      "id": "xkcp-keccak-zero",
+      "guest": "keccak-f1600",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+    }
+  ]
+}

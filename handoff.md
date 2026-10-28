@@ -1,4 +1,47 @@
-# MAGNETAR — handoff (C3 lineage; continuation run magnetar-rust-20261022a @ rc10 = 3df9913d — §11/§11.1/§11.2 are current through rc10, §1–§10 describe the inherited 21a @ rc102 base)
+# Magnetar Rust — 20261028a initial checkpoint
+
+The inherited Rust engine builds offline and passes the development self-check, but this run is **not SOLVED**. It starts from main `9a945f651e3b2f2e1b1e78901c497ea10b9872e5` (the later 22a rc14 record). The mounted rc125 handoff and 22a rc3/rc4 numbers describe earlier sources; they are retained as historical evidence, not new measurements. The inherited CHECK.md reports rc13 public 15/15 and a passed-but-held hidden check. The current commission's complete claim settlement has not passed.
+
+## Current evidence and blockers
+
+The exact manifest build `cargo build --release --offline --locked` passed on the root Tangle sandbox with Rust 1.99.1. The root's `scripts/selfcheck.sh` passed 14/14, including a 155-byte key, jailed honest verification, 17 sampled byte flips, wrong output and wrong key rejection. Its 1.0x proof-size result is a flag-only probe and does not establish real-trace scaling. The existing RV64I workload scenarios passed for all 15 guests and five seeds per guest. These own reference models are not a substitute for the exact named external engines.
+
+The new `scripts/references/check_hash_guests.py --prove --out <directory>` passed five actual preprocess/prove/verify scenarios: a NIST CAVP SHA-256 256-bit-message response, the Keccak creators' full 200-byte zero-permutation answer, and three SHA-256 Merkle paths compared with platform hashlib anchored to that NIST response. The fixture names its original URLs, hashes and vector scope. The Keccak vector is an XKCP reference vector, not a NIST validation certificate. A deliberately false known-answer fixture is rejected. This is output-conformance evidence; outside claims review remains required.
+
+The new `scripts/references/probe_abi_regimes.py --out <directory>` passes its honest control and **fails three required contract cases** on the inherited engine:
+
+- `--cycles 1` emits and verifies a Fibonacci proof with 108 retired instructions; the current ABI requires a ceiling. The inherited implementation uses an adaptive budget.
+- A legal store/load at address zero executes and emits LE64(1), but the prover rejects it because cell zero is reserved for dummy accesses.
+- Distinct mutable data addresses `0x10000000` and `0x50000000` execute and emit LE64(1), LE64(2), but the prover rejects them because its memory argument aliases word addresses separated by 1 GiB.
+
+The RAM guards prevent dishonest aliasing but leave valid programs unsupported. These findings are now declared in gaps.json against the required claims they affect. Missing exact external-engine comparisons are also declared. Root reordered work: correctness and regime closure precede optimization mutations; exact baseline measurement and source/cost analysis continue concurrently.
+
+## Security and current architecture
+
+The inherited Construction 3 engine uses Virtual Spartan over the shared dual SIMD R1CS; BinaryTwist registers/RAM/tape and state; BinaryRouter shifts/sub-word stores; BinaryShout bytecode; one Mosaic G commitment and Ligerito evaluation argument with ring switching, plus ROM/RAM0 openings against preprocessing commitments. SHA-256 Fiat–Shamir binds the transcript, program key, input and public output. Existing module/API boundaries and standard hashes are retained. The detailed architecture, ISA expansions and reduction ledger below are historical accounts supplemented by current crates and docs/SOUNDNESS.md; the regime gaps above take precedence over old completeness language.
+
+Actual constants remain S=149 and rho=1/8. The commission's unique-decoding formula gives 123.681174785095 bits per partial level; subtracting log2(10) gives 120.359246690208 for the ten-level query union before other terms. The GF(2^256) reduction terms and declared ROM/QROM hash framing remain under audit against the shipped geometry. No security claim is inferred from a typed 120, and no parameter reduction has been made. The existing CR-only framing caveat and proposed outside reviewer remain disclosed.
+
+## Release-scale measurements and teams
+
+| exact source | workload / padded cycles | prove cycles/s | proof bytes | verify ms | prover peak RSS | reason / paper comparator |
+|---|---|---|---|---|---|---|
+| 9a945f6 inherited release build | bound real-trace workload / 2^20 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | complete source/input/host-bound stage profile running; Table 2/3 comparator retained |
+| 9a945f6 inherited release build | bound real-trace workload / 2^22 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | current-run proof not completed; target >=7.2M cycles/s, ~599 KiB, 11–13 ms, ~6 GiB on published M4 Max host |
+
+The root host reports AMD EPYC-Genoa under KVM, eight online vCPUs and an eight-CPU cgroup quota, with a 16 GiB memory limit. This is a Tangle sandbox measurement environment, not the published 12-performance-core M4 Max host; no normalization is applied. Exact binary, ELF, seed and proof hashes live in the native result receipts.
+
+All three gap leads run concurrently on copied gpt-6.1-sol/xhigh subscription profiles with the canonical skills. Runtime admits each isolated child through the maintained path. Prover-rate has three workers; proof-size and verify-growth are admitting their remaining workers. Actual live and queued counts and sandbox identities are recorded in Knowledge review/admission.md at each checkpoint; queued actors are not counted as live boxes. External RV64I/second-zkVM and real-EVM reference assignments are additional root-owned work. Admission calls have sometimes timed out at the transport boundary after registering a live worker; root recovers the existing identity and never blindly duplicates it.
+
+Root's dependency order is in Knowledge review/plan.md; team state and approach ledgers are in teams/{prover-rate,proof-size,verify-growth}/. No performance improvement, paper-bar match, or full scientific acceptance is claimed by this checkpoint. The open referee dispute c309bb08b9af remains open: 2^14 to2^16 spans two doublings; the inherited 1.92x figure is not a fresh ruling.
+
+## Rebuild and rerun
+
+The Cargo workspace uses vendored licence-compatible dependencies; `.cargo/config.toml` replaces crates.io. Build from the workspace root with `cargo build --release --offline --locked`. Run `bash scripts/selfcheck.sh`, the existing real-trace batteries, and the two new reference/probe scripts above. `python3 scripts/references/probe_abi_regimes.py --out <directory>` currently prints ABI_REGIME_GAPS and exits1; it is a deliberately honest failing gate until those required regimes are implemented. The fixed Lab check still owns SOLVED, including hidden soundness probes and claims review. The original paper-speed and proof-size bar is unchanged.
+
+## Inherited account
+
+The material below is retained from the predecessor and must be read with its own dates, commits, hosts and caveats. It does not override this checkpoint's blockers or missing current measurements.
 
 Clean-room Rust implementation of Magnetar (Setty, ePrint 2026/2423) from the
 paper text and cited works. This handoff is the account the commission
