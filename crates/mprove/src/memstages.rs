@@ -2789,7 +2789,9 @@ pub fn verify_tape(
     // D1: Q8 == public output at a random point.
     {
         let pt = fresh_point(lq + 3, ts);
+        crate::public_layout_profile::mark("v_tape_sumchecks");
         let q8_mle = q8_public_mle(output, log_l2, &pt);
+        crate::public_layout_profile::mark("v_public_output_mle");
         claims.push((AUX_Q8, embed_point(&pt), F256::from_k(q8_mle)));
     }
     // D2: OFF row 0 = 0.

@@ -696,6 +696,7 @@ pub fn verify_vs(
 ) -> Result<Vec<VirtualClaim>, String> {
     let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;
     let x = x_row(input32, w_vars as usize - 1);
+    crate::public_layout_profile::mark("v_public_dual_and_input_row");
     // x is uniform across instances: the verifier holds ONE row (the old
     // per-instance x_rows table was O(T·m) — 549 GiB at T=2^20).
     absorb_vs_statement(ts, a_rom, log_t, input32);

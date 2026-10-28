@@ -17,6 +17,7 @@ pub mod pcs;
 pub mod preprocess;
 pub mod protocol;
 pub mod protocol3;
+pub mod public_layout_profile;
 pub mod regs;
 pub mod wire;
 

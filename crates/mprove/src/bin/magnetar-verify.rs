@@ -5,6 +5,10 @@
 
 use std::process::ExitCode;
 
+#[global_allocator]
+static AUDIT_ALLOCATOR: mprove::public_layout_profile::CountingAllocator =
+    mprove::public_layout_profile::CountingAllocator;
+
 fn main() -> ExitCode {
     let mut vk: Option<String> = None;
     let mut cycles: Option<u32> = None;
@@ -55,6 +59,9 @@ fn main() -> ExitCode {
 }
 
 fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Result<(), String> {
+    if std::env::var_os("MAGNETAR_PUBLIC_LAYOUT_PROFILE").is_some() {
+        mprove::public_layout_profile::enable();
+    }
     let vk_bytes = std::fs::read(vk_path).map_err(|e| format!("read {vk_path}: {e}"))?;
     let vk = mprove::wire::Vk::from_bytes(&vk_bytes).map_err(|e| e.to_string())?;
     let proof_bytes = std::fs::read(proof_path).map_err(|e| format!("read {proof_path}: {e}"))?;
@@ -102,8 +109,10 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
                 .unwrap_or(1);
             let mut last_err = None;
             for i in 1..=reps {
+                mprove::public_layout_profile::mark("cli_read_or_repeat_boundary");
                 let t0 = std::time::Instant::now();
                 let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes);
+                mprove::public_layout_profile::mark("verify_return_and_drops");
                 let ms = t0.elapsed().as_secs_f64() * 1e3;
                 match res {
                     Ok(()) => eprintln!("[verify-warm] run {i}/{reps} {ms:.2} ms ACCEPT"),

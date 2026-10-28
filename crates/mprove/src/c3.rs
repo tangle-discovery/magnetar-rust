@@ -263,6 +263,7 @@ fn assemble_claims(
 /// per-stage wall time of prove_c3 to stderr. Zero cost when unset
 /// (one env read per mark; marks are few).
 pub(crate) fn tmark(label: &str) {
+    crate::public_layout_profile::mark(label);
     use std::sync::Mutex;
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);
@@ -1060,6 +1061,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     // jailed verifier. Also pins cols_rom/security_bits so those bytes are
     // live in the key.
     vk.check_c3()?;
+    tmark("v_key_machine_hash");
     let p = c3_from_bytes(bytes)?;
     tmark("v_parse");
     if p.log2_t >= 32 || (1u64 << p.log2_t) < p.retired as u64 {
@@ -1090,6 +1092,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         }
     }
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    tmark("v_layout_and_output_absorb");
     let lt = log_t as usize;
     // TwistRegs.
     let regs_proof = memwire::twist_stage_from_bytes(&p.regs_section)?;
