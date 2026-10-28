@@ -214,6 +214,34 @@ pub struct Factor {
     pub cf: msumcheck::CFactor,
 }
 
+pub enum FacKind {
+    /// Committed bit table (component code); the claim point maps cube
+    /// variable positions[k] of the factor's k-th own variable.
+    Base(u32, Vec<usize>),
+    /// Prover-known table, bound elsewhere (encoding identities). Carries
+    /// its cube positions so the verifier derives the per-round degree
+    /// schedule (RS-0) from public structure.
+    Derived(Vec<usize>),
+    /// Verifier-computable; both sides build identical tables. Positions
+    /// come from the matching PubTab in product order (EqAt positions /
+    /// DeltaZero-BitsLinear-LessThan from..to / Small vars / Ones empty).
+    Public,
+    /// A factor over the committed ROM bit table; claims go to the dedicated
+    /// cm_ROM opening (not the G mosaic). Positions are the ROM cube
+    /// prefix 0..rom_cube_vars.
+    Rom,
+}
+
+/// pow2 public table for an encoding cube (u: lt, i: per): value 2^i.
+pub fn pow2_u_i(cube: usize, lt: usize, per: usize) -> Vec<K> {
+    let mut v = Vec::with_capacity(1 << cube);
+    for idx in 0..(1usize << cube) {
+        let i = idx >> lt;
+        v.push(K(1u128 << (i.min(per - 1) + (i / per) * 0)));
+    }
+    v
+}
+
 /// Prefix positions 0..n (factor's own vars are the cube's low vars).
 pub fn pref(n: usize) -> Vec<usize> {
     (0..n).collect()

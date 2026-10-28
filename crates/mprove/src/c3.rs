@@ -112,7 +112,7 @@ fn assemble_claims(
     ram_claims: &[StageClaim],
     ram_proof: &TwistStageProof,
     log_words: usize,
-    owt_claims: &[(u32, Vec<K>, K)],
+    owt_claims: &[(u32, Vec<u128>, u128)],
     state_rho: &[u128],
     state_cols: &[(u32, u128)],
     shift_r_o: &[u128],
@@ -699,6 +699,8 @@ pub fn prove_c3_with_records(
     // a verifier-drawn window point, with the final pending word claimed.
     // Replaces the retired tape stage's D1-D4 + the scan link (page 05).
     let h_star = records.last().map(|r| r.hold_out).unwrap_or(0);
+    #[allow(unused_assignments)]
+    let mut log_l2 = 0u32;
     let owt = crate::memstages_stages::owt_stage_prove(
         &mut ts,
         &sys.ram.write_addrs,
@@ -761,7 +763,7 @@ pub fn prove_c3_with_records(
         &ram.claims,
         &ram.proof,
         log_words,
-        &owt.claims,
+        &owt_claims,
         &state.rho,
         &state.cols,
         &shift.r_o,
@@ -866,6 +868,7 @@ pub fn prove_c3_with_records(
     mosaic.extend_from_slice(&ram0_open_bytes);
     tmark("serialize");
     rmark("serialize");
+    log_l2 = out.len().max(1).next_power_of_two().trailing_zeros();
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,
@@ -1157,6 +1160,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     }
     // PCS over segments + aux.
     tmark("v_assemble");
+    let log_l2 = output.len().max(1).next_power_of_two().trailing_zeros();
     let extra = stage_extra_lens(log_t, log_l2, a_rom);
     let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())
         .max(1 << 13)
