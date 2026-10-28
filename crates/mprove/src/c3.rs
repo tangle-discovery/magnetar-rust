@@ -593,6 +593,13 @@ pub fn prove_c3_with_records(
         if shown == 0 {
             eprintln!("SHADOW-DIFF clean");
         }
+        for j in 18..28usize.min(records.len()) {
+            let r = &records[j];
+            eprintln!(
+                "REC j={j} kind={} lam={} lam_out={} rs2v={:x} halted={}",
+                r.ecall_kind, r.lam, r.lam_out, r.rs2v, r.halted
+            );
+        }
         let pwones: Vec<usize> = (0..(1usize << log_t))
             .filter(|&j| (shadow_wit.pw[j] >> 1) & 1 == 1)
             .collect();
