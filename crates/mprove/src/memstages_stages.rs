@@ -1811,7 +1811,7 @@ pub struct TwistStateProof {
 /// pack(final) ⊕ pack(m0), verifier-side) · 64 bit claims.
 pub fn twist_state_prove(
     tr: &mut Transcript,
-    wit: &mtape::StateTapeWitness,
+    wit: &mmem::tape::StateTapeWitness,
     ctx: &mut StageCtx,
 ) -> TwistStateProof {
     let n = wit.n;
