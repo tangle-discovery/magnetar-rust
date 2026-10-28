@@ -3084,6 +3084,152 @@ pub struct MosaicStageProof {
     pub eval_ram0: Vec<(Vec<K>, K, LigeritoProof)>,
 }
 
+impl MosaicStageProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = Vec::new();
+        for p in &self.comp_points {
+            v.extend(p.clone());
+        }
+        v.extend(self.comp_values.clone());
+        for m in &self.batch.round_msgs {
+            v.extend(m.iter().flat_map(|&x| f256_words(x)));
+        }
+        v.extend(f256_words(self.batch.v_G));
+        v.extend(self.rs.s.iter().flat_map(|&x| f256_words(x)));
+        for r in &self.rs.rounds {
+            v.extend(r.iter().flat_map(|&x| f256_words(x)));
+        }
+        v.extend(f256_words(self.rs.final_value));
+        v.extend(
+            self.eval_g
+                .rounds
+                .iter()
+                .flat_map(|r| r.iter().flat_map(|&x| f256_words(x))),
+        );
+        v.extend(f256_words(self.eval_g.w));
+        for (pt, val, _) in &self.eval_rom {
+            v.extend(pt.clone());
+            v.push(*val);
+        }
+        for (pt, val, _) in &self.eval_ram0 {
+            v.extend(pt.clone());
+            v.push(*val);
+        }
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        // Segment layout: header fields, then per-opening (point..., value).
+        let mut segs: Vec<(usize, usize)> = Vec::new(); // (pt len, 1 value) pairs
+        for p in &self.comp_points {
+            segs.push((p.len(), 0));
+        }
+        segs.push((0, 1)); // comp_values block start marker
+        let mut count = 0usize;
+        // comp_points then comp_values
+        for p in &self.comp_points {
+            count += p.len();
+        }
+        count += self.comp_values.len();
+        count += (self.batch.round_msgs.len() * 3 + 1) * 2;
+        count += (self.rs.s.len() + self.rs.rounds.len() * 3 + 1) * 2;
+        count += (self.eval_g.rounds.len() * 3 + 1) * 2;
+        let mut open_offs: Vec<usize> = Vec::new();
+        for (pt, _, _) in self.eval_rom.iter().chain(self.eval_ram0.iter()) {
+            open_offs.push(count);
+            count += pt.len() + 1;
+        }
+        if i >= count {
+            return false;
+        }
+        let mut idx = i;
+        for (p_i, p) in self.comp_points.iter_mut().enumerate() {
+            let _ = p_i;
+            if idx < p.len() {
+                p[idx] = add(p[idx], 1);
+                return true;
+            }
+            idx -= p.len();
+        }
+        if idx < self.comp_values.len() {
+            let c = &mut self.comp_values[idx];
+            *c = add(*c, 1);
+            return true;
+        }
+        idx -= self.comp_values.len();
+        {
+            let n = (self.batch.round_msgs.len() * 3 + 1) * 2;
+            if idx < n {
+                if idx / 2 == self.batch.round_msgs.len() * 3 {
+                    flip_f256_limb(&mut self.batch.v_G, idx);
+                } else {
+                    let flat = idx / 2;
+                    flip_f256_limb(&mut self.batch.round_msgs[flat / 3][flat % 3], idx);
+                }
+                return true;
+            }
+            idx -= n;
+        }
+        {
+            let base = self.rs.s.len() * 2;
+            let nrs = base + (self.rs.rounds.len() * 3 + 1) * 2;
+            if idx < nrs {
+                if idx < base {
+                    flip_f256_limb(&mut self.rs.s[idx / 2], idx);
+                } else {
+                    let j = idx - base;
+                    if j / 2 == self.rs.rounds.len() * 3 {
+                        flip_f256_limb(&mut self.rs.final_value, idx);
+                    } else {
+                        let flat = j / 2;
+                        flip_f256_limb(&mut self.rs.rounds[flat / 3][flat % 3], idx);
+                    }
+                }
+                return true;
+            }
+            idx -= nrs;
+        }
+        {
+            let neg = (self.eval_g.rounds.len() * 3 + 1) * 2;
+            if idx < neg {
+                if idx / 2 == self.eval_g.rounds.len() * 3 {
+                    flip_f256_limb(&mut self.eval_g.w, idx);
+                } else {
+                    let flat = idx / 2;
+                    flip_f256_limb(&mut self.eval_g.rounds[flat / 3][flat % 3], idx);
+                }
+                return true;
+            }
+            idx -= neg;
+        }
+        for (k, off) in open_offs.iter().enumerate() {
+            let _ = off;
+            let total_open = self.eval_rom.len() + self.eval_ram0.len();
+            let _ = total_open;
+            let rom_len = self.eval_rom.len();
+            let (pt, val) = if k < rom_len {
+                let (pt, val, _) = &mut self.eval_rom[k];
+                (pt, val)
+            } else {
+                let (pt, val, _) = &mut self.eval_ram0[k - rom_len];
+                (pt, val)
+            };
+            if idx < pt.len() {
+                pt[idx] = add(pt[idx], 1);
+                return true;
+            }
+            if idx == pt.len() {
+                *val = add(*val, 1);
+                return true;
+            }
+            idx -= pt.len() + 1;
+        }
+        false
+    }
+}
+
 /// Verifier-side public inputs: preprocess commitments + params.
 pub struct MosaicPublic {
     pub rom_params: LigeritoParams,
