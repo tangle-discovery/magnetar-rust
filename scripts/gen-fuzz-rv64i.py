@@ -99,8 +99,12 @@ def enc(ins):
         f3 = {"addi": 0, "slti": 2, "sltiu": 3, "xori": 4, "ori": 6, "andi": 7}[k]
         return i_type(ins[3], ins[2], f3, ins[1], OPIMM)
     if k in ("slli", "srli", "srai"):
+        # f3: SLLI=1, SRLI/SRAI=5 (an f3=1 word with funct6!=0 is ILLEGAL —
+        # the caught encoder bug: the prover's strict gate rejected the
+        # f3=1 SRAI draws the output-only model check could not see).
         f7 = 0 if k == "slli" else (0x20 if k == "srai" else 0)
-        return r_type(f7, ins[3] & 0x3F, ins[2], 1, ins[1], OPIMM)
+        f3 = 1 if k == "slli" else 5
+        return r_type(f7, ins[3] & 0x3F, ins[2], f3, ins[1], OPIMM)
     if k in ("add", "sub", "sll", "slt", "sltu", "xor", "srl", "sra", "or", "and"):
         f3 = {"add": 0, "sub": 0, "sll": 1, "slt": 2, "sltu": 3, "xor": 4,
               "srl": 5, "sra": 5, "or": 6, "and": 7}[k]
@@ -300,12 +304,13 @@ class Walk:
         if self.rnd.random() < 0.5:
             imm = self.rnd.choice([0, 1, 0xFFFFF, 0x12345, 0xDEADB])
             self.emit(("lui", rd, imm))
-            self.x[rd] = 0 if rd == 0 else u64(imm << 12)
+            # LUI sign-extends bit 31 of imm<<12 (imm >= 0x80000 -> negative)
+            self.x[rd] = 0 if rd == 0 else u64(sx((imm << 12) & 0xFFFFFFFF, 32))
         else:
             imm = self.rnd.choice([0, 1, 0xFFFFF, 0x8000, 0x7FFFF])
             pc = self.pc_now(base)
             self.emit(("auipc", rd, imm))
-            self.x[rd] = 0 if rd == 0 else u64(pc + (imm << 12))
+            self.x[rd] = 0 if rd == 0 else u64(pc + sx((imm << 12) & 0xFFFFFFFF, 32))
 
     def load(self, addr_pool):
         rd = self.rnd.choice(SAFE_DST)
@@ -397,20 +402,26 @@ class Walk:
             self.label(self._cur_lbl())
 
     def jalr(self):
-        """ret-style hop: t0 = an absolute label (LI32, assembly-patched);
-        jalr rd, 0(t0) jumps there over DEAD fillers (untracked)."""
+        """ret-style hop, fully TRACKED: auipc t5, 0 (t5 = pc, tracked);
+        jalr rd, off(t5) jumps forward over the jalr + n DEAD fillers to
+        the label at pc + 4*(n+2) (the fillers never execute — untracked;
+        the earlier LI32 form loaded an absolute label into t5 WITHOUT
+        tracking it, desyncing the model)."""
         rd = self.rnd.choice([0, 1, 6])
-        lbl = self._lbl()
-        self.emit(("LI32", 5, ("ABS", lbl)))
-        pc = self.pc_now(self.base)
-        self.emit(("jalr", rd, 5, 0))
+        n = self.rnd.randrange(1, 4)
+        pc0 = self.pc_now(self.base)
+        self.emit(("auipc", 5, 0))
+        self.x[5] = u64(pc0)
+        pc1 = self.pc_now(self.base)
+        off = 4 * (n + 2)          # auipc(i) jalr(i+1) fillers(i+2..i+n+1) label(i+n+2)
+        self.emit(("jalr", rd, 5, off))
         if rd:
-            self.x[rd] = u64(pc + 4)  # the link value
+            self.x[rd] = u64(pc1 + 4)  # the link value
         snap = list(self.x)
-        for _ in range(self.rnd.randrange(1, 4)):
-            self.bitwise_imm()
-        self.x = snap              # dead code: never executed
-        self.label(lbl)
+        for _ in range(n):
+            self.bitwise_imm()     # dead code: never executed
+        self.x = snap
+        self.label(self._lbl())
 
     def fence(self):
         self.emit(("fence",))
@@ -434,10 +445,18 @@ class Walk:
 
     def emit_ecall3(self, val, n):
         self.konst(17, 3)
-        self.konst(10, val)
+        if isinstance(val, tuple) and val[0] == "reg":
+            # emit a COMPUTED register's value: ALU/shift/load results flow
+            # into the OUTPUT STREAM, so value bugs surface in the model
+            # comparison (the f3 encoder bug was invisible to outputs).
+            self.emit(("addi", 10, val[1], 0))
+            v = u64(self.x[val[1]])
+        else:
+            self.konst(10, val)
+            v = u64(val)
         self.konst(11, n)
         self.emit(("ecall",))
-        self.out += (u64(val)).to_bytes(8, "little")[:n]
+        self.out += v.to_bytes(8, "little")[:n]
 
     # -- assembly --
     def assemble(self, base):
@@ -583,6 +602,11 @@ def gen_draw(seed):
     stack_lo, stack_hi = 0xFFFFF000 - 256, 0xFFFFF000
     data_regions.append((stack_lo, stack_hi))
 
+    # the canonical battery input (the fuzz driver proves with THIS seed —
+    # the model is exact only for it: ECALL-2 loads flow into registers and
+    # from there into emissions, so outputs are input-dependent).
+    input32 = bytes.fromhex("1f8303d9c0a51e77aa044be2379fd6c53bd2f51908f22accf5b9183d5f40b6e2")
+
     # ---- the program ----
     w = Walk(rnd, mem0, stack_lo, stack_hi)
     w.base = code_base
@@ -596,7 +620,7 @@ def gen_draw(seed):
             w.konst(r, lo)
         addr_pool.append((r, lo))
     # body: random mix incl. a bounded loop and ECALL patterns
-    w.ecall_block(bytes((seed >> (8 * i)) & 0xFF ^ 0x5A for i in range(32)))
+    w.ecall_block(input32)
     ops = [
         ("opimm", w.op_imm), ("bwimm", w.bitwise_imm), ("shimm", w.shift_imm),
         ("rr", w.reg_reg), ("rrw", w.reg_reg_w), ("lui", lambda: w.lui_auipc(code_base)),
@@ -620,7 +644,9 @@ def gen_draw(seed):
     for step in range(n_body):
         if emit_plan and (rnd.random() < 0.18 or (step == n_body - 1 and not emitted)):
             n = emit_plan.pop()
-            w.emit_ecall3(safe_const(rnd, seed), n)
+            val = (("reg", rnd.choice(SAFE_DST)) if rnd.random() < 0.3
+                   else safe_const(rnd, seed))
+            w.emit_ecall3(val, n)
             emitted = True
         if step == loop_at and w.loops_left > 0:
             # bounded loop with a KNOWN trip count K: t1 = K; label; two

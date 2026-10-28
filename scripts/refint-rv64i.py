@@ -76,10 +76,10 @@ def run(path, input32, max_ret):
         f7 = iw >> 25
         pc4 = pc + 4
         npc = pc4
-        if op == 0x37:                       # LUI
-            v = u64(iw & 0xFFFFF000)
-        elif op == 0x17:                     # AUIPC
-            v = u64(pc + (iw & 0xFFFFF000))
+        if op == 0x37:                       # LUI (sign-extends bit 31)
+            v = u64(sx(iw & 0xFFFFF000, 32))
+        elif op == 0x17:                     # AUIPC (+ sign-extended imm)
+            v = u64(pc + sx(iw & 0xFFFFF000, 32))
         elif op == 0x6F:                     # JAL
             imm = sx((((iw >> 31) & 1) << 20) | (((iw >> 12) & 0xFF) << 12)
                      | (((iw >> 20) & 1) << 11) | (((iw >> 21) & 0x3FF) << 1), 21)
