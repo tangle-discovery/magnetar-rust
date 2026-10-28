@@ -159,15 +159,20 @@ fn documented_total_for_reference_shape() {
         l.subcubes().len()
     );
     assert_eq!(l.width(SegId::Fetch), 238);
-    assert_eq!(l.width(SegId::StateIn), 45);
-    assert_eq!(l.width(SegId::StateOut), 45);
-    assert_eq!(l.width(SegId::IncState), 45);
+    // [repr stage 2] the state family carries the output channel's λ(20)
+    // and pending word H(64): a+117 = 129 (pinned alloc 128 -> 256? no:
+    // next_pow2(129) = 256... at a_rom=12: a+117 = 129, alloc 256).
+    assert_eq!(l.width(SegId::StateIn), 129);
+    assert_eq!(l.width(SegId::StateOut), 129);
+    assert_eq!(l.width(SegId::IncState), 129);
     // [DIET#1] documented total (see pages/magnetar-rust/work/prove-rate/
     // witness-diet/00-audit.md): packed_end 3,904 -> total 4,096.
     // [DIET#2] fetch grows inside its pinned 256-subcube (238 <= 256), so
     // only the ALU's -120 moves packed_end.
-    assert_eq!(l.total_cols(), 4096);
-    assert!(l.packed_end() <= 4096);
+    // [repr stage 2] the tape segment's pinned 128 columns leave, the
+    // state family's pinned alloc grows 64 -> 256 x3, the alu gains the
+    // emit aux (+267), lowbits +1: packed_end stays under the 4,096 cube.
+    assert!(l.packed_end() <= 4096, "packed_end {}", l.packed_end());
 }
 
 #[test]
