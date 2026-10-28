@@ -66,13 +66,16 @@ PB_C=$(comm -12 /tmp/rc19-b.pf /tmp/rc19-h.pf | wc -l); PB_N=$(wc -l < /tmp/rc19
 PU_C=$(comm -12 /tmp/rc19-b.pu /tmp/rc19-h.pu | wc -l); PU_N=$(wc -l < /tmp/rc19-b.pu)
 echo "G3 classification: proof $PB_C/$PB_N common, public $PU_C/$PU_N common"
 # vk: machine_constraint_hash (the LAST 32 B of the 155 B vk) MOVES; every
-# other byte IDENTICAL — asserted per guest.
+# other byte IDENTICAL — asserted per guest (base artifacts from the
+# preserved copy: byteid reuses /tmp/opencode/byteid, so the head run
+# overwrites the base's files).
 VKN=0; VKHASHMOVED=0; VKBAD=0
 while IFS= read -r hrow; do
+  hrel=$(echo "$hrow" | awk '{print $3}' | sed 's#^/tmp/opencode/byteid/##')
   g=$(echo "$hrow" | awk '{print $2}')
-  brow=$(grep " $g\.vk\.bin$" /tmp/rc19-b.vk | head -1)
-  [ -n "$brow" ] || { VKBAD=$((VKBAD+1)); continue; }
-  bf=$(echo "$brow" | awk '{print $3}'); hf=$(echo "$hrow" | awk '{print $3}')
+  bf="/tmp/rc19-base-art/$hrel"
+  hf="/tmp/opencode/byteid/$hrel"
+  [ -f "$bf" ] && [ -f "$hf" ] || { VKBAD=$((VKBAD+1)); continue; }
   VKN=$((VKN+1))
   if cmp -s -n 123 "$bf" "$hf"; then
     if ! cmp -s -i 123 "$bf" "$hf"; then VKHASHMOVED=$((VKHASHMOVED+1)); else VKBAD=$((VKBAD+1)); fi
