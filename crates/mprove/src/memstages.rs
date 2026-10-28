@@ -59,7 +59,31 @@ pub(crate) fn embed_point(pt: &[K]) -> Vec<F256> {
 /// (u, j, q) routing cube. Its G block (2^(log_t+3+lq) bits) OOM-killed
 /// output-heavy shapes; the routing now lives in the AUX_EQM components.
 /// [removed 2026-10-22] AUX_CNT = 107 — the coverage counter bits. S2n
-pub const AUX_OHF: u32 = 109; // (u, m:a_rom) one-hot of pc(u)
+/// [removed 2026-10-28, repr stage 3 OHF fetch re-slice] AUX_OHF = 109 —
+/// the UNSLICED (u, m:a_rom) one-hot of pc(u), 2^a_rom bits/row-equiv
+/// (4,096 at a_rom=12 — the OHF-locked breadth fork). Replaced by the
+/// d_f component tables below (codes 160+i): OHF_i(u, m_i) =
+/// 1[m_i = chunk i of pc(u)], d_f·2^ceil(a_rom/d_f) bits/row-equiv; the
+/// virtual full one-hot is the EXACT product of the component mles
+/// (pinned by ohf_reslice_product_identity_pinned), so H2/H4 keep their
+/// summands verbatim with the product inlined.
+pub const AUX_OHFC: u32 = 160;
+pub const OHF_D: usize = 3;
+
+/// The fetch chunking (offset, width) over the a_rom pc bits: d_f chunks
+/// as equal as possible (a_rom=13 -> [5,4,4]), bigger chunks first. Pure
+/// function of a_rom — the prover, the verifier and the geom twin all
+/// call this same rule, so no vk field carries it.
+pub fn ohf_chunks(a_rom: u32) -> Vec<(usize, usize)> {
+    let a = a_rom as usize;
+    let d = if a >= OHF_D { OHF_D } else { a.max(1) };
+    let base = a / d;
+    let rem = a % d;
+    (0..d)
+        .map(|i| (i * base + i.min(rem), base + usize::from(i < rem)))
+        .collect()
+}
+
 /// (u, i:5) — 32-bit zero-extended tape len(u); committed so the value
 /// identities (S1v) and the row carry chain (S1c) pin it to the trace.
 /// (u, i:5) — carry-into-bit-i of the integer addition OFF(u) + len(u).
@@ -1138,6 +1162,32 @@ pub fn build_ohf_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u64> {
     sup
 }
 
+/// [repr stage 3 / OHF fetch re-slice] The d_f COMPONENT supports: per
+/// chunk i, one entry per u at own index u + (chunk_i(pc(u)) << lt) over
+/// the (u: lt, m_i: w_i) table — log_len = lt + w_i. Same sparse-source
+/// economics as [`build_ohf_support`] (t nonzeros, no 2^w_i factor), and
+/// the product of the component tables IS the dense one-hot (the mle
+/// product identity the re-slice rides — pinned by
+/// ohf_reslice_product_identity_pinned).
+pub fn build_ohf_comp_supports(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<Vec<u64>> {
+    let t = 1usize << log_t as usize;
+    ohf_chunks(a_rom)
+        .iter()
+        .map(|&(off, w)| {
+            let mut sup = Vec::with_capacity(t);
+            for u in 0..t {
+                let mut m = 0usize;
+                for i in 0..w {
+                    m |= (pc_bits[u + ((off + i) << log_t as usize)] as usize) << i;
+                }
+                sup.push((u + (m << log_t as usize)) as u64);
+            }
+            sup.sort_unstable();
+            sup
+        })
+        .collect()
+}
+
 /// The shout stage proof: H1..H6 sumchecks + the ROM-opening claims are
 /// collected as stage claims; the ROMC claims return separately for the
 /// dedicated cm_ROM opening.
@@ -1191,7 +1241,7 @@ pub fn prove_shout(
     st: &ShoutStage,
     fetch_bits: &[u8],
     pc_bits: &[u8],
-    ohf_sup: &[u64],
+    ohf_sups: &[Vec<u64>],
     rom_bits: &[u8],
     fetch_code: u32, // SegId::Fetch mosaic component code
     fetch_alloc_vars: usize,
