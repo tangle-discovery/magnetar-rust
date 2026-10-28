@@ -1,0 +1,16 @@
+[
+  {
+    "downloaded": "upstream-revm-lib.rs",
+    "crate": "revm-19.7.0",
+    "downloaded_sha256": "e0458160d696be98fff459da902b0d2068b7bbf1053069054f2fda2106ed395f",
+    "installed_sha256": "e0458160d696be98fff459da902b0d2068b7bbf1053069054f2fda2106ed395f",
+    "byte_equal": true
+  },
+  {
+    "downloaded": "upstream-interpreter-lib.rs",
+    "crate": "revm-interpreter-15.2.0",
+    "downloaded_sha256": "c4f86349ab395761e4068607d8eea7b3ab37b3597616076bba1acc7c3490f27d",
+    "installed_sha256": "c4f86349ab395761e4068607d8eea7b3ab37b3597616076bba1acc7c3490f27d",
+    "byte_equal": true
+  }
+]
