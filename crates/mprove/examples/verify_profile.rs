@@ -122,7 +122,17 @@ fn main() {
     let t0 = Instant::now();
     let mut extra: Vec<(u32, usize)> = Vec::new();
     extra.push((mprove::memstages::AUX_OHF, log_t as usize + a_rom as usize));
-    let mut stage_claims = tape_claims;
+    let mut stage_claims: Vec<(u32, Vec<mfield::tower256::F256>, mfield::tower256::F256)> =
+        _owt_claims
+            .into_iter()
+            .map(|(c, pt, v)| {
+                (
+                    c,
+                    pt.iter().map(|&x| mprove::memwire::fk256(x)).collect(),
+                    mprove::memwire::fk256(v),
+                )
+            })
+            .collect();
     stage_claims.extend(shout_claims);
     let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())
         .max(1 << 13)
