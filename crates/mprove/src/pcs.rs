@@ -583,11 +583,20 @@ pub fn prove_pcs(
             let got = mpoly::mle_eval256(&tab, pt);
             if got != *v && codes[*i] == 16 {
                 eprintln!(
-                    "EMIT-DIAG comp {i} pt_len {} pt_lead {:?} vzero={} comp_len {}",
+                    "EMIT-DIAG comp {i} pt_len {} pt {:?} vzero={} nonzero_bits={}",
                     pt.len(),
-                    pt.iter().take(8).map(|x| x.canonical_bytes()[0]).collect::<Vec<_>>(),
+                    pt.iter()
+                        .map(|x| {
+                            let b = x.canonical_bytes();
+                            if b[0] < 2 && b[1..].iter().all(|&z| z == 0) {
+                                format!("{}", b[0])
+                            } else {
+                                format!("r{:02x}{:02x}", b[0], b[1])
+                            }
+                        })
+                        .collect::<Vec<_>>(),
                     *v == F256::ZERO,
-                    comps[*i].len()
+                    comps[*i].iter().filter(|&&b| b & 1 == 1).count()
                 );
             }
             if got != *v {
