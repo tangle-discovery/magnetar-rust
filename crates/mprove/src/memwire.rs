@@ -292,17 +292,9 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         rinc.push(cells[wr_cell] ^ rdv_seg);
         cells[wr_cell] = rdv_seg;
         let store = rec.store_en;
-        // [repr stage 2v3 — shadow window] emit rows (ecall kind 3) are NOT
-        // RAM accesses: their ram_r/ram_wv are 0 and their ram_wa is the
-        // VIRTUAL window address. The emission is a shadow write whose
-        // public binding is the OWT (over the emit rows themselves), so the
-        // RAM twist instance must exclude them — a guest store into the
-        // window region [2^29, 2^29+2^20) is an ordinary RAM write to that
-        // word and must never chain with an emission.
-        let emit = ecall && rec.ecall_kind == 3;
-        let store = store && !emit;
-        // LOAD rows read RAM; STORE rows read+write RAM (emit rows: neither).
-        let mem_row = rec.row.class == mvm::rom::class_lane::LOAD || store;
+        // [repr stage 2] emit rows (ecall kind 3) are store rows too: they
+        // read the window word (the RamR prior) and write it back placed.
+        let mem_row = rec.row.class == mvm::rom::class_lane::LOAD || rec.store_en;
         // read address: LOAD → the ALU-computed address; STORE/emit → the
         // store word address (both read the old word for the RamR prior).
         let ra = if rec.row.class == mvm::rom::class_lane::LOAD {
@@ -985,7 +977,7 @@ fn sparse_i1(
 }
 
 /// sparse bit-binding: eq(ρ,j)·W_γ(k)·Π comp_i(k,j) = Σ γ_t v_t.
-fn sparse_bitbind(
+pub(crate) fn sparse_bitbind(
     tr: &mut Transcript,
     dtag: u32,
     a: usize,
@@ -1473,7 +1465,7 @@ pub struct TwistStageOut {
 
 /// Component bit table for sequence `addrs`, chunk i (j-high, chunk-low).
 /// [DIET#9] bit-packed.
-fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> msumcheck::BitTab {
+pub(crate) fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> msumcheck::BitTab {
     let mut b = msumcheck::BitTab::zeroed(1usize << (w + n));
     for (j, &a) in addrs.iter().enumerate() {
         b.set_bit((j << w) | ((a >> (i * w)) & ((1 << w) - 1)));
@@ -2534,6 +2526,6 @@ mod ram_reslice_tests {
 }
 
 /// test-only re-export of the private bitbind shape (units pin).
-fn bitbind_inst_v_pub(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {
+pub(crate) fn bitbind_inst_v_pub(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {
     bitbind_inst_v(a, d, n, rho_cycle, claim)
 }

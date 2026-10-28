@@ -2208,26 +2208,20 @@ fn ecall3_len_faults_and_values() {
     }
 }
 
-/// [rc18 hotfix regression, re-pinned for repr stage 2v3 — the SHADOW
-/// window] Two emissions into the SAME output-window word: the second
-/// emit's shadow `old` word must be the bytes the FIRST emission placed.
-/// The pre-fix engine wrote the window bytes at `wa*8 + b` (a u32 overflow
-/// landing in low memory), so the second emission read `old = 0` and the
-/// prover's twist-stage RamR/RamWv prior claims diverged from the engine —
-/// the "mosaic batch: round 0 sum check failed" class that broke the chaos
-/// corpus at rc17. [2v3] the window is now the SHADOW: the pair rides in
-/// `store_copy` (the proof-side virtual store), the row is NOT a RAM
-/// access (ram_r = ram_wv = 0, store_en = false — the twist/router never
-/// see it), and the increment src ⊕ old still equals the placed bytes.
+/// [rc19 shadow window] Two emissions into the SAME output word: the
+/// emission touches NO guest RAM (the shadow is executor-side — the
+/// stage-2 RAM window is retired, guest memory is FLAT). The records
+/// carry no store slot; the output stream is the concatenation; the
+/// λ/λ_out bookkeeping pins the placement (the witness: LAMW/PW/OW).
 #[test]
 fn ecall3_same_word_second_emission_reads_placed_bytes() {
-    use mvm::abi::OUT_BASE;
     use mvm::micro::run_micro_trace;
     use mvm::virt::expand;
 
     // emit(LE(0x0807060504030201), 3) then emit(LE(0xF1E2D3C4B5A69788), 5):
-    // λ = 3 after the first, so the second emission shares window word 0
-    // (a = 3, w = 8) — bytes [01 02 03] then [88 97 a6 b5 c4] at lanes 3..8.
+    // λ = 3 after the first, so the second shares output word 0 (a = 3,
+    // crossing: bytes [88 97 a6 b5 c4] land at lanes 3..8 IN-WORD and the
+    // emission's last 0 bytes overflow — none here: a+n = 8 exactly).
     let mut w = Vec::new();
     li_seq(A0, 0x0807_0605_0403_0201, &mut w);
     li_seq(A1, 3, &mut w);
@@ -2241,124 +2235,67 @@ fn ecall3_same_word_second_emission_reads_placed_bytes() {
     let elf = build_test_elf(XBASE, &[(XBASE, PF_X | PF_R, words_bytes(&w))]);
     let prog = load(&elf).unwrap();
     let exp = expand(&prog).unwrap();
-    let mut emit_recs: Vec<(u64, u64, u32, u64, u64, bool)> = Vec::new();
+    let mut emit_recs: Vec<(u32, u32)> = Vec::new();
     // bounded budget: run_micro_trace pads records up to max_virtual_cycles
     // (u64::MAX would never return)
     let end = run_micro_trace(&prog, &exp, [0; 32], 1000, &mut |rec, _| {
         if rec.ecall_kind == 3 {
-            emit_recs.push((
-                rec.ram_r,
-                rec.ram_wv,
-                rec.ram_wa,
-                rec.store_copy.0,
-                rec.store_copy.1,
-                rec.store_en,
-            ));
+            emit_recs.push((rec.lam, rec.lam_out));
         }
     })
     .unwrap();
     assert_eq!(emit_recs.len(), 2, "two emit records");
-    assert_eq!(emit_recs[0].2, OUT_BASE, "first emit addresses window word 0");
-    assert_eq!(emit_recs[1].2, OUT_BASE, "second emit addresses the SAME word");
-    // [2v3] the row is NOT a RAM access: ram_r = ram_wv = 0, store_en = false.
-    for (i, r) in emit_recs.iter().enumerate() {
-        assert_eq!(r.0, 0, "emit {i}: ram_r stays 0 (the shadow is not RAM)");
-        assert_eq!(r.1, 0, "emit {i}: ram_wv stays 0 (the shadow is not RAM)");
-        assert!(!r.5, "emit {i}: store_en stays false (the twist/router never see it)");
-    }
-    // First: old = 0 (virgin word), new = bytes 01 02 03 at lanes 0..3.
-    assert_eq!(emit_recs[0].3, 0, "virgin shadow word");
-    assert_eq!(emit_recs[0].4, 0x0000_0000_0003_0201, "placed low 3 bytes");
-    // Second: old = the FIRST emission's placed bytes (the regression).
-    assert_eq!(
-        emit_recs[1].3, 0x0000_0000_0003_0201,
-        "second emission reads the placed bytes (the rc17 bug read 0)"
-    );
-    assert_eq!(
-        emit_recs[1].4, 0xC4B5_A697_8803_0201,
-        "flushed pending + new 5 bytes"
-    );
+    assert_eq!(emit_recs[0], (0, 3), "first emission: λ 0 -> 3");
+    assert_eq!(emit_recs[1], (3, 8), "second emission: λ 3 -> 8 (same word)");
     match end {
         mvm::micro::MicroEnd::Halted { output, .. } => {
             assert_eq!(
                 output,
                 vec![0x01, 0x02, 0x03, 0x88, 0x97, 0xa6, 0xb5, 0xc4],
-                "output stream unaffected"
+                "output stream is the concatenation"
             );
         }
         other => panic!("{other:?}"),
     }
 }
 
-/// [repr stage 2v3 regression — the rc17/rc18 hidden crash class] Guest
-/// stores into the OLD output-window region [2^29, 2^29+2^20) are LEGAL
-/// flat-memory stores (the commission's data memory is the whole 2^32-byte
-/// space with no reserved region): a store/load round-trip there must
-/// succeed, and emissions must stay fully independent of guest memory at
-/// the same addresses (the shadow window is not RAM). Pre-2v3 the executor
-/// faulted these with StoreToOutput — exit 1, stderr-only — which the
-/// check's fresh-ELF generator drew as draw 0 at rc17 AND rc18.
+/// [rc19 shadow window] A guest whose DATA SEGMENT sits inside the retired
+/// window bytes [2^29, 2^29+1MiB) stores and reads back LEGALLY — the ABI
+/// has no reserved region (the crash-hunt 00-window-overlap class; the
+/// stage-2 engine faulted it with StoreToOutput, the check's hidden crash).
 #[test]
-fn window_region_guest_stores_are_legal_flat_memory() {
-    use mvm::abi::OUT_BASE;
+fn store_into_retired_window_is_legal() {
+    use mvm::interp;
     use mvm::micro::run_micro_trace;
     use mvm::virt::expand;
 
-    // store 0xdeadbeef at OUT_BASE+0x40; emit 4 bytes (λ=0 → the SAME
-    // region virtually, word 0 — must NOT touch guest memory); store INTO
-    // the emission's virtual word address (OUT_BASE+0) after emitting;
-    // emit again; halt.
+    // dseg at 0x20000000 (the old window base): store word, read it back,
+    // emit the read value's low byte, halt.
     let mut w = Vec::new();
-    li_seq(A0, OUT_BASE as u64 + 0x40, &mut w);
-    li_seq(A1, 0xdead_beef_cafe_f00d, &mut w);
-    w.push(e::s_type(0, A1, A0, 3, e::STORE)); // sd
-    li_seq(A0, 0x1413_1211_1009_0807, &mut w);
-    li_seq(A1, 4, &mut w);
+    li_seq(A0, 0x2000_0000, &mut w);
+    li_seq(A1, 0xdead_beef, &mut w);
+    w.push(e::s_type(0, A1, A0, 2, e::STORE)); // sw a1, 0(a0) — (imm, src, base, f3, op)
+    w.push(e::i_type(0, A0, 2, A0, e::LOAD)); // lw a0, 0(a0)
+    w.push(e::i_type(1, ZERO, 0, A1, e::OP_IMM));
     w.push(e::i_type(3, ZERO, 0, A7, e::OP_IMM));
-    w.push(e::ECALL); // emit 4 bytes (virtual word OUT_BASE+0)
-    li_seq(T0, 8, &mut w);
-    li_seq(A0, OUT_BASE as u64, &mut w);
-    w.push(e::s_type(0, T0, A0, 3, e::STORE)); // sd at the virtual word
-    li_seq(A0, 0x2122_2324_2526_2728, &mut w);
-    li_seq(A1, 8, &mut w);
-    w.push(e::i_type(3, ZERO, 0, A7, e::OP_IMM));
-    w.push(e::ECALL); // emit 8 more (crosses words; still no RAM touch)
-    w.push(e::i_type(0, ZERO, 0, A0, e::OP_IMM));
-    w.push(e::i_type(0, ZERO, 0, A1, e::OP_IMM));
-    w.push(e::i_type(93, ZERO, 0, A7, e::OP_IMM));
-    w.push(e::ECALL); // halt
-    let elf = build_test_elf(XBASE, &[(XBASE, PF_X | PF_R, words_bytes(&w))]);
+    w.push(e::ECALL);
+    halt(&mut w);
+    let elf = build_test_elf(XBASE, &[
+        (XBASE, PF_X | PF_R, words_bytes(&w)),
+        (0x2000_0000, PF_R | PF_W, vec![0u8; 16]),
+    ]);
     let prog = load(&elf).unwrap();
+    // the reference interpreter agrees (it never reserved the window)
+    match interp::run(&prog, [0; 32], u64::MAX).unwrap() {
+        mvm::interp::RunEnd::Halted { output, .. } => {
+            assert_eq!(output, vec![0xef]);
+        }
+        other => panic!("{other:?}"),
+    }
     let exp = expand(&prog).unwrap();
-    let mut shadow_writes: Vec<(u64, u64)> = Vec::new();
-    let mut guest_stores: Vec<(u32, u64)> = Vec::new();
-    let end = run_micro_trace(&prog, &exp, [0; 32], 1000, &mut |rec, _| {
-        if rec.ecall_kind == 3 {
-            shadow_writes.push(rec.store_copy);
-        }
-        if rec.row.class == mvm::rom::class_lane::STORE {
-            guest_stores.push((rec.ram_wa, rec.ram_wv));
-        }
-    })
-    .unwrap();
-    // the two guest stores land in FLAT memory (no StoreToOutput fault).
-    assert_eq!(guest_stores.len(), 2, "both window-region stores execute");
-    assert_eq!(guest_stores[0].0, OUT_BASE + 0x40);
-    assert_eq!(guest_stores[0].1, 0xdead_beef_cafe_f00d);
-    assert_eq!(guest_stores[1].0, OUT_BASE, "a store AT the virtual word base");
-    assert_eq!(guest_stores[1].1, 8);
-    // the emissions never see the guest's stores: word 0's shadow old is
-    // the placed bytes only (the guest's sd at OUT_BASE is invisible).
-    assert_eq!(shadow_writes.len(), 2);
-    assert_eq!(shadow_writes[0].0, 0, "virgin shadow word 0");
-    assert_eq!(shadow_writes[0].1 & 0xffff_ffff, 0x1009_0807, "placed 4 bytes");
-    match end {
+    match run_micro_trace(&prog, &exp, [0; 32], 1000, &mut |_, _| {}).unwrap() {
         mvm::micro::MicroEnd::Halted { output, .. } => {
-            assert_eq!(
-                output.len(),
-                12,
-                "12 emitted bytes, unaffected by the guest's window stores"
-            );
+            assert_eq!(output, vec![0xef], "micro == interp on window stores");
         }
         other => panic!("{other:?}"),
     }

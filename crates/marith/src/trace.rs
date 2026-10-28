@@ -19,7 +19,7 @@
 
 use crate::cols::Cols;
 use crate::layout::{flags_bits, Layout};
-use crate::visa::{alu_bits, class, jsubc, op};
+use crate::visa::{alu_bits, class, emit_bits, jsubc, op};
 use mvm::micro::StepRecord;
 
 /// Auxiliary witness vectors (produced for the memory arguments; not read by
@@ -772,37 +772,31 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.fl(flags_bits::WEFF) as usize] = weff as u8;
         put(&mut r, cols.fl_retired(0) as u64, retired, 32);
 
-        // store_copy / lowbits ([repr stage 2] the emit rows carry their
-        // own store: lane 0, w-1 = min(a+n,8)-1; guest stores decode the
-        // ROM width mode to w-1 = (1<<mode)-1)
+        // store_copy / lowbits ([rc19] the emit row is NO LONGER a store:
+        // guest stores decode the ROM width mode to w-1 = (1<<mode)-1,
+        // every other row — emit included — carries the plain decode
+        // values wmode = width&3, low3 = the adder's low bits)
         put(&mut r, cols.store_old(0) as u64, rec.store_copy.0, 64);
         put(&mut r, cols.store_src(0) as u64, rec.store_copy.1, 64);
         {
-            let wmode = if emit3 != 0 {
-                // recompute from the StepRecord's store geometry
-                (((rec.lowbits >> 3) & 7) + 1).min(8) as u64 - 1
-            } else if c == class::STORE {
+            let wmode = if c == class::STORE {
                 ((1u64 << (row.width & 3)) - 1)
             } else {
                 (row.width & 3) as u64
             };
-            let low3 = if emit3 != 0 { 0u64 } else { sum & 7 };
-            put(&mut r, cols.low_addr(0) as u64, low3, 3);
+            put(&mut r, cols.low_addr(0) as u64, sum & 7, 3);
             put(&mut r, cols.width_mode(0) as u64, wmode, 3);
         }
-        // [repr stage 2] the emit-store aux words: OH8A (emit-gated decode
-        // of λ[0:3]), OHW (window lanes), CO (crossing), AW (len-masked
-        // a0), PW (placed at lanes), OW (overflow view), and the λ adder
-        // carry chain — all bound by s1 emit.* rows.
-        // [repr stage 2] λW (the running output length) and HW (the pending
-        // word) are row-local witness — the OWT's position-exact window fold
-        // is the binding (misplaced/duplicated/permuted bytes all break it).
-        put(&mut r, cols.a(alu_bits::LAMW, 0) as u64, rec.lam as u64, 20);
-        put(&mut r, cols.a(alu_bits::HW, 0) as u64, rec.hold, 64);
-        // [repr stage 2v3] WEX (the output-window exclusion tree) is DEAD:
-        // guest stores into the window region are legal flat-memory stores
-        // (the shadow window replaced the reserved RAM window), no s1 row
-        // references the tree, and the slots stay zero.
+        // [rc19 shadow window] the emit aux words: OH8A (emit-gated decode
+        // of λ[0:3]), CO (crossing), AW (len-masked a0), PW (in-word
+        // contribution view), OW (overflow contribution view) — all bound
+        // by s1 emit.* rows. λW (the running output length) is row-local
+        // witness; the shadow family's telescope against out' is the
+        // binding (misplaced/duplicated/permuted bytes all break it).
+        // HW (the pending word) and WEX (the window-exclusion tree) DIED
+        // with the RAM window: emissions append into the executor-side
+        // SHADOW buffer (no RAM read/write, no pending, no exclusion).
+        put(&mut r, cols.em(emit_bits::LAMW, 0) as u64, rec.lam as u64, 20);
         // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2) over the
         // λ low bits — UNGATED (the s1 tree rows are ungated; λ = 0 on
         // non-emit rows makes every lane's eq3 well-defined, root gated).
@@ -829,18 +823,33 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             let a0w = rs2v; // the emission value (the remapped rs2v = a0)
                             // OH8A one-hot of a
             for k in 0..8u32 {
-                r[cols.a(alu_bits::OH8A, k) as usize] = (k == ap) as u8;
-            }
-            // OHW window [a, min(a+n,8))
-            for b in 0..8u32 {
-                r[cols.a(alu_bits::OHW, b) as usize] = (b >= ap && (b - ap) < n && b < 8) as u8;
+                r[cols.em(emit_bits::OH8A, k) as usize] = (k == ap) as u8;
             }
             // CO crossing
-            r[cols.a(alu_bits::CO, 0) as usize] = (ap as u32 + n > 8) as u8;
+            r[cols.em(emit_bits::CO, 0) as usize] = (ap as u32 + n > 8) as u8;
+            // SW: the shadow overflow-target word = (λ>>3) + CO (the
+            // seq-1 address witness; the crossing emission's overflow
+            // bytes land at word (λ>>3)+1), with CT the add's carry
+            // temps (c_{i+1} = x_i·c_i, c_0 = CO) — s1 emit.sw rows pin
+            // the chain; off emit both columns are zero.
+            {
+                let co = ((ap as u32 + n) > 8) as u64;
+                let x = lam_in >> 3; // 17 bits
+                let mut carry = co;
+                for i in 0..17u32 {
+                    let xi = (x >> i) & 1;
+                    let si = xi ^ carry;
+                    r[cols.em(emit_bits::SW, i) as usize] = si as u8;
+                    carry = xi & carry;
+                    if i < 16 {
+                        r[cols.em(emit_bits::CT, i) as usize] = carry as u8;
+                    }
+                }
+            }
             // AW: a0 bytes [0,n)
             for i in 0..8u32 {
                 for bit in 0..8u32 {
-                    r[cols.a(alu_bits::AW, 8 * i + bit) as usize] = if i < n {
+                    r[cols.em(emit_bits::AW, 8 * i + bit) as usize] = if i < n {
                         ((a0w >> (8 * i + bit)) & 1) as u8
                     } else {
                         0
@@ -851,8 +860,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for b in 0..8u32 {
                 let src_i = b as i64 - ap as i64;
                 for bit in 0..8u32 {
-                    r[cols.a(alu_bits::PW, 8 * b + bit) as usize] = if src_i >= 0 && src_i < 8 {
-                        r[cols.a(alu_bits::AW, 8 * (src_i as u32) + bit) as usize]
+                    r[cols.em(emit_bits::PW, 8 * b + bit) as usize] = if src_i >= 0 && src_i < 8 {
+                        r[cols.em(emit_bits::AW, 8 * (src_i as u32) + bit) as usize]
                     } else {
                         0
                     };
@@ -862,8 +871,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for i in 0..8u32 {
                 let src_i = 8 - ap + i;
                 for bit in 0..8u32 {
-                    r[cols.a(alu_bits::OW, 8 * i + bit) as usize] = if src_i < 8 {
-                        r[cols.a(alu_bits::AW, 8 * src_i + bit) as usize]
+                    r[cols.em(emit_bits::OW, 8 * i + bit) as usize] = if src_i < 8 {
+                        r[cols.em(emit_bits::AW, 8 * src_i + bit) as usize]
                     } else {
                         0
                     };

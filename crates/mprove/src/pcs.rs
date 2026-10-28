@@ -581,6 +581,28 @@ pub fn prove_pcs(
         for (i, pt, v) in &claims {
             let tab: Vec<K> = comps[*i].iter().map(|&b| K((b & 1) as u128)).collect();
             let got = mpoly::mle_eval256(&tab, pt);
+            if got != *v && codes[*i] == 16 {
+                eprintln!(
+                    "EMIT-DIAG comp {i} pt_len {} pt {:?} vzero={} nonzero_bits={}",
+                    pt.len(),
+                    pt.iter()
+                        .map(|x| {
+                            let b = x.canonical_bytes();
+                            if b[0] < 2 && b[1..].iter().all(|&z| z == 0) {
+                                format!("{}", b[0])
+                            } else {
+                                format!("r{:02x}{:02x}", b[0], b[1])
+                            }
+                        })
+                        .collect::<Vec<_>>(),
+                    *v == F256::ZERO,
+                    comps[*i].iter().filter(|&&b| b & 1 == 1).count()
+                );
+                let colbits: Vec<usize> = (0..(1usize << (pt.len() - 8)))
+                    .filter(|&u| comps[*i][(u << 8) + 128] & 1 == 1)
+                    .collect();
+                eprintln!("EMIT-COL128 ones at u = {colbits:?}");
+            }
             if got != *v {
                 // SCAN-DIAG: which reading of the point matches the claim?
                 let rev = |p: &[F256]| p.iter().rev().copied().collect::<Vec<F256>>();

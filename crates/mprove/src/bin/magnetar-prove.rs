@@ -8,18 +8,6 @@
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    // [stdout visibility] A panic or error message that only reaches stderr
-    // is DIAGNOSTIC WASTE for any harness that shows stdout (the rc17/rc18
-    // check verdicts read "crashed, nonzero 1, no message" while the prover
-    // HAD printed the exact fault to stderr). Mirror every failure line to
-    // stdout so the next crash names itself in the check's own capture.
-    let default_hook = std::panic::take_hook();
-    std::panic::set_hook(Box::new(move |info| {
-        let msg = format!("magnetar-prove: PANIC: {info}");
-        println!("{msg}");
-        eprintln!("{msg}");
-        default_hook(info);
-    }));
     // [scale-memory DIET#5] glibc's DYNAMIC mmap threshold ratchets toward
     // 32 MiB as the stage transients are freed, so every later <=32 MiB
     // allocation comes off the arena and freed churn stays resident for the
@@ -84,7 +72,11 @@ fn main() -> ExitCode {
     match run(&program, &input, cycles, &proof, &public) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            println!("magnetar-prove: FAIL: {e}");
+            // [rc19] the fault/self-check line goes to STDERR and STDOUT
+            // both (one line) so headless checks that only show stdout can
+            // display WHY a prove died (crash-hunt 00-window-overlap: the
+            // hidden draw's StoreToOutput was messageless to the check).
+            println!("magnetar-prove: {e}");
             eprintln!("magnetar-prove: {e}");
             ExitCode::FAILURE
         }

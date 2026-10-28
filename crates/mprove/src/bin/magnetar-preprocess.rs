@@ -29,7 +29,6 @@ fn main() -> ExitCode {
     match run(&program, &vk) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            println!("magnetar-preprocess: FAIL: {e}");
             eprintln!("magnetar-preprocess: {e}");
             ExitCode::FAILURE
         }

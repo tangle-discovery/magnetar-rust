@@ -94,81 +94,6 @@ fn col_claim(
     panic!("column {col} outside {seg:?}");
 }
 
-/// [repr stage 2v3] A unit bit claim on a witness segment column at a row
-/// point (the col_claim shape, u128-flavoured for assemble_claims).
-pub fn owt_col_claim(
-    layout: &marith::layout::Layout,
-    seg: marith::layout::SegId,
-    col: u64,
-    rho: &[u128],
-    value: u128,
-) -> (u32, Vec<u128>, u128) {
-    for sc in layout.seg_subcubes() {
-        if sc.id == Some(seg) && col >= sc.start && col < sc.start + (1u64 << sc.log_len) {
-            let off = (col - sc.start) as usize;
-            let mut pt: Vec<u128> = (0..sc.log_len as usize)
-                .map(|t| ((off >> t) & 1) as u128)
-                .collect();
-            pt.extend(rho.iter().copied());
-            return (seg.code(), pt, value);
-        }
-    }
-    panic!("column {col} outside {seg:?}");
-}
-
-/// [repr stage 2v3] The OWT's mosaic claims: the emit3 factor final on the
-/// flags segment's ECALL-3 lane, the 17 window-word-index bit finals on the
-/// RamWa segment, and the 128 shadow-pair bit finals on StoreCopy — all at
-/// the OWT sum-check's row point (identically assembled on P and V).
-pub fn owt_col_claims(
-    layout: &marith::layout::Layout,
-    proof: &crate::memstages_stages::OwtProof,
-) -> Vec<(u32, Vec<u128>, u128)> {
-    use marith::layout::SegId;
-    let rho = &proof.sc.rho;
-    let mut out: Vec<(u32, Vec<u128>, u128)> = Vec::new();
-    let e3_val = proof.sc.claim(0).expect("emit3 final");
-    let fl_base = layout.col_base(SegId::Flags) as u64;
-    out.push(owt_col_claim(
-        layout,
-        SegId::Flags,
-        fl_base + marith::layout::flags_bits::ECALL_OH as u64
-            + marith::visa::ecall_kind::WRITE_OUTPUT as u64,
-        rho,
-        e3_val,
-    ));
-    let wa_base = layout.col_base(SegId::RamWa) as u64;
-    for i in 0..crate::memstages_stages::K_BITS {
-        out.push(owt_col_claim(
-            layout,
-            SegId::RamWa,
-            wa_base + (crate::memstages_stages::K_BIT0 + i) as u64,
-            rho,
-            proof.k_bits[i],
-        ));
-    }
-    let sc_base = layout.col_base(SegId::StoreCopy) as u64;
-    for c in 0..64usize {
-        out.push(owt_col_claim(
-            layout,
-            SegId::StoreCopy,
-            sc_base + c as u64,
-            rho,
-            proof.old_bits[c],
-        ));
-    }
-    for c in 0..64usize {
-        out.push(owt_col_claim(
-            layout,
-            SegId::StoreCopy,
-            sc_base + 64 + c as u64,
-            rho,
-            proof.src_bits[c],
-        ));
-    }
-    out
-}
-
 /// The stages' mosaic inputs, assembled identically on P and V sides.
 struct Assembled {
     extra_codes: Vec<(u32, Vec<u8>)>,
@@ -640,36 +565,63 @@ pub fn prove_c3_with_records(
     }
     // ---- STAGE 2: TwistRegs ----
     let mut w_mem = memwire::build_mem_witness(&records, sys.log_t);
-    // [repr stage 2v3 — shadow window] the OWT runs over the TRACE ROWS:
-    // each ECALL-3 row's emit3 flag, its VIRTUAL window word index k =
-    // ram_wa bits 3..19 (pinned to λ>>3 by s1's emit.wa rows), and the
-    // shadow word pair (store_copy). The twist's write sequence now
-    // EXCLUDES emit rows, so capture straight from the records.
-    let owt_emit3: Vec<u8>;
-    let owt_kbits: Vec<u8>;
-    let owt_old: Vec<u64>;
-    let owt_src: Vec<u64>;
-    {
-        let t_rows = 1usize << log_t;
-        let mut emit3 = vec![0u8; t_rows];
-        let mut kbits = vec![0u8; t_rows * crate::memstages_stages::K_BITS];
-        let mut old = vec![0u64; t_rows];
-        let mut src = vec![0u64; t_rows];
-        for (j, rec) in records.iter().enumerate().take(t_rows) {
-            if rec.row.class == mvm::rom::class_lane::ECALL && rec.ecall_kind == 3 {
-                emit3[j] = 1;
-                for i in 0..crate::memstages_stages::K_BITS {
-                    kbits[j * crate::memstages_stages::K_BITS + i] =
-                        ((rec.ram_wa >> (crate::memstages_stages::K_BIT0 as u32 + i as u32)) & 1) as u8;
+    // [rc19] the shadow output stage's witness (λW/SW/PW/OW from the
+    // records) — built before the twist stages consume w_mem (independent).
+    let rs2v_base0 = layout.col_base(marith::layout::SegId::Rs2v) as usize;
+    let a0s: Vec<u64> = (0..t)
+        .map(|j| {
+            let mut w = 0u64;
+            for b in 0..64 {
+                w |= ((sys.w_rows.bit_padded(j, rs2v_base0 + b) & 1) as u64) << b;
+            }
+            w
+        })
+        .collect();
+    let shadow_wit = crate::memstages_stages::shadow_witness(&records, &a0s, sys.log_t);
+    let _ = std::env::var("MAGNETAR_SHADOW_DIFF").is_ok();
+    #[allow(clippy::needless_range_loop)]
+    if std::env::var("MAGNETAR_SHADOW_DIFF").is_ok() {
+        let lay0 = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+        let ebase = lay0.col_base(marith::layout::SegId::Emit) as usize;
+        let mut shown = 0;
+        for j in 0..(1usize << log_t) {
+            for (name, off, val) in [
+                ("pw", marith::visa::emit_bits::PW, shadow_wit.pw[j]),
+                ("ow", marith::visa::emit_bits::OW, shadow_wit.ow[j]),
+            ] {
+                for b in 0..64usize {
+                    if off as usize + b >= 256 {
+                        break;
+                    }
+                    let tb = sys.w_rows.bit_padded(j, ebase + off as usize + b) & 1;
+                    let wb = ((val >> b) & 1) as u8;
+                    if tb != wb && shown < 12 {
+                        eprintln!("SHADOW-DIFF j={j} {name} bit{b} trace={tb} wit={wb}");
+                        shown += 1;
+                    }
                 }
-                old[j] = rec.store_copy.0;
-                src[j] = rec.store_copy.1;
             }
         }
-        owt_emit3 = emit3;
-        owt_kbits = kbits;
-        owt_old = old;
-        owt_src = src;
+        if shown == 0 {
+            eprintln!("SHADOW-DIFF clean");
+        }
+        for j in 18..28usize.min(records.len()) {
+            let r = &records[j];
+            eprintln!(
+                "REC j={j} kind={} lam={} lam_out={} rs2v={:x} halted={}",
+                r.ecall_kind, r.lam, r.lam_out, r.rs2v, r.halted
+            );
+        }
+        let pwones: Vec<usize> = (0..(1usize << log_t))
+            .filter(|&j| (shadow_wit.pw[j] >> 1) & 1 == 1)
+            .collect();
+        eprintln!("WIT-PWBIT1 ones at j = {pwones:?}");
+        let pwany: Vec<(usize, u64)> = (0..(1usize << log_t))
+            .filter(|&j| shadow_wit.pw[j] != 0)
+            .map(|j| (j, shadow_wit.pw[j]))
+            .take(6)
+            .collect();
+        eprintln!("WIT-PW nonzero rows = {pwany:?}");
     }
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,
@@ -799,29 +751,34 @@ pub fn prove_c3_with_records(
     let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);
     tmark("store");
     rmark("store");
-    // ---- STAGE 7b: OWT (the output-window telescope) ----
-    // The output channel's public binding: the emissions' per-word XOR
-    // (over the emit rows themselves — the shadow window is not RAM) folds
-    // to the public `out` at a verifier-drawn window point, with the final
-    // pending word claimed. Replaces the retired tape stage's D1-D4 + the
-    // scan link (page 05; [repr stage 2v3] the shadow form).
-    let h_star = records.last().map(|r| r.hold_out).unwrap_or(0);
-    #[allow(unused_assignments)]
-    let mut log_l2 = 0u32;
-    let owt_wit = crate::memstages_stages::OwtWitness {
-        emit3: &owt_emit3,
-        kbits: &owt_kbits,
-        old: &owt_old,
-        src: &owt_src,
+    // ---- STAGE 7b: the SHADOW OUTPUT STAGE (rc9, page 10) ----
+    // The output channel's public binding, re-derived against the
+    // executor-side shadow: the family (2 seqs x 6 comps, ∆⋆/nonempty/
+    // bitbind with the v_t column discharge) + the two-product telescope
+    // folding the contributions PW/OW to the public `out` at a
+    // verifier-drawn word point. NO pending word, NO RAM window.
+    let alu_spec = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Alu)
+        .cloned()
+        .unwrap();
+    let _ = alu_spec;
+    let shadow_cols = crate::memstages_stages::ShadowCols {
+        alu_log: 8, // the Emit segment's 256-col pinned subcube
+        lamw: marith::visa::emit_bits::LAMW,
+        sw: marith::visa::emit_bits::SW,
+        pw: marith::visa::emit_bits::PW,
+        ow: marith::visa::emit_bits::OW,
+        alu_code: marith::layout::SegId::Emit.code(),
     };
     let owt = crate::memstages_stages::owt_stage_prove(
         &mut ts,
-        &owt_wit,
+        &shadow_wit,
         &out,
         log_t as u32,
-        h_star,
+        &shadow_cols,
     );
-    let owt_claims_v = owt_col_claims(&layout, &owt.proof);
     tmark("owt");
     rmark("owt");
     // ---- STAGE 8: Shout ----
@@ -876,7 +833,7 @@ pub fn prove_c3_with_records(
         &ram.claims,
         &ram.proof,
         log_words,
-        &owt_claims_v,
+        &owt.claims,
         &state.rho,
         &state.cols,
         &shift.r_o,
@@ -910,6 +867,13 @@ pub fn prove_c3_with_records(
     );
     extra.extend(
         std::mem::take(&mut ram.aux)
+            .into_iter()
+            .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
+    );
+    // [rc19] LAST, matching stage_extra_lens' order (the mosaic layout's
+    // component order is part of the proof's binding).
+    extra.extend(
+        crate::memstages_stages::shadow_aux(&shadow_wit, sys.log_t)
             .into_iter()
             .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
     );
@@ -981,7 +945,7 @@ pub fn prove_c3_with_records(
     mosaic.extend_from_slice(&ram0_open_bytes);
     tmark("serialize");
     rmark("serialize");
-    log_l2 = out.len().max(1).next_power_of_two().trailing_zeros();
+    let log_l2 = out.len().max(1).next_power_of_two().trailing_zeros();
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,
@@ -1028,6 +992,16 @@ pub fn stage_extra_lens(log_t: u32, _log_l2: u32, a_rom: u32) -> Vec<(u32, usize
         }
     }
     out.push((memwire::AUX_INC_RAM, lt + 6));
+    // [rc19] the shadow output family: 2 sequences x SH_D=6 comps of
+    // width 3 (the 17-bit word space padded to 18).
+    for s in 0..2 {
+        for i in 0..crate::memstages_stages::SH_D {
+            out.push((
+                crate::memstages_stages::AUX_OH_SH0 + (s * crate::memstages_stages::SH_D + i) as u32,
+                lt + crate::memstages_stages::SH_W,
+            ));
+        }
+    }
     out
 }
 
@@ -1196,11 +1170,31 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)
         .map_err(|e| format!("RouterStore: {e}"))?;
     tmark("v_store");
-    // OWT ([repr stage 2v3]): the output channel's public binding.
+    // Shadow output stage ([rc19]): the output channel's public binding.
+    let alu_spec_v = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Alu)
+        .cloned()
+        .unwrap();
+    let _ = alu_spec_v;
+    let shadow_cols_v = crate::memstages_stages::ShadowCols {
+        alu_log: 8,
+        lamw: marith::visa::emit_bits::LAMW,
+        sw: marith::visa::emit_bits::SW,
+        pw: marith::visa::emit_bits::PW,
+        ow: marith::visa::emit_bits::OW,
+        alu_code: marith::layout::SegId::Emit.code(),
+    };
     let owt_proof = crate::memstages_stages::owt_from_bytes(&p.owt_section)?;
-    crate::memstages_stages::owt_stage_verify(&mut ts, output, log_t, &owt_proof)
-        .map_err(|e| format!("Owt: {e}"))?;
-    let owt_claims_v = owt_col_claims(&layout, &owt_proof);
+    let owt_claims_v = crate::memstages_stages::owt_stage_verify(
+        &mut ts,
+        output,
+        log_t,
+        &shadow_cols_v,
+        &owt_proof,
+    )
+    .map_err(|e| format!("Owt: {e}"))?;
     tmark("v_owt");
     // Shout.
     let pc_spec = layout

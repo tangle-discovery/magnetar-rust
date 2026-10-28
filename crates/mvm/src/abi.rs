@@ -15,22 +15,18 @@ pub const INPUT_LEN: usize = 32;
 /// Public output capacity in bytes (1 MiB). Emitting more is a fault.
 pub const OUTPUT_CAP: usize = 1024 * 1024;
 
-/// [repr stage 2v3 — shadow window] The output channel's VIRTUAL window
-/// byte base: ECALL-3 emissions are modeled by the proof as byte-granular
-/// sub-word stores into words `OUT_BASE + 8·(λ>>3)` (bit 29 set, bits
-/// 20..28 zero, bits 3..19 the window word index), carried by the emit
-/// row's `ram_wa` (pinned to f(λ) by s1's `emit.wa` rows) and the shadow
-/// word pair `store_copy` — but the window is NOT guest memory and the
-/// executor never touches RAM on an emission: guest data memory is the
-/// ABI's flat 2^32-byte space with no reserved region (a guest storing
-/// anywhere below 2^32 — including [OUT_BASE, OUT_BASE + 2^20) — is a
-/// legal flat-memory store). The per-word XOR of the emissions'
-/// increments binds to the public `out` fold via the OWT, which selects
-/// exactly the ECALL-3 rows — guest stores can never reach the virtual
-/// addresses (bit 29 with bits 20..28 zero is a legal guest address, but
-/// such a store is an ordinary RAM write the OWT does not see).
+/// [rc19 shadow window] The stage-2 output window is RETIRED: the ABI's
+/// data memory is FLAT below 2^32 with NO reserved region (a guest store
+/// anywhere, including the old [2^29, 2^29+1MiB) window bytes, is legal —
+/// crash-hunt 00-window-overlap). ECALL 3 emissions append into an
+/// EXECUTOR-SIDE shadow buffer that is not guest RAM; the shadow's word
+/// geometry (2^OUTPUT_WINDOW_LOG words of 8 bytes) is the proof-side
+/// telescope's domain, invisible to the guest. The constants below remain
+/// as the shadow geometry's historical anchors (OUT_BASE: the retired
+/// window's byte base — no longer reserved; keep for reference/debug).
 pub const OUT_BASE: u32 = 1 << 29;
-/// log2 of the output window's size in bytes (= log2(OUTPUT_CAP)).
+/// log2 of the output capacity in bytes (= log2(OUTPUT_CAP)) — the shadow
+/// buffer's size class.
 pub const OUT_WINDOW_LOG: u32 = 20;
 
 /// Maximum size of a single `PT_LOAD` segment (64 MiB).

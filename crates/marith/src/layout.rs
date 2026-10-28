@@ -81,7 +81,7 @@ pub const FETCH_FIXED_W: u32 = 214;
 /// (OPOH/CONDOH/SUBOH/LDKOH + trees, 120 bits) left the witness — they are
 /// pre-decoded fields of the PUBLIC ROM row (fetch segment) per paper
 /// SS5.4; the s1 eq-decode trees die.
-pub const ALU_WIDTH: u32 = 2061;
+pub const ALU_WIDTH: u32 = 2014;
 /// Flags width (15 used bits + retired u32 @16..48).
 pub const FLAGS_WIDTH: u32 = 48;
 
@@ -124,6 +124,12 @@ pub enum SegId {
     /// tape the memory lead's state Twist folds" — DIRECT (committed, read
     /// by s1; ARCHITECTURE v2.1).
     IncState,
+    /// [rc19 shadow window] "the emission's address/value witness" (λW, SW,
+    /// CT, CO, OH8A, AW, PW, OW = 255 bits) — DIRECT and PINNED: the shadow
+    /// output stage's discharge claims (the v_t bit MLEs + the telescope's
+    /// PW/OW value claims) land on this segment as mosaic claims, so it
+    /// must own one whole 256-col subcube.
+    Emit,
 }
 
 /// Auxiliary vector identity + registry order (committed inside G, produced by
@@ -161,7 +167,7 @@ impl SegId {
         Self::ORDER.get(c as usize).copied()
     }
     /// Registry order (ARCHITECTURE lists virtual first, then direct).
-    pub const ORDER: [SegId; 16] = [
+    pub const ORDER: [SegId; 17] = [
         SegId::Pc,
         SegId::Fetch,
         SegId::Rs1v,
@@ -178,6 +184,7 @@ impl SegId {
         SegId::StoreCopy,
         SegId::LowBits,
         SegId::IncState,
+        SegId::Emit,
     ];
     pub const fn name(self) -> &'static str {
         match self {
@@ -197,6 +204,7 @@ impl SegId {
             SegId::StoreCopy => "store_copy",
             SegId::LowBits => "lowbits",
             SegId::IncState => "inc.state",
+            SegId::Emit => "emit",
         }
     }
 }
@@ -366,6 +374,7 @@ pub fn is_pinned(s: SegId) -> bool {
             | SegId::StateIn
             | SegId::StateOut
             | SegId::IncState
+            | SegId::Emit
     )
 }
 
@@ -469,6 +478,7 @@ impl Layout {
             SegId::Flags => FLAGS_WIDTH,
             SegId::StoreCopy => 128,
             SegId::LowBits => 6,
+            SegId::Emit => crate::visa::emit_bits::WIDTH,
         }
     }
 
