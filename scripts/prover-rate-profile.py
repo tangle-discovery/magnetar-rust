@@ -17,6 +17,7 @@ import re
 import resource
 import selectors
 import subprocess
+import threading
 import time
 
 TOP = set("build_vs prove_vs twist_regs twist_ram tape scan state shift store "
@@ -107,6 +108,7 @@ def record(args):
                 uname=list(os.uname()), affinity=sorted(os.sched_getaffinity(0)),
                 cpu_count=os.cpu_count(), clock_ticks=os.sysconf("SC_CLK_TCK"),
                 sample_interval_s=args.interval,
+                profiler_sha256=sha(Path(__file__).resolve()),
                 env={k: os.environ.get(k) for k in env_keys}, identities={})
     for path in [Path(command[0])] + args.bind:
         meta["identities"][str(path)] = dict(sha256=sha(path), bytes=path.stat().st_size)
@@ -134,6 +136,14 @@ def record(args):
             (out / "samples.jsonl").open("w", buffering=1) as raw, \
             (out / "events.jsonl").open("w", buffering=1) as journal:
         p = subprocess.Popen(command, stdout=stdout, stderr=subprocess.PIPE)
+        reaped = []
+        def reap_child():
+            # Observe process completion independently of stderr parsing and
+            # durable-event writes. Keep drain-inclusive wall for compatibility.
+            _, status, usage = os.wait4(p.pid, 0)
+            reaped.append((status, usage, time.monotonic() - start))
+        reaper = threading.Thread(target=reap_child)
+        reaper.start()
         (out / "pid").write_text(str(p.pid) + "\n")
         sel = selectors.DefaultSelector()
         sel.register(p.stderr, selectors.EVENT_READ)
@@ -170,7 +180,8 @@ def record(args):
                         # until after child exit on the first e20 run.
                         journal.write(json.dumps(e) + "\n")
                         cpu_start, samples, interval_start = endpoint, [], received
-        _, status, ru = os.wait4(p.pid, 0)
+        reaper.join()
+        status, ru, native_wall = reaped[0]
         code = os.waitstatus_to_exitcode(status)
         p.returncode = code
         wall = time.monotonic() - start
@@ -191,6 +202,8 @@ def record(args):
     all_samples = [s for e in events for s in e["samples"]] + samples
     gaps = [b["t"] - a["t"] for a, b in zip(all_samples, all_samples[1:])]
     report.update(exit=code, full_cli_wall_s=wall, full_cli_user_s=ru.ru_utime,
+                  capture_version=3, native_cli_wall_s=native_wall,
+                  observer_drain_s=wall - native_wall,
                   full_cli_system_s=ru.ru_stime, full_cli_cpu_s=ru.ru_utime + ru.ru_stime,
                   full_cli_ru_maxrss_kib=ru.ru_maxrss, proof=proof_header,
                   expected_log_t=args.expected_log_t, max_sample_gap_s=max(gaps, default=None),
@@ -198,7 +211,9 @@ def record(args):
                   cpu_attribution="estimated at asynchronous stderr receipt, all-thread process ticks",
                   rss_attribution="sampled stage-local total RSS lower bound; HWM is process lifetime")
     (out / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    print(json.dumps({k: report[k] for k in ["complete", "exit", "full_cli_wall_s", "full_cli_cpu_s", "proof"]}))
+    print(json.dumps({k: report[k] for k in ["complete", "exit", "native_cli_wall_s",
+                                           "observer_drain_s", "full_cli_wall_s",
+                                           "full_cli_cpu_s", "proof"]}))
     return 0 if complete else 1
 
 

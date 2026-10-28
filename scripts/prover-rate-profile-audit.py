@@ -52,6 +52,13 @@ def audit(directory, proof):
             require(finite_number(row.get("native_wall_s")), f"{row.get('stage')}: missing native elapsed")
     for field in ("full_cli_wall_s", "full_cli_cpu_s", "full_cli_ru_maxrss_kib", "unattributed_tail_wall_s"):
         require(finite_number(report.get(field)), f"missing/nonfinite/negative {field}")
+    if report.get("capture_version", 0) >= 3:
+        native, drain = report.get("native_cli_wall_s"), report.get("observer_drain_s")
+        require(finite_number(native), "missing/nonfinite/negative native process elapsed")
+        require(finite_number(drain), "missing/nonfinite/negative observer drain")
+        if finite_number(native) and finite_number(drain) and finite_number(report.get("full_cli_wall_s")):
+            require(abs(native + drain - report["full_cli_wall_s"]) < 1e-6,
+                    "native elapsed and observer drain do not reconcile")
     header = report.get("proof") or {}
     require(header.get("log2_t") == report.get("expected_log_t"), "actual trace exponent differs from requested profile scale")
     require(type(header.get("retired")) is int and 0 < header["retired"] <= 2 ** header.get("log2_t", -1),
@@ -71,6 +78,8 @@ def audit(directory, proof):
         require(abs(residual) < 1e-6, f"receipt timeline does not reconcile: {residual}")
     result = dict(verdict="PROFILE_DATA_ACCEPT" if not errors else "PROFILE_DATA_REJECT", errors=errors,
                   cryptographic_verification="SEPARATE_REQUIRED", source=identity.get("source_commit"),
+                  native_cli_wall_s=report.get("native_cli_wall_s"),
+                  observer_drain_s=report.get("observer_drain_s"),
                   full_cli_wall_s=report.get("full_cli_wall_s"), full_cli_cpu_s=report.get("full_cli_cpu_s"))
     print(json.dumps(result, allow_nan=False))
     return 0 if not errors else 1
