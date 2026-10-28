@@ -1559,6 +1559,91 @@ pub struct TwistMemProof {
     pub bitbind: Vec<BitBindSc>,
 }
 
+impl TwistMemProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = self.prior.clone();
+        for x in &self.i2 {
+            v.extend(sc_msgs(&x.sc));
+        }
+        v.extend(sc_msgs(&self.i3.sc));
+        for x in &self.i1 {
+            v.extend(sc_msgs(&x.sc));
+        }
+        v.extend(self.ram0_iota.clone());
+        for b in &self.incw_bits {
+            v.extend(b.clone());
+        }
+        if let Some((v0, bits)) = &self.fresh {
+            v.push(*v0);
+            v.extend(bits.clone());
+        }
+        for ohs in &self.onehot {
+            for oh in ohs {
+                v.extend(oh.r.clone());
+                v.extend(oh.r_prime.clone());
+                v.push(oh.big_c);
+                v.extend(sc_msgs(&oh.sc.sc));
+            }
+        }
+        for nes in &self.nonempty {
+            for ne in nes {
+                v.extend(sc_msgs(&ne.sc));
+            }
+        }
+        for bb in &self.bitbind {
+            v.extend(bb.gamma.clone());
+            v.extend(bb.bits.clone());
+            v.extend(sc_msgs(&bb.sc.sc));
+        }
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        let mut msgs: Vec<&mut K> = Vec::new();
+        msgs.extend(self.prior.iter_mut());
+        for x in &mut self.i2 {
+            bound_msgs_mut(x, &mut msgs);
+        }
+        bound_msgs_mut(&mut self.i3, &mut msgs);
+        for x in &mut self.i1 {
+            bound_msgs_mut(x, &mut msgs);
+        }
+        msgs.extend(self.ram0_iota.iter_mut());
+        for b in &mut self.incw_bits {
+            msgs.extend(b.iter_mut());
+        }
+        if let Some((v0, bits)) = &mut self.fresh {
+            msgs.push(v0);
+            msgs.extend(bits.iter_mut());
+        }
+        for ohs in &mut self.onehot {
+            for oh in ohs {
+                msgs.extend(oh.r.iter_mut());
+                msgs.extend(oh.r_prime.iter_mut());
+                msgs.push(&mut oh.big_c);
+                bound_msgs_mut(&mut oh.sc, &mut msgs);
+            }
+        }
+        for nes in &mut self.nonempty {
+            for ne in nes {
+                bound_msgs_mut(ne, &mut msgs);
+            }
+        }
+        for bb in &mut self.bitbind {
+            msgs.extend(bb.gamma.iter_mut());
+            msgs.extend(bb.bits.iter_mut());
+            bound_msgs_mut(&mut bb.sc, &mut msgs);
+        }
+        if i >= msgs.len() {
+            return false;
+        }
+        *msgs[i] = add(*msgs[i], 1);
+        true
+    }
+}
+
 /// Iota_c (Î) part of the zero-tail M̂0: the MLE of the packed word table at
 /// r_low — the RAM0 claim opened by Mosaic (Q3).
 fn fresh_pts_ref(pts: &Option<(Vec<K>, Vec<K>)>) -> &(Vec<K>, Vec<K>) {
