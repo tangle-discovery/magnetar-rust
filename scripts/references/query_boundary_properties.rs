@@ -94,6 +94,81 @@ fn independent_wide_merkle_indices_and_serialization() {
         let mut b = vec![0]; b.extend_from_slice(&index.to_be_bytes()); b.extend_from_slice(&bytes);
         assert_eq!(mhash::merkle_leaf(index, &bytes), mhash::sha2::sha256(&b));
         assert_ne!(mhash::merkle_leaf(index, &bytes), mhash::merkle_leaf(index ^ (1 << 32), &bytes));
+        let path = vec![[0x5au8; 32]; 33];
+        let mut root = mhash::merkle_leaf(index, &bytes);
+        for (depth, sibling) in path.iter().enumerate() {
+            root = if (index >> depth) & 1 == 0 { mhash::merkle_node(&root, sibling) }
+                   else { mhash::merkle_node(sibling, &root) };
+        }
+        assert!(crate::commit::verify_row(&root, index as usize, &bytes, &path));
+        assert!(!crate::commit::verify_row(&root, (index ^ (1 << 32)) as usize, &bytes, &path));
     }
     println!("INDEPENDENT_MERKLE_PASS wide_index_cases=4");
+}
+
+fn enumerate_tail(dims: &mut Vec<(u32, u32)>, out: &mut Vec<Vec<(u32, u32)>>) {
+    let mu = dims.last().unwrap().0;
+    for chop in 3..=5 {
+        dims.push((mu - chop, chop));
+        if mu - chop <= 15 { out.push(dims.clone()); }
+        else { enumerate_tail(dims, out); }
+        dims.pop();
+    }
+}
+
+#[test]
+fn independent_all_admissible_family_shapes_and_bases() {
+    let mut schedule_count = 0; let mut level_cases = 0; let mut wide = 0;
+    for n in 6..=36 {
+        let mut schedules = Vec::new();
+        for nu in 6..=8 {
+            if n < nu { continue; }
+            let mut dims = vec![(n - nu, nu)];
+            if n - nu <= 12 { schedules.push(dims); }
+            else { enumerate_tail(&mut dims, &mut schedules); }
+        }
+        schedules.retain(|dims| dims.len() <= if n >= 34 { 4 } else { 3 });
+        for dims in schedules {
+            schedule_count += 1;
+            for basis in [PcsBasis::Tensor, PcsBasis::Lagrange] {
+                let p = LigeritoParams { dims: dims.clone(), queries: 149, log_inv_rate: 3, basis };
+                assert!(p.validate().is_ok());
+                for level in 0..p.dims.len() {
+                    let rows = codeword_rows(&p, level);
+                    let s = query_count(&p, level);
+                    let mut tr = Transcript::new("independent-family");
+                    tr.absorb_bytes(dom::PCS, &n.to_le_bytes());
+                    let mut oracle = RawOracle::new("independent-family", &n.to_le_bytes());
+                    let got = sample_queries(&mut tr, rows, s);
+                    let mut wanted = BTreeSet::new();
+                    while wanted.len() < s { wanted.insert(oracle.query(rows)); }
+                    assert_eq!(got, wanted.into_iter().collect::<Vec<_>>());
+                    assert_eq!(tr.challenge_field256(dom::PCS).canonical_bytes(), oracle.draw(b"MAGNETAR-CHAL"));
+                    if rows > u32::MAX as usize { wide += 1; }
+                    level_cases += 1;
+                }
+            }
+        }
+    }
+    println!("INDEPENDENT_FAMILY_PASS schedules={schedule_count} level_basis_cases={level_cases} wide={wide}");
+}
+
+#[test]
+fn independent_wide_codec_shape_roundtrip_no_codeword() {
+    for n in [35, 36] {
+        let p = crate::params::params_for_log_len(n);
+        let mut proof = LigeritoProof { roots: vec![[0xabu8; 32]; p.r_levels()],
+            rows: Vec::new(), paths: Vec::new(), rounds: vec![[F256::ZERO; 3]; p.dims[0].0 as usize], w: F256::ONE };
+        for level in 0..p.dims.len() {
+            proof.rows.push(vec![vec![K(123); matrix_cols(&p, level)]; query_count(&p, level)]);
+            proof.paths.push(vec![vec![[0x5au8; 32]; (p.dims[level].0 + p.log_inv_rate) as usize]; query_count(&p, level)]);
+        }
+        let mut bytes = proof.to_bytes(&p);
+        let decoded = LigeritoProof::from_bytes(&bytes, &p).unwrap();
+        assert_eq!(decoded.to_bytes(&p), bytes);
+        assert!(LigeritoProof::from_bytes(&bytes[..bytes.len() - 1], &p).is_none());
+        bytes.push(0);
+        assert!(LigeritoProof::from_bytes(&bytes, &p).is_none());
+    }
+    println!("INDEPENDENT_WIDE_CODEC_PASS n35_n36=2 synthetic_not_proofs");
 }
