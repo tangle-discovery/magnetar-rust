@@ -288,13 +288,14 @@ fn ram_reslice_mosaic_closure_pinned() {
             .expect("fib-class layout closes")
             .2;
         assert_eq!(l, log_t as usize + 12, "fib-class closes at log_t+12");
-        // the fork: keccak-class outputs (log_l2=8) sit exactly at the
-        // 4,096-bit budget; alignment waste keeps them at log_t+13.
+        // [repr stage 2] the fork resolved: keccak-class outputs (log_l2=8)
+        // drop below the 4,096 budget (the tape machinery's content left)
+        // and STEP to log_t+12.
         let lens8 = mprove::c3::stage_extra_lens(log_t, 8, 6);
         let l8 = mprove::pcs::mosaic_layout_for(6, log_t, &lens8)
             .expect("keccak-class layout closes")
             .2;
-        assert_eq!(l8, log_t as usize + 13, "keccak-class stays at log_t+13");
+        assert_eq!(l8, log_t as usize + 12, "keccak-class steps to log_t+12");
     }
 }
 
@@ -817,7 +818,7 @@ fn store_sparse_matches_dense() {
                     vals: wb1v,
                 }),
                 Factor::Table(TableFactor {
-                    id: 8,
+                    id: 4,
                     vars: {
                         let mut v = vec![2usize];
                         v.extend(jj..jj + n);
@@ -826,7 +827,7 @@ fn store_sparse_matches_dense() {
                     vals: wb2v,
                 }),
                 Factor::Table(TableFactor {
-                    id: 4,
+                    id: 5,
                     vars: {
                         let mut v = vec![10usize];
                         v.extend(jj..jj + n);
@@ -835,7 +836,7 @@ fn store_sparse_matches_dense() {
                     vals: ab0v,
                 }),
                 Factor::Table(TableFactor {
-                    id: 5,
+                    id: 6,
                     vars: {
                         let mut v = vec![11usize];
                         v.extend(jj..jj + n);
@@ -844,7 +845,7 @@ fn store_sparse_matches_dense() {
                     vals: ab1v,
                 }),
                 Factor::Table(TableFactor {
-                    id: 6,
+                    id: 7,
                     vars: {
                         let mut v = vec![12usize];
                         v.extend(jj..jj + n);
@@ -853,7 +854,7 @@ fn store_sparse_matches_dense() {
                     vals: ab2v,
                 }),
                 Factor::Table(TableFactor {
-                    id: 7,
+                    id: 8,
                     vars: (0..13).collect(),
                     vals: rcv,
                 }),
