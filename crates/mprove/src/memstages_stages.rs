@@ -23,12 +23,30 @@
 
 use crate::ledger::{ClaimLedger, Stage};
 use crate::wire::{put_u32, SectionReader, WireError};
-
 use mfield::tower256::F256;
-use mmem::dep::sumcheck::SumcheckProof;
-use mmem::dep::sumcheck::TableClaim;
+use mfield::K as FK;
+use mhash::{dom, Transcript};
+use mmem::addr::expand_component;
+use mmem::dep::field::{add, inv, mul};
+use mmem::dep::mle::{bind_leading, eq, eq_table, eval_mle, lt_mle};
+use mmem::dep::sumcheck::{
+    eval_poly, Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor,
+};
+use mmem::dep::sumcheck::{SumcheckProof as _SP2, TableClaim as _TC2};
+use mmem::dep::ChallengeSource;
+use mmem::onehot::Component;
+use mmem::onehot::{self, DeltaStarParams};
+use mmem::router;
+use mmem::shout;
+use mmem::tape::StateTapeWitness;
+use mmem::twist::{self, TwistTrace, ELL};
+use mpoly::{PolyId, VirtualClaim};
 
 type K = u128; // mmem stub field == mfield::K bits (mmem claims.rs cross-check)
+#[allow(unused_imports)]
+use _SP2 as _;
+#[allow(unused_imports)]
+use _TC2 as _;
 
 fn put_k(b: &mut Vec<u8>, v: K) {
     b.extend_from_slice(&FK(v).canonical_bytes());
@@ -2119,7 +2137,7 @@ pub struct TwistStateProof {
 /// pack(final) ⊕ pack(m0), verifier-side) · 64 bit claims.
 pub fn twist_state_prove(
     tr: &mut Transcript,
-    wit: &mmem::tape::StateTapeWitness,
+    wit: &StateTapeWitness,
     ctx: &mut StageCtx,
 ) -> TwistStateProof {
     let n = wit.n;
