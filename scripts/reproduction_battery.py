@@ -43,6 +43,9 @@ def main(a):
         for f in (vk,proof,public):shutil.copy2(f,capsule/f.name)
         argv=[capsule/'magnetar-verify','--vk','vk.bin','--cycles','4096','--proof','proof.bin','--public','public.json']
         def verify(tag,va=argv,extra=None):return call(tag,va,extra,allow,capsule,120)
+        cold=[verify('cli-'+str(i)) for i in range(4)]
+        assert all(r.get('returncode')==0 and 'ACCEPT' in r.get('stderr','') for r in cold),'honest CLI failure'
+        row['cli_samples']=[{key:r[key] for key in ('wall_ms','cpu_ms','returncode')} for r in cold]
         r=verify('honest',extra={'MAGNETAR_VERIFY_REPEAT':'4'});row['warm_ms']=parse_warm(r)
         row['honest']=True;row['probes']=[]
         b=proof.read_bytes();row['log2_t']=int.from_bytes(b[8:12],'little');row['retired']=int.from_bytes(b[12:16],'little')
@@ -87,6 +90,10 @@ def depth(a):
         verify(case,out/'vk.bin',Path(p),out/'public.json','reject')
     for case,p in mod.path_mutants('vk',(base/'vk.bin').read_bytes(),'vk'):
         verify(case,Path(p),out/'proof.bin',out/'public.json','reject')
+    vkb=(base/'vk.bin').read_bytes()
+    for tag,b in [('trunc154',vkb[:-1]),('trunc100',vkb[:100]),('trunc1',vkb[:1]),('plus1',vkb+b'\0')]:
+        p=out/('vk-explicit-'+tag+'.vk');p.write_bytes(b)
+        verify('vk:'+tag,p,out/'proof.bin',out/'public.json','reject')
     for case,p,must in mod.json_mutants((base/'public.json').read_text()):
         verify(case,out/'vk.bin',out/'proof.bin',Path(p),must)
     for n in (1,2,4096,65536,1<<21,1<<24,(1<<31)-1,(1<<32)-1):
