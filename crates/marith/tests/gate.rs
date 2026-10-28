@@ -520,10 +520,11 @@ fn gate_detects_tampering() {
     assert!(count_failures(w) > 0, "emit-src tamper must be detected");
 
     let mut w = t.w_bits.clone();
-    // flip the pending word HW bit on the emit row (the row-local witness
-    // the src mix flushes at lanes [0,a)).
-    w.xor_bit(3, cols.a(alu_bits::HW, 0) as usize);
-    assert!(count_failures(w) > 0, "pending-H tamper must be detected");
+    // flip the len-masked emission word AW bit on the emit row — the
+    // value the src mix places (HW is live only when a > 0; this
+    // program's emit has a = 0, so AW is the always-live value tamper).
+    w.xor_bit(3, cols.a(alu_bits::AW, 0) as usize);
+    assert!(count_failures(w) > 0, "emission-word tamper must be detected");
 
     let mut w = t.w_bits.clone();
     // flip λW bit 0 on the emit row (the running output length).
