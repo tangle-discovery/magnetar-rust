@@ -215,7 +215,7 @@ fn assemble_claims(
         ));
     }
     // store: X on StoreCopy; G on flags.store_en; 5 lowbits.
-    let mut spt: Vec<u128> = store_rho[2..9].to_vec();
+    let mut spt: Vec<u128> = store_rho[3..10].to_vec();
     spt.extend(store_rho[13..].iter().copied());
     claims.push((
         marith::layout::SegId::StoreCopy.code(),
