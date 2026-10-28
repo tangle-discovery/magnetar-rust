@@ -18,12 +18,12 @@ SEED_HEX="c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222"
 THREADS=6
 CYCLES=$((1 << K))
 ELF="$ROOT/guests/scale/bin/fibonacci-scale.e$K.elf"
-[ -f "$ELF" ] || { echo "RAM9-AB FAIL: missing $ELF" >&2; exit 1; }
+[ -f "$ELF" ] || { echo "STAGE2-AB FAIL: missing $ELF" >&2; exit 1; }
 printf '%s' "$SEED_HEX" | python3 -c 'import sys; h=sys.stdin.read().strip(); assert len(h)==64; open(sys.argv[1],"wb").write(bytes.fromhex(h))' "$W/seed.bin"
 
 echo "== build HEAD (isolated target dir)"
 ( cd "$ROOT" && CARGO_TARGET_DIR="$W/head-target" cargo build --release --offline --locked \
-    >"$LOGS/ab-head-build.log" 2>&1 ) || { echo "RAM9-AB FAIL head build" >&2; exit 1; }
+    >"$LOGS/ab-head-build.log" 2>&1 ) || { echo "STAGE2-AB FAIL head build" >&2; exit 1; }
 
 echo "== build BASE $BASE_REF (isolated target dir + worktree)"
 BASE_SHA=$(git -C "$ROOT" rev-parse --verify "$BASE_REF^{commit}" 2>/dev/null || echo "$BASE_REF")
@@ -34,10 +34,10 @@ if ! git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
     || git -C "$ROOT" fetch --unshallow origin >>"$LOGS/ab-base-fetch.log" 2>&1 \
     || true
 fi
-git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || { echo "RAM9-AB FAIL base object not reachable" >&2; exit 1; }
-git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 || { echo "RAM9-AB FAIL base worktree" >&2; exit 1; }
+git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || { echo "STAGE2-AB FAIL base object not reachable" >&2; exit 1; }
+git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 || { echo "STAGE2-AB FAIL base worktree" >&2; exit 1; }
 ( cd "$W/base" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$W/base-target" \
-    cargo build --release --offline --locked >"$LOGS/ab-base-build.log" 2>&1 ) || { echo "RAM9-AB FAIL base build" >&2; exit 1; }
+    cargo build --release --offline --locked >"$LOGS/ab-base-build.log" 2>&1 ) || { echo "STAGE2-AB FAIL base build" >&2; exit 1; }
 
 HB="$W/head-target/release"; BB="$W/base-target/release"
 prove_one() { # <bin> <tag> <outdir>
@@ -46,7 +46,7 @@ prove_one() { # <bin> <tag> <outdir>
   env MAGNETAR_THREADS=$THREADS MAGNETAR_TIMING=1 python3 "$ROOT/scripts/peak_rss.py" \
     "$BIN/magnetar-prove" --program "$ELF" --input "$W/seed.bin" \
     --cycles "$CYCLES" --proof "$D/proof.bin" --public "$D/public.json" \
-    > "$D/prove.log" 2>&1 || { echo "RAM9-AB FAIL $TAG prove" >&2; exit 1; }
+    > "$D/prove.log" 2>&1 || { echo "STAGE2-AB FAIL $TAG prove" >&2; exit 1; }
   local WALL RSS PSI CPU
   WALL=$(grep '^WALL_MS' "$D/prove.log" | tail -1 | cut -d' ' -f2)
   RSS=$(grep '^PEAK_RSS_BYTES' "$D/prove.log" | tail -1 | cut -d' ' -f2)
@@ -59,16 +59,20 @@ verify_one() { # <bin> <vk> <dir> <tag>
   env MAGNETAR_TIMING=1 python3 "$ROOT/scripts/peak_rss.py" \
     "$BIN/magnetar-verify" --vk "$VK" --cycles "$CYCLES" \
     --proof "$D/proof.bin" --public "$D/public.json" > "$D/verify.log" 2>&1
-  grep -q 'ACCEPT' "$D/verify.log" || { echo "RAM9-AB FAIL verify $TAG" >&2; exit 1; }
+  grep -q 'ACCEPT' "$D/verify.log" || { echo "STAGE2-AB FAIL verify $TAG" >&2; exit 1; }
   echo "VERIFY $TAG wall_ms=$(grep '^WALL_MS' "$D/verify.log" | tail -1 | cut -d' ' -f2)"
 }
 
 # preprocess once per side (the re-slice must NOT move the vk: assert IDENTICAL)
 env MAGNETAR_THREADS=$THREADS "$HB/magnetar-preprocess" --program "$ELF" --vk "$W/head/vk.bin" >/dev/null 2>&1
 env MAGNETAR_THREADS=$THREADS "$BB/magnetar-preprocess" --program "$ELF" --vk "$W/base/vk.bin" >/dev/null 2>&1
-cmp -s "$W/head/vk.bin" "$W/base/vk.bin" \
-  && echo "vk IDENTICAL across versions (machine_constraint_hash FLAT — ruling condition 3)" \
-  || { echo "RAM9-AB FAIL: vk moved (stage 1 must not move the vk)"; exit 1; }
+# [stage 2] vk moves by EXACTLY machine_config_hash (the last 32 bytes)
+python3 -c "
+vb=open('$W/base/vk.bin','rb').read(); vh=open('$W/head/vk.bin','rb').read()
+assert len(vb)==155 and len(vh)==155, (len(vb), len(vh))
+assert vb[:123]==vh[:123], 'frozen vk fields moved'
+assert vb[123:]!=vh[123:], 'machine_config_hash did not move'
+" || { echo "STAGE2-AB FAIL: vk field set"; exit 1; }
 
 echo "== interleaved A/B x$ITERS at e$K (A=base rc15, B=ram9 HEAD)"
 for i in $(seq 1 "$ITERS"); do
@@ -82,7 +86,7 @@ verify_one "$BB" "$W/base/vk.bin" "$W/base/run$ITERS" "base-self"
 if "$HB/magnetar-verify" --vk "$W/head/vk.bin" --cycles "$CYCLES" \
     --proof "$W/base/run$ITERS/proof.bin" --public "$W/base/run$ITERS/public.json" \
     >"$W/cross.log" 2>&1; then
-  echo "RAM9-AB FAIL: cross-version ACCEPTED (base proof vs HEAD verifier)"; exit 1
+  echo "STAGE2-AB FAIL: cross-version ACCEPTED (base proof vs HEAD verifier)"; exit 1
 else
   echo "CROSS-VERSION base-proof-vs-head-verifier: rejected (ok)"
 fi
