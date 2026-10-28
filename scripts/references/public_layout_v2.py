@@ -77,6 +77,9 @@ def main():
         ('regshift', [asm('addi', 't0', 'zero', 7), asm('addi', 't1', 'zero', 37),
                       asm('sll', 't0', 't0', 't1'), asm('srl', 't0', 't0', 't1'),
                       asm('sra', 't0', 't0', 't1'), *halt]),
+        ('input-output9', [asm('addi', 'a7', 'zero', 2), asm('addi', 'a0', 'zero', 8),
+                           asm('ecall'), asm('addi', 'a1', 'zero', 8),
+                           asm('addi', 'a7', 'zero', 3), asm('ecall'), *halt]),
     ]
     seed = out / 'seed.bin'
     seed.write_bytes(bytes(range(32)))
