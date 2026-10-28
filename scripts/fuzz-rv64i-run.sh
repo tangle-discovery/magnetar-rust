@@ -19,6 +19,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 N="${1:?N_DRAWS}"; START="${2:?START_SEED}"; CYCLES="${3:?CYCLES}"; TAG="${4:?TAG}"
 W="${5:-/tmp/fuzz-$TAG}"
 BIN="$ROOT/target/release"
+# guard: the batch is worthless without the binaries — fail loudly.
+for b in magnetar-preprocess magnetar-prove magnetar-verify; do
+  [ -x "$BIN/$b" ] || { echo "$TAG: MISSING BINARY $BIN/$b (build first: cargo build --release --offline --locked)"; exit 2; }
+done
 mkdir -p "$W"
 SEED_HEX=1f8303d9c0a51e77aa044be2379fd6c53bd2f51908f22accf5b9183d5f40b6e2
 
