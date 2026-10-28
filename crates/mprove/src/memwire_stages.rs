@@ -1744,7 +1744,7 @@ pub fn store_stage_from_bytes(bytes: &[u8]) -> Result<StoreStageProof, String> {
         }
         Ok(out)
     };
-    let lb = rd(&mut sr, 5)?;
+    let lb = rd(&mut sr, 6)?; // [repr stage 2] 3 addr + 3 width bits
     if !sr.done() {
         return Err("trailing bytes in store stage".into());
     }
