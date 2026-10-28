@@ -545,7 +545,8 @@ struct Gather {
 
 /// Round polynomial: the summand at the interpolation points with variable
 /// `v` fixed to the point value, summed over the remaining cube. One table
-/// pass per cube entry evaluates every factor at all points (degree cap 7).
+/// pass per cube entry evaluates every factor at all points (degree cap 11
+/// — [repr stage 2] the OWT's product is 9 comps + eq + IncW = 11).
 fn round_message(
     folded: &[Vec<FoldedFactor>],
     consts: &[Vec<K>],
@@ -553,7 +554,7 @@ fn round_message(
     v: usize,
     d: usize,
 ) -> Vec<K> {
-    assert!(d < 8, "driver degree cap 7 exceeded");
+    assert!(d < 12, "driver degree cap 11 exceeded");
     let remaining = inst.num_vars - v - 1;
     let n_entries = 1usize << remaining;
     let mut ys = vec![0u128; d + 1];
