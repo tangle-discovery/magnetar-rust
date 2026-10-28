@@ -96,15 +96,21 @@ fn synth_tape(n: usize, a: usize, seed: u64) -> TapeTrace {
     TapeTrace { n, a, emissions }
 }
 
-/// [repr stage 2] derive the OWT's window write sequence from a tape trace:
-/// per emission, the window word store (address OUTW + λ>>3, increment =
-/// the placed lanes [0, min(a+n,8)) — the pending H is folded in like the
-/// executor does), plus the final pending word as H*.
-fn owt_seq_of(tp: &TapeTrace) -> (Vec<usize>, Vec<u64>, u64) {
+/// [repr stage 2v3] derive the OWT's trace-row witness from a tape trace:
+/// per emission, the shadow word pair (old, src) with old = the word's
+/// placed content (0 when a crossing left the word fresh), src = old ⊕
+/// hold ⊕ the placed lanes — the executor's shadow semantics; plus the
+/// emit3 flag, the virtual word index k = λ>>3 (as bit planes), and the
+/// final pending word as H*.
+fn owt_wit_of(tp: &TapeTrace) -> (Vec<u8>, Vec<u8>, Vec<u64>, Vec<u64>, u64) {
     let n = tp.n;
     let t = 1usize << n;
-    let mut addrs = vec![0usize; t];
-    let mut incs = vec![0u64; t];
+    let kb = mprove::memstages_stages::K_BITS;
+    let mut emit3 = vec![0u8; t];
+    let mut kbits = vec![0u8; t * kb];
+    let mut olds = vec![0u64; t];
+    let mut srcs = vec![0u64; t];
+    let mut win = std::collections::HashMap::<usize, u64>::new();
     let mut hold: u64 = 0;
     let mut lam = 0usize;
     for j in 0..t {
@@ -112,20 +118,24 @@ fn owt_seq_of(tp: &TapeTrace) -> (Vec<usize>, Vec<u64>, u64) {
         if e.valid && e.len > 0 {
             let a = lam & 7;
             let nn = e.len.min(8);
-            let w = (a + nn).min(8);
-            let mut src: u64 = hold;
+            let kk = lam >> 3;
+            let o = if hold == 0 { *win.get(&kk).unwrap_or(&0) } else { 0 };
+            let mut src: u64 = o ^ hold;
             for i in 0..nn {
                 let lane = a + i;
                 if lane < 8 {
                     src = (src & !(0xffu64 << (8 * lane))) | ((e.bytes[i] as u64) << (8 * lane));
                 }
             }
-            let mut inc = 0u64;
-            for b in 0..w {
-                inc |= src & (0xffu64 << (8 * b));
+            // the shadow word's placed content: lanes [0, min(a+nn,8)) are
+            // exactly src's nonzero lanes (old/hold never reach above them).
+            win.insert(kk, src);
+            emit3[j] = 1;
+            for i in 0..kb {
+                kbits[j * kb + i] = ((kk >> i) & 1) as u8;
             }
-            addrs[j] = mprove::memstages_stages::OUTW + (lam >> 3);
-            incs[j] = inc;
+            olds[j] = o;
+            srcs[j] = src;
             let mut h = 0u64;
             if a + nn > 8 {
                 for i in 0..(a + nn - 8) {
@@ -136,7 +146,7 @@ fn owt_seq_of(tp: &TapeTrace) -> (Vec<usize>, Vec<u64>, u64) {
             lam += nn;
         }
     }
-    (addrs, incs, hold)
+    (emit3, kbits, olds, srcs, hold)
 }
 
 fn synth_state(n: usize, seed: u64) -> tape::StateTapeWitness {
@@ -885,9 +895,15 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
         ram0: ram0_tab,
     };
     let _ = &public;
-    let (owt_addrs, owt_incs, owt_h) = owt_seq_of(&tp);
+    let (e3, kbc, olds, srcs, owt_h) = owt_wit_of(&tp);
+    let owt_wit = mprove::memstages_stages::OwtWitness {
+        emit3: &e3,
+        kbits: &kbc,
+        old: &olds,
+        src: &srcs,
+    };
     let owt_p = mprove::memstages_stages::owt_stage_prove(
-        &mut tr, &owt_addrs, &owt_incs, &output, n as u32, owt_h,
+        &mut tr, &owt_wit, &output, n as u32, owt_h,
     );
     let state_p = twist_state_prove(&mut tr, &st, &mut ctx);
     let shift_p = router_shift_prove(&mut tr, &sh, 1, &mut ctx);
@@ -926,7 +942,7 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
             .map(|r| r.0.len())
             .sum::<usize>()
             + owt_p.proof.sc.sc.claims.len()
-            + 64,
+            + 145,
         state_p.n_messages(),
         shift_p.n_messages(),
         store_p.n_messages(),
@@ -1055,9 +1071,15 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
         &mut ctx,
         Stage::TwistRam,
     );
-    let (owt_addrs, owt_incs, owt_h) = owt_seq_of(&tp);
+    let (e3, kbc, olds, srcs, owt_h) = owt_wit_of(&tp);
+    let owt_wit = mprove::memstages_stages::OwtWitness {
+        emit3: &e3,
+        kbits: &kbc,
+        old: &olds,
+        src: &srcs,
+    };
     let owt_p = mprove::memstages_stages::owt_stage_prove(
-        &mut tr, &owt_addrs, &owt_incs, &output, n as u32, owt_h,
+        &mut tr, &owt_wit, &output, n as u32, owt_h,
     );
     let state_p = twist_state_prove(&mut tr, &st, &mut ctx);
     let (fr_o, fr_j) = ram_p.fresh_pts.clone().unwrap();
@@ -1075,7 +1097,9 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
     let b3 = mprove::memstages_stages::owt_to_bytes(&owt_p.proof);
     let owt2 = mprove::memstages_stages::owt_from_bytes(&b3).expect("owt wire");
     assert_eq!(owt_p.proof.h_star, owt2.h_star);
-    assert_eq!(owt_p.proof.inc_bits, owt2.inc_bits);
+    assert_eq!(owt_p.proof.k_bits, owt2.k_bits);
+    assert_eq!(owt_p.proof.old_bits, owt2.old_bits);
+    assert_eq!(owt_p.proof.src_bits, owt2.src_bits);
     let b4 = twist_state_to_bytes(&state_p);
     let state2 = twist_state_from_bytes(&b4).expect("state wire");
     assert_eq!(sha_msgs(&state_p.messages()), sha_msgs(&state2.messages()));
@@ -1118,11 +1142,16 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
         Stage::TwistRam,
     );
     let mut tp_tr = Transcript::new(TS);
-    let (owt_addrs2, owt_incs2, owt_h2) = owt_seq_of(&tp);
+    let (e3b, kbcb, oldsb, srcsb, owt_h2) = owt_wit_of(&tp);
+    let owt_wit2 = mprove::memstages_stages::OwtWitness {
+        emit3: &e3b,
+        kbits: &kbcb,
+        old: &oldsb,
+        src: &srcsb,
+    };
     let _owt_p2 = mprove::memstages_stages::owt_stage_prove(
         &mut tp_tr,
-        &owt_addrs2,
-        &owt_incs2,
+        &owt_wit2,
         &tp.output_bytes(),
         n as u32,
         owt_h2,

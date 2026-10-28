@@ -96,7 +96,7 @@ fn col_claim(
 
 /// [repr stage 2v3] A unit bit claim on a witness segment column at a row
 /// point (the col_claim shape, u128-flavoured for assemble_claims).
-fn owt_col_claim(
+pub fn owt_col_claim(
     layout: &marith::layout::Layout,
     seg: marith::layout::SegId,
     col: u64,
@@ -120,7 +120,7 @@ fn owt_col_claim(
 /// flags segment's ECALL-3 lane, the 17 window-word-index bit finals on the
 /// RamWa segment, and the 128 shadow-pair bit finals on StoreCopy — all at
 /// the OWT sum-check's row point (identically assembled on P and V).
-fn owt_col_claims(
+pub fn owt_col_claims(
     layout: &marith::layout::Layout,
     proof: &crate::memstages_stages::OwtProof,
 ) -> Vec<(u32, Vec<u128>, u128)> {
