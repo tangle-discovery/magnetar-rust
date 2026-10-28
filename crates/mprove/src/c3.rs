@@ -861,17 +861,19 @@ pub fn prove_c3_with_records(
         },
     ));
     extra.extend(
-        crate::memstages_stages::shadow_aux(&shadow_wit, sys.log_t)
-            .into_iter()
-            .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
-    );
-    extra.extend(
         std::mem::take(&mut regs.aux)
             .into_iter()
             .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
     );
     extra.extend(
         std::mem::take(&mut ram.aux)
+            .into_iter()
+            .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
+    );
+    // [rc19] LAST, matching stage_extra_lens' order (the mosaic layout's
+    // component order is part of the proof's binding).
+    extra.extend(
+        crate::memstages_stages::shadow_aux(&shadow_wit, sys.log_t)
             .into_iter()
             .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
     );
