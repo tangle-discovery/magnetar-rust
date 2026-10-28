@@ -22,9 +22,9 @@ use mfield::K;
 /// builder; we must not feed post-halt padding as real instances beyond the
 /// halting one).
 ///
-/// `--cycles` floor semantics (binding, magnetar-prove.rs docstring): if the
-/// guest has not halted by `budget`, the budget is doubled (up to 2^24) and
-/// the run restarted; the proof is for the halting power of two.
+/// `budget` limits retired RV64I instructions, including the exit ECALL.
+/// Virtual expansion and halted padding may require more trace rows; only
+/// that internal row allocation grows, up to the supported 2^24-row cap.
 pub fn run_guest(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -36,8 +36,7 @@ pub fn run_guest(
 }
 
 /// `run_guest` plus the guest's public output (the halting ECALL payload).
-/// Shared by `run_guest` and the C3 prover so both use identical floor
-/// semantics.
+/// Shared by `run_guest` and the C3 prover with the same instruction ceiling.
 pub fn run_guest_with_end(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -48,7 +47,7 @@ pub fn run_guest_with_end(
 }
 
 /// `run_guest_with_end` from an explicit start micro-pc — the forged-entry
-/// regression test's engine hook (see `run_micro_trace_from`). Same floor /
+/// regression test's engine hook (see `run_micro_trace_from`). Same ceiling /
 /// padding semantics; the records are a LEGAL execution of the committed
 /// ROM starting at `start_micro_pc` (registers at the M0 image).
 pub fn run_guest_from_pc(
@@ -69,7 +68,11 @@ fn run_guest_inner(
     start_micro_pc: u32,
 ) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
     let cap: u64 = 1 << 24;
-    let mut budget = budget.max(1);
+    if budget == 0 {
+        return Err("cycle budget must be positive".into());
+    }
+    let retired_limit = budget;
+    let mut budget = budget.min(cap);
     loop {
         let mut records = Vec::new();
         let end =
@@ -78,7 +81,10 @@ fn run_guest_inner(
             })
             .map_err(|f| format!("guest fault: {f:?}"))?;
         match end {
-            mvm::micro::MicroEnd::Halted { output, .. } => {
+            mvm::micro::MicroEnd::Halted { output, retired, .. } => {
+                if retired as u64 > retired_limit {
+                    return Err(format!("guest exceeded instruction budget {retired_limit}: retired {retired}"));
+                }
                 // Fresh-ELF battery edge: a guest whose halting ECALL
                 // consumes the FINAL budget cycle returns Halted without
                 // ever emitting a padded halted record (and a trace whose
@@ -114,7 +120,10 @@ fn run_guest_inner(
                 records.truncate(t as usize);
                 return Ok((records, output));
             }
-            mvm::micro::MicroEnd::NotHalted { .. } => {
+            mvm::micro::MicroEnd::NotHalted { retired, .. } => {
+                if retired as u64 >= retired_limit {
+                    return Err(format!("guest did not halt within instruction budget {retired_limit}"));
+                }
                 if budget >= cap {
                     return Err("guest did not halt within the cycle budget".into());
                 }
@@ -290,6 +299,36 @@ fn _k_marker(_: K) {}
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn instruction_ceiling_counts_retirement_not_virtual_padding() {
+        use mvm::elf::{testutil, PF_R, PF_X};
+        use testutil::enc;
+        for nops in 0..9 {
+            let mut code = Vec::new();
+            for _ in 0..nops {
+                code.extend_from_slice(&enc::i_type(0, 0, 0, 0, enc::OP_IMM).to_le_bytes());
+            }
+            code.extend_from_slice(&enc::i_type(0, 0, 0, 10, enc::OP_IMM).to_le_bytes());
+            code.extend_from_slice(&enc::i_type(93, 0, 0, 17, enc::OP_IMM).to_le_bytes());
+            code.extend_from_slice(&0x00000073u32.to_le_bytes());
+            let prog = mvm::elf::load(&testutil::build_test_elf(
+                0x1000, &[(0x1000, PF_X | PF_R, code)],
+            )).unwrap();
+            let exp = mvm::virt::expand(&prog).unwrap();
+            let retired = nops + 3;
+            let reference = mvm::interp::run(&prog, [0; 32], retired).unwrap();
+            assert!(matches!(reference, mvm::interp::RunEnd::Halted { cycles, .. } if cycles == retired));
+            assert!(run_guest(&prog, &exp, [0; 32], retired - 1).is_err());
+            let exact = run_guest(&prog, &exp, [0; 32], retired).unwrap();
+            assert!(exact.len().is_power_of_two());
+            assert!(exact.last().unwrap().halted);
+            assert_eq!(exact.last().unwrap().retired as u64, retired);
+            let slack = run_guest(&prog, &exp, [0; 32], retired + 20).unwrap();
+            assert_eq!(exact.len(), slack.len());
+            assert_eq!(slack.last().unwrap().retired as u64, retired);
+        }
+    }
 
     fn load_fibonacci() -> mvm::elf::Program {
         let bytes = std::fs::read(
