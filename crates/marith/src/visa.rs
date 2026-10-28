@@ -464,6 +464,17 @@ mod tests {
             (INC, 32),
             (RETNE, 1),
             (INCG, 1),
+            (OH8A, 8),
+            (OH8A_TREE, 16),
+            (OHW, 8),
+            (CO, 1),
+            (LCARRY, 21),
+            (LCA, 4),
+            (LCB, 4),
+            (NY, 4),
+            (AW, 64),
+            (OW, 64),
+            (PW, 64),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();
