@@ -54,6 +54,59 @@ fn synth_ram_words(log_words: usize, seed: u64) -> Vec<u64> {
     (0..(1usize << log_words)).map(|_| nx()).collect()
 }
 
+/// A real protocol proof must have one encoding: reject normalizing option
+/// tags, permutations and duplicate ids, while preserving honest bytes and
+/// transcript output. These cases were accepted by the live C3 decoder.
+#[test]
+fn twist_codec_canonical_rejection_property() {
+    use mprove::memstages_stages::BoundSc;
+    let sc_len = |x: &BoundSc| {
+        12 + x.sc.rounds.iter().map(|r| 4 + 32 * r.0.len()).sum::<usize>()
+            + 36 * x.sc.claims.len() + 32 * x.rho.len()
+    };
+    for n in [2, 3, 4] {
+        let mut m0 = vec![0; 64];
+        m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
+        let trace = synth_twist(6, n, 2, 4242 + n as u64, m0);
+        let params = TwistStageParams {
+            a: 6, d: 2, n, p: 2, log_words: 0, regs: true,
+            inc_code: AUX_INC_REGS, prior_row_low: false,
+        };
+        let codes = vec![0, 1, 2];
+        let proof = twist_stage_prove(&mut Transcript::new(TS), &trace, &params, &[], codes.clone()).proof;
+        let bytes = twist_stage_to_bytes(&proof);
+        let decoded = twist_stage_from_bytes(&bytes).expect("honest canonical codec");
+        assert_eq!(twist_stage_to_bytes(&decoded), bytes);
+        let mut tv = Transcript::new(TS);
+        twist_stage_verify(&mut tv, &params, &codes, &decoded).expect("honest verification");
+        let mut tv2 = Transcript::new(TS);
+        twist_stage_verify(&mut tv2, &params, &codes, &proof).unwrap();
+        assert_eq!(tv.challenge_field(0x99990001), tv2.challenge_field(0x99990001));
+        let flag_off = 192 + 4 + 32 * proof.r_j.len() + 4 + 32 * proof.prior.len()
+            + 4 + proof.i2.iter().map(&sc_len).sum::<usize>() + sc_len(&proof.i3)
+            + 4 + proof.i1.iter().map(&sc_len).sum::<usize>()
+            + 4 + 32 * proof.ram0_iota.len() + 4
+            + proof.incw_bits.iter().map(|b| 4 + 32 * b.len()).sum::<usize>();
+        assert_eq!(&bytes[flag_off..flag_off + 4], &[0; 4]);
+        for tag in [2u32, 256, 65536, 16777216, u32::MAX] {
+            let mut bad = bytes.clone();
+            bad[flag_off..flag_off + 4].copy_from_slice(&tag.to_le_bytes());
+            assert!(twist_stage_from_bytes(&bad).is_err(), "fresh tag {tag}");
+        }
+        let mut bad = proof.clone();
+        bad.i2[0].sc.claims.swap(0, 1);
+        assert!(twist_stage_from_bytes(&twist_stage_to_bytes(&bad)).is_err());
+        bad.i2[0].sc.claims[1].id = bad.i2[0].sc.claims[0].id;
+        assert!(twist_stage_from_bytes(&twist_stage_to_bytes(&bad)).is_err());
+        for cut in [0, 191, 195, bytes.len() - 1] {
+            assert!(twist_stage_from_bytes(&bytes[..cut]).is_err());
+        }
+        let mut bad = bytes.clone();
+        bad[192..196].copy_from_slice(&u32::MAX.to_le_bytes());
+        assert!(twist_stage_from_bytes(&bad).is_err());
+    }
+}
+
 #[test]
 fn sparse_matches_dense_driver() {
     // regs-shaped synthetic instance, dense-compatible size: run the dense

@@ -2227,16 +2227,26 @@ fn flds256(b: &mut Vec<u8>, vs: &[K]) {
     }
 }
 
+// Every count is bounded by bytes already present before reserving memory.
+// The minima allow empty nested objects; semantic shapes remain verifier checks.
+fn wire_count(sr: &mut SectionReader, minimum: usize) -> Result<usize, String> {
+    let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    if n > (sr.buf.len() - sr.pos) / minimum {
+        return Err("twist count exceeds remaining section bytes".into());
+    }
+    Ok(n)
+}
+
 pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
     let rd_k = |f: &mfield::tower256::F256| -> Result<K, String> {
         f.to_k()
             .map(|x| x.0)
             .ok_or_else(|| "non-canonical field element".to_string())
     };
-    let nr = sr.u32().map_err(|e| e.to_string())? as usize;
+    let nr = wire_count(sr, 4)?;
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
-        let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        let m = wire_count(sr, 32)?;
         let fs = sr.fields256(m).map_err(|e| e.to_string())?;
         let mut msg = Vec::with_capacity(m);
         for x in &fs {
@@ -2244,14 +2254,20 @@ pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
         }
         rounds.push(RoundMsg(msg));
     }
-    let nc = sr.u32().map_err(|e| e.to_string())? as usize;
+    let nc = wire_count(sr, 36)?;
     let mut claims = Vec::with_capacity(nc);
     for _ in 0..nc {
         let id = sr.u32().map_err(|e| e.to_string())? as usize;
+        // The prover emits each table once, in id order. Verification and
+        // transcript absorption use ids, so accepting a permutation would
+        // otherwise give the same transcript to distinct wire encodings.
+        if claims.last().is_some_and(|c: &TableClaim| c.id >= id) {
+            return Err("twist table claim ids must strictly increase".into());
+        }
         let v = rd_k(&sr.field256().map_err(|e| e.to_string())?)?;
         claims.push(TableClaim { id, value: v });
     }
-    let nrho = sr.u32().map_err(|e| e.to_string())? as usize;
+    let nrho = wire_count(sr, 32)?;
     let mut rho = Vec::with_capacity(nrho);
     for x in sr.fields256(nrho).map_err(|e| e.to_string())?.iter() {
         rho.push(rd_k(x)?);
@@ -2265,6 +2281,9 @@ pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
 pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let rd_k = |sr: &mut SectionReader, n: usize| -> Result<Vec<K>, String> {
+        if n > (sr.buf.len() - sr.pos) / 32 {
+            return Err("twist fields exceed remaining section bytes".into());
+        }
         let fs = sr.fields256(n).map_err(|e| e.to_string())?;
         let mut out = Vec::with_capacity(n);
         for x in fs.iter() {
@@ -2277,26 +2296,30 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     let r_j = rd_k(&mut sr, nj)?;
     let np = sr.u32().map_err(|e| e.to_string())? as usize;
     let prior = rd_k(&mut sr, np)?;
-    let n2 = sr.u32().map_err(|e| e.to_string())? as usize;
+    let n2 = wire_count(&mut sr, 12)?;
     let mut i2 = Vec::with_capacity(n2);
     for _ in 0..n2 {
         i2.push(get_sc(&mut sr)?);
     }
     let i3 = get_sc(&mut sr)?;
-    let n1 = sr.u32().map_err(|e| e.to_string())? as usize;
+    let n1 = wire_count(&mut sr, 12)?;
     let mut i1 = Vec::with_capacity(n1);
     for _ in 0..n1 {
         i1.push(get_sc(&mut sr)?);
     }
     let ni = sr.u32().map_err(|e| e.to_string())? as usize;
     let ram0_iota = rd_k(&mut sr, ni)?;
-    let nb = sr.u32().map_err(|e| e.to_string())? as usize;
+    let nb = wire_count(&mut sr, 4)?;
     let mut incw_bits = Vec::with_capacity(nb);
     for _ in 0..nb {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
         incw_bits.push(rd_k(&mut sr, m)?);
     }
-    let (fresh, fresh_pts) = if sr.u32().map_err(|e| e.to_string())? == 1 {
+    let fresh_tag = sr.u32().map_err(|e| e.to_string())?;
+    if fresh_tag > 1 {
+        return Err("twist fresh option tag must be 0 or 1".into());
+    }
+    let (fresh, fresh_pts) = if fresh_tag == 1 {
         let fq = rd_k(&mut sr, 6)?;
         let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
         let fj = rd_k(&mut sr, nj2)?;
@@ -2311,10 +2334,10 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     } else {
         (None, None)
     };
-    let noh = sr.u32().map_err(|e| e.to_string())? as usize;
+    let noh = wire_count(&mut sr, 4)?;
     let mut onehot = Vec::with_capacity(noh);
     for _ in 0..noh {
-        let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        let m = wire_count(&mut sr, 48)?;
         let mut ohs = Vec::with_capacity(m);
         for _ in 0..m {
             let nr = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -2336,17 +2359,17 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         }
         onehot.push(ohs);
     }
-    let nn = sr.u32().map_err(|e| e.to_string())? as usize;
+    let nn = wire_count(&mut sr, 4)?;
     let mut nonempty = Vec::with_capacity(nn);
     for _ in 0..nn {
-        let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        let m = wire_count(&mut sr, 12)?;
         let mut nes = Vec::with_capacity(m);
         for _ in 0..m {
             nes.push(get_sc(&mut sr)?);
         }
         nonempty.push(nes);
     }
-    let nbb = sr.u32().map_err(|e| e.to_string())? as usize;
+    let nbb = wire_count(&mut sr, 20)?;
     let mut bitbind = Vec::with_capacity(nbb);
     for _ in 0..nbb {
         let ng = sr.u32().map_err(|e| e.to_string())? as usize;
