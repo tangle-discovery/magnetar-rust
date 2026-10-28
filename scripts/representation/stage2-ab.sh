@@ -10,7 +10,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 K="${1:?k}"; ITERS="${2:?iters}"
-BASE_REF="${STAGE2_BASE:-0740305}"
+BASE_REF="${STAGE2_BASE:-f9944305}"
 W=/tmp/opencode/stage2-ab
 rm -rf "$W"; mkdir -p "$W/head" "$W/base"
 LOGS="$ROOT/ram9-gate-logs"; mkdir -p "$LOGS"
