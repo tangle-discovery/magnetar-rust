@@ -14,13 +14,13 @@ SEED_HEX="c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222"
 THREADS=6
 
 echo "=== ram9-base-rungs base=$BASE_SHA at $(date -u +%FT%TZ)"
-if [ ! -d "$BW/.git" ]; then
+if [ ! -x "$BW/target/release/magnetar-prove" ] || [ ! -f "$BW/.git" ]; then
   if ! git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
     git -C "$ROOT" fetch origin "$BASE_SHA" >>"$OUTROOT/basefg.log" 2>&1 || true
   fi
+  git -C "$ROOT" worktree prune >>"$OUTROOT/basefg.log" 2>&1 || true
+  rm -rf "$BW"
   git -C "$ROOT" worktree add --detach "$BW" "$BASE_SHA" >>"$OUTROOT/basefg.log" 2>&1 || { echo "BASE-WT-FAIL"; exit 1; }
-fi
-if [ ! -x "$BW/target/release/magnetar-prove" ]; then
   ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" cargo build --release --offline --locked ) >>"$OUTROOT/basefg.log" 2>&1 || { echo "BASE-BUILD-FAIL"; exit 1; }
 fi
 printf '%s' "$SEED_HEX" | python3 -c 'import sys; h=sys.stdin.read().strip(); open(sys.argv[1],"wb").write(bytes.fromhex(h))' "$W/seed.bin"
