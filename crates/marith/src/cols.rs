@@ -2,7 +2,7 @@
 //! index in a W row, derived from the Layout + visa offsets. Shared by the
 //! trace builder (writes), s1/s2 builders (reference), and the gate.
 
-use crate::layout::{flags_bits, Layout, SegId};
+use crate::layout::{flags_bits, state_extra_bits, Layout, SegId};
 use crate::visa::{alu_bits, FetchOfs};
 
 #[derive(Clone, Debug)]
@@ -25,7 +25,6 @@ pub struct Cols {
     pub flags: u32,
     pub store_copy: u32,
     pub lowbits: u32,
-    pub tape: u32,
     pub inc_state: u32,
     pub a_rom: u32,
 }
@@ -49,7 +48,6 @@ impl Cols {
             flags: layout.col_base(SegId::Flags) as u32,
             store_copy: layout.col_base(SegId::StoreCopy) as u32,
             lowbits: layout.col_base(SegId::LowBits) as u32,
-            tape: layout.col_base(SegId::Tape) as u32,
             inc_state: layout.col_base(SegId::IncState) as u32,
             a_rom: layout.a_rom,
             f,
@@ -177,13 +175,17 @@ impl Cols {
     pub fn width_mode(&self, i: u32) -> u32 {
         self.lowbits as u32 + 3 + i
     }
-    pub fn tape_byte(&self, j: u32, i: u32) -> u32 {
-        self.tape as u32 + 8 * j + i
+    // [repr stage 2] state extra sub-word: λ (20) | H (64) at a_rom+33.
+    pub fn st_in_lam(&self, i: u32) -> u32 {
+        self.state_in + self.a_rom + 33 + state_extra_bits::LAM + i
     }
-    pub fn tape_len(&self, i: u32) -> u32 {
-        self.tape as u32 + 64 + i
+    pub fn st_out_lam(&self, i: u32) -> u32 {
+        self.state_out + self.a_rom + 33 + state_extra_bits::LAM + i
     }
-    pub fn tape_valid(&self) -> u32 {
-        self.tape as u32 + 68
+    pub fn st_in_hold(&self, i: u32) -> u32 {
+        self.state_in + self.a_rom + 33 + state_extra_bits::HOLD + i
+    }
+    pub fn st_out_hold(&self, i: u32) -> u32 {
+        self.state_out + self.a_rom + 33 + state_extra_bits::HOLD + i
     }
 }

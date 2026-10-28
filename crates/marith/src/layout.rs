@@ -81,7 +81,7 @@ pub const FETCH_FIXED_W: u32 = 214;
 /// (OPOH/CONDOH/SUBOH/LDKOH + trees, 120 bits) left the witness — they are
 /// pre-decoded fields of the PUBLIC ROM row (fetch segment) per paper
 /// SS5.4; the s1 eq-decode trees die.
-pub const ALU_WIDTH: u32 = 1743;
+pub const ALU_WIDTH: u32 = 2001;
 /// Flags width (15 used bits + retired u32 @16..48).
 pub const FLAGS_WIDTH: u32 = 48;
 
@@ -120,8 +120,6 @@ pub enum SegId {
     StoreCopy,
     /// "the 3 low address bits of stores (+ width bits)" — direct.
     LowBits,
-    /// "bytes emitted this cycle + emission valid/len bits" — direct.
-    Tape,
     /// "CPU state increment = state_in XOR state_out per bit; the prefix-XOR
     /// tape the memory lead's state Twist folds" — DIRECT (committed, read
     /// by s1; ARCHITECTURE v2.1).
@@ -147,10 +145,6 @@ pub enum AuxId {
     IncRegs,
     /// 64b RAM increment.
     IncRam,
-    /// output-tape write-port one-hot.
-    OhTape,
-    /// output-tape increment word.
-    IncTape,
 }
 
 impl SegId {
@@ -167,7 +161,7 @@ impl SegId {
         Self::ORDER.get(c as usize).copied()
     }
     /// Registry order (ARCHITECTURE lists virtual first, then direct).
-    pub const ORDER: [SegId; 17] = [
+    pub const ORDER: [SegId; 16] = [
         SegId::Pc,
         SegId::Fetch,
         SegId::Rs1v,
@@ -183,7 +177,6 @@ impl SegId {
         SegId::Flags,
         SegId::StoreCopy,
         SegId::LowBits,
-        SegId::Tape,
         SegId::IncState,
     ];
     pub const fn name(self) -> &'static str {
@@ -203,7 +196,6 @@ impl SegId {
             SegId::Flags => "flags",
             SegId::StoreCopy => "store_copy",
             SegId::LowBits => "lowbits",
-            SegId::Tape => "tape",
             SegId::IncState => "inc.state",
         }
     }
@@ -221,7 +213,7 @@ impl AuxId {
         Self::ORDER.get(c as usize).copied()
     }
     /// Registry order.
-    pub const ORDER: [AuxId; 9] = [
+    pub const ORDER: [AuxId; 7] = [
         AuxId::OhRs1,
         AuxId::OhRs2,
         AuxId::OhRd,
@@ -229,8 +221,6 @@ impl AuxId {
         AuxId::OhRamW,
         AuxId::IncRegs,
         AuxId::IncRam,
-        AuxId::OhTape,
-        AuxId::IncTape,
     ];
     pub const fn name(self) -> &'static str {
         match self {
@@ -241,8 +231,6 @@ impl AuxId {
             AuxId::OhRamW => "oh.ramw",
             AuxId::IncRegs => "inc.regs",
             AuxId::IncRam => "inc.ram",
-            AuxId::OhTape => "oh.tape",
-            AuxId::IncTape => "inc.tape",
         }
     }
 }
@@ -278,10 +266,13 @@ pub mod flags_bits {
 
 /// Bit offsets inside the `lowbits` segment.
 pub mod lowbits_bits {
-    /// 3 low address bits of the store address.
+    /// 3 low address bits of the store address (0 on emit rows — the emit
+    /// store's window starts at the word's lane 0).
     pub const LOW_ADDR: u32 = 0; // 3 bits
-    /// store width mode: 0=byte,1=half,2=word,3=dword.
-    pub const WIDTH_MODE: u32 = 3; // 2 bits
+    /// [repr stage 2] the store width w ∈ 1..=8 carried as w-1 (3 bits):
+    /// store rows carry w ∈ {1,2,4,8} (the ROM width decode), emit rows
+    /// carry w = min(a+n, 8) — the router's h index.
+    pub const WIDTH_MODE: u32 = 3; // 3 bits (w-1)
 }
 
 /// Bit offsets inside the `store_copy` segment.
@@ -292,14 +283,18 @@ pub mod store_copy_bits {
     pub const SRC_WORD: u32 = 64; // 64 bits
 }
 
-/// Bit offsets inside the `tape` segment.
-pub mod tape_bits {
-    /// ≤8 emitted bytes, byte k at bits 8k.
-    pub const BYTES: u32 = 0; // 64 bits
-    /// number of emitted bytes, 0..=8.
-    pub const LEN: u32 = 64; // 4 bits
-    /// emission valid (an ECALL-3 fired this cycle).
-    pub const VALID: u32 = 68;
+/// [repr stage 2] The state segment's extra sub-word beyond
+/// (pc | halted | retired): the output channel's λ and H. Offsets are
+/// relative to the extra base = a_rom + 33.
+pub mod state_extra_bits {
+    /// the running output length λ before this cycle (20 bits; PUBLIC final
+    /// value |out| — the state telescope's claim constant).
+    pub const LAM: u32 = 0; // 20 bits
+    /// the pending overflow word H (8 bytes at lanes [0, count), zero
+    /// above; the residue of the last emission that crossed a window-word
+    /// boundary — validated by the OWT's public fold).
+    pub const HOLD: u32 = 20; // 64 bits
+    pub const W: u32 = 84;
 }
 
 /// One segment's placement (derived; not free-form).
@@ -370,7 +365,6 @@ pub fn is_pinned(s: SegId) -> bool {
             | SegId::RamWa
             | SegId::StateIn
             | SegId::StateOut
-            | SegId::Tape
             | SegId::IncState
     )
 }
@@ -470,12 +464,11 @@ impl Layout {
             | SegId::RamWv
             | SegId::ShiftOut => 64,
             SegId::RamWa => a_ram,
-            SegId::StateIn | SegId::StateOut | SegId::IncState => a_rom + 33,
+            SegId::StateIn | SegId::StateOut | SegId::IncState => a_rom + 117,
             SegId::Alu => ALU_WIDTH,
             SegId::Flags => FLAGS_WIDTH,
             SegId::StoreCopy => 128,
-            SegId::LowBits => 5,
-            SegId::Tape => 69,
+            SegId::LowBits => 6,
         }
     }
 
@@ -484,8 +477,7 @@ impl Layout {
         match a {
             AuxId::OhRs1 | AuxId::OhRs2 | AuxId::OhRd => 6,
             AuxId::OhRamR | AuxId::OhRamW => a_ram,
-            AuxId::IncRegs | AuxId::IncRam | AuxId::IncTape => 64,
-            AuxId::OhTape => 16,
+            AuxId::IncRegs | AuxId::IncRam => 64,
         }
     }
 

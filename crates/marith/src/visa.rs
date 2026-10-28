@@ -287,7 +287,26 @@ pub mod alu_bits {
     pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
     pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
     pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    pub const WIDTH: u32 = 1743;
+    // [repr stage 2] the emit-store aux: OH8A is the emit-gated one-hot of
+    // a = state_in.λ[0:3] (tree in OH8A_TREE); OHW is the store-window lane
+    // indicator [a ≤ b < min(a+n,8)]; AW is the len-masked emission word
+    // (a0's bytes [0,n), zero above — bound from rs2v by OHN masks, the
+    // retired tape.byte/zero pattern retargeted); OW is the overflow view
+    // (a0's bytes [8-a, n) at lanes [0, m)); CO is the crossing bit
+    // [a+n > 8]; LCARRY/CA/CB are the λ += n carry chain; WD2 decodes the
+    // ROM width mode's third bit for the 3-bit lowbits width field.
+    pub const OH8A: u32 = 1743; // 8
+    pub const OH8A_TREE: u32 = 1751; // 16 (2 eq-tree bits per lane)
+    pub const OHW: u32 = 1767; // 8
+    pub const CO: u32 = 1775; // 1
+    pub const LCARRY: u32 = 1776; // 21 (carry INTO λ bit i)
+    pub const LCA: u32 = 1797; // 4 (maj temps bits 0..3)
+    pub const LCB: u32 = 1801; // 4
+    pub const NY: u32 = 1805; // 4 (emit3·EC_A1_i, i<4 — n ≤ 8)
+    pub const AW: u32 = 1809; // 64 (len-masked emission word)
+    pub const OW: u32 = 1873; // 64 (overflow view)
+    pub const PW: u32 = 1937; // 64 (placed emission word at lanes)
+    pub const WIDTH: u32 = 2001;
 }
 
 /// Machine config: which classes the emitted matrices cover.

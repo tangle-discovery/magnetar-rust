@@ -33,8 +33,6 @@ pub struct AuxVectors {
     pub oh_ramw: Vec<u8>,
     pub inc_regs: Vec<u8>,
     pub inc_ram: Vec<u8>,
-    pub oh_tape: Vec<u8>,
-    pub inc_tape: Vec<u8>,
 }
 
 impl AuxVectors {
@@ -47,8 +45,6 @@ impl AuxVectors {
             oh_ramw: vec![0; t * 30],
             inc_regs: vec![0; t * 64],
             inc_ram: vec![0; t * 64],
-            oh_tape: vec![0; t * 16],
-            inc_tape: vec![0; t * 64],
         }
     }
 }
@@ -258,7 +254,14 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 Some(next) => (next.micro_pc as u64, next.halted as u64),
                 None => (rec.micro_pc as u64, 1u64),
             };
-            (pc_o & ((1u64 << a) - 1)) | (hal_o << a) | ((rec.retired as u64) << (a + 1))
+            // [repr stage 2] the extra sub-word (λ_out | H_out) rides the
+            // state channel; the telescope binds λ_final = |out| publicly
+            // and the OWT validates the final pending word H.
+            ((pc_o & ((1u64 << a) - 1))
+                | (hal_o << a)
+                | ((rec.retired as u64) << (a + 1)))
+                | ((rec.lam_out as u64) << (a + 33))
+                | (rec.hold_out << (a + 53))
         })
         .collect();
     let mut aux = AuxVectors::new(t);
@@ -266,7 +269,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
     let mut x = [0u64; 64]; // D4: 64-cell file; cell 32 = tmp (x0 writes)
     x[2] = Layout::SP_INIT;
     let mut snap_pc = u32::MAX;
-    let mut out_len = 0usize;
 
     for (cycle, rec) in records.iter().enumerate() {
         let row = &rec.row;
@@ -500,8 +502,8 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
 
         // tape
         let emit3 = eoh[3];
-        let tape_val = rec.tape_val;
-        let tape_len = rec.tape_len as u64;
+        let tape_len = a1 & 15; // n on emit rows (the EC_A1 third port)
+        let _ = tape_len;
 
         // ---------------- row bits ----------------
         // [scale-memory DIET#6] ONE scratch row, zeroed per cycle and packed
@@ -744,7 +746,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         put(&mut r, cols.a(alu_bits::ECIN, 0) as u64, ecin, 64);
         put(&mut r, cols.a(alu_bits::EC_A1, 0) as u64, a1, 64);
         {
-            let (i4, r4) = decode_tree(tape_len, 4);
+            let (i4, r4) = decode_tree(a1 & 15, 4);
             // slots 0..7 ↔ LEN values 1..=8 (k = j+1); roots gated by emit3.
             for j in 0..8usize {
                 let k = j + 1;
@@ -773,18 +775,138 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.fl(flags_bits::LT) as usize] = lt as u8;
         r[cols.fl(flags_bits::LTU) as usize] = ltu as u8;
         r[cols.fl(flags_bits::TAKEN) as usize] = taken as u8;
-        r[cols.fl(flags_bits::STORE_EN) as usize] = (c == class::STORE) as u8;
+        r[cols.fl(flags_bits::STORE_EN) as usize] = rec.store_en as u8;
         r[cols.fl(flags_bits::WEFF) as usize] = weff as u8;
         put(&mut r, cols.fl_retired(0) as u64, retired, 32);
 
-        // store_copy / lowbits / tape
+        // store_copy / lowbits ([repr stage 2] the emit rows carry their
+        // own store: lane 0, w-1 = min(a+n,8)-1; guest stores decode the
+        // ROM width mode to w-1 = (1<<mode)-1)
         put(&mut r, cols.store_old(0) as u64, rec.store_copy.0, 64);
         put(&mut r, cols.store_src(0) as u64, rec.store_copy.1, 64);
-        put(&mut r, cols.low_addr(0) as u64, sum & 7, 3);
-        put(&mut r, cols.width_mode(0) as u64, (row.width & 3) as u64, 2);
-        put(&mut r, cols.tape_byte(0, 0) as u64, tape_val, 64);
-        put(&mut r, cols.tape_len(0) as u64, tape_len, 4);
-        r[cols.tape_valid() as usize] = emit3 as u8;
+        {
+            let wmode = if emit3 != 0 {
+                // recompute from the StepRecord's store geometry
+                (((rec.lowbits >> 3) & 7) + 1).min(8) as u64 - 1
+            } else if c == class::STORE {
+                ((1u64 << (row.width & 3)) - 1)
+            } else {
+                (row.width & 3) as u64
+            };
+            let low3 = if emit3 != 0 { 0u64 } else { sum & 7 };
+            put(&mut r, cols.low_addr(0) as u64, low3, 3);
+            put(&mut r, cols.width_mode(0) as u64, wmode, 3);
+        }
+        // [repr stage 2] the emit-store aux words: OH8A (emit-gated decode
+        // of λ[0:3]), OHW (window lanes), CO (crossing), AW (len-masked
+        // a0), PW (placed at lanes), OW (overflow view), and the λ adder
+        // carry chain — all bound by s1 emit.* rows.
+        if emit3 != 0 {
+            let lam_in = rec.lam as u64;
+            let ap = (lam_in & 7) as u32; // a
+            let n = (a1 & 15) as u32;
+            let a0w = rec.rs2v; // the emission value (ports remapped)
+            // OH8A one-hot of a
+            for k in 0..8u32 {
+                r[cols.a(ab::OH8A, k) as usize] = (k == ap) as u8;
+            }
+            // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2)
+            for k in 0..8u32 {
+                let l = |j: u32| ((k >> j) & 1) == 1;
+                let lb = |j: u32| -> u8 {
+                    if l(j) {
+                        ((lam_in >> j) & 1) as u8
+                    } else {
+                        1 - ((lam_in >> j) & 1) as u8
+                    }
+                };
+                let t0 = lb(0) & lb(1);
+                let t1 = t0 & lb(2);
+                r[cols.a(ab::OH8A_TREE, k * 2) as usize] = t0;
+                r[cols.a(ab::OH8A_TREE, k * 2 + 1) as usize] = t1;
+            }
+            // OHW window [a, min(a+n,8))
+            for b in 0..8u32 {
+                r[cols.a(ab::OHW, b) as usize] =
+                    (b >= ap && (b - ap) < n && b < 8) as u8;
+            }
+            // CO crossing
+            r[cols.a(ab::CO, 0) as usize] = (ap as u32 + n > 8) as u8;
+            // AW: a0 bytes [0,n)
+            for i in 0..8u32 {
+                for bit in 0..8u32 {
+                    r[cols.a(ab::AW, 8 * i + bit) as usize] = if i < n {
+                        ((a0w >> (8 * i + bit)) & 1) as u8
+                    } else {
+                        0
+                    };
+                }
+            }
+            // PW: AW rotated to lanes (PW_b = AW_{b-a})
+            for b in 0..8u32 {
+                let src_i = b as i64 - ap as i64;
+                for bit in 0..8u32 {
+                    r[cols.a(ab::PW, 8 * b + bit) as usize] = if src_i >= 0 && src_i < 8 {
+                        r[cols.a(ab::AW, 8 * (src_i as u32) + bit) as usize]
+                    } else {
+                        0
+                    };
+                }
+            }
+            // OW: overflow view (OW_i = AW_{8-a+i})
+            for i in 0..8u32 {
+                let src_i = 8 - ap + i;
+                for bit in 0..8u32 {
+                    r[cols.a(ab::OW, 8 * i + bit) as usize] = if src_i < 8 {
+                        r[cols.a(ab::AW, 8 * src_i + bit) as usize]
+                    } else {
+                        0
+                    };
+                }
+            }
+            // NY + the λ carry chain
+            for i in 0..4u32 {
+                r[cols.a(ab::NY, i) as usize] = ((a1 >> i) & 1) as u8;
+            }
+            r[cols.a(ab::LCARRY, 0) as usize] = 0;
+            let lam_out = rec.lam_out as u64;
+            for i in 0..20u32 {
+                let carry_in = ((r[cols.a(ab::LCARRY, i) as usize] as u64) & 1) == 1
+                    || (i == 0 && false);
+                let _ = carry_in;
+                let x = (lam_in >> i) & 1;
+                let y = if i < 4 { (a1 >> i) & 1 } else { 0 };
+                let c = (lam_out >> i) & 1;
+                let sum_xy = x ^ y;
+                if i < 4 {
+                    let lca = sum_xy & ((lam_out >> i) & 1 ^ 0) & 0; // computed below
+                    let _ = lca;
+                    // recompute properly: carry_out = maj(x,y,c_in)
+                    let c_in = if i == 0 {
+                        0u64
+                    } else {
+                        ((r[cols.a(ab::LCARRY, i) as usize] as u64) & 1)
+                    };
+                    let ca = sum_xy & c_in;
+                    let cb = x & y;
+                    let carry_out = ca ^ cb;
+                    r[cols.a(ab::LCA, i) as usize] = ca as u8;
+                    r[cols.a(ab::LCB, i) as usize] = cb as u8;
+                    if i + 1 <= 20 {
+                        r[cols.a(ab::LCARRY, i + 1) as usize] = carry_out as u8;
+                    }
+                    let expect = x ^ y ^ c_in;
+                    debug_assert_eq!(c, expect, "emit λ adder bit {i}");
+                } else {
+                    let c_in = ((r[cols.a(ab::LCARRY, i) as usize] as u64) & 1);
+                    let carry_out = x & c_in;
+                    if i + 1 <= 20 {
+                        r[cols.a(ab::LCARRY, i + 1) as usize] = carry_out as u8;
+                    }
+                    debug_assert_eq!(c, x ^ c_in, "emit λ carry bit {i}");
+                }
+            }
+        }
 
         debug_assert_eq!(rdv_seg, if weff != 0 { out } else { 0 });
         // v2.1 state segments: state_in = this row's (pc, halted, retired);
@@ -792,22 +914,30 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // st_in.retired is the PRE-cycle counter (== flags.retired), so the
         // increment chain retired_{j+1} = retired_j + retire_j holds on the
         // segments; `retired` (line above) is exactly the pre value.
-        let st_in = (rec.micro_pc as u64 & ((1u64 << a) - 1))
+        let st_in = ((rec.micro_pc as u64 & ((1u64 << a) - 1))
             | ((rec.halted as u64) << a)
-            | (retired << (a + 1));
+            | (retired << (a + 1)))
+            | ((rec.lam as u64) << (a + 33))
+            | (rec.hold << (a + 53));
         let st_out = state_out_word[cycle];
-        put(&mut r, cols.state_in as u64, st_in, a + 33);
-        put(&mut r, cols.state_out as u64, st_out, a + 33);
-        put(&mut r, cols.inc_state as u64, st_in ^ st_out, a + 33);
-        debug_assert_eq!(st_in ^ st_out, {
-            let mut x = 0u64;
-            for k in 0..(a as u64 + 33) {
-                x |= (((r[cols.state_in as usize + k as usize]
-                    ^ r[cols.state_out as usize + k as usize]) as u64)
-                    << k);
-            }
-            x
-        });
+        put(&mut r, cols.state_in as u64, st_in & ((1u64 << (a + 33)) - 1), a + 33);
+        put(&mut r, cols.state_out as u64, st_out & ((1u64 << (a + 33)) - 1), a + 33);
+        put(
+            &mut r,
+            cols.inc_state as u64,
+            (st_in ^ st_out) & ((1u64 << (a + 33)) - 1),
+            a + 33,
+        );
+        // [repr stage 2] the extra sub-word lives past 64 packed bits:
+        // fill λ/H bits explicitly.
+        for i in 0..20u32 {
+            r[cols.st_in_lam(i) as usize] = ((rec.lam >> i) & 1) as u8;
+            r[cols.st_out_lam(i) as usize] = ((rec.lam_out >> i) & 1) as u8;
+        }
+        for i in 0..64u32 {
+            r[cols.st_in_hold(i) as usize] = ((rec.hold >> i) & 1) as u8;
+            r[cols.st_out_hold(i) as usize] = ((rec.hold_out >> i) & 1) as u8;
+        }
 
         w.pack_row(cycle, &r);
 
@@ -838,7 +968,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 aux.inc_regs[cycle * 64 + i] = (((x[wr_cell] ^ wr_val) >> i) as u8) & 1;
             }
         }
-        if c == class::LOAD || c == class::STORE {
+        if c == class::LOAD || rec.store_en {
             let wa = if c == class::LOAD {
                 (sum as u32) & !7
             } else {
@@ -855,15 +985,6 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
                 aux.inc_ram[cycle * 64 + i] = ((inc >> i) & 1) as u8;
             }
         }
-        if emit3 != 0 {
-            let slot = out_len.min(15);
-            aux.oh_tape[cycle * 16 + slot] = 1;
-            for i in 0..64 {
-                aux.inc_tape[cycle * 64 + i] = ((tape_val >> i) & 1) as u8;
-            }
-        }
-        out_len += tape_len as usize;
-
         // ---------------- shadow write-back ----------------
         if is_ecall {
             if eoh[1] != 0 {
