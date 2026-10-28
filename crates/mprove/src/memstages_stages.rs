@@ -3452,7 +3452,7 @@ pub fn owt_stage_prove(
                 let tab = eq_table(sl);
                 m = mul(m, tab[owt_compval(write_addrs, j, c)]);
             }
-            direct = add(direct, mul(mul(eqj[j], m), incs[j]));
+            direct = add(direct, mul(mul(eqj[j], m), incs[j] as u128));
         }
         eprintln!("OWTDBG v_star={v_star:x} direct={direct:x} rho_k={:x?}", rho_k);
     }
