@@ -2208,6 +2208,69 @@ fn ecall3_len_faults_and_values() {
     }
 }
 
+/// [rc18 hotfix regression] Two emissions into the SAME output-window word:
+/// the second emit's `old` word must be the bytes the FIRST emission placed
+/// (the window is real machine memory). The pre-fix engine wrote the window
+/// bytes at `wa*8 + b` (a u32 overflow landing in low memory), so the second
+/// emission read `old = 0` and the prover's twist-stage RamR/RamWv prior
+/// claims diverged from the engine — the "mosaic batch: round 0 sum check
+/// failed" class that broke the chaos corpus at rc17.
+#[test]
+fn ecall3_same_word_second_emission_reads_placed_bytes() {
+    use mvm::abi::OUT_BASE;
+    use mvm::micro::run_micro_trace;
+    use mvm::virt::expand;
+
+    // emit(LE(0x0807060504030201), 3) then emit(LE(0xF1E2D3C4B5A69788), 5):
+    // λ = 3 after the first, so the second emission shares window word 0
+    // (a = 3, w = 8) — bytes [01 02 03] then [88 97 a6 b5 c4] at lanes 3..8.
+    let mut w = Vec::new();
+    li_seq(A0, 0x0807_0605_0403_0201, &mut w);
+    li_seq(A1, 3, &mut w);
+    w.push(e::i_type(3, ZERO, 0, A7, e::OP_IMM));
+    w.push(e::ECALL);
+    li_seq(A0, 0xF1E2_D3C4_B5A6_9788, &mut w);
+    w.push(e::i_type(5, ZERO, 0, A1, e::OP_IMM));
+    w.push(e::i_type(3, ZERO, 0, A7, e::OP_IMM));
+    w.push(e::ECALL);
+    halt(&mut w);
+    let elf = build_test_elf(XBASE, &[(XBASE, PF_X | PF_R, words_bytes(&w))]);
+    let prog = load(&elf).unwrap();
+    let exp = expand(&prog).unwrap();
+    let mut emit_recs: Vec<(u64, u64, u32)> = Vec::new();
+    let end = run_micro_trace(&prog, &exp, [0; 32], u64::MAX, &mut |rec, _| {
+        if rec.ecall_kind == 3 {
+            emit_recs.push((rec.ram_r, rec.ram_wv, rec.ram_wa));
+        }
+    })
+    .unwrap();
+    assert_eq!(emit_recs.len(), 2, "two emit records");
+    assert_eq!(emit_recs[0].2, OUT_BASE, "first emit writes window word 0");
+    assert_eq!(emit_recs[1].2, OUT_BASE, "second emit writes the SAME word");
+    // First: old = 0 (virgin window), new = bytes 01 02 03 at lanes 0..3.
+    assert_eq!(emit_recs[0].0, 0, "virgin window word");
+    assert_eq!(emit_recs[0].1, 0x0000_0000_0003_0201, "placed low 3 bytes");
+    // Second: old = the FIRST emission's placed bytes (the regression).
+    assert_eq!(
+        emit_recs[1].0, 0x0000_0000_0003_0201,
+        "second emission reads the placed bytes (the rc17 bug read 0)"
+    );
+    assert_eq!(
+        emit_recs[1].1, 0xC4B5_A697_8803_0201,
+        "flushed pending + new 5 bytes"
+    );
+    match end {
+        mvm::micro::MicroEnd::Halted { output, .. } => {
+            assert_eq!(
+                output,
+                vec![0x01, 0x02, 0x03, 0x88, 0x97, 0xa6, 0xb5, 0xc4],
+                "output stream unaffected"
+            );
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
 #[test]
 fn ecall_invalid_a7_and_exit_nonzero() {
     for a7 in [0u64, 4, 92, 94, 1000, u64::MAX] {

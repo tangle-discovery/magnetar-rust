@@ -571,9 +571,19 @@ impl<'a> Cpu<'a> {
                         // the RAM write: lanes [0,w) := src (the flushed
                         // pending ⊕ the new bytes); the crossing overflow
                         // (a0 bytes [8-a, n)) stays pending in H.
+                        // [rc18 hotfix] write_byte takes a BYTE address: the
+                        // window word lives at wa (bytes wa..wa+8), NOT at
+                        // wa*8 — the old wa*8 form overflowed u32 and sent
+                        // the window bytes to low memory, so a SECOND
+                        // emission into the same window word read old = 0
+                        // instead of the placed bytes and the twist stage's
+                        // RamR/RamWv prior claims diverged from the engine
+                        // (the "mosaic batch: round 0 sum check failed"
+                        // class on multi-emission-per-word guests — the
+                        // chaos corpus breaker).
                         for b in 0..w {
                             let byte = ((src >> (8 * b)) & 0xff) as u8;
-                            self.mem.write_byte(wa * 8 + b as u32, byte);
+                            self.mem.write_byte(wa.wrapping_add(b as u32), byte);
                         }
                         for i in 0..n {
                             let byte = (tv >> (8 * i)) as u8;
