@@ -49,6 +49,10 @@ use _SP2 as _;
 #[allow(unused_imports)]
 use _TC2 as _;
 
+fn f256_to_k(x: F256) -> K {
+    x.to_k().expect("ledger claims embed K canonically").0
+}
+
 fn put_k(b: &mut Vec<u8>, v: K) {
     b.extend_from_slice(&FK(v).canonical_bytes());
 }
