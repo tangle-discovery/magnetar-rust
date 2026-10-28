@@ -370,6 +370,14 @@ impl<'a> Cpu<'a> {
                 if self.prog.x_intersect(addr, w as u8) {
                     return Err(Fault::StoreToImem { addr });
                 }
+                {
+                    // [repr stage 2] the output window (mod 2^30, the
+                    // ram_wa column's space): bit 29 set, bits 20..28 zero.
+                    let m30 = addr & !7 & ((1u32 << 30) - 1);
+                    if (m30 >> 29) & 1 == 1 && (m30 >> 20) & 0x1ff == 0 {
+                        return Err(Fault::StoreToOutput { addr });
+                    }
+                }
                 let data = self.read(rs2);
                 let wa = addr & !7;
                 let low = (addr & 7) as u32;
@@ -543,7 +551,7 @@ impl<'a> Cpu<'a> {
                         let lam = self.output.len() as u32;
                         let a = (lam & 7) as usize;
                         let w = (a + n).min(8);
-                        let wa = OUT_BASE + (lam >> 3);
+                        let wa = OUT_BASE + ((lam >> 3) << 3);
                         let old = self.mem.read_word(wa);
                         let tv = a0; // the emission value (rs2v on this row)
                         // src = old ⊕ (pending at [0,a)) ⊕ (placed at

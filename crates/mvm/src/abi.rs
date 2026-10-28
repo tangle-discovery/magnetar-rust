@@ -15,18 +15,19 @@ pub const INPUT_LEN: usize = 32;
 /// Public output capacity in bytes (1 MiB). Emitting more is a fault.
 pub const OUTPUT_CAP: usize = 1024 * 1024;
 
-/// [repr stage 2] The output window's RAM word base: word 2^29 is ABOVE the
-/// entire guest address space (guest byte addresses are u32, so guest word
-/// addresses are < 2^29 — bit 29 of `ram_wa` is 0 on every guest store and
-/// 1 exactly on the output window), making the machine reservation
-/// STRUCTURAL: no guest STORE can address the window, so no exclusion fault
-/// exists. The window `[2^29, 2^29 + 2^17)` (1 MiB of bytes = OUTPUT_CAP)
-/// holds the public output channel: the emissions of ECALL 3 are
-/// byte-granular sub-word stores into it, proven by the store Router
-/// (paper §5.4). The window's initial image is zero (RAM0 = dsegs only).
+/// [repr stage 2] The output window's BYTE base: the `ram_wa` column carries
+/// the aligned byte address (30 bits), and the window occupies bytes
+/// `[OUT_BASE, OUT_BASE + 2^20)` — bit 29 set, bits 20..28 zero, bits 3..19
+/// the window word index (= word 2^26 + k of the RAM space). Guest STOREs
+/// whose 30-bit aligned address lands in the window FAULT (a guest writing
+/// the window could XOR-correct its content and separate the claimed `out`
+/// from the emission stream — the exclusion is soundness-critical, mirrored
+/// by s1's store.excl rows). The emissions of ECALL 3 are byte-granular
+/// sub-word stores into the window, proven by the store Router (paper §5.4).
+/// The window's initial image is zero (RAM0 = dsegs only).
 pub const OUT_BASE: u32 = 1 << 29;
-/// log2 of the output window's size in words (= log2(OUTPUT_CAP) - 3).
-pub const OUT_WINDOW_LOG: u32 = 17;
+/// log2 of the output window's size in bytes (= log2(OUTPUT_CAP)).
+pub const OUT_WINDOW_LOG: u32 = 20;
 
 /// Maximum size of a single `PT_LOAD` segment (64 MiB).
 pub const SEGMENT_MAX: u64 = 64 * 1024 * 1024;
@@ -80,6 +81,9 @@ pub enum Fault {
     OutputOverflow,
     /// ECALL 93 with `a0 != 0` (nonzero exit = invalid execution).
     ExitNonzero { a0: u64 },
+    /// A guest STORE whose (mod-2^30) aligned address lands in the
+    /// machine-reserved output window (repr stage 2).
+    StoreToOutput { addr: u32 },
 }
 
 impl core::fmt::Display for Fault {
@@ -128,6 +132,10 @@ impl core::fmt::Display for Fault {
             Fault::ExitNonzero { a0 } => write!(
                 f,
                 "FAULT exit nonzero: ecall-93 a0=0x{a0:016x} (nonzero exit is an invalid execution)"
+            ),
+            Fault::StoreToOutput { addr } => write!(
+                f,
+                "FAULT store into the machine-reserved output window: addr=0x{addr:08x} (repr stage 2: the output channel rides the store Router)"
             ),
         }
     }

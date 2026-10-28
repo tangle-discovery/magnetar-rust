@@ -855,6 +855,34 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         );
     }
 
+    // ---------- store exclusion ([repr stage 2]) ----------
+    // A guest STORE whose 30-bit aligned address lands in the output
+    // window (bit 29 set, bits 20..28 zero) would let a malicious guest
+    // XOR-correct the window and separate the claimed `out` from the
+    // emission stream — the window is machine-reserved. The executor
+    // faults the same class (Fault::StoreToOutput).
+    {
+        let wa29 = c.ram_wa as u32 + 29;
+        let mut prev = wa29;
+        for i in (20..29u32).rev() {
+            let t = c.a(ab::WEX, i - 20);
+            b.prod(
+                "store.excl",
+                "WEX_i = prev·(1⊕wa_i) (the window-indicator tree)",
+                vec![prev],
+                vec![b.one, c.ram_wa as u32 + i],
+                t,
+            );
+            prev = t;
+        }
+        b.zeq(
+            "store.excl",
+            "class[STORE]·WEX_28 = 0 (guest stores stay outside the window)",
+            vec![c.fclass(class::STORE)],
+            vec![prev],
+        );
+    }
+
     // ---------- emit store ([repr stage 2] the output channel) ----------
     // ECALL-3's emission is a byte-granular sub-word store into the output
     // window at word OUT_BASE + (λ>>3): the s1 rows here bind the store's
@@ -1163,17 +1191,19 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 vec![c.store_old(bit), c.ram_r as u32 + bit],
             );
         }
-        // the write address: wa = OUT_BASE | (λ>>3) — bit 29 set, bits
-        // 17..28 zero, bits 0..16 = λ[3..19] (a concatenation, no carry).
-        for i in 0..17u32 {
+        // the write address (an aligned BYTE address, 30 bits): wa =
+        // 2^29 + k·8 with k = λ>>3 — bit 29 set, bits 20..28 zero, bits
+        // 3..19 = λ bits 3..19, bits 0..2 zero (store.wa0 covers those on
+        // every row). A concatenation, no carry.
+        for i in 3..20u32 {
             b.zeq(
                 "emit.wa",
-                "emit3·(ram_wa_i ⊕ λ_{i+3}) = 0",
+                "emit3·(ram_wa_i ⊕ λ_i) = 0",
                 vec![emit3],
-                vec![c.ram_wa as u32 + i, c.st_in_lam(i + 3)],
+                vec![c.ram_wa as u32 + i, c.st_in_lam(i)],
             );
         }
-        for i in 17..29u32 {
+        for i in 20..29u32 {
             b.zeq(
                 "emit.wa0",
                 "emit3·ram_wa_i = 0",

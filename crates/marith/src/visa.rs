@@ -306,7 +306,8 @@ pub mod alu_bits {
     pub const AW: u32 = 1809; // 64 (len-masked emission word)
     pub const OW: u32 = 1873; // 64 (overflow view)
     pub const PW: u32 = 1937; // 64 (placed emission word at lanes)
-    pub const WIDTH: u32 = 2001;
+    pub const WEX: u32 = 2001; // 9 (the output-window exclusion tree)
+    pub const WIDTH: u32 = 2010;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -475,6 +476,7 @@ mod tests {
             (AW, 64),
             (OW, 64),
             (PW, 64),
+            (WEX, 9),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();
