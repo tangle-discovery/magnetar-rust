@@ -570,7 +570,7 @@ impl<'a> Cpu<'a> {
                         // (a0 bytes [8-a, n)) stays pending in H.
                         for b in 0..w {
                             let byte = ((src >> (8 * b)) & 0xff) as u8;
-                            self.mem.write_byte(wa as u64 * 8 + b as u64, byte);
+                            self.mem.write_byte(wa * 8 + b as u32, byte);
                         }
                         for i in 0..n {
                             let byte = (tv >> (8 * i)) as u8;
