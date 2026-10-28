@@ -1,0 +1,11 @@
+   Compiling mvm v0.1.0 (/home/agent/repo/crates/mvm)
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `mvm` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2.56s

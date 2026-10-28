@@ -1,3 +1,5 @@
 target/
 selfcheck-build.log
 __pycache__/
+references/rv64/upstream/
+references/rv64/work/
