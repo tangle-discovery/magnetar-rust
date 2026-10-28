@@ -15,6 +15,16 @@ pub const INPUT_LEN: usize = 32;
 /// Public output capacity in bytes (1 MiB). Emitting more is a fault.
 pub const OUTPUT_CAP: usize = 1024 * 1024;
 
+/// [repr stage 2] The output window's RAM word base: the ENTIRE megaword
+/// `[OUT_BASE, OUT_BASE + 2^17)` (1 MiB of bytes = OUTPUT_CAP) is
+/// machine-reserved for the public output channel; the emissions of ECALL 3
+/// are byte-granular sub-word stores into it, proven by the store Router
+/// (paper §5.4), and guest STOREs into the megaword fault. The window's
+/// initial image is zero (RAM0 = program dsegs only).
+pub const OUT_BASE: u32 = 1 << 26;
+/// log2 of the output window's size in words (= log2(OUTPUT_CAP) - 3).
+pub const OUT_WINDOW_LOG: u32 = 17;
+
 /// Maximum size of a single `PT_LOAD` segment (64 MiB).
 pub const SEGMENT_MAX: u64 = 64 * 1024 * 1024;
 
@@ -63,10 +73,14 @@ pub enum Fault {
     EcallInvalidA7 { a7: u64 },
     /// ECALL 3 with `a1` not in `1..=8`.
     EcallBadLen { a1: u64 },
-    /// ECALL 3 would push the output tape past `OUTPUT_CAP`.
+    /// ECALL 3 would push the output past `OUTPUT_CAP`.
     OutputOverflow,
     /// ECALL 93 with `a0 != 0` (nonzero exit = invalid execution).
     ExitNonzero { a0: u64 },
+    /// A guest STORE into the machine-reserved output-window megaword
+    /// (word addresses >= OUT_BASE): the output channel's RAM region is
+    /// machine-internal (repr stage 2 — the emissions' store Router).
+    StoreToOutput { addr: u32 },
 }
 
 impl core::fmt::Display for Fault {
@@ -115,6 +129,10 @@ impl core::fmt::Display for Fault {
             Fault::ExitNonzero { a0 } => write!(
                 f,
                 "FAULT exit nonzero: ecall-93 a0=0x{a0:016x} (nonzero exit is an invalid execution)"
+            ),
+            Fault::StoreToOutput { addr } => write!(
+                f,
+                "FAULT store into the machine-reserved output window: addr=0x{addr:08x} >= OUT_BASE word {OUT_BASE} (repr stage 2: the output channel rides the store Router)"
             ),
         }
     }
