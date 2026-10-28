@@ -1565,6 +1565,15 @@ fn sc_msgs(sc: &SumcheckProof) -> Vec<K> {
     v
 }
 
+fn bound_msgs_mut<'a>(b: &'a mut BoundSc, out: &mut Vec<&'a mut K>) {
+    for r in &mut b.sc.rounds {
+        out.extend(r.0.iter_mut());
+    }
+    for c in &mut b.sc.claims {
+        out.push(&mut c.value);
+    }
+}
+
 impl TwistMemProof {
     pub fn messages(&self) -> Vec<K> {
         let mut v = self.prior.clone();
