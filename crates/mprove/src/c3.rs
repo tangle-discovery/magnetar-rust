@@ -1057,13 +1057,6 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
         .map_err(|e| format!("TwistRam: {e}"))?;
     tmark("v_twist_ram");
-    // OWT ([repr stage 2]): the output channel's public binding.
-    let owt_proof = crate::memstages_stages::owt_from_bytes(&p.owt_section)?;
-    let owt_claims_v =
-        crate::memstages_stages::owt_stage_verify(&mut ts, output, log_t, &owt_proof)
-            .map_err(|e| format!("Owt: {e}"))?;
-    tmark("v_owt");
-
     // TwistState.
     let state_proof = state_stage_from_bytes(&p.state_section)?;
     let (state_rho, state_cols) = state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
@@ -1094,6 +1087,12 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)
         .map_err(|e| format!("RouterStore: {e}"))?;
     tmark("v_store");
+    // OWT ([repr stage 2]): the output channel's public binding.
+    let owt_proof = crate::memstages_stages::owt_from_bytes(&p.owt_section)?;
+    let owt_claims_v =
+        crate::memstages_stages::owt_stage_verify(&mut ts, output, log_t, &owt_proof)
+            .map_err(|e| format!("Owt: {e}"))?;
+    tmark("v_owt");
     // Shout.
     let pc_spec = layout
         .segs
