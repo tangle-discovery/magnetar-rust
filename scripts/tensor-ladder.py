@@ -92,6 +92,8 @@ def main():
     producer = (args.prover_bin_dir or bins).resolve()
     profile = args.profile_bin_dir.resolve() if args.profile_bin_dir else None
     out.mkdir(parents=True, exist_ok=True)
+    previous = json.loads((out/"receipt.json").read_text()) if (out/"receipt.json").exists() else {}
+    old_rungs = {r["k"]:r for r in previous.get("rungs",[])}
     env = dict(os.environ, MAGNETAR_THREADS="4", RAYON_NUM_THREADS="4")
     for key in ["MAGNETAR_TIMING", "MAGNETAR_TENSOR_PROFILE", "MAGNETAR_VERIFY_REPEAT"]:
         env.pop(key, None)
@@ -105,6 +107,11 @@ def main():
     patch = subprocess.check_output(["git","diff","HEAD","--binary"],cwd=repo)
     config["producer_source"] = {"head":head,"dirty_patch_sha256":hashlib.sha256(patch).hexdigest(),
         "manifest_sha256":sha(repo/"Cargo.toml"),"lock_sha256":sha(repo/"Cargo.lock")}
+    (out/"producer.patch").write_bytes(patch)
+    module = repo/"crates/mpcs/src/tensor_prof.rs"
+    if module.exists():
+        config["producer_source"]["tensor_prof_sha256"] = sha(module)
+        shutil.copyfile(module,out/"tensor_prof.rs")
     for role, directory in [("baseline",bins), ("producer",producer), ("profile",profile)]:
         if directory is None:
             continue
@@ -135,6 +142,15 @@ def main():
         row["elf"] = {"path": str(elf), "sha256": sha(elf)}
         seed = d/"seed.bin"
         seed.write_bytes(bytes.fromhex(SEED))
+        if (d/"proof.bin").exists():
+            old = old_rungs.get(k)
+            assert old and old.get("artifacts"), "existing artifact lacks a bound receipt"
+            for name, info in old["artifacts"].items():
+                assert sha(d/name) == info["sha256"], "artifact changed since prior receipt"
+            assert old["elf"]["sha256"] == sha(elf), "ELF changed since prior receipt"
+            for key in ["preprocess","prove","producer_origin"]:
+                if key in old:
+                    row[key] = old[key]
         if not (d/"proof.bin").exists() and args.reuse:
             for old in [repo/f"benches/verify-scale/e{k}", repo/f"benches/verify-scale/fibonacci-scale/e{k}"]:
                 if (old/"seed.bin").exists() and (old/"seed.bin").read_bytes() == seed.read_bytes():
@@ -186,6 +202,7 @@ def main():
         (d/"mutant.bin").write_bytes(proof[:-1])
         reject(["--vk","vk.bin","--cycles",1<<k,"--proof","mutant.bin","--public","public.json"],"truncate")
         public = json.loads((d/"public.json").read_text())
+        assert public["input"] == SEED, "public input differs from bound seed"
         output = bytearray.fromhex(public["output"])
         assert output, "wrong-output probe needs nonempty output"
         output[0] ^= 1; public["output"] = output.hex()
