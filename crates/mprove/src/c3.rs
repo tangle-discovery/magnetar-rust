@@ -706,7 +706,7 @@ pub fn prove_c3_with_records(
         &w_mem.ram.write_addrs,
         &w_mem.ram.incs,
         &out,
-        log_t,
+        log_t as u32,
         h_star,
     );
     tmark("owt");
