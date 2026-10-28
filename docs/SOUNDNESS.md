@@ -1134,3 +1134,63 @@ Honest accounting of the walk changes: the store walk's support gains
 the emit cycles (~|out|/8 points — strictly smaller than the EQM+scan
 support it replaces); the tp:* profile marks vanish; the OWT adds one
 store-class walk (11 factor columns over T).
+
+## RS-2 TWIST FAMILY BATCH (representation s25, 2026-10-28; stage 3 of the migration plan, 03 §STAGE 3; derivation page work/prove-rate/representation/07-stage3-plan.md §1): rows 4-8 MONOTONE DOWN ~3,428 units; every affected row DOWN or FLAT
+
+Dated note per the ledger rule (rows monotone DOWN; the stage-1/2
+amendments stand as recorded — nothing here rises).
+
+WHAT CHANGES: the per-family twist sum-checks are ALPHA-BATCHED (the
+round-slim audit's designed RS-2 move, executed post-stage-2). Per RAM
+family (a=27, d=9, p=1) the 43 sum-checks become 7: I2, I3 stay per-arm
+(THE CHAIN: each I1's evaluation point IS the I2[k]/I3 terminal and the
+I1 arms share one polynomial with per-arm claims vs_k + m0_k — a shared
+terminal would force those claims equal, so the I2/I3 terminals cannot
+merge); ONE I1 batch (p+1 arms, each arm's eq at its own r_k — the RS-3
+H124 "own fresh eq point" pattern; the write-sequence component/IncW
+folds are shared); ONE ∆⋆ batch per sequence (d arms at ONE shared ρ —
+each arm's identity Σ_j eq(ρ,j)·[Â(r_c,j)³ + C_c·Â(r'_c,j)] = 0 is
+pointwise-zero in j on honest witnesses, so it holds for EVERY ρ; the
+Frobenius relation eq(r,u)³ = C(r)·eq(r',u) is per-arm and ρ-free); ONE
+nonempty batch per sequence (d arms, shared ρ, claim Σα_c); ONE bitbind
+batch (p+1 arms, each arm's own ρ_cycle/γ/bits drawn first, exactly the
+per-sequence order). The regs family batches the same way (22 -> 7).
+
+- SOUNDNESS: every arm keeps EXACTLY its old summand; deviations δ_arm
+  are fixed before the α draws, and acceptance requires Σ α_arm·δ_arm = 0
+  — one linear constraint on fresh independent F256 challenges:
+  <= 2^-256 (Schwartz-Zippel; the RS-3 argument verbatim). The batched
+  sum-check's own error is Sum_r max_arm d_r(arm)/|K| (arms are ADDED;
+  the per-round degree of a sum is the max) — termwise <= the old
+  per-arm terms it replaces.
+- ROWS 4-8 EXACT (in-tree authority rs2_stage_units_pinned — Sum d_r on
+  the SAME structure instances the verifier enforces; the stage-1 note's
+  5,114 is the before): RAM family I2 490 + I3 490 + i1b 490 + ∆⋆ 2×80
+  + nonempty 2×43 + bitbind-batch 470 = 2,186 (was 5,114; the I1 batch
+  980 -> 490, ∆⋆ 1,440 -> 160, nonempty 774 -> 86, bitbind 940 -> 470,
+  I2/I3 unchanged — the chain). Regs family 966 -> 466 (I2×2+I3 216
+  unchanged, i1b 216 -> 72, ∆⋆ 240 -> 80, nonempty 138 -> 46, bitbind
+  156 -> 52).
+- ROWS 4-13 FIELD TOTAL: ~7,926 -> ~4,498 units of 2^-256 (~2^-244.8 at
+  the F256 scale) — MONOTONE DOWN, the largest field-row cut since
+  stage 2. Rows 1-3 (VS), 6/9/10/11, 15: FLAT (no matrix/segment/PCS
+  geometry moves — content untouched; geom.py --diet ram9-tape2 output
+  UNCHANGED, asserted by the battery). Rows 12-16: FLAT (l unchanged).
+  TOTAL <= 2^-120.36 UNCHANGED (the binding row 15 is untouched). The
+  F128 return stays blocked (~4,498 units vs the 256-unit bar = ~17.6x;
+  the M6 recount rides this note).
+- WALK ACCOUNTING: the batched drivers hold the per-arm folded T-vectors
+  simultaneously (2d+1 at ∆⋆, d+1 at nonempty ≈ 1.2/0.6 GiB transient at
+  T=2^22 — replacing the sequential ~4-vector pattern, ~+0.9 GiB at the
+  twist stage, DISCLOSED; the e21/e22 peaks sit in the Ligerito open leg
+  ~3-4 GiB above it, so the PEAK is projected unchanged — the rungs
+  measure it). Point-work per arm is conserved; the per-SC round
+  overheads, the shared eq folds (∆⋆/nonempty) and the shared comp/IncW
+  product folds (I1 batch's j-rounds) are the CPU win.
+- Byte effects: proofs MOVE (43 -> 7 sum-checks per RAM family, fresh
+  transcript order, α draws; the oh/ne/i1/bb round-message sets collapse)
+  — fresh baseline benches/byteid/baseline-rs2.sha; vk and public
+  byte-IDENTICAL (no R1CS matrix change, no ROM change — battery-classified
+  and ASSERTED; the stage-1 finding that machine_config_hash carries
+  exactly SHA256(s1.mats ++ s2.mats) is why). Cross-version rejection:
+  rc17-era proofs fail the HEAD verifier's structure checks (arm counts).
