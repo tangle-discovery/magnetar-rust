@@ -574,7 +574,7 @@ fn round_message(
                 .collect();
             plans.push((f, pos, g));
         }
-        let mut slots: Vec<[K; 8]> = vec![[0u128; 8]; p.factors.len()];
+        let mut slots: Vec<[K; 12]> = vec![[0u128; 12]; p.factors.len()];
         let mut const_vals: Vec<K> = vec![0u128; p.factors.len()];
         for e in 0..n_entries {
             let mut fi = 0usize;
@@ -602,13 +602,13 @@ fn round_message(
                                 let slot = &mut slots[k];
                                 slot[0] = lo;
                                 slot[1] = add(lo, delta);
-                                for j in 2..8 {
+                                for j in 2..12 {
                                     slot[j] = add(lo, mul(sample_point(j), delta));
                                 }
                             }
                             None => {
                                 let val = ff.vals[idx];
-                                slots[k] = [val; 8];
+                                slots[k] = [val; 12];
                             }
                         }
                     }
