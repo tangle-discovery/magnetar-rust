@@ -3447,7 +3447,7 @@ fn tel_instance(
         };
         factors.push(Factor::Table(TableFactor {
             id: prod * (SH_D + 1) + SH_D,
-            vars,
+            vars: vars.clone(),
             vals: vvals,
         }));
         products.push(Product { factors });
@@ -3746,9 +3746,9 @@ pub fn owt_stage_verify(
 pub fn shadow_aux(wit: &ShadowWitness, log_t: u32) -> Vec<(u32, msumcheck::BitTab)> {
     let n = log_t as usize;
     let mut out = Vec::with_capacity(2 * SH_D);
-    for (s, seq) in [(&wit.seq0, AUX_OH_SH0), (&wit.seq1, AUX_OH_SH1)] {
+    for (seq, base) in [(&wit.seq0, AUX_OH_SH0), (&wit.seq1, AUX_OH_SH1)] {
         for c in 0..SH_D {
-            out.push((s.1 + c as u32, crate::memwire::comp_bits(s.0, c, SH_W, n)));
+            out.push((base + c as u32, crate::memwire::comp_bits(seq, c, SH_W, n)));
         }
     }
     out

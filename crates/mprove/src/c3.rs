@@ -887,7 +887,7 @@ pub fn prove_c3_with_records(
     mosaic.extend_from_slice(&ram0_open_bytes);
     tmark("serialize");
     rmark("serialize");
-    log_l2 = out.len().max(1).next_power_of_two().trailing_zeros();
+    let log_l2 = out.len().max(1).next_power_of_two().trailing_zeros();
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,
@@ -937,10 +937,10 @@ pub fn stage_extra_lens(log_t: u32, _log_l2: u32, a_rom: u32) -> Vec<(u32, usize
     // [rc19] the shadow output family: 2 sequences x SH_D=6 comps of
     // width 3 (the 17-bit word space padded to 18).
     for s in 0..2 {
-        for i in 0..memstages_stages::SH_D {
+        for i in 0..crate::memstages_stages::SH_D {
             out.push((
-                memstages_stages::AUX_OH_SH0 + (s * memstages_stages::SH_D + i) as u32,
-                lt + memstages_stages::SH_W,
+                crate::memstages_stages::AUX_OH_SH0 + (s * crate::memstages_stages::SH_D + i) as u32,
+                lt + crate::memstages_stages::SH_W,
             ));
         }
     }
