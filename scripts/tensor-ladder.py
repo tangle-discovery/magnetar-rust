@@ -78,6 +78,7 @@ def main():
     a.add_argument("--source", required=True)
     a.add_argument("--commit", required=True)
     a.add_argument("--source-repo", type=Path, required=True)
+    a.add_argument("--elf-dir", type=Path)
     a.add_argument("--bin-dir", type=Path, required=True)
     a.add_argument("--prover-bin-dir", type=Path)
     a.add_argument("--profile-bin-dir", type=Path)
@@ -126,7 +127,7 @@ def main():
         def save():
             (out/"receipt.json").write_text(json.dumps(config, indent=2)+"\n")
         save()
-        elf = repo/f"guests/scale/bin/fibonacci-scale.e{k}.elf"
+        elf = (args.elf_dir.resolve() if args.elf_dir else repo/"guests/scale/bin")/f"fibonacci-scale.e{k}.elf"
         if not elf.exists():
             row["blocker"] = "missing ELF "+str(elf)
             save()
