@@ -72,6 +72,10 @@ pub fn toy_commit_params(len: usize) -> LigeritoParams {
     LigeritoParams::new(dims, 16)
 }
 
+fn f256_words(x: F256) -> [K; 2] {
+    [x.lo.0, x.hi.0]
+}
+
 fn put_k(b: &mut Vec<u8>, v: K) {
     b.extend_from_slice(&FK(v).canonical_bytes());
 }
