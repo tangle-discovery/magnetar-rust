@@ -45,12 +45,24 @@ pub struct StepRecord {
     pub ecall_kind: u8,
     pub store_en: bool,
     /// (old RAM word, store data word) — the direct copy read by
-    /// BinaryRouter-stores.
+    /// BinaryRouter-stores. [repr stage 2] on ECALL-3 rows the src half is
+    /// the byte-mixed emission word (pending ⊕ placed ⊕ preserved), which
+    /// s1's emit.* rows bind; the store Router places its lanes [0, w).
     pub store_copy: (u64, u64),
-    /// `addr[0..3) | width<<3` of a store.
+    /// `addr[0..3) | width<<3` of a store. [repr stage 2] the width field
+    /// widens to 3 bits carrying `w-1` (w ∈ 1..=8 — the router's emit
+    /// widths); store rows carry w ∈ {1,2,4,8} as before, emit rows carry
+    /// lane 0 and w = min(a+n, 8).
     pub lowbits: u8,
-    pub tape_val: u64,
-    pub tape_len: u8,
+    /// [repr stage 2] the running output length λ BEFORE this cycle
+    /// (state_in.λ) and AFTER (state_out.λ).
+    pub lam: u32,
+    pub lam_out: u32,
+    /// [repr stage 2] the pending overflow word H BEFORE this cycle
+    /// (state_in.H — bytes at lanes [0, count), zero-padded above) and
+    /// AFTER (state_out.H).
+    pub hold: u64,
+    pub hold_out: u64,
     /// Retired-instruction counter AFTER this virtual cycle.
     pub retired: u32,
 }
@@ -78,21 +90,28 @@ impl StepRecord {
             store_en: false,
             store_copy: (0, 0),
             lowbits: 0,
-            tape_val: 0,
-            tape_len: 0,
+            lam: 0,
+            lam_out: 0,
+            hold: 0,
+            hold_out: 0,
             retired: 0,
         }
     }
 }
 
 /// The repeating halted-state row (docs §1.10): micro_pc = HALT index,
-/// halted = 1, retired constant, everything else zero.
-pub fn halted_record(micro_pc: u32, retired: u32) -> StepRecord {
+/// halted = 1, retired constant, everything else zero. [repr stage 2] the
+/// state channel also freezes λ = |output| and the final pending word H.
+pub fn halted_record(micro_pc: u32, retired: u32, lam: u32, hold: u64) -> StepRecord {
     let mut r = StepRecord::zero(micro_pc, RomRow::zeroed(class_lane::HALT));
     r.row.npc_nt = micro_pc;
     r.row.npc_t = micro_pc;
     r.halted = true;
     r.retired = retired;
+    r.lam = lam;
+    r.lam_out = lam;
+    r.hold = hold;
+    r.hold_out = hold;
     r
 }
 
@@ -186,6 +205,11 @@ struct Cpu<'a> {
     retired: u32,
     halted: bool,
     output: Vec<u8>,
+    /// [repr stage 2] the pending overflow word H of the output channel
+    /// (bytes of the last emission that crossed a window-word boundary,
+    /// zero-padded above the live count; they flush through the NEXT
+    /// emission's store, and the final residue binds via the state claim).
+    hold: u64,
     mem: Mem<'a>,
 }
 
@@ -250,6 +274,8 @@ impl<'a> Cpu<'a> {
         let mut rec = StepRecord::zero(mpc, row.clone());
         rec.rs1v = self.read(row.rs1);
         rec.rs2v = self.read(row.rs2);
+        rec.lam = self.output.len() as u32;
+        rec.hold = self.hold;
         // Next micro-pc: control classes set `next_opt`; everyone else takes
         // the ARCHITECTURAL fallthrough, recomputed (never the stored
         // placeholder; a pc+4 outside IMEM faults, docs §4.4).
@@ -344,6 +370,14 @@ impl<'a> Cpu<'a> {
                 if self.prog.x_intersect(addr, w as u8) {
                     return Err(Fault::StoreToImem { addr });
                 }
+                {
+                    // [repr stage 2] the output window (mod 2^30, the
+                    // ram_wa column's space): bit 29 set, bits 20..28 zero.
+                    let m30 = addr & !7 & ((1u32 << 30) - 1);
+                    if (m30 >> 29) & 1 == 1 && (m30 >> 20) & 0x1ff == 0 {
+                        return Err(Fault::StoreToOutput { addr });
+                    }
+                }
                 let data = self.read(rs2);
                 let wa = addr & !7;
                 let low = (addr & 7) as u32;
@@ -359,7 +393,9 @@ impl<'a> Cpu<'a> {
                 rec.ram_wv = new;
                 rec.store_en = true;
                 rec.store_copy = (old, data);
-                rec.lowbits = (addr & 7) as u8 | (width << 3);
+                // [repr stage 2] the width field widens to 3 bits carrying
+                // w-1 (the router's h index over widths 1..=8).
+                rec.lowbits = (addr & 7) as u8 | (((w - 1) as u8) << 3);
             }
             VInst::ShiftI {
                 kind,
@@ -502,14 +538,62 @@ impl<'a> Cpu<'a> {
                             return Err(Fault::OutputOverflow);
                         }
                         let n = a1 as usize;
-                        let mut tv = 0u64;
+                        // [repr stage 2] THE EMIT STORE: the emission is a
+                        // byte-granular sub-word store into the output
+                        // window at word OUT_BASE + (λ>>3), covering lanes
+                        // [0, min(a+n, 8)) — from the word start, so the
+                        // pending bytes (state_in.H, at lanes [0,a)) flush
+                        // through this same store and a crossing hands its
+                        // overflow to state_out.H (NOT to mem — the residue
+                        // binds via the state claim + the OWT's H-term).
+                        // The store Router places the lanes; the OWT binds
+                        // the window to `out`.
+                        let lam = self.output.len() as u32;
+                        let a = (lam & 7) as usize;
+                        let w = (a + n).min(8);
+                        let wa = OUT_BASE + ((lam >> 3) << 3);
+                        let old = self.mem.read_word(wa);
+                        let tv = a0; // the emission value (rs2v on this row)
+                                     // src = old ⊕ (pending at [0,a)) ⊕ (placed at
+                                     // [a, min(a+n,8))); H's live bytes occupy exactly
+                                     // [0,a) (a crossing leaves λ'&7 = the overflow
+                                     // count), so `old ^ hold` preserves old above a and
+                                     // flushes the pending below it.
+                        let mut src = old ^ self.hold;
                         for i in 0..n {
-                            let byte = (a0 >> (8 * i)) as u8;
-                            self.output.push(byte);
-                            tv |= (byte as u64) << (8 * i);
+                            let lane = a + i;
+                            if lane < 8 {
+                                let byte = (tv >> (8 * i)) as u8;
+                                src = (src & !(0xffu64 << (8 * lane)))
+                                    | ((byte as u64) << (8 * lane));
+                            }
                         }
-                        rec.tape_val = tv;
-                        rec.tape_len = n as u8;
+                        // the RAM write: lanes [0,w) := src (the flushed
+                        // pending ⊕ the new bytes); the crossing overflow
+                        // (a0 bytes [8-a, n)) stays pending in H.
+                        for b in 0..w {
+                            let byte = ((src >> (8 * b)) & 0xff) as u8;
+                            self.mem.write_byte(wa * 8 + b as u32, byte);
+                        }
+                        for i in 0..n {
+                            let byte = (tv >> (8 * i)) as u8;
+                            self.output.push(byte);
+                        }
+                        // the pending update: crossing bytes -> H'.
+                        let mut h_out = 0u64;
+                        if a + n > 8 {
+                            for i in 0..(a + n - 8) {
+                                let byte = (tv >> (8 * (8 - a + i))) as u8;
+                                h_out |= (byte as u64) << (8 * i);
+                            }
+                        }
+                        self.hold = h_out;
+                        rec.ram_r = old;
+                        rec.ram_wa = wa;
+                        rec.ram_wv = src; // lanes [0,w) = src, old above
+                        rec.store_en = true;
+                        rec.store_copy = (old, src);
+                        rec.lowbits = ((w - 1) as u8) << 3; // lane 0 | w-1
                     }
                     ECALL_EXIT => {
                         rec.ecall_kind = 93;
@@ -562,6 +646,8 @@ impl<'a> Cpu<'a> {
             self.retired += 1;
         }
         rec.retired = self.retired;
+        rec.lam_out = self.output.len() as u32;
+        rec.hold_out = self.hold;
         Ok((rec, next))
     }
 }
@@ -661,6 +747,7 @@ pub fn run_micro_trace_from(
         retired: 0,
         halted: false,
         output: Vec::new(),
+        hold: 0,
         mem: Mem {
             prog,
             dirty: BTreeMap::new(),
@@ -682,7 +769,7 @@ pub fn run_micro_trace_from(
                 // Defensive: only the ECALL taken path transitions here.
                 cpu.halted = true;
             }
-            let rec = halted_record(halt, cpu.retired);
+            let rec = halted_record(halt, cpu.retired, cpu.output.len() as u32, cpu.hold);
             let x32: &[u64; 32] = (&cpu.cells[0..32]).try_into().unwrap();
             on_step(
                 &rec,

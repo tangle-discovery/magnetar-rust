@@ -96,6 +96,49 @@ fn synth_tape(n: usize, a: usize, seed: u64) -> TapeTrace {
     TapeTrace { n, a, emissions }
 }
 
+/// [repr stage 2] derive the OWT's window write sequence from a tape trace:
+/// per emission, the window word store (address OUTW + λ>>3, increment =
+/// the placed lanes [0, min(a+n,8)) — the pending H is folded in like the
+/// executor does), plus the final pending word as H*.
+fn owt_seq_of(tp: &TapeTrace) -> (Vec<usize>, Vec<u64>, u64) {
+    let n = tp.n;
+    let t = 1usize << n;
+    let mut addrs = vec![0usize; t];
+    let mut incs = vec![0u64; t];
+    let mut hold: u64 = 0;
+    let mut lam = 0usize;
+    for j in 0..t {
+        let e = &tp.emissions[j];
+        if e.valid && e.len > 0 {
+            let a = lam & 7;
+            let nn = e.len.min(8);
+            let w = (a + nn).min(8);
+            let mut src: u64 = hold;
+            for i in 0..nn {
+                let lane = a + i;
+                if lane < 8 {
+                    src = (src & !(0xffu64 << (8 * lane))) | ((e.bytes[i] as u64) << (8 * lane));
+                }
+            }
+            let mut inc = 0u64;
+            for b in 0..w {
+                inc |= src & (0xffu64 << (8 * b));
+            }
+            addrs[j] = mprove::memstages_stages::OUTW + (lam >> 3);
+            incs[j] = inc;
+            let mut h = 0u64;
+            if a + nn > 8 {
+                for i in 0..(a + nn - 8) {
+                    h |= ((e.bytes[8 - a + i] as u64) << (8 * i)) & 0xff;
+                }
+            }
+            hold = h;
+            lam += nn;
+        }
+    }
+    (addrs, incs, hold)
+}
+
 fn synth_state(n: usize, seed: u64) -> tape::StateTapeWitness {
     let mut r = Rng::new(seed);
     let mut states = Vec::new();
@@ -483,40 +526,6 @@ fn router_store_consumes_fresh_claim_and_tamper() {
     .is_err());
 }
 
-// ─── twist tape ──────────────────────────────────────────────────────────────
-
-#[test]
-fn twist_tape_roundtrip_and_tamper() {
-    let (a, d, n) = (6usize, 2usize, 3usize);
-    let trace = synth_tape(n, a, 29);
-    let output = trace.output_bytes();
-    let mut ctx = StageCtx::new();
-    let mut tr = Transcript::new(TS);
-    let proof = twist_tape_prove(&mut tr, &trace, d, &mut ctx);
-    let ctx_pre = ctx.fork();
-    let mut tv = Transcript::new(TS);
-    twist_tape_verify(&mut tv, (a, d, n), &output, &proof, &mut ctx).expect("tape round-trip");
-    for i in 0..proof.n_messages() {
-        let mut bad = proof.clone();
-        assert!(bad.flip_message(i));
-        let mut tv = Transcript::new(TS);
-        let mut c2 = ctx_pre.fork();
-        assert!(
-            twist_tape_verify(&mut tv, (a, d, n), &output, &bad, &mut c2).is_err(),
-            "tape tamper {i} accepted"
-        );
-    }
-    // wrong public output rejects
-    let mut out2 = output.clone();
-    if out2.is_empty() {
-        out2.push(0);
-    } else {
-        out2[0] ^= 1;
-    }
-    let mut tv = Transcript::new(TS);
-    assert!(twist_tape_verify(&mut tv, (a, d, n), &out2, &proof, &mut ctx_pre.fork()).is_err());
-}
-
 // ─── twist state ─────────────────────────────────────────────────────────────
 
 #[test]
@@ -876,7 +885,10 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
         ram0: ram0_tab,
     };
     let _ = &public;
-    let tape_p = twist_tape_prove(&mut tr, &tp, d, &mut ctx);
+    let (owt_addrs, owt_incs, owt_h) = owt_seq_of(&tp);
+    let owt_p = mprove::memstages_stages::owt_stage_prove(
+        &mut tr, &owt_addrs, &owt_incs, &output, n as u32, owt_h,
+    );
     let state_p = twist_state_prove(&mut tr, &st, &mut ctx);
     let shift_p = router_shift_prove(&mut tr, &sh, 1, &mut ctx);
     let (fr_o, fr_j) = ram_p.fresh_pts.clone().unwrap();
@@ -886,7 +898,16 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let digests = vec![
         sha_msgs(&regs_p.messages()),
         sha_msgs(&ram_p.messages()),
-        sha_msgs(&tape_p.messages()),
+        sha_msgs(
+            &owt_p
+                .proof
+                .sc
+                .sc
+                .rounds
+                .iter()
+                .flat_map(|r| r.0.clone())
+                .collect::<Vec<_>>(),
+        ),
         sha_msgs(&state_p.messages()),
         sha_msgs(&shift_p.messages()),
         sha_msgs(&store_p.messages()),
@@ -896,7 +917,16 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let counts = vec![
         regs_p.n_messages(),
         ram_p.n_messages(),
-        tape_p.n_messages(),
+        owt_p
+            .proof
+            .sc
+            .sc
+            .rounds
+            .iter()
+            .map(|r| r.0.len())
+            .sum::<usize>()
+            + owt_p.proof.sc.sc.claims.len()
+            + 64,
         state_p.n_messages(),
         shift_p.n_messages(),
         store_p.n_messages(),
@@ -938,7 +968,8 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     .expect("fresh");
     assert_eq!(fr_o.clone(), fr_o2);
     assert_eq!(fr_j.clone(), fr_j2);
-    twist_tape_verify(&mut tv, (ar, d, n), &output, &tape_p, &mut ctx).expect("v-tape");
+    mprove::memstages_stages::owt_stage_verify(&mut tv, &output, n as u32, &owt_p.proof)
+        .expect("v-owt");
     twist_state_verify(&mut tv, st.n, st.m0, 1 << 20, &state_p, &mut ctx).expect("v-state");
     router_shift_verify(&mut tv, 1, &shift_p, &mut ctx).expect("v-shift");
     let wts = mmem::twist::word_weights(&fr_o2);
@@ -1024,7 +1055,10 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
         &mut ctx,
         Stage::TwistRam,
     );
-    let tape_p = twist_tape_prove(&mut tr, &tp, d, &mut ctx);
+    let (owt_addrs, owt_incs, owt_h) = owt_seq_of(&tp);
+    let owt_p = mprove::memstages_stages::owt_stage_prove(
+        &mut tr, &owt_addrs, &owt_incs, &output, n as u32, owt_h,
+    );
     let state_p = twist_state_prove(&mut tr, &st, &mut ctx);
     let (fr_o, fr_j) = ram_p.fresh_pts.clone().unwrap();
     let store_p = router_store_prove(&mut tr, &store_wit, &fr_o, &fr_j, n, &mut ctx);
@@ -1038,9 +1072,10 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
     let ram2 = twist_mem_from_bytes(&b2).expect("ram wire");
     assert_eq!(sha_msgs(&ram_p.messages()), sha_msgs(&ram2.messages()));
     assert_eq!(ram_p.fresh_pts.map(|x| x.0), ram2.fresh_pts.map(|x| x.0));
-    let b3 = twist_tape_to_bytes(&tape_p);
-    let tape2 = twist_tape_from_bytes(&b3).expect("tape wire");
-    assert_eq!(sha_msgs(&tape_p.messages()), sha_msgs(&tape2.messages()));
+    let b3 = mprove::memstages_stages::owt_to_bytes(&owt_p.proof);
+    let owt2 = mprove::memstages_stages::owt_from_bytes(&b3).expect("owt wire");
+    assert_eq!(owt_p.proof.h_star, owt2.h_star);
+    assert_eq!(owt_p.proof.inc_bits, owt2.inc_bits);
     let b4 = twist_state_to_bytes(&state_p);
     let state2 = twist_state_from_bytes(&b4).expect("state wire");
     assert_eq!(sha_msgs(&state_p.messages()), sha_msgs(&state2.messages()));
@@ -1083,7 +1118,15 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
         Stage::TwistRam,
     );
     let mut tp_tr = Transcript::new(TS);
-    let tape_p = twist_tape_prove(&mut tp_tr, &tp, d, &mut cv);
+    let (owt_addrs2, owt_incs2, owt_h2) = owt_seq_of(&tp);
+    let _owt_p2 = mprove::memstages_stages::owt_stage_prove(
+        &mut tp_tr,
+        &owt_addrs2,
+        &owt_incs2,
+        &tp.output_bytes(),
+        n as u32,
+        owt_h2,
+    );
     let state_p = twist_state_prove(&mut Transcript::new(TS), &st, &mut cv);
     let store_p = router_store_prove(
         &mut Transcript::new(TS),
@@ -1094,7 +1137,7 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
         &mut cv,
     );
     let shout_p = shout_stage_prove(&mut Transcript::new(TS), &rom, &comps, sn, 2, &mut cv);
-    let _ = (regs_p, ram_p, tape_p, state_p, store_p, shout_p);
+    let _ = (regs_p, ram_p, _owt_p2, state_p, store_p, shout_p);
     let mut tv = Transcript::new(TS);
     assert!(twist_mem_verify(
         &mut tv,
@@ -1135,7 +1178,7 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
     for (name, bytes) in [
         ("regs", &b1),
         ("ram", &b2),
-        ("tape", &b3),
+        ("owt", &b3),
         ("store", &b5),
         ("shout", &b6),
     ] {
@@ -1146,7 +1189,7 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
             let ok = match name {
                 "regs" => twist_mem_from_bytes(&bad).is_ok(),
                 "ram" => twist_mem_from_bytes(&bad).is_ok(),
-                "tape" => twist_tape_from_bytes(&bad).is_ok(),
+                "owt" => mprove::memstages_stages::owt_from_bytes(&bad).is_ok(),
                 "store" => router_store_from_bytes(&bad).is_ok(),
                 _ => shout_from_bytes(&bad).is_ok(),
             };
@@ -1159,8 +1202,8 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
                     "ram" => twist_mem_from_bytes(&bad)
                         .map(|p| twist_mem_to_bytes(&p))
                         .unwrap(),
-                    "tape" => twist_tape_from_bytes(&bad)
-                        .map(|p| twist_tape_to_bytes(&p))
+                    "owt" => mprove::memstages_stages::owt_from_bytes(&bad)
+                        .map(|p| mprove::memstages_stages::owt_to_bytes(&p))
                         .unwrap(),
                     "store" => router_store_from_bytes(&bad)
                         .map(|p| router_store_to_bytes(&p))

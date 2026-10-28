@@ -287,7 +287,27 @@ pub mod alu_bits {
     pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
     pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
     pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    pub const WIDTH: u32 = 1743;
+                                // [repr stage 2] the emit-store aux. The running output length λW and
+                                // the pending word HW are PLAIN PER-ROW WITNESS (no state channel, no
+                                // cross-row chain): the OWT's random-point fold of the output window
+                                // against out' is position-exact, so misplacement, duplication AND
+                                // permutation of emission bytes all break it — the λ chain and the H
+                                // chain are subsumed (the retired scan link's duty included). OH8A is
+                                // the emit-gated one-hot of a = λW[0:3] (tree in OH8A_TREE); OHW is
+                                // the store-window lane indicator; AW is the len-masked emission word
+                                // (the retired tape.byte/zero pattern retargeted); PW/OW its lane and
+                                // overflow views; CO the crossing bit; WEX the window-exclusion tree.
+    pub const OH8A: u32 = 1743; // 8
+    pub const OH8A_TREE: u32 = 1751; // 16 (2 eq-tree bits per lane)
+    pub const OHW: u32 = 1767; // 8
+    pub const CO: u32 = 1775; // 1
+    pub const LAMW: u32 = 1776; // 20 (the running output length λ, row-local)
+    pub const HW: u32 = 1796; // 64 (the pending overflow word, row-local)
+    pub const AW: u32 = 1860; // 64 (len-masked emission word)
+    pub const OW: u32 = 1924; // 64 (overflow view)
+    pub const PW: u32 = 1988; // 64 (placed emission word at lanes)
+    pub const WEX: u32 = 2052; // 9 (the output-window exclusion tree)
+    pub const WIDTH: u32 = 2061;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -445,6 +465,16 @@ mod tests {
             (INC, 32),
             (RETNE, 1),
             (INCG, 1),
+            (OH8A, 8),
+            (OH8A_TREE, 16),
+            (OHW, 8),
+            (CO, 1),
+            (LAMW, 20),
+            (HW, 64),
+            (AW, 64),
+            (OW, 64),
+            (PW, 64),
+            (WEX, 9),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();

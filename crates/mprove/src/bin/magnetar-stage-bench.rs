@@ -65,49 +65,26 @@ fn main() {
         let t3 = if shout_only {
             t2
         } else {
-            let tape_spec = layout
-                .segs
-                .iter()
-                .find(|s| s.id == marith::layout::SegId::Tape)
-                .cloned()
-                .unwrap();
-            let tape_base = tape_spec.base as usize;
-            let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-            let out = match mvm::micro::run_micro(&prog, &exp, input, budget) {
+            // [repr stage 2] the tape stage retired; the OWT replaces it.
+            let mut records: Vec<mvm::micro::StepRecord> = Vec::new();
+            let out = match mvm::micro::run_micro_with(&prog, &exp, input, budget, &mut |r| {
+                records.push(r.clone())
+            }) {
                 Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
                 _ => Vec::new(),
             };
-            let tt =
-                match mprove::memstages::build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)
-                {
-                    Ok(t) => t,
-                    Err(e) => {
-                        println!("tape\t{}\t{}\tERR\t{}", args[1], log, e);
-                        continue;
-                    }
-                };
-            let mut tape_tab =
-                msumcheck::BitTab::zeroed((1usize << tape_alloc) * (1usize << sys.log_t));
-            for i in 0..tape_tab.bits {
-                if sys
-                    .w_rows
-                    .bit_padded(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1)))
-                    & 1
-                    == 1
-                {
-                    tape_tab.set_bit(i);
-                }
-            }
-            let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
+            let mut w_mem = mprove::memwire::build_mem_witness(&records, sys.log_t);
+            let h = records.last().map(|r| r.hold_out).unwrap_or(0);
             let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
-            let (_tape_proof, _claims) = mprove::memstages::prove_tape(
-                &tt,
-                marith::layout::SegId::Tape.code(),
-                tape_alloc,
-                &tape_bits,
+            let _ = mprove::memstages_stages::owt_stage_prove(
                 &mut ts2,
-            )
-            .expect("prove_tape");
+                &w_mem.ram.write_addrs,
+                &w_mem.ram.incs,
+                &out,
+                sys.log_t,
+                h,
+            );
+            drop(w_mem);
             Instant::now()
         };
         let pc_spec = layout

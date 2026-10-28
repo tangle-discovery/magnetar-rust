@@ -1057,3 +1057,80 @@ unchanged; row 12's l-drop only tightens it), the field rows sit at
 ~2^-242.7 three orders past the charter. Condition (1) of the ruling
 holds without intervention: no geometry of this change touches the RS
 proximity row itself.
+
+## OUTPUT TAPE RETIREMENT — the output channel returns to the paper's construction (representation s24, 2026-10-28; the root ruling review/repr-stage2-signoff.md, GRANTED WITH CONDITIONS; derivation page 05 governs)
+
+WHAT RETIRES (the row migration this note records, per the ruling's
+condition 3): the OUTPUT-TAPE ADDITION — machinery the paper never had
+(00-paper-model §5: outputs bind as public data, §5.1 l.1288-1293 +
+Remark 4; sub-word byte placement is the store Router's own identity,
+§5.4 l.1498-1545, "commits to no additional polynomials", l.1518).
+
+- ROW 6 (BinaryTwist output tape, p=0) DIES with its whole stage: the nine
+  bit-sliced-EQM sum-checks S1v/S1c/S1t/S2n/S3n/S4b/S4c/S6'/S7 (RS-0's
+  pinned 1,652 units) and the D1-D4 binds.
+- THE TAPE-SCAN LINK rows DIE (10 instances, 588 units): the permutation-
+  forgery closure is SUBSUMED by the OWT's position-exact random-point
+  window fold (misplaced, duplicated AND permuted emission bytes all
+  break it — derivation page 05 §2).
+- Columns: the `tape` segment (69 bits, pinned 128 alloc) and its 13 aux
+  component tables (~640 bits/row-equiv + the Q8 length table) leave the
+  committed G; the OhTape/IncTape aux ids leave the registry. Committed
+  content at the engine shapes: 4,016 -> ~3,4xx bits/row-equiv (geom.py
+  --diet ram9-tape2, the authority instrument) — keccak-class STEPS
+  l = log_t+13 -> log_t+12 (pinned in-tree: ram_reslice_mosaic_closure_
+  pinned; the stage-1 honest fork resolved), fib-class keeps +12 with
+  margin. The two largest prover walks (S2n/S3n, 2,381 units) die.
+
+WHAT RISES (F256-absorbed, monotone UP in units, both inside the ruling's
+declared amendment class — same class as stage 1; the rows they replace
+were vastly larger):
+
+- RouterStore (row 10) widens: the width one-hot {SB,SH,SW,SD} extends to
+  widths 1..=8 (the emission store's window [0, w), w = min(a+n, 8) — a
+  change to the PUBLIC routing structure R, the same class of object as
+  an R1CS matrix, hashed into machine_constraint_hash; Eq. 6's form is
+  untouched). The h block goes 2 -> 3 bits: 12+n -> 13+n rounds; Sum d_r
+  192 -> ~264 units.
+- NEW OWT row (the output-window telescope): ONE plain sum-check over the
+  cycle cube — summand Π_{c<9} comp_c(σ_c, j) · IncW(j) at the window-
+  word point ρ27 = [rho_k(17) ‖ 0..01], claim = fold(out')(rho_k) ⊕
+  eq(rho_k, wl)·H* with H* the final pending word (prover-claimed,
+  validated by the public fold). Degree 10, n rounds: Sum d_r = 10n = 200
+  units at n=20. Commits to NOTHING (its claims land on the existing
+  OH_RAMW comps + IncW tables); the binding is EXACT (disjoint append ⇒
+  XOR = concatenation inside the increments — the tape's own MMEM §2.3
+  argument, re-homed on the RAM instance).
+
+ROWS 4-13 FIELD TOTAL: 9,902 -> ~7,934 units of 2^-256 (~2^-243.6 at the
+F256 scale) — DOWN ~1,968 units, the largest single cut since DIET#1.
+The F128 return stays blocked (still ~40x over that bar at this scale).
+
+TOTAL <= 2^-120.36 UNCHANGED: the RS proximity row (15) is untouched —
+S/rate/PCS geometry unchanged; l DROPS at stepping shapes (keccak-class),
+which only tightens rows 12-16 (batch rounds l, ring l-8, mu0, N_ch all
+DOWN at those shapes). No row outside the declared amendment class moves
+UP. The `out` binding stays EXACT (the OWT is a verifier-folded public
+identity; no new error term).
+
+vk: machine_constraint_hash MOVES (s1/s2: the emit.* rows in, tape.* out,
+the window constants) — in the ruling's declared scope; every other vk
+field frozen by construction and ASSERTED by the battery's G3 (cm_rom/
+cols_rom: no ROM change — no expansion, no re-decode; cm_ram0: RAM0 =
+dsegs only, the window is virgin-until-written; program_sha256: the
+guest binaries are untouched — outputs byte-identical).
+
+Guest-visible ABI: ECALL-3's semantics are UNCHANGED (append 1..=8 bytes
+LE; the corpus models and outputs are byte-identical — the c3 battery's
+expected_output pins and the mvm conformance cross-check both green).
+The output window is machine-reserved at word 2^26 (bit 29 of the
+aligned byte address set, bits 20..28 clear): a guest STORE whose
+30-bit aligned address lands in the window faults (StoreToOutput) —
+s1's store.excl tree mirrors it; soundness-critical (a guest writing
+the window could XOR-correct it and separate the claimed `out` from
+the emission stream). Guest LOADs from the window are harmless.
+
+Honest accounting of the walk changes: the store walk's support gains
+the emit cycles (~|out|/8 points — strictly smaller than the EQM+scan
+support it replaces); the tp:* profile marks vanish; the OWT adds one
+store-class walk (11 factor columns over T).

@@ -160,6 +160,22 @@ Soundness: append-only disjointness makes XOR = concatenation exactly, so
 final-memory binding is exact (verifier evaluates M̂_final itself); knowledge
 error has the same form as row 5 with p = 0 (SOUNDNESS row 6).
 
+### 2.3 Output channel — RETIRED to the store Router + the OWT ([repr stage 2], 2026-10-28; ruling review/repr-stage2-signoff.md; derivation page 05)
+
+The p=0 tape instance above is SUPERSEDED as the live spec — it remains
+as the design reference for the zero-tail fold (which the OWT reuses).
+The live construction: ECALL-3 emissions are byte-granular sub-word
+STORES into the machine-reserved output window (word 2^26, 2^17 words =
+1 MiB) of the RAM instance; the store Router (§4.2, widths 1..=8) places
+the lanes [0, min(a+n, 8)) — from the word start, so a crossing hands its
+overflow to the pending word H (row-local alu witness; the final residue
+binds via the OWT's claimed H*); the OWT (mprove memstages_stages) binds
+the window's final content to the public `out` at a random window point.
+λ bookkeeping is row-local (λW): the OWT's position-exact fold subsumes
+both the offset chain and the pending chain (the retired scan link's
+duty included). SOUNDNESS row 6 DIES; the OWT + the widened row 10 are
+the amendment (see the dated SOUNDNESS.md note).
+
 ### 2.4 State tape (director D1, ARCHITECTURE v2.1) — `tape.rs`
 Replaces Remark-4 cross-instance chaining. CPU state (micro-PC, halted,
 retired) is a SINGLE-CELL memory: inc.state is a committed aux segment (packed)

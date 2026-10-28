@@ -109,7 +109,7 @@ fn assert_layout_invariants(l: &Layout) {
     }
     assert_eq!(l.width(SegId::Pc), l.a_rom);
     assert_eq!(l.width(SegId::StoreCopy), 128);
-    assert_eq!(l.width(SegId::LowBits), 5);
+    assert_eq!(l.width(SegId::LowBits), 6); // [repr stage 2] w-1 in 3 bits
     assert_eq!(l.aux_width(AuxId::OhRs1), 6);
     assert_eq!(l.aux_width(AuxId::OhRamR), 30);
     assert_eq!(l.aux_width(AuxId::IncRam), 64);
@@ -159,6 +159,9 @@ fn documented_total_for_reference_shape() {
         l.subcubes().len()
     );
     assert_eq!(l.width(SegId::Fetch), 238);
+    // [repr stage 2] the state family is UNCHANGED (λ/H ride the alu aux
+    // as row-local witness — the OWT's position-exact fold subsumes both
+    // chains, so no state-channel growth and the 4,096 column cube holds).
     assert_eq!(l.width(SegId::StateIn), 45);
     assert_eq!(l.width(SegId::StateOut), 45);
     assert_eq!(l.width(SegId::IncState), 45);
@@ -166,8 +169,10 @@ fn documented_total_for_reference_shape() {
     // witness-diet/00-audit.md): packed_end 3,904 -> total 4,096.
     // [DIET#2] fetch grows inside its pinned 256-subcube (238 <= 256), so
     // only the ALU's -120 moves packed_end.
-    assert_eq!(l.total_cols(), 4096);
-    assert!(l.packed_end() <= 4096);
+    // [repr stage 2] the tape segment's pinned 128 columns leave, the
+    // state family's pinned alloc grows 64 -> 256 x3, the alu gains the
+    // emit aux (+267), lowbits +1: packed_end stays under the 4,096 cube.
+    assert!(l.packed_end() <= 4096, "packed_end {}", l.packed_end());
 }
 
 #[test]

@@ -22,6 +22,8 @@
 //! index/selector claims → Shout; Î/ROM claims → Mosaic openings.
 
 use crate::ledger::{ClaimLedger, Stage};
+use crate::memwire::fk256;
+use crate::wire::{put_u32, SectionReader, WireError};
 use mfield::tower256::F256;
 use mfield::K as FK;
 use mhash::{dom, Transcript};
@@ -31,26 +33,385 @@ use mmem::dep::mle::{bind_leading, eq, eq_table, eval_mle, lt_mle};
 use mmem::dep::sumcheck::{
     eval_poly, Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor,
 };
+use mmem::dep::sumcheck::{SumcheckProof as _SP2, TableClaim as _TC2};
 use mmem::dep::ChallengeSource;
 use mmem::onehot::Component;
 use mmem::onehot::{self, DeltaStarParams};
 use mmem::router;
 use mmem::shout;
-use mmem::tape as mtape;
+use mmem::tape::StateTapeWitness;
 use mmem::twist::{self, TwistTrace, ELL};
 use mpoly::{PolyId, VirtualClaim};
 
 type K = u128; // mmem stub field == mfield::K bits (mmem claims.rs cross-check)
-
-// ─── transcript plumbing ─────────────────────────────────────────────────────
-
-/// Canonical K -> F256 embedding for ledger VirtualClaims (D6 family).
-fn fk256(x: K) -> F256 {
-    F256::from_k(FK(x))
-}
+#[allow(unused_imports)]
+use _SP2 as _;
+#[allow(unused_imports)]
+use _TC2 as _;
 
 fn f256_to_k(x: F256) -> K {
     x.to_k().expect("ledger claims embed K canonically").0
+}
+
+/// Simple dims schedule for a 2^n K-element table (preprocess.rs shape).
+pub fn toy_commit_params(len: usize) -> LigeritoParams {
+    assert!(len.is_power_of_two() && len >= 64);
+    let mut dims: Vec<(u32, u32)> = Vec::new();
+    let mut cur = len.trailing_zeros();
+    while cur > 6 {
+        let nu = cur / 2;
+        let mu = cur - nu;
+        dims.push((mu, nu));
+        cur = mu;
+    }
+    if dims.is_empty() {
+        let nu = cur / 2;
+        let mu = cur - nu;
+        dims.push((mu, nu));
+    }
+    LigeritoParams::new(dims, 16)
+}
+
+fn f256_words(x: F256) -> [K; 2] {
+    [x.lo.0, x.hi.0]
+}
+
+fn flip_f256_limb(x: &mut F256, limb: usize) {
+    if limb % 2 == 0 {
+        x.lo = FK(x.lo.0 ^ 1);
+    } else {
+        x.hi = FK(x.hi.0 ^ (1 << 100));
+    }
+}
+
+fn put_k(b: &mut Vec<u8>, v: K) {
+    b.extend_from_slice(&FK(v).canonical_bytes());
+}
+
+fn put_f256(b: &mut Vec<u8>, v: F256) {
+    b.extend_from_slice(&v.canonical_bytes());
+}
+
+fn put_ks(b: &mut Vec<u8>, vs: &[K]) {
+    for &v in vs {
+        put_k(b, v);
+    }
+}
+
+fn get_ks(r: &mut SectionReader, n: usize) -> Result<Vec<K>, WireError> {
+    // wire-input hygiene: every element is 16 bytes; refuse counts that
+    // cannot fit in the remaining section (prevents allocation DoS).
+    if n > (r.buf.len() - r.pos) / 16 {
+        return Err(WireError::BadLength);
+    }
+    Ok(r.fields(n)?.iter().map(|&x| x.0).collect())
+}
+
+fn put_sc(b: &mut Vec<u8>, sc: &SumcheckProof) {
+    put_u32(b, sc.rounds.len() as u32);
+    for r in &sc.rounds {
+        put_u32(b, r.0.len() as u32);
+        put_ks(b, &r.0);
+    }
+    put_u32(b, sc.claims.len() as u32);
+    for c in &sc.claims {
+        put_u32(b, c.id as u32);
+        put_k(b, c.value);
+    }
+}
+
+fn get_sc(rd: &mut SectionReader) -> Result<SumcheckProof, WireError> {
+    let nr = rd.u32()? as usize;
+    let mut rounds = Vec::new();
+    for _ in 0..nr {
+        let nc = rd.u32()? as usize;
+        rounds.push(RoundMsg(get_ks(rd, nc)?));
+    }
+    let ncl = rd.u32()? as usize;
+    let mut claims = Vec::new();
+    for _ in 0..ncl {
+        let id = rd.u32()? as usize;
+        let value = rd.field()?.0;
+        claims.push(TableClaim { id, value });
+    }
+    Ok(SumcheckProof { rounds, claims })
+}
+
+fn put_bound(b: &mut Vec<u8>, x: &BoundSc) {
+    put_sc(b, &x.sc);
+    put_u32(b, x.rho.len() as u32);
+    put_ks(b, &x.rho);
+}
+
+fn get_bound(rd: &mut SectionReader) -> Result<BoundSc, WireError> {
+    let sc = get_sc(rd)?;
+    let n = rd.u32()? as usize;
+    let rho = get_ks(rd, n)?;
+    Ok(BoundSc { sc, rho })
+}
+
+fn put_onehot(b: &mut Vec<u8>, x: &OnehotSc) {
+    put_bound(b, &x.sc);
+    put_u32(b, x.r.len() as u32);
+    put_ks(b, &x.r);
+    put_u32(b, x.r_prime.len() as u32);
+    put_ks(b, &x.r_prime);
+    put_k(b, x.big_c);
+}
+
+fn get_onehot(rd: &mut SectionReader) -> Result<OnehotSc, WireError> {
+    let sc = get_bound(rd)?;
+    let n1 = rd.u32()? as usize;
+    let rr = get_ks(rd, n1)?;
+    let n2 = rd.u32()? as usize;
+    let rp = get_ks(rd, n2)?;
+    let big_c = rd.field()?.0;
+    Ok(OnehotSc {
+        sc,
+        r: rr,
+        r_prime: rp,
+        big_c,
+    })
+}
+
+fn put_bitbind(b: &mut Vec<u8>, x: &BitBindSc) {
+    put_bound(b, &x.sc);
+    put_u32(b, x.gamma.len() as u32);
+    put_ks(b, &x.gamma);
+    put_u32(b, x.bits.len() as u32);
+    put_ks(b, &x.bits);
+}
+
+fn get_bitbind(rd: &mut SectionReader) -> Result<BitBindSc, WireError> {
+    let sc = get_bound(rd)?;
+    let n1 = rd.u32()? as usize;
+    let gamma = get_ks(rd, n1)?;
+    let n2 = rd.u32()? as usize;
+    let bits = get_ks(rd, n2)?;
+    Ok(BitBindSc { sc, gamma, bits })
+}
+pub fn twist_state_to_bytes(p: &TwistStateProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    b.extend_from_slice(&p.final_state.to_le_bytes());
+    put_u32(&mut b, p.inc_bits.len() as u32);
+    put_ks(&mut b, &p.inc_bits);
+    put_bound(&mut b, &p.sc);
+    b
+}
+
+pub fn twist_state_from_bytes(bytes: &[u8]) -> Result<TwistStateProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let final_state = u64::from_le_bytes(r.take(8)?.try_into().unwrap());
+    let n = r.u32()? as usize;
+    let inc_bits = get_ks(&mut r, n)?;
+    let sc = get_bound(&mut r)?;
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(TwistStateProof {
+        final_state,
+        inc_bits,
+        sc,
+    })
+}
+
+pub fn router_shift_to_bytes(p: &RouterShiftProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_k(&mut b, p.claim);
+    put_bound(&mut b, &p.sc);
+    b
+}
+
+pub fn router_shift_from_bytes(bytes: &[u8]) -> Result<RouterShiftProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let claim = r.field()?.0;
+    let sc = get_bound(&mut r)?;
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(RouterShiftProof { claim, sc })
+}
+
+pub fn router_store_to_bytes(p: &RouterStoreProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_bound(&mut b, &p.sc);
+    put_ks(&mut b, &p.lb);
+    b
+}
+
+pub fn router_store_from_bytes(bytes: &[u8]) -> Result<RouterStoreProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let sc = get_bound(&mut r)?;
+    let lb = [r.field()?.0, r.field()?.0, r.field()?.0];
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(RouterStoreProof { sc, lb })
+}
+
+pub fn shout_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, p.claims.bits.len() as u32);
+    put_ks(&mut b, &p.claims.bits);
+    put_u32(&mut b, p.claims.values.len() as u32);
+    put_ks(&mut b, &p.claims.values);
+    put_k(&mut b, p.alpha0);
+    put_u32(&mut b, p.alpha.len() as u32);
+    put_ks(&mut b, &p.alpha);
+    put_u32(&mut b, p.gamma.len() as u32);
+    put_ks(&mut b, &p.gamma);
+    put_bound(&mut b, &p.sc);
+    put_u32(&mut b, p.rom_cols.len() as u32);
+    put_ks(&mut b, &p.rom_cols);
+    b
+}
+
+pub fn shout_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let n1 = r.u32()? as usize;
+    let bits = get_ks(&mut r, n1)?;
+    let n2 = r.u32()? as usize;
+    let values = get_ks(&mut r, n2)?;
+    let alpha0 = r.field()?.0;
+    let n3 = r.u32()? as usize;
+    let alpha = get_ks(&mut r, n3)?;
+    let n4 = r.u32()? as usize;
+    let gamma = get_ks(&mut r, n4)?;
+    let sc = get_bound(&mut r)?;
+    let n5 = r.u32()? as usize;
+    let rom_cols = get_ks(&mut r, n5)?;
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(ShoutStageProof {
+        claims: shout::ShoutClaims { bits, values },
+        alpha0,
+        alpha,
+        gamma,
+        sc,
+        rom_cols,
+    })
+}
+
+/// Mosaic payload: needs the LigeritoParams of the commitments (carried in
+/// the vk/proof header by the CLI) for eval-arg (de)serialization.
+pub fn mosaic_to_bytes(
+    p: &MosaicStageProof,
+    g_params: &LigeritoParams,
+    rom_params: &LigeritoParams,
+    ram0_params: &LigeritoParams,
+) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, p.comp_points.len() as u32);
+    for pt in &p.comp_points {
+        put_u32(&mut b, pt.len() as u32);
+        put_ks(&mut b, pt);
+    }
+    put_ks(&mut b, &p.comp_values);
+    put_u32(&mut b, p.batch.round_msgs.len() as u32);
+    for m in &p.batch.round_msgs {
+        for x in m {
+            put_f256(&mut b, *x);
+        }
+    }
+    put_f256(&mut b, p.batch.v_G);
+    put_u32(&mut b, p.batch.r_G.len() as u32);
+    for x in &p.batch.r_G {
+        put_f256(&mut b, *x);
+    }
+    let rs_b = p.rs.to_bytes();
+    put_u32(&mut b, rs_b.len() as u32);
+    b.extend_from_slice(&rs_b);
+    let eg_b = p.eval_g.to_bytes(g_params);
+    put_u32(&mut b, eg_b.len() as u32);
+    b.extend_from_slice(&eg_b);
+    put_u32(&mut b, p.eval_rom.len() as u32);
+    for (pt, v, pf) in &p.eval_rom {
+        put_u32(&mut b, pt.len() as u32);
+        put_ks(&mut b, pt);
+        put_k(&mut b, *v);
+        let pb = pf.to_bytes(rom_params);
+        put_u32(&mut b, pb.len() as u32);
+        b.extend_from_slice(&pb);
+    }
+    put_u32(&mut b, p.eval_ram0.len() as u32);
+    for (pt, v, pf) in &p.eval_ram0 {
+        put_u32(&mut b, pt.len() as u32);
+        put_ks(&mut b, pt);
+        put_k(&mut b, *v);
+        let pb = pf.to_bytes(ram0_params);
+        put_u32(&mut b, pb.len() as u32);
+        b.extend_from_slice(&pb);
+    }
+    b
+}
+
+pub fn mosaic_from_bytes(
+    bytes: &[u8],
+    g_params: &LigeritoParams,
+    rom_params: &LigeritoParams,
+    ram0_params: &LigeritoParams,
+) -> Result<MosaicStageProof, WireError> {
+    let mut r = SectionReader::new(bytes);
+    let npc = r.u32()? as usize;
+    let mut comp_points = Vec::new();
+    for _ in 0..npc {
+        let n = r.u32()? as usize;
+        comp_points.push(get_ks(&mut r, n)?);
+    }
+    let comp_values = get_ks(&mut r, npc)?;
+    let nrm = r.u32()? as usize;
+    let mut round_msgs = Vec::new();
+    for _ in 0..nrm {
+        round_msgs.push([r.field256()?, r.field256()?, r.field256()?]);
+    }
+    let v_G = r.field256()?;
+    let nrg = r.u32()? as usize;
+    let r_G = r.fields256(nrg)?;
+    let rs_len = r.u32()? as usize;
+    let rs_bytes = r.take(rs_len)?;
+    let rs = RingSwitchProof::from_bytes(rs_bytes).ok_or(WireError::BadLength)?;
+    let eg_len = r.u32()? as usize;
+    let eg_bytes = r.take(eg_len)?;
+    let eval_g = LigeritoProof::from_bytes(eg_bytes, g_params).ok_or(WireError::BadLength)?;
+    let ner = r.u32()? as usize;
+    let mut eval_rom = Vec::new();
+    for _ in 0..ner {
+        let n = r.u32()? as usize;
+        let pt = get_ks(&mut r, n)?;
+        let v = r.field()?.0;
+        let pl = r.u32()? as usize;
+        let pb = r.take(pl)?;
+        let pf = LigeritoProof::from_bytes(pb, rom_params).ok_or(WireError::BadLength)?;
+        eval_rom.push((pt, v, pf));
+    }
+    let nea = r.u32()? as usize;
+    let mut eval_ram0 = Vec::new();
+    for _ in 0..nea {
+        let n = r.u32()? as usize;
+        let pt = get_ks(&mut r, n)?;
+        let v = r.field()?.0;
+        let pl = r.u32()? as usize;
+        let pb = r.take(pl)?;
+        let pf = LigeritoProof::from_bytes(pb, ram0_params).ok_or(WireError::BadLength)?;
+        eval_ram0.push((pt, v, pf));
+    }
+    if !r.done() {
+        return Err(WireError::BadLength);
+    }
+    Ok(MosaicStageProof {
+        comp_points,
+        comp_values,
+        batch: mosaic::BatchOutput {
+            r_G,
+            v_G,
+            round_msgs,
+        },
+        rs,
+        eval_g,
+        eval_rom,
+        eval_ram0,
+    })
 }
 
 fn absorb_flds(tr: &mut Transcript, d: u32, vs: &[K]) {
@@ -184,7 +545,8 @@ struct Gather {
 
 /// Round polynomial: the summand at the interpolation points with variable
 /// `v` fixed to the point value, summed over the remaining cube. One table
-/// pass per cube entry evaluates every factor at all points (degree cap 7).
+/// pass per cube entry evaluates every factor at all points (degree cap 11
+/// — [repr stage 2] the OWT's product is 9 comps + eq + IncW = 11).
 fn round_message(
     folded: &[Vec<FoldedFactor>],
     consts: &[Vec<K>],
@@ -192,7 +554,7 @@ fn round_message(
     v: usize,
     d: usize,
 ) -> Vec<K> {
-    assert!(d < 8, "driver degree cap 7 exceeded");
+    assert!(d < 12, "driver degree cap 11 exceeded");
     let remaining = inst.num_vars - v - 1;
     let n_entries = 1usize << remaining;
     let mut ys = vec![0u128; d + 1];
@@ -212,7 +574,7 @@ fn round_message(
                 .collect();
             plans.push((f, pos, g));
         }
-        let mut slots: Vec<[K; 8]> = vec![[0u128; 8]; p.factors.len()];
+        let mut slots: Vec<[K; 12]> = vec![[0u128; 12]; p.factors.len()];
         let mut const_vals: Vec<K> = vec![0u128; p.factors.len()];
         for e in 0..n_entries {
             let mut fi = 0usize;
@@ -240,13 +602,13 @@ fn round_message(
                                 let slot = &mut slots[k];
                                 slot[0] = lo;
                                 slot[1] = add(lo, delta);
-                                for j in 2..8 {
+                                for j in 2..12 {
                                     slot[j] = add(lo, mul(sample_point(j), delta));
                                 }
                             }
                             None => {
                                 let val = ff.vals[idx];
-                                slots[k] = [val; 8];
+                                slots[k] = [val; 12];
                             }
                         }
                     }
@@ -1210,6 +1572,106 @@ pub struct TwistMemProof {
     pub bitbind: Vec<BitBindSc>,
 }
 
+impl TwistMemProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = self.prior.clone();
+        for x in &self.i2 {
+            v.extend(sc_msgs(&x.sc));
+        }
+        v.extend(sc_msgs(&self.i3.sc));
+        for x in &self.i1 {
+            v.extend(sc_msgs(&x.sc));
+        }
+        v.extend(self.ram0_iota.clone());
+        for b in &self.incw_bits {
+            v.extend(b.clone());
+        }
+        if let Some((v0, bits)) = &self.fresh {
+            v.push(*v0);
+            v.extend(bits.clone());
+        }
+        for ohs in &self.onehot {
+            for oh in ohs {
+                v.extend(oh.r.clone());
+                v.extend(oh.r_prime.clone());
+                v.push(oh.big_c);
+                v.extend(sc_msgs(&oh.sc.sc));
+            }
+        }
+        for nes in &self.nonempty {
+            for ne in nes {
+                v.extend(sc_msgs(&ne.sc));
+            }
+        }
+        for bb in &self.bitbind {
+            v.extend(bb.gamma.clone());
+            v.extend(bb.bits.clone());
+            v.extend(sc_msgs(&bb.sc.sc));
+        }
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        let mut msgs: Vec<&mut K> = Vec::new();
+        msgs.extend(self.prior.iter_mut());
+        for x in &mut self.i2 {
+            bound_msgs_mut(x, &mut msgs);
+        }
+        bound_msgs_mut(&mut self.i3, &mut msgs);
+        for x in &mut self.i1 {
+            bound_msgs_mut(x, &mut msgs);
+        }
+        msgs.extend(self.ram0_iota.iter_mut());
+        for b in &mut self.incw_bits {
+            msgs.extend(b.iter_mut());
+        }
+        if let Some((v0, bits)) = &mut self.fresh {
+            msgs.push(v0);
+            msgs.extend(bits.iter_mut());
+        }
+        for ohs in &mut self.onehot {
+            for oh in ohs {
+                msgs.extend(oh.r.iter_mut());
+                msgs.extend(oh.r_prime.iter_mut());
+                msgs.push(&mut oh.big_c);
+                bound_msgs_mut(&mut oh.sc, &mut msgs);
+            }
+        }
+        for nes in &mut self.nonempty {
+            for ne in nes {
+                bound_msgs_mut(ne, &mut msgs);
+            }
+        }
+        for bb in &mut self.bitbind {
+            msgs.extend(bb.gamma.iter_mut());
+            msgs.extend(bb.bits.iter_mut());
+            bound_msgs_mut(&mut bb.sc, &mut msgs);
+        }
+        if i >= msgs.len() {
+            return false;
+        }
+        *msgs[i] = add(*msgs[i], 1);
+        true
+    }
+}
+
+fn sc_msgs(sc: &SumcheckProof) -> Vec<K> {
+    let mut v: Vec<K> = sc.rounds.iter().flat_map(|r| r.0.clone()).collect();
+    v.extend(sc.claims.iter().map(|c| c.value));
+    v
+}
+
+fn bound_msgs_mut<'a>(b: &'a mut BoundSc, out: &mut Vec<&'a mut K>) {
+    for r in &mut b.sc.rounds {
+        out.extend(r.0.iter_mut());
+    }
+    for c in &mut b.sc.claims {
+        out.push(&mut c.value);
+    }
+}
+
 /// Iota_c (Î) part of the zero-tail M̂0: the MLE of the packed word table at
 /// r_low — the RAM0 claim opened by Mosaic (Q3).
 fn fresh_pts_ref(pts: &Option<(Vec<K>, Vec<K>)>) -> &(Vec<K>, Vec<K>) {
@@ -1780,310 +2242,6 @@ pub fn twist_mem_verify(
     Ok(fresh_pts)
 }
 
-// ─── twist tape stage ────────────────────────────────────────────────────────
-
-#[derive(Clone)]
-pub struct TwistTapeProof {
-    pub final_sc: BoundSc,
-    pub inc_bits: Vec<K>,
-    pub onehot: Vec<OnehotSc>,
-    pub nonempty: Vec<BoundSc>,
-    pub placing: BoundSc,
-    /// 8 bit-claims of the placed-byte (segment) table at the placing ρ*.
-    pub seg_bits: Vec<K>,
-    pub tau: Vec<K>,
-}
-
-/// The placed-byte (k, j) table of the tape segment.
-fn tape_placed_table(trace: &mtape::TapeTrace, n: usize) -> Vec<K> {
-    let mut pb = vec![0u128; 1 << (3 + n)];
-    for j in 0..(1usize << n) {
-        let e = &trace.emissions[j];
-        for k in 0..8usize {
-            let in_range = e.valid && k >= e.off && k < e.off + e.len.min(8);
-            pb[(j << 3) | k] = if in_range {
-                e.bytes[k - e.off] as u128
-            } else {
-                0
-            };
-        }
-    }
-    pb
-}
-
-fn tau_weights(tau: &[K]) -> Vec<K> {
-    (0..8usize)
-        .map(|k| {
-            let mut wt: K = 1;
-            for t in 0..3 {
-                let bit = ((k >> t) & 1) as u128;
-                wt = mul(wt, add(add(1, tau[t]), bit));
-            }
-            wt
-        })
-        .collect()
-}
-
-/// Prove side. Order: absorb public output bytes · final-binding sum-check
-/// (r_k drawn; claim = M̂_final(r_k)) · packed-inc bit decomposition at ρ*_j ·
-/// ∆⋆/non-emptiness per component · placing sum-check at the same ρ*_j with
-/// fresh τ (claim c derived from the bit claims) · segment bit claims.
-pub fn twist_tape_prove(
-    tr: &mut Transcript,
-    trace: &mtape::TapeTrace,
-    d: usize,
-    ctx: &mut StageCtx,
-) -> TwistTapeProof {
-    let (a, n) = (trace.a, trace.n);
-    let w = a / d;
-    let comps = trace.components(d);
-    let output = trace.output_bytes();
-    tr.absorb_bytes(dom::TWIST, &output.len().to_le_bytes());
-    tr.absorb_bytes(dom::TWIST, &output);
-
-    let r_k = challenge_vec(tr, dom::TWIST, a);
-    let claim = mtape::final_memory_eval(&r_k, &output);
-    let incp = trace.inc_table();
-    let mut fs = vec![Factor::Eq {
-        tau: r_k.clone(),
-        first_var: 0,
-    }];
-    fs.extend(comp_table_factors(&comps, a, n, 0));
-    fs.push(Factor::Table(TableFactor::span(d, a, n, incp.clone())));
-    let inst = SumcheckInstance {
-        num_vars: a + n,
-        claim,
-        products: vec![Product { factors: fs }],
-    };
-    let final_sc = sc_prove_bound(tr, dom::TWIST, &inst);
-
-    // packed inc bit decomposition at ρ*_j.
-    let rho_j = final_sc.rho[a..].to_vec();
-    let incs = trace.incs();
-    let mut inc_bits = Vec::with_capacity(ELL);
-    for o in 0..ELL {
-        let col: Vec<K> = (0..(1usize << n))
-            .map(|j| ((incs[j] >> o) & 1) as u128)
-            .collect();
-        inc_bits.push(eval_mle(&col, &rho_j));
-    }
-    absorb_flds(tr, dom::TWIST, &inc_bits);
-    let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), inc_bits[o])));
-    assert_eq!(pack, final_sc.claim(d).unwrap(), "tape IncP packing check");
-
-    let mut onehot_v = Vec::with_capacity(d);
-    for c in &comps {
-        onehot_v.push(onehot_prove(tr, c, w, n));
-    }
-    let mut nonempty_v = Vec::with_capacity(d);
-    for c in &comps {
-        nonempty_v.push(nonempty_prove(tr, c, w, n));
-    }
-
-    // placing at the inc claim point ρ*_j; τ fresh.
-    let tau = challenge_vec(tr, dom::TWIST, 3);
-    let pb = tape_placed_table(trace, n);
-    let wts = tau_weights(&tau);
-    let mut cval: K = 0;
-    for k in 0..8usize {
-        let byte_val: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, inc_bits[8 * k + b])));
-        cval = add(cval, mul(wts[k], byte_val));
-    }
-    let placing_inst = SumcheckInstance {
-        num_vars: 3 + n,
-        claim: cval,
-        products: vec![Product {
-            factors: vec![
-                Factor::Table(TableFactor::span(2, 0, 3, wts.clone())),
-                Factor::Eq {
-                    tau: rho_j.clone(),
-                    first_var: 3,
-                },
-                Factor::Table(TableFactor::span(0, 0, 3 + n, pb.clone())),
-            ],
-        }],
-    };
-    let placing = sc_prove_bound(tr, dom::TWIST, &placing_inst);
-    let pb_claim = placing.claim(0).unwrap();
-    let mut seg_bits = Vec::with_capacity(8);
-    for b in 0..8 {
-        let col: Vec<K> = (0..(1usize << (3 + n)))
-            .map(|idx| ((pb[idx] >> b) & 1) as u128)
-            .collect();
-        seg_bits.push(eval_mle(&col, &placing.rho));
-    }
-    absorb_flds(tr, dom::TWIST, &seg_bits);
-    let seg_pack: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, seg_bits[b])));
-    assert_eq!(seg_pack, pb_claim, "tape segment packing check");
-
-    // Ledger + G components.
-    for (i, c) in comps.iter().enumerate() {
-        push_component_claim(
-            ctx,
-            c,
-            &comp_points(&final_sc.rho, i, w, a),
-            final_sc.claim(i).unwrap(),
-            Stage::TwistTape,
-        );
-    }
-    for (o, &b) in inc_bits.iter().enumerate() {
-        let poly = PolyId::Packed(ctx.ids.next_packed);
-        ctx.ids.next_packed += 1;
-        ctx.push_g(poly, bit_col(&incs, o), &rho_j, b);
-        ctx.record(poly, &rho_j, b, Stage::TwistTape, Stage::Mosaic);
-    }
-    for (ci, oh) in onehot_v.iter().enumerate() {
-        let mut pt_r = oh.r.clone();
-        pt_r.extend(oh.sc.rho.iter().copied());
-        push_component_claim(
-            ctx,
-            &comps[ci],
-            &pt_r,
-            oh.sc.claim(0).unwrap(),
-            Stage::TwistTape,
-        );
-        let mut pt_rp = oh.r_prime.clone();
-        pt_rp.extend(oh.sc.rho.iter().copied());
-        push_component_claim(
-            ctx,
-            &comps[ci],
-            &pt_rp,
-            oh.sc.claim(1).unwrap(),
-            Stage::TwistTape,
-        );
-    }
-    for (ci, ne) in nonempty_v.iter().enumerate() {
-        push_component_claim(
-            ctx,
-            &comps[ci],
-            &ne.rho,
-            ne.claim(0).unwrap(),
-            Stage::TwistTape,
-        );
-    }
-    for (b, &sb) in seg_bits.iter().enumerate() {
-        let col: Vec<u8> = (0..(1usize << (3 + n)))
-            .map(|idx| ((pb[idx] >> b) & 1) as u8)
-            .collect();
-        let poly = PolyId::Segment(SEG_TAPE);
-        ctx.push_g(poly, col, &placing.rho, sb);
-        ctx.record(poly, &placing.rho, sb, Stage::TwistTape, Stage::Mosaic);
-    }
-
-    TwistTapeProof {
-        final_sc,
-        inc_bits,
-        onehot: onehot_v,
-        nonempty: nonempty_v,
-        placing,
-        seg_bits,
-        tau,
-    }
-}
-
-pub fn twist_tape_verify(
-    tr: &mut Transcript,
-    params: (usize, usize, usize), // (a, d, n)
-    output: &[u8],
-    proof: &TwistTapeProof,
-    _ctx: &mut StageCtx,
-) -> Result<(), String> {
-    let (a, d, n) = params;
-    let w = a / d;
-    tr.absorb_bytes(dom::TWIST, &output.len().to_le_bytes());
-    tr.absorb_bytes(dom::TWIST, output);
-    let r_k = challenge_vec(tr, dom::TWIST, a);
-    let claim = mtape::final_memory_eval(&r_k, output);
-    let phv = vec![0u128; 1 << (a + n)];
-    let mut fs = vec![Factor::Eq {
-        tau: r_k,
-        first_var: 0,
-    }];
-    for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, a + n, phv.clone())));
-    }
-    fs.push(Factor::Table(TableFactor::span(
-        d,
-        a,
-        n,
-        vec![0u128; 1 << n],
-    )));
-    let inst = SumcheckInstance {
-        num_vars: a + n,
-        claim,
-        products: vec![Product { factors: fs }],
-    };
-    let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.final_sc.sc)?;
-    if rho != proof.final_sc.rho {
-        return Err("tape final ρ* mismatch".into());
-    }
-
-    let rho_j = rho[a..].to_vec();
-    if proof.inc_bits.len() != ELL {
-        return Err("tape inc bit width".into());
-    }
-    absorb_flds(tr, dom::TWIST, &proof.inc_bits);
-    let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), proof.inc_bits[o])));
-    if pack != proof.final_sc.claim(d)? {
-        return Err("tape IncP packing check failed".into());
-    }
-
-    if proof.onehot.len() != d || proof.nonempty.len() != d {
-        return Err("tape component count".into());
-    }
-    for oh in &proof.onehot {
-        onehot_verify(tr, w, n, oh)?;
-    }
-    for ne in &proof.nonempty {
-        nonempty_verify(tr, w, n, ne)?;
-    }
-
-    // placing: τ fresh, claim c derived from the bit claims.
-    let tau = challenge_vec(tr, dom::TWIST, 3);
-    if tau != proof.tau {
-        return Err("τ mismatch".into());
-    }
-    let wts = tau_weights(&tau);
-    let mut cval: K = 0;
-    for k in 0..8usize {
-        let byte_val: K = (0..8).fold(0, |acc, b| {
-            add(acc, mul(1u128 << b, proof.inc_bits[8 * k + b]))
-        });
-        cval = add(cval, mul(wts[k], byte_val));
-    }
-    let placing_inst = SumcheckInstance {
-        num_vars: 3 + n,
-        claim: cval,
-        products: vec![Product {
-            factors: vec![
-                Factor::Table(TableFactor::span(2, 0, 3, wts.clone())),
-                Factor::Eq {
-                    tau: rho_j,
-                    first_var: 3,
-                },
-                Factor::Table(TableFactor::span(0, 0, 3 + n, vec![0u128; 1 << (3 + n)])),
-            ],
-        }],
-    };
-    let prho = sc_verify_bound(tr, dom::TWIST, &placing_inst, &proof.placing.sc)?;
-    if prho != proof.placing.rho {
-        return Err("placing ρ* mismatch".into());
-    }
-    let wts_claim = proof.placing.claim(2)?;
-    if wts_claim != eval_mle(&wts, &prho[..3]) {
-        return Err("placing wts claim ≠ eq(τ) closed form".into());
-    }
-    if proof.seg_bits.len() != 8 {
-        return Err("tape segment bit width".into());
-    }
-    absorb_flds(tr, dom::TWIST, &proof.seg_bits);
-    let seg_pack: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, proof.seg_bits[b])));
-    if seg_pack != proof.placing.claim(0)? {
-        return Err("tape segment packing check failed".into());
-    }
-    Ok(())
-}
-
 // ─── twist state stage (v2.1 state tape) ─────────────────────────────────────
 
 pub const STATE_HALTED_BIT: usize = 32;
@@ -2111,12 +2269,39 @@ pub struct TwistStateProof {
     pub sc: BoundSc,
 }
 
+impl TwistStateProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = vec![self.final_state as K];
+        v.extend(self.inc_bits.clone());
+        v.extend(sc_msgs(&self.sc.sc));
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        if i == 0 {
+            self.final_state ^= 1;
+            return true;
+        }
+        let mut msgs: Vec<&mut K> = Vec::new();
+        msgs.extend(self.inc_bits.iter_mut());
+        bound_msgs_mut(&mut self.sc, &mut msgs);
+        let j = i - 1;
+        if j >= msgs.len() {
+            return false;
+        }
+        *msgs[j] = add(*msgs[j], 1);
+        true
+    }
+}
+
 /// Prove the all-cycles prefix-XOR final binding on inc.state plus the
 /// packed-bit decomposition. Order: absorb (m0, final) · sum-check (claim =
 /// pack(final) ⊕ pack(m0), verifier-side) · 64 bit claims.
 pub fn twist_state_prove(
     tr: &mut Transcript,
-    wit: &mtape::StateTapeWitness,
+    wit: &StateTapeWitness,
     ctx: &mut StageCtx,
 ) -> TwistStateProof {
     let n = wit.n;
@@ -2202,6 +2387,29 @@ pub fn twist_state_verify(
 pub struct RouterShiftProof {
     pub claim: K,
     pub sc: BoundSc,
+}
+
+impl RouterShiftProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = vec![self.claim];
+        v.extend(sc_msgs(&self.sc.sc));
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+}
+
+impl RouterShiftProof {
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        let mut msgs: Vec<&mut K> = vec![&mut self.claim];
+        bound_msgs_mut(&mut self.sc, &mut msgs);
+        if i >= msgs.len() {
+            return false;
+        }
+        *msgs[i] = add(*msgs[i], 1);
+        true
+    }
 }
 
 /// Prove side. Order: draw (r_o, r_j) · absorb êY · routing sum-check (factors
@@ -2390,6 +2598,30 @@ pub struct RouterStoreProof {
     pub sc: BoundSc,
     /// LB_t(ρ*_j): the direct lowbits-segment claims.
     pub lb: [K; router::ST_A],
+}
+
+impl RouterStoreProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = self.lb.to_vec();
+        v.extend(sc_msgs(&self.sc.sc));
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+}
+
+impl RouterStoreProof {
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        let mut msgs: Vec<&mut K> = Vec::new();
+        msgs.extend(self.lb.iter_mut());
+        bound_msgs_mut(&mut self.sc, &mut msgs);
+        if i >= msgs.len() {
+            return false;
+        }
+        *msgs[i] = add(*msgs[i], 1);
+        true
+    }
 }
 
 /// Prove side. The claim (the fresh inc.ram claim Σ w_o b_o) is derived from
@@ -2586,6 +2818,37 @@ pub struct ShoutStageProof {
     pub sc: BoundSc,
     /// ROM-column claims at ρ*_addr (decomposing the Φ̂ claim).
     pub rom_cols: Vec<K>,
+}
+
+impl ShoutStageProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = self.claims.bits.clone();
+        v.extend(self.claims.values.clone());
+        v.push(self.alpha0);
+        v.extend(self.alpha.clone());
+        v.extend(self.gamma.clone());
+        v.extend(sc_msgs(&self.sc.sc));
+        v.extend(self.rom_cols.clone());
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        let mut msgs: Vec<&mut K> = Vec::new();
+        msgs.extend(self.claims.bits.iter_mut());
+        msgs.extend(self.claims.values.iter_mut());
+        msgs.push(&mut self.alpha0);
+        msgs.extend(self.alpha.iter_mut());
+        msgs.extend(self.gamma.iter_mut());
+        bound_msgs_mut(&mut self.sc, &mut msgs);
+        msgs.extend(self.rom_cols.iter_mut());
+        if i >= msgs.len() {
+            return false;
+        }
+        *msgs[i] = add(*msgs[i], 1);
+        true
+    }
 }
 
 fn nonzero_fld(tr: &mut Transcript, d: u32) -> K {
@@ -2834,6 +3097,152 @@ pub struct MosaicStageProof {
     pub eval_ram0: Vec<(Vec<K>, K, LigeritoProof)>,
 }
 
+impl MosaicStageProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = Vec::new();
+        for p in &self.comp_points {
+            v.extend(p.clone());
+        }
+        v.extend(self.comp_values.clone());
+        for m in &self.batch.round_msgs {
+            v.extend(m.iter().flat_map(|&x| f256_words(x)));
+        }
+        v.extend(f256_words(self.batch.v_G));
+        v.extend(self.rs.s.iter().flat_map(|&x| f256_words(x)));
+        for r in &self.rs.rounds {
+            v.extend(r.iter().flat_map(|&x| f256_words(x)));
+        }
+        v.extend(f256_words(self.rs.final_value));
+        v.extend(
+            self.eval_g
+                .rounds
+                .iter()
+                .flat_map(|r| r.iter().flat_map(|&x| f256_words(x))),
+        );
+        v.extend(f256_words(self.eval_g.w));
+        for (pt, val, _) in &self.eval_rom {
+            v.extend(pt.clone());
+            v.push(*val);
+        }
+        for (pt, val, _) in &self.eval_ram0 {
+            v.extend(pt.clone());
+            v.push(*val);
+        }
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        // Segment layout: header fields, then per-opening (point..., value).
+        let mut segs: Vec<(usize, usize)> = Vec::new(); // (pt len, 1 value) pairs
+        for p in &self.comp_points {
+            segs.push((p.len(), 0));
+        }
+        segs.push((0, 1)); // comp_values block start marker
+        let mut count = 0usize;
+        // comp_points then comp_values
+        for p in &self.comp_points {
+            count += p.len();
+        }
+        count += self.comp_values.len();
+        count += (self.batch.round_msgs.len() * 3 + 1) * 2;
+        count += (self.rs.s.len() + self.rs.rounds.len() * 3 + 1) * 2;
+        count += (self.eval_g.rounds.len() * 3 + 1) * 2;
+        let mut open_offs: Vec<usize> = Vec::new();
+        for (pt, _, _) in self.eval_rom.iter().chain(self.eval_ram0.iter()) {
+            open_offs.push(count);
+            count += pt.len() + 1;
+        }
+        if i >= count {
+            return false;
+        }
+        let mut idx = i;
+        for (p_i, p) in self.comp_points.iter_mut().enumerate() {
+            let _ = p_i;
+            if idx < p.len() {
+                p[idx] = add(p[idx], 1);
+                return true;
+            }
+            idx -= p.len();
+        }
+        if idx < self.comp_values.len() {
+            let c = &mut self.comp_values[idx];
+            *c = add(*c, 1);
+            return true;
+        }
+        idx -= self.comp_values.len();
+        {
+            let n = (self.batch.round_msgs.len() * 3 + 1) * 2;
+            if idx < n {
+                if idx / 2 == self.batch.round_msgs.len() * 3 {
+                    flip_f256_limb(&mut self.batch.v_G, idx);
+                } else {
+                    let flat = idx / 2;
+                    flip_f256_limb(&mut self.batch.round_msgs[flat / 3][flat % 3], idx);
+                }
+                return true;
+            }
+            idx -= n;
+        }
+        {
+            let base = self.rs.s.len() * 2;
+            let nrs = base + (self.rs.rounds.len() * 3 + 1) * 2;
+            if idx < nrs {
+                if idx < base {
+                    flip_f256_limb(&mut self.rs.s[idx / 2], idx);
+                } else {
+                    let j = idx - base;
+                    if j / 2 == self.rs.rounds.len() * 3 {
+                        flip_f256_limb(&mut self.rs.final_value, idx);
+                    } else {
+                        let flat = j / 2;
+                        flip_f256_limb(&mut self.rs.rounds[flat / 3][flat % 3], idx);
+                    }
+                }
+                return true;
+            }
+            idx -= nrs;
+        }
+        {
+            let neg = (self.eval_g.rounds.len() * 3 + 1) * 2;
+            if idx < neg {
+                if idx / 2 == self.eval_g.rounds.len() * 3 {
+                    flip_f256_limb(&mut self.eval_g.w, idx);
+                } else {
+                    let flat = idx / 2;
+                    flip_f256_limb(&mut self.eval_g.rounds[flat / 3][flat % 3], idx);
+                }
+                return true;
+            }
+            idx -= neg;
+        }
+        for (k, off) in open_offs.iter().enumerate() {
+            let _ = off;
+            let total_open = self.eval_rom.len() + self.eval_ram0.len();
+            let _ = total_open;
+            let rom_len = self.eval_rom.len();
+            let (pt, val) = if k < rom_len {
+                let (pt, val, _) = &mut self.eval_rom[k];
+                (pt, val)
+            } else {
+                let (pt, val, _) = &mut self.eval_ram0[k - rom_len];
+                (pt, val)
+            };
+            if idx < pt.len() {
+                pt[idx] = add(pt[idx], 1);
+                return true;
+            }
+            if idx == pt.len() {
+                *val = add(*val, 1);
+                return true;
+            }
+            idx -= pt.len() + 1;
+        }
+        false
+    }
+}
+
 /// Verifier-side public inputs: preprocess commitments + params.
 pub struct MosaicPublic {
     pub rom_params: LigeritoParams,
@@ -2850,28 +3259,433 @@ pub struct MosaicProverTables {
     pub rom: Vec<FK>,
     pub ram0: Vec<FK>,
 }
+// ─── OWT: the OUTPUT-WINDOW TELESCOPE ([repr stage 2], page 05) ──────────────
+//
+// The paper has NO output tape (§5.1 l.1288-1293 + Remark 4: outputs bind
+// as public data at the boundary via an extra sum-check over the instance
+// coordinates): ECALL-3 emissions are byte-granular sub-word stores into
+// the machine-reserved output window of the RAM instance (the store Router
+// places the lanes per §5.4, "commits to no additional polynomials"), and
+// THIS stage binds the window's final content to the PUBLIC output `out`:
+//
+//   v* = Σ_j eq(rho_j, j) · Π_{c<RAM_D} comp_c(σ_c, j) · IncW(j)
+//
+// with ρ27 = [rho_k(17) ‖ 0…01] the window-word point (rho_k drawn over
+// the window's 2^17 words; the high address bits are the base OUTW = 2^26),
+// σ_c = ρ27's 3-bit slices, comp_c the TwistRam WRITE-sequence one-hot
+// components (the factor column eq3(σ_c, compval_c(j)); the one-hot lift
+// makes the factor's final a DIRECT claim on the committed comp table at
+// [σ_c ‖ rho_j]), IncW the packed write increment. The fixed high slices
+// zero every non-window write's factor product, so the honest summand
+// lives exactly on the emissions' stores. The claim:
+//
+//   v* = fold(out')(rho_k) ⊕ eq(rho_k, wl) · H*
+//
+// with out' = out zero-padded to the window (the verifier folds it), wl =
+// (|out|−1) >> 3, and H* the final pending word — the last emission's
+// overflow, never stored; prover-claimed, validated by this equation (a
+// wrong H* shifts v* off what the committed increments sum to). EXACT:
+// append-only disjoint lanes ⇒ XOR = concatenation inside the increments
+// (the retired tape's own argument, MMEM §2.3), and the random rho_k makes
+// the bind position-exact — misplaced, duplicated or permuted bytes all
+// break it, which subsumes the retired scan link's duty (page 05 §2).
 
-/// Simple dims schedule for a 2^n K-element table (preprocess.rs shape).
-pub fn toy_commit_params(len: usize) -> LigeritoParams {
-    assert!(len.is_power_of_two() && len >= 64);
-    let mut dims: Vec<(u32, u32)> = Vec::new();
-    let mut cur = len.trailing_zeros();
-    while cur > 6 {
-        let nu = cur / 2;
-        let mu = cur - nu;
-        dims.push((mu, nu));
-        cur = mu;
-    }
-    if dims.is_empty() {
-        let nu = cur / 2;
-        let mu = cur - nu;
-        dims.push((mu, nu));
-    }
-    LigeritoParams::new(dims, 16)
+/// The output window's word base in the RAM word space (bit 26; the window
+/// [OUTW, OUTW + 2^17) holds 1 MiB of bytes = OUTPUT_CAP).
+pub const OUTW: usize = 1 << 26;
+/// log2 of the window's word count.
+pub const OUTW_LOG: usize = 17;
+
+/// wl — the last output word index (no H-term for the empty output).
+fn owt_last_word(out_len: usize) -> Option<usize> {
+    out_len.checked_sub(1).map(|i| i >> 3)
 }
 
-/// Pad a statement point with zeros to the committed table's log length
-/// (zero-extension: high vars bound at 0 select the low block).
+/// The verifier-side fold of `out` zero-padded to the window, at rho_k.
+pub fn owt_fold_out(out: &[u8], rho_k: &[K]) -> K {
+    debug_assert_eq!(rho_k.len(), OUTW_LOG);
+    let mut words = vec![0u64; 1usize << OUTW_LOG];
+    for (i, &b) in out.iter().enumerate() {
+        words[i >> 3] |= (b as u64) << (8 * (i & 7));
+    }
+    let eqw = eq_table(rho_k);
+    let mut acc: K = 0;
+    for (wk, &w) in words.iter().enumerate() {
+        if w != 0 && eqw[wk] != 0 {
+            acc = add(acc, mul(eqw[wk], w as u128));
+        }
+    }
+    acc
+}
+
+/// eq(rho, idx).
+fn owt_eq_at(rho: &[K], idx: usize) -> K {
+    let mut acc: K = 1;
+    for (i, &r) in rho.iter().enumerate() {
+        let bit = ((idx >> i) & 1) as u128;
+        acc = mul(acc, add(add(1, r), bit));
+    }
+    acc
+}
+
+/// The public claim constant v* (both sides compute it identically).
+pub fn owt_public_claim(out: &[u8], rho_k: &[K], h_star: u64) -> K {
+    let mut v = owt_fold_out(out, rho_k);
+    if let Some(wl) = owt_last_word(out.len()) {
+        v = add(v, mul(owt_eq_at(rho_k, wl), h_star as u128));
+    }
+    v
+}
+
+/// The OWT wire proof: H* + the bound sum-check + the 64 IncW bit claims.
+#[derive(Clone)]
+pub struct OwtProof {
+    pub h_star: u128,
+    pub sc: BoundSc,
+    pub inc_bits: Vec<K>,
+}
+
+/// The per-comp slice points σ_c of ρ27 = [rho_k ‖ OUTW's bits].
+fn owt_slice_points(rho_k: &[K]) -> Vec<Vec<K>> {
+    let (a, d) = owt_dims();
+    let w = a / d;
+    let mut rho27: Vec<K> = rho_k.to_vec();
+    for i in OUTW_LOG..a {
+        rho27.push(((i == a - 1) as u128));
+    }
+    (0..d).map(|c| rho27[c * w..(c + 1) * w].to_vec()).collect()
+}
+
+fn owt_dims() -> (usize, usize) {
+    (crate::memwire::RAM_A, crate::memwire::RAM_D)
+}
+
+/// compval_c(j): chunk c of cycle j's write address.
+fn owt_compval(write_addrs: &[usize], j: usize, c: usize) -> usize {
+    let (a, d) = owt_dims();
+    let w = a / d;
+    (write_addrs[j] >> (c * w)) & ((1usize << w) - 1)
+}
+
+/// The sum-check instance (tables filled for the prover; empty for the
+/// verifier — the bound verifier reads only ids/windows/lengths).
+fn owt_instance(
+    n: usize,
+    claim: K,
+    slices: &[Vec<K>],
+    tables: Option<(&[usize], &[u64])>,
+) -> SumcheckInstance {
+    let (a, d) = owt_dims();
+    let _ = a;
+    // [the PLAIN-SUM form] the summand is Π_c eq3(σ_c, compval_c(j))·inc_j
+    // with NO eq(rho_j,·) factor: the j-rounds sum the increments PLAINLY
+    // (Σ_j eq27·inc = the window MLE at rho_k — an eq factor would turn
+    // the sum into a random-point MLE of the wrong column).
+    let vars: Vec<usize> = (0..n).collect();
+    let mut factors: Vec<Factor> = Vec::with_capacity(d + 1);
+    for c in 0..d {
+        let vals = match tables {
+            Some((addrs, _)) => {
+                let tab = eq_table(&slices[c]);
+                (0..1usize << n)
+                    .map(|j| tab[owt_compval(addrs, j, c)])
+                    .collect()
+            }
+            None => Vec::new(),
+        };
+        factors.push(Factor::Table(TableFactor {
+            id: c,
+            vars: vars.clone(),
+            vals,
+        }));
+    }
+    let inc_vals: Vec<K> = match tables {
+        Some((_, incs)) => incs[..1usize << n].iter().map(|&v| v as u128).collect(),
+        None => Vec::new(),
+    };
+    factors.push(Factor::Table(TableFactor {
+        id: d,
+        vars,
+        vals: inc_vals,
+    }));
+    SumcheckInstance {
+        num_vars: n,
+        claim,
+        products: vec![Product { factors }],
+    }
+}
+
+pub struct OwtStageOut {
+    pub proof: OwtProof,
+    /// 9 comp claims at [σ_c ‖ rho_j] + 64 IncW bit claims at [c ‖ rho_j].
+    pub claims: Vec<(u32, Vec<K>, K)>,
+}
+
+pub fn owt_stage_prove(
+    tr: &mut Transcript,
+    write_addrs: &[usize],
+    incs: &[u64],
+    out: &[u8],
+    log_t: u32,
+    h_star: u64,
+) -> OwtStageOut {
+    let n = log_t as usize;
+    let (a, d) = owt_dims();
+    let t = 1usize << n;
+    // transcript order: absorb H*, draw rho_k, compute+absorb v*, draw
+    // rho_j, run the bound sum-check, absorb the inc bits.
+    tr.absorb_field(dom::TWIST, FK(h_star as u128));
+    let rho_k: Vec<K> = (0..OUTW_LOG)
+        .map(|_| challenge_fld(tr, dom::TWIST))
+        .collect();
+    let slices = owt_slice_points(&rho_k);
+    let v_star = owt_public_claim(out, &rho_k, h_star);
+    tr.absorb_field(dom::TWIST, FK(v_star));
+    let rho_j: Vec<K> = Vec::new();
+    let inst = owt_instance(n, v_star, &slices, Some((write_addrs, incs)));
+    if std::env::var("OWT_DEBUG").is_ok() {
+        // direct round-0 sum: Σ_j eq(rho_j,j)·Π_c eq3(σ_c, compval)·inc
+        let t = 1usize << n;
+        let eqj = eq_table(&rho_j);
+        let mut direct: K = 0;
+        for j in 0..t {
+            let mut m: K = 1;
+            for (c, sl) in slices.iter().enumerate() {
+                let tab = eq_table(sl);
+                m = mul(m, tab[owt_compval(write_addrs, j, c)]);
+            }
+            direct = add(direct, mul(mul(eqj[j], m), incs[j] as u128));
+        }
+        // window MLE straight from the writes (bypassing the comp factors)
+        let mut wwin: K = 0;
+        for j in 0..t {
+            let a = write_addrs[j];
+            if a >= OUTW && a < OUTW + (1usize << OUTW_LOG) {
+                let k = a - OUTW;
+                wwin = add(wwin, mul(owt_eq_at(&rho_k, k), incs[j] as u128));
+            }
+        }
+        let foldv = owt_fold_out(out, &rho_k);
+        let wl = owt_last_word(out.len());
+        let eqwl = wl.map_or(0, |w| owt_eq_at(&rho_k, w));
+        eprintln!(
+            "OWTDBG v_star={v_star:x} direct={direct:x} wwin={wwin:x} fold={foldv:x} eqwl={eqwl:x} h={h_star:x}"
+        );
+    }
+    let sc = sc_prove_bound(tr, dom::TWIST, &inst);
+    // the IncW packed final decomposes into 64 bit claims (the fresh-claim
+    // pattern): Σ 2^c·b_c == packed, bits absorbed then PCS-checked.
+    let packed = sc.claim(d).expect("packed inc final");
+    let bits: Vec<K> = (0..64)
+        .map(|c| {
+            let col: Vec<K> = (0..t).map(|j| ((incs[j] >> c) & 1) as u128).collect();
+            eval_mle(&col, &sc.rho)
+        })
+        .collect();
+    let mut wacc: K = 0;
+    for (c, &b) in bits.iter().enumerate() {
+        wacc = add(wacc, mul(1u128 << c, b));
+    }
+    assert_eq!(wacc, packed, "owt: inc packed identity");
+    for &b in &bits {
+        tr.absorb_field(dom::TWIST, FK(b));
+    }
+    let mut claims = Vec::with_capacity(d + 64);
+    for c in 0..d {
+        let val = sc.claim(c).expect("comp final");
+        let mut pt = slices[c].clone();
+        pt.extend(sc.rho.iter().copied());
+        claims.push((crate::memwire::AUX_OH_RAMW + c as u32, pt, val));
+    }
+    for (c, &b) in bits.iter().enumerate() {
+        let mut pt: Vec<K> = (0..6).map(|i| (((c as u64) >> i) & 1) as u128).collect();
+        pt.extend(sc.rho.iter().copied());
+        claims.push((crate::memwire::AUX_INC_RAM, pt, b));
+    }
+    OwtStageOut {
+        proof: OwtProof {
+            h_star: h_star as u128,
+            sc,
+            inc_bits: bits,
+        },
+        claims,
+    }
+}
+
+pub fn owt_stage_verify(
+    tr: &mut Transcript,
+    out: &[u8],
+    log_t: u32,
+    proof: &OwtProof,
+) -> Result<Vec<(u32, Vec<K>, K)>, String> {
+    let n = log_t as usize;
+    let (_a, d) = owt_dims();
+    if proof.inc_bits.len() != 64 {
+        return Err("owt: inc bit count".into());
+    }
+    tr.absorb_field(dom::TWIST, FK(proof.h_star));
+    let rho_k: Vec<K> = (0..OUTW_LOG)
+        .map(|_| challenge_fld(tr, dom::TWIST))
+        .collect();
+    let slices = owt_slice_points(&rho_k);
+    let v_star = owt_public_claim(out, &rho_k, proof.h_star as u64);
+    tr.absorb_field(dom::TWIST, FK(v_star));
+    let inst = owt_instance(n, v_star, &slices, None);
+    let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;
+    if rho != proof.sc.rho {
+        return Err("owt: rho echo mismatch".into());
+    }
+    let packed = proof.sc.claim(d)?;
+    let mut wacc: K = 0;
+    for (c, &b) in proof.inc_bits.iter().enumerate() {
+        wacc = add(wacc, mul(1u128 << c, b));
+        tr.absorb_field(dom::TWIST, FK(b));
+    }
+    if wacc != packed {
+        return Err("owt: inc packed identity".into());
+    }
+    let mut claims = Vec::with_capacity(d + 64);
+    for c in 0..d {
+        let val = proof.sc.claim(c)?;
+        let mut pt = slices[c].clone();
+        pt.extend(rho.iter().copied());
+        claims.push((crate::memwire::AUX_OH_RAMW + c as u32, pt, val));
+    }
+    for (c, &b) in proof.inc_bits.iter().enumerate() {
+        let mut pt: Vec<K> = (0..6).map(|i| (((c as u64) >> i) & 1) as u128).collect();
+        pt.extend(rho.iter().copied());
+        claims.push((crate::memwire::AUX_INC_RAM, pt, b));
+    }
+    Ok(claims)
+}
+
+/// Codec: H* ‖ BoundSc ‖ 64 bits (the memwire put_sc/get_sc helpers).
+pub fn owt_to_bytes(p: &OwtProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    crate::memwire::fld256(&mut b, p.h_star);
+    crate::memwire::put_sc(&mut b, &p.sc);
+    crate::memwire::flds256(&mut b, &p.inc_bits);
+    b
+}
+
+pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
+    let mut sr = SectionReader::new(bytes);
+    let h = sr.fields256(1).map_err(|e| e.to_string())?[0]
+        .to_k()
+        .ok_or("non-canonical H*")?
+        .0;
+    let sc = crate::memwire::get_sc(&mut sr)?;
+    let fs = sr.fields256(64).map_err(|e| e.to_string())?;
+    let mut inc_bits = Vec::with_capacity(64);
+    for x in &fs {
+        inc_bits.push(x.to_k().ok_or("non-canonical inc bit")?.0);
+    }
+    if !sr.done() {
+        return Err("trailing bytes in owt".into());
+    }
+    Ok(OwtProof {
+        h_star: h,
+        sc,
+        inc_bits,
+    })
+}
+
+#[cfg(test)]
+mod owt_tests {
+    use super::*;
+
+    fn fake_tr(_seed: u64) -> Transcript {
+        Transcript::new("owt-test")
+    }
+
+    /// Round-trip + exactness + the full tamper matrix (page 05's P2 pin).
+    #[test]
+    fn owt_roundtrip_and_tamper() {
+        let n = 6usize;
+        let t = 1usize << n;
+        // emissions: 8 bytes at λ=0 (word store); 3 bytes at λ=8; a
+        // CROSSING 8-byte emission at λ=11 (a=3: the store covers lanes
+        // [0,8) of word OUTW+1 — lanes [0,3) preserve, [3,8) place bytes
+        // 0..5 — and bytes 5..8 overflow to H, never stored).
+        let mut out: Vec<u8> = Vec::new();
+        let mut addrs = vec![0usize; t];
+        let mut incs = vec![0u64; t];
+        out.extend_from_slice(&[1, 2, 3, 4, 5, 6, 7, 8]);
+        addrs[1] = OUTW;
+        incs[1] = 0x0807060504030201;
+        out.extend_from_slice(&[0xaa, 0xbb, 0xcc]);
+        addrs[2] = OUTW + 1;
+        incs[2] = 0x00ccbbaa;
+        let vals: Vec<u8> = (0x11..=0x18).collect();
+        out.extend_from_slice(&vals);
+        addrs[3] = OUTW + 1;
+        let mut inc3: u64 = 0;
+        for i in 0..5usize {
+            inc3 |= (vals[i] as u64) << (8 * (3 + i));
+        }
+        incs[3] = inc3;
+        let mut h = 0u64;
+        for i in 5..8usize {
+            h |= (vals[i] as u64) << (8 * (i - 5));
+        }
+        let mut ts = fake_tr(7);
+        let o = owt_stage_prove(&mut ts, &addrs, &incs, &out, n as u32, h);
+        let mut tv = fake_tr(7);
+        let vc = owt_stage_verify(&mut tv, &out, n as u32, &o.proof).expect("verify");
+        assert_eq!(o.claims, vc);
+        // codec roundtrip.
+        let rt = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
+        let mut tv = fake_tr(7);
+        assert_eq!(owt_stage_verify(&mut tv, &out, n as u32, &rt).unwrap(), vc);
+        // wrong output rejects.
+        let mut out2 = out.clone();
+        out2[0] ^= 1;
+        let mut tv = fake_tr(7);
+        assert!(owt_stage_verify(&mut tv, &out2, n as u32, &o.proof).is_err());
+        // a longer output rejects (the length moves wl and the fold).
+        let mut out3 = out.clone();
+        out3.push(0xff);
+        let mut tv = fake_tr(7);
+        assert!(owt_stage_verify(&mut tv, &out3, n as u32, &o.proof).is_err());
+        // wrong H* rejects.
+        let mut bad = o.proof.clone();
+        bad.h_star ^= 1;
+        let mut tv = fake_tr(7);
+        assert!(owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err());
+        // every round-message flip rejects.
+        let n_msgs = o.proof.sc.sc.rounds.len();
+        for i in 0..n_msgs {
+            let mut bad = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
+            bad.sc.sc.rounds[i].0[0] = add(bad.sc.sc.rounds[i].0[0], 1);
+            let mut tv = fake_tr(7);
+            assert!(
+                owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err(),
+                "flip {i} must reject"
+            );
+        }
+        // every inc-bit flip rejects.
+        for i in 0..64 {
+            let mut bad = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
+            bad.inc_bits[i] = add(bad.inc_bits[i], 1);
+            let mut tv = fake_tr(7);
+            assert!(
+                owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err(),
+                "bit flip {i} must reject"
+            );
+        }
+        // empty output: no H-term, all-zero window (zero increments).
+        let zero_addrs = vec![0usize; addrs.len()];
+        let zero_incs = vec![0u64; incs.len()];
+        let mut ts = fake_tr(9);
+        let o0 = owt_stage_prove(&mut ts, &zero_addrs, &zero_incs, &[], n as u32, 0);
+        let mut tv = fake_tr(9);
+        assert!(owt_stage_verify(&mut tv, &[], n as u32, &o0.proof).is_ok());
+    }
+}
+
+/// Prove side: absorb cm_G + the statement · lift/batch · ring switch · ONE
+/// evaluation argument on P_G · ROM/RAM0 openings against the preprocess
+/// commitments. Discharges every Mosaic-bound ledger claim.
 fn pad_point(point: &[K], log_len: usize) -> Vec<K> {
     let mut pt = point.to_vec();
     while pt.len() < log_len {
@@ -2880,9 +3694,6 @@ fn pad_point(point: &[K], log_len: usize) -> Vec<K> {
     pt
 }
 
-/// Prove side: absorb cm_G + the statement · lift/batch · ring switch · ONE
-/// evaluation argument on P_G · ROM/RAM0 openings against the preprocess
-/// commitments. Discharges every Mosaic-bound ledger claim.
 pub fn mosaic_stage_prove(
     tr: &mut Transcript,
     ctx: &mut StageCtx,
@@ -3091,535 +3902,6 @@ pub fn mosaic_stage_verify(
     Ok(())
 }
 
-// ─── message enumeration (tamper property tests) ─────────────────────────────
-
-fn sc_msgs(sc: &SumcheckProof) -> Vec<K> {
-    let mut v: Vec<K> = sc.rounds.iter().flat_map(|r| r.0.clone()).collect();
-    v.extend(sc.claims.iter().map(|c| c.value));
-    v
-}
-
-fn bound_msgs_mut<'a>(b: &'a mut BoundSc, out: &mut Vec<&'a mut K>) {
-    for r in &mut b.sc.rounds {
-        out.extend(r.0.iter_mut());
-    }
-    for c in &mut b.sc.claims {
-        out.push(&mut c.value);
-    }
-}
-
-impl RouterShiftProof {
-    pub fn messages(&self) -> Vec<K> {
-        let mut v = vec![self.claim];
-        v.extend(sc_msgs(&self.sc.sc));
-        v
-    }
-    pub fn n_messages(&self) -> usize {
-        self.messages().len()
-    }
-}
-
-impl RouterStoreProof {
-    pub fn messages(&self) -> Vec<K> {
-        let mut v = self.lb.to_vec();
-        v.extend(sc_msgs(&self.sc.sc));
-        v
-    }
-    pub fn n_messages(&self) -> usize {
-        self.messages().len()
-    }
-}
-
-impl TwistStateProof {
-    pub fn messages(&self) -> Vec<K> {
-        let mut v = vec![self.final_state as K];
-        v.extend(self.inc_bits.clone());
-        v.extend(sc_msgs(&self.sc.sc));
-        v
-    }
-    pub fn n_messages(&self) -> usize {
-        self.messages().len()
-    }
-    pub fn flip_message(&mut self, i: usize) -> bool {
-        if i == 0 {
-            self.final_state ^= 1;
-            return true;
-        }
-        let mut msgs: Vec<&mut K> = Vec::new();
-        msgs.extend(self.inc_bits.iter_mut());
-        bound_msgs_mut(&mut self.sc, &mut msgs);
-        let j = i - 1;
-        if j >= msgs.len() {
-            return false;
-        }
-        *msgs[j] = add(*msgs[j], 1);
-        true
-    }
-}
-
-impl RouterShiftProof {
-    pub fn flip_message(&mut self, i: usize) -> bool {
-        let mut msgs: Vec<&mut K> = vec![&mut self.claim];
-        bound_msgs_mut(&mut self.sc, &mut msgs);
-        if i >= msgs.len() {
-            return false;
-        }
-        *msgs[i] = add(*msgs[i], 1);
-        true
-    }
-}
-
-impl RouterStoreProof {
-    pub fn flip_message(&mut self, i: usize) -> bool {
-        let mut msgs: Vec<&mut K> = Vec::new();
-        msgs.extend(self.lb.iter_mut());
-        bound_msgs_mut(&mut self.sc, &mut msgs);
-        if i >= msgs.len() {
-            return false;
-        }
-        *msgs[i] = add(*msgs[i], 1);
-        true
-    }
-}
-
-impl TwistMemProof {
-    pub fn messages(&self) -> Vec<K> {
-        let mut v = self.prior.clone();
-        for x in &self.i2 {
-            v.extend(sc_msgs(&x.sc));
-        }
-        v.extend(sc_msgs(&self.i3.sc));
-        for x in &self.i1 {
-            v.extend(sc_msgs(&x.sc));
-        }
-        v.extend(self.ram0_iota.clone());
-        for b in &self.incw_bits {
-            v.extend(b.clone());
-        }
-        if let Some((v0, bits)) = &self.fresh {
-            v.push(*v0);
-            v.extend(bits.clone());
-        }
-        for ohs in &self.onehot {
-            for oh in ohs {
-                v.extend(oh.r.clone());
-                v.extend(oh.r_prime.clone());
-                v.push(oh.big_c);
-                v.extend(sc_msgs(&oh.sc.sc));
-            }
-        }
-        for nes in &self.nonempty {
-            for ne in nes {
-                v.extend(sc_msgs(&ne.sc));
-            }
-        }
-        for bb in &self.bitbind {
-            v.extend(bb.gamma.clone());
-            v.extend(bb.bits.clone());
-            v.extend(sc_msgs(&bb.sc.sc));
-        }
-        v
-    }
-    pub fn n_messages(&self) -> usize {
-        self.messages().len()
-    }
-    pub fn flip_message(&mut self, i: usize) -> bool {
-        let mut msgs: Vec<&mut K> = Vec::new();
-        msgs.extend(self.prior.iter_mut());
-        for x in &mut self.i2 {
-            bound_msgs_mut(x, &mut msgs);
-        }
-        bound_msgs_mut(&mut self.i3, &mut msgs);
-        for x in &mut self.i1 {
-            bound_msgs_mut(x, &mut msgs);
-        }
-        msgs.extend(self.ram0_iota.iter_mut());
-        for b in &mut self.incw_bits {
-            msgs.extend(b.iter_mut());
-        }
-        if let Some((v0, bits)) = &mut self.fresh {
-            msgs.push(v0);
-            msgs.extend(bits.iter_mut());
-        }
-        for ohs in &mut self.onehot {
-            for oh in ohs {
-                msgs.extend(oh.r.iter_mut());
-                msgs.extend(oh.r_prime.iter_mut());
-                msgs.push(&mut oh.big_c);
-                bound_msgs_mut(&mut oh.sc, &mut msgs);
-            }
-        }
-        for nes in &mut self.nonempty {
-            for ne in nes {
-                bound_msgs_mut(ne, &mut msgs);
-            }
-        }
-        for bb in &mut self.bitbind {
-            msgs.extend(bb.gamma.iter_mut());
-            msgs.extend(bb.bits.iter_mut());
-            bound_msgs_mut(&mut bb.sc, &mut msgs);
-        }
-        if i >= msgs.len() {
-            return false;
-        }
-        *msgs[i] = add(*msgs[i], 1);
-        true
-    }
-}
-
-impl TwistTapeProof {
-    pub fn messages(&self) -> Vec<K> {
-        let mut v = sc_msgs(&self.final_sc.sc);
-        v.extend(self.inc_bits.clone());
-        for oh in &self.onehot {
-            v.extend(oh.r.clone());
-            v.extend(oh.r_prime.clone());
-            v.push(oh.big_c);
-            v.extend(sc_msgs(&oh.sc.sc));
-        }
-        for ne in &self.nonempty {
-            v.extend(sc_msgs(&ne.sc));
-        }
-        v.extend(sc_msgs(&self.placing.sc));
-        v.extend(self.seg_bits.clone());
-        v.extend(self.tau.clone());
-        v
-    }
-    pub fn n_messages(&self) -> usize {
-        self.messages().len()
-    }
-    pub fn flip_message(&mut self, i: usize) -> bool {
-        let mut msgs: Vec<&mut K> = Vec::new();
-        bound_msgs_mut(&mut self.final_sc, &mut msgs);
-        msgs.extend(self.inc_bits.iter_mut());
-        for oh in &mut self.onehot {
-            msgs.extend(oh.r.iter_mut());
-            msgs.extend(oh.r_prime.iter_mut());
-            msgs.push(&mut oh.big_c);
-            bound_msgs_mut(&mut oh.sc, &mut msgs);
-        }
-        for ne in &mut self.nonempty {
-            bound_msgs_mut(ne, &mut msgs);
-        }
-        bound_msgs_mut(&mut self.placing, &mut msgs);
-        msgs.extend(self.seg_bits.iter_mut());
-        msgs.extend(self.tau.iter_mut());
-        if i >= msgs.len() {
-            return false;
-        }
-        *msgs[i] = add(*msgs[i], 1);
-        true
-    }
-}
-
-impl ShoutStageProof {
-    pub fn messages(&self) -> Vec<K> {
-        let mut v = self.claims.bits.clone();
-        v.extend(self.claims.values.clone());
-        v.push(self.alpha0);
-        v.extend(self.alpha.clone());
-        v.extend(self.gamma.clone());
-        v.extend(sc_msgs(&self.sc.sc));
-        v.extend(self.rom_cols.clone());
-        v
-    }
-    pub fn n_messages(&self) -> usize {
-        self.messages().len()
-    }
-    pub fn flip_message(&mut self, i: usize) -> bool {
-        let mut msgs: Vec<&mut K> = Vec::new();
-        msgs.extend(self.claims.bits.iter_mut());
-        msgs.extend(self.claims.values.iter_mut());
-        msgs.push(&mut self.alpha0);
-        msgs.extend(self.alpha.iter_mut());
-        msgs.extend(self.gamma.iter_mut());
-        bound_msgs_mut(&mut self.sc, &mut msgs);
-        msgs.extend(self.rom_cols.iter_mut());
-        if i >= msgs.len() {
-            return false;
-        }
-        *msgs[i] = add(*msgs[i], 1);
-        true
-    }
-}
-
-/// Both limbs of an F256 as flat u128 words (tamper-sweep granularity: one
-/// limb per step; every byte of the canonical serialization is covered since
-/// each limb flip changes canonical bytes).
-fn f256_words(x: F256) -> [K; 2] {
-    [x.lo.0, x.hi.0]
-}
-
-fn flip_f256_limb(x: &mut F256, limb: usize) {
-    if limb % 2 == 0 {
-        x.lo = FK(x.lo.0 ^ 1);
-    } else {
-        x.hi = FK(x.hi.0 ^ (1 << 100));
-    }
-}
-
-impl MosaicStageProof {
-    pub fn messages(&self) -> Vec<K> {
-        let mut v = Vec::new();
-        for p in &self.comp_points {
-            v.extend(p.clone());
-        }
-        v.extend(self.comp_values.clone());
-        for m in &self.batch.round_msgs {
-            v.extend(m.iter().flat_map(|&x| f256_words(x)));
-        }
-        v.extend(f256_words(self.batch.v_G));
-        v.extend(self.rs.s.iter().flat_map(|&x| f256_words(x)));
-        for r in &self.rs.rounds {
-            v.extend(r.iter().flat_map(|&x| f256_words(x)));
-        }
-        v.extend(f256_words(self.rs.final_value));
-        v.extend(
-            self.eval_g
-                .rounds
-                .iter()
-                .flat_map(|r| r.iter().flat_map(|&x| f256_words(x))),
-        );
-        v.extend(f256_words(self.eval_g.w));
-        for (pt, val, _) in &self.eval_rom {
-            v.extend(pt.clone());
-            v.push(*val);
-        }
-        for (pt, val, _) in &self.eval_ram0 {
-            v.extend(pt.clone());
-            v.push(*val);
-        }
-        v
-    }
-    pub fn n_messages(&self) -> usize {
-        self.messages().len()
-    }
-    pub fn flip_message(&mut self, i: usize) -> bool {
-        // Segment layout: header fields, then per-opening (point..., value).
-        let mut segs: Vec<(usize, usize)> = Vec::new(); // (pt len, 1 value) pairs
-        for p in &self.comp_points {
-            segs.push((p.len(), 0));
-        }
-        segs.push((0, 1)); // comp_values block start marker
-        let mut count = 0usize;
-        // comp_points then comp_values
-        for p in &self.comp_points {
-            count += p.len();
-        }
-        count += self.comp_values.len();
-        count += (self.batch.round_msgs.len() * 3 + 1) * 2;
-        count += (self.rs.s.len() + self.rs.rounds.len() * 3 + 1) * 2;
-        count += (self.eval_g.rounds.len() * 3 + 1) * 2;
-        let mut open_offs: Vec<usize> = Vec::new();
-        for (pt, _, _) in self.eval_rom.iter().chain(self.eval_ram0.iter()) {
-            open_offs.push(count);
-            count += pt.len() + 1;
-        }
-        if i >= count {
-            return false;
-        }
-        let mut idx = i;
-        for (p_i, p) in self.comp_points.iter_mut().enumerate() {
-            let _ = p_i;
-            if idx < p.len() {
-                p[idx] = add(p[idx], 1);
-                return true;
-            }
-            idx -= p.len();
-        }
-        if idx < self.comp_values.len() {
-            let c = &mut self.comp_values[idx];
-            *c = add(*c, 1);
-            return true;
-        }
-        idx -= self.comp_values.len();
-        {
-            let n = (self.batch.round_msgs.len() * 3 + 1) * 2;
-            if idx < n {
-                if idx / 2 == self.batch.round_msgs.len() * 3 {
-                    flip_f256_limb(&mut self.batch.v_G, idx);
-                } else {
-                    let flat = idx / 2;
-                    flip_f256_limb(&mut self.batch.round_msgs[flat / 3][flat % 3], idx);
-                }
-                return true;
-            }
-            idx -= n;
-        }
-        {
-            let base = self.rs.s.len() * 2;
-            let nrs = base + (self.rs.rounds.len() * 3 + 1) * 2;
-            if idx < nrs {
-                if idx < base {
-                    flip_f256_limb(&mut self.rs.s[idx / 2], idx);
-                } else {
-                    let j = idx - base;
-                    if j / 2 == self.rs.rounds.len() * 3 {
-                        flip_f256_limb(&mut self.rs.final_value, idx);
-                    } else {
-                        let flat = j / 2;
-                        flip_f256_limb(&mut self.rs.rounds[flat / 3][flat % 3], idx);
-                    }
-                }
-                return true;
-            }
-            idx -= nrs;
-        }
-        {
-            let neg = (self.eval_g.rounds.len() * 3 + 1) * 2;
-            if idx < neg {
-                if idx / 2 == self.eval_g.rounds.len() * 3 {
-                    flip_f256_limb(&mut self.eval_g.w, idx);
-                } else {
-                    let flat = idx / 2;
-                    flip_f256_limb(&mut self.eval_g.rounds[flat / 3][flat % 3], idx);
-                }
-                return true;
-            }
-            idx -= neg;
-        }
-        for (k, off) in open_offs.iter().enumerate() {
-            let _ = off;
-            let total_open = self.eval_rom.len() + self.eval_ram0.len();
-            let _ = total_open;
-            let rom_len = self.eval_rom.len();
-            let (pt, val) = if k < rom_len {
-                let (pt, val, _) = &mut self.eval_rom[k];
-                (pt, val)
-            } else {
-                let (pt, val, _) = &mut self.eval_ram0[k - rom_len];
-                (pt, val)
-            };
-            if idx < pt.len() {
-                pt[idx] = add(pt[idx], 1);
-                return true;
-            }
-            if idx == pt.len() {
-                *val = add(*val, 1);
-                return true;
-            }
-            idx -= pt.len() + 1;
-        }
-        false
-    }
-}
-
-// ─── canonical wire serialization (stage-proof payloads) ─────────────────────
-//
-// Little-endian, length-prefixed, matching wire.rs field-element framing
-// (16-byte canonical K). The section headers themselves belong to wire.rs;
-// these methods give the CLIs the payload bytes per stage section.
-
-use crate::wire::{put_u32, SectionReader, WireError};
-
-fn put_k(b: &mut Vec<u8>, v: K) {
-    b.extend_from_slice(&FK(v).canonical_bytes());
-}
-
-fn put_f256(b: &mut Vec<u8>, v: F256) {
-    b.extend_from_slice(&v.canonical_bytes());
-}
-
-fn put_ks(b: &mut Vec<u8>, vs: &[K]) {
-    for &v in vs {
-        put_k(b, v);
-    }
-}
-
-fn get_ks(r: &mut SectionReader, n: usize) -> Result<Vec<K>, WireError> {
-    // wire-input hygiene: every element is 16 bytes; refuse counts that
-    // cannot fit in the remaining section (prevents allocation DoS).
-    if n > (r.buf.len() - r.pos) / 16 {
-        return Err(WireError::BadLength);
-    }
-    Ok(r.fields(n)?.iter().map(|&x| x.0).collect())
-}
-
-fn put_sc(b: &mut Vec<u8>, sc: &SumcheckProof) {
-    put_u32(b, sc.rounds.len() as u32);
-    for r in &sc.rounds {
-        put_u32(b, r.0.len() as u32);
-        put_ks(b, &r.0);
-    }
-    put_u32(b, sc.claims.len() as u32);
-    for c in &sc.claims {
-        put_u32(b, c.id as u32);
-        put_k(b, c.value);
-    }
-}
-
-fn get_sc(rd: &mut SectionReader) -> Result<SumcheckProof, WireError> {
-    let nr = rd.u32()? as usize;
-    let mut rounds = Vec::new();
-    for _ in 0..nr {
-        let nc = rd.u32()? as usize;
-        rounds.push(RoundMsg(get_ks(rd, nc)?));
-    }
-    let ncl = rd.u32()? as usize;
-    let mut claims = Vec::new();
-    for _ in 0..ncl {
-        let id = rd.u32()? as usize;
-        let value = rd.field()?.0;
-        claims.push(TableClaim { id, value });
-    }
-    Ok(SumcheckProof { rounds, claims })
-}
-
-fn put_bound(b: &mut Vec<u8>, x: &BoundSc) {
-    put_sc(b, &x.sc);
-    put_u32(b, x.rho.len() as u32);
-    put_ks(b, &x.rho);
-}
-
-fn get_bound(rd: &mut SectionReader) -> Result<BoundSc, WireError> {
-    let sc = get_sc(rd)?;
-    let n = rd.u32()? as usize;
-    let rho = get_ks(rd, n)?;
-    Ok(BoundSc { sc, rho })
-}
-
-fn put_onehot(b: &mut Vec<u8>, x: &OnehotSc) {
-    put_bound(b, &x.sc);
-    put_u32(b, x.r.len() as u32);
-    put_ks(b, &x.r);
-    put_u32(b, x.r_prime.len() as u32);
-    put_ks(b, &x.r_prime);
-    put_k(b, x.big_c);
-}
-
-fn get_onehot(rd: &mut SectionReader) -> Result<OnehotSc, WireError> {
-    let sc = get_bound(rd)?;
-    let n1 = rd.u32()? as usize;
-    let rr = get_ks(rd, n1)?;
-    let n2 = rd.u32()? as usize;
-    let rp = get_ks(rd, n2)?;
-    let big_c = rd.field()?.0;
-    Ok(OnehotSc {
-        sc,
-        r: rr,
-        r_prime: rp,
-        big_c,
-    })
-}
-
-fn put_bitbind(b: &mut Vec<u8>, x: &BitBindSc) {
-    put_bound(b, &x.sc);
-    put_u32(b, x.gamma.len() as u32);
-    put_ks(b, &x.gamma);
-    put_u32(b, x.bits.len() as u32);
-    put_ks(b, &x.bits);
-}
-
-fn get_bitbind(rd: &mut SectionReader) -> Result<BitBindSc, WireError> {
-    let sc = get_bound(rd)?;
-    let n1 = rd.u32()? as usize;
-    let gamma = get_ks(rd, n1)?;
-    let n2 = rd.u32()? as usize;
-    let bits = get_ks(rd, n2)?;
-    Ok(BitBindSc { sc, gamma, bits })
-}
-
-/// Serialized payload = section body for the twist-regs/ram sections.
 pub fn twist_mem_to_bytes(p: &TwistMemProof) -> Vec<u8> {
     let mut b = Vec::new();
     put_u32(&mut b, p.prior.len() as u32);
@@ -3785,284 +4067,5 @@ pub fn twist_mem_from_bytes(bytes: &[u8]) -> Result<TwistMemProof, WireError> {
         onehot,
         nonempty,
         bitbind,
-    })
-}
-
-pub fn twist_tape_to_bytes(p: &TwistTapeProof) -> Vec<u8> {
-    let mut b = Vec::new();
-    put_bound(&mut b, &p.final_sc);
-    put_u32(&mut b, p.inc_bits.len() as u32);
-    put_ks(&mut b, &p.inc_bits);
-    put_u32(&mut b, p.onehot.len() as u32);
-    for oh in &p.onehot {
-        put_onehot(&mut b, oh);
-    }
-    put_u32(&mut b, p.nonempty.len() as u32);
-    for ne in &p.nonempty {
-        put_bound(&mut b, ne);
-    }
-    put_bound(&mut b, &p.placing);
-    put_u32(&mut b, p.seg_bits.len() as u32);
-    put_ks(&mut b, &p.seg_bits);
-    put_u32(&mut b, p.tau.len() as u32);
-    put_ks(&mut b, &p.tau);
-    b
-}
-
-pub fn twist_tape_from_bytes(bytes: &[u8]) -> Result<TwistTapeProof, WireError> {
-    let mut r = SectionReader::new(bytes);
-    let final_sc = get_bound(&mut r)?;
-    let n = r.u32()? as usize;
-    let inc_bits = get_ks(&mut r, n)?;
-    let noh = r.u32()? as usize;
-    let mut onehot = Vec::new();
-    for _ in 0..noh {
-        onehot.push(get_onehot(&mut r)?);
-    }
-    let nne = r.u32()? as usize;
-    let mut nonempty = Vec::new();
-    for _ in 0..nne {
-        nonempty.push(get_bound(&mut r)?);
-    }
-    let placing = get_bound(&mut r)?;
-    let nsb = r.u32()? as usize;
-    let seg_bits = get_ks(&mut r, nsb)?;
-    let nt = r.u32()? as usize;
-    let tau = get_ks(&mut r, nt)?;
-    if !r.done() {
-        return Err(WireError::BadLength);
-    }
-    Ok(TwistTapeProof {
-        final_sc,
-        inc_bits,
-        onehot,
-        nonempty,
-        placing,
-        seg_bits,
-        tau,
-    })
-}
-
-pub fn twist_state_to_bytes(p: &TwistStateProof) -> Vec<u8> {
-    let mut b = Vec::new();
-    b.extend_from_slice(&p.final_state.to_le_bytes());
-    put_u32(&mut b, p.inc_bits.len() as u32);
-    put_ks(&mut b, &p.inc_bits);
-    put_bound(&mut b, &p.sc);
-    b
-}
-
-pub fn twist_state_from_bytes(bytes: &[u8]) -> Result<TwistStateProof, WireError> {
-    let mut r = SectionReader::new(bytes);
-    let final_state = u64::from_le_bytes(r.take(8)?.try_into().unwrap());
-    let n = r.u32()? as usize;
-    let inc_bits = get_ks(&mut r, n)?;
-    let sc = get_bound(&mut r)?;
-    if !r.done() {
-        return Err(WireError::BadLength);
-    }
-    Ok(TwistStateProof {
-        final_state,
-        inc_bits,
-        sc,
-    })
-}
-
-pub fn router_shift_to_bytes(p: &RouterShiftProof) -> Vec<u8> {
-    let mut b = Vec::new();
-    put_k(&mut b, p.claim);
-    put_bound(&mut b, &p.sc);
-    b
-}
-
-pub fn router_shift_from_bytes(bytes: &[u8]) -> Result<RouterShiftProof, WireError> {
-    let mut r = SectionReader::new(bytes);
-    let claim = r.field()?.0;
-    let sc = get_bound(&mut r)?;
-    if !r.done() {
-        return Err(WireError::BadLength);
-    }
-    Ok(RouterShiftProof { claim, sc })
-}
-
-pub fn router_store_to_bytes(p: &RouterStoreProof) -> Vec<u8> {
-    let mut b = Vec::new();
-    put_bound(&mut b, &p.sc);
-    put_ks(&mut b, &p.lb);
-    b
-}
-
-pub fn router_store_from_bytes(bytes: &[u8]) -> Result<RouterStoreProof, WireError> {
-    let mut r = SectionReader::new(bytes);
-    let sc = get_bound(&mut r)?;
-    let lb = [r.field()?.0, r.field()?.0, r.field()?.0];
-    if !r.done() {
-        return Err(WireError::BadLength);
-    }
-    Ok(RouterStoreProof { sc, lb })
-}
-
-pub fn shout_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
-    let mut b = Vec::new();
-    put_u32(&mut b, p.claims.bits.len() as u32);
-    put_ks(&mut b, &p.claims.bits);
-    put_u32(&mut b, p.claims.values.len() as u32);
-    put_ks(&mut b, &p.claims.values);
-    put_k(&mut b, p.alpha0);
-    put_u32(&mut b, p.alpha.len() as u32);
-    put_ks(&mut b, &p.alpha);
-    put_u32(&mut b, p.gamma.len() as u32);
-    put_ks(&mut b, &p.gamma);
-    put_bound(&mut b, &p.sc);
-    put_u32(&mut b, p.rom_cols.len() as u32);
-    put_ks(&mut b, &p.rom_cols);
-    b
-}
-
-pub fn shout_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, WireError> {
-    let mut r = SectionReader::new(bytes);
-    let n1 = r.u32()? as usize;
-    let bits = get_ks(&mut r, n1)?;
-    let n2 = r.u32()? as usize;
-    let values = get_ks(&mut r, n2)?;
-    let alpha0 = r.field()?.0;
-    let n3 = r.u32()? as usize;
-    let alpha = get_ks(&mut r, n3)?;
-    let n4 = r.u32()? as usize;
-    let gamma = get_ks(&mut r, n4)?;
-    let sc = get_bound(&mut r)?;
-    let n5 = r.u32()? as usize;
-    let rom_cols = get_ks(&mut r, n5)?;
-    if !r.done() {
-        return Err(WireError::BadLength);
-    }
-    Ok(ShoutStageProof {
-        claims: shout::ShoutClaims { bits, values },
-        alpha0,
-        alpha,
-        gamma,
-        sc,
-        rom_cols,
-    })
-}
-
-/// Mosaic payload: needs the LigeritoParams of the commitments (carried in
-/// the vk/proof header by the CLI) for eval-arg (de)serialization.
-pub fn mosaic_to_bytes(
-    p: &MosaicStageProof,
-    g_params: &LigeritoParams,
-    rom_params: &LigeritoParams,
-    ram0_params: &LigeritoParams,
-) -> Vec<u8> {
-    let mut b = Vec::new();
-    put_u32(&mut b, p.comp_points.len() as u32);
-    for pt in &p.comp_points {
-        put_u32(&mut b, pt.len() as u32);
-        put_ks(&mut b, pt);
-    }
-    put_ks(&mut b, &p.comp_values);
-    put_u32(&mut b, p.batch.round_msgs.len() as u32);
-    for m in &p.batch.round_msgs {
-        for x in m {
-            put_f256(&mut b, *x);
-        }
-    }
-    put_f256(&mut b, p.batch.v_G);
-    put_u32(&mut b, p.batch.r_G.len() as u32);
-    for x in &p.batch.r_G {
-        put_f256(&mut b, *x);
-    }
-    let rs_b = p.rs.to_bytes();
-    put_u32(&mut b, rs_b.len() as u32);
-    b.extend_from_slice(&rs_b);
-    let eg_b = p.eval_g.to_bytes(g_params);
-    put_u32(&mut b, eg_b.len() as u32);
-    b.extend_from_slice(&eg_b);
-    put_u32(&mut b, p.eval_rom.len() as u32);
-    for (pt, v, pf) in &p.eval_rom {
-        put_u32(&mut b, pt.len() as u32);
-        put_ks(&mut b, pt);
-        put_k(&mut b, *v);
-        let pb = pf.to_bytes(rom_params);
-        put_u32(&mut b, pb.len() as u32);
-        b.extend_from_slice(&pb);
-    }
-    put_u32(&mut b, p.eval_ram0.len() as u32);
-    for (pt, v, pf) in &p.eval_ram0 {
-        put_u32(&mut b, pt.len() as u32);
-        put_ks(&mut b, pt);
-        put_k(&mut b, *v);
-        let pb = pf.to_bytes(ram0_params);
-        put_u32(&mut b, pb.len() as u32);
-        b.extend_from_slice(&pb);
-    }
-    b
-}
-
-pub fn mosaic_from_bytes(
-    bytes: &[u8],
-    g_params: &LigeritoParams,
-    rom_params: &LigeritoParams,
-    ram0_params: &LigeritoParams,
-) -> Result<MosaicStageProof, WireError> {
-    let mut r = SectionReader::new(bytes);
-    let npc = r.u32()? as usize;
-    let mut comp_points = Vec::new();
-    for _ in 0..npc {
-        let n = r.u32()? as usize;
-        comp_points.push(get_ks(&mut r, n)?);
-    }
-    let comp_values = get_ks(&mut r, npc)?;
-    let nrm = r.u32()? as usize;
-    let mut round_msgs = Vec::new();
-    for _ in 0..nrm {
-        round_msgs.push([r.field256()?, r.field256()?, r.field256()?]);
-    }
-    let v_G = r.field256()?;
-    let nrg = r.u32()? as usize;
-    let r_G = r.fields256(nrg)?;
-    let rs_len = r.u32()? as usize;
-    let rs_bytes = r.take(rs_len)?;
-    let rs = RingSwitchProof::from_bytes(rs_bytes).ok_or(WireError::BadLength)?;
-    let eg_len = r.u32()? as usize;
-    let eg_bytes = r.take(eg_len)?;
-    let eval_g = LigeritoProof::from_bytes(eg_bytes, g_params).ok_or(WireError::BadLength)?;
-    let ner = r.u32()? as usize;
-    let mut eval_rom = Vec::new();
-    for _ in 0..ner {
-        let n = r.u32()? as usize;
-        let pt = get_ks(&mut r, n)?;
-        let v = r.field()?.0;
-        let pl = r.u32()? as usize;
-        let pb = r.take(pl)?;
-        let pf = LigeritoProof::from_bytes(pb, rom_params).ok_or(WireError::BadLength)?;
-        eval_rom.push((pt, v, pf));
-    }
-    let nea = r.u32()? as usize;
-    let mut eval_ram0 = Vec::new();
-    for _ in 0..nea {
-        let n = r.u32()? as usize;
-        let pt = get_ks(&mut r, n)?;
-        let v = r.field()?.0;
-        let pl = r.u32()? as usize;
-        let pb = r.take(pl)?;
-        let pf = LigeritoProof::from_bytes(pb, ram0_params).ok_or(WireError::BadLength)?;
-        eval_ram0.push((pt, v, pf));
-    }
-    if !r.done() {
-        return Err(WireError::BadLength);
-    }
-    Ok(MosaicStageProof {
-        comp_points,
-        comp_values,
-        batch: mosaic::BatchOutput {
-            r_G,
-            v_G,
-            round_msgs,
-        },
-        rs,
-        eval_g,
-        eval_rom,
-        eval_ram0,
     })
 }

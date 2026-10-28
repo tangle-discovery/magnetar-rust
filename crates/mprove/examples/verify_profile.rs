@@ -85,21 +85,12 @@ fn main() {
             .cloned()
             .unwrap()
     };
-    let tape_spec = spec_of(marith::layout::SegId::Tape);
-    let tape_code = marith::layout::SegId::Tape.code();
-    let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-    let tape_proof = mprove::memstages::tape_stage_from_bytes(&p.tape_section).unwrap();
-    let tape_claims = mprove::memstages::verify_tape(
-        log_t,
-        log_l2,
-        p.output.len(),
-        tape_code,
-        tape_alloc,
-        &p.output,
-        &tape_proof,
-        &mut ts,
-    )
-    .unwrap();
+    // [repr stage 2] the tape stage retired; the OWT replaces it.
+    let owt_proof = mprove::memstages_stages::owt_from_bytes(&p.owt_section).unwrap();
+    let _owt_claims =
+        mprove::memstages_stages::owt_stage_verify(&mut ts, &p.output, p.log2_t, &owt_proof)
+            .unwrap();
+
     let t_tape = t0.elapsed();
 
     // Shout.
@@ -129,9 +120,19 @@ fn main() {
 
     // PCS.
     let t0 = Instant::now();
-    let mut extra: Vec<(u32, usize)> = mprove::memstages::tape_component_lens(log_t, log_l2);
+    let mut extra: Vec<(u32, usize)> = Vec::new();
     extra.push((mprove::memstages::AUX_OHF, log_t as usize + a_rom as usize));
-    let mut stage_claims = tape_claims;
+    let mut stage_claims: Vec<(u32, Vec<mfield::tower256::F256>, mfield::tower256::F256)> =
+        _owt_claims
+            .into_iter()
+            .map(|(c, pt, v)| {
+                (
+                    c,
+                    pt.iter().map(|&x| mprove::memwire::fk256(x)).collect(),
+                    mprove::memwire::fk256(v),
+                )
+            })
+            .collect();
     stage_claims.extend(shout_claims);
     let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())
         .max(1 << 13)

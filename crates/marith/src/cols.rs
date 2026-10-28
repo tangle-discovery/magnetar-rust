@@ -25,7 +25,6 @@ pub struct Cols {
     pub flags: u32,
     pub store_copy: u32,
     pub lowbits: u32,
-    pub tape: u32,
     pub inc_state: u32,
     pub a_rom: u32,
 }
@@ -49,7 +48,6 @@ impl Cols {
             flags: layout.col_base(SegId::Flags) as u32,
             store_copy: layout.col_base(SegId::StoreCopy) as u32,
             lowbits: layout.col_base(SegId::LowBits) as u32,
-            tape: layout.col_base(SegId::Tape) as u32,
             inc_state: layout.col_base(SegId::IncState) as u32,
             a_rom: layout.a_rom,
             f,
@@ -176,14 +174,5 @@ impl Cols {
     }
     pub fn width_mode(&self, i: u32) -> u32 {
         self.lowbits as u32 + 3 + i
-    }
-    pub fn tape_byte(&self, j: u32, i: u32) -> u32 {
-        self.tape as u32 + 8 * j + i
-    }
-    pub fn tape_len(&self, i: u32) -> u32 {
-        self.tape as u32 + 64 + i
-    }
-    pub fn tape_valid(&self) -> u32 {
-        self.tape as u32 + 68
     }
 }
