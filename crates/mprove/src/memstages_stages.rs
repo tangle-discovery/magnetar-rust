@@ -3785,7 +3785,23 @@ pub fn owt_to_bytes(p: &OwtProof) -> Vec<u8> {
 
 pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
     let rd_k = |v: &mfield::tower256::F256| -> Result<K, String> {
-        v.to_k().map(|x| x.0).ok_or_else(|| "non-canonical K".into())
+        v.to_k()
+            .map(|x| x.0)
+            .ok_or_else(|| "non-canonical K".into())
+    };
+    let rd_many = |sr: &mut SectionReader, n: usize, what: &str| -> Result<Vec<K>, String> {
+        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
+        let mut out = Vec::with_capacity(n);
+        for (i, x) in fs.iter().enumerate() {
+            out.push(x.to_k().map(|v| v.0).ok_or_else(|| {
+                format!(
+                    "shadow-parse: non-canonical at byte {} reading {what}[{i}] (pos {})",
+                    sr.pos - (n - i) * 32,
+                    sr.pos
+                )
+            })?);
+        }
+        Ok(out)
     };
     let mut sr = SectionReader::new(bytes);
     let nseq = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -3797,19 +3813,9 @@ pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
     for _ in 0..2 {
         let mut ohs = Vec::with_capacity(SH_D);
         for _ in 0..SH_D {
-            let r: Vec<K> = sr
-                .fields256(SH_W)
-                .map_err(|e| e.to_string())?
-                .iter()
-                .map(|x| rd_k(x).unwrap())
-                .collect();
-            let r_prime: Vec<K> = sr
-                .fields256(SH_W)
-                .map_err(|e| e.to_string())?
-                .iter()
-                .map(|x| rd_k(x).unwrap())
-                .collect();
-            let big_c = rd_k(&sr.fields256(1).map_err(|e| e.to_string())?[0])?;
+            let r = rd_many(&mut sr, SH_W, "oh.r")?;
+            let r_prime = rd_many(&mut sr, SH_W, "oh.r_prime")?;
+            let big_c = rd_many(&mut sr, 1, "oh.big_c")?[0];
             let sc = crate::memwire::get_sc(&mut sr)?;
             ohs.push(OnehotSc { sc, r, r_prime, big_c });
         }
@@ -3823,31 +3829,16 @@ pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
     let mut bb = Vec::with_capacity(2);
     for _ in 0..2 {
         let sc = crate::memwire::get_sc(&mut sr)?;
-        let gamma: Vec<K> = sr
-            .fields256(SH_A)
-            .map_err(|e| e.to_string())?
-            .iter()
-            .map(|x| rd_k(x).unwrap())
-            .collect();
-        let bits: Vec<K> = sr
-            .fields256(SH_A)
-            .map_err(|e| e.to_string())?
-            .iter()
-            .map(|x| rd_k(x).unwrap())
-            .collect();
+        let gamma = rd_many(&mut sr, SH_A, "bb.gamma")?;
+        let bits = rd_many(&mut sr, SH_A, "bb.bits")?;
         bb.push(ShBitBind { sc, gamma, bits });
     }
     let tel = crate::memwire::get_sc(&mut sr)?;
-    let rd64 = |sr: &mut SectionReader| -> Result<Vec<K>, String> {
-        Ok(sr
-            .fields256(64)
-            .map_err(|e| e.to_string())?
-            .iter()
-            .map(|x| rd_k(x).unwrap())
-            .collect())
+    let rd64 = |sr: &mut SectionReader, what: &str| -> Result<Vec<K>, String> {
+        rd_many(sr, 64, what)
     };
-    let pw_bits = rd64(&mut sr)?;
-    let ow_bits = rd64(&mut sr)?;
+    let pw_bits = rd64(&mut sr, "pw_bits")?;
+    let ow_bits = rd64(&mut sr, "ow_bits")?;
     if !sr.done() {
         return Err("trailing bytes in shadow stage".into());
     }
