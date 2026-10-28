@@ -1,0 +1,9 @@
+fibonacci 0000000000000000 agree=True cycles=108
+fibonacci ffffffffffffffff agree=True cycles=263
+fibonacci 0001020304050607 agree=True cycles=108
+fibonacci 1f1e1d1c1b1a1918 agree=True cycles=263
+fibonacci 0000000000000080 agree=True cycles=108
+fibonacci ffffffffffffff7f agree=True cycles=263
+fibonacci 116794a032c4c856 agree=True cycles=193
+fibonacci 33495c1335d501e2 agree=True cycles=203
+QEMU_AGREE 8/8 guests=1

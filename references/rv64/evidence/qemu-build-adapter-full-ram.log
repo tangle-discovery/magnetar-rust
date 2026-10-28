@@ -1,0 +1,5 @@
+make: Entering directory '/home/agent/repo/references/rv64/upstream/qemu/build'
+[1/4] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[2/3] Compiling C object libqemu-riscv64-linux-user.a.p/linux-user_elfload.c.o
+[3/3] Linking target qemu-riscv64
+make: Leaving directory '/home/agent/repo/references/rv64/upstream/qemu/build'

@@ -1,0 +1,137 @@
+[
+  {
+    "source": "guests/fibonacci.elf",
+    "source_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "envelope": "references/rv64/work/envelopes/fibonacci.elf",
+    "envelope_sha256": "285314e79a283fd57d693bb73c8007128d2442de442b5078f83bb9959bdc0091",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/hot-cell-increment.elf",
+    "source_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+    "envelope": "references/rv64/work/envelopes/hot-cell-increment.elf",
+    "envelope_sha256": "bce7c5f18a74642506d20464b868a89932a56df9bdfa9fee28e7fcb2b312858e",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/stream-copy.elf",
+    "source_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+    "envelope": "references/rv64/work/envelopes/stream-copy.elf",
+    "envelope_sha256": "c4724ac4753bdacd6ff5efe98c4f856b56bf2c8ebfe9181b2732bee2011cc50d",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/pointer-chase.elf",
+    "source_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+    "envelope": "references/rv64/work/envelopes/pointer-chase.elf",
+    "envelope_sha256": "d7dc14add4d76b62e2354efaca8fdade7ca996d9c00d04ffd1322808bb58e8f2",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/binary-search.elf",
+    "source_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+    "envelope": "references/rv64/work/envelopes/binary-search.elf",
+    "envelope_sha256": "50550efa3c921722ce3e154dcf1a2a29aa1a190987cf2abb2c9870afc701d8c7",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/radix-sort-u64.elf",
+    "source_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+    "envelope": "references/rv64/work/envelopes/radix-sort-u64.elf",
+    "envelope_sha256": "38b64ce24cd4d3f0fd8225ba9b5777cdb01ca8856a51bf7a24887fa299a5f1a5",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/lz4-decode.elf",
+    "source_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+    "envelope": "references/rv64/work/envelopes/lz4-decode.elf",
+    "envelope_sha256": "609ee551a2853dd33d272d291205d583bcbe86d74d85aa27e8a8e9838c471781",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/varint-decode.elf",
+    "source_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+    "envelope": "references/rv64/work/envelopes/varint-decode.elf",
+    "envelope_sha256": "9326674d142b92a90b8070bc7c627c11e972feb40c11138840ec52bcb3d7ce84",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/sha256.elf",
+    "source_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+    "envelope": "references/rv64/work/envelopes/sha256.elf",
+    "envelope_sha256": "adfb797bbdb90f0e386a74a9760bd40866b2b16e3d2cd18566630b8302eaee68",
+    "original_payload_offset": 20976,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/keccak-f1600.elf",
+    "source_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+    "envelope": "references/rv64/work/envelopes/keccak-f1600.elf",
+    "envelope_sha256": "a33dfd2a0092fc40c8b1df41204ad2ccd01518eeb7e1b5803602264c0fb88aa6",
+    "original_payload_offset": 33264,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/sha256-merkle-path.elf",
+    "source_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+    "envelope": "references/rv64/work/envelopes/sha256-merkle-path.elf",
+    "envelope_sha256": "1931d80134f5a49a5cc268a18043ff5ba06c058fa2a84ed97af61ca3d79da80e",
+    "original_payload_offset": 25072,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/erc20-transfer.elf",
+    "source_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+    "envelope": "references/rv64/work/envelopes/erc20-transfer.elf",
+    "envelope_sha256": "b95971acb8af694a760c5af111f127282940af7bd8217aac637d296d85334b2e",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/erc20-transfer-from.elf",
+    "source_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+    "envelope": "references/rv64/work/envelopes/erc20-transfer-from.elf",
+    "envelope_sha256": "b45c3b155f3dae83ac73b35fe0a15b54e97e66ef762431edb8841cea52b9cfc1",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/erc20-mixed-block.elf",
+    "source_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+    "envelope": "references/rv64/work/envelopes/erc20-mixed-block.elf",
+    "envelope_sha256": "da847906fdbaecf51c56f2ff8c07e9fedef569bdab6c7aacf996bb2e4a78581c",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  },
+  {
+    "source": "guests/evm-erc20-transfer.elf",
+    "source_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+    "envelope": "references/rv64/work/envelopes/evm-erc20-transfer.elf",
+    "envelope_sha256": "b229bb1f392bcc44f226b07a0ec5a96f1be688e308f3c1c1c91bdd5819e4cd44",
+    "original_payload_offset": 16880,
+    "original_guest_entry": 65536,
+    "envelope_entry": 458752
+  }
+]

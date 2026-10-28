@@ -1,0 +1,3 @@
+JOLT_TRACE rows=1082 output=0300000000000000
+JOLT_PROVED_VERIFIED bytes=67616 prove_seconds=0.907843197 verify_seconds=0.119657518
+{"elf":"/home/agent/repo/references/rv64/work/envelopes/pointer-chase.elf","engine_commit":"8800b6ed9aff48f365efa15729f53261d6514f82","full_ram":false,"output_hex":"0300000000000000","padded_trace_rows":2048,"preprocess_seconds":0.42262067,"proof_bytes":67616,"prove_seconds":0.907843197,"proved":true,"ram_start_address":65536,"ram_words":16384,"seed_hex":"ffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff7f","total_seconds":1.553066963,"trace_rows":1082,"trace_seconds":0.001174807,"verified":true,"verify_seconds":0.119657518,"wrong_input_rejected":true,"wrong_output_rejected":true}

@@ -1,0 +1,13 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/erc20-transfer-from.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": true,
+  "output_hex": "000000000000000033495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee33495c1335d501e286f3fcb68134a7ee33495c1335d501e2606aae62eb850d94a443af3f421fdfd5",
+  "proved": false,
+  "ram_start_address": 65536,
+  "seed_hex": "33495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee",
+  "total_seconds": 4.821177745,
+  "trace_rows": 2412,
+  "trace_seconds": 4.820743447,
+  "verified": false
+}

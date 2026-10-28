@@ -1,0 +1,26 @@
+QEMU stderr: Magnetar zero RAM: Operation not permitted
+
+Traceback (most recent call last):
+  File "/home/agent/repo/references/rv64/qemu_compare.py", line 50, in execute
+    try: s=socket.create_connection(('127.0.0.1',port),timeout=0.5);break
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/agent/repo/references/rv64/abi_probe.py", line 21, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/agent/repo/references/rv64/abi_probe.py", line 9, in main
+    r=execute(ROOT/'references/rv64/upstream/qemu/build/qemu-riscv64',p,seed,30)
+  File "/home/agent/repo/references/rv64/qemu_compare.py", line 52, in execute
+    if p.poll() is not None: raise RuntimeError(p.communicate()[1].decode())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Magnetar zero RAM: Operation not permitted
+

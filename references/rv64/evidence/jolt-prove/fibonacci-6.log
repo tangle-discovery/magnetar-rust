@@ -1,0 +1,3 @@
+JOLT_TRACE rows=950 output=e688299b44339905
+JOLT_PROVED_VERIFIED bytes=63444 prove_seconds=0.804210591 verify_seconds=0.10590137
+{"elf":"/home/agent/repo/references/rv64/work/envelopes/fibonacci.elf","engine_commit":"8800b6ed9aff48f365efa15729f53261d6514f82","full_ram":false,"output_hex":"e688299b44339905","padded_trace_rows":1024,"preprocess_seconds":0.273078161,"proof_bytes":63444,"prove_seconds":0.804210591,"proved":true,"ram_start_address":65536,"ram_words":2048,"seed_hex":"116794a032c4c856e2454fa6d91946cf9e1adbf0e023a71144962f043ae0f855","total_seconds":1.278150321,"trace_rows":950,"trace_seconds":0.000591868,"verified":true,"verify_seconds":0.10590137,"wrong_input_rejected":true,"wrong_output_rejected":true}

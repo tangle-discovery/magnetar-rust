@@ -1,0 +1,21 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/fibonacci.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": false,
+  "output_hex": "6448de93d3379d22",
+  "padded_trace_rows": 1024,
+  "preprocess_seconds": 0.307630287,
+  "proof_bytes": 63444,
+  "prove_seconds": 1.00114105,
+  "proved": true,
+  "ram_start_address": 65536,
+  "ram_words": 2048,
+  "seed_hex": "33495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee",
+  "total_seconds": 1.5261722359999998,
+  "trace_rows": 960,
+  "trace_seconds": 0.000660928,
+  "verified": true,
+  "verify_seconds": 0.122993099,
+  "wrong_input_rejected": true,
+  "wrong_output_rejected": true
+}

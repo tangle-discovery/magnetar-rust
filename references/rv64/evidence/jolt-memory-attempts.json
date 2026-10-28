@@ -1,0 +1,210 @@
+{
+  "host_sha256": "6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+  "host_source_sha256": "5192cbf10ba074e251f0939751f69ff1338a46004f84424960ba7b22c3fbeb8f",
+  "rlimit_as_bytes": 12884901888,
+  "rows": [
+    {
+      "guest": "lz4-decode",
+      "guest_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "envelope_sha256": "8cd5ef79795d85961566cbab1b75627b7896905e09b6cb84b19bfdf25f981818",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/lz4-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-memory-attempts/lz4-decode",
+        "prove"
+      ],
+      "environment": {
+        "JOLT_FULL_RAM": "1",
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "returncode": -6,
+      "wall_seconds": 5.911884627999825,
+      "child_user_seconds": 3.178049,
+      "child_system_seconds": 3.405909,
+      "max_child_rss_kib_so_far": 4200028,
+      "log": "references/rv64/evidence/jolt-memory-attempts/lz4-decode.log",
+      "output_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "proved": false,
+      "verified": false,
+      "error": "JOLT_TRACE rows=1977 output=0000000000000000000000000000000000000000000000000000000000000000\nmemory allocation of 17179869184 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "execution_agrees": true
+    },
+    {
+      "guest": "sha256",
+      "guest_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "envelope_sha256": "021fd2cfcda530c2dee7aff658d3ea408fbcb3c8e45e969e4e585bfb6beab9c9",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/sha256.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-memory-attempts/sha256",
+        "prove"
+      ],
+      "environment": {
+        "JOLT_FULL_RAM": "1",
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "returncode": -6,
+      "wall_seconds": 6.1939833630003704,
+      "child_user_seconds": 5.329867,
+      "child_system_seconds": 3.4589140000000005,
+      "max_child_rss_kib_so_far": 4200868,
+      "log": "references/rv64/evidence/jolt-memory-attempts/sha256.log",
+      "output_hex": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "proved": false,
+      "verified": false,
+      "error": "JOLT_TRACE rows=4954 output=66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925\nmemory allocation of 17179869184 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "execution_agrees": true
+    },
+    {
+      "guest": "keccak-f1600",
+      "guest_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "envelope_sha256": "9f6f7e124d438d2f98d4d7dbbc3e45a5381a2e63f0ffe17c45894c8066fb580c",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-memory-attempts/keccak-f1600",
+        "prove"
+      ],
+      "environment": {
+        "JOLT_FULL_RAM": "1",
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "returncode": -6,
+      "wall_seconds": 7.042600734001098,
+      "child_user_seconds": 8.420306000000002,
+      "child_system_seconds": 3.415935,
+      "max_child_rss_kib_so_far": 4202712,
+      "log": "references/rv64/evidence/jolt-memory-attempts/keccak-f1600.log",
+      "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "proved": false,
+      "verified": false,
+      "error": "JOLT_TRACE rows=11755 output=e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\nmemory allocation of 17179869184 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "execution_agrees": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "guest_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "envelope_sha256": "f2575bafad44e48a8cf71f0eefa56a1c4bc8d80279a9d6aa252086b8ad3e2c6c",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-memory-attempts/sha256-merkle-path",
+        "prove"
+      ],
+      "environment": {
+        "JOLT_FULL_RAM": "1",
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "returncode": -6,
+      "wall_seconds": 9.04627615299978,
+      "child_user_seconds": 15.718757,
+      "child_system_seconds": 3.4273799999999994,
+      "max_child_rss_kib_so_far": 4204868,
+      "log": "references/rv64/evidence/jolt-memory-attempts/sha256-merkle-path.log",
+      "output_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "proved": false,
+      "verified": false,
+      "error": "JOLT_TRACE rows=40245 output=76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\nmemory allocation of 17179869184 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "execution_agrees": true
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "envelope_sha256": "8b9fef53e747e988e1837b118e8cc68ede459921cc71241ba80b871e0e93c825",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/erc20-transfer-from.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-memory-attempts/erc20-transfer-from",
+        "prove"
+      ],
+      "environment": {
+        "JOLT_FULL_RAM": "1",
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "returncode": -6,
+      "wall_seconds": 5.787818376998985,
+      "child_user_seconds": 4.133116999999999,
+      "child_system_seconds": 3.3807959999999984,
+      "max_child_rss_kib_so_far": 4204868,
+      "log": "references/rv64/evidence/jolt-memory-attempts/erc20-transfer-from.log",
+      "output_hex": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "proved": false,
+      "verified": false,
+      "error": "JOLT_TRACE rows=2461 output=0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmemory allocation of 17179869184 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "execution_agrees": true
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "envelope_sha256": "eaf0545c103c83a0373f08173899ba6222a979859dcfbefc10ad3b956cc76fe7",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/erc20-mixed-block.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-memory-attempts/erc20-mixed-block",
+        "prove"
+      ],
+      "environment": {
+        "JOLT_FULL_RAM": "1",
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "returncode": -6,
+      "wall_seconds": 5.790436237999529,
+      "child_user_seconds": 4.179948000000003,
+      "child_system_seconds": 3.359817000000003,
+      "max_child_rss_kib_so_far": 4204868,
+      "log": "references/rv64/evidence/jolt-memory-attempts/erc20-mixed-block.log",
+      "output_hex": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "proved": false,
+      "verified": false,
+      "error": "JOLT_TRACE rows=3605 output=ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmemory allocation of 17179869184 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "execution_agrees": true
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "envelope_sha256": "86840e9c4a40efdfccf509dc35b6bfac2b97214d54e6e85b073054b034f31518",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/evm-erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-memory-attempts/evm-erc20-transfer",
+        "prove"
+      ],
+      "environment": {
+        "JOLT_FULL_RAM": "1",
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "returncode": -6,
+      "wall_seconds": 5.989966336999714,
+      "child_user_seconds": 4.685004999999997,
+      "child_system_seconds": 3.353855999999997,
+      "max_child_rss_kib_so_far": 4204868,
+      "log": "references/rv64/evidence/jolt-memory-attempts/evm-erc20-transfer.log",
+      "output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "proved": false,
+      "verified": false,
+      "error": "JOLT_TRACE rows=5140 output=010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmemory allocation of 17179869184 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "execution_agrees": true
+    }
+  ]
+}

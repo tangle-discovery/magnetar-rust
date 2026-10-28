@@ -1,0 +1,5 @@
+JOLT_TRACE rows=309 output=2a00000000000000
+
+thread 'main' (19534) panicked at crates/jolt-prover/examples/magnetar_reference.rs:38:262:
+actual Jolt Dory proof: Sumcheck(RoundCheckFailed { round: 0, expected: 1988264137447802678493768457561187790232753263898605119191932533131587475112, actual: 644441721136893895994429723569138709664666668416009965011864476686303112461 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

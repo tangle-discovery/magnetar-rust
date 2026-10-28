@@ -1,0 +1,572 @@
+[
+  {
+    "source": "guests/fibonacci.elf",
+    "source_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "envelope": "references/rv64/work/envelopes/fibonacci.elf",
+    "envelope_sha256": "fc89e244875d7269df825fbcff9836fd8445a04b4024215616ed685962098dfd",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 69632,
+    "state_address": 73728,
+    "bridge_sha256": "a77eb5f5a608326b1ad7656dc99266ccd0fb72086c6a5cf8c23631c6e7159abc",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=73728",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-fibonacci.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-fibonacci.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-fibonacci.elf",
+        "/home/agent/repo/references/rv64/work/bridge-fibonacci.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-fibonacci.elf",
+        "/home/agent/repo/references/rv64/work/bridge-fibonacci.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/hot-cell-increment.elf",
+    "source_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+    "envelope": "references/rv64/work/envelopes/hot-cell-increment.elf",
+    "envelope_sha256": "d7610c3d99bbcfa6d82b57d8aa108ca36733876596b1432434d91b6e008842fb",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 69632,
+    "state_address": 73728,
+    "bridge_sha256": "a77eb5f5a608326b1ad7656dc99266ccd0fb72086c6a5cf8c23631c6e7159abc",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=73728",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-hot-cell-increment.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-hot-cell-increment.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-hot-cell-increment.elf",
+        "/home/agent/repo/references/rv64/work/bridge-hot-cell-increment.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-hot-cell-increment.elf",
+        "/home/agent/repo/references/rv64/work/bridge-hot-cell-increment.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/stream-copy.elf",
+    "source_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+    "envelope": "references/rv64/work/envelopes/stream-copy.elf",
+    "envelope_sha256": "bf2644fc6c7d6a5b517780c28d8f7355241a5cda7303ff94ca1c6101000e7ebd",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 135168,
+    "state_address": 139264,
+    "bridge_sha256": "6c712b4a50a18c747b60bab88a6769fbf5023f9b5746caad93c8fa599454fb38",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=139264",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-stream-copy.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-stream-copy.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-stream-copy.elf",
+        "/home/agent/repo/references/rv64/work/bridge-stream-copy.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-stream-copy.elf",
+        "/home/agent/repo/references/rv64/work/bridge-stream-copy.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/pointer-chase.elf",
+    "source_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+    "envelope": "references/rv64/work/envelopes/pointer-chase.elf",
+    "envelope_sha256": "1cbd60cec3e48d5043413cbc31c8d1948829c434a5c521ded077f7c5dc99c465",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 135168,
+    "state_address": 139264,
+    "bridge_sha256": "6c712b4a50a18c747b60bab88a6769fbf5023f9b5746caad93c8fa599454fb38",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=139264",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-pointer-chase.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-pointer-chase.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-pointer-chase.elf",
+        "/home/agent/repo/references/rv64/work/bridge-pointer-chase.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-pointer-chase.elf",
+        "/home/agent/repo/references/rv64/work/bridge-pointer-chase.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/binary-search.elf",
+    "source_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+    "envelope": "references/rv64/work/envelopes/binary-search.elf",
+    "envelope_sha256": "db2cec953136843d770bd754d7e11ce76793fdce587b6f833996d906defba327",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 135168,
+    "state_address": 139264,
+    "bridge_sha256": "6c712b4a50a18c747b60bab88a6769fbf5023f9b5746caad93c8fa599454fb38",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=139264",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-binary-search.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-binary-search.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-binary-search.elf",
+        "/home/agent/repo/references/rv64/work/bridge-binary-search.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-binary-search.elf",
+        "/home/agent/repo/references/rv64/work/bridge-binary-search.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/radix-sort-u64.elf",
+    "source_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+    "envelope": "references/rv64/work/envelopes/radix-sort-u64.elf",
+    "envelope_sha256": "0c6cfd218f0bfe0cdfdc017a54bc910dfa40be7c44da661d09981662e84956f6",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 69632,
+    "state_address": 73728,
+    "bridge_sha256": "a77eb5f5a608326b1ad7656dc99266ccd0fb72086c6a5cf8c23631c6e7159abc",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=73728",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-radix-sort-u64.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-radix-sort-u64.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-radix-sort-u64.elf",
+        "/home/agent/repo/references/rv64/work/bridge-radix-sort-u64.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-radix-sort-u64.elf",
+        "/home/agent/repo/references/rv64/work/bridge-radix-sort-u64.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/lz4-decode.elf",
+    "source_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+    "envelope": "references/rv64/work/envelopes/lz4-decode.elf",
+    "envelope_sha256": "8cd5ef79795d85961566cbab1b75627b7896905e09b6cb84b19bfdf25f981818",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 135168,
+    "state_address": 139264,
+    "bridge_sha256": "6c712b4a50a18c747b60bab88a6769fbf5023f9b5746caad93c8fa599454fb38",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=139264",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-lz4-decode.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-lz4-decode.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-lz4-decode.elf",
+        "/home/agent/repo/references/rv64/work/bridge-lz4-decode.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-lz4-decode.elf",
+        "/home/agent/repo/references/rv64/work/bridge-lz4-decode.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/varint-decode.elf",
+    "source_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+    "envelope": "references/rv64/work/envelopes/varint-decode.elf",
+    "envelope_sha256": "1b72c5819eb97e0053c495c56b5b5d6f667a2eff65b78eb7ea8aa65a4618d7af",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 135168,
+    "state_address": 139264,
+    "bridge_sha256": "6c712b4a50a18c747b60bab88a6769fbf5023f9b5746caad93c8fa599454fb38",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=139264",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-varint-decode.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-varint-decode.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-varint-decode.elf",
+        "/home/agent/repo/references/rv64/work/bridge-varint-decode.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-varint-decode.elf",
+        "/home/agent/repo/references/rv64/work/bridge-varint-decode.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/sha256.elf",
+    "source_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+    "envelope": "references/rv64/work/envelopes/sha256.elf",
+    "envelope_sha256": "021fd2cfcda530c2dee7aff658d3ea408fbcb3c8e45e969e4e585bfb6beab9c9",
+    "original_payload_offset": 20976,
+    "original_guest_entry": 65536,
+    "envelope_entry": 81920,
+    "state_address": 86016,
+    "bridge_sha256": "822d309442a3cc54b31dd40adfbd8e2121b094375ec59f58bbcf03ea6768d4e4",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=86016",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-sha256.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-sha256.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-sha256.elf",
+        "/home/agent/repo/references/rv64/work/bridge-sha256.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-sha256.elf",
+        "/home/agent/repo/references/rv64/work/bridge-sha256.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/keccak-f1600.elf",
+    "source_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+    "envelope": "references/rv64/work/envelopes/keccak-f1600.elf",
+    "envelope_sha256": "9f6f7e124d438d2f98d4d7dbbc3e45a5381a2e63f0ffe17c45894c8066fb580c",
+    "original_payload_offset": 33264,
+    "original_guest_entry": 65536,
+    "envelope_entry": 94208,
+    "state_address": 98304,
+    "bridge_sha256": "a53fd7a3808ff6847fc0b1468822a42b1cd27903f94b213e3f8919d3ec496d22",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=98304",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-keccak-f1600.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-keccak-f1600.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-keccak-f1600.elf",
+        "/home/agent/repo/references/rv64/work/bridge-keccak-f1600.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-keccak-f1600.elf",
+        "/home/agent/repo/references/rv64/work/bridge-keccak-f1600.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/sha256-merkle-path.elf",
+    "source_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+    "envelope": "references/rv64/work/envelopes/sha256-merkle-path.elf",
+    "envelope_sha256": "f2575bafad44e48a8cf71f0eefa56a1c4bc8d80279a9d6aa252086b8ad3e2c6c",
+    "original_payload_offset": 25072,
+    "original_guest_entry": 65536,
+    "envelope_entry": 86016,
+    "state_address": 90112,
+    "bridge_sha256": "c1cb1452b61e48532680b3ff5b959473eef253d26e629883602ef4f02601648d",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=90112",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-sha256-merkle-path.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-sha256-merkle-path.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-sha256-merkle-path.elf",
+        "/home/agent/repo/references/rv64/work/bridge-sha256-merkle-path.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-sha256-merkle-path.elf",
+        "/home/agent/repo/references/rv64/work/bridge-sha256-merkle-path.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/erc20-transfer.elf",
+    "source_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+    "envelope": "references/rv64/work/envelopes/erc20-transfer.elf",
+    "envelope_sha256": "1362d8cc300fda7442b5dc568e000c4a4e3b7a636d1e5b4bf266bdeb0224fe48",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 69632,
+    "state_address": 73728,
+    "bridge_sha256": "a77eb5f5a608326b1ad7656dc99266ccd0fb72086c6a5cf8c23631c6e7159abc",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=73728",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer.elf",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer.elf",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/erc20-transfer-from.elf",
+    "source_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+    "envelope": "references/rv64/work/envelopes/erc20-transfer-from.elf",
+    "envelope_sha256": "8b9fef53e747e988e1837b118e8cc68ede459921cc71241ba80b871e0e93c825",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 69632,
+    "state_address": 73728,
+    "bridge_sha256": "a77eb5f5a608326b1ad7656dc99266ccd0fb72086c6a5cf8c23631c6e7159abc",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=73728",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer-from.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer-from.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer-from.elf",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer-from.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer-from.elf",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-transfer-from.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/erc20-mixed-block.elf",
+    "source_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+    "envelope": "references/rv64/work/envelopes/erc20-mixed-block.elf",
+    "envelope_sha256": "eaf0545c103c83a0373f08173899ba6222a979859dcfbefc10ad3b956cc76fe7",
+    "original_payload_offset": 8688,
+    "original_guest_entry": 65536,
+    "envelope_entry": 135168,
+    "state_address": 139264,
+    "bridge_sha256": "6c712b4a50a18c747b60bab88a6769fbf5023f9b5746caad93c8fa599454fb38",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=139264",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-mixed-block.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-mixed-block.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-mixed-block.elf",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-mixed-block.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-mixed-block.elf",
+        "/home/agent/repo/references/rv64/work/bridge-erc20-mixed-block.bin"
+      ]
+    ]
+  },
+  {
+    "source": "guests/evm-erc20-transfer.elf",
+    "source_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+    "envelope": "references/rv64/work/envelopes/evm-erc20-transfer.elf",
+    "envelope_sha256": "86840e9c4a40efdfccf509dc35b6bfac2b97214d54e6e85b073054b034f31518",
+    "original_payload_offset": 16880,
+    "original_guest_entry": 65536,
+    "envelope_entry": 135168,
+    "state_address": 139264,
+    "bridge_sha256": "6c712b4a50a18c747b60bab88a6769fbf5023f9b5746caad93c8fa599454fb38",
+    "bridge_build_argv": [
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+        "-march=rv64i_zicsr",
+        "--defsym",
+        "MAGNETAR_STATE=139264",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-evm-erc20-transfer.o",
+        "/home/agent/repo/references/rv64/jolt_bridge.S"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+        "-T",
+        "/home/agent/repo/references/rv64/work/bridge-evm-erc20-transfer.ld",
+        "-o",
+        "/home/agent/repo/references/rv64/work/bridge-evm-erc20-transfer.elf",
+        "/home/agent/repo/references/rv64/work/bridge-evm-erc20-transfer.o"
+      ],
+      [
+        "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/home/agent/repo/references/rv64/work/bridge-evm-erc20-transfer.elf",
+        "/home/agent/repo/references/rv64/work/bridge-evm-erc20-transfer.bin"
+      ]
+    ]
+  }
+]

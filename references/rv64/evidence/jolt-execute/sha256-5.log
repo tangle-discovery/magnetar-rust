@@ -1,0 +1,2 @@
+JOLT_TRACE rows=4954 output=7b72fbbcff0812b61331a4e9dbb1128033b688134ca76c867ebe4c6817041fb5
+{"elf":"/home/agent/repo/references/rv64/work/envelopes/sha256.elf","engine_commit":"8800b6ed9aff48f365efa15729f53261d6514f82","full_ram":true,"output_hex":"7b72fbbcff0812b61331a4e9dbb1128033b688134ca76c867ebe4c6817041fb5","proved":false,"ram_start_address":65536,"seed_hex":"ffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff7f","total_seconds":4.738106095,"trace_rows":4954,"trace_seconds":4.730649734,"verified":false}

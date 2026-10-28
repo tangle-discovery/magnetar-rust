@@ -1,0 +1,13 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/sha256-merkle-path.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": true,
+  "output_hex": "97971bd15c99a282a6415f7dd6088520ce2e131c9a1593175217298cae0c228e",
+  "proved": false,
+  "ram_start_address": 65536,
+  "seed_hex": "33495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee",
+  "total_seconds": 4.810066669,
+  "trace_rows": 40247,
+  "trace_seconds": 4.80560309,
+  "verified": false
+}

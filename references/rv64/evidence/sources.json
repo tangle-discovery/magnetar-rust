@@ -1,0 +1,199 @@
+{
+  "debian_packages": [
+    {
+      "package": "binutils-riscv64-linux-gnu",
+      "version": "2.44-3",
+      "file": "binutils-riscv64-linux-gnu_2.44-3_amd64.deb",
+      "sha256": "a7e5304f538357983164454ae2ccc7b9bfb8023f54ec6be4e682c6d8067f76ab",
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-riscv64-linux-gnu_2.44-3_amd64.deb"
+    },
+    {
+      "package": "libffi-dev",
+      "version": "3.4.8-2",
+      "file": "libffi-dev_3.4.8-2_amd64.deb",
+      "sha256": "76b2b80193a656733e1408ebec5371334be5fd48eb5f50ab99d6baf6081d0f1b",
+      "url": "https://deb.debian.org/debian/pool/main/libf/libffi/libffi-dev_3.4.8-2_amd64.deb"
+    },
+    {
+      "package": "libffi8",
+      "version": "3.4.8-2",
+      "file": "libffi8_3.4.8-2_amd64.deb",
+      "sha256": "0ebdc340de33333639c3c63874cd4b15ac2e83dfa1ef3053b7eefaf4919f4f68",
+      "url": "https://deb.debian.org/debian/pool/main/libf/libffi/libffi8_3.4.8-2_amd64.deb"
+    },
+    {
+      "package": "libgio-2.0-dev",
+      "version": "2.84.4-3~deb13u5",
+      "file": "libgio-2.0-dev_2.84.4-3~deb13u5_amd64.deb",
+      "sha256": "a9bbd748ddd40a08b336e8d6b1755e698957ac640d081ddc4c330b716c6b89c3",
+      "url": "https://deb.debian.org/debian/pool/main/g/glib2.0/libgio-2.0-dev_2.84.4-3~deb13u5_amd64.deb"
+    },
+    {
+      "package": "libglib2.0-0t64",
+      "version": "2.84.4-3~deb13u5",
+      "file": "libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb",
+      "sha256": "e2baf92c57d1db1753e5781a61450d9a01e7833c7bd2dfe87776a6811c11ecc2",
+      "url": "https://deb.debian.org/debian/pool/main/g/glib2.0/libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb"
+    },
+    {
+      "package": "libglib2.0-dev-bin",
+      "version": "2.84.4-3~deb13u5",
+      "file": "libglib2.0-dev-bin_2.84.4-3~deb13u5_amd64.deb",
+      "sha256": "d35ef75a4b04ea10081d484e025b0a4fecd0232ffc0e76403bcd249b3b47e643",
+      "url": "https://deb.debian.org/debian/pool/main/g/glib2.0/libglib2.0-dev-bin_2.84.4-3~deb13u5_amd64.deb"
+    },
+    {
+      "package": "libglib2.0-dev",
+      "version": "2.84.4-3~deb13u5",
+      "file": "libglib2.0-dev_2.84.4-3~deb13u5_amd64.deb",
+      "sha256": "ad98b1a769da55a8007ea9953306b0deb6092205d4fac8d915e2bd83d4ecc8a5",
+      "url": "https://deb.debian.org/debian/pool/main/g/glib2.0/libglib2.0-dev_2.84.4-3~deb13u5_amd64.deb"
+    },
+    {
+      "package": "libpcre2-8-0",
+      "version": "10.46-1~deb13u3",
+      "file": "libpcre2-8-0_10.46-1~deb13u3_amd64.deb",
+      "sha256": "e226f661d918f04daf38cdbc4806b7ed7d6ef95c7eb0ade692fc350e31970040",
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-8-0_10.46-1~deb13u3_amd64.deb"
+    },
+    {
+      "package": "libpcre2-dev",
+      "version": "10.46-1~deb13u3",
+      "file": "libpcre2-dev_10.46-1~deb13u3_amd64.deb",
+      "sha256": "6740621a0062e4b4cdeaa12a51f03ed0a3de0a04b949c8fa6a92c5f4c3c6b127",
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/p/pcre2/libpcre2-dev_10.46-1~deb13u3_amd64.deb"
+    },
+    {
+      "package": "libsysprof-capture-4-dev",
+      "version": "48.0-2",
+      "file": "libsysprof-capture-4-dev_48.0-2_amd64.deb",
+      "sha256": "3cb76e124187700f5977a0acb914b3f82b2bd28105fce6f1cf2a34497b234af2",
+      "url": "https://deb.debian.org/debian/pool/main/s/sysprof/libsysprof-capture-4-dev_48.0-2_amd64.deb"
+    },
+    {
+      "package": "ninja-build",
+      "version": "1.12.1-1",
+      "file": "ninja-build_1.12.1-1_amd64.deb",
+      "sha256": "bc172ce9270bd6fcd6d5335a83ff9d3c7ba0d13ec624cfdfa1b5aa06901dc453",
+      "url": "https://deb.debian.org/debian/pool/main/n/ninja-build/ninja-build_1.12.1-1_amd64.deb"
+    },
+    {
+      "package": "zlib1g-dev",
+      "version": "1:1.3.dfsg+really1.3.1-1+b1",
+      "file": "zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1+b1_amd64.deb",
+      "sha256": "76ed5c858e1aef38b7be93acce5910e457e77bd6271471b9d05fb42e78826224",
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g-dev_1.3.dfsg+really1.3.1-1+b1_amd64.deb"
+    },
+    {
+      "package": "zlib1g",
+      "version": "1:1.3.dfsg+really1.3.1-1+b1",
+      "file": "zlib1g_1%3a1.3.dfsg+really1.3.1-1+b1_amd64.deb",
+      "sha256": "015be740d6236ad114582dea500c1d907f29e16d6db00566ca32fb68d71ac90d",
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+b1_amd64.deb"
+    }
+  ],
+  "source_files": [
+    {
+      "repository": "https://github.com/qemu/qemu",
+      "commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "path": "linux-user/elfload.c",
+      "upstream_sha256": "d1d3a6344cdb84a5129ded9ab8ec348a045a871307f664947411a2f0f03da11d",
+      "working_sha256": "7a4da8779143fe8c65ea0201fdd2b0e54a048fece99fca0422849b117c494a02"
+    },
+    {
+      "repository": "https://github.com/qemu/qemu",
+      "commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "path": "target/riscv/translate.c",
+      "upstream_sha256": "1141aa501c5ee724562db48077780b07276bb8afc533d67aa659588fafe34287",
+      "working_sha256": "1141aa501c5ee724562db48077780b07276bb8afc533d67aa659588fafe34287"
+    },
+    {
+      "repository": "https://github.com/qemu/qemu",
+      "commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "path": "target/riscv/insn_trans/trans_rvi.c.inc",
+      "upstream_sha256": "4de3cad1837464f524ac34efd191e0c889a02a053b2f4bcb1606146124b1a769",
+      "working_sha256": "4de3cad1837464f524ac34efd191e0c889a02a053b2f4bcb1606146124b1a769"
+    },
+    {
+      "repository": "https://github.com/qemu/qemu",
+      "commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "path": "target/riscv/gdbstub.c",
+      "upstream_sha256": "71574cd88c39ec2db43dbaf938994eafb7aaca40fef25c83f26db690fc01197b",
+      "working_sha256": "71574cd88c39ec2db43dbaf938994eafb7aaca40fef25c83f26db690fc01197b"
+    },
+    {
+      "repository": "https://github.com/qemu/qemu",
+      "commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "path": "gdbstub/gdbstub.c",
+      "upstream_sha256": "1e38995194d62fcc9e2add943b54daff7cfb1dd658305c15da24cfc84d118dc1",
+      "working_sha256": "1e38995194d62fcc9e2add943b54daff7cfb1dd658305c15da24cfc84d118dc1"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "common/src/constants.rs",
+      "upstream_sha256": "fae0bdef409e577519d0fabf8dae78ce3a54e29b3b602d8bdb1e1df07f7e9864",
+      "working_sha256": "28cff5f0761793be972af04c08c9cdcad5cbf6b24b8a7a5b916105a50488c0c0"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "tracer/src/emulator/mod.rs",
+      "upstream_sha256": "bec9d9dce37bcdc0c1657a8d0062d9854394e3c0a82a2460f7ce70953c69abed",
+      "working_sha256": "bec9d9dce37bcdc0c1657a8d0062d9854394e3c0a82a2460f7ce70953c69abed"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "tracer/src/instruction/ecall.rs",
+      "upstream_sha256": "2b821fc4c77bb11e3a916bac1359e1f4bffd37d821acb76e1d20c7dd33384235",
+      "working_sha256": "2b821fc4c77bb11e3a916bac1359e1f4bffd37d821acb76e1d20c7dd33384235"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "crates/jolt-program/src/image/elf.rs",
+      "upstream_sha256": "4cbf03fc5af19a0b869ab8e25e01e61be02a893ad96d1aafefa57080ded425e7",
+      "working_sha256": "4cbf03fc5af19a0b869ab8e25e01e61be02a893ad96d1aafefa57080ded425e7"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "crates/jolt-program/src/expand/control_flow/ecall.rs",
+      "upstream_sha256": "49562b5fa7ab07185da6c890efddaf4f44f61f04078f1e746ec2d136b7e260d2",
+      "working_sha256": "49562b5fa7ab07185da6c890efddaf4f44f61f04078f1e746ec2d136b7e260d2"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "crates/jolt-prover/tests/e2e_matrix.rs",
+      "upstream_sha256": "d703cc36389bbc1aa4428a6f4a5b9d18aeba48b4e17ceb51724475b861111eb8",
+      "working_sha256": "d703cc36389bbc1aa4428a6f4a5b9d18aeba48b4e17ceb51724475b861111eb8"
+    }
+  ],
+  "jolt_cargo_lock_sha256": "c36dd12fedcb089f93a96e9d92c4eefc68c158eb6b01b73dc115115f52ad7a8e",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "hardware": {
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpuset": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "executables": {
+    "target/release/magnetar-exec": "dcceb6d768c5272b59b1671bd05d3bdbc0e78627fa25c5507bcce776b9b327c6",
+    "references/rv64/upstream/qemu/build/qemu-riscv64": "0a74bd932af05b137f0138ac2a62e61b747d2e0eb53168c027d66bfaa9893ae4",
+    "references/rv64/upstream/jolt-current/target/release/examples/magnetar_reference": "d2daf787203c4e673d2b98586c9283002552bde094089b8620aad860b1f32d64"
+  }
+}

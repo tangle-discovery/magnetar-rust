@@ -1,0 +1,20 @@
+{
+  "elf": "references/rv64/work/jolt-pristine-control.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "output_hex": "2a00000000000000",
+  "padded_trace_rows": 512,
+  "preprocess_seconds": 0.276299362,
+  "proof_bytes": 61452,
+  "prove_seconds": 0.592381588,
+  "proved": true,
+  "ram_start_address": 2147483648,
+  "ram_words": 256,
+  "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "total_seconds": 1.069074871,
+  "trace_rows": 309,
+  "trace_seconds": 0.001050647,
+  "verified": true,
+  "verify_seconds": 0.109303662,
+  "wrong_input_rejected": true,
+  "wrong_output_rejected": true
+}

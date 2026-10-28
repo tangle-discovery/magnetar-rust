@@ -1,0 +1,21 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/hot-cell-increment.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": false,
+  "output_hex": "1000000000000080",
+  "padded_trace_rows": 1024,
+  "preprocess_seconds": 0.317149754,
+  "proof_bytes": 63444,
+  "prove_seconds": 0.749824686,
+  "proved": true,
+  "ram_start_address": 65536,
+  "ram_words": 2048,
+  "seed_hex": "0000000000000080000000000000008000000000000000800000000000000080",
+  "total_seconds": 1.266846082,
+  "trace_rows": 784,
+  "trace_seconds": 0.000586028,
+  "verified": true,
+  "verify_seconds": 0.107949495,
+  "wrong_input_rejected": true,
+  "wrong_output_rejected": true
+}

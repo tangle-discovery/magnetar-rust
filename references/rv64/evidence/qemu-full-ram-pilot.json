@@ -1,0 +1,540 @@
+{
+  "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+  "qemu_sha256": "f3d94ea245d4893544db29b808d962f37e6a496d78b9f7bea8347afdbd42fa5a",
+  "adapter_sha256": "0557ef54362398f55adbb862cfeb78eacbe2d9f8d925faec95fc0f984c838f6f",
+  "loader_patch_sha256": "7cbd49b7db1d191a009319106b084bef3dbc838a6ac0d1e9e759982a90a1b370",
+  "magnetar_commit": "9388011ba2e5b035e3190ef9b23bbfa43480714b",
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "0000000000000000",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 0,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-B",
+        "0x1000000000",
+        "-g",
+        "57897",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.060608136000155355,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "magnetar_output_hex": "0000000000000000",
+      "magnetar_cycles": 108,
+      "agree": true
+    },
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "c0f572e1feffffff",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 18446744068902024640,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-B",
+        "0x1000000000",
+        "-g",
+        "37963",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.04462868700102263,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "magnetar_output_hex": "c0f572e1feffffff",
+      "magnetar_cycles": 263,
+      "agree": true
+    },
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "c04d91d4175b9ee1",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 16257531862762737088,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-B",
+        "0x1000000000",
+        "-g",
+        "55665",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.043455839999296586,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "magnetar_output_hex": "c04d91d4175b9ee1",
+      "magnetar_cycles": 108,
+      "agree": true
+    },
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "b83cd533525b646d",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 7882525656420269240,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-B",
+        "0x1000000000",
+        "-g",
+        "56547",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.05951534999985597,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "magnetar_output_hex": "b83cd533525b646d",
+      "magnetar_cycles": 263,
+      "agree": true
+    },
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "0000000000000080000000000000008000000000000000800000000000000080",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "0000000000000080",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 9223372036854775808,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-B",
+        "0x1000000000",
+        "-g",
+        "34009",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.05881082099949708,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "0000000000000080000000000000008000000000000000800000000000000080",
+        "1048576"
+      ],
+      "magnetar_output_hex": "0000000000000080",
+      "magnetar_cycles": 108,
+      "agree": true
+    },
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "ffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff7f",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "c0f572e1feffffff",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 18446744068902024640,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-B",
+        "0x1000000000",
+        "-g",
+        "58225",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.032701177000490134,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "ffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff7f",
+        "1048576"
+      ],
+      "magnetar_output_hex": "c0f572e1feffffff",
+      "magnetar_cycles": 263,
+      "agree": true
+    },
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "116794a032c4c856e2454fa6d91946cf9e1adbf0e023a71144962f043ae0f855",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "e688299b44339905",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 403410011380353254,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-B",
+        "0x1000000000",
+        "-g",
+        "56335",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.04500946499865677,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "116794a032c4c856e2454fa6d91946cf9e1adbf0e023a71144962f043ae0f855",
+        "1048576"
+      ],
+      "magnetar_output_hex": "e688299b44339905",
+      "magnetar_cycles": 193,
+      "agree": true
+    },
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "33495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "6448de93d3379d22",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 2494211150491568228,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-B",
+        "0x1000000000",
+        "-g",
+        "46083",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.03427910299978976,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "33495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee",
+        "1048576"
+      ],
+      "magnetar_output_hex": "6448de93d3379d22",
+      "magnetar_cycles": 203,
+      "agree": true
+    }
+  ],
+  "wall_seconds": 0.4198516070009646,
+  "cost": {
+    "wall_seconds": 0.420530156001405,
+    "child_user_seconds": 0.024353999999999997,
+    "child_system_seconds": 0.056817,
+    "driver_user_seconds": 0.105462,
+    "driver_system_seconds": 0.23904699999999998,
+    "max_child_rss_kib": 37504,
+    "driver_max_rss_kib": 37504,
+    "scope": "full comparison including all QEMU and Magnetar CLI child processes; max_child_rss is largest child high-water, not a sum"
+  }
+}

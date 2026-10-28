@@ -1,0 +1,2 @@
+JOLT_TRACE rows=784 output=18090a0b0c0d0e0f
+{"elf":"/home/agent/repo/references/rv64/work/envelopes/hot-cell-increment.elf","engine_commit":"8800b6ed9aff48f365efa15729f53261d6514f82","full_ram":false,"output_hex":"18090a0b0c0d0e0f","proved":false,"ram_start_address":65536,"seed_hex":"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f","total_seconds":0.001546906,"trace_rows":784,"trace_seconds":0.001060428,"verified":false}

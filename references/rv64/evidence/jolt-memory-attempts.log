@@ -1,0 +1,8 @@
+lz4-decode exit=-6 execution_agrees=True memory_failure=True
+sha256 exit=-6 execution_agrees=True memory_failure=True
+keccak-f1600 exit=-6 execution_agrees=True memory_failure=True
+sha256-merkle-path exit=-6 execution_agrees=True memory_failure=True
+erc20-transfer-from exit=-6 execution_agrees=True memory_failure=True
+erc20-mixed-block exit=-6 execution_agrees=True memory_failure=True
+evm-erc20-transfer exit=-6 execution_agrees=True memory_failure=True
+JOLT_HIGH_STACK_PROOF_ATTEMPTS 7

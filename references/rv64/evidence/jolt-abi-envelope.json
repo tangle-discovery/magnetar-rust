@@ -1,0 +1,38 @@
+{
+  "source": "references/rv64/work/abi-probe-io.elf",
+  "source_sha256": "830324e64bb618ea6f11303df23f1c50df963b495a5238844d9b813c2dd3aa6c",
+  "envelope": "references/rv64/work/envelopes/abi-probe-io.elf",
+  "envelope_sha256": "840de133dfc1517f5d344060ae0f59761fb990a4292086f58e3f6a698002dd6c",
+  "original_payload_offset": 8688,
+  "original_guest_entry": 65536,
+  "envelope_entry": 69632,
+  "state_address": 73728,
+  "bridge_sha256": "a77eb5f5a608326b1ad7656dc99266ccd0fb72086c6a5cf8c23631c6e7159abc",
+  "bridge_build_argv": [
+    [
+      "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-as",
+      "-march=rv64i_zicsr",
+      "--defsym",
+      "MAGNETAR_STATE=73728",
+      "-o",
+      "/home/agent/repo/references/rv64/work/bridge-abi-probe-io.o",
+      "/home/agent/repo/references/rv64/jolt_bridge.S"
+    ],
+    [
+      "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-ld",
+      "-T",
+      "/home/agent/repo/references/rv64/work/bridge-abi-probe-io.ld",
+      "-o",
+      "/home/agent/repo/references/rv64/work/bridge-abi-probe-io.elf",
+      "/home/agent/repo/references/rv64/work/bridge-abi-probe-io.o"
+    ],
+    [
+      "/home/agent/repo/references/rv64/upstream/sysroot/usr/bin/riscv64-linux-gnu-objcopy",
+      "-O",
+      "binary",
+      "--only-section=.text",
+      "/home/agent/repo/references/rv64/work/bridge-abi-probe-io.elf",
+      "/home/agent/repo/references/rv64/work/bridge-abi-probe-io.bin"
+    ]
+  ]
+}

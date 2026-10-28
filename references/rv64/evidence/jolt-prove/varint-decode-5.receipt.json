@@ -1,0 +1,21 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/varint-decode.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": false,
+  "output_hex": "ffffffffffffff00ffffffffffffff00ffffffffffffff00ffffffffffffff00",
+  "padded_trace_rows": 2048,
+  "preprocess_seconds": 0.390505731,
+  "proof_bytes": 68164,
+  "prove_seconds": 1.000710309,
+  "proved": true,
+  "ram_start_address": 65536,
+  "ram_words": 16384,
+  "seed_hex": "ffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff7f",
+  "total_seconds": 1.6245719539999999,
+  "trace_rows": 2041,
+  "trace_seconds": 0.001467586,
+  "verified": true,
+  "verify_seconds": 0.116793695,
+  "wrong_input_rejected": true,
+  "wrong_output_rejected": true
+}

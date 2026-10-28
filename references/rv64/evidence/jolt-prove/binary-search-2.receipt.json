@@ -1,0 +1,21 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/binary-search.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": false,
+  "output_hex": "0300000000000000",
+  "padded_trace_rows": 1024,
+  "preprocess_seconds": 0.269198294,
+  "proof_bytes": 64122,
+  "prove_seconds": 0.75089339,
+  "proved": true,
+  "ram_start_address": 65536,
+  "ram_words": 16384,
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "total_seconds": 1.258374194,
+  "trace_rows": 814,
+  "trace_seconds": 0.000987437,
+  "verified": true,
+  "verify_seconds": 0.133712754,
+  "wrong_input_rejected": true,
+  "wrong_output_rejected": true
+}

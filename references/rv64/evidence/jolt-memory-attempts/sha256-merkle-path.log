@@ -1,0 +1,3 @@
+JOLT_TRACE rows=40245 output=76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338
+memory allocation of 17179869184 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

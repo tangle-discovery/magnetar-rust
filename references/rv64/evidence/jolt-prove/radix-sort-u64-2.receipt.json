@@ -1,0 +1,21 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/radix-sort-u64.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": false,
+  "output_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "padded_trace_rows": 2048,
+  "preprocess_seconds": 0.409100075,
+  "proof_bytes": 67486,
+  "prove_seconds": 0.956759382,
+  "proved": true,
+  "ram_start_address": 65536,
+  "ram_words": 2048,
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "total_seconds": 1.6184066129999999,
+  "trace_rows": 1214,
+  "trace_seconds": 0.000887637,
+  "verified": true,
+  "verify_seconds": 0.135209882,
+  "wrong_input_rejected": true,
+  "wrong_output_rejected": true
+}

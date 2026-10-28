@@ -1,0 +1,21 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/pointer-chase.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": false,
+  "output_hex": "0000000000000000",
+  "padded_trace_rows": 1024,
+  "preprocess_seconds": 0.301154035,
+  "proof_bytes": 64122,
+  "prove_seconds": 0.883116997,
+  "proved": true,
+  "ram_start_address": 65536,
+  "ram_words": 16384,
+  "seed_hex": "0000000000000080000000000000008000000000000000800000000000000080",
+  "total_seconds": 1.426181843,
+  "trace_rows": 896,
+  "trace_seconds": 0.000982648,
+  "verified": true,
+  "verify_seconds": 0.135091381,
+  "wrong_input_rejected": true,
+  "wrong_output_rejected": true
+}

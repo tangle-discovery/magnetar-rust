@@ -1,0 +1,5 @@
+JOLT_TRACE rows=865 output=0000000000000000
+
+thread 'main' (15753) panicked at crates/jolt-prover/examples/magnetar_reference.rs:38:178:
+actual Jolt Dory proof: Verifier(StageClaimSumcheckFailed { stage: "Stage4", reason: "prover final claim 16053588442704482718158397913323566326252140464631137335012140835444141511189 disagrees with the expected output fold 2207451112513264744802167706688732833124905644799405764989035035512645301630" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

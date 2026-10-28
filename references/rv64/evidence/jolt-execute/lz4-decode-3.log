@@ -1,0 +1,2 @@
+JOLT_TRACE rows=1977 output=1f1e1d1c1b1a19181f1e1d1c1b1a19181f1e1d1c17161514131211100f0e0d0c
+{"elf":"/home/agent/repo/references/rv64/work/envelopes/lz4-decode.elf","engine_commit":"8800b6ed9aff48f365efa15729f53261d6514f82","full_ram":true,"output_hex":"1f1e1d1c1b1a19181f1e1d1c1b1a19181f1e1d1c17161514131211100f0e0d0c","proved":false,"ram_start_address":65536,"seed_hex":"1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100","total_seconds":4.853775198,"trace_rows":1977,"trace_seconds":4.85321194,"verified":false}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/agent/repo/references/rv64/upstream/jolt-current/target/release/examples/magnetar_reference",
+    "/home/agent/repo/references/rv64/work/envelopes/lz4-decode.elf",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "/home/agent/repo/references/rv64/evidence/jolt-lz4-full-ram-proof",
+    "prove"
+  ],
+  "environment": {
+    "JOLT_FULL_RAM": "1",
+    "RAYON_NUM_THREADS": "4",
+    "JOLT_TRACER_CAPACITY_ROWS": "65536"
+  },
+  "rlimit_as_bytes": 12884901888,
+  "returncode": -6,
+  "wall_seconds": 5.735416515000907,
+  "child_user_seconds": 3.1695349999999998,
+  "child_system_seconds": 3.5377140000000002,
+  "peak_rss_kib": 4199992
+}

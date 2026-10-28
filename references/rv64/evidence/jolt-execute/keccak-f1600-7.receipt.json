@@ -1,0 +1,13 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/keccak-f1600.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": true,
+  "output_hex": "9cc6f6b1d3a690eacbc89ef24e93fe82219cf7bd57f0519f319ded5753fe7d65027c93fe271a3b4063c0364b94a27149398604f11acc191c5e262f843a29ba2ab9532871ab0e40a18f12ca16a58351922b3397452df2188d5147c966a5bcd7a257296ddfa9936c3d8c0ead72a0348e19a7abb3f8761d8f7350ba16097621118250bd444db7472522ef47e9af97354db293a06afa0f40093b8217f8255c95e15127e1e990036899d3811b3219a8b990504256674d34829c35bdc2ff8bd9ec4d078f7f7daf13036b55",
+  "proved": false,
+  "ram_start_address": 65536,
+  "seed_hex": "33495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee",
+  "total_seconds": 4.701631424,
+  "trace_rows": 11755,
+  "trace_seconds": 4.686835579,
+  "verified": false
+}
