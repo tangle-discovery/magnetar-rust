@@ -574,15 +574,11 @@ pub fn prove_c3_with_records(
         let mut shown = 0;
         for j in 0..(1usize << log_t) {
             for (name, off, val) in [
-                ("lamw", marith::visa::emit_bits::LAMW, shadow_wit.seq0[j] << 3),
-                ("sw", marith::visa::emit_bits::SW, shadow_wit.seq1[j]),
-                ("aw", marith::visa::emit_bits::AW, 0),
+                ("lamw", marith::visa::emit_bits::LAMW, (shadow_wit.seq0[j] as u64) << 3),
+                ("sw", marith::visa::emit_bits::SW, shadow_wit.seq1[j] as u64),
                 ("pw", marith::visa::emit_bits::PW, shadow_wit.pw[j]),
                 ("ow", marith::visa::emit_bits::OW, shadow_wit.ow[j]),
             ] {
-                if name == "aw" {
-                    continue;
-                }
                 for b in 0..64usize {
                     if off as usize + b >= 256 {
                         break;
