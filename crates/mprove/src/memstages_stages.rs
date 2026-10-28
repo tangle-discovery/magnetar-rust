@@ -3372,17 +3372,17 @@ fn owt_compval(write_addrs: &[usize], j: usize, c: usize) -> usize {
 fn owt_instance(
     n: usize,
     claim: K,
-    rho_j: &[K],
     slices: &[Vec<K>],
     tables: Option<(&[usize], &[u64])>,
 ) -> SumcheckInstance {
     let (a, d) = owt_dims();
     let _ = a;
+    // [the PLAIN-SUM form] the summand is Π_c eq3(σ_c, compval_c(j))·inc_j
+    // with NO eq(rho_j,·) factor: the j-rounds sum the increments PLAINLY
+    // (Σ_j eq27·inc = the window MLE at rho_k — an eq factor would turn
+    // the sum into a random-point MLE of the wrong column).
     let vars: Vec<usize> = (0..n).collect();
-    let mut factors: Vec<Factor> = vec![Factor::Eq {
-        tau: rho_j.to_vec(),
-        first_var: 0,
-    }];
+    let mut factors: Vec<Factor> = Vec::with_capacity(d + 1);
     for c in 0..d {
         let vals = match tables {
             Some((addrs, _)) => {
@@ -3394,7 +3394,7 @@ fn owt_instance(
             None => Vec::new(),
         };
         factors.push(Factor::Table(TableFactor {
-            id: c + 1,
+            id: c,
             vars: vars.clone(),
             vals,
         }));
@@ -3404,7 +3404,7 @@ fn owt_instance(
         None => Vec::new(),
     };
     factors.push(Factor::Table(TableFactor {
-        id: d + 1,
+        id: d,
         vars,
         vals: inc_vals,
     }));
@@ -3439,8 +3439,8 @@ pub fn owt_stage_prove(
     let slices = owt_slice_points(&rho_k);
     let v_star = owt_public_claim(out, &rho_k, h_star);
     tr.absorb_field(dom::TWIST, FK(v_star));
-    let rho_j: Vec<K> = (0..n).map(|_| challenge_fld(tr, dom::TWIST)).collect();
-    let inst = owt_instance(n, v_star, &rho_j, &slices, Some((write_addrs, incs)));
+    let rho_j: Vec<K> = Vec::new();
+    let inst = owt_instance(n, v_star, &slices, Some((write_addrs, incs)));
     if std::env::var("OWT_DEBUG").is_ok() {
         // direct round-0 sum: Σ_j eq(rho_j,j)·Π_c eq3(σ_c, compval)·inc
         let t = 1usize << n;
@@ -3473,7 +3473,7 @@ pub fn owt_stage_prove(
     let sc = sc_prove_bound(tr, dom::TWIST, &inst);
     // the IncW packed final decomposes into 64 bit claims (the fresh-claim
     // pattern): Σ 2^c·b_c == packed, bits absorbed then PCS-checked.
-    let packed = sc.claim(d + 1).expect("packed inc final");
+    let packed = sc.claim(d).expect("packed inc final");
     let bits: Vec<K> = (0..64)
         .map(|c| {
             let col: Vec<K> = (0..t).map(|j| ((incs[j] >> c) & 1) as u128).collect();
@@ -3490,7 +3490,7 @@ pub fn owt_stage_prove(
     }
     let mut claims = Vec::with_capacity(d + 64);
     for c in 0..d {
-        let val = sc.claim(c + 1).expect("comp final");
+        let val = sc.claim(c).expect("comp final");
         let mut pt = slices[c].clone();
         pt.extend(sc.rho.iter().copied());
         claims.push((crate::memwire::AUX_OH_RAMW + c as u32, pt, val));
@@ -3526,16 +3526,12 @@ pub fn owt_stage_verify(
     let slices = owt_slice_points(&rho_k);
     let v_star = owt_public_claim(out, &rho_k, proof.h_star as u64);
     tr.absorb_field(dom::TWIST, FK(v_star));
-    let rho_j: Vec<K> = (0..n).map(|_| challenge_fld(tr, dom::TWIST)).collect();
-    let inst = owt_instance(n, v_star, &rho_j, &slices, None);
+    let inst = owt_instance(n, v_star, &slices, None);
     let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;
     if rho != proof.sc.rho {
         return Err("owt: rho echo mismatch".into());
     }
-    if rho != rho_j {
-        return Err("owt: rho != rho_j".into());
-    }
-    let packed = proof.sc.claim(d + 1)?;
+    let packed = proof.sc.claim(d)?;
     let mut wacc: K = 0;
     for (c, &b) in proof.inc_bits.iter().enumerate() {
         wacc = add(wacc, mul(1u128 << c, b));
@@ -3546,7 +3542,7 @@ pub fn owt_stage_verify(
     }
     let mut claims = Vec::with_capacity(d + 64);
     for c in 0..d {
-        let val = proof.sc.claim(c + 1)?;
+        let val = proof.sc.claim(c)?;
         let mut pt = slices[c].clone();
         pt.extend(rho.iter().copied());
         claims.push((crate::memwire::AUX_OH_RAMW + c as u32, pt, val));
