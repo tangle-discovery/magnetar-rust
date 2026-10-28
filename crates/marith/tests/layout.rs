@@ -109,7 +109,7 @@ fn assert_layout_invariants(l: &Layout) {
     }
     assert_eq!(l.width(SegId::Pc), l.a_rom);
     assert_eq!(l.width(SegId::StoreCopy), 128);
-    assert_eq!(l.width(SegId::LowBits), 5);
+    assert_eq!(l.width(SegId::LowBits), 6); // [repr stage 2] w-1 in 3 bits
     assert_eq!(l.aux_width(AuxId::OhRs1), 6);
     assert_eq!(l.aux_width(AuxId::OhRamR), 30);
     assert_eq!(l.aux_width(AuxId::IncRam), 64);
