@@ -3494,3 +3494,214 @@ mod owt_tests {
         assert!(owt_stage_verify(&mut tv, &[], n as u32, &o0.proof).is_ok());
     }
 }
+
+/// Prove side: absorb cm_G + the statement · lift/batch · ring switch · ONE
+/// evaluation argument on P_G · ROM/RAM0 openings against the preprocess
+/// commitments. Discharges every Mosaic-bound ledger claim.
+pub fn mosaic_stage_prove(
+    tr: &mut Transcript,
+    ctx: &mut StageCtx,
+    public: &MosaicPublic,
+    tables: &MosaicProverTables,
+) -> (MosaicStageProof, [u8; 32]) {
+    let components = &ctx.g;
+    assert!(!components.is_empty(), "no components to batch");
+    let log_lens: Vec<usize> = components
+        .iter()
+        .map(|c| c.bits.len().trailing_zeros() as usize)
+        .collect();
+    let l = mosaic_log_len(&log_lens);
+    let layout = MosaicLayout::with_log_len(&log_lens, l).expect("mosaic layout");
+    let tables_ref: Vec<&[u8]> = components.iter().map(|c| c.bits.as_slice()).collect();
+    let g_bits = mosaic::build_g(&layout, &tables_ref);
+    let packed = pack_bits(&g_bits);
+    let g_params = toy_commit_params(packed.len());
+    let (cm_g, matrix) = commit(&packed, &g_params);
+
+    tr.absorb_bytes(dom::MOSAIC, &cm_g);
+    let claims: Vec<(usize, Vec<F256>, F256)> = components
+        .iter()
+        .enumerate()
+        .map(|(i, c)| {
+            (
+                i,
+                c.point.iter().map(|&x| F256::from_k(FK(x))).collect(),
+                F256::from_k(FK(c.value)),
+            )
+        })
+        .collect();
+    for (i, r, v) in &claims {
+        tr.absorb_u32(dom::MOSAIC, *i as u32);
+        for x in r {
+            tr.absorb_field256(dom::MOSAIC, *x);
+        }
+        tr.absorb_field256(dom::MOSAIC, *v);
+    }
+    let batch = mosaic::prove_batch(tr, &layout, &g_bits, &claims);
+    let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(tr, &g_bits, &batch.r_G, batch.v_G);
+    let mut prover = LigeritoProver::with_matrix(g_params, packed, matrix);
+    let eval_g = prover.open(tr, &r_eval, v_eval);
+
+    // ROM / RAM0 openings.
+    let rom_claims = ctx
+        .outstanding_for(Stage::Mosaic)
+        .into_iter()
+        .filter(|(p, _, _)| matches!(p, PolyId::Rom(_)))
+        .collect::<Vec<_>>();
+    let mut eval_rom = Vec::new();
+    for (_poly, point, value) in &rom_claims {
+        let pt = pad_point(point, public.rom_log_len);
+        absorb_flds(tr, dom::ROM, &pt);
+        absorb_fld(tr, dom::ROM, *value);
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        let mut p = LigeritoProver::new(public.rom_params.clone(), tables.rom.clone());
+        let pf = p.open(tr, &pt_k, F256::from_k(FK(*value)));
+        eval_rom.push((pt, *value, pf));
+    }
+    let ram0_claims = ctx
+        .outstanding_for(Stage::Mosaic)
+        .into_iter()
+        .filter(|(p, _, _)| matches!(p, PolyId::Ram0))
+        .collect::<Vec<_>>();
+    let mut eval_ram0 = Vec::new();
+    for (_, point, value) in &ram0_claims {
+        let pt = pad_point(point, public.ram0_log_len);
+        absorb_flds(tr, dom::RAM0, &pt);
+        absorb_fld(tr, dom::RAM0, *value);
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        let mut p = LigeritoProver::new(public.ram0_params.clone(), tables.ram0.clone());
+        let pf = p.open(tr, &pt_k, F256::from_k(FK(*value)));
+        eval_ram0.push((pt, *value, pf));
+    }
+
+    let comp_points: Vec<Vec<K>> = components.iter().map(|c| c.point.clone()).collect();
+    let comp_values: Vec<K> = components.iter().map(|c| c.value).collect();
+    let _ = components;
+    let proof = MosaicStageProof {
+        comp_points,
+        comp_values,
+        batch,
+        rs,
+        eval_g,
+        eval_rom,
+        eval_ram0,
+    };
+    (proof, cm_g)
+}
+
+pub fn mosaic_stage_verify(
+    tr: &mut Transcript,
+    proof: &MosaicStageProof,
+    cm_g: [u8; 32],
+    public: &MosaicPublic,
+    ctx: &mut StageCtx,
+) -> Result<(), String> {
+    // Statement vs ledger: exact ordered match of outstanding G claims.
+    let outstanding = ctx.outstanding_for(Stage::Mosaic);
+    let g_outstanding: Vec<&(PolyId, Vec<K>, K)> = outstanding
+        .iter()
+        .filter(|(p, _, _)| !matches!(p, PolyId::Rom(_) | PolyId::Ram0))
+        .collect();
+    if g_outstanding.len() != proof.comp_values.len() {
+        return Err("component statement count ≠ ledger".into());
+    }
+    for (i, (_, pt, v)) in g_outstanding.iter().enumerate() {
+        if *v != proof.comp_values[i] || *pt != proof.comp_points[i] {
+            return Err(format!("component {i} statement ≠ ledger"));
+        }
+    }
+    let log_lens: Vec<usize> = proof.comp_points.iter().map(|p| p.len()).collect();
+    let l = mosaic_log_len(&log_lens);
+    let layout = MosaicLayout::with_log_len(&log_lens, l).map_err(|e| e)?;
+    let claims: Vec<(usize, Vec<F256>, F256)> = proof
+        .comp_points
+        .iter()
+        .zip(proof.comp_values.iter())
+        .enumerate()
+        .map(|(i, (p, v))| {
+            (
+                i,
+                p.iter().map(|&x| F256::from_k(FK(x))).collect(),
+                F256::from_k(FK(*v)),
+            )
+        })
+        .collect();
+    tr.absorb_bytes(dom::MOSAIC, &cm_g);
+    for (i, r, v) in &claims {
+        tr.absorb_u32(dom::MOSAIC, *i as u32);
+        for x in r {
+            tr.absorb_field256(dom::MOSAIC, *x);
+        }
+        tr.absorb_field256(dom::MOSAIC, *v);
+    }
+    mosaic::verify_batch(
+        tr,
+        &layout,
+        &claims,
+        &proof.batch.round_msgs,
+        proof.batch.v_G,
+    )
+    .map_err(|e| format!("mosaic batch: {e}"))?;
+    let (r_eval, v_eval) = check_ringswitch(tr, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
+        .map_err(|e| format!("ringswitch: {e}"))?;
+    let g_params = toy_commit_params(1usize << (l - 7));
+    if !eval_verify(&g_params, &cm_g, &r_eval, v_eval, &proof.eval_g, tr) {
+        return Err("P_G evaluation argument rejected".into());
+    }
+
+    // ROM / RAM0 openings vs the preprocess roots.
+    let rom_claims = outstanding
+        .iter()
+        .filter(|(p, _, _)| matches!(p, PolyId::Rom(_)))
+        .collect::<Vec<_>>();
+    if rom_claims.len() != proof.eval_rom.len() {
+        return Err("ROM opening count".into());
+    }
+    for ((_, point, value), (pt, v, pf)) in rom_claims.iter().zip(proof.eval_rom.iter()) {
+        let want_pt = pad_point(point, public.rom_log_len);
+        if *pt != want_pt || *v != *value {
+            return Err("ROM statement mismatch".into());
+        }
+        absorb_flds(tr, dom::ROM, pt);
+        absorb_fld(tr, dom::ROM, *v);
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        if !eval_verify(
+            &public.rom_params,
+            &public.cm_rom,
+            &pt_k,
+            F256::from_k(FK(*v)),
+            pf,
+            tr,
+        ) {
+            return Err("ROM opening rejected".into());
+        }
+    }
+    let ram0_claims = outstanding
+        .iter()
+        .filter(|(p, _, _)| matches!(p, PolyId::Ram0))
+        .collect::<Vec<_>>();
+    if ram0_claims.len() != proof.eval_ram0.len() {
+        return Err("RAM0 opening count".into());
+    }
+    for ((_, point, value), (pt, v, pf)) in ram0_claims.iter().zip(proof.eval_ram0.iter()) {
+        let want_pt = pad_point(point, public.ram0_log_len);
+        if *pt != want_pt || *v != *value {
+            return Err("RAM0 statement mismatch".into());
+        }
+        absorb_flds(tr, dom::RAM0, pt);
+        absorb_fld(tr, dom::RAM0, *v);
+        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        if !eval_verify(
+            &public.ram0_params,
+            &public.cm_ram0,
+            &pt_k,
+            F256::from_k(FK(*v)),
+            pf,
+            tr,
+        ) {
+            return Err("RAM0 opening rejected".into());
+        }
+    }
+    ctx.discharge_all_for(Stage::Mosaic);
+    Ok(())
+}
