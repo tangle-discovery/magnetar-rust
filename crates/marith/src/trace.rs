@@ -772,43 +772,31 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         r[cols.fl(flags_bits::WEFF) as usize] = weff as u8;
         put(&mut r, cols.fl_retired(0) as u64, retired, 32);
 
-        // store_copy / lowbits ([repr stage 2] the emit rows carry their
-        // own store: lane 0, w-1 = min(a+n,8)-1; guest stores decode the
-        // ROM width mode to w-1 = (1<<mode)-1)
+        // store_copy / lowbits ([rc19] the emit row is NO LONGER a store:
+        // guest stores decode the ROM width mode to w-1 = (1<<mode)-1,
+        // every other row — emit included — carries the plain decode
+        // values wmode = width&3, low3 = the adder's low bits)
         put(&mut r, cols.store_old(0) as u64, rec.store_copy.0, 64);
         put(&mut r, cols.store_src(0) as u64, rec.store_copy.1, 64);
         {
-            let wmode = if emit3 != 0 {
-                // recompute from the StepRecord's store geometry
-                (((rec.lowbits >> 3) & 7) + 1).min(8) as u64 - 1
-            } else if c == class::STORE {
+            let wmode = if c == class::STORE {
                 ((1u64 << (row.width & 3)) - 1)
             } else {
                 (row.width & 3) as u64
             };
-            let low3 = if emit3 != 0 { 0u64 } else { sum & 7 };
-            put(&mut r, cols.low_addr(0) as u64, low3, 3);
+            put(&mut r, cols.low_addr(0) as u64, sum & 7, 3);
             put(&mut r, cols.width_mode(0) as u64, wmode, 3);
         }
-        // [repr stage 2] the emit-store aux words: OH8A (emit-gated decode
-        // of λ[0:3]), OHW (window lanes), CO (crossing), AW (len-masked
-        // a0), PW (placed at lanes), OW (overflow view), and the λ adder
-        // carry chain — all bound by s1 emit.* rows.
-        // [repr stage 2] λW (the running output length) and HW (the pending
-        // word) are row-local witness — the OWT's position-exact window fold
-        // is the binding (misplaced/duplicated/permuted bytes all break it).
+        // [rc19 shadow window] the emit aux words: OH8A (emit-gated decode
+        // of λ[0:3]), CO (crossing), AW (len-masked a0), PW (in-word
+        // contribution view), OW (overflow contribution view) — all bound
+        // by s1 emit.* rows. λW (the running output length) is row-local
+        // witness; the shadow family's telescope against out' is the
+        // binding (misplaced/duplicated/permuted bytes all break it).
+        // HW (the pending word) and WEX (the window-exclusion tree) DIED
+        // with the RAM window: emissions append into the executor-side
+        // SHADOW buffer (no RAM read/write, no pending, no exclusion).
         put(&mut r, cols.a(alu_bits::LAMW, 0) as u64, rec.lam as u64, 20);
-        put(&mut r, cols.a(alu_bits::HW, 0) as u64, rec.hold, 64);
-        // WEX: the output-window exclusion tree over the row's ram_wa bits
-        // (bit 29 ∧ bits 20..28 zero) — filled on EVERY row (ungated rows).
-        {
-            let wa30 = (rec.ram_wa as u64) & ((1u64 << 30) - 1);
-            let mut prev = ((wa30 >> 29) & 1) as u8;
-            for i in (20..29u32).rev() {
-                prev &= 1 - ((wa30 >> i) as u8 & 1);
-                r[cols.a(alu_bits::WEX, i - 20) as usize] = prev;
-            }
-        }
         // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2) over the
         // λ low bits — UNGATED (the s1 tree rows are ungated; λ = 0 on
         // non-emit rows makes every lane's eq3 well-defined, root gated).
@@ -837,12 +825,27 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             for k in 0..8u32 {
                 r[cols.a(alu_bits::OH8A, k) as usize] = (k == ap) as u8;
             }
-            // OHW window [a, min(a+n,8))
-            for b in 0..8u32 {
-                r[cols.a(alu_bits::OHW, b) as usize] = (b >= ap && (b - ap) < n && b < 8) as u8;
-            }
             // CO crossing
             r[cols.a(alu_bits::CO, 0) as usize] = (ap as u32 + n > 8) as u8;
+            // SW: the shadow overflow-target word = (λ>>3) + CO (the
+            // seq-1 address witness; the crossing emission's overflow
+            // bytes land at word (λ>>3)+1), with CT the add's carry
+            // temps (c_{i+1} = x_i·c_i, c_0 = CO) — s1 emit.sw rows pin
+            // the chain; off emit both columns are zero.
+            {
+                let co = ((ap as u32 + n) > 8) as u64;
+                let x = lam_in >> 3; // 17 bits
+                let mut carry = co;
+                for i in 0..17u32 {
+                    let xi = (x >> i) & 1;
+                    let si = xi ^ carry;
+                    r[cols.a(alu_bits::SW, i) as usize] = si as u8;
+                    carry = xi & carry;
+                    if i < 16 {
+                        r[cols.a(alu_bits::CT, i) as usize] = carry as u8;
+                    }
+                }
+            }
             // AW: a0 bytes [0,n)
             for i in 0..8u32 {
                 for bit in 0..8u32 {

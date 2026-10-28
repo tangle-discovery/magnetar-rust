@@ -73,18 +73,23 @@ fn main() {
                 Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
                 _ => Vec::new(),
             };
-            let mut w_mem = mprove::memwire::build_mem_witness(&records, sys.log_t);
-            let h = records.last().map(|r| r.hold_out).unwrap_or(0);
+            let shadow_wit = mprove::memstages_stages::shadow_witness(&records, sys.log_t);
             let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
+            let alu_alloc = mprove::memstages_stages::ShadowCols {
+                alu_log: 11,
+                lamw: marith::visa::alu_bits::LAMW,
+                sw: marith::visa::alu_bits::SW,
+                pw: marith::visa::alu_bits::PW,
+                ow: marith::visa::alu_bits::OW,
+                alu_code: marith::layout::SegId::Alu.code(),
+            };
             let _ = mprove::memstages_stages::owt_stage_prove(
                 &mut ts2,
-                &w_mem.ram.write_addrs,
-                &w_mem.ram.incs,
+                &shadow_wit,
                 &out,
                 sys.log_t,
-                h,
+                &alu_alloc,
             );
-            drop(w_mem);
             Instant::now()
         };
         let pc_spec = layout

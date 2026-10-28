@@ -81,7 +81,7 @@ pub const FETCH_FIXED_W: u32 = 214;
 /// (OPOH/CONDOH/SUBOH/LDKOH + trees, 120 bits) left the witness — they are
 /// pre-decoded fields of the PUBLIC ROM row (fetch segment) per paper
 /// SS5.4; the s1 eq-decode trees die.
-pub const ALU_WIDTH: u32 = 2061;
+pub const ALU_WIDTH: u32 = 2014;
 /// Flags width (15 used bits + retired u32 @16..48).
 pub const FLAGS_WIDTH: u32 = 48;
 

@@ -855,41 +855,16 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         );
     }
 
-    // ---------- store exclusion ([repr stage 2]) ----------
-    // A guest STORE whose 30-bit aligned address lands in the output
-    // window (bit 29 set, bits 20..28 zero) would let a malicious guest
-    // XOR-correct the window and separate the claimed `out` from the
-    // emission stream — the window is machine-reserved. The executor
-    // faults the same class (Fault::StoreToOutput).
-    {
-        let wa29 = c.ram_wa as u32 + 29;
-        let mut prev = wa29;
-        for i in (20..29u32).rev() {
-            let t = c.a(ab::WEX, i - 20);
-            b.prod(
-                "store.excl",
-                "WEX_i = prev·(1⊕wa_i) (the window-indicator tree)",
-                vec![prev],
-                vec![b.one, c.ram_wa as u32 + i],
-                t,
-            );
-            prev = t;
-        }
-        b.zeq(
-            "store.excl",
-            "class[STORE]·WEX_28 = 0 (guest stores stay outside the window)",
-            vec![c.fclass(class::STORE)],
-            vec![prev],
-        );
-    }
-
-    // ---------- emit store ([repr stage 2] the output channel) ----------
-    // ECALL-3's emission is a byte-granular sub-word store into the output
-    // window at word OUT_BASE + (λ>>3): the s1 rows here bind the store's
-    // X = (old ‖ src) inputs; the ROUTER (§5.4 identity, widths 1..=8)
-    // places the lanes [0, w); the state telescope binds λ_final = |out|
-    // and carries the pending word H; the OWT (mprove) binds the window's
-    // final content to the public `out` fold. No tape segment, no EQM.
+    // ---------- emit ([rc19 shadow window] the output channel) ----------
+    // ECALL-3's emission appends into the EXECUTOR-SIDE SHADOW buffer
+    // (NOT guest RAM — the stage-2 window reservation is retired: guest
+    // data memory is flat below 2^32, crash-hunt 00-window-overlap). The
+    // s1 rows here bind the emission's CONTRIBUTION views: AW (len-masked
+    // a0), PW (the in-word view at lanes [a, min(a+n,8))), OW (the
+    // overflow view), CO (the crossing bit), the λW bookkeeping and its
+    // BIT-PINS, and the overflow target word SW = (λW>>3) + CO with its
+    // carry chain (CT). The shadow family (mprove) telescopes the
+    // contributions against the public `out` fold — position-exact.
     {
         let emit3 = c.fl(flags_bits::ECALL_OH + ecall_kind::WRITE_OUTPUT);
         // n decode: TAPEOH[k-1] = emit3·eq4(EC_A1[0:4], k) for k=1..=8 —
@@ -952,30 +927,6 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 vec![t1],
                 c.a(ab::OH8A, ap),
             );
-        }
-        // window indicator: OHW_b = [a ≤ b < a+n ∧ b < 8], bound per
-        // (a', i) pair by OH8A[a']·(OHW[a'+i] ⊕ OHN_i) and zeroed below a.
-        for ap in 0..8u32 {
-            for i in 0..8u32 {
-                if ap + i < 8 {
-                    let mut bform = vec![c.a(ab::OHW, ap + i)];
-                    bform.extend(ohn(i).iter().copied());
-                    b.zeq(
-                        "emit.ohw",
-                        "OH8A[a']·(OHW[a'+i] ⊕ OHN_i) = 0",
-                        vec![c.a(ab::OH8A, ap)],
-                        bform,
-                    );
-                }
-            }
-            for bb in 0..ap {
-                b.zeq(
-                    "emit.ohw0",
-                    "OH8A[a']·OHW_b = 0 (b < a)",
-                    vec![c.a(ab::OH8A, ap)],
-                    vec![c.a(ab::OHW, bb)],
-                );
-            }
         }
         // AW: the len-masked emission word (a0 = rs2v bytes [0,n), zero
         // above) — the retired tape.byte/tape.zero mask selects, retargeted.
@@ -1061,78 +1012,78 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             vec![b.one, emit3],
             vec![c.a(ab::CO, 0)],
         );
-        // the src mix: src_b = old_b ⊕ H_b below a; PW_b on the window;
-        // old_b above. selA_b = [b < a] = Σ_{a'>b} OH8A[a'].
-        for lane in 0..8u32 {
-            let mut sela: Vec<u32> = Vec::new();
-            for ap in (lane + 1)..8u32 {
-                sela.push(c.a(ab::OH8A, ap));
+        // [rc19] the λW BIT-PINS: λW_i ∈ {0,1} — integral address bits
+        // are the root of the shadow family's binding argument (the comps
+        // decode the columns; fractional digits could otherwise mix words
+        // across emissions).
+        for i in 0..20u32 {
+            let lam_i = c.a(ab::LAMW, i);
+            b.prod(
+                "emit.lampin",
+                "λW_i² = λW_i (the λW bit-pin)",
+                vec![lam_i],
+                vec![lam_i],
+                lam_i,
+            );
+        }
+        // the SW carry chain: SW = (λW>>3) + CO on emit rows (the
+        // overflow target word = the crossing emission's seq-1 address),
+        // 0 off emit. X_i = λW bit 3+i; c_0 = CO; s_i = X_i ⊕ c_i;
+        // c_{i+1} = X_i·c_i (CT[i] = c_{i+1}; CT[16] unused — pinned 0).
+        for i in 0..17u32 {
+            let x_i = c.a(ab::LAMW, 3 + i);
+            let s_i = c.a(ab::SW, i);
+            let c_i = if i == 0 {
+                c.a(ab::CO, 0)
+            } else {
+                c.a(ab::CT, i - 1)
+            };
+            let mut form = vec![s_i, x_i];
+            form.push(c_i);
+            b.zeq(
+                "emit.sw",
+                "emit3·(SW_i ⊕ X_i ⊕ c_i) = 0 (the add's sum bit)",
+                vec![emit3],
+                form,
+            );
+            if i < 16 {
+                let c_n = c.a(ab::CT, i);
+                b.prod(
+                    "emit.swc",
+                    "(emit3·X_i)·c_i = CT[i] (the add's carry bit)",
+                    vec![emit3, x_i],
+                    vec![c_i],
+                    c_n,
+                );
+                b.zeq(
+                    "emit.swc0",
+                    "(1⊕emit3)·CT_i = 0",
+                    vec![b.one, emit3],
+                    vec![c.a(ab::CT, i)],
+                );
+            } else {
+                b.zeq(
+                    "emit.swc1",
+                    "emit3·CT_16 = 0 (the final carry has no sum bit)",
+                    vec![emit3],
+                    vec![c.a(ab::CT, 16)],
+                );
             }
-            // [repr stage 2] the above-window mask: (emit3 ⊕ selA ⊕ OHW) —
-            // the complement of the selectors on emit rows, and identically
-            // zero off emit (both one-hots are emit-gated), so the
-            // preserve row never touches guest stores.
-            let mut nwin = vec![emit3];
-            nwin.extend(sela.iter().copied());
-            nwin.push(c.a(ab::OHW, lane));
-            for bit in 0..8u32 {
-                let col = 8 * lane + bit;
-                b.zeq(
-                    "emit.srca",
-                    "selA_b·(src_b ⊕ old_b ⊕ H_b) = 0 (flush pending / preserve)",
-                    sela.clone(),
-                    vec![c.store_src(col), c.store_old(col), c.a(ab::HW, col)],
-                );
-                b.zeq(
-                    "emit.srcw",
-                    "OHW_b·(src_b ⊕ PW_b) = 0 (place the emission)",
-                    vec![c.a(ab::OHW, lane)],
-                    vec![c.store_src(col), c.a(ab::PW, col)],
-                );
-                b.zeq(
-                    "emit.srco",
-                    "(emit3⊕selA_b⊕OHW_b)·(src_b ⊕ old_b) = 0 (preserve above; zero off emit)",
-                    nwin.clone(),
-                    vec![c.store_src(col), c.store_old(col)],
-                );
-            }
-        }
-        // X's old half = the RAM read (the s2 store.old row is
-        // class[STORE]-gated; the emit arm needs its own).
-        for bit in 0..64u32 {
             b.zeq(
-                "emit.old",
-                "emit3·(store_copy.old_b ⊕ ram_r_b) = 0",
-                vec![emit3],
-                vec![c.store_old(bit), c.ram_r as u32 + bit],
+                "emit.sw0",
+                "(1⊕emit3)·SW_i = 0",
+                vec![b.one, emit3],
+                vec![s_i],
+            );
+            let sw_i = c.a(ab::SW, i);
+            b.prod(
+                "emit.swpin",
+                "SW_i² = SW_i (the SW bit-pin)",
+                vec![sw_i],
+                vec![sw_i],
+                sw_i,
             );
         }
-        // the write address (an aligned BYTE address, 30 bits): wa =
-        // 2^29 + k·8 with k = λ>>3 — bit 29 set, bits 20..28 zero, bits
-        // 3..19 = λ bits 3..19, bits 0..2 zero (store.wa0 covers those on
-        // every row). A concatenation, no carry.
-        for i in 3..20u32 {
-            b.zeq(
-                "emit.wa",
-                "emit3·(ram_wa_i ⊕ λW_i) = 0",
-                vec![emit3],
-                vec![c.ram_wa as u32 + i, c.a(ab::LAMW, i)],
-            );
-        }
-        for i in 20..29u32 {
-            b.zeq(
-                "emit.wa0",
-                "emit3·ram_wa_i = 0",
-                vec![emit3],
-                vec![c.ram_wa as u32 + i],
-            );
-        }
-        b.zeq(
-            "emit.wa1",
-            "emit3·(ram_wa_29 ⊕ 1) = 0",
-            vec![emit3],
-            vec![b.one, c.ram_wa as u32 + 29],
-        );
     }
 
     // ---------- binds ----------
@@ -1144,12 +1095,8 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     );
     b.lin(
         "bind.store_en",
-        "flags.STORE_EN = class[STORE] ⊕ emit3 ([repr stage 2] the emit store)",
-        vec![
-            c.fl(flags_bits::STORE_EN),
-            c.fclass(class::STORE),
-            c.fl(flags_bits::ECALL_OH + ecall_kind::WRITE_OUTPUT),
-        ],
+        "flags.STORE_EN = class[STORE] ([rc19] the emit row is no longer a store)",
+        vec![c.fl(flags_bits::STORE_EN), c.fclass(class::STORE)],
         vec![],
     );
     // D4 WEFF: every value-producing row writes SOME cell (rd=x0 → tmp=32),
@@ -1196,33 +1143,23 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             wform,
         );
     }
-    let emit3b = c.fl(flags_bits::ECALL_OH + ecall_kind::WRITE_OUTPUT);
     for i in 0..3u32 {
-        // [repr stage 2] the emit store's window starts at lane 0, so the
-        // addr bits are SUM's on guest stores and 0 on emit rows.
-        b.zeq(
+        // [rc19] ungated again (pre-stage-2 form): emit rows carry the
+        // plain decode values like every non-store row (the emission no
+        // longer rides the store Router).
+        b.lin(
             "bind.lowaddr",
-            "(1⊕emit3)·(lowbits.addr_i ⊕ SUM_i) = 0",
-            vec![b.one, emit3b],
+            "lowbits.addr_i ⊕ SUM_i = 0",
             vec![c.low_addr(i), c.a(ab::SUM, i)],
-        );
-        b.zeq(
-            "bind.lowaddr0",
-            "emit3·lowbits.addr_i = 0",
-            vec![emit3b],
-            vec![c.low_addr(i)],
+            vec![],
         );
     }
     for i in 0..2u32 {
-        // the width field's low bits: ROM decode on guest stores; the emit
-        // rows' third bit and full value are pinned by the ROUTER's
-        // increment identity (over-wide windows give zero increments above
-        // because src = old there — emit.srco), so no s1 count rows.
-        b.zeq(
+        b.lin(
             "bind.widthmode",
-            "(1⊕emit3)·(lowbits.w_i ⊕ ROM width_i) = 0",
-            vec![b.one, emit3b],
+            "lowbits.w_i ⊕ ROM width_i = 0",
             vec![c.width_mode(i), c.fwidth(i)],
+            vec![],
         );
     }
 

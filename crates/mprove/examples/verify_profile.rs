@@ -87,9 +87,22 @@ fn main() {
     };
     // [repr stage 2] the tape stage retired; the OWT replaces it.
     let owt_proof = mprove::memstages_stages::owt_from_bytes(&p.owt_section).unwrap();
-    let _owt_claims =
-        mprove::memstages_stages::owt_stage_verify(&mut ts, &p.output, p.log2_t, &owt_proof)
-            .unwrap();
+    let shadow_cols = mprove::memstages_stages::ShadowCols {
+        alu_log: 11,
+        lamw: marith::visa::alu_bits::LAMW,
+        sw: marith::visa::alu_bits::SW,
+        pw: marith::visa::alu_bits::PW,
+        ow: marith::visa::alu_bits::OW,
+        alu_code: marith::layout::SegId::Alu.code(),
+    };
+    let _owt_claims = mprove::memstages_stages::owt_stage_verify(
+        &mut ts,
+        &p.output,
+        p.log2_t,
+        &shadow_cols,
+        &owt_proof,
+    )
+    .unwrap();
 
     let t_tape = t0.elapsed();
 

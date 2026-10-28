@@ -514,15 +514,20 @@ fn gate_detects_tampering() {
     assert!(count_failures(w) > 0, "halted tamper must be detected");
 
     let mut w = t.w_bits.clone();
-    // [repr stage 2] flip the emit store's src bit 0 on the emit row
-    // (cycle 3) — the emission byte the router places into the window.
-    w.xor_bit(3, cols.store_src(0) as usize);
-    assert!(count_failures(w) > 0, "emit-src tamper must be detected");
+    // [rc19 shadow window] flip the emission's IN-WORD contribution PW
+    // bit 0 on the emit row (cycle 3) — the value the shadow telescope
+    // folds (emit.pw rows pin it to AW/OH8A).
+    w.xor_bit(3, cols.a(alu_bits::PW, 0) as usize);
+    assert!(count_failures(w) > 0, "emit-pw tamper must be detected");
+
+    let mut w = t.w_bits.clone();
+    // flip the overflow-target word SW bit 0 on the emit row (emit.sw).
+    w.xor_bit(3, cols.a(alu_bits::SW, 0) as usize);
+    assert!(count_failures(w) > 0, "emit-sw tamper must be detected");
 
     let mut w = t.w_bits.clone();
     // flip the len-masked emission word AW bit on the emit row — the
-    // value the src mix places (HW is live only when a > 0; this
-    // program's emit has a = 0, so AW is the always-live value tamper).
+    // value the PW/OW rotations place (always live: AW feeds PW at a=0).
     w.xor_bit(3, cols.a(alu_bits::AW, 0) as usize);
     assert!(
         count_failures(w) > 0,

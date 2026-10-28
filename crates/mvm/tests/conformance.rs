@@ -2208,22 +2208,20 @@ fn ecall3_len_faults_and_values() {
     }
 }
 
-/// [rc18 hotfix regression] Two emissions into the SAME output-window word:
-/// the second emit's `old` word must be the bytes the FIRST emission placed
-/// (the window is real machine memory). The pre-fix engine wrote the window
-/// bytes at `wa*8 + b` (a u32 overflow landing in low memory), so the second
-/// emission read `old = 0` and the prover's twist-stage RamR/RamWv prior
-/// claims diverged from the engine — the "mosaic batch: round 0 sum check
-/// failed" class that broke the chaos corpus at rc17.
+/// [rc19 shadow window] Two emissions into the SAME output word: the
+/// emission touches NO guest RAM (the shadow is executor-side — the
+/// stage-2 RAM window is retired, guest memory is FLAT). The records
+/// carry no store slot; the output stream is the concatenation; the
+/// λ/λ_out bookkeeping pins the placement (the witness: LAMW/PW/OW).
 #[test]
 fn ecall3_same_word_second_emission_reads_placed_bytes() {
-    use mvm::abi::OUT_BASE;
     use mvm::micro::run_micro_trace;
     use mvm::virt::expand;
 
     // emit(LE(0x0807060504030201), 3) then emit(LE(0xF1E2D3C4B5A69788), 5):
-    // λ = 3 after the first, so the second emission shares window word 0
-    // (a = 3, w = 8) — bytes [01 02 03] then [88 97 a6 b5 c4] at lanes 3..8.
+    // λ = 3 after the first, so the second shares output word 0 (a = 3,
+    // crossing: bytes [88 97 a6 b5 c4] land at lanes 3..8 IN-WORD and the
+    // emission's last 0 bytes overflow — none here: a+n = 8 exactly).
     let mut w = Vec::new();
     li_seq(A0, 0x0807_0605_0403_0201, &mut w);
     li_seq(A1, 3, &mut w);
@@ -2237,37 +2235,67 @@ fn ecall3_same_word_second_emission_reads_placed_bytes() {
     let elf = build_test_elf(XBASE, &[(XBASE, PF_X | PF_R, words_bytes(&w))]);
     let prog = load(&elf).unwrap();
     let exp = expand(&prog).unwrap();
-    let mut emit_recs: Vec<(u64, u64, u32)> = Vec::new();
+    let mut emit_recs: Vec<(u32, u32)> = Vec::new();
     // bounded budget: run_micro_trace pads records up to max_virtual_cycles
     // (u64::MAX would never return)
     let end = run_micro_trace(&prog, &exp, [0; 32], 1000, &mut |rec, _| {
         if rec.ecall_kind == 3 {
-            emit_recs.push((rec.ram_r, rec.ram_wv, rec.ram_wa));
+            emit_recs.push((rec.lam, rec.lam_out));
         }
     })
     .unwrap();
     assert_eq!(emit_recs.len(), 2, "two emit records");
-    assert_eq!(emit_recs[0].2, OUT_BASE, "first emit writes window word 0");
-    assert_eq!(emit_recs[1].2, OUT_BASE, "second emit writes the SAME word");
-    // First: old = 0 (virgin window), new = bytes 01 02 03 at lanes 0..3.
-    assert_eq!(emit_recs[0].0, 0, "virgin window word");
-    assert_eq!(emit_recs[0].1, 0x0000_0000_0003_0201, "placed low 3 bytes");
-    // Second: old = the FIRST emission's placed bytes (the regression).
-    assert_eq!(
-        emit_recs[1].0, 0x0000_0000_0003_0201,
-        "second emission reads the placed bytes (the rc17 bug read 0)"
-    );
-    assert_eq!(
-        emit_recs[1].1, 0xC4B5_A697_8803_0201,
-        "flushed pending + new 5 bytes"
-    );
+    assert_eq!(emit_recs[0], (0, 3), "first emission: λ 0 -> 3");
+    assert_eq!(emit_recs[1], (3, 8), "second emission: λ 3 -> 8 (same word)");
     match end {
         mvm::micro::MicroEnd::Halted { output, .. } => {
             assert_eq!(
                 output,
                 vec![0x01, 0x02, 0x03, 0x88, 0x97, 0xa6, 0xb5, 0xc4],
-                "output stream unaffected"
+                "output stream is the concatenation"
             );
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
+/// [rc19 shadow window] A guest whose DATA SEGMENT sits inside the retired
+/// window bytes [2^29, 2^29+1MiB) stores and reads back LEGALLY — the ABI
+/// has no reserved region (the crash-hunt 00-window-overlap class; the
+/// stage-2 engine faulted it with StoreToOutput, the check's hidden crash).
+#[test]
+fn store_into_retired_window_is_legal() {
+    use mvm::interp;
+    use mvm::micro::run_micro_trace;
+    use mvm::virt::expand;
+
+    // dseg at 0x20000000 (the old window base): store word, read it back,
+    // emit the read value's low byte, halt.
+    let mut w = Vec::new();
+    li_seq(A0, 0x2000_0000, &mut w);
+    li_seq(A1, 0xdead_beef, &mut w);
+    w.push(e::s_type(A1, A0, 0, 2)); // sw a1, 0(a0)
+    w.push(e::i_type(0, A0, 0, A0, e::OP_IMM)); // lw a0, 0(a0) via load word
+    w.push(e::i_type(1, ZERO, 0, A1, e::OP_IMM));
+    w.push(e::i_type(3, ZERO, 0, A7, e::OP_IMM));
+    w.push(e::ECALL);
+    halt(&mut w);
+    let elf = build_test_elf(XBASE, &[
+        (XBASE, PF_X | PF_R, words_bytes(&w)),
+        (0x2000_0000, PF_R | PF_W, vec![0u8; 16]),
+    ]);
+    let prog = load(&elf).unwrap();
+    // the reference interpreter agrees (it never reserved the window)
+    match interp::run(&prog, [0; 32], u64::MAX).unwrap() {
+        interp::InterpEnd::Halted { output, .. } => {
+            assert_eq!(output, vec![0xef]);
+        }
+        other => panic!("{other:?}"),
+    }
+    let exp = expand(&prog).unwrap();
+    match run_micro_trace(&prog, &exp, [0; 32], 1000, &mut |_, _| {}).unwrap() {
+        mvm::micro::MicroEnd::Halted { output, .. } => {
+            assert_eq!(output, vec![0xef], "micro == interp on window stores");
         }
         other => panic!("{other:?}"),
     }
