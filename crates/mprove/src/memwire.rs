@@ -2854,11 +2854,11 @@ mod ram_reslice_tests {
         let a = w * d;
         let addrs: Vec<usize> = (0..t).map(|_| (nx() as usize) % (1usize << a)).collect();
         // ---- ∆⋆ batch vs the generic engine on the materialized instance
-        let mut tr1 = Transcript::new(dom::TWIST);
+        let mut tr1 = Transcript::new("rs2-pin");
         let (sc_b, arms) = onehot_batch_prove(&mut tr1, &addrs, d, w, n);
         // replay the same draws on a parallel transcript, then run the
         // generic engine on the materialized instance.
-        let mut tr2 = Transcript::new(dom::TWIST);
+        let mut tr2 = Transcript::new("rs2-pin");
         let mut ch = crate::memstages_stages::FsChallenges {
             tr: &mut tr2,
             dom_tag: dom::TWIST,
@@ -2957,9 +2957,9 @@ mod ram_reslice_tests {
             "∆⋆ batch claims vs generic"
         );
         // ---- nonempty batch vs generic
-        let mut tr1 = Transcript::new(dom::TWIST);
+        let mut tr1 = Transcript::new("rs2-pin");
         let ne_b = nonempty_batch_prove(&mut tr1, &addrs, d, w, n);
-        let mut tr2 = Transcript::new(dom::TWIST);
+        let mut tr2 = Transcript::new("rs2-pin");
         let rho2 = challenge_vec(&mut tr2, dom::TWIST, n);
         let alphas2: Vec<K> = (0..d)
             .map(|_| challenge_fld(&mut tr2, dom::TWIST))
