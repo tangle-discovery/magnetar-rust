@@ -3454,7 +3454,21 @@ pub fn owt_stage_prove(
             }
             direct = add(direct, mul(mul(eqj[j], m), incs[j] as u128));
         }
-        eprintln!("OWTDBG v_star={v_star:x} direct={direct:x} rho_k={:x?}", rho_k);
+        // window MLE straight from the writes (bypassing the comp factors)
+        let mut wwin: K = 0;
+        for j in 0..t {
+            let a = write_addrs[j];
+            if a >= OUTW && a < OUTW + (1usize << OUTW_LOG) {
+                let k = a - OUTW;
+                wwin = add(wwin, mul(owt_eq_at(&rho_k, k), incs[j]));
+            }
+        }
+        let foldv = owt_fold_out(out, &rho_k);
+        let wl = owt_last_word(out.len());
+        let eqwl = wl.map_or(0, |w| owt_eq_at(&rho_k, w));
+        eprintln!(
+            "OWTDBG v_star={v_star:x} direct={direct:x} wwin={wwin:x} fold={foldv:x} eqwl={eqwl:x} h={h_star:x}"
+        );
     }
     let sc = sc_prove_bound(tr, dom::TWIST, &inst);
     // the IncW packed final decomposes into 64 bit claims (the fresh-claim
