@@ -2387,6 +2387,18 @@ impl RouterShiftProof {
     }
 }
 
+impl RouterShiftProof {
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        let mut msgs: Vec<&mut K> = vec![&mut self.claim];
+        bound_msgs_mut(&mut self.sc, &mut msgs);
+        if i >= msgs.len() {
+            return false;
+        }
+        *msgs[i] = add(*msgs[i], 1);
+        true
+    }
+}
+
 /// Prove side. Order: draw (r_o, r_j) · absorb êY · routing sum-check (factors
 /// X/Qlo/Qhi windows ∪ j, public R̂sh). R̂sh claim checked in verify against
 /// the public table. Outputs: X → store_copy-style segment, Qlo/Qhi → Shout.
@@ -2586,6 +2598,19 @@ impl RouterStoreProof {
     }
 }
 
+impl RouterStoreProof {
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        let mut msgs: Vec<&mut K> = Vec::new();
+        msgs.extend(self.lb.iter_mut());
+        bound_msgs_mut(&mut self.sc, &mut msgs);
+        if i >= msgs.len() {
+            return false;
+        }
+        *msgs[i] = add(*msgs[i], 1);
+        true
+    }
+}
+
 /// Prove side. The claim (the fresh inc.ram claim Σ w_o b_o) is derived from
 /// the TwistRam messages — not re-absorbed. Order: sum-check · absorb LB_t ·
 /// eq-binding identity checks. Outputs: store_copy X, selector (→Shout),
@@ -2780,6 +2805,37 @@ pub struct ShoutStageProof {
     pub sc: BoundSc,
     /// ROM-column claims at ρ*_addr (decomposing the Φ̂ claim).
     pub rom_cols: Vec<K>,
+}
+
+impl ShoutStageProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = self.claims.bits.clone();
+        v.extend(self.claims.values.clone());
+        v.push(self.alpha0);
+        v.extend(self.alpha.clone());
+        v.extend(self.gamma.clone());
+        v.extend(sc_msgs(&self.sc.sc));
+        v.extend(self.rom_cols.clone());
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        let mut msgs: Vec<&mut K> = Vec::new();
+        msgs.extend(self.claims.bits.iter_mut());
+        msgs.extend(self.claims.values.iter_mut());
+        msgs.push(&mut self.alpha0);
+        msgs.extend(self.alpha.iter_mut());
+        msgs.extend(self.gamma.iter_mut());
+        bound_msgs_mut(&mut self.sc, &mut msgs);
+        msgs.extend(self.rom_cols.iter_mut());
+        if i >= msgs.len() {
+            return false;
+        }
+        *msgs[i] = add(*msgs[i], 1);
+        true
+    }
 }
 
 fn nonzero_fld(tr: &mut Transcript, d: u32) -> K {
