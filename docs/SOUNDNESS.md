@@ -1134,3 +1134,58 @@ Honest accounting of the walk changes: the store walk's support gains
 the emit cycles (~|out|/8 points — strictly smaller than the EQM+scan
 support it replaces); the tp:* profile marks vanish; the OWT adds one
 store-class walk (11 factor columns over T).
+
+## RC19 SHADOW WINDOW (representation s26, 2026-10-28; the rc17/18 hidden-crash class fixed; derivation work/prove-rate/representation/10-shadow-window-derivation.md): rows 4-13 RISE ~+458 units, F256-absorbed; TOTAL <= 2^-120.36 UNCHANGED
+
+Dated note per the ledger rule (rows monotone DOWN or F256-absorbed with
+the total unchanged; the stage-1/2 amendments stand).
+
+WHAT CHANGES: the stage-2 output channel's MACHINE-RESERVED RAM window
+(bytes [2^29, 2^29+1MiB), Fault::StoreToOutput + the WEX exclusion tree)
+violated the ABI — the commission's guest data memory is FLAT below 2^32
+with no reserved region (a guest storing at 0x20000040 is legal; that
+class was the check's hidden crash, crash-hunt 00-window-overlap).
+ECALL-3 now appends into an EXECUTOR-SIDE SHADOW buffer (micro.rs); guest
+memory is flat; the reference interpreter and the micro-executor agree on
+every guest.
+
+- THE PROOF SIDE: the OWT is replaced by the SHADOW OUTPUT STAGE — a
+  2-sequence x 6-component family (the stage-1 pattern; the 17-bit word
+  space padded to 18) with the RAM family's own obligation stack per
+  sequence (Delta-star x12 + nonempty x12 + bitbind x2, binding the comp
+  digits to the LAMW/SW columns) plus the v_t bit-claims DISCHARGED as
+  mosaic claims on the new PINNED Emit segment (the shadow's
+  comps-to-trace bridge — the RAM family's bridge is the store Router;
+  the shadow has none, so the columns carry it), and a deg-7 two-product
+  telescope (6 comps + the value table per product) folding the PW/OW
+  contribution views to the public out' fold at a verifier-drawn word
+  point. NO pending word (every byte is contributed at its emission).
+  LAMW/SW are BIT-PINNED by s1 (emit.lampin/swpin) — integral digits are
+  the root of the binding argument (fractional placements could otherwise
+  mix words across emissions; the bit-pins close it).
+- SOUNDNESS: rows 4-13 field units RISE by ~+458 of 2^-256 (the family
+  obligations; the old OWT's 10n telescope becomes 7n) — F256-ABSORBED
+  (the stage-1 amendment class; family totals ~7,926 -> ~8,384 units
+  approx 2^-243.5 at the F256 scale), still BELOW the pre-stage-2 9,902.
+  TOTAL <= 2^-120.36 UNCHANGED (row 15 untouched). Output binding is
+  STRONGER than stage 2: then, a guest could write the window and only
+  the exclusion tree stood against XOR-correction; now there is nothing
+  guest-addressable to write.
+- GEOMETRY: the emit witness (LAMW/SW/CT/CO/OH8A/AW/PW/OW, 255 bits)
+  moves to a PINNED Emit segment (alloc 256); HW(64)/OHW(8)/WEX(9) die;
+  SW(17)/CT(17) are new. alu 2061 -> 1759; extras +12 shadow comps of
+  (t+3). fib content 3,499 -> 3,549 bits/row-equiv; l = log_t+12 HELD at
+  every class (geom twin + the engine's own layout, pinned).
+- VK: machine_constraint_hash MOVES (s1 row families changed — emit
+  exclusion/src-mix/old/wa rows die; the SW chain, bit-pins and the
+  re-gated store binds land); every other vk field FROZEN (cm_rom,
+  cm_ram0, program_sha256, log_rows_rom, log_words_ram, entry_micro_pc,
+  security_bits, flags — asserted field-wise by the battery: the 155 B
+  vk differs from rc18 ONLY in its last 32 bytes).
+- BYTE EFFECTS: proofs MOVE (the stage reshaped; fresh baseline
+  baseline-rc19-shadow.sha); public outputs byte-IDENTICAL for every
+  committed guest (the emission semantics never changed).
+- GATES: G12 (the four window-overlap crash-hunt guests) and G13 (the
+  high-data generator class, 24 draws) join the battery as PERMANENT
+  gates; the full G1-G13 battery incl. the chaos corpus and the flag
+  sweep is the landing's authority.
