@@ -824,7 +824,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             let lam_in = rec.lam as u64;
             let ap = (lam_in & 7) as u32; // a
             let n = (a1 & 15) as u32;
-            let a0w = rec.rs2v; // the emission value (ports remapped)
+            let a0w = rs2v; // the emission value (the remapped rs2v = a0)
             // OH8A one-hot of a
             for k in 0..8u32 {
                 r[cols.a(alu_bits::OH8A, k) as usize] = (k == ap) as u8;
