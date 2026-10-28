@@ -1230,8 +1230,8 @@ pub fn rc_mle(fq: &[K], pt: &[K]) -> K {
                 for &u in &[o, 64 + o - 8 * a] {
                     let e = mul(
                         mul(
-                            mul(eqv(&pt[0..2], h), eqv(&pt[9..12], a)),
-                            eqv(&pt[2..9], u),
+                            mul(eqv(&pt[0..3], h), eqv(&pt[10..13], a)),
+                            eqv(&pt[3..10], u),
                         ),
                         w[o],
                     );
