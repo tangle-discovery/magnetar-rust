@@ -292,10 +292,11 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         rinc.push(cells[wr_cell] ^ rdv_seg);
         cells[wr_cell] = rdv_seg;
         let store = rec.store_en;
-        let mem_row = rec.row.class == mvm::rom::class_lane::LOAD
-            || rec.row.class == mvm::rom::class_lane::STORE;
-        // read address: LOAD → the ALU-computed address; STORE → the store
-        // word address (both read the old word for the RamR prior).
+        // [repr stage 2] emit rows (ecall kind 3) are store rows too: they
+        // read the window word (the RamR prior) and write it back placed.
+        let mem_row = rec.row.class == mvm::rom::class_lane::LOAD || rec.store_en;
+        // read address: LOAD → the ALU-computed address; STORE/emit → the
+        // store word address (both read the old word for the RamR prior).
         let ra = if rec.row.class == mvm::rom::class_lane::LOAD {
             ram_load_word_addr(rec)
         } else {
@@ -312,7 +313,7 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         stores.push((
             rec.store_copy.0,
             rec.store_copy.1,
-            ((rec.lowbits >> 3) & 3) as usize,
+            ((rec.lowbits >> 3) & 7) as usize,
             [
                 rec.lowbits & 1,
                 (rec.lowbits >> 1) & 1,
@@ -2232,11 +2233,11 @@ pub fn twist_stage_verify(
     Ok(claims)
 }
 
-fn fld256(b: &mut Vec<u8>, v: K) {
+pub(crate) fn fld256(b: &mut Vec<u8>, v: K) {
     put_field256(b, fk256(v));
 }
 
-fn flds256(b: &mut Vec<u8>, vs: &[K]) {
+pub(crate) fn flds256(b: &mut Vec<u8>, vs: &[K]) {
     for &v in vs {
         fld256(b, v);
     }

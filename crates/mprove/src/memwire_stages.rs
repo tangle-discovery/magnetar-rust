@@ -1198,7 +1198,9 @@ pub struct StoreStageOut {
     pub x_claim: K,
 }
 
-pub const WIDTH_BYTES: [usize; 4] = [1, 2, 4, 8];
+/// [repr stage 2] widths 1..=8: the emit store's window [0, w) with
+/// w = min(a+n, 8) needs every width (guest stores keep {1,2,4,8}).
+pub const WIDTH_BYTES: [usize; 8] = [1, 2, 3, 4, 5, 6, 7, 8];
 
 /// R̂c's VALUE at Boolean (h, u, a): the eq6(fq)-compressed store routing.
 fn rc_val(w: &[K], h: usize, u: usize, a: usize) -> K {
@@ -1222,7 +1224,7 @@ fn rc_val(w: &[K], h: usize, u: usize, a: usize) -> K {
 pub fn rc_mle(fq: &[K], pt: &[K]) -> K {
     let w: Vec<K> = (0..64).map(|o| eqv(fq, o)).collect();
     let mut acc: K = 0;
-    for h in 0..4usize {
+    for h in 0..8usize {
         for a in 0..8usize {
             for o in (8 * a)..(8 * a + 8 * WIDTH_BYTES[h]).min(64) {
                 for &u in &[o, 64 + o - 8 * a] {
@@ -1270,14 +1272,15 @@ pub fn store_stage_prove(
         (w.low3[j][0] as usize) | ((w.low3[j][1] as usize) << 1) | ((w.low3[j][2] as usize) << 2)
     };
 
-    let mut rho: Vec<K> = Vec::with_capacity(12 + n);
-    let mut rounds: Vec<RoundMsg> = Vec::with_capacity(12 + n);
+    let mut rho: Vec<K> = Vec::with_capacity(13 + n);
+    let mut rounds: Vec<RoundMsg> = Vec::with_capacity(13 + n);
     let pts3: Vec<K> = (0..=2).map(sample_point).collect();
 
-    // ---- h rounds: Wb_tv mixed; the other Wb and R̂c prefix-fold; the Ab
-    // product forces a = off(j); G and eq_j are per-cycle scalars ----
+    // ---- h rounds (3 — [repr stage 2] widths 1..=8): Wb_tv mixed; the
+    // other Wb coords bind to the witness; the Ab product forces a =
+    // off(j); G and eq_j are per-cycle scalars ----
     let mut h_bnd: Vec<K> = Vec::new();
-    for tv in 0..2 {
+    for tv in 0..3 {
         let mut ys = vec![0u128; 3];
         for j in 0..nc {
             // base: eq_j · G · bound Wb scalars
@@ -1297,18 +1300,17 @@ pub fn store_stage_prove(
                     if bit == 0 {
                         continue;
                     }
-                    for h in 0..4usize {
-                        // R̂c MLE along h_tv at Boolean h_{1-tv} (prefix over
-                        // bound h coords of the candidate h) × the unbound
-                        // Wb_{1-tv} selector.
+                    for h in 0..8usize {
+                        // R̂c MLE along h_tv at Boolean unbound h coords
+                        // (prefix over bound coords) × the unbound Wb
+                        // selectors (each binds its coord to wbit).
                         let mut wgo: K = 1;
                         for tp in 0..tv {
                             wgo = mul(wgo, add(add(1, h_bnd[tp]), ((h >> tp) & 1) as u128));
                         }
-                        if 1 - tv > tv {
-                            // Wb_{1-tv} at Boolean h_{1-tv}
-                            let ho = (h >> (1 - tv)) & 1;
-                            wgo = mul(wgo, add(add(1, ho as u128), wbit(j, 1 - tv)));
+                        for tp2 in (tv + 1)..3 {
+                            let ho = (h >> tp2) & 1;
+                            wgo = mul(wgo, add(add(1, ho as u128), wbit(j, tp2)));
                         }
                         let b = (h >> tv) & 1;
                         let r_t = add(add(1, x), b as u128);
@@ -1324,8 +1326,9 @@ pub fn store_stage_prove(
         h_bnd.push(r);
     }
     let rho_h = h_bnd.clone();
-    let wb0_s: Vec<K> = (0..nc).map(|j| add(add(1, rho_h[0]), wbit(j, 0))).collect();
-    let wb1_s: Vec<K> = (0..nc).map(|j| add(add(1, rho_h[1]), wbit(j, 1))).collect();
+    let wb_s: Vec<Vec<K>> = (0..3)
+        .map(|b| (0..nc).map(|j| add(add(1, rho_h[b]), wbit(j, b))).collect())
+        .collect();
     // ---- u rounds: X mixed (per-j folded array); per-(a, class) R sums ----
     // [keccak-memory DIET#18] the 128-per-row xfold cache never
     // materializes: round 0 reads the (old,src) bits directly and the
@@ -1351,7 +1354,7 @@ pub fn store_stage_prove(
         let mut rsums: Vec<Vec<Vec<K>>> = Vec::with_capacity(3); // [sample][a][class]
         for &x in pts3.iter() {
             let mut rs = vec![vec![0u128; nclass]; 8];
-            for h in 0..4usize {
+            for h in 0..8usize {
                 let e2 = eqv(&rho_h, h);
                 for a in 0..8usize {
                     for u in 0..128usize {
@@ -1373,7 +1376,13 @@ pub fn store_stage_prove(
         }
         let mut ys = vec![0u128; 3];
         for j in 0..nc {
-            let base = mul(mul(mul(eqj[j], w.store[j] as u128), wb0_s[j]), wb1_s[j]);
+            let base = mul(
+                mul(
+                    mul(mul(eqj[j], w.store[j] as u128), wb_s[0][j]),
+                    wb_s[1][j],
+                ),
+                wb_s[2][j],
+            );
             for (pi, &x) in pts3.iter().enumerate() {
                 let mut s: K = 0;
                 for e in 0..nclass {
@@ -1430,7 +1439,7 @@ pub fn store_stage_prove(
         for &x in pts3.iter() {
             let _ = x;
             let mut rcv = vec![0u128; 8];
-            for h in 0..4usize {
+            for h in 0..8usize {
                 let e2 = eqv(&rho_h, h);
                 for u in 0..128usize {
                     let mut wu: K = 1;
@@ -1452,16 +1461,9 @@ pub fn store_stage_prove(
         for j in 0..nc {
             let mut base = mul(
                 mul(
-                    mul(
-                        mul(mul(eqj[j], w.store[j] as u128), mul(wb0_s[j], wb1_s[j])),
-                        xs[j],
-                    ),
-                    1u128,
+                    mul(mul(mul(eqj[j], w.store[j] as u128), wb_s[0][j]), wb_s[1][j]),
+                    wb_s[2][j],
                 ),
-                1u128,
-            );
-            base = mul(
-                mul(mul(mul(eqj[j], w.store[j] as u128), wb0_s[j]), wb1_s[j]),
                 xs[j],
             );
             for tp in 0..tv {
@@ -1492,56 +1494,33 @@ pub fn store_stage_prove(
     }
     let rho_a = a_bnd.clone();
     let rc_const = rc_mle(fq, &[rho_h.clone(), rho_u.clone(), rho_a.clone()].concat());
-    // ---- j rounds: 8 arrays (X, G, Wb0, Wb1, Ab0, Ab1, Ab2, eq_j) ----
+    // ---- j rounds: 9 arrays (X, G, Wb0..2, Ab0..2, eq_j) ----
     let mut arrays: Vec<Vec<K>> = vec![
         xs,
         (0..nc).map(|j| w.store[j] as u128).collect(),
-        wb0_s,
-        wb1_s,
+        wb_s[0].clone(),
+        wb_s[1].clone(),
+        wb_s[2].clone(),
         (0..nc).map(|j| add(add(1, rho_a[0]), lb(j, 0))).collect(),
         (0..nc).map(|j| add(add(1, rho_a[1]), lb(j, 1))).collect(),
         (0..nc).map(|j| add(add(1, rho_a[2]), lb(j, 2))).collect(),
         eqj,
     ];
     for _ in 0..n {
-        let (msg, r) = j_round(tr, dom::ROUTER, &mut arrays, rc_const, 8);
+        let (msg, r) = j_round(tr, dom::ROUTER, &mut arrays, rc_const, 9);
         rounds.push(RoundMsg(msg));
         rho.push(r);
     }
-    let claims: Vec<TableClaim> = vec![
-        TableClaim {
-            id: 0,
-            value: arrays[0][0],
-        },
-        TableClaim {
-            id: 1,
-            value: arrays[1][0],
-        },
-        TableClaim {
-            id: 2,
-            value: arrays[2][0],
-        },
-        TableClaim {
-            id: 3,
-            value: arrays[3][0],
-        },
-        TableClaim {
-            id: 4,
-            value: arrays[4][0],
-        },
-        TableClaim {
-            id: 5,
-            value: arrays[5][0],
-        },
-        TableClaim {
-            id: 6,
-            value: arrays[6][0],
-        },
-        TableClaim {
-            id: 7,
+    let claims: Vec<TableClaim> = (0..8)
+        .map(|i| TableClaim {
+            id: i,
+            value: arrays[i][0],
+        })
+        .chain(std::iter::once(TableClaim {
+            id: 8,
             value: rc_const,
-        },
-    ];
+        }))
+        .collect();
     let mut sorted = claims.clone();
     sorted.sort_by_key(|c| c.id);
     for c in &sorted {
@@ -1550,7 +1529,7 @@ pub fn store_stage_prove(
     }
     let rho_final = rho;
     // ---- lowbits column claims + binding checks ----
-    let lbcols: Vec<Vec<u8>> = (0..5)
+    let lbcols: Vec<Vec<u8>> = (0..6)
         .map(|c| {
             (0..nc)
                 .map(|j| match c {
@@ -1562,7 +1541,7 @@ pub fn store_stage_prove(
         .collect();
     let lbvals: Vec<K> = lbcols
         .iter()
-        .map(|c| col_mle(c, &rho_final[12..]))
+        .map(|c| col_mle(c, &rho_final[13..]))
         .collect();
     absorb_flds(tr, dom::ROUTER, &lbvals);
     assert_eq!(
@@ -1577,22 +1556,27 @@ pub fn store_stage_prove(
     );
     assert_eq!(
         claims[4].value,
+        add(add(1, rho_h[2]), lbvals[5]),
+        "Wb2 vs lowbits"
+    );
+    assert_eq!(
+        claims[5].value,
         add(add(1, rho_a[0]), lbvals[0]),
         "Ab0 vs lowbits"
     );
     assert_eq!(
-        claims[5].value,
+        claims[6].value,
         add(add(1, rho_a[1]), lbvals[1]),
         "Ab1 vs lowbits"
     );
     assert_eq!(
-        claims[6].value,
+        claims[7].value,
         add(add(1, rho_a[2]), lbvals[2]),
         "Ab2 vs lowbits"
     );
     assert_eq!(
         rc_mle(fq, &[rho_h.clone(), rho_u.clone(), rho_a.clone()].concat()),
-        claims[7].value
+        claims[8].value
     );
     let sc = BoundSc {
         sc: SumcheckProof { rounds, claims },
@@ -1624,13 +1608,16 @@ pub fn store_stage_verify(
     n: usize,
     proof: &StoreStageProof,
 ) -> Result<StoreChecks, String> {
-    let jj = 12;
+    // [repr stage 2] the h block is 3 bits (widths 1..=8): the cube is
+    // (h:3, u:7, a:3, j:n) = 13 + n vars; the claims are X, G, Wb0..2,
+    // Ab0..2, R̂c (id 8).
+    let jj = 13;
     let inst = SumcheckInstance {
         num_vars: jj + n,
         claim,
         products: vec![Product {
             factors: vec![
-                ph(0, (2..9).chain(jj..jj + n).collect()),
+                ph(0, (3..10).chain(jj..jj + n).collect()),
                 ph(1, (jj..jj + n).collect()),
                 ph(2, {
                     let mut v = vec![0usize];
@@ -1643,7 +1630,7 @@ pub fn store_stage_verify(
                     v
                 }),
                 ph(4, {
-                    let mut v = vec![9usize];
+                    let mut v = vec![2usize];
                     v.extend(jj..jj + n);
                     v
                 }),
@@ -1657,7 +1644,12 @@ pub fn store_stage_verify(
                     v.extend(jj..jj + n);
                     v
                 }),
-                ph(7, (0..12).collect()),
+                ph(7, {
+                    let mut v = vec![12usize];
+                    v.extend(jj..jj + n);
+                    v
+                }),
+                ph(8, (0..13).collect()),
                 Factor::Eq {
                     tau: fj.to_vec(),
                     first_var: jj,
@@ -1669,10 +1661,10 @@ pub fn store_stage_verify(
     if rho != proof.sc.rho {
         return Err("store rho* mismatch".into());
     }
-    if proof.lb.len() != 5 {
+    if proof.lb.len() != 6 {
         return Err("store lowbits claim count".into());
     }
-    if proof.sc.claim(7)? != rc_mle(fq, &rho[0..12]) {
+    if proof.sc.claim(8)? != rc_mle(fq, &rho[0..13]) {
         return Err("store Rc claim != public".into());
     }
     absorb_flds(tr, dom::ROUTER, &proof.lb);
@@ -1682,13 +1674,16 @@ pub fn store_stage_verify(
     if proof.sc.claim(3)? != add(add(1, rho[1]), proof.lb[4]) {
         return Err("Wb1 vs lowbits".into());
     }
-    if proof.sc.claim(4)? != add(add(1, rho[9]), proof.lb[0]) {
+    if proof.sc.claim(4)? != add(add(1, rho[2]), proof.lb[5]) {
+        return Err("Wb2 vs lowbits".into());
+    }
+    if proof.sc.claim(5)? != add(add(1, rho[10]), proof.lb[0]) {
         return Err("Ab0 vs lowbits".into());
     }
-    if proof.sc.claim(5)? != add(add(1, rho[10]), proof.lb[1]) {
+    if proof.sc.claim(6)? != add(add(1, rho[11]), proof.lb[1]) {
         return Err("Ab1 vs lowbits".into());
     }
-    if proof.sc.claim(6)? != add(add(1, rho[11]), proof.lb[2]) {
+    if proof.sc.claim(7)? != add(add(1, rho[12]), proof.lb[2]) {
         return Err("Ab2 vs lowbits".into());
     }
     Ok(StoreChecks {

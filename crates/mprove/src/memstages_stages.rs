@@ -36,7 +36,6 @@ use mmem::onehot::Component;
 use mmem::onehot::{self, DeltaStarParams};
 use mmem::router;
 use mmem::shout;
-use mmem::tape as mtape;
 use mmem::twist::{self, TwistTrace, ELL};
 use mpoly::{PolyId, VirtualClaim};
 
@@ -1778,310 +1777,6 @@ pub fn twist_mem_verify(
             .map_err(|e| format!("bitbind[{si}]: {e}"))?;
     }
     Ok(fresh_pts)
-}
-
-// ─── twist tape stage ────────────────────────────────────────────────────────
-
-#[derive(Clone)]
-pub struct TwistTapeProof {
-    pub final_sc: BoundSc,
-    pub inc_bits: Vec<K>,
-    pub onehot: Vec<OnehotSc>,
-    pub nonempty: Vec<BoundSc>,
-    pub placing: BoundSc,
-    /// 8 bit-claims of the placed-byte (segment) table at the placing ρ*.
-    pub seg_bits: Vec<K>,
-    pub tau: Vec<K>,
-}
-
-/// The placed-byte (k, j) table of the tape segment.
-fn tape_placed_table(trace: &mtape::TapeTrace, n: usize) -> Vec<K> {
-    let mut pb = vec![0u128; 1 << (3 + n)];
-    for j in 0..(1usize << n) {
-        let e = &trace.emissions[j];
-        for k in 0..8usize {
-            let in_range = e.valid && k >= e.off && k < e.off + e.len.min(8);
-            pb[(j << 3) | k] = if in_range {
-                e.bytes[k - e.off] as u128
-            } else {
-                0
-            };
-        }
-    }
-    pb
-}
-
-fn tau_weights(tau: &[K]) -> Vec<K> {
-    (0..8usize)
-        .map(|k| {
-            let mut wt: K = 1;
-            for t in 0..3 {
-                let bit = ((k >> t) & 1) as u128;
-                wt = mul(wt, add(add(1, tau[t]), bit));
-            }
-            wt
-        })
-        .collect()
-}
-
-/// Prove side. Order: absorb public output bytes · final-binding sum-check
-/// (r_k drawn; claim = M̂_final(r_k)) · packed-inc bit decomposition at ρ*_j ·
-/// ∆⋆/non-emptiness per component · placing sum-check at the same ρ*_j with
-/// fresh τ (claim c derived from the bit claims) · segment bit claims.
-pub fn twist_tape_prove(
-    tr: &mut Transcript,
-    trace: &mtape::TapeTrace,
-    d: usize,
-    ctx: &mut StageCtx,
-) -> TwistTapeProof {
-    let (a, n) = (trace.a, trace.n);
-    let w = a / d;
-    let comps = trace.components(d);
-    let output = trace.output_bytes();
-    tr.absorb_bytes(dom::TWIST, &output.len().to_le_bytes());
-    tr.absorb_bytes(dom::TWIST, &output);
-
-    let r_k = challenge_vec(tr, dom::TWIST, a);
-    let claim = mtape::final_memory_eval(&r_k, &output);
-    let incp = trace.inc_table();
-    let mut fs = vec![Factor::Eq {
-        tau: r_k.clone(),
-        first_var: 0,
-    }];
-    fs.extend(comp_table_factors(&comps, a, n, 0));
-    fs.push(Factor::Table(TableFactor::span(d, a, n, incp.clone())));
-    let inst = SumcheckInstance {
-        num_vars: a + n,
-        claim,
-        products: vec![Product { factors: fs }],
-    };
-    let final_sc = sc_prove_bound(tr, dom::TWIST, &inst);
-
-    // packed inc bit decomposition at ρ*_j.
-    let rho_j = final_sc.rho[a..].to_vec();
-    let incs = trace.incs();
-    let mut inc_bits = Vec::with_capacity(ELL);
-    for o in 0..ELL {
-        let col: Vec<K> = (0..(1usize << n))
-            .map(|j| ((incs[j] >> o) & 1) as u128)
-            .collect();
-        inc_bits.push(eval_mle(&col, &rho_j));
-    }
-    absorb_flds(tr, dom::TWIST, &inc_bits);
-    let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), inc_bits[o])));
-    assert_eq!(pack, final_sc.claim(d).unwrap(), "tape IncP packing check");
-
-    let mut onehot_v = Vec::with_capacity(d);
-    for c in &comps {
-        onehot_v.push(onehot_prove(tr, c, w, n));
-    }
-    let mut nonempty_v = Vec::with_capacity(d);
-    for c in &comps {
-        nonempty_v.push(nonempty_prove(tr, c, w, n));
-    }
-
-    // placing at the inc claim point ρ*_j; τ fresh.
-    let tau = challenge_vec(tr, dom::TWIST, 3);
-    let pb = tape_placed_table(trace, n);
-    let wts = tau_weights(&tau);
-    let mut cval: K = 0;
-    for k in 0..8usize {
-        let byte_val: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, inc_bits[8 * k + b])));
-        cval = add(cval, mul(wts[k], byte_val));
-    }
-    let placing_inst = SumcheckInstance {
-        num_vars: 3 + n,
-        claim: cval,
-        products: vec![Product {
-            factors: vec![
-                Factor::Table(TableFactor::span(2, 0, 3, wts.clone())),
-                Factor::Eq {
-                    tau: rho_j.clone(),
-                    first_var: 3,
-                },
-                Factor::Table(TableFactor::span(0, 0, 3 + n, pb.clone())),
-            ],
-        }],
-    };
-    let placing = sc_prove_bound(tr, dom::TWIST, &placing_inst);
-    let pb_claim = placing.claim(0).unwrap();
-    let mut seg_bits = Vec::with_capacity(8);
-    for b in 0..8 {
-        let col: Vec<K> = (0..(1usize << (3 + n)))
-            .map(|idx| ((pb[idx] >> b) & 1) as u128)
-            .collect();
-        seg_bits.push(eval_mle(&col, &placing.rho));
-    }
-    absorb_flds(tr, dom::TWIST, &seg_bits);
-    let seg_pack: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, seg_bits[b])));
-    assert_eq!(seg_pack, pb_claim, "tape segment packing check");
-
-    // Ledger + G components.
-    for (i, c) in comps.iter().enumerate() {
-        push_component_claim(
-            ctx,
-            c,
-            &comp_points(&final_sc.rho, i, w, a),
-            final_sc.claim(i).unwrap(),
-            Stage::TwistTape,
-        );
-    }
-    for (o, &b) in inc_bits.iter().enumerate() {
-        let poly = PolyId::Packed(ctx.ids.next_packed);
-        ctx.ids.next_packed += 1;
-        ctx.push_g(poly, bit_col(&incs, o), &rho_j, b);
-        ctx.record(poly, &rho_j, b, Stage::TwistTape, Stage::Mosaic);
-    }
-    for (ci, oh) in onehot_v.iter().enumerate() {
-        let mut pt_r = oh.r.clone();
-        pt_r.extend(oh.sc.rho.iter().copied());
-        push_component_claim(
-            ctx,
-            &comps[ci],
-            &pt_r,
-            oh.sc.claim(0).unwrap(),
-            Stage::TwistTape,
-        );
-        let mut pt_rp = oh.r_prime.clone();
-        pt_rp.extend(oh.sc.rho.iter().copied());
-        push_component_claim(
-            ctx,
-            &comps[ci],
-            &pt_rp,
-            oh.sc.claim(1).unwrap(),
-            Stage::TwistTape,
-        );
-    }
-    for (ci, ne) in nonempty_v.iter().enumerate() {
-        push_component_claim(
-            ctx,
-            &comps[ci],
-            &ne.rho,
-            ne.claim(0).unwrap(),
-            Stage::TwistTape,
-        );
-    }
-    for (b, &sb) in seg_bits.iter().enumerate() {
-        let col: Vec<u8> = (0..(1usize << (3 + n)))
-            .map(|idx| ((pb[idx] >> b) & 1) as u8)
-            .collect();
-        let poly = PolyId::Segment(SEG_TAPE);
-        ctx.push_g(poly, col, &placing.rho, sb);
-        ctx.record(poly, &placing.rho, sb, Stage::TwistTape, Stage::Mosaic);
-    }
-
-    TwistTapeProof {
-        final_sc,
-        inc_bits,
-        onehot: onehot_v,
-        nonempty: nonempty_v,
-        placing,
-        seg_bits,
-        tau,
-    }
-}
-
-pub fn twist_tape_verify(
-    tr: &mut Transcript,
-    params: (usize, usize, usize), // (a, d, n)
-    output: &[u8],
-    proof: &TwistTapeProof,
-    _ctx: &mut StageCtx,
-) -> Result<(), String> {
-    let (a, d, n) = params;
-    let w = a / d;
-    tr.absorb_bytes(dom::TWIST, &output.len().to_le_bytes());
-    tr.absorb_bytes(dom::TWIST, output);
-    let r_k = challenge_vec(tr, dom::TWIST, a);
-    let claim = mtape::final_memory_eval(&r_k, output);
-    let phv = vec![0u128; 1 << (a + n)];
-    let mut fs = vec![Factor::Eq {
-        tau: r_k,
-        first_var: 0,
-    }];
-    for i in 0..d {
-        fs.push(Factor::Table(TableFactor::span(i, 0, a + n, phv.clone())));
-    }
-    fs.push(Factor::Table(TableFactor::span(
-        d,
-        a,
-        n,
-        vec![0u128; 1 << n],
-    )));
-    let inst = SumcheckInstance {
-        num_vars: a + n,
-        claim,
-        products: vec![Product { factors: fs }],
-    };
-    let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.final_sc.sc)?;
-    if rho != proof.final_sc.rho {
-        return Err("tape final ρ* mismatch".into());
-    }
-
-    let rho_j = rho[a..].to_vec();
-    if proof.inc_bits.len() != ELL {
-        return Err("tape inc bit width".into());
-    }
-    absorb_flds(tr, dom::TWIST, &proof.inc_bits);
-    let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), proof.inc_bits[o])));
-    if pack != proof.final_sc.claim(d)? {
-        return Err("tape IncP packing check failed".into());
-    }
-
-    if proof.onehot.len() != d || proof.nonempty.len() != d {
-        return Err("tape component count".into());
-    }
-    for oh in &proof.onehot {
-        onehot_verify(tr, w, n, oh)?;
-    }
-    for ne in &proof.nonempty {
-        nonempty_verify(tr, w, n, ne)?;
-    }
-
-    // placing: τ fresh, claim c derived from the bit claims.
-    let tau = challenge_vec(tr, dom::TWIST, 3);
-    if tau != proof.tau {
-        return Err("τ mismatch".into());
-    }
-    let wts = tau_weights(&tau);
-    let mut cval: K = 0;
-    for k in 0..8usize {
-        let byte_val: K = (0..8).fold(0, |acc, b| {
-            add(acc, mul(1u128 << b, proof.inc_bits[8 * k + b]))
-        });
-        cval = add(cval, mul(wts[k], byte_val));
-    }
-    let placing_inst = SumcheckInstance {
-        num_vars: 3 + n,
-        claim: cval,
-        products: vec![Product {
-            factors: vec![
-                Factor::Table(TableFactor::span(2, 0, 3, wts.clone())),
-                Factor::Eq {
-                    tau: rho_j,
-                    first_var: 3,
-                },
-                Factor::Table(TableFactor::span(0, 0, 3 + n, vec![0u128; 1 << (3 + n)])),
-            ],
-        }],
-    };
-    let prho = sc_verify_bound(tr, dom::TWIST, &placing_inst, &proof.placing.sc)?;
-    if prho != proof.placing.rho {
-        return Err("placing ρ* mismatch".into());
-    }
-    let wts_claim = proof.placing.claim(2)?;
-    if wts_claim != eval_mle(&wts, &prho[..3]) {
-        return Err("placing wts claim ≠ eq(τ) closed form".into());
-    }
-    if proof.seg_bits.len() != 8 {
-        return Err("tape segment bit width".into());
-    }
-    absorb_flds(tr, dom::TWIST, &proof.seg_bits);
-    let seg_pack: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, proof.seg_bits[b])));
-    if seg_pack != proof.placing.claim(0)? {
-        return Err("tape segment packing check failed".into());
-    }
-    Ok(())
 }
 
 // ─── twist state stage (v2.1 state tape) ─────────────────────────────────────
@@ -4065,4 +3760,399 @@ pub fn mosaic_from_bytes(
         eval_rom,
         eval_ram0,
     })
+}
+
+// ─── OWT: the OUTPUT-WINDOW TELESCOPE ([repr stage 2], page 05) ──────────────
+//
+// The paper has NO output tape (§5.1 l.1288-1293 + Remark 4: outputs bind
+// as public data at the boundary via an extra sum-check over the instance
+// coordinates): ECALL-3 emissions are byte-granular sub-word stores into
+// the machine-reserved output window of the RAM instance (the store Router
+// places the lanes per §5.4, "commits to no additional polynomials"), and
+// THIS stage binds the window's final content to the PUBLIC output `out`:
+//
+//   v* = Σ_j eq(rho_j, j) · Π_{c<RAM_D} comp_c(σ_c, j) · IncW(j)
+//
+// with ρ27 = [rho_k(17) ‖ 0…01] the window-word point (rho_k drawn over
+// the window's 2^17 words; the high address bits are the base OUTW = 2^26),
+// σ_c = ρ27's 3-bit slices, comp_c the TwistRam WRITE-sequence one-hot
+// components (the factor column eq3(σ_c, compval_c(j)); the one-hot lift
+// makes the factor's final a DIRECT claim on the committed comp table at
+// [σ_c ‖ rho_j]), IncW the packed write increment. The fixed high slices
+// zero every non-window write's factor product, so the honest summand
+// lives exactly on the emissions' stores. The claim:
+//
+//   v* = fold(out')(rho_k) ⊕ eq(rho_k, wl) · H*
+//
+// with out' = out zero-padded to the window (the verifier folds it), wl =
+// (|out|−1) >> 3, and H* the final pending word — the last emission's
+// overflow, never stored; prover-claimed, validated by this equation (a
+// wrong H* shifts v* off what the committed increments sum to). EXACT:
+// append-only disjoint lanes ⇒ XOR = concatenation inside the increments
+// (the retired tape's own argument, MMEM §2.3), and the random rho_k makes
+// the bind position-exact — misplaced, duplicated or permuted bytes all
+// break it, which subsumes the retired scan link's duty (page 05 §2).
+
+/// The output window's word base in the RAM word space (bit 26; the window
+/// [OUTW, OUTW + 2^17) holds 1 MiB of bytes = OUTPUT_CAP).
+pub const OUTW: usize = 1 << 26;
+/// log2 of the window's word count.
+pub const OUTW_LOG: usize = 17;
+
+/// wl — the last output word index (no H-term for the empty output).
+fn owt_last_word(out_len: usize) -> Option<usize> {
+    out_len.checked_sub(1).map(|i| i >> 3)
+}
+
+/// The verifier-side fold of `out` zero-padded to the window, at rho_k.
+pub fn owt_fold_out(out: &[u8], rho_k: &[K]) -> K {
+    debug_assert_eq!(rho_k.len(), OUTW_LOG);
+    let mut words = vec![0u64; 1usize << OUTW_LOG];
+    for (i, &b) in out.iter().enumerate() {
+        words[i >> 3] |= (b as u64) << (8 * (i & 7));
+    }
+    let eqw = eq_table(rho_k);
+    let mut acc: K = 0;
+    for (wk, &w) in words.iter().enumerate() {
+        if w != 0 && eqw[wk] != 0 {
+            acc = add(acc, mul(eqw[wk], w));
+        }
+    }
+    acc
+}
+
+/// eq(rho, idx).
+fn owt_eq_at(rho: &[K], idx: usize) -> K {
+    let mut acc: K = 1;
+    for (i, &r) in rho.iter().enumerate() {
+        let bit = ((idx >> i) & 1) as u128;
+        acc = mul(acc, add(add(1, r), bit));
+    }
+    acc
+}
+
+/// The public claim constant v* (both sides compute it identically).
+pub fn owt_public_claim(out: &[u8], rho_k: &[K], h_star: u64) -> K {
+    let mut v = owt_fold_out(out, rho_k);
+    if let Some(wl) = owt_last_word(out.len()) {
+        v = add(v, mul(owt_eq_at(rho_k, wl), h_star));
+    }
+    v
+}
+
+/// The OWT wire proof: H* + the bound sum-check + the 64 IncW bit claims.
+#[derive(Clone)]
+pub struct OwtProof {
+    pub h_star: u128,
+    pub sc: BoundSc,
+    pub inc_bits: Vec<K>,
+}
+
+/// The per-comp slice points σ_c of ρ27 = [rho_k ‖ OUTW's bits].
+fn owt_slice_points(rho_k: &[K]) -> Vec<Vec<K>> {
+    let (a, d) = owt_dims();
+    let w = a / d;
+    let mut rho27: Vec<K> = rho_k.to_vec();
+    for i in OUTW_LOG..a {
+        rho27.push(((i == a - 1) as u128));
+    }
+    (0..d).map(|c| rho27[c * w..(c + 1) * w].to_vec()).collect()
+}
+
+fn owt_dims() -> (usize, usize) {
+    (crate::memwire::RAM_A, crate::memwire::RAM_D)
+}
+
+/// compval_c(j): chunk c of cycle j's write address.
+fn owt_compval(write_addrs: &[usize], j: usize, c: usize) -> usize {
+    let (a, d) = owt_dims();
+    let w = a / d;
+    (write_addrs[j] >> (c * w)) & ((1usize << w) - 1)
+}
+
+/// The sum-check instance (tables filled for the prover; empty for the
+/// verifier — the bound verifier reads only ids/windows/lengths).
+fn owt_instance(
+    n: usize,
+    claim: K,
+    rho_j: &[K],
+    slices: &[Vec<K>],
+    tables: Option<(&[usize], &[u64])>,
+) -> SumcheckInstance {
+    let (a, d) = owt_dims();
+    let _ = a;
+    let vars: Vec<usize> = (0..n).collect();
+    let mut factors: Vec<Factor> = vec![Factor::Eq {
+        tau: rho_j.to_vec(),
+        first_var: 0,
+    }];
+    for c in 0..d {
+        let vals = match tables {
+            Some((addrs, _)) => {
+                let tab = eq_table(&slices[c]);
+                (0..1usize << n)
+                    .map(|j| tab[owt_compval(addrs, j, c)])
+                    .collect()
+            }
+            None => Vec::new(),
+        };
+        factors.push(Factor::Table(TableFactor {
+            id: c + 1,
+            vars: vars.clone(),
+            vals,
+        }));
+    }
+    let inc_vals = match tables {
+        Some((_, incs)) => incs[..1usize << n].to_vec(),
+        None => Vec::new(),
+    };
+    factors.push(Factor::Table(TableFactor {
+        id: d + 1,
+        vars,
+        vals: inc_vals,
+    }));
+    SumcheckInstance {
+        num_vars: n,
+        claim,
+        products: vec![Product { factors }],
+    }
+}
+
+pub struct OwtStageOut {
+    pub proof: OwtProof,
+    /// 9 comp claims at [σ_c ‖ rho_j] + 64 IncW bit claims at [c ‖ rho_j].
+    pub claims: Vec<(u32, Vec<K>, K)>,
+}
+
+pub fn owt_stage_prove(
+    tr: &mut Transcript,
+    write_addrs: &[usize],
+    incs: &[u64],
+    out: &[u8],
+    log_t: u32,
+    h_star: u64,
+) -> OwtStageOut {
+    let n = log_t as usize;
+    let (a, d) = owt_dims();
+    let t = 1usize << n;
+    // transcript order: absorb H*, draw rho_k, compute+absorb v*, draw
+    // rho_j, run the bound sum-check, absorb the inc bits.
+    tr.absorb_field(dom::TWIST, FK(h_star));
+    let rho_k: Vec<K> = (0..OUTW_LOG).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let slices = owt_slice_points(&rho_k);
+    let v_star = owt_public_claim(out, &rho_k, h_star);
+    tr.absorb_field(dom::TWIST, FK(v_star));
+    let rho_j: Vec<K> = (0..n).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let inst = owt_instance(n, v_star, &rho_j, &slices, Some((write_addrs, incs)));
+    let sc = sc_prove_bound(tr, dom::TWIST, &inst);
+    // the IncW packed final decomposes into 64 bit claims (the fresh-claim
+    // pattern): Σ 2^c·b_c == packed, bits absorbed then PCS-checked.
+    let packed = sc.claim(d + 1).expect("packed inc final");
+    let bits: Vec<K> = (0..64)
+        .map(|c| {
+            let col: Vec<K> = (0..t).map(|j| ((incs[j] >> c) & 1) as u128).collect();
+            eval_mle(&col, &sc.rho)
+        })
+        .collect();
+    let mut wacc: K = 0;
+    for (c, &b) in bits.iter().enumerate() {
+        wacc = add(wacc, mul(1u128 << c, b));
+    }
+    assert_eq!(wacc, packed, "owt: inc packed identity");
+    for &b in &bits {
+        tr.absorb_field(dom::TWIST, FK(b));
+    }
+    let mut claims = Vec::with_capacity(d + 64);
+    for c in 0..d {
+        let val = sc.claim(c + 1).expect("comp final");
+        let mut pt = slices[c].clone();
+        pt.extend(sc.rho.iter().copied());
+        claims.push((crate::memwire::AUX_OH_RAMW + c as u32, pt, val));
+    }
+    for (c, &b) in bits.iter().enumerate() {
+        let mut pt: Vec<K> = (0..6).map(|i| (((c as u64) >> i) & 1) as u128).collect();
+        pt.extend(sc.rho.iter().copied());
+        claims.push((crate::memwire::AUX_INC_RAM, pt, b));
+    }
+    OwtStageOut {
+        proof: OwtProof {
+            h_star: h_star as u128,
+            sc,
+            inc_bits: bits,
+        },
+        claims,
+    }
+}
+
+pub fn owt_stage_verify(
+    tr: &mut Transcript,
+    out: &[u8],
+    log_t: u32,
+    proof: &OwtProof,
+) -> Result<Vec<(u32, Vec<K>, K)>, String> {
+    let n = log_t as usize;
+    let (_a, d) = owt_dims();
+    if proof.inc_bits.len() != 64 {
+        return Err("owt: inc bit count".into());
+    }
+    tr.absorb_field(dom::TWIST, FK(proof.h_star));
+    let rho_k: Vec<K> = (0..OUTW_LOG).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let slices = owt_slice_points(&rho_k);
+    let v_star = owt_public_claim(out, &rho_k, proof.h_star as u64);
+    tr.absorb_field(dom::TWIST, FK(v_star));
+    let rho_j: Vec<K> = (0..n).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let inst = owt_instance(n, v_star, &rho_j, &slices, None);
+    let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;
+    if rho != proof.sc.rho {
+        return Err("owt: rho echo mismatch".into());
+    }
+    if rho != rho_j {
+        return Err("owt: rho != rho_j".into());
+    }
+    let packed = proof.sc.claim(d + 1)?;
+    let mut wacc: K = 0;
+    for (c, &b) in proof.inc_bits.iter().enumerate() {
+        wacc = add(wacc, mul(1u128 << c, b));
+        tr.absorb_field(dom::TWIST, FK(b));
+    }
+    if wacc != packed {
+        return Err("owt: inc packed identity".into());
+    }
+    let mut claims = Vec::with_capacity(d + 64);
+    for c in 0..d {
+        let val = proof.sc.claim(c + 1)?;
+        let mut pt = slices[c].clone();
+        pt.extend(rho.iter().copied());
+        claims.push((crate::memwire::AUX_OH_RAMW + c as u32, pt, val));
+    }
+    for (c, &b) in proof.inc_bits.iter().enumerate() {
+        let mut pt: Vec<K> = (0..6).map(|i| (((c as u64) >> i) & 1) as u128).collect();
+        pt.extend(rho.iter().copied());
+        claims.push((crate::memwire::AUX_INC_RAM, pt, b));
+    }
+    Ok(claims)
+}
+
+/// Codec: H* ‖ BoundSc ‖ 64 bits (the memwire put_sc/get_sc helpers).
+pub fn owt_to_bytes(p: &OwtProof) -> Vec<u8> {
+    let mut b = Vec::new();
+    crate::memwire::fld256(&mut b, p.h_star);
+    crate::memwire::put_sc(&mut b, &p.sc);
+    crate::memwire::flds256(&mut b, &p.inc_bits);
+    b
+}
+
+pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
+    let mut sr = crate::wire::SectionReader::new(bytes).map_err(|e| e.to_string())?;
+    let h = sr
+        .fields256(1)
+        .map_err(|e| e.to_string())?[0]
+        .to_k()
+        .ok_or("non-canonical H*")?
+        .0;
+    let sc = crate::memwire::get_sc(&mut sr)?;
+    let fs = sr.fields256(64).map_err(|e| e.to_string())?;
+    let mut inc_bits = Vec::with_capacity(64);
+    for x in &fs {
+        inc_bits.push(x.to_k().ok_or("non-canonical inc bit")?.0);
+    }
+    if !sr.done() {
+        return Err("trailing bytes in owt".into());
+    }
+    Ok(OwtProof {
+        h_star: h,
+        sc,
+        inc_bits,
+    })
+}
+
+#[cfg(test)]
+mod owt_tests {
+    use super::*;
+
+    fn fake_tr(seed: u64) -> Transcript {
+        Transcript::new(&seed.to_le_bytes())
+    }
+
+    /// Round-trip + exactness + the full tamper matrix (page 05's P2 pin).
+    #[test]
+    fn owt_roundtrip_and_tamper() {
+        let n = 6usize;
+        let t = 1usize << n;
+        // emissions: 8 bytes at λ=0 (word store); 3 bytes at λ=8; a
+        // CROSSING 8-byte emission at λ=11 (a=3: the store covers lanes
+        // [0,8) of word OUTW+1 — lanes [0,3) preserve, [3,8) place bytes
+        // 0..5 — and bytes 5..8 overflow to H, never stored).
+        let mut out: Vec<u8> = Vec::new();
+        let mut addrs = vec![0usize; t];
+        let mut incs = vec![0u64; t];
+        out.extend_from_slice(&[1, 2, 3, 4, 5, 6, 7, 8]);
+        addrs[1] = OUTW;
+        incs[1] = 0x0807060504030201;
+        out.extend_from_slice(&[0xaa, 0xbb, 0xcc]);
+        addrs[2] = OUTW + 1;
+        incs[2] = 0x00ccbbaa;
+        let vals: Vec<u8> = (0x11..=0x18).collect();
+        out.extend_from_slice(&vals);
+        addrs[3] = OUTW + 1;
+        let mut inc3: u64 = 0;
+        for i in 0..5usize {
+            inc3 |= (vals[i] as u64) << (8 * (3 + i));
+        }
+        incs[3] = inc3;
+        let mut h = 0u64;
+        for i in 5..8usize {
+            h |= (vals[i] as u64) << (8 * (i - 5));
+        }
+        let mut ts = fake_tr(7);
+        let o = owt_stage_prove(&mut ts, &addrs, &incs, &out, n as u32, h);
+        let mut tv = fake_tr(7);
+        let vc = owt_stage_verify(&mut tv, &out, n as u32, &o.proof).expect("verify");
+        assert_eq!(o.claims, vc);
+        // codec roundtrip.
+        let rt = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
+        let mut tv = fake_tr(7);
+        assert_eq!(owt_stage_verify(&mut tv, &out, n as u32, &rt).unwrap(), vc);
+        // wrong output rejects.
+        let mut out2 = out.clone();
+        out2[0] ^= 1;
+        let mut tv = fake_tr(7);
+        assert!(owt_stage_verify(&mut tv, &out2, n as u32, &o.proof).is_err());
+        // a longer output rejects (the length moves wl and the fold).
+        let mut out3 = out.clone();
+        out3.push(0xff);
+        let mut tv = fake_tr(7);
+        assert!(owt_stage_verify(&mut tv, &out3, n as u32, &o.proof).is_err());
+        // wrong H* rejects.
+        let mut bad = o.proof.clone();
+        bad.h_star ^= 1;
+        let mut tv = fake_tr(7);
+        assert!(owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err());
+        // every round-message flip rejects.
+        let n_msgs = o.proof.sc.sc.rounds.len();
+        for i in 0..n_msgs {
+            let mut bad = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
+            bad.sc.sc.rounds[i].0[0] = add(bad.sc.sc.rounds[i].0[0], 1);
+            let mut tv = fake_tr(7);
+            assert!(
+                owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err(),
+                "flip {i} must reject"
+            );
+        }
+        // every inc-bit flip rejects.
+        for i in 0..64 {
+            let mut bad = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
+            bad.inc_bits[i] = add(bad.inc_bits[i], 1);
+            let mut tv = fake_tr(7);
+            assert!(
+                owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err(),
+                "bit flip {i} must reject"
+            );
+        }
+        // empty output: no H-term, all-zero window.
+        let mut ts = fake_tr(9);
+        let o0 = owt_stage_prove(&mut ts, &addrs, &[], n as u32, 0);
+        let mut tv = fake_tr(9);
+        assert!(owt_stage_verify(&mut tv, &[], n as u32, &o0.proof).is_ok());
+    }
 }

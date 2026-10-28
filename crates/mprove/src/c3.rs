@@ -17,9 +17,8 @@
 //! transcript-bound here; the R1CS pinning is the vm lead's marith work.
 
 use crate::memstages::{
-    build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
-    shout_stage_to_bytes, shout_witness_bits, tape_stage_from_bytes, tape_stage_to_bytes,
-    verify_tape, ShoutStage, TapeStageProof,
+    build_ohf_support, rom_bit_table, shout_stage_from_bytes,
+    shout_stage_to_bytes, shout_witness_bits, ShoutStage,
 };
 use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
 use crate::memwire_stages::{
@@ -52,8 +51,7 @@ pub struct C3Proof {
     pub vs_section: Vec<u8>,
     pub regs_section: Vec<u8>,
     pub ram_section: Vec<u8>,
-    pub tape_section: Vec<u8>,
-    pub scan_section: Vec<u8>,
+    pub owt_section: Vec<u8>,
     pub state_section: Vec<u8>,
     pub shift_section: Vec<u8>,
     pub store_section: Vec<u8>,
@@ -114,7 +112,7 @@ fn assemble_claims(
     ram_claims: &[StageClaim],
     ram_proof: &TwistStageProof,
     log_words: usize,
-    tape_claims: &[(u32, Vec<F256>, F256)],
+    owt_claims: &[(u32, Vec<K>, K)],
     state_rho: &[u128],
     state_cols: &[(u32, u128)],
     shift_r_o: &[u128],
@@ -132,7 +130,13 @@ fn assemble_claims(
     let t = 1usize << log_t;
     let a_rom = a_rom as usize;
     let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
-    claims.extend(tape_claims.iter().cloned());
+    claims.extend(owt_claims.iter().map(|(c, pt, v)| {
+        (
+            *c,
+            pt.iter().map(|&x| memwire::fk256(x)).collect(),
+            memwire::fk256(*v),
+        )
+    }));
     claims.extend(regs_claims.iter().map(f_claim));
     claims.extend(ram_claims.iter().map(f_claim));
     // state: 33 unit claims on IncState
@@ -602,67 +606,6 @@ pub fn prove_c3_with_records(
     rmark("twist_ram");
     // w_mem's witness tables are folded; free before the tape/pcs stages
     drop(w_mem);
-    // ---- STAGE 4: TwistTape ----
-    let tape_spec = layout
-        .segs
-        .iter()
-        .find(|s| s.id == marith::layout::SegId::Tape)
-        .cloned()
-        .unwrap();
-    let tape_base = tape_spec.base as usize;
-    let tape_code = marith::layout::SegId::Tape.code();
-    let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-    let mut tt = build_tape_tables(&sys.w_rows, tape_base, &out, sys.log_t)?;
-    rmark("tape_tables");
-    let log_l2 = tt.log_l2;
-    // [DIET#9] bit-packed tape segment table (byte-per-bit was 2^(lt+7) B).
-    let mut tape_tab = msumcheck::BitTab::zeroed((1usize << tape_alloc) * t);
-    for i in 0..tape_tab.bits {
-        if wb(i >> tape_alloc, tape_base + (i & ((1 << tape_alloc) - 1))) == 1 {
-            tape_tab.set_bit(i);
-        }
-    }
-    let tape_bits: std::sync::Arc<msumcheck::BitTab> = std::sync::Arc::new(tape_tab);
-    let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
-    drop(tape_bits);
-    tmark("tape");
-    rmark("tape");
-    // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----
-    // One synthetic cell: read at u sees m0 ^ incs[<u] = OFFS(u-1)
-    // (telescoping), forced to equal the OFF(u) prior; the write value
-    // OFF(u) ^ inc[u] = OFFS(u) is bound by the OFFS prior. Kills the
-    // permutation forgery (free per-row offsets).
-    let t_rows = 1usize << sys.log_t;
-    let scan_incs: Vec<u64> = (0..t_rows)
-        .map(|u| tt.f_off[u].0 as u64 ^ tt.f_offs[u].0 as u64)
-        .collect();
-    let scan_trace = mmem::twist::TwistTrace {
-        n: sys.log_t as usize,
-        a: 1,
-        read_addrs: vec![vec![0usize; t_rows]],
-        write_addrs: vec![0usize; t_rows],
-        incs: scan_incs,
-        m0: vec![0u64; 2],
-    };
-    let scan_params = memwire::TwistStageParams {
-        a: 1,
-        d: 1,
-        n: sys.log_t as usize,
-        p: 1,
-        log_words: 0,
-        regs: false,
-        inc_code: memwire::AUX_INC_SCAN,
-        // the wrappers are (u low n, i high 6) — the prior claim cites
-        // them as [r_j ‖ q] (the WIP-5 attempt failed only because it
-        // split the point at len-6 instead of 6; scan@6 is the match).
-        prior_row_low: true,
-    };
-    let scan_codes = vec![crate::memstages::AUX_OFFW, crate::memstages::AUX_OFFSW];
-    let mut scan =
-        memwire::twist_stage_prove(&mut ts, &scan_trace, &scan_params, &[], scan_codes.clone());
-    tmark("scan");
-    rmark("scan");
-
     // ---- STAGE 5: TwistState ----
     let inc_base = layout.col_base(marith::layout::SegId::IncState) as usize;
     let state_bits: Vec<Vec<u8>> = (0..t)
@@ -712,8 +655,13 @@ pub fn prove_c3_with_records(
     };
     let old: Vec<u64> = (0..t).map(|j| word(j, sc_base)).collect();
     let srcw: Vec<u64> = (0..t).map(|j| word(j, sc_base + 64)).collect();
+    // [repr stage 2] the width field is 3 bits carrying w-1 (w ∈ 1..=8).
     let width: Vec<usize> = (0..t)
-        .map(|j| (wb(j, lb_base2 + 3) as usize) | ((wb(j, lb_base2 + 4) as usize) << 1))
+        .map(|j| {
+            (wb(j, lb_base2 + 3) as usize)
+                | ((wb(j, lb_base2 + 4) as usize) << 1)
+                | ((wb(j, lb_base2 + 5) as usize) << 2)
+        })
         .collect();
     let low3: Vec<[u8; 3]> = (0..t)
         .map(|j| [wb(j, lb_base2), wb(j, lb_base2 + 1), wb(j, lb_base2 + 2)])
@@ -745,6 +693,22 @@ pub fn prove_c3_with_records(
     let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);
     tmark("store");
     rmark("store");
+    // ---- STAGE 7b: OWT (the output-window telescope) ----
+    // The output channel's public binding: the window's final content (the
+    // RAM increments of the emission stores) folds to the public `out` at
+    // a verifier-drawn window point, with the final pending word claimed.
+    // Replaces the retired tape stage's D1-D4 + the scan link (page 05).
+    let h_star = records.last().map(|r| r.hold_out).unwrap_or(0);
+    let owt = crate::memstages_stages::owt_stage_prove(
+        &mut ts,
+        &sys.ram.write_addrs,
+        &sys.ram.incs,
+        &out,
+        log_t,
+        h_star,
+    );
+    tmark("owt");
+    rmark("owt");
     // ---- STAGE 8: Shout ----
     let rom = mvm::rom::Rom::build(exp);
     let pc_spec = layout
@@ -797,7 +761,7 @@ pub fn prove_c3_with_records(
         &ram.claims,
         &ram.proof,
         log_words,
-        &tape_claims,
+        &owt.claims,
         &state.rho,
         &state.cols,
         &shift.r_o,
@@ -814,26 +778,9 @@ pub fn prove_c3_with_records(
     );
     tmark("assemble");
     rmark("assemble");
-    // aux tables for the mosaic: tape components + regs/ram comp tables.
-    // Tables are MOVED (no clones): tt.bits and the stage aux fields are not
-    // read after this point.
-    // [bit-sliced EQM routing, 2026-10-22] every tape component is a plain
-    // Bytes table — the WPJ one-hot slot (and its 2^(log_t+3+lq)-bit G
-    // block, scattered through ExtraTab::Ohf) is gone; the routing lives
-    // in the lq AUX_EQM+k components of log_len log_t+4 each.
-    let lens = crate::memstages::tape_component_lens(sys.log_t, log_l2);
-    let mut extra: Vec<(u32, crate::pcs::ExtraTab)> = std::mem::take(&mut tt.bits)
-        .into_iter()
-        .zip(lens.iter())
-        .map(|(b, (c, _log_len))| {
-            (
-                *c,
-                crate::pcs::ExtraTab::Packed(
-                    std::sync::Arc::try_unwrap(b).unwrap_or_else(|arc| (*arc).clone()),
-                ),
-            )
-        })
-        .collect();
+    // aux tables for the mosaic: regs/ram comp tables ([repr stage 2] the
+    // tape components are GONE; the OWT claims the RAM's own comps/inc).
+    let mut extra: Vec<(u32, crate::pcs::ExtraTab)> = Vec::new();
     extra.push((
         crate::memstages::AUX_OHF,
         crate::pcs::ExtraTab::Ohf {
@@ -851,28 +798,8 @@ pub fn prove_c3_with_records(
             .into_iter()
             .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
     );
-    extra.extend(
-        std::mem::take(&mut scan.aux)
-            .into_iter()
-            .map(|(c, b)| (c, crate::pcs::ExtraTab::Packed(b))),
-    );
     let extra_lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.log_len())).collect();
     let mut stage_claims = asm.claims.clone();
-    stage_claims.extend(
-        scan.claims
-            .iter()
-            .map(|c| {
-                (
-                    c.code,
-                    c.point
-                        .iter()
-                        .map(|&k| F256::from_k(mfield::K(k)))
-                        .collect(),
-                    F256::from_k(mfield::K(c.value)),
-                )
-            })
-            .collect::<Vec<(u32, Vec<F256>, F256)>>(),
-    );
     stage_claims.extend(shout_claims.clone());
     // ledger (debug replay of producer/consumer edges)
     let mut ledger = crate::ledger::ClaimLedger::new();
@@ -946,8 +873,7 @@ pub fn prove_c3_with_records(
         vs_section: vs_proof_to_bytes(&vs_proof),
         regs_section: memwire::twist_stage_to_bytes(&regs.proof),
         ram_section: memwire::twist_stage_to_bytes(&ram.proof),
-        tape_section: tape_stage_to_bytes(&tape_proof),
-        scan_section: memwire::twist_stage_to_bytes(&scan.proof),
+        owt_section: crate::memstages_stages::owt_to_bytes(&owt.proof),
         state_section: state_stage_to_bytes(&state.proof),
         shift_section: shift_stage_to_bytes(&shift.proof),
         store_section: store_stage_to_bytes(&store.proof),
@@ -959,9 +885,11 @@ pub fn prove_c3_with_records(
 
 /// The mosaic aux extras (code, log_len) for the wired stages — shared by P
 /// and V so the component lists are identical.
-pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)> {
+pub fn stage_extra_lens(log_t: u32, _log_l2: u32, a_rom: u32) -> Vec<(u32, usize)> {
+    // [repr stage 2] the tape aux comps + the scan instance are GONE; the
+    // OWT adds NOTHING (it claims the RAM's own comps/inc tables).
     let lt = log_t as usize;
-    let mut out = crate::memstages::tape_component_lens(log_t, log_l2);
+    let mut out: Vec<(u32, usize)> = Vec::new();
     out.push((crate::memstages::AUX_OHF, lt + a_rom as usize));
     // regs comps: (p+1) seqs x d chunks of width REGS_A/REGS_D = 3.
     for s in 0..3 {
@@ -984,14 +912,6 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
         }
     }
     out.push((memwire::AUX_INC_RAM, lt + 6));
-    // tape-scan instance: (p+1)=2 comps of w=1 bit (codes from
-    // aux_code_base(regs=false) = AUX_OH_RAMR.. — lens lt+1 differ from the
-    // RAM comps' lt+RAM_A/RAM_D, so the (code, log_len) mapping
-    // disambiguates), plus its own increment table (shared (6+n)
-    // geometry — own code).
-    out.push((memwire::AUX_OH_RAMR, lt + 1));
-    out.push((memwire::AUX_OH_RAMR + 1, lt + 1));
-    out.push((memwire::AUX_INC_SCAN, lt + 6));
     out
 }
 
@@ -1001,8 +921,7 @@ pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
     w.section(|b| b.extend_from_slice(&p.vs_section));
     w.section(|b| b.extend_from_slice(&p.regs_section));
     w.section(|b| b.extend_from_slice(&p.ram_section));
-    w.section(|b| b.extend_from_slice(&p.tape_section));
-    w.section(|b| b.extend_from_slice(&p.scan_section));
+    w.section(|b| b.extend_from_slice(&p.owt_section));
     w.section(|b| b.extend_from_slice(&p.state_section));
     w.section(|b| b.extend_from_slice(&p.shift_section));
     w.section(|b| b.extend_from_slice(&p.store_section));
@@ -1023,8 +942,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
     let vs = sect("VS")?;
     let regs = sect("TwistRegs")?;
     let ram = sect("TwistRam")?;
-    let tape = sect("TwistTape")?;
-    let scan_sec = sect("tape-scan")?;
+    let owt = sect("Owt")?;
     let state = sect("TwistState")?;
     let shift = sect("RouterShift")?;
     let store = sect("RouterStore")?;
@@ -1040,8 +958,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
         vs_section: vs,
         regs_section: regs,
         ram_section: ram,
-        tape_section: tape,
-        scan_section: scan_sec,
+        owt_section: owt,
         state_section: state,
         shift_section: shift,
         store_section: store,
@@ -1133,48 +1050,12 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
         .map_err(|e| format!("TwistRam: {e}"))?;
     tmark("v_twist_ram");
-    // TwistTape.
-    let l2 = output.len().max(1).next_power_of_two();
-    let log_l2 = l2.trailing_zeros();
-    let tape_spec = layout
-        .segs
-        .iter()
-        .find(|s| s.id == marith::layout::SegId::Tape)
-        .cloned()
-        .unwrap();
-    let tape_code = marith::layout::SegId::Tape.code();
-    let tape_alloc = tape_spec.alloc.trailing_zeros() as usize;
-    let tape_proof = tape_stage_from_bytes(&p.tape_section)?;
-    let tape_claims = verify_tape(
-        log_t,
-        log_l2,
-        output.len(),
-        tape_code,
-        tape_alloc,
-        output,
-        &tape_proof,
-        &mut ts,
-    )?;
-    tmark("v_tape");
-    // ---- tape-scan (STAGE 4b) ----
-    let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;
-    let scan_params = memwire::TwistStageParams {
-        a: 1,
-        d: 1,
-        n: log_t as usize,
-        p: 1,
-        log_words: 0,
-        regs: false,
-        inc_code: memwire::AUX_INC_SCAN,
-        // the wrappers are (u low n, i high 6) — the prior claim cites
-        // them as [r_j ‖ q] (the WIP-5 attempt failed only because it
-        // split the point at len-6 instead of 6; scan@6 is the match).
-        prior_row_low: true,
-    };
-    let scan_codes = vec![crate::memstages::AUX_OFFW, crate::memstages::AUX_OFFSW];
-    let scan_claims = memwire::twist_stage_verify(&mut ts, &scan_params, &scan_codes, &scan_proof)
-        .map_err(|e| format!("tape-scan: {e}"))?;
-    tmark("v_scan");
+    // OWT ([repr stage 2]): the output channel's public binding.
+    let owt_proof = crate::memstages_stages::owt_from_bytes(&p.owt_section)?;
+    let owt_claims =
+        crate::memstages_stages::owt_stage_verify(&mut ts, output, log_t, &owt_proof)
+            .map_err(|e| format!("Owt: {e}"))?;
+    tmark("v_owt");
 
     // TwistState.
     let state_proof = state_stage_from_bytes(&p.state_section)?;
@@ -1244,7 +1125,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &ram_claims,
         &ram_proof,
         log_words,
-        &tape_claims,
+        &owt.claims,
         &state_rho,
         &state_cols,
         &sh.r_o,
@@ -1260,21 +1141,6 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &st.lb,
     );
     let mut stage_claims = asm.claims.clone();
-    stage_claims.extend(
-        scan_claims
-            .iter()
-            .map(|c| {
-                (
-                    c.code,
-                    c.point
-                        .iter()
-                        .map(|&k| F256::from_k(mfield::K(k)))
-                        .collect(),
-                    F256::from_k(mfield::K(c.value)),
-                )
-            })
-            .collect::<Vec<(u32, Vec<F256>, F256)>>(),
-    );
     stage_claims.extend(shout_claims);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
