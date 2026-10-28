@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Read native output as data; require complete warm-stage measurements."""
 import argparse
-import copy
 import json
 import math
 from pathlib import Path
 import statistics
 
-REQUIRED = {'v_parse', 'v_public_dual_and_input_row', 'v_verify_vs', 'v_regs', 'v_ram',
+REQUIRED = {'v_key_machine_hash', 'v_parse', 'v_public_dual_and_input_row', 'v_verify_vs',
+            'v_layout_and_output_absorb', 'v_twist_regs', 'v_twist_ram',
             'v_tape_sumchecks', 'v_public_output_mle', 'v_tape', 'v_scan', 'v_state',
             'v_shift', 'v_store', 'v_shout', 'v_assemble', 'v_pcs_decode', 'v_pcs',
             'v_rom_open', 'v_ram0_open', 'verify_return_and_drops'}
