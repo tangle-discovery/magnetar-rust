@@ -1559,21 +1559,6 @@ pub struct TwistMemProof {
     pub bitbind: Vec<BitBindSc>,
 }
 
-fn sc_msgs(sc: &SumcheckProof) -> Vec<K> {
-    let mut v: Vec<K> = sc.rounds.iter().flat_map(|r| r.0.clone()).collect();
-    v.extend(sc.claims.iter().map(|c| c.value));
-    v
-}
-
-fn bound_msgs_mut<'a>(b: &'a mut BoundSc, out: &mut Vec<&'a mut K>) {
-    for r in &mut b.sc.rounds {
-        out.extend(r.0.iter_mut());
-    }
-    for c in &mut b.sc.claims {
-        out.push(&mut c.value);
-    }
-}
-
 impl TwistMemProof {
     pub fn messages(&self) -> Vec<K> {
         let mut v = self.prior.clone();
@@ -1656,6 +1641,21 @@ impl TwistMemProof {
         }
         *msgs[i] = add(*msgs[i], 1);
         true
+    }
+}
+
+fn sc_msgs(sc: &SumcheckProof) -> Vec<K> {
+    let mut v: Vec<K> = sc.rounds.iter().flat_map(|r| r.0.clone()).collect();
+    v.extend(sc.claims.iter().map(|c| c.value));
+    v
+}
+
+fn bound_msgs_mut<'a>(b: &'a mut BoundSc, out: &mut Vec<&'a mut K>) {
+    for r in &mut b.sc.rounds {
+        out.extend(r.0.iter_mut());
+    }
+    for c in &mut b.sc.claims {
+        out.push(&mut c.value);
     }
 }
 
