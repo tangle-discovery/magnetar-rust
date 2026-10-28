@@ -900,7 +900,7 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let digests = vec![
         sha_msgs(&regs_p.messages()),
         sha_msgs(&ram_p.messages()),
-        sha_msgs(&owt_p.proof.sc.sc.rounds.iter().map(|r| r.0.clone()).collect::<Vec<_>>()),
+        sha_msgs(&owt_p.proof.sc.sc.rounds.iter().flat_map(|r| r.0.clone()).collect::<Vec<_>>()),
         sha_msgs(&state_p.messages()),
         sha_msgs(&shift_p.messages()),
         sha_msgs(&store_p.messages()),
