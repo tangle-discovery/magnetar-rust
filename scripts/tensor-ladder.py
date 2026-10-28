@@ -29,6 +29,10 @@ def command(argv, cwd, log, env):
     start = time.monotonic_ns()
     with open(log, "wb") as output:
         p = subprocess.Popen(argv, cwd=cwd, env=env, stdout=output, stderr=output)
+        Path(str(log)+".started.json").write_text(json.dumps({
+            "argv":[str(x) for x in argv],"cwd":str(cwd),"pid":p.pid,
+            "utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
+            "state":"RUNNING; outcome UNKNOWN until wait4 receipt"},indent=2)+"\n")
         pid, status, usage = os.wait4(p.pid, 0)
         p.returncode = os.waitstatus_to_exitcode(status)
     result = {"argv": [str(x) for x in argv], "cwd": str(cwd), "pid": pid,
