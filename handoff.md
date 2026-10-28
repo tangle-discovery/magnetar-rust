@@ -524,3 +524,26 @@ round-slimming rungs); proof 1.65–2.05× over at 2^21; verify at the
 paper's own line (14–17 ms warm, flat in T); RSS 2.3–3.6× at 2^21
 (on trend per cycle; keccak-class tapes are the memory-diet target).
 The 2^22 rung is the open gap named in gaps.json.
+
+## 11.3 Continuation releases rc10–rc16 (written 2026-10-28, root)
+
+| tag | commit | what landed | the measured line |
+|---|---|---|---|
+| rc10 | 3df9913d | release-pages truth pass (gaps.json measured-state update; the handoff duty table) | engine unchanged; public gate green |
+| rc11 | 2160fc39 | KERNEL-PARITY K5: the twist-invariant tensor butterfly (ONE general CLMUL per pair per level + single-bit sks tail; Taylor/interp/eval-scratch eliminated) | extend 192.8→44.2 ns/el mu19 (4.36×; muls/el 50→9.3); pcs:commit e18 1.69×; byte-identical at 4 layers |
+| rc12 | 89019d78 | DIET#17+#18+#19 (class-bar budget; store-xfold half-lazy; virtual_rows 12n) | **fib 2^22 GREEN in-band** 1,113.3 s / 13.925 GiB / 1,025,124 B (was three timeouts); keccak 2^21 under the 16 GiB bar |
+| rc13 | 6a3538c8 | ROUND-SLIM RS-0: Lemma-2 per-round degree schedules (engine + verifier-enforced) | proofs −2%; field units 8,877→6,948; RS-1 honestly closed (width-ratio lesson) |
+| rc14 | c646ca0a | K5 follow-ups: small-block ILP; multi-buffer SHA-NI; the twist trick on the OPEN LEG (10–12.2×/col) | e18 whole-prove wall 87.6→73.1 s = 3,587 cyc/s; open-leg pool 12n→2n |
+| rc15 | 0740305c | ROUND-SLIM RS-3: the H1+H2+H4 shout merge (same-cube batching; char-2 cancellation pinned) | shout SCs 6→4, rounds 180→110, units −160; proofs −5.5 KB |
+| rc16 | f9944305 | REPRESENTATION STAGE 1: the RAM re-slice d=3→9 — the paper's FREE d-parameter restored (our wiring froze d=3, 21× off the formula's optimum) | committed content 6,944→4,016 bits/row-equiv crossing the 4,096 cube boundary; **fib 2^22 peak 11.5→8.859 GiB (−23%)**; vk byte-identical; total soundness unchanged |
+
+Standing vs the paper at the largest green rungs: prove 3,587 cyc/s at
+e18 (paper 7.2–8.7 M — the structural program: content parity DONE,
+kernel parity DONE, round-slim arc DONE, representation stage 1 DONE,
+stage 2 (tape retirement) IN FLIGHT under its ruling); verify CLOSED
+(14–17 ms warm flat); proof 765,716 B at e18 (stage 1's recorded trade
++9–14%; the rate/S economics path is the lever); RSS 8.859 GiB at 2^22
+(1.48× the paper's ~6 GiB — stage 2 continues the arc). The check's
+held-pass pattern (requester-side demonstration condition) is recorded
+at review/log-held-pass.md; every release passes public + hidden
+stages at every tag.
