@@ -1,0 +1,75 @@
+{
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "host_sha256": "5be3b34e1bc9c99677c0591182f30a0c93b7a18f929588149f6f27817039b8e1",
+  "host_source_sha256": "fd92e6d88a3589fdd835e36cfe95d324bcb06e8183d115b62f446599712f8647",
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-akita-5be3b34e1bc9c99677c0591182f30a0c93b7a18f929588149f6f27817039b8e1",
+        "/home/agent/repo/references/rv64/work/envelopes/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-akita-fibonacci",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "rlimit_as_bytes": 15032385536,
+      "status": "COMPLETE",
+      "returncode": 0,
+      "wall_seconds": 0.6689268329992046,
+      "child_user_seconds": 1.09263,
+      "child_system_seconds": 0.262965,
+      "max_child_rss_kib_so_far": 143048,
+      "log": "references/rv64/evidence/jolt-akita-fibonacci.log",
+      "receipt": {
+        "elf": "/home/agent/repo/references/rv64/work/envelopes/fibonacci.elf",
+        "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+        "full_ram": false,
+        "output_hex": "0000000000000000",
+        "padded_trace_rows": 4096,
+        "preprocess_seconds": 0.263381776,
+        "proof_bytes": 91395,
+        "protocol": "Akita fp128 non-ZK",
+        "prove_seconds": 0.308923638,
+        "proved": true,
+        "ram_start_address": 65536,
+        "ram_words": 2048,
+        "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "total_seconds": 0.616930447,
+        "trace_rows": 865,
+        "trace_seconds": 0.001325468,
+        "verified": true,
+        "verify_seconds": 0.01195056,
+        "wrong_input_rejected": true,
+        "wrong_output_rejected": true
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-akita-5be3b34e1bc9c99677c0591182f30a0c93b7a18f929588149f6f27817039b8e1",
+        "/home/agent/repo/references/rv64/work/envelopes/lz4-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-akita-lz4-decode",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536",
+        "JOLT_FULL_RAM": "1"
+      },
+      "rlimit_as_bytes": 15032385536,
+      "status": "COMPLETE",
+      "returncode": -6,
+      "wall_seconds": 7.6923624529990775,
+      "child_user_seconds": 6.149833,
+      "child_system_seconds": 8.460019,
+      "max_child_rss_kib_so_far": 8460352,
+      "log": "references/rv64/evidence/jolt-akita-lz4-decode.log",
+      "error": "JOLT_TRACE rows=1977 output=0000000000000000000000000000000000000000000000000000000000000000\nmemory allocation of 8589934592 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+    }
+  ]
+}

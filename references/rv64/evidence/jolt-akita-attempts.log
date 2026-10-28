@@ -1,8 +1,2 @@
-Traceback (most recent call last):
-  File "/home/agent/repo/references/rv64/jolt_akita_attempt.py", line 33, in <module>
-    if __name__=='__main__':main()
-                            ~~~~^^
-  File "/home/agent/repo/references/rv64/jolt_akita_attempt.py", line 7, in main
-    exe=ROOT/'references/rv64/upstream/jolt-current/target/release/examples/magnetar_akita_reference';assert exe.exists(),'build --features akita --example magnetar_akita_reference'
-                                                                                                             ~~~~~~~~~~^^
-AssertionError: build --features akita --example magnetar_akita_reference
+JOLT_AKITA fibonacci exit=0 verified=True
+JOLT_AKITA lz4-decode exit=-6 verified=False

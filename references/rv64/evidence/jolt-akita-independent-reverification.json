@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/agent/repo/references/rv64/upstream/jolt-current/target/release/examples/magnetar_akita_verify",
+    "/home/agent/repo/references/rv64/evidence/jolt-akita-fibonacci.verifier.bin",
+    "/home/agent/repo/references/rv64/evidence/jolt-akita-fibonacci.public.json",
+    "/home/agent/repo/references/rv64/evidence/jolt-akita-fibonacci.proof.bin"
+  ],
+  "verifier_sha256": "052023c047353cebf964fe8716195ca8e24aee38e730f2cbcff4a904de8f26f5",
+  "returncode": 0,
+  "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+  "stderr": "",
+  "wall_seconds": 0.31689146300050197
+}

@@ -11,7 +11,7 @@ def run(argv,cwd=ROOT,env=None):
 def apply(repo,patch):
     if subprocess.run(['git','apply','--reverse','--check',str(patch)],cwd=repo,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:run(['git','apply',patch],repo)
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--jobs',type=int,default=4);a=ap.parse_args();UP.mkdir(exist_ok=True)
+    ap=argparse.ArgumentParser();ap.add_argument('--jobs',type=int,default=4);ap.add_argument('--akita',action='store_true');a=ap.parse_args();UP.mkdir(exist_ok=True)
     sources=json.loads((BASE/'evidence/sources.json').read_text());debs=UP/'debs';debs.mkdir(exist_ok=True);sysroot=UP/'sysroot';sysroot.mkdir(exist_ok=True)
     for rec in sources['debian_packages']:
         p=debs/rec['file']
@@ -54,5 +54,9 @@ def main():
     from jolt_envelope import envelope
     record=envelope(work/'abi-probe-io.elf',work/'envelopes/abi-probe-io.elf')
     (BASE/'evidence/jolt-abi-envelope.json').write_text(json.dumps(record,indent=2)+'\n')
+    if a.akita:
+        for src,dst in [('jolt_akita_host.rs','magnetar_akita_reference.rs'),('jolt_akita_verify.rs','magnetar_akita_verify.rs')]:shutil.copy2(BASE/src,examples/dst)
+        for example in ['magnetar_akita_reference','magnetar_akita_verify']:
+            run([rustbin/'cargo','build','--manifest-path',UP/'jolt-current/Cargo.toml','--release','--locked','-p','jolt-prover','--features','akita','--example',example],ROOT.parent,jenv)
     print('REFERENCE_BOOTSTRAP_OK')
 if __name__=='__main__':main()
