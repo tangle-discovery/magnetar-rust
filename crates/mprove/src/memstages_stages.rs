@@ -3730,6 +3730,17 @@ pub fn owt_stage_verify(
             absorb_fld(tr, dom::TWIST, b);
         }
         if wacc != packed {
+            eprintln!(
+                "SHADOW-VDBG prod={prod} wacc={wacc:x} packed={packed:x} claims={:?} bits0={:?}",
+                proof
+                    .tel
+                    .sc
+                    .claims
+                    .iter()
+                    .map(|c| (c.id, format!("{:x}", c.value)))
+                    .collect::<Vec<_>>(),
+                bits.iter().take(4).collect::<Vec<_>>()
+            );
             return Err("shadow: value packed identity".into());
         }
     }
