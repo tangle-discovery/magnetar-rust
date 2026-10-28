@@ -209,6 +209,7 @@ pub fn ones(cube: usize) -> Vec<K> {
 
 // ---------------- the tape witness ----------------
 
+#[derive(Clone)]
 pub struct Factor {
     pub kind: FacKind,
     pub cf: msumcheck::CFactor,

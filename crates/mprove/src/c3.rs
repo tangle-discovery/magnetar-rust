@@ -703,8 +703,8 @@ pub fn prove_c3_with_records(
     let mut log_l2 = 0u32;
     let owt = crate::memstages_stages::owt_stage_prove(
         &mut ts,
-        &sys.ram.write_addrs,
-        &sys.ram.incs,
+        &w_mem.ram.write_addrs,
+        &w_mem.ram.incs,
         &out,
         log_t,
         h_star,
