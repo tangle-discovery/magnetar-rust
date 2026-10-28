@@ -62,5 +62,13 @@
       "succinct-verifier"
     ],
     "evidence": "Urgent reported rejection-contract gap from tensor worker on exact main9a945f6: 702416B Fibonacci e15 proof, byte43901 XOR1 mutation reportedly ACCEPTED by unmodified verifier. Original/mutant pair and native raw receipts were not exported before assigned-box access was lost; Hamming-one confirmation, section localization and independent rerun remain UNKNOWN. This is a reported accepted corruption, not evidence of a false execution or output; repair/reproduction required before promotion."
+  },
+  {
+    "id": "guest-check-cycle-fit",
+    "claims": [
+      "correctness-keccak-f1600",
+      "correctness-sha256-merkle-path"
+    ],
+    "evidence": "Root rvrun executed every current manifest guest on three retained seeds (45 scenarios).39/45 fit4096. Keccak-f1600 retires7038 on each; SHA256-Merkle-path retires32651..32653. Correct ceiling enforcement therefore rejects these current binaries at the check budget. Repair guest execution feasibility before claiming current-commission correctness; this is no proof that every possible faithful optimized guest must fail. Native receipts in review/cycle-budget/artifacts/guest-cycle-fit.json.md. No check relaxation or success inferred."
   }
 ]
