@@ -1152,7 +1152,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             for ap in (lane + 1)..8u32 {
                 sela.push(c.a(ab::OH8A, ap));
             }
-            let mut nwin = vec![b.one];
+            // [repr stage 2] the above-window mask: (emit3 ⊕ selA ⊕ OHW) —
+            // the complement of the selectors on emit rows, and identically
+            // zero off emit (both one-hots are emit-gated), so the
+            // preserve row never touches guest stores.
+            let mut nwin = vec![emit3];
             nwin.extend(sela.iter().copied());
             nwin.push(c.a(ab::OHW, lane));
             for bit in 0..8u32 {
@@ -1175,13 +1179,9 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 );
                 b.zeq(
                     "emit.srco",
-                    "emit3·(1⊕selA_b⊕OHW_b)·(src_b ⊕ old_b) = 0 (preserve above; the emit3 gate keeps guest stores free)",
-                    vec![emit3],
-                    {
-                        let mut f = nwin.clone();
-                        f.extend([c.store_src(col), c.store_old(col)]);
-                        f
-                    },
+                    "(emit3⊕selA_b⊕OHW_b)·(src_b ⊕ old_b) = 0 (preserve above; zero off emit)",
+                    nwin.clone(),
+                    vec![c.store_src(col), c.store_old(col)],
                 );
             }
         }
