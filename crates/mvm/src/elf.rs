@@ -19,10 +19,9 @@
 //!   file image of those segments, zero-padded past `p_filesz`; a fetch from
 //!   the BSS tail of an X segment therefore reads 0x00000000 and later faults
 //!   in the decoder, as it should.
-//! - DMEM (data) = the full 32-bit space, zero-initialized, with the non-X
+//! - DMEM (data) = the full 32-bit space, zero-initialized, with all
 //!   PT_LOAD images placed at their vaddrs (file bytes, then zero padding to
-//!   `p_memsz`). A data read NEVER sees IMEM bytes: X ranges are disjoint
-//!   from all data ranges, so a load at an X address reads the zero fill.
+//!   `p_memsz`). Loads from X ranges read their initial segment bytes.
 //! - Stores into any X range fault at run time (see `interp`).
 
 use crate::abi::{ADDR_LIMIT, SEGMENT_MAX};
@@ -47,23 +46,23 @@ const PH_SIZE: usize = 56;
 ///
 /// `ximgs` holds, in the same order as `xsegs`, the zero-padded file image of
 /// each PF_X segment: this is the IMEM byte read model used by
-/// [`Program::instruction_word`].
+/// [`Program::instruction_word`]. The same bytes seed DMEM via `dsegs`.
 #[derive(Clone, Debug)]
 pub struct Program {
     /// `(base, len)` of each PF_X segment; `len` covers the full memsz range.
     /// The union of these ranges is IMEM.
     pub xsegs: Vec<(u32, u32)>,
-    /// `(base, contents)` of each non-X PT_LOAD segment; contents are file
-    /// bytes zero-padded to `p_memsz`. Their union seeds DMEM; every other
-    /// DMEM byte below 2^32 reads (and, in the interpreter, writes) as
-    /// zero-initialized memory.
+    /// `(base, contents)` of every PT_LOAD segment, including PF_X, in
+    /// program-header order. File bytes are zero-padded to `p_memsz`.
+    /// Their union seeds DMEM; other bytes below 2^32 initially read zero.
+    /// PF_X ranges remain immutable: stores into them fault.
     pub dsegs: Vec<(u32, Vec<u8>)>,
     /// Entry point (`e_entry`), the initial pc.
     pub entry: u32,
     /// SHA-256 of the whole ELF file.
     pub sha256: [u8; 32],
     /// Same order as `xsegs`: `(base, bytes)` with bytes zero-padded to the
-    /// segment's full `len`. IMEM byte source; not part of DMEM.
+    /// segment's full `len`. IMEM byte source; also seeds DMEM via `dsegs`.
     pub ximgs: Vec<(u32, Vec<u8>)>,
 }
 
@@ -108,7 +107,7 @@ impl Program {
         })
     }
 
-    /// DMEM read model: dseg byte at `addr`, else 0 (never IMEM bytes).
+    /// DMEM read model: initial PT_LOAD byte at `addr`, else 0.
     pub fn dmem_byte(&self, addr: u32) -> u8 {
         for &(base, ref bytes) in &self.dsegs {
             if addr >= base {
@@ -365,6 +364,9 @@ pub fn load(bytes: &[u8]) -> Result<Program, ElfError> {
         contents[..s.filesz as usize].copy_from_slice(&bytes[off..off + s.filesz as usize]);
         if s.flags & PF_X != 0 {
             prog.xsegs.push((base, s.memsz as u32));
+            // The execution ABI initializes data memory from every PT_LOAD.
+            // Executable bytes are readable as data but remain immutable.
+            prog.dsegs.push((base, contents.clone()));
             prog.ximgs.push((base, contents));
         } else {
             prog.dsegs.push((base, contents));
@@ -537,7 +539,7 @@ mod tests {
         let p = load(&elf).unwrap();
         assert_eq!(p.entry, 0x1000);
         assert_eq!(p.xsegs, vec![(0x1000, 8)]);
-        assert_eq!(p.dsegs, vec![(0x2000, d)]);
+        assert_eq!(p.dsegs, vec![(0x1000, x.clone()), (0x2000, d)]);
         assert_eq!(p.instruction_word(0x1000), Some(0x13));
         assert_eq!(p.instruction_word(0x1004), Some(0x13));
         assert_eq!(p.instruction_word(0x1008), None); // past end
@@ -546,7 +548,7 @@ mod tests {
         assert!(p.in_xseg(0x1007));
         assert_eq!(p.dmem_byte(0x2000), 1);
         assert_eq!(p.dmem_byte(0x2008), 0); // zero fill
-        assert_eq!(p.dmem_byte(0x1000), 0); // Harvard: no IMEM bytes
+        assert_eq!(p.dmem_byte(0x1000), 0x13); // PT_LOAD image, including X
         assert!(p.x_intersect(0xffe, 4)); // store straddling X start
         assert!(!p.x_intersect(0x2000, 8));
         assert_eq!(p.sha256, crate::sha256::sha256(&elf));

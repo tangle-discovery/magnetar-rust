@@ -434,21 +434,8 @@ fn directed_loads() {
         T0,
         0x3322_1100,
     );
-    // Harvard: data reads at X-range addresses see ZERO, never IMEM bytes.
-    expect_value(
-        "ld/at-imem",
-        &[(T1, 0x1000)],
-        &[e::i_type(0, T1, 3, T0, e::LOAD)],
-        T0,
-        0,
-    );
-    expect_value(
-        "lbu/at-imem",
-        &[(T1, 0x1000)],
-        &[e::i_type(0, T1, 4, T0, e::LOAD)],
-        T0,
-        0,
-    );
+    // Every PT_LOAD initializes data memory, including immutable X ranges.
+    // Word and byte reads of those images have a dedicated regression below.
     // Zero fill in holes.
     expect_value(
         "ld/hole",
@@ -2273,4 +2260,35 @@ fn ecall3_output_cap() {
         run(&prog, [0; 32], u64::MAX).unwrap_err(),
         Fault::OutputOverflow
     );
+}
+
+#[test]
+fn loads_from_imem_range_read_initial_segment_bytes() {
+    // Regression (hidden-probe-hunt, 2026-10-26): a load whose address
+    // lands inside a PF_X range reads that segment's INITIAL bytes. The
+    // guest execution ABI seeds data memory with "the segment contents" —
+    // every PT_LOAD, PF_X included; PF_X immutability applies to stores
+    // only. Generated ELFs exercise this via literal pools in .text
+    // (auipc + ld). The prover used to read 0 here (rvrun/refint read the
+    // bytes) — fixed in elf.rs by seeding dsegs with X images.
+    let prog = build(&[(T1, 0x1000)], &[e::i_type(0, T1, 3, T0, e::LOAD)], T0, None);
+    let img: [u8; 8] = prog.ximgs[0].1[..8].try_into().unwrap();
+    let want = u64::from_le_bytes(img);
+    assert_ne!(want, 0, "first code bytes must be nonzero for this test");
+    // The X image seeds DMEM...
+    assert_eq!(prog.dsegs[0].0, XBASE);
+    assert_eq!(&prog.dsegs[0].1[..8], img.as_slice(), "X image must seed dsegs");
+    // ...and the machine's ld returns it byte-for-byte.
+    match run(&prog, [0; 32], u64::MAX).unwrap() {
+        RunEnd::Halted { output, .. } => assert_eq!(output, want.to_le_bytes()),
+        other => panic!("expected halt, got {other:?}"),
+    }
+    // Byte-granular reads at an X address see the same initial bytes.
+    let prog8 = build(&[(T1, 0x1003)], &[e::i_type(0, T1, 4, T0, e::LOAD)], T0, None);
+    match run(&prog8, [0; 32], u64::MAX).unwrap() {
+        RunEnd::Halted { output, .. } => {
+            assert_eq!(output, (img[3] as u64).to_le_bytes())
+        }
+        other => panic!("expected halt, got {other:?}"),
+    }
 }
