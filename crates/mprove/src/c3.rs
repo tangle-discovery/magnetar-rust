@@ -568,6 +568,38 @@ pub fn prove_c3_with_records(
     // [rc19] the shadow output stage's witness (λW/SW/PW/OW from the
     // records) — built before the twist stages consume w_mem (independent).
     let shadow_wit = crate::memstages_stages::shadow_witness(&records, sys.log_t);
+    if std::env::var("MAGNETAR_SHADOW_DIFF").is_ok() {
+        let lay0 = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+        let ebase = lay0.col_base(marith::layout::SegId::Emit) as usize;
+        let mut shown = 0;
+        for j in 0..(1usize << log_t) {
+            for (name, off, val) in [
+                ("lamw", marith::visa::emit_bits::LAMW, shadow_wit.seq0[j] << 3),
+                ("sw", marith::visa::emit_bits::SW, shadow_wit.seq1[j]),
+                ("aw", marith::visa::emit_bits::AW, 0),
+                ("pw", marith::visa::emit_bits::PW, shadow_wit.pw[j]),
+                ("ow", marith::visa::emit_bits::OW, shadow_wit.ow[j]),
+            ] {
+                if name == "aw" {
+                    continue;
+                }
+                for b in 0..64usize {
+                    if off as usize + b >= 256 {
+                        break;
+                    }
+                    let tb = sys.w_rows.bit_padded(j, ebase + off as usize + b) & 1;
+                    let wb = ((val >> b) & 1) as u8;
+                    if tb != wb && shown < 12 {
+                        eprintln!("SHADOW-DIFF j={j} {name} bit{b} trace={tb} wit={wb}");
+                        shown += 1;
+                    }
+                }
+            }
+        }
+        if shown == 0 {
+            eprintln!("SHADOW-DIFF clean");
+        }
+    }
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,
         d: memwire::REGS_D,
