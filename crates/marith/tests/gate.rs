@@ -524,7 +524,10 @@ fn gate_detects_tampering() {
     // value the src mix places (HW is live only when a > 0; this
     // program's emit has a = 0, so AW is the always-live value tamper).
     w.xor_bit(3, cols.a(alu_bits::AW, 0) as usize);
-    assert!(count_failures(w) > 0, "emission-word tamper must be detected");
+    assert!(
+        count_failures(w) > 0,
+        "emission-word tamper must be detected"
+    );
 
     let mut w = t.w_bits.clone();
     // flip λW bit 0 on the emit row (the running output length).

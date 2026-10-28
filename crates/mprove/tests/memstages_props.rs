@@ -96,7 +96,6 @@ fn synth_tape(n: usize, a: usize, seed: u64) -> TapeTrace {
     TapeTrace { n, a, emissions }
 }
 
-
 /// [repr stage 2] derive the OWT's window write sequence from a tape trace:
 /// per emission, the window word store (address OUTW + λ>>3, increment =
 /// the placed lanes [0, min(a+n,8)) — the pending H is folded in like the
@@ -118,8 +117,7 @@ fn owt_seq_of(tp: &TapeTrace) -> (Vec<usize>, Vec<u64>, u64) {
             for i in 0..nn {
                 let lane = a + i;
                 if lane < 8 {
-                    src = (src & !(0xffu64 << (8 * lane)))
-                        | (((e.bytes[i] as u64) << (8 * lane)));
+                    src = (src & !(0xffu64 << (8 * lane))) | ((e.bytes[i] as u64) << (8 * lane));
                 }
             }
             let mut inc = 0u64;
@@ -900,7 +898,16 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let digests = vec![
         sha_msgs(&regs_p.messages()),
         sha_msgs(&ram_p.messages()),
-        sha_msgs(&owt_p.proof.sc.sc.rounds.iter().flat_map(|r| r.0.clone()).collect::<Vec<_>>()),
+        sha_msgs(
+            &owt_p
+                .proof
+                .sc
+                .sc
+                .rounds
+                .iter()
+                .flat_map(|r| r.0.clone())
+                .collect::<Vec<_>>(),
+        ),
         sha_msgs(&state_p.messages()),
         sha_msgs(&shift_p.messages()),
         sha_msgs(&store_p.messages()),
@@ -910,7 +917,14 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     let counts = vec![
         regs_p.n_messages(),
         ram_p.n_messages(),
-        owt_p.proof.sc.sc.rounds.iter().map(|r| r.0.len()).sum::<usize>()
+        owt_p
+            .proof
+            .sc
+            .sc
+            .rounds
+            .iter()
+            .map(|r| r.0.len())
+            .sum::<usize>()
             + owt_p.proof.sc.sc.claims.len()
             + 64,
         state_p.n_messages(),
@@ -1106,7 +1120,12 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
     let mut tp_tr = Transcript::new(TS);
     let (owt_addrs2, owt_incs2, owt_h2) = owt_seq_of(&tp);
     let _owt_p2 = mprove::memstages_stages::owt_stage_prove(
-        &mut tp_tr, &owt_addrs2, &owt_incs2, &tp.output_bytes(), n as u32, owt_h2,
+        &mut tp_tr,
+        &owt_addrs2,
+        &owt_incs2,
+        &tp.output_bytes(),
+        n as u32,
+        owt_h2,
     );
     let state_p = twist_state_prove(&mut Transcript::new(TS), &st, &mut cv);
     let store_p = router_store_prove(

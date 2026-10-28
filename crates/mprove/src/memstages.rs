@@ -1003,9 +1003,6 @@ pub fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {
 
 /// pow2 public table for an encoding cube (u: lt, i: per): value 2^i.
 
-
-
-
 #[cfg(test)]
 mod embed_tests {
     use super::*;
@@ -2145,8 +2142,6 @@ pub fn shout_stage_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, String> {
 }
 
 #[cfg(test)]
-
-
 #[cfg(test)]
 mod diet7_eval_bits {
     use super::*;

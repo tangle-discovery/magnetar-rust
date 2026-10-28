@@ -1010,10 +1010,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                             "emit.pw",
                             "OH8A[a']·(PW_{a'+i,b} ⊕ AW_{i,b}) = 0",
                             vec![c.a(ab::OH8A, ap)],
-                            vec![
-                                c.a(ab::PW, 8 * (ap + i) + bit),
-                                c.a(ab::AW, 8 * i + bit),
-                            ],
+                            vec![c.a(ab::PW, 8 * (ap + i) + bit), c.a(ab::AW, 8 * i + bit)],
                         );
                     }
                 }
@@ -1084,11 +1081,7 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                     "emit.srca",
                     "selA_b·(src_b ⊕ old_b ⊕ H_b) = 0 (flush pending / preserve)",
                     sela.clone(),
-                    vec![
-                        c.store_src(col),
-                        c.store_old(col),
-                        c.a(ab::HW, col),
-                    ],
+                    vec![c.store_src(col), c.store_old(col), c.a(ab::HW, col)],
                 );
                 b.zeq(
                     "emit.srcw",

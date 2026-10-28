@@ -17,8 +17,8 @@
 //! transcript-bound here; the R1CS pinning is the vm lead's marith work.
 
 use crate::memstages::{
-    build_ohf_support, rom_bit_table, shout_stage_from_bytes,
-    shout_stage_to_bytes, shout_witness_bits, ShoutStage,
+    build_ohf_support, rom_bit_table, shout_stage_from_bytes, shout_stage_to_bytes,
+    shout_witness_bits, ShoutStage,
 };
 use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
 use crate::memwire_stages::{

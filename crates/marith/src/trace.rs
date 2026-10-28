@@ -833,14 +833,13 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             let ap = (lam_in & 7) as u32; // a
             let n = (a1 & 15) as u32;
             let a0w = rs2v; // the emission value (the remapped rs2v = a0)
-            // OH8A one-hot of a
+                            // OH8A one-hot of a
             for k in 0..8u32 {
                 r[cols.a(alu_bits::OH8A, k) as usize] = (k == ap) as u8;
             }
             // OHW window [a, min(a+n,8))
             for b in 0..8u32 {
-                r[cols.a(alu_bits::OHW, b) as usize] =
-                    (b >= ap && (b - ap) < n && b < 8) as u8;
+                r[cols.a(alu_bits::OHW, b) as usize] = (b >= ap && (b - ap) < n && b < 8) as u8;
             }
             // CO crossing
             r[cols.a(alu_bits::CO, 0) as usize] = (ap as u32 + n > 8) as u8;

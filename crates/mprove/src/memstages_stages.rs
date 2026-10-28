@@ -3435,7 +3435,9 @@ pub fn owt_stage_prove(
     // transcript order: absorb H*, draw rho_k, compute+absorb v*, draw
     // rho_j, run the bound sum-check, absorb the inc bits.
     tr.absorb_field(dom::TWIST, FK(h_star as u128));
-    let rho_k: Vec<K> = (0..OUTW_LOG).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let rho_k: Vec<K> = (0..OUTW_LOG)
+        .map(|_| challenge_fld(tr, dom::TWIST))
+        .collect();
     let slices = owt_slice_points(&rho_k);
     let v_star = owt_public_claim(out, &rho_k, h_star);
     tr.absorb_field(dom::TWIST, FK(v_star));
@@ -3522,7 +3524,9 @@ pub fn owt_stage_verify(
         return Err("owt: inc bit count".into());
     }
     tr.absorb_field(dom::TWIST, FK(proof.h_star));
-    let rho_k: Vec<K> = (0..OUTW_LOG).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let rho_k: Vec<K> = (0..OUTW_LOG)
+        .map(|_| challenge_fld(tr, dom::TWIST))
+        .collect();
     let slices = owt_slice_points(&rho_k);
     let v_star = owt_public_claim(out, &rho_k, proof.h_star as u64);
     tr.absorb_field(dom::TWIST, FK(v_star));
@@ -3566,9 +3570,7 @@ pub fn owt_to_bytes(p: &OwtProof) -> Vec<u8> {
 
 pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
     let mut sr = SectionReader::new(bytes);
-    let h = sr
-        .fields256(1)
-        .map_err(|e| e.to_string())?[0]
+    let h = sr.fields256(1).map_err(|e| e.to_string())?[0]
         .to_k()
         .ok_or("non-canonical H*")?
         .0;

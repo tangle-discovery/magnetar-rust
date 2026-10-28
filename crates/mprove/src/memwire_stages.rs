@@ -1377,10 +1377,7 @@ pub fn store_stage_prove(
         let mut ys = vec![0u128; 3];
         for j in 0..nc {
             let base = mul(
-                mul(
-                    mul(mul(eqj[j], w.store[j] as u128), wb_s[0][j]),
-                    wb_s[1][j],
-                ),
+                mul(mul(mul(eqj[j], w.store[j] as u128), wb_s[0][j]), wb_s[1][j]),
                 wb_s[2][j],
             );
             for (pi, &x) in pts3.iter().enumerate() {

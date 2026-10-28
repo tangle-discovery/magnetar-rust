@@ -287,16 +287,16 @@ pub mod alu_bits {
     pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
     pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
     pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    // [repr stage 2] the emit-store aux. The running output length λW and
-    // the pending word HW are PLAIN PER-ROW WITNESS (no state channel, no
-    // cross-row chain): the OWT's random-point fold of the output window
-    // against out' is position-exact, so misplacement, duplication AND
-    // permutation of emission bytes all break it — the λ chain and the H
-    // chain are subsumed (the retired scan link's duty included). OH8A is
-    // the emit-gated one-hot of a = λW[0:3] (tree in OH8A_TREE); OHW is
-    // the store-window lane indicator; AW is the len-masked emission word
-    // (the retired tape.byte/zero pattern retargeted); PW/OW its lane and
-    // overflow views; CO the crossing bit; WEX the window-exclusion tree.
+                                // [repr stage 2] the emit-store aux. The running output length λW and
+                                // the pending word HW are PLAIN PER-ROW WITNESS (no state channel, no
+                                // cross-row chain): the OWT's random-point fold of the output window
+                                // against out' is position-exact, so misplacement, duplication AND
+                                // permutation of emission bytes all break it — the λ chain and the H
+                                // chain are subsumed (the retired scan link's duty included). OH8A is
+                                // the emit-gated one-hot of a = λW[0:3] (tree in OH8A_TREE); OHW is
+                                // the store-window lane indicator; AW is the len-masked emission word
+                                // (the retired tape.byte/zero pattern retargeted); PW/OW its lane and
+                                // overflow views; CO the crossing bit; WEX the window-exclusion tree.
     pub const OH8A: u32 = 1743; // 8
     pub const OH8A_TREE: u32 = 1751; // 16 (2 eq-tree bits per lane)
     pub const OHW: u32 = 1767; // 8

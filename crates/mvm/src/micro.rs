@@ -554,11 +554,11 @@ impl<'a> Cpu<'a> {
                         let wa = OUT_BASE + ((lam >> 3) << 3);
                         let old = self.mem.read_word(wa);
                         let tv = a0; // the emission value (rs2v on this row)
-                        // src = old ⊕ (pending at [0,a)) ⊕ (placed at
-                        // [a, min(a+n,8))); H's live bytes occupy exactly
-                        // [0,a) (a crossing leaves λ'&7 = the overflow
-                        // count), so `old ^ hold` preserves old above a and
-                        // flushes the pending below it.
+                                     // src = old ⊕ (pending at [0,a)) ⊕ (placed at
+                                     // [a, min(a+n,8))); H's live bytes occupy exactly
+                                     // [0,a) (a crossing leaves λ'&7 = the overflow
+                                     // count), so `old ^ hold` preserves old above a and
+                                     // flushes the pending below it.
                         let mut src = old ^ self.hold;
                         for i in 0..n {
                             let lane = a + i;
