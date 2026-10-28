@@ -24,6 +24,8 @@
 use crate::ledger::{ClaimLedger, Stage};
 use crate::wire::{put_u32, SectionReader, WireError};
 
+type K = u128; // mmem stub field == mfield::K bits (mmem claims.rs cross-check)
+
 fn put_k(b: &mut Vec<u8>, v: K) {
     b.extend_from_slice(&FK(v).canonical_bytes());
 }
