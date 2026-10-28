@@ -374,6 +374,7 @@ pub fn is_pinned(s: SegId) -> bool {
             | SegId::StateIn
             | SegId::StateOut
             | SegId::IncState
+            | SegId::Emit
     )
 }
 

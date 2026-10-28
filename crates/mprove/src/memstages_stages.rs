@@ -3589,6 +3589,14 @@ pub fn owt_stage_prove(
         for (c, &b) in bits.iter().enumerate() {
             wacc = add(wacc, mul(1u128 << c, b));
         }
+        if wacc != packed {
+            eprintln!(
+                "SHADOW-PACK-DEBUG prod={prod} claim_idx={} packed={packed:x} wacc={wacc:x} rho_len={} claims={:?}",
+                prod * (SH_D + 1) + SH_D,
+                tel.rho.len(),
+                tel.sc.claims.iter().map(|c| c.id).collect::<Vec<_>>()
+            );
+        }
         assert_eq!(wacc, packed, "shadow: value packed identity");
         for &b in &bits {
             absorb_fld(tr, dom::TWIST, b);
