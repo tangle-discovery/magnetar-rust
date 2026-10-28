@@ -68,11 +68,11 @@ fn main() {
     for (j, rec) in recs.iter().enumerate() {
         if rec.ecall_kind == 3 {
             let wmode: Vec<u8> = (0..3)
-                .map(|i| t.w_bits.bit(j, cols.width_mode(i)))
+                .map(|i| t.w_bits.bit(j, cols.width_mode(i) as usize))
                 .collect();
-            let fw: Vec<u8> = (0..2).map(|i| t.w_bits.bit(j, cols.fwidth(i))).collect();
-            let low3: Vec<u8> = (0..3).map(|i| t.w_bits.bit(j, cols.low_addr(i))).collect();
-            let sum3: Vec<u8> = (0..3).map(|i| t.w_bits.bit(j, cols.a(marith::visa::alu_bits::SUM, i))).collect();
+            let fw: Vec<u8> = (0..2).map(|i| t.w_bits.bit(j, cols.fwidth(i) as usize)).collect();
+            let low3: Vec<u8> = (0..3).map(|i| t.w_bits.bit(j, cols.low_addr(i) as usize)).collect();
+            let sum3: Vec<u8> = (0..3).map(|i| t.w_bits.bit(j, cols.a(marith::visa::alu_bits::SUM, i) as usize)).collect();
             let emit_w = rec.row.width;
             println!(
                 "EMITROW j={j} wmode={wmode:?} fwidth={fw:?} row.width={emit_w} low3={low3:?} sum3={sum3:?}"
