@@ -60,6 +60,8 @@ tail -1 "$LOGS/base-build.log"
 
 echo "== G3 byteid both sides (fixed seed; each side its own binaries)"
 ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" bash scripts/byteid.sh /tmp/stage2-base.sha ) >"$LOGS/byteid-base.log" 2>&1 || fail "G3 base byteid"
+# preserve the base side's artifacts (the head byteid reuses the same /tmp dir)
+rm -rf /tmp/stage2-base-art; cp -r /tmp/opencode/byteid /tmp/stage2-base-art
 env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" bash scripts/byteid.sh /tmp/stage2-head.sha >"$LOGS/byteid-head.log" 2>&1 || fail "G3 head byteid"
 ROWS=$(grep -c '^[0-9a-f]' /tmp/stage2-head.sha || true)
 BROWS=$(grep -c '^[0-9a-f]' /tmp/stage2-base.sha || true)
@@ -82,25 +84,22 @@ echo "G3 classification: vk $VK_C/$VK_N common, proof $PB_C/$PB_N common, public
 [ "$PB_C" -eq 0 ] || fail "G3 proof rows NOT all moved ($PB_C/$PB_N common)"
 # FIELD-FROZEN assert: each vk pair differs ONLY in the last 32 bytes
 # (machine_config_hash) — every other field byte-identical.
-python3 - "$BW" "$ROOT" <<'PYEOF' || fail "G3 vk field-frozen check"
-import sys, os
-bw, root = sys.argv[1], sys.argv[2]
+python3 - <<'PYEOF' || fail "G3 vk field-frozen check"
+import os
+base_dir = '/tmp/stage2-base-art'
+head_dir = '/tmp/opencode/byteid'
 pairs = 0
-for line in open('/tmp/stage2-b.vk'):
-    sha_b, guest_b, path_b = line.split()
-    # base path points into the base worktree; map guest -> head path
-    for line2 in open('/tmp/stage2-h.vk'):
-        sha_h, guest_h, path_h = line2.split()
-        if guest_b == guest_h:
-            vb = open(path_b.strip(), 'rb').read()
-            vh = open(path_h.strip(), 'rb').read()
-            assert len(vb) == 155 and len(vh) == 155, (len(vb), len(vh))
-            assert vb[:123] == vh[:123], f"vk frozen-fields moved for {guest_b}"
-            assert vb[123:] != vh[123:], f"machine_config_hash did not move for {guest_b}"
-            pairs += 1
-            break
+for fn in sorted(os.listdir(base_dir)):
+    if not fn.endswith('.vk.bin'):
+        continue
+    vb = open(os.path.join(base_dir, fn), 'rb').read()
+    vh = open(os.path.join(head_dir, fn), 'rb').read()
+    assert len(vb) == 155 and len(vh) == 155, (fn, len(vb), len(vh))
+    assert vb[:123] == vh[:123], f"vk frozen-fields moved for {fn}"
+    assert vb[123:] != vh[123:], f"machine_config_hash did not move for {fn}"
+    pairs += 1
 assert pairs >= 17, pairs
-print(f"G3 vk field-frozen: {pairs} guests differ ONLY in machine_config_hash")
+print(f"G3 vk field-frozen: {pairs} guests differ ONLY in machine_constraint_hash (machine_config_hash)")
 PYEOF
 echo "G3 BYTEID-CLASSIFIED: vk moved by exactly machine_constraint_hash, public IDENTICAL, proofs MOVED"
 cp /tmp/stage2-head.sha "$ROOT/benches/byteid/baseline-stage2.sha"
