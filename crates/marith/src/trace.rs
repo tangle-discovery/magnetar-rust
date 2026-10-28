@@ -799,16 +799,10 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // is the binding (misplaced/duplicated/permuted bytes all break it).
         put(&mut r, cols.a(alu_bits::LAMW, 0) as u64, rec.lam as u64, 20);
         put(&mut r, cols.a(alu_bits::HW, 0) as u64, rec.hold, 64);
-        // WEX: the output-window exclusion tree over the row's ram_wa bits
-        // (bit 29 ∧ bits 20..28 zero) — filled on EVERY row (ungated rows).
-        {
-            let wa30 = (rec.ram_wa as u64) & ((1u64 << 30) - 1);
-            let mut prev = ((wa30 >> 29) & 1) as u8;
-            for i in (20..29u32).rev() {
-                prev &= 1 - ((wa30 >> i) as u8 & 1);
-                r[cols.a(alu_bits::WEX, i - 20) as usize] = prev;
-            }
-        }
+        // [repr stage 2v3] WEX (the output-window exclusion tree) is DEAD:
+        // guest stores into the window region are legal flat-memory stores
+        // (the shadow window replaced the reserved RAM window), no s1 row
+        // references the tree, and the slots stay zero.
         // OH8A tree: per lane 2 nodes (t0 = l0·l1, t1 = t0·l2) over the
         // λ low bits — UNGATED (the s1 tree rows are ungated; λ = 0 on
         // non-emit rows makes every lane's eq3 well-defined, root gated).

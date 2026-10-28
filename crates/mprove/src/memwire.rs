@@ -292,9 +292,17 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         rinc.push(cells[wr_cell] ^ rdv_seg);
         cells[wr_cell] = rdv_seg;
         let store = rec.store_en;
-        // [repr stage 2] emit rows (ecall kind 3) are store rows too: they
-        // read the window word (the RamR prior) and write it back placed.
-        let mem_row = rec.row.class == mvm::rom::class_lane::LOAD || rec.store_en;
+        // [repr stage 2v3 — shadow window] emit rows (ecall kind 3) are NOT
+        // RAM accesses: their ram_r/ram_wv are 0 and their ram_wa is the
+        // VIRTUAL window address. The emission is a shadow write whose
+        // public binding is the OWT (over the emit rows themselves), so the
+        // RAM twist instance must exclude them — a guest store into the
+        // window region [2^29, 2^29+2^20) is an ordinary RAM write to that
+        // word and must never chain with an emission.
+        let emit = ecall && rec.ecall_kind == 3;
+        let store = store && !emit;
+        // LOAD rows read RAM; STORE rows read+write RAM (emit rows: neither).
+        let mem_row = rec.row.class == mvm::rom::class_lane::LOAD || store;
         // read address: LOAD → the ALU-computed address; STORE/emit → the
         // store word address (both read the old word for the RamR prior).
         let ra = if rec.row.class == mvm::rom::class_lane::LOAD {

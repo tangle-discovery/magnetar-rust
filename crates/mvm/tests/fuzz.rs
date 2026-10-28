@@ -167,7 +167,6 @@ fn fuzz_loader_never_panics() {
                         | Fault::LoadMisaligned { .. }
                         | Fault::StoreMisaligned { .. }
                         | Fault::StoreToImem { .. }
-                        | Fault::StoreToOutput { .. }
                         | Fault::Ebreak { .. }
                         | Fault::EcallInvalidA7 { .. }
                         | Fault::EcallBadLen { .. }

@@ -48,6 +48,7 @@ fn main() -> ExitCode {
     match run(&vk, cycles, &proof, &public) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
+            println!("magnetar-verify: REJECT — {e}");
             eprintln!("magnetar-verify: REJECT — {e}");
             ExitCode::FAILURE
         }

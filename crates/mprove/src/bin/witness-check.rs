@@ -20,6 +20,7 @@ fn main() -> ExitCode {
     match run(&prog, seed, cycles) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
+            println!("witness-check: FAIL: {e}");
             eprintln!("witness-check: {e}");
             ExitCode::FAILURE
         }

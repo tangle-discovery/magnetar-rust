@@ -94,6 +94,81 @@ fn col_claim(
     panic!("column {col} outside {seg:?}");
 }
 
+/// [repr stage 2v3] A unit bit claim on a witness segment column at a row
+/// point (the col_claim shape, u128-flavoured for assemble_claims).
+fn owt_col_claim(
+    layout: &marith::layout::Layout,
+    seg: marith::layout::SegId,
+    col: u64,
+    rho: &[u128],
+    value: u128,
+) -> (u32, Vec<u128>, u128) {
+    for sc in layout.seg_subcubes() {
+        if sc.id == Some(seg) && col >= sc.start && col < sc.start + (1u64 << sc.log_len) {
+            let off = (col - sc.start) as usize;
+            let mut pt: Vec<u128> = (0..sc.log_len as usize)
+                .map(|t| ((off >> t) & 1) as u128)
+                .collect();
+            pt.extend(rho.iter().copied());
+            return (seg.code(), pt, value);
+        }
+    }
+    panic!("column {col} outside {seg:?}");
+}
+
+/// [repr stage 2v3] The OWT's mosaic claims: the emit3 factor final on the
+/// flags segment's ECALL-3 lane, the 17 window-word-index bit finals on the
+/// RamWa segment, and the 128 shadow-pair bit finals on StoreCopy — all at
+/// the OWT sum-check's row point (identically assembled on P and V).
+fn owt_col_claims(
+    layout: &marith::layout::Layout,
+    proof: &crate::memstages_stages::OwtProof,
+) -> Vec<(u32, Vec<u128>, u128)> {
+    use marith::layout::SegId;
+    let rho = &proof.sc.rho;
+    let mut out: Vec<(u32, Vec<u128>, u128)> = Vec::new();
+    let e3_val = proof.sc.claim(0).expect("emit3 final");
+    let fl_base = layout.col_base(SegId::Flags) as u64;
+    out.push(owt_col_claim(
+        layout,
+        SegId::Flags,
+        fl_base + marith::layout::flags_bits::ECALL_OH as u64
+            + marith::visa::ecall_kind::WRITE_OUTPUT as u64,
+        rho,
+        e3_val,
+    ));
+    let wa_base = layout.col_base(SegId::RamWa) as u64;
+    for i in 0..crate::memstages_stages::K_BITS {
+        out.push(owt_col_claim(
+            layout,
+            SegId::RamWa,
+            wa_base + (crate::memstages_stages::K_BIT0 + i) as u64,
+            rho,
+            proof.k_bits[i],
+        ));
+    }
+    let sc_base = layout.col_base(SegId::StoreCopy) as u64;
+    for c in 0..64usize {
+        out.push(owt_col_claim(
+            layout,
+            SegId::StoreCopy,
+            sc_base + c as u64,
+            rho,
+            proof.old_bits[c],
+        ));
+    }
+    for c in 0..64usize {
+        out.push(owt_col_claim(
+            layout,
+            SegId::StoreCopy,
+            sc_base + 64 + c as u64,
+            rho,
+            proof.src_bits[c],
+        ));
+    }
+    out
+}
+
 /// The stages' mosaic inputs, assembled identically on P and V sides.
 struct Assembled {
     extra_codes: Vec<(u32, Vec<u8>)>,
@@ -565,10 +640,37 @@ pub fn prove_c3_with_records(
     }
     // ---- STAGE 2: TwistRegs ----
     let mut w_mem = memwire::build_mem_witness(&records, sys.log_t);
-    // [repr stage 2] the OWT reads the RAM write sequence (addresses +
-    // packed increments) — capture before the twist stages consume w_mem.
-    let owt_addrs = w_mem.ram.write_addrs.clone();
-    let owt_incs = w_mem.ram.incs.clone();
+    // [repr stage 2v3 — shadow window] the OWT runs over the TRACE ROWS:
+    // each ECALL-3 row's emit3 flag, its VIRTUAL window word index k =
+    // ram_wa bits 3..19 (pinned to λ>>3 by s1's emit.wa rows), and the
+    // shadow word pair (store_copy). The twist's write sequence now
+    // EXCLUDES emit rows, so capture straight from the records.
+    let owt_emit3: Vec<u8>;
+    let owt_kbits: Vec<u8>;
+    let owt_old: Vec<u64>;
+    let owt_src: Vec<u64>;
+    {
+        let t_rows = 1usize << log_t;
+        let mut emit3 = vec![0u8; t_rows];
+        let mut kbits = vec![0u8; t_rows * crate::memstages_stages::K_BITS];
+        let mut old = vec![0u64; t_rows];
+        let mut src = vec![0u64; t_rows];
+        for (j, rec) in records.iter().enumerate().take(t_rows) {
+            if rec.row.class == mvm::rom::class_lane::ECALL && rec.ecall_kind == 3 {
+                emit3[j] = 1;
+                for i in 0..crate::memstages_stages::K_BITS {
+                    kbits[j * crate::memstages_stages::K_BITS + i] =
+                        ((rec.ram_wa >> (crate::memstages_stages::K_BIT0 + i as u32)) & 1) as u8;
+                }
+                old[j] = rec.store_copy.0;
+                src[j] = rec.store_copy.1;
+            }
+        }
+        owt_emit3 = emit3;
+        owt_kbits = kbits;
+        owt_old = old;
+        owt_src = src;
+    }
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,
         d: memwire::REGS_D,
@@ -698,21 +800,28 @@ pub fn prove_c3_with_records(
     tmark("store");
     rmark("store");
     // ---- STAGE 7b: OWT (the output-window telescope) ----
-    // The output channel's public binding: the window's final content (the
-    // RAM increments of the emission stores) folds to the public `out` at
-    // a verifier-drawn window point, with the final pending word claimed.
-    // Replaces the retired tape stage's D1-D4 + the scan link (page 05).
+    // The output channel's public binding: the emissions' per-word XOR
+    // (over the emit rows themselves — the shadow window is not RAM) folds
+    // to the public `out` at a verifier-drawn window point, with the final
+    // pending word claimed. Replaces the retired tape stage's D1-D4 + the
+    // scan link (page 05; [repr stage 2v3] the shadow form).
     let h_star = records.last().map(|r| r.hold_out).unwrap_or(0);
     #[allow(unused_assignments)]
     let mut log_l2 = 0u32;
+    let owt_wit = crate::memstages_stages::OwtWitness {
+        emit3: &owt_emit3,
+        kbits: &owt_kbits,
+        old: &owt_old,
+        src: &owt_src,
+    };
     let owt = crate::memstages_stages::owt_stage_prove(
         &mut ts,
-        &owt_addrs,
-        &owt_incs,
+        &owt_wit,
         &out,
         log_t as u32,
         h_star,
     );
+    let owt_claims_v = owt_col_claims(&layout, &owt.proof);
     tmark("owt");
     rmark("owt");
     // ---- STAGE 8: Shout ----
@@ -767,7 +876,7 @@ pub fn prove_c3_with_records(
         &ram.claims,
         &ram.proof,
         log_words,
-        &owt.claims,
+        &owt_claims_v,
         &state.rho,
         &state.cols,
         &shift.r_o,
@@ -1087,11 +1196,11 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)
         .map_err(|e| format!("RouterStore: {e}"))?;
     tmark("v_store");
-    // OWT ([repr stage 2]): the output channel's public binding.
+    // OWT ([repr stage 2v3]): the output channel's public binding.
     let owt_proof = crate::memstages_stages::owt_from_bytes(&p.owt_section)?;
-    let owt_claims_v =
-        crate::memstages_stages::owt_stage_verify(&mut ts, output, log_t, &owt_proof)
-            .map_err(|e| format!("Owt: {e}"))?;
+    crate::memstages_stages::owt_stage_verify(&mut ts, output, log_t, &owt_proof)
+        .map_err(|e| format!("Owt: {e}"))?;
+    let owt_claims_v = owt_col_claims(&layout, &owt_proof);
     tmark("v_owt");
     // Shout.
     let pc_spec = layout

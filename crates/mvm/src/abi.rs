@@ -15,16 +15,20 @@ pub const INPUT_LEN: usize = 32;
 /// Public output capacity in bytes (1 MiB). Emitting more is a fault.
 pub const OUTPUT_CAP: usize = 1024 * 1024;
 
-/// [repr stage 2] The output window's BYTE base: the `ram_wa` column carries
-/// the aligned byte address (30 bits), and the window occupies bytes
-/// `[OUT_BASE, OUT_BASE + 2^20)` — bit 29 set, bits 20..28 zero, bits 3..19
-/// the window word index (= word 2^26 + k of the RAM space). Guest STOREs
-/// whose 30-bit aligned address lands in the window FAULT (a guest writing
-/// the window could XOR-correct its content and separate the claimed `out`
-/// from the emission stream — the exclusion is soundness-critical, mirrored
-/// by s1's store.excl rows). The emissions of ECALL 3 are byte-granular
-/// sub-word stores into the window, proven by the store Router (paper §5.4).
-/// The window's initial image is zero (RAM0 = dsegs only).
+/// [repr stage 2v3 — shadow window] The output channel's VIRTUAL window
+/// byte base: ECALL-3 emissions are modeled by the proof as byte-granular
+/// sub-word stores into words `OUT_BASE + 8·(λ>>3)` (bit 29 set, bits
+/// 20..28 zero, bits 3..19 the window word index), carried by the emit
+/// row's `ram_wa` (pinned to f(λ) by s1's `emit.wa` rows) and the shadow
+/// word pair `store_copy` — but the window is NOT guest memory and the
+/// executor never touches RAM on an emission: guest data memory is the
+/// ABI's flat 2^32-byte space with no reserved region (a guest storing
+/// anywhere below 2^32 — including [OUT_BASE, OUT_BASE + 2^20) — is a
+/// legal flat-memory store). The per-word XOR of the emissions'
+/// increments binds to the public `out` fold via the OWT, which selects
+/// exactly the ECALL-3 rows — guest stores can never reach the virtual
+/// addresses (bit 29 with bits 20..28 zero is a legal guest address, but
+/// such a store is an ordinary RAM write the OWT does not see).
 pub const OUT_BASE: u32 = 1 << 29;
 /// log2 of the output window's size in bytes (= log2(OUTPUT_CAP)).
 pub const OUT_WINDOW_LOG: u32 = 20;
@@ -81,9 +85,6 @@ pub enum Fault {
     OutputOverflow,
     /// ECALL 93 with `a0 != 0` (nonzero exit = invalid execution).
     ExitNonzero { a0: u64 },
-    /// A guest STORE whose (mod-2^30) aligned address lands in the
-    /// machine-reserved output window (repr stage 2).
-    StoreToOutput { addr: u32 },
 }
 
 impl core::fmt::Display for Fault {
@@ -132,10 +133,6 @@ impl core::fmt::Display for Fault {
             Fault::ExitNonzero { a0 } => write!(
                 f,
                 "FAULT exit nonzero: ecall-93 a0=0x{a0:016x} (nonzero exit is an invalid execution)"
-            ),
-            Fault::StoreToOutput { addr } => write!(
-                f,
-                "FAULT store into the machine-reserved output window: addr=0x{addr:08x} (repr stage 2: the output channel rides the store Router)"
             ),
         }
     }

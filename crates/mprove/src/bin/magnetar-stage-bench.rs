@@ -75,11 +75,34 @@ fn main() {
             };
             let mut w_mem = mprove::memwire::build_mem_witness(&records, sys.log_t);
             let h = records.last().map(|r| r.hold_out).unwrap_or(0);
+            // [repr stage 2v3] the OWT runs over the emit trace rows.
+            let t_rows = 1usize << sys.log_t;
+            let mut emit3 = vec![0u8; t_rows];
+            let mut kbits = vec![0u8; t_rows * mprove::memstages_stages::K_BITS];
+            let mut old = vec![0u64; t_rows];
+            let mut src = vec![0u64; t_rows];
+            for (j, rec) in records.iter().enumerate().take(t_rows) {
+                if rec.row.class == mvm::rom::class_lane::ECALL && rec.ecall_kind == 3 {
+                    emit3[j] = 1;
+                    for i in 0..mprove::memstages_stages::K_BITS {
+                        kbits[j * mprove::memstages_stages::K_BITS + i] =
+                            ((rec.ram_wa >> (mprove::memstages_stages::K_BIT0 + i as u32)) & 1)
+                                as u8;
+                    }
+                    old[j] = rec.store_copy.0;
+                    src[j] = rec.store_copy.1;
+                }
+            }
+            let owt_wit = mprove::memstages_stages::OwtWitness {
+                emit3: &emit3,
+                kbits: &kbits,
+                old: &old,
+                src: &src,
+            };
             let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
             let _ = mprove::memstages_stages::owt_stage_prove(
                 &mut ts2,
-                &w_mem.ram.write_addrs,
-                &w_mem.ram.incs,
+                &owt_wit,
                 &out,
                 sys.log_t,
                 h,

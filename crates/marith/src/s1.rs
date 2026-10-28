@@ -855,33 +855,17 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         );
     }
 
-    // ---------- store exclusion ([repr stage 2]) ----------
-    // A guest STORE whose 30-bit aligned address lands in the output
-    // window (bit 29 set, bits 20..28 zero) would let a malicious guest
-    // XOR-correct the window and separate the claimed `out` from the
-    // emission stream — the window is machine-reserved. The executor
-    // faults the same class (Fault::StoreToOutput).
-    {
-        let wa29 = c.ram_wa as u32 + 29;
-        let mut prev = wa29;
-        for i in (20..29u32).rev() {
-            let t = c.a(ab::WEX, i - 20);
-            b.prod(
-                "store.excl",
-                "WEX_i = prev·(1⊕wa_i) (the window-indicator tree)",
-                vec![prev],
-                vec![b.one, c.ram_wa as u32 + i],
-                t,
-            );
-            prev = t;
-        }
-        b.zeq(
-            "store.excl",
-            "class[STORE]·WEX_28 = 0 (guest stores stay outside the window)",
-            vec![c.fclass(class::STORE)],
-            vec![prev],
-        );
-    }
+    // ---------- [repr stage 2v3] store exclusion: DELETED ----------
+    // The window-exclusion tree (store.excl / WEX) faulted guest stores
+    // whose 30-bit address landed in [2^29, 2^29+2^20) — an ABI violation
+    // (the commission's data memory is the flat 2^32 space with NO
+    // reserved region; legal guests storing at 0x2000_0040-class addresses
+    // crashed the prover with exit 1 — the hidden rc17/rc18 crash class).
+    // The output channel is now the ECALL-3 SHADOW: emissions are virtual
+    // sub-word stores claimed by the OWT over the emit rows themselves
+    // (emit3-gated), so guest stores anywhere below 2^32 are ordinary RAM
+    // writes the OWT never sees. The WEX aux slots stay allocated (frozen
+    // layout) but unconstrained and zero-filled.
 
     // ---------- emit store ([repr stage 2] the output channel) ----------
     // ECALL-3's emission is a byte-granular sub-word store into the output
@@ -1097,16 +1081,14 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 );
             }
         }
-        // X's old half = the RAM read (the s2 store.old row is
-        // class[STORE]-gated; the emit arm needs its own).
-        for bit in 0..64u32 {
-            b.zeq(
-                "emit.old",
-                "emit3·(store_copy.old_b ⊕ ram_r_b) = 0",
-                vec![emit3],
-                vec![c.store_old(bit), c.ram_r as u32 + bit],
-            );
-        }
+        // X's old half: [repr stage 2v3] the old emit.old rows (emit3·
+        // (store_copy.old ⊕ ram_r) = 0) are DELETED — the shadow window is
+        // not RAM, so the emit row's ram_r stays 0 while store_copy.old
+        // carries the shadow word's placed content. The pair is bound by
+        // the srca/srcw/srco rows below (src = old ⊕ H ⊕ placed, so the
+        // increment src ⊕ old = H ⊕ placed is DETERMINED — old cancels);
+        // the OWT claims (old, src) from the StoreCopy segment and binds
+        // their per-word XOR to the public `out` fold.
         // the write address (an aligned BYTE address, 30 bits): wa =
         // 2^29 + k·8 with k = λ>>3 — bit 29 set, bits 20..28 zero, bits
         // 3..19 = λ bits 3..19, bits 0..2 zero (store.wa0 covers those on
@@ -1144,12 +1126,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     );
     b.lin(
         "bind.store_en",
-        "flags.STORE_EN = class[STORE] ⊕ emit3 ([repr stage 2] the emit store)",
-        vec![
-            c.fl(flags_bits::STORE_EN),
-            c.fclass(class::STORE),
-            c.fl(flags_bits::ECALL_OH + ecall_kind::WRITE_OUTPUT),
-        ],
+        "flags.STORE_EN = class[STORE] ([repr stage 2v3] the shadow window: \
+         emit rows are NOT RAM stores — the router/twist see guest stores \
+         only; the emission's placement is bound by the emit.* rows and the \
+         OWT carries its public binding)",
+        vec![c.fl(flags_bits::STORE_EN), c.fclass(class::STORE)],
         vec![],
     );
     // D4 WEFF: every value-producing row writes SOME cell (rd=x0 → tmp=32),

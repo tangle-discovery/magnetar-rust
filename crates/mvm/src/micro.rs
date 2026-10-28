@@ -370,14 +370,12 @@ impl<'a> Cpu<'a> {
                 if self.prog.x_intersect(addr, w as u8) {
                     return Err(Fault::StoreToImem { addr });
                 }
-                {
-                    // [repr stage 2] the output window (mod 2^30, the
-                    // ram_wa column's space): bit 29 set, bits 20..28 zero.
-                    let m30 = addr & !7 & ((1u32 << 30) - 1);
-                    if (m30 >> 29) & 1 == 1 && (m30 >> 20) & 0x1ff == 0 {
-                        return Err(Fault::StoreToOutput { addr });
-                    }
-                }
+                // [repr stage 2v3 — shadow window] NO window fault: guest
+                // data memory is the ABI's FLAT 2^32-byte space ("other
+                // data addresses below 2^32 initially read zero" — no
+                // reserved region). Stores into [2^29, 2^29+2^20) are legal
+                // flat-memory stores; the output channel is the ECALL-3
+                // shadow, not RAM (see the ECALL-3 arm below).
                 let data = self.read(rs2);
                 let wa = addr & !7;
                 let low = (addr & 7) as u32;
@@ -538,27 +536,47 @@ impl<'a> Cpu<'a> {
                             return Err(Fault::OutputOverflow);
                         }
                         let n = a1 as usize;
-                        // [repr stage 2] THE EMIT STORE: the emission is a
-                        // byte-granular sub-word store into the output
-                        // window at word OUT_BASE + (λ>>3), covering lanes
-                        // [0, min(a+n, 8)) — from the word start, so the
-                        // pending bytes (state_in.H, at lanes [0,a)) flush
-                        // through this same store and a crossing hands its
-                        // overflow to state_out.H (NOT to mem — the residue
-                        // binds via the state claim + the OWT's H-term).
-                        // The store Router places the lanes; the OWT binds
-                        // the window to `out`.
+                        // [repr stage 2v3 — THE SHADOW WINDOW] ECALL-3
+                        // appends into the output stream ONLY: the emission
+                        // channel is NOT guest memory. The proof side models
+                        // the emission as a byte-granular sub-word store
+                        // into a VIRTUAL window word at byte OUT_BASE +
+                        // 8·(λ>>3), covering lanes [0, min(a+n, 8)) — from
+                        // the word start, so the pending bytes (state_in.H,
+                        // at lanes [0,a)) flush through this same store and
+                        // a crossing hands its overflow to state_out.H. The
+                        // StepRecord carries the VIRTUAL pair (old, src) in
+                        // store_copy for s1's emit.* rows and the OWT (the
+                        // per-word XOR of (src ⊕ old) over the emissions
+                        // binds to the public `out` fold); ram_wa carries
+                        // the virtual window address (emit.wa pins it to
+                        // f(λ)). ram_r/ram_wv stay 0 and store_en stays
+                        // FALSE: the row is not a RAM access (the twist and
+                        // the store Router see class[STORE] rows only), so
+                        // guest stores into the window region never mix
+                        // with emissions — the ABI's flat memory and the
+                        // output channel are fully independent.
                         let lam = self.output.len() as u32;
                         let a = (lam & 7) as usize;
                         let w = (a + n).min(8);
                         let wa = OUT_BASE + ((lam >> 3) << 3);
-                        let old = self.mem.read_word(wa);
+                        // the shadow word's placed content: H empty → the
+                        // already-placed bytes out[8k..λ] at lanes [0,a);
+                        // H nonempty (a crossing left this word fresh) → 0.
+                        let old = if self.hold == 0 {
+                            let mut v = 0u64;
+                            for i in 0..a {
+                                v |= (self.output[((lam & !7) as usize) + i] as u64) << (8 * i);
+                            }
+                            v
+                        } else {
+                            0
+                        };
                         let tv = a0; // the emission value (rs2v on this row)
                                      // src = old ⊕ (pending at [0,a)) ⊕ (placed at
-                                     // [a, min(a+n,8))); H's live bytes occupy exactly
-                                     // [0,a) (a crossing leaves λ'&7 = the overflow
-                                     // count), so `old ^ hold` preserves old above a and
-                                     // flushes the pending below it.
+                                     // [a, min(a+n,8))); H's live bytes occupy
+                                     // exactly [0,a), so `old ^ hold` preserves
+                                     // old above a and flushes the pending below.
                         let mut src = old ^ self.hold;
                         for i in 0..n {
                             let lane = a + i;
@@ -568,23 +586,7 @@ impl<'a> Cpu<'a> {
                                     | ((byte as u64) << (8 * lane));
                             }
                         }
-                        // the RAM write: lanes [0,w) := src (the flushed
-                        // pending ⊕ the new bytes); the crossing overflow
-                        // (a0 bytes [8-a, n)) stays pending in H.
-                        // [rc18 hotfix] write_byte takes a BYTE address: the
-                        // window word lives at wa (bytes wa..wa+8), NOT at
-                        // wa*8 — the old wa*8 form overflowed u32 and sent
-                        // the window bytes to low memory, so a SECOND
-                        // emission into the same window word read old = 0
-                        // instead of the placed bytes and the twist stage's
-                        // RamR/RamWv prior claims diverged from the engine
-                        // (the "mosaic batch: round 0 sum check failed"
-                        // class on multi-emission-per-word guests — the
-                        // chaos corpus breaker).
-                        for b in 0..w {
-                            let byte = ((src >> (8 * b)) & 0xff) as u8;
-                            self.mem.write_byte(wa.wrapping_add(b as u32), byte);
-                        }
+                        // the ONLY state change: the output stream grows.
                         for i in 0..n {
                             let byte = (tv >> (8 * i)) as u8;
                             self.output.push(byte);
@@ -598,11 +600,8 @@ impl<'a> Cpu<'a> {
                             }
                         }
                         self.hold = h_out;
-                        rec.ram_r = old;
-                        rec.ram_wa = wa;
-                        rec.ram_wv = src; // lanes [0,w) = src, old above
-                        rec.store_en = true;
-                        rec.store_copy = (old, src);
+                        rec.ram_wa = wa; // virtual (emit.wa; the OWT's k-bits)
+                        rec.store_copy = (old, src); // the shadow word pair
                         rec.lowbits = ((w - 1) as u8) << 3; // lane 0 | w-1
                     }
                     ECALL_EXIT => {
