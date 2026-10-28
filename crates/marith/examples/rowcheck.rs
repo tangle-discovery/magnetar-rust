@@ -66,11 +66,11 @@ fn main() {
     }
     // dump the width-related columns on the first emit row
     for (j, rec) in recs.iter().enumerate() {
-        if rec.ecall_kind == 3 {
+        if rec.store_en || rec.ecall_kind == 3 {
             let wmode: Vec<u8> = (0..3)
                 .map(|i| t.w_bits.bit(j, cols.width_mode(i) as usize))
                 .collect();
-            let fw: Vec<u8> = (0..2).map(|i| t.w_bits.bit(j, cols.fwidth(i) as usize)).collect();
+            let fw: Vec<u8> = (0..3).map(|i| t.w_bits.bit(j, cols.fwidth(i) as usize)).collect();
             let low3: Vec<u8> = (0..3).map(|i| t.w_bits.bit(j, cols.low_addr(i) as usize)).collect();
             let sum3: Vec<u8> = (0..3).map(|i| t.w_bits.bit(j, cols.a(marith::visa::alu_bits::SUM, i) as usize)).collect();
             let emit_w = rec.row.width;
