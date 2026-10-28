@@ -2,7 +2,7 @@
 """Bind read-only witness census and small native completeness falsifiers.
 
 First build release CLIs and `cargo build --release --offline --locked -p mprove
---example witness-census`. No performance claims or global stage timers here.
+--example witness-work-census`. No performance claims or global stage timers here.
 """
 import argparse
 import csv
@@ -106,9 +106,9 @@ def main():
                      "memory_max": text_file("/sys/fs/cgroup/memory.max"),
                      "cpuset": text_file("/sys/fs/cgroup/cpuset.cpus.effective")},
         "environment": {k: env.get(k, "UNSET") for k in ["MAGNETAR_THREADS", "RAYON_NUM_THREADS", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CARGO_PROFILE_RELEASE_OPT_LEVEL"]},
-        "binaries": {}, "commands": [], "falsifiers": [],
+        "binaries": {}, "commands": [], "falsifiers": [], "workloads": [],
     }
-    for name in ["magnetar-prove", "magnetar-preprocess", "magnetar-verify", "examples/witness-census"]:
+    for name in ["magnetar-prove", "magnetar-preprocess", "magnetar-verify", "examples/witness-work-census"]:
         report["binaries"][name] = sha(root / "target/release" / name)
 
     def run(label, argv, timeout=120):
@@ -120,7 +120,7 @@ def main():
         report["commands"].append(row)
         return result
 
-    census = str(root / "target/release/examples/witness-census")
+    census = str(root / "target/release/examples/witness-work-census")
     for a in [8, 15]:
         result = run(f"geometry-a{a}-t20", [census, "--geometry", str(a), "20"])
         if result.returncode:
@@ -129,6 +129,19 @@ def main():
     for budget in [1, 4096, 1048576]:
         guest = root / "guests/committed/fibonacci.elf"
         run(f"fibonacci-budget{budget}", [census, str(guest), zerohex, str(budget)])
+    for guest in sorted((root / "guests").glob("*.elf")):
+        result = run("guest-" + guest.stem, [census, str(guest), zerohex, "4096"])
+        report["workloads"].append({"elf": str(guest.relative_to(root)),
+            "elf_sha256": sha(guest), "seed_sha256": hashlib.sha256(bytes(32)).hexdigest(),
+            "exit": result.returncode, "execution": result.stdout.splitlines()[0] if result.stdout else "UNKNOWN"})
+    scale = root / "guests/scale/bin/fibonacci-scale.e20.elf"
+    scalehex = "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2"
+    result = run("scale-fibonacci-e20", [census, str(scale), scalehex, "1048576"])
+    report["workloads"].append({"elf": str(scale.relative_to(root)),
+        "elf_sha256": sha(scale), "seed_hex": scalehex,
+        "seed_sha256": hashlib.sha256(bytes.fromhex(scalehex)).hexdigest(),
+        "exit": result.returncode, "execution": result.stdout.splitlines()[0] if result.stdout else "UNKNOWN",
+        "scope": "micro execution and shape only; no witness materialization or completed proof"})
     end = [addi(17, 0, 93), addi(10, 0, 0), 0x73]
     programs = {
         "store-cell-zero": [addi(5, 0, 7), sd(5, 0), *end],
