@@ -417,6 +417,33 @@ pub fn prove_c3(
     prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
 }
 
+/// Populate the existing TwistRam default port with its current cell value.
+///
+/// Adapted from archived a4bbf51: unused reads and no-op writes still address
+/// cell 0, so they must carry its true value rather than a constant zero.
+/// This changes only witness preparation: one-hot pinning, increments,
+/// constraints, transcript and verifier interfaces are unchanged. STORE's
+/// read prior is taken from store_copy.0 by the trace builder; its new word
+/// is preserved. LOAD's read is preserved too. Apply after the alias guard,
+/// which ensures distinct real cells never share this model cell.
+fn carry_default_ram_port(prog: &mvm::elf::Program, records: &mut [mvm::micro::StepRecord]) {
+    use mvm::rom::class_lane::{LOAD, STORE};
+    let mut cell0 = u64::from_le_bytes(std::array::from_fn(|i| prog.dmem_byte(i as u32)));
+    let mask = (1u64 << memwire::RAM_A) - 1;
+    for rec in records {
+        if rec.row.class != LOAD && rec.row.class != STORE {
+            rec.ram_r = cell0;
+        }
+        if rec.store_en {
+            if ((rec.ram_wa as u64) >> 3) & mask == 0 {
+                cell0 = rec.ram_wv;
+            }
+        } else {
+            rec.ram_wv = cell0;
+        }
+    }
+}
+
 /// Records-injectable proving core (shared by the honest path above and the
 /// forged-entry regression test). `entry_pc` feeds the M0 row-0 claims: the
 /// honest path passes `exp.entry_micro_pc`. Passing a decoy pc together with
@@ -428,7 +455,7 @@ pub fn prove_c3(
 pub fn prove_c3_with_records(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
-    records: Vec<mvm::micro::StepRecord>,
+    mut records: Vec<mvm::micro::StepRecord>,
     out: Vec<u8>,
     input: &[u8; 32],
     entry_pc: u32,
@@ -467,18 +494,6 @@ pub fn prove_c3_with_records(
             if bytes.is_empty() {
                 continue;
             }
-            // RAM cell 0 is the proof model's default read/write port on
-            // non-memory rows (read/write address 0): the trace's RamR/
-            // RamWv are zero there, so a NONZERO initial word at cell 0
-            // can never be proven. Same for a store that makes cell 0
-            // nonzero (checked below).
-            if base == 0 && bytes.iter().any(|&b| b != 0) {
-                return Err(
-                    "nonzero initial data at address 0..8 occupies RAM cell 0, the \
-                     memory model's default port on non-memory rows (unprovable)"
-                        .into(),
-                );
-            }
             let w0 = (base as u64) >> 3;
             let w1 = ((base as u64 + bytes.len() as u64 - 1) >> 3) as u64;
             for w in w0..=w1 {
@@ -488,13 +503,6 @@ pub fn prove_c3_with_records(
         for rec in records.iter() {
             match rec.row.class {
                 STORE => {
-                    if rec.ram_wv != 0 && ((rec.ram_wa as u64) >> 3) & RAM_MASK == 0 {
-                        return Err(format!(
-                            "store at {:#x} makes RAM cell 0 nonzero; cell 0 is the \
-                             memory model's default port on non-memory rows (unprovable)",
-                            rec.ram_wa
-                        ));
-                    }
                     let real = ((rec.ram_wa as u64) & !7) >> 3;
                     claim(&mut cell_real, real, "store")?;
                 }
@@ -507,6 +515,7 @@ pub fn prove_c3_with_records(
             }
         }
     }
+    carry_default_ram_port(prog, &mut records);
     let mut sys = build_vs_with_records(prog, &records, input)?;
     tmark("build_vs");
     rmark("build_vs");
@@ -1451,6 +1460,92 @@ mod tests {
         let last = bad.len() - 3;
         bad[last] ^= 1;
         assert!(verify_c3(&vk, &input, &p.output, &bad).is_err());
+    }
+
+    /// Adapted archived default-port regressions: a NONZERO initial DMEM
+    /// word at vaddr 0 —
+    /// code at vaddr 0, or writable data at vaddr 0 — occupies RAM cell 0,
+    /// the memory model's default read/write port on non-memory rows. The
+    /// witness now carries the port's true current value off-lane
+    /// (carry_default_ram_port), so these legal ABIs prove and verify; both used to be a
+    /// loud proving refusal.
+    #[test]
+    fn c3_code_at_vaddr_zero_roundtrip() {
+        use mvm::elf::testutil::build_test_elf;
+        use mvm::elf::testutil::enc as e;
+        use mvm::elf::{PF_R, PF_W, PF_X};
+        // entry 0; the first code word occupies bytes 0..8.
+        let w = vec![
+            e::i_type(2, 0, 0, 17, e::OP_IMM),  // li a7, 2 (read input)
+            e::ECALL,                           // a0 = input[0..8] LE
+            e::i_type(8, 0, 0, 11, e::OP_IMM),  // li a1, 8
+            e::i_type(3, 0, 0, 17, e::OP_IMM),  // li a7, 3
+            e::ECALL,                           // out <- a0 (8 bytes)
+            e::i_type(0, 0, 0, 10, e::OP_IMM),  // li a0, 0
+            e::i_type(93, 0, 0, 17, e::OP_IMM), // li a7, 93
+            e::ECALL,                           // halt
+        ];
+        let code: Vec<u8> = w.iter().flat_map(|x| x.to_le_bytes()).collect();
+        let first_word = u64::from_le_bytes(code[..8].try_into().unwrap());
+        assert_ne!(first_word, 0, "first code word must be nonzero (the case)");
+        let elf = build_test_elf(
+            0x0,
+            &[
+                (0x0, PF_X | PF_R, code),
+                (0x80000, PF_W | PF_R, vec![0u8; 64]),
+            ],
+        );
+        let prog = mvm::elf::load(&elf).expect("load");
+        let input = [0x07u8; 32];
+        let p = prove_c3(&prog, &input, 64).expect("prove_c3 (code at vaddr 0)");
+        let wire = c3_to_bytes(&p);
+        let vk = vk_of(&prog);
+        verify_c3(&vk, &input, &p.output, &wire)
+            .expect("verify_c3 (code at vaddr 0)");
+        assert_eq!(p.output, vec![0x07u8; 8]);
+        // Output binding still rejects.
+        let mut out2 = p.output.clone();
+        out2[0] ^= 1;
+        assert!(verify_c3(&vk, &input, &out2, &wire).is_err());
+    }
+
+    #[test]
+    fn c3_store_into_cell_zero_roundtrip() {
+        use mvm::elf::testutil::build_test_elf;
+        use mvm::elf::testutil::enc as e;
+        use mvm::elf::{PF_R, PF_W, PF_X};
+        let data0: [u8; 8] = [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88];
+        let w = vec![
+            e::i_type(0, 0, 3, 5, e::LOAD),   // ld t0, 0(x0)
+            e::i_type(1, 5, 0, 5, e::OP_IMM), // addi t0, t0, 1
+            e::s_type(0, 5, 0, 3, e::STORE),  // sd t0, 0(x0)
+            e::i_type(0, 0, 3, 10, e::LOAD),  // ld a0, 0(x0)
+            e::i_type(8, 0, 0, 11, e::OP_IMM),  // li a1, 8
+            e::i_type(3, 0, 0, 17, e::OP_IMM), // li a7, 3
+            e::ECALL,                           // out <- a0 (8 bytes)
+            e::i_type(0, 0, 0, 10, e::OP_IMM),  // li a0, 0
+            e::i_type(93, 0, 0, 17, e::OP_IMM), // li a7, 93
+            e::ECALL,                           // halt
+        ];
+        let code: Vec<u8> = w.iter().flat_map(|x| x.to_le_bytes()).collect();
+        let xbase = 0x1000u32;
+        let elf = build_test_elf(
+            xbase,
+            &[
+                (0x0, PF_W | PF_R, data0.to_vec()),
+                (xbase, PF_X | PF_R, code),
+                (0x80000, PF_W | PF_R, vec![0u8; 64]),
+            ],
+        );
+        let prog = mvm::elf::load(&elf).expect("load");
+        let input = [0x21u8; 32];
+        let p = prove_c3(&prog, &input, 64).expect("prove_c3 (store into cell 0)");
+        let wire = c3_to_bytes(&p);
+        let vk = vk_of(&prog);
+        verify_c3(&vk, &input, &p.output, &wire)
+            .expect("verify_c3 (store into cell 0)");
+        let want = u64::from_le_bytes(data0).wrapping_add(1);
+        assert_eq!(p.output, want.to_le_bytes());
     }
 
     /// FORGED-ENTRY REGRESSION (referee finding 1 @ rc7 — the demonstrated
