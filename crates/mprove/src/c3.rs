@@ -216,7 +216,7 @@ fn assemble_claims(
     }
     // store: X on StoreCopy; G on flags.store_en; 5 lowbits.
     let mut spt: Vec<u128> = store_rho[2..9].to_vec();
-    spt.extend(store_rho[12..].iter().copied());
+    spt.extend(store_rho[13..].iter().copied());
     claims.push((
         marith::layout::SegId::StoreCopy.code(),
         spt.iter().map(|&x| memwire::fk256(x)).collect(),
@@ -227,7 +227,7 @@ fn assemble_claims(
         layout,
         marith::layout::SegId::Flags,
         flags_base + memwire::FLAGS_STORE_EN as u64,
-        &store_rho[12..],
+        &store_rho[13..],
         store_g,
     ));
     let lb_base = layout.col_base(marith::layout::SegId::LowBits);
@@ -236,7 +236,7 @@ fn assemble_claims(
             layout,
             marith::layout::SegId::LowBits,
             lb_base + i as u64,
-            &store_rho[12..],
+            &store_rho[13..],
             *val,
         ));
     }
