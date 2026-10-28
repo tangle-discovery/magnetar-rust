@@ -1,9 +1,8 @@
 //! magnetar-prove — produce proof.bin + public.json for (program, input, cycles).
 //! Flag surface is binding (ARCHITECTURE.md §1):
 //!   magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json
-//! `--cycles N` is a FLOOR: if the guest has not halted by N cycles the
-//! prover doubles the budget (up to 2^24) and proves at the halting power
-//! of two; the proof header carries the actual length.
+//! `--cycles N` limits retired RV64I instructions, including the exit ECALL.
+//! Virtual expansion and halted padding have a separate internal row count.
 
 use std::process::ExitCode;
 

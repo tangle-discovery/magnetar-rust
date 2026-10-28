@@ -32,11 +32,12 @@ Sources, all mounted in-repo at `docs/sources/`:
     (audit::strict_rv64i_gate);
     naturally aligned loads/stores; 4-byte aligned fetch; no M/A/F/D/C, no privileged
     or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)
-    costs one cycle; `--cycles N` is a FLOOR — a guest that has not halted by N
-    cycles is re-run by the prover at 2N, 4N, ... up to 2^24 (ABI: a spent budget
-    is not a fault), the proof is for the halting power of two T ≥ N (padding
-    repeats halted state), the verifier requires proof-T ≥ N; faults and nonzero
-    exits are invalid executions (cannot be proven).
+    costs one cycle; `--cycles N` is an upper bound on retired RV64I
+    instructions, including the exit ECALL. The prover rejects an execution
+    exceeding N and the verifier checks the authenticated retired count
+    against N. Virtual expansion and power-of-two halted padding use a separate
+    internal row allocation, capped at 2^24 rows; faults and nonzero exits are
+    invalid executions (cannot be proven).
    ECALL (reads `a7`): 1 → `a0=32`; 2 → read ≤8 input bytes at offset `a0`,
    zero-pad right, LE u64 into `a0` (offset ≥32 gives 0); 3 → append low `a1`
    bytes of `a0` LE to public output, `1<=a1<=8`, output ≤ 1 MiB; 93 → halt iff `a0=0`.
