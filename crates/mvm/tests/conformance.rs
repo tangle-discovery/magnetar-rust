@@ -2274,7 +2274,7 @@ fn store_into_retired_window_is_legal() {
     let mut w = Vec::new();
     li_seq(A0, 0x2000_0000, &mut w);
     li_seq(A1, 0xdead_beef, &mut w);
-    w.push(e::s_type(0, A0, A1, 2, e::STORE)); // sw a1, 0(a0)
+    w.push(e::s_type(0, A1, A0, 2, e::STORE)); // sw a1, 0(a0) — (imm, src, base, f3, op)
     w.push(e::i_type(0, A0, 2, A0, e::LOAD)); // lw a0, 0(a0)
     w.push(e::i_type(1, ZERO, 0, A1, e::OP_IMM));
     w.push(e::i_type(3, ZERO, 0, A7, e::OP_IMM));
