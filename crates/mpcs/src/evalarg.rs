@@ -68,10 +68,22 @@ fn codeword_rows(params: &LigeritoParams, level: usize) -> usize {
 }
 
 fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {
+    assert!(n > 0, "query domain must be nonempty");
     assert!(s <= n, "cannot draw {s} distinct queries from {n} rows");
     let mut set = std::collections::BTreeSet::new();
     while set.len() < s {
-        set.insert(tr.challenge_u32(dom::PCS, n as u32) as usize);
+        let q = if let Ok(n32) = u32::try_from(n) {
+            // Keep every historical representable query transcript identical.
+            tr.challenge_u32(dom::PCS, n32) as usize
+        } else {
+            // Recovered from tensor worker dd98b8c: admitted n=35/36
+            // schedules have 2^32/2^33 rows. A narrowing cast gave zero.
+            // Power-of-two masking of a uniform SHA-derived challenge is
+            // exactly uniform; rejection of duplicates is unchanged.
+            assert!(n.is_power_of_two(), "wide query domain must be a power of two");
+            (tr.challenge_field256(dom::PCS).lo.0 as usize) & (n - 1)
+        };
+        set.insert(q);
     }
     set.into_iter().collect()
 }
@@ -1440,6 +1452,45 @@ impl LigeritoProof {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // Recovered from tensor worker dd98b8c. Exercise the actual sampler
+    // across the admitted schedule without allocating a full codeword.
+    #[test]
+    fn query_sampler_covers_declared_envelope() {
+        for n in 6..=crate::params::MAX_LOG_LEN {
+            let p = crate::params::params_for_log_len(n);
+            for level in 0..p.dims.len() {
+                let rows = codeword_rows(&p, level);
+                let count = query_count(&p, level);
+                let mut tr = Transcript::new("tensor-query-envelope");
+                let q = sample_queries(&mut tr, rows, count);
+                assert_eq!(q.len(), count, "n={n} level={level}");
+                assert!(q.iter().all(|&x| x < rows));
+                assert!(q.windows(2).all(|w| w[0] < w[1]));
+                if rows >= (1usize << 32) {
+                    assert!(q.iter().any(|&x| x >= rows / 2), "missing high bit");
+                }
+            }
+        }
+    }
+
+    // Protect every historical representable domain and its next challenge.
+    #[test]
+    fn query_sampler_legacy_transcript_unchanged() {
+        for bits in [3u32, 7, 8, 15, 24, 28, 31] {
+            let n = 1usize << bits;
+            let s = 149.min(n);
+            let mut got = Transcript::new("tensor-query-legacy");
+            let mut old = Transcript::new("tensor-query-legacy");
+            let q = sample_queries(&mut got, n, s);
+            let mut reference = std::collections::BTreeSet::new();
+            while reference.len() < s {
+                reference.insert(old.challenge_u32(dom::PCS, n as u32) as usize);
+            }
+            assert_eq!(q, reference.into_iter().collect::<Vec<_>>());
+            assert_eq!(got.challenge_field256(dom::PCS), old.challenge_field256(dom::PCS));
+        }
+    }
     use crate::commit::{commit, set_encode_threads};
 
     /// The chunk-parallel Montgomery inversion must produce exact inverses

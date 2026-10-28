@@ -42,14 +42,6 @@
     "evidence": "PARTIALLY REPAIRED on candidate23c5e3b using worker1fc05b9: the exact inherited instruction-image-data probe now outputs b702010000000000 and verifies; all PT_LOAD bytes including PF_X seed dsegs and therefore interpreter/witness/RAM0, while fetch and store-to-IMEM restrictions stay separate. Full required initialization coverage remains OPEN: scripts/memory-recovery-check.py independently executes legal high-initial-data-gap and high-executable-image-gap at0x10000000, but preprocessing refuses nonzero image words at/above RAM0_MAX_WORDS=2^25. The dense initial-image window excludes valid below-2^32 PT_LOADs. Keep this required gap until the full ABI is covered; focused regression success alone does not close rv64i-harvard or twist-ram."
   },
   {
-    "id": "pcs-query-u32-envelope",
-    "claims": [
-      "ligerito-evaluation",
-      "succinct-verifier"
-    ],
-    "evidence": "Proposed required envelope gap, independently source-audited by verify-growth team: sample_queries narrows row count to u32; admitted n35/n36 shapes have 2^32/2^33 codeword rows, cast to zero and panic in challenge_u32. Tensor worker preserved executed failing regression and candidate dd98b8c with two passing parity/wide-domain tests. Root independent review/full-scale coverage and integration remain pending; no dishonest-acceptance inference."
-  },
-  {
     "id": "proof-byteflip-accepted-e15",
     "claims": [
       "succinct-verifier"

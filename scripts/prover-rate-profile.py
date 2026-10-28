@@ -131,7 +131,8 @@ def record(args):
     interval_start = 0.0
     last = None
     with (out / "stdout.log").open("wb") as stdout, (out / "stderr.log").open("wb") as stderr, \
-            (out / "samples.jsonl").open("w", buffering=1) as raw:
+            (out / "samples.jsonl").open("w", buffering=1) as raw, \
+            (out / "events.jsonl").open("w", buffering=1) as journal:
         p = subprocess.Popen(command, stdout=stdout, stderr=subprocess.PIPE)
         (out / "pid").write_text(str(p.pid) + "\n")
         sel = selectors.DefaultSelector()
@@ -164,12 +165,16 @@ def record(args):
                                  received_t=received, start_t=interval_start, samples=samples,
                                  cpu_start=cpu_start, cpu_end=endpoint)
                         events.append(e)
-                        (out / "events.json").write_text(json.dumps(events) + "\n")
+                        # Write this interval once. Rewriting the full sample
+                        # history at every marker delayed short-stage receipts
+                        # until after child exit on the first e20 run.
+                        journal.write(json.dumps(e) + "\n")
                         cpu_start, samples, interval_start = endpoint, [], received
         _, status, ru = os.wait4(p.pid, 0)
         code = os.waitstatus_to_exitcode(status)
         p.returncode = code
         wall = time.monotonic() - start
+    (out / "events.json").write_text(json.dumps(events) + "\n")
     proof_header = None
     if args.proof and args.proof.exists():
         with args.proof.open("rb") as f:
@@ -214,7 +219,9 @@ def main():
     if args.replay:
         report_path = args.out / "report.json"
         report = json.loads(report_path.read_text())
-        events = json.loads((args.out / "events.json").read_text())
+        events_path = args.out / "events.json"
+        events = json.loads(events_path.read_text()) if events_path.exists() else [
+            json.loads(line) for line in (args.out / "events.jsonl").read_text().splitlines()]
         identity = json.loads((args.out / "identity.json").read_text())
         report.update(summarize(events, identity["clock_ticks"], report["complete"]))
         report["replayed_events_sha256"] = sha(args.out / "events.json")
