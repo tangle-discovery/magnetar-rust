@@ -1,0 +1,5 @@
+2026-10-28T00:55:00.763794Z  INFO This elf file seems like a riscv-tests elf file. Running in test mode.
+
+thread 'main' (9212) panicked at tracer/src/emulator/cpu.rs:1465:5:
+Failed to decode instruction: word=0xffffffff, address=0x10000, compressed=true: Unknown opcode
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

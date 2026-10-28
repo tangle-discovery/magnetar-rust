@@ -1,0 +1,73 @@
+{
+  "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+  "qemu_sha256": "0a74bd932af05b137f0138ac2a62e61b747d2e0eb53168c027d66bfaa9893ae4",
+  "adapter_sha256": "a09af1d950f1126f5ee740a2839641c6958770522d0cad9706d89e4939b3f937",
+  "loader_patch_sha256": "fab66fb85be5d418463dba22baf03b3d1cca5030de73bcb43627069184487c16",
+  "magnetar_commit": "f42cbb74c4788435ca6d03a2a2979728407cbb84",
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "engine_commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
+      "output_hex": "0000000000000000",
+      "ecalls": [
+        {
+          "pc": 65548,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "pc": 65568,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "pc": 65588,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "pc": 65608,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "pc": 65648,
+          "a7": 3,
+          "a0": 0,
+          "a1": 8
+        },
+        {
+          "pc": 65664,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0
+        }
+      ],
+      "argv": [
+        "/home/agent/repo/references/rv64/upstream/qemu/build/qemu-riscv64",
+        "-R",
+        "8G",
+        "-g",
+        "58525",
+        "/home/agent/repo/references/rv64/work/fibonacci.elf"
+      ],
+      "wall_seconds": 0.03549464500065369,
+      "magnetar_argv": [
+        "/home/agent/repo/target/release/magnetar-exec",
+        "/home/agent/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "magnetar_output_hex": "0000000000000000",
+      "magnetar_cycles": 108,
+      "agree": true
+    }
+  ],
+  "wall_seconds": 0.040194234999944456
+}
