@@ -215,6 +215,7 @@ pub struct Factor {
     pub cf: msumcheck::CFactor,
 }
 
+#[derive(Clone)]
 pub enum FacKind {
     /// Committed bit table (component code); the claim point maps cube
     /// variable positions[k] of the factor's k-th own variable.

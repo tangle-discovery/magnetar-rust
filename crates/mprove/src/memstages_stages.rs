@@ -23,6 +23,47 @@
 
 use crate::ledger::{ClaimLedger, Stage};
 use crate::wire::{put_u32, SectionReader, WireError};
+
+fn put_ks(b: &mut Vec<u8>, vs: &[K]) {
+    for &v in vs {
+        put_k(b, v);
+    }
+}
+
+fn get_ks(r: &mut SectionReader, n: usize) -> Result<Vec<K>, WireError> {
+    // wire-input hygiene: every element is 16 bytes; refuse counts that
+    // cannot fit in the remaining section (prevents allocation DoS).
+    if n > (r.buf.len() - r.pos) / 16 {
+        return Err(WireError::BadLength);
+    }
+    Ok(r.fields(n)?.iter().map(|&x| x.0).collect())
+}
+
+fn put_bound(b: &mut Vec<u8>, x: &BoundSc) {
+    put_sc(b, &x.sc);
+    put_u32(b, x.rho.len() as u32);
+    put_ks(b, &x.rho);
+}
+
+fn get_bound(rd: &mut SectionReader) -> Result<BoundSc, WireError> {
+    let sc = get_sc(rd)?;
+    let n = rd.u32()? as usize;
+    let rho = get_ks(rd, n)?;
+    Ok(BoundSc { sc, rho })
+}
+
+fn put_k(b: &mut Vec<u8>, v: K) {
+    b.extend_from_slice(&FK(v).canonical_bytes());
+}
+
+fn get_ks(r: &mut SectionReader, n: usize) -> Result<Vec<K>, WireError> {
+    // wire-input hygiene: every element is 16 bytes; refuse counts that
+    // cannot fit in the remaining section (prevents allocation DoS).
+    if n > (r.buf.len() - r.pos) / 16 {
+        return Err(WireError::BadLength);
+    }
+    Ok(r.fields(n)?.iter().map(|&x| x.0).collect())
+}
 use mfield::tower256::F256;
 use mfield::K as FK;
 use mhash::{dom, Transcript};
