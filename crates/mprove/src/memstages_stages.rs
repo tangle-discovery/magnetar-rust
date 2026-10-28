@@ -3589,21 +3589,14 @@ pub fn owt_stage_prove(
         for (c, &b) in bits.iter().enumerate() {
             wacc = add(wacc, mul(1u128 << c, b));
         }
-        if wacc != packed {
-            eprintln!(
-                "SHADOW-PACK-DEBUG prod={prod} claim_idx={} packed={packed:x} wacc={wacc:x} rho_len={} claims={:?}",
-                prod * (SH_D + 1) + SH_D,
-                tel.rho.len(),
-                tel.sc.claims.iter().map(|c| c.id).collect::<Vec<_>>()
-            );
-        }
         assert_eq!(wacc, packed, "shadow: value packed identity");
         for &b in &bits {
             absorb_fld(tr, dom::TWIST, b);
         }
         bits_out.push(bits);
     }
-    let (pw_bits, ow_bits) = (bits_out.pop().unwrap(), bits_out.pop().unwrap());
+    // bits_out = [pw_bits, ow_bits]; pop returns the LAST first.
+    let (ow_bits, pw_bits) = (bits_out.pop().unwrap(), bits_out.pop().unwrap());
     for (prod, base) in [(0usize, AUX_OH_SH0), (1usize, AUX_OH_SH1)] {
         for c in 0..SH_D {
             let val = tel.claim(prod * (SH_D + 1) + c).expect("comp final");
@@ -3730,17 +3723,6 @@ pub fn owt_stage_verify(
             absorb_fld(tr, dom::TWIST, b);
         }
         if wacc != packed {
-            eprintln!(
-                "SHADOW-VDBG prod={prod} wacc={wacc:x} packed={packed:x} claims={:?} bits0={:?}",
-                proof
-                    .tel
-                    .sc
-                    .claims
-                    .iter()
-                    .map(|c| (c.id, format!("{:x}", c.value)))
-                    .collect::<Vec<_>>(),
-                bits.iter().take(4).collect::<Vec<_>>()
-            );
             return Err("shadow: value packed identity".into());
         }
     }
