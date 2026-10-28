@@ -37,13 +37,25 @@ fn main() {
         let z: Vec<u8> = build_z(&t.w_bits.to_row_bytes(u), &x_bits);
         for row in &s1.mats.rows {
             if check_row::<u8>(row, &z, &z).is_err() {
-                println!("FAIL s1 j={j} id={}", row.id);
+                let info = s1.reg.info(row.id);
+                println!(
+                    "FAIL s1 j={j} id={} name={:?} identity={:?}",
+                    row.id,
+                    info.map(|i| i.name),
+                    info.map(|i| i.identity)
+                );
                 shown += 1;
             }
         }
         for row in &s2.mats.rows {
             if check_row::<u128>(row, &z, &z).is_err() {
-                println!("FAIL s2 j={j} id={}", row.id);
+                let info = s2.reg.info(row.id);
+                println!(
+                    "FAIL s2 j={j} id={} name={:?} identity={:?}",
+                    row.id,
+                    info.map(|i| i.name),
+                    info.map(|i| i.identity)
+                );
                 shown += 1;
             }
         }
