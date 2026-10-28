@@ -370,11 +370,6 @@ impl<'a> Cpu<'a> {
                 if self.prog.x_intersect(addr, w as u8) {
                     return Err(Fault::StoreToImem { addr });
                 }
-                if (addr & !7) >= OUT_BASE * 8 {
-                    // [repr stage 2] the output window's megaword is
-                    // machine-reserved (the emissions' store channel).
-                    return Err(Fault::StoreToOutput { addr });
-                }
                 let data = self.read(rs2);
                 let wa = addr & !7;
                 let low = (addr & 7) as u32;

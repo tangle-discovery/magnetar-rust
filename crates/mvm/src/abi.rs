@@ -15,13 +15,16 @@ pub const INPUT_LEN: usize = 32;
 /// Public output capacity in bytes (1 MiB). Emitting more is a fault.
 pub const OUTPUT_CAP: usize = 1024 * 1024;
 
-/// [repr stage 2] The output window's RAM word base: the ENTIRE megaword
-/// `[OUT_BASE, OUT_BASE + 2^17)` (1 MiB of bytes = OUTPUT_CAP) is
-/// machine-reserved for the public output channel; the emissions of ECALL 3
-/// are byte-granular sub-word stores into it, proven by the store Router
-/// (paper §5.4), and guest STOREs into the megaword fault. The window's
-/// initial image is zero (RAM0 = program dsegs only).
-pub const OUT_BASE: u32 = 1 << 26;
+/// [repr stage 2] The output window's RAM word base: word 2^29 is ABOVE the
+/// entire guest address space (guest byte addresses are u32, so guest word
+/// addresses are < 2^29 — bit 29 of `ram_wa` is 0 on every guest store and
+/// 1 exactly on the output window), making the machine reservation
+/// STRUCTURAL: no guest STORE can address the window, so no exclusion fault
+/// exists. The window `[2^29, 2^29 + 2^17)` (1 MiB of bytes = OUTPUT_CAP)
+/// holds the public output channel: the emissions of ECALL 3 are
+/// byte-granular sub-word stores into it, proven by the store Router
+/// (paper §5.4). The window's initial image is zero (RAM0 = dsegs only).
+pub const OUT_BASE: u32 = 1 << 29;
 /// log2 of the output window's size in words (= log2(OUTPUT_CAP) - 3).
 pub const OUT_WINDOW_LOG: u32 = 17;
 
@@ -77,10 +80,6 @@ pub enum Fault {
     OutputOverflow,
     /// ECALL 93 with `a0 != 0` (nonzero exit = invalid execution).
     ExitNonzero { a0: u64 },
-    /// A guest STORE into the machine-reserved output-window megaword
-    /// (word addresses >= OUT_BASE): the output channel's RAM region is
-    /// machine-internal (repr stage 2 — the emissions' store Router).
-    StoreToOutput { addr: u32 },
 }
 
 impl core::fmt::Display for Fault {
@@ -129,10 +128,6 @@ impl core::fmt::Display for Fault {
             Fault::ExitNonzero { a0 } => write!(
                 f,
                 "FAULT exit nonzero: ecall-93 a0=0x{a0:016x} (nonzero exit is an invalid execution)"
-            ),
-            Fault::StoreToOutput { addr } => write!(
-                f,
-                "FAULT store into the machine-reserved output window: addr=0x{addr:08x} >= OUT_BASE word {OUT_BASE} (repr stage 2: the output channel rides the store Router)"
             ),
         }
     }
