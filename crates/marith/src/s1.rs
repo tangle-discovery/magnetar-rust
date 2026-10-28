@@ -1175,9 +1175,13 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                 );
                 b.zeq(
                     "emit.srco",
-                    "(1⊕selA_b⊕OHW_b)·(src_b ⊕ old_b) = 0 (preserve above)",
-                    nwin.clone(),
-                    vec![c.store_src(col), c.store_old(col)],
+                    "emit3·(1⊕selA_b⊕OHW_b)·(src_b ⊕ old_b) = 0 (preserve above; the emit3 gate keeps guest stores free)",
+                    vec![emit3],
+                    {
+                        let mut f = nwin.clone();
+                        f.extend([c.store_src(col), c.store_old(col)]);
+                        f
+                    },
                 );
             }
         }
