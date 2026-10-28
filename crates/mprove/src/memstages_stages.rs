@@ -3498,6 +3498,14 @@ mod owt_tests {
 /// Prove side: absorb cm_G + the statement · lift/batch · ring switch · ONE
 /// evaluation argument on P_G · ROM/RAM0 openings against the preprocess
 /// commitments. Discharges every Mosaic-bound ledger claim.
+fn pad_point(point: &[K], log_len: usize) -> Vec<K> {
+    let mut pt = point.to_vec();
+    while pt.len() < log_len {
+        pt.push(0);
+    }
+    pt
+}
+
 pub fn mosaic_stage_prove(
     tr: &mut Transcript,
     ctx: &mut StageCtx,
