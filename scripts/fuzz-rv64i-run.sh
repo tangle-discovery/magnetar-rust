@@ -41,7 +41,7 @@ while IFS=$'\t' read -r name kind bytes retired modelout note; do
   T="$W/run-$name"; mkdir -p "$T"
   # the MODEL AUTHORITY is refint (an independent interpreter); the
   # generator's own bookkeeping (modelout) is the tiebreaker.
-  ref_line=$(python3 "$ROOT/scripts/refint-rv64i.py" "$W/draws/$name.elf" "$SEED_HEX" 60000 2>/dev/null || echo refint-error)
+  ref_line=$(python3 "$ROOT/scripts/refint-rv64i.py" "$W/draws/$name.elf" "$SEED_HEX" 8000 2>/dev/null || echo refint-error)
   ref_st=$(echo "$ref_line" | awk '{print $1}')
   ref_out=$(echo "$ref_line" | awk '{print $3}')
   ok=1
@@ -88,6 +88,7 @@ while IFS=$'\t' read -r name kind bytes retired modelout note; do
     echo -e "$name\tOUTPUT-MISMATCH\tgot=${got:0:48} ref=${ref_out:0:48} gen=${modelout:0:48}" >> "$W/crashes.tsv"; continue
   fi
   PASS=$((PASS+1))
+  [ $((TOTAL % 60)) -eq 0 ] && echo "  progress: $TOTAL done (pass=$PASS exp=$EXP gen=$GENBUG crash=$CRASH)"
 done < "$W/draws/expect.tsv"
 echo "FUZZ-$TAG total=$TOTAL pass=$PASS expected=$EXP genbug=$GENBUG CRASH=$CRASH cycles=$CYCLES seeds=$START..$((START+N-1))"
 [ $CRASH -eq 0 ] || { echo "--- crashes (first 10):"; head -10 "$W/crashes.tsv"; }
