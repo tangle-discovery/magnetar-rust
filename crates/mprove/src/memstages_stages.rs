@@ -3460,7 +3460,7 @@ pub fn owt_stage_prove(
             let a = write_addrs[j];
             if a >= OUTW && a < OUTW + (1usize << OUTW_LOG) {
                 let k = a - OUTW;
-                wwin = add(wwin, mul(owt_eq_at(&rho_k, k), incs[j]));
+                wwin = add(wwin, mul(owt_eq_at(&rho_k, k), incs[j] as u128));
             }
         }
         let foldv = owt_fold_out(out, &rho_k);
