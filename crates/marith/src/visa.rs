@@ -287,27 +287,44 @@ pub mod alu_bits {
     pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
     pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
     pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-                                // [repr stage 2] the emit-store aux. The running output length λW and
-                                // the pending word HW are PLAIN PER-ROW WITNESS (no state channel, no
-                                // cross-row chain): the OWT's random-point fold of the output window
-                                // against out' is position-exact, so misplacement, duplication AND
-                                // permutation of emission bytes all break it — the λ chain and the H
-                                // chain are subsumed (the retired scan link's duty included). OH8A is
-                                // the emit-gated one-hot of a = λW[0:3] (tree in OH8A_TREE); OHW is
-                                // the store-window lane indicator; AW is the len-masked emission word
-                                // (the retired tape.byte/zero pattern retargeted); PW/OW its lane and
-                                // overflow views; CO the crossing bit; WEX the window-exclusion tree.
-    pub const OH8A: u32 = 1743; // 8
-    pub const OH8A_TREE: u32 = 1751; // 16 (2 eq-tree bits per lane)
-    pub const OHW: u32 = 1767; // 8
-    pub const CO: u32 = 1775; // 1
-    pub const LAMW: u32 = 1776; // 20 (the running output length λ, row-local)
-    pub const HW: u32 = 1796; // 64 (the pending overflow word, row-local)
-    pub const AW: u32 = 1860; // 64 (len-masked emission word)
-    pub const OW: u32 = 1924; // 64 (overflow view)
-    pub const PW: u32 = 1988; // 64 (placed emission word at lanes)
-    pub const WEX: u32 = 2052; // 9 (the output-window exclusion tree)
-    pub const WIDTH: u32 = 2061;
+                                // [repr stage 2 -> rc19 shadow window] the emit aux. The running
+                                // output length λW is PLAIN PER-ROW WITNESS (no state channel, no
+                                // cross-row chain): the OWT's random-point fold against out' is
+                                // position-exact, so misplacement, duplication AND permutation of
+                                // emission bytes all break it. OH8A is the emit-gated one-hot of
+                                // a = λW[0:3] (tree in OH8A_TREE); AW is the len-masked emission
+                                // [rc19 shadow window] the emit aux MOVED to its own PINNED
+                                // Emit segment (claimable by the shadow output stage's
+                                // discharge claims — the unpinned Alu splits into mixed
+                                // subcubes no stage claim can name). Only OH8A_TREE stays
+                                // here (an s1-internal temp, never claimed); HW (the pending
+                                // word), OHW and WEX DIED with the RAM window.
+    pub const OH8A_TREE: u32 = 1743; // 16 (2 eq-tree bits per lane)
+    pub const WIDTH: u32 = 1759;
+}
+
+/// [rc19 shadow window] The EMIT segment's bit blocks (a PINNED 256-col
+/// subcube): the emission's address/value witness, moved off the unpinned
+/// Alu so the shadow output stage can claim the columns (the v_t discharge
+/// + the telescope's PW/OW value claims land here as mosaic claims).
+pub mod emit_bits {
+    /// OH8A: the emit-gated one-hot of a = λW[0:3].
+    pub const OH8A: u32 = 0; // 8
+    /// CO: the crossing bit [a+n > 8].
+    pub const CO: u32 = 8; // 1
+    /// LAMW: the running output length λ (row-local witness).
+    pub const LAMW: u32 = 9; // 20
+    /// SW: the shadow overflow-target word = (λW>>3) + CO (row-local).
+    pub const SW: u32 = 29; // 17
+    /// CT: SW's add carry-chain temps.
+    pub const CT: u32 = 46; // 17
+    /// AW: the len-masked emission word (a0's bytes [0,n)).
+    pub const AW: u32 = 63; // 64
+    /// PW: the in-word contribution view (lanes [a, min(a+n,8))).
+    pub const PW: u32 = 127; // 64
+    /// OW: the overflow contribution view (lanes [0, a+n-8)).
+    pub const OW: u32 = 191; // 64
+    pub const WIDTH: u32 = 255;
 }
 
 /// Machine config: which classes the emitted matrices cover.
@@ -465,21 +482,33 @@ mod tests {
             (INC, 32),
             (RETNE, 1),
             (INCG, 1),
-            (OH8A, 8),
             (OH8A_TREE, 16),
-            (OHW, 8),
-            (CO, 1),
-            (LAMW, 20),
-            (HW, 64),
-            (AW, 64),
-            (OW, 64),
-            (PW, 64),
-            (WEX, 9),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();
         for w in sorted.windows(2) {
             assert!(w[0].0 + w[0].1 <= w[1].0, "alu block overlap at {}", w[0].0);
+        }
+        assert_eq!(blocks.iter().map(|b| b.1).sum::<u32>(), WIDTH);
+    }
+
+    #[test]
+    fn emit_blocks_disjoint_and_tight() {
+        use super::emit_bits::*;
+        let blocks = [
+            (OH8A, 8),
+            (CO, 1),
+            (LAMW, 20),
+            (SW, 17),
+            (CT, 17),
+            (AW, 64),
+            (PW, 64),
+            (OW, 64),
+        ];
+        let mut sorted = blocks.to_vec();
+        sorted.sort();
+        for w in sorted.windows(2) {
+            assert!(w[0].0 + w[0].1 <= w[1].0, "emit block overlap at {}", w[0].0);
         }
         assert_eq!(blocks.iter().map(|b| b.1).sum::<u32>(), WIDTH);
     }

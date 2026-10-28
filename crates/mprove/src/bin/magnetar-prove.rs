@@ -72,6 +72,11 @@ fn main() -> ExitCode {
     match run(&program, &input, cycles, &proof, &public) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
+            // [rc19] the fault/self-check line goes to STDERR and STDOUT
+            // both (one line) so headless checks that only show stdout can
+            // display WHY a prove died (crash-hunt 00-window-overlap: the
+            // hidden draw's StoreToOutput was messageless to the check).
+            println!("magnetar-prove: {e}");
             eprintln!("magnetar-prove: {e}");
             ExitCode::FAILURE
         }

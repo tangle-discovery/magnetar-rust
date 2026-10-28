@@ -26,6 +26,7 @@ pub struct Cols {
     pub store_copy: u32,
     pub lowbits: u32,
     pub inc_state: u32,
+    pub emit: u32,
     pub a_rom: u32,
 }
 
@@ -49,6 +50,7 @@ impl Cols {
             store_copy: layout.col_base(SegId::StoreCopy) as u32,
             lowbits: layout.col_base(SegId::LowBits) as u32,
             inc_state: layout.col_base(SegId::IncState) as u32,
+            emit: layout.col_base(SegId::Emit) as u32,
             a_rom: layout.a_rom,
             f,
             layout,
@@ -174,5 +176,10 @@ impl Cols {
     }
     pub fn width_mode(&self, i: u32) -> u32 {
         self.lowbits as u32 + 3 + i
+    }
+
+    // ---- emit segment ([rc19] the shadow output witness) ----
+    pub fn em(&self, blk: u32, i: u32) -> u32 {
+        self.emit as u32 + blk + i
     }
 }

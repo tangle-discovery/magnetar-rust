@@ -3259,47 +3259,60 @@ pub struct MosaicProverTables {
     pub rom: Vec<FK>,
     pub ram0: Vec<FK>,
 }
-// ─── OWT: the OUTPUT-WINDOW TELESCOPE ([repr stage 2], page 05) ──────────────
+// ─── SHADOW OUTPUT STAGE ([rc19], page 10 — replaces the stage-2 OWT) ────────
 //
 // The paper has NO output tape (§5.1 l.1288-1293 + Remark 4: outputs bind
 // as public data at the boundary via an extra sum-check over the instance
-// coordinates): ECALL-3 emissions are byte-granular sub-word stores into
-// the machine-reserved output window of the RAM instance (the store Router
-// places the lanes per §5.4, "commits to no additional polynomials"), and
-// THIS stage binds the window's final content to the PUBLIC output `out`:
+// coordinates). Stage 2 realized ECALL-3 as byte-granular stores into a
+// MACHINE-RESERVED RAM window — an ABI violation (the commission's guest
+// data memory is FLAT below 2^32 with no reserved region; guests with
+// data at [2^29, 2^29+1MiB) faulted — crash-hunt 00-window-overlap, the
+// check's hidden crash class). [rc19] the emission appends into an
+// EXECUTOR-SIDE SHADOW buffer (micro.rs) and touches NO guest RAM; this
+// stage re-binds the output against the shadow:
 //
-//   v* = Σ_j eq(rho_j, j) · Π_{c<RAM_D} comp_c(σ_c, j) · IncW(j)
+// SHADOW FAMILY (2 sequences x SH_D components, the stage-1 pattern):
+//   seq0[j] = λW[j] >> 3      (the in-word contribution's target word)
+//   seq1[j] = SW[j]           (the overflow contribution's target word,
+//                              (λW>>3) + CO on crossing emit rows, else 0)
+// every cycle row is one-hot in both sequences (non-emit rows park at
+// word 0 / the running word — their VALUE factor is zero, so they never
+// contribute); the obligations are the RAM family's own per-sequence
+// stack: ∆⋆ (0/1-ness) + nonempty (exactly-one per row) + bitbind (the
+// digits decode the LAMW/SW columns), with the bitbind's v_t bit-claims
+// DISCHARGED as mosaic claims on the committed ALU segment columns —
+// that discharge is the shadow's comps↔trace bridge (the RAM family's
+// bridge is the store Router; the shadow has no router, so the columns
+// carry it). LAMW/SW are BIT-PINNED by s1 (emit.lampin/swpin), so the
+// decoded digits are integral and the placement is a TRUE partition.
 //
-// with ρ27 = [rho_k(17) ‖ 0…01] the window-word point (rho_k drawn over
-// the window's 2^17 words; the high address bits are the base OUTW = 2^26),
-// σ_c = ρ27's 3-bit slices, comp_c the TwistRam WRITE-sequence one-hot
-// components (the factor column eq3(σ_c, compval_c(j)); the one-hot lift
-// makes the factor's final a DIRECT claim on the committed comp table at
-// [σ_c ‖ rho_j]), IncW the packed write increment. The fixed high slices
-// zero every non-window write's factor product, so the honest summand
-// lives exactly on the emissions' stores. The claim:
+// THE TELESCOPE (plain-sum form, as the stage-2 OWT):
+//   v* = Σ_j [ Π_c comp0_c(σ_c, j) · PW(j)  ⊕  Π_c comp1_c(σ_c, j) · OW(j) ]
+//     = fold(out')(rho_k)
 //
-//   v* = fold(out')(rho_k) ⊕ eq(rho_k, wl) · H*
-//
-// with out' = out zero-padded to the window (the verifier folds it), wl =
-// (|out|−1) >> 3, and H* the final pending word — the last emission's
-// overflow, never stored; prover-claimed, validated by this equation (a
-// wrong H* shifts v* off what the committed increments sum to). EXACT:
-// append-only disjoint lanes ⇒ XOR = concatenation inside the increments
-// (the retired tape's own argument, MMEM §2.3), and the random rho_k makes
-// the bind position-exact — misplaced, duplicated or permuted bytes all
-// break it, which subsumes the retired scan link's duty (page 05 §2).
+// with σ_c the 3-bit slices of ρ18 = [rho_k(17) ‖ 0] (the pad bit: the
+// word space is 2^17, SH_A = 18 keeps the chunking uniform), PW/OW the
+// ALU columns' contribution views (s1-pinned to rs2v/λW row-locally),
+// and NO H* term — every byte is contributed at its emission, so the
+// final partial word IS its contributions (out' zero-padded by the
+// fold). EXACT: append-only disjoint lanes ⇒ XOR = concatenation
+// (MMEM §2.3); the random rho_k makes the bind position-exact —
+// misplaced, duplicated or permuted bytes all break it.
 
-/// The output window's word base in the RAM word space (bit 26; the window
-/// [OUTW, OUTW + 2^17) holds 1 MiB of bytes = OUTPUT_CAP).
-pub const OUTW: usize = 1 << 26;
-/// log2 of the window's word count.
+/// The shadow address width (padded): 17 word bits + 1 pad bit = uniform
+/// 6 chunks of 3.
+pub const SH_A: usize = 18;
+/// The shadow family's component count.
+pub const SH_D: usize = 6;
+/// Bits per shadow component (SH_A / SH_D).
+pub const SH_W: usize = 3;
+/// The shadow word count's log (= OUTW_LOG, the fold domain).
 pub const OUTW_LOG: usize = 17;
 
-/// wl — the last output word index (no H-term for the empty output).
-fn owt_last_word(out_len: usize) -> Option<usize> {
-    out_len.checked_sub(1).map(|i| i >> 3)
-}
+/// seq0's comp codes (per-cycle one-hots of λW>>3's chunks).
+pub const AUX_OH_SH0: u32 = 170;
+/// seq1's comp codes (per-cycle one-hots of SW's chunks).
+pub const AUX_OH_SH1: u32 = 176;
 
 /// The verifier-side fold of `out` zero-padded to the window, at rho_k.
 pub fn owt_fold_out(out: &[u8], rho_k: &[K]) -> K {
@@ -3318,196 +3331,290 @@ pub fn owt_fold_out(out: &[u8], rho_k: &[K]) -> K {
     acc
 }
 
-/// eq(rho, idx).
-fn owt_eq_at(rho: &[K], idx: usize) -> K {
-    let mut acc: K = 1;
-    for (i, &r) in rho.iter().enumerate() {
-        let bit = ((idx >> i) & 1) as u128;
-        acc = mul(acc, add(add(1, r), bit));
-    }
-    acc
+/// The per-sequence bitbind witness (echoed proof fields).
+#[derive(Clone)]
+pub struct ShBitBind {
+    pub sc: BoundSc,
+    pub gamma: Vec<K>,
+    pub bits: Vec<K>,
 }
 
-/// The public claim constant v* (both sides compute it identically).
-pub fn owt_public_claim(out: &[u8], rho_k: &[K], h_star: u64) -> K {
-    let mut v = owt_fold_out(out, rho_k);
-    if let Some(wl) = owt_last_word(out.len()) {
-        v = add(v, mul(owt_eq_at(rho_k, wl), h_star as u128));
-    }
-    v
-}
-
-/// The OWT wire proof: H* + the bound sum-check + the 64 IncW bit claims.
+/// The shadow stage wire proof: 2 sequences x (∆⋆, nonempty, bitbind) +
+/// the telescope + the PW/OW bit claims.
 #[derive(Clone)]
 pub struct OwtProof {
-    pub h_star: u128,
-    pub sc: BoundSc,
-    pub inc_bits: Vec<K>,
+    pub oh: Vec<Vec<OnehotSc>>,
+    pub ne: Vec<Vec<BoundSc>>,
+    pub bb: Vec<ShBitBind>,
+    pub tel: BoundSc,
+    pub pw_bits: Vec<K>,
+    pub ow_bits: Vec<K>,
 }
 
-/// The per-comp slice points σ_c of ρ27 = [rho_k ‖ OUTW's bits].
-fn owt_slice_points(rho_k: &[K]) -> Vec<Vec<K>> {
-    let (a, d) = owt_dims();
-    let w = a / d;
-    let mut rho27: Vec<K> = rho_k.to_vec();
-    for i in OUTW_LOG..a {
-        rho27.push(((i == a - 1) as u128));
+/// The shadow witness (prover-side; built from the StepRecords by c3).
+pub struct ShadowWitness {
+    pub seq0: Vec<usize>,
+    pub seq1: Vec<usize>,
+    pub pw: Vec<u64>,
+    pub ow: Vec<u64>,
+}
+
+/// Build the shadow witness from the micro-executor records + the trace's
+/// a0 words: λW/SW are the witness columns' sources (rec.lam; SW =
+/// (λ>>3)+CO on emit rows), PW/OW the contribution views of the emission
+/// value. NOTE a0 comes from `a0s` (the trace's remapped Rs2v = x[10] on
+/// ECALL rows) — the StepRecord's own rs2v is the RAW register read of the
+/// expanded row's rs2 field, NOT the ABI's a0.
+pub fn shadow_witness(records: &[mvm::micro::StepRecord], a0s: &[u64], log_t: u32) -> ShadowWitness {
+    let t = 1usize << log_t as usize;
+    let mut seq0 = vec![0usize; t];
+    let mut seq1 = vec![0usize; t];
+    let mut pw = vec![0u64; t];
+    let mut ow = vec![0u64; t];
+    for (j, rec) in records.iter().take(t).enumerate() {
+        seq0[j] = (rec.lam >> 3) as usize;
+        if rec.ecall_kind == 3 {
+            let n = rec.lam_out.saturating_sub(rec.lam) as usize; // 1..=8
+            let a = (rec.lam & 7) as usize;
+            let crossing = a + n > 8;
+            seq1[j] = ((rec.lam >> 3) as usize) + usize::from(crossing);
+            let a0 = a0s[j];
+            // PW: a0's bytes [0, min(n, 8-a)) placed at lanes [a, 8).
+            for i in 0..n {
+                let lane = a + i;
+                if lane < 8 {
+                    let byte = (a0 >> (8 * i)) & 0xff;
+                    pw[j] |= byte << (8 * lane);
+                }
+            }
+            // OW: a0's bytes [8-a, n) placed at lanes [0, a+n-8).
+            if crossing {
+                for i in (8 - a)..n {
+                    let byte = (a0 >> (8 * i)) & 0xff;
+                    ow[j] |= byte << (8 * (i - (8 - a)));
+                }
+            }
+        }
     }
-    (0..d).map(|c| rho27[c * w..(c + 1) * w].to_vec()).collect()
+    ShadowWitness { seq0, seq1, pw, ow }
 }
 
-fn owt_dims() -> (usize, usize) {
-    (crate::memwire::RAM_A, crate::memwire::RAM_D)
+/// compval_c(j): chunk c of cycle j's shadow address.
+fn sh_compval(addrs: &[usize], j: usize, c: usize) -> usize {
+    (addrs[j] >> (c * SH_W)) & ((1usize << SH_W) - 1)
 }
 
-/// compval_c(j): chunk c of cycle j's write address.
-fn owt_compval(write_addrs: &[usize], j: usize, c: usize) -> usize {
-    let (a, d) = owt_dims();
-    let w = a / d;
-    (write_addrs[j] >> (c * w)) & ((1usize << w) - 1)
+/// The per-comp slice points σ_c of ρ18 = [rho_k ‖ 0].
+fn sh_slice_points(rho_k: &[K]) -> Vec<Vec<K>> {
+    let mut rho18: Vec<K> = rho_k.to_vec();
+    rho18.push(0); // the pad bit
+    (0..SH_D)
+        .map(|c| rho18[c * SH_W..(c + 1) * SH_W].to_vec())
+        .collect()
 }
 
-/// The sum-check instance (tables filled for the prover; empty for the
+/// The telescope instance (tables filled for the prover; empty for the
 /// verifier — the bound verifier reads only ids/windows/lengths).
-fn owt_instance(
+fn tel_instance(
     n: usize,
     claim: K,
     slices: &[Vec<K>],
-    tables: Option<(&[usize], &[u64])>,
+    tables: Option<&ShadowWitness>,
 ) -> SumcheckInstance {
-    let (a, d) = owt_dims();
-    let _ = a;
-    // [the PLAIN-SUM form] the summand is Π_c eq3(σ_c, compval_c(j))·inc_j
-    // with NO eq(rho_j,·) factor: the j-rounds sum the increments PLAINLY
-    // (Σ_j eq27·inc = the window MLE at rho_k — an eq factor would turn
-    // the sum into a random-point MLE of the wrong column).
     let vars: Vec<usize> = (0..n).collect();
-    let mut factors: Vec<Factor> = Vec::with_capacity(d + 1);
-    for c in 0..d {
-        let vals = match tables {
-            Some((addrs, _)) => {
-                let tab = eq_table(&slices[c]);
-                (0..1usize << n)
-                    .map(|j| tab[owt_compval(addrs, j, c)])
-                    .collect()
+    let mut products: Vec<Product> = Vec::with_capacity(2);
+    for prod in 0..2 {
+        let mut factors: Vec<Factor> = Vec::with_capacity(SH_D + 1);
+        for c in 0..SH_D {
+            let vals_c: Vec<K> = match tables {
+                Some(wit) => {
+                    let addrs = if prod == 0 { &wit.seq0 } else { &wit.seq1 };
+                    let tab = eq_table(&slices[c]);
+                    (0..1usize << n).map(|j| tab[sh_compval(addrs, j, c)]).collect()
+                }
+                None => Vec::new(),
+            };
+            factors.push(Factor::Table(TableFactor {
+                id: prod * (SH_D + 1) + c,
+                vars: vars.clone(),
+                vals: vals_c,
+            }));
+        }
+        let vvals: Vec<K> = match tables {
+            Some(wit) => {
+                let src = if prod == 0 { &wit.pw } else { &wit.ow };
+                src[..1usize << n].iter().map(|&v| v as u128).collect()
             }
             None => Vec::new(),
         };
         factors.push(Factor::Table(TableFactor {
-            id: c,
+            id: prod * (SH_D + 1) + SH_D,
             vars: vars.clone(),
-            vals,
+            vals: vvals,
         }));
+        products.push(Product { factors });
     }
-    let inc_vals: Vec<K> = match tables {
-        Some((_, incs)) => incs[..1usize << n].iter().map(|&v| v as u128).collect(),
-        None => Vec::new(),
-    };
-    factors.push(Factor::Table(TableFactor {
-        id: d,
-        vars,
-        vals: inc_vals,
-    }));
     SumcheckInstance {
         num_vars: n,
         claim,
-        products: vec![Product { factors }],
+        products,
     }
 }
 
 pub struct OwtStageOut {
     pub proof: OwtProof,
-    /// 9 comp claims at [σ_c ‖ rho_j] + 64 IncW bit claims at [c ‖ rho_j].
+    /// comp claims (24 ∆⋆ + 12 ne + 12 bitbind + 12 telescope) + the
+    /// v_t/PW/OW column claims on the ALU segment.
     pub claims: Vec<(u32, Vec<K>, K)>,
+}
+
+/// The ALU-segment discharge metadata (passed by c3 from the layout).
+#[derive(Clone, Copy)]
+pub struct ShadowCols {
+    /// log2 of the Alu segment's alloc (the column-selector width).
+    pub alu_log: usize,
+    /// column offsets of LAMW, SW, PW, OW inside the Alu segment.
+    pub lamw: u32,
+    pub sw: u32,
+    pub pw: u32,
+    pub ow: u32,
+    /// the Alu segment's mosaic code.
+    pub alu_code: u32,
+}
+
+fn alu_col_claim(sc: &ShadowCols, col: u32, bit: u32, pt_j: &[K], val: K) -> (u32, Vec<K>, K) {
+    let idx = col + bit;
+    let mut pt: Vec<K> = (0..sc.alu_log)
+        .map(|i| (((idx >> i) & 1) as u128))
+        .collect();
+    pt.extend(pt_j.iter().copied());
+    (sc.alu_code, pt, val)
 }
 
 pub fn owt_stage_prove(
     tr: &mut Transcript,
-    write_addrs: &[usize],
-    incs: &[u64],
+    wit: &ShadowWitness,
     out: &[u8],
     log_t: u32,
-    h_star: u64,
+    cols: &ShadowCols,
 ) -> OwtStageOut {
     let n = log_t as usize;
-    let (a, d) = owt_dims();
     let t = 1usize << n;
-    // transcript order: absorb H*, draw rho_k, compute+absorb v*, draw
-    // rho_j, run the bound sum-check, absorb the inc bits.
-    tr.absorb_field(dom::TWIST, FK(h_star as u128));
+    let seqs = [&wit.seq0, &wit.seq1];
+    // ---- family: per sequence ∆⋆ -> nonempty -> bitbind ----
+    let mut oh = Vec::with_capacity(2);
+    let mut ne = Vec::with_capacity(2);
+    let mut bb = Vec::with_capacity(2);
+    let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
+    for (s, &seq) in seqs.iter().enumerate() {
+        let base = if s == 0 { AUX_OH_SH0 } else { AUX_OH_SH1 };
+        let mut ohs = Vec::with_capacity(SH_D);
+        for c in 0..SH_D {
+            ohs.push(onehot_prove_at(tr, seq, c, SH_W, n));
+        }
+        let mut nes = Vec::with_capacity(SH_D);
+        for c in 0..SH_D {
+            nes.push(nonempty_prove_at(tr, seq, c, SH_W, n));
+        }
+        let rho = challenge_vec(tr, dom::TWIST, n);
+        let bits: Vec<K> = (0..SH_A)
+            .map(|tt| {
+                let col: Vec<K> = (0..t).map(|j| ((seq[j] >> tt) & 1) as u128).collect();
+                eval_mle(&col, &rho)
+            })
+            .collect();
+        absorb_flds(tr, dom::TWIST, &bits);
+        let gamma = challenge_vec(tr, dom::TWIST, SH_A);
+        let claim: K = bits
+            .iter()
+            .zip(gamma.iter())
+            .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
+        let sc = crate::memwire::sparse_bitbind(tr, dom::TWIST, SH_A, SH_D, n, seq, &gamma, claim, &rho);
+        // ∆⋆ claims (2 per comp) + ne claims (1 per comp) + bitbind comp
+        // claims + the v_t column discharge on the ALU segment.
+        for (ci, x) in ohs.iter().enumerate() {
+            let code = base + ci as u32;
+            let mut pt_r = x.r.clone();
+            pt_r.extend(x.sc.rho.iter().copied());
+            claims.push((code, pt_r, x.sc.claim(0).unwrap()));
+            let mut pt_rp = x.r_prime.clone();
+            pt_rp.extend(x.sc.rho.iter().copied());
+            claims.push((code, pt_rp, x.sc.claim(1).unwrap()));
+        }
+        for (ci, x) in nes.iter().enumerate() {
+            claims.push((base + ci as u32, x.rho.clone(), x.claim(0).unwrap()));
+        }
+        for i in 0..SH_D {
+            let chunk = &sc.rho[i * SH_W..(i + 1) * SH_W];
+            claims.push((
+                base + i as u32,
+                [chunk.to_vec(), sc.rho[SH_A..].to_vec()].concat(),
+                sc.claim(i).unwrap(),
+            ));
+        }
+        // v_t discharge: seq0's bits t<17 = LAMW bits [3..20); seq1's =
+        // SW bits [0..17). Bit 17 (the pad) is constant zero — no claim.
+        for (tt, &v) in bits.iter().enumerate() {
+            if tt < OUTW_LOG {
+                let (col, bit) = if s == 0 {
+                    (cols.lamw, 3 + tt as u32)
+                } else {
+                    (cols.sw, tt as u32)
+                };
+                claims.push(alu_col_claim(cols, col, bit, &rho, v));
+            }
+        }
+        oh.push(ohs);
+        ne.push(nes);
+        bb.push(ShBitBind { sc, gamma, bits });
+    }
+    // ---- the telescope ----
     let rho_k: Vec<K> = (0..OUTW_LOG)
         .map(|_| challenge_fld(tr, dom::TWIST))
         .collect();
-    let slices = owt_slice_points(&rho_k);
-    let v_star = owt_public_claim(out, &rho_k, h_star);
-    tr.absorb_field(dom::TWIST, FK(v_star));
-    let rho_j: Vec<K> = Vec::new();
-    let inst = owt_instance(n, v_star, &slices, Some((write_addrs, incs)));
-    if std::env::var("OWT_DEBUG").is_ok() {
-        // direct round-0 sum: Σ_j eq(rho_j,j)·Π_c eq3(σ_c, compval)·inc
-        let t = 1usize << n;
-        let eqj = eq_table(&rho_j);
-        let mut direct: K = 0;
-        for j in 0..t {
-            let mut m: K = 1;
-            for (c, sl) in slices.iter().enumerate() {
-                let tab = eq_table(sl);
-                m = mul(m, tab[owt_compval(write_addrs, j, c)]);
-            }
-            direct = add(direct, mul(mul(eqj[j], m), incs[j] as u128));
-        }
-        // window MLE straight from the writes (bypassing the comp factors)
-        let mut wwin: K = 0;
-        for j in 0..t {
-            let a = write_addrs[j];
-            if a >= OUTW && a < OUTW + (1usize << OUTW_LOG) {
-                let k = a - OUTW;
-                wwin = add(wwin, mul(owt_eq_at(&rho_k, k), incs[j] as u128));
-            }
-        }
-        let foldv = owt_fold_out(out, &rho_k);
-        let wl = owt_last_word(out.len());
-        let eqwl = wl.map_or(0, |w| owt_eq_at(&rho_k, w));
-        eprintln!(
-            "OWTDBG v_star={v_star:x} direct={direct:x} wwin={wwin:x} fold={foldv:x} eqwl={eqwl:x} h={h_star:x}"
-        );
-    }
-    let sc = sc_prove_bound(tr, dom::TWIST, &inst);
-    // the IncW packed final decomposes into 64 bit claims (the fresh-claim
+    let slices = sh_slice_points(&rho_k);
+    let v_star = owt_fold_out(out, &rho_k);
+    absorb_fld(tr, dom::TWIST, v_star);
+    let tel = sc_prove_bound(tr, dom::TWIST, &tel_instance(n, v_star, &slices, Some(wit)));
+    // PW/OW packed finals decompose into bit claims (the fresh-claim
     // pattern): Σ 2^c·b_c == packed, bits absorbed then PCS-checked.
-    let packed = sc.claim(d).expect("packed inc final");
-    let bits: Vec<K> = (0..64)
-        .map(|c| {
-            let col: Vec<K> = (0..t).map(|j| ((incs[j] >> c) & 1) as u128).collect();
-            eval_mle(&col, &sc.rho)
-        })
-        .collect();
-    let mut wacc: K = 0;
-    for (c, &b) in bits.iter().enumerate() {
-        wacc = add(wacc, mul(1u128 << c, b));
+    let mut bits_out = Vec::with_capacity(2);
+    for (prod, src) in [(0usize, &wit.pw), (1usize, &wit.ow)] {
+        let packed = tel.claim(prod * (SH_D + 1) + SH_D).expect("value final");
+        let bits: Vec<K> = (0..64)
+            .map(|c| {
+                let col: Vec<K> = (0..t).map(|j| ((src[j] >> c) & 1) as u128).collect();
+                eval_mle(&col, &tel.rho)
+            })
+            .collect();
+        let mut wacc: K = 0;
+        for (c, &b) in bits.iter().enumerate() {
+            wacc = add(wacc, mul(1u128 << c, b));
+        }
+        assert_eq!(wacc, packed, "shadow: value packed identity");
+        for &b in &bits {
+            absorb_fld(tr, dom::TWIST, b);
+        }
+        bits_out.push(bits);
     }
-    assert_eq!(wacc, packed, "owt: inc packed identity");
-    for &b in &bits {
-        tr.absorb_field(dom::TWIST, FK(b));
+    // bits_out = [pw_bits, ow_bits]; pop returns the LAST first.
+    let (ow_bits, pw_bits) = (bits_out.pop().unwrap(), bits_out.pop().unwrap());
+    for (prod, base) in [(0usize, AUX_OH_SH0), (1usize, AUX_OH_SH1)] {
+        for c in 0..SH_D {
+            let val = tel.claim(prod * (SH_D + 1) + c).expect("comp final");
+            let mut pt = slices[c].clone();
+            pt.extend(tel.rho.iter().copied());
+            claims.push((base + c as u32, pt, val));
+        }
     }
-    let mut claims = Vec::with_capacity(d + 64);
-    for c in 0..d {
-        let val = sc.claim(c).expect("comp final");
-        let mut pt = slices[c].clone();
-        pt.extend(sc.rho.iter().copied());
-        claims.push((crate::memwire::AUX_OH_RAMW + c as u32, pt, val));
+    for (c, &b) in pw_bits.iter().enumerate() {
+        claims.push(alu_col_claim(cols, cols.pw, c as u32, &tel.rho, b));
     }
-    for (c, &b) in bits.iter().enumerate() {
-        let mut pt: Vec<K> = (0..6).map(|i| (((c as u64) >> i) & 1) as u128).collect();
-        pt.extend(sc.rho.iter().copied());
-        claims.push((crate::memwire::AUX_INC_RAM, pt, b));
+    for (c, &b) in ow_bits.iter().enumerate() {
+        claims.push(alu_col_claim(cols, cols.ow, c as u32, &tel.rho, b));
     }
     OwtStageOut {
-        proof: OwtProof {
-            h_star: h_star as u128,
-            sc,
-            inc_bits: bits,
-        },
+        proof: OwtProof { oh, ne, bb, tel, pw_bits, ow_bits },
         claims,
     }
 }
@@ -3516,78 +3623,226 @@ pub fn owt_stage_verify(
     tr: &mut Transcript,
     out: &[u8],
     log_t: u32,
+    cols: &ShadowCols,
     proof: &OwtProof,
 ) -> Result<Vec<(u32, Vec<K>, K)>, String> {
     let n = log_t as usize;
-    let (_a, d) = owt_dims();
-    if proof.inc_bits.len() != 64 {
-        return Err("owt: inc bit count".into());
+    if proof.oh.len() != 2 || proof.ne.len() != 2 || proof.bb.len() != 2 {
+        return Err("shadow: sequence count".into());
     }
-    tr.absorb_field(dom::TWIST, FK(proof.h_star));
+    let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
+    for (s, (ohs, nes)) in proof.oh.iter().zip(proof.ne.iter()).enumerate() {
+        let base = if s == 0 { AUX_OH_SH0 } else { AUX_OH_SH1 };
+        if ohs.len() != SH_D || nes.len() != SH_D {
+            return Err("shadow: ∆⋆/nonempty count".into());
+        }
+        for oh in ohs {
+            onehot_verify(tr, SH_W, n, oh).map_err(|e| format!("shadow ∆⋆[{s}]: {e}"))?;
+        }
+        for ne in nes {
+            nonempty_verify(tr, SH_W, n, ne).map_err(|e| format!("shadow ne[{s}]: {e}"))?;
+        }
+        let bb = &proof.bb[s];
+        let rho = challenge_vec(tr, dom::TWIST, n);
+        if bb.bits.len() != SH_A {
+            return Err("shadow: bit count".into());
+        }
+        absorb_flds(tr, dom::TWIST, &bb.bits);
+        let gamma = challenge_vec(tr, dom::TWIST, SH_A);
+        if gamma != bb.gamma {
+            return Err("shadow: γ mismatch".into());
+        }
+        let claim: K = bb
+            .bits
+            .iter()
+            .zip(bb.gamma.iter())
+            .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
+        let inst = crate::memwire::bitbind_inst_v_pub(SH_A, SH_D, n, &rho, claim);
+        let got = sc_verify_bound(tr, dom::TWIST, &inst, &bb.sc.sc)
+            .map_err(|e| format!("shadow bitbind[{s}]: {e}"))?;
+        if got != bb.sc.rho {
+            return Err("shadow bitbind ρ* mismatch".into());
+        }
+        let wclaim = bb.sc.claim(SH_D)?;
+        let closed: K = got
+            .iter()
+            .zip(bb.gamma.iter())
+            .fold(0, |acc, (r, g)| add(acc, mul(*r, *g)));
+        if wclaim != closed {
+            return Err("shadow: W claim ≠ Σ γ_t ρ*_t".into());
+        }
+        for (ci, x) in ohs.iter().enumerate() {
+            let code = base + ci as u32;
+            let mut pt_r = x.r.clone();
+            pt_r.extend(x.sc.rho.iter().copied());
+            claims.push((code, pt_r, x.sc.claim(0).unwrap()));
+            let mut pt_rp = x.r_prime.clone();
+            pt_rp.extend(x.sc.rho.iter().copied());
+            claims.push((code, pt_rp, x.sc.claim(1).unwrap()));
+        }
+        for (ci, x) in nes.iter().enumerate() {
+            claims.push((base + ci as u32, x.rho.clone(), x.claim(0).unwrap()));
+        }
+        for i in 0..SH_D {
+            let chunk = &bb.sc.rho[i * SH_W..(i + 1) * SH_W];
+            claims.push((
+                base + i as u32,
+                [chunk.to_vec(), bb.sc.rho[SH_A..].to_vec()].concat(),
+                bb.sc.claim(i)?,
+            ));
+        }
+        for (tt, &v) in bb.bits.iter().enumerate() {
+            if tt < OUTW_LOG {
+                let (col, bit) = if s == 0 {
+                    (cols.lamw, 3 + tt as u32)
+                } else {
+                    (cols.sw, tt as u32)
+                };
+                claims.push(alu_col_claim(cols, col, bit, &rho, v));
+            }
+        }
+    }
+    // ---- the telescope ----
     let rho_k: Vec<K> = (0..OUTW_LOG)
         .map(|_| challenge_fld(tr, dom::TWIST))
         .collect();
-    let slices = owt_slice_points(&rho_k);
-    let v_star = owt_public_claim(out, &rho_k, proof.h_star as u64);
-    tr.absorb_field(dom::TWIST, FK(v_star));
-    let inst = owt_instance(n, v_star, &slices, None);
-    let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;
-    if rho != proof.sc.rho {
-        return Err("owt: rho echo mismatch".into());
+    let slices = sh_slice_points(&rho_k);
+    let v_star = owt_fold_out(out, &rho_k);
+    absorb_fld(tr, dom::TWIST, v_star);
+    let rho = sc_verify_bound(tr, dom::TWIST, &tel_instance(n, v_star, &slices, None), &proof.tel.sc)
+        .map_err(|e| format!("shadow telescope: {e}"))?;
+    if rho != proof.tel.rho {
+        return Err("shadow telescope ρ mismatch".into());
     }
-    let packed = proof.sc.claim(d)?;
-    let mut wacc: K = 0;
-    for (c, &b) in proof.inc_bits.iter().enumerate() {
-        wacc = add(wacc, mul(1u128 << c, b));
-        tr.absorb_field(dom::TWIST, FK(b));
+    if proof.pw_bits.len() != 64 || proof.ow_bits.len() != 64 {
+        return Err("shadow: value bit count".into());
     }
-    if wacc != packed {
-        return Err("owt: inc packed identity".into());
+    for (prod, bits) in [(0usize, &proof.pw_bits), (1usize, &proof.ow_bits)] {
+        let packed = proof.tel.claim(prod * (SH_D + 1) + SH_D)?;
+        let mut wacc: K = 0;
+        for (c, &b) in bits.iter().enumerate() {
+            wacc = add(wacc, mul(1u128 << c, b));
+            absorb_fld(tr, dom::TWIST, b);
+        }
+        if wacc != packed {
+            return Err("shadow: value packed identity".into());
+        }
     }
-    let mut claims = Vec::with_capacity(d + 64);
-    for c in 0..d {
-        let val = proof.sc.claim(c)?;
-        let mut pt = slices[c].clone();
-        pt.extend(rho.iter().copied());
-        claims.push((crate::memwire::AUX_OH_RAMW + c as u32, pt, val));
+    for (prod, base) in [(0usize, AUX_OH_SH0), (1usize, AUX_OH_SH1)] {
+        for c in 0..SH_D {
+            let val = proof.tel.claim(prod * (SH_D + 1) + c)?;
+            let mut pt = slices[c].clone();
+            pt.extend(rho.iter().copied());
+            claims.push((base + c as u32, pt, val));
+        }
     }
-    for (c, &b) in proof.inc_bits.iter().enumerate() {
-        let mut pt: Vec<K> = (0..6).map(|i| (((c as u64) >> i) & 1) as u128).collect();
-        pt.extend(rho.iter().copied());
-        claims.push((crate::memwire::AUX_INC_RAM, pt, b));
+    for (c, &b) in proof.pw_bits.iter().enumerate() {
+        claims.push(alu_col_claim(cols, cols.pw, c as u32, &rho, b));
+    }
+    for (c, &b) in proof.ow_bits.iter().enumerate() {
+        claims.push(alu_col_claim(cols, cols.ow, c as u32, &rho, b));
     }
     Ok(claims)
 }
 
-/// Codec: H* ‖ BoundSc ‖ 64 bits (the memwire put_sc/get_sc helpers).
+/// The shadow family's aux tables (12 comps, registered by c3).
+pub fn shadow_aux(wit: &ShadowWitness, log_t: u32) -> Vec<(u32, msumcheck::BitTab)> {
+    let n = log_t as usize;
+    let mut out = Vec::with_capacity(2 * SH_D);
+    for (seq, base) in [(&wit.seq0, AUX_OH_SH0), (&wit.seq1, AUX_OH_SH1)] {
+        for c in 0..SH_D {
+            out.push((base + c as u32, crate::memwire::comp_bits(seq, c, SH_W, n)));
+        }
+    }
+    out
+}
+
+/// Codec: 2 x (∆⋆×6, ne×6, bitbind) ‖ telescope ‖ 128 value bits.
 pub fn owt_to_bytes(p: &OwtProof) -> Vec<u8> {
     let mut b = Vec::new();
-    crate::memwire::fld256(&mut b, p.h_star);
-    crate::memwire::put_sc(&mut b, &p.sc);
-    crate::memwire::flds256(&mut b, &p.inc_bits);
+    put_u32(&mut b, p.oh.len() as u32);
+    for (ohs, nes) in p.oh.iter().zip(p.ne.iter()) {
+        for x in ohs {
+            crate::memwire::flds256(&mut b, &x.r);
+            crate::memwire::flds256(&mut b, &x.r_prime);
+            crate::memwire::fld256(&mut b, x.big_c);
+            crate::memwire::put_sc(&mut b, &x.sc);
+        }
+        for x in nes {
+            crate::memwire::put_sc(&mut b, x);
+        }
+    }
+    for bb in &p.bb {
+        crate::memwire::put_sc(&mut b, &bb.sc);
+        crate::memwire::flds256(&mut b, &bb.gamma);
+        crate::memwire::flds256(&mut b, &bb.bits);
+    }
+    crate::memwire::put_sc(&mut b, &p.tel);
+    crate::memwire::flds256(&mut b, &p.pw_bits);
+    crate::memwire::flds256(&mut b, &p.ow_bits);
     b
 }
 
 pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
+    let rd_k = |v: &mfield::tower256::F256| -> Result<K, String> {
+        v.to_k()
+            .map(|x| x.0)
+            .ok_or_else(|| "non-canonical K".into())
+    };
+    let rd_many = |sr: &mut SectionReader, n: usize, what: &str| -> Result<Vec<K>, String> {
+        let fs = sr.fields256(n).map_err(|e| e.to_string())?;
+        let mut out = Vec::with_capacity(n);
+        for (i, x) in fs.iter().enumerate() {
+            out.push(x.to_k().map(|v| v.0).ok_or_else(|| {
+                format!(
+                    "shadow-parse: non-canonical at byte {} reading {what}[{i}] (pos {})",
+                    sr.pos - (n - i) * 32,
+                    sr.pos
+                )
+            })?);
+        }
+        Ok(out)
+    };
     let mut sr = SectionReader::new(bytes);
-    let h = sr.fields256(1).map_err(|e| e.to_string())?[0]
-        .to_k()
-        .ok_or("non-canonical H*")?
-        .0;
-    let sc = crate::memwire::get_sc(&mut sr)?;
-    let fs = sr.fields256(64).map_err(|e| e.to_string())?;
-    let mut inc_bits = Vec::with_capacity(64);
-    for x in &fs {
-        inc_bits.push(x.to_k().ok_or("non-canonical inc bit")?.0);
+    let nseq = sr.u32().map_err(|e| e.to_string())? as usize;
+    if nseq != 2 {
+        return Err("shadow: sequence count".into());
     }
+    let mut oh = Vec::with_capacity(2);
+    let mut ne = Vec::with_capacity(2);
+    for _ in 0..2 {
+        let mut ohs = Vec::with_capacity(SH_D);
+        for _ in 0..SH_D {
+            let r = rd_many(&mut sr, SH_W, "oh.r")?;
+            let r_prime = rd_many(&mut sr, SH_W, "oh.r_prime")?;
+            let big_c = rd_many(&mut sr, 1, "oh.big_c")?[0];
+            let sc = crate::memwire::get_sc(&mut sr)?;
+            ohs.push(OnehotSc { sc, r, r_prime, big_c });
+        }
+        let mut nes = Vec::with_capacity(SH_D);
+        for _ in 0..SH_D {
+            nes.push(crate::memwire::get_sc(&mut sr)?);
+        }
+        oh.push(ohs);
+        ne.push(nes);
+    }
+    let mut bb = Vec::with_capacity(2);
+    for _ in 0..2 {
+        let sc = crate::memwire::get_sc(&mut sr)?;
+        let gamma = rd_many(&mut sr, SH_A, "bb.gamma")?;
+        let bits = rd_many(&mut sr, SH_A, "bb.bits")?;
+        bb.push(ShBitBind { sc, gamma, bits });
+    }
+    let tel = crate::memwire::get_sc(&mut sr)?;
+    let rd64 = |sr: &mut SectionReader, what: &str| -> Result<Vec<K>, String> {
+        rd_many(sr, 64, what)
+    };
+    let pw_bits = rd64(&mut sr, "pw_bits")?;
+    let ow_bits = rd64(&mut sr, "ow_bits")?;
     if !sr.done() {
-        return Err("trailing bytes in owt".into());
+        return Err("trailing bytes in shadow stage".into());
     }
-    Ok(OwtProof {
-        h_star: h,
-        sc,
-        inc_bits,
-    })
+    Ok(OwtProof { oh, ne, bb, tel, pw_bits, ow_bits })
 }
 
 #[cfg(test)]
@@ -3595,93 +3850,135 @@ mod owt_tests {
     use super::*;
 
     fn fake_tr(_seed: u64) -> Transcript {
-        Transcript::new("owt-test")
+        Transcript::new("shadow-test")
     }
 
-    /// Round-trip + exactness + the full tamper matrix (page 05's P2 pin).
-    #[test]
-    fn owt_roundtrip_and_tamper() {
-        let n = 6usize;
+    fn cols() -> ShadowCols {
+        ShadowCols {
+            alu_log: 8,
+            lamw: marith::visa::emit_bits::LAMW,
+            sw: marith::visa::emit_bits::SW,
+            pw: marith::visa::emit_bits::PW,
+            ow: marith::visa::emit_bits::OW,
+            alu_code: marith::layout::SegId::Emit.code(),
+        }
+    }
+
+    /// Witness from a synthetic emission schedule (the same exactness
+    /// cases as the retired OWT pin: full-word, partial, CROSSING, empty).
+    fn wit_of(n: usize, sched: &[(usize, u8, u64)], out: &mut Vec<u8>) -> ShadowWitness {
         let t = 1usize << n;
-        // emissions: 8 bytes at λ=0 (word store); 3 bytes at λ=8; a
-        // CROSSING 8-byte emission at λ=11 (a=3: the store covers lanes
-        // [0,8) of word OUTW+1 — lanes [0,3) preserve, [3,8) place bytes
-        // 0..5 — and bytes 5..8 overflow to H, never stored).
+        let mut lam = 0usize;
+        let mut seq0 = vec![0usize; t];
+        let mut seq1 = vec![0usize; t];
+        let mut pw = vec![0u64; t];
+        let mut ow = vec![0u64; t];
+        for &(j, len, val) in sched {
+            let a = lam & 7;
+            let n_b = len as usize;
+            let crossing = a + n_b > 8;
+            seq0[j] = lam >> 3;
+            seq1[j] = (lam >> 3) + usize::from(crossing);
+            for i in 0..n_b {
+                let lane = a + i;
+                if lane < 8 {
+                    pw[j] |= ((val >> (8 * i)) & 0xff) << (8 * lane);
+                }
+            }
+            if crossing {
+                for i in (8 - a)..n_b {
+                    ow[j] |= ((val >> (8 * i)) & 0xff) << (8 * (i - (8 - a)));
+                }
+            }
+            for i in 0..n_b {
+                out.push((val >> (8 * i)) as u8);
+            }
+            lam += n_b;
+        }
+        // non-emission rows park at the FINAL λ's word (one-hot everywhere).
+        for j in 0..t {
+            if seq0[j] == 0 && j >= sched.len() {
+                seq0[j] = lam >> 3;
+            }
+        }
+        ShadowWitness { seq0, seq1, pw, ow }
+    }
+
+    #[test]
+    fn shadow_roundtrip_and_tamper() {
+        let n = 6usize;
+        // emissions: 8 bytes at λ=0; 3 bytes at λ=8; a CROSSING 8-byte
+        // emission at λ=11 (a=3: lanes [3,8) in-word, bytes [5,8) over).
         let mut out: Vec<u8> = Vec::new();
-        let mut addrs = vec![0usize; t];
-        let mut incs = vec![0u64; t];
-        out.extend_from_slice(&[1, 2, 3, 4, 5, 6, 7, 8]);
-        addrs[1] = OUTW;
-        incs[1] = 0x0807060504030201;
-        out.extend_from_slice(&[0xaa, 0xbb, 0xcc]);
-        addrs[2] = OUTW + 1;
-        incs[2] = 0x00ccbbaa;
-        let vals: Vec<u8> = (0x11..=0x18).collect();
-        out.extend_from_slice(&vals);
-        addrs[3] = OUTW + 1;
-        let mut inc3: u64 = 0;
-        for i in 0..5usize {
-            inc3 |= (vals[i] as u64) << (8 * (3 + i));
-        }
-        incs[3] = inc3;
-        let mut h = 0u64;
-        for i in 5..8usize {
-            h |= (vals[i] as u64) << (8 * (i - 5));
-        }
+        let sched = vec![
+            (1usize, 8u8, 0x0807060504030201u64),
+            (2, 3, 0x00ccbbaa),
+            (3, 8, 0x1817161514131211u64),
+        ];
+        let wit = wit_of(n, &sched, &mut out);
+        let c = cols();
         let mut ts = fake_tr(7);
-        let o = owt_stage_prove(&mut ts, &addrs, &incs, &out, n as u32, h);
+        let o = owt_stage_prove(&mut ts, &wit, &out, n as u32, &c);
         let mut tv = fake_tr(7);
-        let vc = owt_stage_verify(&mut tv, &out, n as u32, &o.proof).expect("verify");
-        assert_eq!(o.claims, vc);
+        let vc = owt_stage_verify(&mut tv, &out, n as u32, &c, &o.proof).expect("verify");
+        assert_eq!(o.claims, vc, "claims agree");
         // codec roundtrip.
         let rt = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
         let mut tv = fake_tr(7);
-        assert_eq!(owt_stage_verify(&mut tv, &out, n as u32, &rt).unwrap(), vc);
+        assert_eq!(owt_stage_verify(&mut tv, &out, n as u32, &c, &rt).unwrap(), vc);
         // wrong output rejects.
         let mut out2 = out.clone();
         out2[0] ^= 1;
         let mut tv = fake_tr(7);
-        assert!(owt_stage_verify(&mut tv, &out2, n as u32, &o.proof).is_err());
-        // a longer output rejects (the length moves wl and the fold).
+        assert!(owt_stage_verify(&mut tv, &out2, n as u32, &c, &o.proof).is_err());
+        // longer/shorter output rejects (the fold and the claims move).
         let mut out3 = out.clone();
         out3.push(0xff);
         let mut tv = fake_tr(7);
-        assert!(owt_stage_verify(&mut tv, &out3, n as u32, &o.proof).is_err());
-        // wrong H* rejects.
-        let mut bad = o.proof.clone();
-        bad.h_star ^= 1;
-        let mut tv = fake_tr(7);
-        assert!(owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err());
-        // every round-message flip rejects.
-        let n_msgs = o.proof.sc.sc.rounds.len();
-        for i in 0..n_msgs {
+        assert!(owt_stage_verify(&mut tv, &out3, n as u32, &c, &o.proof).is_err());
+        // every telescope round-message flip rejects.
+        for i in 0..o.proof.tel.sc.rounds.len() {
             let mut bad = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
-            bad.sc.sc.rounds[i].0[0] = add(bad.sc.sc.rounds[i].0[0], 1);
+            bad.tel.sc.rounds[i].0[0] = add(bad.tel.sc.rounds[i].0[0], 1);
             let mut tv = fake_tr(7);
             assert!(
-                owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err(),
-                "flip {i} must reject"
+                owt_stage_verify(&mut tv, &out, n as u32, &c, &bad).is_err(),
+                "tel flip {i} must reject"
             );
         }
-        // every inc-bit flip rejects.
-        for i in 0..64 {
-            let mut bad = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
-            bad.inc_bits[i] = add(bad.inc_bits[i], 1);
-            let mut tv = fake_tr(7);
-            assert!(
-                owt_stage_verify(&mut tv, &out, n as u32, &bad).is_err(),
-                "bit flip {i} must reject"
-            );
+        // every PW/OW bit flip rejects (the packed identity).
+        for arr in 0..2 {
+            for i in 0..64 {
+                let mut bad = owt_from_bytes(&owt_to_bytes(&o.proof)).unwrap();
+                if arr == 0 {
+                    bad.pw_bits[i] = add(bad.pw_bits[i], 1);
+                } else {
+                    bad.ow_bits[i] = add(bad.ow_bits[i], 1);
+                }
+                let mut tv = fake_tr(7);
+                assert!(
+                    owt_stage_verify(&mut tv, &out, n as u32, &c, &bad).is_err(),
+                    "bit flip {arr}/{i} must reject"
+                );
+            }
         }
-        // empty output: no H-term, all-zero window (zero increments).
-        let zero_addrs = vec![0usize; addrs.len()];
-        let zero_incs = vec![0u64; incs.len()];
+        // (misplacement/permutation forgeries are caught by the fold —
+        // covered by out2/out3 here and the c3 battery's full
+        // output-tamper matrix at the pipeline level.)
+        // empty output: all-zero contributions verify.
+        let w0 = ShadowWitness {
+            seq0: vec![0; 1 << n],
+            seq1: vec![0; 1 << n],
+            pw: vec![0; 1 << n],
+            ow: vec![0; 1 << n],
+        };
         let mut ts = fake_tr(9);
-        let o0 = owt_stage_prove(&mut ts, &zero_addrs, &zero_incs, &[], n as u32, 0);
+        let o0 = owt_stage_prove(&mut ts, &w0, &[], n as u32, &c);
         let mut tv = fake_tr(9);
-        assert!(owt_stage_verify(&mut tv, &[], n as u32, &o0.proof).is_ok());
+        assert!(owt_stage_verify(&mut tv, &[], n as u32, &c, &o0.proof).is_ok());
     }
 }
+
 
 /// Prove side: absorb cm_G + the statement · lift/batch · ring switch · ONE
 /// evaluation argument on P_G · ROM/RAM0 openings against the preprocess

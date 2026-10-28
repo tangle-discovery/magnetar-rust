@@ -977,7 +977,7 @@ fn sparse_i1(
 }
 
 /// sparse bit-binding: eq(ρ,j)·W_γ(k)·Π comp_i(k,j) = Σ γ_t v_t.
-fn sparse_bitbind(
+pub(crate) fn sparse_bitbind(
     tr: &mut Transcript,
     dtag: u32,
     a: usize,
@@ -1465,7 +1465,7 @@ pub struct TwistStageOut {
 
 /// Component bit table for sequence `addrs`, chunk i (j-high, chunk-low).
 /// [DIET#9] bit-packed.
-fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> msumcheck::BitTab {
+pub(crate) fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> msumcheck::BitTab {
     let mut b = msumcheck::BitTab::zeroed(1usize << (w + n));
     for (j, &a) in addrs.iter().enumerate() {
         b.set_bit((j << w) | ((a >> (i * w)) & ((1 << w) - 1)));
@@ -2526,6 +2526,6 @@ mod ram_reslice_tests {
 }
 
 /// test-only re-export of the private bitbind shape (units pin).
-fn bitbind_inst_v_pub(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {
+pub(crate) fn bitbind_inst_v_pub(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {
     bitbind_inst_v(a, d, n, rho_cycle, claim)
 }

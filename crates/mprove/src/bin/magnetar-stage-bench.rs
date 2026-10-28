@@ -73,18 +73,34 @@ fn main() {
                 Ok(mvm::micro::MicroEnd::Halted { output, .. }) => output,
                 _ => Vec::new(),
             };
-            let mut w_mem = mprove::memwire::build_mem_witness(&records, sys.log_t);
-            let h = records.last().map(|r| r.hold_out).unwrap_or(0);
+            let lay0 = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+            let rs2v_b = lay0.col_base(marith::layout::SegId::Rs2v) as usize;
+            let a0s: Vec<u64> = (0..(1usize << sys.log_t))
+                .map(|j| {
+                    let mut w = 0u64;
+                    for b in 0..64 {
+                        w |= ((sys.w_rows.bit_padded(j, rs2v_b + b) & 1) as u64) << b;
+                    }
+                    w
+                })
+                .collect();
+            let shadow_wit = mprove::memstages_stages::shadow_witness(&records, &a0s, sys.log_t);
             let mut ts2 = mhash::transcript::Transcript::new("stage-bench");
+            let alu_alloc = mprove::memstages_stages::ShadowCols {
+                alu_log: 8,
+                lamw: marith::visa::emit_bits::LAMW,
+                sw: marith::visa::emit_bits::SW,
+                pw: marith::visa::emit_bits::PW,
+                ow: marith::visa::emit_bits::OW,
+                alu_code: marith::layout::SegId::Emit.code(),
+            };
             let _ = mprove::memstages_stages::owt_stage_prove(
                 &mut ts2,
-                &w_mem.ram.write_addrs,
-                &w_mem.ram.incs,
+                &shadow_wit,
                 &out,
                 sys.log_t,
-                h,
+                &alu_alloc,
             );
-            drop(w_mem);
             Instant::now()
         };
         let pc_spec = layout
