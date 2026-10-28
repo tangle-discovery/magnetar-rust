@@ -86,7 +86,7 @@ fn main() {
                     emit3[j] = 1;
                     for i in 0..mprove::memstages_stages::K_BITS {
                         kbits[j * mprove::memstages_stages::K_BITS + i] =
-                            ((rec.ram_wa >> (mprove::memstages_stages::K_BIT0 + i as u32)) & 1)
+                            ((rec.ram_wa >> (mprove::memstages_stages::K_BIT0 as u32 + i as u32)) & 1)
                                 as u8;
                     }
                     old[j] = rec.store_copy.0;
