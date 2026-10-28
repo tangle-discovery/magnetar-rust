@@ -1572,7 +1572,7 @@ impl TwistStageProof {
             }
         }
         {
-            let (sc, arms) = self.bitbind_b.as_mut();
+            let (sc, arms) = (&mut self.bitbind_b.0, &mut self.bitbind_b.1);
             for arm in arms.iter_mut() {
                 if flip_slice(&mut arm.gamma, &mut i).is_some() {
                     return true;
