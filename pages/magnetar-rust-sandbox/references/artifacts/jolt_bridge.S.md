@@ -2,12 +2,15 @@
 /* Guest bytes/addresses remain fixed. This M-mode ECALL bridge uses only
  * standard RV64I/Zicsr instructions, all executed and proved by Jolt. */
 .option norvc
+.ifndef MAGNETAR_STATE
+.equ MAGNETAR_STATE, 0x80000
+.endif
 .section .text
 .global _start
 _start:
     la t0, trap
     csrw mtvec, t0
-    li t0, 0x80000
+    li t0, MAGNETAR_STATE
     csrw mscratch, t0
     li ra, 0
     li sp, 0xfffff000

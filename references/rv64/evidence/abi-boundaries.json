@@ -1,5 +1,5 @@
 {
-  "probe_sha256": "e4adfcb73ab649b3146e5808abb8f8a2ff8434ac0a86d8667939fc3d7da51d3a",
+  "probe_sha256": "ed2238ae807015dfbeea8949c07ba61c79dcae2fd9747b3b4149aae456b42843",
   "rows": [
     {
       "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
@@ -14,7 +14,7 @@
         "-B",
         "0x1000000000",
         "-g",
-        "54715",
+        "45657",
         "/home/agent/repo/references/rv64/work/abi-probe.elf"
       ],
       "magnetar_argv": [
@@ -37,7 +37,7 @@
         "-B",
         "0x1000000000",
         "-g",
-        "58061",
+        "38017",
         "/home/agent/repo/references/rv64/work/abi-probe.elf"
       ],
       "magnetar_argv": [
@@ -60,7 +60,7 @@
         "-B",
         "0x1000000000",
         "-g",
-        "48333",
+        "42597",
         "/home/agent/repo/references/rv64/work/abi-probe.elf"
       ],
       "magnetar_argv": [
@@ -83,7 +83,7 @@
         "-B",
         "0x1000000000",
         "-g",
-        "51767",
+        "38135",
         "/home/agent/repo/references/rv64/work/abi-probe.elf"
       ],
       "magnetar_argv": [
@@ -106,7 +106,7 @@
         "-B",
         "0x1000000000",
         "-g",
-        "32857",
+        "38173",
         "/home/agent/repo/references/rv64/work/abi-probe.elf"
       ],
       "magnetar_argv": [
@@ -129,7 +129,7 @@
         "-B",
         "0x1000000000",
         "-g",
-        "34839",
+        "57779",
         "/home/agent/repo/references/rv64/work/abi-probe.elf"
       ],
       "magnetar_argv": [
@@ -152,7 +152,7 @@
         "-B",
         "0x1000000000",
         "-g",
-        "33459",
+        "57835",
         "/home/agent/repo/references/rv64/work/abi-probe.elf"
       ],
       "magnetar_argv": [
@@ -175,7 +175,7 @@
         "-B",
         "0x1000000000",
         "-g",
-        "50267",
+        "56105",
         "/home/agent/repo/references/rv64/work/abi-probe.elf"
       ],
       "magnetar_argv": [
@@ -188,9 +188,9 @@
   ],
   "envelope": {
     "source": "references/rv64/work/abi-probe.elf",
-    "source_sha256": "e4adfcb73ab649b3146e5808abb8f8a2ff8434ac0a86d8667939fc3d7da51d3a",
+    "source_sha256": "ed2238ae807015dfbeea8949c07ba61c79dcae2fd9747b3b4149aae456b42843",
     "envelope": "references/rv64/work/envelopes/abi-probe.elf",
-    "envelope_sha256": "e41a3a3bb6775dc9b08f8c49827a3f6aba31def66b696ee88777fc4fcfcc3598",
+    "envelope_sha256": "e2be9c65d1cda320c658295dc130e0bc20edca39ce37d565c59a3262fbdf2b62",
     "original_payload_offset": 8688,
     "original_guest_entry": 65536,
     "envelope_entry": 69632,

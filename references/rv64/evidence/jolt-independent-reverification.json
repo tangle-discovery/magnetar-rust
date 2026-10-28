@@ -1,0 +1,809 @@
+{
+  "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+  "rows": [
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fc548b8edca7746a2791031b75797805e297372d2e0ef81f4a5001555ca0f3a3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fc548b8edca7746a2791031b75797805e297372d2e0ef81f4a5001555ca0f3a3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fc548b8edca7746a2791031b75797805e297372d2e0ef81f4a5001555ca0f3a3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fc548b8edca7746a2791031b75797805e297372d2e0ef81f4a5001555ca0f3a3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fc548b8edca7746a2791031b75797805e297372d2e0ef81f4a5001555ca0f3a3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fc548b8edca7746a2791031b75797805e297372d2e0ef81f4a5001555ca0f3a3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fc548b8edca7746a2791031b75797805e297372d2e0ef81f4a5001555ca0f3a3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/fc548b8edca7746a2791031b75797805e297372d2e0ef81f4a5001555ca0f3a3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/hot-cell-increment-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/318bacbb8f4a58a33784a213b84084f11f2ecdfb226b70becfde233eace81c63.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/318bacbb8f4a58a33784a213b84084f11f2ecdfb226b70becfde233eace81c63.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/318bacbb8f4a58a33784a213b84084f11f2ecdfb226b70becfde233eace81c63.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/318bacbb8f4a58a33784a213b84084f11f2ecdfb226b70becfde233eace81c63.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/318bacbb8f4a58a33784a213b84084f11f2ecdfb226b70becfde233eace81c63.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/318bacbb8f4a58a33784a213b84084f11f2ecdfb226b70becfde233eace81c63.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/318bacbb8f4a58a33784a213b84084f11f2ecdfb226b70becfde233eace81c63.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/318bacbb8f4a58a33784a213b84084f11f2ecdfb226b70becfde233eace81c63.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/stream-copy-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/98ed52b7c0a7a9551281653bb0a2ac9cd1453dfa076d78db4289ec74a86033b1.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/3c6982cdf5879f0199882b8fd779ad5f860562bda0046c485b4638473a19859b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/98ed52b7c0a7a9551281653bb0a2ac9cd1453dfa076d78db4289ec74a86033b1.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/98ed52b7c0a7a9551281653bb0a2ac9cd1453dfa076d78db4289ec74a86033b1.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/98ed52b7c0a7a9551281653bb0a2ac9cd1453dfa076d78db4289ec74a86033b1.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/3c6982cdf5879f0199882b8fd779ad5f860562bda0046c485b4638473a19859b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/98ed52b7c0a7a9551281653bb0a2ac9cd1453dfa076d78db4289ec74a86033b1.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/3c6982cdf5879f0199882b8fd779ad5f860562bda0046c485b4638473a19859b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/pointer-chase-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/d09a32ea33b8ca7132c266af452a91b1f6600836f466ced76aa77f41bdc3982b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/d09a32ea33b8ca7132c266af452a91b1f6600836f466ced76aa77f41bdc3982b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/d09a32ea33b8ca7132c266af452a91b1f6600836f466ced76aa77f41bdc3982b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/d09a32ea33b8ca7132c266af452a91b1f6600836f466ced76aa77f41bdc3982b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/d09a32ea33b8ca7132c266af452a91b1f6600836f466ced76aa77f41bdc3982b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/d09a32ea33b8ca7132c266af452a91b1f6600836f466ced76aa77f41bdc3982b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/d09a32ea33b8ca7132c266af452a91b1f6600836f466ced76aa77f41bdc3982b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/d09a32ea33b8ca7132c266af452a91b1f6600836f466ced76aa77f41bdc3982b.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/binary-search-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/a8f853e4ac23d3a2e5d667ac1ad02ea4736ca85d19d38c96cf5a42994493cb14.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/a8f853e4ac23d3a2e5d667ac1ad02ea4736ca85d19d38c96cf5a42994493cb14.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/a8f853e4ac23d3a2e5d667ac1ad02ea4736ca85d19d38c96cf5a42994493cb14.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/a8f853e4ac23d3a2e5d667ac1ad02ea4736ca85d19d38c96cf5a42994493cb14.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/a8f853e4ac23d3a2e5d667ac1ad02ea4736ca85d19d38c96cf5a42994493cb14.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/a8f853e4ac23d3a2e5d667ac1ad02ea4736ca85d19d38c96cf5a42994493cb14.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/a8f853e4ac23d3a2e5d667ac1ad02ea4736ca85d19d38c96cf5a42994493cb14.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/a8f853e4ac23d3a2e5d667ac1ad02ea4736ca85d19d38c96cf5a42994493cb14.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/radix-sort-u64-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/8d33caf16224d169bb480c76de3f6c4a5d5fed025921e708533ee3b689c8fb01.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/8d33caf16224d169bb480c76de3f6c4a5d5fed025921e708533ee3b689c8fb01.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/8d33caf16224d169bb480c76de3f6c4a5d5fed025921e708533ee3b689c8fb01.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/8d33caf16224d169bb480c76de3f6c4a5d5fed025921e708533ee3b689c8fb01.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/8d33caf16224d169bb480c76de3f6c4a5d5fed025921e708533ee3b689c8fb01.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/8d33caf16224d169bb480c76de3f6c4a5d5fed025921e708533ee3b689c8fb01.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/8d33caf16224d169bb480c76de3f6c4a5d5fed025921e708533ee3b689c8fb01.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/8d33caf16224d169bb480c76de3f6c4a5d5fed025921e708533ee3b689c8fb01.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/varint-decode-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/38641a67b03113ebaedff284f66f098c9a6aa04ecd182cf4302e128f3dae68de.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/38641a67b03113ebaedff284f66f098c9a6aa04ecd182cf4302e128f3dae68de.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/38641a67b03113ebaedff284f66f098c9a6aa04ecd182cf4302e128f3dae68de.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/38641a67b03113ebaedff284f66f098c9a6aa04ecd182cf4302e128f3dae68de.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/38641a67b03113ebaedff284f66f098c9a6aa04ecd182cf4302e128f3dae68de.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/38641a67b03113ebaedff284f66f098c9a6aa04ecd182cf4302e128f3dae68de.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/38641a67b03113ebaedff284f66f098c9a6aa04ecd182cf4302e128f3dae68de.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/38641a67b03113ebaedff284f66f098c9a6aa04ecd182cf4302e128f3dae68de.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-prove/erc20-transfer-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-0.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-0.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-0.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-1.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-1.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-1.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-2.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-2.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-2.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-3.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-3.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-3.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-4.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-4.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-4.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-5.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-5.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-5.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-6.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-6.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-6.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    },
+    {
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-7.verifier.bin",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-7.public.json",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-7.proof.bin"
+      ],
+      "returncode": 0,
+      "stdout": "JOLT_REVERIFY_OK changed_input_rejected changed_output_rejected\n",
+      "verifier_sha256": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
+    }
+  ],
+  "wall_seconds": 24.089776870001515,
+  "corrupted_proof": {
+    "argv": [
+      "/home/agent/repo/references/rv64/work/jolt-verifier-064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525",
+      "/home/agent/repo/references/rv64/evidence/jolt-prove/fe6b3a1b1a0b81a334787616588080679d0dd9526bc15f1112c37d72a16af5f2.verifier.bin",
+      "/home/agent/repo/references/rv64/evidence/jolt-prove/fibonacci-0.public.json",
+      "/home/agent/repo/references/rv64/work/verification/corrupted.proof.bin"
+    ],
+    "sha256": "efaf3fdeb84359074f9ef584b4b620145fe02369951aae255dea1acfbe36bf3b",
+    "returncode": 101,
+    "stderr": "\nthread 'main' (23994) panicked at crates/jolt-prover/examples/magnetar_verify.rs:15:136:\ndecode proof: OtherString(\"GT element is not unitary (not in the r-torsion subgroup)\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  }
+}

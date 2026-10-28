@@ -98,7 +98,7 @@
       "commit": "ccaea6b2656ec6eab966585f7b16438208f98de7",
       "path": "linux-user/elfload.c",
       "upstream_sha256": "d1d3a6344cdb84a5129ded9ab8ec348a045a871307f664947411a2f0f03da11d",
-      "working_sha256": "7a4da8779143fe8c65ea0201fdd2b0e54a048fece99fca0422849b117c494a02"
+      "working_sha256": "52dfa27741b70370431bfb0ed6f498d660fb4d69293229e927b9576c687cbcc1"
     },
     {
       "repository": "https://github.com/qemu/qemu",
@@ -169,6 +169,55 @@
       "path": "crates/jolt-prover/tests/e2e_matrix.rs",
       "upstream_sha256": "d703cc36389bbc1aa4428a6f4a5b9d18aeba48b4e17ceb51724475b861111eb8",
       "working_sha256": "d703cc36389bbc1aa4428a6f4a5b9d18aeba48b4e17ceb51724475b861111eb8"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "tracer/src/emulator/memory.rs",
+      "upstream_sha256": "74f3f6e4c3bd3de97709cc845255d9fa2cdda0947ea838cdbc4d8fc2febc5212",
+      "working_sha256": "74f3f6e4c3bd3de97709cc845255d9fa2cdda0947ea838cdbc4d8fc2febc5212"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "tracer/src/execution_backend.rs",
+      "upstream_sha256": "72567d21d4f94687fb46029a4f9482bd483074f9ac971bac2f5cc23afd5e5ac8",
+      "working_sha256": "72567d21d4f94687fb46029a4f9482bd483074f9ac971bac2f5cc23afd5e5ac8"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "crates/jolt-witness/src/backend/trace/ram.rs",
+      "upstream_sha256": "a1533064c3a6a2aab0921e4863a39b326b278915d520bf0a89d5be8bbc8528f7",
+      "working_sha256": "a1533064c3a6a2aab0921e4863a39b326b278915d520bf0a89d5be8bbc8528f7"
+    },
+    {
+      "repository": "https://github.com/a16z/jolt",
+      "commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+      "path": "crates/jolt-kernels/src/optimized/ram_val_check.rs",
+      "upstream_sha256": "e4d4aa935c59d566ea8f5c97862f60d1ac77c86547f89fce3733421b35ae2f5e",
+      "working_sha256": "e4d4aa935c59d566ea8f5c97862f60d1ac77c86547f89fce3733421b35ae2f5e"
+    },
+    {
+      "repository": "https://github.com/succinctlabs/sp1",
+      "commit": "a094cb0a44e29b6075219bf5d8626ec3a01aef0b",
+      "path": "crates/core/executor/src/syscall_code.rs",
+      "upstream_sha256": "2dd94ae5d24f17bfd90210ba1161d1765e7efe9cf74f7161328a80e13cbc8abd",
+      "working_sha256": "2dd94ae5d24f17bfd90210ba1161d1765e7efe9cf74f7161328a80e13cbc8abd"
+    },
+    {
+      "repository": "https://github.com/succinctlabs/sp1",
+      "commit": "a094cb0a44e29b6075219bf5d8626ec3a01aef0b",
+      "path": "crates/core/executor/src/minimal/ecall.rs",
+      "upstream_sha256": "082e521814885201dbf18dd1073059ad06c4dd184c9028400fbf0fd155760de5",
+      "working_sha256": "082e521814885201dbf18dd1073059ad06c4dd184c9028400fbf0fd155760de5"
+    },
+    {
+      "repository": "https://github.com/succinctlabs/sp1",
+      "commit": "a094cb0a44e29b6075219bf5d8626ec3a01aef0b",
+      "path": "crates/core/executor/src/vm.rs",
+      "upstream_sha256": "07d950756012603b02831fa26145fcf4a07a3da5f54078ff6fcdc1f9db6c5b6c",
+      "working_sha256": "07d950756012603b02831fa26145fcf4a07a3da5f54078ff6fcdc1f9db6c5b6c"
     }
   ],
   "jolt_cargo_lock_sha256": "c36dd12fedcb089f93a96e9d92c4eefc68c158eb6b01b73dc115115f52ad7a8e",
@@ -192,8 +241,9 @@
     ]
   },
   "executables": {
-    "target/release/magnetar-exec": "dcceb6d768c5272b59b1671bd05d3bdbc0e78627fa25c5507bcce776b9b327c6",
-    "references/rv64/upstream/qemu/build/qemu-riscv64": "0a74bd932af05b137f0138ac2a62e61b747d2e0eb53168c027d66bfaa9893ae4",
-    "references/rv64/upstream/jolt-current/target/release/examples/magnetar_reference": "d2daf787203c4e673d2b98586c9283002552bde094089b8620aad860b1f32d64"
+    "target/release/magnetar-exec": "0ba94fc9caaff27faf0b76fd651efdb601ab16b50489d69b5c8f6a6bbbf5b02d",
+    "references/rv64/upstream/qemu/build/qemu-riscv64": "f3d94ea245d4893544db29b808d962f37e6a496d78b9f7bea8347afdbd42fa5a",
+    "references/rv64/upstream/jolt-current/target/release/examples/magnetar_reference": "6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+    "references/rv64/upstream/jolt-current/target/release/examples/magnetar_verify": "064c4ad940462d3b0ba17f0bdfe0b748d1a380358d570d9734c001e1452c2525"
   }
 }

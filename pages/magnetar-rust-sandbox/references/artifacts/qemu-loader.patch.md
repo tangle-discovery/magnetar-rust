@@ -1,6 +1,6 @@
 ```diff
 diff --git a/linux-user/elfload.c b/linux-user/elfload.c
-index ea21410..b90ae10 100644
+index ea21410..14a5c20 100644
 --- a/linux-user/elfload.c
 +++ b/linux-user/elfload.c
 @@ -3404,6 +3404,18 @@ static void load_elf_image(const char *image_name, const ImageSource *src,
@@ -9,7 +9,7 @@ index ea21410..b90ae10 100644
  
 +    /* Magnetar ABI adapter: zero-filled data RAM; no instruction changes. */
 +    if (getenv("MAGNETAR_ZERO_MEMORY") && pinterp_name != NULL) {
-+        abi_long ram = target_mmap(0x10000, 0xffff0000ULL,
++        abi_long ram = target_mmap(0, 0x100000000ULL,
 +                                  PROT_READ | PROT_WRITE,
 +                                  MAP_PRIVATE | MAP_ANON | MAP_NORESERVE | MAP_FIXED,
 +                                  -1, 0);

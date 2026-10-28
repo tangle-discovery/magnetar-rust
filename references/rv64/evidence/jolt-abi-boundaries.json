@@ -1,0 +1,190 @@
+{
+  "host_sha256": "6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+  "envelope_sha256": "840de133dfc1517f5d344060ae0f59761fb990a4292086f58e3f6a698002dd6c",
+  "rows": [
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-0",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "wall_seconds": 2.2220601640001405,
+      "receipt": "references/rv64/evidence/jolt-abi/io-0.receipt.json",
+      "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000888877887766887766558877665544887766554433887766554433228877665544332211",
+      "jolt_padded_output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+      "agree": true,
+      "proved": true,
+      "verified": true,
+      "proof_path": "references/rv64/evidence/jolt-abi/io-0.proof.bin",
+      "proof_sha256": "b1c360166a0ee51f090b6511d736e39dd03bcd301cdaf57f8167f298ccc66a2f"
+    },
+    {
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-1",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "wall_seconds": 2.0724007949993393,
+      "receipt": "references/rv64/evidence/jolt-abi/io-1.receipt.json",
+      "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ff00000000000000000000000000000000000000000000000000000000000000888877887766887766558877665544887766554433887766554433228877665544332211",
+      "jolt_padded_output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ff0000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+      "agree": true,
+      "proved": true,
+      "verified": true,
+      "proof_path": "references/rv64/evidence/jolt-abi/io-1.proof.bin",
+      "proof_sha256": "3ffda5319c2bcc93c7e94ab3893963f6149281007e008b5fac9879ac289cb035"
+    },
+    {
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-2",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "wall_seconds": 2.2217449370000395,
+      "receipt": "references/rv64/evidence/jolt-abi/io-2.receipt.json",
+      "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000000102030405060701020304050607080708090a0b0c0d0e18191a1b1c1d1e1f191a1b1c1d1e1f001f00000000000000000000000000000000000000000000000000000000000000888877887766887766558877665544887766554433887766554433228877665544332211",
+      "jolt_padded_output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000000102030405060701020304050607080708090a0b0c0d0e18191a1b1c1d1e1f191a1b1c1d1e1f001f0000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+      "agree": true,
+      "proved": true,
+      "verified": true,
+      "proof_path": "references/rv64/evidence/jolt-abi/io-2.proof.bin",
+      "proof_sha256": "9b923a7c4519beb070007b949c2aa0c9a76ba2766f850b70acbad0426b88732e"
+    },
+    {
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-3",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "wall_seconds": 2.0705494710000494,
+      "receipt": "references/rv64/evidence/jolt-abi/io-3.receipt.json",
+      "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff000000001f1e1d1c1b1a19181e1d1c1b1a1918171817161514131211070605040302010006050403020100000000000000000000000000000000000000000000000000000000000000000000888877887766887766558877665544887766554433887766554433228877665544332211",
+      "jolt_padded_output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff000000001f1e1d1c1b1a19181e1d1c1b1a191817181716151413121107060504030201000605040302010000000000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+      "agree": true,
+      "proved": true,
+      "verified": true,
+      "proof_path": "references/rv64/evidence/jolt-abi/io-3.proof.bin",
+      "proof_sha256": "fa7a10281496d061f41d5e685d8e4f7d75e95715cc85aa4ebbb762e77f0d79c3"
+    },
+    {
+      "seed_hex": "0000000000000080000000000000008000000000000000800000000000000080",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+        "0000000000000080000000000000008000000000000000800000000000000080",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-4",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "wall_seconds": 2.069958913998562,
+      "receipt": "references/rv64/evidence/jolt-abi/io-4.receipt.json",
+      "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000000000000000008000000000000080008000000000000000000000000000008000000000000080008000000000000000000000000000000000000000000000000000000000000000888877887766887766558877665544887766554433887766554433228877665544332211",
+      "jolt_padded_output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff0000000000000000000000800000000000008000800000000000000000000000000000800000000000008000800000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+      "agree": true,
+      "proved": true,
+      "verified": true,
+      "proof_path": "references/rv64/evidence/jolt-abi/io-4.proof.bin",
+      "proof_sha256": "292f20c1e524aaef5cfd0e785be2d30b0158949ffea5a5aae9421393af0980ab"
+    },
+    {
+      "seed_hex": "ffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff7f",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+        "ffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff7f",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-5",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "wall_seconds": 2.0711360320001404,
+      "receipt": "references/rv64/evidence/jolt-abi/io-5.receipt.json",
+      "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000ffffffffffffff7fffffffffffff7fff7fffffffffffffffffffffffffffff7fffffffffffff7f007f00000000000000000000000000000000000000000000000000000000000000888877887766887766558877665544887766554433887766554433228877665544332211",
+      "jolt_padded_output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000ffffffffffffff7fffffffffffff7fff7fffffffffffffffffffffffffffff7fffffffffffff7f007f0000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+      "agree": true,
+      "proved": true,
+      "verified": true,
+      "proof_path": "references/rv64/evidence/jolt-abi/io-5.proof.bin",
+      "proof_sha256": "a1f5cacd56591a2bdd7b95cd72fadd26cfe89faec267b80ab8f15dc3efd72b33"
+    },
+    {
+      "seed_hex": "116794a032c4c856e2454fa6d91946cf9e1adbf0e023a71144962f043ae0f855",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+        "116794a032c4c856e2454fa6d91946cf9e1adbf0e023a71144962f043ae0f855",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-6",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "wall_seconds": 2.2721460389984713,
+      "receipt": "references/rv64/evidence/jolt-abi/io-6.receipt.json",
+      "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000116794a032c4c8566794a032c4c856e256e2454fa6d9194644962f043ae0f855962f043ae0f855005500000000000000000000000000000000000000000000000000000000000000888877887766887766558877665544887766554433887766554433228877665544332211",
+      "jolt_padded_output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000116794a032c4c8566794a032c4c856e256e2454fa6d9194644962f043ae0f855962f043ae0f85500550000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+      "agree": true,
+      "proved": true,
+      "verified": true,
+      "proof_path": "references/rv64/evidence/jolt-abi/io-6.proof.bin",
+      "proof_sha256": "e4dcd0a54003ddde798cc3445c8f8e03f04e8efa060a0b4523b41c2bd8c27d7a"
+    },
+    {
+      "seed_hex": "33495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee",
+      "argv": [
+        "/home/agent/repo/references/rv64/work/jolt-host-6181016ef756759320fee333ded0a079a69ea4aad1ba123651f8f92d26a768f8",
+        "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+        "33495c1335d501e2606aae62eb850d94a443af3f421fdfd586f3fcb68134a7ee",
+        "/home/agent/repo/references/rv64/evidence/jolt-abi/io-7",
+        "prove"
+      ],
+      "environment": {
+        "RAYON_NUM_THREADS": "4",
+        "JOLT_TRACER_CAPACITY_ROWS": "65536"
+      },
+      "wall_seconds": 2.1212507439995534,
+      "receipt": "references/rv64/evidence/jolt-abi/io-7.receipt.json",
+      "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff0000000033495c1335d501e2495c1335d501e260e2606aae62eb850d86f3fcb68134a7eef3fcb68134a7ee00ee00000000000000000000000000000000000000000000000000000000000000888877887766887766558877665544887766554433887766554433228877665544332211",
+      "jolt_padded_output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff0000000033495c1335d501e2495c1335d501e260e2606aae62eb850d86f3fcb68134a7eef3fcb68134a7ee00ee0000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+      "agree": true,
+      "proved": true,
+      "verified": true,
+      "proof_path": "references/rv64/evidence/jolt-abi/io-7.proof.bin",
+      "proof_sha256": "3d0e458e99a07e3ca41e188cfb8c8706ffc84f007299652f489085b32b23a9e6"
+    }
+  ]
+}

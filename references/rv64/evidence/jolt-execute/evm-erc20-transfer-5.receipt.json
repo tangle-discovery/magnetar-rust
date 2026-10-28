@@ -6,8 +6,8 @@
   "proved": false,
   "ram_start_address": 65536,
   "seed_hex": "ffffffffffffff7fffffffffffffff7fffffffffffffff7fffffffffffffff7f",
-  "total_seconds": 4.767784076,
+  "total_seconds": 4.663856807,
   "trace_rows": 5140,
-  "trace_seconds": 4.766510779,
+  "trace_seconds": 4.66255678,
   "verified": false
 }

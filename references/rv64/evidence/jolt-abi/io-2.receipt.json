@@ -1,0 +1,21 @@
+{
+  "elf": "/home/agent/repo/references/rv64/work/envelopes/abi-probe-io.elf",
+  "engine_commit": "8800b6ed9aff48f365efa15729f53261d6514f82",
+  "full_ram": false,
+  "output_hex": "2000000000000000efcdab8967452301ffffffffffffffff00f0ffff00000000000102030405060701020304050607080708090a0b0c0d0e18191a1b1c1d1e1f191a1b1c1d1e1f001f0000000000000000000000000000000000000000000000000000000000000088887788776688776655887766554488776655443388776655443322887766554433221100000000",
+  "padded_trace_rows": 4096,
+  "preprocess_seconds": 0.440223379,
+  "proof_bytes": 68356,
+  "prove_seconds": 1.497890241,
+  "proved": true,
+  "ram_start_address": 65536,
+  "ram_words": 2048,
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "total_seconds": 2.184456536,
+  "trace_rows": 3506,
+  "trace_seconds": 0.001462387,
+  "verified": true,
+  "verify_seconds": 0.137909868,
+  "wrong_input_rejected": true,
+  "wrong_output_rejected": true
+}

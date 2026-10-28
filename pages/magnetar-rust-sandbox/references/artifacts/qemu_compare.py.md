@@ -41,8 +41,8 @@ def execute(qemu,elf,seed,timeout):
     assert sha(executable)==sha(elf)
     with socket.socket() as reserve:
         reserve.bind(('127.0.0.1',0)); port=reserve.getsockname()[1]
-    argv=[str(qemu),'-R','8G','-g',str(port),str(executable)]
-    before=resource.getrusage(resource.RUSAGE_CHILDREN); start=time.monotonic()
+    argv=[str(qemu),'-R','8G','-B','0x1000000000','-g',str(port),str(executable)]
+    start=time.monotonic()
     env=os.environ.copy();env['MAGNETAR_ZERO_MEMORY']='1'
     p=subprocess.Popen(argv,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     try:
@@ -106,6 +106,9 @@ def main():
             (ROOT/a.out).write_text(json.dumps(report,indent=2)+'\n')
             print(f'{name} {seed.hex()[:16]} agree={row["agree"]} cycles={mag["cycles"]}',flush=True)
             assert row['agree'],row
+    child=resource.getrusage(resource.RUSAGE_CHILDREN);driver=resource.getrusage(resource.RUSAGE_SELF)
+    report['cost']={'wall_seconds':time.monotonic()-start,'child_user_seconds':child.ru_utime,'child_system_seconds':child.ru_stime,'driver_user_seconds':driver.ru_utime,'driver_system_seconds':driver.ru_stime,'max_child_rss_kib':child.ru_maxrss,'driver_max_rss_kib':driver.ru_maxrss,'scope':'full comparison including all QEMU and Magnetar CLI child processes; max_child_rss is largest child high-water, not a sum'}
+    (ROOT/a.out).write_text(json.dumps(report,indent=2)+'\n')
     print(f'QEMU_AGREE {len(report["rows"])}/{len(guests)*len(inputs)} guests={len(guests)}',flush=True)
 if __name__=='__main__':main()
 ```

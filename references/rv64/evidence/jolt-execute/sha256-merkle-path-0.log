@@ -1,0 +1,2 @@
+JOLT_TRACE rows=40245 output=76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338
+{"elf":"/home/agent/repo/references/rv64/work/envelopes/sha256-merkle-path.elf","engine_commit":"8800b6ed9aff48f365efa15729f53261d6514f82","full_ram":true,"output_hex":"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338","proved":false,"ram_start_address":65536,"seed_hex":"0000000000000000000000000000000000000000000000000000000000000000","total_seconds":4.747181018,"trace_rows":40245,"trace_seconds":4.743267947,"verified":false}

@@ -1,0 +1,10 @@
+{
+  "skill": "be-ambitious",
+  "verdict": "PARTIAL",
+  "field": "zero-knowledge proof engineering",
+  "target": "external reference-rv64i and reference-second-zkvm",
+  "canonical_skill_sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+  "research_director_sha256": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d",
+  "logging_helper": "unavailable: command not found; exact stderr references/rv64/evidence/skill-run-log.log",
+  "result": "120 QEMU executions, 120 Jolt executions, 64 workload +8 ABI proofs verified, 56 high-stack proofs unknown"
+}

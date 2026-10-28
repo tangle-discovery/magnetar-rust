@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Run actual full-RAM Jolt proof attempts with an explicit user-space memory cap."""
-import json,os,pathlib,resource,subprocess,time,shutil
+import argparse,json,os,pathlib,resource,subprocess,time,shutil
 from qemu_compare import ROOT,sha
 GUESTS=['lz4-decode','sha256','keccak-f1600','sha256-merkle-path','erc20-transfer-from','erc20-mixed-block','evm-erc20-transfer']
 def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--address-space-gib',type=int,default=12);a=ap.parse_args()
     exe=ROOT/'references/rv64/upstream/jolt-current/target/release/examples/magnetar_reference'
     pinned=ROOT/'references/rv64/work'/('jolt-host-'+sha(exe))
     if not pinned.exists():shutil.copy2(exe,pinned)
     assert sha(pinned)==sha(exe)
     folder=ROOT/'references/rv64/evidence/jolt-memory-attempts';folder.mkdir(exist_ok=True)
     env=os.environ.copy();env.update(JOLT_FULL_RAM='1',RAYON_NUM_THREADS='4',JOLT_TRACER_CAPACITY_ROWS='65536')
-    limit_bytes=12*1024**3
+    limit_bytes=a.address_space_gib*1024**3
     def limit():resource.setrlimit(resource.RLIMIT_AS,(limit_bytes,limit_bytes))
     report={'host_sha256':sha(pinned),'host_source_sha256':sha(ROOT/'references/rv64/jolt_host.rs'),'rlimit_as_bytes':limit_bytes,'rows':[]}
     qemu={r['guest']:r for r in json.loads((ROOT/'references/rv64/evidence/qemu-comparison.json').read_text())['rows'] if r['seed_hex']=='00'*32}

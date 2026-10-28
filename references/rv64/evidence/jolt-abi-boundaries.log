@@ -1,0 +1,9 @@
+JOLT_ABI seed=0 proved_verified=True
+JOLT_ABI seed=1 proved_verified=True
+JOLT_ABI seed=2 proved_verified=True
+JOLT_ABI seed=3 proved_verified=True
+JOLT_ABI seed=4 proved_verified=True
+JOLT_ABI seed=5 proved_verified=True
+JOLT_ABI seed=6 proved_verified=True
+JOLT_ABI seed=7 proved_verified=True
+JOLT_ABI_BOUNDARIES 8/8

@@ -1,0 +1,8 @@
+warning: crates/jolt-prover/Cargo.toml: `default-features` is ignored for jolt-kernels, since `default-features` was not specified for `workspace.dependencies.jolt-kernels`; overriding workspace `default-features` to false requires Rust 1.99+ and the 2024 edition
+warning: crates/jolt-prover/Cargo.toml: `default-features` is ignored for jolt-poly, since `default-features` was not specified for `workspace.dependencies.jolt-poly`; overriding workspace `default-features` to false requires Rust 1.99+ and the 2024 edition
+warning: crates/jolt-prover/Cargo.toml: `default-features` is ignored for jolt-profiling, since `default-features` was not specified for `workspace.dependencies.jolt-profiling`; overriding workspace `default-features` to false requires Rust 1.99+ and the 2024 edition
+warning: `jolt-prover` (manifest) generated 3 warnings
+warning: crates/jolt-kernels/Cargo.toml: `default-features` is ignored for jolt-poly, since `default-features` was not specified for `workspace.dependencies.jolt-poly`; overriding workspace `default-features` to false requires Rust 1.99+ and the 2024 edition
+warning: `jolt-kernels` (manifest) generated 1 warning
+   Compiling jolt-prover v0.1.0 (/home/agent/repo/references/rv64/upstream/jolt-current/crates/jolt-prover)
+    Finished `release` profile [optimized] target(s) in 10.45s
