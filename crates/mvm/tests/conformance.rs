@@ -2274,8 +2274,8 @@ fn store_into_retired_window_is_legal() {
     let mut w = Vec::new();
     li_seq(A0, 0x2000_0000, &mut w);
     li_seq(A1, 0xdead_beef, &mut w);
-    w.push(e::s_type(A1, A0, 0, 2)); // sw a1, 0(a0)
-    w.push(e::i_type(0, A0, 0, A0, e::OP_IMM)); // lw a0, 0(a0) via load word
+    w.push(e::s_type(0, A0, A1, 2, e::STORE)); // sw a1, 0(a0)
+    w.push(e::i_type(0, A0, 2, A0, e::LOAD)); // lw a0, 0(a0)
     w.push(e::i_type(1, ZERO, 0, A1, e::OP_IMM));
     w.push(e::i_type(3, ZERO, 0, A7, e::OP_IMM));
     w.push(e::ECALL);
@@ -2287,7 +2287,7 @@ fn store_into_retired_window_is_legal() {
     let prog = load(&elf).unwrap();
     // the reference interpreter agrees (it never reserved the window)
     match interp::run(&prog, [0; 32], u64::MAX).unwrap() {
-        interp::InterpEnd::Halted { output, .. } => {
+        mvm::interp::RunEnd::Halted { output, .. } => {
             assert_eq!(output, vec![0xef]);
         }
         other => panic!("{other:?}"),
