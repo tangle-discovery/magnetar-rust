@@ -14,12 +14,12 @@ fn main() {
     let wire = mprove::c3::c3_to_bytes(&p);
     let total = wire.len();
     let vs = p.vs_section.len();
-    let tape = p.tape_section.len();
+    let owt = p.owt_section.len();
     let shout = p.shout_section.len();
     let mos = p.mosaic_section.len();
-    let head = total - vs - tape - shout - mos;
+    let head = total - vs - owt - shout - mos;
     println!(
-        "sections\t{}\tlog2_T={}\ttotal={}\theader={}\tvs={}\ttape={}\tshout={}\tmosaic={}",
-        path, p.log2_t, total, head, vs, tape, shout, mos
+        "sections\t{}\tlog2_T={}\ttotal={}\theader={}\tvs={}\towt={}\tshout={}\tmosaic={}",
+        path, p.log2_t, total, head, vs, owt, shout, mos
     );
 }
