@@ -27,6 +27,8 @@ ALU_WIDTH = 1743
 FLAGS_WIDTH = 48
 
 # (name, exact_width_fn(a_rom), pinned)
+# [repr stage 2] the `tape` segment is RETIRED; lowbits gains the third width
+# bit (emit widths 1..8); the state family carries lambda(20) + H(64).
 SEGS = [
     ("pc", lambda a: a, True),
     ("fetch", lambda a: FETCH_FIXED_W + 2 * a, True),
@@ -46,6 +48,26 @@ SEGS = [
     ("tape", lambda a: 69, True),
     ("inc_state", lambda a: a + 33, True),
 ]
+# stage-2 (tape retirement) segment table: tape gone, lowbits 6,
+# state family a+117 (halted|retired|lambda(20)|H(64)).
+SEGS_TAPE2 = [
+    ("pc", lambda a: a, True),
+    ("fetch", lambda a: FETCH_FIXED_W + 2 * a, True),
+    ("rs1v", lambda a: 64, False),
+    ("rs2v", lambda a: 64, False),
+    ("rdv", lambda a: 64, False),
+    ("ram_r", lambda a: 64, False),
+    ("ram_wa", lambda a: A_RAM, True),
+    ("ram_wv", lambda a: 64, False),
+    ("shift_out", lambda a: 64, False),
+    ("state_in", lambda a: a + 117, True),
+    ("state_out", lambda a: a + 117, True),
+    ("alu", lambda a: ALU_WIDTH, False),
+    ("flags", lambda a: FLAGS_WIDTH, False),
+    ("store_copy", lambda a: 128, False),
+    ("lowbits", lambda a: 6, False),
+    ("inc_state", lambda a: a + 117, True),
+]
 VIRTUAL = {"pc", "fetch", "rs1v", "rs2v", "rdv", "ram_r", "ram_wa", "ram_wv",
            "shift_out", "state_in", "state_out"}
 
@@ -58,11 +80,12 @@ def next_pow2(x):
     return 1 << (x - 1).bit_length()
 
 
-def layout(a_rom, log_t, alu_width=ALU_WIDTH):
+def layout(a_rom, log_t, alu_width=ALU_WIDTH, segs=None):
     """Layout::new placement walk. alu_width overridable for diet projections."""
-    segs = []
+    segs = segs if segs is not None else SEGS
+    out = []
     cursor = 0
-    for name, wfn, pinned in SEGS:
+    for name, wfn, pinned in segs:
         w = wfn(a_rom)
         if name == "alu":
             w = alu_width
@@ -70,11 +93,11 @@ def layout(a_rom, log_t, alu_width=ALU_WIDTH):
         gran = alloc if (pinned or alloc <= 128) else 128
         base = -(-cursor // gran) * gran
         span = alloc if pinned else w
-        segs.append(dict(name=name, width=w, alloc=alloc, base=base, span=span,
-                         pinned=pinned, end=base + span))
+        out.append(dict(name=name, width=w, alloc=alloc, base=base, span=span,
+                        pinned=pinned, end=base + span))
         cursor = base + span
     total = next_pow2(max(cursor, 1))
-    return segs, cursor, total
+    return out, cursor, total
 
 
 def largest_subcube_at(c, end):
@@ -123,6 +146,20 @@ def extras_lens(log_t, log_l2, a_rom, ram_d=3):
     return out
 
 
+def extras_lens_tape2(log_t, log_l2, a_rom, ram_d=9):
+    """[repr stage 2] tape aux comps + scan aux GONE; the emit rows add ONE
+    consolidated aux comp (t+5): the two 8-lane one-hots (OH8A decode of
+    lambda's low 3 bits, OH8W the emission window) + the lambda carry chain
+    (~20 bits) + the width compare. The OWT adds NOTHING (it claims the
+    existing OH_RAMW comps + IncW columns)."""
+    out = []
+    out.append((109, log_t + a_rom))  # AUX_OHF
+    out += twist_aux_lens(log_t, 6, 2, 2, "inc_regs")   # TwistRegs
+    out += twist_aux_lens(log_t, 27, ram_d, 1, "inc_ram")  # TwistRam
+    out.append(("emit_aux", log_t + 5))
+    return out
+
+
 def with_log_len(comp_lens, l):
     if not comp_lens:
         return None
@@ -161,15 +198,18 @@ def with_log_len(comp_lens, l):
     return suffixes
 
 
-def mosaic_l(log_t, log_l2, a_rom, alu_width=ALU_WIDTH, ram_d=3):
-    segs, packed_end, total = layout(a_rom, log_t, alu_width)
+def mosaic_l(log_t, log_l2, a_rom, alu_width=ALU_WIDTH, ram_d=3, tape2=False):
+    segs, packed_end, total = layout(
+        a_rom, log_t, alu_width,
+        segs=SEGS_TAPE2 if tape2 else SEGS)
     scs = seg_subcubes(segs)
     comp_lens = [log_t + k for (_, _, k) in scs]
-    comp_lens += [ll for (_, ll) in extras_lens(log_t, log_l2, a_rom, ram_d)]
+    ex = (extras_lens_tape2 if tape2 else extras_lens)(log_t, log_l2, a_rom,
+                                                       ram_d)
+    comp_lens += [ll for (_, ll) in ex]
     base_l = log_t + ceil_log2(total)
     l = max(base_l, max(comp_lens))
-    l0 = l
-    for _ in range(3):
+    for _ in range(4):
         if with_log_len(comp_lens, l) is not None:
             return l, comp_lens, packed_end, total, scs
         l += 1
@@ -177,10 +217,11 @@ def mosaic_l(log_t, log_l2, a_rom, alu_width=ALU_WIDTH, ram_d=3):
 
 
 def report(a_rom=6, log_l2=3, scales=(16, 18, 20, 21, 22), alu_width=ALU_WIDTH,
-           ram_d=3):
+           ram_d=3, tape2=False):
     for log_t in scales:
         l, comp_lens, packed_end, total, scs = mosaic_l(log_t, log_l2, a_rom,
-                                                       alu_width, ram_d)
+                                                        alu_width, ram_d,
+                                                        tape2=tape2)
         seg_bits = sum(1 << cl for cl in comp_lens[:len(scs)])
         all_bits = sum(1 << cl for cl in comp_lens)
         print(f"e{log_t}: l={l} (log_t+{l-log_t}) packed_end={packed_end} "
@@ -233,5 +274,22 @@ if __name__ == "__main__":
         # l = log_t+12 (content 4,016 vs the 4,096 cube), or does alignment
         # waste keep l = log_t+13 (the honest pow2-rounding fork)?
         ram_d = 9
+    elif diet == "ram9-tape2":
+        # [representation stage 2 / M2, ruling review/repr-stage2-signoff.md]
+        # Tape retirement ON TOP of the landed stage-1 geometry: the tape
+        # segment (pinned, 128 alloc cols), the 13 tape aux comps (~640/row)
+        # and the scan aux (68/row) DIE; the state family widens to a+117
+        # (halted|retired|lambda(20)|H(64)); lowbits gains the third width
+        # bit; the emit rows add ONE consolidated t+5 aux comp. The OWT
+        # claims only existing tables (OH_RAMW comps + IncW). The closure
+        # authority for stage 2's P1: keccak-class (log_l2=8) must step to
+        # log_t+12 (the shape stage 1 left flat at exactly 4,096).
+        ram_d = 9
+        tape2 = True
+        globals()["_TAPE2"] = True
+    if diet == "ram9-tape2":
+        report(alu_width=alu, ram_d=ram_d, tape2=True)
+        report(a_rom=6, log_l2=8, alu_width=alu, ram_d=ram_d, tape2=True)
+        sys.exit(0)
     globals()["FETCH_FIXED_W"] = fetch
     report(alu_width=alu, ram_d=ram_d)
