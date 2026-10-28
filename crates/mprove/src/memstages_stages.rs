@@ -3441,6 +3441,21 @@ pub fn owt_stage_prove(
     tr.absorb_field(dom::TWIST, FK(v_star));
     let rho_j: Vec<K> = (0..n).map(|_| challenge_fld(tr, dom::TWIST)).collect();
     let inst = owt_instance(n, v_star, &rho_j, &slices, Some((write_addrs, incs)));
+    if std::env::var("OWT_DEBUG").is_ok() {
+        // direct round-0 sum: Σ_j eq(rho_j,j)·Π_c eq3(σ_c, compval)·inc
+        let t = 1usize << n;
+        let eqj = eq_table(&rho_j);
+        let mut direct: K = 0;
+        for j in 0..t {
+            let mut m: K = 1;
+            for (c, sl) in slices.iter().enumerate() {
+                let tab = eq_table(sl);
+                m = mul(m, tab[owt_compval(write_addrs, j, c)]);
+            }
+            direct = add(direct, mul(mul(eqj[j], m), incs[j]));
+        }
+        eprintln!("OWTDBG v_star={v_star:x} direct={direct:x} rho_k={:x?}", rho_k);
+    }
     let sc = sc_prove_bound(tr, dom::TWIST, &inst);
     // the IncW packed final decomposes into 64 bit claims (the fresh-claim
     // pattern): Σ 2^c·b_c == packed, bits absorbed then PCS-checked.
