@@ -1559,6 +1559,12 @@ pub struct TwistMemProof {
     pub bitbind: Vec<BitBindSc>,
 }
 
+fn sc_msgs(sc: &SumcheckProof) -> Vec<K> {
+    let mut v: Vec<K> = sc.rounds.iter().flat_map(|r| r.0.clone()).collect();
+    v.extend(sc.claims.iter().map(|c| c.value));
+    v
+}
+
 impl TwistMemProof {
     pub fn messages(&self) -> Vec<K> {
         let mut v = self.prior.clone();
