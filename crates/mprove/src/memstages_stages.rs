@@ -2256,6 +2256,33 @@ pub struct TwistStateProof {
     pub sc: BoundSc,
 }
 
+impl TwistStateProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = vec![self.final_state as K];
+        v.extend(self.inc_bits.clone());
+        v.extend(sc_msgs(&self.sc.sc));
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+    pub fn flip_message(&mut self, i: usize) -> bool {
+        if i == 0 {
+            self.final_state ^= 1;
+            return true;
+        }
+        let mut msgs: Vec<&mut K> = Vec::new();
+        msgs.extend(self.inc_bits.iter_mut());
+        bound_msgs_mut(&mut self.sc, &mut msgs);
+        let j = i - 1;
+        if j >= msgs.len() {
+            return false;
+        }
+        *msgs[j] = add(*msgs[j], 1);
+        true
+    }
+}
+
 /// Prove the all-cycles prefix-XOR final binding on inc.state plus the
 /// packed-bit decomposition. Order: absorb (m0, final) · sum-check (claim =
 /// pack(final) ⊕ pack(m0), verifier-side) · 64 bit claims.
@@ -2347,6 +2374,17 @@ pub fn twist_state_verify(
 pub struct RouterShiftProof {
     pub claim: K,
     pub sc: BoundSc,
+}
+
+impl RouterShiftProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = vec![self.claim];
+        v.extend(sc_msgs(&self.sc.sc));
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
 }
 
 /// Prove side. Order: draw (r_o, r_j) · absorb êY · routing sum-check (factors
