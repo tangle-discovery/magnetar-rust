@@ -170,7 +170,8 @@ CORPUS="$ROOT/benches/verdict-hunt/corpus"
 for cls in e14 e15 e16; do
   T=/tmp/stage2-tfmax-$cls; rm -rf "$T"; mkdir -p "$T"
   cp "$CORPUS/tfmax-$cls.elf" "$T/g.elf"
-  printf '%s' 9d7f3c1e5a2b8046f1c3d5e7a9b0d2f4 > "$T/seed.hex"
+  # the corpus's own draw seed (gen_tapeflood_py.py SEED_HEX)
+  printf '%s' cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2 > "$T/seed.hex"
   python3 -c "open('$T/seed.bin','wb').write(bytes.fromhex(open('$T/seed.hex').read()))"
   env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" \
     "$ROOT/target/release/magnetar-preprocess" --program "$T/g.elf" --vk "$T/vk.bin" >/dev/null 2>&1 || fail "G8 tfmax-$cls preprocess"
