@@ -3035,8 +3035,8 @@ fn owt_instance(
             vals,
         }));
     }
-    let inc_vals = match tables {
-        Some((_, incs)) => incs[..1usize << n].to_vec(),
+    let inc_vals: Vec<K> = match tables {
+        Some((_, incs)) => incs[..1usize << n].iter().map(|&v| v as u128).collect(),
         None => Vec::new(),
     };
     factors.push(Factor::Table(TableFactor {
@@ -3070,7 +3070,7 @@ pub fn owt_stage_prove(
     let t = 1usize << n;
     // transcript order: absorb H*, draw rho_k, compute+absorb v*, draw
     // rho_j, run the bound sum-check, absorb the inc bits.
-    tr.absorb_field(dom::TWIST, FK(h_star));
+    tr.absorb_field(dom::TWIST, FK(h_star as u128));
     let rho_k: Vec<K> = (0..OUTW_LOG).map(|_| challenge_fld(tr, dom::TWIST)).collect();
     let slices = owt_slice_points(&rho_k);
     let v_star = owt_public_claim(out, &rho_k, h_star);
@@ -3176,7 +3176,7 @@ pub fn owt_to_bytes(p: &OwtProof) -> Vec<u8> {
 }
 
 pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
-    let mut sr = crate::wire::SectionReader::new(bytes).map_err(|e| e.to_string())?;
+    let mut sr = SectionReader::new(bytes);
     let h = sr
         .fields256(1)
         .map_err(|e| e.to_string())?[0]
