@@ -1,0 +1,137 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling typenum v1.20.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling mfield v0.1.0 (/home/agent/repo/crates/mfield)
+   Compiling crossbeam-epoch v0.9.21
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling mvm v0.1.0 (/home/agent/repo/crates/mvm)
+   Compiling rayon-core v1.13.0
+   Compiling libc v0.2.191
+error[E0658]: use of unstable library feature `stdarch_x86_avx512`
+   --> crates/mfield/src/lib.rs:1:1
+    |
+1   | / //! mfield — GF(2), GF(2^128) tower arithmetic in the GCM-pentanomial packing basis.
+2   | | //!
+3   | | //! K = GF(2^128). Elements are u128 in the PUBLIC PACKING BASIS: bit j of the u128
+4   | | //! is coordinate beta_j, where beta_j = x^j in GF(2)[x]/(x^128+x^7+x^2+x+1).
+...   |
+277 | | #[inline]
+278 | | pub fn clmul64(a: u64, b: u64) -> u128 {
+    | |_________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature `stdarch_x86_avx512`
+   --> crates/mfield/src/lib.rs:1:1
+    |
+1   | / //! mfield — GF(2), GF(2^128) tower arithmetic in the GCM-pentanomial packing basis.
+2   | | //!
+3   | | //! K = GF(2^128). Elements are u128 in the PUBLIC PACKING BASIS: bit j of the u128
+4   | | //! is coordinate beta_j, where beta_j = x^j in GF(2)[x]/(x^128+x^7+x^2+x+1).
+...   |
+278 | | pub fn clmul64(a: u64, b: u64) -> u128 {
+279 | |     let mut acc: u128 = 0;
+    | |___________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature `stdarch_x86_avx512`
+   --> crates/mfield/src/lib.rs:1:1
+    |
+1   | / //! mfield — GF(2), GF(2^128) tower arithmetic in the GCM-pentanomial packing basis.
+2   | | //!
+3   | | //! K = GF(2^128). Elements are u128 in the PUBLIC PACKING BASIS: bit j of the u128
+4   | | //! is coordinate beta_j, where beta_j = x^j in GF(2)[x]/(x^128+x^7+x^2+x+1).
+...   |
+279 | |     let mut acc: u128 = 0;
+280 | |     let mut a = a;
+    | |___________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature `stdarch_x86_avx512`
+   --> crates/mfield/src/lib.rs:1:1
+    |
+1   | / //! mfield — GF(2), GF(2^128) tower arithmetic in the GCM-pentanomial packing basis.
+2   | | //!
+3   | | //! K = GF(2^128). Elements are u128 in the PUBLIC PACKING BASIS: bit j of the u128
+4   | | //! is coordinate beta_j, where beta_j = x^j in GF(2)[x]/(x^128+x^7+x^2+x+1).
+...   |
+280 | |     let mut a = a;
+281 | |     let b128 = b as u128;
+    | |__________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature `stdarch_x86_avx512`
+   --> crates/mfield/src/lib.rs:1:1
+    |
+1   | / //! mfield — GF(2), GF(2^128) tower arithmetic in the GCM-pentanomial packing basis.
+2   | | //!
+3   | | //! K = GF(2^128). Elements are u128 in the PUBLIC PACKING BASIS: bit j of the u128
+4   | | //! is coordinate beta_j, where beta_j = x^j in GF(2)[x]/(x^128+x^7+x^2+x+1).
+...   |
+285 | |         a &= a - 1;
+286 | |     }
+    | |______^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature `stdarch_x86_avx512`
+   --> crates/mfield/src/lib.rs:1:1
+    |
+1   | / //! mfield — GF(2), GF(2^128) tower arithmetic in the GCM-pentanomial packing basis.
+2   | | //!
+3   | | //! K = GF(2^128). Elements are u128 in the PUBLIC PACKING BASIS: bit j of the u128
+4   | | //! is coordinate beta_j, where beta_j = x^j in GF(2)[x]/(x^128+x^7+x^2+x+1).
+...   |
+287 | |     acc
+    | |________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature `stdarch_x86_avx512`
+   --> crates/mfield/src/lib.rs:1:1
+    |
+1   | / //! mfield — GF(2), GF(2^128) tower arithmetic in the GCM-pentanomial packing basis.
+2   | | //!
+3   | | //! K = GF(2^128). Elements are u128 in the PUBLIC PACKING BASIS: bit j of the u128
+4   | | //! is coordinate beta_j, where beta_j = x^j in GF(2)[x]/(x^128+x^7+x^2+x+1).
+...   |
+289 | |
+    | |_^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature `stdarch_x86_avx512`
+   --> crates/mfield/src/intrinsics.rs:263:18
+    |
+263 |         __m256i, _mm256_clmulepi64_epi128, _mm256_loadu_si256, _mm256_set1_epi64x,
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: the target feature `vpclmulqdq` is currently unstable
+   --> crates/mfield/src/intrinsics.rs:260:18
+    |
+260 | #[target_feature(enable = "vpclmulqdq")]
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `mfield` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning

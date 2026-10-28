@@ -1,0 +1,2670 @@
+{
+  "source_commit": "94d1d9e6bcdf03f0d15276274de423ddbebe655e",
+  "engine_sha256": "b4566ac52ee2c726ae69e3f5c24d841108cb4487b249aa9bfb67171d833ff6d0",
+  "rvrun_sha256": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+  "contracts": {
+    "erc20-transfer": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+    "erc20-transfer-from": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+    "erc20-mixed-block": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+    "evm-erc20-transfer": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd"
+  },
+  "rows": [
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000000000000000000000000000000000000000000000000000000",
+          "1": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "expected_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000000000000000000000000000000000000000000000000000000",
+        "1": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "engine_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000000000000000000000000000000000000000000000000000000",
+          "1": "0000000000000000000000000000000000000000000000000000000000000000",
+          "2": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "expected_output_hex": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 28212,
+            "result": "Success { reason: Stop, gas_used: 28212, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000000000000000000000000000000000000000000000000000000",
+        "1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "2": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "engine_output_hex": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000000000000000000000000000000000000000000000000000000",
+          "1": "0000000000000000000000000000000000000000000000000000000000000000",
+          "2": "0000000000000000000000000000000000000000000000000000000000000000",
+          "3": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "expected_output_hex": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "3": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "3": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "3": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "3": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "3": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "3": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "3": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "3": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 255,
+      "storage_hex": {
+        "0": "0000000000000000000000000000000000000000000000000000000000000000",
+        "1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "2": "0000000000000000000000000000000000000000000000000000000000000000",
+        "3": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "engine_output_hex": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000000000000000000000000000000000000000000000000000000",
+          "1": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "expected_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25860,
+            "result": "Success { reason: Stop, gas_used: 25860, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000000000000000000000000000000000000000000000000000000",
+        "1": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "engine_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "all-ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "calldata_hex": [
+          "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      "expected_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": [
+        "overflow"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 26112,
+            "result": "Revert { gas_used: 26112, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "engine_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "label": "all-ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "calldata_hex": [
+          "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      "expected_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": [
+        "overflow"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 26112,
+            "result": "Revert { gas_used: 26112, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "engine_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "label": "all-ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "calldata_hex": [
+          "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ff"
+        ]
+      },
+      "expected_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": [
+        "overflow",
+        "overflow",
+        "overflow",
+        "overflow",
+        "overflow",
+        "overflow",
+        "overflow",
+        "overflow"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25740,
+            "result": "Revert { gas_used: 25740, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          },
+          {
+            "gas_used": 25752,
+            "result": "Revert { gas_used: 25752, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          },
+          {
+            "gas_used": 25752,
+            "result": "Revert { gas_used: 25752, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          },
+          {
+            "gas_used": 25740,
+            "result": "Revert { gas_used: 25740, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          },
+          {
+            "gas_used": 25740,
+            "result": "Revert { gas_used: 25740, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          },
+          {
+            "gas_used": 25752,
+            "result": "Revert { gas_used: 25752, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          },
+          {
+            "gas_used": 25752,
+            "result": "Revert { gas_used: 25752, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          },
+          {
+            "gas_used": 25740,
+            "result": "Revert { gas_used: 25740, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "3": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "engine_output_hex": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "label": "all-ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "1": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "calldata_hex": [
+          "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      "expected_output_hex": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 27044,
+            "result": "Success { reason: Stop, gas_used: 27044, gas_refunded: 4800, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000000000000000000000000000000000000000000000000000000",
+        "1": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe"
+      },
+      "engine_output_hex": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "label": "incrementing",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+          "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010f0e0d0c0b0a090807060504030201001f1e1d1c1b1a19181716151413121110"
+        ]
+      },
+      "expected_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31926,
+            "result": "Success { reason: Stop, gas_used: 31926, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1010101010101010101010101010100fefefefefefefefefefefefefefefeff0",
+              "1": "161412100e0c0a08262422201e1c1a18363432302e2c2a28262422201e1c1a18"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "1010101010101010101010101010100fefefefefefefefefefefefefefefeff0",
+        "1": "161412100e0c0a08262422201e1c1a18363432302e2c2a28262422201e1c1a18"
+      },
+      "engine_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+    },
+    {
+      "label": "incrementing",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+          "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+          "2": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010f0e0d0c0b0a090807060504030201001f1e1d1c1b1a19181716151413121110"
+        ]
+      },
+      "expected_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 36984,
+            "result": "Success { reason: Stop, gas_used: 36984, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1010101010101010101010101010100fefefefefefefefefefefefefefefeff0",
+              "1": "161412100e0c0a08262422201e1c1a18363432302e2c2a28262422201e1c1a18",
+              "2": "08080808080808080808080808080807e7e7e7e7e7e7e7e80808080808080808"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "1010101010101010101010101010100fefefefefefefefefefefefefefefeff0",
+        "1": "161412100e0c0a08262422201e1c1a18363432302e2c2a28262422201e1c1a18",
+        "2": "08080808080808080808080808080807e7e7e7e7e7e7e7e80808080808080808"
+      },
+      "engine_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808"
+    },
+    {
+      "label": "incrementing",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+          "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+          "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a19181716151413121110",
+          "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000002",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000004",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000005",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000006",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007"
+        ]
+      },
+      "expected_output_hex": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617",
+      "scenario": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+              "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+              "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a19181716151413121110",
+              "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+              "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0907",
+              "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a19181716151413121111",
+              "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+              "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0907",
+              "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312110f",
+              "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a191a"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020103",
+              "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0907",
+              "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312110f",
+              "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1917"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030200ff",
+              "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090b",
+              "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312110f",
+              "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1917"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030200ff",
+              "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0906",
+              "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a19181716151413121114",
+              "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1917"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030200ff",
+              "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0906",
+              "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312110e",
+              "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a191d"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020106",
+              "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0906",
+              "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312110e",
+              "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1916"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 255,
+      "storage_hex": {
+        "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020106",
+        "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0906",
+        "2": "0f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312110e",
+        "3": "17161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1916"
+      },
+      "engine_output_hex": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617"
+    },
+    {
+      "label": "incrementing",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+          "1": "07060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010f0e0d0c0b0a090807060504030201001f1e1d1c1b1a19181716151413121110"
+        ]
+      },
+      "expected_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31832,
+            "result": "Success { reason: Stop, gas_used: 31832, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "1010101010101010101010101010100fefefefefefefefefefefefefefefeff0",
+              "1": "161412100e0c0a08262422201e1c1a18363432302e2c2a28262422201e1c1a18"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "1010101010101010101010101010100fefefefefefefefefefefefefefefeff0",
+        "1": "161412100e0c0a08262422201e1c1a18363432302e2c2a28262422201e1c1a18"
+      },
+      "engine_output_hex": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+    },
+    {
+      "label": "mixed-partial",
+      "seed_hex": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "calldata_hex": [
+          "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff"
+        ]
+      },
+      "expected_output_hex": "000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffff",
+      "scenario": [
+        "overflow"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 26100,
+            "result": "Revert { gas_used: 26100, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+        "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "engine_output_hex": "000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffff"
+    },
+    {
+      "label": "mixed-partial",
+      "seed_hex": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff",
+          "2": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+        },
+        "calldata_hex": [
+          "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff"
+        ]
+      },
+      "expected_output_hex": "000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": [
+        "overflow"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 26100,
+            "result": "Revert { gas_used: 26100, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+        "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff",
+        "2": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+      },
+      "engine_output_hex": "000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "label": "mixed-partial",
+      "seed_hex": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff",
+          "2": "ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff",
+          "3": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ff"
+        ]
+      },
+      "expected_output_hex": "ff00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "ff00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00",
+              "2": "ffffffffffffffffffffffffffffff01000000000000000000000000000000fe",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00",
+              "2": "ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffff0100000000000000fe"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00",
+              "2": "ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff",
+              "2": "ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00",
+              "2": "ffffffffffffffffffffffffffffff01000000000000000000000000000000fe",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00",
+              "2": "ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffff0100000000000000fe"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00",
+              "2": "ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff",
+              "3": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 255,
+      "storage_hex": {
+        "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00",
+        "2": "ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff",
+        "3": "ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffff"
+      },
+      "engine_output_hex": "ff00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "label": "mixed-partial",
+      "seed_hex": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "1": "ffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "calldata_hex": [
+          "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff"
+        ]
+      },
+      "expected_output_hex": "010000000000000001fffffffffffffffffffffffffffffffe000000000000000000000000000000feffffffffffffffffffffffffffffff00ffffffffffffff00ffffffffffffff",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "010000000000000001fffffffffffffffffffffffffffffffe000000000000000000000000000000feffffffffffffffffffffffffffffff00ffffffffffffff00ffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31832,
+            "result": "Success { reason: Stop, gas_used: 31832, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "000000000000000000000000000000feffffffffffffffffffffffffffffff01",
+              "1": "ffffffffffffff00ffffffffffffff00fffffffffffffffffffffffffffffffe"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "000000000000000000000000000000feffffffffffffffffffffffffffffff01",
+        "1": "ffffffffffffff00ffffffffffffff00fffffffffffffffffffffffffffffffe"
+      },
+      "engine_output_hex": "010000000000000001fffffffffffffffffffffffffffffffe000000000000000000000000000000feffffffffffffffffffffffffffffff00ffffffffffffff00ffffffffffffff"
+    },
+    {
+      "label": "success",
+      "seed_hex": "0500000000000000010000000000000002000000000000000400000000000000",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000004000000000000000200000000000000010000000000000005",
+          "1": "0000000000000005000000000000000400000000000000020000000000000001"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000001000000000000000500000000000000040000000000000002"
+        ]
+      },
+      "expected_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff02000000000000000300000000000000060000000000000009000000000000000600000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff02000000000000000300000000000000060000000000000009000000000000000600000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31602,
+            "result": "Success { reason: Stop, gas_used: 31602, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002fffffffffffffffcfffffffffffffffd0000000000000003",
+              "1": "0000000000000006000000000000000900000000000000060000000000000003"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000002fffffffffffffffcfffffffffffffffd0000000000000003",
+        "1": "0000000000000006000000000000000900000000000000060000000000000003"
+      },
+      "engine_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff02000000000000000300000000000000060000000000000009000000000000000600000000000000"
+    },
+    {
+      "label": "success",
+      "seed_hex": "0500000000000000010000000000000002000000000000000400000000000000",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000004000000000000000200000000000000010000000000000005",
+          "1": "0000000000000005000000000000000400000000000000020000000000000001",
+          "2": "0000000000000002000000000000000100000000000000050000000000000004"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000001000000000000000500000000000000040000000000000002"
+        ]
+      },
+      "expected_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff0200000000000000030000000000000006000000000000000900000000000000060000000000000002000000000000000100000000000000fcffffffffffffff0000000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff0200000000000000030000000000000006000000000000000900000000000000060000000000000002000000000000000100000000000000fcffffffffffffff0000000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 36660,
+            "result": "Success { reason: Stop, gas_used: 36660, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002fffffffffffffffcfffffffffffffffd0000000000000003",
+              "1": "0000000000000006000000000000000900000000000000060000000000000003",
+              "2": "0000000000000000fffffffffffffffc00000000000000010000000000000002"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000002fffffffffffffffcfffffffffffffffd0000000000000003",
+        "1": "0000000000000006000000000000000900000000000000060000000000000003",
+        "2": "0000000000000000fffffffffffffffc00000000000000010000000000000002"
+      },
+      "engine_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff0200000000000000030000000000000006000000000000000900000000000000060000000000000002000000000000000100000000000000fcffffffffffffff0000000000000000"
+    },
+    {
+      "label": "success",
+      "seed_hex": "0500000000000000010000000000000002000000000000000400000000000000",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000004000000000000000200000000000000010000000000000005",
+          "1": "0000000000000005000000000000000400000000000000020000000000000001",
+          "2": "0000000000000001000000000000000500000000000000040000000000000002",
+          "3": "0000000000000002000000000000000100000000000000050000000000000004"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000005",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "expected_output_hex": "ff000000000000000000000000000000010000000000000002000000000000000400000000000000060000000000000002000000000000000400000000000000050000000000000002000000000000000400000000000000050000000000000001000000000000000400000000000000050000000000000001000000000000000200000000000000",
+      "scenario": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "ff000000000000000000000000000000010000000000000002000000000000000400000000000000060000000000000002000000000000000400000000000000050000000000000002000000000000000400000000000000050000000000000001000000000000000400000000000000050000000000000001000000000000000200000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000004000000000000000200000000000000010000000000000000",
+              "1": "0000000000000005000000000000000400000000000000020000000000000006",
+              "2": "0000000000000001000000000000000500000000000000040000000000000002",
+              "3": "0000000000000002000000000000000100000000000000050000000000000004"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000004000000000000000200000000000000010000000000000000",
+              "1": "0000000000000005000000000000000400000000000000020000000000000006",
+              "2": "0000000000000001000000000000000500000000000000040000000000000002",
+              "3": "0000000000000002000000000000000100000000000000050000000000000004"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000004000000000000000200000000000000010000000000000000",
+              "1": "0000000000000005000000000000000400000000000000020000000000000006",
+              "2": "0000000000000001000000000000000500000000000000040000000000000002",
+              "3": "0000000000000002000000000000000100000000000000050000000000000004"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000004000000000000000200000000000000010000000000000000",
+              "1": "0000000000000005000000000000000400000000000000020000000000000006",
+              "2": "0000000000000001000000000000000500000000000000040000000000000002",
+              "3": "0000000000000002000000000000000100000000000000050000000000000004"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000004000000000000000200000000000000010000000000000000",
+              "1": "0000000000000005000000000000000400000000000000020000000000000006",
+              "2": "0000000000000001000000000000000500000000000000040000000000000002",
+              "3": "0000000000000002000000000000000100000000000000050000000000000004"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000004000000000000000200000000000000010000000000000000",
+              "1": "0000000000000005000000000000000400000000000000020000000000000006",
+              "2": "0000000000000001000000000000000500000000000000040000000000000002",
+              "3": "0000000000000002000000000000000100000000000000050000000000000004"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000004000000000000000200000000000000010000000000000000",
+              "1": "0000000000000005000000000000000400000000000000020000000000000006",
+              "2": "0000000000000001000000000000000500000000000000040000000000000002",
+              "3": "0000000000000002000000000000000100000000000000050000000000000004"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000004000000000000000200000000000000010000000000000000",
+              "1": "0000000000000005000000000000000400000000000000020000000000000006",
+              "2": "0000000000000001000000000000000500000000000000040000000000000002",
+              "3": "0000000000000002000000000000000100000000000000050000000000000004"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 255,
+      "storage_hex": {
+        "0": "0000000000000004000000000000000200000000000000010000000000000000",
+        "1": "0000000000000005000000000000000400000000000000020000000000000006",
+        "2": "0000000000000001000000000000000500000000000000040000000000000002",
+        "3": "0000000000000002000000000000000100000000000000050000000000000004"
+      },
+      "engine_output_hex": "ff000000000000000000000000000000010000000000000002000000000000000400000000000000060000000000000002000000000000000400000000000000050000000000000002000000000000000400000000000000050000000000000001000000000000000400000000000000050000000000000001000000000000000200000000000000"
+    },
+    {
+      "label": "success",
+      "seed_hex": "0500000000000000010000000000000002000000000000000400000000000000",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000004000000000000000200000000000000010000000000000005",
+          "1": "0000000000000005000000000000000400000000000000020000000000000001"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000001000000000000000500000000000000040000000000000002"
+        ]
+      },
+      "expected_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff02000000000000000300000000000000060000000000000009000000000000000600000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff02000000000000000300000000000000060000000000000009000000000000000600000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31508,
+            "result": "Success { reason: Stop, gas_used: 31508, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002fffffffffffffffcfffffffffffffffd0000000000000003",
+              "1": "0000000000000006000000000000000900000000000000060000000000000003"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000002fffffffffffffffcfffffffffffffffd0000000000000003",
+        "1": "0000000000000006000000000000000900000000000000060000000000000003"
+      },
+      "engine_output_hex": "01000000000000000300000000000000fdfffffffffffffffcffffffffffffff02000000000000000300000000000000060000000000000009000000000000000600000000000000"
+    },
+    {
+      "label": "insufficient",
+      "seed_hex": "0100000000000000090000000000000002000000000000000300000000000000",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000003000000000000000200000000000000090000000000000001",
+          "1": "0000000000000001000000000000000300000000000000020000000000000009"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000009000000000000000100000000000000030000000000000002"
+        ]
+      },
+      "expected_output_hex": "000000000000000001000000000000000900000000000000020000000000000003000000000000000900000000000000020000000000000003000000000000000100000000000000",
+      "scenario": [
+        "insufficient"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "000000000000000001000000000000000900000000000000020000000000000003000000000000000900000000000000020000000000000003000000000000000100000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25724,
+            "result": "Revert { gas_used: 25724, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000001",
+              "1": "0000000000000001000000000000000300000000000000020000000000000009"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "0000000000000003000000000000000200000000000000090000000000000001",
+        "1": "0000000000000001000000000000000300000000000000020000000000000009"
+      },
+      "engine_output_hex": "000000000000000001000000000000000900000000000000020000000000000003000000000000000900000000000000020000000000000003000000000000000100000000000000"
+    },
+    {
+      "label": "insufficient",
+      "seed_hex": "0100000000000000090000000000000002000000000000000300000000000000",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000003000000000000000200000000000000090000000000000001",
+          "1": "0000000000000001000000000000000300000000000000020000000000000009",
+          "2": "0000000000000002000000000000000900000000000000010000000000000003"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000009000000000000000100000000000000030000000000000002"
+        ]
+      },
+      "expected_output_hex": "0000000000000000010000000000000009000000000000000200000000000000030000000000000009000000000000000200000000000000030000000000000001000000000000000300000000000000010000000000000009000000000000000200000000000000",
+      "scenario": [
+        "insufficient"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0000000000000000010000000000000009000000000000000200000000000000030000000000000009000000000000000200000000000000030000000000000001000000000000000300000000000000010000000000000009000000000000000200000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25724,
+            "result": "Revert { gas_used: 25724, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000001",
+              "1": "0000000000000001000000000000000300000000000000020000000000000009",
+              "2": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "0000000000000003000000000000000200000000000000090000000000000001",
+        "1": "0000000000000001000000000000000300000000000000020000000000000009",
+        "2": "0000000000000002000000000000000900000000000000010000000000000003"
+      },
+      "engine_output_hex": "0000000000000000010000000000000009000000000000000200000000000000030000000000000009000000000000000200000000000000030000000000000001000000000000000300000000000000010000000000000009000000000000000200000000000000"
+    },
+    {
+      "label": "insufficient",
+      "seed_hex": "0100000000000000090000000000000002000000000000000300000000000000",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000003000000000000000200000000000000090000000000000001",
+          "1": "0000000000000001000000000000000300000000000000020000000000000009",
+          "2": "0000000000000009000000000000000100000000000000030000000000000002",
+          "3": "0000000000000002000000000000000900000000000000010000000000000003"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "expected_output_hex": "ff0000000000000000000000000000000900000000000000020000000000000003000000000000000a0000000000000002000000000000000300000000000000010000000000000002000000000000000300000000000000010000000000000009000000000000000300000000000000010000000000000009000000000000000200000000000000",
+      "scenario": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "ff0000000000000000000000000000000900000000000000020000000000000003000000000000000a0000000000000002000000000000000300000000000000010000000000000002000000000000000300000000000000010000000000000009000000000000000300000000000000010000000000000009000000000000000200000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000000",
+              "1": "000000000000000100000000000000030000000000000002000000000000000a",
+              "2": "0000000000000009000000000000000100000000000000030000000000000002",
+              "3": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000000",
+              "1": "000000000000000100000000000000030000000000000002000000000000000a",
+              "2": "0000000000000009000000000000000100000000000000030000000000000002",
+              "3": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000000",
+              "1": "000000000000000100000000000000030000000000000002000000000000000a",
+              "2": "0000000000000009000000000000000100000000000000030000000000000002",
+              "3": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000000",
+              "1": "000000000000000100000000000000030000000000000002000000000000000a",
+              "2": "0000000000000009000000000000000100000000000000030000000000000002",
+              "3": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000000",
+              "1": "000000000000000100000000000000030000000000000002000000000000000a",
+              "2": "0000000000000009000000000000000100000000000000030000000000000002",
+              "3": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000000",
+              "1": "000000000000000100000000000000030000000000000002000000000000000a",
+              "2": "0000000000000009000000000000000100000000000000030000000000000002",
+              "3": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000000",
+              "1": "000000000000000100000000000000030000000000000002000000000000000a",
+              "2": "0000000000000009000000000000000100000000000000030000000000000002",
+              "3": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000000",
+              "1": "000000000000000100000000000000030000000000000002000000000000000a",
+              "2": "0000000000000009000000000000000100000000000000030000000000000002",
+              "3": "0000000000000002000000000000000900000000000000010000000000000003"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 255,
+      "storage_hex": {
+        "0": "0000000000000003000000000000000200000000000000090000000000000000",
+        "1": "000000000000000100000000000000030000000000000002000000000000000a",
+        "2": "0000000000000009000000000000000100000000000000030000000000000002",
+        "3": "0000000000000002000000000000000900000000000000010000000000000003"
+      },
+      "engine_output_hex": "ff0000000000000000000000000000000900000000000000020000000000000003000000000000000a0000000000000002000000000000000300000000000000010000000000000002000000000000000300000000000000010000000000000009000000000000000300000000000000010000000000000009000000000000000200000000000000"
+    },
+    {
+      "label": "insufficient",
+      "seed_hex": "0100000000000000090000000000000002000000000000000300000000000000",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000003000000000000000200000000000000090000000000000001",
+          "1": "0000000000000001000000000000000300000000000000020000000000000009"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000009000000000000000100000000000000030000000000000002"
+        ]
+      },
+      "expected_output_hex": "000000000000000001000000000000000900000000000000020000000000000003000000000000000900000000000000020000000000000003000000000000000100000000000000",
+      "scenario": [
+        "insufficient"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "000000000000000001000000000000000900000000000000020000000000000003000000000000000900000000000000020000000000000003000000000000000100000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 1000000,
+            "result": "Halt { reason: InvalidJump, gas_used: 1000000 }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003000000000000000200000000000000090000000000000001",
+              "1": "0000000000000001000000000000000300000000000000020000000000000009"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "0000000000000003000000000000000200000000000000090000000000000001",
+        "1": "0000000000000001000000000000000300000000000000020000000000000009"
+      },
+      "engine_output_hex": "000000000000000001000000000000000900000000000000020000000000000003000000000000000900000000000000020000000000000003000000000000000100000000000000"
+    },
+    {
+      "label": "recipient-overflow",
+      "seed_hex": "ffffffffffffffff01000000000000000200000000000000ffffffffffffffff",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+          "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000001ffffffffffffffffffffffffffffffff0000000000000002"
+        ]
+      },
+      "expected_output_hex": "0000000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffff",
+      "scenario": [
+        "overflow"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0000000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffff",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25944,
+            "result": "Revert { gas_used: 25944, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+        "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001"
+      },
+      "engine_output_hex": "0000000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffff"
+    },
+    {
+      "label": "recipient-overflow",
+      "seed_hex": "ffffffffffffffff01000000000000000200000000000000ffffffffffffffff",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+          "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+          "2": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000001ffffffffffffffffffffffffffffffff0000000000000002"
+        ]
+      },
+      "expected_output_hex": "0000000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000000000000000200000000000000",
+      "scenario": [
+        "overflow"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0000000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000000000000000200000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 25944,
+            "result": "Revert { gas_used: 25944, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+              "2": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+        "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+        "2": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+      },
+      "engine_output_hex": "0000000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000000000000000200000000000000"
+    },
+    {
+      "label": "recipient-overflow",
+      "seed_hex": "ffffffffffffffff01000000000000000200000000000000ffffffffffffffff",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+          "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+          "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000002",
+          "3": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+        },
+        "calldata_hex": [
+          "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000ff",
+          "0000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ff"
+        ]
+      },
+      "expected_output_hex": "ff00000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffff0200000000000000ffffffffffffffffffffffffffffffff0100000000000000ffffffffffffffffffffffffffffffff01000000000000000200000000000000",
+      "scenario": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "ff00000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffff0200000000000000ffffffffffffffffffffffffffffffff0100000000000000ffffffffffffffffffffffffffffffff01000000000000000200000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffff00",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000100",
+              "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000002",
+              "3": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffff00",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+              "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000101",
+              "3": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffff00",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+              "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000002",
+              "3": "00000000000000020000000000000002000000000000000000000000000000fe"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+              "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000002",
+              "3": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffff00",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000100",
+              "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000002",
+              "3": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffff00",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+              "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000101",
+              "3": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31578,
+            "result": "Success { reason: Stop, gas_used: 31578, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffff00",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+              "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000002",
+              "3": "00000000000000020000000000000002000000000000000000000000000000fe"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+              "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+              "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000002",
+              "3": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 255,
+      "storage_hex": {
+        "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+        "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001",
+        "2": "0000000000000001ffffffffffffffffffffffffffffffff0000000000000002",
+        "3": "00000000000000020000000000000001ffffffffffffffffffffffffffffffff"
+      },
+      "engine_output_hex": "ff00000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffff01000000000000000200000000000000ffffffffffffffffffffffffffffffff0200000000000000ffffffffffffffffffffffffffffffff0100000000000000ffffffffffffffffffffffffffffffff01000000000000000200000000000000"
+    },
+    {
+      "label": "recipient-overflow",
+      "seed_hex": "ffffffffffffffff01000000000000000200000000000000ffffffffffffffff",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "ffffffffffffffff00000000000000020000000000000001ffffffffffffffff",
+          "1": "ffffffffffffffffffffffffffffffff00000000000000020000000000000001"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000001ffffffffffffffffffffffffffffffff0000000000000002"
+        ]
+      },
+      "expected_output_hex": "0100000000000000fdffffffffffffff02000000000000000200000000000000fdffffffffffffff03000000000000000100000000000000ffffffffffffffff0100000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0100000000000000fdffffffffffffff02000000000000000200000000000000fdffffffffffffff03000000000000000100000000000000ffffffffffffffff0100000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31676,
+            "result": "Success { reason: Stop, gas_used: 31676, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "fffffffffffffffd00000000000000020000000000000002fffffffffffffffd",
+              "1": "0000000000000001ffffffffffffffff00000000000000010000000000000003"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "fffffffffffffffd00000000000000020000000000000002fffffffffffffffd",
+        "1": "0000000000000001ffffffffffffffff00000000000000010000000000000003"
+      },
+      "engine_output_hex": "0100000000000000fdffffffffffffff02000000000000000200000000000000fdffffffffffffff03000000000000000100000000000000ffffffffffffffff0100000000000000"
+    },
+    {
+      "label": "allowance-only",
+      "seed_hex": "0200000000000000050000000000000001000000000000000900000000000000",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000009000000000000000100000000000000050000000000000002",
+          "1": "0000000000000002000000000000000900000000000000010000000000000005"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000005000000000000000200000000000000090000000000000001"
+        ]
+      },
+      "expected_output_hex": "01000000000000000100000000000000fcfffffffffffffffeffffffffffffff030000000000000006000000000000000a000000000000000b000000000000000700000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "01000000000000000100000000000000fcfffffffffffffffeffffffffffffff030000000000000006000000000000000a000000000000000b000000000000000700000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31602,
+            "result": "Success { reason: Stop, gas_used: 31602, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003fffffffffffffffefffffffffffffffc0000000000000001",
+              "1": "0000000000000007000000000000000b000000000000000a0000000000000006"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000003fffffffffffffffefffffffffffffffc0000000000000001",
+        "1": "0000000000000007000000000000000b000000000000000a0000000000000006"
+      },
+      "engine_output_hex": "01000000000000000100000000000000fcfffffffffffffffeffffffffffffff030000000000000006000000000000000a000000000000000b000000000000000700000000000000"
+    },
+    {
+      "label": "allowance-only",
+      "seed_hex": "0200000000000000050000000000000001000000000000000900000000000000",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000009000000000000000100000000000000050000000000000002",
+          "1": "0000000000000002000000000000000900000000000000010000000000000005",
+          "2": "0000000000000001000000000000000500000000000000020000000000000009"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000005000000000000000200000000000000090000000000000001"
+        ]
+      },
+      "expected_output_hex": "0000000000000000020000000000000005000000000000000100000000000000090000000000000005000000000000000100000000000000090000000000000002000000000000000900000000000000020000000000000005000000000000000100000000000000",
+      "scenario": [
+        "allowance"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0000000000000000020000000000000005000000000000000100000000000000090000000000000005000000000000000100000000000000090000000000000002000000000000000900000000000000020000000000000005000000000000000100000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 27916,
+            "result": "Revert { gas_used: 27916, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000002",
+              "1": "0000000000000002000000000000000900000000000000010000000000000005",
+              "2": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "0000000000000009000000000000000100000000000000050000000000000002",
+        "1": "0000000000000002000000000000000900000000000000010000000000000005",
+        "2": "0000000000000001000000000000000500000000000000020000000000000009"
+      },
+      "engine_output_hex": "0000000000000000020000000000000005000000000000000100000000000000090000000000000005000000000000000100000000000000090000000000000002000000000000000900000000000000020000000000000005000000000000000100000000000000"
+    },
+    {
+      "label": "allowance-only",
+      "seed_hex": "0200000000000000050000000000000001000000000000000900000000000000",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000009000000000000000100000000000000050000000000000002",
+          "1": "0000000000000002000000000000000900000000000000010000000000000005",
+          "2": "0000000000000005000000000000000200000000000000090000000000000001",
+          "3": "0000000000000001000000000000000500000000000000020000000000000009"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "expected_output_hex": "ff000000000000000000000000000000050000000000000001000000000000000900000000000000070000000000000001000000000000000900000000000000020000000000000001000000000000000900000000000000020000000000000005000000000000000900000000000000020000000000000005000000000000000100000000000000",
+      "scenario": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "ff000000000000000000000000000000050000000000000001000000000000000900000000000000070000000000000001000000000000000900000000000000020000000000000001000000000000000900000000000000020000000000000005000000000000000900000000000000020000000000000005000000000000000100000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000000",
+              "1": "0000000000000002000000000000000900000000000000010000000000000007",
+              "2": "0000000000000005000000000000000200000000000000090000000000000001",
+              "3": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000000",
+              "1": "0000000000000002000000000000000900000000000000010000000000000007",
+              "2": "0000000000000005000000000000000200000000000000090000000000000001",
+              "3": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000000",
+              "1": "0000000000000002000000000000000900000000000000010000000000000007",
+              "2": "0000000000000005000000000000000200000000000000090000000000000001",
+              "3": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000000",
+              "1": "0000000000000002000000000000000900000000000000010000000000000007",
+              "2": "0000000000000005000000000000000200000000000000090000000000000001",
+              "3": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000000",
+              "1": "0000000000000002000000000000000900000000000000010000000000000007",
+              "2": "0000000000000005000000000000000200000000000000090000000000000001",
+              "3": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000000",
+              "1": "0000000000000002000000000000000900000000000000010000000000000007",
+              "2": "0000000000000005000000000000000200000000000000090000000000000001",
+              "3": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000000",
+              "1": "0000000000000002000000000000000900000000000000010000000000000007",
+              "2": "0000000000000005000000000000000200000000000000090000000000000001",
+              "3": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000009000000000000000100000000000000050000000000000000",
+              "1": "0000000000000002000000000000000900000000000000010000000000000007",
+              "2": "0000000000000005000000000000000200000000000000090000000000000001",
+              "3": "0000000000000001000000000000000500000000000000020000000000000009"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 255,
+      "storage_hex": {
+        "0": "0000000000000009000000000000000100000000000000050000000000000000",
+        "1": "0000000000000002000000000000000900000000000000010000000000000007",
+        "2": "0000000000000005000000000000000200000000000000090000000000000001",
+        "3": "0000000000000001000000000000000500000000000000020000000000000009"
+      },
+      "engine_output_hex": "ff000000000000000000000000000000050000000000000001000000000000000900000000000000070000000000000001000000000000000900000000000000020000000000000001000000000000000900000000000000020000000000000005000000000000000900000000000000020000000000000005000000000000000100000000000000"
+    },
+    {
+      "label": "allowance-only",
+      "seed_hex": "0200000000000000050000000000000001000000000000000900000000000000",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000009000000000000000100000000000000050000000000000002",
+          "1": "0000000000000002000000000000000900000000000000010000000000000005"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000005000000000000000200000000000000090000000000000001"
+        ]
+      },
+      "expected_output_hex": "01000000000000000100000000000000fcfffffffffffffffeffffffffffffff030000000000000006000000000000000a000000000000000b000000000000000700000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "01000000000000000100000000000000fcfffffffffffffffeffffffffffffff030000000000000006000000000000000a000000000000000b000000000000000700000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31508,
+            "result": "Success { reason: Stop, gas_used: 31508, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000003fffffffffffffffefffffffffffffffc0000000000000001",
+              "1": "0000000000000007000000000000000b000000000000000a0000000000000006"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000003fffffffffffffffefffffffffffffffc0000000000000001",
+        "1": "0000000000000007000000000000000b000000000000000a0000000000000006"
+      },
+      "engine_output_hex": "01000000000000000100000000000000fcfffffffffffffffeffffffffffffff030000000000000006000000000000000a000000000000000b000000000000000700000000000000"
+    },
+    {
+      "label": "equal-from-amount",
+      "seed_hex": "0100000000000000020000000000000001000000000000000200000000000000",
+      "workload": "erc20-transfer",
+      "guest": "guests/erc20-transfer.elf",
+      "guest_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000002000000000000000100000000000000020000000000000001",
+          "1": "0000000000000001000000000000000200000000000000010000000000000002"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000002000000000000000100000000000000020000000000000001"
+        ]
+      },
+      "expected_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000030000000000000003000000000000000300000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000030000000000000003000000000000000300000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 26802,
+            "result": "Success { reason: Stop, gas_used: 26802, gas_refunded: 4800, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000003000000000000000300000000000000030000000000000003"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000000000000000000000000000000000000000000000000000000",
+        "1": "0000000000000003000000000000000300000000000000030000000000000003"
+      },
+      "engine_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000030000000000000003000000000000000300000000000000"
+    },
+    {
+      "label": "equal-from-amount",
+      "seed_hex": "0100000000000000020000000000000001000000000000000200000000000000",
+      "workload": "erc20-transfer-from",
+      "guest": "guests/erc20-transfer-from.elf",
+      "guest_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061006257600051604051016060526040516060511061006257600254608052600051608051106100625760005160205103600035556060516020355560005160805103600255005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000002000000000000000100000000000000020000000000000001",
+          "1": "0000000000000001000000000000000200000000000000010000000000000002",
+          "2": "0000000000000001000000000000000200000000000000010000000000000002"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000002000000000000000100000000000000020000000000000001"
+        ]
+      },
+      "expected_output_hex": "0000000000000000010000000000000002000000000000000100000000000000020000000000000002000000000000000100000000000000020000000000000001000000000000000200000000000000010000000000000002000000000000000100000000000000",
+      "scenario": [
+        "allowance"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "0000000000000000010000000000000002000000000000000100000000000000020000000000000002000000000000000100000000000000020000000000000001000000000000000200000000000000010000000000000002000000000000000100000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 27916,
+            "result": "Revert { gas_used: 27916, output: 0x }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000001",
+              "1": "0000000000000001000000000000000200000000000000010000000000000002",
+              "2": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": false
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 0,
+      "storage_hex": {
+        "0": "0000000000000002000000000000000100000000000000020000000000000001",
+        "1": "0000000000000001000000000000000200000000000000010000000000000002",
+        "2": "0000000000000001000000000000000200000000000000010000000000000002"
+      },
+      "engine_output_hex": "0000000000000000010000000000000002000000000000000100000000000000020000000000000002000000000000000100000000000000020000000000000001000000000000000200000000000000010000000000000002000000000000000100000000000000"
+    },
+    {
+      "label": "equal-from-amount",
+      "seed_hex": "0100000000000000020000000000000001000000000000000200000000000000",
+      "workload": "erc20-mixed-block",
+      "guest": "guests/erc20-mixed-block.elf",
+      "guest_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "request": {
+        "code_hex": "60403560005260003554602052602035546040526000516020511061004757600051604051016060526040516060511061004757600051602051036000355560605160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000002000000000000000100000000000000020000000000000001",
+          "1": "0000000000000001000000000000000200000000000000010000000000000002",
+          "2": "0000000000000002000000000000000100000000000000020000000000000001",
+          "3": "0000000000000001000000000000000200000000000000010000000000000002"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000",
+          "000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "expected_output_hex": "ff000000000000000000000000000000020000000000000001000000000000000200000000000000030000000000000001000000000000000200000000000000010000000000000001000000000000000200000000000000010000000000000002000000000000000200000000000000010000000000000002000000000000000100000000000000",
+      "scenario": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "ff000000000000000000000000000000020000000000000001000000000000000200000000000000030000000000000001000000000000000200000000000000010000000000000001000000000000000200000000000000010000000000000002000000000000000200000000000000010000000000000002000000000000000100000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 31566,
+            "result": "Success { reason: Stop, gas_used: 31566, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000000",
+              "1": "0000000000000001000000000000000200000000000000010000000000000003",
+              "2": "0000000000000002000000000000000100000000000000020000000000000001",
+              "3": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000000",
+              "1": "0000000000000001000000000000000200000000000000010000000000000003",
+              "2": "0000000000000002000000000000000100000000000000020000000000000001",
+              "3": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000000",
+              "1": "0000000000000001000000000000000200000000000000010000000000000003",
+              "2": "0000000000000002000000000000000100000000000000020000000000000001",
+              "3": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000000",
+              "1": "0000000000000001000000000000000200000000000000010000000000000003",
+              "2": "0000000000000002000000000000000100000000000000020000000000000001",
+              "3": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000000",
+              "1": "0000000000000001000000000000000200000000000000010000000000000003",
+              "2": "0000000000000002000000000000000100000000000000020000000000000001",
+              "3": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000000",
+              "1": "0000000000000001000000000000000200000000000000010000000000000003",
+              "2": "0000000000000002000000000000000100000000000000020000000000000001",
+              "3": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25966,
+            "result": "Success { reason: Stop, gas_used: 25966, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000000",
+              "1": "0000000000000001000000000000000200000000000000010000000000000003",
+              "2": "0000000000000002000000000000000100000000000000020000000000000001",
+              "3": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": true
+          },
+          {
+            "gas_used": 25954,
+            "result": "Success { reason: Stop, gas_used: 25954, gas_refunded: 0, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000002000000000000000100000000000000020000000000000000",
+              "1": "0000000000000001000000000000000200000000000000010000000000000003",
+              "2": "0000000000000002000000000000000100000000000000020000000000000001",
+              "3": "0000000000000001000000000000000200000000000000010000000000000002"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 255,
+      "storage_hex": {
+        "0": "0000000000000002000000000000000100000000000000020000000000000000",
+        "1": "0000000000000001000000000000000200000000000000010000000000000003",
+        "2": "0000000000000002000000000000000100000000000000020000000000000001",
+        "3": "0000000000000001000000000000000200000000000000010000000000000002"
+      },
+      "engine_output_hex": "ff000000000000000000000000000000020000000000000001000000000000000200000000000000030000000000000001000000000000000200000000000000010000000000000001000000000000000200000000000000010000000000000002000000000000000200000000000000010000000000000002000000000000000100000000000000"
+    },
+    {
+      "label": "equal-from-amount",
+      "seed_hex": "0100000000000000020000000000000001000000000000000200000000000000",
+      "workload": "evm-erc20-transfer",
+      "guest": "guests/evm-erc20-transfer.elf",
+      "guest_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "request": {
+        "code_hex": "60403560003554818110601d5781900360003555602035540160203555005b60006000fd",
+        "storage_hex": {
+          "0": "0000000000000002000000000000000100000000000000020000000000000001",
+          "1": "0000000000000001000000000000000200000000000000010000000000000002"
+        },
+        "calldata_hex": [
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000002000000000000000100000000000000020000000000000001"
+        ]
+      },
+      "expected_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000030000000000000003000000000000000300000000000000",
+      "scenario": [
+        "success"
+      ],
+      "guest_returncode": 0,
+      "guest_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000030000000000000003000000000000000300000000000000",
+      "agree": true,
+      "engine": {
+        "calls": [
+          {
+            "gas_used": 26708,
+            "result": "Success { reason: Stop, gas_used: 26708, gas_refunded: 4800, logs: [], output: Call(0x) }",
+            "return_hex": "",
+            "storage_hex": {
+              "0": "0000000000000000000000000000000000000000000000000000000000000000",
+              "1": "0000000000000003000000000000000300000000000000030000000000000003"
+            },
+            "success": true
+          }
+        ],
+        "engine": "revm",
+        "spec": "CANCUN",
+        "version": "19.7.0"
+      },
+      "success": 1,
+      "storage_hex": {
+        "0": "0000000000000000000000000000000000000000000000000000000000000000",
+        "1": "0000000000000003000000000000000300000000000000030000000000000003"
+      },
+      "engine_output_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000030000000000000003000000000000000300000000000000"
+    }
+  ],
+  "proofs": [],
+  "failures": []
+}

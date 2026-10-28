@@ -1,0 +1,16 @@
+benches/audit-baseline-v2/logs/evm-erc20-transfer.1048576.log
+benches/audit-baseline-v2/logs/evm-erc20-transfer.4096.log
+benches/audit-baseline-v2/logs/evm-erc20-transfer.preprocess.log
+benches/audit-baseline/logs/evm-erc20-transfer.1048576.log
+benches/audit-baseline/logs/evm-erc20-transfer.4096.log
+benches/audit-baseline/logs/evm-erc20-transfer.preprocess.log
+benches/rc10-vm2/logs/evm-erc20-transfer.4096.log
+benches/rc10-vm2/logs/evm-erc20-transfer.preprocess.log
+benches/wide-fuzz-manifest/logs/evm-erc20-transfer.4096.log
+benches/wide-fuzz-manifest/logs/evm-erc20-transfer.preprocess.log
+docs/references/hash-kats.json
+guests/bin/evm-erc20-transfer.elf
+guests/evm-erc20-transfer.elf
+guests/src/evm-erc20-transfer/main.rs
+scripts/references/check_hash_guests.py
+scripts/references/probe_abi_regimes.py

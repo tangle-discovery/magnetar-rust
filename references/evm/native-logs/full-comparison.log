@@ -1,0 +1,15 @@
+EVM_CASE PASS zero-erc20-transfer scenarios=success
+EVM_CASE PASS zero-erc20-transfer-from scenarios=success
+EVM_CASE PASS zero-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS zero-evm-erc20-transfer scenarios=success
+EVM_CASE PASS all-ff-erc20-transfer scenarios=overflow
+EVM_CASE PASS all-ff-erc20-transfer-from scenarios=overflow
+EVM_CASE PASS all-ff-erc20-mixed-block scenarios=overflow,overflow,overflow,overflow,overflow,overflow,overflow,overflow
+EVM_CASE PASS all-ff-evm-erc20-transfer scenarios=success
+EVM_CASE PASS incrementing-erc20-transfer scenarios=success
+EVM_CASE PASS incrementing-erc20-transfer-from scenarios=success
+EVM_CASE PASS incrementing-erc20-mixed-block scenarios=success,success,success,success,success,success,success,success
+EVM_CASE PASS incrementing-evm-erc20-transfer scenarios=success
+EVM_CASE PASS mixed-partial-erc20-transfer scenarios=overflow
+EVM_PROOF PASS mixed-partial-erc20-transfer
+EVM_CASE PASS mixed-partial-erc20-transfer-from scenarios=overflow

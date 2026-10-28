@@ -1,0 +1,13 @@
+[package]
+name = "magnetar-revm-reference"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+revm = { version = "=19.7.0", default-features = false, features = ["std"] }
+serde_json = "=1.0.140"
+# Keep the dependency resolution compatible with the pinned Rust 1.88 toolchain.
+ruint = "=1.16.0"
