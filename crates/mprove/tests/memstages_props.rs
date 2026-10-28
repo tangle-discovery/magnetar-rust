@@ -1159,7 +1159,7 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
     for (name, bytes) in [
         ("regs", &b1),
         ("ram", &b2),
-        ("tape", &b3),
+        ("owt", &b3),
         ("store", &b5),
         ("shout", &b6),
     ] {
@@ -1170,7 +1170,7 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
             let ok = match name {
                 "regs" => twist_mem_from_bytes(&bad).is_ok(),
                 "ram" => twist_mem_from_bytes(&bad).is_ok(),
-                "tape" => twist_tape_from_bytes(&bad).is_ok(),
+                "owt" => mprove::memstages_stages::owt_from_bytes(&bad).is_ok(),
                 "store" => router_store_from_bytes(&bad).is_ok(),
                 _ => shout_from_bytes(&bad).is_ok(),
             };
@@ -1183,8 +1183,8 @@ fn stage_proofs_wire_roundtrip_and_tamper() {
                     "ram" => twist_mem_from_bytes(&bad)
                         .map(|p| twist_mem_to_bytes(&p))
                         .unwrap(),
-                    "tape" => twist_tape_from_bytes(&bad)
-                        .map(|p| twist_tape_to_bytes(&p))
+                    "owt" => mprove::memstages_stages::owt_from_bytes(&bad)
+                        .map(|p| mprove::memstages_stages::owt_to_bytes(&p))
                         .unwrap(),
                     "store" => router_store_from_bytes(&bad)
                         .map(|p| router_store_to_bytes(&p))
