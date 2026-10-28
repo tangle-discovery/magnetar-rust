@@ -933,14 +933,20 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             a + 33,
         );
         // [repr stage 2] the extra sub-word lives past 64 packed bits:
-        // fill λ/H bits explicitly.
+        // fill λ/H bits explicitly (state_in/out AND inc_state's extra bits).
         for i in 0..20u32 {
-            r[cols.st_in_lam(i) as usize] = ((rec.lam >> i) & 1) as u8;
-            r[cols.st_out_lam(i) as usize] = ((rec.lam_out >> i) & 1) as u8;
+            let li = ((rec.lam >> i) & 1) as u8;
+            let lo = ((rec.lam_out >> i) & 1) as u8;
+            r[cols.st_in_lam(i) as usize] = li;
+            r[cols.st_out_lam(i) as usize] = lo;
+            r[cols.st_inc(cols.a_rom + 33 + i) as usize] = li ^ lo;
         }
         for i in 0..64u32 {
-            r[cols.st_in_hold(i) as usize] = ((rec.hold >> i) & 1) as u8;
-            r[cols.st_out_hold(i) as usize] = ((rec.hold_out >> i) & 1) as u8;
+            let hi = ((rec.hold >> i) & 1) as u8;
+            let ho = ((rec.hold_out >> i) & 1) as u8;
+            r[cols.st_in_hold(i) as usize] = hi;
+            r[cols.st_out_hold(i) as usize] = ho;
+            r[cols.st_inc(cols.a_rom + 33 + 20 + i) as usize] = hi ^ ho;
         }
 
         w.pack_row(cycle, &r);

@@ -894,11 +894,11 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
             );
         }
         // OHN_i := [i < n] as a LINEAR FORM (the retired hasbyte pattern):
-        // Σ_{k>i} TAPEOH[k-1].
+        // Σ_{slots ≥ i} TAPEOH[slot] (slot k-1 holds [n = k]).
         let ohn = |i: u32| -> Vec<u32> {
             let mut v: Vec<u32> = Vec::new();
-            for k in (i + 1)..8u32 {
-                v.push(c.a(ab::TAPEOH, k));
+            for slot in i..8u32 {
+                v.push(c.a(ab::TAPEOH, slot));
             }
             v
         };
