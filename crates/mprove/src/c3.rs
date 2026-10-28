@@ -574,8 +574,6 @@ pub fn prove_c3_with_records(
         let mut shown = 0;
         for j in 0..(1usize << log_t) {
             for (name, off, val) in [
-                ("lamw", marith::visa::emit_bits::LAMW, (shadow_wit.seq0[j] as u64) << 3),
-                ("sw", marith::visa::emit_bits::SW, shadow_wit.seq1[j] as u64),
                 ("pw", marith::visa::emit_bits::PW, shadow_wit.pw[j]),
                 ("ow", marith::visa::emit_bits::OW, shadow_wit.ow[j]),
             ] {
@@ -595,10 +593,16 @@ pub fn prove_c3_with_records(
         if shown == 0 {
             eprintln!("SHADOW-DIFF clean");
         }
-        let pwcol: Vec<u8> = (0..8usize).map(|j| ((shadow_wit.pw[j] >> 1) & 1) as u8).collect();
-        eprintln!("WIT-PWBIT1 u0..8 = {pwcol:?}");
-        let lamcol: Vec<u8> = (0..8usize).map(|j| shadow_wit.seq0[j] as u8).collect();
-        eprintln!("WIT-SEQ0 u0..8 = {lamcol:?}");
+        let pwones: Vec<usize> = (0..(1usize << log_t))
+            .filter(|&j| (shadow_wit.pw[j] >> 1) & 1 == 1)
+            .collect();
+        eprintln!("WIT-PWBIT1 ones at j = {pwones:?}");
+        let pwany: Vec<(usize, u64)> = (0..(1usize << log_t))
+            .filter(|&j| shadow_wit.pw[j] != 0)
+            .map(|j| (j, shadow_wit.pw[j]))
+            .take(6)
+            .collect();
+        eprintln!("WIT-PW nonzero rows = {pwany:?}");
     }
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,

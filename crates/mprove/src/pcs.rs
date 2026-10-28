@@ -598,10 +598,10 @@ pub fn prove_pcs(
                     *v == F256::ZERO,
                     comps[*i].iter().filter(|&&b| b & 1 == 1).count()
                 );
-                let colbits: Vec<u8> = (0..8)
-                    .map(|u| comps[*i][(u << 8) + 128] & 1)
+                let colbits: Vec<usize> = (0..(1usize << (pt.len() - 8)))
+                    .filter(|&u| comps[*i][(u << 8) + 128] & 1 == 1)
                     .collect();
-                eprintln!("EMIT-COL128 u0..8 = {colbits:?}");
+                eprintln!("EMIT-COL128 ones at u = {colbits:?}");
             }
             if got != *v {
                 // SCAN-DIAG: which reading of the point matches the claim?
