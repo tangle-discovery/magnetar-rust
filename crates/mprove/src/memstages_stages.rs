@@ -2537,6 +2537,17 @@ pub struct RouterStoreProof {
     pub lb: [K; router::ST_A],
 }
 
+impl RouterStoreProof {
+    pub fn messages(&self) -> Vec<K> {
+        let mut v = self.lb.to_vec();
+        v.extend(sc_msgs(&self.sc.sc));
+        v
+    }
+    pub fn n_messages(&self) -> usize {
+        self.messages().len()
+    }
+}
+
 /// Prove side. The claim (the fresh inc.ram claim Σ w_o b_o) is derived from
 /// the TwistRam messages — not re-absorbed. Order: sum-check · absorb LB_t ·
 /// eq-binding identity checks. Outputs: store_copy X, selector (→Shout),
