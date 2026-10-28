@@ -6,7 +6,7 @@
 # Rows: fibonacci-scale e22 + keccak-f1600-scale e21 at BASE 0740305.
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-BASE_SHA="${STAGE2_BASE:-0740305}"
+BASE_SHA="${STAGE2_BASE:-f9944305}"
 OUTROOT="${RAM9_OUT_ROOT:-/home/drew/.cache/beelink-gate/ram9-rungs}"
 BW="$OUTROOT/base-worktree"
 W="$OUTROOT/base-fg"; mkdir -p "$W"
