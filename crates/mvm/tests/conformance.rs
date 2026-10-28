@@ -2238,7 +2238,9 @@ fn ecall3_same_word_second_emission_reads_placed_bytes() {
     let prog = load(&elf).unwrap();
     let exp = expand(&prog).unwrap();
     let mut emit_recs: Vec<(u64, u64, u32)> = Vec::new();
-    let end = run_micro_trace(&prog, &exp, [0; 32], u64::MAX, &mut |rec, _| {
+    // bounded budget: run_micro_trace pads records up to max_virtual_cycles
+    // (u64::MAX would never return)
+    let end = run_micro_trace(&prog, &exp, [0; 32], 1000, &mut |rec, _| {
         if rec.ecall_kind == 3 {
             emit_recs.push((rec.ram_r, rec.ram_wv, rec.ram_wa));
         }
