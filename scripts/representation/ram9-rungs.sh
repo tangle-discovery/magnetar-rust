@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# ram9-rungs.sh — the kkmem-class breadth rungs for REPRESENTATION
+# STAGE 1 (d=3 -> 9): fib e22 (the ruling's projection row: rc15 peak
+# 13.925 GiB -> [7.5, 9.5] GiB) and keccak-f1600 e21/padded-22 (the
+# honest fork shape: l stays log_t+13 there, so the win is the aux
+# generator tables only). BOTH SIDES paired on the same host: HEAD
+# (this worktree) and BASE 0740305 (rc15, isolated worktree). Proves run
+# DETACHED under setsid (survives gate requests); artifacts OUTSIDE the
+# worktrees. RSS is the headline column; wall disclosed per run.
+# Usage: ram9-rungs.sh launch|poll [wait-s]
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+MODE="${1:?launch|poll}"
+WAIT_S="${2:-9000}"
+BASE_SHA="${RAM9_BASE:-0740305}"
+# PERSISTENT root (gate services run with ephemeral tmpfs /tmp — anything
+# under /tmp dies with the service; the breadth-e22 convention is the
+# shared /home/drew/.cache/beelink-gate tree, which detached runners and
+# later poll requests can both reach).
+OUTROOT="${RAM9_OUT_ROOT:-/home/drew/.cache/beelink-gate/ram9-rungs}"
+BW="$OUTROOT/base-worktree"
+
+echo "=== ram9-rungs $MODE base=$BASE_SHA wait=$WAIT_S out=$OUTROOT at $(date -u +%FT%TZ)"
+mkdir -p "$OUTROOT/head" "$OUTROOT/base"
+
+echo "== build HEAD"
+( cd "$ROOT" && CARGO_TARGET_DIR="$ROOT/target" cargo build --release --offline --locked ) >"$OUTROOT/head-build.log" 2>&1 || { tail -5 "$OUTROOT/head-build.log"; echo "ram9-rungs: HEAD BUILD FAILED"; exit 1; }
+tail -1 "$OUTROOT/head-build.log"
+
+if [ ! -d "$BW/.git" ]; then
+  echo "== base worktree $BASE_SHA + build (isolated target)"
+  # cold/shallow gate checkout: ensure the base object exists first
+  if ! git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+    git -C "$ROOT" fetch origin "$BASE_SHA" >>"$OUTROOT/base-wt.log" 2>&1 \
+      || git -C "$ROOT" fetch --unshallow origin >>"$OUTROOT/base-wt.log" 2>&1 \
+      || true
+  fi
+  git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || { echo "ram9-rungs: base object $BASE_SHA not reachable"; exit 1; }
+  git -C "$ROOT" worktree remove --force "$BW" >/dev/null 2>&1 || true
+  git -C "$ROOT" worktree add --detach "$BW" "$BASE_SHA" >"$OUTROOT/base-wt.log" 2>&1 || { echo "ram9-rungs: base worktree FAILED"; exit 1; }
+  ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" cargo build --release --offline --locked ) >"$OUTROOT/base-build.log" 2>&1 || { tail -5 "$OUTROOT/base-build.log"; echo "ram9-rungs: BASE BUILD FAILED"; exit 1; }
+fi
+tail -1 "$OUTROOT/base-build.log"
+
+case "$MODE" in
+launch)
+  echo "== launch HEAD rungs (fib e22 + keccak e21, detached)"
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-head --out-dir "$OUTROOT/head" \
+      --guests "fibonacci-scale" --points "22" \
+      --detached "22" --timeout-s 9000 --repeats 3 --skip-build )
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-head --out-dir "$OUTROOT/head" \
+      --guests "keccak-f1600-scale" --points "21" \
+      --detached "21" --timeout-s 9000 --repeats 3 --skip-build )
+  echo "== launch BASE rungs (rc15, detached)"
+  ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-base --out-dir "$OUTROOT/base" \
+      --guests "fibonacci-scale" --points "22" \
+      --detached "22" --timeout-s 9000 --repeats 3 --skip-build )
+  ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-base --out-dir "$OUTROOT/base" \
+      --guests "keccak-f1600-scale" --points "21" \
+      --detached "21" --timeout-s 9000 --repeats 3 --skip-build )
+  echo "=== ram9-rungs: launched. Poll later with: ram9-rungs.sh poll $WAIT_S"
+  ;;
+poll)
+  echo "== poll HEAD rungs"
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-head --out-dir "$OUTROOT/head" \
+      --guests "fibonacci-scale" --points "22" \
+      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-head --out-dir "$OUTROOT/head" \
+      --guests "keccak-f1600-scale" --points "21" \
+      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+  echo "== poll BASE rungs"
+  ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-base --out-dir "$OUTROOT/base" \
+      --guests "fibonacci-scale" --points "22" \
+      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+  ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      bash scripts/bench-scale2.sh --tag ram9-base --out-dir "$OUTROOT/base" \
+      --guests "keccak-f1600-scale" --points "21" \
+      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+  echo "== summaries"
+  for side in head base; do
+    echo "-- $side summary.csv:"; cat "$OUTROOT/$side/summary.csv" 2>/dev/null || echo "(none)"
+  done
+  echo "== prove stage/rss marks (tail)"
+  for side in head base; do
+    for f in "$OUTROOT/$side"/logs/*.prove.log; do
+      [ -f "$f" ] || continue
+      echo "-- $side $(basename "$f"):"
+      grep -aE 'PEAK_RSS_BYTES|WALL_MS|^EXIT |Killed|oom|panic|GDBG geom' "$f" | tail -6 || true
+    done
+  done
+  ;;
+*) echo "ram9-rungs: unknown mode $MODE"; exit 2 ;;
+esac
+echo "=== ram9-rungs $MODE done at $(date -u +%FT%TZ)"

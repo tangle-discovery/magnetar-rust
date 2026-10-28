@@ -988,3 +988,72 @@ and are dropped — the summand is unchanged as a polynomial. Instances
   e18 shout pairs 1.095/1.041/1.059 head-faster on the 3 clean pairs,
   e16 neutral 0.85-1.15; predicted band 0.65-0.85x was a MISS,
   reported on the result page).
+
+## RAM RE-SLICE d=3 -> 9 (representation s23, 2026-10-27): rows 4-8 units RISE ~2.6x, F256-ABSORBED — the monotone-DOWN rule is AMENDED for exactly these rows by the root ruling review/repr-stage1-signoff.md; every other affected row is FLAT or DOWN
+
+Dated note per the ledger rule, WITH the ruling's explicit amendment: the
+run's monotone-DOWN discipline was a guard on the 120-bit floor; the root
+ruled (review/repr-stage1-signoff.md, GRANTED with conditions, 2026-10-27)
+that the RAM field rows may rise because the floor is untouched — the
+binding row of the total remains row 15 (RS proximity) at 2^-120.36, and
+the field total after the rise stays deep under it at ~2^-242.7 (F256
+absorbs; the charter is 2^-120 with ~2^133 headroom). NOTHING ELSE moves
+up: rows 1-3 FLAT (w_vars/segs untouched), rows 6/9/10/11 FLAT, rows
+12-16 DOWN at every shape whose l steps down (below), FLAT elsewhere.
+
+The change (M1 of work/prove-rate/representation/03-migration-plan.md):
+memwire.rs RAM_D 3 -> 9 at a = 27 — the paper's own SS4.4 free parameter
+(committed aux d·K^(1/d) bits/cycle; §4.4 l.1038-1051), set to the derived
+near-optimum instead of the legacy wiring constant. The RAM one-hot
+components per sequence go 3x2^9 -> 9x2^3 (base-8 digits; w=3 keeps
+genuine one-hot structure; d=a=27 is excluded by the paper's l.1052).
+Same-language: for every execution the d=9 encoding exists and is unique
+(the address's base-8 digits); the accepting (public, witness) set is
+isomorphic; values on every surviving committed column bit-identical
+(pinned in-tree by ram_reslice_satisfier_roundtrip_p0: chaos-corpus
+round-trip address -> components -> digits == address, one-hot invariant
+everywhere, every component-table bit flip breaks it; plus the full
+message tamper sweep of ram_roundtrip_and_full_tamper at the wired d).
+
+- Rows 4-8 EXACT (a=27, n=20, p=1; in-tree authority
+  ram_reslice_stage_units_pinned, Sum d_r from round_degree on the SAME
+  structure instances the verifier enforces): identities I2 208 -> 490,
+  I3 208 -> 490, I1 x2 416 -> 980, bitbind x2 376 -> 940 (each of
+  I2/I3/I1 = a(d+1) + n(d+2) = 208 -> 490; bitbind = (a+n)(d+1) =
+  188 -> 470); ∆⋆ 6 x 80 -> 18 x 80 = 480 -> 1,440 (4n each,
+  w-independent); nonempty 6 x 49 -> 18 x 43 = 294 -> 774 (w + 2n each
+  at w = 9 -> 3). FAMILY TOTAL 1,982 -> 5,114 units of 2^-256 (+3,132;
+  the 02-M1 page's ~2,164 -> ~5,200 figures are SUPERSEDED by this pin —
+  they priced the four identity SCs at the PRE-RS-0 uniform rounds x
+  max-degree (188 x 5 = 940) instead of Sum d_r, and priced nonempty at
+  a flat 50).
+- FLIP field total: rows 4-13 6,770 -> 9,902 units of 2^-256 = ~2^-242.7
+  at the F256 scale (was ~2^-243.4) — NEGLIGIBLE, dominated by the
+  binding terms exactly as before. The F128 return stays blocked (now
+  ~9,900 units vs the 256-unit bar, M1 trades against F128 per 02 §M6).
+- Rows 12-16 at the shapes whose l steps DOWN (fib-class a_rom=6,
+  log_l2 <= 3: l = log_t+13 -> log_t+12 at EVERY scale e12-e24 —
+  geom.py --diet ram9, the authority instrument, pinned in-tree by
+  ram_reslice_mosaic_closure_pinned): batch rounds l and ring l' = l-8
+  each drop 1; row 14's (mu0, S) recompute from params_for_log_len at
+  n = l-7 one step smaller; row 15 same S/rate unique-decoding bound
+  (N_LVL equal or fewer); row 16 N_ch shrinks with mu0. ALL DOWN.
+  THE HONEST FORK (recorded per the ruling): keccak-class a_rom=6,
+  log_l2=8 sits EXACTLY at the 4,096-bit content budget (7,024 - 2,928
+  = 4,096) — greedy suffix-alignment waste keeps l = log_t+13 (FLAT;
+  pinned), so keccak-class memory wins come from the aux tables only
+  until M2. a_rom=12 steps 14 -> 13; a_rom=15 FLAT (OHF-dominated).
+- Byte effects: proofs MOVE on the twist block (18 ∆⋆ + 18 nonempty
+  + bitbind counts re-shape; l-driven rows move at fib-class shapes) —
+  fresh baseline benches/byteid/baseline-ram9.sha; vk and public
+  byte-IDENTICAL (battery-classified: machine_constraint_hash FLAT —
+  the s1/s2 matrices never reference aux components; the vk's
+  machine_config_hash carries exactly that constraint hash, so the vk
+  does not move at all).
+
+Total at the envelope corner: UNCHANGED in substance — the binding row
+is 15 at 2^-120.36 (the RS proximity row is geometry-locked at S/rate
+unchanged; row 12's l-drop only tightens it), the field rows sit at
+~2^-242.7 three orders past the charter. Condition (1) of the ruling
+holds without intervention: no geometry of this change touches the RS
+proximity row itself.

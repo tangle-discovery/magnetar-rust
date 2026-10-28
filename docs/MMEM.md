@@ -126,8 +126,13 @@ XOR, which the s1 constraints own).
 
 ### 2.2 RAM instance
 Word-addressed, a = a_ram (≤ 24 committed words; layout parameter, d divides a;
-committed aux size d·2^{a/d}·T bits/sequence — d=4 at a=24 gives 256 T-bit
-columns ≈ 32 MB at T = 2^20, packed), p = 1, L = 64. M0 = committed RAM0:
+committed aux size d·2^{a/d}·T bits/sequence), p = 1, L = 64. At the wired
+machine a = 27 the slice depth is DERIVED, not proposed: d = 9
+(memwire.rs RAM_D; [representation stage 1, 2026-10-27, ruling
+review/repr-stage1-signoff.md]) — the optimum of SS4.4's own d·K^{1/d}
+formula among the divisors the paper admits (d | 27; d = 27 excluded by
+§4.4 l.1052 — the ordinary address bits stay virtual): 9·2^3 = 72
+bits/cycle/sequence vs the legacy d = 3's 3·2^9 = 1,536 (21x). M0 = committed RAM0:
 the I1 M̂0 term is a prover-sent value that becomes a `PolyId::Ram0` PCS claim
 against cm_RAM0, evaluated under the **zero-tail identity**
 `M̂0_full(r) = (Π_{i≥w}(1−r_i))·Î(r_low)` (`twist::zero_tail_eval`, tested).
@@ -284,8 +289,9 @@ Total stays ≪ 2^120·|K|^{-1}; exact numbers in SOUNDNESS.md.
    here keeps it aux with no R1CS change. Cheaper alternative: make inc.tape a
    direct placed-word column (drops the placing sum-check). Needs a layout
    decision before SYNC-2 freeze.
-2. d parameters (RAM d=4, tape d=2, ROM d_rom) are proposals; the layout
-   registry freeze (vm lead) should confirm against Mosaic sizes.
+2. d parameters: RAM d is DERIVED at the wired machine — d = 9 at a = 27
+   (§2.2, [representation stage 1]; the SS4.4 formula's near-optimum, no
+   longer a proposal). Tape d = 2 and ROM d_rom remain layout proposals.
 3. ROM column granularity: Shout's value claims need index/selector fields as
    BIT columns (rs1/rs2/rd bits, Qlo/Qhi, width one-hots); packed columns work
    elsewhere. Confirm in the ROM builder contract.

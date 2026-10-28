@@ -973,20 +973,22 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
         }
     }
     out.push((memwire::AUX_INC_REGS, lt + 6));
-    // ram comps: 2 seqs x d chunks of width RAM_A/RAM_D = 9.
+    // ram comps: 2 seqs x RAM_D chunks of width w = RAM_A/RAM_D (= 3 at
+    // the d=9 re-slice — [representation stage 1]).
     for s in 0..2 {
         for i in 0..memwire::RAM_D {
             out.push((
                 memwire::AUX_OH_RAMR + (s * memwire::RAM_D + i) as u32,
-                lt + 9,
+                lt + memwire::RAM_A / memwire::RAM_D,
             ));
         }
     }
     out.push((memwire::AUX_INC_RAM, lt + 6));
-    // tape-scan instance: (p+1)=2 comps of w=a/d=1 bit (codes from
+    // tape-scan instance: (p+1)=2 comps of w=1 bit (codes from
     // aux_code_base(regs=false) = AUX_OH_RAMR.. — lens lt+1 differ from the
-    // RAM comps' lt+9, so the (code, log_len) mapping disambiguates), plus
-    // its own increment table (shared (6+n) geometry — own code).
+    // RAM comps' lt+RAM_A/RAM_D, so the (code, log_len) mapping
+    // disambiguates), plus its own increment table (shared (6+n)
+    // geometry — own code).
     out.push((memwire::AUX_OH_RAMR, lt + 1));
     out.push((memwire::AUX_OH_RAMR + 1, lt + 1));
     out.push((memwire::AUX_INC_SCAN, lt + 6));
