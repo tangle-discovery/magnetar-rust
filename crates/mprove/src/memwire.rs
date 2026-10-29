@@ -2136,6 +2136,9 @@ pub fn twist_stage_prove(
             proof.bitbind_b.1.len(),
             claims.len()
         );
+        for c in &claims {
+            eprintln!("TWPC P {} {} {}", c.code, c.point.len(), c.value);
+        }
     }
     aux.extend(comp_reg);
     aux.push((inc_code, inc_table));
@@ -2497,6 +2500,9 @@ pub fn twist_stage_verify(
             proof.bitbind_b.1.len(),
             claims.len()
         );
+        for c in &claims {
+            eprintln!("TWPC V {} {} {}", c.code, c.point.len(), c.value);
+        }
     }
     Ok(claims)
 }
