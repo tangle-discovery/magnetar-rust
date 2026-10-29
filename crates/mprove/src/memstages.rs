@@ -685,6 +685,33 @@ pub fn sc_prove(
                                     put_u64(&mut f, *p as u64);
                                 }
                             }
+                            msumcheck::CFactor::Comp1H { pc, lt, off, pos } => {
+                                // dump as the DERIVED support (tag 5): the
+                                // replay reads values, and the derived
+                                // support is value-identical to Comp1H.
+                                f.write_all(&[5u8]).unwrap();
+                                let t = 1usize << lt;
+                                let w = pos.len() - lt;
+                                let mut sup: Vec<(u64, F256)> = (0..t)
+                                    .map(|u| {
+                                        let mut m = 0usize;
+                                        for j in 0..w {
+                                            m |= ((pc[u + ((off + j) << lt)] & 1) as usize) << j;
+                                        }
+                                        ((u + (m << lt)) as u64, F256::ONE)
+                                    })
+                                    .collect();
+                                sup.sort_unstable_by_key(|(i, _)| *i);
+                                put_u64(&mut f, sup.len() as u64);
+                                for (i, w) in sup.iter() {
+                                    put_u64(&mut f, *i);
+                                    put_f256(&mut f, *w);
+                                }
+                                put_u64(&mut f, pos.len() as u64);
+                                for p in pos.iter() {
+                                    put_u64(&mut f, *p as u64);
+                                }
+                            }
                             msumcheck::CFactor::Const { v } => {
                                 f.write_all(&[4u8]).unwrap();
                                 put_f256(&mut f, *v);
