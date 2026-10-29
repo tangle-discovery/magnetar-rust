@@ -940,9 +940,13 @@ fn sparse_i1_batch(
             par_map_k(t, |j| eqv(ch, (wa[j] >> (i * w)) & ((1 << w) - 1)))
         })
         .collect();
-    let mut gfs: Vec<Vec<K>> = (0..arms)
-        .map(|k| g_arms[k].iter().map(|&x| mul(x, ceq[k])).collect())
-        .collect();
+    // The arms' G tables stay RAW here: their per-arm eq constant rides
+    // the round-invariant weight wts[k] = α_k·ceq_k (folding ceq into gfs
+    // too would square it — the parked-WIP bug the c3 battery caught:
+    // round a (the first j-round) failed telescoping by ceq_k·(ceq_k+1)).
+    // The terminal G claims are the RAW table values, matching the
+    // verifier's final product identity (eq folds on the verifier side).
+    let mut gfs: Vec<Vec<K>> = (0..arms).map(|k| g_arms[k].clone()).collect();
     // per-round α·ceq weights (the arms' shared-product coefficients).
     let wts: Vec<K> = (0..arms).map(|k| mul(alphas[k], ceq[k])).collect();
     let mut incwf = incw.to_vec();
