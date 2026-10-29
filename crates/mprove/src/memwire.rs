@@ -2014,7 +2014,6 @@ pub fn twist_stage_prove(
                 value: val,
             });
         };
-    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPCK after-i2 n={}", claims.len()); }
     for (s, x) in proof.i2.iter().enumerate() {
         for i in 0..d {
             let chunk = &x.rho[i * w..(i + 1) * w];
@@ -2027,19 +2026,11 @@ pub fn twist_stage_prove(
             );
         }
     }
-    {
-        let x = &proof.i3;
-        for i in 0..d {
-            let chunk = &x.rho[i * w..(i + 1) * w];
-            push_comp_claim(
-                comp_reg[p * d + i].0,
-                chunk,
-                &x.rho[a..],
-                x.claim(i).unwrap(),
-                &mut claims,
-            );
-        }
-    }
+    // [RS-2 fix] the parked WIP pushed the I3 comp claims TWICE (the
+    // standalone block below, then the i3+i1b chain) — one d-claims
+    // family per family of phantom duplicates at the mosaic batch (the
+    // c3 battery caught it as claims 532 vs 521). The chain alone
+    // matches the verifier's emission.
     for x in std::iter::once(&proof.i3).chain(std::iter::once(&proof.i1b)) {
         for i in 0..d {
             let chunk = &x.rho[i * w..(i + 1) * w];
@@ -2052,7 +2043,6 @@ pub fn twist_stage_prove(
             );
         }
     }
-    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPCK after-i3i1b n={}", claims.len()); }
     for (si, (sc, arms)) in proof.onehot_b.iter().enumerate() {
         for (ci, arm) in arms.iter().enumerate() {
             let code = comp_reg[si * d + ci].0;
@@ -2078,7 +2068,6 @@ pub fn twist_stage_prove(
             });
         }
     }
-    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPCK after-oh n={}", claims.len()); }
     for (si, ne) in proof.nonempty_b.iter().enumerate() {
         for ci in 0..d {
             let code = comp_reg[si * d + ci].0;
@@ -2089,7 +2078,6 @@ pub fn twist_stage_prove(
             });
         }
     }
-    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPCK after-ne n={}", claims.len()); }
     {
         let (sc, _) = &proof.bitbind_b;
         for si in 0..=p {
@@ -2132,19 +2120,6 @@ pub fn twist_stage_prove(
             "TWPDBG prove draws={d} (a={},d={},n={},p={},regs={})",
             params.a, params.d, params.n, params.p, params.regs
         );
-        eprintln!(
-            "TWPSEC prove i2={} i3=1 i1b=1 oh_b={:?} ne_b={:?} bb_arms={} claims={}",
-            proof.i2.len(),
-            proof.onehot_b.iter().map(|(_, a)| a.len()).collect::<Vec<_>>(),
-            proof.nonempty_b.iter().map(|n| n.sc.claims.len()).collect::<Vec<_>>(),
-            proof.bitbind_b.1.len(),
-            claims.len()
-        );
-        for c in &claims {
-            eprintln!("TWPC P {} {} {} {:?}", c.code, c.point.len(), c.value, c.point);
-        }
-        eprintln!("TWPRHO i3={:?} i1b={:?}", &proof.i3.rho[..4], &proof.i1b.rho[..4]);
-        eprintln!("TWPRHO i3.claims={:?} i1b.claims={:?}", proof.i3.sc.claims.iter().map(|c| (c.id, c.value)).take(3).collect::<Vec<_>>(), proof.i1b.sc.claims.iter().map(|c| (c.id, c.value)).take(3).collect::<Vec<_>>());
     }
     aux.extend(comp_reg);
     aux.push((inc_code, inc_table));
@@ -2498,17 +2473,6 @@ pub fn twist_stage_verify(
             "TWPDBG verify draws={d} (a={},d={},n={},p={},regs={})",
             params.a, params.d, params.n, params.p, params.regs
         );
-        eprintln!(
-            "TWPSEC verify i2={} i3=1 i1b=1 oh_b={:?} ne_b_claims={:?} bb_arms={} claims={}",
-            proof.i2.len(),
-            proof.onehot_b.iter().map(|(_, a)| a.len()).collect::<Vec<_>>(),
-            proof.nonempty_b.iter().map(|n| n.sc.claims.len()).collect::<Vec<_>>(),
-            proof.bitbind_b.1.len(),
-            claims.len()
-        );
-        for c in &claims {
-            eprintln!("TWPC V {} {} {} {:?}", c.code, c.point.len(), c.value, c.point);
-        }
     }
     Ok(claims)
 }
