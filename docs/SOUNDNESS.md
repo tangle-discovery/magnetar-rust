@@ -1205,14 +1205,18 @@ codes 160+i: OHF_i(u, m_i) = 1[m_i = chunk i of pc(u)], log_len =
 log_t + w_i, chunks as equal as possible (a_rom=13 -> [5,4,4]; pure
 function of a_rom on BOTH sides — no vk field carries it).
 
-- THE ALGEBRA: the mle of the full one-hot EQUALS the product of the
-  comp mles (multilinear per chunk, agreeing at every vertex — pinned
-  by ohf_reslice_product_identity_pinned), so H2/H4 keep EXACTLY their
-  old summands with the virtual OHF inlined as the comp product; H1
-  SPLITS per comp (each chunk's exactly-one checked DIRECTLY — STRONGER
-  than the unsliced product-level H1). The binding argument: per-comp
-  exactly-one makes the concat position m*(u) well-defined per u; H2
-  forces MF(m*(u)) = PF(u) = value(pc(u)); MF is injective on
+- THE ALGEBRA: the comp product agrees with the full one-hot at EVERY
+  (u, m) vertex — every cube-vertex sum (all the H124 sum-checks
+  consume) is unchanged — and per fixed u row the comp mles' product
+  EQUALS the full row delta as polynomials in the m vars (each factor
+  linear in its own disjoint chunk vars; pinned in both forms by
+  ohf_reslice_product_identity_pinned); the product is degree d_f in
+  the u vars, hence the u-round degree d_f+2 = 5. H2/H4 keep EXACTLY
+  their old summands with the virtual OHF inlined as the comp product;
+  H1 SPLITS per comp (each chunk's exactly-one checked DIRECTLY —
+  STRONGER than the unsliced product-level H1). The binding argument:
+  per-comp exactly-one makes the concat position m*(u) well-defined
+  per u; H2 forces MF(m*(u)) = PF(u) = value(pc(u)); MF is injective on
   [0, 2^a_rom) (integer embedding), so m*(u) = pc(u) FORCED and H4
   binds the fetch row to the ROM row at pc(u) exactly as before.
 - SOUNDNESS: H124 Sum d_r at the pinned envelope (lt=20, a_rom=15)

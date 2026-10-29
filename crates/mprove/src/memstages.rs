@@ -1164,10 +1164,14 @@ pub fn build_ohf_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u64> {
 /// [repr stage 3 / OHF fetch re-slice] The d_f COMPONENT supports: per
 /// chunk i, one entry per u at own index u + (chunk_i(pc(u)) << lt) over
 /// the (u: lt, m_i: w_i) table — log_len = lt + w_i. Same sparse-source
-/// economics as [`build_ohf_support`] (t nonzeros, no 2^w_i factor), and
-/// the product of the component tables IS the dense one-hot (the mle
-/// product identity the re-slice rides — pinned by
-/// ohf_reslice_product_identity_pinned).
+/// economics as [`build_ohf_support`] (t nonzeros, no 2^w_i factor).
+/// The identity the re-slice rides (pinned by
+/// ohf_reslice_product_identity_pinned): the comp product agrees with
+/// the full one-hot at EVERY (u, m) vertex — every cube-vertex SUM (all
+/// the H124 sum-checks consume) is unchanged — and per fixed u row the
+/// comp mles' product EQUALS the full row delta in the m vars; the
+/// product is degree d_f in the u vars, which is the u-round degree
+/// d_f+2 of the reshaped schedule.
 pub fn build_ohf_comp_supports(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<Vec<u64>> {
     let t = 1usize << log_t as usize;
     ohf_chunks(a_rom)
@@ -1302,11 +1306,11 @@ pub fn prove_shout(
     // comp i the t nonzero support entries over the (u, m_i) sub-cube,
     // one Arc per comp shared by its H1_i/H2/H4 occurrences — the dense
     // tables are never built. The engine folds factors over position
-    // SUBSETS (no-op when the round var is not in the factor's pos), and
-    // the mle of the full one-hot EQUALS the product of the comp mles
+    // SUBSETS (no-op when the round var is not in the factor's pos), the
+    // comp product agrees with the full one-hot at every (u, m) vertex
     // (pinned by ohf_reslice_product_identity_pinned), so H2/H4 keep
-    // EXACTLY their old summands with the virtual OHF inlined as the comp
-    // product.
+    // EXACTLY their old vertex sums with the virtual OHF inlined as the
+    // comp product (degree d_f in u — the u-round degree 5).
     let chunks = ohf_chunks(st.la as u32);
     let ohf8: Vec<msumcheck::CFactor> = chunks
         .iter()
@@ -2171,13 +2175,15 @@ mod shout_tests {
         assert_eq!(sums.iter().sum::<usize>(), 292);
     }
 
-    /// [repr stage 3 OHF fetch re-slice] the product identity the design
-    /// rides: the mle of the full UNSLICED one-hot over (u, m) EQUALS the
-    /// product of the comp mles over (u, m_i) at EVERY point — each comp
-    /// is multilinear in its own chunk's vars, the product is multilinear
-    /// in all a_rom vars, and both sides agree at every vertex (1 iff
-    /// every chunk matches). Random pc bits, random eval points, several
-    /// a_rom/chunkings including the [5,4,4] unequal split.
+    /// [repr stage 3 OHF fetch re-slice] the identity the design rides,
+    /// in its exact form: the comp product agrees with the full UNSLICED
+    /// one-hot at EVERY (u, m) vertex (so every cube-vertex SUM — all the
+    /// H124 sum-checks consume — is unchanged), and, per fixed u row,
+    /// the comp mles' product EQUALS the full row delta as polynomials
+    /// in the m vars (each factor linear in its own disjoint chunk vars).
+    /// The product is degree d_f in the u vars (NOT multilinear there) —
+    /// exactly the u-round degree d_f+2 the schedule pin asserts. Random
+    /// pc bits, random m points, several a_rom chunkings incl. [5,4,4].
     #[test]
     fn ohf_reslice_product_identity_pinned() {
         fn splitmix(s: &mut u64) -> u64 {
@@ -2198,8 +2204,31 @@ mod shout_tests {
             let chunks = ohf_chunks(a_rom);
             let dense = build_ohf(&pc_bits, a_rom, lt);
             let supts = build_ohf_comp_supports(&pc_bits, a_rom, lt);
-            // random point over the (u, m) cube
-            let pt: Vec<F256> = (0..lt as usize + a)
+            // (a) VERTEX agreement over the whole (u, m) cube: the value
+            // the sum-checks sum is unchanged bit-for-bit.
+            for u in 0..t {
+                let pc: usize = (0..a)
+                    .map(|i| (pc_bits[u + (i << lt as usize)] as usize) << i)
+                    .sum();
+                for m in 0..(1usize << a) {
+                    let d = dense[u + (m << lt as usize)] & 1;
+                    let mut prod = 1u8;
+                    for (ci, &(off, w)) in chunks.iter().enumerate() {
+                        let cm = (m >> off) & ((1usize << w) - 1);
+                        let want = u + (cm << lt as usize);
+                        let hit = supts[ci].binary_search(&(want as u64)).is_ok();
+                        prod &= hit as u8;
+                    }
+                    assert_eq!(
+                        prod, d,
+                        "vertex disagreement at u={u} m={m} (lt={lt} a={a_rom})"
+                    );
+                }
+            }
+            // (b) per-u-ROW m-identity as polynomials: for a random m
+            // point, the product of the comp rows' mles equals the full
+            // row delta's mle (eq(pc(u), r_m) = Π eq(chunk_i, r_chunk_i)).
+            let r_m: Vec<F256> = (0..a)
                 .map(|_| {
                     let lo = rnd();
                     let hi = rnd();
@@ -2209,26 +2238,27 @@ mod shout_tests {
                     }
                 })
                 .collect();
-            // dense mle at pt — LSB-first: table index u + (m << lt), so
-            // the point order IS [u coords, m coords]
-            let dense_mle = {
-                let tab: Vec<K> = dense.iter().map(|&b| K(b as u128)).collect();
-                mle_eval256(&tab, &pt)
-            };
-            let mut acc = F256::ONE;
-            for (ci, &(off, w)) in chunks.iter().enumerate() {
-                let mut tab = vec![K::ZERO; 1usize << (lt as usize + w)];
-                for &i in &supts[ci] {
-                    tab[i as usize] = K::ONE;
+            for u in 0..t {
+                let pc: usize = (0..a)
+                    .map(|i| (pc_bits[u + (i << lt as usize)] as usize) << i)
+                    .sum();
+                // full row: 1 at pc(u) over the m cube (LSB-first)
+                let mut row = vec![K::ZERO; 1usize << a];
+                row[pc] = K::ONE;
+                let full = mle_eval256(&row, &r_m);
+                let mut acc = F256::ONE;
+                for (ci, &(off, w)) in chunks.iter().enumerate() {
+                    let cm = (pc >> off) & ((1usize << w) - 1);
+                    let mut crow = vec![K::ZERO; 1usize << w];
+                    crow[cm] = K::ONE;
+                    let rp: Vec<F256> = r_m[off..off + w].to_vec();
+                    acc = acc.mul(mle_eval256(&crow, &rp));
                 }
-                let mut p: Vec<F256> = pt[..lt as usize].to_vec();
-                p.extend(pt[lt as usize + off..lt as usize + off + w].to_vec());
-                acc = acc.mul(mle_eval256(&tab, &p));
+                assert_eq!(
+                    acc, full,
+                    "row m-identity broke at u={u} (lt={lt} a={a_rom})"
+                );
             }
-            assert_eq!(
-                acc, dense_mle,
-                "product identity broke at lt={lt} a={a_rom}"
-            );
         }
     }
 
