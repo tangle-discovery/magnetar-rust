@@ -2050,6 +2050,20 @@ pub fn prove_compact_hinted(
                         break;
                     }
                 }
+                let split_dbg = std::env::var("MAGNETAR_SPLIT_DEBUG").is_ok();
+                if split_dbg {
+                    // cross-check every split value against the plain
+                    // gather/eval path at the same entry
+                    for k in 0..d {
+                        let (a2, b2) = (views[k].eval(e0), views[k].eval(e1));
+                        if a2 != u[k] || b2 != v[k] {
+                            eprintln!(
+                                "SPLITDBG pi-mismatch r={r} k={k} sidx={sidx:x} fb={fb:x} e0={e0:x} e1={e1:x} split=({:?},{:?}) eval=({a2:?},{b2:?})",
+                                u[k], v[k]
+                            );
+                        }
+                    }
+                }
                 if !dead {
                     accum_product(ch, &tt, &u, &v, d);
                 }
