@@ -139,7 +139,7 @@ grep -q 'all_comp_bits=3497.0/row' "$LOGS/geom.log" || fail "G7 geom content 349
 grep -c 'l=30 (log_t+12)' "$LOGS/geom.log" >/dev/null || fail "G7 geom sweep missing"
 grep -q 'all_comp_bits=3541.0/row' "$LOGS/geom.log" || fail "G7 geom a_rom=12 content 3541"
 grep -q 'all_comp_bits=3557.0/row' "$LOGS/geom.log" || fail "G7 geom a_rom=13 content 3557"
-if grep -q 'l=3[1-9] ' "$LOGS/geom.log"; then fail "G7 geom: an a_rom>=11 shape still above log_t+12"; fi
+if grep -q 'log_t+1[3-9]' "$LOGS/geom.log"; then fail "G7 geom: a shape still above log_t+12"; fi
 W=/tmp/stage3-rung; rm -rf "$W"; mkdir -p "$W"
 cp "$V/seed.bin" "$W/seed.bin"
 env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_THREADS=6 MAGNETAR_MOSAIC_DEBUG=1 \
