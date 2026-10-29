@@ -3830,31 +3830,18 @@ mod shape_tests {
                 }
                 h4.push(CFactor::tab(fy.clone(), (lt..cube).collect()));
                 products.push(h4);
-                // full-ohf driver hints on the comp arms (new path only)
-                let mut drivers = vec![None; products.len()];
-                if new && d >= 2 {
-                    let mut full: Vec<(u64, F256)> = (0..t)
-                        .map(|u| {
-                            let mut m = 0usize;
-                            for i in 0..a {
-                                m |= ((pc[u + (i << lt)] & 1) as usize) << i;
-                            }
-                            ((u + (m << lt)) as u64, F256::ONE)
-                        })
-                        .collect();
-                    full.sort_unstable_by_key(|(i, _)| *i);
-                    let hint =
-                        CFactor::sparse8s(Arc::new(full), (0..cube).collect());
-                    let n = products.len();
-                    for pi in [n - 2, n - 1] {
-                        drivers[pi] = Some(hint.clone());
-                    }
-                }
-                (products, drivers)
+                // [repr stage-3 followups] NO driver hints: a non-member
+                // full-ohf hint is NOT sound mid-phase (the folded full
+                // weight XOR-cancels on merged pc preimages while the
+                // individual comps survive — the hint support drops live
+                // points; found by this pin). The landed fix is Comp1H
+                // evaluation + the exact zero-skip, member drivers only.
+                (products, Vec::new())
             };
             for threads in [1usize, 4] {
                 let (p_new, d_new) = mk_products(true);
                 let (p_old, _) = mk_products(false);
+                assert!(d_new.is_empty());
                 let mut ts1 = TsR(0x5EED_0001 + lt as u64);
                 let mut ts2 = TsR(0x5EED_0001 + lt as u64);
                 let (r1, f1) =

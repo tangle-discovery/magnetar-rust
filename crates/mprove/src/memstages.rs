@@ -1204,27 +1204,6 @@ pub fn build_ohf_comp_supports(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<Ve
         .collect()
 }
 
-/// [repr stage-3 followups] the FULL one-hot support {(u, pc(u))} built
-/// pc-direct (t ascending entries over the (u, m) cube): the union of the
-/// comp supports and exactly the nonzero set of every H124 product that
-/// carries the comp product — the driver hint the comp arms hand the
-/// engine so their walk enumerates t entries with free = 0 (the pre-slice
-/// walk class) instead of one comp's support × 2^{la-w} free m-vars.
-pub fn build_ohf_full_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<(u64, F256)> {
-    let t = 1usize << log_t as usize;
-    let mut sup: Vec<(u64, F256)> = (0..t)
-        .map(|u| {
-            let mut m = 0usize;
-            for i in 0..(a_rom as usize) {
-                m |= (pc_bits[u + (i << log_t as usize)] as usize) << i;
-            }
-            ((u + (m << log_t as usize)) as u64, F256::ONE)
-        })
-        .collect();
-    sup.sort_unstable_by_key(|(i, _)| *i);
-    sup
-}
-
 /// The shout stage proof: H1..H6 sumchecks + the ROM-opening claims are
 /// collected as stage claims; the ROMC claims return separately for the
 /// dedicated cm_ROM opening.
@@ -1448,35 +1427,25 @@ pub fn prove_shout(
         // ROM row at the hot concat position.
         products.push(eq_prod(eqt.clone(), vec![fy_rep], &ohf_k));
         products.push(eq_prod(eqt, vec![ry_rep], &ohf_k));
-        // [repr stage-3 followups] pc-direct DRIVER HINTS for the three
-        // comp-product arms (H2 arm 1, H4 arms 1-2): the full one-hot
-        // support {(u, pc(u))} CONTAINS each arm's nonzero set (the comp
-        // product is nonzero only at m = pc(u)), so the engine enumerates
-        // t entries × free = 0 — the pre-slice walk class — instead of
-        // one comp's support × 2^{la-w} free m-vars with per-visit
-        // folded-support lookups. Prover-side only (a hint never
-        // contributes a value, a degree or a transcript byte): rounds and
-        // finals are IDENTICAL to the unhinted walk, pinned by
-        // ohf_compeval_identity_pinned.
-        let nprods = products.len();
-        let mut drivers = vec![None; nprods];
-        if chunks.len() >= 2 {
-            let full = build_ohf_full_support(pc_bits, st.la as u32, lt as u32);
-            let hint = msumcheck::CFactor::sparse8s(
-                std::sync::Arc::new(full),
-                (0..cube).collect(),
-            );
-            for pi in [nprods - 4, nprods - 2, nprods - 1] {
-                drivers[pi] = Some(hint.clone());
-            }
-        }
+        // [repr stage-3 followups] the comp arms (H2 arm 1, H4 arms 1-2)
+        // keep their MEMBER comp driver (exact containment through every
+        // fold state: the product is zero wherever the member comp is,
+        // boolean OR folded — a NON-member full-ohf hint would NOT be
+        // sound mid-phase: the folded full weight XOR-cancels on merged
+        // pc preimages while the individual comps survive, so the hint
+        // support drops live points; the landed fix is the pc-direct
+        // Comp1H evaluation + the scatter index (O(1) probes replace the
+        // per-visit binary searches) and the engine's exact char-2
+        // zero-skip, which deletes the H1 arms' zero-buying free sweeps
+        // (their summands are independent of the other chunks' vars —
+        // each free setting doubles every term). No driver hints.
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
             products,
             public_tabs: Vec::new(),
-            drivers,
+            drivers: Vec::new(),
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
