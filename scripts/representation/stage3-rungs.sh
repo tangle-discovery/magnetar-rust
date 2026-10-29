@@ -21,13 +21,15 @@ BASE_SHA="${STAGE3_BASE:-09536444}"
 # shared /home/drew/.cache/beelink-gate tree, which detached runners and
 # later poll requests can both reach).
 OUTROOT="${STAGE3_OUT_ROOT:-/home/drew/.cache/beelink-gate/stage3-rungs}"
+RUNG_TIMEOUT="${STAGE3_RUNG_TIMEOUT:-9000}"
 BW="$OUTROOT/base-worktree"
 
 echo "=== stage3-rungs $MODE base=$BASE_SHA wait=$WAIT_S out=$OUTROOT at $(date -u +%FT%TZ)"
 mkdir -p "$OUTROOT/head" "$OUTROOT/base"
 
-echo "== build HEAD"
-( cd "$ROOT" && CARGO_TARGET_DIR="$ROOT/target" cargo build --release --offline --locked ) >"$OUTROOT/head-build.log" 2>&1 || { tail -5 "$OUTROOT/head-build.log"; echo "stage3-rungs: HEAD BUILD FAILED"; exit 1; }
+echo "== build HEAD into the PRIVATE target (the runners exec from here — the shared checkout churns under later gate requests)"
+HT="$OUTROOT/head-target"
+( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$HT" cargo build --release --offline --locked ) >"$OUTROOT/head-build.log" 2>&1 || { tail -5 "$OUTROOT/head-build.log"; echo "stage3-rungs: HEAD BUILD FAILED"; exit 1; }
 tail -1 "$OUTROOT/head-build.log"
 
 if [ ! -d "$BW/.git" ]; then
@@ -48,14 +50,14 @@ tail -1 "$OUTROOT/base-build.log"
 case "$MODE" in
 launch)
   echo "== launch HEAD rungs (fib e22 + keccak e21, detached)"
-  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$HT" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag stage3-head --out-dir "$OUTROOT/head" \
       --guests "fibonacci-scale" --points "22" \
-      --detached "22" --timeout-s 9000 --repeats 3 --skip-build )
-  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      --detached "22" --timeout-s "$RUNG_TIMEOUT" --repeats 3 --skip-build )
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$HT" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag stage3-head --out-dir "$OUTROOT/head" \
       --guests "keccak-f1600-scale" --points "21" \
-      --detached "21" --timeout-s 9000 --repeats 3 --skip-build )
+      --detached "21" --timeout-s "$RUNG_TIMEOUT" --repeats 3 --skip-build )
   echo "== launch BASE rungs (rc15, detached)"
   ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag stage3-base --out-dir "$OUTROOT/base" \
@@ -69,23 +71,23 @@ launch)
   ;;
 poll)
   echo "== poll HEAD rungs"
-  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$HT" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag stage3-head --out-dir "$OUTROOT/head" \
       --guests "fibonacci-scale" --points "22" \
-      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
-  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
+      --poll --wait-s "$WAIT_S" --timeout-s "$RUNG_TIMEOUT" --repeats 3 --skip-build )
+  ( cd "$ROOT" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$HT" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag stage3-head --out-dir "$OUTROOT/head" \
       --guests "keccak-f1600-scale" --points "21" \
-      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+      --poll --wait-s "$WAIT_S" --timeout-s "$RUNG_TIMEOUT" --repeats 3 --skip-build )
   echo "== poll BASE rungs"
   ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag stage3-base --out-dir "$OUTROOT/base" \
       --guests "fibonacci-scale" --points "22" \
-      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+      --poll --wait-s "$WAIT_S" --timeout-s "$RUNG_TIMEOUT" --repeats 3 --skip-build )
   ( cd "$BW" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$BW/target" MAGNETAR_RSS=1 MAGNETAR_TIMING=1 \
       bash scripts/bench-scale2.sh --tag stage3-base --out-dir "$OUTROOT/base" \
       --guests "keccak-f1600-scale" --points "21" \
-      --poll --wait-s "$WAIT_S" --repeats 3 --skip-build )
+      --poll --wait-s "$WAIT_S" --timeout-s "$RUNG_TIMEOUT" --repeats 3 --skip-build )
   echo "== summaries"
   for side in head base; do
     echo "-- $side summary.csv:"; cat "$OUTROOT/$side/summary.csv" 2>/dev/null || echo "(none)"
