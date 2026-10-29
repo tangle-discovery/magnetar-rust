@@ -3996,6 +3996,39 @@ mod owt_tests {
     }
 
     #[test]
+    fn inst_units(inst: &SumcheckInstance) -> usize {
+        (0..inst.num_vars).map(|v| round_degree(inst, v)).sum()
+    }
+
+    /// [repr stage-3 followups] The BATCHED shadow family's units (the
+    /// dated SOUNDNESS note's authority, verifier-derived): per sequence
+    /// ONE ∆⋆ batch (4n) + ONE nonempty batch (w+2n), ONE bitbind batch
+    /// for the family ((a+n)(d+1)), the telescope (7n) — at n=20:
+    /// 160 + 86 + 266 + 140 = 652 (was 2,148 unbatched: 960+516+532+140).
+    #[test]
+    fn shadow_family_units_pinned() {
+        let n = 20usize;
+        let rho: Vec<K> = (0..n).map(|i| sample_point(i + 3)).collect();
+        let alphas: Vec<K> = (0..SH_D).map(|i| sample_point(i + 7)).collect();
+        let big_cs: Vec<K> = vec![0; SH_D];
+        let mut u = 0usize;
+        for _ in 0..2 {
+            u += inst_units(&onehot_batch_inst_v(n, &alphas, &big_cs, &rho));
+        }
+        for _ in 0..2 {
+            u += inst_units(&nonempty_batch_inst_v(SH_W, n, &alphas, &rho));
+        }
+        let bb_arms: Vec<(&[K], K)> = vec![(&rho[..], 0), (&rho[..], 0)];
+        let bb_alph: Vec<K> = (0..2).map(|i| sample_point(i + 9)).collect();
+        u += inst_units(&crate::memwire::bitbind_batch_inst_v_pub(
+            SH_A, SH_D, n, &bb_arms, &bb_alph,
+        ));
+        let rk: Vec<K> = (0..OUTW_LOG).map(|i| sample_point(i + 11)).collect();
+        let tel = tel_instance(n, 0, &sh_slice_points(&rk), None);
+        u += inst_units(&tel);
+        assert_eq!(u, 652, "batched shadow family units (dated-note authority)");
+    }
+
     fn shadow_roundtrip_and_tamper() {
         let n = 6usize;
         // emissions: 8 bytes at λ=0; 3 bytes at λ=8; a CROSSING 8-byte
