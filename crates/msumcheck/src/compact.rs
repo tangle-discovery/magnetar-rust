@@ -2065,14 +2065,37 @@ pub fn prove_compact_hinted(
                 }
                 let split_dbg = std::env::var("MAGNETAR_SPLIT_DEBUG").is_ok();
                 if split_dbg {
-                    // cross-check every split value against the plain
-                    // gather/eval path at the same entry
                     for k in 0..d {
                         let (a2, b2) = (views[k].eval(e0), views[k].eval(e1));
                         if a2 != u[k] || b2 != v[k] {
+                            let (own0, own1) = match &sw.pre[k] {
+                                SweepPart::Own { sf, fbtab, rr, .. } => {
+                                    let base = sw.sp[k]
+                                        | fbtab.as_ref().map_or(0, |t| t[fb]);
+                                    let _ = sf;
+                                    (
+                                        base,
+                                        match rr {
+                                            Some(j) => base | (1usize << j),
+                                            None => base,
+                                        },
+                                    )
+                                }
+                                _ => (usize::MAX, usize::MAX),
+                            };
+                            let (g0, g1) = match &views[k].f {
+                                EF::Dense { pos, .. }
+                                | EF::Byte { pos, .. }
+                                | EF::Sparse { pos, .. }
+                                | EF::Comp1H { pos, .. } => (
+                                    views[k].gather(pos, e0),
+                                    views[k].gather(pos, e1),
+                                ),
+                                _ => (usize::MAX, usize::MAX),
+                            };
                             eprintln!(
-                                "SPLITDBG pi-mismatch r={r} k={k} sidx={sidx:x} fb={fb:x} e0={e0:x} e1={e1:x} split=({:?},{:?}) eval=({a2:?},{b2:?})",
-                                u[k], v[k]
+                                "SPLITDBG r={r} k={k} sidx={sidx:x} fb={fb:x} e0={e0:x} own0={own0:x} own1={own1:x} g0={g0:x} g1={g1:x} sp={:x} split=({:?},{:?}) eval=({a2:?},{b2:?})",
+                                sw.sp[k], u[k], v[k]
                             );
                         }
                     }
