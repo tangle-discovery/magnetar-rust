@@ -68,14 +68,17 @@ env MAGNETAR_THREADS=$THREADS "$HB/magnetar-preprocess" --program "$ELF" --vk "$
 env MAGNETAR_THREADS=$THREADS "$BB/magnetar-preprocess" --program "$ELF" --vk "$W/base/vk.bin" >"$W/pp-base.log" 2>&1 \
   || { echo "STAGE3-AB FAIL base preprocess"; tail -5 "$W/pp-base.log"; exit 1; }
 ls -la "$W/head/vk.bin" "$W/base/vk.bin"
-# [rc19] the vk moves in machine_constraint_hash ONLY (s1 rows changed)
+# [stage 3] the vk is BYTE-IDENTICAL (the re-slice moves neither a_rom
+# nor the mats; ohf_chunks is derived from vk.log_rows_rom on both sides)
 python3 -c "
 vb=open('$W/base/vk.bin','rb').read(); vh=open('$W/head/vk.bin','rb').read()
-assert len(vb)==155 and len(vh)==155, 'vk length'
-assert vb[:123]==vh[:123], 'vk moved OUTSIDE machine_constraint_hash'
-assert vb[123:]!=vh[123:], 'machine_constraint_hash did not move (s1 rows changed)'
+assert len(vb)==155 and len(vh)==155, f'vk length {len(vb)}/{len(vh)}'
+if vb!=vh:
+    diffs=[i for i in range(155) if vb[i]!=vh[i]]
+    print(f'VK MOVED at bytes {diffs[:8]}... ({len(diffs)} differ)')
+    raise SystemExit(1)
 " || { echo "STAGE3-AB FAIL: vk scope"; exit 1; }
-echo "VK scope OK: first 123 B identical, machine_constraint_hash moved"
+echo "VK scope OK: byte-identical (155 B)"
 
 echo "== interleaved A/B x$ITERS at e$K (A=base rc20, B=stage3 HEAD)"
 for i in $(seq 1 "$ITERS"); do
