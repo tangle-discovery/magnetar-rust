@@ -2137,7 +2137,7 @@ pub fn twist_stage_prove(
             claims.len()
         );
         for c in &claims {
-            eprintln!("TWPC P {} {} {}", c.code, c.point.len(), c.value);
+            eprintln!("TWPC P {} {} {} {:?}", c.code, c.point.len(), c.value, &c.point[..c.point.len().min(3)]);
         }
     }
     aux.extend(comp_reg);
@@ -2501,7 +2501,7 @@ pub fn twist_stage_verify(
             claims.len()
         );
         for c in &claims {
-            eprintln!("TWPC V {} {} {}", c.code, c.point.len(), c.value);
+            eprintln!("TWPC V {} {} {} {:?}", c.code, c.point.len(), c.value, &c.point[..c.point.len().min(3)]);
         }
     }
     Ok(claims)
