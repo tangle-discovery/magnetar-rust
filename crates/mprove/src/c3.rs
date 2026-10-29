@@ -807,6 +807,10 @@ pub fn prove_c3_with_records(
     // [w3-ohf + repr stage 3] sparse per-component supports: the dense
     // t×2^{a_rom} table is never materialized (sum-checks consume the
     // supports; the mosaic G blocks are scattered from the same lists).
+    // [repr stage-3 followups] the pc table is Arc-shared into the
+    // pc-direct comp factors (CFactor::Comp1H) — no copy, no extra
+    // materialization.
+    let pc_bits = std::sync::Arc::new(pc_bits);
     let ohf_sups = build_ohf_comp_supports(&pc_bits, sys.a_rom, sys.log_t);
     let rom_bits = rom_bit_table(&rom);
     let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(

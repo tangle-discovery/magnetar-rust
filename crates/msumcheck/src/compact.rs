@@ -111,6 +111,22 @@ pub enum CFactor {
         sup: Arc<Vec<(u64, F256)>>,
         pos: Vec<usize>,
     },
+    /// [repr stage-3 followups] pc-direct one-hot component: the implied
+    /// table over `pos` (own bits 0..lt-1 = the row/index vars, low; own
+    /// bits lt.. = the chunk's m vars, high) is delta(m, chunk_i(pc(u)))
+    /// — bit j of chunk_i(pc(u)) is `pc[u + ((off + j) << lt)] & 1`.
+    /// Values are IDENTICAL to [`CFactor::sparse8`] of the materialized
+    /// support (one nonzero per row); the walk evaluates the UNBOUND
+    /// table straight from `pc` (O(w) bit compares per entry — no
+    /// support lookups), and once an own var binds the derived folded
+    /// support is authoritative (exact multilinear folds, exactly the
+    /// [`CFactor::Sparse8`] semantics).
+    Comp1H {
+        pc: Arc<Vec<u8>>,
+        lt: usize,
+        off: usize,
+        pos: Vec<usize>,
+    },
     /// scalar · Π_k (1 + pt[k] + bit_{pos[k]}), coordinates absorbed into
     /// `scalar` as they bind.
     Eq {
@@ -190,6 +206,16 @@ impl CFactor {
     /// [`CFactor::sparse8`] produces exactly that).
     pub fn sparse8s(sup: Arc<Vec<(u64, F256)>>, pos: Vec<usize>) -> CFactor {
         CFactor::Sparse8 { sup, pos }
+    }
+
+    /// A pc-direct one-hot component ([repr stage-3 followups]): the
+    /// table delta(m, chunk_i(pc(u))) at own index `u | m << lt`, own
+    /// bit k = cube variable `pos[k]` (bits 0..lt-1 the u vars, bits
+    /// lt.. the chunk's m vars). `pc` is the byte table the shout stage
+    /// already holds (bit i of row u at `pc[u + (i << lt)]`).
+    pub fn comp1h(pc: Arc<Vec<u8>>, lt: usize, off: usize, pos: Vec<usize>) -> CFactor {
+        assert_eq!(pos.len() > lt, true, "comp1h needs at least one m var");
+        CFactor::Comp1H { pc, lt, off, pos }
     }
 
     /// eq(pt, ·) over the given ascending cube positions.
@@ -354,6 +380,22 @@ enum EF {
         sup: Arc<Vec<(u64, F256)>>,
         pos: Vec<usize>,
     },
+    /// [repr stage-3 followups] engine state of [`CFactor::Comp1H`]: the
+    /// support derived once from `pc` (identical to the Sparse8 support
+    /// of the same table) folds exactly as `EF::Sparse`; the UNBOUND
+    /// (virgin) table evaluates straight from `pc`, and once folded the
+    /// per-round scatter index answers membership/weight lookups in O(1)
+    /// probes instead of binary searches over a cache-hostile 40 B-stride
+    /// array.
+    Comp1H {
+        pc: Arc<Vec<u8>>,
+        lt: usize,
+        off: usize,
+        pos: Vec<usize>,
+        sup: Arc<Vec<(u64, F256)>>,
+        virgin: bool,
+        idx: Option<Box<ScatterIdx>>,
+    },
     Eq {
         pt: Vec<K>,
         pos: Vec<usize>,
@@ -392,6 +434,21 @@ fn tab8_mat_cap() -> usize {
 
 thread_local! {
     static TAB8_CAP_OVERRIDE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+thread_local! {
+    /// [repr stage-3 followups] zero-skip test hook: `false` restores the
+    /// always-walk engine (the identity pin compares both paths).
+    static ZERO_SKIP: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
+}
+
+/// Test hook: disable/restore the exact zero-skip walk rule.
+pub fn set_zero_skip(on: bool) {
+    ZERO_SKIP.with(|c| c.set(on));
+}
+
+fn zero_skip_enabled() -> bool {
+    ZERO_SKIP.with(|c| c.get())
 }
 
 /// Test hook: force the lazy-bind materialization cap (entries; `0`
@@ -500,6 +557,31 @@ impl From<CFactor> for EF {
                 }
             }
             CFactor::Sparse8 { sup, pos } => EF::Sparse { sup, pos },
+            CFactor::Comp1H { pc, lt, off, pos } => {
+                // derive the support from pc ONCE (identical to the
+                // Sparse8 support the caller used to materialize: one
+                // nonzero per row, ascending by index).
+                let t = 1usize << lt;
+                let w = pos.len() - lt;
+                let mut sup: Vec<(u64, F256)> = Vec::with_capacity(t);
+                for u in 0..t {
+                    let mut m = 0usize;
+                    for j in 0..w {
+                        m |= ((pc[u + ((off + j) << lt)] & 1) as usize) << j;
+                    }
+                    sup.push(((u + (m << lt)) as u64, F256::ONE));
+                }
+                sup.sort_unstable_by_key(|(i, _)| *i);
+                EF::Comp1H {
+                    pc,
+                    lt,
+                    off,
+                    pos,
+                    sup: Arc::new(sup),
+                    virgin: true,
+                    idx: None,
+                }
+            }
             CFactor::Eq { pt, pos, scalar } => EF::Eq { pt, pos, scalar },
             CFactor::Bits {
                 pos,
@@ -715,11 +797,55 @@ fn fold_support(sup: &[(u64, F256)], p: usize, c: F256) -> Vec<(u64, F256)> {
     out
 }
 
+/// [repr stage-3 followups] open-addressing scatter index over a folded
+/// support (distinct keys, so inserts never collide-merge): O(1) expected
+/// membership+weight probes replacing the O(log n) binary search over the
+/// 40 B-stride array (every binary-search step a likely cache miss at the
+/// sliced shapes' ~2^21-entry supports). u64::MAX is the empty sentinel
+/// (real keys are own-indices < 2^pos.len()).
+struct ScatterIdx {
+    keys: Vec<u64>,
+    vals: Vec<F256>,
+    mask: usize,
+}
+
+impl ScatterIdx {
+    fn build(sup: &[(u64, F256)]) -> ScatterIdx {
+        let cap = (sup.len().next_power_of_two() * 2).max(8);
+        let mut keys = vec![u64::MAX; cap];
+        let mut vals = vec![F256::ZERO; cap];
+        let mask = cap - 1;
+        for &(k, v) in sup {
+            let mut h = (k as usize).wrapping_mul(0x9E37_79B9_7F4A_7C15) & mask;
+            while keys[h] != u64::MAX && keys[h] != k {
+                h = (h + 1) & mask;
+            }
+            keys[h] = k;
+            vals[h] = v;
+        }
+        ScatterIdx { keys, vals, mask }
+    }
+
+    #[inline]
+    fn get(&self, k: u64) -> F256 {
+        let mut h = (k as usize).wrapping_mul(0x9E37_79B9_7F4A_7C15) & self.mask;
+        loop {
+            let kk = self.keys[h];
+            if kk == k {
+                return self.vals[h];
+            }
+            if kk == u64::MAX {
+                return F256::ZERO;
+            }
+            h = (h + 1) & self.mask;
+        }
+    }
+}
+
 /// In-place dense fold over own-index bit `p` with challenge `c`,
 /// collecting the folded support when `track` is set (support tracking
 /// self-disables past the cap).
-fn fold_dense_inplace(
-    src: &mut Vec<F256>,
+fn fold_dense_inplace(    src: &mut Vec<F256>,
     p: usize,
     c: F256,
     track: bool,
@@ -754,6 +880,7 @@ impl EF {
             EF::Dense { pos, .. } => pos,
             EF::Byte { pos, .. } => pos,
             EF::Sparse { pos, .. } => pos,
+            EF::Comp1H { pos, .. } => pos,
             EF::Eq { pos, .. } => pos,
             EF::Bits { pos, .. } => pos,
             EF::Const { .. } => &[],
@@ -775,6 +902,21 @@ impl EF {
                 }
             }
             _ => {}
+        }
+    }
+
+    /// [repr stage-3 followups] build this round's scatter index for a
+    /// folded Comp1H factor (call once per round, before the walk threads
+    /// spawn; small supports keep the binary search — the index only pays
+    /// where the support is walk-hot).
+    fn prepare_eval_index(&mut self) {
+        if let EF::Comp1H {
+            virgin, sup, idx, ..
+        } = self
+        {
+            if !*virgin && idx.is_none() && sup.len() >= 4096 {
+                *idx = Some(Box::new(ScatterIdx::build(sup)));
+            }
         }
     }
 
@@ -901,6 +1043,20 @@ impl EF {
                     *sup = Arc::new(fold_support(sup, p, c));
                 }
             }
+            EF::Comp1H {
+                pos,
+                sup,
+                virgin,
+                idx,
+                ..
+            } => {
+                if let Some(p) = pos.iter().position(|&x| x == r) {
+                    pos.remove(p);
+                    *sup = Arc::new(fold_support(sup, p, c));
+                    *virgin = false;
+                    *idx = None; // the index maps the PRE-fold support
+                }
+            }
             EF::Eq { pt, pos, scalar } => {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     // folded factor pair: bit 0 -> (1+pt), bit 1 -> pt
@@ -959,6 +1115,11 @@ impl EF {
                 .filter(|(i, _)| *i == 0)
                 .map(|(_, w)| *w)
                 .unwrap_or(F256::ZERO),
+            EF::Comp1H { sup, .. } => sup
+                .first()
+                .filter(|(i, _)| *i == 0)
+                .map(|(_, w)| *w)
+                .unwrap_or(F256::ZERO),
             EF::Eq { scalar, .. } => *scalar,
             EF::Bits { offset, .. } => *offset,
             EF::Const { v } => *v,
@@ -997,6 +1158,7 @@ impl<'a> FactorView<'a> {
             EF::Dense { pos, .. } | EF::Byte { pos, .. } | EF::Sparse { pos, .. } => {
                 contiguous_run(pos)
             }
+            EF::Comp1H { pos, .. } => contiguous_run(pos),
             _ => None,
         };
         FactorView { f, r, run, eq }
@@ -1040,6 +1202,41 @@ impl<'a> FactorView<'a> {
                 match sup.binary_search_by_key(&idx, |(i, _)| *i) {
                     Ok(k) => sup[k].1,
                     Err(_) => F256::ZERO,
+                }
+            }
+            EF::Comp1H {
+                pc,
+                lt,
+                off,
+                pos,
+                sup,
+                virgin,
+                idx,
+            } => {
+                let own = self.gather(pos, e) as u64;
+                if *virgin {
+                    // [repr stage-3 followups] pc-direct evaluation: every
+                    // own var is still boolean here, so the table value at
+                    // the entry is delta(m, chunk_i(pc(u))) — O(w) bit
+                    // compares against the pc bytes, no support touched.
+                    let t = 1u64 << lt;
+                    let u = (own & (t - 1)) as usize;
+                    let m = own >> lt;
+                    let w = pos.len() - lt;
+                    for j in 0..w {
+                        let want = ((m >> j) & 1) as u8;
+                        if (pc[u + ((off + j) << lt)] & 1) != want {
+                            return F256::ZERO;
+                        }
+                    }
+                    F256::ONE
+                } else if let Some(ix) = idx {
+                    ix.get(own)
+                } else {
+                    match sup.binary_search_by_key(&own, |(i, _)| *i) {
+                        Ok(k) => sup[k].1,
+                        Err(_) => F256::ZERO,
+                    }
                 }
             }
             EF::Eq { .. } => self.eq.as_mut().unwrap().eval(e),
@@ -1262,6 +1459,17 @@ pub fn prove_compact_hinted(
                 }
                 pos
             }
+            CFactor::Comp1H { pc, lt, off, pos } => {
+                // pc covers t rows × (off + w) bit columns
+                let w = match pos.len().checked_sub(*lt) {
+                    Some(w) if w > 0 => w,
+                    _ => return Err(SumcheckError::BadShape),
+                };
+                if pc.len() < (1usize << lt) * (off + w) {
+                    return Err(SumcheckError::BadShape);
+                }
+                pos
+            }
             CFactor::Eq { pos, pt, .. } => {
                 if pt.len() != pos.len() {
                     return Err(SumcheckError::BadShape);
@@ -1301,6 +1509,12 @@ pub fn prove_compact_hinted(
             CFactor::Tab8p { src, pos } => Some((Arc::as_ptr(src) as usize, src.bits, pos.clone())),
             CFactor::Sparse8 { sup, pos } => {
                 Some((Arc::as_ptr(sup) as usize, sup.len(), pos.clone()))
+            }
+            CFactor::Comp1H { pc, off, pos, .. } => {
+                // same pc bytes + same chunk at the same positions = the
+                // same table: the comp cloned into several H124 arms
+                // folds once.
+                Some((Arc::as_ptr(pc) as usize, usize::MAX - off, pos.clone()))
             }
             _ => None,
         };
@@ -1346,6 +1560,39 @@ pub fn prove_compact_hinted(
                     .map(|f| pool_add(&mut pool, &mut keys, f.clone()))
             })
             .collect()
+    };
+    // [repr stage-3 followups] EXACT zero-skip: if some cube var v > r is
+    // covered by NO member factor of a product, the product's summand is
+    // independent of v, and the round-r message sums over BOTH settings
+    // of every unbound var — each term an even number of times — so the
+    // product's contribution to round r is identically 0 (char 2) and
+    // the walk may skip it. Rounds, degrees, folds and finals are
+    // untouched (skipped products contributed zeros before); the final
+    // round (no vars > r) never skips, so the finals check stands.
+    // Test/debug hook: `set_zero_skip(false)` restores the always-walk
+    // behavior (the pin compares both).
+    let zero_skip_on = zero_skip_enabled();
+    let dead_suffix: Vec<Vec<bool>> = if zero_skip_on {
+        prods
+            .iter()
+            .map(|p| {
+                let mut covered = vec![false; num_vars];
+                for &fi in p {
+                    for &v in pool[fi].pos() {
+                        covered[v] = true;
+                    }
+                }
+                let mut out = vec![false; num_vars];
+                let mut any = false;
+                for r in (0..num_vars).rev() {
+                    out[r] = any; // an uncovered var > r exists
+                    any = any || !covered[r];
+                }
+                out
+            })
+            .collect()
+    } else {
+        vec![vec![false; num_vars]; prods.len()]
     };
     // [RS-0 per-round degrees] The univariate degree of the summand at
     // round r is d_r = max over products of #{factors whose pos covers
@@ -1404,6 +1651,7 @@ pub fn prove_compact_hinted(
         // dense tables are cheap to reject)
         for ef in pool.iter_mut() {
             ef.prepare_support(nthreads.max(1));
+            ef.prepare_eval_index();
         }
         // ---- driver selection: cheapest (support × free-vars) sparse factor ----
         // plans[pi] = Some(driver pool idx) → enumerate support × free;
@@ -1413,6 +1661,12 @@ pub fn prove_compact_hinted(
         // of the dense cube.
         let mut plans: Vec<Option<usize>> = Vec::with_capacity(prods.len());
         for (pi, p) in prods.iter().enumerate() {
+            if dead_suffix[pi][r] {
+                // [repr stage-3 followups] contribution identically 0
+                // this round — no plan, no walk (dense_idx skips it too).
+                plans.push(None);
+                continue;
+            }
             let mut best: Option<(u64, usize)> = None; // (cost, pool idx)
             let hint = hints.get(pi).copied().flatten();
             for &fi in p.iter().chain(hint.iter()) {
@@ -1421,6 +1675,7 @@ pub fn prove_compact_hinted(
                         s.len() as u64
                     }
                     EF::Sparse { sup: s, .. } => s.len() as u64,
+                    EF::Comp1H { sup: s, .. } => s.len() as u64,
                     _ => continue,
                 };
                 let pos_len = pool[fi].pos().len() as u64;
@@ -1456,6 +1711,7 @@ pub fn prove_compact_hinted(
                     Arc::new(s.clone())
                 }
                 EF::Sparse { sup: s, .. } => Arc::clone(s),
+                EF::Comp1H { sup: s, .. } => Arc::clone(s),
                 _ => unreachable!("driver selected without support"),
             };
             // Own-bit k of the driver's index sits at remaining-space
@@ -1582,10 +1838,12 @@ pub fn prove_compact_hinted(
             }
         }
         // ---- dense products: fixed-boundary chunked partials, XOR-reduced ----
+        // ([repr stage-3 followups] a dead-suffix product skips this too:
+        // its dense terms are the same identically-zero sums.)
         let dense_idx: Vec<usize> = plans
             .iter()
             .enumerate()
-            .filter(|(_, p)| p.is_none())
+            .filter(|(pi, p)| p.is_none() && !dead_suffix[*pi][r])
             .map(|(i, _)| i)
             .collect();
         let mut partials = vec![F256::ZERO; (dr + 1) * nthreads];
@@ -2893,6 +3151,25 @@ mod shape_tests {
                         Err(_) => F256::ZERO,
                     }
                 }
+                CFactor::Comp1H { pc, lt, off, pos } => {
+                    let idx = gather_ref(pos, e);
+                    let t = 1usize << lt;
+                    let u = idx & (t - 1);
+                    let m = idx >> lt;
+                    let w = pos.len() - lt;
+                    let mut hit = true;
+                    for j in 0..w {
+                        if ((pc[u + ((off + j) << lt)] & 1) as usize) != ((m >> j) & 1) {
+                            hit = false;
+                            break;
+                        }
+                    }
+                    if hit {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
+                }
                 CFactor::Eq { pt, pos, scalar } => {
                     let mut a = *scalar;
                     for (k, &p) in pos.iter().enumerate() {
@@ -3435,6 +3712,189 @@ mod shape_tests {
                             x.lo.0 as u64, (x.lo.0>>64) as u64, y.lo.0 as u64, (y.lo.0>>64) as u64);
                     }
                 }
+            }
+        }
+    }
+
+    /// [repr stage-3 followups] The pc-direct comp evaluation, the
+    /// full-support driver hints and the exact zero-skip are
+    /// VALUE-NEUTRAL: on random pc tables and H124-shaped products, the
+    /// walk (Comp1H factors + full-ohf hints + skip active) emits
+    /// value-identical rounds and finals to (a) the same spec built with
+    /// the materialized Sparse8 supports, no hints, zero-skip disabled
+    /// (the rc21 path), and (b) the materialized reference engine on the
+    /// expanded tables (ground truth).
+    #[test]
+    fn comp1h_walk_identity_pinned() {
+        use std::sync::Arc;
+        struct TsR(u64);
+        impl ChallengeSource for TsR {
+            fn challenge_field(&mut self, _d: u32) -> K {
+                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                K(self.0 as u128)
+            }
+            fn challenge_field256(&mut self, _d: u32) -> F256 {
+                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                F256 {
+                    lo: K(self.0 as u128),
+                    hi: K(self.0.rotate_left(32) as u128),
+                }
+            }
+        }
+        let shapes: Vec<(usize, usize, Vec<(usize, usize)>)> = vec![
+            (3usize, 10usize, vec![(0usize, 4usize), (4, 3), (7, 3)]),
+            (4, 12, vec![(0, 4), (4, 4), (8, 4)]),
+            (3, 6, vec![(0, 6)]), // degenerate d_f = 1 (the fib-class shape)
+        ];
+        for (lt, a, chunks) in shapes {
+            let t = 1usize << lt;
+            let cube = lt + a;
+            let mut s = 0xC0FFEEu64 + 7 * (lt as u64) + a as u64;
+            let mut rnd = || {
+                s = s.wrapping_add(0x9E3779B97F4A7C15);
+                s
+            };
+            let mut pcb = vec![0u8; t * a];
+            for b in pcb.iter_mut() {
+                *b = (rnd() & 1) as u8;
+            }
+            let pc = Arc::new(pcb);
+            let pos_of = |i: usize| -> Vec<usize> {
+                let (off, w) = chunks[i];
+                (0..lt).chain(lt + off..lt + off + w).collect()
+            };
+            // the comp supports, exactly build_ohf_comp_supports' shape
+            let sups: Vec<Arc<Vec<(u64, F256)>>> = chunks
+                .iter()
+                .map(|&(off, w)| {
+                    let mut v: Vec<(u64, F256)> = (0..t)
+                        .map(|u| {
+                            let mut m = 0usize;
+                            for j in 0..w {
+                                m |= ((pc[u + ((off + j) << lt)] & 1) as usize) << j;
+                            }
+                            ((u + (m << lt)) as u64, F256::ONE)
+                        })
+                        .collect();
+                    v.sort_unstable_by_key(|(i, _)| *i);
+                    Arc::new(v)
+                })
+                .collect();
+            let d = chunks.len();
+            let eqpt: Vec<K> = (0..cube).map(|_| rand_k(&mut s)).collect();
+            let eq_u: Vec<K> = (0..lt).map(|_| rand_k(&mut s)).collect();
+            let fy: Vec<K> = (0..(1usize << a)).map(|_| rand_k(&mut s)).collect();
+            let mk_products = |new: bool| -> (Vec<Vec<CFactor>>, Vec<Option<CFactor>>) {
+                let comp = |i: usize| -> CFactor {
+                    if new {
+                        CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i))
+                    } else {
+                        CFactor::sparse8s(Arc::clone(&sups[i]), pos_of(i))
+                    }
+                };
+                let mut products = Vec::new();
+                // H1 arms per comp (the dm arm is a skip-class product:
+                // other chunks' vars uncovered)
+                for i in 0..d {
+                    products.push(vec![
+                        CFactor::eq(eq_u.clone(), (0..lt).collect()),
+                        comp(i),
+                        comp(i),
+                    ]);
+                    let (off, w) = chunks[i];
+                    let mut dm = vec![K::ZERO; 1usize << w];
+                    dm[0] = K::ONE;
+                    products.push(vec![
+                        CFactor::eq(eq_u.clone(), (0..lt).collect()),
+                        CFactor::tab(dm, (lt + off..lt + off + w).collect()),
+                        CFactor::cst(K::ONE),
+                    ]);
+                }
+                // H2 comp arm: eq_all · comp^d · Bits(m)
+                let mut h2 = vec![CFactor::eq(eqpt.clone(), (0..cube).collect())];
+                for i in 0..d {
+                    h2.push(comp(i));
+                }
+                h2.push(CFactor::bits((lt..cube).collect()));
+                products.push(h2);
+                // H4 comp arms: eq_all · comp^d · tab(m)
+                let mut h4 = vec![CFactor::eq(eqpt.clone(), (0..cube).collect())];
+                for i in 0..d {
+                    h4.push(comp(i));
+                }
+                h4.push(CFactor::tab(fy.clone(), (lt..cube).collect()));
+                products.push(h4);
+                // full-ohf driver hints on the comp arms (new path only)
+                let mut drivers = vec![None; products.len()];
+                if new && d >= 2 {
+                    let mut full: Vec<(u64, F256)> = (0..t)
+                        .map(|u| {
+                            let mut m = 0usize;
+                            for i in 0..a {
+                                m |= ((pc[u + (i << lt)] & 1) as usize) << i;
+                            }
+                            ((u + (m << lt)) as u64, F256::ONE)
+                        })
+                        .collect();
+                    full.sort_unstable_by_key(|(i, _)| *i);
+                    let hint =
+                        CFactor::sparse8s(Arc::new(full), (0..cube).collect());
+                    let n = products.len();
+                    for pi in [n - 2, n - 1] {
+                        drivers[pi] = Some(hint.clone());
+                    }
+                }
+                (products, drivers)
+            };
+            for threads in [1usize, 4] {
+                let (p_new, d_new) = mk_products(true);
+                let (p_old, _) = mk_products(false);
+                let mut ts1 = TsR(0x5EED_0001 + lt as u64);
+                let mut ts2 = TsR(0x5EED_0001 + lt as u64);
+                let (r1, f1) =
+                    prove_compact_hinted(p_new, &d_new, cube, &mut ts1, 0xB2, threads).unwrap();
+                set_zero_skip(false);
+                let (r2, f2) =
+                    prove_compact_hinted(p_old, &[], cube, &mut ts2, 0xB2, threads).unwrap();
+                set_zero_skip(true);
+                assert!(
+                    rounds_value_equal(&r1, &r2),
+                    "comp1h/hint/skip rounds differ (lt={lt} a={a} threads={threads})"
+                );
+                assert_eq!(f1, f2, "comp1h finals differ (lt={lt} a={a})");
+                // ground truth: materialized reference over the expanded
+                // old-path tables
+                let (p_ref, _) = mk_products(false);
+                let mat: Vec<Vec<Vec<K>>> = p_ref
+                    .iter()
+                    .map(|p| p.iter().map(|f| expand_cf(f, cube)).collect())
+                    .collect();
+                let mut b = crate::SumcheckBuilder::try_new(mat).unwrap();
+                let mut ts3 = TsR(0x5EED_0001 + lt as u64);
+                let mut ref_rounds: Vec<Vec<F256>> = Vec::with_capacity(cube);
+                for _ in 0..cube {
+                    ref_rounds.push(b.round_polynomial());
+                    b.bind(ts3.challenge_field256(0xB2));
+                }
+                let ref_finals: Vec<Vec<F256>> = b.finish();
+                assert!(
+                    rounds_value_equal(&r1, &ref_rounds),
+                    "comp1h rounds differ from materialized ground truth (lt={lt} a={a})"
+                );
+                let fq: Vec<Vec<K>> = f1
+                    .iter()
+                    .map(|p| p.iter().map(|v| K(v.lo.0)).collect())
+                    .collect();
+                let fo: Vec<Vec<K>> = ref_finals
+                    .iter()
+                    .map(|p| p.iter().map(|v| K(v.lo.0)).collect())
+                    .collect();
+                let fq_lo: Vec<Vec<K>> = f2
+                    .iter()
+                    .map(|p| p.iter().map(|v| K(v.lo.0)).collect())
+                    .collect();
+                assert_eq!(fq, fo, "finals vs ground truth (lt={lt} a={a})");
+                assert_eq!(fq, fq_lo, "finals new vs old (lt={lt} a={a})");
             }
         }
     }

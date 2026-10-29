@@ -128,6 +128,7 @@ fn main() {
         let width = mvm::rom::RomRow::width_bits(sys.a_rom) as u32;
         let st = mprove::memstages::ShoutStage::new(sys.log_t, sys.a_rom, width);
         let mut ts3 = mhash::transcript::Transcript::new("stage-bench");
+        let pcb = std::sync::Arc::new(pcb);
         let (_shout_proof, _sc, _rc) = mprove::memstages::prove_shout(
             &st,
             &fb,

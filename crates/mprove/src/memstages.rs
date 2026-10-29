@@ -1204,6 +1204,27 @@ pub fn build_ohf_comp_supports(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<Ve
         .collect()
 }
 
+/// [repr stage-3 followups] the FULL one-hot support {(u, pc(u))} built
+/// pc-direct (t ascending entries over the (u, m) cube): the union of the
+/// comp supports and exactly the nonzero set of every H124 product that
+/// carries the comp product — the driver hint the comp arms hand the
+/// engine so their walk enumerates t entries with free = 0 (the pre-slice
+/// walk class) instead of one comp's support × 2^{la-w} free m-vars.
+pub fn build_ohf_full_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<(u64, F256)> {
+    let t = 1usize << log_t as usize;
+    let mut sup: Vec<(u64, F256)> = (0..t)
+        .map(|u| {
+            let mut m = 0usize;
+            for i in 0..(a_rom as usize) {
+                m |= (pc_bits[u + (i << log_t as usize)] as usize) << i;
+            }
+            ((u + (m << log_t as usize)) as u64, F256::ONE)
+        })
+        .collect();
+    sup.sort_unstable_by_key(|(i, _)| *i);
+    sup
+}
+
 /// The shout stage proof: H1..H6 sumchecks + the ROM-opening claims are
 /// collected as stage claims; the ROMC claims return separately for the
 /// dedicated cm_ROM opening.
@@ -1257,7 +1278,7 @@ impl ShoutStage {
 pub fn prove_shout(
     st: &ShoutStage,
     fetch_bits: &[u8],
-    pc_bits: &[u8],
+    pc_bits: &std::sync::Arc<Vec<u8>>,
     ohf_sups: &[Vec<u64>],
     rom_bits: &[u8],
     fetch_code: u32, // SegId::Fetch mosaic component code
@@ -1318,22 +1339,24 @@ pub fn prove_shout(
     // OHF as d_f shared SPARSE sources ([w3-ohf] + [repr stage 3]): per
     // comp i the t nonzero support entries over the (u, m_i) sub-cube,
     // one Arc per comp shared by its H1_i/H2/H4 occurrences — the dense
-    // tables are never built. The engine folds factors over position
-    // SUBSETS (no-op when the round var is not in the factor's pos), the
-    // comp product agrees with the full one-hot at every (u, m) vertex
-    // (pinned by ohf_reslice_product_identity_pinned), so H2/H4 keep
-    // EXACTLY their old vertex sums with the virtual OHF inlined as the
-    // comp product (degree d_f in u — the u-round degree 5).
+    // tables are never built. [repr stage-3 followups] the factors are
+    // now PC-DIRECT (CFactor::Comp1H): the engine derives the identical
+    // support for folding but evaluates the UNBOUND table from pc_bits
+    // (O(w_i) per entry) and probes a per-round scatter index once folded
+    // — no folded-support binary searches in the H124 walk. The engine
+    // folds factors over position SUBSETS (no-op when the round var is
+    // not in the factor's pos), the comp product agrees with the full
+    // one-hot at every (u, m) vertex (pinned by
+    // ohf_reslice_product_identity_pinned), so H2/H4 keep EXACTLY their
+    // old vertex sums with the virtual OHF inlined as the comp product
+    // (degree d_f in u — the u-round degree 5).
     let chunks = ohf_chunks(st.la as u32);
     let ohf8: Vec<msumcheck::CFactor> = chunks
         .iter()
         .enumerate()
         .map(|(i, &(off, w))| {
             let pos: Vec<usize> = (0..lt).chain(lt + off..lt + off + w).collect();
-            msumcheck::CFactor::sparse8s(
-                std::sync::Arc::new(ohf_sups[i].iter().map(|&x| (x, F256::ONE)).collect()),
-                pos,
-            )
+            msumcheck::CFactor::comp1h(std::sync::Arc::clone(pc_bits), lt, off, pos)
         })
         .collect();
 
@@ -1425,13 +1448,35 @@ pub fn prove_shout(
         // ROM row at the hot concat position.
         products.push(eq_prod(eqt.clone(), vec![fy_rep], &ohf_k));
         products.push(eq_prod(eqt, vec![ry_rep], &ohf_k));
+        // [repr stage-3 followups] pc-direct DRIVER HINTS for the three
+        // comp-product arms (H2 arm 1, H4 arms 1-2): the full one-hot
+        // support {(u, pc(u))} CONTAINS each arm's nonzero set (the comp
+        // product is nonzero only at m = pc(u)), so the engine enumerates
+        // t entries × free = 0 — the pre-slice walk class — instead of
+        // one comp's support × 2^{la-w} free m-vars with per-visit
+        // folded-support lookups. Prover-side only (a hint never
+        // contributes a value, a degree or a transcript byte): rounds and
+        // finals are IDENTICAL to the unhinted walk, pinned by
+        // ohf_compeval_identity_pinned.
+        let nprods = products.len();
+        let mut drivers = vec![None; nprods];
+        if chunks.len() >= 2 {
+            let full = build_ohf_full_support(pc_bits, st.la as u32, lt as u32);
+            let hint = msumcheck::CFactor::sparse8s(
+                std::sync::Arc::new(full),
+                (0..cube).collect(),
+            );
+            for pi in [nprods - 4, nprods - 2, nprods - 1] {
+                drivers[pi] = Some(hint.clone());
+            }
+        }
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
             products,
             public_tabs: Vec::new(),
-            drivers: Vec::new(),
+            drivers,
         };
         let (scf, cls) = sc_prove(&spec, None, ts);
         scs.push(scf);
@@ -2067,10 +2112,11 @@ mod shout_tests {
         }
         let mut ts = Transcript::new("magnetar-m3-shout");
         let t0 = std::time::Instant::now();
+        let pc_arc = std::sync::Arc::new(pc_bits);
         let (proof, claims_p, rom_claims_p) = prove_shout(
             &st,
             &fetch_bits,
-            &pc_bits,
+            &pc_arc,
             &ohf_sups,
             &rom_bits,
             fetch_code,
