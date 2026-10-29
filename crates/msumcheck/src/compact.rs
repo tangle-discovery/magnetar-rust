@@ -1764,6 +1764,8 @@ pub fn prove_compact_hinted(
                 .collect();
             let nfree = free_pos.len();
             let d = prods[pi].len();
+            let nfb = 1usize << nfree;
+            let total = (proj.len() as u64) * (nfb as u64);
             // [repr stage-3 followups] per-factor OWN-INDEX SPLIT: the
             // factor's own index bits come from (a) the driver's sidx
             // bits, (b) the free bits, (c) the round bit. (a) becomes a
@@ -1893,8 +1895,6 @@ pub fn prove_compact_hinted(
             // so the round coefficients are byte-identical for any
             // thread count — the same contract the dense partials below
             // already rely on.
-            let nfb = 1usize << nfree;
-            let total = (proj.len() as u64) * (nfb as u64);
             // per-thread sweep state: the sidx parts are recomputed on a
             // sidx change (chunk boundaries can split a sidx group).
             struct Sweep<'a> {
