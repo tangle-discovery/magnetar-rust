@@ -1710,6 +1710,23 @@ pub fn prove_compact_hinted(
                 _ => None,
             });
         }
+        if std::env::var("MAGNETAR_PLAN_DEBUG").is_ok() {
+            let desc: Vec<String> = plans
+                .iter()
+                .enumerate()
+                .map(|(pi, p)| {
+                    if dead_suffix[pi][r] {
+                        "SKIP".to_string()
+                    } else {
+                        match p {
+                            Some(_) => "sp".to_string(),
+                            None => "dn".to_string(),
+                        }
+                    }
+                })
+                .collect();
+            eprintln!("PLAN r={r} dr={dr} half={half} plans={desc:?}");
+        }
         let mut sp_evals = vec![F256::ZERO; dr + 1];
         // ---- sparse products: enumerate the driver's support projected ----
         // onto the half-index space (var r excluded), sweeping the free ----
