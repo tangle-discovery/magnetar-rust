@@ -35,7 +35,8 @@ if ! git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
 fi
 git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || { echo "STAGE3-AB FAIL base object not reachable" >&2; exit 1; }
 git -C "$ROOT" worktree remove --force "$W/base" >/dev/null 2>&1 || true
-git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 || { echo "STAGE3-AB FAIL base worktree" >&2; exit 1; }
+git -C "$ROOT" worktree add --detach "$W/base" "$BASE_SHA" >>"$LOGS/ab-base-fetch.log" 2>&1 \
+  || { echo "STAGE3-AB FAIL base worktree"; tail -8 "$LOGS/ab-base-fetch.log" >&2; git -C "$ROOT" worktree list >&2; exit 1; }
 ( cd "$W/base" && env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$W/base-target" \
     cargo build --release --offline --locked >"$LOGS/ab-base-build.log" 2>&1 ) || { echo "STAGE3-AB FAIL base build" >&2; exit 1; }
 
