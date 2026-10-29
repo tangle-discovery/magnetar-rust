@@ -3995,7 +3995,6 @@ mod owt_tests {
         ShadowWitness { seq0, seq1, pw, ow }
     }
 
-    #[test]
     fn inst_units(inst: &SumcheckInstance) -> usize {
         (0..inst.num_vars).map(|v| round_degree(inst, v)).sum()
     }
