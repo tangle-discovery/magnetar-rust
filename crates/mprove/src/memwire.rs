@@ -2016,6 +2016,7 @@ pub fn twist_stage_prove(
         };
     for (s, x) in proof.i2.iter().enumerate() {
         for i in 0..d {
+            if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPTAG i2 s={s}"); }
             let chunk = &x.rho[i * w..(i + 1) * w];
             push_comp_claim(
                 comp_reg[s * d + i].0,
@@ -2041,6 +2042,7 @@ pub fn twist_stage_prove(
     }
     for x in std::iter::once(&proof.i3).chain(std::iter::once(&proof.i1b)) {
         for i in 0..d {
+            if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPTAG i3i1b rho0={}", x.rho[0]); }
             let chunk = &x.rho[i * w..(i + 1) * w];
             push_comp_claim(
                 comp_reg[p * d + i].0,
@@ -2090,6 +2092,7 @@ pub fn twist_stage_prove(
         let (sc, _) = &proof.bitbind_b;
         for si in 0..=p {
             for i in 0..d {
+                if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPTAG bb si={si}"); }
                 let chunk = &sc.rho[i * w..(i + 1) * w];
                 push_comp_claim(
                     comp_reg[si * d + i].0,
