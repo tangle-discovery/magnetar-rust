@@ -1315,7 +1315,8 @@ per-sequence order). The regs family batches the same way (22 -> 7).
   product folds (I1 batch's j-rounds) are the CPU win.
 - Byte effects: proofs MOVE (43 -> 7 sum-checks per RAM family, fresh
   transcript order, α draws; the oh/ne/i1/bb round-message sets collapse)
-  — fresh baseline benches/byteid/baseline-rs2.sha; vk and public
+  — fresh baseline benches/byteid/baseline-stage3.sha (the final stage-3
+  HEAD; every battery run re-diffs against rc20 live via G3); vk and public
   byte-IDENTICAL (no R1CS matrix change, no ROM change — battery-classified
   and ASSERTED; the stage-1 finding that machine_config_hash carries
   exactly SHA256(s1.mats ++ s2.mats) is why). Cross-version rejection:
