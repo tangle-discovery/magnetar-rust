@@ -293,6 +293,13 @@ HG=/tmp/rc19-highdata; rm -rf "$HG"; mkdir -p "$HG"
 python3 scripts/gen-highdata.py 24 "$HG" >"$LOGS/g13-gen.log" 2>&1 || fail "G13 generator"
 run_expect_corpus "$HG" "G13-highdata" 4096
 
+echo "== G14 [PERMANENT GATE] the randomized RV64I fuzz class (s27 crash-hunt; 60 draws incl. window-region data, every emission length, nohalts)"
+FZ=/tmp/rc19-fuzz; rm -rf "$FZ"; mkdir -p "$FZ"
+bash scripts/fuzz-rv64i-run.sh 60 31337000 1024 rc19fuzz >"$LOGS/g14-fuzz.log" 2>&1 \
+  || { tail -20 "$LOGS/g14-fuzz.log"; fail "G14 randomized fuzz"; }
+grep -E "FUZZ-rc19fuzz total=" "$LOGS/g14-fuzz.log" | tee -a "$LOGS/summary.log"
+grep -q "CRASH=0" "$LOGS/g14-fuzz.log" || fail "G14 fuzz crashes: $(grep -A3 crashes "$LOGS/g14-fuzz.log" | head -3)"
+
 git worktree remove --force "$BW" >/dev/null 2>&1
-echo "rc19-gates: ALL GATES GREEN (G1-G13 asserted)"
+echo "rc19-gates: ALL GATES GREEN (G1-G14 asserted)"
 exit 0
