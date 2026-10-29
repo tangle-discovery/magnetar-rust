@@ -2139,6 +2139,8 @@ pub fn twist_stage_prove(
         for c in &claims {
             eprintln!("TWPC P {} {} {} {:?}", c.code, c.point.len(), c.value, c.point);
         }
+        eprintln!("TWPRHO i3={:?} i1b={:?}", &proof.i3.rho[..4], &proof.i1b.rho[..4]);
+        eprintln!("TWPRHO i3.claims={:?} i1b.claims={:?}", proof.i3.sc.claims.iter().map(|c| (c.id, c.value)).take(3).collect::<Vec<_>>(), proof.i1b.sc.claims.iter().map(|c| (c.id, c.value)).take(3).collect::<Vec<_>>());
     }
     aux.extend(comp_reg);
     aux.push((inc_code, inc_table));
