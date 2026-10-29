@@ -19,8 +19,16 @@ K=22
 SEED=cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2
 mkdir -p "$OUTROOT"
 
-echo "=== followups-e22 $MODE base=$BASE_SHA at $(date -u +%FT%TZ)"
+echo "=== followups-e22 $MODE base=$BASE_SHA host=$(hostname) at $(date -u +%FT%TZ)"
+if [ "$MODE" != launch ] && [ ! -d "$OUTROOT" ]; then
+  echo "WRONG HOST (no $OUTROOT here): retry the request until it lands on the launching host"
+  exit 4
+fi
 if [ "$MODE" = launch ]; then
+  if [ -f "$OUTROOT/DONE" ]; then
+    echo "already DONE (see poll)"
+    exit 0
+  fi
   if [ ! -x "$BW/target/release/magnetar-prove" ]; then
     echo "== base worktree $BASE_SHA + build (persistent, isolated target)"
     if ! git -C "$ROOT" cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
@@ -70,6 +78,11 @@ while [ $W -lt "$WAIT_S" ]; do
   sleep 20; W=$((W + 20))
 done
 if [ ! -f "$OUTROOT/DONE" ]; then
+  if [ -f "$OUTROOT/prove.rc" ]; then
+    echo "runner finished WITHOUT DONE (rc=$(cat "$OUTROOT/prove.rc")): "
+    cat "$OUTROOT/prove.log" 2>/dev/null | tail -5
+    exit 5
+  fi
   echo "STILL RUNNING after ${WAIT_S}s (prove tail):"
   tail -3 "$OUTROOT/prove.log" 2>/dev/null || true
   exit 3
