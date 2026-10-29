@@ -68,6 +68,15 @@ pub(crate) fn embed_point(pt: &[K]) -> Vec<F256> {
 /// (pinned by ohf_reslice_product_identity_pinned), so H2/H4 keep their
 /// summands verbatim with the product inlined.
 pub const AUX_OHFC: u32 = 160;
+/// The fetch chunking threshold: the OHF-locked fork exists exactly at
+/// a_rom >= 10 (content = base + 2^a_rom bits/row-equiv; at a_rom <= 9
+/// the 2^a_rom <= 512 one-hot fits the 4,096-cube's slack — l can NEVER
+/// be OHF-locked there, and slicing only costs the 3-comp walk). Below
+/// the fork the re-slice DEGENERATES to today's unsliced shape (d_f = 1,
+/// the single comp = the full one-hot): the H124 structure, the degree
+/// schedule, the transcript and the proof bytes are IDENTICAL to the
+/// unsliced tree at those shapes.
+pub const OHF_SLICE_MIN_A: u32 = 10;
 pub const OHF_D: usize = 3;
 
 /// The fetch chunking (offset, width) over the a_rom pc bits: d_f chunks
@@ -76,7 +85,11 @@ pub const OHF_D: usize = 3;
 /// call this same rule, so no vk field carries it.
 pub fn ohf_chunks(a_rom: u32) -> Vec<(usize, usize)> {
     let a = a_rom as usize;
-    let d = if a >= OHF_D { OHF_D } else { a.max(1) };
+    let d = if a >= OHF_SLICE_MIN_A as usize {
+        OHF_D
+    } else {
+        1
+    };
     let base = a / d;
     let rem = a % d;
     (0..d)
@@ -2173,6 +2186,20 @@ mod shout_tests {
             "shout Sum d_r schedules at lt=20,a_rom=15,pcav=4,fav=5 (merged H124, H3, H5, H6 wire order)"
         );
         assert_eq!(sums.iter().sum::<usize>(), 292);
+        // [repr stage 3 threshold] BELOW the fork (a_rom < 10) the shape
+        // degenerates: ONE comp = the unsliced one-hot, the H124 schedule
+        // is the UNSLICED 3*(lt+la) = 78 — the degenerate shape is
+        // transcript-identical to the rc20 tree.
+        let st6 = ShoutStage::new(lt, 6, mvm::rom::RomRow::width_bits(6) as u32);
+        assert_eq!((st6.lt, st6.la, st6.lw), (20, 6, 8));
+        assert_eq!(ohf_chunks(6), vec![(0, 6)], "a_rom<10 degenerates to d_f=1");
+        let mut ts6 = Transcript::new("magnetar-m3-shout-sched");
+        let gam6: Vec<K> = (0..(1usize << st6.lw))
+            .map(|_| ts6.challenge_field(dom::SHOUT))
+            .collect();
+        let (nv6, kinds6, tabs6) = shout_sc_spec(0, &st6, 4, 5, pc_code, fetch_code, &gam6, &mut ts6);
+        let rd6 = sc_round_degs(&kinds6, nv6, nv6, &tabs6);
+        assert_eq!(rd6.iter().sum::<usize>(), 3 * (st6.lt + st6.la));
     }
 
     /// [repr stage 3 OHF fetch re-slice] the identity the design rides,

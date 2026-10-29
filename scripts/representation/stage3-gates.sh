@@ -134,9 +134,12 @@ echo "== G7 geom twin + sanity rung (fib e16 prove+verify)"
 python3 scripts/witness-diet/geom.py --diet ram9-tape2 >"$LOGS/geom.log" 2>&1 || fail "G7 geom"
 grep -q 'e16: l=28 (log_t+12)' "$LOGS/geom.log" || fail "G7 geom e16 l"
 grep -q 'e22: l=34 (log_t+12)' "$LOGS/geom.log" || fail "G7 geom e22 l"
-grep -q 'all_comp_bits=3497.0/row' "$LOGS/geom.log" || fail "G7 geom content 3497 (was 3549)"
-# [repr stage 3] the OHF-locked fork collapse: a_rom 11/12/13/15 ALL at log_t+12
-grep -c 'l=30 (log_t+12)' "$LOGS/geom.log" >/dev/null || fail "G7 geom sweep missing"
+# [repr stage 3 threshold revision] the fork lives at a_rom >= 10; below
+# it the shape DEGENERATES to the unsliced single table — fib content is
+# IDENTICAL to rc20 (3549, not 3497).
+grep -q 'all_comp_bits=3549.0/row' "$LOGS/geom.log" || fail "G7 geom content 3549 (a_rom<10 unchanged)"
+# the OHF-locked fork collapse: a_rom 11/12/13 ALL at log_t+12
+grep -q 'all_comp_bits=3533.0/row' "$LOGS/geom.log" || fail "G7 geom a_rom=11 content 3533"
 grep -q 'all_comp_bits=3541.0/row' "$LOGS/geom.log" || fail "G7 geom a_rom=12 content 3541"
 grep -q 'all_comp_bits=3557.0/row' "$LOGS/geom.log" || fail "G7 geom a_rom=13 content 3557"
 if grep -q 'log_t+1[3-9]' "$LOGS/geom.log"; then fail "G7 geom: a shape still above log_t+12"; fi

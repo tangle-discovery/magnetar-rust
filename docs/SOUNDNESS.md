@@ -1200,10 +1200,19 @@ family's rise, exactly as RAM d 3->9 raised rows 4-8).
 
 WHAT CHANGES: the fetch one-hot AUX_OHF=109 (the UNSLICED (u, m:a_rom)
 one-hot of pc(u), log_len = log_t + a_rom, 2^a_rom bits/row-equiv —
-4,096 at a_rom=12) is replaced by d_f = OHF_D = 3 component tables at
-codes 160+i: OHF_i(u, m_i) = 1[m_i = chunk i of pc(u)], log_len =
-log_t + w_i, chunks as equal as possible (a_rom=13 -> [5,4,4]; pure
-function of a_rom on BOTH sides — no vk field carries it).
+4,096 at a_rom=12) is replaced by component tables at codes 160+i:
+OHF_i(u, m_i) = 1[m_i = chunk i of pc(u)], log_len = log_t + w_i, chunks
+as equal as possible (a_rom=13 -> [5,4,4]; pure function of a_rom on
+BOTH sides — no vk field carries it). THE THRESHOLD (revision found by
+the paired A/B): the fork lives EXACTLY at a_rom >= 10 (content = base +
+2^a_rom; at a_rom <= 9 the <= 512-bit one-hot fits the 4,096-cube's
+~550-bit slack — l can never be OHF-locked there). At a_rom >= 10:
+d_f = OHF_D = 3 comp tables. At a_rom <= 9: d_f = 1 — the single comp IS
+the unsliced one-hot, the H124 structure/schedule/transcript are
+IDENTICAL to the unsliced tree (nothing moves at fib-class shapes; the
+uniform d_f=3 draft cost +22% whole-prove CPU at fib for zero geometric
+gain — measured 1.31 -> 4.93 s on the shout stage, reverted by the
+threshold).
 
 - THE ALGEBRA: the comp product agrees with the full one-hot at EVERY
   (u, m) vertex — every cube-vertex sum (all the H124 sum-checks
@@ -1219,23 +1228,27 @@ function of a_rom on BOTH sides — no vk field carries it).
   per u; H2 forces MF(m*(u)) = PF(u) = value(pc(u)); MF is injective on
   [0, 2^a_rom) (integer embedding), so m*(u) = pc(u) FORCED and H4
   binds the fetch row to the ROM row at pc(u) exactly as before.
-- SOUNDNESS: H124 Sum d_r at the pinned envelope (lt=20, a_rom=15)
-  105 -> 145 (u-rounds 3 -> d_f+2 = 5; m-rounds 3 unchanged; the
-  verifier-derived schedule, shout_round_degree_schedules_pinned):
-  +2*lt units of 2^-256 ADDED in the shout family (~+42 at e21-class =
-  ~2^-249.1) — MONOTONE UP in the family, F256-ABSORBED (family totals
-  ~9,874 -> ~9,916, still below the F256 scale's row-15 headroom;
-  per-arm error terms unchanged — each arm keeps a same-language
-  identity at its own fresh eq point, the alpha2/alpha4 batch
-  constraint unchanged). Rows 12-16 (mosaic) FALL with content at every
-  a_rom >= 11 shape (the fork collapse). Row 15 UNTOUCHED. TOTAL <=
+- SOUNDNESS: at a_rom >= 10 (the sliced shapes) H124 Sum d_r at the
+  pinned envelope (lt=20, a_rom=15) 105 -> 145 (u-rounds 3 -> d_f+2 = 5;
+  m-rounds 3 unchanged; the verifier-derived schedule,
+  shout_round_degree_schedules_pinned): +2*lt units of 2^-256 ADDED in
+  the shout family (~+42 at e21-class = ~2^-249.1) — MONOTONE UP in the
+  family, F256-absorbed (family totals ~9,874 -> ~9,916 at the sliced
+  shapes, still below the F256 scale's row-15 headroom; per-arm error
+  terms unchanged — each arm keeps a same-language identity at its own
+  fresh eq point, the alpha2/alpha4 batch constraint unchanged). At
+  a_rom <= 9 the schedule is UNCHANGED (the degenerate single-comp shape
+  keeps 3*(lt+la) — pinned). Rows 12-16 (mosaic) FALL with content at
+  every a_rom >= 11 shape (the fork collapse). Row 15 UNTOUCHED. TOTAL <=
   2^-120.36 UNCHANGED.
-- GEOMETRY (geom.py twin, ram9-tape2, rc20 base): content/row-equiv
-  3,549 -> 3,497 at a_rom=6 (l = log_t+12 HELD); a_rom=11: 5,533 ->
-  3,533, l log_t+13 -> log_t+12; a_rom=12: 7,581 -> 3,541 (log_t+13 ->
-  +12); a_rom=13: 11,677 -> 3,557 (log_t+14 -> +12); a_rom=15: 36,253
-  -> 3,589 (log_t+16 -> +12). At keccak-class a_rom=13/e21 the packed
-  g quarters (~-4.0 GiB of committed bits); at a_rom=12, ~-2.0 GiB.
+- GEOMETRY (geom.py twin, ram9-tape2, rc20 base): a_rom <= 9
+  (fib + the small-ELF corpus) UNCHANGED — content 3,549, l = log_t+12,
+  proof bytes byte-class-identical (the aux code 109 -> 160 rides the
+  wire's extras list only). The sliced shapes: a_rom=11: 5,533 -> 3,533,
+  l log_t+13 -> log_t+12; a_rom=12: 7,581 -> 3,541 (+13 -> +12); a_rom=13:
+  11,677 -> 3,557 (+14 -> +12); a_rom=15: 36,253 -> 3,589 (+16 -> +12).
+  At keccak-class a_rom=13/e21 the packed g quarters (~-4.0 GiB of
+  committed bits); at a_rom=12, ~-2.0 GiB.
 - VK: BYTE-IDENTICAL. machine_constraint_hash(a_rom) sees neither the
   aux list nor log_t (protocol3.rs); the re-slice moves a_rom NOT and
   the mats NOT; the verifier derives the comp decomposition from

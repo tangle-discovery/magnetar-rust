@@ -142,11 +142,14 @@ def twist_aux_lens(log_t, a, d, p, inc_code):
     return [("oh", log_t + w)] * ((p + 1) * d) + [(inc_code, log_t + 6)]
 
 
-def ohf_chunks(a_rom, d_f=3):
+def ohf_chunks(a_rom, d_f=3, slice_min_a=10):
     """[repr stage 3 OHF fetch re-slice] the fetch chunking over the
     a_rom pc bits: d_f chunks as equal as possible, bigger first — the
-    SAME pure function the prover/verifier call (memstages::ohf_chunks)."""
-    d = d_f if a_rom >= d_f else max(a_rom, 1)
+    SAME pure function the prover/verifier call (memstages::ohf_chunks).
+    The fork lives at a_rom >= slice_min_a (2^a_rom exceeds the content
+    slack exactly there); below it the shape DEGENERATES to the unsliced
+    single table (d=1) — identical to the rc20 geometry."""
+    d = d_f if a_rom >= slice_min_a else 1
     base, rem = a_rom // d, a_rom % d
     return [(i * base + min(i, rem), base + int(i < rem)) for i in range(d)]
 
