@@ -2048,6 +2048,9 @@ pub fn prove_compact_hinted(
                     let proj = &proj[..];
                     let blocks: Vec<&mut [F256]> = spart.chunks_mut(dr + 1).collect();
                     std::thread::scope(|s| {
+                        let pre = &pre;
+                        let dscat = &dscat;
+                        let free_pos = &free_pos;
                         for (ci, ch) in blocks.into_iter().enumerate() {
                             let run_item = &run_item;
                             s.spawn(move || {
@@ -2061,7 +2064,7 @@ pub fn prove_compact_hinted(
                                     .iter()
                                     .map(|&fi| FactorView::new(&pool[fi], r))
                                     .collect();
-                                let mut sw = mk_sweep(&pre, &dscat, &free_pos);
+                                let mut sw = mk_sweep(pre, dscat, free_pos);
                                 for flat in start..end {
                                     let sidx = proj[flat >> nfree];
                                     let fb = flat & (nfb - 1);
