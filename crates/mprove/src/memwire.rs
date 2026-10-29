@@ -2128,6 +2128,14 @@ pub fn twist_stage_prove(
             "TWPDBG prove draws={d} (a={},d={},n={},p={},regs={})",
             params.a, params.d, params.n, params.p, params.regs
         );
+        eprintln!(
+            "TWPSEC prove i2={} i3=1 i1b=1 oh_b={:?} ne_b={:?} bb_arms={} claims={}",
+            proof.i2.len(),
+            proof.onehot_b.iter().map(|(_, a)| a.len()).collect::<Vec<_>>(),
+            proof.nonempty_b.iter().map(|n| n.claims_count()).collect::<Vec<_>>(),
+            proof.bitbind_b.1.len(),
+            claims.len()
+        );
     }
     aux.extend(comp_reg);
     aux.push((inc_code, inc_table));
@@ -2480,6 +2488,14 @@ pub fn twist_stage_verify(
         eprintln!(
             "TWPDBG verify draws={d} (a={},d={},n={},p={},regs={})",
             params.a, params.d, params.n, params.p, params.regs
+        );
+        eprintln!(
+            "TWPSEC verify i2={} i3=1 i1b=1 oh_b={:?} ne_b_claims={:?} bb_arms={} claims={}",
+            proof.i2.len(),
+            proof.onehot_b.iter().map(|(_, a)| a.len()).collect::<Vec<_>>(),
+            proof.nonempty_b.iter().map(|n| n.claims.len()).collect::<Vec<_>>(),
+            proof.bitbind_b.1.len(),
+            claims.len()
         );
     }
     Ok(claims)
