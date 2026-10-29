@@ -2132,7 +2132,7 @@ pub fn twist_stage_prove(
             "TWPSEC prove i2={} i3=1 i1b=1 oh_b={:?} ne_b={:?} bb_arms={} claims={}",
             proof.i2.len(),
             proof.onehot_b.iter().map(|(_, a)| a.len()).collect::<Vec<_>>(),
-            proof.nonempty_b.iter().map(|n| n.claims_count()).collect::<Vec<_>>(),
+            proof.nonempty_b.iter().map(|n| n.sc.claims.len()).collect::<Vec<_>>(),
             proof.bitbind_b.1.len(),
             claims.len()
         );
@@ -2493,7 +2493,7 @@ pub fn twist_stage_verify(
             "TWPSEC verify i2={} i3=1 i1b=1 oh_b={:?} ne_b_claims={:?} bb_arms={} claims={}",
             proof.i2.len(),
             proof.onehot_b.iter().map(|(_, a)| a.len()).collect::<Vec<_>>(),
-            proof.nonempty_b.iter().map(|n| n.claims.len()).collect::<Vec<_>>(),
+            proof.nonempty_b.iter().map(|n| n.sc.claims.len()).collect::<Vec<_>>(),
             proof.bitbind_b.1.len(),
             claims.len()
         );
