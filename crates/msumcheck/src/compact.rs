@@ -1916,6 +1916,19 @@ pub fn prove_compact_hinted(
             // so the round coefficients are byte-identical for any
             // thread count — the same contract the dense partials below
             // already rely on.
+            // [repr stage-3 followups] KILLER-FIRST eval order: dead
+            // pruning stops at the first factor that vanishes at both
+            // halves, and the comp/table factors are the killers (the eq
+            // LUT and consts never vanish) — evaluating them first turns
+            // a dead visit from "LUT + driver probe + probe" into ONE
+            // probe. Values are written to the declared u/v slots, so
+            // the accumulated product is unchanged (byte-neutral).
+            let mut order: Vec<usize> = (0..d).collect();
+            order.sort_by_key(|&k| match &pre[k] {
+                SweepPart::Own { .. } => 0u8,
+                SweepPart::Bits2 { .. } => 1,
+                SweepPart::Passthrough => 2,
+            });
             // per-thread sweep state: the sidx parts are recomputed on a
             // sidx change (chunk boundaries can split a sidx group).
             struct Sweep<'a> {
@@ -1994,7 +2007,7 @@ pub fn prove_compact_hinted(
                 let mut u = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                 let mut v = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                 let mut dead = false;
-                for k in 0..d {
+                for &k in order.iter() {
                     match &sw.pre[k] {
                         SweepPart::Own {
                             sf, fbtab, rr, ..
