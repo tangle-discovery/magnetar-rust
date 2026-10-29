@@ -1334,3 +1334,54 @@ per-sequence order). The regs family batches the same way (22 -> 7).
   and ASSERTED; the stage-1 finding that machine_config_hash carries
   exactly SHA256(s1.mats ++ s2.mats) is why). Cross-version rejection:
   rc20-era proofs fail the HEAD verifier's structure checks (arm counts).
+
+## STAGE-3 FOLLOWUPS: THE SHADOW B2/B3/B4 BATCH + THE KECCAK COMP-EVALUATION FIX (representation s29, 2026-10-29; derivation work/prove-rate/representation/12-followups-derivation.md): rows 4-13 MONOTONE DOWN ~1,496 units; the shout rows FLAT; TOTAL <= 2^-120.36 UNCHANGED
+
+Dated note per the ledger rule (rows monotone DOWN; the stage-1/2/3
+amendments stand — nothing here rises).
+
+WHAT CHANGES (rung B, the named follow-up): the rc19 shadow output
+stage's own family — 2 sequences x SH_D=6 comps x [∆⋆ + nonempty] + 2
+bitbind = 26 sum-checks — batches onto the landed RS-2 drivers verbatim
+(07-stage3-plan §1.1's shapes): per sequence ONE ∆⋆ batch (6 arms, ONE
+shared ρ, fresh α_c after the arm params; each arm's identity is
+pointwise-zero in j, the Frobenius relation per-arm and ρ-free) + ONE
+nonempty batch (6 arms, shared ρ, claim Σα_c); ONE bitbind batch for
+the family (2 arms, each arm's ρ_cycle/bits/γ drawn first, then the
+αs, then a single (a+n)-round walk). The telescope, the v_t/PW/OW
+ALU-column discharges, the aux codes and the claim COUNTS are
+UNCHANGED (per-comp claims re-pointed at the batch terminals).
+
+- SOUNDNESS: the RS-2 §1.2 argument verbatim — every arm keeps exactly
+  its old summand; deviations are fixed before the α draws; acceptance
+  requires Σ α_arm δ_arm = 0, one linear constraint on fresh
+  independent F256 challenges: <= 2^-256 (Schwartz-Zippel). The batched
+  sum-check's own error is Sum_r max_arm d_r/|K| — termwise <= the
+  per-arm terms it replaces. The uniform SH_W=3 chunk geometry and the
+  byte-granular placement semantics (the width ruling) are untouched.
+- ROWS 4-8/9-13 EXACT (in-tree authority shadow_family_units_pinned —
+  Sum d_r on the SAME verifier instances): the shadow family 2,148 ->
+  652 at n=20 (∆⋆ 960 -> 2x4n = 160; nonempty 516 -> 2x(w+2n) = 86;
+  bitbind 532 -> ONE (a+n)(d+1) = 266; telescope 140 FLAT). Rows 4-13
+  ~6,486 -> ~4,990 units of 2^-256 (~2^-241.9 at the F256 scale) —
+  MONOTONE DOWN. Rows 1-3/6/9-11/15 FLAT; rows 12-16 FLAT (no committed
+  geometry move). TOTAL <= 2^-120.36 UNCHANGED (row 15 untouched). The
+  F128 return stays blocked (~4,990 vs the 256-unit bar).
+- RUNG A (the keccak comp-evaluation fix, the rc21 disclosed cost): the
+  H124 walk's comp factors evaluate PC-DIRECT (CFactor::Comp1H: the
+  unbound table reads pc_bits in O(w_i) per entry; folded rounds probe
+  a per-round scatter index instead of binary-searching the folded
+  supports) and the engine gains the EXACT char-2 zero-skip (a product
+  whose summand is independent of some unbound var contributes 0 — its
+  H1-arm sweeps bought zeros) plus the sweep's own-index split and a
+  killer-first eval order. VALUE-NEUTRAL everywhere: vk, publics AND
+  proofs BYTE-IDENTICAL to rc21 (pinned by the A-isolation byteid run,
+  17/17) — no soundness row moves; the shout schedule pin stands.
+- BYTE EFFECTS (B): proofs MOVE (26 -> 6 SCs per shadow family, fresh
+  transcript order, α draws) — fresh baseline; vk and publics
+  BYTE-IDENTICAL (no R1CS matrix change, no aux geometry change —
+  battery-classified and ASSERTED). Cross-version: rc21-era proofs
+  REJECT at HEAD (the shadow section's structure changed).
+- GATES: the full battery incl. G10-G14 (chaos, flag sweep,
+  window-overlap, high-data, fuzz) at the final HEAD; the shadow
+  roundtrip+tamper pin and shadow_family_units_pinned join G4.
