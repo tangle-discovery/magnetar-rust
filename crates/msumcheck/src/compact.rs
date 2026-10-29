@@ -3990,6 +3990,7 @@ mod shape_tests {
             }
         }
         let (lt, a, chunks) = (4usize, 12usize, vec![(0usize, 4usize), (4, 4), (8, 4)]);
+        let _ = 0;
         let t = 1usize << lt;
         let cube = lt + a;
         let mut s = 777u64;
@@ -4005,18 +4006,48 @@ mod shape_tests {
         }
         let pc = Arc::new(pcb);
         let eqpt: Vec<K> = (0..cube).map(|_| mk_k(&mut s)).collect();
-        let mut prod = vec![CFactor::eq(eqpt.clone(), (0..cube).collect())];
-        for &(off, w) in &chunks {
-            let pos: Vec<usize> = (0..lt).chain(lt + off..lt + off + w).collect();
-            prod.push(CFactor::comp1h(Arc::clone(&pc), lt, off, pos));
+        let pos_of = |i: usize| -> Vec<usize> {
+            let (off, w) = chunks[i];
+            (0..lt).chain(lt + off..lt + off + w).collect()
+        };
+        let d = chunks.len();
+        let eq_u: Vec<K> = (0..lt).map(|_| mk_k(&mut s)).collect();
+        let fy: Vec<K> = (0..(1usize << a)).map(|_| mk_k(&mut s)).collect();
+        let mut prods: Vec<Vec<CFactor>> = Vec::new();
+        for i in 0..d {
+            prods.push(vec![
+                CFactor::eq(eq_u.clone(), (0..lt).collect()),
+                CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i)),
+                CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i)),
+            ]);
+            let (off, w) = chunks[i];
+            let mut dm = vec![K::ZERO; 1usize << w];
+            dm[0] = K::ONE;
+            prods.push(vec![
+                CFactor::eq(eq_u.clone(), (0..lt).collect()),
+                CFactor::tab(dm, (lt + off..lt + off + w).collect()),
+                CFactor::cst(K::ONE),
+            ]);
         }
-        prod.push(CFactor::bits((lt..cube).collect()));
+        let mut h2 = vec![CFactor::eq(eqpt.clone(), (0..cube).collect())];
+        for i in 0..d {
+            h2.push(CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i)));
+        }
+        h2.push(CFactor::bits((lt..cube).collect()));
+        prods.push(h2);
+        let mut h4 = vec![CFactor::eq(eqpt.clone(), (0..cube).collect())];
+        for i in 0..d {
+            h4.push(CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i)));
+        }
+        h4.push(CFactor::tab(fy.clone(), (lt..cube).collect()));
+        prods.push(h4);
+        let threads = std::env::var("DBG_THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
         let mut ts1 = TsR2(0x5EED_0011);
-        let (r1, _f1) = prove_compact(vec![prod.clone()], cube, &mut ts1, 0xB2, 1).unwrap();
-        let mat: Vec<Vec<Vec<K>>> = vec![prod
+        let (r1, _f1) = prove_compact(prods.clone(), cube, &mut ts1, 0xB2, threads).unwrap();
+        let mat: Vec<Vec<Vec<K>>> = prods
             .iter()
-            .map(|f| expand_cf(f, cube))
-            .collect()];
+            .map(|p| p.iter().map(|f| expand_cf(f, cube)).collect())
+            .collect();
         let mut b = crate::SumcheckBuilder::try_new(mat).unwrap();
         let mut ts2 = TsR2(0x5EED_0011);
         let mut ref_rounds: Vec<Vec<F256>> = Vec::new();
