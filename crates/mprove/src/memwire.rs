@@ -2014,9 +2014,9 @@ pub fn twist_stage_prove(
                 value: val,
             });
         };
+    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPCK after-i2 n={}", claims.len()); }
     for (s, x) in proof.i2.iter().enumerate() {
         for i in 0..d {
-            if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPTAG i2 s={s}"); }
             let chunk = &x.rho[i * w..(i + 1) * w];
             push_comp_claim(
                 comp_reg[s * d + i].0,
@@ -2042,7 +2042,6 @@ pub fn twist_stage_prove(
     }
     for x in std::iter::once(&proof.i3).chain(std::iter::once(&proof.i1b)) {
         for i in 0..d {
-            if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPTAG i3i1b rho0={}", x.rho[0]); }
             let chunk = &x.rho[i * w..(i + 1) * w];
             push_comp_claim(
                 comp_reg[p * d + i].0,
@@ -2053,6 +2052,7 @@ pub fn twist_stage_prove(
             );
         }
     }
+    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPCK after-i3i1b n={}", claims.len()); }
     for (si, (sc, arms)) in proof.onehot_b.iter().enumerate() {
         for (ci, arm) in arms.iter().enumerate() {
             let code = comp_reg[si * d + ci].0;
@@ -2078,6 +2078,7 @@ pub fn twist_stage_prove(
             });
         }
     }
+    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPCK after-oh n={}", claims.len()); }
     for (si, ne) in proof.nonempty_b.iter().enumerate() {
         for ci in 0..d {
             let code = comp_reg[si * d + ci].0;
@@ -2088,11 +2089,11 @@ pub fn twist_stage_prove(
             });
         }
     }
+    if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPCK after-ne n={}", claims.len()); }
     {
         let (sc, _) = &proof.bitbind_b;
         for si in 0..=p {
             for i in 0..d {
-                if std::env::var("MAGNETAR_SCAN_DEBUG").is_ok() { eprintln!("TWPTAG bb si={si}"); }
                 let chunk = &sc.rho[i * w..(i + 1) * w];
                 push_comp_claim(
                     comp_reg[si * d + i].0,
