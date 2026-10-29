@@ -1936,17 +1936,20 @@ pub fn prove_compact_hinted(
                     }
                 }
             }
-            let mk_sweep =
-                |pre: &Vec<SweepPart>| -> Sweep {
-                    Sweep {
-                        pre: &pre[..],
-                        sp: vec![0; pre.len()],
-                        spv: vec![F256::ZERO; pre.len()],
-                        cur: u64::MAX,
-                        dscat: &dscat,
-                        free_pos: &free_pos,
-                    }
-                };
+            fn mk_sweep<'a>(
+                pre: &'a [SweepPart],
+                dscat: &'a [usize],
+                free_pos: &'a [usize],
+            ) -> Sweep<'a> {
+                Sweep {
+                    pre,
+                    sp: vec![0; pre.len()],
+                    spv: vec![F256::ZERO; pre.len()],
+                    cur: u64::MAX,
+                    dscat,
+                    free_pos,
+                }
+            }
             let run_item = |sidx: u64,
                             fb: usize,
                             views: &mut [FactorView],
@@ -2047,8 +2050,6 @@ pub fn prove_compact_hinted(
                     std::thread::scope(|s| {
                         for (ci, ch) in blocks.into_iter().enumerate() {
                             let run_item = &run_item;
-                            let mk_sweep = &mk_sweep;
-                            let pre = &pre;
                             s.spawn(move || {
                                 let start = ci * clen;
                                 let end = ((ci + 1) * clen).min(nitems);
@@ -2060,7 +2061,7 @@ pub fn prove_compact_hinted(
                                     .iter()
                                     .map(|&fi| FactorView::new(&pool[fi], r))
                                     .collect();
-                                let mut sw = mk_sweep(pre);
+                                let mut sw = mk_sweep(&pre, &dscat, &free_pos);
                                 for flat in start..end {
                                     let sidx = proj[flat >> nfree];
                                     let fb = flat & (nfb - 1);
@@ -2080,7 +2081,7 @@ pub fn prove_compact_hinted(
                     .iter()
                     .map(|&fi| FactorView::new(&pool[fi], r))
                     .collect();
-                let mut sw = mk_sweep(&pre);
+                let mut sw = mk_sweep(&pre, &dscat, &free_pos);
                 for &sidx in proj.iter() {
                     for fb in 0..nfb {
                         run_item(sidx, fb, &mut views, &mut sw, &mut sp_evals);
