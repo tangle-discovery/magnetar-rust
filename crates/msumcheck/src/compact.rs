@@ -1953,6 +1953,19 @@ pub fn prove_compact_hinted(
                     }
                 }
             }
+            if std::env::var("MAGNETAR_SPLIT_DEBUG").is_ok() {
+                for (k, pk) in pre.iter().enumerate() {
+                    match pk {
+                        SweepPart::Own { sd, sf, rr, .. } => eprintln!(
+                            "PREDBG r={r} k={k} OWN dpos={dpos:?} free={free_pos:?} sd={sd:?} sf={sf:?} rr={rr:?}",
+                        ),
+                        SweepPart::Bits2 { sd, sf, rr, .. } => eprintln!(
+                            "PREDBG r={r} k={k} BITS sd={sd:?} sf={sf:?} rr={rr:?}",
+                        ),
+                        SweepPart::Passthrough => eprintln!("PREDBG r={r} k={k} PASS",),
+                    }
+                }
+            }
             fn mk_sweep<'a>(
                 pre: &'a [SweepPart],
                 dscat: &'a [usize],
