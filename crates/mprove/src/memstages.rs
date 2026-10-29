@@ -2201,10 +2201,11 @@ mod shout_tests {
             // random point over the (u, m) cube
             let pt: Vec<F256> = (0..lt as usize + a)
                 .map(|_| {
-                    let v = rnd();
+                    let lo = rnd();
+                    let hi = rnd();
                     F256 {
-                        lo: K(v as u128),
-                        hi: K(((v >> 64) as u128) | ((v & 1) << 100)),
+                        lo: K(lo as u128),
+                        hi: K(hi as u128),
                     }
                 })
                 .collect();
