@@ -4038,6 +4038,21 @@ mod shape_tests {
         }
     }
 
+    trait RetainMask {
+        fn retain_index_keep_order(&mut self, mask: usize);
+    }
+    impl RetainMask for Vec<Vec<CFactor>> {
+        fn retain_index_keep_order(&mut self, mask: usize) {
+            let mut out = Vec::new();
+            for (i, p) in self.drain(..).enumerate() {
+                if mask & (1 << i) != 0 {
+                    out.push(p);
+                }
+            }
+            *self = out;
+        }
+    }
+
     /// TEMP debug: single H2-arm-shaped product vs ground truth.
     #[test]
     fn debug_split_bisect() {
@@ -4119,6 +4134,10 @@ mod shape_tests {
         h4.push(CFactor::tab(fy.clone(), (lt..cube).collect()));
         prods.push(h4);
         let threads = std::env::var("DBG_THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
+        let mask = std::env::var("DBG_PRODUCTS").ok().and_then(|v| usize::from_str_radix(&v, 2).ok()).unwrap_or(0b11111111);
+        let all_len = prods.len();
+        prods.retain_index_keep_order(mask);
+        let _ = all_len;
         let mut ts1 = TsR2(0x5EED_0011);
         let (r1, _f1) = prove_compact(prods.clone(), cube, &mut ts1, 0xB2, threads).unwrap();
         let mat: Vec<Vec<Vec<K>>> = prods
