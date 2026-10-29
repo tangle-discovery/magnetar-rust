@@ -3990,7 +3990,18 @@ mod shape_tests {
             }
         }
         let (lt, a, chunks) = (4usize, 12usize, vec![(0usize, 4usize), (4, 4), (8, 4)]);
-        let _ = 0;
+        // the PIN's exact stream (comp1h_walk_identity_pinned at (4,12))
+        let mut s = 0xC0FFEEu64 + 7 * (lt as u64) + a as u64;
+        let mut rnd = || {
+            s = s.wrapping_add(0x9E3779B97F4A7C15);
+            s
+        };
+        let mk_k = |s: &mut u64| {
+            *s = s.wrapping_add(0x9E3779B97F4A7C15);
+            let z = *s;
+            let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+            K(((z ^ (z >> 27)) as u128) << 64 | z.wrapping_mul(0x94D049BB133111EB) as u128)
+        };
         let t = 1usize << lt;
         let cube = lt + a;
         let mut s = 777u64;
@@ -4000,9 +4011,8 @@ mod shape_tests {
             K((z ^ (z >> 31)) as u128)
         };
         let mut pcb = vec![0u8; t * a];
-        for i in 0..pcb.len() {
-            s = s.wrapping_add(0x9E3779B97F4A7C15);
-            pcb[i] = ((s >> 20) & 1) as u8;
+        for b in pcb.iter_mut() {
+            *b = (rnd() & 1) as u8;
         }
         let pc = Arc::new(pcb);
         let eqpt: Vec<K> = (0..cube).map(|_| mk_k(&mut s)).collect();
