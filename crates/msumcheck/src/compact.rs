@@ -3781,9 +3781,15 @@ mod shape_tests {
                 })
                 .collect();
             let d = chunks.len();
-            let eqpt: Vec<K> = (0..cube).map(|_| rand_k(&mut s)).collect();
-            let eq_u: Vec<K> = (0..lt).map(|_| rand_k(&mut s)).collect();
-            let fy: Vec<K> = (0..(1usize << a)).map(|_| rand_k(&mut s)).collect();
+            let mk_k = |s: &mut u64| {
+                *s = s.wrapping_add(0x9E3779B97F4A7C15);
+                let z = *s;
+                let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+                K(((z ^ (z >> 27)) as u128) << 64 | z.wrapping_mul(0x94D049BB133111EB) as u128)
+            };
+            let eqpt: Vec<K> = (0..cube).map(|_| mk_k(&mut s)).collect();
+            let eq_u: Vec<K> = (0..lt).map(|_| mk_k(&mut s)).collect();
+            let fy: Vec<K> = (0..(1usize << a)).map(|_| mk_k(&mut s)).collect();
             let mk_products = |new: bool| -> (Vec<Vec<CFactor>>, Vec<Option<CFactor>>) {
                 let comp = |i: usize| -> CFactor {
                     if new {
