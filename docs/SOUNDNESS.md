@@ -1251,3 +1251,72 @@ function of a_rom on BOTH sides — no vk field carries it).
   finals, u-round degree 3 -> 5; shout SC count stays 4; proof
   sections stay 9). Cross-version: rc19-era proofs are REJECTED by the
   HEAD verifier (the H124 schedule/finals shape).
+
+## RS-2 TWIST FAMILY BATCH (representation s28, 2026-10-29; stage 3 of the migration plan, 03 §STAGE 3; the parked WIP 00e3860 landed on rc20; derivation page work/prove-rate/representation/07-stage3-plan.md §1, re-derived against the rc20 tree): rows 4-8 MONOTONE DOWN ~3,428 units; every affected row DOWN or FLAT; the shadow family stays as rc19 landed it
+
+Dated note per the ledger rule (rows monotone DOWN; the stage-1/2
+amendments stand as recorded — nothing here rises).
+
+WHAT CHANGES: the per-family twist sum-checks are ALPHA-BATCHED (the
+round-slim audit's designed RS-2 move, executed post-stage-2). Per RAM
+family (a=27, d=9, p=1) the 43 sum-checks become 7: I2, I3 stay per-arm
+(THE CHAIN: each I1's evaluation point IS the I2[k]/I3 terminal and the
+I1 arms share one polynomial with per-arm claims vs_k + m0_k — a shared
+terminal would force those claims equal, so the I2/I3 terminals cannot
+merge); ONE I1 batch (p+1 arms, each arm's eq at its own r_k — the RS-3
+H124 "own fresh eq point" pattern; the write-sequence component/IncW
+folds are shared); ONE ∆⋆ batch per sequence (d arms at ONE shared ρ —
+each arm's identity Σ_j eq(ρ,j)·[Â(r_c,j)³ + C_c·Â(r'_c,j)] = 0 is
+pointwise-zero in j on honest witnesses, so it holds for EVERY ρ; the
+Frobenius relation eq(r,u)³ = C(r)·eq(r',u) is per-arm and ρ-free); ONE
+nonempty batch per sequence (d arms, shared ρ, claim Σα_c); ONE bitbind
+batch (p+1 arms, each arm's own ρ_cycle/γ/bits drawn first, exactly the
+per-sequence order). The regs family batches the same way (22 -> 7).
+
+- SOUNDNESS: every arm keeps EXACTLY its old summand; deviations δ_arm
+  are fixed before the α draws, and acceptance requires Σ α_arm·δ_arm = 0
+  — one linear constraint on fresh independent F256 challenges:
+  <= 2^-256 (Schwartz-Zippel; the RS-3 argument verbatim). The batched
+  sum-check's own error is Sum_r max_arm d_r(arm)/|K| (arms are ADDED;
+  the per-round degree of a sum is the max) — termwise <= the old
+  per-arm terms it replaces.
+- ROWS 4-8 EXACT (in-tree authority rs2_stage_units_pinned — Sum d_r on
+  the SAME structure instances the verifier enforces; the stage-1 note's
+  5,114 is the before): RAM family I2 490 + I3 490 + i1b 490 + ∆⋆ 2×80
+  + nonempty 2×43 + bitbind-batch 470 = 2,186 (was 5,114; the I1 batch
+  980 -> 490, ∆⋆ 1,440 -> 160, nonempty 774 -> 86, bitbind 940 -> 470,
+  I2/I3 unchanged — the chain). Regs family 966 -> 466 (I2×2+I3 216
+  unchanged, i1b 216 -> 72, ∆⋆ 240 -> 80, nonempty 138 -> 46, bitbind
+  156 -> 52).
+- ROWS 4-13 FIELD TOTAL, RE-DERIVED AGAINST rc20 (the parked WIP's
+  "~7,926 -> ~4,498" was the rc18 tree): rc19's shadow window raised the
+  family to ~9,874 (+1,948) and the OHF re-slice added ~+40 (the shout
+  u-round 3 -> 5 at the n=20 basis) -> ~9,914; RS-2 removes the SAME
+  ~3,428 (RAM 2,928 + regs 500) -> ~6,486 units of 2^-256 (~2^-243.3 at
+  the F256 scale) — MONOTONE DOWN, below the pre-stage-2 9,902. The
+  SHADOW OUTPUT STAGE's own family (2 seqs x [6 ∆⋆ + 6 nonempty] + 2
+  bitbind, the rc19 landing) is UNTOUCHED by this rung (its drivers are
+  the stage-local onehot_prove_at/nonempty_prove_at/sparse_bitbind, not
+  the twist_stage family) — its ~1,948 units stand as the rc19 note
+  recorded them; batching it with the same B2/B3 patterns is the named
+  next rung (07 §1.1's shapes apply verbatim). Rows 1-3 (VS), 6/9/10/11,
+  15: FLAT. Rows 12-16: FLAT (l unchanged — the aux geometry is
+  untouched). TOTAL <= 2^-120.36 UNCHANGED (the binding row 15 is
+  untouched). The F128 return stays blocked (~6,486 + shadow ~1,948 =
+  ~8,434-class units vs the 256-unit bar; the M6 recount rides this
+  note).
+- WALK ACCOUNTING: the batched drivers hold the per-arm folded T-vectors
+  simultaneously (2d+1 at ∆⋆, d+1 at nonempty ≈ 1.2/0.6 GiB transient at
+  T=2^22 — replacing the sequential ~4-vector pattern, ~+0.9 GiB at the
+  twist stage, DISCLOSED; the e21/e22 peaks sit in the Ligerito open leg
+  ~3-4 GiB above it, so the PEAK is projected unchanged — the rungs
+  measure it). Point-work per arm is conserved; the per-SC round
+  overheads, the shared eq folds (∆⋆/nonempty) and the shared comp/IncW
+  product folds (I1 batch's j-rounds) are the CPU win.
+- Byte effects: proofs MOVE (43 -> 7 sum-checks per RAM family, fresh
+  transcript order, α draws; the oh/ne/i1/bb round-message sets collapse)
+  — fresh baseline benches/byteid/baseline-rs2.sha; vk and public
+  byte-IDENTICAL (no R1CS matrix change, no ROM change — battery-classified
+  and ASSERTED; the stage-1 finding that machine_config_hash carries
+  exactly SHA256(s1.mats ++ s2.mats) is why). Cross-version rejection:
+  rc20-era proofs fail the HEAD verifier's structure checks (arm counts).

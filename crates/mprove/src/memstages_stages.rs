@@ -4366,3 +4366,355 @@ pub fn twist_mem_from_bytes(bytes: &[u8]) -> Result<TwistMemProof, WireError> {
         bitbind,
     })
 }
+// ─── [RS-2] family-batched ∆⋆ / nonempty drivers (stage-3 residue rung) ────
+//
+// work/prove-rate/representation/07-stage3-plan.md §1: the d per-component
+// one-hotness and non-emptiness sum-checks of ONE address sequence become ONE
+// alpha-batched sum-check each. Every arm keeps EXACTLY its old summand —
+// the ∆⋆ arms at ONE shared ρ (each arm's identity
+// Σ_j eq(ρ,j)·[Â_c(r_c,j)³ + C_c·Â_c(r'_c,j)] = 0 is pointwise-zero in j on
+// honest witnesses, so it holds for EVERY ρ; the Frobenius relation
+// eq(r,u)³ = C(r)·eq(r',u) is per-arm and ρ-free), the nonempty arms at ONE
+// shared ρ (Σ_{u,j} eq(ρ,j)·A_c(u,j) = 1 for every ρ) — batched by fresh F256
+// challenges α_c drawn AFTER the arm params/points and BEFORE the rounds
+// (the RS-3 H124 pattern). Deviation survival Σ α_c δ_c = 0 is one linear
+// constraint on independent challenges: <= 2^-256 (Schwartz-Zippel). The
+// per-round degree is the MAX over arms (arms are ADDED), so Sum d_r per
+// batch is 4n (∆⋆) and w+2n (nonempty), replacing d·(4n) and d·(w+2n).
+// Round messages/claims are the same sums as the per-arm drivers in a
+// different summation order (char-2 adds are XOR), pinned by
+// rs2_batch_matches_sequential_pinned.
+/// One ∆⋆ arm's sampled params (echo-checked by the verifier against the
+/// redrawn sampler output, as `onehot_verify` does).
+#[derive(Clone)]
+pub struct OnehotBatchArm {
+    pub r: Vec<K>,
+    pub r_prime: Vec<K>,
+    pub big_c: K,
+}
+/// ∆⋆ batch for ONE sequence's d components: sample the d params, draw ONE
+/// shared ρ, draw α_c (c < d), prove ONE n-round degree-4 sum-check with
+/// claim 0. Table claims: id 2c = Â_c(r_c, ρ*), id 2c+1 = Â_c(r'_c, ρ*).
+pub fn onehot_batch_prove(
+    tr: &mut Transcript,
+    addrs: &[usize],
+    d: usize,
+    w: usize,
+    n: usize,
+) -> (BoundSc, Vec<OnehotBatchArm>) {
+    let mut ch = FsChallenges {
+        tr,
+        dom_tag: dom::TWIST,
+    };
+    let arms: Vec<OnehotBatchArm> = (0..d)
+        .map(|_| {
+            let p: DeltaStarParams = onehot::sample_delta_star_params(w, &mut ch);
+            OnehotBatchArm {
+                r: p.r,
+                r_prime: p.r_prime,
+                big_c: p.big_c,
+            }
+        })
+        .collect();
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    let alphas: Vec<K> = (0..d).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let deg = 4usize;
+    let pts: Vec<K> = (0..=deg).map(sample_point).collect();
+    let mut eqf = eq_table(&rho);
+    let mut tabs: Vec<(Vec<K>, Vec<K>)> = arms
+        .iter()
+        .enumerate()
+        .map(|(c, arm)| {
+            (
+                fix_address_block_at(addrs, c, w, n, &arm.r),
+                fix_address_block_at(addrs, c, w, n, &arm.r_prime),
+            )
+        })
+        .collect();
+    let mut rounds: Vec<RoundMsg> = Vec::with_capacity(n);
+    let mut rho_all: Vec<K> = Vec::with_capacity(n);
+    for _ in 0..n {
+        let half = eqf.len() / 2;
+        let mut ys = vec![0u128; deg + 1];
+        for e in 0..half {
+            let (elo, ehi) = (eqf[2 * e], eqf[2 * e + 1]);
+            for (pi, &x) in pts.iter().enumerate() {
+                let fe = add(elo, mul(x, add(ehi, elo)));
+                let mut acc: K = 0;
+                for (c, (av, ap)) in tabs.iter().enumerate() {
+                    let alo = av[2 * e];
+                    let ahi = av[2 * e + 1];
+                    let flo = add(alo, mul(x, add(ahi, alo)));
+                    let plo = ap[2 * e];
+                    let phi = ap[2 * e + 1];
+                    let fpl = add(plo, mul(x, add(phi, plo)));
+                    // Â³ + C·Â′ (char-2 cube via two squarings)
+                    let term = add(mul(flo, mul(flo, flo)), mul(arms[c].big_c, fpl));
+                    acc = add(acc, mul(alphas[c], term));
+                }
+                ys[pi] = add(ys[pi], mul(fe, acc));
+            }
+        }
+        let msg = interpolate(&ys);
+        let r = round_io_pub(tr, &msg);
+        rounds.push(RoundMsg(msg));
+        rho_all.push(r);
+        bind_leading(&mut eqf, r);
+        for (av, ap) in tabs.iter_mut() {
+            bind_leading(av, r);
+            bind_leading(ap, r);
+        }
+    }
+    let mut claims: Vec<TableClaim> = Vec::with_capacity(2 * d);
+    for (c, (av, ap)) in tabs.iter().enumerate() {
+        claims.push(TableClaim {
+            id: 2 * c,
+            value: av[0],
+        });
+        claims.push(TableClaim {
+            id: 2 * c + 1,
+            value: ap[0],
+        });
+    }
+    absorb_claims(tr, dom::TWIST, &claims);
+    (
+        BoundSc {
+            sc: SumcheckProof { rounds, claims },
+            rho: rho_all,
+        },
+        arms,
+    )
+}
+/// The batched ∆⋆ structure instance (also the units-pin authority):
+/// per arm [Const(α_c), eq(ρ), T_{2c}³] and [Const(α_c), eq(ρ), Const(C_c),
+/// T_{2c+1}], ids distinct per arm (verifier reads ids/vars + claim VALUES
+/// only, never table contents).
+pub(crate) fn onehot_batch_inst_v(
+    n: usize,
+    alphas: &[K],
+    big_cs: &[K],
+    rho: &[K],
+) -> SumcheckInstance {
+    let d = alphas.len();
+    let mut products = Vec::with_capacity(2 * d);
+    for c in 0..d {
+        let ph0 = TableFactor {
+            id: 2 * c,
+            vars: (0..n).collect(),
+            vals: Vec::new(),
+        };
+        let ph1 = TableFactor {
+            id: 2 * c + 1,
+            vars: (0..n).collect(),
+            vals: Vec::new(),
+        };
+        products.push(Product {
+            factors: vec![
+                Factor::Const(alphas[c]),
+                Factor::Eq {
+                    tau: rho.to_vec(),
+                    first_var: 0,
+                },
+                Factor::Table(ph0.clone()),
+                Factor::Table(ph0.clone()),
+                Factor::Table(ph0),
+            ],
+        });
+        products.push(Product {
+            factors: vec![
+                Factor::Const(alphas[c]),
+                Factor::Eq {
+                    tau: rho.to_vec(),
+                    first_var: 0,
+                },
+                Factor::Const(big_cs[c]),
+                Factor::Table(ph1),
+            ],
+        });
+    }
+    SumcheckInstance {
+        num_vars: n,
+        claim: 0,
+        products,
+    }
+}
+/// Verifier twin of [`onehot_batch_prove`]: redraw the arm params (echo
+/// check), the shared ρ and the αs, then run `sc_verify_bound` on the
+/// batched structure instance.
+pub fn onehot_batch_verify(
+    tr: &mut Transcript,
+    d: usize,
+    w: usize,
+    n: usize,
+    sc: &BoundSc,
+    arms: &[OnehotBatchArm],
+) -> Result<(), String> {
+    if arms.len() != d {
+        return Err("∆⋆ batch arm count".into());
+    }
+    let mut ch = FsChallenges {
+        tr,
+        dom_tag: dom::TWIST,
+    };
+    for arm in arms {
+        let p: DeltaStarParams = onehot::sample_delta_star_params(w, &mut ch);
+        if p.r != arm.r || p.r_prime != arm.r_prime || p.big_c != arm.big_c {
+            return Err("∆⋆ batch params mismatch".into());
+        }
+    }
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    let alphas: Vec<K> = (0..d).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let big_cs: Vec<K> = arms.iter().map(|a| a.big_c).collect();
+    let inst = onehot_batch_inst_v(n, &alphas, &big_cs, &rho);
+    let got = sc_verify_bound(tr, dom::TWIST, &inst, &sc.sc)?;
+    if got != sc.rho {
+        return Err("∆⋆ batch ρ* mismatch".into());
+    }
+    Ok(())
+}
+/// Nonempty batch for ONE sequence's d components: draw ONE shared ρ and
+/// α_c, prove ONE (w+n)-round sum-check with claim Σ α_c. Table claims:
+/// id c = the component at ρ′*.
+pub fn nonempty_batch_prove(
+    tr: &mut Transcript,
+    addrs: &[usize],
+    d: usize,
+    w: usize,
+    n: usize,
+) -> BoundSc {
+    let t = 1usize << n;
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    let alphas: Vec<K> = (0..d).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let mut rounds: Vec<RoundMsg> = Vec::with_capacity(w + n);
+    let mut rho_all: Vec<K> = Vec::with_capacity(w + n);
+    let mut eqf = eq_table(&rho);
+    let mut cvals: Vec<Vec<K>> = (0..d).map(|_| vec![1u128; t]).collect();
+    // ---- u rounds (variables 0..w): degree 1, per-arm (1+X+chi) folds ----
+    for v in 0..w {
+        let (mut m0, mut m1) = (0u128, 0u128);
+        for j in 0..t {
+            let e = eqf[j];
+            if e == 0 {
+                continue;
+            }
+            for c in 0..d {
+                let cv = cvals[c][j];
+                if cv == 0 {
+                    continue;
+                }
+                let base = mul(e, cv);
+                m0 = add(
+                    m0,
+                    mul(
+                        alphas[c],
+                        mul(base, add(1, ((chunk_of(addrs, j, c, w) >> v) & 1) as u128)),
+                    ),
+                );
+                m1 = add(m1, mul(alphas[c], base));
+            }
+        }
+        let ys = [m0, add(m0, m1)];
+        let msg = interpolate(&ys);
+        let r = round_io_pub(tr, &msg);
+        rounds.push(RoundMsg(msg));
+        rho_all.push(r);
+        for c in 0..d {
+            for (j, cv) in cvals[c].iter_mut().enumerate() {
+                *cv = mul(
+                    *cv,
+                    add(add(1, r), ((chunk_of(addrs, j, c, w) >> v) & 1) as u128),
+                );
+            }
+        }
+    }
+    // ---- j rounds (variables w..w+n): degree 2, (eq, per-arm C) folds ----
+    for _ in 0..n {
+        let deg = 2usize;
+        let pts: Vec<K> = (0..=deg).map(sample_point).collect();
+        let half = eqf.len() / 2;
+        let mut ys = vec![0u128; deg + 1];
+        for e in 0..half {
+            let (elo, ehi) = (eqf[2 * e], eqf[2 * e + 1]);
+            for (pi, &x) in pts.iter().enumerate() {
+                let fe = add(elo, mul(x, add(ehi, elo)));
+                let mut acc: K = 0;
+                for c in 0..d {
+                    let (clo, chi) = (cvals[c][2 * e], cvals[c][2 * e + 1]);
+                    let fc = add(clo, mul(x, add(chi, clo)));
+                    acc = add(acc, mul(alphas[c], fc));
+                }
+                ys[pi] = add(ys[pi], mul(fe, acc));
+            }
+        }
+        let msg = interpolate(&ys);
+        let r = round_io_pub(tr, &msg);
+        rounds.push(RoundMsg(msg));
+        rho_all.push(r);
+        bind_leading(&mut eqf, r);
+        for c in cvals.iter_mut() {
+            bind_leading(c, r);
+        }
+    }
+    let claims: Vec<TableClaim> = cvals
+        .iter()
+        .enumerate()
+        .map(|(c, cv)| TableClaim {
+            id: c,
+            value: cv[0],
+        })
+        .collect();
+    absorb_claims(tr, dom::TWIST, &claims);
+    BoundSc {
+        sc: SumcheckProof { rounds, claims },
+        rho: rho_all,
+    }
+}
+/// The batched nonempty structure instance (units-pin authority): per arm
+/// [Const(α_c), eq(ρ, j-vars at w), T_c over the (w+n) cube], claim Σα_c.
+pub(crate) fn nonempty_batch_inst_v(
+    w: usize,
+    n: usize,
+    alphas: &[K],
+    rho: &[K],
+) -> SumcheckInstance {
+    let d = alphas.len();
+    let claim: K = alphas.iter().fold(0, |acc, &a| add(acc, a));
+    let products: Vec<Product> = (0..d)
+        .map(|c| Product {
+            factors: vec![
+                Factor::Const(alphas[c]),
+                Factor::Eq {
+                    tau: rho.to_vec(),
+                    first_var: w,
+                },
+                Factor::Table(TableFactor {
+                    id: c,
+                    vars: (0..w + n).collect(),
+                    vals: Vec::new(),
+                }),
+            ],
+        })
+        .collect();
+    SumcheckInstance {
+        num_vars: w + n,
+        claim,
+        products,
+    }
+}
+/// Verifier twin of [`nonempty_batch_prove`].
+pub fn nonempty_batch_verify(
+    tr: &mut Transcript,
+    d: usize,
+    w: usize,
+    n: usize,
+    sc: &BoundSc,
+) -> Result<(), String> {
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    let alphas: Vec<K> = (0..d).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let inst = nonempty_batch_inst_v(w, n, &alphas, &rho);
+    let got = sc_verify_bound(tr, dom::TWIST, &inst, &sc.sc)?;
+    if got != sc.rho {
+        return Err("nonempty batch ρ* mismatch".into());
+    }
+    Ok(())
+}
