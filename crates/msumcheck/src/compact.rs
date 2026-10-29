@@ -1851,7 +1851,11 @@ pub fn prove_compact_hinted(
                         Some(
                             (0..nfb)
                                 .map(|fb| {
-                                    let mut acc = wts[0];
+                                    // NOTE: wts[0] (the bound offset) lives
+                                    // in the sidx part ONLY — baking it here
+                                    // too would double-add it to zero in
+                                    // char 2 and DROP it from every value.
+                                    let mut acc = F256::ZERO;
                                     for &(j, k) in &sf {
                                         if (fb >> k) & 1 == 1 {
                                             acc = acc.add(wts[j + 1]);
