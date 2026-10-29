@@ -20,7 +20,7 @@ set -u
 # (STAGE3_RS2=1): the OHF-only rung skips them.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
-BASE_SHA="${STAGE3_BASE:-09536444}"
+BASE_SHA="${STAGE3_BASE:-9c8965e5}"
 RS2="${STAGE3_RS2:-0}"
 BW=/tmp/stage3-base
 LOGS="$ROOT/stage3-gate-logs"; mkdir -p "$LOGS"
@@ -106,6 +106,10 @@ if [ "$RS2" = "1" ]; then
   grep -q 'rs2_stage_units_pinned ... ok' "$LOGS/test.log" || fail "G4 RS-2 units pin not ok"
   grep -q 'rs2_batch_matches_generic_pinned ... ok' "$LOGS/test.log" || fail "G4 RS-2 algebra pin not ok"
 fi
+# [stage-3 followups] the comp-evaluation identity pin + the shadow
+# family's batched-units pin (rerun with STAGE3_RS2=1 asserts both).
+grep -q 'comp1h_walk_identity_pinned ... ok' "$LOGS/test.log" || fail "G4 comp1h identity pin not ok"
+grep -q 'shadow_family_units_pinned ... ok' "$LOGS/test.log" || fail "G4 shadow family units pin not ok"
 
 echo "== G5 selfcheck at HEAD (jail-verify + flips + tampered output)"
 env -u CARGO_TARGET_DIR CARGO_TARGET_DIR="$ROOT/target" bash scripts/selfcheck.sh >"$LOGS/selfcheck.log" 2>&1
