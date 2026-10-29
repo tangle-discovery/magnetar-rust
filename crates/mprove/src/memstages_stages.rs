@@ -3682,12 +3682,10 @@ pub fn owt_stage_verify(
         return Err("shadow: sequence count".into());
     }
     let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
-    for (s, (ohs, oarms)) in proof.oh_b.iter().enumerate() {
-        let _ = s;
+    // the prove's order: per sequence [∆⋆ batch, nonempty batch]
+    for ((ohs, oarms), ne) in proof.oh_b.iter().zip(proof.ne_b.iter()) {
         onehot_batch_verify(tr, SH_D, SH_W, n, ohs, oarms)
             .map_err(|e| format!("shadow ∆⋆ batch: {e}"))?;
-    }
-    for ne in proof.ne_b.iter() {
         nonempty_batch_verify(tr, SH_D, SH_W, n, ne)
             .map_err(|e| format!("shadow ne batch: {e}"))?;
     }
@@ -4028,6 +4026,7 @@ mod owt_tests {
         assert_eq!(u, 652, "batched shadow family units (dated-note authority)");
     }
 
+    #[test]
     fn shadow_roundtrip_and_tamper() {
         let n = 6usize;
         // emissions: 8 bytes at λ=0; 3 bytes at λ=8; a CROSSING 8-byte
