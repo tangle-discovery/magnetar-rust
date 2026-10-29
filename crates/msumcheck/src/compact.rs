@@ -1168,76 +1168,9 @@ impl<'a> FactorView<'a> {
     fn eval(&mut self, e: usize) -> F256 {
         match self.f {
             EF::Dense { src, pos, .. } => src[self.gather(pos, e)],
-            EF::Byte {
-                src, pos, bc, eqk, ..
-            } => {
-                let x = self.gather(pos, e);
-                if bc.is_empty() {
-                    if src.bit(x) {
-                        F256::ONE
-                    } else {
-                        F256::ZERO
-                    }
-                } else {
-                    // [scale-memory] lazy pattern bind: bound value =
-                    // XOR over set patterns of eqk[q] (char-2 sum of the
-                    // exact multilinear folds — identical to the eager
-                    // materialization's values)
-                    let base = x << bc.len();
-                    let mut v = (0u128, 0u128);
-                    for (q, &w) in eqk.iter().enumerate() {
-                        if src.bit(base | q) {
-                            v.0 ^= w.lo.0;
-                            v.1 ^= w.hi.0;
-                        }
-                    }
-                    F256 {
-                        lo: K(v.0),
-                        hi: K(v.1),
-                    }
-                }
-            }
-            EF::Sparse { sup, pos } => {
-                let idx = self.gather(pos, e) as u64;
-                match sup.binary_search_by_key(&idx, |(i, _)| *i) {
-                    Ok(k) => sup[k].1,
-                    Err(_) => F256::ZERO,
-                }
-            }
-            EF::Comp1H {
-                pc,
-                lt,
-                off,
-                pos,
-                sup,
-                virgin,
-                idx,
-            } => {
-                let own = self.gather(pos, e) as u64;
-                if *virgin {
-                    // [repr stage-3 followups] pc-direct evaluation: every
-                    // own var is still boolean here, so the table value at
-                    // the entry is delta(m, chunk_i(pc(u))) — O(w) bit
-                    // compares against the pc bytes, no support touched.
-                    let t = 1u64 << lt;
-                    let u = (own & (t - 1)) as usize;
-                    let m = own >> lt;
-                    let w = pos.len() - lt;
-                    for j in 0..w {
-                        let want = ((m >> j) & 1) as u8;
-                        if (pc[u + ((off + j) << lt)] & 1) != want {
-                            return F256::ZERO;
-                        }
-                    }
-                    F256::ONE
-                } else if let Some(ix) = idx {
-                    ix.get(own)
-                } else {
-                    match sup.binary_search_by_key(&own, |(i, _)| *i) {
-                        Ok(k) => sup[k].1,
-                        Err(_) => F256::ZERO,
-                    }
-                }
+            EF::Byte { .. } | EF::Sparse { .. } | EF::Comp1H { .. } => {
+                let pos = self.pos_table();
+                self.eval_own(self.gather(pos, e))
             }
             EF::Eq { .. } => self.eq.as_mut().unwrap().eval(e),
             EF::Bits {
@@ -1254,6 +1187,89 @@ impl<'a> FactorView<'a> {
                 v
             }
             EF::Const { v } => *v,
+        }
+    }
+
+    /// The factor's positions (table kinds only — the gather source).
+    #[inline]
+    fn pos_table(&self) -> &[usize] {
+        match self.f {
+            EF::Byte { pos, .. } | EF::Sparse { pos, .. } | EF::Comp1H { pos, .. } => pos,
+            _ => unreachable!("pos_table on a non-table factor"),
+        }
+    }
+
+    /// Table-factor value at an OWN index (the sweep's amortized path:
+    /// the caller computed the own index from its sidx/fb split instead
+    /// of gathering per visit). Identical body per kind to [`Self::eval`]
+    /// after its gather — same table, same own index, same value.
+    #[inline]
+    fn eval_own(&mut self, own: usize) -> F256 {
+        match self.f {
+            EF::Dense { src, .. } => src[own],
+            EF::Byte {
+                src, bc, eqk, ..
+            } => {
+                if bc.is_empty() {
+                    if src.bit(own) {
+                        F256::ONE
+                    } else {
+                        F256::ZERO
+                    }
+                } else {
+                    let base = own << bc.len();
+                    let mut v = (0u128, 0u128);
+                    for (q, &w) in eqk.iter().enumerate() {
+                        if src.bit(base | q) {
+                            v.0 ^= w.lo.0;
+                            v.1 ^= w.hi.0;
+                        }
+                    }
+                    F256 {
+                        lo: K(v.0),
+                        hi: K(v.1),
+                    }
+                }
+            }
+            EF::Sparse { sup, .. } => {
+                let idx = own as u64;
+                match sup.binary_search_by_key(&idx, |(i, _)| *i) {
+                    Ok(k) => sup[k].1,
+                    Err(_) => F256::ZERO,
+                }
+            }
+            EF::Comp1H {
+                pc,
+                lt,
+                off,
+                pos,
+                sup,
+                virgin,
+                idx,
+            } => {
+                if *virgin {
+                    let t = 1u64 << lt;
+                    let u = (own as u64 & (t - 1)) as usize;
+                    let m = (own as u64) >> lt;
+                    let w = pos.len() - lt;
+                    for j in 0..w {
+                        let want = ((m >> j) & 1) as u8;
+                        if (pc[u + ((off + j) << lt)] & 1) != want {
+                            return F256::ZERO;
+                        }
+                    }
+                    F256::ONE
+                } else if let Some(ix) = idx {
+                    ix.get(own as u64)
+                } else {
+                    let key = own as u64;
+                    match sup.binary_search_by_key(&key, |(i, _)| *i) {
+                        Ok(k) => sup[k].1,
+                        Err(_) => F256::ZERO,
+                    }
+                }
+            }
+            _ => unreachable!("eval_own on a non-table factor"),
         }
     }
 
@@ -1748,6 +1764,128 @@ pub fn prove_compact_hinted(
                 .collect();
             let nfree = free_pos.len();
             let d = prods[pi].len();
+            // [repr stage-3 followups] per-factor OWN-INDEX SPLIT: the
+            // factor's own index bits come from (a) the driver's sidx
+            // bits, (b) the free bits, (c) the round bit. (a) becomes a
+            // per-sidx extraction and (b) a per-round table, so the
+            // per-visit table eval is own = sp | fbtab[fb] (| round bit)
+            // — O(1) instead of an O(|pos|) bit-gather per factor per
+            // half. Eq keeps its LUT on the entry index; Bits splits
+            // additively (offset + sidx part + fb part + round weight).
+            // Same own index through the same table path as the gather:
+            // values identical, pinned by the compact-vs-materialized
+            // tests.
+            enum SweepPart {
+                Own {
+                    sd: Vec<(usize, usize)>, // (own rank, sidx bit)
+                    sf: Vec<(usize, usize)>, // (own rank, fb bit)
+                    fbtab: Option<Vec<usize>>,
+                    rr: Option<usize>,
+                },
+                Bits2 {
+                    sd: Vec<(usize, usize)>,
+                    sf: Vec<(usize, usize)>,
+                    fbtab: Option<Vec<F256>>,
+                    rr: Option<usize>,
+                    wts: Vec<F256>,
+                },
+                Passthrough,
+            }
+            let sidx_bit_of = |q: usize| -> usize {
+                // dpos rank q -> sidx bit (round rank removed, order kept)
+                match rrank {
+                    Some(rr) if q > rr => q - 1,
+                    _ => q,
+                }
+            };
+            let mut pre: Vec<SweepPart> = Vec::with_capacity(d);
+            for &fi in prods[pi].iter() {
+                let fpos = pool[fi].pos().to_vec();
+                let mut sd = Vec::new();
+                let mut sf = Vec::new();
+                let mut rr = None;
+                let mut is_bits = false;
+                if let EF::Bits { .. } = &pool[fi] {
+                    is_bits = true;
+                }
+                for (j, &v) in fpos.iter().enumerate() {
+                    if v == r {
+                        rr = Some(j);
+                    } else if let Some(q) = dpos.iter().position(|&x| x == v) {
+                        sd.push((j, sidx_bit_of(q)));
+                    } else if let Some(k) =
+                        free_pos.iter().position(|&x| x == v - r - 1)
+                    {
+                        sf.push((j, k));
+                    } else {
+                        unreachable!("factor var {v} neither driver, free nor round");
+                    }
+                }
+                if is_bits {
+                    let wts: Vec<F256> = match &pool[fi] {
+                        EF::Bits { weights, offset, .. } => std::iter::once(*offset)
+                            .chain(weights.iter().map(|&w| F256::from_k(w)))
+                            .collect(),
+                        _ => unreachable!(),
+                    };
+                    let fbtab = if nfb <= 4096 {
+                        Some(
+                            (0..nfb)
+                                .map(|fb| {
+                                    let mut acc = wts[0];
+                                    for &(j, k) in &sf {
+                                        if (fb >> k) & 1 == 1 {
+                                            acc = acc.add(wts[j + 1]);
+                                        }
+                                    }
+                                    acc
+                                })
+                                .collect(),
+                        )
+                    } else {
+                        None
+                    };
+                    pre.push(SweepPart::Bits2 {
+                        sd,
+                        sf,
+                        fbtab,
+                        rr,
+                        wts,
+                    });
+                } else if matches!(
+                    &pool[fi],
+                    EF::Dense { .. }
+                        | EF::Byte { .. }
+                        | EF::Sparse { .. }
+                        | EF::Comp1H { .. }
+                ) {
+                    let fbtab = if nfb <= 4096 {
+                        Some(
+                            (0..nfb)
+                                .map(|fb| {
+                                    let mut own = 0usize;
+                                    for &(j, k) in &sf {
+                                        if (fb >> k) & 1 == 1 {
+                                            own |= 1usize << j;
+                                        }
+                                    }
+                                    own
+                                })
+                                .collect(),
+                        )
+                    } else {
+                        None
+                    };
+                    pre.push(SweepPart::Own {
+                        sd,
+                        sf,
+                        fbtab,
+                        rr,
+                    });
+                } else {
+                    pre.push(SweepPart::Passthrough);
+                }
+            }
             // [w2-par] flattened (sidx, fb) iteration space with fixed-
             // boundary chunks and per-chunk accumulators XOR-combined.
             // Every chunk runs exactly the serial loop's visits (same
@@ -1757,27 +1895,136 @@ pub fn prove_compact_hinted(
             // already rely on.
             let nfb = 1usize << nfree;
             let total = (proj.len() as u64) * (nfb as u64);
-            let run_item = |sidx: u64, fb: usize, views: &mut [FactorView], ch: &mut [F256]| {
+            // per-thread sweep state: the sidx parts are recomputed on a
+            // sidx change (chunk boundaries can split a sidx group).
+            struct Sweep<'a> {
+                pre: &'a [SweepPart],
+                sp: Vec<usize>,
+                spv: Vec<F256>,
+                cur: u64,
+                dscat: &'a [usize],
+                free_pos: &'a [usize],
+            }
+            impl<'a> Sweep<'a> {
+                fn refresh(&mut self, sidx: u64) {
+                    if self.cur == sidx {
+                        return;
+                    }
+                    self.cur = sidx;
+                    for (k, p) in self.pre.iter().enumerate() {
+                        match p {
+                            SweepPart::Own { sd, .. } => {
+                                let mut sp = 0usize;
+                                for &(j, b) in sd {
+                                    if (sidx >> b) & 1 == 1 {
+                                        sp |= 1usize << j;
+                                    }
+                                }
+                                self.sp[k] = sp;
+                            }
+                            SweepPart::Bits2 { sd, wts, .. } => {
+                                let mut acc = wts[0];
+                                for &(j, b) in sd {
+                                    if (sidx >> b) & 1 == 1 {
+                                        acc = acc.add(wts[j + 1]);
+                                    }
+                                }
+                                self.spv[k] = acc;
+                            }
+                            SweepPart::Passthrough => {}
+                        }
+                    }
+                }
+            }
+            let mk_sweep =
+                |pre: &Vec<SweepPart>| -> Sweep {
+                    Sweep {
+                        pre: &pre[..],
+                        sp: vec![0; pre.len()],
+                        spv: vec![F256::ZERO; pre.len()],
+                        cur: u64::MAX,
+                        dscat: &dscat,
+                        free_pos: &free_pos,
+                    }
+                };
+            let run_item = |sidx: u64,
+                            fb: usize,
+                            views: &mut [FactorView],
+                            sw: &mut Sweep,
+                            ch: &mut [F256]| {
                 let mut base = 0usize;
-                for (k2, &off) in dscat.iter().enumerate() {
+                for (k2, &off) in sw.dscat.iter().enumerate() {
                     if (sidx >> k2) & 1 == 1 {
                         base |= 1usize << off;
                     }
                 }
                 let mut i = base;
-                for (k, &off) in free_pos.iter().enumerate() {
+                for (k, &off) in sw.free_pos.iter().enumerate() {
                     if (fb >> k) & 1 == 1 {
                         i |= 1usize << off;
                     }
                 }
                 let e0 = i << 1;
                 let e1 = e0 | 1;
+                sw.refresh(sidx);
                 let mut u = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                 let mut v = [F256::ZERO; crate::MAX_PRODUCT_FACTORS];
                 let mut dead = false;
                 for k in 0..d {
-                    u[k] = views[k].eval(e0);
-                    v[k] = views[k].eval(e1);
+                    match &sw.pre[k] {
+                        SweepPart::Own {
+                            sf, fbtab, rr, ..
+                        } => {
+                            let own0 = sw.sp[k]
+                                | match fbtab.as_ref() {
+                                    Some(t) => t[fb],
+                                    None => {
+                                        let mut own = sw.sp[k];
+                                        for &(j, q) in sf {
+                                            if (fb >> q) & 1 == 1 {
+                                                own |= 1usize << j;
+                                            }
+                                        }
+                                        own
+                                    }
+                                };
+                            let own1 = match rr {
+                                Some(j) => own0 | (1usize << j),
+                                None => own0,
+                            };
+                            u[k] = views[k].eval_own(own0);
+                            v[k] = views[k].eval_own(own1);
+                        }
+                        SweepPart::Bits2 {
+                            sf,
+                            fbtab,
+                            rr,
+                            wts,
+                            ..
+                        } => {
+                            let mut b0 = sw.spv[k];
+                            match fbtab.as_ref() {
+                                Some(t) => b0 = b0.add(t[fb]),
+                                None => {
+                                    for &(j, q) in sf {
+                                        if (fb >> q) & 1 == 1 {
+                                            b0 = b0.add(wts[j + 1]);
+                                        }
+                                    }
+                                }
+                            }
+                            let b1 = match rr {
+                                Some(j) => b0.add(wts[*j + 1]),
+                                None => b0,
+                            };
+                            u[k] = b0;
+                            v[k] = b1;
+                        }
+                        SweepPart::Passthrough => {
+                            u[k] = views[k].eval(e0);
+                            v[k] = views[k].eval(e1);
+                        }
+                    }
                     if u[k].is_zero() && v[k].is_zero() {
                         dead = true;
                         break;
@@ -1800,6 +2047,8 @@ pub fn prove_compact_hinted(
                     std::thread::scope(|s| {
                         for (ci, ch) in blocks.into_iter().enumerate() {
                             let run_item = &run_item;
+                            let mk_sweep = &mk_sweep;
+                            let pre = &pre;
                             s.spawn(move || {
                                 let start = ci * clen;
                                 let end = ((ci + 1) * clen).min(nitems);
@@ -1811,10 +2060,11 @@ pub fn prove_compact_hinted(
                                     .iter()
                                     .map(|&fi| FactorView::new(&pool[fi], r))
                                     .collect();
+                                let mut sw = mk_sweep(pre);
                                 for flat in start..end {
                                     let sidx = proj[flat >> nfree];
                                     let fb = flat & (nfb - 1);
-                                    run_item(sidx, fb, &mut views, ch);
+                                    run_item(sidx, fb, &mut views, &mut sw, ch);
                                 }
                             });
                         }
@@ -1830,9 +2080,10 @@ pub fn prove_compact_hinted(
                     .iter()
                     .map(|&fi| FactorView::new(&pool[fi], r))
                     .collect();
+                let mut sw = mk_sweep(&pre);
                 for &sidx in proj.iter() {
                     for fb in 0..nfb {
-                        run_item(sidx, fb, &mut views, &mut sp_evals);
+                        run_item(sidx, fb, &mut views, &mut sw, &mut sp_evals);
                     }
                 }
             }
