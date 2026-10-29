@@ -151,6 +151,25 @@ fn val(cf: &CFactor, e: usize) -> F256 {
                 Err(_) => F256::ZERO,
             }
         }
+        CFactor::Comp1H { pc, lt, off, pos } => {
+            let own = gather(pos, e);
+            let t = 1usize << lt;
+            let u = own & (t - 1);
+            let m = own >> lt;
+            let w = pos.len() - lt;
+            let mut hit = true;
+            for j in 0..w {
+                if ((pc[u + ((off + j) << lt)] & 1) as usize) != ((m >> j) & 1) {
+                    hit = false;
+                    break;
+                }
+            }
+            if hit {
+                F256::ONE
+            } else {
+                F256::ZERO
+            }
+        }
         CFactor::Eq { pt, pos, scalar } => {
             let mut a = *scalar;
             for (k, &p) in pos.iter().enumerate() {
@@ -218,6 +237,9 @@ fn main() {
                 }
                 CFactor::Sparse8 { sup, pos } => {
                     format!("Sparse8(sup:{}, pos:{:?})", sup.len(), pos)
+                }
+                CFactor::Comp1H { lt, off, pos, .. } => {
+                    format!("Comp1H(lt:{lt} off:{off} w:{}, pos:{:?})", pos.len() - lt, pos)
                 }
                 CFactor::Bits { pos, .. } => format!("Bits(pos:{:?})", pos),
                 CFactor::Const { .. } => "Const".into(),

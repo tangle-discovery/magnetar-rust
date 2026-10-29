@@ -387,6 +387,23 @@ fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
                     Err(_) => mfield::K::ZERO,
                 }
             }
+            CFactor::Comp1H { pc, lt, off, pos } => {
+                // [repr stage-3 followups] pc-direct: identical to the
+                // Sparse8 view of the derived support.
+                let own = gather(pos, e);
+                let t = 1usize << lt;
+                let u = own & (t - 1);
+                let m = own >> lt;
+                let w = pos.len() - lt;
+                let mut hit = true;
+                for j in 0..w {
+                    if ((pc[u + ((off + j) << lt)] & 1) as usize) != ((m >> j) & 1) {
+                        hit = false;
+                        break;
+                    }
+                }
+                mfield::K(hit as u128)
+            }
             CFactor::Eq { pt, pos, scalar } => {
                 let mut v = mfield::K(scalar.lo.0 as u128);
                 for (k, &p) in pos.iter().enumerate() {
