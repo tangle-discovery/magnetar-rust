@@ -3021,8 +3021,9 @@ pub(crate) fn bitbind_inst_v_pub(a: usize, d: usize, n: usize, rho_cycle: &[K], 
     bitbind_inst_v(a, d, n, rho_cycle, claim)
 }
 
-/// test-only re-export of the private batched bitbind shape (units pin).
-#[cfg(test)]
+/// The batched bitbind VERIFIER instance (structure-only): the shadow
+/// output stage's B4 verify + the units pin read it ([repr stage-3
+/// followups] — no longer test-only when the shadow stage batches).
 pub(crate) fn bitbind_batch_inst_v_pub(
     a: usize,
     d: usize,
