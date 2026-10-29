@@ -63,8 +63,11 @@ verify_one() { # <bin> <vk> <dir> <tag>
 }
 
 # preprocess once per side (the re-slice must NOT move the vk: assert IDENTICAL)
-env MAGNETAR_THREADS=$THREADS "$HB/magnetar-preprocess" --program "$ELF" --vk "$W/head/vk.bin" >/dev/null 2>&1
-env MAGNETAR_THREADS=$THREADS "$BB/magnetar-preprocess" --program "$ELF" --vk "$W/base/vk.bin" >/dev/null 2>&1
+env MAGNETAR_THREADS=$THREADS "$HB/magnetar-preprocess" --program "$ELF" --vk "$W/head/vk.bin" >"$W/pp-head.log" 2>&1 \
+  || { echo "STAGE3-AB FAIL head preprocess"; tail -5 "$W/pp-head.log"; exit 1; }
+env MAGNETAR_THREADS=$THREADS "$BB/magnetar-preprocess" --program "$ELF" --vk "$W/base/vk.bin" >"$W/pp-base.log" 2>&1 \
+  || { echo "STAGE3-AB FAIL base preprocess"; tail -5 "$W/pp-base.log"; exit 1; }
+ls -la "$W/head/vk.bin" "$W/base/vk.bin"
 # [rc19] the vk moves in machine_constraint_hash ONLY (s1 rows changed)
 python3 -c "
 vb=open('$W/base/vk.bin','rb').read(); vh=open('$W/head/vk.bin','rb').read()
