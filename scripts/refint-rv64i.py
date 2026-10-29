@@ -194,13 +194,15 @@ def run(path, input32, max_ret):
             if iw == 0x00000073:             # ECALL
                 a7, a0, a1 = x[17], x[10], x[11]
                 if a7 == 1:
-                    v = 32
-                elif a7 == 2:
-                    off = a0
+                    v = None
+                    x[10] = 32   # ECALL-1/2 write the result into a0 (a
+                elif a7 == 2:    # software-convention register, NOT rd —
+                    off = a0     # rd of the ECALL word is x0; the value
                     n = 0 if off >= 32 else min(8, 32 - off)
-                    v = 0
+                    v = 0        # must land in x10 — the caught refint
                     for i in range(n):
                         v |= input32[off + i] << (8 * i)
+                    x[10] = v    # bug behind the whole genbug class)
                 elif a7 == 3:
                     if not 1 <= a1 <= 8:
                         return f"fault:ecall-badlen:{a1}", ret, out.hex()
