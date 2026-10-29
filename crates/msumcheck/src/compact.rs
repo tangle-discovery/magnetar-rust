@@ -1957,19 +1957,6 @@ pub fn prove_compact_hinted(
                     }
                 }
             }
-            if std::env::var("MAGNETAR_SPLIT_DEBUG").is_ok() {
-                for (k, pk) in pre.iter().enumerate() {
-                    match pk {
-                        SweepPart::Own { sd, sf, rr, .. } => eprintln!(
-                            "PREDBG r={r} k={k} OWN dpos={dpos:?} free={free_pos:?} sd={sd:?} sf={sf:?} rr={rr:?}",
-                        ),
-                        SweepPart::Bits2 { sd, sf, rr, .. } => eprintln!(
-                            "PREDBG r={r} k={k} BITS sd={sd:?} sf={sf:?} rr={rr:?}",
-                        ),
-                        SweepPart::Passthrough => eprintln!("PREDBG r={r} k={k} PASS",),
-                    }
-                }
-            }
             fn mk_sweep<'a>(
                 pre: &'a [SweepPart],
                 dscat: &'a [usize],
@@ -2065,43 +2052,6 @@ pub fn prove_compact_hinted(
                     if u[k].is_zero() && v[k].is_zero() {
                         dead = true;
                         break;
-                    }
-                }
-                let split_dbg = std::env::var("MAGNETAR_SPLIT_DEBUG").is_ok();
-                if split_dbg {
-                    for k in 0..d {
-                        let (a2, b2) = (views[k].eval(e0), views[k].eval(e1));
-                        if a2 != u[k] || b2 != v[k] {
-                            let (own0, own1) = match &sw.pre[k] {
-                                SweepPart::Own { sf, fbtab, rr, .. } => {
-                                    let base = sw.sp[k]
-                                        | fbtab.as_ref().map_or(0, |t| t[fb]);
-                                    let _ = sf;
-                                    (
-                                        base,
-                                        match rr {
-                                            Some(j) => base | (1usize << j),
-                                            None => base,
-                                        },
-                                    )
-                                }
-                                _ => (usize::MAX, usize::MAX),
-                            };
-                            let (g0, g1) = match &views[k].f {
-                                EF::Dense { pos, .. }
-                                | EF::Byte { pos, .. }
-                                | EF::Sparse { pos, .. }
-                                | EF::Comp1H { pos, .. } => (
-                                    views[k].gather(pos, e0),
-                                    views[k].gather(pos, e1),
-                                ),
-                                _ => (usize::MAX, usize::MAX),
-                            };
-                            eprintln!(
-                                "SPLITDBG r={r} k={k} sidx={sidx:x} fb={fb:x} e0={e0:x} own0={own0:x} own1={own1:x} g0={g0:x} g1={g1:x} sp={:x} split=({:?},{:?}) eval=({a2:?},{b2:?})",
-                                sw.sp[k], u[k], v[k]
-                            );
-                        }
                     }
                 }
                 if !dead {
@@ -4038,136 +3988,6 @@ mod shape_tests {
                             x.lo.0 as u64, (x.lo.0>>64) as u64, y.lo.0 as u64, (y.lo.0>>64) as u64);
                     }
                 }
-            }
-        }
-    }
-
-    trait RetainMask {
-        fn retain_index_keep_order(&mut self, mask: usize);
-    }
-    impl RetainMask for Vec<Vec<CFactor>> {
-        fn retain_index_keep_order(&mut self, mask: usize) {
-            let mut out = Vec::new();
-            for (i, p) in self.drain(..).enumerate() {
-                if mask & (1 << i) != 0 {
-                    out.push(p);
-                }
-            }
-            *self = out;
-        }
-    }
-
-    /// TEMP debug: single H2-arm-shaped product vs ground truth.
-    #[test]
-    fn debug_split_bisect() {
-        use std::sync::Arc;
-        struct TsR2(u64);
-        impl ChallengeSource for TsR2 {
-            fn challenge_field(&mut self, _d: u32) -> K {
-                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
-                K(self.0 as u128)
-            }
-            fn challenge_field256(&mut self, _d: u32) -> F256 {
-                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
-                F256 {
-                    lo: K(self.0 as u128),
-                    hi: K(self.0.rotate_left(32) as u128),
-                }
-            }
-        }
-        let (lt, a, chunks) = (4usize, 12usize, vec![(0usize, 4usize), (4, 4), (8, 4)]);
-        // the PIN's exact stream (comp1h_walk_identity_pinned at (4,12))
-        let mut s = 0xC0FFEEu64 + 7 * (lt as u64) + a as u64;
-        let mut rnd = || {
-            s = s.wrapping_add(0x9E3779B97F4A7C15);
-            s
-        };
-        let mk_k = |s: &mut u64| {
-            *s = s.wrapping_add(0x9E3779B97F4A7C15);
-            let z = *s;
-            let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
-            K(((z ^ (z >> 27)) as u128) << 64 | z.wrapping_mul(0x94D049BB133111EB) as u128)
-        };
-        let t = 1usize << lt;
-        let cube = lt + a;
-        let mut s = 777u64;
-        let mut mk_k = |s: &mut u64| {
-            *s = s.wrapping_add(0x9E3779B97F4A7C15);
-            let z = *s;
-            K((z ^ (z >> 31)) as u128)
-        };
-        let mut pcb = vec![0u8; t * a];
-        for b in pcb.iter_mut() {
-            *b = (rnd() & 1) as u8;
-        }
-        let pc = Arc::new(pcb);
-        let eqpt: Vec<K> = (0..cube).map(|_| mk_k(&mut s)).collect();
-        let pos_of = |i: usize| -> Vec<usize> {
-            let (off, w) = chunks[i];
-            (0..lt).chain(lt + off..lt + off + w).collect()
-        };
-        let d = chunks.len();
-        let eq_u: Vec<K> = (0..lt).map(|_| mk_k(&mut s)).collect();
-        let fy: Vec<K> = (0..(1usize << a)).map(|_| mk_k(&mut s)).collect();
-        let mut prods: Vec<Vec<CFactor>> = Vec::new();
-        for i in 0..d {
-            prods.push(vec![
-                CFactor::eq(eq_u.clone(), (0..lt).collect()),
-                CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i)),
-                CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i)),
-            ]);
-            let (off, w) = chunks[i];
-            let mut dm = vec![K::ZERO; 1usize << w];
-            dm[0] = K::ONE;
-            prods.push(vec![
-                CFactor::eq(eq_u.clone(), (0..lt).collect()),
-                CFactor::tab(dm, (lt + off..lt + off + w).collect()),
-                CFactor::cst(K::ONE),
-            ]);
-        }
-        let mut h2 = vec![CFactor::eq(eqpt.clone(), (0..cube).collect())];
-        for i in 0..d {
-            h2.push(CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i)));
-        }
-        h2.push(CFactor::bits((lt..cube).collect()));
-        prods.push(h2);
-        let mut h4 = vec![CFactor::eq(eqpt.clone(), (0..cube).collect())];
-        for i in 0..d {
-            h4.push(CFactor::comp1h(Arc::clone(&pc), lt, chunks[i].0, pos_of(i)));
-        }
-        h4.push(CFactor::tab(fy.clone(), (lt..cube).collect()));
-        prods.push(h4);
-        let threads = std::env::var("DBG_THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
-        let mask = std::env::var("DBG_PRODUCTS").ok().and_then(|v| usize::from_str_radix(&v, 2).ok()).unwrap_or(0b11111111);
-        let all_len = prods.len();
-        prods.retain_index_keep_order(mask);
-        let _ = all_len;
-        let mut ts1 = TsR2(0x5EED_0011);
-        let (r1, _f1) = prove_compact(prods.clone(), cube, &mut ts1, 0xB2, threads).unwrap();
-        let mat: Vec<Vec<Vec<K>>> = prods
-            .iter()
-            .map(|p| p.iter().map(|f| expand_cf(f, cube)).collect())
-            .collect();
-        let mut b = crate::SumcheckBuilder::try_new(mat).unwrap();
-        let mut ts2 = TsR2(0x5EED_0011);
-        let mut ref_rounds: Vec<Vec<F256>> = Vec::new();
-        for _ in 0..cube {
-            ref_rounds.push(b.round_polynomial());
-            b.bind(ts2.challenge_field256(0xB2));
-        }
-        for (rr, (ra, rb)) in r1.iter().zip(ref_rounds.iter()).enumerate() {
-            let n = ra.len().max(rb.len());
-            let mut bad = false;
-            for j in 0..n {
-                let x = ra.get(j).copied().unwrap_or(F256::ZERO);
-                let y = rb.get(j).copied().unwrap_or(F256::ZERO);
-                if x != y {
-                    eprintln!("DBG round {rr} coef {j}: engine {x:?} ref {y:?}");
-                    bad = true;
-                }
-            }
-            if bad {
-                panic!("debug_split_bisect: round {rr} differs");
             }
         }
     }
