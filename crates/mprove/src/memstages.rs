@@ -59,7 +59,30 @@ pub(crate) fn embed_point(pt: &[K]) -> Vec<F256> {
 /// (u, j, q) routing cube. Its G block (2^(log_t+3+lq) bits) OOM-killed
 /// output-heavy shapes; the routing now lives in the AUX_EQM components.
 /// [removed 2026-10-22] AUX_CNT = 107 — the coverage counter bits. S2n
-pub const AUX_OHF: u32 = 109; // (u, m:a_rom) one-hot of pc(u)
+/// [removed 2026-10-28, repr stage 3 OHF fetch re-slice] AUX_OHF = 109 —
+/// the UNSLICED (u, m:a_rom) one-hot of pc(u), 2^a_rom bits/row-equiv
+/// (4,096 at a_rom=12 — the OHF-locked breadth fork). Replaced by the
+/// d_f component tables below (codes 160+i): OHF_i(u, m_i) =
+/// 1[m_i = chunk i of pc(u)], d_f·2^ceil(a_rom/d_f) bits/row-equiv; the
+/// virtual full one-hot is the EXACT product of the component mles
+/// (pinned by ohf_reslice_product_identity_pinned), so H2/H4 keep their
+/// summands verbatim with the product inlined.
+pub const AUX_OHFC: u32 = 160;
+pub const OHF_D: usize = 3;
+
+/// The fetch chunking (offset, width) over the a_rom pc bits: d_f chunks
+/// as equal as possible (a_rom=13 -> [5,4,4]), bigger chunks first. Pure
+/// function of a_rom — the prover, the verifier and the geom twin all
+/// call this same rule, so no vk field carries it.
+pub fn ohf_chunks(a_rom: u32) -> Vec<(usize, usize)> {
+    let a = a_rom as usize;
+    let d = if a >= OHF_D { OHF_D } else { a.max(1) };
+    let base = a / d;
+    let rem = a % d;
+    (0..d)
+        .map(|i| (i * base + i.min(rem), base + usize::from(i < rem)))
+        .collect()
+}
 /// (u, i:5) — 32-bit zero-extended tape len(u); committed so the value
 /// identities (S1v) and the row carry chain (S1c) pin it to the trace.
 /// (u, i:5) — carry-into-bit-i of the integer addition OFF(u) + len(u).
@@ -1138,6 +1161,32 @@ pub fn build_ohf_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u64> {
     sup
 }
 
+/// [repr stage 3 / OHF fetch re-slice] The d_f COMPONENT supports: per
+/// chunk i, one entry per u at own index u + (chunk_i(pc(u)) << lt) over
+/// the (u: lt, m_i: w_i) table — log_len = lt + w_i. Same sparse-source
+/// economics as [`build_ohf_support`] (t nonzeros, no 2^w_i factor), and
+/// the product of the component tables IS the dense one-hot (the mle
+/// product identity the re-slice rides — pinned by
+/// ohf_reslice_product_identity_pinned).
+pub fn build_ohf_comp_supports(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<Vec<u64>> {
+    let t = 1usize << log_t as usize;
+    ohf_chunks(a_rom)
+        .iter()
+        .map(|&(off, w)| {
+            let mut sup = Vec::with_capacity(t);
+            for u in 0..t {
+                let mut m = 0usize;
+                for i in 0..w {
+                    m |= (pc_bits[u + ((off + i) << log_t as usize)] as usize) << i;
+                }
+                sup.push((u + (m << log_t as usize)) as u64);
+            }
+            sup.sort_unstable();
+            sup
+        })
+        .collect()
+}
+
 /// The shout stage proof: H1..H6 sumchecks + the ROM-opening claims are
 /// collected as stage claims; the ROMC claims return separately for the
 /// dedicated cm_ROM opening.
@@ -1181,17 +1230,18 @@ impl ShoutStage {
     }
 }
 
-/// Prover: `fetch_bits`/`pc_bits` from [`shout_witness_bits`], `ohf_sup`
-/// = the sparse one-hot support from [`build_ohf_support`] ([w3-ohf]: the
-/// dense t×2^a_rom table is never materialized — a single dense row stays
-/// derivable on demand from pc_bits, and the committed mosaic block is
-/// scattered from this same support), `rom_bits` = [`rom_bit_table`].
+/// Prover: `fetch_bits`/`pc_bits` from [`shout_witness_bits`],
+/// `ohf_sups` = the d_f per-component sparse supports from
+/// [`build_ohf_comp_supports`] ([w3-ohf]: the dense tables are never
+/// materialized — a single dense row stays derivable on demand from
+/// pc_bits, and the committed mosaic blocks are scattered from these same
+/// supports), `rom_bits` = [`rom_bit_table`].
 /// Returns (wire proof, mosaic claims, ROM-opening claims on rom_bits).
 pub fn prove_shout(
     st: &ShoutStage,
     fetch_bits: &[u8],
     pc_bits: &[u8],
-    ohf_sup: &[u64],
+    ohf_sups: &[Vec<u64>],
     rom_bits: &[u8],
     fetch_code: u32, // SegId::Fetch mosaic component code
     fetch_alloc_vars: usize,
@@ -1248,31 +1298,44 @@ pub fn prove_shout(
         })
         .collect();
 
-    // OHF as a shared SPARSE source ([w3-ohf]): the t nonzero support
-    // entries, one Arc copy shared by H1/H2/H4 — the dense t×2^{a_rom}
-    // byte table is never built (the sha-scale trace breaker). The
-    // engine folds it as EF::Sparse (support-first); values identical to
-    // the materialized table's, pinned by sparse8_matches_tab8_onehot.
-    let ohf8 = msumcheck::CFactor::sparse8s(
-        std::sync::Arc::new(ohf_sup.iter().map(|&i| (i, F256::ONE)).collect()),
-        pref(st.c_um()),
-    );
+    // OHF as d_f shared SPARSE sources ([w3-ohf] + [repr stage 3]): per
+    // comp i the t nonzero support entries over the (u, m_i) sub-cube,
+    // one Arc per comp shared by its H1_i/H2/H4 occurrences — the dense
+    // tables are never built. The engine folds factors over position
+    // SUBSETS (no-op when the round var is not in the factor's pos), and
+    // the mle of the full one-hot EQUALS the product of the comp mles
+    // (pinned by ohf_reslice_product_identity_pinned), so H2/H4 keep
+    // EXACTLY their old summands with the virtual OHF inlined as the comp
+    // product.
+    let chunks = ohf_chunks(st.la as u32);
+    let ohf8: Vec<msumcheck::CFactor> = chunks
+        .iter()
+        .enumerate()
+        .map(|(i, &(off, w))| {
+            let pos: Vec<usize> = (0..lt).chain(lt + off..lt + off + w).collect();
+            msumcheck::CFactor::sparse8s(
+                std::sync::Arc::new(ohf_sups[i].iter().map(|&x| (x, F256::ONE)).collect()),
+                pos,
+            )
+        })
+        .collect();
 
     // H124 (u, m): ONE merged sum-check over the SAME cube (u: lt,
-    // m: la) carrying the three same-cube shout identities — H1
-    // (one-hot: OHF^2 + delta_0), H2 (value tie OHF*MF = PF) and H4
-    // (pointwise fetch-row = ROM-row) — batched by the F256 challenges
-    // alpha2/alpha4 drawn AFTER the eq points and BEFORE the rounds.
-    // [RS-3] Each arm keeps EXACTLY its old summand at its own fresh eq
-    // point; the alpha rides the arm's own eq factor as
+    // m: la) carrying the shout identities — H1 (one-hot: per-comp
+    // OHF_i^2 + delta_0^i, [repr stage 3]: the UNSLICED H1 splits per
+    // component, checking each chunk's exactly-one DIRECTLY), H2 (value
+    // tie OHF*MF = PF with OHF the comp product) and H4 (pointwise
+    // fetch-row = ROM-row, comp product) — batched by the F256
+    // challenges alpha2/alpha4 drawn AFTER the eq points and BEFORE the
+    // rounds. [RS-3] Each arm keeps EXACTLY its old summand at its own
+    // fresh eq point; the alpha rides the arm's own eq factor as
     // CFactor::Eq.scalar (empty positions: no degree change, no extra
     // factor references). The old H1's two [eq, ohf] arms cancel
     // identically in characteristic 2 (X + X = 0 in every round
     // coefficient and the rebuilt final — pinned by
     // h1_char2_cancellation_pinned) and are dropped. Walk deltas vs the
-    // three separate SCs: OHF folded once per round (one pool Arc) not
-    // once per SC; 6 products not 8; 35 rounds not 105; OHF opening
-    // claims at ONE final point (3 refs) not three (7 refs).
+    // three separate SCs: per-comp tables folded once per round (one
+    // pool Arc each) not once per SC; u-round degree 3 -> 5 (d_f+2).
     {
         crate::c3::rmark("shout:H124");
         let cube = st.c_um();
@@ -1293,7 +1356,14 @@ pub fn prove_shout(
             FacKind::Public,
             msumcheck::CFactor::bits((lt..cube).collect()),
         );
-        let ohf_k = fac(FacKind::Base(AUX_OHF, pref(cube)), ohf8.clone());
+        let ohf_k: Vec<_> = chunks
+            .iter()
+            .enumerate()
+            .map(|(i, &(off, w))| {
+                let pos: Vec<usize> = (0..lt).chain(lt + off..lt + off + w).collect();
+                fac(FacKind::Base(AUX_OHFC + i as u32, pos), ohf8[i].clone())
+            })
+            .collect();
         let ones_cf = fac(FacKind::Public, msumcheck::CFactor::cst(K::ONE));
         let pf_rep = fac_t(
             FacKind::Derived((0..lt).collect()),
@@ -1310,21 +1380,39 @@ pub fn prove_shout(
             ry.clone(),
             (lt..lt + la).collect(),
         );
+        let mut products: Vec<Vec<Factor>> = Vec::new();
+        // H1 per comp i: eq_u1*(OHF_i^2 + dm_i) — exactly-one per chunk
+        // (STRONGER than the unsliced product-level H1: a comp with two
+        // hot digits is caught by its own arm).
+        for (i, &(off, w)) in chunks.iter().enumerate() {
+            let dm_i = fac_t(
+                FacKind::Public,
+                delta_zero_tab(w),
+                (lt + off..lt + off + w).collect(),
+            );
+            products.push(vec![eq_u1.clone(), ohf_k[i].clone(), ohf_k[i].clone()]);
+            products.push(vec![eq_u1.clone(), dm_i, ones_cf.clone()]);
+        }
+        // eq * (comp product) * tail — the virtual-OHF product form.
+        let mut eq_prod = |eq: Factor, tail: Vec<Factor>, ohf_k: &Vec<Factor>| -> Vec<Factor> {
+            let mut v = vec![eq];
+            v.extend(ohf_k.iter().cloned());
+            v.extend(tail);
+            v
+        };
+        // arm 2 (H2, alpha2): eq(pu2;u)*(OHF*MF + dm*PF) with OHF the
+        // comp product.
+        products.push(eq_prod(eq_u2.clone(), vec![mf], &ohf_k));
+        products.push(vec![eq_u2, dm.clone(), pf_rep]);
+        // arm 4 (H4, alpha4): eq(pt;u,m)*OHF*(Fy + Ry) — fetch row =
+        // ROM row at the hot concat position.
+        products.push(eq_prod(eqt.clone(), vec![fy_rep], &ohf_k));
+        products.push(eq_prod(eqt, vec![ry_rep], &ohf_k));
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
             domv: dom::SHOUT,
-            products: vec![
-                // arm 1 (H1, unweighted): eq(pu1;u)*(OHF^2 + dm)
-                vec![eq_u1.clone(), ohf_k.clone(), ohf_k.clone()],
-                vec![eq_u1.clone(), dm.clone(), ones_cf],
-                // arm 2 (H2, alpha2): eq(pu2;u)*(OHF*MF + dm*PF)
-                vec![eq_u2.clone(), ohf_k.clone(), mf],
-                vec![eq_u2, dm, pf_rep],
-                // arm 4 (H4, alpha4): eq(pt;u,m)*OHF*(Fy + Ry)
-                vec![eqt.clone(), ohf_k.clone(), fy_rep],
-                vec![eqt, ohf_k, ry_rep],
-            ],
+            products,
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
@@ -1445,27 +1533,32 @@ pub fn prove_shout(
         for (code, pt, v) in &claims {
             // Segment claims carry [col, u] points; the local tables are
             // u-low — reorder before evaluating.
-            let (tab, alloc): (Vec<K>, usize) = if *code == AUX_OHF {
-                // [w3-ohf] dense-on-demand FROM THE SUPPORT (test scale
-                // only): same values the sparse source folds.
-                let mut tab = vec![K::ZERO; 1usize << (lt + la)];
-                for &i in ohf_sup {
-                    tab[i as usize] = K::ONE;
-                }
-                (tab, 0)
-            } else if *code == pc_code {
-                (
-                    pc_bits.iter().map(|&b| K(b as u128)).collect(),
-                    pc_bits.len() / (1usize << (pt.len() - pc_alloc_vars)),
-                )
-            } else if *code == fetch_code {
-                (
-                    fetch_bits.iter().map(|&b| K(b as u128)).collect(),
-                    fetch_bits.len() / (1usize << (pt.len() - fetch_alloc_vars)),
-                )
-            } else {
-                continue;
-            };
+            let (tab, alloc): (Vec<K>, usize) =
+                if *code >= AUX_OHFC && (*code as usize) < AUX_OHFC as usize + chunks.len() {
+                    // [repr stage 3] per-comp dense-on-demand FROM THE COMP
+                    // SUPPORT (test scale only): same values the sparse
+                    // source folds. Comp i's table is (u: lt, m_i: w_i),
+                    // u-low — the claim point is already in that order.
+                    let ci = *code as usize - AUX_OHFC as usize;
+                    let w = chunks[ci].1;
+                    let mut tab = vec![K::ZERO; 1usize << (lt + w)];
+                    for &i in &ohf_sups[ci] {
+                        tab[i as usize] = K::ONE;
+                    }
+                    (tab, 0)
+                } else if *code == pc_code {
+                    (
+                        pc_bits.iter().map(|&b| K(b as u128)).collect(),
+                        pc_bits.len() / (1usize << (pt.len() - pc_alloc_vars)),
+                    )
+                } else if *code == fetch_code {
+                    (
+                        fetch_bits.iter().map(|&b| K(b as u128)).collect(),
+                        fetch_bits.len() / (1usize << (pt.len() - fetch_alloc_vars)),
+                    )
+                } else {
+                    continue;
+                };
             let eval_pt: Vec<F256> = if alloc == 0 {
                 pt.clone()
             } else {
@@ -1593,49 +1686,70 @@ fn shout_sc_spec(
             };
             let dm = PubTab::DeltaZero { from: lt, to: cube };
             let mf = PubTab::BitsLinear { from: lt, to: cube };
-            (
-                cube,
-                vec![
-                    vec![
-                        FacKind::Public,
-                        FacKind::Base(AUX_OHF, pref(cube)),
-                        FacKind::Base(AUX_OHF, pref(cube)),
-                    ],
-                    vec![FacKind::Public, FacKind::Public, FacKind::Public],
-                    vec![
-                        FacKind::Public,
-                        FacKind::Base(AUX_OHF, pref(cube)),
-                        FacKind::Public,
-                    ],
-                    vec![
-                        FacKind::Public,
-                        FacKind::Public,
-                        FacKind::Derived((0..lt).collect()),
-                    ],
-                    vec![
-                        FacKind::Public,
-                        FacKind::Base(AUX_OHF, pref(cube)),
-                        FacKind::Derived((0..lt).collect()),
-                    ],
-                    vec![
-                        FacKind::Public,
-                        FacKind::Base(AUX_OHF, pref(cube)),
-                        FacKind::Derived((lt..lt + la).collect()),
-                    ],
-                ],
-                vec![
-                    e1.clone(),
-                    e1.clone(),
-                    dm.clone(),
-                    PubTab::Ones,
-                    e2.clone(),
-                    mf,
-                    e2,
-                    dm,
-                    et.clone(),
-                    et,
-                ],
-            )
+            // [repr stage 3] the OHF comps: per chunk i, Base(AUX_OHFC+i)
+            // over the chunk's positions (u vars + the chunk's m vars) —
+            // H1 SPLITS per comp (each chunk's exactly-one checked
+            // DIRECTLY), H2/H4 inline the comp product. Position-derived
+            // degrees: u-rounds d_f+2 = 5, m-rounds 3 (unchanged; the
+            // shout_round_degree_schedules_pinned pin is the authority).
+            let chunks = ohf_chunks(st.la as u32);
+            let comp_pos = |&(off, w): &(usize, usize)| -> Vec<usize> {
+                (0..lt).chain(lt + off..lt + off + w).collect()
+            };
+            let mut kinds: Vec<Vec<FacKind>> = Vec::new();
+            let mut tabs: Vec<PubTab> = Vec::new();
+            for (i, &(off, w)) in chunks.iter().enumerate() {
+                let pos = comp_pos(&(off, w));
+                // H1_i arm 1: eq_u1 * OHF_i^2
+                kinds.push(vec![
+                    FacKind::Public,
+                    FacKind::Base(AUX_OHFC + i as u32, pos.clone()),
+                    FacKind::Base(AUX_OHFC + i as u32, pos),
+                ]);
+                tabs.push(e1.clone());
+                // H1_i arm 2: eq_u1 * (dm_i + ones)
+                kinds.push(vec![FacKind::Public, FacKind::Public, FacKind::Public]);
+                tabs.push(e1.clone());
+                tabs.push(PubTab::DeltaZero {
+                    from: lt + off,
+                    to: lt + off + w,
+                });
+                tabs.push(PubTab::Ones);
+            }
+            // H2 arm 1: eq_u2 * OHF-product * mf
+            let mut k = vec![FacKind::Public];
+            for (i, ck) in chunks.iter().enumerate() {
+                k.push(FacKind::Base(AUX_OHFC + i as u32, comp_pos(ck)));
+            }
+            k.push(FacKind::Public);
+            kinds.push(k);
+            tabs.push(e2.clone());
+            tabs.push(mf);
+            // H2 arm 2: eq_u2 * dm * pf
+            kinds.push(vec![
+                FacKind::Public,
+                FacKind::Public,
+                FacKind::Derived((0..lt).collect()),
+            ]);
+            tabs.push(e2);
+            tabs.push(dm);
+            // H4 arm 1: eqt * OHF-product * fy
+            let mut k = vec![FacKind::Public];
+            for (i, ck) in chunks.iter().enumerate() {
+                k.push(FacKind::Base(AUX_OHFC + i as u32, comp_pos(ck)));
+            }
+            k.push(FacKind::Derived((0..lt).collect()));
+            kinds.push(k);
+            tabs.push(et.clone());
+            // H4 arm 2: eqt * OHF-product * ry
+            let mut k = vec![FacKind::Public];
+            for (i, ck) in chunks.iter().enumerate() {
+                k.push(FacKind::Base(AUX_OHFC + i as u32, comp_pos(ck)));
+            }
+            k.push(FacKind::Derived((lt..lt + la).collect()));
+            kinds.push(k);
+            tabs.push(et);
+            (cube, kinds, tabs)
         }
         1 => {
             let cube = lt + pc_alloc_vars;
@@ -1868,6 +1982,34 @@ mod shout_tests {
             }
             assert_eq!(ohf_sup.len(), 1usize << log_t as usize, "one entry per u");
         }
+        // [repr stage 3] the comp supports ARE the one-hot, per chunk:
+        // chunk i's support hits exactly the rows where the dense table's
+        // chunk-i digits are hot (the product identity, pointwise form).
+        let ohf_sups = build_ohf_comp_supports(&pc_bits, a_rom, log_t);
+        {
+            let t = 1usize << log_t as usize;
+            let a = a_rom as usize;
+            for (ci, sup) in ohf_sups.iter().enumerate() {
+                assert_eq!(sup.len(), t, "one entry per u per comp");
+                let (off, w) = ohf_chunks(a_rom)[ci];
+                for u in 0..t {
+                    let mut m = 0usize;
+                    for i in 0..a {
+                        m |= (pc_bits[u + (i << log_t as usize)] as usize) << i;
+                    }
+                    let chunk_m = (m >> off) & ((1usize << w) - 1);
+                    let want = u + (chunk_m << log_t as usize);
+                    assert!(
+                        sup.binary_search(&(want as u64)).is_ok(),
+                        "comp {ci} missing u={u}"
+                    );
+                }
+                // chunk widths tile the a_rom bits exactly
+                let _ = w;
+            }
+            let covered: usize = ohf_chunks(a_rom).iter().map(|&(o, w)| o + w).max().unwrap();
+            assert_eq!(covered, a, "chunks tile the pc bits");
+        }
         let rom_bits = rom_bit_table(&rom);
         let fetch_code = marith::layout::SegId::Fetch.code();
         let pc_code = marith::layout::SegId::Pc.code();
@@ -1912,7 +2054,7 @@ mod shout_tests {
             &st,
             &fetch_bits,
             &pc_bits,
-            &ohf_sup,
+            &ohf_sups,
             &rom_bits,
             fetch_code,
             fetch_alloc,
@@ -1992,17 +2134,16 @@ mod shout_tests {
         );
     }
 
-    /// [RS-3] The merged stage's per-round degree schedules (RS-0
-    /// accounting), from the SAME single source the verifier enforces
+    /// [RS-3 + repr stage 3] The merged stage's per-round degree schedules
+    /// (RS-0 accounting), from the SAME single source the verifier enforces
     /// (shout_sc_spec + sc_round_degs), at a pinned envelope
     /// lt=20, a_rom=15 (lw=8 via RomRow::width_bits(15)=244 -> 256),
     /// pc_alloc_vars=4, fetch_alloc_vars=5. Expected Sum d_r per SC in
-    /// wire order [merged H124 105, H3 48, H5 53, H6 46] = 252. The
-    /// merged SC replaces H1 90 + H2 70 + H4 105 = 265 (the pre-merge
-    /// wire's as-measured schedule; the RS-0 SOUNDNESS note's "H1 105
-    /// unchanged" was a stale hand figure — H1's m-rounds sit at 2, and
-    /// H5's top b-rounds sit at 1 whenever fetch_alloc_vars < lw: the
-    /// Fetch segment's alloc does not cover the padded gamma lane).
+    /// wire order [merged H124 145, H3 48, H5 53, H6 46] = 292.
+    /// [repr stage 3] H124 105 -> 145: the OHF comp re-slice raises the
+    /// u-round degree 3 -> d_f+2 = 5 (eq + the 3-comp product + the fy
+    /// arm), m-rounds stay 3 — the shout family's disclosed +2·lt units
+    /// of 2^-256 (F256-absorbed; docs/SOUNDNESS.md dated note).
     #[test]
     fn shout_round_degree_schedules_pinned() {
         let lt = 20u32;
@@ -2024,10 +2165,70 @@ mod shout_tests {
         }
         assert_eq!(
             sums,
-            vec![105, 48, 53, 46],
+            vec![145, 48, 53, 46],
             "shout Sum d_r schedules at lt=20,a_rom=15,pcav=4,fav=5 (merged H124, H3, H5, H6 wire order)"
         );
-        assert_eq!(sums.iter().sum::<usize>(), 252);
+        assert_eq!(sums.iter().sum::<usize>(), 292);
+    }
+
+    /// [repr stage 3 OHF fetch re-slice] the product identity the design
+    /// rides: the mle of the full UNSLICED one-hot over (u, m) EQUALS the
+    /// product of the comp mles over (u, m_i) at EVERY point — each comp
+    /// is multilinear in its own chunk's vars, the product is multilinear
+    /// in all a_rom vars, and both sides agree at every vertex (1 iff
+    /// every chunk matches). Random pc bits, random eval points, several
+    /// a_rom/chunkings including the [5,4,4] unequal split.
+    #[test]
+    fn ohf_reslice_product_identity_pinned() {
+        fn splitmix(s: &mut u64) -> u64 {
+            *s = s.wrapping_add(0x9E3779B97F4A7C15);
+            let z = *s;
+            let z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+            (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB)
+        }
+        let mut seed = 0xC0FFEEu64;
+        let mut rnd = || splitmix(&mut seed);
+        for &(lt, a_rom) in &[(3u32, 4u32), (3, 5), (4, 6), (2, 13), (3, 12)] {
+            let t = 1usize << lt;
+            let a = a_rom as usize;
+            let mut pc_bits = vec![0u8; t * a];
+            for b in pc_bits.iter_mut() {
+                *b = (rnd() & 1) as u8;
+            }
+            let chunks = ohf_chunks(a_rom);
+            let dense = build_ohf(&pc_bits, a_rom, lt);
+            let supts = build_ohf_comp_supports(&pc_bits, a_rom, lt);
+            // random point over the (u, m) cube
+            let pt: Vec<F256> = (0..lt as usize + a)
+                .map(|_| {
+                    let v = rnd();
+                    F256 {
+                        lo: K(v as u128),
+                        hi: K(((v >> 64) as u128) | ((v & 1) << 100)),
+                    }
+                })
+                .collect();
+            // dense mle at pt — LSB-first: table index u + (m << lt), so
+            // the point order IS [u coords, m coords]
+            let dense_mle = {
+                let tab: Vec<K> = dense.iter().map(|&b| K(b as u128)).collect();
+                mle_eval256(&tab, &pt)
+            };
+            let mut acc = F256::ONE;
+            for (ci, &(off, w)) in chunks.iter().enumerate() {
+                let mut tab = vec![K::ZERO; 1usize << (lt as usize + w)];
+                for &i in &supts[ci] {
+                    tab[i as usize] = K::ONE;
+                }
+                let mut p: Vec<F256> = pt[..lt as usize].to_vec();
+                p.extend(pt[lt as usize + off..lt as usize + off + w].to_vec());
+                acc = acc.mul(mle_eval256(&tab, &p));
+            }
+            assert_eq!(
+                acc, dense_mle,
+                "product identity broke at lt={lt} a={a_rom}"
+            );
+        }
     }
 
     /// [RS-3] The char-2 cancellation the merged H1 arm relies on: the

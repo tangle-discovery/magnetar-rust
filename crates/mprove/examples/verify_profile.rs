@@ -134,7 +134,11 @@ fn main() {
     // PCS.
     let t0 = Instant::now();
     let mut extra: Vec<(u32, usize)> = Vec::new();
-    extra.push((mprove::memstages::AUX_OHF, log_t as usize + a_rom as usize));
+    // [repr stage 3] the d_f OHF comps (mirror of c3::stage_extra_lens,
+    // the P/V authority this example tracks).
+    for (i, &(_, w)) in mprove::memstages::ohf_chunks(a_rom).iter().enumerate() {
+        extra.push((mprove::memstages::AUX_OHFC + i as u32, log_t as usize + w));
+    }
     let mut stage_claims: Vec<(u32, Vec<mfield::tower256::F256>, mfield::tower256::F256)> =
         _owt_claims
             .into_iter()

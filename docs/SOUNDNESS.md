@@ -1191,3 +1191,59 @@ every guest.
   high-data generator class, 24 draws) join the battery as PERMANENT
   gates; the full G1-G13 battery incl. the chaos corpus and the flag
   sweep is the landing's authority.
+
+## STAGE 3 OHF FETCH RE-SLICE (representation s28, 2026-10-29; the OHF-locked breadth fork collapses; derivation work/prove-rate/representation/09-stage3-ohf-derivation.md, re-derived against the rc20 tree): rows 4-8 shout family +2*lt units, F256-absorbed; rows 12-16 FALL at a_rom >= 11; TOTAL <= 2^-120.36 UNCHANGED
+
+Dated note per the ledger rule (rows monotone DOWN or F256-absorbed with
+the total unchanged; the stage-1 amendment class covers the shout
+family's rise, exactly as RAM d 3->9 raised rows 4-8).
+
+WHAT CHANGES: the fetch one-hot AUX_OHF=109 (the UNSLICED (u, m:a_rom)
+one-hot of pc(u), log_len = log_t + a_rom, 2^a_rom bits/row-equiv —
+4,096 at a_rom=12) is replaced by d_f = OHF_D = 3 component tables at
+codes 160+i: OHF_i(u, m_i) = 1[m_i = chunk i of pc(u)], log_len =
+log_t + w_i, chunks as equal as possible (a_rom=13 -> [5,4,4]; pure
+function of a_rom on BOTH sides — no vk field carries it).
+
+- THE ALGEBRA: the mle of the full one-hot EQUALS the product of the
+  comp mles (multilinear per chunk, agreeing at every vertex — pinned
+  by ohf_reslice_product_identity_pinned), so H2/H4 keep EXACTLY their
+  old summands with the virtual OHF inlined as the comp product; H1
+  SPLITS per comp (each chunk's exactly-one checked DIRECTLY — STRONGER
+  than the unsliced product-level H1). The binding argument: per-comp
+  exactly-one makes the concat position m*(u) well-defined per u; H2
+  forces MF(m*(u)) = PF(u) = value(pc(u)); MF is injective on
+  [0, 2^a_rom) (integer embedding), so m*(u) = pc(u) FORCED and H4
+  binds the fetch row to the ROM row at pc(u) exactly as before.
+- SOUNDNESS: H124 Sum d_r at the pinned envelope (lt=20, a_rom=15)
+  105 -> 145 (u-rounds 3 -> d_f+2 = 5; m-rounds 3 unchanged; the
+  verifier-derived schedule, shout_round_degree_schedules_pinned):
+  +2*lt units of 2^-256 ADDED in the shout family (~+42 at e21-class =
+  ~2^-249.1) — MONOTONE UP in the family, F256-ABSORBED (family totals
+  ~9,874 -> ~9,916, still below the F256 scale's row-15 headroom;
+  per-arm error terms unchanged — each arm keeps a same-language
+  identity at its own fresh eq point, the alpha2/alpha4 batch
+  constraint unchanged). Rows 12-16 (mosaic) FALL with content at every
+  a_rom >= 11 shape (the fork collapse). Row 15 UNTOUCHED. TOTAL <=
+  2^-120.36 UNCHANGED.
+- GEOMETRY (geom.py twin, ram9-tape2, rc20 base): content/row-equiv
+  3,549 -> 3,497 at a_rom=6 (l = log_t+12 HELD); a_rom=11: 5,533 ->
+  3,533, l log_t+13 -> log_t+12; a_rom=12: 7,581 -> 3,541 (log_t+13 ->
+  +12); a_rom=13: 11,677 -> 3,557 (log_t+14 -> +12); a_rom=15: 36,253
+  -> 3,589 (log_t+16 -> +12). At keccak-class a_rom=13/e21 the packed
+  g quarters (~-4.0 GiB of committed bits); at a_rom=12, ~-2.0 GiB.
+- VK: BYTE-IDENTICAL. machine_constraint_hash(a_rom) sees neither the
+  aux list nor log_t (protocol3.rs); the re-slice moves a_rom NOT and
+  the mats NOT; the verifier derives the comp decomposition from
+  vk.log_rows_rom via ohf_chunks. No new vk field.
+- OUTPUT BINDING: untouched (the shout stage is fetch/ROM-side; the
+  shadow output stage, its telescope and every emit column are not on
+  this path — the full tamper matrix + tfmax + forge/malleability +
+  chaos corpus + fuzz classes re-prove it).
+- PROVER TRANSIENT: d_f sparse supports (t entries each) replace one
+  (+2*8t bytes); the shout u-round folds touch 3 comps (3t work/round)
+  — a mid-single-digit-share stage (disclosed; the rungs measure it).
+- PROOFS MOVE (H124 reshaped: 6 -> 10 products, 18 -> 38 factor
+  finals, u-round degree 3 -> 5; shout SC count stays 4; proof
+  sections stay 9). Cross-version: rc19-era proofs are REJECTED by the
+  HEAD verifier (the H124 schedule/finals shape).

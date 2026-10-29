@@ -142,10 +142,19 @@ def twist_aux_lens(log_t, a, d, p, inc_code):
     return [("oh", log_t + w)] * ((p + 1) * d) + [(inc_code, log_t + 6)]
 
 
+def ohf_chunks(a_rom, d_f=3):
+    """[repr stage 3 OHF fetch re-slice] the fetch chunking over the
+    a_rom pc bits: d_f chunks as equal as possible, bigger first — the
+    SAME pure function the prover/verifier call (memstages::ohf_chunks)."""
+    d = d_f if a_rom >= d_f else max(a_rom, 1)
+    base, rem = a_rom // d, a_rom % d
+    return [(i * base + min(i, rem), base + int(i < rem)) for i in range(d)]
+
+
 def extras_lens(log_t, log_l2, a_rom, ram_d=3):
     out = []
     out += tape_component_lens(log_t, log_l2)
-    out.append((109, log_t + a_rom))  # AUX_OHF
+    out.append((109, log_t + a_rom))  # AUX_OHF (pre-stage-3 unsliced form)
     out += twist_aux_lens(log_t, 6, 2, 2, "inc_regs")   # TwistRegs
     out += twist_aux_lens(log_t, 27, ram_d, 1, "inc_ram")  # TwistRam
     out += twist_aux_lens(log_t, 1, 1, 1, "inc_scan")   # scan
@@ -154,12 +163,14 @@ def extras_lens(log_t, log_l2, a_rom, ram_d=3):
 
 def extras_lens_tape2(log_t, log_l2, a_rom, ram_d=9):
     """[repr stage 2] tape aux comps + scan aux GONE; the emit rows' aux
-    (one-hots + lambdaW/HW + AW/OW/PW + WEX = +318 bits/row) rides the ALU
-    SEGMENT (algebraic width 1743 -> 2061, passed as alu_width), so extras
-    add NOTHING. The OWT adds NOTHING (it claims the existing OH_RAMW comps
-    + IncW columns)."""
+    rides the pinned Emit segment (255 bits; alu_width 1759), so extras
+    add NOTHING there. [repr stage 3 OHF fetch re-slice] the UNSLICED
+    (109, log_t + a_rom) one-hot is replaced by the d_f comp tables at
+    codes 160+i, log_len = log_t + w_i (memstages::ohf_chunks) — the
+    2^a_rom bits/row-equiv fork collapses (4,096 -> 48 at a_rom=12)."""
     out = []
-    out.append((109, log_t + a_rom))  # AUX_OHF
+    for i, (_, w) in enumerate(ohf_chunks(a_rom)):
+        out.append((160 + i, log_t + w))
     out += twist_aux_lens(log_t, 6, 2, 2, "inc_regs")   # TwistRegs
     out += twist_aux_lens(log_t, 27, ram_d, 1, "inc_ram")  # TwistRam
     # [rc19 shadow window] the shadow output family: 2 sequences x 6
@@ -303,6 +314,12 @@ if __name__ == "__main__":
     if diet == "ram9-tape2":
         report(alu_width=alu, ram_d=ram_d, tape2=True)
         report(a_rom=6, log_l2=8, alu_width=alu, ram_d=ram_d, tape2=True)
+        # [repr stage 3] the a_rom sweep — the OHF re-slice closure
+        # authority: every a_rom >= 11 shape must sit at log_t+12 (the
+        # unsliced fork kept 13 at 11/12, 14 at 13, 16 at 15).
+        for a in (11, 12, 13, 15):
+            report(a_rom=a, log_l2=8, alu_width=alu, ram_d=ram_d, tape2=True,
+                   scales=(18, 21))
         sys.exit(0)
     globals()["FETCH_FIXED_W"] = fetch
     report(alu_width=alu, ram_d=ram_d)

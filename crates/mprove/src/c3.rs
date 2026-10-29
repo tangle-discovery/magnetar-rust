@@ -17,7 +17,7 @@
 //! transcript-bound here; the R1CS pinning is the vm lead's marith work.
 
 use crate::memstages::{
-    build_ohf_support, rom_bit_table, shout_stage_from_bytes, shout_stage_to_bytes,
+    build_ohf_comp_supports, rom_bit_table, shout_stage_from_bytes, shout_stage_to_bytes,
     shout_witness_bits, ShoutStage,
 };
 use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
@@ -804,16 +804,16 @@ pub fn prove_c3_with_records(
         pc_spec.base as usize,
         fetch_spec.base as usize,
     );
-    // [w3-ohf] sparse one-hot support: the dense t×2^{a_rom} table is
-    // never materialized (sum-checks consume the support; the mosaic G
-    // block is scattered from the same list).
-    let ohf_sup = build_ohf_support(&pc_bits, sys.a_rom, sys.log_t);
+    // [w3-ohf + repr stage 3] sparse per-component supports: the dense
+    // t×2^{a_rom} table is never materialized (sum-checks consume the
+    // supports; the mosaic G blocks are scattered from the same lists).
+    let ohf_sups = build_ohf_comp_supports(&pc_bits, sys.a_rom, sys.log_t);
     let rom_bits = rom_bit_table(&rom);
     let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(
         &shout_st,
         &fetch_bits,
         &pc_bits,
-        &ohf_sup,
+        &ohf_sups,
         &rom_bits,
         marith::layout::SegId::Fetch.code(),
         fetch_spec.alloc.trailing_zeros() as usize,
@@ -853,13 +853,19 @@ pub fn prove_c3_with_records(
     // aux tables for the mosaic: regs/ram comp tables ([repr stage 2] the
     // tape components are GONE; the OWT claims the RAM's own comps/inc).
     let mut extra: Vec<(u32, crate::pcs::ExtraTab)> = Vec::new();
-    extra.push((
-        crate::memstages::AUX_OHF,
-        crate::pcs::ExtraTab::Ohf {
-            sup: ohf_sup,
-            log_len: sys.log_t as usize + sys.a_rom as usize,
-        },
-    ));
+    // [repr stage 3] the d_f OHF comp tables FIRST (where the unsliced
+    // 109 block sat — the extras order is part of the proof's binding),
+    // one ExtraTab::Ohf scatter per comp over its own (u, m_i) cube.
+    for (i, sup) in ohf_sups.iter().enumerate() {
+        let w = crate::memstages::ohf_chunks(sys.a_rom)[i].1;
+        extra.push((
+            crate::memstages::AUX_OHFC + i as u32,
+            crate::pcs::ExtraTab::Ohf {
+                sup: sup.clone(),
+                log_len: sys.log_t as usize + w,
+            },
+        ));
+    }
     extra.extend(
         std::mem::take(&mut regs.aux)
             .into_iter()
@@ -970,7 +976,13 @@ pub fn stage_extra_lens(log_t: u32, _log_l2: u32, a_rom: u32) -> Vec<(u32, usize
     // OWT adds NOTHING (it claims the RAM's own comps/inc tables).
     let lt = log_t as usize;
     let mut out: Vec<(u32, usize)> = Vec::new();
-    out.push((crate::memstages::AUX_OHF, lt + a_rom as usize));
+    // [repr stage 3 OHF fetch re-slice] the d_f comp tables (codes
+    // 160+i), each log_len = log_t + w_i — the verifier derives the
+    // decomposition from a_rom via ohf_chunks (a pure function, both
+    // sides; no vk field carries it).
+    for (i, &(_, w)) in crate::memstages::ohf_chunks(a_rom).iter().enumerate() {
+        out.push((crate::memstages::AUX_OHFC + i as u32, lt + w));
+    }
     // regs comps: (p+1) seqs x d chunks of width REGS_A/REGS_D = 3.
     for s in 0..3 {
         for i in 0..memwire::REGS_D {
@@ -997,7 +1009,8 @@ pub fn stage_extra_lens(log_t: u32, _log_l2: u32, a_rom: u32) -> Vec<(u32, usize
     for s in 0..2 {
         for i in 0..crate::memstages_stages::SH_D {
             out.push((
-                crate::memstages_stages::AUX_OH_SH0 + (s * crate::memstages_stages::SH_D + i) as u32,
+                crate::memstages_stages::AUX_OH_SH0
+                    + (s * crate::memstages_stages::SH_D + i) as u32,
                 lt + crate::memstages_stages::SH_W,
             ));
         }
