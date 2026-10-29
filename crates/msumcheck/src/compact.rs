@@ -3971,6 +3971,76 @@ mod shape_tests {
         }
     }
 
+    /// TEMP debug: single H2-arm-shaped product vs ground truth.
+    #[test]
+    fn debug_split_bisect() {
+        use std::sync::Arc;
+        struct TsR2(u64);
+        impl ChallengeSource for TsR2 {
+            fn challenge_field(&mut self, _d: u32) -> K {
+                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                K(self.0 as u128)
+            }
+            fn challenge_field256(&mut self, _d: u32) -> F256 {
+                self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                F256 {
+                    lo: K(self.0 as u128),
+                    hi: K(self.0.rotate_left(32) as u128),
+                }
+            }
+        }
+        let (lt, a, chunks) = (4usize, 12usize, vec![(0usize, 4usize), (4, 4), (8, 4)]);
+        let t = 1usize << lt;
+        let cube = lt + a;
+        let mut s = 777u64;
+        let mut mk_k = |s: &mut u64| {
+            *s = s.wrapping_add(0x9E3779B97F4A7C15);
+            let z = *s;
+            K((z ^ (z >> 31)) as u128)
+        };
+        let mut pcb = vec![0u8; t * a];
+        for i in 0..pcb.len() {
+            s = s.wrapping_add(0x9E3779B97F4A7C15);
+            pcb[i] = ((s >> 20) & 1) as u8;
+        }
+        let pc = Arc::new(pcb);
+        let eqpt: Vec<K> = (0..cube).map(|_| mk_k(&mut s)).collect();
+        let mut prod = vec![CFactor::eq(eqpt.clone(), (0..cube).collect())];
+        for &(off, w) in &chunks {
+            let pos: Vec<usize> = (0..lt).chain(lt + off..lt + off + w).collect();
+            prod.push(CFactor::comp1h(Arc::clone(&pc), lt, off, pos));
+        }
+        prod.push(CFactor::bits((lt..cube).collect()));
+        let mut ts1 = TsR2(0x5EED_0011);
+        let (r1, _f1) = prove_compact(vec![prod.clone()], cube, &mut ts1, 0xB2, 1).unwrap();
+        let mat: Vec<Vec<Vec<K>>> = vec![prod
+            .iter()
+            .map(|f| expand_cf(f, cube))
+            .collect()];
+        let mut b = crate::SumcheckBuilder::try_new(mat).unwrap();
+        let mut ts2 = TsR2(0x5EED_0011);
+        let mut ref_rounds: Vec<Vec<F256>> = Vec::new();
+        for _ in 0..cube {
+            ref_rounds.push(b.round_polynomial());
+            b.bind(ts2.challenge_field256(0xB2));
+        }
+        for (rr, (ra, rb)) in r1.iter().zip(ref_rounds.iter()).enumerate() {
+            let n = ra.len().max(rb.len());
+            let mut bad = false;
+            for j in 0..n {
+                let x = ra.get(j).copied().unwrap_or(F256::ZERO);
+                let y = rb.get(j).copied().unwrap_or(F256::ZERO);
+                if x != y {
+                    eprintln!("DBG round {rr} coef {j}: engine {x:?} ref {y:?}");
+                    bad = true;
+                }
+            }
+            if bad {
+                panic!("debug_split_bisect: round {rr} differs");
+            }
+        }
+    }
+
     /// [repr stage-3 followups] The pc-direct comp evaluation, the
     /// full-support driver hints and the exact zero-skip are
     /// VALUE-NEUTRAL: on random pc tables and H124-shaped products, the
