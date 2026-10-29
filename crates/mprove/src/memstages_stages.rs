@@ -3331,21 +3331,23 @@ pub fn owt_fold_out(out: &[u8], rho_k: &[K]) -> K {
     acc
 }
 
-/// The per-sequence bitbind witness (echoed proof fields).
+/// The per-sequence bitbind arm echo (the batch's per-arm params).
 #[derive(Clone)]
-pub struct ShBitBind {
-    pub sc: BoundSc,
+pub struct ShBitBindArm {
     pub gamma: Vec<K>,
     pub bits: Vec<K>,
 }
 
-/// The shadow stage wire proof: 2 sequences x (∆⋆, nonempty, bitbind) +
-/// the telescope + the PW/OW bit claims.
+/// The shadow stage wire proof (the RS-2 B2/B3/B4 batch): per sequence
+/// ONE ∆⋆ batch + ONE nonempty batch, ONE bitbind batch for the family
+/// (2 arms, each arm's ρ/bits/γ drawn first, then the αs, then the
+/// single walk), the telescope, and the PW/OW bit claims. 26 SCs -> 6.
 #[derive(Clone)]
 pub struct OwtProof {
-    pub oh: Vec<Vec<OnehotSc>>,
-    pub ne: Vec<Vec<BoundSc>>,
-    pub bb: Vec<ShBitBind>,
+    pub oh_b: Vec<(BoundSc, Vec<OnehotBatchArm>)>,
+    pub ne_b: Vec<BoundSc>,
+    pub bb_b: BoundSc,
+    pub bb_arms: Vec<ShBitBindArm>,
     pub tel: BoundSc,
     pub pw_bits: Vec<K>,
     pub ow_bits: Vec<K>,
@@ -3501,21 +3503,22 @@ pub fn owt_stage_prove(
     let n = log_t as usize;
     let t = 1usize << n;
     let seqs = [&wit.seq0, &wit.seq1];
-    // ---- family: per sequence ∆⋆ -> nonempty -> bitbind ----
-    let mut oh = Vec::with_capacity(2);
-    let mut ne = Vec::with_capacity(2);
-    let mut bb = Vec::with_capacity(2);
-    let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
-    for (s, &seq) in seqs.iter().enumerate() {
-        let base = if s == 0 { AUX_OH_SH0 } else { AUX_OH_SH1 };
-        let mut ohs = Vec::with_capacity(SH_D);
-        for c in 0..SH_D {
-            ohs.push(onehot_prove_at(tr, seq, c, SH_W, n));
-        }
-        let mut nes = Vec::with_capacity(SH_D);
-        for c in 0..SH_D {
-            nes.push(nonempty_prove_at(tr, seq, c, SH_W, n));
-        }
+    // ---- family (the RS-2 B2/B3/B4 pattern, 07 §1.1 verbatim): per
+    // sequence ONE ∆⋆ batch (d arms, shared ρ, fresh α_c after the arm
+    // params) + ONE nonempty batch (d arms, shared ρ, claim Σα); then
+    // both sequences' bitbind arm params (ρ_cycle, bits, γ — exactly
+    // the per-arm order), the αs, and ONE (a+n)-round batched walk.
+    let mut oh_b: Vec<(BoundSc, Vec<OnehotBatchArm>)> = Vec::with_capacity(2);
+    let mut ne_b: Vec<BoundSc> = Vec::with_capacity(2);
+    for &seq in seqs.iter() {
+        oh_b.push(onehot_batch_prove(tr, seq, SH_D, SH_W, n));
+        ne_b.push(nonempty_batch_prove(tr, seq, SH_D, SH_W, n));
+    }
+    let mut bb_rhos: Vec<Vec<K>> = Vec::with_capacity(2);
+    let mut bb_bits: Vec<Vec<K>> = Vec::with_capacity(2);
+    let mut bb_gammas: Vec<Vec<K>> = Vec::with_capacity(2);
+    let mut bb_claims: Vec<K> = Vec::with_capacity(2);
+    for &seq in seqs.iter() {
         let rho = challenge_vec(tr, dom::TWIST, n);
         let bits: Vec<K> = (0..SH_A)
             .map(|tt| {
@@ -3529,44 +3532,79 @@ pub fn owt_stage_prove(
             .iter()
             .zip(gamma.iter())
             .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
-        let sc = crate::memwire::sparse_bitbind(tr, dom::TWIST, SH_A, SH_D, n, seq, &gamma, claim, &rho);
-        // ∆⋆ claims (2 per comp) + ne claims (1 per comp) + bitbind comp
-        // claims + the v_t column discharge on the ALU segment.
-        for (ci, x) in ohs.iter().enumerate() {
+        bb_rhos.push(rho);
+        bb_bits.push(bits);
+        bb_gammas.push(gamma);
+        bb_claims.push(claim);
+    }
+    let alphas_bb: Vec<K> = (0..2).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let bb_b = {
+        let arms: Vec<(&[usize], &[K], &[K], K)> = (0..2)
+            .map(|s| {
+                (
+                    &seqs[s][..],
+                    &bb_gammas[s][..],
+                    &bb_rhos[s][..],
+                    bb_claims[s],
+                )
+            })
+            .collect();
+        crate::memwire::sparse_bitbind_batch(tr, dom::TWIST, SH_A, SH_D, n, &arms, &alphas_bb)
+    };
+    // ---- claims (the same code/count set as the unbatched stage,
+    // re-pointed at the batch terminals) ----
+    let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
+    for (s, (ohs, oarms)) in oh_b.iter().enumerate() {
+        let base = if s == 0 { AUX_OH_SH0 } else { AUX_OH_SH1 };
+        for (ci, arm) in oarms.iter().enumerate() {
             let code = base + ci as u32;
-            let mut pt_r = x.r.clone();
-            pt_r.extend(x.sc.rho.iter().copied());
-            claims.push((code, pt_r, x.sc.claim(0).unwrap()));
-            let mut pt_rp = x.r_prime.clone();
-            pt_rp.extend(x.sc.rho.iter().copied());
-            claims.push((code, pt_rp, x.sc.claim(1).unwrap()));
+            let mut pt_r = arm.r.clone();
+            pt_r.extend(ohs.rho.iter().copied());
+            claims.push((
+                code,
+                pt_r,
+                ohs.sc.claims.iter().find(|c| c.id == 2 * ci).unwrap().value,
+            ));
+            let mut pt_rp = arm.r_prime.clone();
+            pt_rp.extend(ohs.rho.iter().copied());
+            claims.push((
+                code,
+                pt_rp,
+                ohs.sc
+                    .claims
+                    .iter()
+                    .find(|c| c.id == 2 * ci + 1)
+                    .unwrap()
+                    .value,
+            ));
         }
-        for (ci, x) in nes.iter().enumerate() {
-            claims.push((base + ci as u32, x.rho.clone(), x.claim(0).unwrap()));
+        for ci in 0..SH_D {
+            claims.push((
+                base + ci as u32,
+                ne_b[s].rho.clone(),
+                ne_b[s].claim(ci).unwrap(),
+            ));
         }
         for i in 0..SH_D {
-            let chunk = &sc.rho[i * SH_W..(i + 1) * SH_W];
+            let chunk = &bb_b.rho[i * SH_W..(i + 1) * SH_W];
             claims.push((
                 base + i as u32,
-                [chunk.to_vec(), sc.rho[SH_A..].to_vec()].concat(),
-                sc.claim(i).unwrap(),
+                [chunk.to_vec(), bb_b.rho[SH_A..].to_vec()].concat(),
+                bb_b.claim(s * SH_D + i).unwrap(),
             ));
         }
         // v_t discharge: seq0's bits t<17 = LAMW bits [3..20); seq1's =
         // SW bits [0..17). Bit 17 (the pad) is constant zero — no claim.
-        for (tt, &v) in bits.iter().enumerate() {
+        for (tt, &v) in bb_bits[s].iter().enumerate() {
             if tt < OUTW_LOG {
                 let (col, bit) = if s == 0 {
                     (cols.lamw, 3 + tt as u32)
                 } else {
                     (cols.sw, tt as u32)
                 };
-                claims.push(alu_col_claim(cols, col, bit, &rho, v));
+                claims.push(alu_col_claim(cols, col, bit, &bb_rhos[s], v));
             }
         }
-        oh.push(ohs);
-        ne.push(nes);
-        bb.push(ShBitBind { sc, gamma, bits });
     }
     // ---- the telescope ----
     let rho_k: Vec<K> = (0..OUTW_LOG)
@@ -3614,7 +3652,20 @@ pub fn owt_stage_prove(
         claims.push(alu_col_claim(cols, cols.ow, c as u32, &tel.rho, b));
     }
     OwtStageOut {
-        proof: OwtProof { oh, ne, bb, tel, pw_bits, ow_bits },
+        proof: OwtProof {
+            oh_b,
+            ne_b,
+            bb_b,
+            bb_arms: (0..2)
+                .map(|s| ShBitBindArm {
+                    gamma: bb_gammas[s].clone(),
+                    bits: bb_bits[s].clone(),
+                })
+                .collect(),
+            tel,
+            pw_bits,
+            ow_bits,
+        },
         claims,
     }
 }
@@ -3627,78 +3678,111 @@ pub fn owt_stage_verify(
     proof: &OwtProof,
 ) -> Result<Vec<(u32, Vec<K>, K)>, String> {
     let n = log_t as usize;
-    if proof.oh.len() != 2 || proof.ne.len() != 2 || proof.bb.len() != 2 {
+    if proof.oh_b.len() != 2 || proof.ne_b.len() != 2 || proof.bb_arms.len() != 2 {
         return Err("shadow: sequence count".into());
     }
     let mut claims: Vec<(u32, Vec<K>, K)> = Vec::new();
-    for (s, (ohs, nes)) in proof.oh.iter().zip(proof.ne.iter()).enumerate() {
-        let base = if s == 0 { AUX_OH_SH0 } else { AUX_OH_SH1 };
-        if ohs.len() != SH_D || nes.len() != SH_D {
-            return Err("shadow: ∆⋆/nonempty count".into());
-        }
-        for oh in ohs {
-            onehot_verify(tr, SH_W, n, oh).map_err(|e| format!("shadow ∆⋆[{s}]: {e}"))?;
-        }
-        for ne in nes {
-            nonempty_verify(tr, SH_W, n, ne).map_err(|e| format!("shadow ne[{s}]: {e}"))?;
-        }
-        let bb = &proof.bb[s];
+    for (s, (ohs, oarms)) in proof.oh_b.iter().enumerate() {
+        let _ = s;
+        onehot_batch_verify(tr, SH_D, SH_W, n, ohs, oarms)
+            .map_err(|e| format!("shadow ∆⋆ batch: {e}"))?;
+    }
+    for ne in proof.ne_b.iter() {
+        nonempty_batch_verify(tr, SH_D, SH_W, n, ne)
+            .map_err(|e| format!("shadow ne batch: {e}"))?;
+    }
+    // the bitbind batch: redraw each arm's (ρ_cycle, bits, γ, claim),
+    // then the αs, then ONE bound sum-check over the batched instance.
+    let mut rho_cycles: Vec<Vec<K>> = Vec::with_capacity(2);
+    let mut bb_claims: Vec<K> = Vec::with_capacity(2);
+    for arm in proof.bb_arms.iter() {
         let rho = challenge_vec(tr, dom::TWIST, n);
-        if bb.bits.len() != SH_A {
+        if arm.bits.len() != SH_A {
             return Err("shadow: bit count".into());
         }
-        absorb_flds(tr, dom::TWIST, &bb.bits);
+        absorb_flds(tr, dom::TWIST, &arm.bits);
         let gamma = challenge_vec(tr, dom::TWIST, SH_A);
-        if gamma != bb.gamma {
+        if gamma != arm.gamma {
             return Err("shadow: γ mismatch".into());
         }
-        let claim: K = bb
-            .bits
+        rho_cycles.push(rho);
+        bb_claims.push(
+            arm.bits
+                .iter()
+                .zip(arm.gamma.iter())
+                .fold(0, |acc, (v, g)| add(acc, mul(*v, *g))),
+        );
+    }
+    let alphas: Vec<K> = (0..2).map(|_| challenge_fld(tr, dom::TWIST)).collect();
+    let inst_arms: Vec<(&[K], K)> = rho_cycles
+        .iter()
+        .zip(bb_claims.iter())
+        .map(|(rc, &c)| (rc.as_slice(), c))
+        .collect();
+    let inst = crate::memwire::bitbind_batch_inst_v_pub(SH_A, SH_D, n, &inst_arms, &alphas);
+    let got = sc_verify_bound(tr, dom::TWIST, &inst, &proof.bb_b.sc)
+        .map_err(|e| format!("shadow bitbind batch: {e}"))?;
+    if got != proof.bb_b.rho {
+        return Err("shadow bitbind ρ* mismatch".into());
+    }
+    for (si, arm) in proof.bb_arms.iter().enumerate() {
+        let wclaim = proof.bb_b.claim(2 * SH_D + si)?;
+        let closed: K = got[..SH_A]
             .iter()
-            .zip(bb.gamma.iter())
-            .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
-        let inst = crate::memwire::bitbind_inst_v_pub(SH_A, SH_D, n, &rho, claim);
-        let got = sc_verify_bound(tr, dom::TWIST, &inst, &bb.sc.sc)
-            .map_err(|e| format!("shadow bitbind[{s}]: {e}"))?;
-        if got != bb.sc.rho {
-            return Err("shadow bitbind ρ* mismatch".into());
-        }
-        let wclaim = bb.sc.claim(SH_D)?;
-        let closed: K = got
-            .iter()
-            .zip(bb.gamma.iter())
+            .zip(arm.gamma.iter())
             .fold(0, |acc, (r, g)| add(acc, mul(*r, *g)));
         if wclaim != closed {
             return Err("shadow: W claim ≠ Σ γ_t ρ*_t".into());
         }
-        for (ci, x) in ohs.iter().enumerate() {
+    }
+    // the same claim list as the prover (points/values from the proof).
+    for (s, (ohs, oarms)) in proof.oh_b.iter().enumerate() {
+        let base = if s == 0 { AUX_OH_SH0 } else { AUX_OH_SH1 };
+        for (ci, arm) in oarms.iter().enumerate() {
             let code = base + ci as u32;
-            let mut pt_r = x.r.clone();
-            pt_r.extend(x.sc.rho.iter().copied());
-            claims.push((code, pt_r, x.sc.claim(0).unwrap()));
-            let mut pt_rp = x.r_prime.clone();
-            pt_rp.extend(x.sc.rho.iter().copied());
-            claims.push((code, pt_rp, x.sc.claim(1).unwrap()));
-        }
-        for (ci, x) in nes.iter().enumerate() {
-            claims.push((base + ci as u32, x.rho.clone(), x.claim(0).unwrap()));
-        }
-        for i in 0..SH_D {
-            let chunk = &bb.sc.rho[i * SH_W..(i + 1) * SH_W];
+            let mut pt_r = arm.r.clone();
+            pt_r.extend(ohs.rho.iter().copied());
             claims.push((
-                base + i as u32,
-                [chunk.to_vec(), bb.sc.rho[SH_A..].to_vec()].concat(),
-                bb.sc.claim(i)?,
+                code,
+                pt_r,
+                ohs.sc.claims.iter().find(|c| c.id == 2 * ci).unwrap().value,
+            ));
+            let mut pt_rp = arm.r_prime.clone();
+            pt_rp.extend(ohs.rho.iter().copied());
+            claims.push((
+                code,
+                pt_rp,
+                ohs.sc
+                    .claims
+                    .iter()
+                    .find(|c| c.id == 2 * ci + 1)
+                    .unwrap()
+                    .value,
             ));
         }
-        for (tt, &v) in bb.bits.iter().enumerate() {
+        for ci in 0..SH_D {
+            claims.push((
+                base + ci as u32,
+                proof.ne_b[s].rho.clone(),
+                proof.ne_b[s].claim(ci).unwrap(),
+            ));
+        }
+        for i in 0..SH_D {
+            let chunk = &proof.bb_b.rho[i * SH_W..(i + 1) * SH_W];
+            claims.push((
+                base + i as u32,
+                [chunk.to_vec(), proof.bb_b.rho[SH_A..].to_vec()].concat(),
+                proof.bb_b.claim(s * SH_D + i)?,
+            ));
+        }
+        for (tt, &v) in proof.bb_arms[s].bits.iter().enumerate() {
             if tt < OUTW_LOG {
                 let (col, bit) = if s == 0 {
                     (cols.lamw, 3 + tt as u32)
                 } else {
                     (cols.sw, tt as u32)
                 };
-                claims.push(alu_col_claim(cols, col, bit, &rho, v));
+                claims.push(alu_col_claim(cols, col, bit, &rho_cycles[s], v));
             }
         }
     }
@@ -3757,25 +3841,26 @@ pub fn shadow_aux(wit: &ShadowWitness, log_t: u32) -> Vec<(u32, msumcheck::BitTa
     out
 }
 
-/// Codec: 2 x (∆⋆×6, ne×6, bitbind) ‖ telescope ‖ 128 value bits.
+/// Codec: 2 x (∆⋆ batch [6 arm echoes + sc] + ne batch sc) ‖ the bitbind
+/// batch sc + 2 arm echoes ‖ telescope ‖ 128 value bits.
 pub fn owt_to_bytes(p: &OwtProof) -> Vec<u8> {
     let mut b = Vec::new();
-    put_u32(&mut b, p.oh.len() as u32);
-    for (ohs, nes) in p.oh.iter().zip(p.ne.iter()) {
-        for x in ohs {
-            crate::memwire::flds256(&mut b, &x.r);
-            crate::memwire::flds256(&mut b, &x.r_prime);
-            crate::memwire::fld256(&mut b, x.big_c);
-            crate::memwire::put_sc(&mut b, &x.sc);
+    put_u32(&mut b, p.oh_b.len() as u32);
+    for (sc, arms) in p.oh_b.iter() {
+        for arm in arms {
+            crate::memwire::flds256(&mut b, &arm.r);
+            crate::memwire::flds256(&mut b, &arm.r_prime);
+            crate::memwire::fld256(&mut b, arm.big_c);
         }
-        for x in nes {
-            crate::memwire::put_sc(&mut b, x);
-        }
+        crate::memwire::put_sc(&mut b, sc);
     }
-    for bb in &p.bb {
-        crate::memwire::put_sc(&mut b, &bb.sc);
-        crate::memwire::flds256(&mut b, &bb.gamma);
-        crate::memwire::flds256(&mut b, &bb.bits);
+    for ne in p.ne_b.iter() {
+        crate::memwire::put_sc(&mut b, ne);
+    }
+    crate::memwire::put_sc(&mut b, &p.bb_b);
+    for arm in p.bb_arms.iter() {
+        crate::memwire::flds256(&mut b, &arm.gamma);
+        crate::memwire::flds256(&mut b, &arm.bits);
     }
     crate::memwire::put_sc(&mut b, &p.tel);
     crate::memwire::flds256(&mut b, &p.pw_bits);
@@ -3808,30 +3893,28 @@ pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
     if nseq != 2 {
         return Err("shadow: sequence count".into());
     }
-    let mut oh = Vec::with_capacity(2);
-    let mut ne = Vec::with_capacity(2);
+    let mut oh_b = Vec::with_capacity(2);
     for _ in 0..2 {
-        let mut ohs = Vec::with_capacity(SH_D);
+        let mut arms = Vec::with_capacity(SH_D);
         for _ in 0..SH_D {
             let r = rd_many(&mut sr, SH_W, "oh.r")?;
             let r_prime = rd_many(&mut sr, SH_W, "oh.r_prime")?;
             let big_c = rd_many(&mut sr, 1, "oh.big_c")?[0];
-            let sc = crate::memwire::get_sc(&mut sr)?;
-            ohs.push(OnehotSc { sc, r, r_prime, big_c });
+            arms.push(OnehotBatchArm { r, r_prime, big_c });
         }
-        let mut nes = Vec::with_capacity(SH_D);
-        for _ in 0..SH_D {
-            nes.push(crate::memwire::get_sc(&mut sr)?);
-        }
-        oh.push(ohs);
-        ne.push(nes);
-    }
-    let mut bb = Vec::with_capacity(2);
-    for _ in 0..2 {
         let sc = crate::memwire::get_sc(&mut sr)?;
+        oh_b.push((sc, arms));
+    }
+    let mut ne_b = Vec::with_capacity(2);
+    for _ in 0..2 {
+        ne_b.push(crate::memwire::get_sc(&mut sr)?);
+    }
+    let bb_b = crate::memwire::get_sc(&mut sr)?;
+    let mut bb_arms = Vec::with_capacity(2);
+    for _ in 0..2 {
         let gamma = rd_many(&mut sr, SH_A, "bb.gamma")?;
         let bits = rd_many(&mut sr, SH_A, "bb.bits")?;
-        bb.push(ShBitBind { sc, gamma, bits });
+        bb_arms.push(ShBitBindArm { gamma, bits });
     }
     let tel = crate::memwire::get_sc(&mut sr)?;
     let rd64 = |sr: &mut SectionReader, what: &str| -> Result<Vec<K>, String> {
@@ -3842,7 +3925,15 @@ pub fn owt_from_bytes(bytes: &[u8]) -> Result<OwtProof, String> {
     if !sr.done() {
         return Err("trailing bytes in shadow stage".into());
     }
-    Ok(OwtProof { oh, ne, bb, tel, pw_bits, ow_bits })
+    Ok(OwtProof {
+        oh_b,
+        ne_b,
+        bb_b,
+        bb_arms,
+        tel,
+        pw_bits,
+        ow_bits,
+    })
 }
 
 #[cfg(test)]

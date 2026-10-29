@@ -1034,7 +1034,7 @@ fn sparse_i1_batch(
 /// them. Claims: arm s's components at ids s·d+i, arm s's W at id
 /// (p+1)·d+s (unique ids inside the batch; the mosaic claim list maps them
 /// back to the per-sequence aux codes).
-fn sparse_bitbind_batch(
+pub(crate) fn sparse_bitbind_batch(
     tr: &mut Transcript,
     dtag: u32,
     a: usize,
@@ -3023,7 +3023,7 @@ pub(crate) fn bitbind_inst_v_pub(a: usize, d: usize, n: usize, rho_cycle: &[K], 
 
 /// test-only re-export of the private batched bitbind shape (units pin).
 #[cfg(test)]
-fn bitbind_batch_inst_v_pub(
+pub(crate) fn bitbind_batch_inst_v_pub(
     a: usize,
     d: usize,
     n: usize,
