@@ -303,12 +303,23 @@ impl<'a> SectionReader<'a> {
         SectionReader { buf, pos: 0 }
     }
     pub fn take(&mut self, n: usize) -> Result<&'a [u8], WireError> {
-        if self.pos + n > self.buf.len() {
+        let end = self.pos.checked_add(n).ok_or(WireError::BadLength)?;
+        if end > self.buf.len() {
             return Err(WireError::Truncated);
         }
-        let s = &self.buf[self.pos..self.pos + n];
-        self.pos += n;
+        let s = &self.buf[self.pos..end];
+        self.pos = end;
         Ok(s)
+    }
+    pub fn remaining(&self) -> usize {
+        self.buf.len() - self.pos
+    }
+    /// Validate attacker-controlled counts before reserving a vector.
+    pub fn check_count(&self, n: usize, bytes_per_item: usize) -> Result<(), WireError> {
+        if bytes_per_item == 0 || n > self.remaining() / bytes_per_item {
+            return Err(WireError::BadLength);
+        }
+        Ok(())
     }
     pub fn u32(&mut self) -> Result<u32, WireError> {
         Ok(u32::from_le_bytes(self.take(4)?.try_into().unwrap()))
@@ -320,6 +331,7 @@ impl<'a> SectionReader<'a> {
         Ok(K::from_canonical_bytes(self.take(16)?.try_into().unwrap()))
     }
     pub fn fields(&mut self, n: usize) -> Result<Vec<K>, WireError> {
+        self.check_count(n, 16)?;
         (0..n).map(|_| self.field()).collect()
     }
     pub fn field256(&mut self) -> Result<F256, WireError> {
@@ -328,6 +340,7 @@ impl<'a> SectionReader<'a> {
         ))
     }
     pub fn fields256(&mut self, n: usize) -> Result<Vec<F256>, WireError> {
+        self.check_count(n, 32)?;
         (0..n).map(|_| self.field256()).collect()
     }
     pub fn byte_blob(&mut self) -> Result<&'a [u8], WireError> {

@@ -745,6 +745,9 @@ pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {
     let mut outer: [Vec<Vec<F256>>; 2] = [Vec::new(), Vec::new()];
     for rel in 0..2 {
         let n = sr.u32().map_err(|e| e.to_string())? as usize;
+        // Each round has at least its four-byte coefficient count. Refuse
+        // impossible geometry before Vec::with_capacity sees attacker n.
+        sr.check_count(n, 4).map_err(|e| e.to_string())?;
         outer[rel] = Vec::with_capacity(n);
         for _ in 0..n {
             let m = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -760,6 +763,7 @@ pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {
             .unwrap();
     }
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(n, 4).map_err(|e| e.to_string())?;
     let mut inner = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
