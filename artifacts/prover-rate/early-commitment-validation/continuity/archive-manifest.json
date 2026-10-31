@@ -1,0 +1,371 @@
+{
+  "kind": "evidence",
+  "source_artifact_commit": "0d8c84e45fc15e9736fddc5313915e7e80c41277",
+  "archive_bytes": 1092652,
+  "archive_sha256": "6a8b352c6d5f8a56ad2878ae36f2af2c08f232fefe2e68847267ea69586bf32a",
+  "parts": [
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part000.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "5beee353f399f62cd952a72d67be09b82474b13a3dafc9d7df7db3cdba277271"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part001.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "9df206306698cb17d6439a83d9bfd5b2742c79d8885a1c5f037de9f6a1ebf064"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part002.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "27b9621289d8a3d551d795cce3774597865d1194402fda716f7a23c62323fcef"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part003.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "a24f9371469a82159886aaf768419cd3ebf17af82ac0fc94d163cf3af21f8329"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part004.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "088408b46977309653a43ea89c7767d2dc185468907b319809477304c3ead1b1"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part005.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "3041c9cce3d60f39af96ae38c1baca80e8eb5d6372c7778751858899382ce20d"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part006.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "b92db2050d60a8dcc860133f8d7b13a7424ec4747f35cd845c3becd98731fa00"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part007.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "bb8a945c2796578053a0d67b48a4ebb00ec7a54be19bd908c0be5d9c1eb62670"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part008.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "22f7e95f1b7dff3e611c400022f62d3ad18b94dad29783bc013ebd60b510e210"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part009.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "60f3e29661ed4da9c5c5391e4e99eaf134cc259106c8d92a4546341f2c2dfb1f"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part010.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "ca91babe2f37521ffabb3285fbdb167426a3d094096628072b09bd4f6d814ec7"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part011.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "f22c7438f5cbbaa1dec4c2d8fa001f8c43b0553bd6fd1f2fc124fcedb23584cb"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part012.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "02103f14068396dc1c7835d62dbba08589a2afcfbfc3557f12288fa873b1f8dd"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part013.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "4526374246b9062e051cac063a36ad18530596f86452f7da3b84a9132e95378b"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part014.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "5981cf14cb0f31901e37467b06b71ac5d5e977080938a75d49a6ca38e056ed67"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part015.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "047c0a7d7a8a62ccccd140d14ab2cf02aae5a616ed0deea1e04c85d47872bbbd"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part016.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "cf8caee9ff79efa3019b80de00094f33fd37921623d318b8845f847efb6e3b1c"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part017.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "70155e4f79469db0e6eb85087d7486bc895a450b93ee64ae28513bc9a00cc55e"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part018.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "887c224a120edf0c11559867f29c06810cee893151a33438ac33ca70334acbee"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part019.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "74402dc0e0d15b38bbca94bbc8f6e8f9b1f1548ed30e3cbfc27d1f9dbe75c497"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part020.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "47070149b59c432ab5b3f5409c0e79c82eaf02383069482c7660644b4c2e6711"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part021.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "af51275c829cb00a3bc122fee7c7537c9e9cc5e34114cd9bbaef3e7d32a5b4fe"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part022.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "7a6c8f16e7e222632cf31ce9ac6dacd8a99e0b7714c82d8931a61479ce9a232b"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part023.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "66bad458dca9352ad7aebc2e94662471ccd4486bc263a2c6045ec27ddb774654"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part024.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "fd7d7c848b84b165bd56c76d8128e4d2cf35d5cd82db9923a7a02d75e5987c21"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part025.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "1de270c73c5c5c620df2803ea9904686d0fda0e11cccadb8d2e3e02c7538f8a8"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part026.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "317ea3abca82844d6c2428988a3134be8f230bee0c6e9bf8b8f2b55f58aede35"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part027.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "9a23f8f9fcad5ca99c550eaaa19fb768bcf01225e9ed359f18a5e840b42ac9eb"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part028.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "82f4566cdffca58c64fe3ac529b2e48cee596ba8ffc219d332373ef864c53244"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part029.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "9f5d83133e9f9d50d11855515a5c7daa8ef376eaea8af2d1c934fa8dfae38d58"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part030.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "0690012cb71d5581bad62ab791671d9350c3ae6e3b4af54967e0932bf0b6cc9b"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part031.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "361c67353bc37410552f93dfc9c7e6a391a454025cb4a47f516fb6bd5f63dbc7"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part032.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "0d557b8aff2d3bcdd1f49c8152bd571372ceabe2e2af0a4c5aaba81ec79d2457"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part033.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "bd1affdc0d78b88e95d54f046d9c2151dd6b81453bb5b0041e25ec01db217e7e"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part034.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "687e83e0ab4d80e4cabe480f0d50bb81ef87d693964218a4fcdf6b6d3139e8e2"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part035.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "2ce74fd2a584167615eeb6e64fccac7e82d5b59bfe1774eab4b474fd93876787"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part036.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "e570e512084ea872660a0a460229946afb45db95a6528551ed75acb907c88622"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part037.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "273f6ddbfe672984fc20079004d6717d9f40126b4213f9b8094f966a676096ec"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part038.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "ff9c7a17dcdc0902afbbd03148fed0aa4598c5d68add6a1b0ce37efe65852c7f"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part039.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "63d41c2e318e632482c0fd87a953fff84b13d4aa79e6b187d4b0dbacdbdb97f7"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part040.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "3d40ed02d5a1e16eb4b31ebbfb70f432d35173159743fc2731c54812f47f3f59"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part041.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "d172a1570066145808f327171e30ee47235648b7d7cddc82973c83c3d5a558f2"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part042.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "fc65c2b1557c7a8d49adf5e0c9f4bab1fdd70c08d594d60b275c93cda3575d98"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part043.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "d973b27996d5da560c9d26067646e7c05939a283b51e6e37a7107ab2814b7f7c"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part044.b64.txt.md",
+      "base64_characters": 32000,
+      "sha256": "5a4123b2b4ed7a662b4e44c530684c3e020088d8580d8b553e6fd285ea54d500"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/artifacts/early-commitment-validation/continuity/encoded/part045.b64.txt.md",
+      "base64_characters": 16872,
+      "sha256": "778f60077028891fb2b3e5b89ef8459ff31f9260c6640ff41a86f82c501eb139"
+    }
+  ],
+  "files": [
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/README.md",
+      "bytes": 4181,
+      "sha256": "3e877f95f058e8322808aa736b1847f1e01e7bb1944f64bd68751632baffa506"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/build-release-final.log",
+      "bytes": 35135,
+      "sha256": "e4613552df628f650d6e207ba651408d55445ef3afd5896fcc803b51adcf75b5"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/build.json",
+      "bytes": 5490,
+      "sha256": "cf63fd02cb6af448d330db894ea2cb140abc7f97a5f8722ec11d02e4f889c47d"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs",
+      "bytes": 70693,
+      "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run-seam.py",
+      "bytes": 4073,
+      "sha256": "0dbc5039a967fb076426e55140f88fe11f4917ff5d93f44f57ecef903de60613"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run1.log",
+      "bytes": 351,
+      "sha256": "a4ad954e4fd9694fb4069e43a710991052198e182e0ec5856d4a90cb7e926ef0"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run1/compile.json",
+      "bytes": 4166,
+      "sha256": "b5c5ac1cfc8e94d4491654d205d14f30e2f2c1db6335ca95a6258ccfc9e56c68"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run1/registration.json",
+      "bytes": 3461,
+      "sha256": "d031c7895bdff8e339ab5bdd62bbc11a0bab330111545ff80c1c40adc1e5d605"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run1/seam.215vgab8pzdamdkftgapm3yo6.rcgu.o",
+      "bytes": 3200,
+      "sha256": "f1f45e890437940ffd33816bd0d85ee4d517346d1f7c26a263f2195e4c4ba673"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2.log",
+      "bytes": 2001,
+      "sha256": "91850ac9743a6d9cfee32ed6a476de70ab2ce483df937df6febc8d2148356185"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/broken_input.json",
+      "bytes": 937,
+      "sha256": "d2593ea95efc0734e7b4415fbf70fc71b64c24fb90835f947d3ecac80a2f059e"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/broken_output.json",
+      "bytes": 941,
+      "sha256": "f8b20cdbc4521138cd16cdbdf597ece72a8a6ca7721f61b74ba75d9f87609bea"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/compile.json",
+      "bytes": 1053,
+      "sha256": "ae142a03332dbe835a5b748e910dfb3cc08f7c76bfaf52542a7a791cec0a467b"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/honest.json",
+      "bytes": 911,
+      "sha256": "090cbb0666dfc1d6a51e5f78c2ff07b25110ecd421599c3fd1daf942a7af23ef"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/omitted_auth_control.json",
+      "bytes": 966,
+      "sha256": "73b5be4f45cf4ae5bfef4b12309021aa279c0d8f089e259c60939931b54d5c08"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/registration.json",
+      "bytes": 3490,
+      "sha256": "e5a771189de47307d68d2c541dd6ad880b4719570dbec1233b7942b3d29fa97a"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/report.json",
+      "bytes": 10980,
+      "sha256": "c9ac3b5ae8c4fc370e4bc91ce9e3b3ec2b796a601307eb5775ce7c54f0093dad"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+      "bytes": 5186784,
+      "sha256": "ddbc1381f9273449a59b56ec2edfd1cd94da39c03a366ec9a043b075c6955ae7"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/tamper_high_limb.json",
+      "bytes": 884,
+      "sha256": "08dd002770ecde0e9aa36c14658a0177905275281a0a9d5640d34554d24c7715"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/wrong_initial.json",
+      "bytes": 872,
+      "sha256": "6c94051f360d8bd0c240d31fffd3dad3e8f374bac2db2f94217451159a54d34c"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/run2/wrong_point_order.json",
+      "bytes": 959,
+      "sha256": "b6f4a3cdd43698346ce906b6dcbd620f5530fa373853bbb8e8db29dc46553647"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/seam.rs",
+      "bytes": 5381,
+      "sha256": "8ef7e38cf636fc52338c48d922af788316ac408961626c06b42e3598c3edd52d"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/selfcheck-final.log",
+      "bytes": 794,
+      "sha256": "88ee08e531de7a5c0cd695f78afbbd6d6616508e7b2b3a623f39714d497731b8"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/state-continuity-1de9f93.rs",
+      "bytes": 11827,
+      "sha256": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/identity-attestation.json",
+      "bytes": 6512,
+      "sha256": "7d8e1fd9d12f5a36b76ad038f76b6d51a95104eff2e41cc8cd51ec4da5c2da45"
+    },
+    {
+      "path": "artifacts/prover-rate/early-commitment-validation/continuity/push.log",
+      "bytes": 203,
+      "sha256": "780942fc236daafc447b3a545ee9a0a25b24d45ed46d4ffef8a5e1251a0941f0"
+    }
+  ],
+  "reconstruction": "Read parts in order, take each single fenced block, remove whitespace, concatenate and base64-decode. Verify archive hash; extract tar.xz and verify each file hash. Linux native executable and exact immutable module snapshots included; no credentials."
+}
