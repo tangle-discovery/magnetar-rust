@@ -33,7 +33,7 @@ GUEST="${GUEST_ELF:-}"
 if [ -z "$GUEST" ]; then
   for c in "$ROOT"/guests/*.elf "$ROOT"/guests/committed/*.elf; do [ -f "$c" ] && GUEST="$c" && break; done
 fi
-[ -n "$GUEST" ] || { skip "all guest-dependent stages" "no guest ELF (set GUEST_ELF)"; }
+[ -n "$GUEST" ] || { bad "guest ELF is required (set GUEST_ELF)"; }
 
 WORK="$(mktemp -d /tmp/magnetar-selfcheck.XXXXXX)" || exit 1
 trap 'rm -rf "$WORK"' EXIT
@@ -45,7 +45,7 @@ if [ -n "$GUEST" ]; then
   if "$BIN/magnetar-preprocess" --program "$GUEST" --vk "$WORK/vk.bin" 2>"$WORK/pp.err"; then ok "preprocess"; else bad "preprocess: $(head -c200 "$WORK/pp.err")"; fi
   if [ -f "$WORK/vk.bin" ]; then
     SZ=$(stat -c%s "$WORK/vk.bin")
-    if [ "$SZ" -lt 4096 ]; then ok "vk < 4096 B ($SZ)"; else bad "vk < 4096 B (got $SZ)"; fi
+    if [ "$SZ" -le 4096 ]; then ok "vk <= 4096 B ($SZ)"; else bad "vk <= 4096 B (got $SZ)"; fi
   else bad "vk file exists"; fi
   if "$BIN/magnetar-prove" --program "$GUEST" --input "$SEED" --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.json" 2>"$WORK/pr.err"; then ok "prove 2^12"; else bad "prove: $(head -c200 "$WORK/pr.err")"; fi
   if "$BIN/magnetar-verify" --vk "$WORK/vk.bin" --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.json" 2>"$WORK/vf.err"; then ok "verify"; else bad "verify: $(head -c200 "$WORK/vf.err")"; fi
@@ -58,7 +58,12 @@ if PAR="$(python3 - "$ROOT/magnetar.json" <<'INNEREOF'
 import json, math, sys
 d = json.load(open(sys.argv[1]))
 q = d["parameters"]["queries"]; rho = d["parameters"]["rate"]
+if type(q) is not int or q <= 0 or not (0 < rho < 1):
+    raise ValueError("invalid query count or rate")
 bits = q * math.log2(2.0 / (1.0 + rho))
+declared = d["security_bits"]
+if not math.isfinite(declared) or declared > bits:
+    raise ValueError("declared security exceeds computed security")
 print(f"{q} queries at rate {rho}: {bits:.2f} provable bits per level "
       f"((1+rho)/2 per query, unique-decoding radius)")
 print("SECURITY_BITS", f"{bits:.6f}", "TARGET", d.get("security_bits_target", 120))
@@ -102,8 +107,8 @@ except Exception as e:
 EOF
     if [ -f "$WORK/public.bad.json" ]; then
       if "$BIN/magnetar-verify" --vk "$WORK/vk.bin" --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.bad.json" >/dev/null 2>&1; then bad "tampered output rejected"; else ok "tampered output rejected"; fi
-    else skip "tampered-output probe" "no output bytes to flip"; fi
-  else skip "rejection probes" "no proof produced"; fi
+else bad "tampered-output probe requires output bytes"; fi
+  else bad "rejection probes require a proof"; fi
 
   # cross-key: preprocess a second, different guest if available, verify proof against its vk
   GUEST2="${GUEST_ELF2:-}"
@@ -113,30 +118,14 @@ EOF
   if [ -n "$GUEST2" ] && [ -f "$WORK/proof.bin" ]; then
     "$BIN/magnetar-preprocess" --program "$GUEST2" --vk "$WORK/vk2.bin" >/dev/null 2>&1
     if "$BIN/magnetar-verify" --vk "$WORK/vk2.bin" --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.json" >/dev/null 2>&1; then bad "cross-key rejected"; else ok "cross-key rejected"; fi
-  else skip "cross-key probe" "no second guest"; fi
+  else bad "cross-key probe requires a different guest and proof"; fi
 
-  stage "5. scaling probes"
-  if [ -f "$WORK/proof.bin" ]; then
-    P12=$(stat -c%s "$WORK/proof.bin")
-    if "$BIN/magnetar-prove" --program "$GUEST" --input "$SEED" --cycles 16384 --proof "$WORK/proof14.bin" --public "$WORK/public14.json" >/dev/null 2>&1 && [ -f "$WORK/proof14.bin" ]; then
-      P14=$(stat -c%s "$WORK/proof14.bin")
-      R=$(python3 -c "print($P14/$P12)")
-      ok "prove 2^14"; if python3 -c "import sys; sys.exit(0 if $R < 4 else 1)"; then ok "proof growth 2^12->2^14 = ${R}x (<4x)"; else bad "proof growth 2^12->2^14 = ${R}x (>=4x)"; fi
-    else bad "prove 2^14"; fi
-    T0=$(date +%s%N)
-    "$BIN/magnetar-verify" --vk "$WORK/vk.bin" --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.json" >/dev/null 2>&1; RC12=$?
-    T1=$(date +%s%N)
-    if "$BIN/magnetar-prove" --program "$GUEST" --input "$SEED" --cycles 1048576 --proof "$WORK/proof20.bin" --public "$WORK/public20.json" >/dev/null 2>&1 && [ -f "$WORK/proof20.bin" ]; then
-      T2=$(date +%s%N)
-      "$BIN/magnetar-verify" --vk "$WORK/vk.bin" --cycles 1048576 --proof "$WORK/proof20.bin" --public "$WORK/public20.json" >/dev/null 2>&1; RC20=$?
-      T3=$(date +%s%N)
-      V12=$(( (T1-T0)/1000000 )); V20=$(( (T3-T2)/1000000 ))
-      if [ "$RC12" -eq 0 ] && [ "$RC20" -eq 0 ]; then
-        if python3 -c "import sys; sys.exit(0 if $V20 <= 8*max($V12,1) else 1)"; then ok "verify time ${V12}ms -> ${V20}ms (<=8x)"; else bad "verify time ${V12}ms -> ${V20}ms (>8x)"; fi
-      else bad "verify-time probe rc $RC12/$RC20"
-      fi
-    else skip "2^20 verify-time probe" "prove 2^20 failed/too slow (measure anyway later)"
-    fi
+  stage "5. true-trace scaling probes (2x proof / 8x verification limits)"
+  if python3 "$ROOT/scripts/selfcheck-scaling.py" --root "$ROOT" --bin "$BIN" \
+      --out "${SELFCHECK_SCALE_OUT:-$WORK/scaling}"; then
+    ok "true-trace proof and verifier growth"
+  else
+    bad "true-trace scaling incomplete or outside commission limits"
   fi
 fi
 
