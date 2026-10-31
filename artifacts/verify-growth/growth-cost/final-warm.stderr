@@ -1,0 +1,240 @@
+LANDLOCK_ABI=4 PROGRAM_READ_DENIED
+[verify-warm] run 1/4 102.30 ms ACCEPT
+[verify-warm] run 2/4 35.73 ms ACCEPT
+[verify-warm] run 3/4 35.69 ms ACCEPT
+[verify-warm] run 4/4 34.91 ms ACCEPT
+[audit-metrics] scope=cli label=arguments wall_ns=9984 cpu_ns=8704 hwm_kib=14336
+[audit-metrics] scope=cli label=read_decode wall_ns=394376 cpu_ns=395096 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_parse wall_ns=18046746 cpu_ns=5755436 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_verify_vs wall_ns=19570459 cpu_ns=8385874 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_twist_regs wall_ns=1110012 cpu_ns=1092186 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_twist_ram wall_ns=4825818 cpu_ns=1431277 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_tape wall_ns=2075033 cpu_ns=1943844 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_scan wall_ns=435532 cpu_ns=433863 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_state wall_ns=31572 cpu_ns=30978 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_shift wall_ns=5560369 cpu_ns=1859447 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_store wall_ns=391815 cpu_ns=391124 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_shout wall_ns=356270 cpu_ns=356031 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_assemble wall_ns=214521 cpu_ns=213855 hwm_kib=14336
+[audit-metrics] scope=c3 label=v_pcs_decode wall_ns=248120 cpu_ns=248337 hwm_kib=14336
+[audit-metrics] scope=mpcs label=vpcs:layout wall_ns=38172 cpu_ns=32893 hwm_kib=14336
+[audit-metrics] scope=mpcs label=vpcs:claims_prep wall_ns=402526 cpu_ns=402917 hwm_kib=14336
+[audit-metrics] scope=mpcs label=vpcs:params wall_ns=7520 cpu_ns=7042 hwm_kib=14336
+[audit-metrics] scope=mpcs label=vpcs:claim_absorbs wall_ns=7013252 cpu_ns=5066069 hwm_kib=14336
+[audit-metrics] scope=mpcs label=vpcs:mosaic_batch wall_ns=3565731 cpu_ns=1198538 hwm_kib=14336
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=284721 cpu_ns=283474 hwm_kib=14336
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=761232 cpu_ns=762247 hwm_kib=14336
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=16272 cpu_ns=14913 hwm_kib=14336
+[audit-metrics] scope=mpcs label=vpcs:ringswitch wall_ns=16437281 cpu_ns=8982528 hwm_kib=14336
+[audit-metrics] scope=mpcs label=lig0:queries s=149 wall_ns=93831 cpu_ns=92130 hwm_kib=14336
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=6417092 cpu_ns=4165328 hwm_kib=14336
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=5855351 cpu_ns=5722466 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=46775 cpu_ns=45533 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=12 wall_ns=6246070 cpu_ns=6150379 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:ligerito wall_ns=11721 cpu_ns=8646 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_pcs wall_ns=47248295 cpu_ns=32990850 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:layout+claims+absorbs wall_ns=24416 cpu_ns=24330 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:mosaic_batch wall_ns=40108 cpu_ns=40117 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=319486 cpu_ns=319607 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=316272 cpu_ns=316272 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=14080 cpu_ns=13959 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=16 wall_ns=41457 cpu_ns=41627 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=283139 cpu_ns=253609 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=144859 cpu_ns=66650 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=11846 cpu_ns=11645 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:polys s=14 wall_ns=23485 cpu_ns=23572 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:ffts clen=16 wall_ns=6562 cpu_ns=6743 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:invert+psi wall_ns=6336 cpu_ns=6003 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:fold wall_ns=4058 cpu_ns=4024 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=1 wall_ns=3647 cpu_ns=3660 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_rom_open wall_ns=1273004 cpu_ns=1165156 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:layout+claims+absorbs wall_ns=24581 cpu_ns=24521 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:mosaic_batch wall_ns=29193 cpu_ns=29211 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=181329 cpu_ns=181535 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=217914 cpu_ns=217950 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=13880 cpu_ns=13652 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=8 wall_ns=21136 cpu_ns=21227 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=113614 cpu_ns=113679 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=26374 cpu_ns=26234 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=4385 cpu_ns=4257 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:polys s=7 wall_ns=11679 cpu_ns=11749 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:ffts clen=8 wall_ns=4064 cpu_ns=4018 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:invert+psi wall_ns=5135 cpu_ns=5144 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:fold wall_ns=3921 cpu_ns=4028 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=0 wall_ns=3614 cpu_ns=3476 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_ram0_open wall_ns=679648 cpu_ns=679643 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_parse wall_ns=5514753 cpu_ns=5414529 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_verify_vs wall_ns=6674262 cpu_ns=6562885 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_twist_regs wall_ns=917538 cpu_ns=859843 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_twist_ram wall_ns=1406101 cpu_ns=1342393 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_tape wall_ns=2595988 cpu_ns=2479093 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_scan wall_ns=444910 cpu_ns=443412 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_state wall_ns=34275 cpu_ns=33699 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_shift wall_ns=1737853 cpu_ns=1662511 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_store wall_ns=379529 cpu_ns=373155 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_shout wall_ns=306032 cpu_ns=275476 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_assemble wall_ns=206706 cpu_ns=206527 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_pcs_decode wall_ns=203347 cpu_ns=203208 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:layout wall_ns=25615 cpu_ns=25373 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:claims_prep wall_ns=299035 cpu_ns=299543 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:params wall_ns=8239 cpu_ns=7688 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:claim_absorbs wall_ns=5346936 cpu_ns=5241302 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:mosaic_batch wall_ns=1531610 cpu_ns=1290942 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=401864 cpu_ns=352144 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=930657 cpu_ns=819259 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=15567 cpu_ns=14761 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:ringswitch wall_ns=8376 cpu_ns=8899 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=149 wall_ns=86619 cpu_ns=79094 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=3954262 cpu_ns=3731054 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=365769 cpu_ns=350821 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=40444 cpu_ns=40143 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=12 wall_ns=192262 cpu_ns=192301 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:ligerito wall_ns=5477 cpu_ns=5029 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_pcs wall_ns=13265692 cpu_ns=12511189 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:layout+claims+absorbs wall_ns=18020 cpu_ns=18281 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:mosaic_batch wall_ns=28055 cpu_ns=27779 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=266233 cpu_ns=244730 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=248066 cpu_ns=248354 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=14793 cpu_ns=14276 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=16 wall_ns=36092 cpu_ns=36177 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=241533 cpu_ns=241720 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=46763 cpu_ns=46501 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=9886 cpu_ns=9793 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:polys s=14 wall_ns=24886 cpu_ns=24904 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:ffts clen=16 wall_ns=5723 cpu_ns=5715 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:invert+psi wall_ns=5566 cpu_ns=5494 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:fold wall_ns=6123 cpu_ns=6217 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=1 wall_ns=3512 cpu_ns=3473 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_rom_open wall_ns=989916 cpu_ns=968085 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:layout+claims+absorbs wall_ns=25200 cpu_ns=25328 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:mosaic_batch wall_ns=31949 cpu_ns=31711 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=218306 cpu_ns=218458 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=260713 cpu_ns=260728 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=13618 cpu_ns=13443 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=8 wall_ns=16353 cpu_ns=16397 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=157517 cpu_ns=157585 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=27983 cpu_ns=27909 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=3241 cpu_ns=3176 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:polys s=7 wall_ns=11187 cpu_ns=11226 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:ffts clen=8 wall_ns=3775 cpu_ns=3750 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:invert+psi wall_ns=4332 cpu_ns=4347 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:fold wall_ns=3814 cpu_ns=3807 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=0 wall_ns=3662 cpu_ns=3635 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_ram0_open wall_ns=803223 cpu_ns=803240 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_parse wall_ns=5366616 cpu_ns=5152426 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_verify_vs wall_ns=7955571 cpu_ns=7510310 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_twist_regs wall_ns=1018119 cpu_ns=1017825 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_twist_ram wall_ns=1365228 cpu_ns=1365431 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_tape wall_ns=1723337 cpu_ns=1703592 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_scan wall_ns=399762 cpu_ns=399801 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_state wall_ns=28298 cpu_ns=27128 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_shift wall_ns=1604083 cpu_ns=1571845 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_store wall_ns=356148 cpu_ns=355181 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_shout wall_ns=339064 cpu_ns=338771 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_assemble wall_ns=232212 cpu_ns=232344 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_pcs_decode wall_ns=218661 cpu_ns=218577 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:layout wall_ns=33436 cpu_ns=33557 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:claims_prep wall_ns=336446 cpu_ns=336744 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:params wall_ns=6876 cpu_ns=6458 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:claim_absorbs wall_ns=5103930 cpu_ns=5084341 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:mosaic_batch wall_ns=1239107 cpu_ns=1209614 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=326089 cpu_ns=324971 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=702315 cpu_ns=702914 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=16210 cpu_ns=14960 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:ringswitch wall_ns=10070 cpu_ns=9963 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=149 wall_ns=79012 cpu_ns=79317 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=4191755 cpu_ns=3685866 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=372727 cpu_ns=371432 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=46431 cpu_ns=46100 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=12 wall_ns=197762 cpu_ns=197897 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:ligerito wall_ns=5004 cpu_ns=4799 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_pcs wall_ns=12717489 cpu_ns=12159077 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:layout+claims+absorbs wall_ns=22324 cpu_ns=22196 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:mosaic_batch wall_ns=37182 cpu_ns=37203 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=335214 cpu_ns=318075 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=281333 cpu_ns=281157 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=18397 cpu_ns=17830 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=16 wall_ns=33862 cpu_ns=33831 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=288605 cpu_ns=289004 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=49847 cpu_ns=49378 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=11459 cpu_ns=11363 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:polys s=14 wall_ns=24091 cpu_ns=24100 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:ffts clen=16 wall_ns=5888 cpu_ns=5835 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:invert+psi wall_ns=4981 cpu_ns=4974 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:fold wall_ns=5000 cpu_ns=4998 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=1 wall_ns=3748 cpu_ns=3750 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_rom_open wall_ns=1150026 cpu_ns=1131832 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:layout+claims+absorbs wall_ns=31401 cpu_ns=31428 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:mosaic_batch wall_ns=36930 cpu_ns=36948 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=234879 cpu_ns=235078 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=264310 cpu_ns=264210 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=13483 cpu_ns=20537 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=8 wall_ns=96562 cpu_ns=23666 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=159472 cpu_ns=159525 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=30582 cpu_ns=30492 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=3377 cpu_ns=3271 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:polys s=7 wall_ns=11548 cpu_ns=11568 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:ffts clen=8 wall_ns=4268 cpu_ns=4248 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:invert+psi wall_ns=4456 cpu_ns=4480 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:fold wall_ns=4119 cpu_ns=4136 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=0 wall_ns=3647 cpu_ns=3606 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_ram0_open wall_ns=920875 cpu_ns=855119 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_parse wall_ns=5215105 cpu_ns=4711841 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_verify_vs wall_ns=6631028 cpu_ns=6475535 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_twist_regs wall_ns=858347 cpu_ns=856861 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_twist_ram wall_ns=1287796 cpu_ns=1201146 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_tape wall_ns=1837331 cpu_ns=1734586 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_scan wall_ns=477414 cpu_ns=475778 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_state wall_ns=33617 cpu_ns=33040 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_shift wall_ns=1625631 cpu_ns=1627084 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_store wall_ns=363540 cpu_ns=362490 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_shout wall_ns=343492 cpu_ns=343256 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_assemble wall_ns=220395 cpu_ns=220347 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_pcs_decode wall_ns=222217 cpu_ns=222383 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:layout wall_ns=31236 cpu_ns=31318 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:claims_prep wall_ns=335582 cpu_ns=335770 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:params wall_ns=6084 cpu_ns=5791 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:claim_absorbs wall_ns=5514911 cpu_ns=5322301 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:mosaic_batch wall_ns=1299588 cpu_ns=1298764 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=294207 cpu_ns=291593 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=776092 cpu_ns=777122 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=20680 cpu_ns=19299 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:ringswitch wall_ns=12203 cpu_ns=12355 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=149 wall_ns=131438 cpu_ns=97905 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=4304135 cpu_ns=4102433 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=374375 cpu_ns=372388 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=46674 cpu_ns=46396 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=12 wall_ns=242539 cpu_ns=215308 hwm_kib=14732
+[audit-metrics] scope=mpcs label=vpcs:ligerito wall_ns=7106 cpu_ns=6168 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_pcs wall_ns=13449082 cpu_ns=12986958 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:layout+claims+absorbs wall_ns=24010 cpu_ns=23896 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:mosaic_batch wall_ns=37967 cpu_ns=37945 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=322396 cpu_ns=322633 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=316697 cpu_ns=316620 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=14990 cpu_ns=14818 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=16 wall_ns=42011 cpu_ns=42078 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=326363 cpu_ns=326521 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=49948 cpu_ns=49885 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=10292 cpu_ns=10146 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:polys s=14 wall_ns=25212 cpu_ns=25230 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:ffts clen=16 wall_ns=6382 cpu_ns=6324 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:invert+psi wall_ns=5187 cpu_ns=5181 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag1:fold wall_ns=4234 cpu_ns=4226 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=1 wall_ns=3885 cpu_ns=3880 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_rom_open wall_ns=1226544 cpu_ns=1226384 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:layout+claims+absorbs wall_ns=32126 cpu_ns=32080 hwm_kib=14732
+[audit-metrics] scope=mpcs label=bit:mosaic_batch wall_ns=36168 cpu_ns=36224 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=209900 cpu_ns=210267 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=246581 cpu_ns=246462 hwm_kib=14732
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=16202 cpu_ns=15895 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:queries s=8 wall_ns=14350 cpu_ns=14382 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=130769 cpu_ns=130943 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=30901 cpu_ns=30804 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=3843 cpu_ns=3659 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:polys s=7 wall_ns=12091 cpu_ns=12156 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:ffts clen=8 wall_ns=4814 cpu_ns=5097 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:invert+psi wall_ns=4662 cpu_ns=4373 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lag0:fold wall_ns=4942 cpu_ns=4922 hwm_kib=14732
+[audit-metrics] scope=mpcs label=lig:lag_sum k=0 wall_ns=3866 cpu_ns=3845 hwm_kib=14732
+[audit-metrics] scope=c3 label=v_ram0_open wall_ns=769122 cpu_ns=769143 hwm_kib=14732
+[audit-metrics] scope=cli label=verify_repeats wall_ns=208973884 cpu_ns=159855793 hwm_kib=14732

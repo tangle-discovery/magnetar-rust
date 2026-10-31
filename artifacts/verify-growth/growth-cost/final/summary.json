@@ -1,0 +1,131 @@
+{
+  "source": "dfd2a162543171143f155ad3b7f8bc439ba95fa5",
+  "input_sha256": "c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0",
+  "T": 4096,
+  "retired": 3141,
+  "proof_bytes": 543724,
+  "cold_ms": 80.60044,
+  "cpu_ms": 63.38399999999999,
+  "warm_ms": 35.69,
+  "rejects": {
+    "wrong-output": true,
+    "byte-tamper": true,
+    "cross-program": true
+  },
+  "cold_trials": [
+    {
+      "name": "final-cold-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/final/jail",
+      "exit": 0,
+      "cold_ms": 80.60044,
+      "cpu_ms": 63.687999999999995,
+      "user_ms": 55.727,
+      "system_ms": 7.960999999999999,
+      "peak_rss_kib": 14856,
+      "stdout": "final-cold-0.stdout",
+      "stderr": "final-cold-0.stderr",
+      "landlock": true
+    },
+    {
+      "name": "final-cold-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/final/jail",
+      "exit": 0,
+      "cold_ms": 79.535069,
+      "cpu_ms": 63.01800000000001,
+      "user_ms": 47.014,
+      "system_ms": 16.004,
+      "peak_rss_kib": 14744,
+      "stdout": "final-cold-1.stdout",
+      "stderr": "final-cold-1.stderr",
+      "landlock": true
+    },
+    {
+      "name": "final-cold-2",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/final/jail",
+      "exit": 0,
+      "cold_ms": 97.605161,
+      "cpu_ms": 63.38399999999999,
+      "user_ms": 53.131,
+      "system_ms": 10.253,
+      "peak_rss_kib": 14612,
+      "stdout": "final-cold-2.stdout",
+      "stderr": "final-cold-2.stderr",
+      "landlock": true
+    }
+  ],
+  "warm_trial": {
+    "name": "final-warm",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/final/jail",
+    "exit": 0,
+    "cold_ms": 227.168681,
+    "cpu_ms": 174.10399999999998,
+    "user_ms": 154.57299999999998,
+    "system_ms": 19.531,
+    "peak_rss_kib": 14732,
+    "stdout": "final-warm.stdout",
+    "stderr": "final-warm.stderr",
+    "landlock": true
+  },
+  "warm_compute_ms": [
+    102.3,
+    35.73,
+    35.69,
+    34.91
+  ],
+  "hashes": {
+    "program.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "seed.bin": "c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0",
+    "proof.bin": "c6ee0d9342ef11038b80d032bb804b53211c0dd83e05e9107b4033878eb6e389",
+    "public.json": "2be29f4f3e704c1ec75252aa30c0fad82e78b346f5f26b612d162ddc728917aa",
+    "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+  },
+  "binary_hashes": {
+    "preprocess": "a24e72a4e5f8bf74fee2b4d49f41293e48f16827af2d14a944a758a10b838896",
+    "prove": "821f56afc66f21b958ba59f926b14f8029d5f1fb6f5545ba87f7909bcf209d56",
+    "verify": "1f3e744fb29df63c1fba1fa02a40f14c82fa6d5f97d9e42a81b7e1b16bcb9662"
+  }
+}

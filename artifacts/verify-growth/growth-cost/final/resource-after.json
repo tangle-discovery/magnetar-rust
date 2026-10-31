@@ -1,0 +1,1 @@
+{"cpu.stat": "usage_usec 960616799\nuser_usec 856492591\nsystem_usec 104124207\ncore_sched.force_idle_usec 0\nnr_periods 14429\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n", "memory.peak": "2203971584\n", "memory.current": "1202327552\n"}
