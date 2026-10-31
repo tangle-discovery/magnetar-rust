@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair_order.py", line 80, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair_order.py", line 72, in main
+    aux = body(mem, "build_twist_aux")
+  File "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair_order.py", line 9, in body
+    start = text.index("fn " + name + "(")
+ValueError: substring not found

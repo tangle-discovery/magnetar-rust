@@ -1,0 +1,74 @@
+{
+  "kind": "evidence",
+  "source_checkpoint": "f33e3bf177c82640b5b197cb9fe154b2a6d0dffe",
+  "c3_cherry_picks": [
+    "d5feb13c",
+    "e1900a23",
+    "52ae6335",
+    "f33e3bf1"
+  ],
+  "c3_upstream": [
+    "d311d445",
+    "8847c608",
+    "27d3e2cd",
+    "137a6d56"
+  ],
+  "pcs_cherry_picks": [
+    "d24bb0d",
+    "ce8faeb"
+  ],
+  "root_module": "1de9f93 imported as14e5cf5",
+  "release_build": {
+    "exit": 101,
+    "sole_error": "E0425 missing memwire::build_twist_aux at c3.rs:850"
+  },
+  "selfcheck": {
+    "exit": 1,
+    "reported_passed": 13,
+    "reported_failed": 1,
+    "reported_skipped": 0,
+    "scope": "Build failed. Selfcheck continued with byte-identical binaries from the previous successful checkpoint; its passing native cases do NOT validate current C3.",
+    "stale_binary_comparisons": [
+      {
+        "path": "target/release/magnetar-prove",
+        "current": "a212edd89a67b80bbb17f3485e3dc16b707ff94f649ee4e223c11269fda802e6",
+        "last_successful_frozen_binary": "a212edd89a67b80bbb17f3485e3dc16b707ff94f649ee4e223c11269fda802e6",
+        "matches_stale_binary": true
+      },
+      {
+        "path": "target/release/magnetar-verify",
+        "current": "ed56bdd44bf250965d3f327b08aab5af073dffab88157b518fc6ff6f9f503c28",
+        "last_successful_frozen_binary": "ed56bdd44bf250965d3f327b08aab5af073dffab88157b518fc6ff6f9f503c28",
+        "matches_stale_binary": true
+      },
+      {
+        "path": "target/release/magnetar-preprocess",
+        "current": "40bb11dc19a4a5b0642383bdf09763f36b357c0ec36a3edd1ff8b6e6557f3f88",
+        "last_successful_frozen_binary": "40bb11dc19a4a5b0642383bdf09763f36b357c0ec36a3edd1ff8b6e6557f3f88",
+        "matches_stale_binary": true
+      }
+    ]
+  },
+  "fresh_C3_binaries": null,
+  "native_C3_proof_and_rejection_results": null,
+  "hashes": {
+    "crates/mprove/src/c3.rs": "2a0f25d5680bc86f078561791b01405177746db4df635fd3c7c9c05f0bf723cb",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+    "artifacts/prover-rate/lead/c3-review.patch": "16f64a86bb784a96e7978122e225bb4cf59887453c4bf7cebf77a97542fbf11d",
+    "artifacts/prover-rate/lead/twist-aux-request.patch": "97b03b0da08f44e4d77bb346e355cc6db423dae5c8a304f02bbeb3aa533529f1"
+  },
+  "dependency_command_for_memory_owner": [
+    "git",
+    "apply",
+    "artifacts/prover-rate/lead/twist-aux-request.patch"
+  ],
+  "ownership": "memory source untouched; size/root must import the pure helper with shared stage reuse",
+  "test_fixture_gap": "137a continuity fixture omitted oracle claims for other components; fix sent to C3 owner; production already has full VS claims",
+  "root_sampler": "9ecd492 upstream checked; mhash/transcript.rs and mpcs/evalarg.rs not edited here",
+  "full_hidden_gate": "root-owned and unresolved",
+  "order_guard": {
+    "exit": 1,
+    "reason": "missing build_twist_aux definition"
+  }
+}

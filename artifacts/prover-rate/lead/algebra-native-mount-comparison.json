@@ -1,0 +1,110 @@
+{
+  "kind": "evidence",
+  "worker": "s0:s3",
+  "native_sandbox": "sandbox-5fd2e91eeaea",
+  "matched": 17,
+  "checks": [
+    {
+      "path": "inputs/claims.json",
+      "worker": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "lead_source": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "matches": true
+    },
+    {
+      "path": "inputs/commission.md",
+      "worker": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92",
+      "lead_source": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92",
+      "matches": true
+    },
+    {
+      "path": "inputs/previous.md",
+      "worker": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "lead_source": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "matches": true
+    },
+    {
+      "path": "inputs/profile-examples/codex.json",
+      "worker": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "lead_source": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "matches": true
+    },
+    {
+      "path": "inputs/repository.md",
+      "worker": "3461b1b488c321999975534c173c356a06a8429108905173c8c9661e09594be6",
+      "lead_source": "3461b1b488c321999975534c173c356a06a8429108905173c8c9661e09594be6",
+      "matches": true
+    },
+    {
+      "path": "inputs/sources/gaps.json.md",
+      "worker": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "lead_source": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "matches": true
+    },
+    {
+      "path": "inputs/sources/handoff.md",
+      "worker": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "lead_source": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "matches": true
+    },
+    {
+      "path": "inputs/sources/magnetar-2026-2423.txt",
+      "worker": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "lead_source": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "matches": true
+    },
+    {
+      "path": "inputs/sources/open-blockers.md",
+      "worker": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "lead_source": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "matches": true
+    },
+    {
+      "path": "inputs/sources/provenance.json",
+      "worker": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "lead_source": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "matches": true
+    },
+    {
+      "path": "inputs/sources/v6-battery.md",
+      "worker": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "lead_source": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "matches": true
+    },
+    {
+      "path": "skills/be-ambitious/SKILL.md",
+      "worker": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "lead_source": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "matches": true
+    },
+    {
+      "path": "skills/profile-authoring/SKILL.md",
+      "worker": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "lead_source": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "matches": true
+    },
+    {
+      "path": "skills/profile-authoring/references/acceptance-examples.md",
+      "worker": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "lead_source": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "matches": true
+    },
+    {
+      "path": "skills/profile-authoring/references/execution-and-credentials.md",
+      "worker": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "lead_source": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "matches": true
+    },
+    {
+      "path": "skills/profile-authoring/references/research-directors.md",
+      "worker": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "lead_source": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "matches": true
+    },
+    {
+      "path": "skills/research-director/SKILL.md",
+      "worker": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d",
+      "lead_source": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d",
+      "matches": true
+    }
+  ]
+}
