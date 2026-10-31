@@ -33,26 +33,6 @@
     "evidence": "Current 9a945f6 crates/mprove/src/c3.rs prove_c3 calls adaptive protocol3::run_guest_with_end with floor semantics; crates/mprove/src/bin/magnetar-verify.rs ignores requested --cycles for C3 beyond positivity. Commission requires halt within N and verification at that count. Root rvrun zero-seed keccak-f1600 reports 7038 retired instructions. Binding audit assigned to verify-growth; inherited floor disclosure is not treated as a resolution of this contract mismatch."
   },
   {
-    "id": "early-commitment-binding",
-    "claims": [
-      "mosaic-pcs",
-      "binary-spartan",
-      "virtual-spartan",
-      "security-bits"
-    ],
-    "evidence": "Independent Route A/PCS/algebra audits on9a945f6 show cm_G first formed/absorbed after VS and memory challenges. Paper Construction3 requires commitment first. Prover-rate team owns deterministic early preparation and full initial statement binding."
-  },
-  {
-    "id": "fiat-shamir-message-binding",
-    "claims": [
-      "fiat-shamir-standard-hash",
-      "binary-spartan",
-      "virtual-spartan",
-      "security-bits"
-    ],
-    "evidence": "Spartan and compact challenge-only bridges omit message absorption. Algebra audit accepts impossible0*0=1 relation. Root independently reproduced a65-byte coordinated outer-polynomial mutation accepted by native CLI for the same honest public output. This is a reduction/full-proof-binding defect; no false-output CLI forgery is claimed. Verify-growth owns repair and adapted attack regression."
-  },
-  {
     "id": "active-field-ledger-mismatch",
     "claims": [
       "security-bits",
@@ -71,15 +51,6 @@
       "mosaic-pcs"
     ],
     "evidence": "Algebra source audit finds all real witness segment subcubes committed and VS claims mapped to PCS, with memory checks using fresh priors. The required construction does not commit virtual segments; descriptive consumer labels do not establish that reduction."
-  },
-  {
-    "id": "cross-step-continuity",
-    "claims": [
-      "rv64i-harvard",
-      "simd-r1cs",
-      "virtual-spartan"
-    ],
-    "evidence": "Source conversion rejects next_rows; replacement halted/retired final-XOR check does not itself consume adjacent StateIn/StateOut values. General execution-chain proof remains unestablished. An end-to-end false-trace counterexample is not yet executed."
   },
   {
     "id": "shout-one-hotness-refinement",
