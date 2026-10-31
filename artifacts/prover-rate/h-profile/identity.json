@@ -1,0 +1,180 @@
+{
+  "kind": "evidence",
+  "utc": "2026-10-31T20:32:56.871583+00:00",
+  "sandbox_id": "sandbox-f32e80c3797b",
+  "hostname": "dc5fef3968b7",
+  "git": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "1333707c60f2945f98d866f9796f44e921814423\n",
+    "stderr": ""
+  },
+  "branch": {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0,
+    "stdout": "runs/magnetar-rust-sandbox-20261031h/sandbox-f32e80c3797b\n",
+    "stderr": ""
+  },
+  "git_tracked_diff": {
+    "argv": [
+      "git",
+      "diff",
+      "--stat"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "uname": {
+    "argv": [
+      "uname",
+      "-a"
+    ],
+    "returncode": 0,
+    "stdout": "Linux dc5fef3968b7 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 GNU/Linux\n",
+    "stderr": ""
+  },
+  "cpu": {
+    "argv": [
+      "lscpu"
+    ],
+    "returncode": 0,
+    "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (12 instances)\nL1i cache:                               384 KiB (12 instances)\nL2 cache:                                12 MiB (12 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "stderr": ""
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cgroup": {
+    "cpu.max": "800000 100000\n",
+    "cpuset.cpus.effective": "0-11\n",
+    "memory.max": "17179869184\n",
+    "memory.current": "734203904\n",
+    "cpu.stat": "usage_usec 181211443\nuser_usec 147273126\nsystem_usec 33938316\ncore_sched.force_idle_usec 0\nnr_periods 2709\nnr_throttled 124\nthrottled_usec 27575501\nnr_bursts 0\nburst_usec 0\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "pids.max": "512\n"
+  },
+  "rustc": {
+    "argv": [
+      "rustc",
+      "-vV"
+    ],
+    "returncode": 0,
+    "stdout": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "stderr": ""
+  },
+  "cargo": {
+    "argv": [
+      "cargo",
+      "-V"
+    ],
+    "returncode": 0,
+    "stdout": "cargo 1.99.1 (5f94df478 2026-08-27)\n",
+    "stderr": ""
+  },
+  "cc": {
+    "argv": [
+      "cc",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "gcc (GCC) 15.3.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "files": {
+    "Cargo.toml": {
+      "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+      "bytes": 733
+    },
+    "Cargo.lock": {
+      "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+      "bytes": 3266
+    },
+    ".cargo/config.toml": {
+      "sha256": "77e9219c27274120197571fd165cbe4121963b5ad3bc0b20b383c86ef0ce6c2b",
+      "bytes": 101
+    },
+    "guests/scale/bin/fibonacci-scale.e20.elf": {
+      "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "bytes": 4228
+    },
+    "guests/scale/src/fibonacci-scale/main.rs": {
+      "sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1",
+      "bytes": 1494
+    },
+    "guests/scale/calib.csv": {
+      "sha256": "a5c8697f093c6dae0089010de6a25c684fcbfdc09cbb361eced70f4eb352c54a",
+      "bytes": 2027
+    },
+    "scripts/bench-scale2.sh": {
+      "sha256": "e9168e476fbb5a804bb13b7e35a8f40cfd5beef60f82fb824e5ed276358c6419",
+      "bytes": 11903
+    },
+    "crates/mpcs/src/params.rs": {
+      "sha256": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+      "bytes": 32520
+    },
+    "crates/mprove/src/c3.rs": {
+      "sha256": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0",
+      "bytes": 106365
+    },
+    "crates/mprove/src/bin/magnetar-prove.rs": {
+      "sha256": "daf2ad7cf588b417e711e3c5fc971a50c350ce907d621d0219f1e221f5c5ff65",
+      "bytes": 5536
+    },
+    "target/release/magnetar-prove": {
+      "sha256": "1bcf8b09e5a97961fd02fa11f20a7bd2300423b656e5dd1f7e42216fa4195b8d",
+      "bytes": 3657856
+    },
+    "target/release/magnetar-preprocess": {
+      "sha256": "ba4759a7d3a2c173b4dc3e7de6f06e2ac4508b04b35124c331fa0cfcd8f615d3",
+      "bytes": 1362344
+    },
+    "target/release/magnetar-verify": {
+      "sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3",
+      "bytes": 1854064
+    },
+    "target/release/rvrun": {
+      "sha256": "2942e1792c318b58a18468156ae2d61f5bc9a7f8774e47307ef89661d3db6351",
+      "bytes": 470568
+    },
+    "benches/prover-profile/measure.py": {
+      "sha256": "818da1da0fe09554bfe171681e31f93c14c58f16b5f107b96242b867c0b1c8e2",
+      "bytes": 4231
+    },
+    "artifacts/prover-rate/external-stage-profile.py": {
+      "sha256": "818da1da0fe09554bfe171681e31f93c14c58f16b5f107b96242b867c0b1c8e2",
+      "bytes": 4231
+    },
+    "artifacts/prover-rate/h-profile/seed.bin": {
+      "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+      "bytes": 32
+    }
+  },
+  "retired": 732652,
+  "padded_T": 1048576,
+  "regime": "unsafe-baseline diagnostic only; S149 rho1/8; full120-bit bound OPEN",
+  "profiler_location": "requested external-stage-profile.py absent in git HEAD; byte-identical retained benches/prover-profile/measure.py copied to required path",
+  "hypothesis": "VS witness scan or tape is dominant current true-trace cost",
+  "rival": "early commitment or another stage dominates on the repaired source",
+  "decisive_observation": "complete e20 stage intervals with /proc CPU/RSS samples; if blocked, prefix only and UNKNOWN remaining"
+}

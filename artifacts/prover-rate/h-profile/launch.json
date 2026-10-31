@@ -1,0 +1,44 @@
+{
+  "command": [
+    "env",
+    "MAGNETAR_TIMING=1",
+    "MAGNETAR_RSS=1",
+    "python3",
+    "artifacts/prover-rate/external-stage-profile.py",
+    "--out",
+    "artifacts/prover-rate/h-profile/e20",
+    "--",
+    "target/release/magnetar-prove",
+    "--program",
+    "guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "artifacts/prover-rate/h-profile/seed.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "artifacts/prover-rate/h-profile/proof.bin",
+    "--public",
+    "artifacts/prover-rate/h-profile/public.json"
+  ],
+  "build_command": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "exec_session": 40514,
+  "child_pid": 3128,
+  "prior_detached_pid": 3099,
+  "prior_detached_status": "exited before creating samples; no measurement",
+  "source": "1333707c60f2945f98d866f9796f44e921814423",
+  "diagnostic": true,
+  "status": "RUNNING",
+  "unknowns": [
+    "whole-system security",
+    "completed per-stage profile",
+    "120-bit acceptance",
+    "same-host paper comparison"
+  ],
+  "next_test": "source-aware nested-marker accounting; validate sampler on known allocation/CPU child; preserve prefix if long prover fails"
+}

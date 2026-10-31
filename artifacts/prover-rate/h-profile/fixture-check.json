@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "target/release/rvrun",
+    "guests/scale/bin/fibonacci-scale.e20.elf",
+    "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+    "--cycles",
+    "1048576"
+  ],
+  "returncode": 0,
+  "stdout": "7f511615282440b6\n",
+  "stderr": "cycles: 732652\n"
+}
