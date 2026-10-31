@@ -1,0 +1,302 @@
+{
+  "a_rom": 6,
+  "log_t": 20,
+  "log_l2": 3,
+  "T": 1048576,
+  "w_vars": 4096,
+  "packed_witness_bytes": 536870912,
+  "mosaic_bits_log2": 33,
+  "mosaic_packed_elements": 67108864,
+  "mosaic_components": 59,
+  "queries": 149,
+  "log_inv_rate": 3,
+  "mosaic_dims": [
+    [
+      20,
+      6
+    ],
+    [
+      15,
+      5
+    ]
+  ],
+  "base_relations": [
+    {
+      "name": "bin",
+      "base_rows": 8192,
+      "nnz_abc": 15601,
+      "nnz_abc_times_T": 16358834176,
+      "outer_rounds": 33,
+      "inner_column_rounds": 13
+    },
+    {
+      "name": "fld",
+      "base_rows": 8192,
+      "nnz_abc": 3398,
+      "nnz_abc_times_T": 3563061248,
+      "outer_rounds": 33,
+      "inner_column_rounds": 13
+    }
+  ],
+  "segments": [
+    {
+      "name": "Pc",
+      "width_bits": 6,
+      "alloc_bits": 8,
+      "logical_bits": 6291456
+    },
+    {
+      "name": "Fetch",
+      "width_bits": 226,
+      "alloc_bits": 256,
+      "logical_bits": 236978176
+    },
+    {
+      "name": "Rs1v",
+      "width_bits": 64,
+      "alloc_bits": 64,
+      "logical_bits": 67108864
+    },
+    {
+      "name": "Rs2v",
+      "width_bits": 64,
+      "alloc_bits": 64,
+      "logical_bits": 67108864
+    },
+    {
+      "name": "Rdv",
+      "width_bits": 64,
+      "alloc_bits": 64,
+      "logical_bits": 67108864
+    },
+    {
+      "name": "RamR",
+      "width_bits": 64,
+      "alloc_bits": 64,
+      "logical_bits": 67108864
+    },
+    {
+      "name": "RamWa",
+      "width_bits": 30,
+      "alloc_bits": 32,
+      "logical_bits": 31457280
+    },
+    {
+      "name": "RamWv",
+      "width_bits": 64,
+      "alloc_bits": 64,
+      "logical_bits": 67108864
+    },
+    {
+      "name": "ShiftOut",
+      "width_bits": 64,
+      "alloc_bits": 64,
+      "logical_bits": 67108864
+    },
+    {
+      "name": "StateIn",
+      "width_bits": 39,
+      "alloc_bits": 64,
+      "logical_bits": 40894464
+    },
+    {
+      "name": "StateOut",
+      "width_bits": 39,
+      "alloc_bits": 64,
+      "logical_bits": 40894464
+    },
+    {
+      "name": "Alu",
+      "width_bits": 1743,
+      "alloc_bits": 2048,
+      "logical_bits": 1827667968
+    },
+    {
+      "name": "Flags",
+      "width_bits": 48,
+      "alloc_bits": 64,
+      "logical_bits": 50331648
+    },
+    {
+      "name": "StoreCopy",
+      "width_bits": 128,
+      "alloc_bits": 128,
+      "logical_bits": 134217728
+    },
+    {
+      "name": "LowBits",
+      "width_bits": 5,
+      "alloc_bits": 8,
+      "logical_bits": 5242880
+    },
+    {
+      "name": "Tape",
+      "width_bits": 69,
+      "alloc_bits": 128,
+      "logical_bits": 72351744
+    },
+    {
+      "name": "IncState",
+      "width_bits": 39,
+      "alloc_bits": 64,
+      "logical_bits": 40894464
+    }
+  ],
+  "aux_components": [
+    {
+      "code": 101,
+      "log_len": 25,
+      "logical_bits": 33554432
+    },
+    {
+      "code": 102,
+      "log_len": 25,
+      "logical_bits": 33554432
+    },
+    {
+      "code": 110,
+      "log_len": 25,
+      "logical_bits": 33554432
+    },
+    {
+      "code": 111,
+      "log_len": 25,
+      "logical_bits": 33554432
+    },
+    {
+      "code": 105,
+      "log_len": 26,
+      "logical_bits": 67108864
+    },
+    {
+      "code": 106,
+      "log_len": 6,
+      "logical_bits": 64
+    },
+    {
+      "code": 108,
+      "log_len": 24,
+      "logical_bits": 16777216
+    },
+    {
+      "code": 112,
+      "log_len": 28,
+      "logical_bits": 268435456
+    },
+    {
+      "code": 113,
+      "log_len": 26,
+      "logical_bits": 67108864
+    },
+    {
+      "code": 114,
+      "log_len": 26,
+      "logical_bits": 67108864
+    },
+    {
+      "code": 120,
+      "log_len": 24,
+      "logical_bits": 16777216
+    },
+    {
+      "code": 121,
+      "log_len": 24,
+      "logical_bits": 16777216
+    },
+    {
+      "code": 122,
+      "log_len": 24,
+      "logical_bits": 16777216
+    },
+    {
+      "code": 109,
+      "log_len": 26,
+      "logical_bits": 67108864
+    },
+    {
+      "code": 110,
+      "log_len": 23,
+      "logical_bits": 8388608
+    },
+    {
+      "code": 111,
+      "log_len": 23,
+      "logical_bits": 8388608
+    },
+    {
+      "code": 112,
+      "log_len": 23,
+      "logical_bits": 8388608
+    },
+    {
+      "code": 113,
+      "log_len": 23,
+      "logical_bits": 8388608
+    },
+    {
+      "code": 114,
+      "log_len": 23,
+      "logical_bits": 8388608
+    },
+    {
+      "code": 115,
+      "log_len": 23,
+      "logical_bits": 8388608
+    },
+    {
+      "code": 122,
+      "log_len": 26,
+      "logical_bits": 67108864
+    },
+    {
+      "code": 124,
+      "log_len": 29,
+      "logical_bits": 536870912
+    },
+    {
+      "code": 125,
+      "log_len": 29,
+      "logical_bits": 536870912
+    },
+    {
+      "code": 126,
+      "log_len": 29,
+      "logical_bits": 536870912
+    },
+    {
+      "code": 127,
+      "log_len": 29,
+      "logical_bits": 536870912
+    },
+    {
+      "code": 128,
+      "log_len": 29,
+      "logical_bits": 536870912
+    },
+    {
+      "code": 129,
+      "log_len": 29,
+      "logical_bits": 536870912
+    },
+    {
+      "code": 123,
+      "log_len": 26,
+      "logical_bits": 67108864
+    },
+    {
+      "code": 124,
+      "log_len": 21,
+      "logical_bits": 2097152
+    },
+    {
+      "code": 125,
+      "log_len": 21,
+      "logical_bits": 2097152
+    },
+    {
+      "code": 150,
+      "log_len": 26,
+      "logical_bits": 67108864
+    }
+  ]
+}

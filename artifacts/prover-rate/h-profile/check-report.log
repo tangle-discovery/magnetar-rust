@@ -1,0 +1,9 @@
+GOOD: complete partition exactly matches lifetime CPU/wall
+GOOD: overlapping nested timer cannot inflate stage totals
+DEGRADED: absent completion remains UNKNOWN
+DEGRADED: premature process exit remains UNKNOWN
+DEGRADED: absent samples remain UNKNOWN
+DEGRADED: nonfinite cpu_s rejected
+DEGRADED: nonfinite elapsed_s rejected
+DEGRADED: missing interior stage rejected
+PROFILE_RULER_CONTROLS_PASS

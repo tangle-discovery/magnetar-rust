@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "rustc",
+    "-C",
+    "panic=abort",
+    "--edition=2021",
+    "-O",
+    "-L",
+    "dependency=target/release/deps",
+    "--extern",
+    "mprove=target/release/deps/libmprove-4f48d90d7759d0b7.rlib",
+    "--extern",
+    "marith=target/release/deps/libmarith-9ae69ed621d26f20.rlib",
+    "--extern",
+    "mpcs=target/release/deps/libmpcs-df176a547d940d38.rlib",
+    "artifacts/prover-rate/h-profile/work-units.rs",
+    "-o",
+    "artifacts/prover-rate/h-profile/work-units"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+}
