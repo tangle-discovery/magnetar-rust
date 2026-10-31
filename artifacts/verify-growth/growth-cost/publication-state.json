@@ -1,0 +1,19 @@
+{
+  "status": "audit-complete-publication-pending",
+  "receipt": "knowledge_read#10",
+  "instruction": "Do not repeat pending tool calls; result arrives on Runtime re-entry.",
+  "code_commit": "b0ea87c753e9b58fd4a49faa23340637a8bb0799",
+  "report_local": "/home/agent/workspace/growth-cost-report.md",
+  "report_sha256": "e06a8895c43deb63f8513923406d9f4da4ca83a58488bda4619badb3bf626cca",
+  "staged_pages_list": "/home/agent/workspace/page-files.json",
+  "preserved_work": "offline locked build and selfcheck14/14; Landlock honest/three rejections; accepted65-byte VS edit; F128 ledger mismatch; query narrowing controls; complete cost map; final exact-source stages; Knowledge-root rerun passed",
+  "next_action": "Consume pending Knowledge receipts, publish staged archive in bounded sequential proposals, update main report using its returned digest, update approach status, then submit_result.",
+  "unknowns": [
+    "independent acceptance",
+    "hidden verdict",
+    "true2^20 cold ratio",
+    "full120-bit derivation",
+    "required external references"
+  ],
+  "no_report_blocked": "pending tool states are not failures"
+}
