@@ -1657,6 +1657,7 @@ pub fn prove_compact_hinted(
                 dense_idx.len()
             );
         }
+        crate::absorb_round(ts, dom, num_vars, r, dr, &rp);
         let c = ts.challenge_field256(dom);
         for f in pool.iter_mut() {
             f.bind(c, r);
@@ -1802,6 +1803,11 @@ mod tests {
 
     struct Ts;
     impl ChallengeSource for Ts {
+        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+            // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+            let _ = (dom, bytes);
+        }
+
         fn challenge_field(&mut self, _d: u32) -> K {
             K(0x9E3779B97F4A7C15)
         }
@@ -1838,6 +1844,11 @@ mod tests {
     fn lazy_byte_h3_shape() {
         struct TsSeq(u64);
         impl ChallengeSource for TsSeq {
+            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+                let _ = (dom, bytes);
+            }
+
             fn challenge_field(&mut self, _d: u32) -> K {
                 self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
                 K(self.0 as u128)
@@ -1958,6 +1969,11 @@ mod tests {
     fn lazy_byte_binds_match_eager() {
         struct TsSeq(u64);
         impl ChallengeSource for TsSeq {
+            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+                let _ = (dom, bytes);
+            }
+
             fn challenge_field(&mut self, _d: u32) -> K {
                 self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
                 K(self.0 as u128)
@@ -2856,6 +2872,11 @@ mod shape_tests {
 
     struct TsC;
     impl ChallengeSource for TsC {
+        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+            // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+            let _ = (dom, bytes);
+        }
+
         fn challenge_field(&mut self, _d: u32) -> K {
             K(0x9E3779B97F4A7C15)
         }
@@ -2985,6 +3006,11 @@ mod shape_tests {
             .collect();
         struct Ts5;
         impl ChallengeSource for Ts5 {
+            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+                let _ = (dom, bytes);
+            }
+
             fn challenge_field(&mut self, _d: u32) -> K {
                 K(0x9E3779B97F4A7C15)
             }
@@ -3122,6 +3148,11 @@ mod shape_tests {
         ]];
         struct Ts4;
         impl ChallengeSource for Ts4 {
+            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+                let _ = (dom, bytes);
+            }
+
             fn challenge_field(&mut self, _d: u32) -> K {
                 K(1)
             }
@@ -3131,6 +3162,11 @@ mod shape_tests {
         }
         struct Ts4b;
         impl ChallengeSource for Ts4b {
+            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+                let _ = (dom, bytes);
+            }
+
             fn challenge_field(&mut self, _d: u32) -> K {
                 K(1)
             }
@@ -3248,6 +3284,11 @@ mod shape_tests {
             .collect();
         struct Ts3;
         impl ChallengeSource for Ts3 {
+            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+                let _ = (dom, bytes);
+            }
+
             fn challenge_field(&mut self, _d: u32) -> K {
                 K(1)
             }
