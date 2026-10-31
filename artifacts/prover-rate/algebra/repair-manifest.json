@@ -1,0 +1,72 @@
+{
+  "kind": "process",
+  "code_checkpoint": "27d3e2cdc9dd66947bcea6d343a17ed4720d3c0a",
+  "branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-5fd2e91eeaea",
+  "status": "implemented; compile blocked; native checks pending",
+  "files": [
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "sha256": "84c7a46d4c392b05306ca3be7d83823e8a0601efea29f6280a7fc1def142fd83",
+      "bytes": 89765
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+      "bytes": 70693
+    },
+    {
+      "path": "artifacts/prover-rate/algebra/repair-check.sh",
+      "sha256": "052377f2f1f054e386b4527b3d16a57e622c365e4f925600ec6b86ee846f0251",
+      "bytes": 1023
+    },
+    {
+      "path": "artifacts/prover-rate/algebra/repair_order.py",
+      "sha256": "acf5faab337ed232976a23f32cd37a7201cca0d2f0bcce5e3c44970943574455",
+      "bytes": 3279
+    },
+    {
+      "path": "artifacts/prover-rate/algebra/repair_probe.py",
+      "sha256": "ccf738c334d038f2c77eb3ef2e1980fe3a364275ab5d3cfc6d1aa35bfb308ed9",
+      "bytes": 8411
+    },
+    {
+      "path": "artifacts/prover-rate/algebra/twist-aux-helper.patch",
+      "sha256": "97b03b0da08f44e4d77bb346e355cc6db423dae5c8a304f02bbeb3aa533529f1",
+      "bytes": 1887
+    },
+    {
+      "path": "artifacts/prover-rate/algebra/repair-build-pending-v2.log",
+      "sha256": "630bcae90ec2b18a275a98840bee2582d9a6af739cef0488372a8e750455514c",
+      "bytes": 32062
+    },
+    {
+      "path": "artifacts/prover-rate/algebra/repair-prefix-pending.log",
+      "sha256": "5ceef98da4f1655c2a1b2d2368adc563e0ac277a311890d95bd5a25c7c829a3e",
+      "bytes": 32502
+    },
+    {
+      "path": "artifacts/prover-rate/algebra/repair-selfcheck-pending-v2.log",
+      "sha256": "d947b86de36ac0715c6ec4b1fe24a141c1110c91dda95f09bc129cf9ee6aa506",
+      "bytes": 539
+    },
+    {
+      "path": "artifacts/prover-rate/algebra/repair-provenance.json",
+      "sha256": "59cad79a2bb289cb4f2c8ee9492febc4111613aded11b324554b967ffb0b6864",
+      "bytes": 6640
+    }
+  ],
+  "next_command": [
+    "bash",
+    "artifacts/prover-rate/algebra/repair-check.sh"
+  ],
+  "expected_when_dependency_fixed": "EARLY_C3_REPAIR_CHECKS_PASS",
+  "current_failure": "E0425 cannot find function build_twist_aux in module memwire",
+  "needed_owner": "size protocol worker (memwire.rs), or root integration acting within that ownership",
+  "not_claimed": [
+    "full system soundness",
+    "F256 integration",
+    "full hidden acceptance",
+    "performance gain",
+    "c309bb08b9af resolution"
+  ]
+}
