@@ -1,0 +1,97 @@
+{
+  "source": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-a2ded6bd5c9f",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8",
+  "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+  "uname": {
+    "system": "Linux",
+    "node": "c419103e434e",
+    "release": "6.8.0-146-generic",
+    "version": "#146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                13\nCPU(s) scaling MHz:                      86%\nCPU max MHz:                             5000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                7200.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                2 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: Split huge pages\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "cgroup": {
+    "/sys/fs/cgroup/cpu.max": "800000 100000\n",
+    "/sys/fs/cgroup/memory.max": "17179869184\n",
+    "/sys/fs/cgroup/cpuset.cpus.effective": "0-15\n"
+  },
+  "files": {
+    "Cargo.toml": {
+      "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+      "bytes": 733
+    },
+    "Cargo.lock": {
+      "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+      "bytes": 3266
+    },
+    "crates/mspartan/src/virtual.rs": {
+      "sha256": "9ff5fb0bd9dec707015b7b8e39e492de5b03d0f39a084ee4f2bcd7937bf3ab25",
+      "bytes": 38387
+    },
+    "crates/mspartan/src/sparse_outer.rs": {
+      "sha256": "5dcdfe2766a424156842b5fb179d4c12c76ac5b2631072381b79ae18ff37fe84",
+      "bytes": 82272
+    },
+    "crates/mspartan/src/zbits.rs": {
+      "sha256": "e3f3779ef465987d54f40b510ee894c019cafa79d67c4db3f8a337767c39c091",
+      "bytes": 23790
+    },
+    "crates/mprove/src/c3.rs": {
+      "sha256": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+      "bytes": 79557
+    },
+    "crates/mprove/src/protocol3.rs": {
+      "sha256": "9606c9b816d86d7d9ed20525787f675702859fc2e10365e85d01b873ac31f426",
+      "bytes": 40554
+    },
+    "guests/scale/bin/fibonacci-scale.e20.elf": {
+      "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "bytes": 4228
+    },
+    "guests/committed/fibonacci.elf": {
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "bytes": 4232
+    },
+    "target/release/magnetar-prove": {
+      "sha256": "83ae6b7887d8f63cfcc11f1229254f4bcd08f1218c81d68956be4c4142084fef",
+      "bytes": 3588016
+    },
+    "artifacts/prover-rate/algebra/audit.rs": {
+      "sha256": "2d26750b559dfa3bdd5556b6d07b126eab06ca389810d0760cd3d9f2b3e6531c",
+      "bytes": 5023
+    }
+  },
+  "mounted_inputs": {
+    "artifacts/prover-rate/algebra/inputs/repository.md": "3461b1b488c321999975534c173c356a06a8429108905173c8c9661e09594be6",
+    "artifacts/prover-rate/algebra/inputs/commission.md": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92",
+    "artifacts/prover-rate/algebra/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "artifacts/prover-rate/algebra/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "artifacts/prover-rate/algebra/inputs/sources/handoff.md": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "artifacts/prover-rate/algebra/inputs/sources/v6-battery.md": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+    "artifacts/prover-rate/algebra/inputs/sources/gaps.json.md": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+    "artifacts/prover-rate/algebra/inputs/sources/open-blockers.md": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+    "artifacts/prover-rate/algebra/inputs/sources/provenance.json": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+    "artifacts/prover-rate/algebra/inputs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "artifacts/prover-rate/algebra/inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+  }
+}
