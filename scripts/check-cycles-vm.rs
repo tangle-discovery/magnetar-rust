@@ -1,12 +1,18 @@
 //! Independent native/micro differential boundary scenarios; no proof mocks.
 use mvm::{elf, interp, micro, virt};
 fn main() {
-    let root = std::path::PathBuf::from(std::env::args().nth(1).expect("repository"));
+    let args: Vec<_> = std::env::args().collect();
+    let root = std::path::PathBuf::from(args.get(1).expect("repository"));
+    let mut input = [0u8; 32];
+    if let Some(seed) = args.get(2) {
+        assert_eq!(seed.len(), 64);
+        for (i, byte) in input.iter_mut().enumerate() { *byte = u8::from_str_radix(&seed[2*i..2*i+2],16).unwrap(); }
+    }
+    println!("input_hex={}", input.iter().map(|b| format!("{b:02x}")).collect::<String>());
     for name in ["fibonacci", "keccak-f1600", "sha256-merkle-path"] {
         let bytes = std::fs::read(root.join(format!("guests/{name}.elf"))).unwrap();
         let prog = elf::load(&bytes).unwrap();
         let exp = virt::expand(&prog).unwrap();
-        let input = [0u8; 32];
         let full = interp::run(&prog, input, 1 << 24).unwrap();
         assert!(matches!(full, interp::RunEnd::Halted { .. }));
         let n = full.cycles() as u32;

@@ -1655,6 +1655,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::memwire_stages::state_stage_prove;
 
     fn load_fib() -> mvm::elf::Program {
         let bytes = std::fs::read(
