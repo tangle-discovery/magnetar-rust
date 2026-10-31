@@ -1688,11 +1688,48 @@ mod tests {
                 .any(|(code, point, value)| evaluate_g_component(*code, point) != *value),
             "unrotated cycle-first points must fail the G oracle control"
         );
-        let opening = open_prepared_pcs(prepared, &[], &mapped, &mut tp).unwrap();
+        // The production PCS requires a valid VS coverage claim for every
+        // witness component, including decomposed segments with repeated codes.
+        // These oracle evaluations assert only this fixture's committed bits,
+        // not that the synthetic rows satisfy the CPU relation.
+        let coverage: Vec<mpoly::VirtualClaim> = codes
+            .iter()
+            .enumerate()
+            .map(|(ci, &code)| {
+                let len = ml.log_len(ci);
+                let column_vars = len - log_t as usize;
+                let native: Vec<F256> = (0..len)
+                    .map(|bit| F256 {
+                        lo: mfield::K((3 + ci * 19 + bit * 7) as u128),
+                        hi: mfield::K((5 + ci * 11 + bit * 13) as u128),
+                    })
+                    .collect();
+                let base = ml.block_start(ci);
+                let table: Vec<mfield::K> = (0..1usize << len)
+                    .map(|i| mfield::K((g[(base + i) >> 7].0 >> ((base + i) & 127)) & 1))
+                    .collect();
+                let value = mpoly::mle_eval256(&table, &native);
+                let point = native[column_vars..]
+                    .iter()
+                    .chain(&native[..column_vars])
+                    .copied()
+                    .collect();
+                mpoly::VirtualClaim {
+                    poly: mpoly::PolyId::Segment(code),
+                    point,
+                    value,
+                }
+            })
+            .collect();
+        let opening = open_prepared_pcs(prepared, &coverage, &mapped, &mut tp).unwrap();
         let mut tv = start();
         let vc = crate::state_continuity::verify(&mut tv, log_t, width, initial, &proof).unwrap();
         let vc = continuity_claims_to_pcs(vc, log_t, width).unwrap();
-        verify_pcs_after_commit(a_rom, log_t, &[], &[], &vc, &opening, &mut tv).unwrap();
+        verify_pcs_after_commit(a_rom, log_t, &[], &coverage, &vc, &opening, &mut tv).unwrap();
+        assert_eq!(
+            tp.challenge_field256(dom::PCS),
+            tv.challenge_field256(dom::PCS)
+        );
         let mut wrong_order = start();
         let unrotated =
             crate::state_continuity::verify(&mut wrong_order, log_t, width, initial, &proof)
@@ -1701,12 +1738,47 @@ mod tests {
             a_rom,
             log_t,
             &[],
-            &[],
+            &coverage,
             &unrotated,
             &opening,
             &mut wrong_order
         )
         .is_err());
+        for claim in 0..2 {
+            let mut tr = start();
+            let replay =
+                crate::state_continuity::verify(&mut tr, log_t, width, initial, &proof).unwrap();
+            let mut degraded = continuity_claims_to_pcs(replay, log_t, width).unwrap();
+            degraded[claim] = raw[claim].clone();
+            assert!(verify_pcs_after_commit(
+                a_rom,
+                log_t,
+                &[],
+                &coverage,
+                &degraded,
+                &opening,
+                &mut tr
+            )
+            .is_err());
+            let mut tr = start();
+            let replay =
+                crate::state_continuity::verify(&mut tr, log_t, width, initial, &proof).unwrap();
+            let mut degraded = continuity_claims_to_pcs(replay, log_t, width).unwrap();
+            degraded[claim].2 = degraded[claim].2.add(F256 {
+                lo: mfield::K::ZERO,
+                hi: mfield::K::ONE,
+            });
+            assert!(verify_pcs_after_commit(
+                a_rom,
+                log_t,
+                &[],
+                &coverage,
+                &degraded,
+                &opening,
+                &mut tr
+            )
+            .is_err());
+        }
         // Flip the same internal input/output bit, preserving every row's
         // XOR increment and the final XOR telescope. Both adjacent edges
         // break; the new argument must refuse this committed witness.
@@ -1742,6 +1814,93 @@ mod tests {
         trailing.push(0);
         assert!(state_section_from_bytes(&trailing, log_t).is_err());
         assert!(state_section_from_bytes(&encoded[..encoded.len() - 1], log_t).is_err());
+    }
+
+    #[test]
+    fn records_counter_splice_preserving_xor_is_rejected_by_continuity() {
+        let prog = load_fib();
+        let input = [7u8; 32];
+        let exp = mvm::virt::expand(&prog).unwrap();
+        let (records, out) =
+            crate::protocol3::run_guest_with_end(&prog, &exp, input, 1 << 13).unwrap();
+        let honest = prove_c3_with_records(
+            &prog,
+            &exp,
+            records.clone(),
+            out.clone(),
+            &input,
+            exp.entry_micro_pc,
+        )
+        .unwrap();
+        let vk = vk_of(&prog);
+        verify_c3(&vk, &input, &out, &c3_to_bytes(&honest)).unwrap();
+        // A middle-row counter jump changes both its pre/post state by the
+        // same bit. Avoid a low-byte borrow so the increment bits stay exact.
+        let row = (1..records.len() - 1)
+            .find(|&i| {
+                !records[i].halted && records[i].row.retire == 1 && records[i].retired & 255 != 0
+            })
+            .unwrap();
+        let mut forged = records.clone();
+        forged[row].retired ^= 1 << 8;
+        let good_sys = build_vs_with_records(&prog, &records, &input).unwrap();
+        let bad_sys = build_vs_with_records(&prog, &forged, &input).unwrap();
+        assert_eq!(good_sys.log_t, bad_sys.log_t);
+        let layout = marith::layout::Layout::new(good_sys.a_rom, 30, good_sys.log_t);
+        let width = good_sys.a_rom + 33;
+        let gi = committed_state_words(
+            &good_sys.w_rows,
+            &layout,
+            marith::layout::SegId::StateIn,
+            width,
+        )
+        .unwrap();
+        let go = committed_state_words(
+            &good_sys.w_rows,
+            &layout,
+            marith::layout::SegId::StateOut,
+            width,
+        )
+        .unwrap();
+        let bi = committed_state_words(
+            &bad_sys.w_rows,
+            &layout,
+            marith::layout::SegId::StateIn,
+            width,
+        )
+        .unwrap();
+        let bo = committed_state_words(
+            &bad_sys.w_rows,
+            &layout,
+            marith::layout::SegId::StateOut,
+            width,
+        )
+        .unwrap();
+        assert_eq!(bi[0], vk.entry_micro_pc as u128);
+        assert_eq!(gi[0], bi[0]);
+        assert_eq!(go.last(), bo.last());
+        for i in 0..gi.len() {
+            assert_eq!(
+                gi[i] ^ go[i],
+                bi[i] ^ bo[i],
+                "row {i} XOR must be preserved"
+            );
+        }
+        assert_eq!(gi[row], go[row - 1]);
+        assert_eq!(gi[row + 1], go[row]);
+        assert_ne!(bi[row], bo[row - 1]);
+        assert_ne!(bi[row + 1], bo[row]);
+        drop(good_sys);
+        drop(bad_sys);
+        let error =
+            match prove_c3_with_records(&prog, &exp, forged, out, &input, exp.entry_micro_pc) {
+                Err(error) => error,
+                Ok(_) => panic!("XOR-preserving broken C3 record chain produced a proof"),
+            };
+        assert!(
+            error.contains("state continuity"),
+            "rejection must come from continuity: {error}"
+        );
     }
 
     #[test]
