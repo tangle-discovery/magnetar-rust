@@ -1477,6 +1477,92 @@ mod tests {
     }
 
     #[test]
+    fn deterministic_twist_aux_matches_boolean_trace_tables() {
+        // Exercise the register, RAM and tape-scan geometries. The expected
+        // bit at every table coordinate comes directly from integer trace
+        // addresses/increments, independently of any sum-check challenge.
+        for (a, d, p, regs, inc_code) in [
+            (
+                memwire::REGS_A,
+                memwire::REGS_D,
+                2,
+                true,
+                memwire::AUX_INC_REGS,
+            ),
+            (
+                memwire::RAM_A,
+                memwire::RAM_D,
+                1,
+                false,
+                memwire::AUX_INC_RAM,
+            ),
+            (1, 1, 1, false, memwire::AUX_INC_SCAN),
+        ] {
+            let n = 2;
+            let address_mask = (1usize << a) - 1;
+            let trace = mmem::twist::TwistTrace {
+                n,
+                a,
+                read_addrs: (0..p)
+                    .map(|s| (0..4).map(|j| (j * 17 + s) & address_mask).collect())
+                    .collect(),
+                write_addrs: (0..4).map(|j| (j * 9 + 1) & address_mask).collect(),
+                incs: vec![0, 1, 1u64 << 63, 0x8100_0000_0000_0101],
+                m0: vec![],
+            };
+            let params = TwistStageParams {
+                a,
+                d,
+                n,
+                p,
+                log_words: 0,
+                regs,
+                inc_code,
+                prior_row_low: inc_code == memwire::AUX_INC_SCAN,
+            };
+            let aux = memwire::build_twist_aux(&trace, &params);
+            let again = memwire::build_twist_aux(&trace, &params);
+            assert_eq!(aux.len(), (p + 1) * d + 1);
+            let base = if regs {
+                memwire::AUX_OH_RS1
+            } else {
+                memwire::AUX_OH_RAMR
+            };
+            let w = a / d;
+            for (s, seq) in trace
+                .read_addrs
+                .iter()
+                .chain(std::iter::once(&trace.write_addrs))
+                .enumerate()
+            {
+                for chunk in 0..d {
+                    let (code, table) = &aux[s * d + chunk];
+                    assert_eq!(*code, base + (s * d + chunk) as u32);
+                    assert_eq!(table.bits, 1 << (w + n));
+                    for j in 0..4 {
+                        let selected = (seq[j] >> (chunk * w)) & ((1 << w) - 1);
+                        for coordinate in 0..1 << w {
+                            assert_eq!(table.bit((j << w) | coordinate), coordinate == selected);
+                        }
+                    }
+                }
+            }
+            let (code, inc) = aux.last().unwrap();
+            assert_eq!(*code, inc_code);
+            for j in 0..4 {
+                for bit in 0..64 {
+                    assert_eq!(inc.bit((j << 6) | bit), (trace.incs[j] >> bit) & 1 == 1);
+                }
+            }
+            for ((code, table), (other_code, other)) in aux.iter().zip(&again) {
+                assert_eq!(code, other_code);
+                assert_eq!(table.bits, other.bits);
+                assert_eq!(table.words, other.words);
+            }
+        }
+    }
+
+    #[test]
     fn early_prefix_binds_key_header_input_output_and_commitment() {
         let vk = vk_of(&load_fib());
         let input = [0x37; 32];
@@ -1553,6 +1639,14 @@ mod tests {
         let bytes = c3_to_bytes(&p);
         let vk = vk_of(&prog);
         verify_c3(&vk, &input, &p.output, &bytes).expect("verify_c3");
+        assert_eq!(p.log_l2, output_log_l2(&p.output).unwrap());
+        assert!(
+            p.log_l2 > 0,
+            "this fixture must exercise nonzero output geometry"
+        );
+        let mut rebound_key = vk.clone();
+        rebound_key.program_sha256[0] ^= 1;
+        assert!(verify_c3(&rebound_key, &input, &p.output, &bytes).is_err());
         // Tamper: flip a byte inside EVERY section (headers + tails).
         let mut i = 0usize;
         let mut accepted = 0usize;
