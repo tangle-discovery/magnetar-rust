@@ -1,0 +1,7 @@
+1. What should I do? Keep the 914,808-byte proof as the baseline while repairing security. Keep the target at 120 bits and report achieved security as 0. Claim no size improvement yet.
+
+2. How sure is this? High confidence in the byte counts. Security is still unresolved; passing checks do not settle the whole-system argument.
+
+3. What would change the answer? Recovering the older proof with matching source, program, input and proof records, or measuring a repaired proof on the same workload, could change the size comparison. Completing the security argument could change the security assessment.
+
+Stuck on: "bind25b", "receipt", "committed data", "openings", "G", "ROM", "verification key", "public JSON", "digests", "padded trace", "small proof", "decoder", "outer framing", "internal framing", "field slots", "digest roots/paths", "technical anatomy", "accounting degradations", "native checks", "offline locked build", "selfcheck", "OS-enforced file-access isolation".

@@ -1,0 +1,26 @@
+{
+  "status": "technical memo improved; no overall reader-pass claim",
+  "initial_words": 918,
+  "final_words": 425,
+  "initial_cold_counts": [
+    19,
+    29,
+    28
+  ],
+  "final_cold_counts": [
+    14,
+    22,
+    10
+  ],
+  "reader_answers": "All three recommend retaining the baseline, no improvement claim, high confidence in bytes and open security. They identify a recovered bound older proof or a repaired-source proof as changes.",
+  "prose": "0 self-reference sentences, 0 jargon-list uses, 0 slop; 40/40 figures linked to evidence.",
+  "render": "UNKNOWN: Chromium unavailable",
+  "comparison": "Expert memo comparator not measured; no COLD READER PASSED line. Root owns the overall run-j reader gate.",
+  "editor_action": "Reduced reader page to 425 words and moved protocol-specific section/round details into linked technical anatomy.",
+  "canonical_skills_read": [
+    "research-director",
+    "reader-quality",
+    "be-ambitious",
+    "profile-authoring"
+  ]
+}

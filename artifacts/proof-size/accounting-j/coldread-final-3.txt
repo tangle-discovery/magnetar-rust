@@ -1,0 +1,7 @@
+1. What should I do? Keep the 914,808-byte proof as the baseline while repairing security. Keep the target at 120 bits, achieved security at 0, and claim no size improvement.
+
+2. How sure is this? High confidence in the byte accounting. Security remains unresolved; passing checks do not establish the whole-system security claim.
+
+3. What would change the answer? A matching receipt for the older proof, a proof from repaired source on the same workload, or evidence completing the security argument and measuring file-access isolation.
+
+Stuck on: “bind25b,” “receipt,” “openings,” “padded trace,” “field slots,” “digest roots/paths,” “accounting degradations,” “native checks,” “offline locked build,” “selfcheck.”

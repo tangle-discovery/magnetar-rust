@@ -1,0 +1,7 @@
+1. What should I do? Keep the 914,808-byte proof as the baseline while repairing security. Keep the target at 120 bits, report achieved security as 0, and claim no size improvement yet.
+
+2. How sure is this? High confidence in the byte counts and accounting checks. Whole-system security is still unresolved.
+
+3. What would change the answer? A matching receipt for the older proof or a repaired-source proof on the same workload would enable comparison. Evidence resolving the open security issues could change the achieved-security claim.
+
+Stuck on: "bind25b", "receipt", "committed data", "G", "ROM", "source and binary digests", "padded trace", "field slots", "digest roots/paths", "accounting degradations", "native checks", "offline locked build", "selfcheck", "OS-enforced file-access isolation".
