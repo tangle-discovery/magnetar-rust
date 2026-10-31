@@ -1,0 +1,1 @@
+["python3", "-c", "import pathlib,sys; p=sys.argv[1]; sys.argv=sys.argv[1:]; exec(compile(pathlib.Path(p).read_text().split('```python\\n',1)[1].split('\\n```',1)[0],p,'exec'))", "pages/magnetar-rust-sandbox/work/proof-size/protocol/artifacts/replay_stage.py.md"]

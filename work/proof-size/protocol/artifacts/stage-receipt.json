@@ -121,7 +121,9 @@
     "T_max": 4,
     "retired": "UNKNOWN (synthetic fixtures); state fixture uses explicit retired=4",
     "full_cli": "NOT_RUN: build failed",
-    "selfcheck": "PASS=0 FAIL=2 SKIP=0; compiler API blockers"
+    "selfcheck": "PASS=0 FAIL=2 SKIP=0; compiler API blockers",
+    "threads": 2,
+    "framing": "length-prefix plus per-field shared absorb_field256 before challenges"
   },
   "hardware": {
     "cpu": "Intel Core i9-9900K @3.60GHz",
@@ -133,9 +135,16 @@
   "source_files": {
     "crates/mprove/src/memwire.rs": "e2e56bbda98049a3ee829db47cd9cf3a10d7f893ccf7d2304c90cba85ead0c7c",
     "crates/mprove/src/memwire_stages.rs": "91d947702f943b06517e0887ca8d7d51e52770aa98b8310b7c5e180bb5d8a749",
-    "crates/mprove/src/memstages.rs": "ea9684bfc3e9d4a816f0e0bdccb76c904c2432ac9fcb256901512ba41787e583",
+    "crates/mprove/src/memstages.rs": "b71c3da686136e2dfd1c731c5905f36397c78f7a8ac92c58ec5eaf5f6fbfa1e5",
     "crates/mprove/src/memstages_stages.rs": "66909dc56d6b0bb71e27fc9f393e852c0b4a209aedae6ef41c7620b7ee23fedc",
     "crates/mprove/tests/field256_stages.rs": "0a46233943d698e6d7564eac5131105ad018ca2f27b98c79c7030d8f47833c44"
   },
-  "test_binary_sha256": "01364cdbc32a127790fc4c1b70e5f65e2c23e15cf41856c568c9265cd9d2641a"
+  "test_binary_sha256": "01364cdbc32a127790fc4c1b70e5f65e2c23e15cf41856c568c9265cd9d2641a",
+  "source_commit": "54c858b284bb81f1450f1ef46e6b826fbdefc526",
+  "source_tree": "bd2322cb3582ea69206c857fe87e1b82ac3fdce4",
+  "mmem_dependency_tests": "35 passed; 0 failed",
+  "immutable_stage_replay": "6 passed; STAGE_REPLAY_OK",
+  "native_prepared_source_commit": "d01cb38d2e05dbab4d7f2a411674aab2b3ff9deb",
+  "native_prepared_source_tree": "3003657a8710e8d9ed7f9dcaac523d4808ce881e",
+  "immutable_test_binary_sha256": "a185dcd0a26bce7ea825673570518ccc7d842a61331429836a8cd63804d66654"
 }

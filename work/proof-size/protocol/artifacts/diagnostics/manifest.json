@@ -1,0 +1,6 @@
+{
+  "encoding": "concatenate numbered base64 parts in order; base64-decode; gzip-decompress; untar",
+  "compressed_sha256": "d82c337e2d5b0298c93c78999001f976b05bcc225f8daa00cff653b16fc671d8",
+  "compressed_bytes": 786975,
+  "parts": 18
+}
