@@ -1,0 +1,53 @@
+{
+  "arm": "HEAD",
+  "point": 12,
+  "cycles": 4096,
+  "proof_log2_t": 12,
+  "retired": 3141,
+  "proof_bytes": 543724,
+  "key_bytes": 155,
+  "output_bytes": 8,
+  "hashes": {
+    "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+    "proof.bin": "fb5df688f522a551e8d23add906153d51bb95463e75b1706cada0999e7812c68",
+    "public.json": "3f44d098b1982f6dcac1a27b55ba5ade5a15bd1e5ba190852309ada9a152a302",
+    "magnetar-verify": "a9eb91626a53bae16e77c20a485a9f326c33890ed5d37b61ad204874ba7ef542"
+  },
+  "prepared_source": {
+    "argv": [
+      "git",
+      "show",
+      "-s",
+      "--format=%H %T %P",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "792ac1ce9f943bdd0eab23c169b48f58fbe278cf e866d9b3db1b12718dbc052a8cceb4fd12eaff0a 9a945f651e3b2f2e1b1e78901c497ea10b9872e5\n",
+    "stderr": ""
+  },
+  "original_program": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+  "cold_ms": [
+    57.293587,
+    58.171823,
+    55.28212,
+    58.152596,
+    54.457569
+  ],
+  "warm_ms": [
+    36.13,
+    36.8,
+    35.44,
+    38.35,
+    38.68
+  ],
+  "honest": true,
+  "probes": {
+    "byte_flip": true,
+    "changed_output": true,
+    "wrong_key": true
+  },
+  "no_program": true,
+  "virtual_cycles": 3142,
+  "padded_virtual_cycles": 4096,
+  "stage_profile_exit": 0
+}

@@ -2,6 +2,24 @@
   "pid": 47580,
   "launch_utc": "2026-10-31T02:38:27.717429+00:00",
   "waiting_for_prover_pid": 8810,
-  "state": "WAITING proof pending",
-  "deadline": "UNKNOWN operator owns stop"
+  "state": "SETTLED_LOCAL",
+  "deadline": "UNKNOWN operator owns stop",
+  "argv": [
+    "taskset",
+    "-c",
+    "0-7",
+    "python3",
+    "scripts/verify-growth-benchmark/measure.py",
+    "measure",
+    "--arms",
+    "HEAD=benches/verify-growth-benchmark/head-fresh=target/release/magnetar-verify",
+    "rc3-reused=benches/verify-growth-benchmark/rc3-reused=/home/agent/workspace/controls/rc3/target/release/magnetar-verify",
+    "RouteA-reused=benches/verify-growth-benchmark/routea-reused=/home/agent/workspace/controls/routea/target/release/magnetar-verify",
+    "--out",
+    "benches/verify-growth-benchmark/final-timing",
+    "--samples",
+    "5"
+  ],
+  "measurement_exit": 0,
+  "end_utc": "2026-10-31T02:48:53.512606+00:00"
 }

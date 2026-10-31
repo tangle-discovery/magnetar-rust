@@ -1,0 +1,53 @@
+{
+  "arm": "rc3-reused",
+  "point": 20,
+  "cycles": 1048576,
+  "proof_log2_t": 20,
+  "retired": 732652,
+  "proof_bytes": 958808,
+  "key_bytes": 155,
+  "output_bytes": 8,
+  "hashes": {
+    "vk.bin": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+    "proof.bin": "a86ffad52177f4baf6ebfe5d6539771a4aeaef6751403150d3f4426029bcc422",
+    "public.json": "0fe7cc6abc6127d259a0b67373d99ec20fd679ae1cbf39e206f609f7b20655fc",
+    "magnetar-verify": "f940fa97f8581200b123cf3b93c63e61c2baccfba40674def5387c24e6f73073"
+  },
+  "prepared_source": {
+    "argv": [
+      "git",
+      "show",
+      "-s",
+      "--format=%H %T %P",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "112c26573e242ca91f60ab1f885e1ca956c6faac bed15d91cc4a225f2c8688f88443998d3ed95fa9 05da0417887c19e4aefb6e3b1123f0c66ff87332 5ea70c1ddc5d11862f4536cb74a7d19be3d24bbd\n",
+    "stderr": ""
+  },
+  "original_program": "/home/agent/workspace/controls/rc3/guests/scale/bin/fibonacci-scale.e20.elf",
+  "cold_ms": [
+    636.108214,
+    588.425096,
+    410.508793,
+    397.172435,
+    500.986966
+  ],
+  "warm_ms": [
+    508.62,
+    448.73,
+    608.65,
+    659.09,
+    777.79
+  ],
+  "honest": true,
+  "probes": {
+    "byte_flip": true,
+    "changed_output": true,
+    "wrong_key": true
+  },
+  "no_program": true,
+  "virtual_cycles": 732653,
+  "padded_virtual_cycles": 1048576,
+  "stage_profile_exit": 0
+}

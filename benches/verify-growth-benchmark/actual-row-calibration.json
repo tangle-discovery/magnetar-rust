@@ -1,0 +1,112 @@
+{
+  "observed_rows": true,
+  "degraded_cases": 9,
+  "results": {
+    "known_measured_head": {
+      "validity": "COMPLETE_LOCAL_MEASUREMENT",
+      "issues": [],
+      "arms": {
+        "HEAD": {
+          "cold_ms": 1.2324781654882246,
+          "warm_ms": 1.1111413043478262,
+          "within_8x": true
+        }
+      },
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    },
+    "missing_endpoint": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "HEAD: missing endpoint"
+      ],
+      "arms": {
+        "HEAD": {
+          "verify_growth": "UNKNOWN missing 2^12 or 2^20 endpoint"
+        }
+      },
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    },
+    "early_exit": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "no rows"
+      ],
+      "arms": {}
+    },
+    "nan": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "HEAD: invalid cold_ms"
+      ],
+      "arms": {},
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    },
+    "blank": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "HEAD: invalid warm_ms"
+      ],
+      "arms": {},
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    },
+    "missing_timing": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "HEAD: invalid cold_ms"
+      ],
+      "arms": {},
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    },
+    "failed_honest": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "HEAD: honest/no-program incomplete or failed"
+      ],
+      "arms": {},
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    },
+    "accepted_rejection": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "HEAD: rejection incomplete or failed"
+      ],
+      "arms": {},
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    },
+    "zero_timing": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "HEAD: invalid cold_ms"
+      ],
+      "arms": {},
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    },
+    "false_retired": {
+      "validity": "UNKNOWN",
+      "issues": [
+        "HEAD: retired cycles not in endpoint bucket"
+      ],
+      "arms": {},
+      "official_acceptance": "UNKNOWN",
+      "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+      "soundness": "UNKNOWN pending independent audit"
+    }
+  },
+  "measured_rc3_warm_growth_refused": true
+}

@@ -1,6 +1,6 @@
 {
   "kind": "evidence/process",
-  "time": "2026-10-31T02:38:58.803993+00:00",
+  "time": "2026-10-31T02:50:31.915631+00:00",
   "sandbox": "sandbox-0b1b8fa8b717",
   "runtime_actor": "magnetar-rust-sandbox-20261031b:s2:s0",
   "branch": "runs/magnetar-rust-sandbox-20261031b/sandbox-0b1b8fa8b717",
@@ -8,7 +8,7 @@
   "code_commit": "b7ffe113d6552ece80d4cd40df95f0fdf2658588",
   "inherited_source": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
   "runtime_crates_tree": "cdaf6a0ae13f8f1265f37f69f62b7cf9cc64b003",
-  "validity": "UNKNOWN fresh HEAD 2^20 proof pending; Knowledge channel HTTP404",
+  "validity": "COMPLETE_LOCAL_MEASUREMENT; Knowledge delivery FAILED HTTP404; official acceptance UNKNOWN",
   "official_acceptance": "UNKNOWN",
   "outside_reference_and_full_soundness": "UNKNOWN root-owned",
   "dispute": "c309bb08b9af OPEN",
@@ -35,12 +35,13 @@
     "retired": 732652,
     "virtual": 732653,
     "padded": 1048576,
-    "verify_ms": "UNKNOWN",
-    "reason": "proof pending",
-    "prover_pid": 8810,
-    "prover_session": 91373,
-    "final_measurement_watcher_pid": 47580,
-    "watcher_session": 32288
+    "proof_bytes": 912812,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+    "cold_cli_ms_median": 70.613095,
+    "warm_whole_proof_ms_median": 40.89,
+    "all_probes": "PASS"
   },
   "control_summary": "control-summary.json",
   "control_scope": "Source-compatible reused proofs, historical generator binary UNKNOWN, seeds differ between arms; no interversion speedup claim",
@@ -50,5 +51,34 @@
     "knowledge_read_record_report_blocked": "HTTP404 since ~02:28Z",
     "pending_raw_packet": "/home/agent/workspace/pending-knowledge/control-checkpoint"
   },
-  "next_route": "Allow existing source-bound HEAD prover to finish and auto-run six-row interleaved final measurement; restore Knowledge transport and publish queued code/raw evidence, then obtain independent same-host remeasurement."
+  "next_route": "Restore Runtime Knowledge transport; publish queued code/raw artifacts, update state/growth with CAS, then independent same-host measurement and root-owned reference/security/official gate settlements.",
+  "final_report": {
+    "validity": "COMPLETE_LOCAL_MEASUREMENT",
+    "issues": [],
+    "arms": {
+      "HEAD": {
+        "cold_ms": 1.2324781654882246,
+        "warm_ms": 1.1111413043478262,
+        "within_8x": true,
+        "proof_4x_bytes_ratio": 1.2530548587150834,
+        "proof_within_2x": true
+      },
+      "RouteA-reused": {
+        "cold_ms": 1.1602809061320176,
+        "warm_ms": 1.4206329429354596,
+        "within_8x": true
+      },
+      "rc3-reused": {
+        "cold_ms": 6.484120499940509,
+        "warm_ms": 11.997831657796176,
+        "within_8x": false
+      }
+    },
+    "official_acceptance": "UNKNOWN",
+    "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+    "soundness": "UNKNOWN pending independent audit"
+  },
+  "active_processes": "NONE proof and watcher both exited0",
+  "independent_remeasurement": "UNKNOWN",
+  "guest_original_compiler_hash": "UNKNOWN historical ELF; exact ELF bytes and current verifier source/binary fully bound"
 }

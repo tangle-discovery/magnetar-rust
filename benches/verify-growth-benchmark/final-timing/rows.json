@@ -1,0 +1,320 @@
+[
+  {
+    "arm": "HEAD",
+    "point": 12,
+    "cycles": 4096,
+    "proof_log2_t": 12,
+    "retired": 3141,
+    "proof_bytes": 543724,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+      "proof.bin": "fb5df688f522a551e8d23add906153d51bb95463e75b1706cada0999e7812c68",
+      "public.json": "3f44d098b1982f6dcac1a27b55ba5ade5a15bd1e5ba190852309ada9a152a302",
+      "magnetar-verify": "a9eb91626a53bae16e77c20a485a9f326c33890ed5d37b61ad204874ba7ef542"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "792ac1ce9f943bdd0eab23c169b48f58fbe278cf e866d9b3db1b12718dbc052a8cceb4fd12eaff0a 9a945f651e3b2f2e1b1e78901c497ea10b9872e5\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "cold_ms": [
+      57.293587,
+      58.171823,
+      55.28212,
+      58.152596,
+      54.457569
+    ],
+    "warm_ms": [
+      36.13,
+      36.8,
+      35.44,
+      38.35,
+      38.68
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 3142,
+    "padded_virtual_cycles": 4096,
+    "stage_profile_exit": 0
+  },
+  {
+    "arm": "HEAD",
+    "point": 20,
+    "cycles": 1048576,
+    "proof_log2_t": 20,
+    "retired": 732652,
+    "proof_bytes": 912812,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "proof.bin": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "public.json": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+      "magnetar-verify": "a9eb91626a53bae16e77c20a485a9f326c33890ed5d37b61ad204874ba7ef542"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "792ac1ce9f943bdd0eab23c169b48f58fbe278cf e866d9b3db1b12718dbc052a8cceb4fd12eaff0a 9a945f651e3b2f2e1b1e78901c497ea10b9872e5\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "cold_ms": [
+      76.865202,
+      70.613095,
+      51.94397,
+      69.367004,
+      71.105008
+    ],
+    "warm_ms": [
+      41.39,
+      40.01,
+      40.89,
+      35.75,
+      48.59
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 732653,
+    "padded_virtual_cycles": 1048576,
+    "stage_profile_exit": 0
+  },
+  {
+    "arm": "rc3-reused",
+    "point": 12,
+    "cycles": 4096,
+    "proof_log2_t": 12,
+    "retired": 3141,
+    "proof_bytes": 661912,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+      "proof.bin": "a727f0d4b5661d58ff5c3a4d43a59e70eabc5624791d6c994bdec972b68ef01e",
+      "public.json": "7e5b6478325a7a34e0bae0a41050d7c0a639e938362cee27b11ff7249f094f94",
+      "magnetar-verify": "f940fa97f8581200b123cf3b93c63e61c2baccfba40674def5387c24e6f73073"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "112c26573e242ca91f60ab1f885e1ca956c6faac bed15d91cc4a225f2c8688f88443998d3ed95fa9 05da0417887c19e4aefb6e3b1123f0c66ff87332 5ea70c1ddc5d11862f4536cb74a7d19be3d24bbd\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/controls/rc3/guests/scale/bin/fibonacci-scale.e12.elf",
+    "cold_ms": [
+      77.263673,
+      77.633498,
+      53.193712,
+      85.209945,
+      69.931356
+    ],
+    "warm_ms": [
+      54.25,
+      49.81,
+      50.73,
+      54.93,
+      46.07
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 3142,
+    "padded_virtual_cycles": 4096,
+    "stage_profile_exit": 0
+  },
+  {
+    "arm": "rc3-reused",
+    "point": 20,
+    "cycles": 1048576,
+    "proof_log2_t": 20,
+    "retired": 732652,
+    "proof_bytes": 958808,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+      "proof.bin": "a86ffad52177f4baf6ebfe5d6539771a4aeaef6751403150d3f4426029bcc422",
+      "public.json": "0fe7cc6abc6127d259a0b67373d99ec20fd679ae1cbf39e206f609f7b20655fc",
+      "magnetar-verify": "f940fa97f8581200b123cf3b93c63e61c2baccfba40674def5387c24e6f73073"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "112c26573e242ca91f60ab1f885e1ca956c6faac bed15d91cc4a225f2c8688f88443998d3ed95fa9 05da0417887c19e4aefb6e3b1123f0c66ff87332 5ea70c1ddc5d11862f4536cb74a7d19be3d24bbd\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/controls/rc3/guests/scale/bin/fibonacci-scale.e20.elf",
+    "cold_ms": [
+      636.108214,
+      588.425096,
+      410.508793,
+      397.172435,
+      500.986966
+    ],
+    "warm_ms": [
+      508.62,
+      448.73,
+      608.65,
+      659.09,
+      777.79
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 732653,
+    "padded_virtual_cycles": 1048576,
+    "stage_profile_exit": 0
+  },
+  {
+    "arm": "RouteA-reused",
+    "point": 12,
+    "cycles": 4096,
+    "proof_log2_t": 12,
+    "retired": 3141,
+    "proof_bytes": 661912,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+      "proof.bin": "f416e2b40cbe618c5524002dc0ae6cbee9b1be5246f3034863376f2a69e6f7a2",
+      "public.json": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+      "magnetar-verify": "1c1de618592ab2974cad00c2a53196452f24fb7158157cd33fa0a2b3a3bd17f6"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "2adaf6dbf3970e26cab0708dea9020fa56364544 ffb5d808a7134f89c771d9b3c5a8cb5273017a80 c912f1c8f37d6039fa788317c715f3b6e2b39ea1 351562e1708c8348e0e52a95c0f284fad5a7cdac\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/controls/routea/guests/scale/bin/fibonacci-scale.e12.elf",
+    "cold_ms": [
+      64.150255,
+      68.872733,
+      39.592597,
+      41.119326,
+      70.883433
+    ],
+    "warm_ms": [
+      38.1,
+      42.79,
+      39.11,
+      40.13,
+      42.74
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 3142,
+    "padded_virtual_cycles": 4096,
+    "stage_profile_exit": 0
+  },
+  {
+    "arm": "RouteA-reused",
+    "point": 20,
+    "cycles": 1048576,
+    "proof_log2_t": 20,
+    "retired": 732652,
+    "proof_bytes": 958808,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+      "proof.bin": "4f0cb8d2d65eaed884111645f0e58e14c60f7c0f87da90f6bf805cb35a697a44",
+      "public.json": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+      "magnetar-verify": "1c1de618592ab2974cad00c2a53196452f24fb7158157cd33fa0a2b3a3bd17f6"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "2adaf6dbf3970e26cab0708dea9020fa56364544 ffb5d808a7134f89c771d9b3c5a8cb5273017a80 c912f1c8f37d6039fa788317c715f3b6e2b39ea1 351562e1708c8348e0e52a95c0f284fad5a7cdac\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/controls/routea/guests/scale/bin/fibonacci-scale.e20.elf",
+    "cold_ms": [
+      74.432316,
+      83.518065,
+      48.983033,
+      48.407873,
+      79.699106
+    ],
+    "warm_ms": [
+      45.03,
+      57.01,
+      60.03,
+      52.86,
+      57.42
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 732653,
+    "padded_virtual_cycles": 1048576,
+    "stage_profile_exit": 0
+  }
+]

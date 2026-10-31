@@ -1,0 +1,29 @@
+{
+  "seed_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "calibration_sha256": "a5c8697f093c6dae0089010de6a25c684fcbfdc09cbb361eced70f4eb352c54a",
+  "method": "Python direct wrapping-u64 Fibonacci on unique source-recorded SCALE_ITERS; does not settle QEMU/Spike or second-zkVM claims",
+  "original_guest_compiler_binary_hash": "UNKNOWN historical committed ELF; no guest rebuild claimed",
+  "rows": [
+    {
+      "point": 12,
+      "iters": 623,
+      "expected_output_hex": "1b18980793231835",
+      "micro_output_match": true,
+      "public_output_match": true
+    },
+    {
+      "point": 14,
+      "iters": 2340,
+      "expected_output_hex": "6d0a5a22b81a7282",
+      "micro_output_match": true,
+      "public_output_match": true
+    },
+    {
+      "point": 20,
+      "iters": 146525,
+      "expected_output_hex": "7f511615282440b6",
+      "micro_output_match": true,
+      "public_output_match": true
+    }
+  ]
+}
