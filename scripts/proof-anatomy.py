@@ -144,6 +144,7 @@ def twist_parts(data):
     vector("values")  # RAM0 iota
     for _ in range(count()):
         vector("values")  # per-port incw bits
+    flag_offset = r.pos
     flag = count()
     if flag not in (0, 1):
         raise ValueError("noncanonical fresh-point flag")
@@ -167,7 +168,8 @@ def twist_parts(data):
     r.done()
     if sum(parts.values()) != len(data):
         raise ValueError("Twist byte conservation failed")
-    return {"bytes": len(data), "parts": parts}
+    return {"bytes": len(data), "parts": parts,
+            "fresh_flag": {"offset": flag_offset, "value": flag}}
 
 
 def analyze(proof, key):

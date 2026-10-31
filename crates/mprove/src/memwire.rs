@@ -2309,7 +2309,11 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
         incw_bits.push(rd_k(&mut sr, m)?);
     }
-    let (fresh, fresh_pts) = if sr.u32().map_err(|e| e.to_string())? == 1 {
+    let fresh_flag = sr.u32().map_err(|e| e.to_string())?;
+    if fresh_flag > 1 {
+        return Err("non-canonical Twist fresh-binding flag".into());
+    }
+    let (fresh, fresh_pts) = if fresh_flag == 1 {
         let fq = rd_k(&mut sr, 6)?;
         let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
         let fj = rd_k(&mut sr, nj2)?;
