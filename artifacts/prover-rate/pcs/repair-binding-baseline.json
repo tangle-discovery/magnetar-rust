@@ -1,0 +1,99 @@
+{
+  "phase": "baseline",
+  "commit": "5aa3522f89ecf44e8e347333e6f9177790778f51",
+  "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "binaries": {
+    "preprocess": "e59faac23c3d2d4b9332281680d41b87b0cf768956f7ad7461771eec4a3c7f71",
+    "prove": "4e90f657c5d576cd6ab258f0b5bd9077e8e64fd85e30748d70712a81260bdbb5",
+    "verify": "bc1e79f91c000f8a7e0a85d36c10f6e4e679e406bda997c963e534a6a411c560"
+  },
+  "rows": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/vk.bin"
+      ],
+      "exit": 0,
+      "wall_s": 0.04085607299930416,
+      "cpu_s": 0.022054999999999998,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 1.2932573730067816,
+      "cpu_s": 1.119855,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/case.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/case.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/case.public"
+      ],
+      "exit": 0,
+      "wall_s": 0.06130640601622872,
+      "cpu_s": 0.0507240000000001,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 58.27 ms ACCEPT\n"
+    },
+    {
+      "name": "coordinated-key-public-identity-rebound",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/case.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/case.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/pcs/binding-sjujfj1e/case.public"
+      ],
+      "exit": 0,
+      "wall_s": 0.06796129801659845,
+      "cpu_s": 0.05406300000000003,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 64.71 ms ACCEPT\n"
+    }
+  ],
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "proof_sha256": "7a3aeda3e25310f85b7146cbbc054934f6c36d99b70f2ce8f5afefaad3f11b86",
+  "vk_bytes": 155,
+  "proof_bytes": 462064,
+  "public": {
+    "program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "input": "0000000000000000000000000000000000000000000000000000000000000000",
+    "output": "0000000000000000"
+  },
+  "log_t": 7,
+  "retired": 108,
+  "expected_rebound_exit": 0
+}

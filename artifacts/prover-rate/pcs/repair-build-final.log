@@ -12,6 +12,7 @@ warning: function `addmul_slice_vpcl` is never used
 261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
     |                      ^^^^^^^^^^^^^^^^^
 
+warning: `mfield` (lib) generated 2 warnings
 warning: function `push_complement` is never used
    --> crates/mvm/src/virt.rs:617:4
     |
@@ -20,31 +21,7 @@ warning: function `push_complement` is never used
     |
     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
-warning: `mfield` (lib) generated 2 warnings
 warning: `mvm` (lib) generated 1 warning
-warning: unnecessary `unsafe` block
-   --> crates/mhash/src/shani.rs:90:13
-    |
- 90 |             unsafe {
-    |             ^^^^^^ unnecessary `unsafe` block
-...
-182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
-    | ------------------------------------------------- in this macro invocation
-    |
-    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
-    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-warning: unnecessary `unsafe` block
-   --> crates/mhash/src/shani.rs:90:13
-    |
- 90 |             unsafe {
-    |             ^^^^^^ unnecessary `unsafe` block
-...
-184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
-    | ------------------------------------------------- in this macro invocation
-    |
-    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
-
 warning: unused imports: `eq_table` and `eq`
   --> crates/mmem/src/addr.rs:30:23
    |
@@ -154,6 +131,30 @@ warning: value assigned to `want` is never read
 571 |             want = eval_mle(&g, pt);
     |             ----------------------- `want` is overwritten here before the previous value is read
 
+warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 13 suggestions)
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
 warning: unnecessary parentheses around assigned value
    --> crates/marith/src/trace.rs:805:22
     |
@@ -193,7 +194,6 @@ help: remove these parentheses
     |
 
 warning: `mhash` (lib) generated 2 warnings
-warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 13 suggestions)
 warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
 warning: `normalize` (lib) generated 1 warning (run `cargo fix --lib -p normalize` to apply 1 suggestion)
 warning: unused doc comment
@@ -521,7 +521,6 @@ warning: methods `block_insts` and `materialize_w` are never used
     |                   ^^^^^^^^^^^^^
 
 warning: `mspartan` (lib) generated 4 warnings (run `cargo fix --lib -p mspartan` to apply 2 suggestions)
-   Compiling mprove v0.1.0 (/home/agent/workspace/repo/crates/mprove)
 warning: unused import: `TapeStageProof`
   --> crates/mprove/src/c3.rs:22:30
    |
@@ -1035,4 +1034,4 @@ warning: unused variable: `log_t`
    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
 warning: `mprove` (bin "witness-check") generated 1 warning (run `cargo fix --bin "witness-check" -p mprove` to apply 1 suggestion)
-    Finished `release` profile [optimized] target(s) in 42.26s
+    Finished `release` profile [optimized] target(s) in 0.03s
