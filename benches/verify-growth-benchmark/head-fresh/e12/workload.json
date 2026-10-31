@@ -1,0 +1,38 @@
+{
+  "kind": "workload",
+  "time": "2026-10-31T02:18:59.819922+00:00",
+  "point": 12,
+  "cycles_flag": 4096,
+  "statement": "build-time SCALE_ITERS fibonacci-scale; differs from seed-iteration manifest fibonacci",
+  "elf": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+  "elf_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+  "seed_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "seed_sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+  "elf_git": {
+    "argv": [
+      "git",
+      "log",
+      "-1",
+      "--format=%H %aI %s",
+      "--",
+      "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf"
+    ],
+    "exit": 0,
+    "stdout": "f0fa07de117bf06f17f4f5db56b270903b585d3b 2026-10-21T07:20:36Z scale-bench: paper-scale guests + bench-scale2 harness \u2014 guests/scale/{src,build.sh,bin,calib.csv} (4 shapes x e20/e21/e22, RV64I/ECALL-exit, build-time SCALE_ITERS calibrated by rvrun two-point fit, all retired in-bucket: fib 7.0 cyc/it, sha256 3605, keccak 6428, stream-copy 2571) + scripts/bench-scale2.sh (preprocess -> detached setsid prove under peak_rss.py -> verify median-of-3; CSV guest,log2T_actual,prove_wall_s,prove_peak_rss_gib,proof_bytes,verify_wall_ms,cycles_per_s,outcome,retired,cycles_per_s_retired; exit 2 on any prove fail/verify reject; --poll adopts in-flight points across invocations)\n",
+    "stderr": ""
+  },
+  "rvrun_exit": 0,
+  "retired": 3141,
+  "virtual_cycles": "UNKNOWN",
+  "virtual_reason": "exact records not emitted by rvrun; proof header gives padded virtual T",
+  "proof_bytes": 543724,
+  "vk_bytes": 155,
+  "proof_log2_t": 12,
+  "header_retired": 3141,
+  "hashes": {
+    "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+    "proof.bin": "fb5df688f522a551e8d23add906153d51bb95463e75b1706cada0999e7812c68",
+    "public.json": "3f44d098b1982f6dcac1a27b55ba5ade5a15bd1e5ba190852309ada9a152a302"
+  },
+  "output_bytes": 8
+}

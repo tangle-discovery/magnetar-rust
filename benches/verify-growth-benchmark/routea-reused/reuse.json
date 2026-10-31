@@ -1,0 +1,66 @@
+[
+  {
+    "source_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+    "source_path": "benches/verify-scale/fibonacci-scale/e12/proof.bin",
+    "blob": "6069e82ad6785209ddde79a5b25e06db340975b4",
+    "sha256": "f416e2b40cbe618c5524002dc0ae6cbee9b1be5246f3034863376f2a69e6f7a2",
+    "bytes": 661912,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+    "source_path": "benches/verify-scale/fibonacci-scale/e12/vk.bin",
+    "blob": "1c3a2c35e0a4f888a70f7a078f551692005065fc",
+    "sha256": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+    "bytes": 155,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+    "source_path": "benches/verify-scale/fibonacci-scale/e12/public.json",
+    "blob": "ddd3a45c65b946f771bed38bac73f4ca17f467ed",
+    "sha256": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+    "bytes": 187,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+    "source_path": "benches/verify-scale/fibonacci-scale/e12/seed.bin",
+    "blob": "3a72aab98ad55318c6222d4ec227b8da0737dcff",
+    "sha256": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+    "bytes": 32,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+    "source_path": "benches/verify-scale/fibonacci-scale/e20/proof.bin",
+    "blob": "18028d04f412fac729b86377b6d8b62be1be1d41",
+    "sha256": "4f0cb8d2d65eaed884111645f0e58e14c60f7c0f87da90f6bf805cb35a697a44",
+    "bytes": 958808,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+    "source_path": "benches/verify-scale/fibonacci-scale/e20/vk.bin",
+    "blob": "8bd77a83bab27b95fcfa83b5a2ae49a69cb10ac6",
+    "sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+    "bytes": 155,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+    "source_path": "benches/verify-scale/fibonacci-scale/e20/public.json",
+    "blob": "1f0457a017ffd4fe4ea1d8366bfa690c4fe7be77",
+    "sha256": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+    "bytes": 187,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+    "source_path": "benches/verify-scale/fibonacci-scale/e20/seed.bin",
+    "blob": "3a72aab98ad55318c6222d4ec227b8da0737dcff",
+    "sha256": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+    "bytes": 32,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  }
+]

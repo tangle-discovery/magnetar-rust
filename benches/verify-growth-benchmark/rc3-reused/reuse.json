@@ -1,0 +1,66 @@
+[
+  {
+    "source_commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "source_path": "benches/verify-scale/e12/proof.bin",
+    "blob": "01e185e9f73547fc42c51dbf67e10b3f75d1df08",
+    "sha256": "a727f0d4b5661d58ff5c3a4d43a59e70eabc5624791d6c994bdec972b68ef01e",
+    "bytes": 661912,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "source_path": "benches/verify-scale/e12/vk.bin",
+    "blob": "1c3a2c35e0a4f888a70f7a078f551692005065fc",
+    "sha256": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+    "bytes": 155,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "source_path": "benches/verify-scale/e12/public.json",
+    "blob": "3c60cd957f7e900e4e6b70254b486021b6680795",
+    "sha256": "7e5b6478325a7a34e0bae0a41050d7c0a639e938362cee27b11ff7249f094f94",
+    "bytes": 187,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "source_path": "benches/verify-scale/e12/seed.bin",
+    "blob": "96ec155da30c413afeaa2dd0edd32980b0afc011",
+    "sha256": "2cd4ddccf52c7a1c68c092af8e584726faf1b80d1e3b533eede080e5ce62d0cf",
+    "bytes": 32,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "source_path": "benches/verify-scale/e20/proof.bin",
+    "blob": "fc3f8783b3764d06ea11e9bc9ba0f3b38978524a",
+    "sha256": "a86ffad52177f4baf6ebfe5d6539771a4aeaef6751403150d3f4426029bcc422",
+    "bytes": 958808,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "source_path": "benches/verify-scale/e20/vk.bin",
+    "blob": "8bd77a83bab27b95fcfa83b5a2ae49a69cb10ac6",
+    "sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+    "bytes": 155,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "source_path": "benches/verify-scale/e20/public.json",
+    "blob": "7d9b8b77c3add9c6023926a5a1abb87f88ac4f5c",
+    "sha256": "0fe7cc6abc6127d259a0b67373d99ec20fd679ae1cbf39e206f609f7b20655fc",
+    "bytes": 187,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  },
+  {
+    "source_commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "source_path": "benches/verify-scale/e20/seed.bin",
+    "blob": "96ec155da30c413afeaa2dd0edd32980b0afc011",
+    "sha256": "2cd4ddccf52c7a1c68c092af8e584726faf1b80d1e3b533eede080e5ce62d0cf",
+    "bytes": 32,
+    "historical_generator_binary_sha256": "UNKNOWN"
+  }
+]
