@@ -18,6 +18,7 @@ pub mod preprocess;
 pub mod protocol;
 pub mod protocol3;
 pub mod regs;
+pub mod state_continuity;
 pub mod wire;
 
 pub use ledger::{ClaimLedger, LedgerEntry, Stage};
