@@ -70,48 +70,65 @@ class Reader:
 
 def sumcheck(r, label, bound=False):
     n = r.u32(label + '.round_count')
+    require(n > 0, 'missing sum-check rounds')
     for i in range(n):
-        r.vector(f'{label}.round[{i}]')
-    n = r.u32(label + '.terminal_count')
-    for i in range(n):
+        require(r.vector(f'{label}.round[{i}]') > 0, 'missing round coefficients')
+    terminals = r.u32(label + '.terminal_count')
+    require(terminals > 0, 'missing sum-check terminals')
+    for i in range(terminals):
         if bound:
             r.u32(f'{label}.terminal[{i}].id', 1 << 24)
         r.fields(1, f'{label}.terminal[{i}].value')
     if bound:
-        r.vector(label + '.rho')
+        require(r.vector(label + '.rho') == n, 'sum-check point dimension mismatch')
 
 
-def twist(r):
+def twist(r, log_t, a, d, p):
     r.fields(6, 'q')
-    r.vector('r_j')
-    r.vector('prior')
+    require(r.vector('r_j') == log_t, 'twist r_j dimension')
+    require(r.vector('prior') == p + 1, 'twist prior count')
     for label in ['i2', 'i3', 'i1']:
         count = 1 if label == 'i3' else r.u32(label + '.count')
+        require(count == {'i2': p, 'i3': 1, 'i1': p + 1}[label], 'twist identity count')
         for i in range(count):
             sumcheck(r, f'{label}[{i}]', True)
-    r.vector('ram0_iota')
-    for i in range(r.u32('incw.count')):
-        r.vector(f'incw[{i}]')
+    require(r.vector('ram0_iota') == (0 if p == 2 else p + 1), 'twist RAM0 count')
+    count = r.u32('incw.count')
+    require(count == p + 2, 'twist incw count')
+    for i in range(count):
+        require(r.vector(f'incw[{i}]') == 64, 'twist incw bit count')
     fresh = r.u32('fresh.present', 1)
+    require(fresh == (p != 2), 'twist fresh-point presence')
     if fresh:
         r.fields(6, 'fresh.q')
-        r.vector('fresh.j')
+        require(r.vector('fresh.j') == log_t, 'twist fresh row point')
         r.fields(65, 'fresh.value_bits')
-    for i in range(r.u32('onehot.sequence_count')):
-        for j in range(r.u32(f'onehot[{i}].count')):
+    count = r.u32('onehot.sequence_count')
+    require(count == p + 1, 'missing onehot sequence')
+    for i in range(count):
+        components = r.u32(f'onehot[{i}].count')
+        require(components == d, 'missing onehot component')
+        for j in range(components):
             label = f'onehot[{i}][{j}]'
             n = r.u32(label + '.point_len')
+            require(n == a // d, 'onehot point dimension')
             r.fields(n, label + '.r')
             r.fields(n, label + '.r_prime')
             r.fields(1, label + '.C')
             sumcheck(r, label + '.sc', True)
-    for i in range(r.u32('nonempty.sequence_count')):
-        for j in range(r.u32(f'nonempty[{i}].count')):
+    count = r.u32('nonempty.sequence_count')
+    require(count == p + 1, 'missing nonempty sequence')
+    for i in range(count):
+        components = r.u32(f'nonempty[{i}].count')
+        require(components == d, 'missing nonempty component')
+        for j in range(components):
             sumcheck(r, f'nonempty[{i}][{j}]', True)
-    for i in range(r.u32('bitbind.count')):
+    count = r.u32('bitbind.count')
+    require(count == p + 1, 'missing bitbind sequence')
+    for i in range(count):
         label = f'bitbind[{i}]'
-        r.vector(label + '.gamma')
-        r.vector(label + '.bits')
+        require(r.vector(label + '.gamma') == a, 'bitbind gamma dimension')
+        require(r.vector(label + '.bits') == a, 'bitbind bits dimension')
         sumcheck(r, label + '.sc', True)
 
 
@@ -127,7 +144,10 @@ def vs(r):
 
 
 def sc_list(r):
-    for i in range(r.u32('sumchecks.count')):
+    count = r.u32('sumchecks.count')
+    require(count in ((9, 11) if r.name == 'TwistTape' else (6,)),
+            'missing tape/shout sum-checks')
+    for i in range(count):
         size = r.u32(f'sumcheck[{i}].length', len(r.data))
         child = r.child(size, f'sumcheck[{i}]')
         sumcheck(child, 'sc')
@@ -248,14 +268,17 @@ def parse(data, vk, mosaic_log_bits=None):
         if name == 'VS':
             vs(s)
         elif name in ('TwistRegs', 'TwistRam', 'TapeScan'):
-            twist(s)
+            twist(s, log_t, *{'TwistRegs': (6, 2, 2), 'TwistRam': (27, 3, 1),
+                              'TapeScan': (1, 1, 1)}[name])
         elif name in ('TwistTape', 'Shout'):
             if name == 'TwistTape':
                 s.fields(1, 'd4', 16)
             sc_list(s)
         elif name == 'TwistState':
-            s.fields(2 * s.u32('rounds.count'), 'rounds.values')
-            s.vector('bits')
+            count = s.u32('rounds.count')
+            require(count == log_t, 'state round count')
+            s.fields(2 * count, 'rounds.values')
+            require(s.vector('bits') == 33, 'state bit count')
         elif name == 'RouterShift':
             s.fields(1, 'y')
             sumcheck(s, 'sc', True)
