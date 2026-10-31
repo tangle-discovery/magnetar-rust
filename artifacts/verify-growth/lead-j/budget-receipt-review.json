@@ -1,0 +1,12 @@
+{
+  "scope": "committed receipt/source consistency; root owns native rerun",
+  "commit": "0a4d1e125d8b13f0e3336a43eb02e0398e0e7d44",
+  "native_truth_assertions_recomputed": 21,
+  "source_hashes_checked": 12,
+  "source_review_blocker_found": false,
+  "remaining_diff_check_findings": [
+    "artifacts/verify-growth/budget-j/audit-budget-tests.log:1052: new blank line at EOF.",
+    "artifacts/verify-growth/budget-j/prefix-test.log:1047: new blank line at EOF."
+  ]
+}
+STRICT_BUDGET_RECEIPT_REVIEW_PASS
