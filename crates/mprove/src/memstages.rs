@@ -692,8 +692,8 @@ pub struct ScProof {
 
 pub struct TsBridge<'a>(pub &'a mut Transcript);
 impl msumcheck::ChallengeSource for TsBridge<'_> {
-    fn challenge_field(&mut self, domv: u32) -> PackedK {
-        self.0.challenge_field(domv)
+    fn challenge_field(&mut self, _domv: u32) -> PackedK {
+        panic!("memory stages require full-field challenge_field256")
     }
 
     fn challenge_field256(&mut self, domv: u32) -> F256 {
@@ -976,8 +976,8 @@ pub struct RecordingBridge<'a> {
     pub dom: u32,
 }
 impl msumcheck::ChallengeSource for RecordingBridge<'_> {
-    fn challenge_field(&mut self, domv: u32) -> PackedK {
-        self.ts.challenge_field(domv)
+    fn challenge_field(&mut self, _domv: u32) -> PackedK {
+        panic!("memory stages require full-field challenge_field256")
     }
 
     fn challenge_field256(&mut self, domv: u32) -> F256 {
