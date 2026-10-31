@@ -164,7 +164,10 @@ def source_audit(repo, out):
         "crates/mpcs/src/commit.rs": [(190,224),(678,713),(1160,1175)],
         "crates/mpcs/src/ringswitch.rs": [(1210,1263)],
         "crates/mfield/src/tower256.rs": [(104,121)],
-        "crates/mprove/src/pcs.rs": [(642,674)],
+        "crates/mprove/src/pcs.rs": [(42,60),(146,181),(642,674)],
+        "crates/marith/src/layout.rs": [(88,119),(569,592)],
+        "crates/mprove/src/memwire.rs": [(115,136)],
+        "crates/mprove/src/memstages_stages.rs": [(43,70)],
         "crates/mprove/src/protocol3.rs": [(96,127)],
         "crates/mprove/src/c3.rs": [(262,287)],
         "crates/mprove/src/bin/magnetar-prove.rs": [(121,145)]}
