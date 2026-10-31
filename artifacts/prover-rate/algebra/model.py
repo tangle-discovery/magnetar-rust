@@ -24,12 +24,15 @@ with (out/'round-work.csv').open('w') as f:
             wr.writerow(['twist_'+name+'_I2I3_address',k,'T row visits',d+1,'UNKNOWN','UNKNOWN','R*W suffix table','UNKNOWN','p+1 identity checks; per-check R/W data dependent'])
             wr.writerow(['twist_'+name+'_I1_address',k,'T row visits',d+1,'UNKNOWN','UNKNOWN',0,'UNKNOWN','p+1 identity checks; source prefix scan, no R*W matrix'])
         for k in range(s):wr.writerow(['twist_'+name+'_identity_cycle',k,q>>(k+1),d+2,'UNKNOWN','UNKNOWN',0,'UNKNOWN','each identity; factor count specific to I1/I2/I3'])
+        for k in range(s):wr.writerow(['twist_'+name+'_onehot',k,q>>(k+1),4,'UNKNOWN','UNKNOWN',0,'UNKNOWN',f'{(p+1)*d} components; n rounds plus separate random address/weight tests'])
+        for k in range(a//d+s):wr.writerow(['twist_'+name+'_nonempty',k,1<<(a//d+s-k-1),1 if k<a//d else 2,'UNKNOWN','UNKNOWN',0,'UNKNOWN','dense upper bound; actual sparse source scans T for address rounds'])
+        for k in range(a+s):wr.writerow(['twist_'+name+'_bitbind',k,'T row visits' if k<a else q>>(k-a+1),2 if k<a else d+1,'UNKNOWN','UNKNOWN',0,'UNKNOWN',f'{p+1} sequences'])
     for name,nv in zip(['S1v','S1c','S1t','S2n','S3n','S4b','S4c','S6','S7'],[s+5,s+10,s+12,s+7+3,s+10+3,s+9,s+13,s+9,s+6]):
         for k in range(nv):wr.writerow(['tape_'+name,k,1<<(nv-k-1),'public-position schedule','UNKNOWN','UNKNOWN',0,'UNKNOWN','dense upper bound only; sparse visits=projected_support*2^free_vars'])
     for name,nv,deg in [('state',s,1),('shift',s+21,'phase 2/4'),('store',s+12,'phase 2/4/6')]:
         for k in range(nv):wr.writerow([name,k,1<<(nv-k-1),deg,'UNKNOWN','UNKNOWN',0,'UNKNOWN','dense upper bound for router; actual sparse phase counts UNKNOWN'])
     for name,nv,deg in [('H1',s+6,3),('H2',s+6,2),('H3',s+3,2),('H4',s+6,3),('H5',s+8,2),('H6',6+8,2)]:
-        for k in range(nv):wr.writerow(['shout_'+name,k,1<<(nv-k-1),deg,'UNKNOWN','UNKNOWN',0,'UNKNOWN','dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN'])
+        for k in range(nv):wr.writerow(['shout_'+name,k,1<<(nv-k-1),2 if name=='H1' and k>=s else deg,'UNKNOWN','UNKNOWN',0,'UNKNOWN','dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN'])
     for k in range(33):wr.writerow(['mosaic_batch',k,1<<(32-k),2,'UNKNOWN','UNKNOWN',0,'UNKNOWN','global dense upper bound; actual per-claim support, not full G each round'])
     for k in range(25):wr.writerow(['ring_switch',k,1<<(24-k),2,'UNKNOWN','UNKNOWN',0,'UNKNOWN','F256 pair packing: l-8 rounds'])
 terms={'rs_bits_per_level':-149*math.log2(9/16),'rs_bits_ten_levels':-149*math.log2(9/16)-math.log2(10),'ten_level_error':10*(9/16)**149,'merkle_digest_equations':149*(102+69+69),'merkle_rom_bits':256-math.log2(149*(102+69+69)),

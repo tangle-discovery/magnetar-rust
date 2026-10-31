@@ -90,6 +90,75 @@ twist_regs_identity_cycle,16,8,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor
 twist_regs_identity_cycle,17,4,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
 twist_regs_identity_cycle,18,2,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
 twist_regs_identity_cycle,19,1,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_onehot,0,524288,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,1,262144,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,2,131072,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,3,65536,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,4,32768,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,5,16384,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,6,8192,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,7,4096,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,8,2048,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,9,1024,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,10,512,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,11,256,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,12,128,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,13,64,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,14,32,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,15,16,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,16,8,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,17,4,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,18,2,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_onehot,19,1,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_regs_nonempty,0,4194304,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,1,2097152,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,2,1048576,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,3,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,4,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,5,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,6,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,7,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,8,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,9,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,10,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,11,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,12,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,13,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,14,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,15,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,16,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,17,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,18,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,19,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,20,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,21,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_nonempty,22,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_regs_bitbind,0,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,1,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,2,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,3,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,4,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,5,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,6,524288,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,7,262144,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,8,131072,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,9,65536,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,10,32768,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,11,16384,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,12,8192,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,13,4096,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,14,2048,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,15,1024,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,16,512,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,17,256,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,18,128,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,19,64,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,20,32,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,21,16,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,22,8,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,23,4,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,24,2,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
+twist_regs_bitbind,25,1,3,UNKNOWN,UNKNOWN,0,UNKNOWN,3 sequences
 twist_ram_I2I3_address,0,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
 twist_ram_I1_address,0,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
 twist_ram_I2I3_address,1,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
@@ -164,6 +233,102 @@ twist_ram_identity_cycle,16,8,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor 
 twist_ram_identity_cycle,17,4,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
 twist_ram_identity_cycle,18,2,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
 twist_ram_identity_cycle,19,1,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_onehot,0,524288,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,1,262144,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,2,131072,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,3,65536,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,4,32768,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,5,16384,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,6,8192,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,7,4096,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,8,2048,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,9,1024,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,10,512,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,11,256,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,12,128,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,13,64,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,14,32,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,15,16,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,16,8,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,17,4,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,18,2,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_onehot,19,1,4,UNKNOWN,UNKNOWN,0,UNKNOWN,6 components; n rounds plus separate random address/weight tests
+twist_ram_nonempty,0,268435456,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,1,134217728,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,2,67108864,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,3,33554432,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,4,16777216,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,5,8388608,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,6,4194304,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,7,2097152,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,8,1048576,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,9,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,10,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,11,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,12,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,13,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,14,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,15,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,16,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,17,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,18,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,19,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,20,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,21,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,22,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,23,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,24,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,25,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,26,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,27,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_nonempty,28,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_ram_bitbind,0,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,1,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,2,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,3,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,4,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,5,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,6,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,7,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,8,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,9,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,10,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,11,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,12,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,13,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,14,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,15,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,16,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,17,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,18,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,19,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,20,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,21,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,22,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,23,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,24,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,25,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,26,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,27,524288,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,28,262144,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,29,131072,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,30,65536,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,31,32768,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,32,16384,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,33,8192,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,34,4096,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,35,2048,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,36,1024,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,37,512,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,38,256,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,39,128,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,40,64,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,41,32,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,42,16,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,43,8,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,44,4,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,45,2,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_ram_bitbind,46,1,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
 twist_scan_I2I3_address,0,T row visits,2,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
 twist_scan_I1_address,0,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
 twist_scan_identity_cycle,0,524288,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
@@ -186,6 +351,68 @@ twist_scan_identity_cycle,16,8,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor
 twist_scan_identity_cycle,17,4,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
 twist_scan_identity_cycle,18,2,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
 twist_scan_identity_cycle,19,1,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_onehot,0,524288,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,1,262144,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,2,131072,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,3,65536,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,4,32768,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,5,16384,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,6,8192,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,7,4096,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,8,2048,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,9,1024,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,10,512,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,11,256,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,12,128,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,13,64,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,14,32,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,15,16,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,16,8,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,17,4,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,18,2,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_onehot,19,1,4,UNKNOWN,UNKNOWN,0,UNKNOWN,2 components; n rounds plus separate random address/weight tests
+twist_scan_nonempty,0,1048576,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,1,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,2,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,3,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,4,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,5,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,6,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,7,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,8,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,9,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,10,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,11,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,12,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,13,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,14,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,15,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,16,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,17,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,18,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,19,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_nonempty,20,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; actual sparse source scans T for address rounds
+twist_scan_bitbind,0,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,1,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,2,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,3,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,4,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,5,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,6,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,7,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,8,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,9,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,10,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,11,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,12,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,13,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,14,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,15,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,16,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,17,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,18,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,19,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
+twist_scan_bitbind,20,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,2 sequences
 tape_S1v,0,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
 tape_S1v,1,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
 tape_S1v,2,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
@@ -566,12 +793,12 @@ shout_H1,16,512,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse s
 shout_H1,17,256,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
 shout_H1,18,128,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
 shout_H1,19,64,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
-shout_H1,20,32,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
-shout_H1,21,16,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
-shout_H1,22,8,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
-shout_H1,23,4,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
-shout_H1,24,2,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
-shout_H1,25,1,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,20,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,21,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,22,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,23,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,24,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,25,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
 shout_H2,0,33554432,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
 shout_H2,1,16777216,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
 shout_H2,2,8388608,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
