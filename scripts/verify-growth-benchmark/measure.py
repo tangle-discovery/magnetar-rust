@@ -164,6 +164,32 @@ def verify_args(d, k, proof="proof.bin", public="public.json", vk="vk.bin"):
     return [str(d / "magnetar-verify"), "--vk", vk, "--cycles", str(1 << k), "--proof", proof, "--public", public]
 
 
+def bind_reused(a):
+    """Bind old proof bytes to a freshly built exact verifier and interpreter.
+
+    This establishes current source compatibility, not historical generation
+    binary provenance. The latter stays UNKNOWN in reuse.json.
+    """
+    repo, out, bins = Path(a.repo).resolve(), Path(a.out).resolve(), Path(a.bins).resolve()
+    write(out / "manifest.json", manifest(repo, bins))
+    for k in a.points:
+        d = out / ("e" + str(k))
+        public = json.loads((d / "public.json").read_text())
+        elf = repo / f"guests/scale/bin/fibonacci-scale.e{k}.elf"
+        r, _ = run(d, "reused-rvrun", [str(bins / "rvrun"), str(elf), public["input"], "--cycles", "40000000"], repo)
+        assert r["exit"] == 0
+        assert (d / "reused-rvrun.stdout").read_text().strip() == public["output"]
+        assert digest(elf) == public["program"]
+        r, _ = run(d, "reused-preprocess", [str(bins / "magnetar-preprocess"), "--program", str(elf), "--vk", str(d / "fresh-vk.bin")], repo)
+        assert r["exit"] == 0 and (d / "fresh-vk.bin").read_bytes() == (d / "vk.bin").read_bytes()
+        r, log = run(d, "reused-verify", [str(bins / "magnetar-verify"), "--vk", str(d / "vk.bin"), "--cycles", str(1 << k),
+                                     "--proof", str(d / "proof.bin"), "--public", str(d / "public.json")], repo)
+        assert r["exit"] == 0 and "ACCEPT" in log
+        write(d / "binding.json", {"source_compatibility": "VALIDATED", "historical_generation_binary": "UNKNOWN",
+                                   "elf_sha256": digest(elf), "seed_hex": public["input"],
+                                   "hashes": {f: digest(d / f) for f in ["proof.bin", "public.json", "vk.bin", "fresh-vk.bin"]}})
+
+
 def measure(a):
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -312,6 +338,11 @@ def main():
     q.add_argument("--out", required=True)
     q.add_argument("--seed", default="cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2")
     q.add_argument("--points", nargs="+", type=int, default=[12, 20])
+    q = sub.add_parser("bind-reused")
+    q.add_argument("--repo", required=True)
+    q.add_argument("--bins", required=True)
+    q.add_argument("--out", required=True)
+    q.add_argument("--points", nargs="+", type=int, default=[12, 20])
     q = sub.add_parser("measure")
     q.add_argument("--arms", nargs="+", required=True, help="label=prepared_root=verifier_binary")
     q.add_argument("--out", required=True)
@@ -322,6 +353,7 @@ def main():
     q.add_argument("rows")
     a = p.parse_args()
     if a.mode == "prepare": prepare(a)
+    elif a.mode == "bind-reused": bind_reused(a)
     elif a.mode == "measure": measure(a)
     elif a.mode == "calibrate": calibrate()
     elif a.mode == "report": print(json.dumps(report(json.loads(Path(a.rows).read_text())), indent=2))
