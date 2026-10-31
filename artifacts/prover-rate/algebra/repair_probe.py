@@ -144,6 +144,25 @@ def main():
         changed = bytearray(original_proof)
         changed[mosaic_start + offset] ^= 1
         verify(f"cmG-byte-{offset}", proof=changed)
+    # Both state arguments share one canonical section. Mutate full-F256
+    # continuity data while preserving outer framing and the early root.
+    state_start, state_end = spans[5]
+    state_version, old_len = struct.unpack_from("<II", original_proof, state_start)
+    if state_version != 1:
+        raise AssertionError("unknown combined state section")
+    cont_len_at = state_start + 8 + old_len
+    cont_len = struct.unpack_from("<I", original_proof, cont_len_at)[0]
+    cont_start = cont_len_at + 4
+    if cont_len != 64 + 96 * log_t or cont_start + cont_len != state_end:
+        raise AssertionError("noncanonical state continuity geometry")
+    for name, offset in (("state-continuity-input-low", 0), ("state-continuity-input-high", 16),
+                         ("state-continuity-output-high", cont_len - 16)):
+        changed = bytearray(original_proof)
+        changed[cont_start + offset] ^= 1
+        verify(name, proof=changed)
+    changed = bytearray(original_proof)
+    struct.pack_into("<I", changed, state_start, 2)
+    verify("combined-state-version", proof=changed)
     # Mutate a round message, retaining a valid proof container and cm_G.
     changed = bytearray(original_proof)
     changed[spans[0][0] + 32] ^= 1

@@ -47,6 +47,15 @@ def main():
     assert "verify_pcs_after_commit(" in verify
     assert "verify_pcs(" not in verify
     assert "p.log_l2 = output_log_l2(output)?" in verify
+    assert "vk.entry_micro_pc as u128" in prove
+    assert "crate::state_continuity::prove(" in prove
+    assert "crate::state_continuity::verify(" in verify
+    assert "stage_claims.extend(continuity_claims)" in prove
+    assert "stage_claims.extend(continuity_claims)" in verify
+    mapping = body(c3, "continuity_claims_to_pcs")
+    assert "point[rows..]" in mapping and "&point[..rows]" in mapping
+    assert "StateIn.code()" in mapping and "StateOut.code()" in mapping
+    assert "state_section_from_bytes(" in verify
     prefix_body = body(c3, "bind_c3_statement")
     assert "challenge_" not in prefix_body
     for term in ("vk.to_bytes()", "QUERIES", "LOG_INV_RATE", "PACK_VARS", "p.dims", "p.basis",
