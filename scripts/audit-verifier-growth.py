@@ -12,14 +12,43 @@ import math
 import os
 from pathlib import Path
 import resource
+import signal
 import statistics
 import struct
 import subprocess
+import threading
 import time
 
 
 class ControlFailure(ValueError):
     """A measured native acceptance/rejection control failed."""
+
+
+def wait_bounded(argv, cwd, log, timeout):
+    # Popen.wait(timeout=...) polls with sleeps up to50ms on this Python.
+    # Blocking waitpid observes actual process exit; a separate watchdog owns
+    # the deadline and the complete process group, including build children.
+    process = subprocess.Popen(argv, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
+                               start_new_session=True)
+    expired = threading.Event()
+
+    def terminate():
+        if process.poll() is None:
+            expired.set()
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+
+    watchdog = threading.Timer(timeout, terminate)
+    watchdog.daemon = True
+    watchdog.start()
+    try:
+        code = process.wait()
+    finally:
+        watchdog.cancel()
+        watchdog.join()
+    return code, expired.is_set()
 
 
 def digest(path):
@@ -129,20 +158,21 @@ def main():
         before = resource.getrusage(resource.RUSAGE_CHILDREN)
         start = time.perf_counter_ns()
         with (out / (name + '.log')).open('w') as log:
-            result = subprocess.run(argv, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
-                                    timeout=args.timeout)
+            code, expired = wait_bounded(argv, cwd, log, args.timeout)
         elapsed = time.perf_counter_ns() - start
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
-        row = {'argv': list(map(str, argv)), 'exit': result.returncode, 'wall_ns': elapsed,
+        row = {'argv': list(map(str, argv)), 'exit': code, 'wall_ns': elapsed,
                'user_s': after.ru_utime - before.ru_utime,
                'system_s': after.ru_stime - before.ru_stime,
-               'log': name + '.log'}
+               'deadline_expired': expired, 'log': name + '.log'}
         receipt['commands'].append(row)
+        if expired:
+            raise subprocess.TimeoutExpired(argv, args.timeout)
         if reject:
-            if result.returncode <= 0:
-                raise ControlFailure(f'{name}: expected clean rejection, got{result.returncode}')
-        elif result.returncode != 0:
-            error = f'{name}: native command exit{result.returncode}'
+            if code <= 0:
+                raise ControlFailure(f'{name}: expected clean rejection, got{code}')
+        elif code != 0:
+            error = f'{name}: native command exit{code}'
             if Path(argv[0]).name == 'magnetar-verify':
                 raise ControlFailure(error)
             raise ValueError(error)

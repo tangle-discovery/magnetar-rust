@@ -1,0 +1,92 @@
+{
+  "base64_bytes": 1816572,
+  "base64_sha256": "b7cf19112fe8701ef7afcf63c11aa04c48aa4694c0ff1fa183c012caaca00a0d",
+  "parts": [
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part00",
+      "bytes": 131072,
+      "sha256": "368c3501c16ddec9b9ff1ad9e27509941881be5ee555431f4096d7315f959ad7",
+      "base64_nonwhitespace_sha256": "e5f4a85e27283458152f56f7a8cef34c31e8c9e3c4699867e5661e7e780e92c5"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part01",
+      "bytes": 131072,
+      "sha256": "352894f87c303080125c0cd3adfb39f09162ddb0bed170fa561b72547a0418d9",
+      "base64_nonwhitespace_sha256": "a36ee0621333d21fa92161541f8245a1e0dfc4fbd3cf74eb969eda814320ee9f"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part02",
+      "bytes": 131072,
+      "sha256": "08e308c383802428d81661e3b3a769f55c2aa6a78a798f617608301251ca0963",
+      "base64_nonwhitespace_sha256": "16b356a09a8abf726c860a4c4e22f3cc27bd46c5c529d15580c2a33abb855370"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part03",
+      "bytes": 131072,
+      "sha256": "39a58f81584cd516d4fa36660ef9566c6bf1749cc1e411613e484bba00dad662",
+      "base64_nonwhitespace_sha256": "e4caa56fcd24c8f8aa782a64f46022fdd176db09c029d71a4e39f00eb39cebe7"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part04",
+      "bytes": 131072,
+      "sha256": "17ad7fd632d263fa826189b9ef4180020dc0097be7741ce5b35e4cecb79bd173",
+      "base64_nonwhitespace_sha256": "6c898d5f96a999e4c184cf8d119eb36a0414655ee83455aa73b826805c49c5f5"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part05",
+      "bytes": 131072,
+      "sha256": "aa18e1f8ce36868ab075fc9e376142d845bf462d8c750fcea2538893971d1bd9",
+      "base64_nonwhitespace_sha256": "545c3d16d03673687515d6411db571be68c35324e46f6df1aab029a7f6b50203"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part06",
+      "bytes": 131072,
+      "sha256": "9d9d8a4092200888996d774e8398c9d7be7458f307afea1d2fa6d605d40cd296",
+      "base64_nonwhitespace_sha256": "5756c4f29a8d91f0b3c20ffd376e12c85d22ec094b21d7e3180a8e3cb6997154"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part07",
+      "bytes": 131072,
+      "sha256": "6b7447d6557e5d4968991009910bad1cc009e15e6bc8c63a532ea37ce50c84d4",
+      "base64_nonwhitespace_sha256": "4529b532f9e854aebe8c772300772828b786f645c9c93affbbd1cb675d890a67"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part08",
+      "bytes": 131072,
+      "sha256": "b8be221e32a5871054d4d14414a2f4084139e536ff73c2266580588e3d83263f",
+      "base64_nonwhitespace_sha256": "066fec02c263b74322b74dc819ded62a965e2bf29b2024c68a3b2e6d2e903053"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part09",
+      "bytes": 131072,
+      "sha256": "76c087fc7bba2e7f02035dbbb064e2462fba6ca44b036ddffe6f146d5525b1e1",
+      "base64_nonwhitespace_sha256": "d63d8caa83d805a5ce5a2bb961186100957b748a4568fcdf08d5e29e2ea69119"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part10",
+      "bytes": 131072,
+      "sha256": "ff19155d87f4bbbc2bd6dd9d2d6628e1417e43784a5c0f21fe680ce661a924e0",
+      "base64_nonwhitespace_sha256": "4fa5af21378e000e4419cbd16a6962f8e3b548ebbf0067b733b153a2cffc3cc2"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part11",
+      "bytes": 131072,
+      "sha256": "4a89b57b9084104a0c6ddb75573a5248558c8bf90e1d927e53401c96b5da797c",
+      "base64_nonwhitespace_sha256": "c2c3d55823361355d98448619989de61e3442955d4509761fab7c1c12d197fec"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part12",
+      "bytes": 131072,
+      "sha256": "d50f8a87b845c69f0af25dfbd117186ec61727ba8758481ed194f1f955e2d8f2",
+      "base64_nonwhitespace_sha256": "812b9fde012610ee97059937098b6f9a69417f2f202e898161717cb0145c806f"
+    },
+    {
+      "path": "artifacts/verify-growth/baseline/fixtures.tar.gz.b64.part13",
+      "bytes": 112636,
+      "sha256": "d30e1ef09399d84b0b748f7f91862bd269d09ac9f35bcd3438e20b2cc7db3727",
+      "base64_nonwhitespace_sha256": "b8b9cc23af0c0da32cfbb18060719bae013fb996ebd54baaf90ef4b0f932d696"
+    }
+  ],
+  "restore": "cat fixtures.tar.gz.b64.part[0-9][0-9] | base64 -d | tar xzf - -C RESTORED",
+  "page_payload_decode": "Take exactly the declared byte count from each fenced payload to reconstruct the original base64 text; Markdown may add a final framing newline. Base64 decoding ignores ASCII whitespace; verify the gzip hash and all23 member hashes."
+}

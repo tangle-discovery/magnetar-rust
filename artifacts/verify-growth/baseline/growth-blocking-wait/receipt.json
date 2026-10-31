@@ -1,0 +1,1752 @@
+{
+  "kind": "evidence",
+  "status": "PASS",
+  "hardware": {
+    "uname": [
+      "Linux",
+      "8a16bbd2c835",
+      "6.8.0-146-generic",
+      "#146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026",
+      "x86_64"
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "files": {
+      "/proc/cpuinfo": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.023\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.010\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.114\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.987\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 4\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.016\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 5\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.001\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 6\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.992\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 12\ninitial apicid\t: 12\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 7\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.028\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 14\ninitial apicid\t: 14\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 8\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.025\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 9\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.981\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 10\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.965\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 11\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.991\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 12\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.982\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 13\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.027\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 14\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.001\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 13\ninitial apicid\t: 13\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 15\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.952\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 15\ninitial apicid\t: 15\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\n",
+      "/proc/self/cgroup": "0::/\n",
+      "/sys/fs/cgroup/cpu.max": "800000 100000\n",
+      "/sys/fs/cgroup/memory.max": "17179869184\n",
+      "/sys/fs/cgroup/cpuset.cpus.effective": "0-15\n",
+      "/sys/fs/cgroup/cpu.stat": "usage_usec 4167004310\nuser_usec 4032653123\nsystem_usec 134351187\ncore_sched.force_idle_usec 0\nnr_periods 19240\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "/proc/pressure/cpu": "some avg10=2.30 avg60=4.09 avg300=21.76 total=4672185132\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+    }
+  },
+  "scope": "growth diagnostic; whole-system security and fixed-check verdict unassessed",
+  "cases": {
+    "12": {
+      "paths": {
+        "program": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "seed": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/seed.bin",
+        "vk": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "proof": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "public": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      },
+      "sha256": {
+        "program": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+        "seed": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+        "vk": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "proof": "84a9f734015dacb5ca65c039265430796b7306dc48a9dee9cccb7c1678c969af",
+        "public": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619"
+      },
+      "header": {
+        "version": 1,
+        "log2_trace_rows": 12,
+        "retired": 3141
+      },
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 3141,
+          "output": "40f131ecaebfef22"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 3141,
+          "output": "40f131ecaebfef22"
+        },
+        "agrees": true
+      },
+      "proof_bytes": 544952
+    },
+    "14": {
+      "paths": {
+        "program": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+        "seed": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/seed.bin",
+        "vk": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/vk.bin",
+        "proof": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/proof.bin",
+        "public": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/public.json"
+      },
+      "sha256": {
+        "program": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+        "seed": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+        "vk": "ce7249a19ef8c8d35be2a9d30ef07f315dc5a08fbb24135215ab6a958a85a889",
+        "proof": "82ecdb8b02d7934f1f6d99d54e258c30b8c18788bbb99fbb8d846da0a069b9e1",
+        "public": "ff785fc3dc64af64c5d8f9c2105d3a7b4754ceac65434901be040ec480cfb8b0"
+      },
+      "header": {
+        "version": 1,
+        "log2_trace_rows": 14,
+        "retired": 11727
+      },
+      "execution": {
+        "budget": 16384,
+        "mvm": {
+          "halted": true,
+          "cycles": 11727,
+          "output": "c70f6feb17afe406"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 11727,
+          "output": "c70f6feb17afe406"
+        },
+        "agrees": true
+      },
+      "proof_bytes": 682736
+    },
+    "20": {
+      "paths": {
+        "program": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "seed": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/seed.bin",
+        "vk": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "proof": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "public": "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      },
+      "sha256": {
+        "program": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+        "seed": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+        "vk": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+        "proof": "caec3668fa877642372ae799f9ee8e6fef133b1457d8a9a6f51eb0d2db934ad5",
+        "public": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265"
+      },
+      "header": {
+        "version": 1,
+        "log2_trace_rows": 20,
+        "retired": 732652
+      },
+      "execution": {
+        "budget": 1048576,
+        "mvm": {
+          "halted": true,
+          "cycles": 732652,
+          "output": "580581369bb2ca0b"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 732652,
+          "output": "580581369bb2ca0b"
+        },
+        "agrees": true
+      },
+      "proof_bytes": 914808
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "wall_ns": 58145789,
+      "user_s": 0.030473,
+      "system_s": 0.027426000000000002,
+      "deadline_expired": false,
+      "log": "build.log"
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/repo/target/release/deps",
+        "--extern",
+        "mvm=/home/agent/workspace/repo/target/release/libmvm.rlib",
+        "--extern",
+        "normalize=/home/agent/workspace/repo/target/release/libnormalize.rlib",
+        "/home/agent/workspace/repo/scripts/audit-native-cycles.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/audit-native-cycles"
+      ],
+      "exit": 0,
+      "wall_ns": 876212683,
+      "user_s": 2.064806,
+      "system_s": 0.094886,
+      "deadline_expired": false,
+      "log": "compile-instrument.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/seed.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "wall_ns": 2205843,
+      "user_s": 0.0,
+      "system_s": 0.0013179999999999858,
+      "deadline_expired": false,
+      "log": "execution-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/seed.bin",
+        "16384"
+      ],
+      "exit": 0,
+      "wall_ns": 2113510,
+      "user_s": 0.0008240000000001579,
+      "system_s": 0.0008239999999999914,
+      "deadline_expired": false,
+      "log": "execution-14.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/seed.bin",
+        "1048576"
+      ],
+      "exit": 0,
+      "wall_ns": 38608542,
+      "user_s": 0.036373999999999906,
+      "system_s": 0.0010390000000000121,
+      "deadline_expired": false,
+      "log": "execution-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 74143010,
+      "user_s": 0.0591219999999999,
+      "system_s": 0.010021000000000002,
+      "deadline_expired": false,
+      "log": "verify-0-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 74848549,
+      "user_s": 0.06306900000000004,
+      "system_s": 0.010171999999999987,
+      "deadline_expired": false,
+      "log": "verify-0-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 75734942,
+      "user_s": 0.06957799999999992,
+      "system_s": 0.004970000000000002,
+      "deadline_expired": false,
+      "log": "verify-1-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 73937401,
+      "user_s": 0.061014000000000124,
+      "system_s": 0.008002000000000009,
+      "deadline_expired": false,
+      "log": "verify-1-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 74188282,
+      "user_s": 0.0606040000000001,
+      "system_s": 0.008797,
+      "deadline_expired": false,
+      "log": "verify-2-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83058206,
+      "user_s": 0.07655199999999995,
+      "system_s": 0.005964999999999998,
+      "deadline_expired": false,
+      "log": "verify-2-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 84590744,
+      "user_s": 0.073909,
+      "system_s": 0.008868999999999988,
+      "deadline_expired": false,
+      "log": "verify-3-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 69614985,
+      "user_s": 0.05872799999999989,
+      "system_s": 0.009954000000000018,
+      "deadline_expired": false,
+      "log": "verify-3-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 70217241,
+      "user_s": 0.06056700000000026,
+      "system_s": 0.009084999999999982,
+      "deadline_expired": false,
+      "log": "verify-4-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83378000,
+      "user_s": 0.07446099999999989,
+      "system_s": 0.007943000000000006,
+      "deadline_expired": false,
+      "log": "verify-4-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83181337,
+      "user_s": 0.07352999999999987,
+      "system_s": 0.008943000000000006,
+      "deadline_expired": false,
+      "log": "verify-5-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 70320012,
+      "user_s": 0.057453999999999894,
+      "system_s": 0.011087000000000014,
+      "deadline_expired": false,
+      "log": "verify-5-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 70483217,
+      "user_s": 0.058715000000000295,
+      "system_s": 0.009951999999999961,
+      "deadline_expired": false,
+      "log": "verify-6-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52346647,
+      "user_s": 0.04666999999999977,
+      "system_s": 0.004964999999999997,
+      "deadline_expired": false,
+      "log": "verify-6-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52139877,
+      "user_s": 0.04577800000000032,
+      "system_s": 0.005971000000000004,
+      "deadline_expired": false,
+      "log": "verify-7-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 45102021,
+      "user_s": 0.037830999999999726,
+      "system_s": 0.006969000000000003,
+      "deadline_expired": false,
+      "log": "verify-7-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 44284983,
+      "user_s": 0.0379170000000002,
+      "system_s": 0.005985999999999991,
+      "deadline_expired": false,
+      "log": "verify-8-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52243251,
+      "user_s": 0.04388999999999976,
+      "system_s": 0.007981000000000016,
+      "deadline_expired": false,
+      "log": "verify-8-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 61508834,
+      "user_s": 0.053062000000000165,
+      "system_s": 0.008008999999999988,
+      "deadline_expired": false,
+      "log": "verify-9-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 49693418,
+      "user_s": 0.04284599999999994,
+      "system_s": 0.005101000000000022,
+      "deadline_expired": false,
+      "log": "verify-9-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 45114748,
+      "user_s": 0.038031999999999844,
+      "system_s": 0.005850999999999995,
+      "deadline_expired": false,
+      "log": "verify-10-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52172551,
+      "user_s": 0.04783099999999996,
+      "system_s": 0.0039859999999999896,
+      "deadline_expired": false,
+      "log": "verify-10-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 60040718,
+      "user_s": 0.05559400000000014,
+      "system_s": 0.004043000000000019,
+      "deadline_expired": false,
+      "log": "verify-11-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 44546996,
+      "user_s": 0.03905599999999998,
+      "system_s": 0.005006999999999984,
+      "deadline_expired": false,
+      "log": "verify-11-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 44506653,
+      "user_s": 0.03827500000000006,
+      "system_s": 0.005889000000000033,
+      "deadline_expired": false,
+      "log": "verify-12-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 54090051,
+      "user_s": 0.04773700000000014,
+      "system_s": 0.005967,
+      "deadline_expired": false,
+      "log": "verify-12-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52509495,
+      "user_s": 0.047168999999999794,
+      "system_s": 0.005017999999999967,
+      "deadline_expired": false,
+      "log": "verify-13-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 50028510,
+      "user_s": 0.042534000000000294,
+      "system_s": 0.007089000000000012,
+      "deadline_expired": false,
+      "log": "verify-13-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 69485785,
+      "user_s": 0.05885399999999974,
+      "system_s": 0.008828000000000003,
+      "deadline_expired": false,
+      "log": "verify-14-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83115938,
+      "user_s": 0.07256799999999997,
+      "system_s": 0.009940999999999978,
+      "deadline_expired": false,
+      "log": "verify-14-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83069616,
+      "user_s": 0.07344300000000015,
+      "system_s": 0.009054000000000006,
+      "deadline_expired": false,
+      "log": "verify-15-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 68540805,
+      "user_s": 0.06000300000000003,
+      "system_s": 0.00800099999999998,
+      "deadline_expired": false,
+      "log": "verify-15-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/vk.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 74389394,
+      "user_s": 0.06680299999999972,
+      "system_s": 0.006979000000000013,
+      "deadline_expired": false,
+      "log": "verify-14.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/flip-12-16.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 1,
+      "wall_ns": 7540229,
+      "user_s": 0.00519100000000039,
+      "system_s": 0.0020760000000000223,
+      "deadline_expired": false,
+      "log": "reject-flip-12-16.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/flip-12-272476.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 1,
+      "wall_ns": 48116031,
+      "user_s": 0.0438010000000002,
+      "system_s": 0.0039819999999999856,
+      "deadline_expired": false,
+      "log": "reject-flip-12-272476.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/flip-12-544951.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 1,
+      "wall_ns": 68754081,
+      "user_s": 0.06043399999999988,
+      "system_s": 0.007925999999999989,
+      "deadline_expired": false,
+      "log": "reject-flip-12-544951.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/bad-public-12.json"
+      ],
+      "exit": 1,
+      "wall_ns": 19040212,
+      "user_s": 0.015715000000000146,
+      "system_s": 0.002947000000000033,
+      "deadline_expired": false,
+      "log": "reject-output-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 1,
+      "wall_ns": 2355972,
+      "user_s": 0.0,
+      "system_s": 0.0015640000000000098,
+      "deadline_expired": false,
+      "log": "reject-cross-key-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/flip-20-16.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 1,
+      "wall_ns": 8309520,
+      "user_s": 0.003970999999999947,
+      "system_s": 0.003970999999999947,
+      "deadline_expired": false,
+      "log": "reject-flip-20-16.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/flip-20-457404.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 1,
+      "wall_ns": 60314150,
+      "user_s": 0.054835999999999885,
+      "system_s": 0.004985000000000017,
+      "deadline_expired": false,
+      "log": "reject-flip-20-457404.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/flip-20-914807.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 1,
+      "wall_ns": 82849333,
+      "user_s": 0.07538299999999953,
+      "system_s": 0.007035999999999987,
+      "deadline_expired": false,
+      "log": "reject-flip-20-914807.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/growth-blocking-wait/bad-public-20.json"
+      ],
+      "exit": 1,
+      "wall_ns": 19422060,
+      "user_s": 0.014032000000000266,
+      "system_s": 0.005011000000000043,
+      "deadline_expired": false,
+      "log": "reject-output-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 1,
+      "wall_ns": 2103150,
+      "user_s": 0.0,
+      "system_s": 0.0017099999999999893,
+      "deadline_expired": false,
+      "log": "reject-cross-key-20.log"
+    }
+  ],
+  "samples": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 75734942,
+      "user_s": 0.06957799999999992,
+      "system_s": 0.004970000000000002,
+      "deadline_expired": false,
+      "log": "verify-1-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 73937401,
+      "user_s": 0.061014000000000124,
+      "system_s": 0.008002000000000009,
+      "deadline_expired": false,
+      "log": "verify-1-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 74188282,
+      "user_s": 0.0606040000000001,
+      "system_s": 0.008797,
+      "deadline_expired": false,
+      "log": "verify-2-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83058206,
+      "user_s": 0.07655199999999995,
+      "system_s": 0.005964999999999998,
+      "deadline_expired": false,
+      "log": "verify-2-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 84590744,
+      "user_s": 0.073909,
+      "system_s": 0.008868999999999988,
+      "deadline_expired": false,
+      "log": "verify-3-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 69614985,
+      "user_s": 0.05872799999999989,
+      "system_s": 0.009954000000000018,
+      "deadline_expired": false,
+      "log": "verify-3-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 70217241,
+      "user_s": 0.06056700000000026,
+      "system_s": 0.009084999999999982,
+      "deadline_expired": false,
+      "log": "verify-4-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83378000,
+      "user_s": 0.07446099999999989,
+      "system_s": 0.007943000000000006,
+      "deadline_expired": false,
+      "log": "verify-4-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83181337,
+      "user_s": 0.07352999999999987,
+      "system_s": 0.008943000000000006,
+      "deadline_expired": false,
+      "log": "verify-5-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 70320012,
+      "user_s": 0.057453999999999894,
+      "system_s": 0.011087000000000014,
+      "deadline_expired": false,
+      "log": "verify-5-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 70483217,
+      "user_s": 0.058715000000000295,
+      "system_s": 0.009951999999999961,
+      "deadline_expired": false,
+      "log": "verify-6-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52346647,
+      "user_s": 0.04666999999999977,
+      "system_s": 0.004964999999999997,
+      "deadline_expired": false,
+      "log": "verify-6-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52139877,
+      "user_s": 0.04577800000000032,
+      "system_s": 0.005971000000000004,
+      "deadline_expired": false,
+      "log": "verify-7-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 45102021,
+      "user_s": 0.037830999999999726,
+      "system_s": 0.006969000000000003,
+      "deadline_expired": false,
+      "log": "verify-7-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 44284983,
+      "user_s": 0.0379170000000002,
+      "system_s": 0.005985999999999991,
+      "deadline_expired": false,
+      "log": "verify-8-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52243251,
+      "user_s": 0.04388999999999976,
+      "system_s": 0.007981000000000016,
+      "deadline_expired": false,
+      "log": "verify-8-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 61508834,
+      "user_s": 0.053062000000000165,
+      "system_s": 0.008008999999999988,
+      "deadline_expired": false,
+      "log": "verify-9-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 49693418,
+      "user_s": 0.04284599999999994,
+      "system_s": 0.005101000000000022,
+      "deadline_expired": false,
+      "log": "verify-9-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 45114748,
+      "user_s": 0.038031999999999844,
+      "system_s": 0.005850999999999995,
+      "deadline_expired": false,
+      "log": "verify-10-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52172551,
+      "user_s": 0.04783099999999996,
+      "system_s": 0.0039859999999999896,
+      "deadline_expired": false,
+      "log": "verify-10-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 60040718,
+      "user_s": 0.05559400000000014,
+      "system_s": 0.004043000000000019,
+      "deadline_expired": false,
+      "log": "verify-11-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 44546996,
+      "user_s": 0.03905599999999998,
+      "system_s": 0.005006999999999984,
+      "deadline_expired": false,
+      "log": "verify-11-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 44506653,
+      "user_s": 0.03827500000000006,
+      "system_s": 0.005889000000000033,
+      "deadline_expired": false,
+      "log": "verify-12-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 54090051,
+      "user_s": 0.04773700000000014,
+      "system_s": 0.005967,
+      "deadline_expired": false,
+      "log": "verify-12-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 52509495,
+      "user_s": 0.047168999999999794,
+      "system_s": 0.005017999999999967,
+      "deadline_expired": false,
+      "log": "verify-13-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 50028510,
+      "user_s": 0.042534000000000294,
+      "system_s": 0.007089000000000012,
+      "deadline_expired": false,
+      "log": "verify-13-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 69485785,
+      "user_s": 0.05885399999999974,
+      "system_s": 0.008828000000000003,
+      "deadline_expired": false,
+      "log": "verify-14-12.log",
+      "power": 12
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83115938,
+      "user_s": 0.07256799999999997,
+      "system_s": 0.009940999999999978,
+      "deadline_expired": false,
+      "log": "verify-14-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 83069616,
+      "user_s": 0.07344300000000015,
+      "system_s": 0.009054000000000006,
+      "deadline_expired": false,
+      "log": "verify-15-20.log",
+      "power": 20
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 68540805,
+      "user_s": 0.06000300000000003,
+      "system_s": 0.00800099999999998,
+      "deadline_expired": false,
+      "log": "verify-15-12.log",
+      "power": 12
+    }
+  ],
+  "environment": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "source_commit": "afc734b51921c16ff4598aa751f4f7e58a50aea4",
+  "tracked_diff_sha256": "22a0e37158cd1d1fa0c57e2388bc358952219931456ae71866f322e6bd24ef49",
+  "manifest": {
+    "security_bits": 0,
+    "security_bits_target": 120,
+    "parameters": {
+      "queries": 149,
+      "rate": 0.125
+    },
+    "security_bits_note": "20261031f audit disclosure: target120 unchanged; no nontrivial complete end-to-end bound currently established. S149/rate1/8 yield123.681174785 bits per PCS level and120.359246690 after a ten-level proximity union, conditional on valid protocol bindings. Independent source audits found late cm_G, missing Spartan/compact message absorption and active F128 reductions despite prior blanket F256 ledger. Required repairs and all known gaps are in gaps.json and docs/SOUNDNESS-CURRENT.md. The existing VK120 field is a legacy parser/format constant, not certification. This temporary0 declaration does not change the target or actual parameters.",
+    "build": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "preprocess": [
+      "target/release/magnetar-preprocess"
+    ],
+    "prover": [
+      "target/release/magnetar-prove"
+    ],
+    "verifier": [
+      "target/release/magnetar-verify"
+    ],
+    "guests": {
+      "fibonacci": "guests/fibonacci.elf",
+      "hot-cell-increment": "guests/hot-cell-increment.elf",
+      "stream-copy": "guests/stream-copy.elf",
+      "pointer-chase": "guests/pointer-chase.elf",
+      "binary-search": "guests/binary-search.elf",
+      "radix-sort-u64": "guests/radix-sort-u64.elf",
+      "lz4-decode": "guests/lz4-decode.elf",
+      "varint-decode": "guests/varint-decode.elf",
+      "sha256": "guests/sha256.elf",
+      "keccak-f1600": "guests/keccak-f1600.elf",
+      "sha256-merkle-path": "guests/sha256-merkle-path.elf",
+      "erc20-transfer": "guests/erc20-transfer.elf",
+      "erc20-transfer-from": "guests/erc20-transfer-from.elf",
+      "erc20-mixed-block": "guests/erc20-mixed-block.elf",
+      "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
+    }
+  },
+  "manifest_sha256": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+  "case_file_sha256": "36c2606324d852545f2eecf581b0788902ca7a618e0b3b5ad56e502ebde45fa4",
+  "binary_hashes": {
+    "magnetar-prove": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e",
+    "magnetar-preprocess": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670",
+    "magnetar-verify": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b"
+  },
+  "instrument_source_sha256": "7f1ea971bd4a5bb276a61aa204abd97694774b0e772beac12e2eec17d5bcc88b",
+  "median_cold_wall_ns": {
+    "12": 68540805,
+    "20": 61508834
+  },
+  "verifier_ratio": 0.8974046044542372,
+  "proof_size_ratio": 1.2528369471072682,
+  "hardware_after": {
+    "uname": [
+      "Linux",
+      "8a16bbd2c835",
+      "6.8.0-146-generic",
+      "#146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026",
+      "x86_64"
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "files": {
+      "/proc/cpuinfo": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.002\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.004\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.997\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.023\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 4\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.996\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 5\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.012\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 6\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.026\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 12\ninitial apicid\t: 12\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 7\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.985\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 14\ninitial apicid\t: 14\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 8\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.014\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 9\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.020\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 10\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.007\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 11\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.031\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 12\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.979\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 13\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3599.986\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 14\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.011\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 13\ninitial apicid\t: 13\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 15\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3600.006\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 15\ninitial apicid\t: 15\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\n",
+      "/proc/self/cgroup": "0::/\n",
+      "/sys/fs/cgroup/cpu.max": "800000 100000\n",
+      "/sys/fs/cgroup/memory.max": "17179869184\n",
+      "/sys/fs/cgroup/cpuset.cpus.effective": "0-15\n",
+      "/sys/fs/cgroup/cpu.stat": "usage_usec 4172227886\nuser_usec 4037254412\nsystem_usec 134973474\ncore_sched.force_idle_usec 0\nnr_periods 19275\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+      "/proc/pressure/cpu": "some avg10=3.27 avg60=4.17 avg300=21.54 total=4672397255\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "development growth PASS; required security/semantic claims still open",
+  "cold_process_median_ms": {
+    "12": 68.540805,
+    "20": 61.508834
+  },
+  "ratio_of_medians": 0.8974046044542372,
+  "median_paired_ratio": 1.1828970819857085,
+  "max_large_over_min_small": 1.910145116235,
+  "proof_size_ratio": 1.2528369471072682,
+  "honest_native_verifications": 33,
+  "clean_rejection_controls": 10,
+  "timer_repair": "First timeout-polling timing packet is retained but invalidated for precise wall claims; blocking waitpid/watchdog calibration replaces it.",
+  "scope": "Protocol source948144a unchanged; timing values are diagnostics under uncontrolled CPU frequency/cache/contention, not gain or120-bit certification."
+}

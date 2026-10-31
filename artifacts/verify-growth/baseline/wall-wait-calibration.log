@@ -1,0 +1,29 @@
+{
+  "timeout_poll_ms": [
+    65.833724,
+    63.805752,
+    63.84797,
+    63.76912,
+    65.662861,
+    63.836339,
+    63.777173
+  ],
+  "blocking_watchdog_ms": [
+    41.64699,
+    41.60965,
+    41.4632,
+    41.498226,
+    42.095113,
+    41.57755,
+    41.470828
+  ],
+  "medians_ms": {
+    "timeout_poll_ms": 63.836339,
+    "blocking_watchdog_ms": 41.57755
+  },
+  "watchdog_long_child_terminated": true,
+  "python_wait_source_sha256": "773f67be387e442975136954e06b0113780c904d6075cb6957d5cfa7d3ad5fbd",
+  "growth_driver_sha256": "fb341861afb8fed9da9987d8384591af7b6812fddd6647a3cd640f2bbf27f125",
+  "scope": "duration measurement calibration, not a protocol security claim"
+}
+WALL_WAIT_CALIBRATION_PASS
