@@ -6,8 +6,10 @@
 //! the preprocess keys.
 //!
 //! The complete canonical key, PCS parameters/geometry, input/output and
-//! proof header are bound with cm_G before the first reduction challenge. The memory arguments bind: register-file and RAM values
-//! to the committed segments (priors), RAM reads to writes/RAM0 (the Î
+//! proof header are bound with cm_G before the first reduction challenge.
+//! Virtual register/RAM values, addresses, shift outputs and state are never
+//! committed. Their original F256 evaluations reduce to committed address
+//! chunks, increments and direct CPU sources, including RAM0 (the Î
 //! claims, opened against cm_RAM0 — this kills the audit scheme's
 //! disclosed regime-3 load-forgery class), the halted/retired telescope
 //! exactly, shift outputs to routed Rs1v sources + the fetch lanes, and
@@ -44,9 +46,8 @@ use mhash::dom;
 use mhash::transcript::Transcript;
 use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-virtual-state-v5";
-const COMMIT_POLICY: crate::pcs::WitnessCommitments =
-    crate::pcs::WitnessCommitments::VirtualBytecodeShiftState;
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-virtual-all-v6";
+const COMMIT_POLICY: crate::pcs::WitnessCommitments = crate::pcs::WitnessCommitments::VirtualAll;
 
 /// Keep each VS input point/value: only rotate [cycle,column] into the
 /// component's native [column,cycle] order. No new point is sampled.
@@ -189,6 +190,107 @@ fn split_stage_state(
         }
     }
     *claims = direct;
+}
+
+fn memory_target(code: u32) -> usize {
+    use marith::layout::SegId;
+    if [SegId::Rs1v, SegId::Rs2v, SegId::Rdv]
+        .iter()
+        .any(|s| s.code() == code)
+    {
+        1
+    } else if crate::virtual_memory::owns(code) {
+        2
+    } else if crate::virtual_ram_address::owns(code) {
+        3
+    } else {
+        0
+    }
+}
+
+fn split_vs_memory(
+    claims: Vec<mpoly::VirtualClaim>,
+    log_t: u32,
+) -> Result<
+    (
+        Vec<mpoly::VirtualClaim>,
+        Vec<crate::virtual_bytecode::Claim>,
+        Vec<crate::virtual_bytecode::Claim>,
+        Vec<crate::virtual_bytecode::Claim>,
+    ),
+    String,
+> {
+    let (mut direct, mut regs, mut ram, mut address) = (vec![], vec![], vec![], vec![]);
+    for c in claims {
+        let code = match c.poly {
+            mpoly::PolyId::Segment(c) => c,
+            _ => return Err("non-segment VS claim".into()),
+        };
+        let target = memory_target(code);
+        if target == 0 {
+            direct.push(c);
+            continue;
+        }
+        let n = log_t as usize;
+        if c.point.len() < n {
+            return Err("short VS memory point".into());
+        }
+        let mut p = c.point[n..].to_vec();
+        p.extend_from_slice(&c.point[..n]);
+        let value = (code, p, c.value);
+        match target {
+            1 => regs.push(value),
+            2 => ram.push(value),
+            _ => address.push(value),
+        }
+    }
+    Ok((direct, regs, ram, address))
+}
+
+fn split_stage_memory(
+    claims: &mut Vec<crate::virtual_bytecode::Claim>,
+    regs: &mut Vec<crate::virtual_bytecode::Claim>,
+    ram: &mut Vec<crate::virtual_bytecode::Claim>,
+    address: &mut Vec<crate::virtual_bytecode::Claim>,
+) {
+    let mut direct = vec![];
+    for c in std::mem::take(claims) {
+        match memory_target(c.0) {
+            1 => regs.push(c),
+            2 => ram.push(c),
+            3 => address.push(c),
+            _ => direct.push(c),
+        }
+    }
+    *claims = direct;
+}
+
+fn memory_section(
+    legacy: &TwistStageProof,
+    values: &crate::virtual_memory::Proof,
+    address: Option<&crate::virtual_ram_address::Proof>,
+) -> Vec<u8> {
+    let mut b = vec![];
+    crate::wire::put_bytes(&mut b, &memwire::twist_stage_to_bytes(legacy));
+    crate::wire::put_bytes(&mut b, &crate::virtual_memory::to_bytes(values));
+    crate::wire::put_bytes(
+        &mut b,
+        &address
+            .map(crate::virtual_ram_address::to_bytes)
+            .unwrap_or_default(),
+    );
+    b
+}
+
+fn split_memory_section(bytes: &[u8]) -> Result<(TwistStageProof, &[u8], &[u8]), String> {
+    let mut r = SectionReader::new(bytes);
+    let legacy = memwire::twist_stage_from_bytes(r.byte_blob().map_err(|e| e.to_string())?)?;
+    let values = r.byte_blob().map_err(|e| e.to_string())?;
+    let address = r.byte_blob().map_err(|e| e.to_string())?;
+    if !r.done() {
+        return Err("trailing virtual memory section bytes".into());
+    }
+    Ok((legacy, values, address))
 }
 
 fn state_geometry(
@@ -1188,6 +1290,8 @@ pub fn prove_c3_with_records(
     let (vs_claims, mut bytecode_inputs) = split_vs_bytecode(vs_claims, sys.log_t)?;
     let (vs_claims, mut shift_inputs) = split_vs_shift(vs_claims, sys.log_t)?;
     let (vs_claims, mut state_inputs) = split_vs_state(vs_claims, sys.log_t)?;
+    let (vs_claims, mut virtual_regs_inputs, mut virtual_ram_inputs, mut virtual_address_inputs) =
+        split_vs_memory(vs_claims, sys.log_t)?;
     // ---- STAGE 2: TwistRegs ----
     let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
     regs.aux.clear();
@@ -1199,7 +1303,7 @@ pub fn prove_c3_with_records(
     tmark("twist_ram");
     rmark("twist_ram");
     // w_mem's witness tables are folded; free before the tape/pcs stages
-    drop(w_mem);
+    // Keep the deterministic sparse address/increment traces for original-point consumers below.
     // ---- STAGE 4: TwistTape ----
     let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;
     drop(tape_bits);
@@ -1387,6 +1491,42 @@ pub fn prove_c3_with_records(
             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
     );
     stage_claims.extend(shout_claims.clone());
+    split_stage_memory(
+        &mut stage_claims,
+        &mut virtual_regs_inputs,
+        &mut virtual_ram_inputs,
+        &mut virtual_address_inputs,
+    );
+    let (virtual_regs_proof, virtual_regs_claims, _) = crate::virtual_memory::prove(
+        crate::virtual_memory::Geometry::registers(log_t),
+        &virtual_regs_inputs,
+        &w_mem.regs,
+        &[],
+        &mut ts,
+    )?;
+    let (virtual_ram_proof, virtual_ram_claims, virtual_ram0_claims) =
+        crate::virtual_memory::prove(
+            crate::virtual_memory::Geometry::ram(log_t, log_words),
+            &virtual_ram_inputs,
+            &w_mem.ram,
+            &words,
+            &mut ts,
+        )?;
+    let (virtual_address_proof, virtual_address_claims) = crate::virtual_ram_address::prove(
+        crate::virtual_ram_address::Geometry {
+            log_t,
+            a_rom: sys.a_rom,
+        },
+        &virtual_address_inputs,
+        &w_mem.ram.write_addrs,
+        &storen,
+        &low3,
+        &mut ts,
+    )?;
+    drop(w_mem);
+    stage_claims.extend(virtual_regs_claims);
+    stage_claims.extend(virtual_ram_claims);
+    stage_claims.extend(virtual_address_claims);
     split_stage_state(&mut stage_claims, &mut state_inputs);
     let state_g = state_geometry(&layout, sys.log_t, vk.entry_micro_pc)?;
     let inc_state_words = committed_state_words(
@@ -1447,7 +1587,7 @@ pub fn prove_c3_with_records(
     tmark("rom_open");
     let ram0_bits = crate::preprocess::ram0_bit_table(&words);
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
-    let iota_f: Vec<(Vec<F256>, F256)> = asm
+    let mut iota_f: Vec<(Vec<F256>, F256)> = asm
         .iota
         .iter()
         .map(|(p, v)| {
@@ -1457,6 +1597,7 @@ pub fn prove_c3_with_records(
             )
         })
         .collect();
+    iota_f.extend(virtual_ram0_claims);
     let (ram0_open, _cm0) =
         crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
     tmark("ram0_open");
@@ -1483,8 +1624,8 @@ pub fn prove_c3_with_records(
         retired: retired as u32,
         log_l2,
         vs_section: vs_proof_to_bytes(&vs_proof),
-        regs_section: memwire::twist_stage_to_bytes(&regs.proof),
-        ram_section: memwire::twist_stage_to_bytes(&ram.proof),
+        regs_section: memory_section(&regs.proof, &virtual_regs_proof, None),
+        ram_section: memory_section(&ram.proof, &virtual_ram_proof, Some(&virtual_address_proof)),
         tape_section: tape_stage_to_bytes(&tape_proof),
         scan_section: memwire::twist_stage_to_bytes(&scan.proof),
         state_section: state_consumer_section(
@@ -1689,10 +1830,16 @@ fn verify_c3_inner(
     let (claims, mut bytecode_inputs) = split_vs_bytecode(claims, log_t)?;
     let (claims, mut shift_inputs) = split_vs_shift(claims, log_t)?;
     let (claims, mut state_inputs) = split_vs_state(claims, log_t)?;
+    let (claims, mut virtual_regs_inputs, mut virtual_ram_inputs, mut virtual_address_inputs) =
+        split_vs_memory(claims, log_t)?;
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let lt = log_t as usize;
     // TwistRegs.
-    let regs_proof = memwire::twist_stage_from_bytes(&p.regs_section)?;
+    let (regs_proof, virtual_regs_bytes, unexpected_address_bytes) =
+        split_memory_section(&p.regs_section)?;
+    if !unexpected_address_bytes.is_empty() {
+        return Err("register section has RAM address proof".into());
+    }
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,
         d: memwire::REGS_D,
@@ -1712,7 +1859,8 @@ fn verify_c3_inner(
         .map_err(|e| format!("TwistRegs: {e}"))?;
     tmark("v_twist_regs");
     // TwistRam.
-    let ram_proof = memwire::twist_stage_from_bytes(&p.ram_section)?;
+    let (ram_proof, virtual_ram_bytes, virtual_address_bytes) =
+        split_memory_section(&p.ram_section)?;
     let log_words = vk.log_words_ram as usize;
     let ram_params = TwistStageParams {
         a: memwire::RAM_A,
@@ -1882,6 +2030,48 @@ fn verify_c3_inner(
             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
     );
     stage_claims.extend(shout_claims);
+    split_stage_memory(
+        &mut stage_claims,
+        &mut virtual_regs_inputs,
+        &mut virtual_ram_inputs,
+        &mut virtual_address_inputs,
+    );
+    let virtual_regs_g = crate::virtual_memory::Geometry::registers(lt);
+    let virtual_regs_proof = crate::virtual_memory::from_bytes(
+        virtual_regs_bytes,
+        virtual_regs_g,
+        &virtual_regs_inputs,
+    )?;
+    let (virtual_regs_claims, _) = crate::virtual_memory::verify(
+        virtual_regs_g,
+        &virtual_regs_inputs,
+        &virtual_regs_proof,
+        &mut ts,
+    )?;
+    let virtual_ram_g = crate::virtual_memory::Geometry::ram(lt, log_words);
+    let virtual_ram_proof =
+        crate::virtual_memory::from_bytes(virtual_ram_bytes, virtual_ram_g, &virtual_ram_inputs)?;
+    let (virtual_ram_claims, virtual_ram0_claims) = crate::virtual_memory::verify(
+        virtual_ram_g,
+        &virtual_ram_inputs,
+        &virtual_ram_proof,
+        &mut ts,
+    )?;
+    let virtual_address_g = crate::virtual_ram_address::Geometry { log_t: lt, a_rom };
+    let virtual_address_proof = crate::virtual_ram_address::from_bytes(
+        virtual_address_bytes,
+        virtual_address_g,
+        &virtual_address_inputs,
+    )?;
+    let virtual_address_claims = crate::virtual_ram_address::verify(
+        virtual_address_g,
+        &virtual_address_inputs,
+        &virtual_address_proof,
+        &mut ts,
+    )?;
+    stage_claims.extend(virtual_regs_claims);
+    stage_claims.extend(virtual_ram_claims);
+    stage_claims.extend(virtual_address_claims);
     split_stage_state(&mut stage_claims, &mut state_inputs);
     let state_g = state_geometry(&layout, log_t, vk.entry_micro_pc)?;
     let virtual_state_proof =
@@ -1983,7 +2173,7 @@ fn verify_c3_inner(
     // RAM0 opening against vk.cm_ram0 (the Î claims).
     let ram0_bits_log = (log_words as u32) + 6;
     let ram0_params_log = ram0_bits_log - 7;
-    let iota_f: Vec<(Vec<F256>, F256)> = asm
+    let mut iota_f: Vec<(Vec<F256>, F256)> = asm
         .iota
         .iter()
         .map(|(pt, v)| {
@@ -1993,6 +2183,7 @@ fn verify_c3_inner(
             )
         })
         .collect();
+    iota_f.extend(virtual_ram0_claims);
     let ram0_open =
         bit_table_opening_from_bytes(ram0_open_bytes, ram0_params_log, ram0_bits_log as usize)?;
     crate::pcs::verify_bit_table_claims(
@@ -2690,6 +2881,104 @@ mod tests {
         absent.state_section.truncate(start);
         assert!(verify_c3(&vk, &input, &p.output, &c3_to_bytes(&absent)).is_err());
         println!("VIRTUAL_STATE native honest proof accepted with StateIn/StateOut absent from G; modified consumer proofs rejected");
+    }
+
+    #[test]
+    fn virtual_memory_native_proof_and_modified_proof_rejection() {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/committed/hot-cell-increment.elf"),
+        )
+        .unwrap();
+        let prog = mvm::elf::load(&bytes).unwrap();
+        let input = [0x35u8; 32];
+        let p = prove_c3(&prog, &input, 8192).unwrap();
+        let vk = vk_of(&prog);
+        let good = c3_to_bytes(&p);
+        verify_c3(&vk, &input, &p.output, &good).unwrap();
+        let seed_word = u64::from_le_bytes(input[..8].try_into().unwrap());
+        let expected = seed_word.wrapping_add(16 + (seed_word & 31));
+        assert_eq!(p.output, expected.to_le_bytes());
+        let (_, codes, _) = crate::pcs::mosaic_layout_for_policy(
+            vk.log_rows_rom,
+            p.log2_t,
+            &stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom),
+            COMMIT_POLICY,
+        )
+        .unwrap();
+        for id in [
+            marith::layout::SegId::Pc,
+            marith::layout::SegId::Fetch,
+            marith::layout::SegId::Rs1v,
+            marith::layout::SegId::Rs2v,
+            marith::layout::SegId::Rdv,
+            marith::layout::SegId::RamR,
+            marith::layout::SegId::RamWa,
+            marith::layout::SegId::RamWv,
+            marith::layout::SegId::ShiftOut,
+            marith::layout::SegId::StateIn,
+            marith::layout::SegId::StateOut,
+        ] {
+            assert!(!codes.contains(&id.code()));
+        }
+        for ram in [false, true] {
+            let bytes = if ram { &p.ram_section } else { &p.regs_section };
+            let old = u32::from_le_bytes(bytes[..4].try_into().unwrap()) as usize;
+            let start = 8 + old;
+            let (a, d) = if ram {
+                (memwire::RAM_A, memwire::RAM_D)
+            } else {
+                (memwire::REGS_A, memwire::REGS_D)
+            };
+            let components = start + 4 + (a * 3 + p.log2_t as usize * (d + 3)) * 32;
+            let history = components + d * 32;
+            let hist_rounds = history + 3 * 32;
+            let inc = hist_rounds + p.log2_t as usize * (d + 3) * 32 + d * 32;
+            for (name, offset) in [
+                ("select round", start + 4 + 16),
+                ("select chunk", components + 16),
+                ("history terminal", history + 16),
+                ("initial message", history + 64 + 16),
+                ("history round", hist_rounds + 16),
+                ("increment terminal", inc + 16),
+            ] {
+                let mut bad = c3_from_bytes(&good).unwrap();
+                let target = if ram {
+                    &mut bad.ram_section
+                } else {
+                    &mut bad.regs_section
+                };
+                target[offset] ^= 1;
+                let err = verify_c3(&vk, &input, &p.output, &c3_to_bytes(&bad)).unwrap_err();
+                println!(
+                    "VIRTUAL_MEMORY native rejected {} {name}: {err}",
+                    if ram { "RAM" } else { "register" }
+                );
+            }
+        }
+        let old = u32::from_le_bytes(p.ram_section[..4].try_into().unwrap()) as usize;
+        let values =
+            u32::from_le_bytes(p.ram_section[4 + old..8 + old].try_into().unwrap()) as usize;
+        let start = 12 + old + values;
+        let terminal =
+            start + 4 + ((memwire::RAM_A / memwire::RAM_D) * 3 + p.log2_t as usize * 4) * 32;
+        for (name, offset) in [
+            ("address round", start + 4 + 16),
+            ("address chunk", terminal + 16),
+            ("store flag", terminal + memwire::RAM_D * 32 + 16),
+            ("low bit", terminal + (memwire::RAM_D + 1) * 32 + 16),
+        ] {
+            let mut bad = c3_from_bytes(&good).unwrap();
+            bad.ram_section[offset] ^= 1;
+            let err = verify_c3(&vk, &input, &p.output, &c3_to_bytes(&bad)).unwrap_err();
+            println!("VIRTUAL_RAM_ADDRESS native rejected {name}: {err}");
+        }
+        let mut absent = c3_from_bytes(&good).unwrap();
+        let legacy =
+            memwire::twist_stage_to_bytes(&split_memory_section(&p.ram_section).unwrap().0);
+        absent.ram_section = legacy;
+        assert!(verify_c3(&vk, &input, &p.output, &c3_to_bytes(&absent)).is_err());
+        println!("VIRTUAL_ALL native register/RAM write-read workload accepted with all11 virtual segments absent from G; modified consumer proofs rejected");
     }
 
     #[test]
