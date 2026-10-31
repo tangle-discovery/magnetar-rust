@@ -44,9 +44,9 @@ use mhash::dom;
 use mhash::transcript::Transcript;
 use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-virtual-shift-v4";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-virtual-state-v5";
 const COMMIT_POLICY: crate::pcs::WitnessCommitments =
-    crate::pcs::WitnessCommitments::VirtualBytecodeAndShift;
+    crate::pcs::WitnessCommitments::VirtualBytecodeShiftState;
 
 /// Keep each VS input point/value: only rotate [cycle,column] into the
 /// component's native [column,cycle] order. No new point is sampled.
@@ -142,6 +142,91 @@ fn split_stage_shift(
         }
     }
     *claims = direct;
+}
+
+fn split_vs_state(
+    claims: Vec<mpoly::VirtualClaim>,
+    log_t: u32,
+) -> Result<
+    (
+        Vec<mpoly::VirtualClaim>,
+        Vec<crate::virtual_bytecode::Claim>,
+    ),
+    String,
+> {
+    let mut direct = Vec::new();
+    let mut pending = Vec::new();
+    for c in claims {
+        let code = match c.poly {
+            mpoly::PolyId::Segment(c) => c,
+            _ => return Err("non-segment VS claim".into()),
+        };
+        if crate::virtual_state::owns(code) {
+            let n = log_t as usize;
+            if c.point.len() < n {
+                return Err("bad VS state point".into());
+            }
+            let mut p = c.point[n..].to_vec();
+            p.extend_from_slice(&c.point[..n]);
+            pending.push((code, p, c.value));
+        } else {
+            direct.push(c);
+        }
+    }
+    Ok((direct, pending))
+}
+
+fn split_stage_state(
+    claims: &mut Vec<crate::virtual_bytecode::Claim>,
+    pending: &mut Vec<crate::virtual_bytecode::Claim>,
+) {
+    let mut direct = Vec::new();
+    for c in std::mem::take(claims) {
+        if crate::virtual_state::owns(c.0) {
+            pending.push(c);
+        } else {
+            direct.push(c);
+        }
+    }
+    *claims = direct;
+}
+
+fn state_geometry(
+    layout: &marith::layout::Layout,
+    log_t: u32,
+    initial: u32,
+) -> Result<crate::virtual_state::Geometry, String> {
+    let width = layout.a_rom + 33;
+    let alloc = layout.alloc_width(marith::layout::SegId::StateIn);
+    if alloc != layout.alloc_width(marith::layout::SegId::StateOut)
+        || alloc != layout.alloc_width(marith::layout::SegId::IncState)
+    {
+        return Err("virtual state allocation mismatch".into());
+    }
+    Ok(crate::virtual_state::Geometry {
+        log_t: log_t as usize,
+        width: width as usize,
+        column_vars: alloc.trailing_zeros() as usize,
+        initial: initial as u128,
+    })
+}
+
+fn state_consumer_section(legacy: &[u8], consumer: &crate::virtual_state::Proof) -> Vec<u8> {
+    let mut b = Vec::new();
+    put_u32(&mut b, legacy.len() as u32);
+    b.extend_from_slice(legacy);
+    b.extend_from_slice(&crate::virtual_state::to_bytes(consumer));
+    b
+}
+
+fn split_state_consumer_section(bytes: &[u8]) -> Result<(&[u8], &[u8]), String> {
+    let mut r = SectionReader::new(bytes);
+    let n = r.u32().map_err(|e| e.to_string())? as usize;
+    let legacy = r.take(n).map_err(|e| e.to_string())?;
+    Ok((
+        legacy,
+        bytes.get(4 + n..).ok_or("virtual state section length")?,
+    ))
 }
 
 fn shift_geometry(
@@ -1102,6 +1187,7 @@ pub fn prove_c3_with_records(
     }
     let (vs_claims, mut bytecode_inputs) = split_vs_bytecode(vs_claims, sys.log_t)?;
     let (vs_claims, mut shift_inputs) = split_vs_shift(vs_claims, sys.log_t)?;
+    let (vs_claims, mut state_inputs) = split_vs_state(vs_claims, sys.log_t)?;
     // ---- STAGE 2: TwistRegs ----
     let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
     regs.aux.clear();
@@ -1301,6 +1387,17 @@ pub fn prove_c3_with_records(
             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
     );
     stage_claims.extend(shout_claims.clone());
+    split_stage_state(&mut stage_claims, &mut state_inputs);
+    let state_g = state_geometry(&layout, sys.log_t, vk.entry_micro_pc)?;
+    let inc_state_words = committed_state_words(
+        &sys.w_rows,
+        &layout,
+        marith::layout::SegId::IncState,
+        1u32 << state_g.column_vars,
+    )?;
+    let (virtual_state_proof, virtual_state_claims) =
+        crate::virtual_state::prove(state_g, &state_inputs, &inc_state_words, &mut ts)?;
+    stage_claims.extend(virtual_state_claims);
     split_stage_shift(&mut stage_claims, &mut shift_inputs);
     let (virtual_shift_proof, virtual_shift_claims) = crate::virtual_shift::prove(
         shift_geometry(&layout, sys.log_t)?,
@@ -1390,7 +1487,10 @@ pub fn prove_c3_with_records(
         ram_section: memwire::twist_stage_to_bytes(&ram.proof),
         tape_section: tape_stage_to_bytes(&tape_proof),
         scan_section: memwire::twist_stage_to_bytes(&scan.proof),
-        state_section: state_section_to_bytes(&state.proof, &continuity),
+        state_section: state_consumer_section(
+            &state_section_to_bytes(&state.proof, &continuity),
+            &virtual_state_proof,
+        ),
         shift_section: shift_section(&shift.proof, &virtual_shift_proof),
         store_section: store_stage_to_bytes(&store.proof),
         shout_section: bytecode_section(&shout_proof, &bytecode_proof),
@@ -1588,6 +1688,7 @@ fn verify_c3_inner(
     }
     let (claims, mut bytecode_inputs) = split_vs_bytecode(claims, log_t)?;
     let (claims, mut shift_inputs) = split_vs_shift(claims, log_t)?;
+    let (claims, mut state_inputs) = split_vs_state(claims, log_t)?;
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let lt = log_t as usize;
     // TwistRegs.
@@ -1673,7 +1774,8 @@ fn verify_c3_inner(
     tmark("v_scan");
 
     // TwistState.
-    let (state_proof, continuity) = state_section_from_bytes(&p.state_section, log_t)?;
+    let (legacy_state, virtual_state_bytes) = split_state_consumer_section(&p.state_section)?;
+    let (state_proof, continuity) = state_section_from_bytes(legacy_state, log_t)?;
     let (state_rho, state_cols) = state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
         .map_err(|e| format!("TwistState: {e}"))?;
     let state_width = a_rom + 33;
@@ -1780,6 +1882,13 @@ fn verify_c3_inner(
             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
     );
     stage_claims.extend(shout_claims);
+    split_stage_state(&mut stage_claims, &mut state_inputs);
+    let state_g = state_geometry(&layout, log_t, vk.entry_micro_pc)?;
+    let virtual_state_proof =
+        crate::virtual_state::from_bytes(virtual_state_bytes, state_g, &state_inputs)?;
+    let virtual_state_claims =
+        crate::virtual_state::verify(state_g, &state_inputs, &virtual_state_proof, &mut ts)?;
+    stage_claims.extend(virtual_state_claims);
     split_stage_shift(&mut stage_claims, &mut shift_inputs);
     let shift_g = shift_geometry(&layout, log_t)?;
     let virtual_shift_proof =
@@ -2546,6 +2655,41 @@ mod tests {
         missing.shift_section.truncate(start);
         assert!(verify_c3(&vk, &input, &p.output, &c3_to_bytes(&missing)).is_err());
         println!("VIRTUAL_SHIFT native shift proof accepted with ShiftOut/Pc/Fetch absent from G; modified consumer proofs rejected");
+    }
+
+    #[test]
+    fn virtual_state_native_proof_and_modified_proof_rejection() {
+        let prog = load_fib();
+        let input = [7u8; 32];
+        let p = prove_c3(&prog, &input, 8192).unwrap();
+        let vk = vk_of(&prog);
+        let good = c3_to_bytes(&p);
+        verify_c3(&vk, &input, &p.output, &good).unwrap();
+        let (_, codes, _) = crate::pcs::mosaic_layout_for_policy(
+            vk.log_rows_rom,
+            p.log2_t,
+            &stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom),
+            COMMIT_POLICY,
+        )
+        .unwrap();
+        assert!(codes.iter().all(|&c| !crate::virtual_state::owns(c)));
+        let old = u32::from_le_bytes(p.state_section[..4].try_into().unwrap()) as usize;
+        let start = 4 + old;
+        let nr = u32::from_le_bytes(p.state_section[start..start + 4].try_into().unwrap()) as usize;
+        let terminal = start + 4 + nr * 3 * 32 + 4;
+        for (name, offset) in [
+            ("round high limb", start + 4 + 16),
+            ("increment terminal high limb", terminal + 16),
+        ] {
+            let mut bad = c3_from_bytes(&good).unwrap();
+            bad.state_section[offset] ^= 1;
+            let err = verify_c3(&vk, &input, &p.output, &c3_to_bytes(&bad)).unwrap_err();
+            println!("VIRTUAL_STATE native rejected {name}: {err}");
+        }
+        let mut absent = c3_from_bytes(&good).unwrap();
+        absent.state_section.truncate(start);
+        assert!(verify_c3(&vk, &input, &p.output, &c3_to_bytes(&absent)).is_err());
+        println!("VIRTUAL_STATE native honest proof accepted with StateIn/StateOut absent from G; modified consumer proofs rejected");
     }
 
     #[test]
