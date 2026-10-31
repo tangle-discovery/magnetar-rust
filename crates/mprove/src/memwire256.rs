@@ -2235,7 +2235,7 @@ pub(crate) fn get_sc(mut sr: &mut SectionReader) -> Result<BoundSc, String> {
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
         let m = read_count(&mut sr)?;
-        if m == 0 || m > 8 {
+        if m == 0 || m > 9 {
             return Err("sumcheck coefficient count".into());
         }
         let fs = sr.fields256(m).map_err(|e| e.to_string())?;
