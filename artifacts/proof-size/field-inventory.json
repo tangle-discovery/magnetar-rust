@@ -1,0 +1,219 @@
+{
+  "source_head": "7b64b84aee5b1d344967dfa020c95b05a0896461",
+  "scope": "lexical source inventory, includes reference/test paths; reachability and field entropy need independent review",
+  "files": [
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "sha256": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0",
+      "hits": [
+        {
+          "line": 156,
+          "source": "fn f_claim(c: &StageClaim) -> (u32, Vec<F256>, F256) {"
+        },
+        {
+          "line": 166,
+          "source": "fn col_claim("
+        },
+        {
+          "line": 1730,
+          "source": "tp.challenge_field256(dom::PCS),"
+        },
+        {
+          "line": 1731,
+          "source": "tv.challenge_field256(dom::PCS)"
+        },
+        {
+          "line": 2003,
+          "source": "Ok::<_, String>(ts.challenge_field256(dom::VSO))"
+        }
+      ]
+    },
+    {
+      "path": "crates/mprove/src/memwire.rs",
+      "sha256": "4c88e91f2788b6921d488c07030a5bc92f69ea022d445cb961a5500f111456f2",
+      "hits": [
+        {
+          "line": 115,
+          "source": "pub(crate) type K = u128;"
+        },
+        {
+          "line": 117,
+          "source": "pub fn fk256(x: K) -> F256 {"
+        },
+        {
+          "line": 131,
+          "source": "tr.challenge_field(d).0"
+        }
+      ]
+    },
+    {
+      "path": "crates/mprove/src/memwire_stages.rs",
+      "sha256": "538bad242571f7fce2cc8c8b54437f5fa0a4bf444b5b9b7d35578f60b3a2baa9",
+      "hits": []
+    },
+    {
+      "path": "crates/mprove/src/memstages.rs",
+      "sha256": "5aa8746ec04d8bd86014ad251dc7fae44578f214430125f0052e699a816a3a36",
+      "hits": [
+        {
+          "line": 639,
+          "source": "fn challenge_field(&mut self, domv: u32) -> K {"
+        },
+        {
+          "line": 640,
+          "source": "self.0.challenge_field(domv)"
+        },
+        {
+          "line": 643,
+          "source": "fn challenge_field256(&mut self, domv: u32) -> F256 {"
+        },
+        {
+          "line": 644,
+          "source": "self.0.challenge_field256(domv)"
+        },
+        {
+          "line": 916,
+          "source": "fn challenge_field(&mut self, domv: u32) -> K {"
+        },
+        {
+          "line": 917,
+          "source": "self.ts.challenge_field(domv)"
+        },
+        {
+          "line": 920,
+          "source": "fn challenge_field256(&mut self, domv: u32) -> F256 {"
+        },
+        {
+          "line": 921,
+          "source": "let v = self.ts.challenge_field256(domv);"
+        },
+        {
+          "line": 948,
+          "source": "fn challenge_field(&mut self, _domv: u32) -> K {"
+        },
+        {
+          "line": 952,
+          "source": "fn challenge_field256(&mut self, domv: u32) -> F256 {"
+        },
+        {
+          "line": 1239,
+          "source": "pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {"
+        },
+        {
+          "line": 1240,
+          "source": "(0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()"
+        },
+        {
+          "line": 3013,
+          "source": "let fp1 = ts.challenge_field(0x9999_0001);"
+        },
+        {
+          "line": 3022,
+          "source": "let fp2 = tv.challenge_field(0x9999_0001);"
+        },
+        {
+          "line": 3369,
+          "source": ".map(|_| ts.challenge_field(dom::SHOUT))"
+        },
+        {
+          "line": 3655,
+          "source": "fn fresh_point_shout(n: usize, ts: &mut Transcript) -> Vec<K> {"
+        },
+        {
+          "line": 3656,
+          "source": "(0..n).map(|_| ts.challenge_field(dom::SHOUT)).collect()"
+        },
+        {
+          "line": 3738,
+          "source": ".map(|_| ts.challenge_field(dom::SHOUT))"
+        }
+      ]
+    },
+    {
+      "path": "crates/mprove/src/memstages_stages.rs",
+      "sha256": "8ea6548631874758eb49f54e5f06e5e53a541758f7f6ae8d7a0b116693aff73f",
+      "hits": [
+        {
+          "line": 43,
+          "source": "type K = u128; // mmem stub field == mfield::K bits (mmem claims.rs cross-check)"
+        },
+        {
+          "line": 48,
+          "source": "fn fk256(x: K) -> F256 {"
+        },
+        {
+          "line": 52,
+          "source": "fn f256_to_k(x: F256) -> K {"
+        },
+        {
+          "line": 66,
+          "source": "tr.challenge_field(d).0"
+        },
+        {
+          "line": 81,
+          "source": "fn challenge_field(&mut self) -> u128 {"
+        }
+      ]
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+      "hits": [
+        {
+          "line": 1087,
+          "source": "let first_challenge = early_prefix(&cm_g).challenge_field256(dom::PROOF_INIT);"
+        },
+        {
+          "line": 1097,
+          "source": ".map(|_| ts_p.challenge_field256(dom::MOSAIC))"
+        },
+        {
+          "line": 1100,
+          "source": ".map(|_| ts_v.challenge_field256(dom::MOSAIC))"
+        },
+        {
+          "line": 1120,
+          "source": "ts_p.challenge_field256(dom::PCS),"
+        },
+        {
+          "line": 1121,
+          "source": "ts_v.challenge_field256(dom::PCS),"
+        },
+        {
+          "line": 1130,
+          "source": "ts.challenge_field256(dom::MOSAIC);"
+        },
+        {
+          "line": 1139,
+          "source": "early_prefix(&changed_cm).challenge_field256(dom::PROOF_INIT)"
+        },
+        {
+          "line": 1251,
+          "source": "explicit_ts.challenge_field256(dom::PCS),"
+        },
+        {
+          "line": 1252,
+          "source": "wrapped_ts.challenge_field256(dom::PCS)"
+        }
+      ]
+    },
+    {
+      "path": "crates/mprove/src/state_continuity.rs",
+      "sha256": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+      "hits": [
+        {
+          "line": 75,
+          "source": "let column: Vec<_> = (0..column_vars).map(|_| ts.challenge_field256(dom::TWIST)).collect();"
+        },
+        {
+          "line": 76,
+          "source": "let row: Vec<_> = (0..log_t).map(|_| ts.challenge_field256(dom::TWIST)).collect();"
+        },
+        {
+          "line": 85,
+          "source": "ts.challenge_field256(dom::TWIST)"
+        }
+      ]
+    }
+  ]
+}
