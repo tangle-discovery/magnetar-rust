@@ -692,6 +692,10 @@ pub struct ScProof {
 
 pub struct TsBridge<'a>(pub &'a mut Transcript);
 impl msumcheck::ChallengeSource for TsBridge<'_> {
+    fn absorb_bytes(&mut self, domv: u32, bytes: &[u8]) {
+        self.0.absorb_bytes(domv, bytes);
+    }
+
     fn challenge_field(&mut self, _domv: u32) -> PackedK {
         panic!("memory stages require full-field challenge_field256")
     }
@@ -976,6 +980,10 @@ pub struct RecordingBridge<'a> {
     pub dom: u32,
 }
 impl msumcheck::ChallengeSource for RecordingBridge<'_> {
+    fn absorb_bytes(&mut self, domv: u32, bytes: &[u8]) {
+        self.ts.absorb_bytes(domv, bytes);
+    }
+
     fn challenge_field(&mut self, _domv: u32) -> PackedK {
         panic!("memory stages require full-field challenge_field256")
     }
@@ -998,6 +1006,13 @@ struct ReplayBridge {
     dom: u32,
 }
 impl msumcheck::ChallengeSource for ReplayBridge {
+    fn absorb_bytes(&mut self, domv: u32, bytes: &[u8]) {
+        // Diagnostic fixed-challenge oracle only, used to localize an
+        // already detected materialized/compact mismatch. Never a proof's
+        // Fiat-Shamir source: production Ts/Recording bridges absorb above.
+        let _ = (domv, bytes);
+    }
+
     fn challenge_field(&mut self, _domv: u32) -> PackedK {
         PackedK::ONE
     }

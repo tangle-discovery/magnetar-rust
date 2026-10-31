@@ -1501,6 +1501,26 @@ fn inc_bits(incs: &[u64], n: usize) -> msumcheck::BitTab {
     b
 }
 
+/// Deterministic committed auxiliaries, shared by C3 precommit and proving.
+/// No challenge-dependent value or transcript is an input to this function.
+pub fn build_twist_aux(
+    trace: &TwistTrace,
+    params: &TwistStageParams,
+) -> Vec<(u32, msumcheck::BitTab)> {
+    let w = params.a / params.d;
+    let base = aux_code_base(params.regs);
+    let mut aux = Vec::with_capacity((params.p + 1) * params.d + 1);
+    for (s, seq) in trace.read_addrs.iter()
+        .chain(std::iter::once(&trace.write_addrs)).enumerate() {
+        for i in 0..params.d {
+            aux.push((base + (s * params.d + i) as u32,
+                comp_bits(seq, i, w, params.n)));
+        }
+    }
+    aux.push((params.inc_code, inc_bits(&trace.incs, params.n)));
+    aux
+}
+
 /// Prove the twist memory stage (sparse driver). Transcript order (P and V
 /// identical): q(6) · r_j(n) · priors(p+1) · I2 per read · I3 · per Vs claim:
 /// [Î for RAM] I1 · IncW bit-claims (64) per IncW claim · [RAM: fresh q'(6),
@@ -1811,15 +1831,8 @@ pub fn twist_stage_prove(
         });
     }
     // components per sequence (+inc word table) with all their claims.
-    let comp_base = aux_code_base(params.regs);
-    let mut comp_reg: Vec<(u32, msumcheck::BitTab)> = Vec::new();
-    for s in 0..=p {
-        for i in 0..d {
-            comp_reg.push((comp_base + (s * d + i) as u32, comp_bits(&seqs[s], i, w, n)));
-        }
-    }
-    let inc_code = params.inc_code;
-    let inc_table = inc_bits(&trace.incs, n);
+    let mut comp_reg = build_twist_aux(trace, params);
+    let (inc_code, inc_table) = comp_reg.pop().expect("increment auxiliary");
     let mut push_comp_claim =
         |code: u32, chunk: &[K], pt_j: &[K], val: K, claims: &mut Vec<StageClaim>| {
             claims.push(StageClaim {
