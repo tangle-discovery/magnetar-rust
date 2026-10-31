@@ -1,0 +1,10 @@
+{
+  "utc": "2026-10-31T23:13:17.748994+00:00",
+  "source": "https://docs.kernel.org/filesystems/proc.html",
+  "section": "1.1 Process-Specific Subdirectories; SMP accounting note near Table1-2",
+  "paraphrase": "The kernel documentation explains that scalable RSS accounting is asynchronous and may be imprecise; smaps walks page tables for a more precise instantaneous snapshot.",
+  "observed_sampled_peak_kib": 6845472,
+  "observed_last_hwm_kib": 6844712,
+  "observed_delta_kib": 760,
+  "decision": "retain separate proc and wait4 counters; do not refuse a receipt solely because sampled RSS exceeds reported lifetime peak; no exact physical RSS peak is inferred"
+}

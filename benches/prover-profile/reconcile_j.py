@@ -2,8 +2,9 @@
 """Independent accounting of native-j receipts, never a soundness verdict.
 
 Use arrival times, not sums of printed deltas: C3 and Spartan have distinct
-clocks. Stage CPU is sampled; RSS maxima are observed lower bounds. Only
-wait4 supplies lifetime CPU and peak RSS. Incomplete receipts exit 2.
+clocks. Stage CPU is sampled; RSS values are asynchronous proc observations.
+wait4 supplies kernel-reported lifetime CPU and peak RSS. Incomplete receipts
+exit 2. Proc RSS and kernel peak counters need not agree exactly.
 """
 import argparse
 import json
@@ -68,7 +69,7 @@ def reconcile(meta, final, events, samples, trace, expected_source=SOURCE):
     for sample in all_samples:
         for key in ("wall_s", "cpu_s", "rss_kib", "threads"):
             number(sample[key])
-        if sample["wall_s"] > elapsed or sample["rss_kib"] > lifetime_peak:
+        if sample["wall_s"] > elapsed:
             raise ValueError("sample exceeds wait4 lifetime")
     output = []
     previous_wall, previous_cpu = 0, 0
@@ -82,16 +83,20 @@ def reconcile(meta, final, events, samples, trace, expected_source=SOURCE):
         output.append({"stage": label, "wall_s_arrival": delta_wall,
                        "cpu_s_sampled": delta_cpu,
                        "observed_cpu_parallelism": delta_cpu / delta_wall if delta_wall else None,
-                       "rss_kib_sampled_peak_lower_bound": max(s["rss_kib"] for s in window),
+                       "rss_kib_sampled_peak": max(s["rss_kib"] for s in window),
                        "threads_max_observed": max(s["threads"] for s in window)})
         previous_wall, previous_cpu = wall, current_cpu
-    return {"status": "ACCOUNTING_COMPLETE", "scope": "unsafe-baseline diagnostics only",
+    return {"status": "ACCOUNTING_COMPLETE", "schema": "profile-arrival-accounting-v2",
+            "scope": "unsafe-baseline diagnostics only",
             "full_system_security": "UNESTABLISHED", "source": meta["source"],
             "binary_sha256": meta["binary"]["sha256"], "trace": trace,
             "wall_s_lifetime": elapsed, "cpu_s_wait4": cpu,
             "rss_kib_lifetime_peak_wait4": lifetime_peak,
             "observed_cpu_parallelism_lifetime": cpu / elapsed,
-            "stage_peak_rss_exact": "UNKNOWN; sampled lower bounds only",
+            "stage_peak_rss_exact": "UNKNOWN; asynchronous proc snapshots only",
+            "sampled_peak_minus_wait4_peak_kib": max(s["rss_kib"] for s in all_samples) - lifetime_peak,
+            "rss_accounting_source": "https://docs.kernel.org/filesystems/proc.html",
+            "identity_verification": "metadata declarations only; exact source/input/binary bytes require separate verification",
             "work_unit_counts": "trace geometry only; operation counts require source/probe evidence",
             "arrival_boundary_uncertainty": "pipe/scheduler delay; see raw events and samples",
             "stages": output}

@@ -2,7 +2,6 @@
 """Calibrate receipt accounting; synthetic data is never prover evidence."""
 import copy
 import json
-from pathlib import Path
 import reconcile_j as m
 
 meta = {"source": m.SOURCE, "binary": {"sha256": "1" * 64},
@@ -50,11 +49,16 @@ reject("missing_stage", lambda d: d[2].pop(2))
 reject("NaN_event", lambda d: d[2][0].update(wall_s=float("nan")))
 reject("event_after_exit", lambda d: d[2][-1].update(wall_s=19))
 reject("missing_cpu", lambda d: d[2][0]["snapshot"].pop("cpu_s"))
-reject("peak_above_wait4", lambda d: d[3][0].update(rss_kib=1001))
+reject("negative_sample_RSS", lambda d: d[3][0].update(rss_kib=-1))
 reject("tiny_padded_trace", lambda d: d[4].update(active_micro_rows=10, halted_rows=1048566))
 reject("wrong_trace_size", lambda d: d[4].update(records=262144, log_t=18))
 reject("unreconciled_occupancy", lambda d: d[4].update(halted_rows=1))
 reject("missing_retirements", lambda d: d[4].update(retired_rv64i=0))
+asynchronous = copy.deepcopy(base)
+asynchronous[3][0]["rss_kib"] = 1001
+assert m.reconcile(*asynchronous)["sampled_peak_minus_wait4_peak_kib"] == 1
+rows.append({"case": "asynchronous_RSS_exceeds_kernel_peak",
+             "outcome": "accepted with explicit metric discrepancy"})
 output = {"scope": "synthetic accounting calibration; NOT native prover evidence",
           "rows": rows, "pass": len(rows), "fail": 0}
 print(json.dumps(output, indent=2))
