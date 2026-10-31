@@ -1,0 +1,2 @@
+EARLY_C3_STATIC_ORDER_PASS deterministic-prep < one-commit < identical-prefix < VS/memory; no late first cmG absorb
+Scope: source-order guard only; native honest/rejection and independent root integration gates remain mandatory

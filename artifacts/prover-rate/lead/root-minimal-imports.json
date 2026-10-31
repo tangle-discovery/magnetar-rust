@@ -1,0 +1,49 @@
+{
+  "kind": "process",
+  "parent_request": "b6568be0-8bfb-4135-9617-e69f62b68f09",
+  "core_order_from_root_1de9f93": [
+    "d24bb0d",
+    "ce8faeb",
+    "d5feb13c",
+    "52ae6335",
+    "f33e3bf1",
+    "53857064",
+    "8822ecfc"
+  ],
+  "optional_owned_runners": "e1900a23",
+  "root_683_equivalents": {
+    "PCS": "5c58f6ad/4d6e99b8",
+    "C3": "69a7c97b/47312ef9/b0f6d998"
+  },
+  "additional_to_root_683": "53857064 coverage/counter-splice tests, then8822ecfc owner test API fixes (total_cols() and Boolean retire)",
+  "already_upstream_module": "1de9f93",
+  "root_owned_shared_helper_bridges": [
+    "9ecd492",
+    "106ea596",
+    "b23271b8",
+    "68325d50"
+  ],
+  "full_hashes": {
+    "d24bb0d": "d24bb0db9f216f69fe938f405ab10a2a86ce22cf",
+    "ce8faeb": "ce8faeb28403ae4014868698a2310ef9fddf721c",
+    "d5feb13c": "d5feb13c50c523496ef8c6ac0f9f333227c74666",
+    "e1900a23": "e1900a23015a30748f289cc74a490d9059c26c2d",
+    "52ae6335": "52ae63359360d54508f08998e0037fce38d0bf8b",
+    "f33e3bf1": "f33e3bf177c82640b5b197cb9fe154b2a6d0dffe",
+    "53857064": "5385706487bb205e63b9f964096a00c3d7eb8e1e",
+    "1de9f93": "1de9f93a538baecb5e50b6c9f39d02a7f3a5dced",
+    "9ecd492": "9ecd492fcfdd46078d6e175eed0ce1a9994cb243",
+    "106ea596": "106ea5963a949f922cc412bfe91f8eeb5df546eb",
+    "b23271b8": "b23271b84e7dd2cdd85d2fa41640267f5a600d58",
+    "68325d50": "68325d5044c30def9787941ae6c1055e9839c6cd",
+    "8822ecfc": "8822ecfc7d7c9c01ced21478b1812640af1c4943"
+  },
+  "lead_current_source": "8822ecfc7d7c9c01ced21478b1812640af1c4943",
+  "private_C3_preparation_proposal": "withdrawn in favor of root sharedhelper b23271b8; preserve prototype as evidence only",
+  "current_native_gate": "native-shared-root-02 at8822ecfc running after fresh production build01PASS55.48s and3test-onlycompileerrors; source corrected; no complete verdict yet",
+  "security_failure": "rc4 NOT SOLVED required claim security-bits/noninteractive-soundness-loss remains open; these tests do not close global120bit theorem",
+  "test_correction_sources": [
+    "387d666ed7b5ebdccf395112590f94d382228dad",
+    "fd0f90d798700290ca3c94ab7930a708bddb29f6 Boolean-retire test hunk only"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "evidence",
+  "source_commit": "8822ecfc7d7c9c01ced21478b1812640af1c4943",
+  "gate_stdout": "EARLY_C3_NATIVE_CHECKS_PASS\n",
+  "release_build": {
+    "exit": 0,
+    "cargo_reported_s": 42.29
+  },
+  "c3_tests": {
+    "passed": 25,
+    "failed": 0,
+    "ignored": 0,
+    "runner_reported_s": 50.57,
+    "records_counter_splice": "specifically state-continuity rejection passed"
+  },
+  "selfcheck": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "source_order_guard": "PASS",
+  "native_honest": {
+    "expected_output": "aa50760bc547a336",
+    "proof_bytes": 479240,
+    "log_t": 8,
+    "retired": 148,
+    "command_elapsed_s": [
+      0.041488334,
+      1.903455972,
+      0.078402888
+    ],
+    "cpu_s": null,
+    "peak_rss_kib": null,
+    "scope": "small correctness scenario, no rate/profile claim"
+  },
+  "native_prefix": {
+    "cases": 195,
+    "categories": {
+      "honest": 1,
+      "same_shape_prefix": 171,
+      "shape_change": 3,
+      "semantic_guard": 6,
+      "message_mutation": 9,
+      "malformed": 5
+    },
+    "honest_accepts": 1,
+    "mutations_rejected": 194,
+    "same_shape_prefix_rejected_before_completed_vs": 171,
+    "faults": [],
+    "degraded_receipt_controls_rejected": 8
+  },
+  "proof_sha256": "44a5c547dc4f63941341464a9dde364fdf2c12ffe740e7c9170d64d2b08978bd",
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "public_sha256": "564d1f262829de2434e2e7fb32ad58d36fe1a082678fdadb41a704d5d0f2454d",
+  "freeze": "native-shared-root-02/freeze.json",
+  "registration": "native-shared-root-02/prefix/registration.json",
+  "native_receipts": "native-shared-root-02/prefix/report.json",
+  "limitations": [
+    "No root hidden verdict",
+    "Noninteractive-soundness-loss/overall120bit security remains unresolved",
+    "Memory F256/theorem/virtual/onehot root gates not closed",
+    "No repaired2^20 or paper-equivalent speed measurement"
+  ]
+}
