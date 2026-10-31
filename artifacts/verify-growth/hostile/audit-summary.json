@@ -206,5 +206,88 @@
     }
   },
   "byte_identity": true,
-  "growth_status": "source948 true2^20 proving; UNKNOWN until native acceptance and paired timings finish"
+  "growth_status": "source948 true2^12 and true2^20 both accept; two independent interleaved5-run cold timing blocks completed",
+  "growth": {
+    "median_wall_s": {
+      "12": 0.08542144298553467,
+      "20": 0.10551753267645836
+    },
+    "ratio": 1.2352581388062804,
+    "bar": 8,
+    "pass": true,
+    "scope": "full CLI unsafe diagnostic baseline, same exact binaries/input/hardware"
+  },
+  "growth_confirmation": {
+    "median_wall_s": {
+      "12": 0.08182413876056671,
+      "20": 0.09098149836063385
+    },
+    "ratio": 1.1119151357872932,
+    "bar": 8,
+    "pass": true
+  },
+  "warm_diagnostic": {
+    "points": {
+      "12": {
+        "wall_ms": [
+          65.57,
+          41.98,
+          41.31,
+          41.39,
+          41.45,
+          41.05,
+          45.61
+        ],
+        "median_excluding_first_ms": 41.42
+      },
+      "20": {
+        "wall_ms": [
+          82.57,
+          55.08,
+          53.96,
+          53.55,
+          53.42,
+          53.66,
+          53.61
+        ],
+        "median_excluding_first_ms": 53.635
+      }
+    },
+    "ratio": 1.2949058425881215,
+    "scope": "diagnostic only; not a substitute verdict for full CLI, fixed outside check or whole security"
+  },
+  "growth_fixtures": {
+    "true-e12": {
+      "guest": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+      "elf_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "requested": 4096,
+      "log_t": 12,
+      "retired": 3141,
+      "proof_bytes": 544952,
+      "hashes": {
+        "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "proof.bin": "e4949a113c525892a3e058f8a7b2b013139c80bd9e4bc7b0333070aec1032205",
+        "public.json": "bce21b292cdd393044733f923d62ba371de448519f0971a409e1b9c6476417e0",
+        "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+      }
+    },
+    "true-e20": {
+      "guest": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+      "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "requested": 1048576,
+      "log_t": 20,
+      "retired": 732652,
+      "proof_bytes": 914808,
+      "hashes": {
+        "vk.bin": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+        "proof.bin": "77f2be7c54cc399959ab0d0e2b64d141681f4989c70ca5887cd59b28c5abe0a7",
+        "public.json": "4e6ace13236f64b3c3b21a418750e887a021c7e996ad029fbe15afc4a89d4938",
+        "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+      }
+    }
+  }
 }

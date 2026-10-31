@@ -1,0 +1,46 @@
+===== rvrun-e12.log SHA256=812f4e982982b70aab0ce8d6cf3e4cd977441f4e79cad7efbc45e5e1d27694f1 =====
+082d42135a99a49b
+cycles: 3141
+
+===== rvrun-e20.log SHA256=e858f49bbf3221a4e7cade30e82c4d714ed6688bb7be54ab6df77ca995f4bbac =====
+e842cd1e8f4a29b9
+cycles: 732652
+
+===== true-e12-preprocess.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== true-e12-prove.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== true-e20-preprocess.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== true-e20-prove.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== verify-e12-0.log SHA256=7f2568262783c5c2c304f8569b7e1b7cedeb107c41be667bd8750975f83d7f71 =====
+[verify-warm] run 1/1 138.65 ms ACCEPT
+
+===== verify-e12-1.log SHA256=1834d0e0b915884ab274be9e698c736e2616e153ea518452c48e6ad9bbda3fb8 =====
+[verify-warm] run 1/1 77.83 ms ACCEPT
+
+===== verify-e12-2.log SHA256=71da69928da017dfba509f570a95aad13b7fef716121b3e2707c8d6173379b98 =====
+[verify-warm] run 1/1 67.02 ms ACCEPT
+
+===== verify-e12-3.log SHA256=f7e27565f4271b6f464f726f2d6e2fdc8448d756bcc5ba3567cd5950dac6e7e3 =====
+[verify-warm] run 1/1 65.97 ms ACCEPT
+
+===== verify-e12-4.log SHA256=d37850a1b52d257a46546ba124781fea1894ba5580acc0c7ba421c9f814a1d83 =====
+[verify-warm] run 1/1 77.08 ms ACCEPT
+
+===== verify-e20-0.log SHA256=315aae85e9715a5bea45697f7d69fe30feada0660214c46f2239162ef4644436 =====
+[verify-warm] run 1/1 87.60 ms ACCEPT
+
+===== verify-e20-1.log SHA256=bd1874230acb4529dd6677f65a4247df82a9cb8ce5e8e732b3725145701ed2b3 =====
+[verify-warm] run 1/1 98.25 ms ACCEPT
+
+===== verify-e20-2.log SHA256=5d1ceecf391a9ae51cae5ef220a7ef8c350e9ca8bb0d41d797ee9aba6d3d9a79 =====
+[verify-warm] run 1/1 126.27 ms ACCEPT
+
+===== verify-e20-3.log SHA256=03c66736802ae3103bf5c5ae9eded579d3bd451e0de9c8b30b75e9a1ba3b8d50 =====
+[verify-warm] run 1/1 87.57 ms ACCEPT
+
+===== verify-e20-4.log SHA256=63d1c16f53318f99bc4ab4de8563a9a2eaba3d4225f136bcc1e7648242b225ad =====
+[verify-warm] run 1/1 103.84 ms ACCEPT
+

@@ -1,0 +1,48 @@
+===== cold-e12-0.log SHA256=53a26e74aa5aa8344e8cc089a98cb18f89bd6b72cc8db897b32240dbdb7fd6b8 =====
+[verify-warm] run 1/1 77.09 ms ACCEPT
+
+===== cold-e12-1.log SHA256=feb3bfd9b53f18c834897576710e7ef5c939d447f87e082a5fb447ea93ae0f3c =====
+[verify-warm] run 1/1 63.46 ms ACCEPT
+
+===== cold-e12-2.log SHA256=de316a99136d6a4e714c8d3b06ae232ceeeccb73d0653645e0c9ba0ae94eeeb5 =====
+[verify-warm] run 1/1 73.07 ms ACCEPT
+
+===== cold-e12-3.log SHA256=3e89bbf17180f1ca2c33c8dc489e9b91c727fa866d271400af9a88cfeadf7953 =====
+[verify-warm] run 1/1 74.25 ms ACCEPT
+
+===== cold-e12-4.log SHA256=82a5b30334247188196aa05a8ef94930f20fc0f108db02e2f4151f0ebef11d7b =====
+[verify-warm] run 1/1 71.50 ms ACCEPT
+
+===== cold-e20-0.log SHA256=d69c8a1f0adaf0542703c31a3623af2fdfce19b84fe626bd5d3c481eea48c9af =====
+[verify-warm] run 1/1 80.78 ms ACCEPT
+
+===== cold-e20-1.log SHA256=85ffa49c1c479d3b8c20203466fb7986bb6ba6eaf8c913109cfd8dbe2ad79851 =====
+[verify-warm] run 1/1 78.17 ms ACCEPT
+
+===== cold-e20-2.log SHA256=76d0cfa87dd79cad771789f06bb30553c33cf7c9cbafa2260560de2bdc34c31b =====
+[verify-warm] run 1/1 88.89 ms ACCEPT
+
+===== cold-e20-3.log SHA256=27ed3afec1f76f6b9242027566c5602257ec48ee2515a794eee58eb411dcd8b8 =====
+[verify-warm] run 1/1 81.53 ms ACCEPT
+
+===== cold-e20-4.log SHA256=937a49dfa53f96706ef7bbba0b02c78a25d8a06f58ccdb9d45f6ef761fcb81b4 =====
+[verify-warm] run 1/1 85.28 ms ACCEPT
+
+===== warm-e12.log SHA256=629909cf2d481235b3fc54859d541e5f4ed40ec1c0ded937b4a1ecb6e48c5e4c =====
+[verify-warm] run 1/7 65.57 ms ACCEPT
+[verify-warm] run 2/7 41.98 ms ACCEPT
+[verify-warm] run 3/7 41.31 ms ACCEPT
+[verify-warm] run 4/7 41.39 ms ACCEPT
+[verify-warm] run 5/7 41.45 ms ACCEPT
+[verify-warm] run 6/7 41.05 ms ACCEPT
+[verify-warm] run 7/7 45.61 ms ACCEPT
+
+===== warm-e20.log SHA256=4ea539aa946597399cec316bd78a994d9651e05c15e46fc312041a6a99f3b2c0 =====
+[verify-warm] run 1/7 82.57 ms ACCEPT
+[verify-warm] run 2/7 55.08 ms ACCEPT
+[verify-warm] run 3/7 53.96 ms ACCEPT
+[verify-warm] run 4/7 53.55 ms ACCEPT
+[verify-warm] run 5/7 53.42 ms ACCEPT
+[verify-warm] run 6/7 53.66 ms ACCEPT
+[verify-warm] run 7/7 53.61 ms ACCEPT
+

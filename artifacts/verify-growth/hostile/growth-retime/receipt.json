@@ -1,0 +1,454 @@
+{
+  "source_base": "948144a2d4f84455742c330318a9c770932569dc",
+  "checkout": "2c5a58a450771aafe8c3c1127f6b1cfd139a5ca6",
+  "probe_sha256": "1bd0b3e027298773736acd55457b22fa008368a21ee2ab6629fafbd9e423cd79",
+  "utc": "2026-10-31T18:14:20Z",
+  "hardware": {
+    "platform": "Linux-6.8.0-101-generic-x86_64-with-glibc2.41",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "files": {
+      "/proc/cpuinfo": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3899.987\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 0\ncpu cores\t: 6\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3900.006\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 1\ncpu cores\t: 6\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3900.002\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 2\ncpu cores\t: 6\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3900.014\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 3\ncpu cores\t: 6\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 4\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3900.013\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 4\ncpu cores\t: 6\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 5\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3899.992\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 5\ncpu cores\t: 6\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 6\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3899.985\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 0\ncpu cores\t: 6\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 7\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3900.002\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 1\ncpu cores\t: 6\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 8\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3899.984\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 2\ncpu cores\t: 6\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 9\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3900.001\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 3\ncpu cores\t: 6\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 10\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3900.014\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 4\ncpu cores\t: 6\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 11\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nstepping\t: 10\nmicrocode\t: 0xfa\ncpu MHz\t\t: 3899.985\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 5\ncpu cores\t: 6\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs taa itlb_multihit srbds mmio_stale_data retbleed gds vmscape\nbogomips\t: 6399.96\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:\n\n",
+      "/proc/self/status": "Name:\tpython3\nUmask:\t0022\nState:\tR (running)\nTgid:\t95601\nNgid:\t0\nPid:\t95601\nPPid:\t95600\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t \nNStgid:\t95601\nNSpid:\t95601\nNSpgid:\t95600\nNSsid:\t95600\nKthread:\t0\nVmPeak:\t   27236 kB\nVmSize:\t   27156 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   19148 kB\nVmRSS:\t   19148 kB\nRssAnon:\t    7820 kB\nRssFile:\t   11328 kB\nRssShmem:\t       0 kB\nVmData:\t    9188 kB\nVmStk:\t     136 kB\nVmExe:\t    3200 kB\nVmLib:\t    7056 kB\nVmPTE:\t      88 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t9/514568\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t00000000200c00eb\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tfff\nCpus_allowed_list:\t0-11\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t39\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+      "/sys/fs/cgroup/cpu.max": "800000 100000\n",
+      "/sys/fs/cgroup/cpuset.cpus.effective": "0-11\n",
+      "/sys/fs/cgroup/memory.max": "17179869184\n",
+      "/proc/pressure/cpu": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389482662\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "/proc/meminfo": "MemTotal:       131812668 kB\nMemFree:        64056000 kB\nMemAvailable:   115700736 kB\nBuffers:         1702752 kB\nCached:         36049180 kB\nSwapCached:        35500 kB\nActive:         11302752 kB\nInactive:       36540384 kB\nActive(anon):    8470988 kB\nInactive(anon):  1865940 kB\nActive(file):    2831764 kB\nInactive(file): 34674444 kB\nUnevictable:       52072 kB\nMlocked:           51948 kB\nSwapTotal:       4189180 kB\nSwapFree:        1793304 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:            307800 kB\nWriteback:             0 kB\nAnonPages:      10107776 kB\nMapped:           733552 kB\nShmem:            227836 kB\nKReclaimable:   15395112 kB\nSlab:           18414316 kB\nSReclaimable:   15395112 kB\nSUnreclaim:      3019204 kB\nKernelStack:       57392 kB\nPageTables:       165808 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    70095512 kB\nCommitted_AS:   27307932 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      134080 kB\nVmallocChunk:          0 kB\nPercpu:           103344 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:   4165632 kB\nFilePmdMapped:      8192 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    20235040 kB\nDirectMap2M:    112840704 kB\nDirectMap1G:     1048576 kB\n"
+    }
+  },
+  "environment": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_VERIFY_REPEAT": null
+  },
+  "binaries": {
+    "preprocess": {
+      "path": "/home/agent/workspace/repo/target/source948-native/magnetar-preprocess",
+      "sha256": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670"
+    },
+    "prove": {
+      "path": "/home/agent/workspace/repo/target/source948-native/magnetar-prove",
+      "sha256": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e"
+    },
+    "verify": {
+      "path": "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+      "sha256": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b"
+    }
+  },
+  "scope": "unsafe diagnostic baseline; required soundness/semantic gates open; security_bits=0",
+  "cases": [
+    {
+      "name": "cold-e12-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.08643309026956558,
+      "user_s": 0.058136,
+      "system_s": 0.010837999999999999,
+      "peak_rss_kib": 14900,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389495333\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389517833\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "53a26e74aa5aa8344e8cc089a98cb18f89bd6b72cc8db897b32240dbdb7fd6b8"
+    },
+    {
+      "name": "cold-e20-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.0882929228246212,
+      "user_s": 0.069851,
+      "system_s": 0.01397,
+      "peak_rss_kib": 16856,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389518130\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389532917\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "d69c8a1f0adaf0542703c31a3623af2fdfce19b84fe626bd5d3c481eea48c9af"
+    },
+    {
+      "name": "cold-e20-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.09098149836063385,
+      "user_s": 0.06661,
+      "system_s": 0.010936,
+      "peak_rss_kib": 16924,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389533302\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389548444\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "85ffa49c1c479d3b8c20203466fb7986bb6ba6eaf8c913109cfd8dbe2ad79851"
+    },
+    {
+      "name": "cold-e12-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.07265248522162437,
+      "user_s": 0.052565999999999995,
+      "system_s": 0.014152,
+      "peak_rss_kib": 14920,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389548675\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389565189\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "feb3bfd9b53f18c834897576710e7ef5c939d447f87e082a5fb447ea93ae0f3c"
+    },
+    {
+      "name": "cold-e12-2",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.08343713730573654,
+      "user_s": 0.057893,
+      "system_s": 0.011387999999999999,
+      "peak_rss_kib": 14784,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389565487\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389578901\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "de316a99136d6a4e714c8d3b06ae232ceeeccb73d0653645e0c9ba0ae94eeeb5"
+    },
+    {
+      "name": "cold-e20-2",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.0974338911473751,
+      "user_s": 0.070158,
+      "system_s": 0.012027,
+      "peak_rss_kib": 16708,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389579053\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389593296\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "76d0cfa87dd79cad771789f06bb30553c33cf7c9cbafa2260560de2bdc34c31b"
+    },
+    {
+      "name": "cold-e20-3",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.09003174304962158,
+      "user_s": 0.06537899999999999,
+      "system_s": 0.015087,
+      "peak_rss_kib": 16920,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389593471\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389630951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "27ed3afec1f76f6b9242027566c5602257ec48ee2515a794eee58eb411dcd8b8"
+    },
+    {
+      "name": "cold-e12-3",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.08182413876056671,
+      "user_s": 0.060925,
+      "system_s": 0.0068779999999999996,
+      "peak_rss_kib": 14792,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389631583\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389674290\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "3e89bbf17180f1ca2c33c8dc489e9b91c727fa866d271400af9a88cfeadf7953"
+    },
+    {
+      "name": "cold-e12-4",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.08119462430477142,
+      "user_s": 0.057657999999999994,
+      "system_s": 0.011127,
+      "peak_rss_kib": 14912,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389675066\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389690536\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "82a5b30334247188196aa05a8ef94930f20fc0f108db02e2f4151f0ebef11d7b"
+    },
+    {
+      "name": "cold-e20-4",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.0950438417494297,
+      "user_s": 0.0688,
+      "system_s": 0.012962,
+      "peak_rss_kib": 16736,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389690750\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389710671\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "937a49dfa53f96706ef7bbba0b02c78a25d8a06f58ccdb9d45f6ef761fcb81b4"
+    },
+    {
+      "name": "warm-e12",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.32925884798169136,
+      "user_s": 0.3051,
+      "system_s": 0.010967,
+      "peak_rss_kib": 14788,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.86 avg60=40.51 avg300=59.66 total=323389711090\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.34 avg60=39.84 avg300=59.39 total=323389759411\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "629909cf2d481235b3fc54859d541e5f4ed40ec1c0ded937b4a1ecb6e48c5e4c"
+    },
+    {
+      "name": "warm-e20",
+      "argv": [
+        "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth/true-e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/growth-retime",
+      "exit": 0,
+      "timeout": false,
+      "timeout_s": 180,
+      "rlimit_as_mib": null,
+      "wall_s": 0.4142681360244751,
+      "user_s": 0.389847,
+      "system_s": 0.014993999999999999,
+      "peak_rss_kib": 16932,
+      "expected_exit": 0,
+      "cpu_pressure_before": "some avg10=22.34 avg60=39.84 avg300=59.39 total=323389759857\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "cpu_pressure_after": "some avg10=22.34 avg60=39.84 avg300=59.39 total=323389804350\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "log_sha256": "4ea539aa946597399cec316bd78a994d9651e05c15e46fc312041a6a99f3b2c0"
+    }
+  ],
+  "original_receipt_sha256": "3171c4f45a48a465f07acd9f039ae1d3bd313dad3bab612626212a81465cc9ef",
+  "fixtures": {
+    "true-e12": {
+      "guest": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+      "elf_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "requested": 4096,
+      "log_t": 12,
+      "retired": 3141,
+      "proof_bytes": 544952,
+      "hashes": {
+        "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "proof.bin": "e4949a113c525892a3e058f8a7b2b013139c80bd9e4bc7b0333070aec1032205",
+        "public.json": "bce21b292cdd393044733f923d62ba371de448519f0971a409e1b9c6476417e0",
+        "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+      }
+    },
+    "true-e20": {
+      "guest": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+      "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "requested": 1048576,
+      "log_t": 20,
+      "retired": 732652,
+      "proof_bytes": 914808,
+      "hashes": {
+        "vk.bin": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+        "proof.bin": "77f2be7c54cc399959ab0d0e2b64d141681f4989c70ca5887cd59b28c5abe0a7",
+        "public.json": "4e6ace13236f64b3c3b21a418750e887a021c7e996ad029fbe15afc4a89d4938",
+        "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+      }
+    }
+  },
+  "native_source": "948144a2d4f84455742c330318a9c770932569dc",
+  "method": "five interleaved cold CLI runs per side; warm repeats are separate diagnostics",
+  "cold_cli": {
+    "median_wall_s": {
+      "12": 0.08182413876056671,
+      "20": 0.09098149836063385
+    },
+    "ratio": 1.1119151357872932,
+    "bar": 8,
+    "pass": true
+  },
+  "legacy22a_warm_diagnostic": {
+    "points": {
+      "12": {
+        "wall_ms": [
+          65.57,
+          41.98,
+          41.31,
+          41.39,
+          41.45,
+          41.05,
+          45.61
+        ],
+        "median_excluding_first_ms": 41.42
+      },
+      "20": {
+        "wall_ms": [
+          82.57,
+          55.08,
+          53.96,
+          53.55,
+          53.42,
+          53.66,
+          53.61
+        ],
+        "median_excluding_first_ms": 53.635
+      }
+    },
+    "ratio": 1.2949058425881215,
+    "scope": "diagnostic only; not a substitute verdict for full CLI, fixed outside check or whole security"
+  }
+}
