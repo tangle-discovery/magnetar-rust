@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "--no-patch",
+    "--format=fuller",
+    "54c027d"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "cold_ms": 13.39493,
+  "user_ms": 0.8659999999999999,
+  "system_ms": 2.598,
+  "cpu_ms": 3.464,
+  "maxrss_kib": 17792,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  },
+  "effective_settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": "none"
+}

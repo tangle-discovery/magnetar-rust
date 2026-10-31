@@ -1,0 +1,36 @@
+{
+  "RUSTFLAGS": "<unset>",
+  "CARGO_ENCODED_RUSTFLAGS": "<unset>",
+  "RUSTC_WRAPPER": "<overridden to empty for every build>",
+  "CARGO_BUILD_TARGET": "<unset>",
+  "RUSTUP_TOOLCHAIN": "<unset>",
+  "CARGO_HOME": "/opt/cache/cargo",
+  "RUSTUP_HOME": "<unset>",
+  "compiler_command": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "thread_settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_PROVE_CLASS_GIB": "unset/default16",
+    "MAGNETAR_MMAP_KIB": "unset/default1024; native CLI mallopt argument retained"
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "all_runtime_MAGNETAR_env": "cleared except explicit per-command settings",
+  "source_manifest_sha256": "41a300d5f2a3670389deec12dae9b4b8032d366602f11ff07c44259afc2a6186",
+  "binary_manifest_sha256": "8dcfd910b9476875c96b736a2d1ac06c312d0fd237eb5380f49645f63ea9634e",
+  "source_crates_tree": "cdaf6a0ae13f8f1265f37f69f62b7cf9cc64b003"
+}

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-10-31T15:21:43.508681+00:00",
+  "pid": 30440,
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/scripts/verify-growth/ladder/audit.py",
+    "prove",
+    "20"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "start_new_session": true,
+  "status": "launched, not completed"
+}

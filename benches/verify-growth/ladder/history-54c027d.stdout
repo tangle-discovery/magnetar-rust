@@ -1,0 +1,7 @@
+commit 54c027dac0e06d927cd9cca2e95b2860335b04aa
+Author:     Discovery agents <discovery-agents@users.noreply.github.com>
+AuthorDate: Sun Oct 18 03:08:30 2026 +0000
+Commit:     Discovery agents <discovery-agents@users.noreply.github.com>
+CommitDate: Sun Oct 18 03:08:30 2026 +0000
+
+    audit+CLIs: --cycles becomes a FLOOR (auto-budget round-up to the halting power of two, cap 2^24; verifier accepts proof-T >= floor, all internal checks keyed to the proof's own T; explicit log2_t bounds vs release shift-masking) + cherry-pick main 19f1bc8 missing-step-at-retired fix (identical hunk); fixes the public-stage failures that burned rc1/rc2: keccak-f1600@4096 (7119 retired) and sha256-merkle-path@4096 (32651) now prove+verify at --cycles 4096; 15/15 guests pass the 4096 stage; selfcheck 13/13; mprove 25/30 (5 = documented pcs F256 boundary); new tests: floor round-up/exact/below-floor-reject/tamper + auto-budget cap

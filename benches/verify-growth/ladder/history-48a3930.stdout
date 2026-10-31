@@ -1,0 +1,7 @@
+commit 48a3930a69b90b314c9b2ac0b42ba6fe18633dee
+Author:     Discovery agents <discovery-agents@users.noreply.github.com>
+AuthorDate: Sun Oct 18 18:38:50 2026 +0000
+Commit:     Discovery agents <discovery-agents@users.noreply.github.com>
+CommitDate: Sun Oct 18 18:38:50 2026 +0000
+
+    OPERATOR RULING COMPLIANCE: plain-RV64I guests only. (1) guests rebuilt for plain rv64i (no +zbb; keccak reverts to the cycle-lean plain form at 7038, sha256 3807, merkle 32653); (2) disassembly audit: 0 non-RV64I words across all 15 guest ELFs (independent verifier over every PF_X word); (3) decoder reverted to strict RV64I rejection (all Zbb/Zba arms removed from mvm decode/interp/virt + normalize), and the prover AND preprocessor now REJECT any non-RV64I word (audit::strict_rv64i_gate; loud error with the offending word and pc) — verified against the withdrawn Zbb keccak ELF (preprocess rc=1, prove decode fault). keccak/merkle pass the workload stage via the DISCLOSED --cycles floor semantics. marith gate green, mprove 35/0, selfcheck 13/13, prove+verify@4096 OK on fibonacci/keccak/merkle

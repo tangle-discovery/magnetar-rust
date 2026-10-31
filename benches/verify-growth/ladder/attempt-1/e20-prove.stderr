@@ -1,0 +1,43 @@
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 3736 KiB VmHWM 3736 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 3804 KiB VmHWM 3804 KiB
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 3904 KiB VmHWM 3904 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 3904 KiB VmHWM 3904 KiB
+[c3-timing]       guest_exec     start 
+[c3-rss]       guest_exec VmRSS 151852 KiB VmHWM 151988 KiB
+[c3-mall]       guest_exec arena 1 MiB mmap 144 MiB inuse 0 MiB free 1 MiB
+[c3-top]       guest_exec anon_regions 1 total 144 MiB top: 144M
+[c3-timing]         build_vs    24.202 s
+[c3-rss]         build_vs VmRSS 677156 KiB VmHWM 750236 KiB
+[c3-mall]         build_vs arena 2 MiB mmap 656 MiB inuse 0 MiB free 2 MiB
+[c3-top]         build_vs anon_regions 2 total 656 MiB top: 512M 144M
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer   668.076 s
+[c3-timing]   vs:minner_prep     0.008 s
+[c3-timing]            vs:vw     0.027 s
+[c3-timing]          vs:segs     3.101 s
+[c3-timing]         prove_vs   671.241 s
+[c3-rss]         prove_vs VmRSS 678884 KiB VmHWM 750236 KiB
+[c3-mall]         prove_vs arena 2 MiB mmap 656 MiB inuse 0 MiB free 2 MiB
+[c3-top]         prove_vs anon_regions 2 total 656 MiB top: 512M 144M
+[c3-geom] log_t=20 w_vars=4096 total_cols=4096 a_rom=5 sizeof(StepRecord)=144
+[c3-rss]   packed_witness VmRSS 678940 KiB VmHWM 750236 KiB
+[c3-mall]   packed_witness arena 2 MiB mmap 656 MiB inuse 0 MiB free 2 MiB
+[c3-top]   packed_witness anon_regions 2 total 656 MiB top: 512M 144M
+[c3-timing]      ram:presims     0.463 s
+[c3-rss2]      ram:presims VmRSS 810240 KiB VmHWM 810240 KiB
+[c3-timing]       ram:priors     0.937 s
+[c3-rss2]       ram:priors VmRSS 835224 KiB VmHWM 867996 KiB
+[c3-timing]       ram:i1i2i3    17.367 s
+[c3-rss2]       ram:i1i2i3 VmRSS 851744 KiB VmHWM 998944 KiB
+[c3-timing]         ram:incw     8.107 s
+[c3-rss2]         ram:incw VmRSS 851744 KiB VmHWM 1113324 KiB
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-rss2]     seq:comps[0] VmRSS 851744 KiB VmHWM 1113324 KiB
+[c3-timing]    seq:onehot[0]     4.424 s
+[c3-rss2]    seq:onehot[0] VmRSS 851744 KiB VmHWM 1113324 KiB
+[c3-timing]  seq:nonempty[0]     1.299 s
+[c3-rss2]  seq:nonempty[0] VmRSS 851744 KiB VmHWM 1113324 KiB
+[c3-timing]   seq:bitbind[0]     2.497 s
+[c3-rss2]   seq:bitbind[0] VmRSS 851748 KiB VmHWM 1113324 KiB
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-rss2]     seq:comps[1] VmRSS 851748 KiB VmHWM 1113324 KiB

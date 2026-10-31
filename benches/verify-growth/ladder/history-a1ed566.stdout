@@ -1,0 +1,7 @@
+commit a1ed56679f8c2069ea4da1b626d612a6a234a54b
+Author:     Discovery agents <discovery-agents@users.noreply.github.com>
+AuthorDate: Tue Oct 20 02:28:42 2026 +0000
+Commit:     Discovery agents <discovery-agents@users.noreply.github.com>
+CommitDate: Tue Oct 20 02:28:42 2026 +0000
+
+    floor-semantics: extend the guest budget (doubling to 2^24) until halt in BOTH guest runs (protocol3::run_guest_with_end shared by build_vs and prove_c3) — keccak/merkle prove again at --cycles 4096; fib proofs byte-identical (sha256 88dc59a9...)
