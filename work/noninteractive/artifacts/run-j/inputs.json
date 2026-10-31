@@ -1,0 +1,173 @@
+{
+  "schema": "magnetar-noninteractive-audit-j-v1",
+  "source_commit": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "security_bits": 0,
+  "whole_system_bound": null,
+  "query_arithmetic": {
+    "queries": 149,
+    "partial_levels": 10,
+    "rate": [
+      1,
+      8
+    ]
+  },
+  "historical_f128_conservative_coefficients": [
+    624,
+    552,
+    276,
+    234,
+    940,
+    552,
+    348,
+    376,
+    252,
+    168,
+    84,
+    84,
+    20,
+    164,
+    192
+  ],
+  "tape_degree_sums": [
+    50,
+    95,
+    76,
+    531,
+    603,
+    63,
+    104,
+    78,
+    52
+  ],
+  "shout_degree_sums": [
+    105,
+    70,
+    48,
+    105,
+    56,
+    46
+  ],
+  "premises": {
+    "interactive_quantum_pok": {
+      "established": false,
+      "missing": "An explicit quantum knowledge extractor for the exact C3 relation and every composition, with success and time bounds. Ordinary sum-check false-statement soundness is insufficient."
+    },
+    "exact_fs_compiler": {
+      "established": false,
+      "missing": "A finite reduction from the implemented SHA256 absorb-state/counter construction to the exact theorem FS oracle construction, including truncation, index rejection, multiple hashes and omitted previous challenge values."
+    },
+    "challenge_distribution": {
+      "established": false,
+      "missing": "All actual F128 and F256 tests, restricted-support onehot draws, gamma weights and distinct-index samples priced over their actual support; lifting F128 into F256 does not enlarge its entropy."
+    },
+    "round_and_query_regime": {
+      "established": false,
+      "missing": "Define adversary q_H, time, memory, concurrent/adaptive statements, actual verifier hash cost, logical challenge-block count and rejection/duplicate sampling or a termination-tail reduction. No adversarial cap follows from honest N_ch."
+    },
+    "commitment_extraction": {
+      "established": false,
+      "missing": "Concrete ROM/QROM Merkle extraction/binding theorem for the exact leaf/node codecs, codewords and hash reuse, including query-dependent quantum losses; digest-equation-count times2^-256 is not established."
+    },
+    "all_reductions_composed": {
+      "established": false,
+      "missing": "Sound virtual consumer discharge, Shout exact-one, all memory/state/router/PCS relation reductions, strict cycle-budget relation and complete current field ledger. Existing team ownership retained."
+    },
+    "row15_exception": {
+      "established": false,
+      "missing": "A named theorem and proof allowing query/proximity error to bypass the FS resource-dependent loss in this exact protocol; no such instantiation has been established."
+    }
+  },
+  "source_sha256": {
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mhash/src/dom.rs": "370e0242022a584f028d410dca1bb9db269fc81b1ebd322fcb47ad1a65300e55",
+    "crates/mhash/src/merkle.rs": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "crates/mprove/src/c3.rs": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0",
+    "crates/mprove/src/protocol3.rs": "9606c9b816d86d7d9ed20525787f675702859fc2e10365e85d01b873ac31f426",
+    "crates/mprove/src/memwire.rs": "4c88e91f2788b6921d488c07030a5bc92f69ea022d445cb961a5500f111456f2",
+    "crates/mprove/src/memwire_stages.rs": "538bad242571f7fce2cc8c8b54437f5fa0a4bf444b5b9b7d35578f60b3a2baa9",
+    "crates/mprove/src/memstages.rs": "5aa8746ec04d8bd86014ad251dc7fae44578f214430125f0052e699a816a3a36",
+    "crates/mprove/src/memstages_stages.rs": "8ea6548631874758eb49f54e5f06e5e53a541758f7f6ae8d7a0b116693aff73f",
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+    "crates/mmem/src/onehot.rs": "352ae3884a9e9c2b41f69574cac4c74786b81fa35913fadf081444037c32a8c4",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "docs/SOUNDNESS.md": "2e281d2ad1f3ceabba1770263354b2dfa2ddb4202b5dcc4c0b53b0f155d673f1",
+    "docs/SOUNDNESS-CURRENT.md": "ebc3621d063abfe695a5f3a666fad3cbf23dc7503b81775577eec8e333a7eb71",
+    "gaps.json": "596945570145e823fbb6cca17816d4ba7d18ca4d603f4c664d9f3ac5a0faee4a",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+  },
+  "mounted_input_sha256": {
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/commission.md": "6915220bc5f0f9c12c4233953335d843d4584382590161ab1294b689e4ce79c9",
+    "/home/agent/inputs/director-plan.md": "4d880ee90408d558332de7975db9b62412f9e713919c2550dd796696287400a0",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "/home/agent/inputs/repository.md": "1d17d4aa55b4248107dffadd4d8bba66f20490bfd05b2ba5808d4cc4b8285eb4"
+  },
+  "primary_pdfs": {
+    "multi-round-2023.pdf": "50f5ecc3758d9a2452bb949c4211f8c60abcac57c7a758f5c4fb78b6e92490c6",
+    "measure-reprogram-2003-05207v3.pdf": "73c54083050c9170769ca3cfbe38f05395e4a6db39e4fffa1b8992b59ef824aa",
+    "magnetar-1.pdf": "5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b",
+    "cms-tcc2019.pdf": "01865d489706d5c5e3eea5351ce1f8fe2a35717ba107d541aedc82b2fb6ebdf4"
+  },
+  "degree_scope": "Source schedules and inherited conservative coefficients only; no sum declared complete; exact applicability and extraction premises remain explicit.",
+  "source_observations": {
+    "router_store_cycle_degree": 8,
+    "router_store_block_degree": 2,
+    "shout_support_geometry": {
+      "n": 20,
+      "a": 15,
+      "pc": 4,
+      "lw": 8
+    },
+    "shout_source_support_degree_sums": [
+      90,
+      70,
+      48,
+      105,
+      56,
+      46
+    ],
+    "historical_shout_conservative_degree_sums": [
+      105,
+      70,
+      48,
+      105,
+      56,
+      46
+    ]
+  },
+  "theorem_sources": [
+    {
+      "name": "Don-Fehr-Majenz",
+      "publication": "CRYPTO 2020",
+      "version": "arXiv 2003.05207v3, 2022-03-07",
+      "url": "https://arxiv.org/pdf/2003.05207v3",
+      "page": 12,
+      "result": "Corollary 13",
+      "sha256": "73c54083050c9170769ca3cfbe38f05395e4a6db39e4fffa1b8992b59ef824aa"
+    },
+    {
+      "name": "Attema-Fehr-Klooss",
+      "publication": "Journal of Cryptology 36:36 (2023)",
+      "version": "Publisher 2023-08-08",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00145-023-09478-y.pdf",
+      "page": 35,
+      "result": "Theorem 3",
+      "sha256": "50f5ecc3758d9a2452bb949c4211f8c60abcac57c7a758f5c4fb78b6e92490c6"
+    },
+    {
+      "name": "Chiesa-Manohar-Spooner",
+      "publication": "TCC 2019 LNCS 11892 pp1-29",
+      "version": "Publisher conference version",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-030-36033-7_1.pdf",
+      "page": 16,
+      "result": "Section 2.9 BCS knowledge extraction",
+      "sha256": "01865d489706d5c5e3eea5351ce1f8fe2a35717ba107d541aedc82b2fb6ebdf4"
+    }
+  ]
+}

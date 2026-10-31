@@ -1,0 +1,154 @@
+SELFTEST PASS: known-good arithmetic accepted; 28 degraded fixtures rejected
+SOURCE HASHES VERIFIED at 9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed
+{
+  "source_commit": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "security_bits": 0,
+  "whole_system_bound": null,
+  "parameter_query_bound": [
+    76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445,
+    129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168
+  ],
+  "parameter_per_level_bits": 123.68117478509544,
+  "parameter_union_bits": 120.35924669020807,
+  "parameter_query_fraction_of_2^-120": 0.7795715302337742,
+  "parameter_union_le_2^-120": true,
+  "inherited_f128_conditional_bound": [
+    2433,
+    170141183460469231731687303715884105728
+  ],
+  "inherited_f128_conditional_bits": 115.75147939506157,
+  "AFK_hypothetical_Q0_query_bits": 120.35924669020807,
+  "AFK_hypothetical_Q1_query_bits": 119.35924669020807,
+  "DFM13_hypothetical_n1_q0_query_bits": 118.35924669020807,
+  "vs_exact_scalar_draw_formula": "3*s + 5*m + 6",
+  "vs_example_s20_m13_scalar_draws": 131,
+  "one_pcs_eval_scalar_draw_formula": "mu0 + 2*(R+1) + sum_i A_i",
+  "query_draws_A_i": "realized index attempts, including duplicates and raw rejection retries",
+  "raw_query_draw_hard_cap": null,
+  "full_system_challenge_round_count": null,
+  "independent_python_query_replays": [
+    {
+      "rows": 256,
+      "distinct": 149,
+      "hash_draws": 242,
+      "duplicate_draws": 93,
+      "rejected_raw_draws": 0
+    },
+    {
+      "rows": 4294967296,
+      "distinct": 149,
+      "hash_draws": 149,
+      "duplicate_draws": 0,
+      "rejected_raw_draws": 0
+    },
+    {
+      "rows": 68719476736,
+      "distinct": 149,
+      "hash_draws": 149,
+      "duplicate_draws": 0,
+      "rejected_raw_draws": 0
+    }
+  ],
+  "twist_kernel_min_scalar_draws_s20": {
+    "regs": 854,
+    "ram": 1016,
+    "scan": 384
+  },
+  "router_degree_schedule_s20": {
+    "shift": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "store": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ]
+  },
+  "shout_source_support_example_n20_a15_pc4_width8": [
+    90,
+    70,
+    48,
+    105,
+    56,
+    46
+  ],
+  "missing_premises": {
+    "interactive_quantum_pok": "An explicit quantum knowledge extractor for the exact C3 relation and every composition, with success and time bounds. Ordinary sum-check false-statement soundness is insufficient.",
+    "exact_fs_compiler": "A finite reduction from the implemented SHA256 absorb-state/counter construction to the exact theorem FS oracle construction, including truncation, index rejection, multiple hashes and omitted previous challenge values.",
+    "challenge_distribution": "All actual F128 and F256 tests, restricted-support onehot draws, gamma weights and distinct-index samples priced over their actual support; lifting F128 into F256 does not enlarge its entropy.",
+    "round_and_query_regime": "Define adversary q_H, time, memory, concurrent/adaptive statements, actual verifier hash cost, logical challenge-block count and rejection/duplicate sampling or a termination-tail reduction. No adversarial cap follows from honest N_ch.",
+    "commitment_extraction": "Concrete ROM/QROM Merkle extraction/binding theorem for the exact leaf/node codecs, codewords and hash reuse, including query-dependent quantum losses; digest-equation-count times2^-256 is not established.",
+    "all_reductions_composed": "Sound virtual consumer discharge, Shout exact-one, all memory/state/router/PCS relation reductions, strict cycle-budget relation and complete current field ledger. Existing team ownership retained.",
+    "row15_exception": "A named theorem and proof allowing query/proximity error to bypass the FS resource-dependent loss in this exact protocol; no such instantiation has been established."
+  }
+}
+End-to-end120-bit theorem: UNESTABLISHED; security_bits=0
