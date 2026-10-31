@@ -18,11 +18,10 @@
   {
     "id": "external-reference-evidence",
     "claims": [
-      "reference-evm",
       "reference-rv64i",
       "reference-second-zkvm"
     ],
-    "evidence": "Official QEMU10.0.13 evidence175921e now covers15 unchanged ELFs/105 rows plus55 generated programs/385 rows, with6 invalid-report canaries rejected. Root independently repeated all cases with3 new random seeds plus4 boundary seeds; docs/sources/reference-rv64i-root/receipt.json binds all hashes. Frozen local Python referee fails91/105; corrected owned artifact matches QEMU/models. Shared referee left unchanged. Private check interpreter agreement and claims-auditor acceptance remain UNKNOWN; real-EVM and second-zkVM evidence remain pending."
+    "evidence": "Official QEMU10.0.13 evidence175921e now covers15 unchanged ELFs/105 rows plus55 generated programs/385 rows, with6 invalid-report canaries rejected. Root independently repeated all cases with3 new random seeds plus4 boundary seeds; docs/sources/reference-rv64i-root/receipt.json binds all hashes. Frozen local Python referee fails91/105; corrected owned artifact matches QEMU/models. Shared referee left unchanged. Private check interpreter agreement and claims-auditor acceptance remain UNKNOWN; real-EVM and second-zkVM evidence remain pending. Run j: official Geth1.17.10 agrees with the delivered EVM guest on72 exact bytecode/calldata/storage outputs (37success,35exceptional), with5degraded-report canaries rejected; docs/reference-evm-j.md and artifacts/root-j/evm/run/receipt.json. This closes missing real-EVM execution evidence for these cases; external claims review remains pending. Second-zkVM evidence and ISA-auditor acceptance remain open."
   },
   {
     "id": "cycle-budget-binding",

@@ -121,7 +121,7 @@ EOF
     if "$BIN/magnetar-prove" --program "$GUEST" --input "$SEED" --cycles 16384 --proof "$WORK/proof14.bin" --public "$WORK/public14.json" >/dev/null 2>&1 && [ -f "$WORK/proof14.bin" ]; then
       P14=$(stat -c%s "$WORK/proof14.bin")
       R=$(python3 -c "print($P14/$P12)")
-      ok "prove 2^14"; if python3 -c "import sys; sys.exit(0 if $R < 4 else 1)"; then ok "proof growth 2^12->2^14 = ${R}x (<4x)"; else bad "proof growth 2^12->2^14 = ${R}x (>=4x)"; fi
+      ok "prove 2^14"; if [ "$P14" -le "$((2*P12))" ]; then ok "proof growth 2^12->2^14 = ${R}x (<=2x)"; else bad "proof growth 2^12->2^14 = ${R}x (>2x)"; fi
     else bad "prove 2^14"; fi
     T0=$(date +%s%N)
     "$BIN/magnetar-verify" --vk "$WORK/vk.bin" --cycles 4096 --proof "$WORK/proof.bin" --public "$WORK/public.json" >/dev/null 2>&1; RC12=$?
@@ -142,4 +142,4 @@ fi
 
 stage "RESULT"
 printf 'PASS=%d FAIL=%d SKIP=%d\n' "$PASS" "$FAIL" "$SKIP"
-[ "$FAIL" -eq 0 ]
+[ "$FAIL" -eq 0 ] && [ "$SKIP" -eq 0 ]

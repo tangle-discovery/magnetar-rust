@@ -1,0 +1,9 @@
+{
+  "archive_url": "https://gethstore.blob.core.windows.net/builds/geth-alltools-linux-amd64-1.17.10-1df30b18.tar.gz",
+  "archive_sha256": "f991c32e5b7bb68db97a1b06d50c7c06f6aa9ae84d8f6f9b2301dc02cad2a7cf",
+  "version": "evm1.17.10-stable-1df30b18",
+  "reference_source": "https://github.com/ethereum/go-ethereum/blob/v1.17.10/cmd/evm/runner.go",
+  "source_sha256": "303f0b8298a64bae896a3c3843f744fcf059e19583357506a5fff3a5e48208f0",
+  "tool_license": "GPL-3.0-or-later; independent executable, not linked or vendored in the Rust workspace",
+  "scope": "Exact commissioned fixed EVM bytecode; input/output reference only"
+}
