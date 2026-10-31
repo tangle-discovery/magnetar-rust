@@ -214,6 +214,8 @@ def matrix(p):
     p.receipt["failed_controls"] = failed
     p.save()
     print("HOSTILE_MATRIX", "PASS" if not failed else "OPEN", "failures=" + repr(failed))
+    if failed:
+        sys.exit(1)
 
 
 def growth(p):
