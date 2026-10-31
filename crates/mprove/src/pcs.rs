@@ -38,12 +38,17 @@ use mpoly::PolyId;
 /// VirtualBytecode is a partial repair: Pc and Fetch have consuming reductions;
 /// the other inherited virtual-segment gaps remain open.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum WitnessCommitments { Full, VirtualBytecode, VirtualBytecodeAndShift }
+pub enum WitnessCommitments { Full, VirtualBytecode, VirtualBytecodeAndShift, VirtualBytecodeShiftState }
 
 impl WitnessCommitments {
     fn includes(self, code: u32) -> bool {
-        self == Self::Full || (!crate::virtual_bytecode::owns(code)
-            && (self != Self::VirtualBytecodeAndShift || !crate::virtual_shift::owns(code)))
+        match self {
+            Self::Full => true,
+            Self::VirtualBytecode => !crate::virtual_bytecode::owns(code),
+            Self::VirtualBytecodeAndShift => !crate::virtual_bytecode::owns(code) && !crate::virtual_shift::owns(code),
+            Self::VirtualBytecodeShiftState => !crate::virtual_bytecode::owns(code)
+                && !crate::virtual_shift::owns(code) && !crate::virtual_state::owns(code),
+        }
     }
 }
 

@@ -22,6 +22,7 @@ pub mod regs;
 pub mod state_continuity;
 pub mod virtual_bytecode;
 pub mod virtual_shift;
+pub mod virtual_state;
 pub mod wire;
 
 pub use ledger::{ClaimLedger, LedgerEntry, Stage};
