@@ -1,0 +1,2 @@
+artifacts/inherited-25b/diet6: {"CLI_failures_without_stdout": 23, "binary_canaries_rejected": 123, "exact_total": 956804, "good_proof_sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a", "report_canaries_rejected": 19, "verdict": "PASS"}
+WIRE ACCOUNTING REPLAY PASS
