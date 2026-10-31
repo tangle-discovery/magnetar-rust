@@ -1,0 +1,606 @@
+{
+  "time_utc": "2026-10-31T23:10:20.711506+00:00",
+  "source_commit": "8af7d5e500add352fe014ef16e7df256ffd7e1b8",
+  "mounted_input_sha256": {
+    "claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "commission.md": "6915220bc5f0f9c12c4233953335d843d4584382590161ab1294b689e4ce79c9",
+    "director-plan.md": "4d880ee90408d558332de7975db9b62412f9e713919c2550dd796696287400a0",
+    "previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "repository.md": "1d17d4aa55b4248107dffadd4d8bba66f20490bfd05b2ba5808d4cc4b8285eb4",
+    "profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+    "sources/gaps.json.md": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+    "sources/handoff.md": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "sources/open-blockers.md": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+    "sources/provenance.json": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+    "sources/v6-battery.md": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+  },
+  "native_statement_case_verdicts": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk.bin"
+      ],
+      "exit": 0,
+      "verdict": [],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_hashes": {}
+    },
+    {
+      "name": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/public.json"
+      ],
+      "exit": 0,
+      "verdict": [],
+      "stderr_sha256": "a5ae5f3c4c8e784ddc892c852a3e70e9a4922d5f3e0c61a6ee2355a34187c332",
+      "case_hashes": {}
+    },
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/honest/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/honest/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/honest/public.json"
+      ],
+      "exit": 0,
+      "verdict": [
+        "[verify-warm] run 1/1 55.48 ms ACCEPT"
+      ],
+      "stderr_sha256": "8ee026ecfa88b6375c9f13a642b9924c693479d2adf09a598cd4575cb1d5362c",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "coordinated-key-public-identity-rebound",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/coordinated-key-public-identity-rebound/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/coordinated-key-public-identity-rebound/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/coordinated-key-public-identity-rebound/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 6.58 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "59507d0aa5fd4b62715818c10e72766e8c8c4faaf245bc36c96d200f4dcf5889",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "2830d4a55fef6b25a2db6dca1c273026fb4c0c3115bbe3c927b6060a8117325f",
+        "public.json": "694c3fd54c30d9154cffa71199f1e6f4cc52ac54efce795ed35089904072844d"
+      }
+    },
+    {
+      "name": "vk-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-rom-root/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-rom-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-rom-root/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 6.71 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "a466933ab90dddf42f9a1151768e432f017dee7f0c7b81958cac1a0c8244be4f",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "1cc2b60de7d3545587651196e56b1ea4d937745ea08eaf4f3fa3317e6fd1e784",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "vk-ram0-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-ram0-root/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-ram0-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-ram0-root/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 12.68 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "550960f51607d26ef26bc579a1251833d5bc4e6286f578d52a6535a6e9522e8e",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "4bb3969d041fc85ff1e4b73dc802bff20137d19e2bf175399402a1a629c78f5f",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "vk-entry",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-entry/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-entry/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-entry/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 12.66 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "76b4f05751f268bab093595d2a6f671ae46e6453d0ef7337e501e3003b8d3495",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "4ab4f92610d78ecd7fda7b55666d026ed8f9e2089b3d25c7296d670f7b7d8528",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "vk-config",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-config/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-config/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-config/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 6.56 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vk machine_config_hash does not match the constraint set for log_rows_rom"
+      ],
+      "stderr_sha256": "5b654dbe97b9f99202327649396dcd2dd2b1effd5173da815ac1e3f38cf84b63",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "09de591649e85ab0b54342872afdcb014da2d2b50b428d01adda3affdbb7a1e4",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "input-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-0/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 14.56 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "aa70bb84c764d73e4c975d81d0672a3ad0e61c224de7c3ebdf398f7b70cd9006",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "730b4c1640d5252274451a38174a42bb73bbe412bba796c4fadd2595bd3956f1"
+      }
+    },
+    {
+      "name": "input-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-31/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-31/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 6.41 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "e7f56c7abd1d9e2783a22df91f5724e13644db0bc96f339746629d1a3bfdddbe",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "0b42035d8fd69a04324a43b3604d7928f245e23e472af04351b8dd7867d2edaa"
+      }
+    },
+    {
+      "name": "output-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-0/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 20.47 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "71fe61e0a2d28a6806b5c249828128d894448308bbaba2084a4722f739ffbea8",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "f6afcd199068ac69b6047b9caed55b07d0dc7dd517b68c47e78d7aa6b221f6c8"
+      }
+    },
+    {
+      "name": "output-byte-7",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-7/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-7/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-7/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 7.89 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "ad038ecfc778c6e7e459abaae658e099dd77105685d187b0381484b466081aca",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "f69efb4e328b2bf2fc7359c2e43017196d3fd5b055a3829b83d4650e3c6a371b"
+      }
+    },
+    {
+      "name": "output-append",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-append/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-append/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-append/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 13.05 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "573e3d514d9466376767a08f19cfe96617b7be87e55043955c9dcbd8a2f0622b",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "830fb51e284daf20cb2f6302fef1eb75197dff50c25cb3a730cfed00104a8219"
+      }
+    },
+    {
+      "name": "output-empty",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-empty/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-empty/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-empty/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 7.69 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "ad003a2e69d059e8084cd525ba1f590663f358a5c5fdd66a7b0e329dba28fbb8",
+      "case_hashes": {
+        "proof.bin": "bd5c9b0ff712d36e3bfe9db5d5db1d088050b0e121bc2edf33c2c172a5f03dd0",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "080b29ed1caad6ba8b5d8ace47b3a8448d743e47a03a4defe784877670827e08"
+      }
+    },
+    {
+      "name": "header-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-version/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-version/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "magnetar-verify: REJECT \u2014 bad version 2"
+      ],
+      "stderr_sha256": "120c7267f697e5f376cd5589b5d286fbce4fb449368e59edc050c69a712313d3",
+      "case_hashes": {
+        "proof.bin": "a411ff4342342cb34c81dd909fa8b30bd50a6b1b0569a9dcb9e202f14999de8b",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "header-logT",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-logT/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-logT/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-logT/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 8.85 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: BadShape"
+      ],
+      "stderr_sha256": "9c5e9e91da56b92e58c9456798e2e39f7791464a7b0da798754ce3a89b2aa0f7",
+      "case_hashes": {
+        "proof.bin": "599721378b7472cc2007d0e6681f8ccf68ce2a179a08237267f8e60650658281",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "header-retired",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-retired/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-retired/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-retired/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 7.35 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "867268c205aeb7c75ecd04f8d84d66c0a190caba41b06e9c2cbdb29ea35817a6",
+      "case_hashes": {
+        "proof.bin": "1fca989187fed01a847a5a5573b719ea059a6744f722cf7f2eac5e0b35174905",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "cmG-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-0/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 16.80 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "717bdea678554445dd8cb549e1fbbde0f64c909b3d0225a7176d40ff0c207134",
+      "case_hashes": {
+        "proof.bin": "e69e52020811d251c57360498b972b0960098a0554ad7fbe0872b1b3e38c8463",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "cmG-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-31/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-31/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 13.10 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "70ee87787516b65872efca7ed63f15688cd7e8b326e3f8ec756da7507441ef97",
+      "case_hashes": {
+        "proof.bin": "2c6862bb932694d3c00d0d1b2b600be7f2349e1f7a6e691ca856da8a5a18217d",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "state-continuity-input-low",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-low/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-low/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-low/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 11.26 ms REJECT",
+        "magnetar-verify: REJECT \u2014 state continuity: round polynomial sum mismatch"
+      ],
+      "stderr_sha256": "29f6ece6c92c0c9bde27679bf13a5d6af5989b1d1bf2478d87271584b93c2529",
+      "case_hashes": {
+        "proof.bin": "73101e1627befc9b296c78da95b0e77976eda71801dd640587a2db9939958b88",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "state-continuity-input-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-high/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-high/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 43.02 ms REJECT",
+        "magnetar-verify: REJECT \u2014 state continuity: round polynomial sum mismatch"
+      ],
+      "stderr_sha256": "bf43adc0373cade21988958785f83f09aa0aec9ad9954890a4d383048865a9d9",
+      "case_hashes": {
+        "proof.bin": "0cc2b65e48fd93cc832f4d660bddece65207da797f9b68d75fa626bdd16b1383",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "state-continuity-output-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-output-high/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-output-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-output-high/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 14.58 ms REJECT",
+        "magnetar-verify: REJECT \u2014 state continuity: final value mismatch"
+      ],
+      "stderr_sha256": "6b749ed8895574b4d2c4d88d1cef75cd08cc32bae9c48a2b99cbce58a63819b0",
+      "case_hashes": {
+        "proof.bin": "6360bfdf859bfbadf474e576b1a1b49820a87f3d803de50c9b6cd7f1d1750938",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "combined-state-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/combined-state-version/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/combined-state-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/combined-state-version/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 14.42 ms REJECT",
+        "magnetar-verify: REJECT \u2014 unsupported combined state section version"
+      ],
+      "stderr_sha256": "250f68fbcaefaf220d4b3bd8b1c21bcae2c1118f289cfa94bd3e0daf0ea7b5a5",
+      "case_hashes": {
+        "proof.bin": "b4d280b7c003f322b9ca5596e8a1e995ef081309b0ce5842e16283a20d47b840",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    },
+    {
+      "name": "VS-round-message",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/VS-round-message/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/VS-round-message/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/VS-round-message/public.json"
+      ],
+      "exit": 1,
+      "verdict": [
+        "[verify-warm] run 1/1 9.66 ms REJECT",
+        "magnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+      ],
+      "stderr_sha256": "772b693f9893962158853f381196dd5adff8a3b672b52461c8205271a8585cea",
+      "case_hashes": {
+        "proof.bin": "6afb285cbdfbcc3f22db7923d4a63298f830bbd82cbf87140cee888163b2e911",
+        "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+        "public.json": "23d4c200253052114f865850b271d82e768e2ce63f7f7e9a94eb192bf75ed9ef"
+      }
+    }
+  ],
+  "qemu_all_cases": "6/6",
+  "native_boundary_cases": "28/28",
+  "scope": "Only executed controls and current guest costs; faithful impossibility UNKNOWN; full source-faithful virtual discharge unresolved."
+}
