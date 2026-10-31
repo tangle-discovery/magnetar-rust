@@ -1,0 +1,26 @@
+{
+  "measured_outcome": "conditional F256 field-support repair; whole-system security UNESTABLISHED",
+  "protocol_source_commit": "02cbbd67ac2ee3cf19391db4fec54fe1ff376b1a",
+  "evidence_commit": "f816fb8",
+  "state_page": "pages/magnetar-rust-sandbox/work/proof-size/f256-j.md",
+  "state_page_initial_write": "confirmed before 15-minute check-in",
+  "state_page_measured_update": "receipt knowledge_record#4 pending",
+  "initial_source_page_receipts": ["knowledge_record#1", "knowledge_record#2", "knowledge_record#3"],
+  "read_receipts": ["knowledge_read#5", "knowledge_read#6"],
+  "bulk_final_publication": "HTTP 502 transport send error for 39-page 2407591-character proposal",
+  "diagnosed_recovery": "report_blocked with original arguments also returned HTTP 502",
+  "small_handoff_publication": "HTTP 502 transport send error",
+  "split_final_page_receipts": ["knowledge_record#7", "knowledge_record#8", "knowledge_record#9", "knowledge_record#10", "knowledge_record#11"],
+  "split_groups": [
+    {"pages": 13, "characters": 347631},
+    {"pages": 8, "characters": 658045},
+    {"pages": 6, "characters": 670786},
+    {"pages": 10, "characters": 690671},
+    {"pages": 2, "characters": 40458}
+  ],
+  "final_pages": 39,
+  "final_source_page_prefix": "pages/magnetar-rust-sandbox/artifacts/proof-size/f256-j/source/",
+  "final_evidence_page_prefix": "pages/magnetar-rust-sandbox/artifacts/proof-size/f256-j/",
+  "persistence_status": "UNCONFIRMED; pending receipts are not successful publication claims",
+  "recovery_source": "all final source and exact binary evidence are committed and pushed on the configured worker ref"
+}
