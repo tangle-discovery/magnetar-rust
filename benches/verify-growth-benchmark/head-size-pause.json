@@ -1,0 +1,9 @@
+{
+  "pid": 8810,
+  "pause_utc": "2026-10-31T02:34:43.984618+00:00",
+  "reason": "Fresh real e14 proof for required 4x proof-byte scope, one prover at a time; large endpoint recoverable",
+  "proving_wall_includes_pause": true,
+  "e14_prove_exit": 0,
+  "partial_timing_exit": 0,
+  "resume_utc": "2026-10-31T02:35:36.026632+00:00"
+}

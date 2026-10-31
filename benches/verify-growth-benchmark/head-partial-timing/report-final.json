@@ -1,0 +1,16 @@
+{
+  "validity": "UNKNOWN",
+  "issues": [
+    "HEAD-partial: missing endpoint"
+  ],
+  "arms": {
+    "HEAD-partial": {
+      "verify_growth": "UNKNOWN missing 2^12 or 2^20 endpoint",
+      "proof_4x_bytes_ratio": 1.2530548587150834,
+      "proof_within_2x": true
+    }
+  },
+  "official_acceptance": "UNKNOWN",
+  "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+  "soundness": "UNKNOWN pending independent audit"
+}

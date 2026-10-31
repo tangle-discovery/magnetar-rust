@@ -1,0 +1,53 @@
+{
+  "arm": "RouteA-reused",
+  "point": 20,
+  "cycles": 1048576,
+  "proof_log2_t": 20,
+  "retired": 732652,
+  "proof_bytes": 958808,
+  "key_bytes": 155,
+  "output_bytes": 8,
+  "hashes": {
+    "vk.bin": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+    "proof.bin": "4f0cb8d2d65eaed884111645f0e58e14c60f7c0f87da90f6bf805cb35a697a44",
+    "public.json": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+    "magnetar-verify": "1c1de618592ab2974cad00c2a53196452f24fb7158157cd33fa0a2b3a3bd17f6"
+  },
+  "prepared_source": {
+    "argv": [
+      "git",
+      "show",
+      "-s",
+      "--format=%H %T %P",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "2adaf6dbf3970e26cab0708dea9020fa56364544 ffb5d808a7134f89c771d9b3c5a8cb5273017a80 c912f1c8f37d6039fa788317c715f3b6e2b39ea1 351562e1708c8348e0e52a95c0f284fad5a7cdac\n",
+    "stderr": ""
+  },
+  "original_program": "/home/agent/workspace/controls/routea/guests/scale/bin/fibonacci-scale.e20.elf",
+  "cold_ms": [
+    107.367877,
+    94.522701,
+    94.666969,
+    80.920794,
+    84.02858
+  ],
+  "warm_ms": [
+    53.68,
+    53.27,
+    59.23,
+    55.88,
+    55.81
+  ],
+  "honest": true,
+  "probes": {
+    "byte_flip": true,
+    "changed_output": true,
+    "wrong_key": true
+  },
+  "no_program": true,
+  "virtual_cycles": 732653,
+  "padded_virtual_cycles": 1048576,
+  "stage_profile_exit": 0
+}

@@ -1,0 +1,19 @@
+{
+  "validity": "COMPLETE_LOCAL_MEASUREMENT",
+  "issues": [],
+  "arms": {
+    "RouteA-reused": {
+      "cold_ms": 1.122317819284329,
+      "warm_ms": 1.0396795827123697,
+      "within_8x": true
+    },
+    "rc3-reused": {
+      "cold_ms": 17.748527085528575,
+      "warm_ms": 26.12298479963151,
+      "within_8x": false
+    }
+  },
+  "official_acceptance": "UNKNOWN",
+  "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+  "soundness": "UNKNOWN pending independent audit"
+}

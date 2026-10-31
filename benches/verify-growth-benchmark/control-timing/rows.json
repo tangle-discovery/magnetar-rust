@@ -1,0 +1,214 @@
+[
+  {
+    "arm": "rc3-reused",
+    "point": 12,
+    "cycles": 4096,
+    "proof_log2_t": 12,
+    "retired": 3141,
+    "proof_bytes": 661912,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+      "proof.bin": "a727f0d4b5661d58ff5c3a4d43a59e70eabc5624791d6c994bdec972b68ef01e",
+      "public.json": "7e5b6478325a7a34e0bae0a41050d7c0a639e938362cee27b11ff7249f094f94",
+      "magnetar-verify": "f940fa97f8581200b123cf3b93c63e61c2baccfba40674def5387c24e6f73073"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "112c26573e242ca91f60ab1f885e1ca956c6faac bed15d91cc4a225f2c8688f88443998d3ed95fa9 05da0417887c19e4aefb6e3b1123f0c66ff87332 5ea70c1ddc5d11862f4536cb74a7d19be3d24bbd\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/controls/rc3/guests/scale/bin/fibonacci-scale.e12.elf",
+    "cold_ms": [
+      93.161855,
+      89.536713,
+      96.386452,
+      157.713435,
+      137.31145
+    ],
+    "warm_ms": [
+      64.39,
+      65.13,
+      72.29,
+      63.96,
+      75.65
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 3142,
+    "padded_virtual_cycles": 4096,
+    "stage_profile_exit": 0
+  },
+  {
+    "arm": "rc3-reused",
+    "point": 20,
+    "cycles": 1048576,
+    "proof_log2_t": 20,
+    "retired": 732652,
+    "proof_bytes": 958808,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+      "proof.bin": "a86ffad52177f4baf6ebfe5d6539771a4aeaef6751403150d3f4426029bcc422",
+      "public.json": "0fe7cc6abc6127d259a0b67373d99ec20fd679ae1cbf39e206f609f7b20655fc",
+      "magnetar-verify": "f940fa97f8581200b123cf3b93c63e61c2baccfba40674def5387c24e6f73073"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "112c26573e242ca91f60ab1f885e1ca956c6faac bed15d91cc4a225f2c8688f88443998d3ed95fa9 05da0417887c19e4aefb6e3b1123f0c66ff87332 5ea70c1ddc5d11862f4536cb74a7d19be3d24bbd\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/controls/rc3/guests/scale/bin/fibonacci-scale.e20.elf",
+    "cold_ms": [
+      1433.815552,
+      1805.961055,
+      1781.522416,
+      1710.717554,
+      1659.250223
+    ],
+    "warm_ms": [
+      1769.71,
+      1746.09,
+      1606.28,
+      1701.39,
+      1700.22
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 732653,
+    "padded_virtual_cycles": 1048576,
+    "stage_profile_exit": 0
+  },
+  {
+    "arm": "RouteA-reused",
+    "point": 12,
+    "cycles": 4096,
+    "proof_log2_t": 12,
+    "retired": 3141,
+    "proof_bytes": 661912,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+      "proof.bin": "f416e2b40cbe618c5524002dc0ae6cbee9b1be5246f3034863376f2a69e6f7a2",
+      "public.json": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+      "magnetar-verify": "1c1de618592ab2974cad00c2a53196452f24fb7158157cd33fa0a2b3a3bd17f6"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "2adaf6dbf3970e26cab0708dea9020fa56364544 ffb5d808a7134f89c771d9b3c5a8cb5273017a80 c912f1c8f37d6039fa788317c715f3b6e2b39ea1 351562e1708c8348e0e52a95c0f284fad5a7cdac\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/controls/routea/guests/scale/bin/fibonacci-scale.e12.elf",
+    "cold_ms": [
+      105.813783,
+      88.730423,
+      77.872666,
+      78.852332,
+      84.220975
+    ],
+    "warm_ms": [
+      46.01,
+      53.68,
+      56.58,
+      81.12,
+      45.63
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 3142,
+    "padded_virtual_cycles": 4096,
+    "stage_profile_exit": 0
+  },
+  {
+    "arm": "RouteA-reused",
+    "point": 20,
+    "cycles": 1048576,
+    "proof_log2_t": 20,
+    "retired": 732652,
+    "proof_bytes": 958808,
+    "key_bytes": 155,
+    "output_bytes": 8,
+    "hashes": {
+      "vk.bin": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+      "proof.bin": "4f0cb8d2d65eaed884111645f0e58e14c60f7c0f87da90f6bf805cb35a697a44",
+      "public.json": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+      "magnetar-verify": "1c1de618592ab2974cad00c2a53196452f24fb7158157cd33fa0a2b3a3bd17f6"
+    },
+    "prepared_source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%H %T %P",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "2adaf6dbf3970e26cab0708dea9020fa56364544 ffb5d808a7134f89c771d9b3c5a8cb5273017a80 c912f1c8f37d6039fa788317c715f3b6e2b39ea1 351562e1708c8348e0e52a95c0f284fad5a7cdac\n",
+      "stderr": ""
+    },
+    "original_program": "/home/agent/workspace/controls/routea/guests/scale/bin/fibonacci-scale.e20.elf",
+    "cold_ms": [
+      107.367877,
+      94.522701,
+      94.666969,
+      80.920794,
+      84.02858
+    ],
+    "warm_ms": [
+      53.68,
+      53.27,
+      59.23,
+      55.88,
+      55.81
+    ],
+    "honest": true,
+    "probes": {
+      "byte_flip": true,
+      "changed_output": true,
+      "wrong_key": true
+    },
+    "no_program": true,
+    "virtual_cycles": 732653,
+    "padded_virtual_cycles": 1048576,
+    "stage_profile_exit": 0
+  }
+]

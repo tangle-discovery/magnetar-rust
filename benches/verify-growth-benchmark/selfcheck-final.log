@@ -1,0 +1,6 @@
+=== 1. offline build (cargo build --release --offline --locked)
+PASS offline build
+PASS CLI binaries present
+=== 2. flag surface: preprocess/prove/verify
+PASS preprocess
+PASS vk < 4096 B (155)

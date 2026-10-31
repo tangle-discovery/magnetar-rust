@@ -1,0 +1,183 @@
+{
+  "time": "2026-10-31T02:33:28.983583+00:00",
+  "validity": "LOCAL_SOURCE_COMPATIBLE_REUSED_PROOF_MEASUREMENT",
+  "historical_generator_binary": "UNKNOWN",
+  "fresh_HEAD_endpoint_pair": "UNKNOWN proof pending",
+  "interversion_matched_input_speedup": "UNKNOWN different seeds",
+  "independent_remeasurement": "UNKNOWN",
+  "contended_host": true,
+  "rows": [
+    {
+      "arm": "rc3-reused",
+      "point": 12,
+      "cycles": 4096,
+      "retired": 3141,
+      "virtual_cycles": 3142,
+      "padded_virtual_cycles": 4096,
+      "proof_bytes": 661912,
+      "key_bytes": 155,
+      "output_bytes": 8,
+      "hashes": {
+        "vk.bin": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+        "proof.bin": "a727f0d4b5661d58ff5c3a4d43a59e70eabc5624791d6c994bdec972b68ef01e",
+        "public.json": "7e5b6478325a7a34e0bae0a41050d7c0a639e938362cee27b11ff7249f094f94",
+        "magnetar-verify": "f940fa97f8581200b123cf3b93c63e61c2baccfba40674def5387c24e6f73073"
+      },
+      "honest": true,
+      "no_program": true,
+      "probes": {
+        "byte_flip": true,
+        "changed_output": true,
+        "wrong_key": true
+      },
+      "cold_cli_ms_median": 96.386452,
+      "warm_whole_verify_ms_median": 65.13,
+      "stage_profile_wall_marks": [
+        "[c3-timing]          v_parse     start ",
+        "[c3-timing]      v_verify_vs     0.019 s",
+        "[c3-timing]     v_twist_regs     0.001 s",
+        "[c3-timing]      v_twist_ram     0.005 s",
+        "[c3-timing]           v_tape     0.002 s",
+        "[c3-timing]           v_scan     0.001 s",
+        "[c3-timing]          v_state     0.000 s",
+        "[c3-timing]          v_shift     0.005 s",
+        "[c3-timing]          v_store     0.000 s",
+        "[c3-timing]          v_shout     0.000 s",
+        "[c3-timing]       v_assemble     0.000 s",
+        "[c3-timing]     v_pcs_decode     0.000 s",
+        "[c3-timing]            v_pcs     0.093 s",
+        "[c3-timing]       v_rom_open     0.002 s",
+        "[c3-timing]      v_ram0_open     0.005 s"
+      ]
+    },
+    {
+      "arm": "rc3-reused",
+      "point": 20,
+      "cycles": 1048576,
+      "retired": 732652,
+      "virtual_cycles": 732653,
+      "padded_virtual_cycles": 1048576,
+      "proof_bytes": 958808,
+      "key_bytes": 155,
+      "output_bytes": 8,
+      "hashes": {
+        "vk.bin": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+        "proof.bin": "a86ffad52177f4baf6ebfe5d6539771a4aeaef6751403150d3f4426029bcc422",
+        "public.json": "0fe7cc6abc6127d259a0b67373d99ec20fd679ae1cbf39e206f609f7b20655fc",
+        "magnetar-verify": "f940fa97f8581200b123cf3b93c63e61c2baccfba40674def5387c24e6f73073"
+      },
+      "honest": true,
+      "no_program": true,
+      "probes": {
+        "byte_flip": true,
+        "changed_output": true,
+        "wrong_key": true
+      },
+      "cold_cli_ms_median": 1710.717554,
+      "warm_whole_verify_ms_median": 1701.39,
+      "stage_profile_wall_marks": [
+        "[c3-timing]          v_parse     start ",
+        "[c3-timing]      v_verify_vs     0.023 s",
+        "[c3-timing]     v_twist_regs     0.004 s",
+        "[c3-timing]      v_twist_ram     0.005 s",
+        "[c3-timing]           v_tape     0.004 s",
+        "[c3-timing]           v_scan     0.003 s",
+        "[c3-timing]          v_state     0.000 s",
+        "[c3-timing]          v_shift     0.004 s",
+        "[c3-timing]          v_store     0.000 s",
+        "[c3-timing]          v_shout     0.000 s",
+        "[c3-timing]       v_assemble     0.003 s",
+        "[c3-timing]     v_pcs_decode     0.004 s",
+        "[c3-timing]            v_pcs     1.586 s",
+        "[c3-timing]       v_rom_open     0.020 s",
+        "[c3-timing]      v_ram0_open     0.005 s"
+      ]
+    },
+    {
+      "arm": "RouteA-reused",
+      "point": 12,
+      "cycles": 4096,
+      "retired": 3141,
+      "virtual_cycles": 3142,
+      "padded_virtual_cycles": 4096,
+      "proof_bytes": 661912,
+      "key_bytes": 155,
+      "output_bytes": 8,
+      "hashes": {
+        "vk.bin": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+        "proof.bin": "f416e2b40cbe618c5524002dc0ae6cbee9b1be5246f3034863376f2a69e6f7a2",
+        "public.json": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+        "magnetar-verify": "1c1de618592ab2974cad00c2a53196452f24fb7158157cd33fa0a2b3a3bd17f6"
+      },
+      "honest": true,
+      "no_program": true,
+      "probes": {
+        "byte_flip": true,
+        "changed_output": true,
+        "wrong_key": true
+      },
+      "cold_cli_ms_median": 84.220975,
+      "warm_whole_verify_ms_median": 53.68,
+      "stage_profile_wall_marks": [
+        "[c3-timing]          v_parse     start ",
+        "[c3-timing]      v_verify_vs     0.010 s",
+        "[c3-timing]     v_twist_regs     0.001 s",
+        "[c3-timing]      v_twist_ram     0.002 s",
+        "[c3-timing]           v_tape     0.002 s",
+        "[c3-timing]           v_scan     0.001 s",
+        "[c3-timing]          v_state     0.000 s",
+        "[c3-timing]          v_shift     0.002 s",
+        "[c3-timing]          v_store     0.000 s",
+        "[c3-timing]          v_shout     0.000 s",
+        "[c3-timing]       v_assemble     0.000 s",
+        "[c3-timing]     v_pcs_decode     0.000 s",
+        "[c3-timing]            v_pcs     0.049 s",
+        "[c3-timing]       v_rom_open     0.002 s",
+        "[c3-timing]      v_ram0_open     0.001 s"
+      ]
+    },
+    {
+      "arm": "RouteA-reused",
+      "point": 20,
+      "cycles": 1048576,
+      "retired": 732652,
+      "virtual_cycles": 732653,
+      "padded_virtual_cycles": 1048576,
+      "proof_bytes": 958808,
+      "key_bytes": 155,
+      "output_bytes": 8,
+      "hashes": {
+        "vk.bin": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+        "proof.bin": "4f0cb8d2d65eaed884111645f0e58e14c60f7c0f87da90f6bf805cb35a697a44",
+        "public.json": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+        "magnetar-verify": "1c1de618592ab2974cad00c2a53196452f24fb7158157cd33fa0a2b3a3bd17f6"
+      },
+      "honest": true,
+      "no_program": true,
+      "probes": {
+        "byte_flip": true,
+        "changed_output": true,
+        "wrong_key": true
+      },
+      "cold_cli_ms_median": 94.522701,
+      "warm_whole_verify_ms_median": 55.81,
+      "stage_profile_wall_marks": [
+        "[c3-timing]          v_parse     start ",
+        "[c3-timing]      v_verify_vs     0.019 s",
+        "[c3-timing]     v_twist_regs     0.005 s",
+        "[c3-timing]      v_twist_ram     0.003 s",
+        "[c3-timing]           v_tape     0.004 s",
+        "[c3-timing]           v_scan     0.001 s",
+        "[c3-timing]          v_state     0.000 s",
+        "[c3-timing]          v_shift     0.006 s",
+        "[c3-timing]          v_store     0.000 s",
+        "[c3-timing]          v_shout     0.000 s",
+        "[c3-timing]       v_assemble     0.000 s",
+        "[c3-timing]     v_pcs_decode     0.000 s",
+        "[c3-timing]            v_pcs     0.067 s",
+        "[c3-timing]       v_rom_open     0.014 s",
+        "[c3-timing]      v_ram0_open     0.001 s"
+      ]
+    }
+  ]
+}

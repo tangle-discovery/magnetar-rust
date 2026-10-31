@@ -1,0 +1,10 @@
+{
+  "validity": "UNKNOWN",
+  "issues": [
+    "HEAD-partial: missing endpoint"
+  ],
+  "arms": {},
+  "official_acceptance": "UNKNOWN",
+  "proof_4x_size_gate": "UNKNOWN unless independently measured e14",
+  "soundness": "UNKNOWN pending independent audit"
+}

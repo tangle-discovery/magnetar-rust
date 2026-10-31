@@ -1,0 +1,8 @@
+{
+  "pid": 8810,
+  "pause_utc": "2026-10-31T02:31:51.026298+00:00",
+  "reason": "Remove local prover competition while measuring registered control verifier endpoint pairs",
+  "proving_wall_includes_pause": true,
+  "measurement_exit": 0,
+  "resume_utc": "2026-10-31T02:32:21.664559+00:00"
+}
