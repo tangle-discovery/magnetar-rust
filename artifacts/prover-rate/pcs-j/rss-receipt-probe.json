@@ -1,0 +1,94 @@
+{
+  "kind": "unsafe-baseline accounting diagnostic",
+  "source_sha256": "0cba1004cf60ba6dde7cb007094575793e4d37ba1eb1dc28c549cbe51719bc7a",
+  "hostname": "51ba186cb34b",
+  "kernel": "6.8.0-147-generic",
+  "utc": "2026-10-31T23:23:59Z",
+  "stabilized_child": [
+    {
+      "requested_mib": 0,
+      "child_ru_maxrss_kib": 16768,
+      "parent_status": {
+        "VmRSS": 16604,
+        "VmHWM": 16604,
+        "RssAnon": 6468,
+        "RssFile": 10136,
+        "RssShmem": 0
+      },
+      "parent_smaps_rollup_rss_kib": 16604,
+      "paired_read_elapsed_s": 0.000684524000462261
+    },
+    {
+      "requested_mib": 32,
+      "child_ru_maxrss_kib": 49280,
+      "parent_status": {
+        "VmRSS": 49372,
+        "VmHWM": 49372,
+        "RssAnon": 6468,
+        "RssFile": 10136,
+        "RssShmem": 32768
+      },
+      "parent_smaps_rollup_rss_kib": 49372,
+      "paired_read_elapsed_s": 0.0011472130008769454
+    },
+    {
+      "requested_mib": 96,
+      "child_ru_maxrss_kib": 114816,
+      "parent_status": {
+        "VmRSS": 114908,
+        "VmHWM": 114908,
+        "RssAnon": 6468,
+        "RssFile": 10136,
+        "RssShmem": 98304
+      },
+      "parent_smaps_rollup_rss_kib": 114908,
+      "paired_read_elapsed_s": 0.0026672290005080868
+    },
+    {
+      "requested_mib": 0,
+      "child_ru_maxrss_kib": 114816,
+      "parent_status": {
+        "VmRSS": 16604,
+        "VmHWM": 114816,
+        "RssAnon": 6468,
+        "RssFile": 10136,
+        "RssShmem": 0
+      },
+      "parent_smaps_rollup_rss_kib": 16604,
+      "paired_read_elapsed_s": 0.0007619909993081819
+    }
+  ],
+  "child_wait4_peak_kib": 114816,
+  "native_receipts": {
+    "true-e14": {
+      "sampled_status_rss_peak_kib": 1101912,
+      "sampled_status_hwm_peak_kib": 1101912,
+      "wait4_ru_maxrss_kib": 1101320,
+      "rss_minus_wait4_kib": 592,
+      "difference_is_acceptance_gate": false
+    },
+    "repeat-e14": {
+      "sampled_status_rss_peak_kib": 1101992,
+      "sampled_status_hwm_peak_kib": 1101992,
+      "wait4_ru_maxrss_kib": 1101064,
+      "rss_minus_wait4_kib": 928,
+      "difference_is_acceptance_gate": false
+    },
+    "reproduction/true-e14": {
+      "sampled_status_rss_peak_kib": 1102080,
+      "sampled_status_hwm_peak_kib": 1102080,
+      "wait4_ru_maxrss_kib": 1101152,
+      "rss_minus_wait4_kib": 928,
+      "difference_is_acceptance_gate": false
+    },
+    "reproduction/repeat-e14": {
+      "sampled_status_rss_peak_kib": 1102124,
+      "sampled_status_hwm_peak_kib": 1102124,
+      "wait4_ru_maxrss_kib": 1101272,
+      "rss_minus_wait4_kib": 852,
+      "difference_is_acceptance_gate": false
+    }
+  },
+  "primary_reference": "https://docs.kernel.org/filesystems/proc.html",
+  "interpretation": "proc RSS accounting is asynchronous; retain status samples and kernel rusage separately. No asserted universal ordering between them."
+}
