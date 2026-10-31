@@ -91,9 +91,9 @@ pub struct SumcheckProof {
 /// Distinct interpolation points: 0, 1, and basis constants β_4, β_5, ….
 fn sample_point(j: usize) -> K {
     match j {
-        0 => 0,
-        1 => 1,
-        _ => 1u128 << (j + 2),
+        0 => K::ZERO,
+        1 => K::ONE,
+        _ => super::field::from_u128(1u128 << (j + 2)),
     }
 }
 
@@ -195,7 +195,7 @@ pub fn prove(
         let d = round_degree(inst, v);
         let npts = d + 1;
         let n_entries = 1usize << remaining;
-        let mut ys = vec![0u128; npts];
+        let mut ys = vec![K::ZERO; npts];
 
         for (pi, p) in inst.products.iter().enumerate() {
             // Pre-collect folded factor views for this product, with the
@@ -217,9 +217,9 @@ pub fn prove(
                 .collect();
             for j in 0..npts {
                 let x = sample_point(j);
-                let mut tot: K = 0;
+                let mut tot: K = K::ZERO;
                 for e in 0..n_entries {
-                    let mut acc: K = 1;
+                    let mut acc: K = K::ONE;
                     let mut ti = 0usize;
                     let mut ci = 0usize;
                     for f in &p.factors {
@@ -301,15 +301,15 @@ pub fn prove(
 fn interpolate(ys: &[K]) -> Vec<K> {
     let n = ys.len();
     let xs: Vec<K> = (0..n).map(sample_point).collect();
-    let mut coeffs = vec![0u128; n];
+    let mut coeffs = vec![K::ZERO; n];
     for j in 0..n {
-        let mut num: Vec<K> = vec![1u128];
-        let mut den: K = 1;
+        let mut num: Vec<K> = vec![K::ONE];
+        let mut den: K = K::ONE;
         for k in 0..n {
             if k == j {
                 continue;
             }
-            let mut next = vec![0u128; num.len() + 1];
+            let mut next = vec![K::ZERO; num.len() + 1];
             for (i, &c) in num.iter().enumerate() {
                 next[i] = add(next[i], mul(c, xs[k]));
                 next[i + 1] = add(next[i + 1], c);
@@ -326,7 +326,7 @@ fn interpolate(ys: &[K]) -> Vec<K> {
 }
 
 pub fn eval_poly(coeffs: &[K], x: K) -> K {
-    let mut acc: K = 0;
+    let mut acc: K = K::ZERO;
     for &c in coeffs.iter().rev() {
         acc = add(mul(acc, x), c);
     }
@@ -355,7 +355,7 @@ pub fn verify(
             return Err("empty round message");
         }
         let p0 = msg.0[0];
-        let p1 = eval_poly(&msg.0, 1);
+        let p1 = eval_poly(&msg.0, K::ONE);
         if add(p0, p1) != expected {
             return Err("round endpoints do not telescope");
         }
@@ -368,9 +368,9 @@ pub fn verify(
     for c in &proof.claims {
         claim_map.insert(c.id, c.value);
     }
-    let mut total: K = 0;
+    let mut total: K = K::ZERO;
     for p in inst.products.iter() {
-        let mut acc: K = 1;
+        let mut acc: K = K::ONE;
         for f in &p.factors {
             let val = match f {
                 Factor::Table(t) => *claim_map
@@ -403,7 +403,7 @@ mod tests {
         let mut s = RngSource::new(7);
         for n in 1..=8 {
             let mut coeffs: Vec<K> = (0..n).map(|_| s.challenge_field()).collect();
-            coeffs[0] = 1;
+            coeffs[0] = K::ONE;
             let xs: Vec<K> = (0..n).map(sample_point).collect();
             let ys: Vec<K> = xs.iter().map(|&x| eval_poly(&coeffs, x)).collect();
             assert_eq!(interpolate(&ys), coeffs);
@@ -419,9 +419,11 @@ mod tests {
         let a: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
         let b: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
         let c: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         for idx in 0..(1usize << m) {
-            let bits: Vec<K> = (0..m).map(|i| K::from(((idx >> i) & 1) as u8)).collect();
+            let bits: Vec<K> = (0..m)
+                .map(|i| crate::dep::field::from_u128((((idx >> i) & 1) as u8) as u128))
+                .collect();
             let e = eq(&tau, &bits);
             want = add(want, add(mul(mul(e, a[idx]), b[idx]), mul(e, c[idx])));
         }
@@ -476,7 +478,7 @@ mod tests {
         for round in 0..m {
             for coeff in 0..proof.rounds[round].0.len() {
                 let mut tp = proof.clone();
-                tp.rounds[round].0[coeff] = add(tp.rounds[round].0[coeff], 1);
+                tp.rounds[round].0[coeff] = add(tp.rounds[round].0[coeff], K::ONE);
                 let mut ch3 = RngSource::new(0x1234);
                 assert!(
                     verify(&inst, &tp, &mut ch3).is_err(),
@@ -487,7 +489,7 @@ mod tests {
             }
         }
         let mut tc = proof.clone();
-        tc.claims[0].value = add(tc.claims[0].value, 1);
+        tc.claims[0].value = add(tc.claims[0].value, K::ONE);
         let mut ch4 = RngSource::new(0x1234);
         assert!(verify(&inst, &tc, &mut ch4).is_err());
     }
@@ -500,7 +502,7 @@ mod tests {
         let tau: Vec<K> = (0..m).map(|_| src.challenge_field()).collect();
         let g_small: Vec<K> = (0..(1 << 2)).map(|_| src.challenge_field()).collect();
         let x: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         let eqt = super::super::mle::eq_table(&tau);
         for idx in 0..(1usize << m) {
             let g = g_small[idx >> 2];
@@ -547,13 +549,13 @@ mod tests {
         let mut src = RngSource::new(0x77);
         let tau: Vec<K> = (0..2).map(|_| src.challenge_field()).collect();
         let x: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         for idx in 0..(1usize << m) {
             let e = eq(
                 &tau,
                 &[
-                    K::from(((idx >> 2) & 1) as u8),
-                    K::from(((idx >> 3) & 1) as u8),
+                    crate::dep::field::from_u128((((idx >> 2) & 1) as u8) as u128),
+                    crate::dep::field::from_u128((((idx >> 3) & 1) as u8) as u128),
                 ],
             );
             want = add(want, mul(e, x[idx]));
@@ -591,7 +593,7 @@ mod tests {
         let mut src = RngSource::new(0x55);
         let tau: Vec<K> = (0..m).map(|_| src.challenge_field()).collect();
         let a: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         let eqt = super::super::mle::eq_table(&tau);
         for idx in 0..(1usize << m) {
             let a3 = mul(mul(a[idx], a[idx]), a[idx]);
@@ -653,7 +655,7 @@ mod two_eq_tests {
         let t2: Vec<K> = (0..(1 << m)).map(|_| src.challenge_field()).collect();
         let ek = eq_table(&rk);
         let ej = eq_table(&rj);
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         for idx in 0..(1usize << m) {
             let e = mul(ek[idx & ((1 << a) - 1)], ej[idx >> a]);
             want = add(want, mul(e, mul(t1[idx], t2[idx])));

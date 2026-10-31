@@ -10,7 +10,7 @@
 //   ∆(j; r, s) = Â(r,j)·Â(s,j) − Σ_u Â(u,j)·eq(r,u)·eq(s,u)
 // is the zero polynomial in (r,s) iff every row has Hamming weight ≤ 1.
 // Refinement: set s_h = r_h². The Frobenius map x ↦ x² is an automorphism of
-// GF(2^128) fixing GF(2) (squaring is coordinate-wise: (Σ c_i β_i)² = Σ c_i β_i²,
+// GF(2^256) fixing GF(2) (squaring is coordinate-wise: (Σ c_i β_i)² = Σ c_i β_i²,
 // and on Boolean-indexed sums Â(s,j) = Σ_u eq(s,u)A(u,j) = (Σ_u eq(r,u)A(u,j))²
 // = Â(r,j)²), so the first product collapses to Â(r,j)³. For the diagonal term,
 // with c_h = 1 + r_h + r_h², r′_h = r_h³/c_h, C(r) = Π_h c_h:
@@ -19,7 +19,7 @@
 // u_h = 1 gives r³ = c_h·r′_h). Hence
 //   ∆⋆(j; r) = Â(r,j)³ + C(r)·Â(r′,j).
 // c_h = 0 exactly when r_h is a primitive cube root of unity (the roots of
-// 1+x+x² lie in GF(4) ⊂ GF(2^128)), so the verifier resamples r on a zero
+// 1+x+x² lie in GF(4) ⊂ GF(2^256)), so the verifier resamples r on a zero
 // denominator — probability ≤ 2w/|K| per attempt.
 // Sum-check over the cycle variables:
 //   Σ_{j∈{0,1}^n} eq(ρ,j)·[Â(r,·,j)³ + C·Â(r′,·,j)] = 0
@@ -50,14 +50,17 @@ pub struct DeltaStarParams {
 pub fn sample_delta_star_params(w: usize, challenges: &mut dyn ChallengeSource) -> DeltaStarParams {
     loop {
         let r: Vec<K> = (0..w).map(|_| challenges.challenge_field()).collect();
-        let c: Vec<K> = r.iter().map(|&x| add(add(1, x), frobenius(x))).collect();
-        if c.iter().all(|&x| x != 0) {
+        let c: Vec<K> = r
+            .iter()
+            .map(|&x| add(add(K::ONE, x), frobenius(x)))
+            .collect();
+        if c.iter().all(|&x| x != K::ZERO) {
             let r_prime: Vec<K> = r
                 .iter()
                 .zip(c.iter())
                 .map(|(&x, &ch)| mul(mul(frobenius(x), x), inv(ch)))
                 .collect();
-            let mut big_c: K = 1;
+            let mut big_c: K = K::ONE;
             for &ch in &c {
                 big_c = mul(big_c, ch);
             }
@@ -75,10 +78,10 @@ pub fn sample_delta_star_params(w: usize, challenges: &mut dyn ChallengeSource) 
 /// so B's MLE is the function j ↦ Â(r,j)).
 pub fn fix_address_block(comp: &Component, w: usize, n: usize, r: &[K]) -> Vec<K> {
     assert_eq!(r.len(), w);
-    let mut out = vec![0u128; 1 << n];
+    let mut out = vec![K::ZERO; 1 << n];
     let eqa = eq_table(r);
     for idx in 0..(1usize << (w + n)) {
-        if comp[idx] != 0 {
+        if comp[idx] != K::ZERO {
             let u = idx & ((1 << w) - 1);
             let j = idx >> w;
             out[j] = add(out[j], eqa[u]);
@@ -109,7 +112,7 @@ pub fn prove_onehot(
     let a_rp = fix_address_block(comp, w, n, &params.r_prime);
     let inst = SumcheckInstance {
         num_vars: n,
-        claim: 0,
+        claim: K::ZERO,
         products: vec![
             Product {
                 factors: vec![
@@ -172,11 +175,11 @@ pub fn verify_onehot(
     if rho != proof.rho {
         return Err("rho mismatch: challenge stream diverged");
     }
-    let a_r = vec![0u128; 1 << n]; // structure only; verifier never sees tables
-    let a_rp = vec![0u128; 1 << n];
+    let a_r = vec![K::ZERO; 1 << n]; // structure only; verifier never sees tables
+    let a_rp = vec![K::ZERO; 1 << n];
     let inst = SumcheckInstance {
         num_vars: n,
-        claim: 0,
+        claim: K::ZERO,
         products: vec![
             Product {
                 factors: vec![
@@ -193,14 +196,14 @@ pub fn verify_onehot(
                     Factor::Table(TableFactor::span(
                         0,
                         0,
-                        vec![0u128; 1 << n].len().trailing_zeros() as usize,
-                        vec![0u128; 1 << n],
+                        vec![K::ZERO; 1 << n].len().trailing_zeros() as usize,
+                        vec![K::ZERO; 1 << n],
                     )),
                     Factor::Table(TableFactor::span(
                         0,
                         0,
-                        vec![0u128; 1 << n].len().trailing_zeros() as usize,
-                        vec![0u128; 1 << n],
+                        vec![K::ZERO; 1 << n].len().trailing_zeros() as usize,
+                        vec![K::ZERO; 1 << n],
                     )),
                 ],
             },
@@ -268,7 +271,7 @@ pub fn prove_nonempty(
     let rho: Vec<K> = (0..n).map(|_| challenges.challenge_field()).collect();
     let inst = SumcheckInstance {
         num_vars: w + n,
-        claim: 1,
+        claim: K::ONE,
         products: vec![Product {
             factors: vec![
                 // eq spans only the cycle block [w, w+n)
@@ -301,7 +304,7 @@ pub fn verify_nonempty(
     }
     let inst = SumcheckInstance {
         num_vars: w + n,
-        claim: 1,
+        claim: K::ONE,
         products: vec![Product {
             factors: vec![
                 Factor::Eq {
@@ -311,8 +314,8 @@ pub fn verify_nonempty(
                 Factor::Table(TableFactor::span(
                     0,
                     0,
-                    vec![0u128; 1 << (w + n)].len().trailing_zeros() as usize,
-                    vec![0u128; 1 << (w + n)],
+                    vec![K::ZERO; 1 << (w + n)].len().trailing_zeros() as usize,
+                    vec![K::ZERO; 1 << (w + n)],
                 )),
             ],
         }],
@@ -333,8 +336,9 @@ mod tests {
         // random address per cycle; optionally introduce a weight-2 row or a
         // weight-0 row to break one-hotness.
         let mut s = seed;
-        let mut comp = vec![0u128; 1 << (w + n)];
-        let mut set = |u: usize, j: usize, v: u128| comp[(j << w) | u] = v;
+        let mut comp = vec![K::ZERO; 1 << (w + n)];
+        let mut set =
+            |u: usize, j: usize, v: u128| comp[(j << w) | u] = crate::dep::field::from_u128(v);
         for j in 0..(1usize << n) {
             s = s
                 .wrapping_mul(6364136223846793005)
@@ -353,9 +357,9 @@ mod tests {
             }
             let j = 5;
             let _ = j;
-            comp[(5 << w)..((5 + 1) << w)].fill(0);
+            comp[(5 << w)..((5 + 1) << w)].fill(K::ZERO);
             let u = 1 % (1usize << w);
-            comp[(5 << w) | u] = 1; // keep it weight-1; collision only in row 3
+            comp[(5 << w) | u] = K::ONE; // keep it weight-1; collision only in row 3
         }
         comp
     }
@@ -366,7 +370,9 @@ mod tests {
         let comp = synth_component(w, n, 42, false);
         // row sums ≤ 1 everywhere
         for j in 0..(1usize << n) {
-            let weight: u32 = (0..(1usize << w)).map(|u| comp[(j << w) | u]).sum::<u128>() as u32;
+            let weight: u32 = (0..(1usize << w))
+                .filter(|&u| comp[(j << w) | u] == K::ONE)
+                .count() as u32;
             assert!(weight <= 1);
         }
         let mut ch = RngSource::new(1);
@@ -406,7 +412,7 @@ mod tests {
 
         // a zero row breaks the sum-to-one (the prover cannot prove claim 1)
         let mut holed = comp.clone();
-        holed[(2 << w)..((3) << w)].fill(0);
+        holed[(2 << w)..((3) << w)].fill(K::ZERO);
         let mut ch2 = RngSource::new(4);
         let bad = prove_nonempty(&holed, w, n, &mut ch2);
         // honest prover of a FALSE claim: the engine will emit round messages that

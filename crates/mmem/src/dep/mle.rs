@@ -11,9 +11,12 @@ use super::field::{add, mul, K};
 /// the Kronecker delta on Boolean pairs.
 pub fn eq(x: &[K], y: &[K]) -> K {
     assert_eq!(x.len(), y.len());
-    let mut acc: K = 1;
+    let mut acc: K = K::ONE;
     for h in 0..x.len() {
-        let t = add(mul(x[h], y[h]), add(mul(add(1, x[h]), add(1, y[h])), 0));
+        let t = add(
+            mul(x[h], y[h]),
+            add(mul(add(K::ONE, x[h]), add(K::ONE, y[h])), K::ZERO),
+        );
         // t = x*y + (1+x)(1+y) over char 2
         acc = mul(acc, t);
     }
@@ -23,12 +26,12 @@ pub fn eq(x: &[K], y: &[K]) -> K {
 /// eq(r, b) for all Boolean b ∈ {0,1}^m, as a table in MSB-first index order.
 pub fn eq_table(r: &[K]) -> Vec<K> {
     let m = r.len();
-    let mut t = vec![1u128; 1 << m];
+    let mut t = vec![K::ONE; 1 << m];
     for idx in 0..(1usize << m) {
-        let mut acc: K = 1;
+        let mut acc: K = K::ONE;
         for i in 0..m {
-            let b = ((idx >> i) & 1) as K;
-            acc = mul(acc, add(add(1, r[i]), b)); // eq(r_i, b) = 1 + r_i + b over char 2
+            let b = crate::dep::field::from_u128(((idx >> i) & 1) as u128);
+            acc = mul(acc, add(add(K::ONE, r[i]), b)); // eq(r_i, b) = 1 + r_i + b over char 2
         }
         t[idx] = acc;
     }
@@ -74,11 +77,11 @@ pub fn bind_leading(table: &mut Vec<K>, r: K) {
 pub fn lt_mle(x: &[K], y: &[K]) -> K {
     assert_eq!(x.len(), y.len());
     let n = x.len();
-    let mut total: K = 0;
-    let mut prefix: K = 1; // Π_{k>i} eq(y_k, x_k), built downward from the MSB
+    let mut total: K = K::ZERO;
+    let mut prefix: K = K::ONE; // Π_{k>i} eq(y_k, x_k), built downward from the MSB
     for i in (0..n).rev() {
-        let e = add(add(1, y[i]), x[i]); // eq(y_i, x_i), multilinear in both
-        let term = mul(y[i], add(1, x[i]));
+        let e = add(add(K::ONE, y[i]), x[i]); // eq(y_i, x_i), multilinear in both
+        let term = mul(y[i], add(K::ONE, x[i]));
         total = add(total, mul(prefix, term));
         prefix = mul(prefix, e);
     }
@@ -92,7 +95,7 @@ mod tests {
 
     fn k_of(u: u64) -> K {
         // pseudo-random field elements from small integers via a fixed pattern
-        ((u as u128) * 0x9E37_79B9_7F4A_7C15) ^ ((u as u128) << 64)
+        crate::dep::field::from_u128(((u as u128) * 0x9E37_79B9_7F4A_7C15) ^ ((u as u128) << 64))
     }
 
     #[test]
@@ -100,10 +103,14 @@ mod tests {
         for m in 1..=6 {
             for a in 0..(1u32 << m) {
                 for b in 0..(1u32 << m) {
-                    let xa: Vec<K> = (0..m).map(|i| K::from((a >> (m - 1 - i)) & 1)).collect();
-                    let xb: Vec<K> = (0..m).map(|i| K::from((b >> (m - 1 - i)) & 1)).collect();
+                    let xa: Vec<K> = (0..m)
+                        .map(|i| crate::dep::field::from_u128(((a >> (m - 1 - i)) & 1) as u128))
+                        .collect();
+                    let xb: Vec<K> = (0..m)
+                        .map(|i| crate::dep::field::from_u128(((b >> (m - 1 - i)) & 1) as u128))
+                        .collect();
                     let v = eq(&xa, &xb);
-                    assert_eq!(v, K::from((a == b) as u8));
+                    assert_eq!(v, crate::dep::field::from_u128(((a == b) as u8) as u128));
                 }
             }
         }
@@ -115,9 +122,11 @@ mod tests {
         let table: Vec<K> = (0..(1 << m)).map(|i| k_of(i as u64 * 7 + 3)).collect();
         let point: Vec<K> = (0..m).map(|i| k_of(100 + i as u64)).collect();
         // direct: Σ_b eq(point, b)·table[b]
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         for idx in 0..(1usize << m) {
-            let b: Vec<K> = (0..m).map(|i| K::from(((idx >> i) & 1) as u8)).collect();
+            let b: Vec<K> = (0..m)
+                .map(|i| crate::dep::field::from_u128((((idx >> i) & 1) as u8) as u128))
+                .collect();
             want = add(want, mul(eq(&point, &b), table[idx]));
         }
         assert_eq!(eval_mle(&table, &point), want);
@@ -129,7 +138,9 @@ mod tests {
         let point: Vec<K> = (0..m).map(|i| k_of(31 + i as u64)).collect();
         let t = eq_table(&point);
         for idx in 0..(1usize << m) {
-            let b: Vec<K> = (0..m).map(|i| K::from(((idx >> i) & 1) as u8)).collect();
+            let b: Vec<K> = (0..m)
+                .map(|i| crate::dep::field::from_u128((((idx >> i) & 1) as u8) as u128))
+                .collect();
             assert_eq!(t[idx], eq(&point, &b));
         }
     }
@@ -138,11 +149,11 @@ mod tests {
     fn lt_closed_form_matches_table_mle() {
         for n in 1..=5 {
             // LT table and its MLE via folding
-            let mut table = vec![0u128; 1 << (2 * n)];
+            let mut table = vec![K::ZERO; 1 << (2 * n)];
             for u in 0..(1u32 << n) {
                 for v in 0..(1u32 << n) {
                     let idx = ((v as usize) << n) | u as usize; // vars: u low block, v high block
-                    table[idx] = K::from((u < v) as u8);
+                    table[idx] = crate::dep::field::from_u128(((u < v) as u8) as u128);
                 }
             }
             let rx: Vec<K> = (0..n).map(|i| k_of(500 + i as u64)).collect();
@@ -154,9 +165,16 @@ mod tests {
             // boolean sanity
             for u in 0..(1u32 << n) {
                 for v in 0..(1u32 << n) {
-                    let bx: Vec<K> = (0..n).map(|i| K::from(((u >> i) & 1) as u8)).collect();
-                    let by: Vec<K> = (0..n).map(|i| K::from(((v >> i) & 1) as u8)).collect();
-                    assert_eq!(lt_mle(&bx, &by), K::from((u < v) as u8));
+                    let bx: Vec<K> = (0..n)
+                        .map(|i| crate::dep::field::from_u128((((u >> i) & 1) as u8) as u128))
+                        .collect();
+                    let by: Vec<K> = (0..n)
+                        .map(|i| crate::dep::field::from_u128((((v >> i) & 1) as u8) as u128))
+                        .collect();
+                    assert_eq!(
+                        lt_mle(&bx, &by),
+                        crate::dep::field::from_u128(((u < v) as u8) as u128)
+                    );
                 }
             }
         }
