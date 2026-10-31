@@ -1,0 +1,18 @@
+[
+  {
+    "file": "native-cli-commands-000.log",
+    "sha256": "bdae497a7b235bfad7d50630cfe2e1f00650411a76d676b54744886f1827c9ff"
+  },
+  {
+    "file": "native-cli-commands-048.log",
+    "sha256": "6fdf0e81661b88cc74b4f52e58323bf06ae512e6f9a7be7aa19358a6d96a761f"
+  },
+  {
+    "file": "native-cli-commands-096.log",
+    "sha256": "6193e473e3b828d93d28b26da5dfd39a9f74b699b34eceaace9b7bc748fe1a81"
+  },
+  {
+    "file": "native-cli-commands-144.log",
+    "sha256": "bdbb12d0f58993f0f5bfa14ea461b056eff02f5750731b7a732605c026d74519"
+  }
+]

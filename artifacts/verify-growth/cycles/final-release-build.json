@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "exit": 0,
+  "wall_seconds": 86.28612096980214,
+  "user_seconds": 120.91703,
+  "system_seconds": 3.669146,
+  "max_rss_kib": 399568,
+  "source_commit": "daa9a48718765679233481f5f9affb362956856d",
+  "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "host": {
+    "system": "Linux",
+    "node": "eb1a9de75872",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "cpu.max": "800000 100000",
+  "cpuset.cpus.effective": "0-11",
+  "memory.max": "17179869184"
+}

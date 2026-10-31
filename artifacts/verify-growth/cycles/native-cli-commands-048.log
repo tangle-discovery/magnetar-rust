@@ -1,0 +1,225 @@
+COMMAND 48 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "107", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-107-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-107.json"], "exit": 1, "log": "command-048.log", "wall_seconds": 0.22998401895165443, "user_seconds": 0.014735999999999999, "system_seconds": 0.005894, "max_rss_kib": 13676, "log_sha256": "23f1acf3a1baad426b0a0d4a4d3748c08980de41f415c4a29abe0c6542705f72"}
+[verify-warm] run 1/1 213.18 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 48
+COMMAND 49 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "107", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-107-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-107.json"], "exit": 1, "log": "command-049.log", "wall_seconds": 0.019187945872545242, "user_seconds": 0.000988, "system_seconds": 0.002966, "max_rss_kib": 13680, "log_sha256": "d173caa158a167c13a9ab0b6ec2b8e8012cc3add129f6cd4b32a009d56500e1a"}
+[verify-warm] run 1/1 0.34 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 49
+COMMAND 50 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "108", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 0, "log": "command-050.log", "wall_seconds": 9.852923940867186, "user_seconds": 0.939063, "system_seconds": 0.351709, "max_rss_kib": 56932, "log_sha256": "10e216b067b76bd5bb8416cc7c2d796d99091858afde21261dd9f5e0f4dc85b5"}
+[cycles] requested=108 retired=108 active_virtual_rows=108 padded_virtual_rows=128 halted=true
+
+END COMMAND 50
+COMMAND 51 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "108", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 0, "log": "command-051.log", "wall_seconds": 0.5339534915983677, "user_seconds": 0.051616999999999996, "system_seconds": 0.011132999999999999, "max_rss_kib": 15136, "log_sha256": "e7c3bd11dfc1ae0113ec137f2642049d03cdb3dd16448a0715a6a5825d0fc1a9"}
+[verify-warm] run 1/1 479.54 ms ACCEPT
+
+END COMMAND 51
+COMMAND 52 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/fibonacci.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "108"], "exit": 0, "log": "command-052.log", "wall_seconds": 0.02564864233136177, "user_seconds": 0.0, "system_seconds": 0.0028179999999999998, "max_rss_kib": 13684, "log_sha256": "6dc19b7f8f4c47a43146e534e67ea4a26ab4699a7ea4b464242f91917e82907f"}
+0000000000000000
+requested: 108; cycles: 108; halted: true
+
+END COMMAND 52
+COMMAND 53 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 1, "log": "command-053.log", "wall_seconds": 0.03427203372120857, "user_seconds": 0.0, "system_seconds": 0.0035589999999999997, "max_rss_kib": 13684, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 53
+COMMAND 54 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "107", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 1, "log": "command-054.log", "wall_seconds": 0.04061805084347725, "user_seconds": 0.002901, "system_seconds": 0.000967, "max_rss_kib": 13684, "log_sha256": "e64a088dad879d3990bcc172b5de92a85cf30c5a99d02d79381da9605aea4d53"}
+[verify-warm] run 1/1 0.35 ms REJECT
+magnetar-verify: REJECT — proof requested 108 native cycles, flag says 107
+
+END COMMAND 54
+COMMAND 55 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "109", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 1, "log": "command-055.log", "wall_seconds": 0.027926724404096603, "user_seconds": 0.000975, "system_seconds": 0.002925, "max_rss_kib": 13684, "log_sha256": "d47f8e9546829ff365a5a590877c6314952f152411edc007c4235b53119d93b8"}
+[verify-warm] run 1/1 0.33 ms REJECT
+magnetar-verify: REJECT — proof requested 108 native cycles, flag says 109
+
+END COMMAND 55
+COMMAND 56 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "109", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108-requested.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 1, "log": "command-056.log", "wall_seconds": 0.17871304228901863, "user_seconds": 0.016675, "system_seconds": 0.003922999999999999, "max_rss_kib": 13688, "log_sha256": "2a40557bc06405ca4efc04f23aeb5e99cefb2e2d17c60586265102dc1d91f1c0"}
+[verify-warm] run 1/1 151.50 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 56
+COMMAND 57 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "108", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108-active_rows.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 1, "log": "command-057.log", "wall_seconds": 0.10735738649964333, "user_seconds": 0.007208999999999999, "system_seconds": 0.0030889999999999997, "max_rss_kib": 13688, "log_sha256": "94743191d2c96dbd03b8d8aa6a1698d4cc81d5b3c2a6bae823ebf0926f6577ae"}
+[verify-warm] run 1/1 52.49 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 57
+COMMAND 58 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "108", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 1, "log": "command-058.log", "wall_seconds": 0.07837982848286629, "user_seconds": 0.014112, "system_seconds": 0.006513, "max_rss_kib": 13696, "log_sha256": "9784c83950cf62704d39da8fa822885046d0f72acf27794e3c30afdb1e1a2e8b"}
+[verify-warm] run 1/1 27.49 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 58
+COMMAND 59 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "108", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-108.json"], "exit": 1, "log": "command-059.log", "wall_seconds": 0.023714330047369003, "user_seconds": 0.0, "system_seconds": 0.00403, "max_rss_kib": 13700, "log_sha256": "81e854fd0fbf75e8b4253ec5dea68a8e546bda5c24456bc95cf2591c2dc58920"}
+[verify-warm] run 1/1 0.37 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 59
+COMMAND 60 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "109", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 0, "log": "command-060.log", "wall_seconds": 5.989769823849201, "user_seconds": 0.914383, "system_seconds": 0.341889, "max_rss_kib": 56676, "log_sha256": "29820cad212a8faef4728531b2e096b864ed66c49b4b2d1f1647683621fd4571"}
+[cycles] requested=109 retired=108 active_virtual_rows=108 padded_virtual_rows=128 halted=true
+
+END COMMAND 60
+COMMAND 61 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "109", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 0, "log": "command-061.log", "wall_seconds": 0.13471679016947746, "user_seconds": 0.050961, "system_seconds": 0.010990999999999999, "max_rss_kib": 15116, "log_sha256": "918e39f593531400943c0f5dea1e8d99f9c81b8cb976b494f59aa04f06e4874e"}
+[verify-warm] run 1/1 119.14 ms ACCEPT
+
+END COMMAND 61
+COMMAND 62 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/fibonacci.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "109"], "exit": 0, "log": "command-062.log", "wall_seconds": 0.0036223866045475006, "user_seconds": 0.0, "system_seconds": 0.00275, "max_rss_kib": 13704, "log_sha256": "05244fd2fe0aca1a6ff319d3ea0cfb0b41f71fb5e46851b7232d8ac4c72d7b9b"}
+0000000000000000
+requested: 109; cycles: 108; halted: true
+
+END COMMAND 62
+COMMAND 63 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 1, "log": "command-063.log", "wall_seconds": 0.008789680898189545, "user_seconds": 0.0, "system_seconds": 0.003369, "max_rss_kib": 13708, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 63
+COMMAND 64 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "108", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 1, "log": "command-064.log", "wall_seconds": 0.01424001157283783, "user_seconds": 0.001242, "system_seconds": 0.002484, "max_rss_kib": 13708, "log_sha256": "79c9b113d6378c929da49de5f44ed7e72dbb37d3de1a6fd88fe005f9ac645425"}
+[verify-warm] run 1/1 0.33 ms REJECT
+magnetar-verify: REJECT — proof requested 109 native cycles, flag says 108
+
+END COMMAND 64
+COMMAND 65 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "110", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 1, "log": "command-065.log", "wall_seconds": 0.007021743804216385, "user_seconds": 0.0009249999999999999, "system_seconds": 0.0027749999999999997, "max_rss_kib": 13712, "log_sha256": "49991082967d0b5ded42fa4c6bd10c0d7674a467fdab8e55e85672c372b08f0d"}
+[verify-warm] run 1/1 0.35 ms REJECT
+magnetar-verify: REJECT — proof requested 109 native cycles, flag says 110
+
+END COMMAND 65
+COMMAND 66 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "110", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109-requested.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 1, "log": "command-066.log", "wall_seconds": 0.03168512135744095, "user_seconds": 0.01639, "system_seconds": 0.005784999999999999, "max_rss_kib": 13712, "log_sha256": "a2a0f19c2e9a51876f19ffe09b976e7b190588e727d7c431be2764a9e5c18a7c"}
+[verify-warm] run 1/1 21.97 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 66
+COMMAND 67 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "109", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109-active_rows.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 1, "log": "command-067.log", "wall_seconds": 0.01669003814458847, "user_seconds": 0.006875999999999999, "system_seconds": 0.003929, "max_rss_kib": 13712, "log_sha256": "8a036a81b238d38f31ee7eeb41acbe8db9d1ef1fcb6e4b1838ca3357d83f167e"}
+[verify-warm] run 1/1 8.99 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 67
+COMMAND 68 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "109", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 1, "log": "command-068.log", "wall_seconds": 0.014024946838617325, "user_seconds": 0.005529, "system_seconds": 0.004423, "max_rss_kib": 13716, "log_sha256": "279f202671bb3788e69d0af11044502753181c83de70f379d2cedbb5fdb2866e"}
+[verify-warm] run 1/1 6.40 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 68
+COMMAND 69 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "109", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-109.json"], "exit": 1, "log": "command-069.log", "wall_seconds": 0.014404971152544022, "user_seconds": 0.0, "system_seconds": 0.003743, "max_rss_kib": 13716, "log_sha256": "41eceeb8561c572bd97da731035119f0b087e90aeca2db2c40f70787dac3f358"}
+[verify-warm] run 1/1 0.36 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 69
+COMMAND 70 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "4095", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 0, "log": "command-070.log", "wall_seconds": 3.8940765783190727, "user_seconds": 0.9167559999999999, "system_seconds": 0.322042, "max_rss_kib": 57288, "log_sha256": "0e53221b522d6a99dd65320a1f2a45f523a74a18d42ec435678d4b5e62ad8d76"}
+[cycles] requested=4095 retired=108 active_virtual_rows=108 padded_virtual_rows=128 halted=true
+
+END COMMAND 70
+COMMAND 71 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4095", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 0, "log": "command-071.log", "wall_seconds": 0.28693926334381104, "user_seconds": 0.053169999999999995, "system_seconds": 0.008395, "max_rss_kib": 15120, "log_sha256": "bbc9345a7565f22b8a308465dfabf3680e1b5c331042dc52e745ed3d3f7d9829"}
+[verify-warm] run 1/1 269.84 ms ACCEPT
+
+END COMMAND 71
+COMMAND 72 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/fibonacci.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "4095"], "exit": 0, "log": "command-072.log", "wall_seconds": 0.0156148262321949, "user_seconds": 0.0009699999999999999, "system_seconds": 0.001941, "max_rss_kib": 13720, "log_sha256": "a0f080a74ca681d1a21165bb2868ee659a9304b9b6f6c52fdfecf0fa1b564975"}
+0000000000000000
+requested: 4095; cycles: 108; halted: true
+
+END COMMAND 72
+COMMAND 73 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 1, "log": "command-073.log", "wall_seconds": 0.007421288639307022, "user_seconds": 0.0010919999999999999, "system_seconds": 0.0021839999999999997, "max_rss_kib": 13720, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 73
+COMMAND 74 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4094", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 1, "log": "command-074.log", "wall_seconds": 0.0113157257437706, "user_seconds": 0.0, "system_seconds": 0.003727, "max_rss_kib": 13720, "log_sha256": "8f6bcc559a77c72a842577006823a1cfb546cd4ab23189ffbf24545d62940ead"}
+[verify-warm] run 1/1 0.33 ms REJECT
+magnetar-verify: REJECT — proof requested 4095 native cycles, flag says 4094
+
+END COMMAND 74
+COMMAND 75 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 1, "log": "command-075.log", "wall_seconds": 0.009743217378854752, "user_seconds": 0.0, "system_seconds": 0.003786, "max_rss_kib": 13720, "log_sha256": "14e5e378d979e870559b0f6f0a5ee1166ea69b43cc60954ef63b3407062406c2"}
+[verify-warm] run 1/1 0.35 ms REJECT
+magnetar-verify: REJECT — proof requested 4095 native cycles, flag says 4096
+
+END COMMAND 75
+COMMAND 76 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095-requested.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 1, "log": "command-076.log", "wall_seconds": 0.06968700885772705, "user_seconds": 0.013998, "system_seconds": 0.00646, "max_rss_kib": 13720, "log_sha256": "6feedc2dbd8d08936519e217e0a98b52c320f40076cdd017d98855136c0f6d74"}
+[verify-warm] run 1/1 52.87 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 76
+COMMAND 77 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4095", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095-active_rows.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 1, "log": "command-077.log", "wall_seconds": 0.03359236195683479, "user_seconds": 0.005933, "system_seconds": 0.003955, "max_rss_kib": 13720, "log_sha256": "fb117d58ebd6057913052ace08ad88767ea22fd190e9b8f789237b5695c5812c"}
+[verify-warm] run 1/1 20.40 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 77
+COMMAND 78 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4095", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 1, "log": "command-078.log", "wall_seconds": 0.04868437349796295, "user_seconds": 0.0051909999999999994, "system_seconds": 0.0051909999999999994, "max_rss_kib": 13720, "log_sha256": "89ac68d7140911c4c5e2411804733a46c6b71964bb331e26049676a18e141d6d"}
+[verify-warm] run 1/1 31.40 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 78
+COMMAND 79 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4095", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4095.json"], "exit": 1, "log": "command-079.log", "wall_seconds": 0.028073780238628387, "user_seconds": 0.001009, "system_seconds": 0.003028, "max_rss_kib": 13720, "log_sha256": "41eceeb8561c572bd97da731035119f0b087e90aeca2db2c40f70787dac3f358"}
+[verify-warm] run 1/1 0.36 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 79
+COMMAND 80 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 0, "log": "command-080.log", "wall_seconds": 3.9692774452269077, "user_seconds": 0.86685, "system_seconds": 0.387387, "max_rss_kib": 56656, "log_sha256": "33bc7dc509e10c3e5113eb4b94255565e0353a871a85cb32534dbdf6cc8dcc8d"}
+[cycles] requested=4096 retired=108 active_virtual_rows=108 padded_virtual_rows=128 halted=true
+
+END COMMAND 80
+COMMAND 81 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 0, "log": "command-081.log", "wall_seconds": 0.21619097888469696, "user_seconds": 0.052342, "system_seconds": 0.009346, "max_rss_kib": 14688, "log_sha256": "2deaa04e6d16fd893abed9566f03df59a2398dd7bccb996c8729df2e7e6bb267"}
+[verify-warm] run 1/1 206.58 ms ACCEPT
+
+END COMMAND 81
+COMMAND 82 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/fibonacci.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "4096"], "exit": 0, "log": "command-082.log", "wall_seconds": 0.012686222791671753, "user_seconds": 0.000975, "system_seconds": 0.0019509999999999998, "max_rss_kib": 13728, "log_sha256": "0cd97705ad766ff85ae54e1e878fe584f32cf0f9d08520d0830a5af494816a55"}
+0000000000000000
+requested: 4096; cycles: 108; halted: true
+
+END COMMAND 82
+COMMAND 83 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 1, "log": "command-083.log", "wall_seconds": 0.006123751401901245, "user_seconds": 0.0, "system_seconds": 0.0033009999999999997, "max_rss_kib": 13732, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 83
+COMMAND 84 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4095", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 1, "log": "command-084.log", "wall_seconds": 0.006747379899024963, "user_seconds": 0.0, "system_seconds": 0.003672, "max_rss_kib": 13732, "log_sha256": "07bf93005e59be4b447e2c1d50d3682e70e08e28f5dd490e30043bb9c7bed726"}
+[verify-warm] run 1/1 0.35 ms REJECT
+magnetar-verify: REJECT — proof requested 4096 native cycles, flag says 4095
+
+END COMMAND 84
+COMMAND 85 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4097", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 1, "log": "command-085.log", "wall_seconds": 0.005864318460226059, "user_seconds": 0.001761, "system_seconds": 0.001761, "max_rss_kib": 13732, "log_sha256": "4164d731f49ec121e786a5c4eccd8c8ef601c619a41102f548add01f39240406"}
+[verify-warm] run 1/1 0.32 ms REJECT
+magnetar-verify: REJECT — proof requested 4096 native cycles, flag says 4097
+
+END COMMAND 85
+COMMAND 86 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4097", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096-requested.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 1, "log": "command-086.log", "wall_seconds": 0.029681384563446045, "user_seconds": 0.014149, "system_seconds": 0.0070739999999999996, "max_rss_kib": 13732, "log_sha256": "c17fc16cbefb082b548fc514d49bfe0056997d2cf8d33bfa4ab54b8bd8e4e400"}
+[verify-warm] run 1/1 25.05 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 86
+COMMAND 87 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096-active_rows.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 1, "log": "command-087.log", "wall_seconds": 0.0325959175825119, "user_seconds": 0.005506, "system_seconds": 0.004405, "max_rss_kib": 13732, "log_sha256": "3a9e543cc372112ee35adf6742e3f61ed88aacc17a0a8220ca6621b73f43f242"}
+[verify-warm] run 1/1 27.91 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 87
+COMMAND 88 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 1, "log": "command-088.log", "wall_seconds": 0.015403859317302704, "user_seconds": 0.0050609999999999995, "system_seconds": 0.0050609999999999995, "max_rss_kib": 13732, "log_sha256": "fa7b9dc755a241fe75210912fd014142d7d35f8191d6a4430e58616982d8226f"}
+[verify-warm] run 1/1 9.72 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 88
+COMMAND 89 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4096.json"], "exit": 1, "log": "command-089.log", "wall_seconds": 0.009403020143508911, "user_seconds": 0.002018, "system_seconds": 0.002018, "max_rss_kib": 13740, "log_sha256": "753e6f55528a3e0aa88b04e6e7b8d14e15a932dd2654a44f71167a18615fb176"}
+[verify-warm] run 1/1 0.70 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 89
+COMMAND 90 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "4097", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.json"], "exit": 0, "log": "command-090.log", "wall_seconds": 3.6146078631281853, "user_seconds": 0.902424, "system_seconds": 0.35273499999999997, "max_rss_kib": 56808, "log_sha256": "b86bd8a390a1f83ca97e05f5354fbb1539adb9a852c87ab3f6b616c4837fb9ee"}
+[cycles] requested=4097 retired=108 active_virtual_rows=108 padded_virtual_rows=128 halted=true
+
+END COMMAND 90
+COMMAND 91 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4097", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.json"], "exit": 0, "log": "command-091.log", "wall_seconds": 0.22447259724140167, "user_seconds": 0.049996, "system_seconds": 0.013205999999999999, "max_rss_kib": 15048, "log_sha256": "9918f78df4f3703db26a95f16ce83076a8db399ed56eb49c152f9ad2dfe790aa"}
+[verify-warm] run 1/1 206.75 ms ACCEPT
+
+END COMMAND 91
+COMMAND 92 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/fibonacci.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "4097"], "exit": 0, "log": "command-092.log", "wall_seconds": 0.01746973767876625, "user_seconds": 0.0, "system_seconds": 0.002825, "max_rss_kib": 13716, "log_sha256": "523ae65a6c194b5df2ec0e8750822491ebb415fbb4ef83372c7305cb71c85547"}
+0000000000000000
+requested: 4097; cycles: 108; halted: true
+
+END COMMAND 92
+COMMAND 93 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.json"], "exit": 1, "log": "command-093.log", "wall_seconds": 0.019188974052667618, "user_seconds": 0.0, "system_seconds": 0.0034879999999999998, "max_rss_kib": 13744, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 93
+COMMAND 94 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.json"], "exit": 1, "log": "command-094.log", "wall_seconds": 0.023186322301626205, "user_seconds": 0.0008039999999999999, "system_seconds": 0.0032159999999999997, "max_rss_kib": 13744, "log_sha256": "b6c929b4b385bac3b159055370dfa8b25c5189056d175c04e2ecf1b25cedb1bd"}
+[verify-warm] run 1/1 0.36 ms REJECT
+magnetar-verify: REJECT — proof requested 4097 native cycles, flag says 4096
+
+END COMMAND 94
+COMMAND 95 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci.vk", "--cycles", "4098", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/fibonacci-4097.json"], "exit": 1, "log": "command-095.log", "wall_seconds": 0.027773723006248474, "user_seconds": 0.0, "system_seconds": 0.003695, "max_rss_kib": 13744, "log_sha256": "89e212d28a7c074fa565abae619382c2c47f0a4904ea0d82d94a41adf84cd33c"}
+[verify-warm] run 1/1 0.34 ms REJECT
+magnetar-verify: REJECT — proof requested 4097 native cycles, flag says 4098
+
+END COMMAND 95

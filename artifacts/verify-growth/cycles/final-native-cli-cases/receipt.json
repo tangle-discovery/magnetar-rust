@@ -1,0 +1,2250 @@
+{
+  "source_commit": "6e7a275334b07deec9b3ec75ee9eaa2940e91c73",
+  "source_diff": "",
+  "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "host": {
+    "system": "Linux",
+    "node": "eb1a9de75872",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk"
+      ],
+      "exit": 0,
+      "log": "command-000.log",
+      "wall_seconds": 0.1397590935230255,
+      "user_seconds": 0.011538,
+      "system_seconds": 0.015,
+      "max_rss_kib": 12808,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.json"
+      ],
+      "exit": 0,
+      "log": "command-001.log",
+      "wall_seconds": 2.578296661376953,
+      "user_seconds": 0.354371,
+      "system_seconds": 0.179891,
+      "max_rss_kib": 31720,
+      "log_sha256": "e3be3fb23a04a4fef6d07d181eec13834b26bf7a42a989155df5b50aa83bd5c7"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.json"
+      ],
+      "exit": 0,
+      "log": "command-002.log",
+      "wall_seconds": 0.10744380578398705,
+      "user_seconds": 0.047005,
+      "system_seconds": 0.01124,
+      "max_rss_kib": 14056,
+      "log_sha256": "8837f824584d6daceabf69e1b34c4768902d3f96b30ecd22ca9b839a08c188af"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1"
+      ],
+      "exit": 0,
+      "log": "command-003.log",
+      "wall_seconds": 0.006873611360788345,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003013,
+      "max_rss_kib": 12824,
+      "log_sha256": "1814a2df9b07aef9839b438b09c354cd4fb596972efdcb2348ebeb8a05c383fc"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.json"
+      ],
+      "exit": 1,
+      "log": "command-004.log",
+      "wall_seconds": 0.023297235369682312,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003299,
+      "max_rss_kib": 12824,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "2",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.json"
+      ],
+      "exit": 1,
+      "log": "command-005.log",
+      "wall_seconds": 0.011494383215904236,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0035789999999999997,
+      "max_rss_kib": 12828,
+      "log_sha256": "8179595cc99e49a50d8959b5bfcea95260d8e67f1c52d51a4be31b2a4ada937c"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "2",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.json"
+      ],
+      "exit": 1,
+      "log": "command-006.log",
+      "wall_seconds": 0.0192163847386837,
+      "user_seconds": 0.00496,
+      "system_seconds": 0.00496,
+      "max_rss_kib": 12828,
+      "log_sha256": "ddae60516070c31308766f81173724ccc42da78b9c044f1d72c496c54245f39c"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.json"
+      ],
+      "exit": 1,
+      "log": "command-007.log",
+      "wall_seconds": 0.04613146185874939,
+      "user_seconds": 0.006115,
+      "system_seconds": 0.004076,
+      "max_rss_kib": 12828,
+      "log_sha256": "b3b5c97c586b6ad80361a76e3bfb37fb369250efb1bf62630dd280df91bbb9a9"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.json"
+      ],
+      "exit": 1,
+      "log": "command-008.log",
+      "wall_seconds": 0.08967933058738708,
+      "user_seconds": 0.01172,
+      "system_seconds": 0.009016,
+      "max_rss_kib": 12828,
+      "log_sha256": "eed8dd967339a74e143db807b110e993400ff059fd008bef7fcb250b52f3041c"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-1.json"
+      ],
+      "exit": 1,
+      "log": "command-009.log",
+      "wall_seconds": 0.030289359390735626,
+      "user_seconds": 0.000914,
+      "system_seconds": 0.0027429999999999998,
+      "max_rss_kib": 12832,
+      "log_sha256": "5ac821307403c25ad2dda6dfe0b1429923ed7bcc1bfd055f58e6c5dd85e4d8b3"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "3",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 0,
+      "log": "command-010.log",
+      "wall_seconds": 2.491904329508543,
+      "user_seconds": 0.316281,
+      "system_seconds": 0.204366,
+      "max_rss_kib": 31868,
+      "log_sha256": "bfc3729c99db800a7a40683e99e12e2a109c028fd51ef2b5050e18e50e37663a"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "3",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 0,
+      "log": "command-011.log",
+      "wall_seconds": 0.18645555153489113,
+      "user_seconds": 0.049765,
+      "system_seconds": 0.008782,
+      "max_rss_kib": 14264,
+      "log_sha256": "61b74baefe095254dda9cc7e19f69d1e7c1d7ea61808d22aef8a092a1ae9690e"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "3"
+      ],
+      "exit": 0,
+      "log": "command-012.log",
+      "wall_seconds": 0.014755554497241974,
+      "user_seconds": 0.0009149999999999999,
+      "system_seconds": 0.001831,
+      "max_rss_kib": 12832,
+      "log_sha256": "5f08ec7a5604e5a0d405f926a8935719f31c6a75fd0cafd2604beb4fc3a5ae93"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 1,
+      "log": "command-013.log",
+      "wall_seconds": 0.004283558577299118,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0033569999999999997,
+      "max_rss_kib": 12832,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "2",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 1,
+      "log": "command-014.log",
+      "wall_seconds": 0.0052228085696697235,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003792,
+      "max_rss_kib": 12836,
+      "log_sha256": "e649f4b5296f408ff919072275ce29f93253387bfe824122a99ad1ef108d5cc7"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 1,
+      "log": "command-015.log",
+      "wall_seconds": 0.004432052373886108,
+      "user_seconds": 0.000895,
+      "system_seconds": 0.002686,
+      "max_rss_kib": 12836,
+      "log_sha256": "b3ca4f5db708a4b5b9f4ebaa681716390d68a32528a01b5bca47e558c1e8737a"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 1,
+      "log": "command-016.log",
+      "wall_seconds": 0.019128724932670593,
+      "user_seconds": 0.0029939999999999997,
+      "system_seconds": 0.006986999999999999,
+      "max_rss_kib": 12836,
+      "log_sha256": "2db5bd284c6b2670c0480744c719a7931f32664d1d33a71af71da7163bc0554f"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "3",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 1,
+      "log": "command-017.log",
+      "wall_seconds": 0.013192348182201385,
+      "user_seconds": 0.005376,
+      "system_seconds": 0.00448,
+      "max_rss_kib": 12840,
+      "log_sha256": "38c3b884de51ea2d46017e2e79ea95f9d44f00b83a6b7593d60e6aee31a0bb56"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "3",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 1,
+      "log": "command-018.log",
+      "wall_seconds": 0.17825624346733093,
+      "user_seconds": 0.013932,
+      "system_seconds": 0.007961,
+      "max_rss_kib": 12840,
+      "log_sha256": "26f241ba4a14811694cea00f619fcf012661d1b9e76795d4a195a43064666570"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "3",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-3.json"
+      ],
+      "exit": 1,
+      "log": "command-019.log",
+      "wall_seconds": 0.009925492107868195,
+      "user_seconds": 0.0012519999999999999,
+      "system_seconds": 0.0025039999999999997,
+      "max_rss_kib": 12840,
+      "log_sha256": "5ac821307403c25ad2dda6dfe0b1429923ed7bcc1bfd055f58e6c5dd85e4d8b3"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "7",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 0,
+      "log": "command-020.log",
+      "wall_seconds": 2.284932054579258,
+      "user_seconds": 0.34404999999999997,
+      "system_seconds": 0.170615,
+      "max_rss_kib": 31624,
+      "log_sha256": "7cea77f02d314858adddbf14bd6132471c4d5f9b4a5d7e33929a0eef985d8e71"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "7",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 0,
+      "log": "command-021.log",
+      "wall_seconds": 0.11454175040125847,
+      "user_seconds": 0.048169,
+      "system_seconds": 0.008846999999999999,
+      "max_rss_kib": 14292,
+      "log_sha256": "68bc17ed886524d9dfa6d8ffc5011bb9ed34dac905edf454c48880cca1ca771f"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "7"
+      ],
+      "exit": 0,
+      "log": "command-022.log",
+      "wall_seconds": 0.012148026376962662,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0027069999999999998,
+      "max_rss_kib": 12840,
+      "log_sha256": "ecb12ee0c583f5f5a9fc5dc094f984a9a18bc9c2db392b622a5e1768e5897570"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 1,
+      "log": "command-023.log",
+      "wall_seconds": 0.008469711989164352,
+      "user_seconds": 0.001022,
+      "system_seconds": 0.002044,
+      "max_rss_kib": 12840,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "6",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 1,
+      "log": "command-024.log",
+      "wall_seconds": 0.006022743880748749,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003328,
+      "max_rss_kib": 12840,
+      "log_sha256": "8ecab8a4cc4449878ad86601aa19dcf23724c1eb43330bd7e779483cb710adfe"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "8",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 1,
+      "log": "command-025.log",
+      "wall_seconds": 0.006411701440811157,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0033699999999999997,
+      "max_rss_kib": 12844,
+      "log_sha256": "f921e54854a7751d135aa7f0995909edbd2f1649493a609800ffff7074acc613"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "8",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 1,
+      "log": "command-026.log",
+      "wall_seconds": 0.023328300565481186,
+      "user_seconds": 0.005397,
+      "system_seconds": 0.004317,
+      "max_rss_kib": 12844,
+      "log_sha256": "64a97ba7129481a7d8f084f752cea1da3c3ce36bc039deac69e2c14ae4a46b88"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "7",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 1,
+      "log": "command-027.log",
+      "wall_seconds": 0.018858708441257477,
+      "user_seconds": 0.0059359999999999994,
+      "system_seconds": 0.003561,
+      "max_rss_kib": 12844,
+      "log_sha256": "68c7d32eac22651fd156e44aaec3052b7d5fab16a5d6e3476d6ca647176f70fd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "7",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 1,
+      "log": "command-028.log",
+      "wall_seconds": 0.057536374777555466,
+      "user_seconds": 0.014358,
+      "system_seconds": 0.006153,
+      "max_rss_kib": 12844,
+      "log_sha256": "49c101011e71291654cf3c806e876f9745efe1d4d17953c9b2304472e7a06d1d"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "7",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-7.json"
+      ],
+      "exit": 1,
+      "log": "command-029.log",
+      "wall_seconds": 0.027299243956804276,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003529,
+      "max_rss_kib": 12848,
+      "log_sha256": "1a17bfec0f4a30c30e6fb1ddb8dc282411f0bb5c724e16761de72140a3243895"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "64",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 0,
+      "log": "command-030.log",
+      "wall_seconds": 4.151870250701904,
+      "user_seconds": 0.648029,
+      "system_seconds": 0.25060499999999997,
+      "max_rss_kib": 54148,
+      "log_sha256": "1307153d06391a6d8e77983ffb1a0d301fd1ccaece878770f9fb167dd380e9b8"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "64",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 0,
+      "log": "command-031.log",
+      "wall_seconds": 0.08207756280899048,
+      "user_seconds": 0.04699,
+      "system_seconds": 0.010768,
+      "max_rss_kib": 15012,
+      "log_sha256": "b4c96dade8d75f9525f1254ba7895536a6cf7a314418228a92af5295d83c4039"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "64"
+      ],
+      "exit": 0,
+      "log": "command-032.log",
+      "wall_seconds": 0.0032872557640075684,
+      "user_seconds": 0.0,
+      "system_seconds": 0.002503,
+      "max_rss_kib": 12856,
+      "log_sha256": "cd531d138170708fd016b806b70be13b621aeb7f9bc6c9d272c76dce6dc925f7"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 1,
+      "log": "command-033.log",
+      "wall_seconds": 0.003644309937953949,
+      "user_seconds": 0.000967,
+      "system_seconds": 0.0019349999999999999,
+      "max_rss_kib": 12860,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "63",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 1,
+      "log": "command-034.log",
+      "wall_seconds": 0.004056628793478012,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003286,
+      "max_rss_kib": 12860,
+      "log_sha256": "29c3144c134985582e826a2bf35707d6984475925681959a6468bbee40edbe7a"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "65",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 1,
+      "log": "command-035.log",
+      "wall_seconds": 0.004130259156227112,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003345,
+      "max_rss_kib": 12860,
+      "log_sha256": "07e44cb791b203e9c87e5f016b9d64064e5b7138a165ee6a9d4908334adb4e6a"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "65",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 1,
+      "log": "command-036.log",
+      "wall_seconds": 0.011112567037343979,
+      "user_seconds": 0.0046619999999999995,
+      "system_seconds": 0.0046619999999999995,
+      "max_rss_kib": 13080,
+      "log_sha256": "0aaa9b3e27642e837e81cc7d2fbe32d6c30792260daad7e38b1ae3d94650861f"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "64",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 1,
+      "log": "command-037.log",
+      "wall_seconds": 0.05790167674422264,
+      "user_seconds": 0.005647999999999999,
+      "system_seconds": 0.004706999999999999,
+      "max_rss_kib": 13084,
+      "log_sha256": "feee489d425070d24385cef40a8aeab9c4d4657c8912877ad8fcf846087bb144"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "64",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 1,
+      "log": "command-038.log",
+      "wall_seconds": 0.13560419157147408,
+      "user_seconds": 0.015560999999999998,
+      "system_seconds": 0.005187,
+      "max_rss_kib": 13084,
+      "log_sha256": "033cf432727daeafa139c1629e566d0147b2732723fa1a3f393733c74e1b5624"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "64",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-64.json"
+      ],
+      "exit": 1,
+      "log": "command-039.log",
+      "wall_seconds": 0.006464637815952301,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0033009999999999997,
+      "max_rss_kib": 13084,
+      "log_sha256": "46c27ab91cd116c0ae12739eb0e647bad58c13dc44f0bc41345111afe1e44edb"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "107",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 0,
+      "log": "command-040.log",
+      "wall_seconds": 4.700014412403107,
+      "user_seconds": 0.910022,
+      "system_seconds": 0.33454999999999996,
+      "max_rss_kib": 57604,
+      "log_sha256": "ea47e74102ed7deaa4531d396d653205fa1049168cd6f613096d67d4313b835c"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "107",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 0,
+      "log": "command-041.log",
+      "wall_seconds": 0.22657348960638046,
+      "user_seconds": 0.055969,
+      "system_seconds": 0.006336,
+      "max_rss_kib": 15144,
+      "log_sha256": "a62713da562da095860efb89e89ebd6bbf290969351ae1b3a94d2dab5ab0b722"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "107"
+      ],
+      "exit": 0,
+      "log": "command-042.log",
+      "wall_seconds": 0.017705921083688736,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0027429999999999998,
+      "max_rss_kib": 13112,
+      "log_sha256": "6b0fa2e7a1817e556110f568500e2aede7f2ad5c0d62c3a3c228d2ad20b0b69d"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 1,
+      "log": "command-043.log",
+      "wall_seconds": 0.018384654074907303,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003071,
+      "max_rss_kib": 13112,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "106",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 1,
+      "log": "command-044.log",
+      "wall_seconds": 0.01785583421587944,
+      "user_seconds": 0.000928,
+      "system_seconds": 0.0027849999999999997,
+      "max_rss_kib": 13116,
+      "log_sha256": "ce33cfcbf2c99c50356ba47fe8f4b04494098fda042700a67bb956accaf5a44b"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 1,
+      "log": "command-045.log",
+      "wall_seconds": 0.028611373156309128,
+      "user_seconds": 0.0009739999999999999,
+      "system_seconds": 0.002923,
+      "max_rss_kib": 13116,
+      "log_sha256": "0ad2f1b7135484f705579636d1a0d67b34c1c6be537a67f537b32a505f83d7f5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 1,
+      "log": "command-046.log",
+      "wall_seconds": 0.049106255173683167,
+      "user_seconds": 0.005849,
+      "system_seconds": 0.0038989999999999997,
+      "max_rss_kib": 13116,
+      "log_sha256": "caaa0b7ad9317b509039f879e5d7e67da03ec7bb6325bebf096915f870f844ae"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "107",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 1,
+      "log": "command-047.log",
+      "wall_seconds": 0.025983374565839767,
+      "user_seconds": 0.004137,
+      "system_seconds": 0.006206,
+      "max_rss_kib": 13568,
+      "log_sha256": "14a54f62c092317ee0a0ba3516ce1b07fabb5ba2089206ea0db928444b9c08d3"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "107",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 1,
+      "log": "command-048.log",
+      "wall_seconds": 0.0889974981546402,
+      "user_seconds": 0.016909,
+      "system_seconds": 0.003978,
+      "max_rss_kib": 13568,
+      "log_sha256": "009c93413443d3a1b0256266c995e7f7c578d52d071d1341918920bf86521975"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "107",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-107.json"
+      ],
+      "exit": 1,
+      "log": "command-049.log",
+      "wall_seconds": 0.006339069455862045,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003629,
+      "max_rss_kib": 13572,
+      "log_sha256": "9f8a1af6f87ed76333be0014cf470d8186ed5efc046445b16d48caf6d9581942"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 0,
+      "log": "command-050.log",
+      "wall_seconds": 4.348967682570219,
+      "user_seconds": 0.938913,
+      "system_seconds": 0.310229,
+      "max_rss_kib": 56884,
+      "log_sha256": "10e216b067b76bd5bb8416cc7c2d796d99091858afde21261dd9f5e0f4dc85b5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 0,
+      "log": "command-051.log",
+      "wall_seconds": 0.13478005677461624,
+      "user_seconds": 0.045995999999999995,
+      "system_seconds": 0.014998,
+      "max_rss_kib": 15144,
+      "log_sha256": "a6fab7fb62707bb8bae790ea6ec597d6567f4670b1eac63ca47cde6bf944f34a"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "108"
+      ],
+      "exit": 0,
+      "log": "command-052.log",
+      "wall_seconds": 0.009510468691587448,
+      "user_seconds": 0.0009469999999999999,
+      "system_seconds": 0.001895,
+      "max_rss_kib": 13576,
+      "log_sha256": "6dc19b7f8f4c47a43146e534e67ea4a26ab4699a7ea4b464242f91917e82907f"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 1,
+      "log": "command-053.log",
+      "wall_seconds": 0.0060408152639865875,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003186,
+      "max_rss_kib": 13576,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "107",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 1,
+      "log": "command-054.log",
+      "wall_seconds": 0.015815094113349915,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0037289999999999997,
+      "max_rss_kib": 13576,
+      "log_sha256": "28e0d5f9f83fae90f73b1069765bfdd4fbe9680e6a2f0b2dc9b822887004afaa"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "109",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 1,
+      "log": "command-055.log",
+      "wall_seconds": 0.012913208454847336,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003694,
+      "max_rss_kib": 13576,
+      "log_sha256": "67e059574e788c0cda24550eef3c0d0a0895423d279e8ab74e488ea3d9928db5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "109",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 1,
+      "log": "command-056.log",
+      "wall_seconds": 0.060635510832071304,
+      "user_seconds": 0.014313,
+      "system_seconds": 0.006679,
+      "max_rss_kib": 13580,
+      "log_sha256": "c8e076dc1dbad461885569a3c2d80fe888f2055479e13e996875813b80bed164"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 1,
+      "log": "command-057.log",
+      "wall_seconds": 0.02348903939127922,
+      "user_seconds": 0.005339,
+      "system_seconds": 0.004449,
+      "max_rss_kib": 13580,
+      "log_sha256": "2db5bd284c6b2670c0480744c719a7931f32664d1d33a71af71da7163bc0554f"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 1,
+      "log": "command-058.log",
+      "wall_seconds": 0.05926542356610298,
+      "user_seconds": 0.01243,
+      "system_seconds": 0.008287,
+      "max_rss_kib": 13584,
+      "log_sha256": "a32bac1c4f0e937d9e414d4911b3dc1b58de2f17a675a65525246d11bf0203a7"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-108.json"
+      ],
+      "exit": 1,
+      "log": "command-059.log",
+      "wall_seconds": 0.008005280047655106,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003714,
+      "max_rss_kib": 13588,
+      "log_sha256": "81e854fd0fbf75e8b4253ec5dea68a8e546bda5c24456bc95cf2591c2dc58920"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "109",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 0,
+      "log": "command-060.log",
+      "wall_seconds": 3.273873370140791,
+      "user_seconds": 0.9329069999999999,
+      "system_seconds": 0.306693,
+      "max_rss_kib": 56968,
+      "log_sha256": "29820cad212a8faef4728531b2e096b864ed66c49b4b2d1f1647683621fd4571"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "109",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 0,
+      "log": "command-061.log",
+      "wall_seconds": 0.08827745541930199,
+      "user_seconds": 0.050179999999999995,
+      "system_seconds": 0.012043,
+      "max_rss_kib": 15124,
+      "log_sha256": "a91b2ecdca906eafc38a023b79f3bab4ab7c2c591345696dde443935b21703e3"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "109"
+      ],
+      "exit": 0,
+      "log": "command-062.log",
+      "wall_seconds": 0.0032054781913757324,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0024189999999999997,
+      "max_rss_kib": 13596,
+      "log_sha256": "05244fd2fe0aca1a6ff319d3ea0cfb0b41f71fb5e46851b7232d8ac4c72d7b9b"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 1,
+      "log": "command-063.log",
+      "wall_seconds": 0.003956921398639679,
+      "user_seconds": 0.0,
+      "system_seconds": 0.00315,
+      "max_rss_kib": 13596,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 1,
+      "log": "command-064.log",
+      "wall_seconds": 0.004241548478603363,
+      "user_seconds": 0.001138,
+      "system_seconds": 0.002277,
+      "max_rss_kib": 13596,
+      "log_sha256": "86f373c690596735a21a2077981fb6e5e147875a9c798a2faca388e7f2863c50"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "110",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 1,
+      "log": "command-065.log",
+      "wall_seconds": 0.004236984997987747,
+      "user_seconds": 0.00086,
+      "system_seconds": 0.00258,
+      "max_rss_kib": 13600,
+      "log_sha256": "2171143bbd9b3c649543c8bd94a26e3e86eab9474dce72e7e07625a93c612374"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "110",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 1,
+      "log": "command-066.log",
+      "wall_seconds": 0.03311716765165329,
+      "user_seconds": 0.015643999999999998,
+      "system_seconds": 0.004888,
+      "max_rss_kib": 13600,
+      "log_sha256": "9b322f1e00a6b6ccebdc3d40a621cc8c258447071fd4c47a6abbfa06d244b9ec"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "109",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 1,
+      "log": "command-067.log",
+      "wall_seconds": 0.02175486832857132,
+      "user_seconds": 0.004497,
+      "system_seconds": 0.005396,
+      "max_rss_kib": 13600,
+      "log_sha256": "96aa42791f7f0b48e70bae3313f24841c0f6e00987f0d9bf2189b8801ee5abad"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "109",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 1,
+      "log": "command-068.log",
+      "wall_seconds": 0.021123550832271576,
+      "user_seconds": 0.006016,
+      "system_seconds": 0.00401,
+      "max_rss_kib": 13604,
+      "log_sha256": "5744202636e7106d95770f42cf92cf5941aaa92a42aa3e77f35316a9d74402e5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "109",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-109.json"
+      ],
+      "exit": 1,
+      "log": "command-069.log",
+      "wall_seconds": 0.010171599686145782,
+      "user_seconds": 0.0011459999999999999,
+      "system_seconds": 0.0022919999999999998,
+      "max_rss_kib": 13604,
+      "log_sha256": "df7205902d35f371be6f69d9a7fb0af531af8195582bd16396854d519bbe9788"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "4095",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 0,
+      "log": "command-070.log",
+      "wall_seconds": 2.340271010994911,
+      "user_seconds": 0.8984599999999999,
+      "system_seconds": 0.324718,
+      "max_rss_kib": 56700,
+      "log_sha256": "0e53221b522d6a99dd65320a1f2a45f523a74a18d42ec435678d4b5e62ad8d76"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4095",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 0,
+      "log": "command-071.log",
+      "wall_seconds": 0.14373361319303513,
+      "user_seconds": 0.052650999999999996,
+      "system_seconds": 0.009816,
+      "max_rss_kib": 14808,
+      "log_sha256": "0a513ae4bb04ec803c0864c55b99ffc932979fe4312e774f397464e206879977"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4095"
+      ],
+      "exit": 0,
+      "log": "command-072.log",
+      "wall_seconds": 0.007375705987215042,
+      "user_seconds": 0.0,
+      "system_seconds": 0.002629,
+      "max_rss_kib": 13604,
+      "log_sha256": "a0f080a74ca681d1a21165bb2868ee659a9304b9b6f6c52fdfecf0fa1b564975"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 1,
+      "log": "command-073.log",
+      "wall_seconds": 0.00658702477812767,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003075,
+      "max_rss_kib": 13608,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4094",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 1,
+      "log": "command-074.log",
+      "wall_seconds": 0.005098894238471985,
+      "user_seconds": 0.002253,
+      "system_seconds": 0.001126,
+      "max_rss_kib": 13608,
+      "log_sha256": "e1fc0815d2f54278581021743c571c4ad85a7b5b28d5d5034b0b26d54ecc0346"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 1,
+      "log": "command-075.log",
+      "wall_seconds": 0.009771667420864105,
+      "user_seconds": 0.001812,
+      "system_seconds": 0.001812,
+      "max_rss_kib": 13608,
+      "log_sha256": "c95a6c5abd76b2466c78e11cdff23aa4b94816ad549d71f7ff3d0b298dde0f61"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 1,
+      "log": "command-076.log",
+      "wall_seconds": 0.04642849788069725,
+      "user_seconds": 0.012117,
+      "system_seconds": 0.007068,
+      "max_rss_kib": 13608,
+      "log_sha256": "49fa61b9f876345d9da2a81cfa9a578a5412b07ead22a46a62517fee465c8d22"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4095",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 1,
+      "log": "command-077.log",
+      "wall_seconds": 0.02704247459769249,
+      "user_seconds": 0.005778999999999999,
+      "system_seconds": 0.0038529999999999997,
+      "max_rss_kib": 13612,
+      "log_sha256": "b3ff25d8061f6f42aab8f2d73bbcc4da4ae027e8265743c189a7b634d5bfb4dd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4095",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 1,
+      "log": "command-078.log",
+      "wall_seconds": 0.020713701844215393,
+      "user_seconds": 0.006299,
+      "system_seconds": 0.0035989999999999998,
+      "max_rss_kib": 13612,
+      "log_sha256": "4f01651342792f297f2990319221a7aa87c33cf7c70e4c77ce433895676ee3d5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4095",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4095.json"
+      ],
+      "exit": 1,
+      "log": "command-079.log",
+      "wall_seconds": 0.007236693054437637,
+      "user_seconds": 0.0008799999999999999,
+      "system_seconds": 0.00264,
+      "max_rss_kib": 13612,
+      "log_sha256": "59c00b439b606755b8e3d85b708d34e1c4c14898c2d8cd74ef8a6c4b2ece247f"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 0,
+      "log": "command-080.log",
+      "wall_seconds": 1.9928850792348385,
+      "user_seconds": 0.872254,
+      "system_seconds": 0.333825,
+      "max_rss_kib": 56436,
+      "log_sha256": "33bc7dc509e10c3e5113eb4b94255565e0353a871a85cb32534dbdf6cc8dcc8d"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 0,
+      "log": "command-081.log",
+      "wall_seconds": 0.07737293839454651,
+      "user_seconds": 0.049455,
+      "system_seconds": 0.012111,
+      "max_rss_kib": 15132,
+      "log_sha256": "27b3362464fb1a4795151972b231afdb5b77585ccd81ba97792a7d37dd6e7514"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "log": "command-082.log",
+      "wall_seconds": 0.00644940510392189,
+      "user_seconds": 0.00086,
+      "system_seconds": 0.0017209999999999999,
+      "max_rss_kib": 13616,
+      "log_sha256": "0cd97705ad766ff85ae54e1e878fe584f32cf0f9d08520d0830a5af494816a55"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-083.log",
+      "wall_seconds": 0.005372308194637299,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0030559999999999997,
+      "max_rss_kib": 13620,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4095",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-084.log",
+      "wall_seconds": 0.008616659790277481,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0036829999999999996,
+      "max_rss_kib": 13620,
+      "log_sha256": "dda33d9c4e427683d47f372859d662c76559e62c5491ca996bb2fbb179a8e1bd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4097",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-085.log",
+      "wall_seconds": 0.007237713783979416,
+      "user_seconds": 0.0011589999999999999,
+      "system_seconds": 0.0023179999999999997,
+      "max_rss_kib": 13620,
+      "log_sha256": "850b494787bdc7d712ca4174bb7da96aa63f4da8fa1ceeb1ed18eb5fc2120754"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4097",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-086.log",
+      "wall_seconds": 0.031819723546504974,
+      "user_seconds": 0.015281999999999999,
+      "system_seconds": 0.005458,
+      "max_rss_kib": 13620,
+      "log_sha256": "0e8897a44e32b49504fe7290ce054b62a1eef89d1c02357eae457d69f03478ce"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-087.log",
+      "wall_seconds": 0.013154461979866028,
+      "user_seconds": 0.003852,
+      "system_seconds": 0.005778,
+      "max_rss_kib": 13624,
+      "log_sha256": "9c1ddf98af011d48e5a6a9f836d6d7f3346c7763a56200c5593da035b10f4176"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-088.log",
+      "wall_seconds": 0.016948901116847992,
+      "user_seconds": 0.007382,
+      "system_seconds": 0.00246,
+      "max_rss_kib": 13624,
+      "log_sha256": "32c92b5fdfbefb020246ac1dc16d3874d87e55f7539887f22133ca4673acfcc5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-089.log",
+      "wall_seconds": 0.004067268222570419,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003434,
+      "max_rss_kib": 13624,
+      "log_sha256": "df7205902d35f371be6f69d9a7fb0af531af8195582bd16396854d519bbe9788"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "4097",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 0,
+      "log": "command-090.log",
+      "wall_seconds": 1.7437370531260967,
+      "user_seconds": 0.8521249999999999,
+      "system_seconds": 0.357029,
+      "max_rss_kib": 57188,
+      "log_sha256": "b86bd8a390a1f83ca97e05f5354fbb1539adb9a852c87ab3f6b616c4837fb9ee"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4097",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 0,
+      "log": "command-091.log",
+      "wall_seconds": 0.07333346456289291,
+      "user_seconds": 0.052010999999999995,
+      "system_seconds": 0.009178,
+      "max_rss_kib": 15152,
+      "log_sha256": "22f7f0f504c0fdcac7ad79b02413f994b579276ce422abcd98fd0af622c5ba47"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4097"
+      ],
+      "exit": 0,
+      "log": "command-092.log",
+      "wall_seconds": 0.004517946392297745,
+      "user_seconds": 0.0,
+      "system_seconds": 0.002467,
+      "max_rss_kib": 13632,
+      "log_sha256": "523ae65a6c194b5df2ec0e8750822491ebb415fbb4ef83372c7305cb71c85547"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 1,
+      "log": "command-093.log",
+      "wall_seconds": 0.004479847848415375,
+      "user_seconds": 0.000998,
+      "system_seconds": 0.001997,
+      "max_rss_kib": 13632,
+      "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 1,
+      "log": "command-094.log",
+      "wall_seconds": 0.0046717338263988495,
+      "user_seconds": 0.001078,
+      "system_seconds": 0.002157,
+      "max_rss_kib": 13632,
+      "log_sha256": "247497f28594c962c12e9cd56cbcc3bb6067a1511f8b919ca3746886af979291"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4098",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 1,
+      "log": "command-095.log",
+      "wall_seconds": 0.004945095628499985,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0034059999999999997,
+      "max_rss_kib": 13636,
+      "log_sha256": "2b1f8833910a0115561b78da5efcfb6930524304919d2b4cb3dfe10c9b4917f9"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4098",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097-requested.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 1,
+      "log": "command-096.log",
+      "wall_seconds": 0.022504545748233795,
+      "user_seconds": 0.013134999999999999,
+      "system_seconds": 0.006062,
+      "max_rss_kib": 13636,
+      "log_sha256": "766b240c0bc5da7fbcc0eb770b269e737a62cf5bb699fe21d3f68f3440ae5b74"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4097",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097-active_rows.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 1,
+      "log": "command-097.log",
+      "wall_seconds": 0.013145606964826584,
+      "user_seconds": 0.005529999999999999,
+      "system_seconds": 0.003686,
+      "max_rss_kib": 13636,
+      "log_sha256": "514ecc2237db40ac827caa6d03b877d2f484dc2b437550676577cc15c2a04a89"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4097",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097-halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 1,
+      "log": "command-098.log",
+      "wall_seconds": 0.012530367821455002,
+      "user_seconds": 0.006809,
+      "system_seconds": 0.002918,
+      "max_rss_kib": 13636,
+      "log_sha256": "e6a7c01f89c9257119963d73cb922cf7bc466d562d0b86f1b77e23f6981d96db"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci.vk",
+        "--cycles",
+        "4097",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097-noncanonical_halted.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/fibonacci-4097.json"
+      ],
+      "exit": 1,
+      "log": "command-099.log",
+      "wall_seconds": 0.0040862224996089935,
+      "user_seconds": 0.0,
+      "system_seconds": 0.003413,
+      "max_rss_kib": 13636,
+      "log_sha256": "9f8a1af6f87ed76333be0014cf470d8186ed5efc046445b16d48caf6d9581942"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/invalid.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/invalid.json"
+      ],
+      "exit": 1,
+      "log": "command-100.log",
+      "wall_seconds": 0.0033232606947422028,
+      "user_seconds": 0.0,
+      "system_seconds": 0.002541,
+      "max_rss_kib": 13640,
+      "log_sha256": "d763e6883a0f65333f9e9cdd3e68d8cdb679a1d1b89954dab2950c6882a4d5fd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "-1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/invalid.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/invalid.json"
+      ],
+      "exit": 2,
+      "log": "command-101.log",
+      "wall_seconds": 0.008792746812105179,
+      "user_seconds": 0.0,
+      "system_seconds": 0.002717,
+      "max_rss_kib": 13640,
+      "log_sha256": "f00067287e0b645e1bd38e79f803f49ff596ab22e4d9049f2c3bdd0f6198f934"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "nope",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/invalid.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/invalid.json"
+      ],
+      "exit": 2,
+      "log": "command-102.log",
+      "wall_seconds": 0.0032993927597999573,
+      "user_seconds": 0.001333,
+      "system_seconds": 0.001333,
+      "max_rss_kib": 13640,
+      "log_sha256": "f00067287e0b645e1bd38e79f803f49ff596ab22e4d9049f2c3bdd0f6198f934"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/input.bin",
+        "--cycles",
+        "4294967296",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/invalid.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/cycles/final-native-cli-cases/invalid.json"
+      ],
+      "exit": 2,
+      "log": "command-103.log",
+      "wall_seconds": 0.005911167711019516,
+      "user_seconds": 0.0013759999999999998,
+      "system_seconds": 0.0013759999999999998,
+      "max_rss_kib": 13648,
+      "log_sha256": "f00067287e0b645e1bd38e79f803f49ff596ab22e4d9049f2c3bdd0f6198f934"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--cycles"
+      ],
+      "exit": 2,
+      "log": "command-104.log",
+      "wall_seconds": 0.007313575595617294,
+      "user_seconds": 0.0,
+      "system_seconds": 0.0025559999999999997,
+      "max_rss_kib": 13648,
+      "log_sha256": "9440c5d757e58b572dd66bc5aff26269222103edcd28d29008fbfebf530e5788"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--cycles",
+        "0"
+      ],
+      "exit": 2,
+      "log": "command-105.log",
+      "wall_seconds": 0.005765140056610107,
+      "user_seconds": 0.0,
+      "system_seconds": 0.00249,
+      "max_rss_kib": 13648,
+      "log_sha256": "9440c5d757e58b572dd66bc5aff26269222103edcd28d29008fbfebf530e5788"
+    }
+  ],
+  "scenarios": [
+    {
+      "guest": "fibonacci",
+      "requested": 1,
+      "retired": 1,
+      "active_rows": 1,
+      "padded_virtual_rows": 8,
+      "halted": false,
+      "output_hex": "",
+      "proof_bytes": 290728,
+      "proof_sha256": "0c237a0106b9a0dc9cb91fa2e11b6788c0456ccd002a4f5b8994288bd4de379c"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 3,
+      "retired": 3,
+      "active_rows": 3,
+      "padded_virtual_rows": 8,
+      "halted": false,
+      "output_hex": "",
+      "proof_bytes": 290728,
+      "proof_sha256": "7b3c922ac6be55a4f3f9bbfd6f275b39099f73bfc34af7dbde95b8c0817c220d"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 7,
+      "retired": 7,
+      "active_rows": 7,
+      "padded_virtual_rows": 8,
+      "halted": false,
+      "output_hex": "",
+      "proof_bytes": 290728,
+      "proof_sha256": "b235198a3c1c5065999071871a6f9b3bae131d617eba80091ac72089fdc1f1eb"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 64,
+      "retired": 64,
+      "active_rows": 64,
+      "padded_virtual_rows": 64,
+      "halted": false,
+      "output_hex": "",
+      "proof_bytes": 442796,
+      "proof_sha256": "7ae0bbb6ae6623ff8748d23ef5e7904beb0168cad782a4b21acae38ecb25121b"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 107,
+      "retired": 107,
+      "active_rows": 107,
+      "padded_virtual_rows": 128,
+      "halted": false,
+      "output_hex": "0000000000000000",
+      "proof_bytes": 462832,
+      "proof_sha256": "73197afb1fbe42fb1b939261cbc942941bd0794cc8171ae04f2920dcc31f2f93"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 108,
+      "retired": 108,
+      "active_rows": 108,
+      "padded_virtual_rows": 128,
+      "halted": true,
+      "output_hex": "0000000000000000",
+      "proof_bytes": 462832,
+      "proof_sha256": "b21aaa12a2b808189f7b3b334b2bfd093c5349e2fb8123d974a4734396035242"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 109,
+      "retired": 108,
+      "active_rows": 108,
+      "padded_virtual_rows": 128,
+      "halted": true,
+      "output_hex": "0000000000000000",
+      "proof_bytes": 462832,
+      "proof_sha256": "51198315eb6a85618773da2c33d22bff2e6719857a1a86ca23141c1a19b4bb5c"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 4095,
+      "retired": 108,
+      "active_rows": 108,
+      "padded_virtual_rows": 128,
+      "halted": true,
+      "output_hex": "0000000000000000",
+      "proof_bytes": 462832,
+      "proof_sha256": "d8dcdcbe4b30ec20fc514794753a90cb6f65a58f1832a75b221f0547ba3f6374"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 4096,
+      "retired": 108,
+      "active_rows": 108,
+      "padded_virtual_rows": 128,
+      "halted": true,
+      "output_hex": "0000000000000000",
+      "proof_bytes": 462832,
+      "proof_sha256": "c501879ea01b13c3c15c78625b348a7cacc4cb874a0e435ce1a489ae5d93f3cc"
+    },
+    {
+      "guest": "fibonacci",
+      "requested": 4097,
+      "retired": 108,
+      "active_rows": 108,
+      "padded_virtual_rows": 128,
+      "halted": true,
+      "output_hex": "0000000000000000",
+      "proof_bytes": 462832,
+      "proof_sha256": "edb153811bcd1ecdf40c5fe86d328272243ff6248f7e29768a4fd6e95af6ddc4"
+    }
+  ],
+  "binary_sha256": {
+    "magnetar-preprocess": "a49aeb73d693ff93e3e646d24a544a1af025c9907002ae1d6f3a8facd798f19a",
+    "magnetar-prove": "8f68c5161663731c5301b0374fe8ba60a4f207ec312e73c019b7beb50b5ce832",
+    "magnetar-verify": "f452c99d3a92ab6c6955b7e823fda2b827fbeada7033c26f0384b57bcb27c6f5",
+    "rvrun": "943099671aded8b5e196c061321e984b912ff97be9bf8e7872e1aaeb71900c6a"
+  },
+  "elf_sha256": {
+    "fibonacci": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "keccak-f1600": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+    "sha256-merkle-path": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5"
+  },
+  "cpu.max": "800000 100000",
+  "cpuset.cpus.effective": "0-11",
+  "memory.max": "17179869184",
+  "status": "PASS"
+}

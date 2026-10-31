@@ -1,0 +1,204 @@
+COMMAND 144 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/sha256-merkle-path.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "4096"], "exit": 0, "log": "command-144.log", "wall_seconds": 0.026699833571910858, "user_seconds": 0.002372, "system_seconds": 0.001186, "max_rss_kib": 15680, "log_sha256": "a438b20407a6e53bdec6765dcac733f0966136302dd304a84313418c5ee87078"}
+
+requested: 4096; cycles: 4096; halted: false
+
+END COMMAND 144
+COMMAND 145 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.json"], "exit": 1, "log": "command-145.log", "wall_seconds": 0.03048667684197426, "user_seconds": 0.001261, "system_seconds": 0.002522, "max_rss_kib": 15684, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 145
+COMMAND 146 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "4095", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.json"], "exit": 1, "log": "command-146.log", "wall_seconds": 0.015031673014163971, "user_seconds": 0.0014269999999999999, "system_seconds": 0.002855, "max_rss_kib": 15684, "log_sha256": "6070206d2651cfa753bc5838aabe3da56d3f24b6362e90c98712dd990940bfda"}
+[verify-warm] run 1/1 0.62 ms REJECT
+magnetar-verify: REJECT — proof requested 4096 native cycles, flag says 4095
+
+END COMMAND 146
+COMMAND 147 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "4097", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.json"], "exit": 1, "log": "command-147.log", "wall_seconds": 0.008283261209726334, "user_seconds": 0.0, "system_seconds": 0.0041389999999999995, "max_rss_kib": 15684, "log_sha256": "10054de6c01edbc45bc72f883432a0f7633fb5576d94ae87c096729d817b28bb"}
+[verify-warm] run 1/1 0.58 ms REJECT
+magnetar-verify: REJECT — proof requested 4096 native cycles, flag says 4097
+
+END COMMAND 147
+COMMAND 148 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "4097", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096-requested.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.json"], "exit": 1, "log": "command-148.log", "wall_seconds": 0.040760308504104614, "user_seconds": 0.0046, "system_seconds": 0.006441, "max_rss_kib": 15684, "log_sha256": "82cc8cf581d3052d84386bca7b2f8796e415595a64a86d0ad35cc580100e6c4a"}
+[verify-warm] run 1/1 16.52 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 148
+COMMAND 149 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096-active_rows.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.json"], "exit": 1, "log": "command-149.log", "wall_seconds": 0.0505218505859375, "user_seconds": 0.015664, "system_seconds": 0.006024, "max_rss_kib": 15684, "log_sha256": "86212bc09b8731f15b90b5e3d22184d46cdbb8bdb5bf9f27ebb469a57cbe9fee"}
+[verify-warm] run 1/1 39.79 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 149
+COMMAND 150 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.json"], "exit": 1, "log": "command-150.log", "wall_seconds": 0.04241107404232025, "user_seconds": 0.017741, "system_seconds": 0.004435, "max_rss_kib": 15684, "log_sha256": "d938b38d748414987ae7821d420e0f7c44c6350be10cf7ef7078b3c0f6957373"}
+[verify-warm] run 1/1 32.60 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 150
+COMMAND 151 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-4096.json"], "exit": 1, "log": "command-151.log", "wall_seconds": 0.005312617868185043, "user_seconds": 0.0008399999999999999, "system_seconds": 0.0033599999999999997, "max_rss_kib": 15684, "log_sha256": "9e2971028c51a8aef95eee3f6bd66a16d7f27491338baa895fc653f8e8635f3c"}
+[verify-warm] run 1/1 0.79 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 151
+COMMAND 152 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/sha256-merkle-path.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "32650", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 0, "log": "command-152.log", "wall_seconds": 145.4456497207284, "user_seconds": 108.772093, "system_seconds": 4.86505, "max_rss_kib": 1768608, "log_sha256": "a685b5430d60978036476ca126fd1cb06e091a0b64fa93e0f9e45085f2b8b05f"}
+[cycles] requested=32650 retired=32650 active_virtual_rows=32667 padded_virtual_rows=32768 halted=false
+
+END COMMAND 152
+COMMAND 153 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32650", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 0, "log": "command-153.log", "wall_seconds": 0.10954336822032928, "user_seconds": 0.070827, "system_seconds": 0.011956999999999999, "max_rss_kib": 16732, "log_sha256": "769c343bc99883d54358594c847eb9ad800082150858d1d63d6ca64daf7a3822"}
+[verify-warm] run 1/1 103.36 ms ACCEPT
+
+END COMMAND 153
+COMMAND 154 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/sha256-merkle-path.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "32650"], "exit": 0, "log": "command-154.log", "wall_seconds": 0.011611469089984894, "user_seconds": 0.0039959999999999996, "system_seconds": 0.0019979999999999998, "max_rss_kib": 15696, "log_sha256": "9aec5aefff3429b37ed1d2fdc7d0cb1c74a97d5aee30291434ba398f9c1db01d"}
+76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338
+requested: 32650; cycles: 32650; halted: false
+
+END COMMAND 154
+COMMAND 155 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 1, "log": "command-155.log", "wall_seconds": 0.006999466568231583, "user_seconds": 0.0, "system_seconds": 0.0036899999999999997, "max_rss_kib": 15700, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 155
+COMMAND 156 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32649", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 1, "log": "command-156.log", "wall_seconds": 0.011427648365497589, "user_seconds": 0.002106, "system_seconds": 0.002106, "max_rss_kib": 15700, "log_sha256": "909bbeb016c22d97a66ec8bc3204ff50d49591a43118999de869336743188b2e"}
+[verify-warm] run 1/1 0.64 ms REJECT
+magnetar-verify: REJECT — proof requested 32650 native cycles, flag says 32649
+
+END COMMAND 156
+COMMAND 157 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32651", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 1, "log": "command-157.log", "wall_seconds": 0.007034681737422943, "user_seconds": 0.001072, "system_seconds": 0.0032159999999999997, "max_rss_kib": 15700, "log_sha256": "71997056393a88c2d1025aad5ba20aec0c8208e661e3093681e390318fad264c"}
+[verify-warm] run 1/1 0.66 ms REJECT
+magnetar-verify: REJECT — proof requested 32650 native cycles, flag says 32651
+
+END COMMAND 157
+COMMAND 158 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32651", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650-requested.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 1, "log": "command-158.log", "wall_seconds": 0.01849682629108429, "user_seconds": 0.006024, "system_seconds": 0.00502, "max_rss_kib": 15700, "log_sha256": "06339f46aa0d2b2ba5abf604767c6a197fe6f3e9c27909acc18e9e25bbcec9c2"}
+[verify-warm] run 1/1 10.31 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 158
+COMMAND 159 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32650", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650-active_rows.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 1, "log": "command-159.log", "wall_seconds": 0.024422235786914825, "user_seconds": 0.015853, "system_seconds": 0.005945, "max_rss_kib": 15700, "log_sha256": "c16263becb079892dc4610ab0ea093e35b9d8ae38f7e96318004932c2f024074"}
+[verify-warm] run 1/1 19.48 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 159
+COMMAND 160 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32650", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 1, "log": "command-160.log", "wall_seconds": 0.022668857127428055, "user_seconds": 0.013516, "system_seconds": 0.007278, "max_rss_kib": 15704, "log_sha256": "fd502ed71fe0d151b07d19e07257ca9e40282e015d120dba69f57d136deaa6bb"}
+[verify-warm] run 1/1 17.71 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 160
+COMMAND 161 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32650", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32650.json"], "exit": 1, "log": "command-161.log", "wall_seconds": 0.008424904197454453, "user_seconds": 0.002124, "system_seconds": 0.002124, "max_rss_kib": 15704, "log_sha256": "eb69d01746192c5707b090e322aa48c9d7e5fd3422434a5d02f0420bdee213ef"}
+[verify-warm] run 1/1 0.73 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 161
+COMMAND 162 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/sha256-merkle-path.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "32651", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 0, "log": "command-162.log", "wall_seconds": 94.19310346990824, "user_seconds": 107.169181, "system_seconds": 5.104904, "max_rss_kib": 1768768, "log_sha256": "ce13f56c306484dbd1b61ec443dcd860c4774edd55c94af6d12510fc2f1c6c91"}
+[cycles] requested=32651 retired=32651 active_virtual_rows=32668 padded_virtual_rows=32768 halted=true
+
+END COMMAND 162
+COMMAND 163 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32651", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 0, "log": "command-163.log", "wall_seconds": 0.15217190235853195, "user_seconds": 0.065741, "system_seconds": 0.012136, "max_rss_kib": 16720, "log_sha256": "b1adfa8601e7298cc341c94fc329bcac9cb3e6595e2c842dccb91a87387d7c37"}
+[verify-warm] run 1/1 138.78 ms ACCEPT
+
+END COMMAND 163
+COMMAND 164 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/sha256-merkle-path.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "32651"], "exit": 0, "log": "command-164.log", "wall_seconds": 0.009106483310461044, "user_seconds": 0.002656, "system_seconds": 0.003541, "max_rss_kib": 16416, "log_sha256": "85b04682d878c32accb2efa3906b8172d90b9cfe4048bc4f010454c0ce750ef5"}
+76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338
+requested: 32651; cycles: 32651; halted: true
+
+END COMMAND 164
+COMMAND 165 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 1, "log": "command-165.log", "wall_seconds": 0.009052187204360962, "user_seconds": 0.0, "system_seconds": 0.0037579999999999996, "max_rss_kib": 16416, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 165
+COMMAND 166 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32650", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 1, "log": "command-166.log", "wall_seconds": 0.008418820798397064, "user_seconds": 0.002244, "system_seconds": 0.002244, "max_rss_kib": 16416, "log_sha256": "636cfe812a0c98843f01ed2a784b4f71d74ce1f05c70c434a7cfc986bd4f03ac"}
+[verify-warm] run 1/1 3.70 ms REJECT
+magnetar-verify: REJECT — proof requested 32651 native cycles, flag says 32650
+
+END COMMAND 166
+COMMAND 167 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32652", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 1, "log": "command-167.log", "wall_seconds": 0.012778110802173615, "user_seconds": 0.001161, "system_seconds": 0.003483, "max_rss_kib": 16416, "log_sha256": "28caec7096ff53aab03215bf0f8545b7cd35c2da697482de801ab22486992e7d"}
+[verify-warm] run 1/1 2.90 ms REJECT
+magnetar-verify: REJECT — proof requested 32651 native cycles, flag says 32652
+
+END COMMAND 167
+COMMAND 168 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32652", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651-requested.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 1, "log": "command-168.log", "wall_seconds": 0.028982169926166534, "user_seconds": 0.013626, "system_seconds": 0.007337, "max_rss_kib": 16420, "log_sha256": "c85f40b27ba09f2259a4e29e6967a07bc3e2e34d16ac50b16c0c0376b708c334"}
+[verify-warm] run 1/1 21.58 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 168
+COMMAND 169 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32651", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651-active_rows.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 1, "log": "command-169.log", "wall_seconds": 0.031465671956539154, "user_seconds": 0.012827, "system_seconds": 0.008879999999999999, "max_rss_kib": 16420, "log_sha256": "5806c2cd13c9ad2ca3bbede246d8cac4832a3b9a1f413e365568865ce474a319"}
+[verify-warm] run 1/1 26.53 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 169
+COMMAND 170 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32651", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 1, "log": "command-170.log", "wall_seconds": 0.040012504905462265, "user_seconds": 0.017504, "system_seconds": 0.004118, "max_rss_kib": 16420, "log_sha256": "da3e3d9a39a107984aeeff9f49ce28b26258c6b61aebe1496c1a96355fbd3e63"}
+[verify-warm] run 1/1 29.20 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 170
+COMMAND 171 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32651", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32651.json"], "exit": 1, "log": "command-171.log", "wall_seconds": 0.009102337062358856, "user_seconds": 0.001166, "system_seconds": 0.0034999999999999996, "max_rss_kib": 16420, "log_sha256": "3f01d45afbd713c7eab99d757dee34bd13a21abf08f0428593f55848b8c91578"}
+[verify-warm] run 1/1 0.69 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 171
+COMMAND 172 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/sha256-merkle-path.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "32652", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 0, "log": "command-172.log", "wall_seconds": 88.34096800535917, "user_seconds": 107.102741, "system_seconds": 5.018357, "max_rss_kib": 1769180, "log_sha256": "fef3b398d1d912f0c1ec9d75f05772f95a0c386da9949060d01e37fbb86e0903"}
+[cycles] requested=32652 retired=32651 active_virtual_rows=32668 padded_virtual_rows=32768 halted=true
+
+END COMMAND 172
+COMMAND 173 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32652", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 0, "log": "command-173.log", "wall_seconds": 0.20672636851668358, "user_seconds": 0.06579399999999999, "system_seconds": 0.013748, "max_rss_kib": 16644, "log_sha256": "43610631e5818137c49e011a18b914b3d631d0422d9929b1f8874bf043927163"}
+[verify-warm] run 1/1 201.38 ms ACCEPT
+
+END COMMAND 173
+COMMAND 174 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/sha256-merkle-path.elf", "0000000000000000000000000000000000000000000000000000000000000000", "--cycles", "32652"], "exit": 0, "log": "command-174.log", "wall_seconds": 0.007516004145145416, "user_seconds": 0.003796, "system_seconds": 0.001898, "max_rss_kib": 16424, "log_sha256": "597dc2659280d81f55beeff1fc8f16396cbbc81b83b8a58dbb49881e8188d75f"}
+76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338
+requested: 32652; cycles: 32651; halted: true
+
+END COMMAND 174
+COMMAND 175 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 1, "log": "command-175.log", "wall_seconds": 0.012362319976091385, "user_seconds": 0.0, "system_seconds": 0.004079999999999999, "max_rss_kib": 16428, "log_sha256": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910"}
+magnetar-verify: REJECT — cycles must be a positive integer
+
+END COMMAND 175
+COMMAND 176 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32651", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 1, "log": "command-176.log", "wall_seconds": 0.0051549263298511505, "user_seconds": 0.00106, "system_seconds": 0.0031799999999999997, "max_rss_kib": 16428, "log_sha256": "b4b39f4ed0a9b75a68aef1f46e4c84fdc2f8678bc36bf624a4670c76699fac72"}
+[verify-warm] run 1/1 0.63 ms REJECT
+magnetar-verify: REJECT — proof requested 32652 native cycles, flag says 32651
+
+END COMMAND 176
+COMMAND 177 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32653", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 1, "log": "command-177.log", "wall_seconds": 0.011868089437484741, "user_seconds": 0.0, "system_seconds": 0.0044729999999999995, "max_rss_kib": 16428, "log_sha256": "3610f352c3bb18a4249fc6d5ce2f1b5a32b54369d0defac2580ea84257965ba9"}
+[verify-warm] run 1/1 0.66 ms REJECT
+magnetar-verify: REJECT — proof requested 32652 native cycles, flag says 32653
+
+END COMMAND 177
+COMMAND 178 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32653", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652-requested.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 1, "log": "command-178.log", "wall_seconds": 0.055599380284547806, "user_seconds": 0.016412, "system_seconds": 0.005128, "max_rss_kib": 16428, "log_sha256": "186c29dd5d775178d75cf836e683c3f0c1cfa23522b55680c944664d1dccf1f8"}
+[verify-warm] run 1/1 45.31 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 178
+COMMAND 179 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32652", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652-active_rows.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 1, "log": "command-179.log", "wall_seconds": 0.05662624165415764, "user_seconds": 0.014317, "system_seconds": 0.007157999999999999, "max_rss_kib": 16428, "log_sha256": "2f7bf9f22108858b90dba05c73f2776ee66e38577abe8fc096cb38e635b5e9f1"}
+[verify-warm] run 1/1 41.02 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+END COMMAND 179
+COMMAND 180 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32652", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652-halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 1, "log": "command-180.log", "wall_seconds": 0.02292732149362564, "user_seconds": 0.005044, "system_seconds": 0.006052, "max_rss_kib": 16432, "log_sha256": "49a26ec17f10d1828e46149cf491b32aa53aa81f80816f3b2a27f5b26252583f"}
+[verify-warm] run 1/1 12.89 ms REJECT
+magnetar-verify: REJECT — invalid strict native cycle statement
+
+END COMMAND 180
+COMMAND 181 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path.vk", "--cycles", "32652", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652-noncanonical_halted.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/sha256-merkle-path-32652.json"], "exit": 1, "log": "command-181.log", "wall_seconds": 0.017252501100301743, "user_seconds": 0.001153, "system_seconds": 0.00346, "max_rss_kib": 16436, "log_sha256": "f6824b752f38aa129b5013c1885e0915c241bbec151fbacb41af4c0ee6bff1ad"}
+[verify-warm] run 1/1 6.79 ms REJECT
+magnetar-verify: REJECT — noncanonical halted flag
+
+END COMMAND 181
+COMMAND 182 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "0", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/invalid.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/invalid.json"], "exit": 1, "log": "command-182.log", "wall_seconds": 0.005642734467983246, "user_seconds": 0.0, "system_seconds": 0.003211, "max_rss_kib": 16440, "log_sha256": "d763e6883a0f65333f9e9cdd3e68d8cdb679a1d1b89954dab2950c6882a4d5fd"}
+magnetar-prove: --cycles must be a positive integer
+
+END COMMAND 182
+COMMAND 183 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "-1", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/invalid.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/invalid.json"], "exit": 2, "log": "command-183.log", "wall_seconds": 0.0070686936378479, "user_seconds": 0.0, "system_seconds": 0.0032199999999999998, "max_rss_kib": 16440, "log_sha256": "f00067287e0b645e1bd38e79f803f49ff596ab22e4d9049f2c3bdd0f6198f934"}
+magnetar-prove: --cycles needs an integer
+
+END COMMAND 183
+COMMAND 184 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "nope", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/invalid.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/invalid.json"], "exit": 2, "log": "command-184.log", "wall_seconds": 0.008040044456720352, "user_seconds": 0.0, "system_seconds": 0.003204, "max_rss_kib": 16440, "log_sha256": "f00067287e0b645e1bd38e79f803f49ff596ab22e4d9049f2c3bdd0f6198f934"}
+magnetar-prove: --cycles needs an integer
+
+END COMMAND 184
+COMMAND 185 {"argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/input.bin", "--cycles", "4294967296", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/invalid.proof", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/cycles/native-cli-cases/invalid.json"], "exit": 2, "log": "command-185.log", "wall_seconds": 0.003866948187351227, "user_seconds": 0.0, "system_seconds": 0.002887, "max_rss_kib": 16440, "log_sha256": "f00067287e0b645e1bd38e79f803f49ff596ab22e4d9049f2c3bdd0f6198f934"}
+magnetar-prove: --cycles needs an integer
+
+END COMMAND 185
+COMMAND 186 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/fibonacci.elf", "--cycles"], "exit": 2, "log": "command-186.log", "wall_seconds": 0.005932383239269257, "user_seconds": 0.0, "system_seconds": 0.0028469999999999997, "max_rss_kib": 16440, "log_sha256": "9440c5d757e58b572dd66bc5aff26269222103edcd28d29008fbfebf530e5788"}
+rvrun: bad --cycles value
+
+END COMMAND 186
+COMMAND 187 {"argv": ["/home/agent/workspace/repo/target/release/rvrun", "/home/agent/workspace/repo/guests/fibonacci.elf", "--cycles", "0"], "exit": 2, "log": "command-187.log", "wall_seconds": 0.0037437714636325836, "user_seconds": 0.0, "system_seconds": 0.002861, "max_rss_kib": 16444, "log_sha256": "9440c5d757e58b572dd66bc5aff26269222103edcd28d29008fbfebf530e5788"}
+rvrun: bad --cycles value
+
+END COMMAND 187
