@@ -19,7 +19,7 @@
 use crate::memstages::{
     build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
     shout_stage_to_bytes, shout_witness_bits, tape_stage_from_bytes, tape_stage_to_bytes,
-    verify_tape, ShoutStage, TapeStageProof,
+    verify_tape, ShoutStage, ShoutStageProof, TapeStageProof,
 };
 use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
 use crate::memwire_stages::{
@@ -44,7 +44,97 @@ use mhash::dom;
 use mhash::transcript::Transcript;
 use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-v2";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-virtual-bytecode-v3";
+const COMMIT_POLICY: crate::pcs::WitnessCommitments =
+    crate::pcs::WitnessCommitments::VirtualBytecode;
+
+/// Keep each VS input point/value: only rotate [cycle,column] into the
+/// component's native [column,cycle] order. No new point is sampled.
+fn split_vs_bytecode(
+    claims: Vec<mpoly::VirtualClaim>,
+    log_t: u32,
+) -> Result<
+    (
+        Vec<mpoly::VirtualClaim>,
+        Vec<crate::virtual_bytecode::Claim>,
+    ),
+    String,
+> {
+    let mut direct = Vec::new();
+    let mut pending = Vec::new();
+    for c in claims {
+        let code = match c.poly {
+            mpoly::PolyId::Segment(c) => c,
+            _ => return Err("non-segment VS claim".into()),
+        };
+        if crate::virtual_bytecode::owns(code) {
+            let n = log_t as usize;
+            if c.point.len() < n {
+                return Err("short VS point".into());
+            }
+            let mut p = c.point[n..].to_vec();
+            p.extend_from_slice(&c.point[..n]);
+            pending.push((code, p, c.value));
+        } else {
+            direct.push(c);
+        }
+    }
+    Ok((direct, pending))
+}
+
+fn split_stage_bytecode(
+    claims: &mut Vec<crate::virtual_bytecode::Claim>,
+    pending: &mut Vec<crate::virtual_bytecode::Claim>,
+) {
+    let mut direct = Vec::new();
+    for c in std::mem::take(claims) {
+        if crate::virtual_bytecode::owns(c.0) {
+            pending.push(c);
+        } else {
+            direct.push(c);
+        }
+    }
+    *claims = direct;
+}
+
+fn bytecode_geometry(
+    layout: &marith::layout::Layout,
+    log_t: u32,
+    rom_log: u32,
+) -> crate::virtual_bytecode::Geometry {
+    let vars = |id| {
+        layout
+            .segs
+            .iter()
+            .find(|s| s.id == id)
+            .unwrap()
+            .alloc
+            .trailing_zeros() as usize
+    };
+    crate::virtual_bytecode::Geometry {
+        log_t: log_t as usize,
+        a_rom: layout.a_rom as usize,
+        pc_vars: vars(marith::layout::SegId::Pc),
+        fetch_vars: vars(marith::layout::SegId::Fetch),
+        rom_vars: rom_log as usize,
+    }
+}
+
+fn bytecode_section(shout: &ShoutStageProof, consumer: &crate::virtual_bytecode::Proof) -> Vec<u8> {
+    let legacy = shout_stage_to_bytes(shout);
+    let mut b = Vec::new();
+    put_u32(&mut b, legacy.len() as u32);
+    b.extend_from_slice(&legacy);
+    b.extend_from_slice(&crate::virtual_bytecode::to_bytes(consumer));
+    b
+}
+
+fn split_bytecode_section(bytes: &[u8]) -> Result<(ShoutStageProof, &[u8]), String> {
+    let mut r = SectionReader::new(bytes);
+    let n = r.u32().map_err(|e| e.to_string())? as usize;
+    let shout = shout_stage_from_bytes(r.take(n).map_err(|e| e.to_string())?)?;
+    Ok((shout, bytes.get(4 + n..).ok_or("bytecode section length")?))
+}
 
 /// Output geometry is public and is always derived from the full output,
 /// including when a proof has just been decoded from the legacy wire framing.
@@ -76,7 +166,8 @@ pub fn bind_c3_statement(
     }
     let log_l2 = output_log_l2(output)?;
     let extra = stage_extra_lens(log_t, log_l2, vk.log_rows_rom);
-    let (ml, codes, l) = crate::pcs::mosaic_layout_for(vk.log_rows_rom, log_t, &extra)?;
+    let (ml, codes, l) =
+        crate::pcs::mosaic_layout_for_policy(vk.log_rows_rom, log_t, &extra, COMMIT_POLICY)?;
     let rom_log = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);
     let packed_g_log = l
         .checked_sub(mpcs::ringswitch::PACK_VARS)
@@ -875,7 +966,8 @@ pub fn prove_c3_with_records(
     // The canonical preprocessing key comes from this program, never from a
     // prover-supplied identity or a challenge-dependent construction.
     let vk = crate::preprocess::preprocess(prog)?.vk;
-    let prepared = prepare_pcs(&sys.w_rows, sys.a_rom, sys.log_t, extra)?;
+    let prepared =
+        crate::pcs::prepare_pcs_policy(&sys.w_rows, sys.a_rom, sys.log_t, extra, COMMIT_POLICY)?;
     tmark("prepare_pcs");
     rmark("prepare_pcs");
     let mut ts = Transcript::new(C3_TRANSCRIPT);
@@ -920,6 +1012,7 @@ pub fn prove_c3_with_records(
             );
         }
     }
+    let (vs_claims, mut bytecode_inputs) = split_vs_bytecode(vs_claims, sys.log_t)?;
     // ---- STAGE 2: TwistRegs ----
     let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
     regs.aux.clear();
@@ -1112,6 +1205,18 @@ pub fn prove_c3_with_records(
             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
     );
     stage_claims.extend(shout_claims.clone());
+    split_stage_bytecode(&mut stage_claims, &mut bytecode_inputs);
+    let rom_log = rom_bits.len().trailing_zeros();
+    let (bytecode_proof, bytecode_claims, bytecode_rom_claims) = crate::virtual_bytecode::prove(
+        bytecode_geometry(&layout, sys.log_t, rom_log),
+        &bytecode_inputs,
+        &ohf_sup,
+        &rom_bits,
+        &mut ts,
+    )?;
+    stage_claims.extend(bytecode_claims);
+    let mut rom_claims = rom_claims;
+    rom_claims.extend(bytecode_rom_claims);
     // ledger (debug replay of producer/consumer edges)
     let mut ledger = crate::ledger::ClaimLedger::new();
     for (i, c) in stage_claims.iter().enumerate() {
@@ -1158,7 +1263,13 @@ pub fn prove_c3_with_records(
     }
     let rom_open_bytes = crate::pcs::bit_table_opening_to_bytes(&rom_open, rom_log - 7);
     let ram0_open_bytes = crate::pcs::bit_table_opening_to_bytes(&ram0_open, ram0_log - 7);
-    let mut mosaic = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &extra_lens);
+    let mut mosaic = crate::pcs::pcs_proof_to_bytes_policy(
+        &pcs,
+        sys.log_t,
+        sys.a_rom,
+        &extra_lens,
+        COMMIT_POLICY,
+    );
     put_u32(&mut mosaic, rom_open_bytes.len() as u32);
     mosaic.extend_from_slice(&rom_open_bytes);
     mosaic.extend_from_slice(&ram0_open_bytes);
@@ -1177,7 +1288,7 @@ pub fn prove_c3_with_records(
         state_section: state_section_to_bytes(&state.proof, &continuity),
         shift_section: shift_stage_to_bytes(&shift.proof),
         store_section: store_stage_to_bytes(&store.proof),
-        shout_section: shout_stage_to_bytes(&shout_proof),
+        shout_section: bytecode_section(&shout_proof, &bytecode_proof),
         mosaic_section: mosaic,
         output: out,
     })
@@ -1370,6 +1481,7 @@ fn verify_c3_inner(
             );
         }
     }
+    let (claims, mut bytecode_inputs) = split_vs_bytecode(claims, log_t)?;
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let lt = log_t as usize;
     // TwistRegs.
@@ -1509,7 +1621,7 @@ fn verify_c3_inner(
         .unwrap();
     let width = mvm::rom::RomRow::width_bits(a_rom) as u32;
     let shout_st = ShoutStage::new(log_t, a_rom, width);
-    let shout_proof = shout_stage_from_bytes(&p.shout_section)?;
+    let (shout_proof, bytecode_bytes) = split_bytecode_section(&p.shout_section)?;
     let (shout_claims, rom_claims) = crate::memstages::verify_shout(
         &shout_st,
         pc_spec.alloc.trailing_zeros() as usize,
@@ -1562,6 +1674,16 @@ fn verify_c3_inner(
             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
     );
     stage_claims.extend(shout_claims);
+    split_stage_bytecode(&mut stage_claims, &mut bytecode_inputs);
+    let rom_log = (a_rom + (width as usize).next_power_of_two().trailing_zeros()).max(13);
+    let geometry = bytecode_geometry(&layout, log_t, rom_log);
+    let bytecode_proof =
+        crate::virtual_bytecode::from_bytes(bytecode_bytes, geometry, &bytecode_inputs)?;
+    let (bytecode_claims, bytecode_rom_claims) =
+        crate::virtual_bytecode::verify(geometry, &bytecode_inputs, &bytecode_proof, &mut ts)?;
+    stage_claims.extend(bytecode_claims);
+    let mut rom_claims = rom_claims;
+    rom_claims.extend(bytecode_rom_claims);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
         for (c, pt, v) in stage_claims.iter() {
@@ -1582,7 +1704,7 @@ fn verify_c3_inner(
         .max(1 << 13)
         .trailing_zeros() as u32;
     let rom_params_log = rom_log - 7;
-    let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+    let (_, _, l) = crate::pcs::mosaic_layout_for_policy(a_rom, log_t, &extra, COMMIT_POLICY)?;
     // Row-15 proof-union gate (envelope extension s9 2026-10-21; docs/
     // SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): derive ALL THREE
     // openings' Ligerito params — G from the statement geometry (l - 7),
@@ -1601,9 +1723,24 @@ fn verify_c3_inner(
     let n_rounds = l;
     let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
         .map_err(|e| format!("pcs split: {e}"))?;
-    let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
+    let pcs = crate::pcs::pcs_proof_from_bytes_policy(
+        &p.mosaic_section[..pcs_len],
+        log_t,
+        a_rom,
+        &extra,
+        COMMIT_POLICY,
+    )?;
     tmark("v_pcs_decode");
-    verify_pcs_after_commit(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
+    crate::pcs::verify_pcs_after_commit_policy(
+        a_rom,
+        log_t,
+        &extra,
+        &claims,
+        &stage_claims,
+        &pcs,
+        &mut ts,
+        COMMIT_POLICY,
+    )?;
     tmark("v_pcs");
     // ROM opening against vk.cm_rom.
     let rom_len = {
@@ -2188,6 +2325,73 @@ mod tests {
             )
         );
         let _ = SectionReader::new(&p.vs_section);
+    }
+
+    #[test]
+    fn virtual_bytecode_native_proof_and_modified_proof_rejection() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../guests/fresh/fresh-ar4.elf");
+        let prog = mvm::elf::load(&std::fs::read(path).unwrap()).unwrap();
+        let input = [9u8; 32];
+        let p = prove_c3(&prog, &input, 4096).unwrap();
+        let vk = vk_of(&prog);
+        let good = c3_to_bytes(&p);
+        verify_c3(&vk, &input, &p.output, &good).unwrap();
+        assert_eq!(crate::audit::hex(&p.output), "a30c090909090909");
+        let (_, codes, _) = crate::pcs::mosaic_layout_for_policy(
+            vk.log_rows_rom,
+            p.log2_t,
+            &stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom),
+            COMMIT_POLICY,
+        )
+        .unwrap();
+        assert!(codes.iter().all(|&c| !crate::virtual_bytecode::owns(c)));
+        let legacy = u32::from_le_bytes(p.shout_section[..4].try_into().unwrap()) as usize;
+        let start = 4 + legacy;
+        let rounds =
+            u32::from_le_bytes(p.shout_section[start..start + 4].try_into().unwrap()) as usize;
+        let ohf_at = start + 4 + rounds * 3 * 32;
+        let rom_at = ohf_at + 32 + 4;
+        let mut probes = vec![
+            ("round high limb", start + 4 + 16),
+            ("OHF terminal", ohf_at),
+            ("ROM terminal high limb", rom_at + 16),
+        ];
+        probes.push(("last ROM terminal", p.shout_section.len() - 1));
+        for (name, offset) in probes {
+            let mut bad = c3_from_bytes(&good).unwrap();
+            bad.shout_section[offset] ^= 1;
+            let error = verify_c3(&vk, &input, &p.output, &c3_to_bytes(&bad)).unwrap_err();
+            assert!(
+                error.contains("virtual bytecode"),
+                "{name}: unexpected rejection {error}"
+            );
+            println!("VIRTUAL_BYTECODE native rejected {name}: {error}");
+        }
+        let mut absent = c3_from_bytes(&good).unwrap();
+        absent.shout_section.truncate(start);
+        assert!(verify_c3(&vk, &input, &p.output, &c3_to_bytes(&absent)).is_err());
+        // Actual public production matrices satisfy the premise used by Lemma 3:
+        // equal SIMD/column dimensions; binary s1 coefficients and a K-valued s2.
+        for arom in [3, 4, 8, 15] {
+            let (dual, _, _) = crate::protocol3::build_dual_relation(arom, p.log2_t).unwrap();
+            let binary = [&dual.bin.base.a, &dual.bin.base.b, &dual.bin.base.c];
+            let field = [&dual.fld.base.a, &dual.fld.base.b, &dual.fld.base.c];
+            assert_eq!(dual.bin.log_q, dual.fld.log_q);
+            assert_eq!(dual.bin.base.w_vars, dual.fld.base.w_vars);
+            assert_eq!(dual.bin.base.log_m, dual.fld.base.log_m);
+            assert!(binary
+                .iter()
+                .flat_map(|m| &m.entries)
+                .all(|e| e.2 == mfield::K::ZERO || e.2 == mfield::K::ONE));
+            assert!(field
+                .iter()
+                .flat_map(|m| &m.entries)
+                .any(|e| e.2 != mfield::K::ZERO && e.2 != mfield::K::ONE));
+            println!("VIRTUAL_BYTECODE matrix premise a_rom={arom} log_q={} log_m={} binary_coefficients=true shared_shape=true",
+                dual.log_q(), dual.log_m());
+        }
+        println!("VIRTUAL_BYTECODE native honest proof accepted with Pc/Fetch absent from G; modified consumer proofs rejected");
     }
 
     #[test]
