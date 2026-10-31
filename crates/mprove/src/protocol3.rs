@@ -17,14 +17,10 @@ use marith::layout::Layout;
 use mfield::tower256::F256;
 use mfield::K;
 
-/// Run the guest's VIRTUAL (micro) execution, collecting per-cycle records
-/// up to and including the halting cycle (padding to T happens in the trace
-/// builder; we must not feed post-halt padding as real instances beyond the
-/// halting one).
-///
-/// `--cycles` floor semantics (binding, magnetar-prove.rs docstring): if the
-/// guest has not halted by `budget`, the budget is doubled (up to 2^24) and
-/// the run restarted; the proof is for the halting power of two.
+/// Execute an exact native-instruction budget, then add commitment-only
+/// virtual padding. An active prefix is valid and its output is preserved.
+/// No execution budget is doubled. `records` includes canonical padding;
+/// the current C3 pipeline separately authenticates its executed boundary.
 pub fn run_guest(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -35,9 +31,8 @@ pub fn run_guest(
     Ok(records)
 }
 
-/// `run_guest` plus the guest's public output (the halting ECALL payload).
-/// Shared by `run_guest` and the C3 prover so both use identical floor
-/// semantics.
+/// `run_guest` plus exactly the output emitted within the native budget.
+/// This development helper uses the same strict native executor as C3.
 pub fn run_guest_with_end(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -48,8 +43,8 @@ pub fn run_guest_with_end(
 }
 
 /// `run_guest_with_end` from an explicit start micro-pc — the forged-entry
-/// regression test's engine hook (see `run_micro_trace_from`). Same floor /
-/// padding semantics; the records are a LEGAL execution of the committed
+/// regression test's engine hook (see `run_micro_trace_from`). Same strict
+/// native-budget/padding semantics; the records are a LEGAL execution of the committed
 /// ROM starting at `start_micro_pc` (registers at the M0 image).
 pub fn run_guest_from_pc(
     prog: &mvm::elf::Program,
@@ -68,60 +63,20 @@ fn run_guest_inner(
     budget: u64,
     start_micro_pc: u32,
 ) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
-    let cap: u64 = 1 << 24;
-    let mut budget = budget.max(1);
-    loop {
-        let mut records = Vec::new();
-        let end =
-            mvm::micro::run_micro_with_from(prog, exp, input, budget, start_micro_pc, &mut |r| {
-                records.push(r.clone())
-            })
-            .map_err(|f| format!("guest fault: {f:?}"))?;
-        match end {
-            mvm::micro::MicroEnd::Halted { output, .. } => {
-                // Fresh-ELF battery edge: a guest whose halting ECALL
-                // consumes the FINAL budget cycle returns Halted without
-                // ever emitting a padded halted record (and a trace whose
-                // halted record lands at index == budget needs a larger
-                // pow2 tail, e.g. retiring exactly 4096 at --cycles 4096).
-                // Both re-run at a doubled budget instead of erroring.
-                let first_halt = match records.iter().position(|r| r.halted) {
-                    Some(p) => p,
-                    None => {
-                        if budget >= cap {
-                            return Err("halted end without a halted record".into());
-                        }
-                        budget = (budget * 2).min(cap);
-                        continue;
-                    }
-                };
-                let v_real = first_halt as u64 + 1;
-                // Tiny-program floor: pad T to at least 8 cycles. Degenerate
-                // traces (T=1/2/4) trip minimum-size assumptions downstream
-                // (tape cells, sumcheck cubes); 8 is the smallest uniform
-                // shape the whole pipeline accepts, and padding rows repeat
-                // the halted state, so semantics are unchanged.
-                let t = v_real.next_power_of_two().max(8);
-                if (records.len() as u64) < t {
-                    if budget >= cap {
-                        return Err(format!(
-                            "cycle budget {budget} below the padded trace length {t}"
-                        ));
-                    }
-                    budget = t.max(budget * 2).min(cap);
-                    continue;
-                }
-                records.truncate(t as usize);
-                return Ok((records, output));
-            }
-            mvm::micro::MicroEnd::NotHalted { .. } => {
-                if budget >= cap {
-                    return Err("guest did not halt within the cycle budget".into());
-                }
-                budget = (budget * 2).min(cap);
-            }
-        }
+    let budget = u32::try_from(budget).map_err(|_| "native cycle budget exceeds u32")?;
+    if start_micro_pc as usize >= exp.vinsts.len() {
+        return Err("start micro-pc is not an executable instruction".into());
     }
+    let (mut records, end) = mvm::micro::run_native_budget_from(
+        prog, exp, input, budget, start_micro_pc)?;
+    let (retired, output, halted) = match end {
+        mvm::micro::MicroEnd::Halted { retired, output, .. } => (retired, output, true),
+        mvm::micro::MicroEnd::NotHalted { retired, output, .. } => (retired, output, false),
+    };
+    let t = (records.len() + usize::from(halted)).next_power_of_two().max(8);
+    if t > 1 << 24 { return Err("padded virtual trace exceeds 2^24 rows".into()); }
+    records.resize(t, mvm::micro::halted_record(exp.halt_micro_pc(), retired));
+    Ok((records, output))
 }
 
 /// Everything needed to run Virtual Spartan once the converter unblocks:
