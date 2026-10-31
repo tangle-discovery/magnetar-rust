@@ -350,13 +350,12 @@ fn assemble_claims(
     }
 }
 
-/// Fixed, challenge-free bit preparation for the three wired Twist stages.
-/// This consumes only integer addresses/increments, with the same table
-/// coordinates and codes as the memory prover's deterministic auxiliaries.
-fn prepare_twist_aux(
+/// Validate the three wired trace geometries before the one shared auxiliary
+/// builder allocates. This routine constructs no tables and draws no challenges.
+fn validate_twist_aux_shape(
     trace: &mmem::twist::TwistTrace,
     params: &TwistStageParams,
-) -> Result<Vec<(u32, msumcheck::BitTab)>, String> {
+) -> Result<(), String> {
     let known_shape = match params.inc_code {
         memwire::AUX_INC_REGS => {
             params.regs
@@ -393,38 +392,7 @@ fn prepare_twist_aux(
     {
         return Err("Twist auxiliary address exceeds the fixed domain".into());
     }
-    let chunk_width = params.a / params.d;
-    let mask = (1usize << chunk_width) - 1;
-    let base = if params.regs {
-        memwire::AUX_OH_RS1
-    } else {
-        memwire::AUX_OH_RAMR
-    };
-    let mut aux = Vec::with_capacity((params.p + 1) * params.d + 1);
-    for (sequence, addresses) in trace
-        .read_addrs
-        .iter()
-        .chain(std::iter::once(&trace.write_addrs))
-        .enumerate()
-    {
-        for chunk in 0..params.d {
-            let mut bits = msumcheck::BitTab::zeroed(1usize << (chunk_width + params.n));
-            for (row, &address) in addresses.iter().enumerate() {
-                bits.set_bit((row << chunk_width) | ((address >> (chunk * chunk_width)) & mask));
-            }
-            aux.push((base + (sequence * params.d + chunk) as u32, bits));
-        }
-    }
-    let mut increments = msumcheck::BitTab::zeroed(64usize << params.n);
-    for (row, &word) in trace.incs.iter().enumerate() {
-        for bit in 0..64 {
-            if (word >> bit) & 1 == 1 {
-                increments.set_bit((row << 6) | bit);
-            }
-        }
-    }
-    aux.push((params.inc_code, increments));
-    Ok(aux)
+    Ok(())
 }
 
 /// State continuity produces cycle-first points; build_g_direct commits each
@@ -923,8 +891,9 @@ pub fn prove_c3_with_records(
         (&w_mem.ram, &ram_params),
         (&scan_trace, &scan_params),
     ] {
+        validate_twist_aux_shape(trace, params)?;
         extra.extend(
-            prepare_twist_aux(trace, params)?
+            memwire::build_twist_aux(trace, params)
                 .into_iter()
                 .map(|(code, bits)| (code, crate::pcs::ExtraTab::Packed(bits))),
         );
@@ -2022,8 +1991,9 @@ mod tests {
                 inc_code,
                 prior_row_low: inc_code == memwire::AUX_INC_SCAN,
             };
-            let aux = prepare_twist_aux(&trace, &params).unwrap();
-            let again = prepare_twist_aux(&trace, &params).unwrap();
+            validate_twist_aux_shape(&trace, &params).unwrap();
+            let aux = memwire::build_twist_aux(&trace, &params);
+            let again = memwire::build_twist_aux(&trace, &params);
             assert_eq!(aux.len(), (p + 1) * d + 1);
             let base = if regs {
                 memwire::AUX_OH_RS1
@@ -2061,10 +2031,9 @@ mod tests {
                 assert_eq!(table.bits, other.bits);
                 assert_eq!(table.words, other.words);
             }
-            // Ordinary memory proving constructs its auxiliaries privately
-            // after its own challenges. Compare every packed word with the
-            // challenge-free C3 preparation, without sampling/replaying a
-            // transcript to discover any input to G.
+            // Ordinary memory proving invokes the same shared bit builder.
+            // Compare every returned word/code with prechallenge preparation;
+            // this test never supplies stage output as an input to G.
             let stage = memwire::twist_stage_prove(
                 &mut Transcript::new("C3-deterministic-aux-stage-oracle"),
                 &trace,
@@ -2080,15 +2049,15 @@ mod tests {
             }
             let mut malformed = trace.clone();
             malformed.read_addrs[0].pop();
-            assert!(prepare_twist_aux(&malformed, &params).is_err());
+            assert!(validate_twist_aux_shape(&malformed, &params).is_err());
             let mut malformed = trace.clone();
             malformed.write_addrs[0] = 1usize << a;
-            assert!(prepare_twist_aux(&malformed, &params).is_err());
+            assert!(validate_twist_aux_shape(&malformed, &params).is_err());
             let mut malformed = trace.clone();
             malformed.incs.pop();
-            assert!(prepare_twist_aux(&malformed, &params).is_err());
+            assert!(validate_twist_aux_shape(&malformed, &params).is_err());
             let invalid = TwistStageParams { d: 0, ..params };
-            assert!(prepare_twist_aux(&trace, &invalid).is_err());
+            assert!(validate_twist_aux_shape(&trace, &invalid).is_err());
         }
     }
 

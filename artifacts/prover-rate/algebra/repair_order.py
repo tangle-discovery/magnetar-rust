@@ -33,7 +33,7 @@ def main():
     prefix = prove.index("bind_c3_statement(")
     vs = prove.index("prove_vs(")
     assert prepare < transcript < prefix < vs < prove.index("open_prepared_pcs(")
-    for name in ("build_tape_tables(", "build_ohf_support(", "prepare_twist_aux("):
+    for name in ("build_tape_tables(", "build_ohf_support(", "memwire::build_twist_aux("):
         assert prove.index(name) < prepare, name
     assert "challenge_" not in prove[:prepare]
     assert "twist_stage_prove(" not in prove[:prepare]
@@ -69,11 +69,15 @@ def main():
     open_body = body(pcs, "open_prepared_pcs")
     assert "mpcs::commit::commit(" not in open_body
     assert "absorb_bytes(dom::PCS" not in open_body
-    aux = body(c3, "prepare_twist_aux")
+    shape = body(c3, "validate_twist_aux_shape")
+    assert "Transcript" not in shape and "challenge_" not in shape
+    assert "trace.n != params.n" in shape and "trace.a != params.a" in shape
+    assert prove.index("validate_twist_aux_shape(") < prove.index("memwire::build_twist_aux(")
+    aux = body(mem, "build_twist_aux")
     assert "Transcript" not in aux and "challenge_" not in aux
     assert "twist_stage_prove(" not in aux
     assert "read_addrs" in aux and "write_addrs" in aux and "trace.incs" in aux
-    assert "trace.n != params.n" in aux and "trace.a != params.a" in aux
+    assert "build_twist_aux(trace, params)" in body(mem, "twist_stage_prove")
     print("EARLY_C3_STATIC_ORDER_PASS deterministic-prep < one-commit < identical-prefix < VS/memory; no late first cmG absorb")
     print("Scope: source-order guard only; native honest/rejection and independent root integration gates remain mandatory")
 
