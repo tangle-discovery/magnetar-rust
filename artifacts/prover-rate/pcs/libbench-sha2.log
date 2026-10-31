@@ -1,0 +1,5 @@
+sha256 64B   mhash adapter:    655.2 ns/hash (best)    866.5 (median)
+sha256 64B   sha2 direct  :    743.7 ns/hash (best)    936.0 (median)
+sha256 1MiB  mhash adapter:   5132.8 us/hash,    195 MiB/s
+sha256 1MiB  sha2 direct  :   5841.5 us/hash,    171 MiB/s
+sha256 cross-check: mhash adapter == sha2 crate on 64B vector: OK

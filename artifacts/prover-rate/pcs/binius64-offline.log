@@ -1,0 +1,6 @@
+error: no matching package found
+searched package name: `rand`
+perhaps you meant:      rayon
+location searched: directory source `/home/agent/workspace/repo/vendor` (which is replacing registry `crates-io`)
+required by package `binius-arith-bench v0.1.0 (/home/agent/workspace/repo/artifacts/prover-rate/pcs/upstream/binius64-fe81eee771f67cbb59d12a0d563280aab3031b83/crates/arith-bench)`
+As a reminder, you're using offline mode (--offline) which can sometimes cause surprising resolution failures, if this error is too confusing you may wish to retry without `--offline`.

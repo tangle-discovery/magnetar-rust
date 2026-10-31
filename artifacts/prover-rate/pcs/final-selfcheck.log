@@ -1,0 +1,23 @@
+=== 1. offline build (cargo build --release --offline --locked)
+PASS offline build
+PASS CLI binaries present
+=== 2. flag surface: preprocess/prove/verify
+PASS preprocess
+PASS vk < 4096 B (155)
+PASS prove 2^12
+PASS verify
+=== 2b. declared parameters -> provable bits (section 6.1)
+149 queries at rate 0.125: 123.68 provable bits per level ((1+rho)/2 per query, unique-decoding radius)
+PASS declared parameters reach 120 provable bits (123.681175)
+=== 3. jail-verify (verifier sees only vk+proof+public)
+PASS jail-verify accepts
+=== 4. rejection probes
+PASS all 17 single-byte flips rejected
+PASS tampered output rejected
+PASS cross-key rejected
+=== 5. scaling probes
+PASS prove 2^14
+PASS proof growth 2^12->2^14 = 1.0x (<4x)
+PASS verify time 32ms -> 35ms (<=8x)
+=== RESULT
+PASS=14 FAIL=0 SKIP=0

@@ -1,0 +1,11 @@
+commit-bench: args ["--leg", "--mu", "14"] sections explicit
+== leg n_index=20 dims [(14, 6), (11, 3)] queries 149 lir 3 ==
+cb: leg:table               0.01 s gen  (1048576 K el = 16 MiB; top chop mu=14 nu=6)
+cb: after table                  rss      24732 KiB hwm      24732 KiB
+cb: leg:commit              0.33 s wall  cpu/wall  6.09  streamed=false  root 63b5a384d8922c855cc85641d4ce01cf6571a47d0d7ffa9095c61dc5a93cde3c
+cb: leg:commit-volume   rows_total 131072 row_width 64 codeword 128 MiB (391.554377640346 per thread-sec total)
+cb: after commit                 rss     172312 KiB hwm     184496 KiB
+cb: leg:open_rows           0.00 s wall  cpu/wall  0.00  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+cb: after open                   rss     172312 KiB hwm     184496 KiB
+commit-bench: done

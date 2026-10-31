@@ -1,0 +1,19 @@
+commit-bench: args ["--leg", "--mu", "20"] sections explicit
+== leg n_index=26 dims [(20, 6), (15, 5)] queries 149 lir 3 ==
+cb: leg:table               0.58 s gen  (67108864 K el = 1024 MiB; top chop mu=20 nu=6)
+cb: after table                  rss    1056936 KiB hwm    1056936 KiB
+[mpcs-rss]       enc:m20n6:stream-enter VmRSS 1056936 KiB VmHWM 1056936 KiB
+[mpcs-rss]          enc:m20n6:mid-alloc VmRSS 1417388 KiB VmHWM 1417388 KiB
+[mpcs-rss]      enc:m20n6:car-scr-alloc VmRSS 5612300 KiB VmHWM 5612300 KiB
+[mpcs-timing]            enc:wave-geom wave=16x1 of 64 cols (per-col 256 MiB, per-leaf-thread 96 MiB)
+[mpcs-rss]         enc:m20n6:post-waves VmRSS 1417812 KiB VmHWM 5612272 KiB
+[mpcs-timing]         enc:stream-split    37.347 s (groups=16 extend=19466060us absorb=17880804us)
+[mpcs-rss]      enc:m20n6:stream-leaves VmRSS 1319508 KiB VmHWM 5612272 KiB
+cb: leg:commit             44.29 s wall  cpu/wall  4.11  streamed=true  root 03c5501d7cc202ada4f235650cbd75ee37aa43a678ef92c46a6722d26119c4db
+cb: leg:commit-volume   rows_total 8388608 row_width 64 codeword 8192 MiB (184.98341903539642 per thread-sec total)
+cb: after commit                 rss    1581536 KiB hwm    5612272 KiB
+cb: leg:open_rows           6.57 s wall  cpu/wall  4.08  queries 149
+cb: leg:open_verify     149/149 rows verify vs root
+cb: after open                   rss    1581904 KiB hwm    5612272 KiB
+commit-bench: done
+NATIVE_RECEIPT {"argv": ["target/release/commit-bench", "--leg", "--mu", "20"], "exit_code": 0, "elapsed_s": 53.28940031901584, "cpu_s": 211.090298, "max_rss_kib": 5612272, "MAGNETAR_THREADS": 8, "RAYON_NUM_THREADS": 8, "binary_sha256": "6b1ea8c19f80e8bd93b370feb3735880e92cd88757741987cf3b657529d25c87", "source_head": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5", "scope": "whole native process; stage wall/CPU marks and process HWM are reported by incumbent commit-bench"}

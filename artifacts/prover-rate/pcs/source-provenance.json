@@ -1,0 +1,55 @@
+{
+  "ligerito_author_pdf": {
+    "url": "https://angeris.github.io/papers/ligerito.pdf",
+    "sha256": "829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257",
+    "bytes": 217470,
+    "pages_read": [
+      4,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "scope": "readable author copy; eprint direct request failed403; no claim of byte-identity to mounted garbled text"
+  },
+  "polyval_vendored_tree": {
+    "version": "0.7.3",
+    "source_commit_prefix_in_inherited_doc": "b69f449b165a",
+    "full_upstream_commit": "UNKNOWN",
+    "license": "MIT OR Apache-2.0",
+    "files_sha256": {
+      "vendor/polyval/.cargo-checksum.json": "10fb37b2ec5fc5f0b2a6e86759881f1be172a3b7aefdbb1f2d70bfe4920c336c",
+      "vendor/polyval/Cargo.toml": "c3b9f6f76f816fea26486e9c09e70dd9a699073c424b9cfbf3e73111588a3e03",
+      "vendor/polyval/LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "vendor/polyval/LICENSE-MIT": "b8c6939380a400f53e11923d50fcc4dd2fa1ba8339fd9d04cda38a0251b6c9b0",
+      "vendor/polyval/README.md": "2fe52c8d5b0d4cc0d648484f970a0ef4ec33934f81b712003221d3c3bda98bfa",
+      "vendor/polyval/benches/polyval.rs": "0bb318c57d1dfb98d3a4c3a0ed5720f6c4a6f32943d32ad3eeee200bfd70a06c",
+      "vendor/polyval/src/backend/intrinsics/armv8.rs": "b5d976b91575f9f875a9539c16f9c3386500d56b50d244b9ecd09531c599780f",
+      "vendor/polyval/src/backend/intrinsics/x86.rs": "001ef2c7bf620e0f1879c08d45937b02604e989568df1df952fdc45707527a31",
+      "vendor/polyval/src/backend/intrinsics.rs": "8e244040637f3f1b6edd594a4bdbe44f39436c9b503fb497f86274223a0bd985",
+      "vendor/polyval/src/backend/soft.rs": "2f33fd5b27e7ec7b94c81edd76f5954a5884785b3a081c45241385d0eb8a0c04",
+      "vendor/polyval/src/backend.rs": "235347bee78806af989f16fa364e9f1c920babf568cfea43ce162ef47a87afde",
+      "vendor/polyval/src/field_element/mul32.rs": "9dc3b39b87bcd986920e8a6b653015c3deaa58b1efff05216de4cede65d74755",
+      "vendor/polyval/src/field_element/mul64.rs": "681010575041bb6f7ad1b4f0281e4e6317b16ee4de7d0103d87163c41f914cab",
+      "vendor/polyval/src/field_element/mulx.rs": "8d62b5b00d1fcbc52cad912f70b7fdb05cccbfe9af4da03f998b91aa359c1725",
+      "vendor/polyval/src/field_element.rs": "5a30c7a0eb20516b852fe6511d64d6928474a02a3c51f3d15130777588147ccb",
+      "vendor/polyval/src/hazmat.rs": "2389302e21da092a44cdf386d94ca18bb9d3d8f9f9f42c29483bdde38d7f7350",
+      "vendor/polyval/src/lib.rs": "d56c75b13590cb99ce4cc24b1e317f1394e0f9b7cbf4337970b553326d2603da",
+      "vendor/polyval/tests/long_input.rs": "3b94566b2c7cea7eaef5860bf4ff0b5f9e13cd69e21e2cbbefc739c87086da48",
+      "vendor/polyval/tests/proptests.rs": "d4773ddb3af56230487675f5369aada82073b67c21bf4106dca2811df838b5b5"
+    }
+  },
+  "profile": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription",
+    "descendants_started": 0
+  }
+}

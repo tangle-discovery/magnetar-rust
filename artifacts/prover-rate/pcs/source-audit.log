@@ -1,0 +1,152 @@
+{
+  "source_head": "e0700a13c7c5d7df071acda2ff031e15b538238c",
+  "protocol_source_sha256": {
+    "crates/mprove/src/c3.rs": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+    "crates/mprove/src/pcs.rs": "17fe988579634e35072ecec5d5a3e509f7edd554b8d4bc1659e278d7952617b3",
+    "crates/mprove/src/protocol3.rs": "9606c9b816d86d7d9ed20525787f675702859fc2e10365e85d01b873ac31f426",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mpcs/src/evalarg.rs": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mhash/src/transcript.rs": "4d79924bd2a5fa2af3d4a49fa2825bcf1fc9b69a315528c76f65ed3cb9325ec2",
+    "magnetar.json": "7fec203227b0c6357c4b3c86c72a2a136a1de9c768d209e58b5595eee04bee5d",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+  },
+  "commitment_order": "LATE: VS and memory reductions precede cm_G; static observation, no forged proof asserted",
+  "source_anchors": [
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "needle": "let (vs_proof, _) = prove_vs",
+      "lines": [
+        519
+      ]
+    },
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "needle": "let pcs = prove_pcs(",
+      "lines": [
+        901
+      ]
+    },
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "needle": "let claims = verify_vs",
+      "lines": [
+        1075
+      ]
+    },
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "needle": "verify_pcs(a_rom",
+      "lines": [
+        1318
+      ]
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "needle": "let (cm_g, matrix) = mpcs::commit::commit",
+      "lines": [
+        654
+      ]
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "needle": "ts.absorb_bytes(dom::PCS, &cm_g)",
+      "lines": [
+        658
+      ]
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "needle": "ts.absorb_bytes(dom::PCS, &proof.cm_g)",
+      "lines": [
+        788
+      ]
+    }
+  ],
+  "queries": 149,
+  "rate": "1/8",
+  "per_level_bits": 123.68117478509546,
+  "unique_decoding_query_union": [
+    {
+      "levels": 1,
+      "bits": 123.68117478509546,
+      "units_2neg128": 19.95703117398462,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 2,
+      "bits": 122.68117478509546,
+      "units_2neg128": 39.91406234796924,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 3,
+      "bits": 122.0962122843743,
+      "units_2neg128": 59.87109352195386,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 4,
+      "bits": 121.68117478509546,
+      "units_2neg128": 79.82812469593848,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 5,
+      "bits": 121.3592466902081,
+      "units_2neg128": 99.7851558699231,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 9,
+      "bits": 120.51124978365314,
+      "units_2neg128": 179.61328056586157,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 10,
+      "bits": 120.3592466902081,
+      "units_2neg128": 199.5703117398462,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 11,
+      "bits": 120.22174316645815,
+      "units_2neg128": 219.52734291383084,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 12,
+      "bits": 120.0962122843743,
+      "units_2neg128": 239.48437408781544,
+      "at_most_2neg120": true
+    },
+    {
+      "levels": 13,
+      "bits": 119.98073506695437,
+      "units_2neg128": 259.44140526180007,
+      "at_most_2neg120": false
+    },
+    {
+      "levels": 14,
+      "bits": 119.87381986303785,
+      "units_2neg128": 279.3984364357847,
+      "at_most_2neg120": false
+    }
+  ],
+  "minimum_S_for_10_levels": 149,
+  "declared_field_rows_12_14_corner": 820,
+  "declared_field_rows_bits": 246.32051990049456,
+  "digest_equations_corner": 35760,
+  "digest_equation_exponent_arithmetic": 240.87394088392932,
+  "binding_assessment": "Digest-equation count is arithmetic only; adversarial oracle-query and extraction losses are unbounded by this count. No QROM theorem verified.",
+  "unknowns": [
+    "independent knowledge-soundness theorem for the modified Ligerito evaluation argument",
+    "QROM oracle query budget and full reduction losses",
+    "accepted-forgery witness"
+  ]
+}
+AUDIT_SOURCE_OK arithmetic_and_source_order_only

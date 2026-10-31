@@ -1,0 +1,823 @@
+{
+  "source": "artifacts/prover-rate/pcs/inputs/sources/magnetar-2026-2423.txt",
+  "bytes": 139274,
+  "lines": 2257,
+  "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+  "headings": [
+    {
+      "line": 54,
+      "pdf_page_separator_count": 0,
+      "text": "1   Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    3"
+    },
+    {
+      "line": 58,
+      "pdf_page_separator_count": 0,
+      "text": "2   A technical overview of Magnetar . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                      8"
+    },
+    {
+      "line": 61,
+      "pdf_page_separator_count": 0,
+      "text": "3   Preliminaries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    13"
+    },
+    {
+      "line": 68,
+      "pdf_page_separator_count": 0,
+      "text": "4   Magnetar\u2019s proof-system building blocks . . . . . . . . . . . . . . . . . . . . . . . . . .                          16"
+    },
+    {
+      "line": 73,
+      "pdf_page_separator_count": 0,
+      "text": "5   The Magnetar construction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                25"
+    },
+    {
+      "line": 79,
+      "pdf_page_separator_count": 0,
+      "text": "6   Implementation and evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                    34"
+    },
+    {
+      "line": 87,
+      "pdf_page_separator_count": 0,
+      "text": "1     Introduction"
+    },
+    {
+      "line": 126,
+      "pdf_page_separator_count": 0,
+      "text": "1.1    The zkVM design space"
+    },
+    {
+      "line": 128,
+      "pdf_page_separator_count": 0,
+      "text": "1"
+    },
+    {
+      "line": 175,
+      "pdf_page_separator_count": 0,
+      "text": "2"
+    },
+    {
+      "line": 209,
+      "pdf_page_separator_count": 0,
+      "text": "1.2     Our work: Magnetar"
+    },
+    {
+      "line": 221,
+      "pdf_page_separator_count": 0,
+      "text": "3"
+    },
+    {
+      "line": 251,
+      "pdf_page_separator_count": 0,
+      "text": "12\u201337\u00d7 that of Jolt-Dory, a curve-based zkVM; and 6\u201320\u00d7 that of Jolt-Akita,"
+    },
+    {
+      "line": 253,
+      "pdf_page_separator_count": 0,
+      "text": "9.6\u00d7, respectively. Magnetar\u2019s proofs are about 4.6\u00d7 smaller than SP1 Hyper-"
+    },
+    {
+      "line": 261,
+      "pdf_page_separator_count": 0,
+      "text": "52\u00d7, 24\u00d7, and 12.7\u00d7, respectively. Its prover uses 36\u201340% less memory than"
+    },
+    {
+      "line": 264,
+      "pdf_page_separator_count": 0,
+      "text": "1.3   Closely related work"
+    },
+    {
+      "line": 301,
+      "pdf_page_separator_count": 0,
+      "text": "64-bit inputs, this conceptual table can have at least 2128 entries. Neither the"
+    },
+    {
+      "line": 310,
+      "pdf_page_separator_count": 0,
+      "text": "128-bit field (Section 6)."
+    },
+    {
+      "line": 346,
+      "pdf_page_separator_count": 0,
+      "text": "2     A technical overview of Magnetar"
+    },
+    {
+      "line": 349,
+      "pdf_page_separator_count": 0,
+      "text": "2.1   End-to-end protocol"
+    },
+    {
+      "line": 362,
+      "pdf_page_separator_count": 0,
+      "text": "64-bit RAM word). Finally, MosaicPCS packs everything the prover commits into"
+    },
+    {
+      "line": 428,
+      "pdf_page_separator_count": 0,
+      "text": "2.2   Key ideas in Magnetar"
+    },
+    {
+      "line": 559,
+      "pdf_page_separator_count": 0,
+      "text": "Remark 1. MosaicPCS is related to prior techniques for proving evaluations of"
+    },
+    {
+      "line": 574,
+      "pdf_page_separator_count": 0,
+      "text": "3      Preliminaries"
+    },
+    {
+      "line": 580,
+      "pdf_page_separator_count": 0,
+      "text": "3.1     Multilinear extensions"
+    },
+    {
+      "line": 594,
+      "pdf_page_separator_count": 0,
+      "text": "3.2     The sum-check protocol"
+    },
+    {
+      "line": 611,
+      "pdf_page_separator_count": 0,
+      "text": "3.3     Preprocessing SNARKs"
+    },
+    {
+      "line": 612,
+      "pdf_page_separator_count": 0,
+      "text": "Definition 1 (Preprocessing SNARK). Consider a relation R over public-"
+    },
+    {
+      "line": 657,
+      "pdf_page_separator_count": 0,
+      "text": "3.4   Reductions of knowledge"
+    },
+    {
+      "line": 666,
+      "pdf_page_separator_count": 0,
+      "text": "Definition 2 (Preprocessed reduction of knowledge). Consider relations"
+    },
+    {
+      "line": 713,
+      "pdf_page_separator_count": 0,
+      "text": "3.5   R1CS"
+    },
+    {
+      "line": 714,
+      "pdf_page_separator_count": 0,
+      "text": "Definition 3 (R1CS). Fix a field F and size bounds m, n, \u2113 \u2208 N with m > \u2113."
+    },
+    {
+      "line": 727,
+      "pdf_page_separator_count": 0,
+      "text": "Definition 4 (SIMD R1CS). Let q be a power of two. A SIMD R1CS applies"
+    },
+    {
+      "line": 742,
+      "pdf_page_separator_count": 0,
+      "text": "3.6   Polynomial commitments"
+    },
+    {
+      "line": 743,
+      "pdf_page_separator_count": 0,
+      "text": "Definition 5 (Virtual evaluation relation). A virtual evaluation claim states"
+    },
+    {
+      "line": 755,
+      "pdf_page_separator_count": 0,
+      "text": "Definition 6 (Multilinear polynomial commitment scheme). A mul-"
+    },
+    {
+      "line": 782,
+      "pdf_page_separator_count": 0,
+      "text": "4     Magnetar\u2019s proof-system building blocks"
+    },
+    {
+      "line": 795,
+      "pdf_page_separator_count": 0,
+      "text": "4.1   Spartan"
+    },
+    {
+      "line": 858,
+      "pdf_page_separator_count": 0,
+      "text": "Remark 2. Since the commitment to w is sent before the reduction begins, the"
+    },
+    {
+      "line": 863,
+      "pdf_page_separator_count": 0,
+      "text": "Construction 1 (Spartan reduction). On input s = (A, B, C), KeyGen stores"
+    },
+    {
+      "line": 910,
+      "pdf_page_separator_count": 0,
+      "text": "Remark 3. In Construction 1, the verifier evaluates the multilinear extensions"
+    },
+    {
+      "line": 920,
+      "pdf_page_separator_count": 0,
+      "text": "4.2   Spartan for SIMD R1CS"
+    },
+    {
+      "line": 950,
+      "pdf_page_separator_count": 0,
+      "text": "Lemma 1 (Spartan reductions for R1CS and SIMD R1CS [50,60]). For"
+    },
+    {
+      "line": 963,
+      "pdf_page_separator_count": 0,
+      "text": "2. For q instance-witness pairs for the same structure, the SIMD reduction is a"
+    },
+    {
+      "line": 980,
+      "pdf_page_separator_count": 0,
+      "text": "4.3     BinarySpartan"
+    },
+    {
+      "line": 1030,
+      "pdf_page_separator_count": 0,
+      "text": "4.4   BinaryTwist and BinaryShout"
+    },
+    {
+      "line": 1218,
+      "pdf_page_separator_count": 0,
+      "text": "Definition 7 (Memory-checking relations). An instance of RBinaryShout con-"
+    },
+    {
+      "line": 1236,
+      "pdf_page_separator_count": 0,
+      "text": "Lemma 2 (BinaryShout and BinaryTwist reductions [55]). Assume that"
+    },
+    {
+      "line": 1267,
+      "pdf_page_separator_count": 0,
+      "text": "5   The Magnetar construction"
+    },
+    {
+      "line": 1277,
+      "pdf_page_separator_count": 0,
+      "text": "Definition 8 (Magnetar execution). Let P be an RV64I program. For public"
+    },
+    {
+      "line": 1290,
+      "pdf_page_separator_count": 0,
+      "text": "5.1   Arithmetizing CPU semantics with two SIMD R1CS relations"
+    },
+    {
+      "line": 1327,
+      "pdf_page_separator_count": 0,
+      "text": "Remark 4. For simplicity, we omit the cross-step constraints and the binding of"
+    },
+    {
+      "line": 1332,
+      "pdf_page_separator_count": 0,
+      "text": "5.2   MosaicPCS"
+    },
+    {
+      "line": 1388,
+      "pdf_page_separator_count": 0,
+      "text": "4"
+    },
+    {
+      "line": 1406,
+      "pdf_page_separator_count": 0,
+      "text": "5.3     Virtual Spartan"
+    },
+    {
+      "line": 1428,
+      "pdf_page_separator_count": 0,
+      "text": "Construction 2 (Virtual Spartan). Suppose the two SIMD R1CS relations"
+    },
+    {
+      "line": 1443,
+      "pdf_page_separator_count": 0,
+      "text": "5"
+    },
+    {
+      "line": 1493,
+      "pdf_page_separator_count": 0,
+      "text": "Lemma 3 (Virtual Spartan reduction). Let Rdual be the relation whose in-"
+    },
+    {
+      "line": 1527,
+      "pdf_page_separator_count": 0,
+      "text": "5.4   BinaryRouter"
+    },
+    {
+      "line": 1550,
+      "pdf_page_separator_count": 0,
+      "text": "Lemma 4 (BinaryRouter reduction). Fix a public routing structure R."
+    },
+    {
+      "line": 1654,
+      "pdf_page_separator_count": 0,
+      "text": "5.5   The complete protocol"
+    },
+    {
+      "line": 1660,
+      "pdf_page_separator_count": 0,
+      "text": "Construction 3 (Magnetar). For a trace length T , KeyGen derives from the"
+    },
+    {
+      "line": 1665,
+      "pdf_page_separator_count": 0,
+      "text": "1. The prover forms the shared witness W and uses MosaicPCS to commit to"
+    },
+    {
+      "line": 1670,
+      "pdf_page_separator_count": 0,
+      "text": "2. The prover and verifier run Virtual Spartan (Construction 2), which reduces"
+    },
+    {
+      "line": 1673,
+      "pdf_page_separator_count": 0,
+      "text": "3. The prover and verifier run BinaryTwist for registers on the virtual register"
+    },
+    {
+      "line": 1678,
+      "pdf_page_separator_count": 0,
+      "text": "4. The prover and verifier run BinaryTwist for RAM on the virtual RAM claims"
+    },
+    {
+      "line": 1685,
+      "pdf_page_separator_count": 0,
+      "text": "5. The prover and verifier run BinaryRouter for shifts on Virtual Spartan\u2019s claim"
+    },
+    {
+      "line": 1693,
+      "pdf_page_separator_count": 0,
+      "text": "6. The prover and verifier run BinaryShout for bytecode with Val = ROM"
+    },
+    {
+      "line": 1699,
+      "pdf_page_separator_count": 0,
+      "text": "7. Every claim now outstanding, namely the direct claims from Step 2 and the"
+    },
+    {
+      "line": 1711,
+      "pdf_page_separator_count": 0,
+      "text": "Lemma 5 (Execution arithmetization). Let P be a program, T a trace"
+    },
+    {
+      "line": 1729,
+      "pdf_page_separator_count": 0,
+      "text": "Theorem 1. Suppose that the PCS is transparent and succinct and that its"
+    },
+    {
+      "line": 1753,
+      "pdf_page_separator_count": 0,
+      "text": "6    Implementation and evaluation"
+    },
+    {
+      "line": 1770,
+      "pdf_page_separator_count": 0,
+      "text": "10    keccak-f1600          Runs Keccak-f1600 in software."
+    },
+    {
+      "line": 1771,
+      "pdf_page_separator_count": 0,
+      "text": "11    sha256-merkle-path    Hashes an eight-level SHA-256 Merkle path in software."
+    },
+    {
+      "line": 1772,
+      "pdf_page_separator_count": 0,
+      "text": "12    erc20-transfer        Moves a 256-bit amount between two balances."
+    },
+    {
+      "line": 1773,
+      "pdf_page_separator_count": 0,
+      "text": "13    erc20-transfer-from   Transfers with allowance checks."
+    },
+    {
+      "line": 1774,
+      "pdf_page_separator_count": 0,
+      "text": "14    erc20-mixed-block     Transfers among accounts; every 16th transfer fails."
+    },
+    {
+      "line": 1775,
+      "pdf_page_separator_count": 0,
+      "text": "15    evm-erc20-transfer    Runs a balance transfer in a small EVM interpreter."
+    },
+    {
+      "line": 1782,
+      "pdf_page_separator_count": 0,
+      "text": "6.1    Experimental setup"
+    },
+    {
+      "line": 1805,
+      "pdf_page_separator_count": 0,
+      "text": "128-bit field [25] leave the overall level at about 122 bits. ZisK states a 128-bit"
+    },
+    {
+      "line": 1822,
+      "pdf_page_separator_count": 0,
+      "text": "10    keccak-f1600          permutations/s         888         807         53         82             27"
+    },
+    {
+      "line": 1823,
+      "pdf_page_separator_count": 0,
+      "text": "11    sha256-merkle-path    nodes/s                530         486         24         44             16"
+    },
+    {
+      "line": 1824,
+      "pdf_page_separator_count": 0,
+      "text": "12    erc20-transfer        tx/s               111,236     101,016      8,262     16,834          3,193"
+    },
+    {
+      "line": 1825,
+      "pdf_page_separator_count": 0,
+      "text": "13    erc20-transfer-from   tx/s                79,357      72,144      4,741      9,707          1,855"
+    },
+    {
+      "line": 1826,
+      "pdf_page_separator_count": 0,
+      "text": "14    erc20-mixed-block     tx/s                94,416      86,009      7,240     15,027          2,707"
+    },
+    {
+      "line": 1827,
+      "pdf_page_separator_count": 0,
+      "text": "15    evm-erc20-transfer    tx/s                21,665      19,418        966      2,057            446"
+    },
+    {
+      "line": 1856,
+      "pdf_page_separator_count": 0,
+      "text": "6.2     Core zkVM speed on sample applications"
+    },
+    {
+      "line": 1877,
+      "pdf_page_separator_count": 0,
+      "text": "10         keccak-f1600                  6.36         7.33           7.34       6.92"
+    },
+    {
+      "line": 1878,
+      "pdf_page_separator_count": 0,
+      "text": "11         sha256-merkle-path            6.45         7.31           7.40       6.94"
+    },
+    {
+      "line": 1879,
+      "pdf_page_separator_count": 0,
+      "text": "12         erc20-transfer                6.86         8.01           8.06       7.64"
+    },
+    {
+      "line": 1880,
+      "pdf_page_separator_count": 0,
+      "text": "13         erc20-transfer-from           6.62         7.70           7.79       7.29"
+    },
+    {
+      "line": 1881,
+      "pdf_page_separator_count": 0,
+      "text": "14         erc20-mixed-block             6.70         7.66           7.66       7.29"
+    },
+    {
+      "line": 1882,
+      "pdf_page_separator_count": 0,
+      "text": "15         evm-erc20-transfer            6.66         7.80           7.84       7.46"
+    },
+    {
+      "line": 1909,
+      "pdf_page_separator_count": 0,
+      "text": "600 KiB and verify in 11\u201313 ms. For comparison, Jolt-Dory\u2019s proofs are 89 KiB"
+    },
+    {
+      "line": 1923,
+      "pdf_page_separator_count": 0,
+      "text": "101,016 tx/s."
+    },
+    {
+      "line": 1948,
+      "pdf_page_separator_count": 0,
+      "text": "6.3   Comparison with ZisK and Lineth"
+    },
+    {
+      "line": 1953,
+      "pdf_page_separator_count": 0,
+      "text": "100% of its 222 -step budget. At 222 cycles, Magnetar\u2019s prover is about 330\u00d7 faster"
+    },
+    {
+      "line": 1987,
+      "pdf_page_separator_count": 0,
+      "text": "14,528-transfer input is the closest (Table 5). Since Magnetar\u2019s throughput grows"
+    },
+    {
+      "line": 1992,
+      "pdf_page_separator_count": 0,
+      "text": "6.4   Scaling and memory"
+    },
+    {
+      "line": 1996,
+      "pdf_page_separator_count": 0,
+      "text": "64-fold increase in trace length, peak RSS grows from 0.2 GiB to 6.4 GiB. Proof"
+    },
+    {
+      "line": 2000,
+      "pdf_page_separator_count": 0,
+      "text": "6.5   Scaling to larger traces"
+    },
+    {
+      "line": 2059,
+      "pdf_page_separator_count": 0,
+      "text": "6.6   Optimized Magnetar"
+    },
+    {
+      "line": 2078,
+      "pdf_page_separator_count": 0,
+      "text": "10        keccak-f1600                        7.33                 10.94        1.49"
+    },
+    {
+      "line": 2079,
+      "pdf_page_separator_count": 0,
+      "text": "11        sha256-merkle-path                  7.31                 11.00        1.50"
+    },
+    {
+      "line": 2080,
+      "pdf_page_separator_count": 0,
+      "text": "12        erc20-transfer                      8.01                  9.63        1.20"
+    },
+    {
+      "line": 2081,
+      "pdf_page_separator_count": 0,
+      "text": "13        erc20-transfer-from                 7.70                  9.76        1.27"
+    },
+    {
+      "line": 2082,
+      "pdf_page_separator_count": 0,
+      "text": "14        erc20-mixed-block                   7.66                  9.53        1.24"
+    },
+    {
+      "line": 2083,
+      "pdf_page_separator_count": 0,
+      "text": "15        evm-erc20-transfer                  7.80                  9.56        1.23"
+    },
+    {
+      "line": 2100,
+      "pdf_page_separator_count": 0,
+      "text": "9.6\u00d7, and 39\u00d7 for Magnetar. From 220 to 224 cycles, the gain grows with trace"
+    },
+    {
+      "line": 2102,
+      "pdf_page_separator_count": 0,
+      "text": "1.32\u00d7, 1.36\u00d7, and 1.44\u00d7 as fast as Magnetar at 220 , 222 , 223 , and 224 cycles,"
+    },
+    {
+      "line": 2137,
+      "pdf_page_separator_count": 0,
+      "text": "10. Bu\u0308nz, B., Chen, B.: Protostar: Generic efficient accumulation/folding for special"
+    },
+    {
+      "line": 2139,
+      "pdf_page_separator_count": 0,
+      "text": "11. Dao, Q., Bodaghi, O., Khajehpour, A., Vitto, G., Badakhshan, M., Georghiades, M.,"
+    },
+    {
+      "line": 2142,
+      "pdf_page_separator_count": 0,
+      "text": "12. Dao, Q., Thaler, J.: More optimizations to sum-check proving. Cryptology ePrint"
+    },
+    {
+      "line": 2144,
+      "pdf_page_separator_count": 0,
+      "text": "13. Diamond, B.E., Posen, J.: Polylogarithmic proofs for multilinears over binary towers."
+    },
+    {
+      "line": 2146,
+      "pdf_page_separator_count": 0,
+      "text": "14. Eagen, L., Gabizon, A.: Protogalaxy: Efficient ProtoStar-style folding of multiple"
+    },
+    {
+      "line": 2148,
+      "pdf_page_separator_count": 0,
+      "text": "15. Fiat, A., Shamir, A.: How to prove yourself: Practical solutions to identification"
+    },
+    {
+      "line": 2150,
+      "pdf_page_separator_count": 0,
+      "text": "16. Goldberg, L., Papini, S., Riabzev, M.: Cairo \u2013 a Turing-complete STARK-friendly"
+    },
+    {
+      "line": 2153,
+      "pdf_page_separator_count": 0,
+      "text": "17. Goldwasser, S., Kalai, Y.T., Rothblum, G.N.: Delegating computation: Interactive"
+    },
+    {
+      "line": 2155,
+      "pdf_page_separator_count": 0,
+      "text": "18. Golovnev, A., Lee, J., Setty, S., Thaler, J., Wahby, R.: Brakedown: Linear-time and"
+    },
+    {
+      "line": 2157,
+      "pdf_page_separator_count": 0,
+      "text": "19. Grassi, L., Khovratovich, D., Rechberger, C., Roy, A., Schofnegger, M.: Poseidon:"
+    },
+    {
+      "line": 2160,
+      "pdf_page_separator_count": 0,
+      "text": "20. Grassi, L., Khovratovich, D., Schofnegger, M.: Poseidon2: A faster version of the"
+    },
+    {
+      "line": 2162,
+      "pdf_page_separator_count": 0,
+      "text": "21. Grassi, L., Koschatko, K., Rechberger, C.: Poseidon and Neptune: Gro\u0308bner basis"
+    },
+    {
+      "line": 2169,
+      "pdf_page_separator_count": 0,
+      "text": "22. Gruen, A.: Some improvements for the PIOP for ZeroCheck. Cryptology ePrint"
+    },
+    {
+      "line": 2171,
+      "pdf_page_separator_count": 0,
+      "text": "23. Hemo, T., Jue, K., Rabinovich, E., Roh, G., Rothblum, R.D.: Jagged polynomial"
+    },
+    {
+      "line": 2174,
+      "pdf_page_separator_count": 0,
+      "text": "24. Jolt Team: feat(recursion): Akita verifier guest under 226 rows on main. Pull request"
+    },
+    {
+      "line": 2176,
+      "pdf_page_separator_count": 0,
+      "text": "25. Jolt Team: Jolt codebase. https://github.com/a16z/jolt (2026)"
+    },
+    {
+      "line": 2177,
+      "pdf_page_separator_count": 0,
+      "text": "26. Kothapalli, A., Parno, B.: Algebraic reductions of knowledge. In: CRYPTO (2023)"
+    },
+    {
+      "line": 2178,
+      "pdf_page_separator_count": 0,
+      "text": "27. Kothapalli, A., Setty, S.: SuperNova: Proving universal machine executions without"
+    },
+    {
+      "line": 2180,
+      "pdf_page_separator_count": 0,
+      "text": "28. Kothapalli, A., Setty, S.: Cyclefold: Folding-scheme-based recursive arguments"
+    },
+    {
+      "line": 2183,
+      "pdf_page_separator_count": 0,
+      "text": "29. Kothapalli, A., Setty, S.: HyperNova: recursive arguments for customizable con-"
+    },
+    {
+      "line": 2185,
+      "pdf_page_separator_count": 0,
+      "text": "30. Kothapalli, A., Setty, S.: NeutronNova: Group-based folding done right. In:"
+    },
+    {
+      "line": 2187,
+      "pdf_page_separator_count": 0,
+      "text": "31. Kothapalli, A., Setty, S., Tzialla, I.: Nova: Recursive Zero-Knowledge Arguments"
+    },
+    {
+      "line": 2189,
+      "pdf_page_separator_count": 0,
+      "text": "32. Lean Ethereum: leanVM. https://github.com/leanEthereum/leanVM (2026)"
+    },
+    {
+      "line": 2190,
+      "pdf_page_separator_count": 0,
+      "text": "33. Lee, J.: Dory: Efficient, transparent arguments for generalised inner products and"
+    },
+    {
+      "line": 2192,
+      "pdf_page_separator_count": 0,
+      "text": "34. Lee, J., Nikitin, K., Setty, S.: Replicated state machines without replicated execution."
+    },
+    {
+      "line": 2194,
+      "pdf_page_separator_count": 0,
+      "text": "35. LF Decentralized Trust: Lineth codebase. https://github.com/LFDT-Lineth/"
+    },
+    {
+      "line": 2196,
+      "pdf_page_separator_count": 0,
+      "text": "36. Lund, C., Fortnow, L., Karloff, H., Nisan, N.: Algebraic methods for interactive"
+    },
+    {
+      "line": 2198,
+      "pdf_page_separator_count": 0,
+      "text": "37. Massip, H.: Secure challenge derivation in ZisK. https://zisk.technology/"
+    },
+    {
+      "line": 2200,
+      "pdf_page_separator_count": 0,
+      "text": "38. Merz, S.P., Garc\u0131\u0301a, A\u0300.R.: Skipping class: Algebraic attacks exploiting weak matrices"
+    },
+    {
+      "line": 2203,
+      "pdf_page_separator_count": 0,
+      "text": "39. Nair, V., Thaler, J., Zhu, M.: Proving CPU executions in small space. Cryptology"
+    },
+    {
+      "line": 2205,
+      "pdf_page_separator_count": 0,
+      "text": "40. National Institute of Standards and Technology: Stateless hash-based digital signa-"
+    },
+    {
+      "line": 2207,
+      "pdf_page_separator_count": 0,
+      "text": "41. Nguyen, W., Boneh, D., Setty, S.: Revisiting the Nova proof system on a cycle of"
+    },
+    {
+      "line": 2209,
+      "pdf_page_separator_count": 0,
+      "text": "42. Nguyen, W., Setty, S.: Neo: Lattice-based folding scheme for CCS over small fields"
+    },
+    {
+      "line": 2211,
+      "pdf_page_separator_count": 0,
+      "text": "43. Nguyen, W., Setty, S.: Neo and SuperNeo: Post-quantum folding with pay-per-bit"
+    },
+    {
+      "line": 2213,
+      "pdf_page_separator_count": 0,
+      "text": "44. Novakovic, A., Angeris, G.: Ligerito: A small and concretely fast polynomial com-"
+    },
+    {
+      "line": 2215,
+      "pdf_page_separator_count": 0,
+      "text": "45. Polygon Hermez: ZisK codebase. https://github.com/0xPolygonHermez/zisk"
+    },
+    {
+      "line": 2217,
+      "pdf_page_separator_count": 0,
+      "text": "46. Polygon Hermez: ZisK v1.3.0-alpha release notes. https://github.com/"
+    },
+    {
+      "line": 2223,
+      "pdf_page_separator_count": 0,
+      "text": "47. RISC ZERO: https://www.risczero.com/"
+    },
+    {
+      "line": 2224,
+      "pdf_page_separator_count": 0,
+      "text": "48. RISC Zero: Cryptographic security model. https://dev.risczero.com/api/"
+    },
+    {
+      "line": 2226,
+      "pdf_page_separator_count": 0,
+      "text": "49. Roh, G., Rothblum, R.: SP1 V4 Turbo: Memory argument via elliptic curve"
+    },
+    {
+      "line": 2229,
+      "pdf_page_separator_count": 0,
+      "text": "50. Setty, S.: Spartan: Efficient and general-purpose zkSNARKs without trusted setup."
+    },
+    {
+      "line": 2231,
+      "pdf_page_separator_count": 0,
+      "text": "51. Setty, S.: BinarySpartan: Spartan over binary fields. Cryptology ePrint Archive,"
+    },
+    {
+      "line": 2233,
+      "pdf_page_separator_count": 0,
+      "text": "52. Setty, S., Angel, S., Gupta, T., Lee, J.: Proving the correct execution of concurrent"
+    },
+    {
+      "line": 2235,
+      "pdf_page_separator_count": 0,
+      "text": "53. Setty, S., Thaler, J., Wahby, R.: Customizable constraint systems for succinct"
+    },
+    {
+      "line": 2237,
+      "pdf_page_separator_count": 0,
+      "text": "54. Setty, S., Thaler, J., Wahby, R.: Unlocking the lookup singularity with Lasso. In:"
+    },
+    {
+      "line": 2239,
+      "pdf_page_separator_count": 0,
+      "text": "55. Setty, S., Thaler, J., Zhu, M.: Twist and shout: Faster memory checking arguments"
+    },
+    {
+      "line": 2241,
+      "pdf_page_separator_count": 0,
+      "text": "56. Succinct: SP1. https://github.com/succinctlabs/sp1 (2026)"
+    },
+    {
+      "line": 2242,
+      "pdf_page_separator_count": 0,
+      "text": "57. Succinct: SP1 Hypercube: Global interactions. https://docs.succinct.xyz/docs/"
+    },
+    {
+      "line": 2244,
+      "pdf_page_separator_count": 0,
+      "text": "58. Succinct: SP1 Hypercube security model. https://docs.succinct.xyz/docs/sp1/"
+    },
+    {
+      "line": 2246,
+      "pdf_page_separator_count": 0,
+      "text": "59. Succinct: sp1-sdk crate, version 6.8.0. https://crates.io/crates/sp1-sdk (2026)"
+    },
+    {
+      "line": 2247,
+      "pdf_page_separator_count": 0,
+      "text": "60. Tzialla, I., Kothapalli, A., Parno, B., Setty, S.: Transparency dictionaries with"
+    },
+    {
+      "line": 2249,
+      "pdf_page_separator_count": 0,
+      "text": "61. Valiant, P.: Incrementally verifiable computation or proofs of knowledge imply"
+    },
+    {
+      "line": 2251,
+      "pdf_page_separator_count": 0,
+      "text": "62. ZisK: ZisK. https://zisk.technology/ (2026)"
+    }
+  ]
+}
