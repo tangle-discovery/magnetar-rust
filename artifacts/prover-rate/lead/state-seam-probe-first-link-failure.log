@@ -1,0 +1,280 @@
+warning: unused import: `tower256::F256`
+ --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:2:14
+  |
+2 | use mfield::{tower256::F256, K};
+  |              ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0308]: mismatched types
+   --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:43:37
+    |
+ 43 |     let prepared = pcs::prepare_pcs(&witness, a_rom, log_t, vec![]).unwrap();
+    |                    ---------------- ^^^^^^^^ expected `mspartan::zbits::WitnessBits`, found `WitnessBits`
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+note: there are multiple different versions of crate `mspartan` in the dependency graph
+   --> crates/mspartan/src/zbits.rs:35:1
+    |
+ 35 | pub struct WitnessBits {
+    | ---------------------- this is the found type
+    |
+   ::: crates/mspartan/src/zbits.rs:35:1
+    |
+ 35 | pub struct WitnessBits {
+    | ^^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+   --> crates/mprove/src/pcs.rs:420:8
+    |
+420 | pub fn prepare_pcs(
+    |        ^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:46:34
+   |
+46 |     let (proof, raw) = sc::prove(&mut tp, width, initial, &input, &output).unwrap();
+   |                        --------- ^^^^^^^ expected `mhash::transcript::Transcript`, found `Transcript`
+   |                        |
+   |                        arguments to this function are incorrect
+   |
+note: there are multiple different versions of crate `mhash` in the dependency graph
+  --> crates/mhash/src/transcript.rs:38:1
+   |
+38 | pub struct Transcript {
+   | --------------------- this is the found type
+   |
+  ::: crates/mhash/src/transcript.rs:38:1
+   |
+38 | pub struct Transcript {
+   | ^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+   = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+  --> crates/mprove/src/state_continuity.rs:98:8
+   |
+98 | pub fn prove(ts: &mut Transcript, width: u32, initial: u128,
+   |        ^^^^^
+
+error[E0308]: mismatched types
+   --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:51:29
+    |
+ 51 |     let replay = sc::verify(&mut tv, log_t, width, initial, &decoded).unwrap();
+    |                  ---------- ^^^^^^^ expected `mhash::transcript::Transcript`, found `Transcript`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+note: there are multiple different versions of crate `mhash` in the dependency graph
+   --> crates/mhash/src/transcript.rs:38:1
+    |
+ 38 | pub struct Transcript {
+    | --------------------- this is the found type
+    |
+   ::: crates/mhash/src/transcript.rs:38:1
+    |
+ 38 | pub struct Transcript {
+    | ^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+   --> crates/mprove/src/state_continuity.rs:150:8
+    |
+150 | pub fn verify(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,
+    |        ^^^^^^
+
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:53:48
+   |
+53 |     assert!(raw.iter().any(|(_, p, v)| v.hi != K::ZERO || p.iter().any(|r| r.hi != K::ZERO)));
+   |                                        ----    ^^^^^^^ expected `mfield::K`, found `K`
+   |                                        |
+   |                                        expected because this is `mfield::K`
+   |
+note: there are multiple different versions of crate `mfield` in the dependency graph
+  --> crates/mfield/src/lib.rs:15:1
+   |
+15 | pub struct K(pub u128);
+   | ------------ this is the found type
+   |
+  ::: crates/mfield/src/lib.rs:15:1
+   |
+15 | pub struct K(pub u128);
+   | ^^^^^^^^^^^^ this is the expected type
+   = help: you can use `cargo tree` to explore your dependency tree
+
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:53:84
+   |
+53 |     assert!(raw.iter().any(|(_, p, v)| v.hi != K::ZERO || p.iter().any(|r| r.hi != K::ZERO)));
+   |                                                                            ----    ^^^^^^^ expected `mfield::K`, found `K`
+   |                                                                            |
+   |                                                                            expected because this is `mfield::K`
+   |
+note: there are multiple different versions of crate `mfield` in the dependency graph
+  --> crates/mfield/src/lib.rs:15:1
+   |
+15 | pub struct K(pub u128);
+   | ------------ this is the found type
+   |
+  ::: crates/mfield/src/lib.rs:15:1
+   |
+15 | pub struct K(pub u128);
+   | ^^^^^^^^^^^^ this is the expected type
+   = help: you can use `cargo tree` to explore your dependency tree
+
+error[E0308]: mismatched types
+   --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:61:36
+    |
+ 61 |         mpoly::mle_eval256(&table, &claim.1)
+    |         ------------------         ^^^^^^^^ expected `&[F256]`, found `&Vec<F256>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected reference `&[F256]`
+               found reference `&Vec<mfield::tower256::F256>`
+note: function defined here
+   --> crates/mpoly/src/lib.rs:197:8
+    |
+197 | pub fn mle_eval256(table: &[K], point: &[F256]) -> F256 {
+    |        ^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:63:56
+   |
+63 |     let raw_matches = raw.iter().filter(|c| eval(c) == c.2).count();
+   |                                             -------    ^^^ expected `F256`, found `mfield::tower256::F256`
+   |                                             |
+   |                                             expected because this is `F256`
+   |
+note: there are multiple different versions of crate `mfield` in the dependency graph
+  --> crates/mfield/src/tower256.rs:22:1
+   |
+22 | pub struct F256 {
+   | --------------- this is the found type
+   |
+  ::: crates/mfield/src/tower256.rs:22:1
+   |
+22 | pub struct F256 {
+   | ^^^^^^^^^^^^^^^ this is the expected type
+   = help: you can use `cargo tree` to explore your dependency tree
+
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:64:62
+   |
+64 |     let mapped_matches = mapped.iter().filter(|c| eval(c) == c.2).count();
+   |                                                   -------    ^^^ expected `F256`, found `mfield::tower256::F256`
+   |                                                   |
+   |                                                   expected because this is `F256`
+   |
+note: there are multiple different versions of crate `mfield` in the dependency graph
+  --> crates/mfield/src/tower256.rs:22:1
+   |
+22 | pub struct F256 {
+   | --------------- this is the found type
+   |
+  ::: crates/mfield/src/tower256.rs:22:1
+   |
+22 | pub struct F256 {
+   | ^^^^^^^^^^^^^^^ this is the expected type
+   = help: you can use `cargo tree` to explore your dependency tree
+
+error[E0308]: mismatched types
+   --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:67:66
+    |
+ 67 |     let opening = pcs::open_prepared_pcs(prepared, &[], &mapped, &mut tp).unwrap();
+    |                   ----------------------                         ^^^^^^^ expected `mhash::transcript::Transcript`, found `Transcript`
+    |                   |
+    |                   arguments to this function are incorrect
+    |
+note: there are multiple different versions of crate `mhash` in the dependency graph
+   --> crates/mhash/src/transcript.rs:38:1
+    |
+ 38 | pub struct Transcript {
+    | --------------------- this is the found type
+    |
+   ::: crates/mhash/src/transcript.rs:38:1
+    |
+ 38 | pub struct Transcript {
+    | ^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+   --> crates/mprove/src/pcs.rs:500:8
+    |
+500 | pub fn open_prepared_pcs(
+    |        ^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:69:84
+    |
+ 69 |     pcs::verify_pcs_after_commit(a_rom, log_t, &[], &[], &mapped_replay, &opening, &mut tv).unwrap();
+    |     ---------------------------- arguments to this function are incorrect          ^^^^^^^ expected `mhash::transcript::Transcript`, found `Transcript`
+    |
+note: there are multiple different versions of crate `mhash` in the dependency graph
+   --> crates/mhash/src/transcript.rs:38:1
+    |
+ 38 | pub struct Transcript {
+    | --------------------- this is the found type
+    |
+   ::: crates/mhash/src/transcript.rs:38:1
+    |
+ 38 | pub struct Transcript {
+    | ^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+   --> crates/mprove/src/pcs.rs:811:8
+    |
+811 | pub fn verify_pcs_after_commit(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:73:23
+   |
+73 |     assert!(sc::prove(&mut prefix(&cm), width, initial, &broken, &output).is_err());
+   |             --------- ^^^^^^^^^^^^^^^^ expected `mhash::transcript::Transcript`, found `Transcript`
+   |             |
+   |             arguments to this function are incorrect
+   |
+note: there are multiple different versions of crate `mhash` in the dependency graph
+  --> crates/mhash/src/transcript.rs:38:1
+   |
+38 | pub struct Transcript {
+   | --------------------- this is the found type
+   |
+  ::: crates/mhash/src/transcript.rs:38:1
+   |
+38 | pub struct Transcript {
+   | ^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+   = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+  --> crates/mprove/src/state_continuity.rs:98:8
+   |
+98 | pub fn prove(ts: &mut Transcript, width: u32, initial: u128,
+   |        ^^^^^
+
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:76:23
+   |
+76 |     assert!(sc::prove(&mut prefix(&cm), width, initial, &wrong_initial, &output).is_err());
+   |             --------- ^^^^^^^^^^^^^^^^ expected `mhash::transcript::Transcript`, found `Transcript`
+   |             |
+   |             arguments to this function are incorrect
+   |
+note: there are multiple different versions of crate `mhash` in the dependency graph
+  --> crates/mhash/src/transcript.rs:38:1
+   |
+38 | pub struct Transcript {
+   | --------------------- this is the found type
+   |
+  ::: crates/mhash/src/transcript.rs:38:1
+   |
+38 | pub struct Transcript {
+   | ^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+   = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+  --> crates/mprove/src/state_continuity.rs:98:8
+   |
+98 | pub fn prove(ts: &mut Transcript, width: u32, initial: u128,
+   |        ^^^^^
+
+error: aborting due to 12 previous errors; 1 warning emitted
+
+For more information about this error, try `rustc --explain E0308`.

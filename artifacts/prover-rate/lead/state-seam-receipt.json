@@ -1,0 +1,36 @@
+{
+  "kind": "evidence",
+  "source_commit": "14e5cf54a8f1f876b384e9bd428abc40873b85de",
+  "root_module_commit": "1de9f93a538baecb5e50b6c9f39d02a7f3a5dced",
+  "integrated_as": "14e5cf5",
+  "module_tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "selfcheck": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native_probe_stdout": "STATE_CONTINUITY_PCS_SEAM_PASS raw_matches=0/2 rotated_matches=2/2 honest_opening=accepted broken_adjacent=rejected wrong_initial=rejected proof_bytes=352\n",
+  "hashes": {
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+    "crates/mprove/src/lib.rs": "003f279d80dce1ae85d0ad832f78334b3c207389e35e0f8876838c0aabefd06e",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/c3.rs": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+    "artifacts/prover-rate/lead/state-seam-probe.rs": "7f0f161633050715c0375114d65a414ca07dfda065935ee8db7898a14cfa5078",
+    "artifacts/prover-rate/lead/compile-state-seam.py": "2dd6f65723a24c6320450905b1273100cc9e99bdfbcf283c5386dd8280d7298c",
+    "artifacts/prover-rate/lead/state-seam-check.sh": "2a0ca6f9ca10873c6675070969c41d7c45a71875e67054a765320fe9d44ff9aa"
+  },
+  "scope": "Finite state module/PCS component-mapping fixture. No CPU-R1CS validity is asserted for its synthetic witness; full C3 caller and initial packing still need independent CLI validation.",
+  "instrument_failures_repaired": [
+    "Newest-rlib heuristic mixed incompatible dependency units; use one cargo JSON artifact graph",
+    "Direct rustc probe must use panic=abort to link release libraries",
+    "PCS verifier requires all-component coverage; added actual independent oracle claims for every component"
+  ],
+  "unknowns": [
+    "Full early C3/module integration",
+    "Live Tangle materialization bindings for driver continuations",
+    "Composed security theorem and root hidden acceptance"
+  ]
+}

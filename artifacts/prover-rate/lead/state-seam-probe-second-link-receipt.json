@@ -1,0 +1,64 @@
+{
+  "graph_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked",
+    "--message-format=json",
+    "-p",
+    "mprove",
+    "--lib"
+  ],
+  "graph_exit": 0,
+  "compile_argv": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-L",
+    "dependency=/home/agent/workspace/repo/target/release/deps",
+    "--extern",
+    "marith=/home/agent/workspace/repo/target/release/deps/libmarith-9ae69ed621d26f20.rlib",
+    "--extern",
+    "mfield=/home/agent/workspace/repo/target/release/deps/libmfield-b8bd5769276823ef.rlib",
+    "--extern",
+    "mhash=/home/agent/workspace/repo/target/release/deps/libmhash-7c515955cdc76412.rlib",
+    "--extern",
+    "mprove=/home/agent/workspace/repo/target/release/libmprove.rlib",
+    "--extern",
+    "mspartan=/home/agent/workspace/repo/target/release/deps/libmspartan-71fb4ba5903e9700.rlib",
+    "--extern",
+    "mpoly=/home/agent/workspace/repo/target/release/deps/libmpoly-00f7d1f283dd6501.rlib",
+    "/home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe"
+  ],
+  "compile_exit": 1,
+  "libraries": {
+    "marith": {
+      "path": "/home/agent/workspace/repo/target/release/deps/libmarith-9ae69ed621d26f20.rlib",
+      "sha256": "81f22f00685fc5d9a7f2b3a55d1a3e76adc2457dc1b8c774f052ece4c3f4111e"
+    },
+    "mfield": {
+      "path": "/home/agent/workspace/repo/target/release/deps/libmfield-b8bd5769276823ef.rlib",
+      "sha256": "d9a1d11aeb3408e4bb6129f80880e4983740a984ba5f598526b7e9cf83972288"
+    },
+    "mhash": {
+      "path": "/home/agent/workspace/repo/target/release/deps/libmhash-7c515955cdc76412.rlib",
+      "sha256": "8ece729783abfa25ba216cc703540e5cf2fc228a4bca69ef4e38702907d09d4c"
+    },
+    "mprove": {
+      "path": "/home/agent/workspace/repo/target/release/libmprove.rlib",
+      "sha256": "c8895b6679bf12ec6f40abe4829ea92d8fdae1bc33f8e3725c6f13fcfbb4bc91"
+    },
+    "mspartan": {
+      "path": "/home/agent/workspace/repo/target/release/deps/libmspartan-71fb4ba5903e9700.rlib",
+      "sha256": "93728240c875a7e45d3f3d81a918e5157bf88ae634fc92e21f011e68264d9f61"
+    },
+    "mpoly": {
+      "path": "/home/agent/workspace/repo/target/release/deps/libmpoly-00f7d1f283dd6501.rlib",
+      "sha256": "0efd5e585927cb393f3a2dad2caec66a78fea9865e8be38a369dfd5a8fecd346"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+
+thread 'main' (32360) panicked at /home/agent/workspace/repo/artifacts/prover-rate/lead/state-seam-probe.rs:69:93:
+called `Result::unwrap()` on an `Err` value: "2 claims for 28 components"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
