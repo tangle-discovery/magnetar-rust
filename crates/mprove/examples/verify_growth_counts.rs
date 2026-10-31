@@ -21,16 +21,28 @@ fn main() {
     let components = ml.n_components() as u64;
     let (dual, seg, _) = mprove::protocol3::build_dual_relation(vk.log_rows_rom, log_t).unwrap();
     println!("{{\"stage\":\"virtual_spartan\",\"outer_rounds_each\":{},\"inner_rounds\":{},\"fixed_eq_table_entries\":{},\"public_x_entries\":{}}}", log_t as usize + dual.log_m(), dual.log_m(), 3usize << dual.log_m(), dual.bin.base.x_vars);
-    for (name, section) in [("regs", &proof.regs_section), ("ram", &proof.ram_section), ("scan", &proof.scan_section)] {
+    for (name, section) in [
+        ("regs", &proof.regs_section),
+        ("ram", &proof.ram_section),
+        ("scan", &proof.scan_section),
+    ] {
         let p = mprove::memwire::twist_stage_from_bytes(section).unwrap();
-        let checks = p.i2.iter().chain(std::iter::once(&p.i3)).chain(p.i1.iter())
-            .chain(p.onehot.iter().flatten().map(|o| &o.sc))
-            .chain(p.nonempty.iter().flatten()).chain(p.bitbind.iter().map(|b| &b.sc));
+        let checks =
+            p.i2.iter()
+                .chain(std::iter::once(&p.i3))
+                .chain(p.i1.iter())
+                .chain(p.onehot.iter().flatten().map(|o| &o.sc))
+                .chain(p.nonempty.iter().flatten())
+                .chain(p.bitbind.iter().map(|b| &b.sc));
         let (mut rounds, mut degree_units, mut instances) = (0usize, 0usize, 0usize);
         for c in checks {
             instances += 1;
             rounds += c.sc.rounds.len();
-            degree_units += c.sc.rounds.iter().map(|r| r.0.len().saturating_sub(1)).sum::<usize>();
+            degree_units +=
+                c.sc.rounds
+                    .iter()
+                    .map(|r| r.0.len().saturating_sub(1))
+                    .sum::<usize>();
         }
         // Emitted degree slots, not a complete security derivation: random
         // identity/one-hot checks add further errors outside these rounds.
@@ -38,7 +50,11 @@ fn main() {
     }
     let shift = mprove::memwire_stages::shift_stage_from_bytes(&proof.shift_section).unwrap();
     let store = mprove::memwire_stages::store_stage_from_bytes(&proof.store_section).unwrap();
-    println!("{{\"stage\":\"routers\",\"shift_rounds\":{},\"store_rounds\":{},\"challenge_bits\":128}}", shift.sc.sc.rounds.len(), store.sc.sc.rounds.len());
+    println!(
+        "{{\"stage\":\"routers\",\"shift_rounds\":{},\"store_rounds\":{},\"challenge_bits\":128}}",
+        shift.sc.sc.rounds.len(),
+        store.sc.sc.rounds.len()
+    );
     let rom_width = mvm::rom::RomRow::width_bits(vk.log_rows_rom) as usize;
     let rom_log = ((1usize << vk.log_rows_rom) * rom_width.next_power_of_two())
         .max(1 << 13)
