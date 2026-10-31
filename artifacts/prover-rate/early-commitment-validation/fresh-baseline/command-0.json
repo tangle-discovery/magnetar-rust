@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/repo/guests/bin/fibonacci.elf",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/vk.bin"
+  ],
+  "exit": 0,
+  "elapsed_ns": 13828351,
+  "stderr": "",
+  "stdout": ""
+}

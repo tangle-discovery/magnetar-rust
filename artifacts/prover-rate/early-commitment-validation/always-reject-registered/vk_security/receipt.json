@@ -1,0 +1,25 @@
+{
+  "case": "vk_security",
+  "category": "semantic_guard",
+  "rationale": "",
+  "argv": [
+    "/usr/bin/false",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_security/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_security/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_security/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 2002902,
+  "stdout": "",
+  "stderr": "",
+  "events": [],
+  "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+  "vk_sha256": "eaf0b0bba26727e149cc2ed2aa3954eed3b82db182e3685ed1220020f0052e47",
+  "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+  "vs_section_sha256": null
+}

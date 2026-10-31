@@ -1,0 +1,294 @@
+{
+  "crates/mprove/src/c3.rs": {
+    "commit": "27d3e2cdc9dd66947bcea6d343a17ed4720d3c0a",
+    "sha256": "84c7a46d4c392b05306ca3be7d83823e8a0601efea29f6280a7fc1def142fd83",
+    "bytes": 89765,
+    "hits": [
+      {
+        "needle": "pub const C3_TRANSCRIPT",
+        "matches": [
+          {
+            "line": 47,
+            "excerpt": "use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};\n\npub const C3_TRANSCRIPT: &str = \"magnetar-m3-c3-early-v1\";\n\n/// Output geometry is public and is always derived from the full output,\n/// including when a proof has just been decoded from the legacy wire framing.\nfn output_log_l2(output: &[u8]) -> Result<u32, String> {"
+          }
+        ]
+      },
+      {
+        "needle": "pub fn bind_c3_statement",
+        "matches": [
+          {
+            "line": 62,
+            "excerpt": "/// cm_G commits only deterministic trace/aux data prepared without challenges.\n#[allow(clippy::too_many_arguments)]\npub fn bind_c3_statement(\n    ts: &mut Transcript,\n    vk: &Vk,\n    input: &[u8; 32],\n    output: &[u8],"
+          }
+        ]
+      },
+      {
+        "needle": "pub fn prove_c3_with_records",
+        "matches": [
+          {
+            "line": 519,
+            "excerpt": "/// verifier must reject it against the honest vk (entry binding).\n#[allow(clippy::too_many_arguments)]\npub fn prove_c3_with_records(\n    prog: &mvm::elf::Program,\n    exp: &mvm::virt::Expansion,\n    records: Vec<mvm::micro::StepRecord>,\n    out: Vec<u8>,"
+          }
+        ]
+      },
+      {
+        "needle": "let retired =",
+        "matches": [
+          {
+            "line": 604,
+            "excerpt": "    tmark(\"build_vs\");\n    rmark(\"build_vs\");\n    let retired = records\n        .iter()\n        .find(|r| r.halted)\n        .ok_or(\"no halted record\")?\n        .retired;"
+          }
+        ]
+      },
+      {
+        "needle": "build_twist_aux(trace, params)",
+        "matches": [
+          {
+            "line": 760,
+            "excerpt": "    ] {\n        extra.extend(\n            memwire::build_twist_aux(trace, params)\n                .into_iter()\n                .map(|(code, bits)| (code, crate::pcs::ExtraTab::Packed(bits))),\n        );\n    }"
+          }
+        ]
+      },
+      {
+        "needle": "let prepared = prepare_pcs",
+        "matches": [
+          {
+            "line": 775,
+            "excerpt": "    // prover-supplied identity or a challenge-dependent construction.\n    let vk = crate::preprocess::preprocess(prog)?.vk;\n    let prepared = prepare_pcs(&sys.w_rows, sys.a_rom, sys.log_t, extra)?;\n    tmark(\"prepare_pcs\");\n    rmark(\"prepare_pcs\");\n    let mut ts = Transcript::new(C3_TRANSCRIPT);\n    bind_c3_statement("
+          }
+        ]
+      },
+      {
+        "needle": "let mut ts = Transcript::new",
+        "matches": [
+          {
+            "line": 778,
+            "excerpt": "    tmark(\"prepare_pcs\");\n    rmark(\"prepare_pcs\");\n    let mut ts = Transcript::new(C3_TRANSCRIPT);\n    bind_c3_statement(\n        &mut ts,\n        &vk,\n        input,"
+          },
+          {
+            "line": 1176,
+            "excerpt": "        .try_into()\n        .unwrap();\n    let mut ts = Transcript::new(C3_TRANSCRIPT);\n    bind_c3_statement(&mut ts, vk, input, output, log_t, p.retired, &cm_g)?;\n    let vs_proof = vs_proof_from_bytes(&p.vs_section)?;\n    let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;\n    tmark(\"v_verify_vs\");"
+          },
+          {
+            "line": 1574,
+            "excerpt": "        let cm_g = [0x81; 32];\n        let first = |vk: &Vk, input: &[u8; 32], output: &[u8], log_t, retired, cm_g: &[u8; 32]| {\n            let mut ts = Transcript::new(C3_TRANSCRIPT);\n            bind_c3_statement(&mut ts, vk, input, output, log_t, retired, cm_g)?;\n            Ok::<_, String>(ts.challenge_field256(dom::VSO))\n        };\n        let baseline = first(&vk, &input, &output, 8, 108, &cm_g).unwrap();"
+          }
+        ]
+      },
+      {
+        "needle": "bind_c3_statement(",
+        "matches": [
+          {
+            "line": 62,
+            "excerpt": "/// cm_G commits only deterministic trace/aux data prepared without challenges.\n#[allow(clippy::too_many_arguments)]\npub fn bind_c3_statement(\n    ts: &mut Transcript,\n    vk: &Vk,\n    input: &[u8; 32],\n    output: &[u8],"
+          },
+          {
+            "line": 779,
+            "excerpt": "    rmark(\"prepare_pcs\");\n    let mut ts = Transcript::new(C3_TRANSCRIPT);\n    bind_c3_statement(\n        &mut ts,\n        &vk,\n        input,\n        &out,"
+          },
+          {
+            "line": 793,
+            "excerpt": "    let vs_claims = {\n        let mut tv = Transcript::new(C3_TRANSCRIPT);\n        bind_c3_statement(\n            &mut tv,\n            &vk,\n            input,\n            &out,"
+          },
+          {
+            "line": 1177,
+            "excerpt": "        .unwrap();\n    let mut ts = Transcript::new(C3_TRANSCRIPT);\n    bind_c3_statement(&mut ts, vk, input, output, log_t, p.retired, &cm_g)?;\n    let vs_proof = vs_proof_from_bytes(&p.vs_section)?;\n    let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;\n    tmark(\"v_verify_vs\");\n    if std::env::var(\"MAGNETAR_MOSAIC_DEBUG\").is_ok() {"
+          },
+          {
+            "line": 1575,
+            "excerpt": "        let first = |vk: &Vk, input: &[u8; 32], output: &[u8], log_t, retired, cm_g: &[u8; 32]| {\n            let mut ts = Transcript::new(C3_TRANSCRIPT);\n            bind_c3_statement(&mut ts, vk, input, output, log_t, retired, cm_g)?;\n            Ok::<_, String>(ts.challenge_field256(dom::VSO))\n        };\n        let baseline = first(&vk, &input, &output, 8, 108, &cm_g).unwrap();\n        assert_eq!("
+          }
+        ]
+      },
+      {
+        "needle": "let (vs_proof, _) = prove_vs",
+        "matches": [
+          {
+            "line": 788,
+            "excerpt": "        &prepared.cm_g,\n    )?;\n    let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;\n    tmark(\"prove_vs\");\n    rmark(\"prove_vs\");\n    let vs_claims = {\n        let mut tv = Transcript::new(C3_TRANSCRIPT);"
+          }
+        ]
+      },
+      {
+        "needle": "let mut tv = Transcript::new",
+        "matches": [
+          {
+            "line": 792,
+            "excerpt": "    rmark(\"prove_vs\");\n    let vs_claims = {\n        let mut tv = Transcript::new(C3_TRANSCRIPT);\n        bind_c3_statement(\n            &mut tv,\n            &vk,\n            input,"
+          }
+        ]
+      },
+      {
+        "needle": "verify_vs(sys.a_rom",
+        "matches": [
+          {
+            "line": 802,
+            "excerpt": "            &prepared.cm_g,\n        )?;\n        verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?\n    };\n    if std::env::var(\"MAGNETAR_MOSAIC_DEBUG\").is_ok() {\n        for c in vs_claims.iter() {\n            eprintln!("
+          }
+        ]
+      },
+      {
+        "needle": "pub fn verify_c3",
+        "matches": [
+          {
+            "line": 1147,
+            "excerpt": "\n/// Jailed verification: vk (Construction 3 flavor) + proof + public input.\npub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Result<(), String> {\n    if vk.flags & 1 != 1 {\n        return Err(\"vk is not a Construction 3 key\".into());\n    }\n    // Semantic vk gate BEFORE any layout/params construction (referee"
+          }
+        ]
+      },
+      {
+        "needle": "p.log_l2 = output_log_l2",
+        "matches": [
+          {
+            "line": 1160,
+            "excerpt": "    // log_l2 is not an on-wire field. Never bind the decoder's placeholder:\n    // the canonical value comes from the full authenticated public output.\n    p.log_l2 = output_log_l2(output)?;\n    tmark(\"v_parse\");\n    if p.log2_t >= 32 || (1u64 << p.log2_t) < p.retired as u64 {\n        return Err(\"retired out of range\".into());\n    }"
+          }
+        ]
+      },
+      {
+        "needle": "let cm_g:",
+        "matches": [
+          {
+            "line": 1170,
+            "excerpt": "    }\n    let a_rom = vk.log_rows_rom;\n    let cm_g: [u8; 32] = p\n        .mosaic_section\n        .get(..32)\n        .ok_or(\"missing early cm_G\")?\n        .try_into()"
+          }
+        ]
+      },
+      {
+        "needle": "let claims = verify_vs",
+        "matches": [
+          {
+            "line": 1179,
+            "excerpt": "    bind_c3_statement(&mut ts, vk, input, output, log_t, p.retired, &cm_g)?;\n    let vs_proof = vs_proof_from_bytes(&p.vs_section)?;\n    let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;\n    tmark(\"v_verify_vs\");\n    if std::env::var(\"MAGNETAR_MOSAIC_DEBUG\").is_ok() {\n        for c in claims.iter() {\n            eprintln!("
+          }
+        ]
+      },
+      {
+        "needle": "tmark(\"v_verify_vs\")",
+        "matches": [
+          {
+            "line": 1180,
+            "excerpt": "    let vs_proof = vs_proof_from_bytes(&p.vs_section)?;\n    let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;\n    tmark(\"v_verify_vs\");\n    if std::env::var(\"MAGNETAR_MOSAIC_DEBUG\").is_ok() {\n        for c in claims.iter() {\n            eprintln!(\n                \"VVS {:?} {} {}\","
+          }
+        ]
+      }
+    ]
+  },
+  "crates/mprove/src/pcs.rs": {
+    "commit": "d6ce20b9ce6c12d7468d78ffab8ceeaa4937db31",
+    "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "bytes": 70693,
+    "hits": [
+      {
+        "needle": "pub struct PreparedPcs",
+        "matches": [
+          {
+            "line": 406,
+            "excerpt": "/// owned here and moved into the opening prover; no second top-level commitment\n/// is made. Only the commitment is public, so callers cannot mutate its table.\npub struct PreparedPcs {\n    pub cm_g: [u8; 32],\n    g: Vec<K>,\n    matrix: EncodedMatrix,\n    ml: MosaicLayout,"
+          }
+        ]
+      },
+      {
+        "needle": "pub fn prepare_pcs",
+        "matches": [
+          {
+            "line": 420,
+            "excerpt": "/// challenge. There is deliberately no transcript or evaluation-claim input.\n/// Auxiliary tables must also be prepared without challenge draws.\npub fn prepare_pcs(\n    w_bits: &mspartan::WitnessBits,\n    a_rom: u32,\n    log_t: u32,\n    extra: Vec<(u32, ExtraTab)>,"
+          }
+        ]
+      },
+      {
+        "needle": "pub fn open_prepared_pcs",
+        "matches": [
+          {
+            "line": 500,
+            "excerpt": "/// absorbed prepared.cm_g into the shared transcript before deriving claims.\n/// This function absorbs the evaluation claims, never the commitment itself.\npub fn open_prepared_pcs(\n    prepared: PreparedPcs,\n    vs_claims: &[mpoly::VirtualClaim],\n    stage_claims: &[(u32, Vec<F256>, F256)],\n    ts: &mut Transcript,"
+          }
+        ]
+      },
+      {
+        "needle": "pub fn prove_pcs",
+        "matches": [
+          {
+            "line": 482,
+            "excerpt": "/// Standalone compatibility wrapper. Protocols that require an early commitment\n/// call prepare_pcs, absorb cm_g before their first challenge, then open it.\npub fn prove_pcs(\n    w_bits: mspartan::WitnessBits,\n    a_rom: u32,\n    log_t: u32,\n    extra: Vec<(u32, ExtraTab)>,"
+          }
+        ]
+      },
+      {
+        "needle": "pub fn verify_pcs_after_commit",
+        "matches": [
+          {
+            "line": 811,
+            "excerpt": "/// Verify with cm_G already bound to the shared transcript before challenges.\n/// Rebuild the layout and check every opening message without reabsorbing cm_G.\npub fn verify_pcs_after_commit(\n    a_rom: u32,\n    log_t: u32,\n    extra: &[(u32, usize)],\n    vs_claims: &[mpoly::VirtualClaim],"
+          }
+        ]
+      },
+      {
+        "needle": "pub fn verify_pcs(",
+        "matches": [
+          {
+            "line": 796,
+            "excerpt": "\n/// Standalone compatibility verifier: absorb cm_G, then verify the opening.\npub fn verify_pcs(\n    a_rom: u32,\n    log_t: u32,\n    extra: &[(u32, usize)],\n    vs_claims: &[mpoly::VirtualClaim],"
+          }
+        ]
+      },
+      {
+        "needle": "mpcs::commit::commit(",
+        "matches": [
+          {
+            "line": 465,
+            "excerpt": "    }\n    let params = params_for_log_len((l - PACK_VARS) as u32);\n    let (cm_g, matrix) = mpcs::commit::commit(&g, &params);\n    crate::c3::tmark(\"pcs:commit\");\n    crate::c3::rmark(\"pcs:commit\");\n    Ok(PreparedPcs {\n        cm_g,"
+          },
+          {
+            "line": 1407,
+            "excerpt": "    // roots are in the vk, which must not move across the tensor landing.\n    let lig_params = params_for_log_len_lagrange((log_len - PACK_VARS) as u32);\n    let (cm, matrix) = mpcs::commit::commit(&packed, &lig_params);\n    ts.absorb_bytes(dom::PCS, &cm);\n    for (p, v) in claims {\n        for &r in p.iter() {\n            ts.absorb_field256(dom::MOSAIC, r);"
+          }
+        ]
+      },
+      {
+        "needle": "LigeritoProver::with_matrix",
+        "matches": [
+          {
+            "line": 727,
+            "excerpt": "    crate::c3::rmark(\"pcs:ringswitch\");\n    // the packed G moves into the Ligerito prover as its table `t`\n    let mut prover = LigeritoProver::with_matrix(params, g, matrix);\n    let lig = prover.open(ts, &r_eval, v_eval);\n    Ok(PcsProof {\n        cm_g,\n        batch,"
+          },
+          {
+            "line": 1417,
+            "excerpt": "    let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);\n    let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(ts, bits, &batch.r_G, batch.v_G);\n    let mut prover = LigeritoProver::with_matrix(lig_params, packed, matrix);\n    let lig = prover.open(ts, &r_eval, v_eval);\n    Ok((BitTableOpening { batch, rs, lig }, cm))\n}\n"
+          }
+        ]
+      },
+      {
+        "needle": "ts.absorb_bytes(dom::PCS",
+        "matches": [
+          {
+            "line": 493,
+            "excerpt": "    let prepared = prepare_pcs(&w_bits, a_rom, log_t, extra)?;\n    drop(w_bits);\n    ts.absorb_bytes(dom::PCS, &prepared.cm_g);\n    open_prepared_pcs(prepared, vs_claims, stage_claims, ts)\n}\n\n/// Open exactly the previously committed G. The caller must already have"
+          },
+          {
+            "line": 805,
+            "excerpt": "    ts: &mut Transcript,\n) -> Result<(), String> {\n    ts.absorb_bytes(dom::PCS, &proof.cm_g);\n    verify_pcs_after_commit(a_rom, log_t, extra, vs_claims, stage_claims, proof, ts)\n}\n\n/// Verify with cm_G already bound to the shared transcript before challenges."
+          },
+          {
+            "line": 1050,
+            "excerpt": "        let mut ts = Transcript::new(\"pcs-early-relation-test\");\n        ts.absorb_bytes(dom::PROOF_INIT, b\"fixed test statement\");\n        ts.absorb_bytes(dom::PCS, cm_g);\n        ts\n    }\n\n    #[test]"
+          },
+          {
+            "line": 1160,
+            "excerpt": "        .is_err());\n        let (mut ts, _) = replay(&cm_g);\n        ts.absorb_bytes(dom::PCS, &cm_g);\n        assert!(\n            verify_pcs_after_commit(\n                sys.a_rom,\n                sys.log_t,"
+          },
+          {
+            "line": 1408,
+            "excerpt": "    let lig_params = params_for_log_len_lagrange((log_len - PACK_VARS) as u32);\n    let (cm, matrix) = mpcs::commit::commit(&packed, &lig_params);\n    ts.absorb_bytes(dom::PCS, &cm);\n    for (p, v) in claims {\n        for &r in p.iter() {\n            ts.absorb_field256(dom::MOSAIC, r);\n        }"
+          },
+          {
+            "line": 1457,
+            "excerpt": "        })\n        .collect();\n    ts.absorb_bytes(dom::PCS, cm);\n    for (p, v) in claims {\n        for &r in p.iter() {\n            ts.absorb_field256(dom::MOSAIC, r);\n        }"
+          }
+        ]
+      }
+    ]
+  },
+  "scope": "Source navigation/order observations only. Missing deterministic helper and native integration checks remain open."
+}

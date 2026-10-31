@@ -1,0 +1,92 @@
+{
+  "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "actual_checkout": "12103e364cafd5ec9488ee17e7c6f8391cd7ef3a",
+  "expected_output": "aa50760bc547a336",
+  "input_seed_hex": "e81af567073628400a2f9a2b90bca0d042e0e255ebd64c0e83ae57b3addf862e",
+  "files": {
+    "/home/agent/workspace/repo/guests/bin/fibonacci.elf": {
+      "bytes": 4232,
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+    },
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/seed.bin": {
+      "bytes": 32,
+      "sha256": "32b3b1fd01a139cafa3f45f1369f6da16b59a51f555ac0846b6462aa1cf6e98e"
+    },
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/proof.bin": {
+      "bytes": 478396,
+      "sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf"
+    },
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/vk.bin": {
+      "bytes": 155,
+      "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+    },
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/public.json": {
+      "bytes": 187,
+      "sha256": "564d1f262829de2434e2e7fb32ad58d36fe1a082678fdadb41a704d5d0f2454d"
+    },
+    "/home/agent/workspace/repo/target/release/magnetar-preprocess": {
+      "bytes": 1362584,
+      "sha256": "95fd8559f5c4664fa472d0cac4cd1fa7a19d6ae0c9abd961852dba38a6874161"
+    },
+    "/home/agent/workspace/repo/target/release/magnetar-prove": {
+      "bytes": 3588016,
+      "sha256": "83ae6b7887d8f63cfcc11f1229254f4bcd08f1218c81d68956be4c4142084fef"
+    },
+    "/home/agent/workspace/repo/target/release/magnetar-verify": {
+      "bytes": 1859264,
+      "sha256": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/bin/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/vk.bin"
+      ],
+      "exit": 0,
+      "elapsed_ns": 13828351,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/bin/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/public.json"
+      ],
+      "exit": 0,
+      "elapsed_ns": 1282683541,
+      "stderr": "[c3-timing]       guest_exec     start \n[c3-timing]         build_vs     0.008 s\n[c3-timing]      vs:z_tables     start \n[c3-timing]         vs:outer     0.197 s\n[c3-timing]   vs:minner_prep     0.008 s\n[c3-timing]            vs:vw     0.025 s\n[c3-timing]          vs:segs     0.002 s\n[c3-timing]         prove_vs     0.232 s\n[c3-timing]      ram:presims     0.006 s\n[c3-timing]       ram:priors     0.000 s\n[c3-timing]       ram:i1i2i3     0.005 s\n[c3-timing]         ram:incw     0.001 s\n[c3-timing]     seq:comps[0]     0.000 s\n[c3-timing]    seq:onehot[0]     0.001 s\n[c3-timing]  seq:nonempty[0]     0.000 s\n[c3-timing]   seq:bitbind[0]     0.001 s\n[c3-timing]     seq:comps[1]     0.000 s\n[c3-timing]    seq:onehot[1]     0.001 s\n[c3-timing]  seq:nonempty[1]     0.000 s\n[c3-timing]   seq:bitbind[1]     0.001 s\n[c3-timing]     seq:comps[2]     0.000 s\n[c3-timing]    seq:onehot[2]     0.001 s\n[c3-timing]  seq:nonempty[2]     0.000 s\n[c3-timing]   seq:bitbind[2]     0.001 s\n[c3-timing]       twist_regs     0.000 s\n[c3-timing]      ram:presims     0.000 s\n[c3-timing]       ram:priors     0.000 s\n[c3-timing]       ram:i1i2i3     0.012 s\n[c3-timing]         ram:incw     0.000 s\n[c3-timing]     seq:comps[0]     0.000 s\n[c3-timing]    seq:onehot[0]     0.002 s\n[c3-timing]  seq:nonempty[0]     0.001 s\n[c3-timing]   seq:bitbind[0]     0.004 s\n[c3-timing]     seq:comps[1]     0.000 s\n[c3-timing]    seq:onehot[1]     0.002 s\n[c3-timing]  seq:nonempty[1]     0.001 s\n[c3-timing]   seq:bitbind[1]     0.004 s\n[c3-timing]        twist_ram     0.000 s\n[c3-timing]            tp:S1     0.002 s\n[c3-timing]            tp:S1     0.012 s\n[c3-timing]            tp:S1     0.019 s\n[c3-timing]            tp:S2     0.009 s\n[c3-timing]            tp:S3     0.012 s\n[c3-timing]            tp:S4     0.064 s\n[c3-timing]            tp:S4     0.038 s\n[c3-timing]            tp:S6     0.019 s\n[c3-timing]            tp:S7     0.006 s\n[c3-timing]             tape     0.000 s\n[c3-timing]      ram:presims     0.000 s\n[c3-timing]       ram:priors     0.000 s\n[c3-timing]       ram:i1i2i3     0.002 s\n[c3-timing]         ram:incw     0.001 s\n[c3-timing]     seq:comps[0]     0.000 s\n[c3-timing]    seq:onehot[0]     0.001 s\n[c3-timing]  seq:nonempty[0]     0.000 s\n[c3-timing]   seq:bitbind[0]     0.000 s\n[c3-timing]     seq:comps[1]     0.000 s\n[c3-timing]    seq:onehot[1]     0.001 s\n[c3-timing]  seq:nonempty[1]     0.000 s\n[c3-timing]   seq:bitbind[1]     0.000 s\n[c3-timing]             scan     0.000 s\n[c3-timing]            state     0.000 s\n[c3-timing]        shift:lohi     0.004 s\n[c3-timing]        shift:u_r     0.023 s\n[c3-timing]        shift:o_r     0.031 s\n[c3-timing]        shift:j_r     0.002 s\n[c3-timing]            shift     0.062 s\n[c3-timing]            store     0.011 s\n[c3-timing]            shout     0.084 s\n[c3-timing]         assemble     0.000 s\n[c3-timing]      pcs:build_g     0.005 s\n[c3-timing]         pcs:pack     0.000 s\n[c3-timing]       pcs:commit     0.027 s\n[c3-timing]        pcs:batch     0.476 s\n[c3-timing]   pcs:ringswitch     0.030 s\n[mpcs-timing]      lig:m8n6:open-enter     start\n[mpcs-timing]            lig:fold-done     0.001 s\n[mpcs-timing]        lig:q0-open s=149     0.000 s\n[c3-timing]              pcs     0.006 s\n[mpcs-timing]      lig:m1n6:open-enter     0.016 s\n[mpcs-timing]            lig:fold-done     0.000 s\n[mpcs-timing]         lig:q0-open s=16     0.000 s\n[c3-timing]         rom_open     0.029 s\n[mpcs-timing]      lig:m0n6:open-enter     0.036 s\n[mpcs-timing]            lig:fold-done     0.000 s\n[mpcs-timing]          lig:q0-open s=8     0.000 s\n[c3-timing]        ram0_open     0.021 s\n[c3-timing]        serialize     0.000 s\n[c3-timing]          v_parse     0.007 s\n[c3-timing]      v_verify_vs     0.007 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     0.025 s\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.000 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.001 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.015 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.001 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.004 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline/public.json"
+      ],
+      "exit": 0,
+      "elapsed_ns": 64013165,
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.007 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.007 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.035 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.002 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/1 60.47 ms ACCEPT\n",
+      "stdout": ""
+    }
+  ],
+  "scope": "Honest native scenario; not root hidden acceptance or a profiling run"
+}

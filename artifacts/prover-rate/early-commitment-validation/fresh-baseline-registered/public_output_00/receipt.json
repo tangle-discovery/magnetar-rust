@@ -1,0 +1,36 @@
+{
+  "case": "public_output_00",
+  "category": "same_shape_prefix",
+  "rationale": "",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_00/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_00/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_00/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 16427582,
+  "stdout": "",
+  "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.007 s\n[verify-warm] run 1/1 13.90 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n",
+  "events": [
+    {
+      "name": "v_parse",
+      "line": 1,
+      "reported_seconds": null
+    },
+    {
+      "name": "v_verify_vs",
+      "line": 2,
+      "reported_seconds": "0.007"
+    }
+  ],
+  "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "public_sha256": "975455a5e44d51facf569e9ebd1eb1e68e4be4187e2833c4eaeb239c7d8bc2c4",
+  "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+}

@@ -1,0 +1,25 @@
+{
+  "case": "bad_vs_length",
+  "category": "malformed",
+  "rationale": "",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_vs_length/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_vs_length/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_vs_length/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 7968966,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 5.82 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+  "events": [],
+  "proof_sha256": "b37abd059e83780524307e493fcd5add256d23ff219ef680c59e0aef5401645c",
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": null
+}

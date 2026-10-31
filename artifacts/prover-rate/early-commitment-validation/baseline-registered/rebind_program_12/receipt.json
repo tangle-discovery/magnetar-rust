@@ -1,0 +1,101 @@
+{
+  "case": "rebind_program_12",
+  "category": "same_shape_prefix",
+  "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/rebind_program_12/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/rebind_program_12/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/rebind_program_12/public.json"
+  ],
+  "exit": 0,
+  "elapsed_ns": 84901343,
+  "stdout": "",
+  "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.011 s\n[c3-timing]     v_twist_regs     0.002 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.009 s\n[mpcs-timing]        vpcs:mosaic_batch     0.002 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.006 s\n[mpcs-timing]     lig0:enforced+eqfold     0.001 s\n[mpcs-timing] lig1:rounds+queries s=149     0.000 s\n[mpcs-timing]       lig1:absorb+merkle     0.005 s\n[mpcs-timing]     lig1:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]         lig:lag_sum k=20     0.007 s\n[mpcs-timing]         lig:lag_sum k=15     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.044 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.001 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.008 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/1 81.01 ms ACCEPT\n",
+  "events": [
+    {
+      "name": "v_parse",
+      "line": 1,
+      "reported_seconds": null
+    },
+    {
+      "name": "v_verify_vs",
+      "line": 2,
+      "reported_seconds": "0.011"
+    },
+    {
+      "name": "v_twist_regs",
+      "line": 3,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_twist_ram",
+      "line": 4,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_tape",
+      "line": 5,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_scan",
+      "line": 6,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_state",
+      "line": 7,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_shift",
+      "line": 8,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_store",
+      "line": 9,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_shout",
+      "line": 10,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_assemble",
+      "line": 11,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_pcs_decode",
+      "line": 12,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_pcs",
+      "line": 32,
+      "reported_seconds": "0.044"
+    },
+    {
+      "name": "v_rom_open",
+      "line": 45,
+      "reported_seconds": "0.008"
+    },
+    {
+      "name": "v_ram0_open",
+      "line": 58,
+      "reported_seconds": "0.001"
+    }
+  ],
+  "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+  "vk_sha256": "42df604dc36ed1da7b7c2629176d7529f62fb74b1ae36a8b4ca61786a99687c8",
+  "public_sha256": "0c0c62ed416465718f742344b9716eeadc8d86ee8b6f01228991d906907aa2d7",
+  "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+}

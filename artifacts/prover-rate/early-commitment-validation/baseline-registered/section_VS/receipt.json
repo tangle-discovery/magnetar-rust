@@ -1,0 +1,31 @@
+{
+  "case": "section_VS",
+  "category": "message_mutation",
+  "rationale": "Other message rejection; not a statement-prefix test",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/section_VS/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/section_VS/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/section_VS/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 9699752,
+  "stdout": "",
+  "stderr": "[c3-timing]          v_parse     start \n[verify-warm] run 1/1 7.11 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+  "events": [
+    {
+      "name": "v_parse",
+      "line": 1,
+      "reported_seconds": null
+    }
+  ],
+  "proof_sha256": "21a2fbf29b43891a4922847b33c2046b5e7fde1cd11dbde663492f8eb8a36d9f",
+  "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+  "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+  "vs_section_sha256": null
+}

@@ -1,0 +1,25 @@
+{
+  "case": "trailing_section",
+  "category": "malformed",
+  "rationale": "",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/trailing_section/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/trailing_section/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/trailing_section/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 8892036,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 6.40 ms REJECT\nmagnetar-verify: REJECT \u2014 unexpected trailing section\n",
+  "events": [],
+  "proof_sha256": "4f175064419c7a47874f6d42bf80873eebb2d52dd05a49c7853f09025a9d025a",
+  "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+  "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+  "vs_section_sha256": null
+}

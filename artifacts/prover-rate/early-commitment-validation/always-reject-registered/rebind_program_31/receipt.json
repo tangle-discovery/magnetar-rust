@@ -1,0 +1,25 @@
+{
+  "case": "rebind_program_31",
+  "category": "same_shape_prefix",
+  "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery",
+  "argv": [
+    "/usr/bin/false",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_31/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_31/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_31/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 1154791,
+  "stdout": "",
+  "stderr": "",
+  "events": [],
+  "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+  "vk_sha256": "57d877e46558d3f23b8897d275d99e4890f8998bb8d01dbf784853da9e129ef7",
+  "public_sha256": "0315c851f708fa5238d90461acdad6856294426ee661bf8f80c664372313277a",
+  "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+}

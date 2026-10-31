@@ -1,0 +1,86 @@
+{
+  "case": "cm_g_00",
+  "category": "same_shape_prefix",
+  "rationale": "Only one cm_G byte changed; original VS and every section length retained",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_00/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_00/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_00/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 29593958,
+  "stdout": "",
+  "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.004 s\n[verify-warm] run 1/1 27.18 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n",
+  "events": [
+    {
+      "name": "v_parse",
+      "line": 1,
+      "reported_seconds": null
+    },
+    {
+      "name": "v_verify_vs",
+      "line": 2,
+      "reported_seconds": "0.008"
+    },
+    {
+      "name": "v_twist_regs",
+      "line": 3,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_twist_ram",
+      "line": 4,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_tape",
+      "line": 5,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_scan",
+      "line": 6,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_state",
+      "line": 7,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_shift",
+      "line": 8,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_store",
+      "line": 9,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_shout",
+      "line": 10,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_assemble",
+      "line": 11,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_pcs_decode",
+      "line": 12,
+      "reported_seconds": "0.000"
+    }
+  ],
+  "proof_sha256": "4512a5f174fc5bb2a2abe319634d93da2279df089d2f4d3aa89522069d00844a",
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+}

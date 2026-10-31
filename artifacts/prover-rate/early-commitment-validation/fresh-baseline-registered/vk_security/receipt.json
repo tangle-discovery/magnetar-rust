@@ -1,0 +1,25 @@
+{
+  "case": "vk_security",
+  "category": "semantic_guard",
+  "rationale": "",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_security/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_security/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_security/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 1968043,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 0.00 ms REJECT\nmagnetar-verify: REJECT \u2014 vk security_bits 121 != 120 (the achieved ledger level)\n",
+  "events": [],
+  "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+  "vk_sha256": "977ad0f4723d0f50a8c1c57c7bc0a3dfee6e7497137f660178f46c6e2d7f488d",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": null
+}

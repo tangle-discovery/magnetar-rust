@@ -1,0 +1,31 @@
+{
+  "case": "public_input_10",
+  "category": "same_shape_prefix",
+  "rationale": "",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/public_input_10/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/public_input_10/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-registered/public_input_10/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 22561633,
+  "stdout": "",
+  "stderr": "[c3-timing]          v_parse     start \n[verify-warm] run 1/1 18.73 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+  "events": [
+    {
+      "name": "v_parse",
+      "line": 1,
+      "reported_seconds": null
+    }
+  ],
+  "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+  "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+  "public_sha256": "1995ffffa0296fb24f4c8134a832c7ce4d92e4a8e19592a1243c087f375e52ad",
+  "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+}

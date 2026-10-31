@@ -1,0 +1,25 @@
+{
+  "case": "header_log_t_plus_one",
+  "category": "shape_change",
+  "rationale": "Required reject; altered section geometry is not first-challenge evidence",
+  "argv": [
+    "/usr/bin/false",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_log_t_plus_one/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_log_t_plus_one/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_log_t_plus_one/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 1168587,
+  "stdout": "",
+  "stderr": "",
+  "events": [],
+  "proof_sha256": "1db19e6bfa71514f9ae76b738c8533ec539d183535df08b4b4492aaf39c41e15",
+  "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+  "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+  "vs_section_sha256": null
+}

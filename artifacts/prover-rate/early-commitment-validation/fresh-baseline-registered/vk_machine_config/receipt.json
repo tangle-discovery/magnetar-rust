@@ -1,0 +1,25 @@
+{
+  "case": "vk_machine_config",
+  "category": "semantic_guard",
+  "rationale": "",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_machine_config/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_machine_config/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_machine_config/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 8592646,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 6.10 ms REJECT\nmagnetar-verify: REJECT \u2014 vk machine_config_hash does not match the constraint set for log_rows_rom\n",
+  "events": [],
+  "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+  "vk_sha256": "09de591649e85ab0b54342872afdcb014da2d2b50b428d01adda3affdbb7a1e4",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": null
+}

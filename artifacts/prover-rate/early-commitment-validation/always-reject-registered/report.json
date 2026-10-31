@@ -1,0 +1,1468 @@
+{
+  "registration": {
+    "mode": "candidate",
+    "source_ref": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+    "sweep": false,
+    "created_utc": "2026-10-31T16:04:13Z",
+    "argv": [
+      "artifacts/prover-rate/early-commitment-validation/probe.py",
+      "--mode",
+      "candidate",
+      "--source-ref",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+      "--verifier",
+      "/usr/bin/false",
+      "--out",
+      "artifacts/prover-rate/early-commitment-validation/always-reject-registered"
+    ],
+    "bundle": "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle",
+    "verifier": "/usr/bin/false",
+    "parsed": {
+      "version": 1,
+      "log_t": 20,
+      "retired": 732652,
+      "sections": [
+        {
+          "name": "VS",
+          "length_offset": 16,
+          "start": 20,
+          "size": 11788,
+          "sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+        },
+        {
+          "name": "regs",
+          "length_offset": 11808,
+          "start": 11812,
+          "size": 96560,
+          "sha256": "5c1cd10e560b179330b5dbf46a1020fd0e6950c3e971be09a61d7dd8636ea6c4"
+        },
+        {
+          "name": "ram",
+          "length_offset": 108372,
+          "start": 108376,
+          "size": 118204,
+          "sha256": "f9573db8c7c4afefe2c9f2b392f6f2b3c9fb9afd636089ffab2aa7bdf224d9f5"
+        },
+        {
+          "name": "tape",
+          "length_offset": 226580,
+          "start": 226584,
+          "size": 40300,
+          "sha256": "cd6d8c92ebe1ca576336f6f2a7c1bb02c1a651924a3e17470b1da35b5fa2c22d"
+        },
+        {
+          "name": "scan",
+          "length_offset": 266884,
+          "start": 266888,
+          "size": 43820,
+          "sha256": "9372e93dd785940dc5953095e3e0e7d5a6f82c320c6df9e1c3902552e2588f21"
+        },
+        {
+          "name": "state",
+          "length_offset": 310708,
+          "start": 310712,
+          "size": 2344,
+          "sha256": "1a59c825bcf6e1e236c58ac10a625ea0e5bc9d696ae0b4a6487094902528186e"
+        },
+        {
+          "name": "shift",
+          "length_offset": 313056,
+          "start": 313060,
+          "size": 7936,
+          "sha256": "ed9c3b44a23d06b7f79de239ada3f0128555225b810597b50cc26376388db5cc"
+        },
+        {
+          "name": "store",
+          "length_offset": 320996,
+          "start": 321000,
+          "size": 8524,
+          "sha256": "4e5b978666eb7d6c414f7f5f864b1e01c592c90d6e58085928b305d4b0406bec"
+        },
+        {
+          "name": "shout",
+          "length_offset": 329524,
+          "start": 329528,
+          "size": 17128,
+          "sha256": "77e7780baa2891f3c19f89d44e07e16de3b36b265d87bfa79c024837edaed7a6"
+        },
+        {
+          "name": "mosaic",
+          "length_offset": 346656,
+          "start": 346660,
+          "size": 566152,
+          "sha256": "71064fc8405b216dff94ab08f37d41ae267ce8cf8d2bfd34c7fa7da9b099cdc9"
+        }
+      ],
+      "cm_g": "9764bc3a365bcc28d372e69a3398186ce48c7d49e3d85d634a1e643310ddbace"
+    },
+    "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+    "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+    "public_file_sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+    "binary_sha256": "d22a87e4d3bac34db5025ba813f9275244336880b297a5ae0bcbc19206454ddf",
+    "script_sha256": "30b8e9926e1765474a35ba770e977c70ca0968a3f0c65b288dce69a1bd7e8e05",
+    "cases": [
+      {
+        "case": "honest",
+        "category": "honest",
+        "rationale": ""
+      },
+      {
+        "case": "cm_g_00",
+        "category": "same_shape_prefix",
+        "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+      },
+      {
+        "case": "cm_g_15",
+        "category": "same_shape_prefix",
+        "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+      },
+      {
+        "case": "cm_g_31",
+        "category": "same_shape_prefix",
+        "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+      },
+      {
+        "case": "rebind_program_00",
+        "category": "same_shape_prefix",
+        "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+      },
+      {
+        "case": "rebind_program_15",
+        "category": "same_shape_prefix",
+        "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+      },
+      {
+        "case": "rebind_program_31",
+        "category": "same_shape_prefix",
+        "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+      },
+      {
+        "case": "header_retired_-1",
+        "category": "same_shape_prefix",
+        "rationale": "Same bucket and VS codec shape"
+      },
+      {
+        "case": "header_retired_+1",
+        "category": "same_shape_prefix",
+        "rationale": "Same bucket and VS codec shape"
+      },
+      {
+        "case": "header_log_t_plus_one",
+        "category": "shape_change",
+        "rationale": "Required reject; altered section geometry is not first-challenge evidence"
+      },
+      {
+        "case": "public_input_00",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "public_input_31",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "public_output_00",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "public_output_07",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "output_append",
+        "category": "shape_change",
+        "rationale": "May alter output-derived log_l2"
+      },
+      {
+        "case": "public_program_only",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_program_only",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_rom_root_00",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_rom_root_15",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_rom_root_31",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_ram0_root_00",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_ram0_root_15",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_ram0_root_31",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_entry",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_log_words_plus_one",
+        "category": "shape_change",
+        "rationale": ""
+      },
+      {
+        "case": "vk_machine_config",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_security",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_flags",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_rom_cols",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "section_VS",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_regs",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_ram",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_tape",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_scan",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_state",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_shift",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_store",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_shout",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "bad_magic",
+        "category": "malformed",
+        "rationale": ""
+      },
+      {
+        "case": "bad_version",
+        "category": "malformed",
+        "rationale": ""
+      },
+      {
+        "case": "truncated",
+        "category": "malformed",
+        "rationale": ""
+      },
+      {
+        "case": "trailing_section",
+        "category": "malformed",
+        "rationale": ""
+      },
+      {
+        "case": "bad_vs_length",
+        "category": "malformed",
+        "rationale": ""
+      }
+    ],
+    "resolved_source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+    "production_diff_check": {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+        "--",
+        "crates",
+        "Cargo.toml",
+        "Cargo.lock",
+        "vendor",
+        ".cargo"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "rows": [
+    {
+      "case": "honest",
+      "category": "honest",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/honest/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/honest/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/honest/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1239556,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "cm_g_00",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_00/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1311501,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "b62884dcb280c4505cd00d3d6003044f219d10ad86de0ef905e565977c1aa45e",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "cm_g_15",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_15/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_15/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_15/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1249139,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "a8e1f99157f2a35ad53b604b4cb05440e5bd5b643f2ef8fa579ce4ccab2cb75f",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "cm_g_31",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_31/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/cm_g_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1157265,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "712d10bf304f167fe971b3390b7b1e497d7785d30b68dd0b656bd8ce8820d35c",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "rebind_program_00",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_00/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 4010176,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "5fe75f4daaed836a0e587541cd1a2a95b0e077b485d70d23d237c713435d5df8",
+      "public_sha256": "ed96654977888304b93364f0d3ecbac8d71b9b9db2e506aa15ef59634b4ab4cb",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "rebind_program_15",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_15/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_15/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_15/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 902433,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "11e49076d9989004470a845d2f57a40fb6d188368b35be5f609f852b15f44e37",
+      "public_sha256": "6626745c1122d4828314d51275ae72ec1d5cdd11190f351df0830964508c5664",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "rebind_program_31",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_31/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/rebind_program_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1154791,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "57d877e46558d3f23b8897d275d99e4890f8998bb8d01dbf784853da9e129ef7",
+      "public_sha256": "0315c851f708fa5238d90461acdad6856294426ee661bf8f80c664372313277a",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "header_retired_-1",
+      "category": "same_shape_prefix",
+      "rationale": "Same bucket and VS codec shape",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_retired_-1/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_retired_-1/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_retired_-1/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1340165,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "347a130037f38b78081925b0f5d1b74e6a4a17e8765e46cbaf65fa878231ede4",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "header_retired_+1",
+      "category": "same_shape_prefix",
+      "rationale": "Same bucket and VS codec shape",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_retired_+1/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_retired_+1/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_retired_+1/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1331566,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "912d7bac24c28b826ef348b122cb11c927371bcfd27d63cabda4260599e04c2d",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "header_log_t_plus_one",
+      "category": "shape_change",
+      "rationale": "Required reject; altered section geometry is not first-challenge evidence",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_log_t_plus_one/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_log_t_plus_one/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/header_log_t_plus_one/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1168587,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "1db19e6bfa71514f9ae76b738c8533ec539d183535df08b4b4492aaf39c41e15",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "public_input_00",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_input_00/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_input_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_input_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2170384,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "167c118a71a90d7372ecb89d7013c91af696c1bf0f74353880e73fda8bb5b492",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "public_input_31",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_input_31/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_input_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_input_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1081000,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "89dbd4018cd9e8658a434e48526334f10b4be0ac104c0426559a57b91565f1c7",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "public_output_00",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_output_00/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_output_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_output_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 3148795,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "c1d9ec3eb180cb3a5d697191ae9989b31969cb6a5285f9bf2e055ba2942910c3",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "public_output_07",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_output_07/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_output_07/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_output_07/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1615348,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "422645e344c98fc100ea067b6f96e75a60fc8dead370144205185b7cff98da8d",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "output_append",
+      "category": "shape_change",
+      "rationale": "May alter output-derived log_l2",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/output_append/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/output_append/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/output_append/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 4425526,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "234cdacff9abc39cf2cf44db69f07d0bd1ab3c40ab695cfa35c4c93f7bdba697",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "public_program_only",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_program_only/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_program_only/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/public_program_only/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1145136,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "ed96654977888304b93364f0d3ecbac8d71b9b9db2e506aa15ef59634b4ab4cb",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_program_only",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_program_only/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_program_only/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_program_only/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1049404,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "5fe75f4daaed836a0e587541cd1a2a95b0e077b485d70d23d237c713435d5df8",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_rom_root_00",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_00/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2038357,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "9b4f97deee5c10bdc38fc98b86c7bcd9c7b20ba6ecca4531bd5022b538a9a42d",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "vk_rom_root_15",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_15/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_15/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_15/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2332776,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "2eca94bdec9c40ae91a5572b4efa4af474da65631042369de46b35a2e7b867bc",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "vk_rom_root_31",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_31/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_root_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2440780,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "0a49188f72c2cd1606afad988169a1c2d1dec38738887486007f5faa8320f651",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "vk_ram0_root_00",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_00/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1154020,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "983c4e99d0ac0eaf17df683211c0be41af42e2c1068758332049c6399ab8ea0d",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "vk_ram0_root_15",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_15/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_15/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_15/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 966489,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "0252e3b736ce1532f7d2e180142a53d3071106451d114bbe6772cf28d590d115",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "vk_ram0_root_31",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_31/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_ram0_root_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1123481,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "12c8ad49b76811aea22d1d21fd2d45fb57054845a02a47b6ad8aedf5a7aae555",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "vk_entry",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_entry/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_entry/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_entry/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 3834665,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "6eecb754a9657ecb9cf85487f3ed7a6bb7bc84f1b2d7bd6439fc3fa5896a6d84",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+    },
+    {
+      "case": "vk_log_words_plus_one",
+      "category": "shape_change",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_log_words_plus_one/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_log_words_plus_one/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_log_words_plus_one/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2101716,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "966a6f6b702141be9eb8f4a07e454c6b377da687bbdda7f6408b9d0ea835e528",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_machine_config",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_machine_config/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_machine_config/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_machine_config/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 977545,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "645a1ce8b559bc4c739c9208d88caf531e05c9b59a033e658c5e7b824b0d622d",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_security",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_security/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_security/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_security/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2002902,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "eaf0b0bba26727e149cc2ed2aa3954eed3b82db182e3685ed1220020f0052e47",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_flags",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_flags/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_flags/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_flags/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2945337,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "a37780f0c7f5d1af07f4656ffa8637083ee45507331f555b7245fab157e76c31",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_rom_cols",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_cols/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_cols/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/vk_rom_cols/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 3471042,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "vk_sha256": "9127f3dedfdb449014629856d032607719b7761f9d63b144b06c537e2b65c324",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_VS",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_VS/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_VS/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_VS/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2371325,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "21a2fbf29b43891a4922847b33c2046b5e7fde1cd11dbde663492f8eb8a36d9f",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_regs",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_regs/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_regs/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_regs/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 3674211,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "c17bc31adc6b95cc027daf803fe9a3bb9d5a215867022d8d729a989328b2b0bd",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_ram",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_ram/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_ram/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_ram/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2180942,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "ca92e8d23e0fa3895c54c88e718baf382b29f90da375850d714833868da9d0f9",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_tape",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_tape/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_tape/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_tape/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1124775,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "9cf895e258f6fd7d0dc23049221876c7240f355186a35c12f6e26faf7dd62d76",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_scan",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_scan/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_scan/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_scan/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 926986,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "b08432dee1c9d3c49f53c0c95c9e75532aacbbcb48c64615e40613b716940645",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_state",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_state/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_state/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_state/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 792854,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "b20e56167b7465109da1b82a3286fbff7aac819ff32b049a51823b243a519e81",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_shift",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_shift/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_shift/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_shift/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 773100,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "c612031b4131ca823c8f6a9f444971c0441b8a5dcde9252d668a7e683e5b9d2f",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_store",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_store/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_store/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_store/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1038098,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "5ce6f010ffeafa30f04880a64f7f0e02421b874311a7de889e457a188c707e56",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_shout",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_shout/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_shout/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_shout/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 2726993,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "20556dec02a3991dca4985f2d8775d1a225f379cab2498bce44c41f2ab00d8dc",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "bad_magic",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_magic/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_magic/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_magic/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1111508,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "a22001e4313b740a0601444a3cf89bb704323984569c882dc64af376851c27e7",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "bad_version",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_version/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_version/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1121560,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "5df963d4a943223b94522e75520c8a656a3dab8d78588773b7ca54a8ac8e093e",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "truncated",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/truncated/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/truncated/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/truncated/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1095351,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "96aa51d586bb3fc4f4b6c725f804ec176541b9398244b55af1a3dce6557f08be",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "trailing_section",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/trailing_section/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/trailing_section/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/trailing_section/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1186228,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "4f175064419c7a47874f6d42bf80873eebb2d52dd05a49c7853f09025a9d025a",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "bad_vs_length",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/usr/bin/false",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_vs_length/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_vs_length/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_vs_length/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 993979,
+      "stdout": "",
+      "stderr": "",
+      "events": [],
+      "proof_sha256": "f1efe5d17bb495a1051802a91b962a2ae5d5fe3855f566868b3e3c534d141dcf",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+      "vs_section_sha256": null
+    }
+  ],
+  "verdict": {
+    "observed_phase_pass": false,
+    "faults": [
+      "honest: acceptance and full stage evidence required",
+      "cm_g_00: no parsed C3 evidence",
+      "cm_g_15: no parsed C3 evidence",
+      "cm_g_31: no parsed C3 evidence",
+      "rebind_program_00: no parsed C3 evidence",
+      "rebind_program_15: no parsed C3 evidence",
+      "rebind_program_31: no parsed C3 evidence",
+      "header_retired_-1: no parsed C3 evidence",
+      "header_retired_+1: no parsed C3 evidence",
+      "public_input_00: no parsed C3 evidence",
+      "public_input_31: no parsed C3 evidence",
+      "public_output_00: no parsed C3 evidence",
+      "public_output_07: no parsed C3 evidence",
+      "vk_rom_root_00: no parsed C3 evidence",
+      "vk_rom_root_15: no parsed C3 evidence",
+      "vk_rom_root_31: no parsed C3 evidence",
+      "vk_ram0_root_00: no parsed C3 evidence",
+      "vk_ram0_root_15: no parsed C3 evidence",
+      "vk_ram0_root_31: no parsed C3 evidence",
+      "vk_entry: no parsed C3 evidence",
+      "calibration: ruler must accept the native honest receipt before degradation"
+    ],
+    "scope": "Native finite phase evidence; source audit and root hidden gate still required"
+  },
+  "calibration": {
+    "status": "FAILED",
+    "error": "ruler must accept the native honest receipt before degradation"
+  },
+  "baseline_deficiency_calibrated": false,
+  "source": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+    ],
+    "exit": 0,
+    "stdout": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5\n",
+    "stderr": ""
+  },
+  "actual_checkout": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "12103e364cafd5ec9488ee17e7c6f8391cd7ef3a\n",
+    "stderr": ""
+  }
+}
