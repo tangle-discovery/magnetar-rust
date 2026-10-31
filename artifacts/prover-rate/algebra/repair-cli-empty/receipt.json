@@ -1,0 +1,507 @@
+{
+  "commit": "b3da2d0c1f36ebe8aef4ea3475b3a475e0232854",
+  "branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-5fd2e91eeaea",
+  "guest": "/home/agent/workspace/repo/guests/wide/w-halt-3.elf",
+  "guest_sha256": "6c4d61fd12fc3eb9a99530c9931b23f02f411e8923307c2d404867100624c0bc",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "proof_sha256": "c4a4989d25a4e8fdd17a03ba7bb8226b51aad57c27e7870a4091e319851bedc7",
+  "proof_bytes": 279052,
+  "vk_sha256": "0cbb062b64f41409444df90338a47ab3b58acca72906e3de0b3cc0d1715cb598",
+  "vk_bytes": 155,
+  "cm_g": "0a46c1ea7208fe41f09cb401147470fbe68113560ffc27530c7c38ac11900588",
+  "log_t": 3,
+  "retired": 3,
+  "output_bytes": 0,
+  "log_l2": 0,
+  "binaries": {
+    "preprocess": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "sha256": "0b92f3983a3ae3d3856b527ca7f097f93e92a9ae41444872e5569707b2b56042"
+    },
+    "prove": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "sha256": "8d2d0d72013cfabe30d3eef918610bcf57d48055109e5978983ae87a43069ddc"
+    },
+    "verify": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "sha256": "f3ed337486893458f718166f36ec1de22c033ed4888e0a4e32754c3844b66bf3"
+    }
+  },
+  "public": {
+    "program": "6c4d61fd12fc3eb9a99530c9931b23f02f411e8923307c2d404867100624c0bc",
+    "input": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "output": ""
+  },
+  "environment": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1"
+  },
+  "cases": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/wide/w-halt-3.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.03229516698047519,
+      "cpu_s": 0.013567,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/wide/w-halt-3.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.7708500220032874,
+      "cpu_s": 0.484533,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/honest/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/honest/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/honest/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.11476452799979597,
+      "cpu_s": 0.05996800000000002,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "coordinated-key-public-identity-rebound",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/coordinated-key-public-identity-rebound/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/coordinated-key-public-identity-rebound/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/coordinated-key-public-identity-rebound/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.01937742199515924,
+      "cpu_s": 0.018296000000000007,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-rom-root/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-rom-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-rom-root/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03263592699659057,
+      "cpu_s": 0.017957,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-ram0-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-ram0-root/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-ram0-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-ram0-root/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.034247539995703846,
+      "cpu_s": 0.01840199999999992,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-entry",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-entry/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-entry/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-entry/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03216617600992322,
+      "cpu_s": 0.01867599999999997,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-config",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-config/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-config/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/vk-config/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.012834066990762949,
+      "cpu_s": 0.007458000000000048,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "input-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/input-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/input-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/input-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03405690201907419,
+      "cpu_s": 0.018462000000000034,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "input-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/input-byte-31/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/input-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/input-byte-31/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03545094400760718,
+      "cpu_s": 0.018594,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.035255305003374815,
+      "cpu_s": 0.018993000000000038,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-append",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-append/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-append/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-append/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03218265998293646,
+      "cpu_s": 0.018581999999999904,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-empty",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-empty/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-empty/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/output-empty/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03258123301202431,
+      "cpu_s": 0.01870899999999992,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-version/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-version/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.006522016978124157,
+      "cpu_s": 0.0014690000000000258,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-logT",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-logT/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-logT/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-logT/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03218977199867368,
+      "cpu_s": 0.018868000000000107,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-retired",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-retired/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-retired/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/header-retired/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.021306338981958106,
+      "cpu_s": 0.018799999999999956,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "cmG-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/cmG-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/cmG-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/cmG-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.032720110000809655,
+      "cpu_s": 0.018586000000000047,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "cmG-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/cmG-byte-31/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/cmG-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/cmG-byte-31/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03607006897800602,
+      "cpu_s": 0.01919000000000004,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-input-low",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-input-low/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-input-low/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-input-low/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03805847998592071,
+      "cpu_s": 0.024829000000000018,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-input-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-input-high/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-input-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-input-high/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03554585698293522,
+      "cpu_s": 0.025126999999999955,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-output-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-output-high/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-output-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/state-continuity-output-high/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06629404399427585,
+      "cpu_s": 0.02578800000000009,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "combined-state-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/combined-state-version/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/combined-state-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/combined-state-version/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06508055000449531,
+      "cpu_s": 0.024529999999999996,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "VS-round-message",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/VS-round-message/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/VS-round-message/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty/VS-round-message/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli-empty",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.0331073270062916,
+      "cpu_s": 0.018509000000000136,
+      "peak_rss_kib": null
+    }
+  ],
+  "unknowns": [
+    "full hidden gate",
+    "F256 integration",
+    "virtual discharge/continuity/onehot/QROM closure",
+    "paper-scale rate/peakRSS"
+  ],
+  "scope": "CLI statement-integrity mutations, not a full honest-KeyGen forgery test"
+}

@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 9.92 ms REJECT
+magnetar-verify: REJECT — vk machine_config_hash does not match the constraint set for log_rows_rom
