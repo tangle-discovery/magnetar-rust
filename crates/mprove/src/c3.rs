@@ -350,6 +350,96 @@ fn assemble_claims(
     }
 }
 
+/// State continuity produces cycle-first points; build_g_direct commits each
+/// state segment with column bits first. Rotate only these two new claims.
+fn continuity_claims_to_pcs(
+    claims: Vec<crate::state_continuity::ComponentClaim>,
+    log_t: u32,
+    width: u32,
+) -> Result<Vec<(u32, Vec<F256>, F256)>, String> {
+    let columns = width.next_power_of_two().trailing_zeros() as usize;
+    let rows = log_t as usize;
+    let expected = [
+        marith::layout::SegId::StateIn.code(),
+        marith::layout::SegId::StateOut.code(),
+    ];
+    if claims.len() != expected.len() {
+        return Err("state continuity must bind both committed segments".into());
+    }
+    claims
+        .into_iter()
+        .zip(expected)
+        .map(|((code, point, value), want)| {
+            if code != want || point.len() != rows + columns {
+                return Err("state continuity component geometry".into());
+            }
+            let rotated = point[rows..]
+                .iter()
+                .chain(&point[..rows])
+                .copied()
+                .collect();
+            Ok((code, rotated, value))
+        })
+        .collect()
+}
+
+fn committed_state_words(
+    witness: &mspartan::WitnessBits,
+    layout: &marith::layout::Layout,
+    segment: marith::layout::SegId,
+    width: u32,
+) -> Result<Vec<u128>, String> {
+    if width == 0 || width > 128 || layout.alloc_width(segment) != width.next_power_of_two() {
+        return Err("state segment width differs from continuity geometry".into());
+    }
+    let base = layout.col_base(segment) as usize;
+    Ok((0..witness.rows())
+        .map(|row| {
+            (0..width as usize).fold(0u128, |word, bit| {
+                word | ((witness.bit_padded(row, base + bit) as u128) << bit)
+            })
+        })
+        .collect())
+}
+
+/// One canonical state section, retaining the final-XOR reduction and adding
+/// the adjacent-cycle proof. The internal format is version 1, length framed.
+fn state_section_to_bytes(
+    state: &StateStageProof,
+    continuity: &crate::state_continuity::StateContinuityProof,
+) -> Vec<u8> {
+    let mut out = Vec::new();
+    put_u32(&mut out, 1);
+    crate::wire::put_bytes(&mut out, &state_stage_to_bytes(state));
+    crate::wire::put_bytes(&mut out, &continuity.to_bytes());
+    out
+}
+
+fn state_section_from_bytes(
+    bytes: &[u8],
+    log_t: u32,
+) -> Result<
+    (
+        StateStageProof,
+        crate::state_continuity::StateContinuityProof,
+    ),
+    String,
+> {
+    let mut sr = SectionReader::new(bytes);
+    if sr.u32().map_err(|e| e.to_string())? != 1 {
+        return Err("unsupported combined state section version".into());
+    }
+    let state = state_stage_from_bytes(sr.byte_blob().map_err(|e| e.to_string())?)?;
+    let continuity = crate::state_continuity::StateContinuityProof::from_bytes(
+        sr.byte_blob().map_err(|e| e.to_string())?,
+        log_t,
+    )?;
+    if !sr.done() {
+        return Err("trailing combined state section bytes".into());
+    }
+    Ok((state, continuity))
+}
+
 /// Profiling marks (this run's speed program): MAGNETAR_TIMING=1 prints
 /// per-stage wall time of prove_c3 to stderr. Zero cost when unset
 /// (one env read per mark; marks are few).
@@ -849,6 +939,31 @@ pub fn prove_c3_with_records(
         .map(|j| (0..33).map(|k| wb(j, inc_base + a_rom + k)).collect())
         .collect();
     let state = state_stage_prove(&mut ts, &state_bits, retired as u32);
+    let state_width = sys.a_rom + 33;
+    let input_words = committed_state_words(
+        &sys.w_rows,
+        &layout,
+        marith::layout::SegId::StateIn,
+        state_width,
+    )?;
+    let output_words = committed_state_words(
+        &sys.w_rows,
+        &layout,
+        marith::layout::SegId::StateOut,
+        state_width,
+    )?;
+    // Trusted preprocessing key, never the records-injection entry_pc hook.
+    let (continuity, continuity_claims) = crate::state_continuity::prove(
+        &mut ts,
+        state_width,
+        vk.entry_micro_pc as u128,
+        &input_words,
+        &output_words,
+    )
+    .map_err(|e| format!("state continuity: {e}"))?;
+    drop(input_words);
+    drop(output_words);
+    let continuity_claims = continuity_claims_to_pcs(continuity_claims, sys.log_t, state_width)?;
     tmark("state");
     rmark("state");
     // ---- STAGE 6: RouterShift ----
@@ -968,6 +1083,7 @@ pub fn prove_c3_with_records(
     tmark("assemble");
     rmark("assemble");
     let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(continuity_claims);
     stage_claims.extend(
         scan.claims
             .iter()
@@ -1042,7 +1158,7 @@ pub fn prove_c3_with_records(
         ram_section: memwire::twist_stage_to_bytes(&ram.proof),
         tape_section: tape_stage_to_bytes(&tape_proof),
         scan_section: memwire::twist_stage_to_bytes(&scan.proof),
-        state_section: state_stage_to_bytes(&state.proof),
+        state_section: state_section_to_bytes(&state.proof, &continuity),
         shift_section: shift_stage_to_bytes(&shift.proof),
         store_section: store_stage_to_bytes(&store.proof),
         shout_section: shout_stage_to_bytes(&shout_proof),
@@ -1277,9 +1393,19 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     tmark("v_scan");
 
     // TwistState.
-    let state_proof = state_stage_from_bytes(&p.state_section)?;
+    let (state_proof, continuity) = state_section_from_bytes(&p.state_section, log_t)?;
     let (state_rho, state_cols) = state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
         .map_err(|e| format!("TwistState: {e}"))?;
+    let state_width = a_rom + 33;
+    let continuity_claims = crate::state_continuity::verify(
+        &mut ts,
+        log_t,
+        state_width,
+        vk.entry_micro_pc as u128,
+        &continuity,
+    )
+    .map_err(|e| format!("state continuity: {e}"))?;
+    let continuity_claims = continuity_claims_to_pcs(continuity_claims, log_t, state_width)?;
     tmark("v_state");
     // RouterShift.
     let shift_proof = shift_stage_from_bytes(&p.shift_section)?;
@@ -1360,6 +1486,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &st.lb,
     );
     let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(continuity_claims);
     stage_claims.extend(
         scan_claims
             .iter()
@@ -1474,6 +1601,147 @@ mod tests {
     fn vk_of(prog: &mvm::elf::Program) -> Vk {
         let pp = crate::preprocess::preprocess(prog).unwrap();
         pp.vk
+    }
+
+    #[test]
+    fn continuity_claims_match_committed_g_and_reject_broken_edges() {
+        let a_rom = 6;
+        let log_t = 3;
+        let width = a_rom + 33;
+        let initial = 17u128;
+        let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+        let output_words: Vec<u128> = (0..8)
+            .map(|i| ((i * 7 + 3) as u128) | ((i as u128) << 20) | (1u128 << 38))
+            .collect();
+        let mut input_words = vec![initial];
+        input_words.extend_from_slice(&output_words[..7]);
+        let witness_of = |ins: &[u128], outs: &[u128]| {
+            let mut rows = vec![vec![0u8; layout.total_cols as usize]; 8];
+            for (segment, words) in [
+                (marith::layout::SegId::StateIn, ins),
+                (marith::layout::SegId::StateOut, outs),
+            ] {
+                let base = layout.col_base(segment) as usize;
+                for (row, &word) in words.iter().enumerate() {
+                    for bit in 0..width as usize {
+                        rows[row][base + bit] = ((word >> bit) & 1) as u8;
+                    }
+                }
+            }
+            mspartan::WitnessBits::from_bits(&rows, layout.total_cols as usize)
+        };
+        let witness = witness_of(&input_words, &output_words);
+        assert_eq!(
+            committed_state_words(&witness, &layout, marith::layout::SegId::StateIn, width)
+                .unwrap(),
+            input_words
+        );
+        assert_eq!(
+            committed_state_words(&witness, &layout, marith::layout::SegId::StateOut, width)
+                .unwrap(),
+            output_words
+        );
+        let (ml, codes, _) = crate::pcs::mosaic_layout_for(a_rom, log_t, &[]).unwrap();
+        let (g, _) = crate::pcs::build_g_direct(&witness, a_rom, log_t, vec![], &ml).unwrap();
+        // Independent Boolean-cube MLE over the actual packed G bitmap.
+        // This uses neither the module's cycle-first authenticator nor a
+        // standalone state table that might accidentally share its ordering.
+        let evaluate_g_component = |code: u32, point: &[F256]| {
+            let ci = codes.iter().position(|&c| c == code).unwrap();
+            assert_eq!(ml.log_len(ci), point.len());
+            let base = ml.block_start(ci);
+            let mut sum = F256::ZERO;
+            for i in 0..1usize << point.len() {
+                if ((g[(base + i) >> 7].0 >> ((base + i) & 127)) & 1) != 0 {
+                    let eq = point.iter().enumerate().fold(F256::ONE, |acc, (bit, &r)| {
+                        acc.mul(if (i >> bit) & 1 == 1 {
+                            r
+                        } else {
+                            F256::ONE.add(r)
+                        })
+                    });
+                    sum = sum.add(eq);
+                }
+            }
+            sum
+        };
+        let prepared = prepare_pcs(&witness, a_rom, log_t, vec![]).unwrap();
+        let cm = prepared.cm_g;
+        let start = || {
+            let mut ts = Transcript::new("C3-state-PCS-seam-test");
+            ts.absorb_bytes(dom::PCS, &cm);
+            ts
+        };
+        let mut tp = start();
+        let (proof, raw) =
+            crate::state_continuity::prove(&mut tp, width, initial, &input_words, &output_words)
+                .unwrap();
+        let mapped = continuity_claims_to_pcs(raw.clone(), log_t, width).unwrap();
+        assert!(mapped
+            .iter()
+            .any(|(_, p, v)| v.hi != mfield::K::ZERO || p.iter().any(|r| r.hi != mfield::K::ZERO)));
+        for (code, point, value) in &mapped {
+            assert_eq!(evaluate_g_component(*code, point), *value);
+        }
+        assert!(
+            raw.iter()
+                .any(|(code, point, value)| evaluate_g_component(*code, point) != *value),
+            "unrotated cycle-first points must fail the G oracle control"
+        );
+        let opening = open_prepared_pcs(prepared, &[], &mapped, &mut tp).unwrap();
+        let mut tv = start();
+        let vc = crate::state_continuity::verify(&mut tv, log_t, width, initial, &proof).unwrap();
+        let vc = continuity_claims_to_pcs(vc, log_t, width).unwrap();
+        verify_pcs_after_commit(a_rom, log_t, &[], &[], &vc, &opening, &mut tv).unwrap();
+        let mut wrong_order = start();
+        let unrotated =
+            crate::state_continuity::verify(&mut wrong_order, log_t, width, initial, &proof)
+                .unwrap();
+        assert!(verify_pcs_after_commit(
+            a_rom,
+            log_t,
+            &[],
+            &[],
+            &unrotated,
+            &opening,
+            &mut wrong_order
+        )
+        .is_err());
+        // Flip the same internal input/output bit, preserving every row's
+        // XOR increment and the final XOR telescope. Both adjacent edges
+        // break; the new argument must refuse this committed witness.
+        let mut broken_in = input_words.clone();
+        let mut broken_out = output_words.clone();
+        broken_in[4] ^= 1;
+        broken_out[4] ^= 1;
+        for row in 0..8 {
+            assert_eq!(
+                input_words[row] ^ output_words[row],
+                broken_in[row] ^ broken_out[row]
+            );
+        }
+        let broken = witness_of(&broken_in, &broken_out);
+        let bad_prepared = prepare_pcs(&broken, a_rom, log_t, vec![]).unwrap();
+        let mut bad_ts = Transcript::new("C3-state-PCS-seam-test");
+        bad_ts.absorb_bytes(dom::PCS, &bad_prepared.cm_g);
+        assert!(crate::state_continuity::prove(
+            &mut bad_ts,
+            width,
+            initial,
+            &broken_in,
+            &broken_out
+        )
+        .is_err());
+        // Combined state framing is exact and rejects trailing/length data.
+        let mut old_bits = vec![vec![0u8; 33]; 8];
+        old_bits[0][0] = 1;
+        let old = state_stage_prove(&mut Transcript::new("state-codec-test"), &old_bits, 0);
+        let encoded = state_section_to_bytes(&old.proof, &proof);
+        state_section_from_bytes(&encoded, log_t).unwrap();
+        let mut trailing = encoded.clone();
+        trailing.push(0);
+        assert!(state_section_from_bytes(&trailing, log_t).is_err());
+        assert!(state_section_from_bytes(&encoded[..encoded.len() - 1], log_t).is_err());
     }
 
     #[test]
@@ -1810,6 +2078,7 @@ mod tests {
             ("skip-to-halt", exp.halt_micro_pc()),
         ];
         let mut proved_and_rejected = 0usize;
+        let mut refused_at_prove = 0usize;
         for &(name, decoy) in &decoys {
             let Ok((records, out)) =
                 crate::protocol3::run_guest_from_pc(&prog, &exp, input, 1 << 13, decoy)
@@ -1821,9 +2090,10 @@ mod tests {
             // (the strongest forger — claims match the forged table). The
             // verifier's vk-derived values differ => mosaic batch rejects.
             match prove_or_none(records, out.clone(), decoy) {
-                None => eprintln!(
-                    "forged_entry[{name}] @{decoy:#x}: no proof produced (prover self-check) — rejected"
-                ),
+                None => {
+                    refused_at_prove += 1;
+                    eprintln!("forged_entry[{name}] @{decoy:#x}: no proof produced — rejected");
+                }
                 Some(forged) => {
                     let fb = c3_to_bytes(&forged);
                     let v = verify_c3(&vk, &input, &forged.output, &fb);
@@ -1840,8 +2110,8 @@ mod tests {
             }
         }
         assert!(
-            proved_and_rejected >= 2,
-            "expected at least mid-entry and wrong-entry to forge proofs and be rejected"
+            proved_and_rejected + refused_at_prove >= 2,
+            "expected at least two executable decoys to be refused or rejected"
         );
         // The referee's exact configuration: claims derived from the HONEST
         // entry over decoy-start records (their prover knew no entry

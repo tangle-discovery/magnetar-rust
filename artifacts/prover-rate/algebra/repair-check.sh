@@ -7,6 +7,8 @@ cargo build --release --offline --locked
 cargo test --release --offline --locked -p mprove c3::tests::early_prefix_binds_key_header_input_output_and_commitment -- --exact
 cargo test --release --offline --locked -p mprove c3::tests::deterministic_twist_aux_matches_boolean_trace_tables -- --exact
 cargo test --release --offline --locked -p mprove c3::tests::c3_roundtrip_wire_and_tamper -- --exact
+cargo test --release --offline --locked -p mprove c3::tests::continuity_claims_match_committed_g_and_reject_broken_edges -- --exact
+cargo test --release --offline --locked -p mprove c3::tests::forged_entry_rejected -- --exact
 cargo test --release --offline --locked -p mprove c3::tests::c3_second_guest_roundtrip -- --exact
 cargo test --release --offline --locked -p mprove pcs::tests -- --test-threads=1
 bash scripts/selfcheck.sh
