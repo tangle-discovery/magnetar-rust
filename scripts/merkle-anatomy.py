@@ -70,7 +70,10 @@ def lig_census(b, n):
         levels.append({'queries': s, 'cols': c, 'depth': d, 'row_bytes': s*c*16,
                        'duplicate_rows': len(rows)-len(set(rows)),
                        'repeated_field_occurrences': len(values)-len(set(values)),
-                       'zero_field_occurrences': values.count(bytes(16))})
+                       'zero_field_occurrences': values.count(bytes(16)),
+                       'exact_duplicate_row_bytes': (len(rows)-len(set(rows)))*c*16,
+                       'exact_repeated_field_bytes': (len(values)-len(set(values)))*16,
+                       'counterfactual_field_dictionary_delta': len(values)*16-(2+len(set(values))*16+len(values)*2)})
     all_paths = []
     for lev, (s, c, d) in zip(levels, cs):
         paths = [[b[p+(q*d+j)*32:p+(q*d+j+1)*32] for j in range(d)] for q in range(s)]
@@ -170,6 +173,20 @@ def analyze(b):
             'gain_claim': 'NONE: modeled lossless representation only; not integrated or authenticated'}
 
 
+def calibrate_proof(b):
+    analyze(b)
+    badlen = bytearray(b)
+    badlen[16:20] = bytes([255])*4
+    for bad in [b[:-1], b+b'X', b'FAIL'+b[4:], bytes(badlen)]:
+        try:
+            analyze(bad)
+        except (ValueError, AssertionError):
+            pass
+        else:
+            raise AssertionError('degraded proof framing accepted')
+    return 4
+
+
 def calibrate():
     ds = dims(6)
     cs = counts(ds)
@@ -202,6 +219,7 @@ if __name__ == '__main__':
                 # JSON arrays versus Python tuples are compared structurally.
                 assert [list(d) for d in dims(int(n))] == reference
         result = analyze(b)
+        result['malformed_framing_calibration_rejections'] = calibrate_proof(b)
         result['binding'] = packet['binding']
         print(json.dumps(result, indent=2, sort_keys=True))
         print('ANATOMY_ACCOUNTING_EXACT')
