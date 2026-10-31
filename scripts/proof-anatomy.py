@@ -119,6 +119,18 @@ def tape(r):
     r.done()
 
 
+def virtual_spartan(r):
+    for rel in range(2):
+        for i in range(r.count(f'outer{rel}.rounds')):
+            r.fields(r.count(f'outer{rel}.r{i}.arity', 32), f'outer{rel}.r{i}.coefficients')
+    r.fields(6, 'terminal_values')
+    for i in range(r.count('inner.rounds')):
+        r.fields(r.count(f'inner.r{i}.arity', 32), f'inner.r{i}.coefficients')
+    r.fields(1, 'witness_value')
+    r.fields(r.count('segment_count', 32), 'segment_values')
+    r.done()
+
+
 def opening(r, nvars, commitment):
     if commitment:
         r.take(32, 'cm_g', 'hash')
@@ -142,12 +154,33 @@ def analyze(data, geometry):
     sections = []
     for name in NAMES:
         n = r.u32(name+'.length')
+        if n == 0:
+            raise ValueError(f'empty required C3 section: {name}')
         sub = r.sub(n, name)
         sections.append(dict(name=name, offset=sub.base, bytes=n))
-        if name in ('twist_regs', 'twist_ram', 'tape_scan'):
+        if name == 'virtual_spartan':
+            virtual_spartan(sub)
+        elif name in ('twist_regs', 'twist_ram', 'tape_scan'):
             twist(sub)
         elif name == 'twist_tape':
             tape(sub)
+        elif name == 'twist_state':
+            sub.fields(2*sub.count('rounds', 64), 'round_messages', True)
+            sub.fields(sub.count('bits_count', 32), 'bits', True)
+            sub.done()
+        elif name == 'router_shift':
+            sub.fields(1, 'y_claim', True)
+            bound_sc(sub, 'sc')
+            sub.fields(33, 'rs1v_hlo_hhi', True)
+            sub.done()
+        elif name == 'router_store':
+            bound_sc(sub, 'sc')
+            sub.fields(5, 'low_bits', True)
+            sub.done()
+        elif name == 'shout':
+            for i in range(sub.count('sc_count')):
+                sc(sub.sub(sub.u32(f'sc{i}.length'), f'sc{i}'))
+            sub.done()
         elif name == 'mosaic':
             opening(sub, geometry['mosaic_vars'], True)
             rom = sub.sub(sub.u32('rom_length'), 'rom')
@@ -186,11 +219,14 @@ def calibration(data, geometry):
     analyze(data, geometry)
     cuts = {0, 1, 4, 8, 15, 16, len(data)-1, len(data)//2}
     p = 16
+    empty_sections = []
     for _ in NAMES:
         n = struct.unpack_from('<I', data, p)[0]
         cuts.update((p, p+1, p+3, p+4, p+4+n-1))
+        empty_sections.append(data[:p]+bytes(4)+data[p+4+n:])
         p += 4+n
     bad = [data[:k] for k in sorted(cuts) if 0 <= k < len(data)]
+    bad.extend(empty_sections)
     bad.extend((data+b'\0', data+bytes(4), data[:16]+b'\xff'*4+data[20:]))
     for i in (0, 4):
         b = bytearray(data)
