@@ -39,6 +39,7 @@ with tarfile.open(archive,'r:xz') as tf:
 blocks=[]
 page_inventory=[]
 def block(path, text, language='text'):
+    path=path.replace('+','plus')
     # One outer fenced block, even for Markdown containing inner fences.
     matches=[len(m[0]) for m in re.finditer(r'`+',text)]
     fence='`'*max(3,max(matches,default=0)+1)
@@ -52,7 +53,7 @@ def block(path, text, language='text'):
 for p in paths:
     # Full original mounts are in the archive and their source-bound prior
     # published archive. Avoid duplicating their external-source pages here.
-    if '/mounted/' in str(p) or p.name=='quick-calibration.json':
+    if '/mounted/' in str(p) or p.name in ('quick-calibration.json','.gitignore'):
         continue
     data=p.read_bytes()
     if b'\0' in data:
@@ -72,7 +73,7 @@ for p in paths:
             parts.append(dict(path=part_path,characters=len(chunk),sha256=hashlib.sha256(chunk.encode()).hexdigest()))
         block(PAGE+rel+'.md',json.dumps(dict(kind='evidence-file-index',original_file=str(p),
                 original_sha256=hashlib.sha256(data).hexdigest(),original_bytes=len(data),
-                reconstruction='Concatenate the single fenced contents of parts in order; retain exact characters.',parts=parts),indent=2),'json')
+                reconstruction='For each part take the first characters characters from its single fenced block, then concatenate in order and verify the original hash. A framing newline may follow those characters.',parts=parts),indent=2),'json')
     else:
         block(PAGE+rel+'.md',text,language)
 encoded=base64.b64encode(archive.read_bytes()).decode()
