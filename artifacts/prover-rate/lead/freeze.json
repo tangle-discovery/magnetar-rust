@@ -1,0 +1,271 @@
+{
+  "kind": "evidence",
+  "time_utc": "2026-10-31T14:42:28.775271+00:00",
+  "source": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+    ],
+    "exit": 0,
+    "stdout": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5\n",
+    "stderr": ""
+  },
+  "tree": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5^{tree}"
+    ],
+    "exit": 0,
+    "stdout": "c643731484cfd562d1985c8df2eeef7fa142bb39\n",
+    "stderr": ""
+  },
+  "working_tree": {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "?? artifacts/\n",
+    "stderr": ""
+  },
+  "ancestor": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "b07ba242a873998b2c9e3c2599c28bcc703fa532",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "source_profile": {
+    "argv": [
+      "git",
+      "show",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5:Cargo.toml"
+    ],
+    "exit": 0,
+    "stdout": "[workspace]\nresolver = \"2\"\nmembers = [\"crates/mfield\", \"crates/mhash\", \"crates/mpoly\", \"crates/msumcheck\", \"crates/mpcs\", \"crates/mspartan\", \"crates/mmem\", \"crates/mvm\", \"crates/marith\", \"crates/mprove\", \"guests/tools/normalize\"]\n\n[workspace.dependencies]\n# vendored (vendor/rayon 1.12.0 + rayon-core 1.13.0 + crossbeam-deque/-epoch/-utils,\n# either, libc); adopted rc103 for the proving-rate program: work-stealing\n# row-block parallelism inside the (previously serial) sparse sum-check\n# provers \u2014 see docs/library-choices.md. MIT OR Apache-2.0.\nrayon = \"1.12.0\"\n\n[workspace.package]\nversion = \"0.1.0\"\nedition = \"2021\"\nlicense = \"MIT OR Apache-2.0\"\n\n[profile.release]\nopt-level = 3\nlto = \"thin\"\ncodegen-units = 4\npanic = \"abort\"\n",
+    "stderr": ""
+  },
+  "hardware": {
+    "hostname": "46bbe7b4fca2",
+    "platform": "Linux-6.8.0-101-generic-x86_64-with-glibc2.41",
+    "lscpu": {
+      "argv": [
+        "lscpu",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\n   \"lscpu\": [\n      {\n         \"field\": \"Architecture:\",\n         \"data\": \"x86_64\"\n      },{\n         \"field\": \"CPU op-mode(s):\",\n         \"data\": \"32-bit, 64-bit\"\n      },{\n         \"field\": \"Address sizes:\",\n         \"data\": \"39 bits physical, 48 bits virtual\"\n      },{\n         \"field\": \"Byte Order:\",\n         \"data\": \"Little Endian\"\n      },{\n         \"field\": \"CPU(s):\",\n         \"data\": \"12\"\n      },{\n         \"field\": \"On-line CPU(s) list:\",\n         \"data\": \"0-7\"\n      },{\n         \"field\": \"Off-line CPU(s) list:\",\n         \"data\": \"8-11\"\n      },{\n         \"field\": \"Vendor ID:\",\n         \"data\": \"GenuineIntel\"\n      },{\n         \"field\": \"Model name:\",\n         \"data\": \"Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\"\n      },{\n         \"field\": \"CPU family:\",\n         \"data\": \"6\"\n      },{\n         \"field\": \"Model:\",\n         \"data\": \"158\"\n      },{\n         \"field\": \"Thread(s) per core:\",\n         \"data\": \"2\"\n      },{\n         \"field\": \"Core(s) per socket:\",\n         \"data\": \"6\"\n      },{\n         \"field\": \"Socket(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Stepping:\",\n         \"data\": \"10\"\n      },{\n         \"field\": \"CPU(s) scaling MHz:\",\n         \"data\": \"93%\"\n      },{\n         \"field\": \"CPU max MHz:\",\n         \"data\": \"4600.0000\"\n      },{\n         \"field\": \"CPU min MHz:\",\n         \"data\": \"800.0000\"\n      },{\n         \"field\": \"BogoMIPS:\",\n         \"data\": \"6399.96\"\n      },{\n         \"field\": \"Flags:\",\n         \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\"\n      },{\n         \"field\": \"Virtualization:\",\n         \"data\": \"VT-x\"\n      },{\n         \"field\": \"L1d cache:\",\n         \"data\": \"192 KiB (6 instances)\"\n      },{\n         \"field\": \"L1i cache:\",\n         \"data\": \"192 KiB (6 instances)\"\n      },{\n         \"field\": \"L2 cache:\",\n         \"data\": \"1.5 MiB (6 instances)\"\n      },{\n         \"field\": \"L3 cache:\",\n         \"data\": \"12 MiB (1 instance)\"\n      },{\n         \"field\": \"NUMA node(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"NUMA node0 CPU(s):\",\n         \"data\": \"0-11\"\n      },{\n         \"field\": \"Vulnerability Gather data sampling:\",\n         \"data\": \"Mitigation; Microcode\"\n      },{\n         \"field\": \"Vulnerability Indirect target selection:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Itlb multihit:\",\n         \"data\": \"KVM: Mitigation: VMX disabled\"\n      },{\n         \"field\": \"Vulnerability L1tf:\",\n         \"data\": \"Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Mds:\",\n         \"data\": \"Mitigation; Clear CPU buffers; SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Meltdown:\",\n         \"data\": \"Mitigation; PTI\"\n      },{\n         \"field\": \"Vulnerability Mmio stale data:\",\n         \"data\": \"Mitigation; Clear CPU buffers; SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Reg file data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Retbleed:\",\n         \"data\": \"Mitigation; IBRS\"\n      },{\n         \"field\": \"Vulnerability Spec rstack overflow:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Spec store bypass:\",\n         \"data\": \"Mitigation; Speculative Store Bypass disabled via prctl\"\n      },{\n         \"field\": \"Vulnerability Spectre v1:\",\n         \"data\": \"Mitigation; usercopy/swapgs barriers and __user pointer sanitization\"\n      },{\n         \"field\": \"Vulnerability Spectre v2:\",\n         \"data\": \"Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\"\n      },{\n         \"field\": \"Vulnerability Srbds:\",\n         \"data\": \"Mitigation; Microcode\"\n      },{\n         \"field\": \"Vulnerability Tsa:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsx async abort:\",\n         \"data\": \"Mitigation; TSX disabled\"\n      },{\n         \"field\": \"Vulnerability Vmscape:\",\n         \"data\": \"Mitigation; IBPB before exit to userspace\"\n      }\n   ]\n}\n",
+      "stderr": ""
+    },
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "cpuset_effective": "0-11",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "environment": {
+    "CARGO_HOME": "/opt/cache/cargo",
+    "RUSTUP_HOME": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTFLAGS": null,
+    "CARGO_BUILD_JOBS": null,
+    "CARGO_TARGET_DIR": null,
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": null,
+    "CARGO_PROFILE_RELEASE_LTO": null,
+    "RAYON_NUM_THREADS": null,
+    "MAGNETAR_THREADS": null
+  },
+  "tools": {
+    "rustc": {
+      "argv": [
+        "/opt/cache/cargo/bin/rustc",
+        "-Vv"
+      ],
+      "exit": 0,
+      "stdout": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+      "stderr": ""
+    },
+    "cargo": {
+      "argv": [
+        "/opt/cache/cargo/bin/cargo",
+        "-V"
+      ],
+      "exit": 0,
+      "stdout": "cargo 1.99.1 (5f94df478 2026-08-27)\n",
+      "stderr": ""
+    },
+    "cc": {
+      "argv": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    }
+  },
+  "inputs": [
+    {
+      "path": "../inputs/claims.json",
+      "bytes": 17720,
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+    },
+    {
+      "path": "../inputs/commission.md",
+      "bytes": 35693,
+      "sha256": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92"
+    },
+    {
+      "path": "../inputs/previous.md",
+      "bytes": 3303,
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+    },
+    {
+      "path": "../inputs/profile-examples/codex.json",
+      "bytes": 1593,
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+    },
+    {
+      "path": "../inputs/repository.md",
+      "bytes": 1583,
+      "sha256": "3461b1b488c321999975534c173c356a06a8429108905173c8c9661e09594be6"
+    },
+    {
+      "path": "../inputs/sources/gaps.json.md",
+      "bytes": 2955,
+      "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+    },
+    {
+      "path": "../inputs/sources/handoff.md",
+      "bytes": 17921,
+      "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+    },
+    {
+      "path": "../inputs/sources/magnetar-2026-2423.txt",
+      "bytes": 139274,
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+    },
+    {
+      "path": "../inputs/sources/open-blockers.md",
+      "bytes": 1905,
+      "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+    },
+    {
+      "path": "../inputs/sources/provenance.json",
+      "bytes": 1007,
+      "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+    },
+    {
+      "path": "../inputs/sources/v6-battery.md",
+      "bytes": 5265,
+      "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "target/release/magnetar-preprocess",
+      "bytes": 1360600,
+      "sha256": "be669f79a07c6079b1d2f1f569ae3a8297cf5bb9c4a8d539c1975c8458ef2927"
+    },
+    {
+      "path": "target/release/magnetar-prove",
+      "bytes": 3598328,
+      "sha256": "8669b20198913d45fea22d169d0791e2d80e91d9801985eb8a65cbd829295e2b"
+    },
+    {
+      "path": "target/release/magnetar-stage-bench",
+      "bytes": 1916440,
+      "sha256": "ae1437a27c38bc71d79db9ee9f3b8bc0457eb989defe55e00cacd90c0c22c907"
+    },
+    {
+      "path": "target/release/magnetar-verify",
+      "bytes": 1822344,
+      "sha256": "4c5b362637988c8e3d21f28e7c0eccdf7916e63751d9774dac1ce3e2176dfd01"
+    }
+  ],
+  "manifest": {
+    "path": "magnetar.json",
+    "bytes": 4046,
+    "sha256": "7fec203227b0c6357c4b3c86c72a2a136a1de9c768d209e58b5595eee04bee5d"
+  },
+  "cargo_lock": {
+    "path": "Cargo.lock",
+    "bytes": 3266,
+    "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+  },
+  "parameters": {
+    "queries": 149,
+    "rate": 0.125,
+    "per_level_bits": 123.68117478509544,
+    "ten_level_union_bits": 120.35924669020807,
+    "scope": "parameter arithmetic only; theorem/field/hash/level audit not settled"
+  },
+  "claims": {
+    "total": 40,
+    "required": 36,
+    "open_assessment": [
+      "security-bits",
+      "rv64i-harvard",
+      "virtual-instructions",
+      "simd-r1cs",
+      "binary-spartan",
+      "virtual-spartan",
+      "twist-registers",
+      "twist-ram",
+      "shout-bytecode",
+      "router-shifts",
+      "router-subword-stores",
+      "mosaic-pcs",
+      "ring-switching",
+      "ligerito-evaluation",
+      "fiat-shamir-standard-hash",
+      "verifying-key",
+      "succinct-verifier",
+      "correctness-fibonacci",
+      "correctness-hot-cell-increment",
+      "correctness-stream-copy",
+      "correctness-pointer-chase",
+      "correctness-binary-search",
+      "correctness-radix-sort-u64",
+      "correctness-lz4-decode",
+      "correctness-varint-decode",
+      "correctness-sha256",
+      "correctness-keccak-f1600",
+      "correctness-sha256-merkle-path",
+      "correctness-erc20-transfer",
+      "correctness-erc20-transfer-from",
+      "correctness-erc20-mixed-block",
+      "correctness-evm-erc20-transfer",
+      "reference-fips-hashes",
+      "reference-evm",
+      "reference-rv64i",
+      "reference-second-zkvm"
+    ]
+  },
+  "limitations": [
+    "No hidden verdict",
+    "No stage or proving-rate measurement",
+    "No independent-reference execution is inferred from declared gaps",
+    "No cross-machine speedup or normalization"
+  ]
+}
