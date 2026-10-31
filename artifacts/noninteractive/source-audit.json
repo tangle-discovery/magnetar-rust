@@ -1,0 +1,146 @@
+{
+  "scope": "source observations, not RBR proof or dynamic hash budget",
+  "active": {
+    "transcript_state_bytes": 32,
+    "counter_bits": 32,
+    "challenge_field_bytes": 16,
+    "challenge_field256_bytes": 32,
+    "merkle_root_and_sibling_bytes": 32,
+    "vk_bytes": 155,
+    "queries": 149,
+    "log_inverse_rate": 3
+  },
+  "preserved": {
+    "full_vk_prefix": true,
+    "parameter_prefix": true,
+    "geometry_prefix": true,
+    "public_input_prefix": true,
+    "public_output_prefix": true,
+    "header_prefix": true,
+    "early_commitment_prefix": true,
+    "adjacent_state_argument": true
+  },
+  "source_sha256": {
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mhash/src/merkle.rs": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870",
+    "crates/mhash/src/keccak.rs": "93452cfbb2cfe9b07bb1eadb30a783b655c24800ff55558b65e06125431800e7",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mprove/src/c3.rs": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0",
+    "crates/mprove/src/wire.rs": "5aad6cbc3692e9da3aa070a7afa319d380e1f1aab655cbddbfe5eebd4a2c6029",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/memstages_stages.rs": "8ea6548631874758eb49f54e5f06e5e53a541758f7f6ae8d7a0b116693aff73f",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4"
+  },
+  "call_sites_before_first_test_module": {
+    "crates/mhash/src/transcript.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 0,
+      "absorb_field256": 0
+    },
+    "crates/mhash/src/merkle.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 0,
+      "absorb_field256": 0
+    },
+    "crates/mhash/src/keccak.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 0,
+      "absorb_field256": 0
+    },
+    "crates/mpcs/src/params.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 0,
+      "absorb_field256": 0
+    },
+    "crates/mpcs/src/commit.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 0,
+      "absorb_field256": 0
+    },
+    "crates/mpcs/src/evalarg.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 12,
+      "challenge_u32": 1,
+      "challenge_u64": 1,
+      "absorb_bytes": 8,
+      "absorb_field256": 0
+    },
+    "crates/mpcs/src/ringswitch.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 7,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 1,
+      "absorb_field256": 2
+    },
+    "crates/mpcs/src/mosaic.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 0,
+      "absorb_field256": 0
+    },
+    "crates/mprove/src/c3.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 6,
+      "absorb_field256": 0
+    },
+    "crates/mprove/src/wire.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 0,
+      "absorb_field256": 0
+    },
+    "crates/mprove/src/pcs.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 1,
+      "absorb_field256": 0
+    },
+    "crates/mprove/src/memstages_stages.rs": {
+      "challenge_field": 1,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 12,
+      "absorb_field256": 4
+    },
+    "crates/mfield/src/tower256.rs": {
+      "challenge_field": 0,
+      "challenge_field256": 0,
+      "challenge_u32": 0,
+      "challenge_u64": 0,
+      "absorb_bytes": 0,
+      "absorb_field256": 0
+    }
+  },
+  "unbounded_draws_observation": "u32/u64 rejection and distinct-query loops lack a finite retry cap; sample_queries_capped only checks s<=n. No actual verifier V cap established.",
+  "verdict": "SOURCE_AUDIT_OK: active SHA256/S149; full_system_security_bits=0"
+}

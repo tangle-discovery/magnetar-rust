@@ -1,0 +1,989 @@
+{
+  "scope": "codec-checked size formulas and primitive wall time only",
+  "codec_fixtures_checked": 28,
+  "openings": [
+    {
+      "n": 6,
+      "frozen_dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "active_codec_bytes": 8992,
+      "scenarios": [
+        {
+          "queries": 149,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 9376,
+          "rows_bytes": 8192,
+          "paths_bytes": 1152,
+          "roots_bytes": 0,
+          "rounds_bytes": 32,
+          "tree_digest_storage_bytes": 720,
+          "delta_from_active": 384,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 9376,
+          "rows_bytes": 8192,
+          "paths_bytes": 1152,
+          "roots_bytes": 0,
+          "rounds_bytes": 32,
+          "tree_digest_storage_bytes": 720,
+          "delta_from_active": 384,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 303,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 9376,
+          "rows_bytes": 8192,
+          "paths_bytes": 1152,
+          "roots_bytes": 0,
+          "rounds_bytes": 32,
+          "tree_digest_storage_bytes": 720,
+          "delta_from_active": 384,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 9408,
+          "rows_bytes": 8192,
+          "paths_bytes": 1152,
+          "roots_bytes": 0,
+          "rounds_bytes": 64,
+          "tree_digest_storage_bytes": 720,
+          "delta_from_active": 416,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 445,
+          "log_inverse_rate": 3,
+          "digest_bytes": 64,
+          "field_bytes": 64,
+          "bytes": 9792,
+          "rows_bytes": 8192,
+          "paths_bytes": 1536,
+          "roots_bytes": 0,
+          "rounds_bytes": 64,
+          "tree_digest_storage_bytes": 960,
+          "delta_from_active": 800,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 368,
+          "log_inverse_rate": 2,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 4544,
+          "rows_bytes": 4096,
+          "paths_bytes": 384,
+          "roots_bytes": 0,
+          "rounds_bytes": 64,
+          "tree_digest_storage_bytes": 336,
+          "delta_from_active": -4448,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 273,
+          "log_inverse_rate": 4,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 19520,
+          "rows_bytes": 16384,
+          "paths_bytes": 3072,
+          "roots_bytes": 0,
+          "rounds_bytes": 64,
+          "tree_digest_storage_bytes": 1488,
+          "delta_from_active": 10528,
+          "status": "hypothetical size only, no soundness certification"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "frozen_dims": [
+        [
+          6,
+          6
+        ]
+      ],
+      "active_codec_bytes": 196096,
+      "scenarios": [
+        {
+          "queries": 149,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 217552,
+          "rows_bytes": 152576,
+          "paths_bytes": 64368,
+          "roots_bytes": 0,
+          "rounds_bytes": 608,
+          "tree_digest_storage_bytes": 49104,
+          "delta_from_active": 21456,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 437408,
+          "rows_bytes": 307200,
+          "paths_bytes": 129600,
+          "roots_bytes": 0,
+          "rounds_bytes": 608,
+          "tree_digest_storage_bytes": 49104,
+          "delta_from_active": 241312,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 303,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 441776,
+          "rows_bytes": 310272,
+          "paths_bytes": 130896,
+          "roots_bytes": 0,
+          "rounds_bytes": 608,
+          "tree_digest_storage_bytes": 49104,
+          "delta_from_active": 245680,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 438016,
+          "rows_bytes": 307200,
+          "paths_bytes": 129600,
+          "roots_bytes": 0,
+          "rounds_bytes": 1216,
+          "tree_digest_storage_bytes": 49104,
+          "delta_from_active": 241920,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 445,
+          "log_inverse_rate": 3,
+          "digest_bytes": 64,
+          "field_bytes": 64,
+          "bytes": 713216,
+          "rows_bytes": 455680,
+          "paths_bytes": 256320,
+          "roots_bytes": 0,
+          "rounds_bytes": 1216,
+          "tree_digest_storage_bytes": 65472,
+          "delta_from_active": 517120,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 368,
+          "log_inverse_rate": 2,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 361664,
+          "rows_bytes": 262144,
+          "paths_bytes": 98304,
+          "roots_bytes": 0,
+          "rounds_bytes": 1216,
+          "tree_digest_storage_bytes": 24528,
+          "delta_from_active": 165568,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 273,
+          "log_inverse_rate": 4,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 411808,
+          "rows_bytes": 279552,
+          "paths_bytes": 131040,
+          "roots_bytes": 0,
+          "rounds_bytes": 1216,
+          "tree_digest_storage_bytes": 98256,
+          "delta_from_active": 215712,
+          "status": "hypothetical size only, no soundness certification"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "frozen_dims": [
+        [
+          11,
+          6
+        ]
+      ],
+      "active_codec_bytes": 220416,
+      "scenarios": [
+        {
+          "queries": 149,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 253792,
+          "rows_bytes": 152576,
+          "paths_bytes": 100128,
+          "roots_bytes": 0,
+          "rounds_bytes": 1088,
+          "tree_digest_storage_bytes": 1572816,
+          "delta_from_active": 33376,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 509888,
+          "rows_bytes": 307200,
+          "paths_bytes": 201600,
+          "roots_bytes": 0,
+          "rounds_bytes": 1088,
+          "tree_digest_storage_bytes": 1572816,
+          "delta_from_active": 289472,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 303,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 514976,
+          "rows_bytes": 310272,
+          "paths_bytes": 203616,
+          "roots_bytes": 0,
+          "rounds_bytes": 1088,
+          "tree_digest_storage_bytes": 1572816,
+          "delta_from_active": 294560,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 510976,
+          "rows_bytes": 307200,
+          "paths_bytes": 201600,
+          "roots_bytes": 0,
+          "rounds_bytes": 2176,
+          "tree_digest_storage_bytes": 1572816,
+          "delta_from_active": 290560,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 445,
+          "log_inverse_rate": 3,
+          "digest_bytes": 64,
+          "field_bytes": 64,
+          "bytes": 856576,
+          "rows_bytes": 455680,
+          "paths_bytes": 398720,
+          "roots_bytes": 0,
+          "rounds_bytes": 2176,
+          "tree_digest_storage_bytes": 2097088,
+          "delta_from_active": 636160,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 368,
+          "log_inverse_rate": 2,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 608640,
+          "rows_bytes": 376832,
+          "paths_bytes": 229632,
+          "roots_bytes": 0,
+          "rounds_bytes": 2176,
+          "tree_digest_storage_bytes": 786384,
+          "delta_from_active": 388224,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 273,
+          "log_inverse_rate": 4,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 478288,
+          "rows_bytes": 279552,
+          "paths_bytes": 196560,
+          "roots_bytes": 0,
+          "rounds_bytes": 2176,
+          "tree_digest_storage_bytes": 3145680,
+          "delta_from_active": 257872,
+          "status": "hypothetical size only, no soundness certification"
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "frozen_dims": [
+        [
+          21,
+          6
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      "active_codec_bytes": 531360,
+      "scenarios": [
+        {
+          "queries": 149,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 681584,
+          "rows_bytes": 228864,
+          "paths_bytes": 450576,
+          "roots_bytes": 96,
+          "rounds_bytes": 2048,
+          "tree_digest_storage_bytes": 1837105008,
+          "delta_from_active": 150224,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 1370144,
+          "rows_bytes": 460800,
+          "paths_bytes": 907200,
+          "roots_bytes": 96,
+          "rounds_bytes": 2048,
+          "tree_digest_storage_bytes": 1837105008,
+          "delta_from_active": 838784,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 303,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 1383824,
+          "rows_bytes": 465408,
+          "paths_bytes": 916272,
+          "roots_bytes": 96,
+          "rounds_bytes": 2048,
+          "tree_digest_storage_bytes": 1837105008,
+          "delta_from_active": 852464,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 1525792,
+          "rows_bytes": 614400,
+          "paths_bytes": 907200,
+          "roots_bytes": 96,
+          "rounds_bytes": 4096,
+          "tree_digest_storage_bytes": 1837105008,
+          "delta_from_active": 994432,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 445,
+          "log_inverse_rate": 3,
+          "digest_bytes": 64,
+          "field_bytes": 64,
+          "bytes": 2709824,
+          "rows_bytes": 911360,
+          "paths_bytes": 1794240,
+          "roots_bytes": 128,
+          "rounds_bytes": 4096,
+          "tree_digest_storage_bytes": 2449473344,
+          "delta_from_active": 2178464,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 368,
+          "log_inverse_rate": 2,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 1817696,
+          "rows_bytes": 753664,
+          "paths_bytes": 1059840,
+          "roots_bytes": 96,
+          "rounds_bytes": 4096,
+          "tree_digest_storage_bytes": 918552432,
+          "delta_from_active": 1286336,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 273,
+          "log_inverse_rate": 4,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 1428160,
+          "rows_bytes": 559104,
+          "paths_bytes": 864864,
+          "roots_bytes": 96,
+          "rounds_bytes": 4096,
+          "tree_digest_storage_bytes": 3674210160,
+          "delta_from_active": 896800,
+          "status": "hypothetical size only, no soundness certification"
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "frozen_dims": [
+        [
+          25,
+          6
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "active_codec_bytes": 789216,
+      "scenarios": [
+        {
+          "queries": 149,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 953744,
+          "rows_bytes": 457728,
+          "paths_bytes": 493488,
+          "roots_bytes": 96,
+          "rounds_bytes": 2432,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 164528,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 1917728,
+          "rows_bytes": 921600,
+          "paths_bytes": 993600,
+          "roots_bytes": 96,
+          "rounds_bytes": 2432,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 1128512,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 303,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 1936880,
+          "rows_bytes": 930816,
+          "paths_bytes": 1003536,
+          "roots_bytes": 96,
+          "rounds_bytes": 2432,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 1147664,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 2534560,
+          "rows_bytes": 1536000,
+          "paths_bytes": 993600,
+          "roots_bytes": 96,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 1745344,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 445,
+          "log_inverse_rate": 3,
+          "digest_bytes": 64,
+          "field_bytes": 64,
+          "bytes": 4248512,
+          "rows_bytes": 2278400,
+          "paths_bytes": 1965120,
+          "roots_bytes": 128,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 35467034432,
+          "delta_from_active": 3459296,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 368,
+          "log_inverse_rate": 2,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 3054944,
+          "rows_bytes": 1884160,
+          "paths_bytes": 1165824,
+          "roots_bytes": 96,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 13300137840,
+          "delta_from_active": 2265728,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 273,
+          "log_inverse_rate": 4,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 2346208,
+          "rows_bytes": 1397760,
+          "paths_bytes": 943488,
+          "roots_bytes": 96,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 53200551792,
+          "delta_from_active": 1556992,
+          "status": "hypothetical size only, no soundness certification"
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "frozen_dims": [
+        [
+          25,
+          8
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "active_codec_bytes": 1246944,
+      "scenarios": [
+        {
+          "queries": 149,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 1411472,
+          "rows_bytes": 915456,
+          "paths_bytes": 493488,
+          "roots_bytes": 96,
+          "rounds_bytes": 2432,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 164528,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 2839328,
+          "rows_bytes": 1843200,
+          "paths_bytes": 993600,
+          "roots_bytes": 96,
+          "rounds_bytes": 2432,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 1592384,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 303,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 2867696,
+          "rows_bytes": 1861632,
+          "paths_bytes": 1003536,
+          "roots_bytes": 96,
+          "rounds_bytes": 2432,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 1620752,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 3456160,
+          "rows_bytes": 2457600,
+          "paths_bytes": 993600,
+          "roots_bytes": 96,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 2209216,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 445,
+          "log_inverse_rate": 3,
+          "digest_bytes": 64,
+          "field_bytes": 64,
+          "bytes": 5615552,
+          "rows_bytes": 3645440,
+          "paths_bytes": 1965120,
+          "roots_bytes": 128,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 35467034432,
+          "delta_from_active": 4368608,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 368,
+          "log_inverse_rate": 2,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 4185440,
+          "rows_bytes": 3014656,
+          "paths_bytes": 1165824,
+          "roots_bytes": 96,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 13300137840,
+          "delta_from_active": 2938496,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 273,
+          "log_inverse_rate": 4,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 3184864,
+          "rows_bytes": 2236416,
+          "paths_bytes": 943488,
+          "roots_bytes": 96,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 53200551792,
+          "delta_from_active": 1937920,
+          "status": "hypothetical size only, no soundness certification"
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "frozen_dims": [
+        [
+          30,
+          6
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "active_codec_bytes": 1099648,
+      "scenarios": [
+        {
+          "queries": 149,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 1342864,
+          "rows_bytes": 610304,
+          "paths_bytes": 729504,
+          "roots_bytes": 144,
+          "rounds_bytes": 2912,
+          "tree_digest_storage_bytes": 851233996608,
+          "delta_from_active": 243216,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 2700656,
+          "rows_bytes": 1228800,
+          "paths_bytes": 1468800,
+          "roots_bytes": 144,
+          "rounds_bytes": 2912,
+          "tree_digest_storage_bytes": 851233996608,
+          "delta_from_active": 1601008,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 303,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 32,
+          "bytes": 2727632,
+          "rows_bytes": 1241088,
+          "paths_bytes": 1483488,
+          "roots_bytes": 144,
+          "rounds_bytes": 2912,
+          "tree_digest_storage_bytes": 851233996608,
+          "delta_from_active": 1627984,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 300,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 3625168,
+          "rows_bytes": 2150400,
+          "paths_bytes": 1468800,
+          "roots_bytes": 144,
+          "rounds_bytes": 5824,
+          "tree_digest_storage_bytes": 851233996608,
+          "delta_from_active": 2525520,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 445,
+          "log_inverse_rate": 3,
+          "digest_bytes": 64,
+          "field_bytes": 64,
+          "bytes": 6100736,
+          "rows_bytes": 3189760,
+          "paths_bytes": 2904960,
+          "roots_bytes": 192,
+          "rounds_bytes": 5824,
+          "tree_digest_storage_bytes": 1134978662144,
+          "delta_from_active": 5001088,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 368,
+          "log_inverse_rate": 2,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 4374864,
+          "rows_bytes": 2637824,
+          "paths_bytes": 1731072,
+          "roots_bytes": 144,
+          "rounds_bytes": 5824,
+          "tree_digest_storage_bytes": 425616998208,
+          "delta_from_active": 3275216,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 273,
+          "log_inverse_rate": 4,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 3351856,
+          "rows_bytes": 1956864,
+          "paths_bytes": 1389024,
+          "roots_bytes": 144,
+          "rounds_bytes": 5824,
+          "tree_digest_storage_bytes": 1702467993408,
+          "delta_from_active": 2252208,
+          "status": "hypothetical size only, no soundness certification"
+        }
+      ]
+    }
+  ],
+  "hash_median_nanoseconds": [
+    {
+      "hash": "sha256",
+      "input_bytes": 53,
+      "ns": 476.346,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_384",
+      "input_bytes": 53,
+      "ns": 970.321,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_512",
+      "input_bytes": 53,
+      "ns": 914.17,
+      "replicates": 3
+    },
+    {
+      "hash": "sha256",
+      "input_bytes": 65,
+      "ns": 941.213,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_384",
+      "input_bytes": 65,
+      "ns": 874.256,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_512",
+      "input_bytes": 65,
+      "ns": 906.369,
+      "replicates": 3
+    },
+    {
+      "hash": "sha256",
+      "input_bytes": 69,
+      "ns": 961.757,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_384",
+      "input_bytes": 69,
+      "ns": 877.149,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_512",
+      "input_bytes": 69,
+      "ns": 882.412,
+      "replicates": 3
+    },
+    {
+      "hash": "sha256",
+      "input_bytes": 85,
+      "ns": 923.493,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_384",
+      "input_bytes": 85,
+      "ns": 864.604,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_512",
+      "input_bytes": 85,
+      "ns": 1581.567,
+      "replicates": 3
+    },
+    {
+      "hash": "sha256",
+      "input_bytes": 97,
+      "ns": 907.596,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_384",
+      "input_bytes": 97,
+      "ns": 780.491,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_512",
+      "input_bytes": 97,
+      "ns": 1798.792,
+      "replicates": 3
+    },
+    {
+      "hash": "sha256",
+      "input_bytes": 129,
+      "ns": 1526.397,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_384",
+      "input_bytes": 129,
+      "ns": 1799.041,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_512",
+      "input_bytes": 129,
+      "ns": 1810.267,
+      "replicates": 3
+    },
+    {
+      "hash": "sha256",
+      "input_bytes": 1033,
+      "ns": 7672.717,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_384",
+      "input_bytes": 1033,
+      "ns": 8546.918,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_512",
+      "input_bytes": 1033,
+      "ns": 12992.528,
+      "replicates": 3
+    },
+    {
+      "hash": "sha256",
+      "input_bytes": 4105,
+      "ns": 29703.092,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_384",
+      "input_bytes": 4105,
+      "ns": 31864.542,
+      "replicates": 3
+    },
+    {
+      "hash": "sha3_512",
+      "input_bytes": 4105,
+      "ns": 44646.867,
+      "replicates": 3
+    }
+  ],
+  "vk_digest_only_bytes": {
+    "active": 155,
+    "all_four_digests_384": 219,
+    "all_four_digests_512": 283
+  },
+  "ring_switch_generic_bytes": [
+    {
+      "bit_table_log": 20,
+      "active_F256": 9376,
+      "F512_generic": 34944,
+      "F512_with_head_provably_in_F256": 18560,
+      "status": "packing migration formula, not implemented"
+    },
+    {
+      "bit_table_log": 34,
+      "active_F256": 10720,
+      "F512_generic": 37632,
+      "F512_with_head_provably_in_F256": 21248,
+      "status": "packing migration formula, not implemented"
+    },
+    {
+      "bit_table_log": 43,
+      "active_F256": 11584,
+      "F512_generic": 39360,
+      "F512_with_head_provably_in_F256": 22976,
+      "status": "packing migration formula, not implemented"
+    }
+  ],
+  "whole_prover_migration_time": "unknown; not implemented",
+  "full_system_security_bits": 0,
+  "verdict": "COST_MODEL_OK: exact active codec matches; migration unmeasured"
+}

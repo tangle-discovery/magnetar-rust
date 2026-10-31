@@ -1,0 +1,36 @@
+{
+  "schema": "magnetar.noninteractive.loss-scenarios.v1",
+  "base_commit": "948144a2d4f84455742c330318a9c770932569dc",
+  "active": {
+    "queries": 149,
+    "log_inverse_rate": 3,
+    "maximum_partial_levels": 10,
+    "transcript_bits": 256,
+    "merkle_bits": 256,
+    "challenge_bits_available": [128, 256]
+  },
+  "conditional_bcs_example": {
+    "adversary_queries": "1329227995784915872903807060280344576",
+    "verification_queries_and_equations_cap": 1048576,
+    "field_coefficient_small_scenario": 1024,
+    "field_coefficient_small_scenario_is_proved": false,
+    "soundness_goal_constant_success": "1/2",
+    "soundness_goal_small_error": "1/1329227995784915872903807060280344576"
+  },
+  "premises": {
+    "complete_active_reduction_relations_sound": false,
+    "strong_round_by_round_doomed_sets_all_partial_transcripts": false,
+    "polynomial_time_round_by_round_extractor": false,
+    "component_split_ligerito_proximity_theorem_instantiated": false,
+    "initial_fold_sampling_premise_for_external_r": false,
+    "actual_chain_mapped_to_CMS19_or_changed_to_CMS19_chain": false,
+    "bounded_verifier_hash_queries_and_counter_exhaustion": false,
+    "all_security_critical_digest_widths_migrated": false
+  },
+  "notes": [
+    "The cap is a scenario, not an observed active verifier bound.",
+    "False denotes not established by this artifact, not a proof that the property is impossible.",
+    "The small coefficient scenario is deliberately refused as an active certificate.",
+    "No computed scenario changes magnetar.json or certifies the full system."
+  ]
+}

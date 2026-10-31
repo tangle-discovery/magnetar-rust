@@ -1,0 +1,211 @@
+{
+  "scope": "conditional BCS arithmetic and source gap witness; not full proof",
+  "active_proximity_bits_per_level": 123.681174785,
+  "active_proximity_bits_ten_level_union": 120.35924669,
+  "oracle_budget": {
+    "adversary": "1329227995784915872903807060280344576",
+    "verifier_cap_scenario": 1048576,
+    "total": "1329227995784915872903807060281393152",
+    "equations_cap_scenario": 1048576
+  },
+  "conditional_explicit_bound": "12*T^2*epsilon + (48*T^3+2*a)/2^kappa",
+  "missing_tensor_charge": {
+    "block_length": 8589934592,
+    "tensor_coordinates": 6,
+    "coefficient": 51539607552,
+    "F256_interactive_error_bits": 220.415037499,
+    "quantum_bound_work_exponent_ignoring_other_terms": 107.915037499
+  },
+  "query_floors": [
+    {
+      "rate": "1/4",
+      "interactive_union_120": 182,
+      "quantum_Q2pow120_proximity_at_most_quarter": 368,
+      "quantum_Q2pow120_total_error2powminus120_proximity_quarter": 545
+    },
+    {
+      "rate": "1/8",
+      "interactive_union_120": 149,
+      "quantum_Q2pow120_proximity_at_most_quarter": 300,
+      "quantum_Q2pow120_total_error2powminus120_proximity_quarter": 445
+    },
+    {
+      "rate": "1/16",
+      "interactive_union_120": 136,
+      "quantum_Q2pow120_proximity_at_most_quarter": 273,
+      "quantum_Q2pow120_total_error2powminus120_proximity_quarter": 405
+    }
+  ],
+  "small_coefficient_scenarios": [
+    {
+      "queries": 149,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 256,
+      "uncapped_bound": 1.2435713188104413e+37,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 149,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 384,
+      "uncapped_bound": 1.2434739632443437e+37,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 149,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 512,
+      "uncapped_bound": 1.2434739632443437e+37,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 298,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 256,
+      "uncapped_bound": 9.735556609752802e+32,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 298,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 384,
+      "uncapped_bound": 0.9167809859241833,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 298,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 512,
+      "uncapped_bound": 0.9167781249012341,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 300,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 256,
+      "uncapped_bound": 9.735556609752802e+32,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 300,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 384,
+      "uncapped_bound": 0.4182510177299803,
+      "bound_at_most_half": true,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 300,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 512,
+      "uncapped_bound": 0.4182481567070311,
+      "bound_at_most_half": true,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 303,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 256,
+      "uncapped_bound": 9.735556609752802e+32,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 303,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 384,
+      "uncapped_bound": 0.2285710754368715,
+      "bound_at_most_half": true,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 303,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 512,
+      "uncapped_bound": 0.22856821441392228,
+      "bound_at_most_half": true,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 306,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 256,
+      "uncapped_bound": 9.735556609752802e+32,
+      "bound_at_most_half": false,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 306,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 384,
+      "uncapped_bound": 0.19481212086370833,
+      "bound_at_most_half": true,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    },
+    {
+      "queries": 306,
+      "field_bits": 256,
+      "coefficient": 1024,
+      "digest_bits": 512,
+      "uncapped_bound": 0.1948092598407591,
+      "bound_at_most_half": true,
+      "premise_status": "UNPROVED small coefficient; not certificate"
+    }
+  ],
+  "quarter_budget_minimums": [
+    {
+      "adversary_log2_queries": 60,
+      "target_failure_bits": 120,
+      "field_bits_for_small_C1024": 256,
+      "field_bits_for_source_tensor_charge": 282,
+      "digest_bits": 308
+    },
+    {
+      "adversary_log2_queries": 120,
+      "target_failure_bits": 1,
+      "field_bits_for_small_C1024": 257,
+      "field_bits_for_source_tensor_charge": 283,
+      "digest_bits": 369
+    },
+    {
+      "adversary_log2_queries": 120,
+      "target_failure_bits": 120,
+      "field_bits_for_small_C1024": 376,
+      "field_bits_for_source_tensor_charge": 402,
+      "digest_bits": 488
+    }
+  ],
+  "full_system_security_bits": 0,
+  "unestablished_premises": [
+    "complete_active_reduction_relations_sound",
+    "strong_round_by_round_doomed_sets_all_partial_transcripts",
+    "polynomial_time_round_by_round_extractor",
+    "component_split_ligerito_proximity_theorem_instantiated",
+    "initial_fold_sampling_premise_for_external_r",
+    "actual_chain_mapped_to_CMS19_or_changed_to_CMS19_chain",
+    "bounded_verifier_hash_queries_and_counter_exhaustion",
+    "all_security_critical_digest_widths_migrated"
+  ],
+  "verdict": "GAP_REMAINS: no active noninteractive certificate"
+}
