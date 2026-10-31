@@ -12,7 +12,7 @@ manifest=json.loads(body('fixture-manifest.json'))
 assert hashlib.sha256(blob).hexdigest()==manifest['sha256']
 with tarfile.open(fileobj=io.BytesIO(blob)) as tf:
     for label in ('main','rc3','rc4'):
-        d=json.loads(body(label+'/summary.json'))
+        d=json.loads(body(label+'/summary-final.json'))
         for key,rel in [('proof','jail/proof.bin'),('vk','jail/vk.bin'),('public','jail/public.json'),('input','seed.bin')]:
             b=tf.extractfile(label+'/'+rel).read()
             assert hashlib.sha256(b).hexdigest()==d['hashes'][key]['sha256']
@@ -25,5 +25,5 @@ subprocess.run(['git','clone','https://github.com/tangle-discovery/magnetar-rust
 subprocess.run(['git','checkout','--detach','9a945f651e3b2f2e1b1e78901c497ea10b9872e5'],cwd=dst,check=True)
 out=dst/'artifacts/verify-growth/route-a';out.mkdir(parents=True)
 for name in ('env.sh','check.sh','rerun.sh','tensor_audit.rs','mutate_round.rs','source_order.py','reproduce.py'):
-    (out/name).write_text(body(name)+'\n')
+    (out/name).write_text(body({'env.sh':'env-final.sh','check.sh':'check-final.sh','rerun.sh':'rerun-final.sh','tensor_audit.rs':'tensor_audit-final.rs','source_order.py':'source_order-final.py','reproduce.py':'reproduce-final.py'}.get(name,name))+'\n')
 subprocess.run(['bash','artifacts/verify-growth/route-a/rerun.sh'],cwd=dst,check=True)
