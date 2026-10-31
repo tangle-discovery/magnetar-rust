@@ -6,8 +6,8 @@ out=artifacts/verify-growth/route-a
 set -x
 cargo build --release --offline --locked > "$out/build.log" 2>&1
 rustc --edition=2021 -O -C panic=abort "$out/tensor_audit.rs" -L dependency=target/release/deps \
-  --extern mfield="$(find target/release/deps -name 'libmfield-*.rlib' | head -1)" \
-  --extern mpcs="$(find target/release/deps -name 'libmpcs-*.rlib' | head -1)" \
+  --extern mfield="target/release/libmfield.rlib" \
+  --extern mpcs="target/release/libmpcs.rlib" \
   -o "$out/tensor-audit"
 "$out/tensor-audit" > "$out/tensor.log" 2>&1
 cargo test --release --offline --locked -p mpcs --lib tensor -- --test-threads=1 > "$out/inherited-tensor.log" 2>&1

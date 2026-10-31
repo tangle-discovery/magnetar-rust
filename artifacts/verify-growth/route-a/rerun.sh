@@ -14,8 +14,8 @@ for item in rc3:112c26573e242ca91f60ab1f885e1ca956c6faac rc4:2adaf6dbf3970e26cab
   python3 "$out/reproduce.py" "$out/$label-source" "$label" > "$out/reproduce-$label.log"
 done
 rustc --edition=2021 -O -C panic=abort "$out/mutate_round.rs" -L dependency=target/release/deps \
-  --extern mfield="$(find target/release/deps -name 'libmfield-*.rlib' | head -1)" \
-  --extern mhash="$(find target/release/deps -name 'libmhash-*.rlib' | head -1)" -o "$out/mutate-round"
+  --extern mfield="target/release/libmfield.rlib" \
+  --extern mhash="target/release/libmhash.rlib" -o "$out/mutate-round"
 python3 "$out/reproduce.py" "$out/rc4-source" cross > "$out/cross.log"
 python3 "$out/reproduce.py" "$out/rc4-source" adaptive > "$out/adaptive.log"
 cat "$out/tensor.log" "$out/cross.log" "$out/adaptive.log"
