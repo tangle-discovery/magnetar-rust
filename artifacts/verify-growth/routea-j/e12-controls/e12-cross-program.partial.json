@@ -1,0 +1,12 @@
+{
+  "label": "e12-cross-program",
+  "pid": 18297,
+  "elapsed_s": 0.010227499999018619,
+  "proc_status": null,
+  "proc_stat": null,
+  "cpu_stat": "usage_usec 418847017\nuser_usec 376872708\nsystem_usec 41974308\ncore_sched.force_idle_usec 0\nnr_periods 2996\nnr_throttled 87\nthrottled_usec 15087854\nnr_bursts 0\nburst_usec 0",
+  "memory_current": "3583922176",
+  "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+  "cpu_pressure": "some avg10=91.20 avg60=75.19 avg300=32.81 total=207178424\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+  "memory_pressure": "some avg10=0.00 avg60=0.32 avg300=0.24 total=2126954\nfull avg10=0.00 avg60=0.13 avg300=0.13 total=1561506"
+}

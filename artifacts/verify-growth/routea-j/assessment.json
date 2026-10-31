@@ -1,0 +1,25 @@
+{
+  "kind": "evidence",
+  "native_controls": "PASS",
+  "source_commit": "837d34acf061ba8557e2b74d2219f6f4760fd012",
+  "source_tree": "27be3c7aa78bc35f01feb9d0f85f79f04d8309f8",
+  "rungs": [
+    {
+      "k": 12,
+      "magic_hex": "4d414750",
+      "version": 1,
+      "log2_t": 12,
+      "retired": 3141,
+      "proof_bytes": 544952,
+      "proof_sha256": "84a9f734015dacb5ca65c039265430796b7306dc48a9dee9cccb7c1678c969af",
+      "public_sha256": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+      "vk_sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+    }
+  ],
+  "scope": "Assessment of executed unsafe-baseline diagnostics; full-system soundness and strict cycle-budget claims remain open.",
+  "wall_growth": null,
+  "compute_growth": null,
+  "status": "PARTIAL",
+  "validity": "LARGER_PROOF_OR_COMPARISON_PENDING",
+  "literal": "True-trace 256x growth: UNKNOWN pending honest larger proof."
+}

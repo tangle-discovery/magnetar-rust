@@ -1,0 +1,47 @@
+[mpcs-rss]          enc:m1n6:cols-alloc VmRSS 3908 KiB VmHWM 3908 KiB
+[mpcs-rss]           enc:m1n6:rs-extend VmRSS 8260 KiB VmHWM 11020 KiB
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 8364 KiB VmHWM 11020 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 8364 KiB VmHWM 11020 KiB
+[c3-timing]       guest_exec     start 
+[c3-rss]       guest_exec VmRSS 156052 KiB VmHWM 156132 KiB
+[c3-mall]       guest_exec arena 1 MiB mmap 148 MiB inuse 0 MiB free 1 MiB
+[c3-top]       guest_exec anon_regions 1 total 144 MiB top: 144M
+[c3-timing]         build_vs    13.303 s
+[c3-rss]         build_vs VmRSS 681256 KiB VmHWM 749972 KiB
+[c3-mall]         build_vs arena 2 MiB mmap 660 MiB inuse 0 MiB free 2 MiB
+[c3-top]         build_vs anon_regions 2 total 656 MiB top: 512M 144M
+[c3-geom] log_t=20 w_vars=4096 total_cols=4096 a_rom=6 sizeof(StepRecord)=144
+[c3-rss]   packed_witness VmRSS 681256 KiB VmHWM 749972 KiB
+[c3-mall]   packed_witness arena 2 MiB mmap 660 MiB inuse 0 MiB free 2 MiB
+[c3-top]   packed_witness anon_regions 2 total 656 MiB top: 512M 144M
+[c3-rss]      tape_tables VmRSS 988064 KiB VmHWM 1027980 KiB
+[c3-mall]      tape_tables arena 2 MiB mmap 1036 MiB inuse 0 MiB free 2 MiB
+[c3-top]      tape_tables anon_regions 5 total 957 MiB top: 672M 144M 66M 57M 18M
+[mpcs-rss]          enc:m1n6:cols-alloc VmRSS 1738176 KiB VmHWM 1738176 KiB
+[mpcs-rss]           enc:m1n6:rs-extend VmRSS 1738176 KiB VmHWM 1738176 KiB
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 1738180 KiB VmHWM 1738180 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 1738180 KiB VmHWM 1738180 KiB
+[c3-timing]      pcs:build_g    14.464 s
+[c3-rss]      pcs:build_g VmRSS 2290868 KiB VmHWM 2786412 KiB
+[c3-mall]      pcs:build_g arena 2 MiB mmap 2372 MiB inuse 0 MiB free 2 MiB
+[c3-top]      pcs:build_g anon_regions 6 total 2229 MiB top: 1024M 920M 144M 66M 57M 18M
+[c3-timing]         pcs:pack     0.064 s
+[c3-rss]         pcs:pack VmRSS 2290868 KiB VmHWM 2786412 KiB
+[c3-mall]         pcs:pack arena 2 MiB mmap 2372 MiB inuse 0 MiB free 2 MiB
+[c3-top]         pcs:pack anon_regions 6 total 2229 MiB top: 1024M 920M 144M 66M 57M 18M
+[mpcs-rss]       enc:m20n6:stream-enter VmRSS 2290980 KiB VmHWM 2786412 KiB
+[mpcs-rss]          enc:m20n6:mid-alloc VmRSS 2651432 KiB VmHWM 2786412 KiB
+[mpcs-rss]      enc:m20n6:car-scr-alloc VmRSS 6846056 KiB VmHWM 6846056 KiB
+[mpcs-timing]            enc:wave-geom wave=16x1 of 64 cols (per-col 256 MiB, per-leaf-thread 96 MiB)
+[mpcs-rss]         enc:m20n6:post-waves VmRSS 2652116 KiB VmHWM 6845708 KiB
+[mpcs-timing]         enc:stream-split    20.494 s (groups=16 extend=18201275us absorb=2292599us)
+[mpcs-rss]      enc:m20n6:stream-leaves VmRSS 2553812 KiB VmHWM 6845708 KiB
+[c3-timing]       pcs:commit    25.176 s
+[c3-rss]       pcs:commit VmRSS 2815856 KiB VmHWM 6845708 KiB
+[c3-mall]       pcs:commit arena 3 MiB mmap 2884 MiB inuse 0 MiB free 2 MiB
+[c3-top]       pcs:commit anon_regions 6 total 2739 MiB top: 1280M 1174M 144M 66M 57M 18M
+[c3-timing]      prepare_pcs     0.095 s
+[c3-rss]      prepare_pcs VmRSS 2815856 KiB VmHWM 6845708 KiB
+[c3-mall]      prepare_pcs arena 3 MiB mmap 2884 MiB inuse 0 MiB free 2 MiB
+[c3-top]      prepare_pcs anon_regions 6 total 2739 MiB top: 1280M 1174M 144M 66M 57M 18M
+[c3-timing]      vs:z_tables     start 
