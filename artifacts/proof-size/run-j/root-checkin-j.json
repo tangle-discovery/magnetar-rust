@@ -1,0 +1,57 @@
+{
+  "observed_utc": "2026-10-31T23:42:31.907671+00:00",
+  "purpose": "root assessment and continuation handoff; no whole-system acceptance",
+  "source_refs": {
+    "accounting": "2636c7f",
+    "F256": "f816fb8",
+    "Shout": "416b854",
+    "root_budget_main": "464ca04",
+    "prebudget_composition_local": "73222dc",
+    "current_composition_local": "9a12003"
+  },
+  "isolated_F256_commits": [
+    "c520cbb",
+    "0c2ad8e",
+    "49e9505",
+    "ac105ac",
+    "02cbbd6"
+  ],
+  "isolated_Shout_commits": [
+    "45a8a1b",
+    "416b854"
+  ],
+  "ledger": {
+    "baseline2^20": 914808,
+    "G_opening": 517548,
+    "Mosaic_section": 566152,
+    "small_before": 462812,
+    "small_F256": 462836,
+    "small_Shout": 457188,
+    "small_combined": 457212,
+    "field_delta": 24,
+    "Shout_delta": -5624,
+    "combined_delta": -5600
+  },
+  "prebudget_composition_checks": "77 library+4 Twist+3 state/router pass,14selfcheck,4cases each honest+13modified controls",
+  "current_managed_process": {
+    "sandbox": "sandbox-b233675c7f2c",
+    "pid": 176828,
+    "script": "artifacts/proof-size/run-j/run-current-checks.sh"
+  },
+  "initial_worker_terminal_outrefs": {
+    "s1:s0": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "s1:s1": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "s1:s2": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "outref_scope": "Runtime returned null terminal output after budget stops; assess retained Git commits,code pages and executed receipts instead; unassessed is not success",
+  "resumption": "accounting semantic-key continuation under documented recovery pending spawn_worker#9; other admissions serialized after that receipt",
+  "publication_blocker": "knowledge_record#6 failed after900s behind sharedwriter,knowledge_read#7 failed; last successfulrun-j page digest3f1d9b... is stale. Complete newer report staged locally and exact artifacts pushed on assignedbranch. Root canonical source pages were not overwritten by lead.",
+  "current_small": {
+    "source_commit": "9a12003a149c16b07badc60b36f7f4911c13152e",
+    "proof_bytes": 457220,
+    "budget_frame": "section",
+    "requested_cycles": 4096,
+    "log2_t": 7,
+    "retired": 108
+  }
+}

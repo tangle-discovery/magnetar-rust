@@ -1,0 +1,4 @@
+{
+  "pid": 176828,
+  "command": "bash artifacts/proof-size/run-j/run-current-checks.sh"
+}
