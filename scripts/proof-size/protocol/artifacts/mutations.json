@@ -1,0 +1,1724 @@
+[
+  {
+    "name": "honest",
+    "returncode": 0,
+    "accepted": true,
+    "expected_accept": true,
+    "stderr": "[verify-warm] run 1/1 71.29 ms ACCEPT\n"
+  },
+  {
+    "name": "wrong_output",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.32 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n"
+  },
+  {
+    "name": "cross_program",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+  },
+  {
+    "name": "cross_program_matching_identity",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 10.09 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "wrong_input",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.06 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "header_flip_0",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "magnetar-verify: REJECT \u2014 bad magic\n"
+  },
+  {
+    "name": "header_flip_4",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "magnetar-verify: REJECT \u2014 bad version 0\n"
+  },
+  {
+    "name": "header_flip_8",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 5.98 ms REJECT\nmagnetar-verify: REJECT \u2014 retired out of range\n"
+  },
+  {
+    "name": "header_flip_12",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.82 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 0 does not telescope\n"
+  },
+  {
+    "name": "TwistRegs.absent_tag_2",
+    "returncode": 0,
+    "accepted": true,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 55.92 ms ACCEPT\n"
+  },
+  {
+    "name": "TwistRegs.absent_tag_255",
+    "returncode": 0,
+    "accepted": true,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 54.50 ms ACCEPT\n"
+  },
+  {
+    "name": "TwistRegs.absent_tag_4294967295",
+    "returncode": 0,
+    "accepted": true,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 53.78 ms ACCEPT\n"
+  },
+  {
+    "name": "TwistRegs.I2[0].reordered_claims",
+    "returncode": 0,
+    "accepted": true,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 50.95 ms ACCEPT\n"
+  },
+  {
+    "name": "VS.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 4.67 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "VS.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 6.70 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in VS section\n"
+  },
+  {
+    "name": "VS.byte_flip_20",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 6.22 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "VS.byte_flip_36",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 11.54 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "VS.byte_flip_4198",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 8.87 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "VS.byte_flip_8375",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.70 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: SegmentMismatch\n"
+  },
+  {
+    "name": "TwistRegs.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 5.46 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "TwistRegs.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.50 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in twist stage section\n"
+  },
+  {
+    "name": "TwistRegs.byte_flip_8380",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.71 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n"
+  },
+  {
+    "name": "TwistRegs.byte_flip_8396",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.61 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TwistRegs.byte_flip_32818",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.19 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TwistRegs.byte_flip_57255",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.25 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TwistRam.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 7.66 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "TwistRam.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 24.40 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in twist stage section\n"
+  },
+  {
+    "name": "TwistRam.byte_flip_57260",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.46 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: twist stage: echoed q \u2260 redrawn challenge\n"
+  },
+  {
+    "name": "TwistRam.byte_flip_57276",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.23 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TwistRam.byte_flip_94678",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.75 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[0]: \u2206\u22c6 params mismatch\n"
+  },
+  {
+    "name": "TwistRam.byte_flip_132095",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.09 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TwistTape.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.40 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "TwistTape.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.15 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in tape stage\n"
+  },
+  {
+    "name": "TwistTape.byte_flip_132100",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 42.12 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n"
+  },
+  {
+    "name": "TwistTape.byte_flip_132116",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.86 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in tape stage\n"
+  },
+  {
+    "name": "TwistTape.byte_flip_144528",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.87 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc4 (20 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "TwistTape.byte_flip_156955",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.33 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc8 (13 vars): sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "TapeScan.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 4.69 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "TapeScan.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 30.13 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in twist stage section\n"
+  },
+  {
+    "name": "TapeScan.byte_flip_156960",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.66 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: twist stage: echoed q \u2260 redrawn challenge\n"
+  },
+  {
+    "name": "TapeScan.byte_flip_156976",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.06 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TapeScan.byte_flip_168210",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.07 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TapeScan.byte_flip_179459",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.00 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TwistState.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 6.25 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "TwistState.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.89 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in state stage\n"
+  },
+  {
+    "name": "TwistState.byte_flip_179464",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.87 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "TwistState.byte_flip_179480",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.63 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 1 does not telescope\n"
+  },
+  {
+    "name": "TwistState.byte_flip_180220",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.84 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state packed identity failed\n"
+  },
+  {
+    "name": "TwistState.byte_flip_180975",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.80 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "RouterShift.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 5.95 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "RouterShift.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.32 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in shift stage\n"
+  },
+  {
+    "name": "RouterShift.byte_flip_180980",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.91 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: round 0 does not telescope\n"
+  },
+  {
+    "name": "RouterShift.byte_flip_180996",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.60 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "RouterShift.byte_flip_183674",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 22.02 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "RouterShift.byte_flip_186367",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 26.56 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "RouterStore.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 5.88 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "RouterStore.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.91 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in store stage\n"
+  },
+  {
+    "name": "RouterStore.byte_flip_186372",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.42 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "RouterStore.byte_flip_186388",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 25.62 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore: round 1 does not telescope\n"
+  },
+  {
+    "name": "RouterStore.byte_flip_188528",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.74 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore: round 15 does not telescope\n"
+  },
+  {
+    "name": "RouterStore.byte_flip_190683",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 27.12 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "Shout.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 5.93 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "Shout.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 23.01 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in shout stage\n"
+  },
+  {
+    "name": "Shout.byte_flip_190688",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.14 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "Shout.byte_flip_190704",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.28 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc0: sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "Shout.byte_flip_195586",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.94 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc3: sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "Shout.byte_flip_200483",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 22.80 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc5: sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "Mosaic.truncated",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 4.57 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+  },
+  {
+    "name": "Mosaic.trailing_byte",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 46.37 ms REJECT\nmagnetar-verify: REJECT \u2014 trailing bytes in bit-table opening\n"
+  },
+  {
+    "name": "Mosaic.byte_flip_200488",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 21.21 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n"
+  },
+  {
+    "name": "Mosaic.byte_flip_200504",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.76 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n"
+  },
+  {
+    "name": "Mosaic.byte_flip_331276",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 28.96 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+  },
+  {
+    "name": "Mosaic.byte_flip_462063",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 42.83 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+  },
+  {
+    "name": "swap_Regs_Ram_sections",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 11.01 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: identity proof count\n"
+  },
+  {
+    "name": "swap_VS_round_coefficients",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.12 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "extra_empty_section",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 5.36 ms REJECT\nmagnetar-verify: REJECT \u2014 unexpected trailing section\n"
+  },
+  {
+    "name": "trailing_garbage",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 5.96 ms REJECT\nmagnetar-verify: REJECT \u2014 unexpected trailing section\n"
+  },
+  {
+    "name": "typed_flip.VS.outer[0][0][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.50 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.VS.outer[0][11][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 10.39 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.VS.outer[1][2][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.79 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.VS.outer[1][13][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 8.40 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.VS.inner[3][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 8.75 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.VS.v_seg[14]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.45 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: SegmentMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.r_j[4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 10.92 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed r_j \u2260 redrawn challenge\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I2[0].round[8][4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 11.87 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I2[0]: round 8 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I2[1].round[1][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.70 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I2[1]: round 1 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I2[1].round[11][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.09 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I2[1]: round 11 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I3.round[5][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.17 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I3: round 6 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I3.rho[1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 11.52 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I3 \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I1[0].round[7][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 8.81 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I1[0]: round 7 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I1[1].round[0][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.09 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I1[1]: round 1 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I1[1].round[10][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.58 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I1[1]: round 11 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I1[2].round[3][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.83 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I1[2]: round 4 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.I1[2].round[12][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.94 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: I1[2]: round 12 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.incw[0][24]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.70 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.incw[1][4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.42 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.incw[1][48]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.04 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.incw[2][28]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.97 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.incw[3][8]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.90 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.incw[3][52]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.87 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.onehot[0][0].round[5][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 8.89 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u2206\u22c6[0]: round 6 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.onehot[0][1].round[3][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.03 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u2206\u22c6[0]: round 3 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.onehot[1][0].round[2][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.43 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u2206\u22c6[1]: round 2 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.onehot[1][1].round[0][4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 8.05 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u2206\u22c6[1]: round 0 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.onehot[2][0].r_prime[1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.67 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u2206\u22c6[2]: \u2206\u22c6 params mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.onehot[2][0].rho[4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 10.63 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u2206\u22c6[2]: \u2206\u22c6 \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.onehot[2][1].round[6][4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.35 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u2206\u22c6[2]: round 6 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.nonempty[0][0].rho[6]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.54 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: nonempty[0]: nonempty \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.nonempty[1][0].round[1][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.42 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: nonempty[1]: round 2 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.nonempty[1][1].round[3][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.98 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: nonempty[1]: round 3 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.nonempty[2][0].round[5][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.66 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: nonempty[2]: round 5 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.nonempty[2][1].round[7][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 10.71 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: nonempty[2]: round 7 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.bitbind[0].round[4][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.66 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: bitbind[0]: round 4 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.bitbind[0].rho[9]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 8.62 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: bitbind \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.bitbind[1].round[8][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 9.71 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: bitbind[1]: round 8 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.bitbind[2].bits[4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 8.35 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u03b3 mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRegs.bitbind[2].round[12][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.58 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: bitbind[2]: final product does not match the carried sum\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I2[0].round[1][4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.64 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I2[0]: round 1 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I2[0].round[10][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.59 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I2[0]: round 10 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I2[0].round[19][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.47 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I2[0]: round 19 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I2[0].round[28][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.01 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I2[0]: round 29 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I2[0].rho[4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.92 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I2 \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I3.round[2][4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.74 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I3: round 2 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I3.round[11][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.06 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I3: round 11 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I3.round[20][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 10.73 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I3: round 20 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I3.round[28][5]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.28 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I3: round 28 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I3.rho[8]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.92 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I3 \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[0].round[3][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.29 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1[0]: round 3 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[0].round[12][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.20 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1[0]: round 12 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[0].round[21][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.27 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1[0]: round 21 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[0].round[29][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.59 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1[0]: round 29 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[0].rho[12]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.25 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1 \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[1].round[4][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.61 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1[1]: round 4 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[1].round[13][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.83 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1[1]: round 13 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[1].round[22][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.61 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1[1]: round 23 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[1].round[30][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.60 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1[1]: round 30 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.I1[1].rho[16]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.74 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I1 \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.incw[0][24]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.78 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.incw[1][4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.47 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.incw[1][48]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.83 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.incw[2][28]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.30 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.fresh_j[2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.11 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: fresh point mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.fresh_bits[38]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.01 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[0]: \u2206\u22c6 params mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[0][0].C[0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.21 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[0]: \u2206\u22c6 params mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[0][0].rho[6]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.63 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[0]: \u2206\u22c6 \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[0][1].round[4][4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.64 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[0]: round 4 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[0][2].round[1][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.95 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[0]: round 2 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[1][0].r[5]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.52 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[1]: \u2206\u22c6 params mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[1][0].round[6][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.20 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[1]: final product does not match the carried sum\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[1][1].round[2][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.21 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[1]: round 2 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[1][2].r_prime[2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.38 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[1]: \u2206\u22c6 params mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.onehot[1][2].claim[1].value[0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.75 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[1]: final product does not match the carried sum\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.nonempty[0][0].round[15][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.94 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: nonempty[0]: final product does not match the carried sum\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.nonempty[0][1].round[11][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.94 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: nonempty[0]: round 12 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.nonempty[0][2].round[6][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.67 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: nonempty[0]: round 7 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.nonempty[1][0].round[0][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.25 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: nonempty[1]: round 1 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.nonempty[1][0].rho[4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.03 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: nonempty[1]: nonempty \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.nonempty[1][1].round[13][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 22.55 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: nonempty[1]: round 13 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.nonempty[1][2].round[9][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.44 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: nonempty[1]: round 9 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[0].gamma[8]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 13.51 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u03b3 mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[0].bits[25]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 11.89 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u03b3 mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[0].round[14][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.65 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: bitbind[0]: round 15 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[0].round[28][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.79 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: bitbind[0]: round 29 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[0].rho[10]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.08 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: bitbind \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[1].gamma[20]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.83 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u03b3 mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[1].round[3][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.57 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: bitbind[1]: round 3 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[1].round[18][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.00 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: bitbind[1]: round 19 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[1].round[30][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.93 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: bitbind[1]: round 30 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistRam.bitbind[1].rho[22]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 23.42 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: bitbind \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[0].round[10][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.33 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc0 (12 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[1].round[6][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.15 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc1 (17 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[1].round[16][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.09 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc1 (17 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[2].round[6][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.42 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc2 (19 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[2].round[17][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.87 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc2 (19 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[3].round[7][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.27 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc3 (17 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[3].finals[3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.68 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc3 (17 vars): sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[4].round[8][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.35 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc4 (20 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[4].round[14][5]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.40 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc4 (20 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[5].round[1][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.86 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc5 (16 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[5].round[15][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 21.35 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc5 (16 vars): sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[6].round[1][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.51 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc6 (20 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[6].round[11][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.93 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc6 (20 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[6].finals[7]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.31 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc6 (20 vars): sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[7].round[7][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.44 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc7 (16 vars): sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[7].finals[18]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.85 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc7 (16 vars): sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistTape.TwistTape[8].finals[1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.88 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc8 (13 vars): sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.I2[0].round[2][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.28 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: I2[0]: round 2 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.I3.round[3][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.77 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: I3: round 3 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.I1[0].round[4][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.01 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: I1[0]: round 5 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.I1[1].round[4][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.44 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: I1[1]: round 4 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.incw[0][17]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.04 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.incw[0][61]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.60 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.incw[1][41]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.41 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.incw[2][21]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 12.53 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: IncW eq-weight check failed\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.fresh_q[1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.25 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: fresh point mismatch\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.fresh_bits[31]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.66 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: \u2206\u22c6[0]: \u2206\u22c6 params mismatch\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.onehot[0][0].round[1][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.92 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: \u2206\u22c6[0]: round 1 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.onehot[1][0].round[1][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.48 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: \u2206\u22c6[1]: round 2 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.nonempty[0][0].round[2][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.12 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: nonempty[0]: round 3 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.nonempty[1][0].round[6][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.69 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: nonempty[1]: round 7 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TapeScan.bitbind[0].rho[1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 17.44 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: bitbind \u03c1* mismatch\n"
+  },
+  {
+    "name": "typed_flip.TwistState.rounds[1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.16 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 0 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.TwistState.bits[31]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 27.80 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state packed identity failed\n"
+  },
+  {
+    "name": "typed_flip.RouterShift.shift.round[13][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 22.04 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: round 13 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.RouterShift.shift.round[25][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.98 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: round 25 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.RouterShift.shift.rho[27]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 16.90 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: shift rho* mismatch\n"
+  },
+  {
+    "name": "typed_flip.RouterStore.store.round[3][1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.36 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore: round 3 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.RouterStore.store.round[14][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.68 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore: round 15 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.RouterStore.store.round[18][8]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.21 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore: round 18 does not telescope\n"
+  },
+  {
+    "name": "typed_flip.Shout.Shout[0].round[2][3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 18.11 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc0: sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.Shout.Shout[0].finals[9]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.73 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc0: sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "typed_flip.Shout.Shout[1].finals[4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.06 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc1: sumcheck: FinalMismatch\n"
+  },
+  {
+    "name": "typed_flip.Shout.Shout[3].round[1][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.80 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc3: sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.Shout.Shout[3].round[12][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 21.12 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc3: sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.Shout.Shout[4].round[12][0]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.44 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc4: sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.Shout.Shout[5].round[9][2]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 20.18 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc5: sumcheck: RoundSumMismatch\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.batch.rounds[4]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 25.68 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 1 sum check failed\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.batch.rounds[48]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 25.01 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 17 sum check failed\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.ringswitch.s[32]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 22.99 ms REJECT\nmagnetar-verify: REJECT \u2014 ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.ringswitch.s[76]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 23.01 ms REJECT\nmagnetar-verify: REJECT \u2014 ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.ringswitch.s[120]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 25.15 ms REJECT\nmagnetar-verify: REJECT \u2014 ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.ringswitch.s[164]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 29.25 ms REJECT\nmagnetar-verify: REJECT \u2014 ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.ringswitch.s[208]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 22.50 ms REJECT\nmagnetar-verify: REJECT \u2014 ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.ringswitch.s[252]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 32.78 ms REJECT\nmagnetar-verify: REJECT \u2014 ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.G.ligerito.rounds[3]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 56.17 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.ROM.batch.rounds[10]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 49.61 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table batch: mosaic batch: round 3 sum check failed\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.ROM.ringswitch.s[12]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 61.60 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.ROM.ringswitch.s[56]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 54.52 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.ROM.ringswitch.s[100]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 62.45 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.ROM.ringswitch.s[144]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 61.21 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.ROM.ringswitch.s[188]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 57.32 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.ROM.ringswitch.s[232]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 54.34 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.ROM.ligerito.rounds[1]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 55.37 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.RAM0.batch.rounds[27]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 52.24 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table batch: mosaic batch: round 10 sum check failed\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.RAM0.ringswitch.s[32]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 49.43 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.RAM0.ringswitch.s[76]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 55.82 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.RAM0.ringswitch.s[120]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 62.50 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.RAM0.ringswitch.s[164]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 68.82 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.RAM0.ringswitch.s[208]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 52.59 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "typed_flip.Mosaic.RAM0.ringswitch.s[252]",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 58.74 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table ring switch: ringswitch: eq check failed (s inconsistent with claimed v)\n"
+  },
+  {
+    "name": "TwistRegs.nonzero_F128_high_half",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.89 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TwistRam.nonzero_F128_high_half",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.24 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TapeScan.nonzero_F128_high_half",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.71 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "TwistState.nonzero_F128_high_half",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 14.78 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "RouterShift.nonzero_F128_high_half",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 19.72 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  },
+  {
+    "name": "RouterStore.nonzero_F128_high_half",
+    "returncode": 1,
+    "accepted": false,
+    "expected_accept": false,
+    "stderr": "[verify-warm] run 1/1 15.93 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n"
+  }
+]

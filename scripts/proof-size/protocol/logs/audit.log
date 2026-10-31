@@ -1,0 +1,79 @@
+{
+  "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "source_tree": "c643731484cfd562d1985c8df2eeef7fa142bb39",
+  "T": 128,
+  "retired": 108,
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "cycle_flag": 4096,
+  "bytes": 462064,
+  "hashes": {
+    "guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "guests/hot-cell-increment.elf": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+    "scripts/proof-size/protocol/artifacts/seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "scripts/proof-size/protocol/artifacts/proof.bin": "ff6b3f73610e93cbc6c9962f51d71804216f2d913e9c80a58ba0a95031d8ac26",
+    "scripts/proof-size/protocol/artifacts/vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "scripts/proof-size/protocol/artifacts/public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+    "target/release/magnetar-prove": "83ae6b7887d8f63cfcc11f1229254f4bcd08f1218c81d68956be4c4142084fef",
+    "target/release/magnetar-verify": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37",
+    "target/release/magnetar-preprocess": "95fd8559f5c4664fa472d0cac4cd1fa7a19d6ae0c9abd961852dba38a6874161",
+    "scripts/proof-size/protocol/artifacts/protocol-probe": "eeaa69bb79acff25821df94274fd63f2b90f09f944b96cc85dbbfc2d9d2f3ab8",
+    "scripts/proof-size/protocol/probe.rs": "c7e65cd069ccd758ef4bbd6672b93c85756730af901cd1c10a064ad018fd9222",
+    "scripts/proof-size/protocol/audit.py": "23e0f05a1138de8933162c44bff0179d843b4051d7b9bae492b650da2b1b0bf3"
+  },
+  "geometry": [
+    {
+      "lt": 7,
+      "a_rom": 6,
+      "cols": 4096,
+      "segment_components": 28,
+      "extra_components": 31,
+      "components": 59,
+      "l": 20,
+      "n": 13,
+      "ring_rounds": 12,
+      "dims": [
+        [
+          7,
+          6
+        ]
+      ]
+    },
+    {
+      "lt": 20,
+      "a_rom": 6,
+      "cols": 4096,
+      "segment_components": 28,
+      "extra_components": 31,
+      "components": 59,
+      "l": 33,
+      "n": 26,
+      "ring_rounds": 25,
+      "dims": [
+        [
+          20,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ]
+    }
+  ],
+  "echo_bytes": 33088,
+  "mandatory_zero_high_bytes": 76608,
+  "cases": 246,
+  "accepted_mutations": [
+    "TwistRegs.absent_tag_2",
+    "TwistRegs.absent_tag_255",
+    "TwistRegs.absent_tag_4294967295",
+    "TwistRegs.I2[0].reordered_claims"
+  ],
+  "unexpected_rejections": [],
+  "platform": "Linux-6.8.0-101-generic-x86_64-with-glibc2.41",
+  "thread_env": {
+    "RAYON_NUM_THREADS": "2",
+    "MAGNETAR_THREADS": "2"
+  }
+}
+ACCOUNTING_EXACT 462064 CASES 246 ACCEPTED_MUTATIONS ['TwistRegs.absent_tag_2', 'TwistRegs.absent_tag_255', 'TwistRegs.absent_tag_4294967295', 'TwistRegs.I2[0].reordered_claims']

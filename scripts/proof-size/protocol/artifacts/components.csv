@@ -1,0 +1,13 @@
+component,bytes_before,bytes_after,source,security_effect
+header,16,16,c3_to_bytes/ProofWriter,statement/version
+VS,8360,8360,baseline canonical wire includes length,unchanged; audit only
+TwistRegs,48880,48880,baseline canonical wire includes length,unchanged; audit only
+TwistRam,74840,74840,baseline canonical wire includes length,unchanged; audit only
+TwistTape,24860,24860,baseline canonical wire includes length,unchanged; audit only
+TapeScan,22504,22504,baseline canonical wire includes length,unchanged; audit only
+TwistState,1516,1516,baseline canonical wire includes length,unchanged; audit only
+RouterShift,5392,5392,baseline canonical wire includes length,unchanged; audit only
+RouterStore,4316,4316,baseline canonical wire includes length,unchanged; audit only
+Shout,9800,9800,baseline canonical wire includes length,unchanged; audit only
+Mosaic,261580,261580,baseline canonical wire includes length,unchanged; audit only
+TOTAL,462064,462064,sum exact,no tuning promotion
