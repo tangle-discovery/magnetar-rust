@@ -1,0 +1,89 @@
+[
+  {
+    "id": "CMS19",
+    "retrieved_pdf_url": "https://eprint.iacr.asia/2019/834.pdf",
+    "canonical_pdf_url": "https://eprint.iacr.org/2019/834.pdf",
+    "sha256": "c3258e2faa339bdc441403d73aba9fee7d03687121c3369ef007ccce71cd2b41",
+    "byte_length": 653660,
+    "pdf_pages": [
+      22,
+      24,
+      42,
+      44,
+      45,
+      46,
+      47
+    ],
+    "version": "January 14, 2020; PDF page = printed page + 2"
+  },
+  {
+    "id": "BGKTTZ23",
+    "retrieved_pdf_url": "https://www.pratyush.site/publication/fsfriplonk/fsfriplonk.pdf",
+    "canonical_pdf_url": "https://eprint.iacr.org/2023/1071.pdf",
+    "sha256": "01b897fc2a29a91c3a0228570e626ceacf04b9774b4d1a8aaa4b2e79061234af",
+    "byte_length": 994820,
+    "pdf_pages": [
+      23,
+      24,
+      25,
+      62
+    ],
+    "version": "Author-hosted 86-page version retrieved 2026-10-31"
+  },
+  {
+    "id": "DFM20",
+    "retrieved_pdf_url": "https://arxiv.org/pdf/2003.05207",
+    "canonical_pdf_url": "https://eprint.iacr.org/2020/282.pdf",
+    "sha256": "73c54083050c9170769ca3cfbe38f05395e4a6db39e4fffa1b8992b59ef824aa",
+    "byte_length": 405689,
+    "pdf_pages": [
+      6,
+      12,
+      13
+    ],
+    "version": "arXiv2003.05207v3, March7,2022"
+  },
+  {
+    "id": "Magnetar",
+    "retrieved_pdf_url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf",
+    "canonical_pdf_url": "https://eprint.iacr.org/2026/2423.pdf",
+    "sha256": "5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b",
+    "byte_length": 553724,
+    "pdf_pages": [
+      13,
+      14,
+      15,
+      34,
+      35
+    ],
+    "version": "Downloaded PDF cover October5,2026; mount labels revised October15,2026; wording checked"
+  },
+  {
+    "id": "Ligerito",
+    "retrieved_pdf_url": "https://angeris.github.io/papers/ligerito.pdf",
+    "canonical_pdf_url": "https://eprint.iacr.org/2025/1187.pdf",
+    "sha256": "829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257",
+    "byte_length": 217470,
+    "pdf_pages": [
+      5,
+      14,
+      15,
+      16,
+      17
+    ],
+    "version": "May2025, author-hosted26pages retrieved2026-10-31"
+  },
+  {
+    "id": "DG24",
+    "retrieved_pdf_url": "https://eprint.iacr.asia/2024/1351.pdf",
+    "canonical_pdf_url": "https://eprint.iacr.org/2024/1351.pdf",
+    "sha256": "1ccca8e1268d60a01737a5ceec038a8e6010a8cf07ed41cd57c51196abfe30ee",
+    "byte_length": 361334,
+    "pdf_pages": [
+      3,
+      6,
+      10
+    ],
+    "version": "Downloaded ePrint version; Theorem2.2 and Corollary3.7"
+  }
+]

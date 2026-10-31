@@ -1,0 +1,93 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+   Compiling mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `mhash` (lib) generated 2 warnings
+warning: `mhash` (lib test) generated 2 warnings (2 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.86s
+     Running unittests src/lib.rs (target/debug/deps/mhash-4902ce1ea2f4c476)
+
+running 39 tests
+test dom::tests::registry_values_are_pairwise_distinct ... ok
+test keccak::tests::sha3_256_kat_empty ... ok
+test keccak::tests::sha3_256_kat_200xa3 ... ok
+test keccak::tests::shake256_kat_empty ... ok
+test keccak::tests::shake256_abc_cross_checked ... ok
+test keccak::tests::shake256_multi_absorb_matches_single ... ok
+test merkle::tests::merkle_encoding_pins ... ok
+test keccak::tests::shake256_squeeze_continuation ... ok
+test keccak::tests::sha3_256_kat_abc ... ok
+test merkle::tests::merkle_rejects_wrong_path_lengths ... ok
+test merkle::tests::merkle_two_leaf_root_expression ... ok
+test keccak::tests::sha3_all_widths_independent_rate_boundary_vectors ... ok
+test merkle::tests::merkle_node_x4_matches_merkle_node ... ok
+test sha2::tests::leaf_midstate_matches_merkle_leaf ... ok
+test keccak::tests::shake256_more_independent_crosschecks ... ok
+test sha2::tests::sha256_kat_abc ... ok
+test sha2::tests::absorb_group_x4_matches_sequential ... ok
+test sha2::tests::sha256_kat_two_block ... ok
+test sha2::tests::sha256_kat_empty ... ok
+test transcript::tests::absorb_field256_participates_and_framing_golden_vector ... ok
+test shani::tests::compress_x2_x4_match_sequential ... ok
+test transcript::tests::field256_corresponds_to_field_challenge_same_digest ... ok
+test merkle::tests::merkle_rejects_tampering ... ok
+test transcript::tests::field256_determinism_and_domain_separation ... ok
+test transcript::tests::transcript_all_absorb_kinds_participate ... ok
+test transcript::tests::transcript_challenge_u32_bounds ... ok
+test transcript::tests::transcript_challenges_do_not_mutate_state ... ok
+test merkle::tests::merkle_leaf_x4_matches_merkle_leaf ... ok
+test transcript::tests::transcript_domain_separation ... ok
+test transcript::tests::transcript_framing_golden_vectors ... ok
+test transcript::tests::transcript_genesis_is_domain_seeded ... ok
+test transcript::tests::u64_query_rejection_matches_framed_sha256_and_counter ... ok
+test transcript::tests::transcript_1024_challenges_pairwise_distinct ... ok
+test transcript::tests::field256_1024_challenges_pairwise_distinct ... ok
+test sha2::tests::sha256_incremental_matches_oneshot ... ok
+test transcript::tests::transcript_determinism_100_random_sequences ... ok
+test sha2::tests::sha256_kat_million_a ... ok
+test merkle::tests::merkle_roundtrip_1_to_32_leaves_all_indices ... ok
+test merkle::tests::merkle_4096_leaf_property ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.79s
+
+   Doc-tests mhash
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
