@@ -1,0 +1,317 @@
+{
+  "scope": "Rerun the baseline raw opening parser on the bound repaired proof.\n\nThis is independent execution of the accounting worker's parser, not a second\nparser implementation. The native current-source decoder is a separate gate.",
+  "source": "9a12003a149c16b07badc60b36f7f4911c13152e",
+  "proof_sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+  "parser_sha256": "1ee46ea931de560ba8e38376a961e3c2f1dbe4fecccca5f4753235741ebdc68f",
+  "baseline_account_sha256": "ae3cce3e6ad0f93b89118eea252d159c6cbf9426b23cc8627b68b5886d8b7b1f",
+  "Mosaic_bytes": 566152,
+  "opening_ranges": {
+    "G": [
+      339164,
+      856712
+    ],
+    "ROM": [
+      856716,
+      885912
+    ],
+    "RAM0": [
+      885912,
+      905316
+    ]
+  },
+  "opening_bytes": {
+    "G": 517548,
+    "ROM": 29196,
+    "RAM0": 19404
+  },
+  "categories": {
+    "hash": 198368,
+    "field256": 38016,
+    "internal_framing": 40,
+    "field128": 329728
+  },
+  "leaves": [
+    {
+      "start": 339164,
+      "end": 339196,
+      "bytes": 32,
+      "kind": "hash",
+      "label": "Mosaic/cm_G"
+    },
+    {
+      "start": 339196,
+      "end": 340284,
+      "bytes": 1088,
+      "kind": "field256",
+      "label": "Mosaic/batch.r_G_v_G"
+    },
+    {
+      "start": 340284,
+      "end": 340288,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/batch.round_count"
+    },
+    {
+      "start": 340288,
+      "end": 343456,
+      "bytes": 3168,
+      "kind": "field256",
+      "label": "Mosaic/batch.rounds"
+    },
+    {
+      "start": 343456,
+      "end": 343460,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/ringswitch_bytes"
+    },
+    {
+      "start": 343460,
+      "end": 351652,
+      "bytes": 8192,
+      "kind": "field256",
+      "label": "Mosaic/ringswitch/s"
+    },
+    {
+      "start": 351652,
+      "end": 354052,
+      "bytes": 2400,
+      "kind": "field256",
+      "label": "Mosaic/ringswitch/rounds"
+    },
+    {
+      "start": 354052,
+      "end": 354084,
+      "bytes": 32,
+      "kind": "field256",
+      "label": "Mosaic/ringswitch/final"
+    },
+    {
+      "start": 354084,
+      "end": 354088,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/ligerito_bytes"
+    },
+    {
+      "start": 354088,
+      "end": 354120,
+      "bytes": 32,
+      "kind": "hash",
+      "label": "Mosaic/ligerito/roots"
+    },
+    {
+      "start": 354120,
+      "end": 506696,
+      "bytes": 152576,
+      "kind": "field128",
+      "label": "Mosaic/ligerito/level[0].rows"
+    },
+    {
+      "start": 506696,
+      "end": 659272,
+      "bytes": 152576,
+      "kind": "field128",
+      "label": "Mosaic/ligerito/level[1].rows"
+    },
+    {
+      "start": 659272,
+      "end": 768936,
+      "bytes": 109664,
+      "kind": "hash",
+      "label": "Mosaic/ligerito/level[0].merkle_paths"
+    },
+    {
+      "start": 768936,
+      "end": 854760,
+      "bytes": 85824,
+      "kind": "hash",
+      "label": "Mosaic/ligerito/level[1].merkle_paths"
+    },
+    {
+      "start": 854760,
+      "end": 856680,
+      "bytes": 1920,
+      "kind": "field256",
+      "label": "Mosaic/ligerito/sumcheck.rounds"
+    },
+    {
+      "start": 856680,
+      "end": 856712,
+      "bytes": 32,
+      "kind": "field256",
+      "label": "Mosaic/ligerito/w"
+    },
+    {
+      "start": 856712,
+      "end": 856716,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/rom_opening_bytes"
+    },
+    {
+      "start": 856716,
+      "end": 857196,
+      "bytes": 480,
+      "kind": "field256",
+      "label": "Mosaic/ROM/batch.r_G_v_G"
+    },
+    {
+      "start": 857196,
+      "end": 857200,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/ROM/batch.round_count"
+    },
+    {
+      "start": 857200,
+      "end": 858544,
+      "bytes": 1344,
+      "kind": "field256",
+      "label": "Mosaic/ROM/batch.rounds"
+    },
+    {
+      "start": 858544,
+      "end": 858548,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/ROM/ringswitch_bytes"
+    },
+    {
+      "start": 858548,
+      "end": 866740,
+      "bytes": 8192,
+      "kind": "field256",
+      "label": "Mosaic/ROM/ringswitch/s"
+    },
+    {
+      "start": 866740,
+      "end": 867316,
+      "bytes": 576,
+      "kind": "field256",
+      "label": "Mosaic/ROM/ringswitch/rounds"
+    },
+    {
+      "start": 867316,
+      "end": 867348,
+      "bytes": 32,
+      "kind": "field256",
+      "label": "Mosaic/ROM/ringswitch/final"
+    },
+    {
+      "start": 867348,
+      "end": 867352,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/ROM/ligerito_bytes"
+    },
+    {
+      "start": 867352,
+      "end": 883736,
+      "bytes": 16384,
+      "kind": "field128",
+      "label": "Mosaic/ROM/ligerito/level[0].rows"
+    },
+    {
+      "start": 883736,
+      "end": 885784,
+      "bytes": 2048,
+      "kind": "hash",
+      "label": "Mosaic/ROM/ligerito/level[0].merkle_paths"
+    },
+    {
+      "start": 885784,
+      "end": 885880,
+      "bytes": 96,
+      "kind": "field256",
+      "label": "Mosaic/ROM/ligerito/sumcheck.rounds"
+    },
+    {
+      "start": 885880,
+      "end": 885912,
+      "bytes": 32,
+      "kind": "field256",
+      "label": "Mosaic/ROM/ligerito/w"
+    },
+    {
+      "start": 885912,
+      "end": 886360,
+      "bytes": 448,
+      "kind": "field256",
+      "label": "Mosaic/RAM0/batch.r_G_v_G"
+    },
+    {
+      "start": 886360,
+      "end": 886364,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/RAM0/batch.round_count"
+    },
+    {
+      "start": 886364,
+      "end": 887612,
+      "bytes": 1248,
+      "kind": "field256",
+      "label": "Mosaic/RAM0/batch.rounds"
+    },
+    {
+      "start": 887612,
+      "end": 887616,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/RAM0/ringswitch_bytes"
+    },
+    {
+      "start": 887616,
+      "end": 895808,
+      "bytes": 8192,
+      "kind": "field256",
+      "label": "Mosaic/RAM0/ringswitch/s"
+    },
+    {
+      "start": 895808,
+      "end": 896288,
+      "bytes": 480,
+      "kind": "field256",
+      "label": "Mosaic/RAM0/ringswitch/rounds"
+    },
+    {
+      "start": 896288,
+      "end": 896320,
+      "bytes": 32,
+      "kind": "field256",
+      "label": "Mosaic/RAM0/ringswitch/final"
+    },
+    {
+      "start": 896320,
+      "end": 896324,
+      "bytes": 4,
+      "kind": "internal_framing",
+      "label": "Mosaic/RAM0/ligerito_bytes"
+    },
+    {
+      "start": 896324,
+      "end": 904516,
+      "bytes": 8192,
+      "kind": "field128",
+      "label": "Mosaic/RAM0/ligerito/level[0].rows"
+    },
+    {
+      "start": 904516,
+      "end": 905284,
+      "bytes": 768,
+      "kind": "hash",
+      "label": "Mosaic/RAM0/ligerito/level[0].merkle_paths"
+    },
+    {
+      "start": 905284,
+      "end": 905316,
+      "bytes": 32,
+      "kind": "field256",
+      "label": "Mosaic/RAM0/ligerito/w"
+    }
+  ],
+  "native_current_full_decode": "separate worker gate pending",
+  "sum_to_length": true
+}
