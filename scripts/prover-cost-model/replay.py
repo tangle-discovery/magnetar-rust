@@ -86,6 +86,22 @@ def validate_source(base):
         growths[folder] = per
     print("ARCHIVED_CHECKS_OK before={:.9f}/dbl after={:.9f}/dbl dispute=OPEN".format(
         growths["c3-scale-20261020"], growths["after-vsouter"]))
+    rates = json.loads(get(base, "rc3-rates.json"))
+    for row in rates:
+        log = get(base, "rc3-rates/" + row["label"] + "/prove.log")
+        assert h(log) == row["files"]["prove.log"]["sha256"]
+        wall = int(re.search(rb"^WALL_MS (\d+)$", log, re.M)[1]) / 1000
+        hdr = get(base, "rc3-rates/" + row["label"] + "/proof-header.hex").decode().strip()
+        magic, version, k, retired = struct.unpack("<4sIII", bytes.fromhex(hdr))
+        assert magic == b"MAGP" and version == row["version"] and k == row["log2_t"] == 20
+        assert row["T"] == 1 << k and row["retired"] == retired
+        close(row["whole_cli_wall_s"], wall)
+        close(row["padded_cycles_per_s"], (1 << k) / wall)
+        close(row["retired_cycles_per_s"], retired / wall)
+        close(row["raw_cross_host_ratio_padded"], row["paper_table3_2p20_rate"] * wall / (1 << k))
+        assert row["scope_equivalence"].startswith("NO") and row["host_equivalence"].startswith("NO")
+        assert row["runtime_binary_sha256"] == "UNKNOWN"
+    print("RC3_RATE_ARITHMETIC_OK scope/host mismatch retained; no normalized speedup")
 
 
 def validate_scaling(info):

@@ -119,6 +119,40 @@ def source_audit(repo, out):
     result = {"schema": "prover-cost-source-v1", "profiles": profiles,
               "archived": receipts, "dispute": {"id": "c309bb08b9af", "status": "OPEN",
               "note": "Arithmetic validates archived data; wall ratios do not establish an impossibility theorem or adjudicate the referee."}}
+    # These receipts existed in rc3; later Route-A Fibonacci receipts are distinct.
+    rate_rows = []
+    for label, folder, paper_rate in (("fibonacci", "benches/verify-scale/e20", 7.54e6),
+            ("stream-copy", "benches/verify-scale/stream-copy-scale/e20", 6.53e6)):
+        files = {}
+        dest = out / "rc3-rates" / label
+        dest.mkdir(parents=True)
+        for name in ("proof.bin", "prove.log", "seed.bin", "public.json", "vk.bin"):
+            data = blob(repo, RC3, folder + "/" + name)
+            files[name] = {"git_path": folder + "/" + name, "sha256": sha(data), "bytes": len(data)}
+            if name == "proof.bin":
+                work = header(data)
+                hdr = data[:16].hex()
+                (dest / "proof-header.hex").write_text(hdr + "\n")
+            elif name == "seed.bin":
+                seed = data.hex()
+            elif name == "prove.log":
+                log = data.decode()
+                (dest / name).write_bytes(data)
+            elif name == "public.json":
+                (dest / name).write_bytes(data)
+        wall = int(re.search(r"^WALL_MS (\d+)$", log, re.M)[1]) / 1000
+        assert re.search(r"^EXIT 0$", log, re.M)
+        rate_rows.append({"label": label, "evidence_commit": RC3, "files": files,
+                          "header_hex": hdr, **work, "whole_cli_wall_s": wall,
+                          "padded_cycles_per_s": work["T"] / wall,
+                          "retired_cycles_per_s": work["retired"] / wall,
+                          "paper_table3_2p20_rate": paper_rate,
+                          "raw_cross_host_ratio_padded": paper_rate * wall / work["T"],
+                          "seed_hex": seed, "runtime_binary_sha256": "UNKNOWN",
+                          "workload_equivalence": "UNKNOWN: scale guest vs paper workload",
+                          "scope_equivalence": "NO: whole CLI vs paper proving-only",
+                          "host_equivalence": "NO: archived Beelink vs paper M4 Max"})
+    write_json(out / "rc3-rates.json", rate_rows)
     write_json(out / "source-audit.json", result)
     print("SOURCE_CHECKS_OK opt-level=3; archived ratios recomputed; dispute OPEN")
 
