@@ -2061,6 +2061,34 @@ mod tests {
                 assert_eq!(table.bits, other.bits);
                 assert_eq!(table.words, other.words);
             }
+            // Ordinary memory proving constructs its auxiliaries privately
+            // after its own challenges. Compare every packed word with the
+            // challenge-free C3 preparation, without sampling/replaying a
+            // transcript to discover any input to G.
+            let stage = memwire::twist_stage_prove(
+                &mut Transcript::new("C3-deterministic-aux-stage-oracle"),
+                &trace,
+                &params,
+                &[],
+                (0..=p).map(|s| s as u32).collect(),
+            );
+            assert_eq!(stage.aux.len(), aux.len());
+            for ((code, table), (other_code, other)) in aux.iter().zip(&stage.aux) {
+                assert_eq!(code, other_code);
+                assert_eq!(table.bits, other.bits);
+                assert_eq!(table.words, other.words);
+            }
+            let mut malformed = trace.clone();
+            malformed.read_addrs[0].pop();
+            assert!(prepare_twist_aux(&malformed, &params).is_err());
+            let mut malformed = trace.clone();
+            malformed.write_addrs[0] = 1usize << a;
+            assert!(prepare_twist_aux(&malformed, &params).is_err());
+            let mut malformed = trace.clone();
+            malformed.incs.pop();
+            assert!(prepare_twist_aux(&malformed, &params).is_err());
+            let invalid = TwistStageParams { d: 0, ..params };
+            assert!(prepare_twist_aux(&trace, &invalid).is_err());
         }
     }
 

@@ -1,0 +1,60 @@
+[
+  {
+    "name": "preprocess",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli",
+    "exit": 0,
+    "expected_exit": 0,
+    "wall_s": 0.032346219988539815,
+    "cpu_s": 0.022132,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "prove",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli",
+    "exit": 0,
+    "expected_exit": 0,
+    "wall_s": 1.0177461720013525,
+    "cpu_s": 1.2091589999999999,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "honest",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli/honest/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli/honest/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli/honest/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair-cli",
+    "exit": 1,
+    "expected_exit": 0,
+    "wall_s": 0.004354973993031308,
+    "cpu_s": 0.0016340000000000798,
+    "peak_rss_kib": null
+  }
+]
