@@ -1,0 +1,7 @@
+CANARY_REJECTED missing-row
+CANARY_REJECTED wrong-output-typed-pass
+CANARY_REJECTED blank
+CANARY_REJECTED nan
+CANARY_REJECTED verdict-as-output
+CANARY_REJECTED wrong-elf
+RV64I_AUDIT 105/105 guests; 385/385 semantics; 6/6 canaries rejected

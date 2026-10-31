@@ -1,0 +1,86 @@
+[
+  {
+    "guest": "fibonacci",
+    "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed_hex": "558f3b4d99b6bf595d3184dd438914e7f7b27d958de0284a3366dcf81983def3",
+    "reference_engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "expected_hex": "afe5937c999ccc6c",
+    "observed_hex": "afe5937c999ccc6c",
+    "pass_": true,
+    "python_cycles": 213,
+    "model_hex": "afe5937c999ccc6c",
+    "qemu_ecalls": 6
+  },
+  {
+    "guest": "fibonacci",
+    "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed_hex": "0e3ffb0cdf45d072ffb6622280184b66376c273301e7fb586491a987a3264fba",
+    "reference_engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "expected_hex": "e3b02615e9b34e3d",
+    "observed_hex": "e3b02615e9b34e3d",
+    "pass_": true,
+    "python_cycles": 178,
+    "model_hex": "e3b02615e9b34e3d",
+    "qemu_ecalls": 6
+  },
+  {
+    "guest": "fibonacci",
+    "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed_hex": "ba9b9c5e3f6aa6352a114e7684a0d3bd914435353044eeca7ab36ef70061845f",
+    "reference_engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "expected_hex": "9a3c73c9857baeae",
+    "observed_hex": "9a3c73c9857baeae",
+    "pass_": true,
+    "python_cycles": 238,
+    "model_hex": "9a3c73c9857baeae",
+    "qemu_ecalls": 6
+  },
+  {
+    "guest": "fibonacci",
+    "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "reference_engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "expected_hex": "0000000000000000",
+    "observed_hex": "0000000000000000",
+    "pass_": true,
+    "python_cycles": 108,
+    "model_hex": "0000000000000000",
+    "qemu_ecalls": 6
+  },
+  {
+    "guest": "fibonacci",
+    "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "reference_engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "expected_hex": "c0f572e1feffffff",
+    "observed_hex": "c0f572e1feffffff",
+    "pass_": true,
+    "python_cycles": 263,
+    "model_hex": "c0f572e1feffffff",
+    "qemu_ecalls": 6
+  },
+  {
+    "guest": "fibonacci",
+    "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "reference_engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "expected_hex": "c04d91d4175b9ee1",
+    "observed_hex": "c04d91d4175b9ee1",
+    "pass_": true,
+    "python_cycles": 108,
+    "model_hex": "c04d91d4175b9ee1",
+    "qemu_ecalls": 6
+  },
+  {
+    "guest": "fibonacci",
+    "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed_hex": "55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa",
+    "reference_engine": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "expected_hex": "9d772150ae51ae51",
+    "observed_hex": "9d772150ae51ae51",
+    "pass_": true,
+    "python_cycles": 213,
+    "model_hex": "9d772150ae51ae51",
+    "qemu_ecalls": 6
+  }
+]

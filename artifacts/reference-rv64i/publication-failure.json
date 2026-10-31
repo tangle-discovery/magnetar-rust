@@ -1,0 +1,7 @@
+{
+  "failed_payload_bytes": 6294730,
+  "old_capsule_sha256": "8aa39bbd554da6b9e0894f9fb3062d9fb7ceb01bfea9e8e8f03f952fcbee846e",
+  "observed_error": "urllib.error.URLError: <urlopen error [Errno 104] Connection reset by peer>, during SSL sendall of Knowledge proposal",
+  "assessment": "Transport rejected a multi-megabyte upload; no successful publication receipt received. Retain all files using global exact-line deduplication and publish result/reproducer/capsule atomically in a smaller request, auxiliary pages in separate requests.",
+  "runtime_tools": "Codex exposed Runtime tools disappeared on wake. Authenticated configured MCP endpoint remained reachable; recovery client uses existing in-memory env headers and never prints or stores credentials."
+}

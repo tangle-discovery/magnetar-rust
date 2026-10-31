@@ -1,0 +1,9 @@
+guest | elf_sha256 | seed_hex | reference_engine | expected_hex | observed_hex | pass
+fibonacci | 37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219 | 558f3b4d99b6bf595d3184dd438914e7f7b27d958de0284a3366dcf81983def3 | QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1) | afe5937c999ccc6c | afe5937c999ccc6c | True
+fibonacci | 37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219 | 0e3ffb0cdf45d072ffb6622280184b66376c273301e7fb586491a987a3264fba | QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1) | e3b02615e9b34e3d | e3b02615e9b34e3d | True
+fibonacci | 37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219 | ba9b9c5e3f6aa6352a114e7684a0d3bd914435353044eeca7ab36ef70061845f | QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1) | 9a3c73c9857baeae | 9a3c73c9857baeae | True
+fibonacci | 37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219 | 0000000000000000000000000000000000000000000000000000000000000000 | QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1) | 0000000000000000 | 0000000000000000 | True
+fibonacci | 37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219 | ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff | QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1) | c0f572e1feffffff | c0f572e1feffffff | True
+fibonacci | 37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219 | 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f | QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1) | c04d91d4175b9ee1 | c04d91d4175b9ee1 | True
+fibonacci | 37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219 | 55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa | QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1) | 9d772150ae51ae51 | 9d772150ae51ae51 | True
+RV64I_REFERENCE 7/7 PASS; 0 failures

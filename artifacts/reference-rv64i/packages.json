@@ -1,0 +1,110 @@
+[
+  {
+    "Package": "qemu-system-riscv",
+    "Version": "1:10.0.13+ds-0+deb13u1",
+    "Filename": "pool/main/q/qemu/qemu-system-riscv_10.0.13+ds-0+deb13u1_amd64.deb",
+    "SHA256": "80effad6aa07c09a7532e1b731c04ec9a32c545c2b9597320ec16ae59d2f34a2"
+  },
+  {
+    "Package": "libcapstone5",
+    "Version": "5.0.7-1~deb13u1",
+    "Filename": "pool/main/c/capstone/libcapstone5_5.0.7-1~deb13u1_amd64.deb",
+    "SHA256": "775187a7be26bb0b076d1979a02163b943dbc13eb4adb0efc503223a03c75422"
+  },
+  {
+    "Package": "libpixman-1-0",
+    "Version": "0.44.0-3",
+    "Filename": "pool/main/p/pixman/libpixman-1-0_0.44.0-3_amd64.deb",
+    "SHA256": "3862c87596f6b4b60fc916395fd69aa10af28a875a8e5c081a8cf30ddd120bd6"
+  },
+  {
+    "Package": "libpng16-16t64",
+    "Version": "1.6.48-1+deb13u5",
+    "Filename": "pool/main/libp/libpng1.6/libpng16-16t64_1.6.48-1+deb13u5_amd64.deb",
+    "SHA256": "2465b4e9fa85cff54dc10a6da3e64074d8d9292c86e4a8f989b809d6b158e97e"
+  },
+  {
+    "Package": "libjpeg62-turbo",
+    "Version": "1:2.1.5-4",
+    "Filename": "pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.1.5-4_amd64.deb",
+    "SHA256": "5504299ad0e3c0a9ca9f962a68a650a040db52f9f416a109e74df48d55601d3f"
+  },
+  {
+    "Package": "libpmem1",
+    "Version": "1.13.1-1.1+b1",
+    "Filename": "pool/main/p/pmdk/libpmem1_1.13.1-1.1+b1_amd64.deb",
+    "SHA256": "7d972d6958e915ce602e4b90debc6b4b91a01dfea1fe003d0b013756e7d9d863"
+  },
+  {
+    "Package": "libfdt1",
+    "Version": "1.7.2-2+b1",
+    "Filename": "pool/main/d/device-tree-compiler/libfdt1_1.7.2-2+b1_amd64.deb",
+    "SHA256": "8e37034d7864807ae2063efcc82fc79aad59069546212e6e0908ed67f9f7e107"
+  },
+  {
+    "Package": "libnuma1",
+    "Version": "2.0.19-1",
+    "Filename": "pool/main/n/numactl/libnuma1_2.0.19-1_amd64.deb",
+    "SHA256": "e578583f73f8208564e5035b18aa729c441fc7ecb389c666923552e123f4d655"
+  },
+  {
+    "Package": "librdmacm1t64",
+    "Version": "56.1-1",
+    "Filename": "pool/main/r/rdma-core/librdmacm1t64_56.1-1_amd64.deb",
+    "SHA256": "5b56911725905b8e2a8389c99416ca078395c4ca8ce0d516bc758d5be0134687"
+  },
+  {
+    "Package": "libibverbs1",
+    "Version": "56.1-1",
+    "Filename": "pool/main/r/rdma-core/libibverbs1_56.1-1_amd64.deb",
+    "SHA256": "4c3b889607586e6328964a5f98e01ef01daa415be24334d743d6654aab4c47a4"
+  },
+  {
+    "Package": "libvdeplug2t64",
+    "Version": "4.0.1-5.1+b1",
+    "Filename": "pool/main/v/vdeplug4/libvdeplug2t64_4.0.1-5.1+b1_amd64.deb",
+    "SHA256": "01291e2c8e28e91eac6b59c983a3a44e29ad0ddb8622699fbb84cbd5f26334a4"
+  },
+  {
+    "Package": "libaio1t64",
+    "Version": "0.3.113-8+b1",
+    "Filename": "pool/main/liba/libaio/libaio1t64_0.3.113-8+b1_amd64.deb",
+    "SHA256": "490c8a2d116001a5f3b0a6d7a7aabf6a7b629366590dc5c3f75b078e931dd129"
+  },
+  {
+    "Package": "liburing2",
+    "Version": "2.9-1",
+    "Filename": "pool/main/libu/liburing/liburing2_2.9-1_amd64.deb",
+    "SHA256": "4b589c00c7a51172aace2cb2fb3d3ff32daf86c644023126dcfcaa840cc941ea"
+  },
+  {
+    "Package": "libndctl6",
+    "Version": "81-1",
+    "Filename": "pool/main/n/ndctl/libndctl6_81-1_amd64.deb",
+    "SHA256": "fe60a05d42e61cb9f49a90b872aa5ca569363b13459ee0d405243c37a7de7c93"
+  },
+  {
+    "Package": "libdaxctl1",
+    "Version": "81-1",
+    "Filename": "pool/main/n/ndctl/libdaxctl1_81-1_amd64.deb",
+    "SHA256": "6296eb5c976743ba0defb7a061ef081238ca072cf569c6bb96fd3f9095c58a30"
+  },
+  {
+    "Package": "libnl-3-200",
+    "Version": "3.7.0-2",
+    "Filename": "pool/main/libn/libnl3/libnl-3-200_3.7.0-2_amd64.deb",
+    "SHA256": "ce5c153953016be42def7b105f37d55eae07a9608d1dfe6bcb03cc017fc384cb"
+  },
+  {
+    "Package": "libnl-route-3-200",
+    "Version": "3.7.0-2",
+    "Filename": "pool/main/libn/libnl3/libnl-route-3-200_3.7.0-2_amd64.deb",
+    "SHA256": "1c8c95542688996cff8e954583642b10a3bd78b69954f565fda62144c2bc3897"
+  },
+  {
+    "Package": "libkmod2",
+    "Version": "34.2-2",
+    "Filename": "pool/main/k/kmod/libkmod2_34.2-2_amd64.deb",
+    "SHA256": "ee6c50ebac79aa9795e8bf9aa01d94c99984d09d22598c66be0f8ba917b62179"
+  }
+]
