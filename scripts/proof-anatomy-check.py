@@ -27,6 +27,10 @@ def fixture():
     rom = opening(13, False)
     mosaic = opening(20, True) + u32(len(rom)) + rom + opening(13, False)
     payloads = [b"a" * (i + 1) for i in range(9)] + [mosaic]
+    empty_sc = u32(0) * 3
+    twist = bytes(6 * 32) + u32(0) * 3 + empty_sc + u32(0) * 7
+    for i in (1, 2, 4):
+        payloads[i] = twist
     proof = b"MAGP" + u32(1) + u32(8) + u32(128)
     proof += b"".join(u32(len(x)) + x for x in payloads)
     return key, proof

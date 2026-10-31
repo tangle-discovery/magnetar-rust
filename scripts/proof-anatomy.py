@@ -108,6 +108,68 @@ def opening(reader, log_bits, has_root):
     return {"bytes": size, "log_bits": log_bits, "parts": parts, "ligerito": lig}
 
 
+def twist_parts(data):
+    """Source948144a memwire codec: values already occupy32B on the wire."""
+    r = Reader(data)
+    parts = {"lengths_flags_ids": 0, "points": 0, "values": 0,
+             "sumcheck_round_fields": 0, "sumcheck_claim_fields": 0}
+
+    def count():
+        parts["lengths_flags_ids"] += 4
+        return r.u32()
+
+    def fields(n, category):
+        r.take(32 * n)
+        parts[category] += 32 * n
+
+    def vector(category):
+        fields(count(), category)
+
+    def sc():
+        for _ in range(count()):
+            fields(count(), "sumcheck_round_fields")
+        for _ in range(count()):
+            count()  # claim id
+            fields(1, "sumcheck_claim_fields")
+        vector("points")  # echoed rho
+
+    fields(6, "points")
+    vector("points")
+    vector("values")
+    for _ in range(count()):
+        sc()  # I2
+    sc()  # I3
+    for _ in range(count()):
+        sc()  # I1
+    vector("values")  # RAM0 iota
+    for _ in range(count()):
+        vector("values")  # per-port incw bits
+    flag = count()
+    if flag not in (0, 1):
+        raise ValueError("noncanonical fresh-point flag")
+    if flag:
+        fields(6, "points")
+        vector("points")
+        fields(65, "values")
+    for _ in range(count()):
+        for _ in range(count()):
+            nr = count()
+            fields(2 * nr, "points")  # r,r_prime
+            fields(1, "values")  # big_C
+            sc()
+    for _ in range(count()):
+        for _ in range(count()):
+            sc()  # nonempty
+    for _ in range(count()):
+        vector("points")  # gamma
+        vector("values")  # bits
+        sc()
+    r.done()
+    if sum(parts.values()) != len(data):
+        raise ValueError("Twist byte conservation failed")
+    return {"bytes": len(data), "parts": parts}
+
+
 def analyze(proof, key):
     vk = Reader(key)
     if vk.take(4) != b"MAGV" or vk.u32() != 1 or len(key) != 155:
@@ -162,6 +224,7 @@ def analyze(proof, key):
             "header_bytes": 16, "section_frame_bytes": 40,
             "accounted_bytes": accounted, "log_t": log_t, "retired": retired,
             "sections": sections, "pcs_openings": pcs,
+            "twist_codecs": {name: twist_parts(payloads[name]) for name in ("registers", "ram", "scan")},
             "status": "structural accounting only; native verification recorded separately"}
 
 
