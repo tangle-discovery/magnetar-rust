@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 21.25 ms REJECT
+[verify-warm] run 1/1 11.87 ms REJECT
 magnetar-verify: REJECT — Shout: shout sc3: sumcheck: RoundSumMismatch

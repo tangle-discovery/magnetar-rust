@@ -48,7 +48,11 @@ fn pcs_test(n:u32) {
     let mut bad=proof.clone();bad.rows[0].swap(0,1);assert!(!verify(&p,&cm,&r,v,&bad,&mut init()));
     assert!(!verify(&p,&cm,&r,v+F256::ONE,&proof,&mut init()));
     let mut other=cm;other[0]^=1;assert!(!verify(&p,&other,&r,v,&proof,&mut init()));
-    codec_tests(&paths(&proof));println!("PCS n={n} honest+malformed+row/path/order/value/root PASS");
+    codec_tests(&paths(&proof));
+    let mut wire=pack(&paths(&proof));wire[8]^=1;let decoded=unpack(&wire,paths(&proof).len()).unwrap();
+    let mut changed=proof.clone();let mut it=decoded.into_iter();for path in changed.paths.iter_mut().flatten(){for x in path{*x=it.next().unwrap();}}
+    assert!(!verify(&p,&cm,&r,v,&changed,&mut init()));
+    println!("PCS n={n} honest+malformed+row/path/order/value/root+dictionary-tamper PASS");
 }
 fn main(){
     std::panic::set_hook(Box::new(|_|{}));
