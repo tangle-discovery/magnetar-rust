@@ -24,7 +24,7 @@ use crate::memstages::{
 use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
 use crate::memwire_stages::{
     self, shift_stage_from_bytes, shift_stage_prove, shift_stage_to_bytes, shift_stage_verify,
-    state_stage_from_bytes, state_stage_prove, state_stage_to_bytes, state_stage_verify,
+    state_stage_from_bytes, state_stage_to_bytes,
     store_stage_from_bytes, store_stage_prove, store_stage_to_bytes, store_stage_verify,
     ShiftStageProof, StateStageProof, StoreStageProof,
 };
@@ -139,6 +139,10 @@ pub fn bind_c3_statement(
 pub struct C3Proof {
     pub log2_t: u32,
     pub retired: u32,
+    pub requested_cycles: u32,
+    /// Executed virtual rows, excluding commitment-only padding.
+    pub active_rows: u32,
+    pub halted: bool,
     pub log_l2: u32,
     pub vs_section: Vec<u8>,
     pub regs_section: Vec<u8>,
@@ -151,6 +155,43 @@ pub struct C3Proof {
     pub shout_section: Vec<u8>,
     pub mosaic_section: Vec<u8>,
     pub output: Vec<u8>,
+}
+
+/// Bind the exact caller budget and the executed/padded boundary before any
+/// reduction challenge. The old prefix remains part of this statement.
+pub fn bind_c3_budget_statement(ts: &mut Transcript, vk: &Vk, input: &[u8; 32],
+    output: &[u8], p: &C3Proof, cm_g: &[u8; 32]) -> Result<(), String> {
+    check_budget(p)?;
+    bind_c3_statement(ts, vk, input, output, p.log2_t, p.retired, cm_g)?;
+    ts.absorb_bytes(dom::PROOF_INIT, b"Magnetar/StrictNativeBudget/v1");
+    ts.absorb_u32(dom::PROOF_INIT, p.requested_cycles);
+    ts.absorb_u32(dom::PROOF_INIT, p.active_rows);
+    ts.absorb_u32(dom::PROOF_INIT, p.halted as u32);
+    Ok(())
+}
+
+fn check_budget(p: &C3Proof) -> Result<(), String> {
+    if p.log2_t > 24 || p.requested_cycles == 0 || p.requested_cycles > 1 << 24
+        || p.retired == 0 || p.retired > p.requested_cycles
+        || (!p.halted && p.retired != p.requested_cycles)
+        || p.active_rows == 0 || p.active_rows as u64 > 1u64 << p.log2_t
+        || p.retired > p.active_rows {
+        return Err("invalid strict native cycle statement".into());
+    }
+    Ok(())
+}
+
+fn padding_reset(p: &C3Proof, a_rom: u32) -> Option<(u32, u128)> {
+    ((p.active_rows as u64) < 1u64 << p.log2_t).then(||
+        (p.active_rows, ((1u128 << a_rom)-1) | (1u128 << a_rom)
+            | ((p.retired as u128) << (a_rom+1))))
+}
+
+fn terminal_retire_claim(layout: &marith::layout::Layout, log_t: u32, active_rows: u32)
+    -> (u32, Vec<F256>, F256) {
+    let row: Vec<MemField> = (0..log_t).map(|i| mem_bool(((active_rows-1) >> i) & 1 != 0)).collect();
+    let cols = marith::cols::Cols::new(layout.clone());
+    col_claim(layout, marith::layout::SegId::Fetch, cols.fretire() as u64, &row, mem_bool(true))
 }
 
 fn f_claim(c: &StageClaim) -> (u32, Vec<F256>, F256) {
@@ -589,13 +630,20 @@ pub fn prove_c3(
     budget: u64,
 ) -> Result<C3Proof, String> {
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
-    // Floor semantics shared with protocol3::run_guest: double the budget
-    // (up to 2^24) until the guest halts; prove at the halting power of two.
-    let (records, out) = crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
-        .map_err(|e| format!("guest run: {e}"))?;
+    let budget = u32::try_from(budget).map_err(|_| "native cycle budget exceeds u32")?;
+    let (mut records, end) = mvm::micro::run_native_budget_from(prog, &exp, *input, budget, exp.entry_micro_pc)?;
+    let active_rows = records.len() as u32;
+    let (retired, out, halted) = match end {
+        mvm::micro::MicroEnd::Halted { retired, output, .. } => (retired, output, true),
+        mvm::micro::MicroEnd::NotHalted { retired, output, .. } => (retired, output, false),
+    };
+    let t = (records.len() + usize::from(halted)).next_power_of_two().max(8);
+    if t > 1 << 24 { return Err("padded virtual trace exceeds 2^24 rows".into()); }
+    records.resize(t, mvm::micro::halted_record(exp.halt_micro_pc(), retired));
     tmark("guest_exec");
     rmark("guest_exec");
-    prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
+    prove_c3_with_budget_records(prog, &exp, records, out, input, exp.entry_micro_pc,
+        budget, active_rows, halted)
 }
 
 /// Records-injectable proving core (shared by the honest path above and the
@@ -613,6 +661,21 @@ pub fn prove_c3_with_records(
     out: Vec<u8>,
     input: &[u8; 32],
     entry_pc: u32,
+) -> Result<C3Proof, String> {
+    let halt = records.iter().position(|r| r.halted).ok_or("no halted record")?;
+    let retired = records[halt].retired;
+    // Compatibility hook for inherited hostile records: preserve their full
+    // continuity relation, with no padding reset inside the injected trace.
+    let active_rows = records.len() as u32;
+    prove_c3_with_budget_records(prog, exp, records, out, input, entry_pc,
+        retired, active_rows, true)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn prove_c3_with_budget_records(
+    prog: &mvm::elf::Program, exp: &mvm::virt::Expansion,
+    records: Vec<mvm::micro::StepRecord>, out: Vec<u8>, input: &[u8; 32], entry_pc: u32,
+    requested_cycles: u32, active_rows: u32, halted: bool,
 ) -> Result<C3Proof, String> {
     // [wide-fuzz RAM-alias] The TwistRam memory argument addresses 2^27
     // words; a runtime access at ≥ 2^30 bytes (e.g. the stack at SP_INIT)
@@ -691,11 +754,12 @@ pub fn prove_c3_with_records(
     let mut sys = build_vs_with_records(prog, &records, input)?;
     tmark("build_vs");
     rmark("build_vs");
-    let retired = records
-        .iter()
-        .find(|r| r.halted)
-        .ok_or("no halted record")?
-        .retired;
+    let retired = records.last().ok_or("empty execution trace")?.retired;
+    let statement = C3Proof { log2_t: sys.log_t, retired, requested_cycles, active_rows, halted,
+        log_l2: 0, vs_section: vec![], regs_section: vec![], ram_section: vec![],
+        tape_section: vec![], scan_section: vec![], state_section: vec![], shift_section: vec![],
+        store_section: vec![], shout_section: vec![], mosaic_section: vec![], output: vec![] };
+    check_budget(&statement)?;
     // Every committed bit is derived from the fixed trace before a transcript
     // or challenge exists. The stage provers later open these same tables.
     let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
@@ -866,29 +930,13 @@ pub fn prove_c3_with_records(
     tmark("prepare_pcs");
     rmark("prepare_pcs");
     let mut ts = Transcript::new(C3_TRANSCRIPT);
-    bind_c3_statement(
-        &mut ts,
-        &vk,
-        input,
-        &out,
-        sys.log_t,
-        retired as u32,
-        &prepared.cm_g,
-    )?;
+    bind_c3_budget_statement(&mut ts, &vk, input, &out, &statement, &prepared.cm_g)?;
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
     tmark("prove_vs");
     rmark("prove_vs");
     let vs_claims = {
         let mut tv = Transcript::new(C3_TRANSCRIPT);
-        bind_c3_statement(
-            &mut tv,
-            &vk,
-            input,
-            &out,
-            sys.log_t,
-            retired as u32,
-            &prepared.cm_g,
-        )?;
+        bind_c3_budget_statement(&mut tv, &vk, input, &out, &statement, &prepared.cm_g)?;
         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
     };
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
@@ -938,7 +986,7 @@ pub fn prove_c3_with_records(
     let state_bits: Vec<Vec<u8>> = (0..t)
         .map(|j| (0..33).map(|k| wb(j, inc_base + a_rom + k)).collect())
         .collect();
-    let state = state_stage_prove(&mut ts, &state_bits, retired as u32);
+    let state = crate::memwire_stages::state_stage_prove_endpoint(&mut ts, &state_bits, retired, halted);
     let state_width = sys.a_rom + 33;
     let input_words = committed_state_words(
         &sys.w_rows,
@@ -953,12 +1001,13 @@ pub fn prove_c3_with_records(
         state_width,
     )?;
     // Trusted preprocessing key, never the records-injection entry_pc hook.
-    let (continuity, continuity_claims) = crate::state_continuity::prove(
+    let (continuity, continuity_claims) = crate::state_continuity::prove_with_reset(
         &mut ts,
         state_width,
         vk.entry_micro_pc as u128,
         &input_words,
         &output_words,
+        padding_reset(&statement, sys.a_rom),
     )
     .map_err(|e| format!("state continuity: {e}"))?;
     drop(input_words);
@@ -1084,6 +1133,7 @@ pub fn prove_c3_with_records(
     rmark("assemble");
     let mut stage_claims = asm.claims.clone();
     stage_claims.extend(continuity_claims);
+    if !halted { stage_claims.push(terminal_retire_claim(&layout, sys.log_t, active_rows)); }
     stage_claims.extend(
         scan.claims
             .iter()
@@ -1152,6 +1202,7 @@ pub fn prove_c3_with_records(
     Ok(C3Proof {
         log2_t: sys.log_t,
         retired: retired as u32,
+        requested_cycles, active_rows, halted,
         log_l2,
         vs_section: vs_proof_to_bytes(&vs_proof),
         regs_section: memwire::twist_stage_to_bytes(&regs.proof),
@@ -1216,6 +1267,12 @@ pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
     w.section(|b| b.extend_from_slice(&p.store_section));
     w.section(|b| b.extend_from_slice(&p.shout_section));
     w.section(|b| b.extend_from_slice(&p.mosaic_section));
+    w.section(|b| {
+        b.extend_from_slice(b"C3B1");
+        put_u32(b, p.requested_cycles);
+        put_u32(b, p.active_rows);
+        put_u32(b, p.halted as u32);
+    });
     w.finish()
 }
 
@@ -1238,12 +1295,20 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
     let store = sect("RouterStore")?;
     let shout = sect("Shout")?;
     let mos = sect("Mosaic")?;
+    let budget = sect("strict native budget")?;
+    if budget.len() != 16 || &budget[..4] != b"C3B1" { return Err("missing strict native budget framing".into()); }
+    let requested_cycles = u32::from_le_bytes(budget[4..8].try_into().unwrap());
+    let active_rows = u32::from_le_bytes(budget[8..12].try_into().unwrap());
+    let halted = match u32::from_le_bytes(budget[12..16].try_into().unwrap()) {
+        0 => false, 1 => true, _ => return Err("noncanonical halted flag".into()),
+    };
     if r.next_section().is_some() {
         return Err("unexpected trailing section".into());
     }
     Ok(C3Proof {
         log2_t,
         retired,
+        requested_cycles, active_rows, halted,
         log_l2: 0,
         vs_section: vs,
         regs_section: regs,
@@ -1290,7 +1355,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .try_into()
         .unwrap();
     let mut ts = Transcript::new(C3_TRANSCRIPT);
-    bind_c3_statement(&mut ts, vk, input, output, log_t, p.retired, &cm_g)?;
+    bind_c3_budget_statement(&mut ts, vk, input, output, &p, &cm_g)?;
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     tmark("v_verify_vs");
@@ -1394,15 +1459,16 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
 
     // TwistState.
     let (state_proof, continuity) = state_section_from_bytes(&p.state_section, log_t)?;
-    let (state_rho, state_cols) = state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
+    let (state_rho, state_cols) = crate::memwire_stages::state_stage_verify_endpoint(&mut ts, p.retired, p.halted, 33, lt, &state_proof)
         .map_err(|e| format!("TwistState: {e}"))?;
     let state_width = a_rom + 33;
-    let continuity_claims = crate::state_continuity::verify(
+    let continuity_claims = crate::state_continuity::verify_with_reset(
         &mut ts,
         log_t,
         state_width,
         vk.entry_micro_pc as u128,
         &continuity,
+        padding_reset(&p, a_rom),
     )
     .map_err(|e| format!("state continuity: {e}"))?;
     let continuity_claims = continuity_claims_to_pcs(continuity_claims, log_t, state_width)?;
@@ -1487,6 +1553,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     );
     let mut stage_claims = asm.claims.clone();
     stage_claims.extend(continuity_claims);
+    if !p.halted { stage_claims.push(terminal_retire_claim(&layout, log_t, p.active_rows)); }
     stage_claims.extend(
         scan_claims
             .iter()
@@ -2714,4 +2781,14 @@ mod lz4_rowdiff {
         eprintln!("ROWDIFF total mismatching rows: {bad}/{t}");
         assert_eq!(bad, 0, "regs sim write values differ from Rdv witness");
     }
+}
+
+/// Verify against the caller's exact native budget, including halted runs.
+/// Changing a positive flag cannot replay a proof for another statement.
+pub fn verify_c3_for_cycles(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8], requested: u32) -> Result<(), String> {
+    let p = c3_from_bytes(bytes)?;
+    if requested == 0 || p.requested_cycles != requested {
+        return Err(format!("proof requested {} native cycles, flag says {requested}", p.requested_cycles));
+    }
+    verify_c3(vk, input, output, bytes)
 }

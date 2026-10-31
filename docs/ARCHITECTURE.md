@@ -32,11 +32,17 @@ Sources, all mounted in-repo at `docs/sources/`:
     (audit::strict_rv64i_gate);
     naturally aligned loads/stores; 4-byte aligned fetch; no M/A/F/D/C, no privileged
     or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)
-    costs one cycle; `--cycles N` is a FLOOR — a guest that has not halted by N
-    cycles is re-run by the prover at 2N, 4N, ... up to 2^24 (ABI: a spent budget
-    is not a fault), the proof is for the halting power of two T ≥ N (padding
-    repeats halted state), the verifier requires proof-T ≥ N; faults and nonzero
-    exits are invalid executions (cannot be proven).
+    costs one cycle; `--cycles N` is the exact positive native instruction
+    budget (at most 2^24). Execution halts earlier or returns a valid active
+    prefix at N; it never extends the request. Public output contains exactly
+    the bytes emitted by that prefix. C3 binds N, retirement, the halted bit,
+    and the executed virtual-row boundary before reduction challenges. Its
+    power-of-two virtual commitment padding is separate from native execution:
+    a public boundary resets only the padding suffix to a canonical HALT row.
+    Every other adjacent-state edge remains authenticated. Verification requires
+    the exact requested N even when the guest halted earlier. Faults and nonzero
+    exits remain invalid executions. Legacy audit keys admit only halted,
+    power-of-two exact-budget proofs; current C3 supports active/nonpower runs.
    ECALL (reads `a7`): 1 → `a0=32`; 2 → read ≤8 input bytes at offset `a0`,
    zero-pad right, LE u64 into `a0` (offset ≥32 gives 0); 3 → append low `a1`
    bytes of `a0` LE to public output, `1<=a1<=8`, output ≤ 1 MiB; 93 → halt iff `a0=0`.

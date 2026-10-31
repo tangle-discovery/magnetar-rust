@@ -99,6 +99,15 @@ pub fn prove(ts: &mut Transcript, width: u32, initial: u128,
              input_words: &[u128], output_words: &[u128])
     -> Result<(StateContinuityProof, Vec<ComponentClaim>), String>
 {
+    prove_with_reset(ts, width, initial, input_words, output_words, None)
+}
+
+/// One explicit commitment-padding boundary. All other adjacent edges,
+/// including every edge inside the executed prefix, remain constrained.
+pub fn prove_with_reset(ts: &mut Transcript, width: u32, initial: u128,
+             input_words: &[u128], output_words: &[u128], reset: Option<(u32, u128)>)
+    -> Result<(StateContinuityProof, Vec<ComponentClaim>), String>
+{
     if input_words.is_empty() || !input_words.len().is_power_of_two()
         || input_words.len() != output_words.len() {
         return Err("state continuity witness dimensions differ".into());
@@ -108,6 +117,7 @@ pub fn prove(ts: &mut Transcript, width: u32, initial: u128,
     if width < 128 && input_words.iter().chain(output_words).any(|v| (*v >> width) != 0) {
         return Err("state word exceeds declared bit width".into());
     }
+    bind_reset(ts, log_t, width, reset)?;
     let (column, row, cw) = points(ts, log_t, width, initial)?;
     let mut weights = mpoly::eq_table256(&row);
     let mut input_value = F256::ZERO;
@@ -117,9 +127,13 @@ pub fn prove(ts: &mut Transcript, width: u32, initial: u128,
         output.push(fold_word(output_words[i], &cw));
     }
     let initial_value = fold_word(initial, &cw);
-    let expected = input_value.add(weights[0].mul(initial_value));
+    let mut expected = input_value.add(weights[0].mul(initial_value));
+    if let Some((cut, word)) = reset {
+        expected = expected.add(weights[cut as usize].mul(fold_word(word, &cw)));
+    }
     weights.copy_within(1.., 0);
     *weights.last_mut().unwrap() = F256::ZERO;
+    if let Some((cut, _)) = reset { weights[cut as usize - 1] = F256::ZERO; }
     let mut builder = SumcheckBuilder::new256(vec![vec![output, weights]]);
     if builder.total() != expected {
         return Err("state continuity witness fails the sampled relation".into());
@@ -140,7 +154,7 @@ pub fn prove(ts: &mut Transcript, width: u32, initial: u128,
     }
     let terminal = builder.finish();
     let output_value = terminal[0][0];
-    check.final_check(output_value.mul(successor_eq_eval(&row, &output_point)?))
+    check.final_check(output_value.mul(kernel(&row, &output_point, reset)?))
         .map_err(|e| e.to_string())?;
     ts.absorb_field256(dom::TWIST, output_value);
     let bound = claims(&column, &row, &output_point, input_value, output_value);
@@ -149,11 +163,20 @@ pub fn prove(ts: &mut Transcript, width: u32, initial: u128,
 
 pub fn verify(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,
               proof: &StateContinuityProof) -> Result<Vec<ComponentClaim>, String> {
+    verify_with_reset(ts, log_t, width, initial, proof, None)
+}
+
+pub fn verify_with_reset(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,
+              proof: &StateContinuityProof, reset: Option<(u32, u128)>) -> Result<Vec<ComponentClaim>, String> {
     shape(log_t, width, initial)?;
     if proof.rounds.len() != log_t as usize { return Err("state continuity round count".into()); }
+    bind_reset(ts, log_t, width, reset)?;
     let (column, row, cw) = points(ts, log_t, width, initial)?;
     let at_zero = row.iter().fold(F256::ONE, |v, &r| v.mul(F256::ONE.add(r)));
-    let expected = proof.input_value.add(at_zero.mul(fold_word(initial, &cw)));
+    let mut expected = proof.input_value.add(at_zero.mul(fold_word(initial, &cw)));
+    if let Some((cut, word)) = reset {
+        expected = expected.add(eq_index(&row, cut).mul(fold_word(word, &cw)));
+    }
     ts.absorb_field256(dom::TWIST, proof.input_value);
     let mut check = SumcheckVerifier::new(expected, log_t as usize);
     let mut output_point = Vec::with_capacity(log_t as usize);
@@ -163,10 +186,33 @@ pub fn verify(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,
         check.fold(coeff, r);
         output_point.push(r);
     }
-    check.final_check(proof.output_value.mul(successor_eq_eval(&row, &output_point)?))
+    check.final_check(proof.output_value.mul(kernel(&row, &output_point, reset)?))
         .map_err(|e| e.to_string())?;
     ts.absorb_field256(dom::TWIST, proof.output_value);
     Ok(claims(&column, &row, &output_point, proof.input_value, proof.output_value))
+}
+
+fn eq_index(point: &[F256], index: u32) -> F256 {
+    point.iter().enumerate().fold(F256::ONE, |v, (i, &r)|
+        v.mul(if (index >> i) & 1 == 1 { r } else { F256::ONE.add(r) }))
+}
+
+fn bind_reset(ts: &mut Transcript, log_t: u32, width: u32, reset: Option<(u32, u128)>) -> Result<(), String> {
+    if let Some((cut, word)) = reset {
+        if cut == 0 || cut as u64 >= (1u64 << log_t) || (width < 128 && word >> width != 0) {
+            return Err("padding reset outside declared trace".into());
+        }
+        ts.absorb_bytes(dom::TWIST, b"Magnetar/StatePaddingBoundary/v1");
+        ts.absorb_u32(dom::TWIST, cut);
+        ts.absorb_bytes(dom::TWIST, &word.to_le_bytes());
+    }
+    Ok(())
+}
+
+fn kernel(r: &[F256], s: &[F256], reset: Option<(u32, u128)>) -> Result<F256, String> {
+    let mut k = successor_eq_eval(r, s)?;
+    if let Some((cut, _)) = reset { k = k.add(eq_index(r, cut).mul(eq_index(s, cut-1))); }
+    Ok(k)
 }
 
 impl StateContinuityProof {
@@ -255,6 +301,42 @@ mod tests {
             assert!(!accepted);
             ins[count-1]^=1;
             assert!(prove(&mut Transcript::new("state-chain-test"),width,initial,&ins,&outs).is_err());
+        }
+    }
+
+    #[test]
+    fn padding_reset_binds_one_boundary_and_preserves_every_other_edge() {
+        let mut random = 777u128;
+        for n in 2..=6 {
+            let count = 1usize << n;
+            let r: Vec<_> = (0..n).map(|_| rnd(&mut random)).collect();
+            let s: Vec<_> = (0..n).map(|_| rnd(&mut random)).collect();
+            for cut in 1..count {
+                let reset = Some((cut as u32, 511));
+                let mut want = F256::ZERO;
+                for i in 0..count-1 {
+                    if i+1 != cut { want = want.add(eq_bit_point(&r,i+1).mul(eq_bit_point(&s,i))); }
+                }
+                assert_eq!(kernel(&r,&s,reset).unwrap(), want);
+                let mut outs: Vec<_> = (0..count).map(|i| if i < cut { (i+10) as u128 } else { 511 }).collect();
+                let mut ins = vec![9]; ins.extend_from_slice(&outs[..count-1]);
+                ins[cut] = 511;
+                let (proof, claims) = prove_with_reset(&mut Transcript::new("padding-test"), 13, 9, &ins, &outs, reset).unwrap();
+                let checked = verify_with_reset(&mut Transcript::new("padding-test"), n as u32, 13, 9, &proof, reset).unwrap();
+                assert_eq!(claims, checked);
+                assert!(authenticated(&ins, &outs, &checked, n));
+                // The committed padding boundary is fixed, not a free gap.
+                assert!(verify_with_reset(&mut Transcript::new("padding-test"), n as u32, 13, 9, &proof, Some((cut as u32,510))).is_err());
+                for edge in 1..count {
+                    let old = ins[edge]; ins[edge] ^= 1;
+                    assert!(prove_with_reset(&mut Transcript::new("padding-test"), 13, 9, &ins, &outs, reset).is_err(), "unbound edge {edge}");
+                    ins[edge] = old;
+                }
+                // The executed endpoint is deliberately separate from the
+                // canonical padding entry. Other stages bind its retirement.
+                outs[cut-1] ^= 1;
+                assert!(prove_with_reset(&mut Transcript::new("padding-test"), 13, 9, &ins, &outs, reset).is_ok());
+            }
         }
     }
 }

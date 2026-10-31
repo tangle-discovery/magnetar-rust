@@ -157,6 +157,10 @@ pub struct StateStageOut {
 }
 
 pub fn state_stage_prove(tr: &mut Transcript, bits: &[Vec<u8>], retired: u32) -> StateStageOut {
+    state_stage_prove_endpoint(tr, bits, retired, true)
+}
+
+pub fn state_stage_prove_endpoint(tr: &mut Transcript, bits: &[Vec<u8>], retired: u32, halted: bool) -> StateStageOut {
     let n = bits.len().trailing_zeros() as usize;
     let nc = 1usize << n;
     let nw = bits[0].len();
@@ -171,7 +175,7 @@ pub fn state_stage_prove(tr: &mut Transcript, bits: &[Vec<u8>], retired: u32) ->
             v
         })
         .collect();
-    let claim: K = 1u128 | ((retired as u128) << 1);
+    let claim: K = halted as u128 | ((retired as u128) << 1);
     let mut rounds = Vec::with_capacity(n);
     let mut rho = Vec::with_capacity(n);
     // bind variable 0 FIRST (LSB-first table convention, matching eval_mle
@@ -222,10 +226,16 @@ pub fn state_stage_verify(
     n: usize,
     proof: &StateStageProof,
 ) -> Result<(Vec<K>, Vec<(u32, K)>), String> {
+    state_stage_verify_endpoint(tr, retired, true, nw, n, proof)
+}
+
+pub fn state_stage_verify_endpoint(
+    tr: &mut Transcript, retired: u32, halted: bool, nw: usize, n: usize, proof: &StateStageProof,
+) -> Result<(Vec<K>, Vec<(u32, K)>), String> {
     if proof.rounds.len() != n || proof.bits.len() != nw {
         return Err("state shape mismatch".into());
     }
-    let claim: K = 1u128 | ((retired as u128) << 1);
+    let claim: K = halted as u128 | ((retired as u128) << 1);
     let mut expected = claim;
     let mut rho = Vec::with_capacity(n);
     for (v, r) in proof.rounds.iter().enumerate() {

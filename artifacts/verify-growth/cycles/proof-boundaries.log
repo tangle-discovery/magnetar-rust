@@ -1,0 +1,10 @@
+budget=1 retired=1 active_rows=1 padded=8 halted=false proof_bytes=290728 elapsed_ms=2176.01 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+budget=3 retired=3 active_rows=3 padded=8 halted=false proof_bytes=290728 elapsed_ms=3470.31 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+budget=7 retired=7 active_rows=7 padded=8 halted=false proof_bytes=290728 elapsed_ms=2941.44 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+budget=64 retired=64 active_rows=64 padded=64 halted=false proof_bytes=442796 elapsed_ms=5633.04 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+budget=107 retired=107 active_rows=107 padded=128 halted=false proof_bytes=462832 elapsed_ms=4603.19 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+budget=108 retired=108 active_rows=108 padded=128 halted=true proof_bytes=462832 elapsed_ms=2835.79 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+budget=109 retired=108 active_rows=108 padded=128 halted=true proof_bytes=462832 elapsed_ms=2988.67 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+budget=4096 retired=108 active_rows=108 padded=128 halted=true proof_bytes=462832 elapsed_ms=3682.18 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+budget=4097 retired=108 active_rows=108 padded=128 halted=true proof_bytes=462832 elapsed_ms=3778.84 honest=ACCEPT wrong_budget=REJECT metadata=REJECT
+STRICT_C3_BUDGET_PASS

@@ -21,7 +21,7 @@ fn main() -> ExitCode {
         match args[i].as_str() {
             "--cycles" => {
                 i += 1;
-                max_cycles = args[i].parse().unwrap_or_else(|_| {
+                max_cycles = args.get(i).and_then(|s| s.parse().ok()).filter(|&n| n > 0).unwrap_or_else(|| {
                     eprintln!("rvrun: bad --cycles value");
                     std::process::exit(2);
                 });
@@ -45,7 +45,7 @@ fn main() -> ExitCode {
         Ok(out) => {
             let hex: String = out.output.iter().map(|b| format!("{b:02x}")).collect();
             println!("{hex}");
-            eprintln!("cycles: {}", out.cycles);
+            eprintln!("requested: {max_cycles}; cycles: {}; halted: {}", out.cycles, out.halted);
             ExitCode::SUCCESS
         }
         Err(f) => {

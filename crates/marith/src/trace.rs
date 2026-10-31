@@ -255,8 +255,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         .enumerate()
         .map(|(j, rec)| {
             let (pc_o, hal_o) = match records.get(j + 1) {
+                // An active prefix can be followed by commitment-only HALT
+                // padding. Its real successor is still the executed one.
+                Some(next) if next.halted && !rec.next_halted =>
+                    (rec.next_micro_pc as u64, rec.next_halted as u64),
                 Some(next) => (next.micro_pc as u64, next.halted as u64),
-                None => (rec.micro_pc as u64, 1u64),
+                None => (rec.next_micro_pc as u64, rec.next_halted as u64),
             };
             (pc_o & ((1u64 << a) - 1)) | (hal_o << a) | ((rec.retired as u64) << (a + 1))
         })
