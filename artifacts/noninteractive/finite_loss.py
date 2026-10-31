@@ -79,6 +79,7 @@ def main():
         },
         'query_floors': [],
         'small_coefficient_scenarios': [],
+        'wider_field_scenarios': [],
         'quarter_budget_minimums': []
     }
     # Allocate one quarter to each of proximity, field, hash; leave slack.
@@ -110,6 +111,24 @@ def main():
             'field_bits_for_source_tensor_charge':
                 ceil_log2(F(48*tt*tt*tensor_coefficient, goal)),
             'digest_bits': ceil_log2(F(4*(48*tt**3+2*a), goal))
+        })
+    # A 384-bit digest cannot sample a uniform F512 element. The proposed
+    # mixed regime embeds its 384 uniform bits injectively into F512 and
+    # charges only 2**384 in every root-count/proximity bound. Extending
+    # the source's bad-set cardinality argument to that subset is a premise.
+    for s, kappa, entropy, other_entropy in [(300,384,384,256),
+                                             (445,512,512,512)]:
+        eps = (proximity(levels,s,3) + F(tensor_coefficient,2**entropy)
+               + F(1024,2**other_entropy))
+        b = bound(t,a,eps,kappa)
+        out['wider_field_scenarios'].append({
+            'queries':s, 'PCS_arithmetic_bits':512,
+            'PCS_challenge_entropy_bits':entropy,
+            'other_reductions_entropy_bits':other_entropy,
+            'digest_bits':kappa, 'uncapped_bound':float(b),
+            'bound_at_most_half':b<=F(1,2),
+            'bound_at_most_2powminus120':b<=F(1,2**120),
+            'status':'conditional; field/sampling/compiler/RBR migration not implemented'
         })
     # Ruler calibration: good values pass, weakened values fail, unknown
     # premises stay unproved even when the numerical scenario passes.

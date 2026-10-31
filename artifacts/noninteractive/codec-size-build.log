@@ -13,7 +13,7 @@ warning: function `addmul_slice_vpcl` is never used
     |                      ^^^^^^^^^^^^^^^^^
 
 warning: `mfield` (lib) generated 2 warnings
-   Compiling mpoly v0.1.0 (/home/agent/workspace/repo/crates/mpoly)
+   Compiling mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
 warning: unnecessary `unsafe` block
    --> crates/mhash/src/shani.rs:90:13
     |
@@ -37,8 +37,8 @@ warning: unnecessary `unsafe` block
     |
     = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
 
-warning: `mhash` (lib) generated 2 warnings
    Compiling mpcs v0.1.0 (/home/agent/workspace/repo/crates/mpcs)
+warning: `mhash` (lib) generated 2 warnings
 warning: unused doc comment
    --> crates/mpcs/src/commit.rs:711:1
     |
@@ -316,5 +316,5 @@ warning: variable `r_G` should have a snake case name
      |             ^^^ help: convert the identifier to snake case: `r_g`
 
 warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 9 suggestions)
-    Finished `release` profile [optimized] target(s) in 9.78s
+    Finished `release` profile [optimized] target(s) in 9.32s
      Running `target/release/examples/security_size`
