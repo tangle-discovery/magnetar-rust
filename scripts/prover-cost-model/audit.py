@@ -153,6 +153,34 @@ def source_audit(repo, out):
                           "scope_equivalence": "NO: whole CLI vs paper proving-only",
                           "host_equivalence": "NO: archived Beelink vs paper M4 Max"})
     write_json(out / "rc3-rates.json", rate_rows)
+    excerpts = {
+        "docs/sources/magnetar-2026-2423.txt": [(938,960),(1226,1241),(1315,1377),
+            (1380,1424),(1470,1496),(1748,1761),(1829,1856),(1935,1960)],
+        "docs/sources/Ligerito.jl/src/ligero.jl": [(9,65)],
+        "crates/mspartan/src/sparse_outer.rs": [(175,201),(716,725),(767,802),(1071,1100)],
+        "crates/mspartan/src/zbits.rs": [(259,286)],
+        "crates/mpcs/src/mosaic.rs": [(576,585),(640,660),(1472,1502)],
+        "crates/mpcs/src/rs.rs": [(1293,1324),(1339,1363),(1775,1806)],
+        "crates/mpcs/src/commit.rs": [(190,224),(678,713),(1160,1175)],
+        "crates/mpcs/src/ringswitch.rs": [(1210,1263)],
+        "crates/mfield/src/tower256.rs": [(104,121)],
+        "crates/mprove/src/pcs.rs": [(642,674)],
+        "crates/mprove/src/protocol3.rs": [(96,127)],
+        "crates/mprove/src/c3.rs": [(262,287)],
+        "crates/mprove/src/bin/magnetar-prove.rs": [(121,145)]}
+    manifest = {}
+    text = ["Source excerpts: " + INHERITED, "Line numbers count LF, matching nl/sed; PDF form feeds rendered [FORM FEED]."]
+    for name, ranges in excerpts.items():
+        data = blob(repo, INHERITED, name)
+        lines = data.decode().split("\n")
+        manifest[name] = {"sha256": sha(data), "ranges": ranges}
+        text.append("\nFILE " + name + " sha256=" + sha(data))
+        for a, b in ranges:
+            text.append(f"\nLINES {a}-{b}")
+            text.extend(f"{i}: " + lines[i - 1].replace("\f", "[FORM FEED]")
+                        for i in range(a, min(b, len(lines)) + 1))
+    write_json(out / "source-manifest.json", manifest)
+    (out / "source-excerpts.txt").write_text("\n".join(text) + "\n")
     write_json(out / "source-audit.json", result)
     print("SOURCE_CHECKS_OK opt-level=3; archived ratios recomputed; dispute OPEN")
 
