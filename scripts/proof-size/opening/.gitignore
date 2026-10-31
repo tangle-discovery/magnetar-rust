@@ -3,6 +3,8 @@ artifacts/*.bin
 artifacts/*.mpd
 artifacts/*.pdf
 artifacts/*.elf
+artifacts/*.png
+artifacts/*-full.txt
 artifacts/*public*.json
 artifacts/rustup-init.sh
 __pycache__/
