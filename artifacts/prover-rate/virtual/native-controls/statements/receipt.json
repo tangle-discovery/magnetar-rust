@@ -1,0 +1,527 @@
+{
+  "commit": "2ca875e75f48dcb65ce0dd76a76f65c5c95a820f",
+  "branch": "runs/magnetar-rust-sandbox-20261031g/sandbox-8cb8e7703f05",
+  "guest": "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+  "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "proof_sha256": "5451a7befd7638c2ba02b8978844382ab65ee131d938e0f040863c0bb86e87e4",
+  "proof_bytes": 701092,
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "vk_bytes": 155,
+  "cm_g": "6fac4cb05225aea98a9423cafea1b9c59757d1a0586dd5e582270be8ed31ee7e",
+  "log_t": 7,
+  "retired": 108,
+  "output_bytes": 8,
+  "log_l2": 3,
+  "binaries": {
+    "preprocess": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "sha256": "6b9afbe82207578edc019c634c6c81bfcc39a3fcf9d8b4813d4dc9d4263cab2c"
+    },
+    "prove": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "sha256": "f149b5cbb376cb250e7d93cc41a12f7905a697aa94eb7e5a4d677dcb335df885"
+    },
+    "verify": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "sha256": "7e9bc4e2c3fca3a08375c5ef3999116f9d5bff2730bf185a227c75cffc7c7617"
+    }
+  },
+  "public": {
+    "program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "input": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "output": "c04d91d4175b9ee1"
+  },
+  "environment": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1"
+  },
+  "cases": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.06723608798347414,
+      "cpu_s": 0.020997,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 4.137342395988526,
+      "cpu_s": 1.700213,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/honest/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/honest/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/honest/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.22792239199043252,
+      "cpu_s": 0.09302700000000019,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "coordinated-key-public-identity-rebound",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/coordinated-key-public-identity-rebound/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/coordinated-key-public-identity-rebound/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/coordinated-key-public-identity-rebound/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06853651799610816,
+      "cpu_s": 0.019065999999999805,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-rom-root/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-rom-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-rom-root/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06932055100332946,
+      "cpu_s": 0.019145999999999996,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-ram0-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-ram0-root/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-ram0-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-ram0-root/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.02422499400563538,
+      "cpu_s": 0.01889799999999997,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-entry",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-entry/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-entry/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-entry/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07601526999496855,
+      "cpu_s": 0.01848600000000017,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-config",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-config/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-config/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/vk-config/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.02037497900892049,
+      "cpu_s": 0.007909,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "input-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/input-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/input-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/input-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.0772563380014617,
+      "cpu_s": 0.019784000000000024,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "input-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/input-byte-31/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/input-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/input-byte-31/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.056516412005294114,
+      "cpu_s": 0.019781999999999744,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.035304694989463314,
+      "cpu_s": 0.019014000000000197,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-byte-7",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-byte-7/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-byte-7/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-byte-7/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06603907200042158,
+      "cpu_s": 0.019200999999999913,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-append",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-append/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-append/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-append/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.033933416998479515,
+      "cpu_s": 0.01906299999999983,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-empty",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-empty/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-empty/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/output-empty/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03530634299386293,
+      "cpu_s": 0.01921500000000015,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-version/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-version/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.002249856013804674,
+      "cpu_s": 0.0016319999999998003,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-logT",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-logT/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-logT/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-logT/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07086700899526477,
+      "cpu_s": 0.01909600000000017,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-retired",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-retired/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-retired/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/header-retired/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06412781999097206,
+      "cpu_s": 0.01905600000000013,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "cmG-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/cmG-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/cmG-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/cmG-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.04254040398518555,
+      "cpu_s": 0.01915899999999976,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "cmG-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/cmG-byte-31/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/cmG-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/cmG-byte-31/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.0641996820049826,
+      "cpu_s": 0.019050999999999985,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-input-low",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-input-low/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-input-low/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-input-low/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06416890799300745,
+      "cpu_s": 0.026988000000000123,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-input-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-input-high/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-input-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-input-high/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06646430501132272,
+      "cpu_s": 0.026959999999999873,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-output-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-output-high/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-output-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/state-continuity-output-high/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.06574335001641884,
+      "cpu_s": 0.026840000000000086,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "combined-state-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/combined-state-version/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/combined-state-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/combined-state-version/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07949733998975717,
+      "cpu_s": 0.02763000000000021,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "VS-round-message",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/VS-round-message/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/VS-round-message/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements/VS-round-message/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07084322001901455,
+      "cpu_s": 0.01953999999999978,
+      "peak_rss_kib": null
+    }
+  ],
+  "unknowns": [
+    "full hidden gate",
+    "F256 integration",
+    "virtual discharge/continuity/onehot/QROM closure",
+    "paper-scale rate/peakRSS"
+  ],
+  "scope": "CLI statement-integrity mutations, not a full honest-KeyGen forgery test"
+}

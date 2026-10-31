@@ -1,0 +1,182 @@
+[
+  {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 43.55623063299572
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--lib",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "virtual_consumers::tests",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 34.78962068297551
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--lib",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "continuity_claims_match_committed_g_and_reject_broken_edges",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 56.00074707600288
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--lib",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "records_counter_splice_preserving_xor_is_rejected_by_continuity",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 8.39276816599886
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--lib",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mspartan",
+      "virtual_",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 23.06922644400038
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 15.028565116022946
+  },
+  {
+    "argv": [
+      "python3",
+      "scripts/check-virtual-statements.py",
+      "--repo",
+      "/home/agent/workspace/repo",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/statements"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 5.948772199015366
+  },
+  {
+    "argv": [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/binding",
+      "--seed",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 14.05345388801652
+  },
+  {
+    "argv": [
+      "rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-L",
+      "dependency=/home/agent/workspace/repo/target/release/deps",
+      "--extern",
+      "mprove=/home/agent/workspace/repo/target/release/libmprove.rlib",
+      "--extern",
+      "mfield=/home/agent/workspace/repo/target/release/libmfield.rlib",
+      "/home/agent/workspace/repo/scripts/check-virtual-consumers.rs",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/check-consumers"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 9.702701608999632
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/check-consumers",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/binding/vk.bin",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/binding/public.json",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/binding/proof.bin",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/coordinated.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls",
+    "exit": 0,
+    "expect": 0,
+    "wall_s": 0.28161875999649055
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/binding/vk.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/binding/public.json",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls/coordinated.bin",
+      "--cycles",
+      "8192"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/virtual/native-controls",
+    "exit": 1,
+    "expect": 1,
+    "wall_s": 0.13254222899558954
+  }
+]

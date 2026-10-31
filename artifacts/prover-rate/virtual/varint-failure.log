@@ -1,0 +1,16 @@
+
+running 1 test
+H3 prover pu [60, 44, 22, 90, 8, 0, 9, 93, 23, 43]
+
+thread 'c3::tests::c3_battery_varint_decode' panicked at crates/mprove/src/c3.rs:2308:50:
+prove_c3: "consumer RAM address split"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test c3::tests::c3_battery_varint_decode ... FAILED
+
+failures:
+
+failures:
+    c3::tests::c3_battery_varint_decode
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 72 filtered out; finished in 2.66s
+
