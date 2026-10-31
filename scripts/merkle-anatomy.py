@@ -27,7 +27,8 @@ def schedules(n):
     out = []
     for v in range(6, min(8, n) + 1):
         ds = [(n - v, v)]
-        out += [ds] if n - v <= 12 else extend(ds)
+        out += ([ds] if n - v <= 12 else
+                sum((extend(ds + [(n-v-w, w)]) for w in range(3, 6)), []))
     return [ds for ds in out if len(ds) <= (4 if n >= 34 else 3)]
 
 
@@ -177,6 +178,7 @@ def calibrate():
     r = lig_census(b, 6)
     assert r['path_digest_occurrences'] == 24 and r['unique_path_digests'] == 1
     assert r['exact_duplicate_digest_bytes'] == 736
+    assert dims(19) == [(13, 6), (10, 3)]
     for bad in [b[:-1], b+b'X', b'']:
         try:
             lig_census(bad, 6)
@@ -195,6 +197,10 @@ if __name__ == '__main__':
         b = zlib.decompress(base64.b64decode(packet['proof_zlib_base64'], validate=True))
         if hashlib.sha256(b).hexdigest() != packet['proof_sha256']:
             raise ValueError('packet proof hash mismatch')
+        for n, reference in packet['shape_reference'].items():
+            if dims(int(n)) != reference:
+                # JSON arrays versus Python tuples are compared structurally.
+                assert [list(d) for d in dims(int(n))] == reference
         result = analyze(b)
         result['binding'] = packet['binding']
         print(json.dumps(result, indent=2, sort_keys=True))
