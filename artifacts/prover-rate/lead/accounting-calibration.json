@@ -1,0 +1,24 @@
+{
+  "classification": "accounting ruler calibration; not cryptographic evidence",
+  "checks": [
+    {
+      "control": "honest_source",
+      "exit": 0,
+      "expected": 0,
+      "source_commit": "db875ded207bb125dad74489f010ab4ae02fdb0d"
+    },
+    {
+      "control": "missing_dense_field",
+      "exit": 1,
+      "expected": "nonzero",
+      "stderr": "dense field tables changed: rederive accounting"
+    },
+    {
+      "control": "packed_storage_changed",
+      "exit": 1,
+      "expected": "nonzero",
+      "stderr": "packed storage changed: rederive accounting"
+    }
+  ],
+  "verdict": "ACCOUNTING_RULER_CALIBRATION_PASS"
+}

@@ -1,0 +1,54 @@
+{
+  "classification": "exact conditional arithmetic; theorem and premises remain open",
+  "limits": [
+    "No chosen multiplier is justified by this script.",
+    "Query-only bounds do not repair missing consumers, transcript binding or field-regime mismatches.",
+    "Higher query counts in this table are arithmetic scenarios, not recommended or implemented parameters.",
+    "The full theorem must charge all reductions, commitments, decoding, hashing and Fiat-Shamir under a stated adversary regime."
+  ],
+  "manifest_sha256": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+  "max_multiplier_float": 1.282755925809816,
+  "max_multiplier_if_no_other_error": "97554642197374757230674913431036447054643691958280348464348654988292866838117675628759565720734124098744591597543956965482749239977758915821568/76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
+  "partial_levels_scenario": 10,
+  "proximity_only_bits": 120.3592466902081,
+  "proximity_union": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445/129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+  "queries": 149,
+  "rate": "1/8",
+  "remaining_additive_budget": "21503820498158992791049342663209604851052749944203994869081882722532312850618188632203895634240267771938766908322849163919686610663483485507123/129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+  "scenarios": [
+    {
+      "current_queries_clear_target": true,
+      "hypothetical_multiplier": "1",
+      "minimum_queries_for_proximity_term_alone": 149
+    },
+    {
+      "current_queries_clear_target": false,
+      "hypothetical_multiplier": "2",
+      "minimum_queries_for_proximity_term_alone": 150
+    },
+    {
+      "current_queries_clear_target": false,
+      "hypothetical_multiplier": "256",
+      "minimum_queries_for_proximity_term_alone": 159
+    },
+    {
+      "current_queries_clear_target": false,
+      "hypothetical_multiplier": "1024",
+      "minimum_queries_for_proximity_term_alone": 161
+    },
+    {
+      "current_queries_clear_target": false,
+      "hypothetical_multiplier": "18446744073709551616",
+      "minimum_queries_for_proximity_term_alone": 226
+    },
+    {
+      "current_queries_clear_target": false,
+      "hypothetical_multiplier": "340282366920938463463374607431768211456",
+      "minimum_queries_for_proximity_term_alone": 303
+    }
+  ],
+  "security_bits_declared": 0,
+  "source_commit": "db875ded207bb125dad74489f010ab4ae02fdb0d",
+  "target": "1/1329227995784915872903807060280344576",
+  "whole_system_bound_established": false
+}
