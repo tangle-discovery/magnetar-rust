@@ -1,0 +1,348 @@
+{
+  "source_commit": "f816fb8120d4ccbea29cb36a12644a3c28c89446",
+  "protocol_files_sha256": "1de12dffc190e56f377637589eaa3b864a60fe971158edcdce97ff4b05639197",
+  "dirty_tracked_files": [],
+  "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "proof_sha256": "1334817dde6997ff226b74f29064e6b91cf0a45291f9b4be4f214d0d7d613bd9",
+  "proof_bytes": 462836,
+  "vk_bytes": 155,
+  "log2_t": 7,
+  "retired": 108,
+  "sections": [
+    {
+      "name": "VS",
+      "start": 20,
+      "bytes": 8356
+    },
+    {
+      "name": "registers",
+      "start": 8380,
+      "bytes": 48880
+    },
+    {
+      "name": "RAM",
+      "start": 57264,
+      "bytes": 74840
+    },
+    {
+      "name": "tape",
+      "start": 132108,
+      "bytes": 24856
+    },
+    {
+      "name": "scan",
+      "start": 156968,
+      "bytes": 22504
+    },
+    {
+      "name": "state",
+      "start": 179476,
+      "bytes": 2264
+    },
+    {
+      "name": "shift",
+      "start": 181744,
+      "bytes": 5392
+    },
+    {
+      "name": "store",
+      "start": 187140,
+      "bytes": 4316
+    },
+    {
+      "name": "Shout",
+      "start": 191460,
+      "bytes": 9796
+    },
+    {
+      "name": "Mosaic",
+      "start": 201260,
+      "bytes": 261576
+    }
+  ],
+  "framing_bytes": 56,
+  "binary_sha256": {
+    "magnetar-preprocess": "735b447d821202fe11ab51b4de7209f1619f6ae17598092b89ee014ac382f53c",
+    "magnetar-prove": "502700677bf89e5789fd3b41d37fcfd6db8062f2aadea1dc5a7830289db27b16",
+    "magnetar-verify": "1a9382d0d7ff6667a057b3f4f344e8ea1c499bbe23902381aaca8ece935ba485"
+  },
+  "manifest_security_bits": 0,
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/review-f256/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin"
+      ],
+      "exit": 0,
+      "wall_s": 0.031139126000198303,
+      "log": "command-0.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/review-f256/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 2.217924672000663,
+      "log": "command-1.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 0.05392990900145378,
+      "log": "command-2.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/VS-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.021242095997877186,
+      "log": "command-3.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/registers-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.03813542200077791,
+      "log": "command-4.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/RAM-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.03762659399944823,
+      "log": "command-5.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/tape-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.04106556199985789,
+      "log": "command-6.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/scan-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.04141171399896848,
+      "log": "command-7.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/state-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.04232662499998696,
+      "log": "command-8.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/shift-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.04191903999890201,
+      "log": "command-9.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/store-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.066705571996863,
+      "log": "command-10.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/Shout-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.04870450700036599,
+      "log": "command-11.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/Mosaic-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.05730296700130566,
+      "log": "command-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/truncated.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.012222118999488885,
+      "log": "command-13.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/extended.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.011216391001653392,
+      "log": "command-14.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-f256/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-fixed-range-seed/public-wrong-output.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.018961465000757016,
+      "log": "command-15.log"
+    }
+  ],
+  "hardware": {
+    "cpu": "AMD EPYC-Genoa Processor",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "scope": "short halted guest and local rejection controls; full-system theorem unestablished"
+}

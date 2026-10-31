@@ -1,0 +1,300 @@
+{
+  "proof_bytes": 914808,
+  "proof_KiB": 893.3671875,
+  "proof_KB": 914.808,
+  "T": 1048576,
+  "retired": 732652,
+  "sections": [
+    {
+      "name": "VS",
+      "length_offset": 16,
+      "start": 20,
+      "end": 11808,
+      "bytes": 11788,
+      "rounds": 79,
+      "categories": {
+        "internal_framing": 332,
+        "field256": 11456
+      }
+    },
+    {
+      "name": "TwistRegs",
+      "length_offset": 11808,
+      "start": 11812,
+      "end": 108372,
+      "bytes": 96560,
+      "rounds": 492,
+      "categories": {
+        "field256": 94016,
+        "internal_framing": 2544
+      }
+    },
+    {
+      "name": "TwistRAM",
+      "length_offset": 108372,
+      "start": 108376,
+      "end": 226580,
+      "bytes": 118204,
+      "rounds": 576,
+      "categories": {
+        "field256": 115392,
+        "internal_framing": 2812
+      }
+    },
+    {
+      "name": "Tape",
+      "length_offset": 226580,
+      "start": 226584,
+      "end": 266884,
+      "bytes": 40300,
+      "rounds": 267,
+      "categories": {
+        "field128": 16,
+        "internal_framing": 1180,
+        "field256": 39104
+      }
+    },
+    {
+      "name": "TapeScan",
+      "length_offset": 266884,
+      "start": 266888,
+      "end": 310708,
+      "bytes": 43820,
+      "rounds": 208,
+      "categories": {
+        "field256": 42688,
+        "internal_framing": 1132
+      }
+    },
+    {
+      "name": "State",
+      "length_offset": 310708,
+      "start": 310712,
+      "end": 315052,
+      "bytes": 4340,
+      "rounds": 40,
+      "categories": {
+        "internal_framing": 20,
+        "field256": 4320
+      }
+    },
+    {
+      "name": "RouterShift",
+      "length_offset": 315052,
+      "start": 315056,
+      "end": 322992,
+      "bytes": 7936,
+      "rounds": 41,
+      "categories": {
+        "field256": 7744,
+        "internal_framing": 192
+      }
+    },
+    {
+      "name": "RouterStore",
+      "length_offset": 322992,
+      "start": 322996,
+      "end": 331520,
+      "bytes": 8524,
+      "rounds": 32,
+      "categories": {
+        "internal_framing": 172,
+        "field256": 8352
+      }
+    },
+    {
+      "name": "Shout",
+      "length_offset": 331520,
+      "start": 331524,
+      "end": 348652,
+      "bytes": 17128,
+      "rounds": 143,
+      "categories": {
+        "internal_framing": 648,
+        "field256": 16480
+      }
+    },
+    {
+      "name": "Mosaic",
+      "length_offset": 348652,
+      "start": 348656,
+      "end": 914808,
+      "bytes": 566152,
+      "rounds": 117,
+      "categories": {
+        "hash": 198368,
+        "field256": 38016,
+        "internal_framing": 40,
+        "field128": 329728
+      }
+    }
+  ],
+  "categories": {
+    "file_framing": 56,
+    "internal_framing": 9072,
+    "field256": 377568,
+    "field128": 329744,
+    "hash": 198368
+  },
+  "sum_to_length": true,
+  "proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+  "geometry": {
+    "log_t": 20,
+    "retired": 732652,
+    "g_log": 33,
+    "rom_log": 14,
+    "ram_log": 13,
+    "G": {
+      "dims": [
+        [
+          20,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 1,
+      "native_row_fields": 19072,
+      "native_path_nodes": 6109,
+      "native_rounds": 20
+    },
+    "ROM": {
+      "dims": [
+        [
+          1,
+          6
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 0,
+      "native_row_fields": 1024,
+      "native_path_nodes": 64,
+      "native_rounds": 1
+    },
+    "RAM0": {
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 0,
+      "native_row_fields": 512,
+      "native_path_nodes": 24,
+      "native_rounds": 0
+    },
+    "opening_ranges": {
+      "G": [
+        348656,
+        866204
+      ],
+      "ROM": [
+        866208,
+        895404
+      ],
+      "RAM0": [
+        895404,
+        914808
+      ]
+    }
+  },
+  "source": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "input_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "guest": "guests/scale/bin/fibonacci-scale.e20.elf",
+  "hardware": {
+    "hostname": "ef81c8620c49",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+    "sandbox": "sandbox-8d150267ebb5",
+    "runtime_actor": "magnetar-rust-sandbox-20261031j:s1:s0",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (12 instances)\nL1i cache:                               384 KiB (12 instances)\nL2 cache:                                12 MiB (12 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "commands": [
+    {
+      "argv": [
+        "target/release/magnetar-preprocess",
+        "--program",
+        "guests/scale/bin/fibonacci-scale.e20.elf",
+        "--vk",
+        "artifacts/proof-size/accounting-j/current-e20/vk.bin"
+      ],
+      "exit": 0,
+      "wall_ns": 15888601,
+      "user_s": 0.006522,
+      "system_s": 0.011182,
+      "peak_rss_KiB": 21224,
+      "log": "artifacts/proof-size/accounting-j/current-e20/preprocess.log"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-prove",
+        "--program",
+        "guests/scale/bin/fibonacci-scale.e20.elf",
+        "--input",
+        "artifacts/proof-size/accounting-j/current-e20/seed.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "artifacts/proof-size/accounting-j/current-e20/proof.bin",
+        "--public",
+        "artifacts/proof-size/accounting-j/current-e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 569528622353,
+      "user_s": 1466.509518,
+      "system_s": 43.851299,
+      "peak_rss_KiB": 6846056,
+      "log": "artifacts/proof-size/accounting-j/current-e20/prove.log"
+    },
+    {
+      "argv": [
+        "target/release/magnetar-verify",
+        "--vk",
+        "artifacts/proof-size/accounting-j/current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "artifacts/proof-size/accounting-j/current-e20/proof.bin",
+        "--public",
+        "artifacts/proof-size/accounting-j/current-e20/public.json"
+      ],
+      "exit": 0,
+      "wall_ns": 48611075,
+      "user_s": 0.036439,
+      "system_s": 0.010832999999999999,
+      "peak_rss_KiB": 21224,
+      "log": "artifacts/proof-size/accounting-j/current-e20/verify.log"
+    }
+  ],
+  "G_opening_bytes": 517548,
+  "ROM_opening_bytes": 29196,
+  "RAM0_opening_bytes": 19404,
+  "paper_reference_bytes": 613376,
+  "excess_bytes": 301432,
+  "classification": "source-bound unsafe-baseline diagnosis; not a120bit certified benchmark",
+  "inherited_bind25b": "UNKNOWN: no bound proof/receipt recovered",
+  "repaired_e20_bytes": "UNKNOWN: not produced"
+}

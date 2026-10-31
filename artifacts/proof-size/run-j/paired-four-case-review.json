@@ -1,0 +1,155 @@
+{
+  "scope": "same fixed input, guest, T128 and retired108; no2^20 repaired-proof measurement",
+  "cases": [
+    {
+      "source_commit": "0f166384874b8540a2681570048438a8c5f3bf7a",
+      "proof_sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+      "proof_bytes": 462812,
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "log2_t": 7,
+      "retired": 108,
+      "manifest_security_bits": 0,
+      "protocol_files_sha256": "b8ba1ca519242bc7a34b931d3ef5b3cb7dc9a046ff32679fffecbc349f7588c2"
+    },
+    {
+      "source_commit": "f816fb8120d4ccbea29cb36a12644a3c28c89446",
+      "proof_sha256": "1334817dde6997ff226b74f29064e6b91cf0a45291f9b4be4f214d0d7d613bd9",
+      "proof_bytes": 462836,
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "log2_t": 7,
+      "retired": 108,
+      "manifest_security_bits": 0,
+      "protocol_files_sha256": "1de12dffc190e56f377637589eaa3b864a60fe971158edcdce97ff4b05639197"
+    },
+    {
+      "source_commit": "416b8545635ec6f1584d1d2d4b94ea11ac4beac0",
+      "proof_sha256": "c3128cebf8a9c8e9b5e2dc242a7ade047a52a4c9db8700bf0273d4828c74c4c0",
+      "proof_bytes": 457188,
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "log2_t": 7,
+      "retired": 108,
+      "manifest_security_bits": 0,
+      "protocol_files_sha256": "c23d45ece198554852239cfef6871a45b4d275f5bcd094240684ebe3fcdd328e"
+    },
+    {
+      "source_commit": "73222dc8671e2285969332b6231dfdff3e58a44c",
+      "proof_sha256": "b9402710642419e0f0924e3e8c09cd2ca2d39fcc83850dda030742183220af7c",
+      "proof_bytes": 457212,
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "log2_t": 7,
+      "retired": 108,
+      "manifest_security_bits": 0,
+      "protocol_files_sha256": "b2c96501baa4af259d947aa2860e59e0f38326360ef46f40d3f96f3e084c4ed1"
+    }
+  ],
+  "rows": [
+    {
+      "section": "VS",
+      "baseline": 8356,
+      "F256": 8356,
+      "Shout": 8356,
+      "combined": 8356,
+      "F256_delta": 0,
+      "Shout_delta": 0,
+      "combined_delta": 0
+    },
+    {
+      "section": "registers",
+      "baseline": 48876,
+      "F256": 48880,
+      "Shout": 48876,
+      "combined": 48880,
+      "F256_delta": 4,
+      "Shout_delta": 0,
+      "combined_delta": 4
+    },
+    {
+      "section": "RAM",
+      "baseline": 74836,
+      "F256": 74840,
+      "Shout": 74836,
+      "combined": 74840,
+      "F256_delta": 4,
+      "Shout_delta": 0,
+      "combined_delta": 4
+    },
+    {
+      "section": "tape",
+      "baseline": 24856,
+      "F256": 24856,
+      "Shout": 24856,
+      "combined": 24856,
+      "F256_delta": 0,
+      "Shout_delta": 0,
+      "combined_delta": 0
+    },
+    {
+      "section": "scan",
+      "baseline": 22500,
+      "F256": 22504,
+      "Shout": 22500,
+      "combined": 22504,
+      "F256_delta": 4,
+      "Shout_delta": 0,
+      "combined_delta": 4
+    },
+    {
+      "section": "state",
+      "baseline": 2260,
+      "F256": 2264,
+      "Shout": 2260,
+      "combined": 2264,
+      "F256_delta": 4,
+      "Shout_delta": 0,
+      "combined_delta": 4
+    },
+    {
+      "section": "shift",
+      "baseline": 5388,
+      "F256": 5392,
+      "Shout": 5388,
+      "combined": 5392,
+      "F256_delta": 4,
+      "Shout_delta": 0,
+      "combined_delta": 4
+    },
+    {
+      "section": "store",
+      "baseline": 4312,
+      "F256": 4316,
+      "Shout": 4312,
+      "combined": 4316,
+      "F256_delta": 4,
+      "Shout_delta": 0,
+      "combined_delta": 4
+    },
+    {
+      "section": "Shout",
+      "baseline": 9796,
+      "F256": 9796,
+      "Shout": 4172,
+      "combined": 4172,
+      "F256_delta": 0,
+      "Shout_delta": -5624,
+      "combined_delta": -5624
+    },
+    {
+      "section": "Mosaic",
+      "baseline": 261576,
+      "F256": 261576,
+      "Shout": 261576,
+      "combined": 261576,
+      "F256_delta": 0,
+      "Shout_delta": 0,
+      "combined_delta": 0
+    }
+  ],
+  "totals": [
+    462812,
+    462836,
+    457188,
+    457212
+  ],
+  "all_honest_and_13_modified_controls_pass": true,
+  "composition_is_local_detached_only": true
+}

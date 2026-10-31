@@ -1,0 +1,33 @@
+{
+  "verifier_source": "0f166384874b8540a2681570048438a8c5f3bf7a (protocol tree9d14b0f)",
+  "producer_source": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "producer_toolchain": "Rust1.99.1",
+  "verifier_toolchain": "Rust1.90.0",
+  "proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+  "proof_bytes": 914808,
+  "honest_exit": 0,
+  "modified_exit": 1,
+  "scope": "program-free cwd, no OS read-denial jail; unsafe-baseline120bit theorem unestablished",
+  "modified_command": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/review-accounting/artifacts/proof-size/accounting-j/current-e20/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/proof-size/run-j/e20-independent/middle-flip.bin",
+    "--public",
+    "/home/agent/workspace/review-accounting/artifacts/proof-size/accounting-j/current-e20/public.json"
+  ],
+  "honest_command": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/review-accounting/artifacts/proof-size/accounting-j/current-e20/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/review-accounting/artifacts/proof-size/accounting-j/current-e20/proof.bin",
+    "--public",
+    "/home/agent/workspace/review-accounting/artifacts/proof-size/accounting-j/current-e20/public.json"
+  ]
+}
