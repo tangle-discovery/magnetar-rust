@@ -1,0 +1,198 @@
+{
+  "label": "isolated-repaired",
+  "source": "416b8545635ec6f1584d1d2d4b94ea11ac4beac0",
+  "worktree_dirty": false,
+  "hardware": {
+    "machine": "x86_64",
+    "cpuinfo": "AMD EPYC-Genoa Processor",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184"
+  },
+  "sha256": {
+    "guest": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "proof": "c3128cebf8a9c8e9b5e2dc242a7ade047a52a4c9db8700bf0273d4828c74c4c0",
+    "vk": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "magnetar-prove": "c86c249441640e1b07e57937623abdaad17c131f43570ceade132aaec5b525cd",
+    "magnetar-verify": "29d905e409fe0af6f20e50d5c32bd2ce3eb4dd791f8f4d9af06562d17d3a611c",
+    "magnetar-preprocess": "c2cb5b8e61181ec4621796cf69cc4524fb865738bd9fd1ef4c9da173d7d67480"
+  },
+  "header_log_t": 7,
+  "manifest_security_bits": 0,
+  "proof_bytes": 457188,
+  "vk_bytes": 155,
+  "sections": [
+    {
+      "name": "VS",
+      "offset": 20,
+      "bytes": 8356
+    },
+    {
+      "name": "registers",
+      "offset": 8380,
+      "bytes": 48876
+    },
+    {
+      "name": "RAM",
+      "offset": 57260,
+      "bytes": 74836
+    },
+    {
+      "name": "tape",
+      "offset": 132100,
+      "bytes": 24856
+    },
+    {
+      "name": "scan",
+      "offset": 156960,
+      "bytes": 22500
+    },
+    {
+      "name": "state",
+      "offset": 179464,
+      "bytes": 2260
+    },
+    {
+      "name": "shift",
+      "offset": 181728,
+      "bytes": 5388
+    },
+    {
+      "name": "store",
+      "offset": 187120,
+      "bytes": 4312
+    },
+    {
+      "name": "Shout",
+      "offset": 191436,
+      "bytes": 4172
+    },
+    {
+      "name": "Mosaic",
+      "offset": 195612,
+      "bytes": 261576
+    }
+  ],
+  "shout_scs": [
+    {
+      "index": 0,
+      "bytes": 1380,
+      "rounds": 7,
+      "coeffs": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "finals": 7
+    },
+    {
+      "index": 1,
+      "bytes": 2780,
+      "rounds": 21,
+      "coeffs": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "finals": 21
+    }
+  ],
+  "shout_formula": "4 + sum(4 + 8 + 4*rounds + 32*(sum(coeffs)+finals))",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/vk.bin"
+      ],
+      "exit": 0,
+      "wall_s": 0.02398882300076366
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/proof.bin",
+        "--public",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 1.1351015260006534
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/proof.bin",
+        "--public",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 0.04417272000137018
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/shout-high-limb-flip.bin",
+        "--public",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.02321812099944509
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/truncated.bin",
+        "--public",
+        "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.004769884999404894
+    }
+  ]
+}

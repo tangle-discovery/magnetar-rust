@@ -1,0 +1,182 @@
+{
+  "baseline/magnetar-preprocess.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/magnetar-preprocess.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/magnetar-prove.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/magnetar-prove.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/magnetar-verify.stderr": {
+    "bytes": 81,
+    "sha256": "5776c11e069b8961b3d053d83873cba85bbb14b6b9281a48fd093a89f72ab0d4"
+  },
+  "baseline/magnetar-verify.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/proof.bin": {
+    "bytes": 462812,
+    "sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5"
+  },
+  "baseline/public.json": {
+    "bytes": 187,
+    "sha256": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78"
+  },
+  "baseline/receipt.json": {
+    "bytes": 6888,
+    "sha256": "d0793f3c82a7644c4955d14d7127fa66fef15b452a807d87254e620f6435c10e"
+  },
+  "baseline/seed.bin": {
+    "bytes": 32,
+    "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+  },
+  "baseline/shout-high-limb-flip.bin": {
+    "bytes": 462812,
+    "sha256": "2b7861a0a8f15ac45c3814903e07f41b84fee08188ce105e9fd2d2300b3a011a"
+  },
+  "baseline/truncated.bin": {
+    "bytes": 462811,
+    "sha256": "21b0aa32837f43b8e21a79368707e77e723f280130925d1774d77de1c80ee006"
+  },
+  "baseline/vk.bin": {
+    "bytes": 155,
+    "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+  },
+  "build-baseline.log": {
+    "bytes": 36418,
+    "sha256": "ba04e813666cfda1114cde5f9cbd3adeceeca93485756436d0cefdfc0fe88900"
+  },
+  "build-repair.log": {
+    "bytes": 34606,
+    "sha256": "188486c9cee34374391a9a80860da8a86ddd3126ebe25eaab218bba799c0781d"
+  },
+  "focused.log": {
+    "bytes": 36172,
+    "sha256": "2a967e1f0ec7151a38e4406740138d4ea9596ebc165b79222c6a4afd79df1486"
+  },
+  "isolated-receipt.json": {
+    "bytes": 13792,
+    "sha256": "076ed8138e34adcd064588ce23344a2f3bcc6833fbbc218dd2cd7e6464bf8096"
+  },
+  "isolated-rerun.log": {
+    "bytes": 80,
+    "sha256": "988fc05cbe215959ad810bd66b6455169c81978654578901b0577a711d3bd999"
+  },
+  "legacy-falsifier.log": {
+    "bytes": 42565,
+    "sha256": "526b2def4576209a0eed6543310d2ae5064d938fab94d9b03b8428f2a5d6c7f0"
+  },
+  "native-baseline.log": {
+    "bytes": 111,
+    "sha256": "570342bcdd597188e63ca29e1f5214d69486e3dce3e69d849a8e095efd3f5a41"
+  },
+  "native-repaired-clean.log": {
+    "bytes": 165,
+    "sha256": "25496d03013f7cc30c4ca4b4d8fc417fb0041b6af5af70dada21dd85a16742dd"
+  },
+  "native-repaired.log": {
+    "bytes": 111,
+    "sha256": "fe624b24e58c51b51ed9b231fd76d207df82c63b5cd964de7cd38edee092e7f9"
+  },
+  "native_controls.py": {
+    "bytes": 4155,
+    "sha256": "a5e648088225d07342f42e892dbb27e11b99f36a05baaaf135972da3e935702e"
+  },
+  "prose.json": {
+    "bytes": 3789,
+    "sha256": "e4717bf8cc8e7fd2a511e4fd02ca05cc6e723e3b3eeee16721709fa584cfb355"
+  },
+  "render.json": {
+    "bytes": 69,
+    "sha256": "2d2bd74413f96dbffa9c14c304585e34f62734b8c30ef77474ba3e31e27a4f69"
+  },
+  "repaired/00-magnetar-preprocess.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repaired/00-magnetar-preprocess.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repaired/01-magnetar-prove.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repaired/01-magnetar-prove.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repaired/02-magnetar-verify.stderr": {
+    "bytes": 38,
+    "sha256": "fba0e65a8f197ef81d62ac8abea57ed91ab79901ec3e56813bc39f3f45dbb17d"
+  },
+  "repaired/02-magnetar-verify.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repaired/03-magnetar-verify.stderr": {
+    "bytes": 100,
+    "sha256": "e6f4bea8329dd32c9d81a667781319e6dd70f9f9da3482a290cf40a59cfb22aa"
+  },
+  "repaired/03-magnetar-verify.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repaired/04-magnetar-verify.stderr": {
+    "bytes": 81,
+    "sha256": "0968094e2c50f3f2afe891dd1c4ad59d01b926c582ae962ef3d77d6dd64a8903"
+  },
+  "repaired/04-magnetar-verify.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repaired/proof.bin": {
+    "bytes": 457188,
+    "sha256": "c3128cebf8a9c8e9b5e2dc242a7ade047a52a4c9db8700bf0273d4828c74c4c0"
+  },
+  "repaired/public.json": {
+    "bytes": 187,
+    "sha256": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78"
+  },
+  "repaired/receipt.json": {
+    "bytes": 5923,
+    "sha256": "f681e6a07cf6a269100f1335c6530a2e73ab784fc37f881f1ba70ef1a230fba2"
+  },
+  "repaired/seed.bin": {
+    "bytes": 32,
+    "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+  },
+  "repaired/shout-high-limb-flip.bin": {
+    "bytes": 457188,
+    "sha256": "d817c500346295acf83bb4bce6ef0027665c10a0234f06172e46f5755a5e8c21"
+  },
+  "repaired/truncated.bin": {
+    "bytes": 457187,
+    "sha256": "3d076d8fbfb6358962dfdfb02787caa8ad1df0794ae0b0fd8551ee3c61c411aa"
+  },
+  "repaired/vk.bin": {
+    "bytes": 155,
+    "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+  },
+  "rerun.py": {
+    "bytes": 2455,
+    "sha256": "53563cbb90994c1f090d5e31265d1328c54a40bb3095261fd0be1f480fa4a541"
+  },
+  "selfcheck.log": {
+    "bytes": 794,
+    "sha256": "6939ccff17ae71166381b382b1ac97c2f8f1c6bc12a50463b9591b3b16f0075d"
+  },
+  "theorem.md": {
+    "bytes": 9401,
+    "sha256": "8c908bd47294f62d6dc29ce9bc7e70862e686b1be9769b24abe52bc9c12cedb9"
+  }
+}

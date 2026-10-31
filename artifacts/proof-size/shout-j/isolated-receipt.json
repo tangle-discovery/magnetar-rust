@@ -1,0 +1,478 @@
+{
+  "baseline": {
+    "label": "isolated-baseline",
+    "source": "45a8a1bee89840bc8cd7dff1facc6e694cf45b65",
+    "worktree_dirty": false,
+    "hardware": {
+      "machine": "x86_64",
+      "cpuinfo": "AMD EPYC-Genoa Processor",
+      "cpu_max": "800000 100000",
+      "memory_max": "17179869184"
+    },
+    "sha256": {
+      "guest": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "proof": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+      "vk": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "magnetar-prove": "20cc03bfdf4b73c852453e4c8765b2306c1e57483a1d8caedd6aabe9455825eb",
+      "magnetar-verify": "29ae9b584adee6a11643d7900e0c687da33cda0e61b5000d0b73b882b0ba200a",
+      "magnetar-preprocess": "01e7374d503c68ae97f1a5ed258a992568298e5476d943c912725371690a6e95"
+    },
+    "proof_bytes": 462812,
+    "vk_bytes": 155,
+    "sections": [
+      {
+        "name": "VS",
+        "offset": 20,
+        "bytes": 8356
+      },
+      {
+        "name": "registers",
+        "offset": 8380,
+        "bytes": 48876
+      },
+      {
+        "name": "RAM",
+        "offset": 57260,
+        "bytes": 74836
+      },
+      {
+        "name": "tape",
+        "offset": 132100,
+        "bytes": 24856
+      },
+      {
+        "name": "scan",
+        "offset": 156960,
+        "bytes": 22500
+      },
+      {
+        "name": "state",
+        "offset": 179464,
+        "bytes": 2260
+      },
+      {
+        "name": "shift",
+        "offset": 181728,
+        "bytes": 5388
+      },
+      {
+        "name": "store",
+        "offset": 187120,
+        "bytes": 4312
+      },
+      {
+        "name": "Shout",
+        "offset": 191436,
+        "bytes": 9796
+      },
+      {
+        "name": "Mosaic",
+        "offset": 201236,
+        "bytes": 261576
+      }
+    ],
+    "shout_scs": [
+      {
+        "index": 0,
+        "bytes": 1852,
+        "rounds": 13,
+        "coeffs": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "finals": 10
+      },
+      {
+        "index": 1,
+        "bytes": 1500,
+        "rounds": 13,
+        "coeffs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "finals": 6
+      },
+      {
+        "index": 2,
+        "bytes": 1200,
+        "rounds": 10,
+        "coeffs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "finals": 6
+      },
+      {
+        "index": 3,
+        "bytes": 1916,
+        "rounds": 13,
+        "coeffs": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "finals": 6
+      },
+      {
+        "index": 4,
+        "bytes": 1700,
+        "rounds": 15,
+        "coeffs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "finals": 6
+      },
+      {
+        "index": 5,
+        "bytes": 1600,
+        "rounds": 14,
+        "coeffs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "finals": 6
+      }
+    ],
+    "shout_formula": "4 + sum(4 + 8 + 4*rounds + 32*(sum(coeffs)+finals))",
+    "commands": [
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/guests/fibonacci.elf",
+          "--vk",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/vk.bin"
+        ],
+        "exit": 0,
+        "wall_s": 0.017625983000471024
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/guests/fibonacci.elf",
+          "--input",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/seed.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/proof.bin",
+          "--public",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/public.json"
+        ],
+        "exit": 0,
+        "wall_s": 0.9474985610013391
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/proof.bin",
+          "--public",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/public.json"
+        ],
+        "exit": 0,
+        "wall_s": 0.03577253299954464
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/shout-high-limb-flip.bin",
+          "--public",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/public.json"
+        ],
+        "exit": 1,
+        "wall_s": 0.029664767000213033
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/truncated.bin",
+          "--public",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-baseline/public.json"
+        ],
+        "exit": 1,
+        "wall_s": 0.005830135998621699
+      }
+    ]
+  },
+  "repaired": {
+    "label": "isolated-repaired",
+    "source": "416b8545635ec6f1584d1d2d4b94ea11ac4beac0",
+    "worktree_dirty": false,
+    "hardware": {
+      "machine": "x86_64",
+      "cpuinfo": "AMD EPYC-Genoa Processor",
+      "cpu_max": "800000 100000",
+      "memory_max": "17179869184"
+    },
+    "sha256": {
+      "guest": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "proof": "c3128cebf8a9c8e9b5e2dc242a7ade047a52a4c9db8700bf0273d4828c74c4c0",
+      "vk": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "magnetar-prove": "c86c249441640e1b07e57937623abdaad17c131f43570ceade132aaec5b525cd",
+      "magnetar-verify": "29d905e409fe0af6f20e50d5c32bd2ce3eb4dd791f8f4d9af06562d17d3a611c",
+      "magnetar-preprocess": "c2cb5b8e61181ec4621796cf69cc4524fb865738bd9fd1ef4c9da173d7d67480"
+    },
+    "header_log_t": 7,
+    "manifest_security_bits": 0,
+    "proof_bytes": 457188,
+    "vk_bytes": 155,
+    "sections": [
+      {
+        "name": "VS",
+        "offset": 20,
+        "bytes": 8356
+      },
+      {
+        "name": "registers",
+        "offset": 8380,
+        "bytes": 48876
+      },
+      {
+        "name": "RAM",
+        "offset": 57260,
+        "bytes": 74836
+      },
+      {
+        "name": "tape",
+        "offset": 132100,
+        "bytes": 24856
+      },
+      {
+        "name": "scan",
+        "offset": 156960,
+        "bytes": 22500
+      },
+      {
+        "name": "state",
+        "offset": 179464,
+        "bytes": 2260
+      },
+      {
+        "name": "shift",
+        "offset": 181728,
+        "bytes": 5388
+      },
+      {
+        "name": "store",
+        "offset": 187120,
+        "bytes": 4312
+      },
+      {
+        "name": "Shout",
+        "offset": 191436,
+        "bytes": 4172
+      },
+      {
+        "name": "Mosaic",
+        "offset": 195612,
+        "bytes": 261576
+      }
+    ],
+    "shout_scs": [
+      {
+        "index": 0,
+        "bytes": 1380,
+        "rounds": 7,
+        "coeffs": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "finals": 7
+      },
+      {
+        "index": 1,
+        "bytes": 2780,
+        "rounds": 21,
+        "coeffs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "finals": 21
+      }
+    ],
+    "shout_formula": "4 + sum(4 + 8 + 4*rounds + 32*(sum(coeffs)+finals))",
+    "commands": [
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-preprocess",
+          "--program",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/guests/fibonacci.elf",
+          "--vk",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/vk.bin"
+        ],
+        "exit": 0,
+        "wall_s": 0.02398882300076366
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/guests/fibonacci.elf",
+          "--input",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/seed.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/proof.bin",
+          "--public",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/public.json"
+        ],
+        "exit": 0,
+        "wall_s": 1.1351015260006534
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/proof.bin",
+          "--public",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/public.json"
+        ],
+        "exit": 0,
+        "wall_s": 0.04417272000137018
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/shout-high-limb-flip.bin",
+          "--public",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/public.json"
+        ],
+        "exit": 1,
+        "wall_s": 0.02321812099944509
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/truncated.bin",
+          "--public",
+          "/home/agent/workspace/artifacts/proof-size/shout-j/isolated-rerun/repo/artifacts/proof-size/shout-j/isolated-repaired/public.json"
+        ],
+        "exit": 1,
+        "wall_s": 0.004769884999404894
+      }
+    ]
+  }
+}
