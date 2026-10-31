@@ -1,0 +1,1 @@
+["python3", "-c", "import pathlib,sys; sys.argv=['rehydrate_repair.py','--resume']; p=pathlib.Path('pages/magnetar-rust-sandbox/artifacts/verify-growth/route-a/repair-final/rehydrate_repair.py.md'); exec(compile(p.read_text().split('```python\\n',1)[1].rsplit('\\n```',1)[0],str(p),'exec'),{'__file__':str(p),'__name__':'__main__'})"]

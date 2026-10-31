@@ -1,0 +1,10 @@
+[runs/magnetar-rust-sandbox-20261031f/sandbox-ce1ec1b25090 bad300db] Complete Route A repair replay packet and source-bound integration limits
+ 20 files changed, 855 insertions(+), 97 deletions(-)
+ create mode 100644 artifacts/verify-growth/route-a/repair/audit-commands.json
+ create mode 100644 artifacts/verify-growth/route-a/repair/final-core.log
+ create mode 100644 artifacts/verify-growth/route-a/repair/knowledge-replay-initial-failure.log
+ create mode 100644 artifacts/verify-growth/route-a/repair/knowledge-replay.log
+ create mode 100644 artifacts/verify-growth/route-a/repair/rehydrate_repair.py
+ create mode 100644 artifacts/verify-growth/route-a/repair/replay-comparison.json
+ create mode 100644 artifacts/verify-growth/route-a/repair/skill-application.log
+ create mode 100644 artifacts/verify-growth/route-a/repair/source-bindings.json

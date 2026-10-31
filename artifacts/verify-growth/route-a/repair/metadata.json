@@ -1,6 +1,6 @@
 {
   "kind": "evidence",
-  "utc": "2026-10-31T16:50:52.047112+00:00",
+  "utc": "2026-10-31T16:54:37.874004+00:00",
   "allocated_sandbox": "sandbox-633ab6e876fa (runtime-declared identity)",
   "container_hostname": "d020da5be0f3",
   "uname": [
@@ -109,7 +109,7 @@
   "served_model_verification": "Launch argv may show gpt-6.1-sol/xhigh; backend served model and subscription receipt/billing unverified.",
   "cgroup": {
     "cpu.max": "800000 100000\n",
-    "cpu.stat": "usage_usec 777620922\nuser_usec 665475874\nsystem_usec 112145047\ncore_sched.force_idle_usec 0\nnr_periods 16672\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.stat": "usage_usec 814532685\nuser_usec 691969603\nsystem_usec 122563081\ncore_sched.force_idle_usec 0\nnr_periods 18613\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
     "memory.max": "17179869184\n",
     "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
     "cpuset.cpus.effective": "0-11\n",
@@ -635,6 +635,10 @@
       "bytes": 52,
       "sha256": "b8ae0dd1c4aa0bb497f34ae19bf12efb3f530d7ea413e9ab8338d3d7ae402dac"
     },
+    "assessment.txt": {
+      "bytes": 10316,
+      "sha256": "a18c4811b1a5c015bcd48941df783aa95425c03abf0d2b093f9b2e3cbdb1120f"
+    },
     "audit-commands.json": {
       "bytes": 1387,
       "sha256": "f24249f672e9d4fd2f860515093d1c4bb66ac67269767beb841e4b1e0d2909de"
@@ -643,9 +647,17 @@
       "bytes": 723,
       "sha256": "fed00b16e8a234c1262372d04078e70df8d96e09968f4029a615ed5c71f67a0b"
     },
+    "commit-step2.log": {
+      "bytes": 848,
+      "sha256": "ffe711d38f604c46305edc3930f85da38efc5b4150f56daa079c3f79291ba867"
+    },
     "environment.sh": {
       "bytes": 351,
       "sha256": "cdaf361bc1cf0259355dc2b7928b7d06da982fa9c5aa22541313579cc2301b9a"
+    },
+    "exact-final-argv-replay.log": {
+      "bytes": 1588,
+      "sha256": "6199c82018d259efdac886939a4d1cdd36b3cfc253b1ad18523c35b900ee0121"
     },
     "final-core.log": {
       "bytes": 1547,
@@ -738,6 +750,10 @@
     "replay-comparison.json": {
       "bytes": 7115,
       "sha256": "1080828e67d24d4ccc9e64ceb413e127c1899ce760c8cfcab81e4dd991cf59e6"
+    },
+    "rerun-command.json": {
+      "bytes": 335,
+      "sha256": "55ff19038e852650a68e12a83a7766c8fc253fcb2c49034862c2f68ba31ee166"
     },
     "rerun.sh": {
       "bytes": 2122,
