@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 1.93 ms REJECT
+magnetar-verify: REJECT — guest retired 0 instructions; requested --cycles 4096
