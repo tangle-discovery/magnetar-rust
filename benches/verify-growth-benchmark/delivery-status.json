@@ -1,0 +1,18 @@
+{
+  "time": "2026-10-31T02:55:53.125806+00:00",
+  "scoped_work": "SETTLED_LOCAL",
+  "knowledge_delivery": "FAILED HTTP404; final 68657-character code/data/process proposal attempted",
+  "last_successful_knowledge_update": "~2026-10-31T02:24Z",
+  "raw_measurement_commit": "2641ff9ef19322601b8295074caa1f88b1c6d411",
+  "checked_code_commit": "b7ffe113d6552ece80d4cd40df95f0fdf2658588",
+  "pending_proposal": "/home/agent/workspace/pending-knowledge/final/compact-proposal.txt",
+  "pending_packet_manifest": "/home/agent/workspace/pending-knowledge/final/manifest.json.md",
+  "packet_sha256": "8ca65e35fa8a8ee03f1e193e9bf71c5498bd6f5dd346f4cccb4633261d4ea0bb",
+  "packet_compressed_bytes": 3279088,
+  "packet_base64_chunks": 365,
+  "live_proof_or_watcher_processes": "NONE",
+  "official_acceptance": "UNKNOWN",
+  "independent_remeasurement": "UNKNOWN",
+  "full_soundness_and_references": "UNKNOWN root-owned",
+  "next_route": "Restore Runtime Knowledge tools; retry exact compact proposal and packet pages, CAS-update required state/growth, independently remeasure same host and let root settle global claims."
+}
