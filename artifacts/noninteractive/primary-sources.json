@@ -85,5 +85,21 @@
       10
     ],
     "version": "Downloaded ePrint version; Theorem2.2 and Corollary3.7"
+  },
+  {
+    "id": "CDHZ26",
+    "retrieved_pdf_url": "https://eprint.iacr.asia/2025/2166.pdf",
+    "canonical_pdf_url": "https://eprint.iacr.org/2025/2166.pdf",
+    "sha256": "2cfb88c76732d9f39f4b1943b4aabc0390dd3d17830d91d910c38e16e4bb5a30",
+    "byte_length": 927435,
+    "pdf_pages": [
+      4,
+      44,
+      46,
+      53,
+      78,
+      98
+    ],
+    "version": "March2,2026; How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions"
   }
 ]
