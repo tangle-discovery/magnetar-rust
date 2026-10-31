@@ -207,7 +207,8 @@ def calibration(log):
     text = log.read_text()
     variants = dict(missing=text.replace("user_s=", "lost_user_s=", 1),
                     nan=text.replace("wall_s=0.000000000", "wall_s=NaN", 1),
-                    truncated=text[:text.rfind("[stage-profile] stage=cli_output")])
+                    truncated=text[:text.rfind("[stage-profile] stage=cli_output")],
+                    self_report="PROFILE_VALID marks=999 work_counts=999\nPROFILE_COMPLETE all\n")
     for name, value in variants.items():
         p = log.parent / ("canary-" + name + ".log")
         p.write_text(value)
@@ -217,7 +218,7 @@ def calibration(log):
             print("CANARY_REJECT", name)
         else:
             raise ValueError("accepted degraded log " + name)
-    print("CALIBRATION_PASS known-good and 3 degraded logs")
+    print("CALIBRATION_PASS known-good and 4 degraded logs")
 
 
 def battery(repo, bin_dir, guest, run, cycles):
