@@ -231,3 +231,28 @@ fn shout_j_split_witness_requires_common_commitment() {
     );
     println!("SPLIT_WITNESS_REJECTED_BY_COMMON_COMMITMENT");
 }
+
+#[test]
+fn shout_j_nonzero_constant_rejects_empty_address_rows() {
+    // Established exact-one gap: collision alone permits an empty row.
+    // With all PC/fetch/ROM bits zero, alpha0 is the ONLY nonzero lookup
+    // residual. Calibrate the forbidden alpha0=0 case, then require the
+    // nonzero constant used by production to reject this same witness.
+    let st = ShoutStage::new(1, 2, 2);
+    let alpha = [F256 { lo: K(7), hi: K(11) }; 2];
+    let gamma = [F256 { lo: K(17), hi: K(29) }; 2];
+    let rho = vec![F256 { lo: K(31), hi: K(37) }];
+    for (alpha0, accepts) in [(F256::ZERO, true), (F256::ONE, false)] {
+        let spec = lookup_spec(
+            &st, 1, 1, 6, 5, alpha0, &alpha, &gamma, rho.clone(),
+            Some((&[0; 4], &[0; 4], &[], &[0; 8])),
+        );
+        let mut tp = Transcript::new("shout-j-nonempty-calibration");
+        let (proof, _) = sc_prove(&spec.sc, None, &mut tp);
+        let result = spec.verify(
+            &proof, &mut Transcript::new("shout-j-nonempty-calibration"),
+        );
+        assert_eq!(result.is_ok(), accepts, "empty-row alpha0 calibration");
+    }
+    println!("SHOUT_NONZERO_ALPHA0_EMPTY_ROW_REJECTED");
+}
