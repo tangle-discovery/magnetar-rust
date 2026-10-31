@@ -20,12 +20,19 @@ def main():
     pid = int(sys.argv[3])
     seed = repo/'benches/verify-scale/e20/seed.bin'
     proof, vk, public = [out/name for name in ('proof20.bin', 'vk20.bin', 'public20.json')]
+    exited_at = None
     while True:
         log = (out/'prove20.log').read_text()
         if '\nEXIT 0\n' in log and proof.exists() and public.exists():
             break
-        if '\nEXIT ' in log or not pathlib.Path(f'/proc/{pid}').exists():
+        if '\nEXIT ' in log:
             raise RuntimeError('prover exited without a complete successful receipt')
+        if not pathlib.Path(f'/proc/{pid}').exists():
+            # peak_rss.py prints its receipt after reaping the prover.
+            # Allow that short interval before classifying a missing receipt.
+            exited_at = exited_at or time.monotonic()
+            if time.monotonic() - exited_at > 30:
+                raise RuntimeError('prover disappeared without a successful receipt')
         time.sleep(5)
     def execute(argv, logname):
         with (out/logname).open('w') as f:
