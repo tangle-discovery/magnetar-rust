@@ -1,0 +1,2442 @@
+[
+  {
+    "component": "VS",
+    "name": "outer[0]",
+    "rounds": 20,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 60
+  },
+  {
+    "component": "VS",
+    "name": "outer[1]",
+    "rounds": 20,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 60
+  },
+  {
+    "component": "VS",
+    "name": "inner",
+    "rounds": 13,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 26
+  },
+  {
+    "component": "TwistRegs",
+    "name": "I2[0]",
+    "start": 8904,
+    "end": 11380,
+    "rounds": 13,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 46,
+    "claims": [
+      [
+        10852,
+        0
+      ],
+      [
+        10888,
+        1
+      ],
+      [
+        10924,
+        2
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "I2[1]",
+    "start": 11380,
+    "end": 13856,
+    "rounds": 13,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 46,
+    "claims": [
+      [
+        13328,
+        0
+      ],
+      [
+        13364,
+        1
+      ],
+      [
+        13400,
+        2
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "I3",
+    "start": 13856,
+    "end": 16368,
+    "rounds": 13,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 46,
+    "claims": [
+      [
+        15804,
+        0
+      ],
+      [
+        15840,
+        1
+      ],
+      [
+        15876,
+        2
+      ],
+      [
+        15912,
+        3
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "I1[0]",
+    "start": 16372,
+    "end": 18884,
+    "rounds": 13,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 46,
+    "claims": [
+      [
+        18320,
+        0
+      ],
+      [
+        18356,
+        1
+      ],
+      [
+        18392,
+        2
+      ],
+      [
+        18428,
+        3
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "I1[1]",
+    "start": 18884,
+    "end": 21396,
+    "rounds": 13,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 46,
+    "claims": [
+      [
+        20832,
+        0
+      ],
+      [
+        20868,
+        1
+      ],
+      [
+        20904,
+        2
+      ],
+      [
+        20940,
+        3
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "I1[2]",
+    "start": 21396,
+    "end": 23908,
+    "rounds": 13,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 46,
+    "claims": [
+      [
+        23344,
+        0
+      ],
+      [
+        23380,
+        1
+      ],
+      [
+        23416,
+        2
+      ],
+      [
+        23452,
+        3
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "onehot[0][0]",
+    "start": 32364,
+    "end": 33820,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        33520,
+        0
+      ],
+      [
+        33556,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "onehot[0][1]",
+    "start": 34048,
+    "end": 35504,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        35204,
+        0
+      ],
+      [
+        35240,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "onehot[1][0]",
+    "start": 35736,
+    "end": 37192,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        36892,
+        0
+      ],
+      [
+        36928,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "onehot[1][1]",
+    "start": 37420,
+    "end": 38876,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        38576,
+        0
+      ],
+      [
+        38612,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "onehot[2][0]",
+    "start": 39108,
+    "end": 40564,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        40264,
+        0
+      ],
+      [
+        40300,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "onehot[2][1]",
+    "start": 40792,
+    "end": 42248,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        41948,
+        0
+      ],
+      [
+        41984,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "nonempty[0][0]",
+    "start": 42256,
+    "end": 43528,
+    "rounds": 10,
+    "degrees": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 17,
+    "claims": [
+      [
+        43168,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "nonempty[0][1]",
+    "start": 43528,
+    "end": 44800,
+    "rounds": 10,
+    "degrees": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 17,
+    "claims": [
+      [
+        44440,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "nonempty[1][0]",
+    "start": 44804,
+    "end": 46076,
+    "rounds": 10,
+    "degrees": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 17,
+    "claims": [
+      [
+        45716,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "nonempty[1][1]",
+    "start": 46076,
+    "end": 47348,
+    "rounds": 10,
+    "degrees": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 17,
+    "claims": [
+      [
+        46988,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "nonempty[2][0]",
+    "start": 47352,
+    "end": 48624,
+    "rounds": 10,
+    "degrees": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 17,
+    "claims": [
+      [
+        48264,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "nonempty[2][1]",
+    "start": 48624,
+    "end": 49896,
+    "rounds": 10,
+    "degrees": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 17,
+    "claims": [
+      [
+        49536,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "bitbind[0]",
+    "start": 50292,
+    "end": 52352,
+    "rounds": 13,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 33,
+    "claims": [
+      [
+        51824,
+        0
+      ],
+      [
+        51860,
+        1
+      ],
+      [
+        51896,
+        2
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "bitbind[1]",
+    "start": 52744,
+    "end": 54804,
+    "rounds": 13,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 33,
+    "claims": [
+      [
+        54276,
+        0
+      ],
+      [
+        54312,
+        1
+      ],
+      [
+        54348,
+        2
+      ]
+    ]
+  },
+  {
+    "component": "TwistRegs",
+    "name": "bitbind[2]",
+    "start": 55196,
+    "end": 57256,
+    "rounds": 13,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 33,
+    "claims": [
+      [
+        56728,
+        0
+      ],
+      [
+        56764,
+        1
+      ],
+      [
+        56800,
+        2
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "I2[0]",
+    "start": 57752,
+    "end": 64796,
+    "rounds": 34,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "sum_degrees": 143,
+    "claims": [
+      [
+        63560,
+        0
+      ],
+      [
+        63596,
+        1
+      ],
+      [
+        63632,
+        2
+      ],
+      [
+        63668,
+        3
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "I3",
+    "start": 64796,
+    "end": 71876,
+    "rounds": 34,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "sum_degrees": 143,
+    "claims": [
+      [
+        70604,
+        0
+      ],
+      [
+        70640,
+        1
+      ],
+      [
+        70676,
+        2
+      ],
+      [
+        70712,
+        3
+      ],
+      [
+        70748,
+        4
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "I1[0]",
+    "start": 71880,
+    "end": 78960,
+    "rounds": 34,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "sum_degrees": 143,
+    "claims": [
+      [
+        77688,
+        0
+      ],
+      [
+        77724,
+        1
+      ],
+      [
+        77760,
+        2
+      ],
+      [
+        77796,
+        3
+      ],
+      [
+        77832,
+        4
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "I1[1]",
+    "start": 78960,
+    "end": 86040,
+    "rounds": 34,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "sum_degrees": 143,
+    "claims": [
+      [
+        84768,
+        0
+      ],
+      [
+        84804,
+        1
+      ],
+      [
+        84840,
+        2
+      ],
+      [
+        84876,
+        3
+      ],
+      [
+        84912,
+        4
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "onehot[0][0]",
+    "start": 95392,
+    "end": 96848,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        96548,
+        0
+      ],
+      [
+        96584,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "onehot[0][1]",
+    "start": 97460,
+    "end": 98916,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        98616,
+        0
+      ],
+      [
+        98652,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "onehot[0][2]",
+    "start": 99528,
+    "end": 100984,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        100684,
+        0
+      ],
+      [
+        100720,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "onehot[1][0]",
+    "start": 101600,
+    "end": 103056,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        102756,
+        0
+      ],
+      [
+        102792,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "onehot[1][1]",
+    "start": 103668,
+    "end": 105124,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        104824,
+        0
+      ],
+      [
+        104860,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "onehot[1][2]",
+    "start": 105736,
+    "end": 107192,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        106892,
+        0
+      ],
+      [
+        106928,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "nonempty[0][0]",
+    "start": 107200,
+    "end": 109072,
+    "rounds": 16,
+    "degrees": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        108520,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "nonempty[0][1]",
+    "start": 109072,
+    "end": 110944,
+    "rounds": 16,
+    "degrees": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        110392,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "nonempty[0][2]",
+    "start": 110944,
+    "end": 112816,
+    "rounds": 16,
+    "degrees": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        112264,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "nonempty[1][0]",
+    "start": 112820,
+    "end": 114692,
+    "rounds": 16,
+    "degrees": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        114140,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "nonempty[1][1]",
+    "start": 114692,
+    "end": 116564,
+    "rounds": 16,
+    "degrees": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        116012,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "nonempty[1][2]",
+    "start": 116564,
+    "end": 118436,
+    "rounds": 16,
+    "degrees": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        117884,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "bitbind[0]",
+    "start": 120176,
+    "end": 125268,
+    "rounds": 34,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 82,
+    "claims": [
+      [
+        124032,
+        0
+      ],
+      [
+        124068,
+        1
+      ],
+      [
+        124104,
+        2
+      ],
+      [
+        124140,
+        3
+      ]
+    ]
+  },
+  {
+    "component": "TwistRam",
+    "name": "bitbind[1]",
+    "start": 127004,
+    "end": 132096,
+    "rounds": 34,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 82,
+    "claims": [
+      [
+        130860,
+        0
+      ],
+      [
+        130896,
+        1
+      ],
+      [
+        130932,
+        2
+      ],
+      [
+        130968,
+        3
+      ]
+    ]
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[0]",
+    "start": 132124,
+    "end": 133716,
+    "rounds": 12,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 24,
+    "finals": 12
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[1]",
+    "start": 133720,
+    "end": 136836,
+    "rounds": 17,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 56,
+    "finals": 22
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[2]",
+    "start": 136840,
+    "end": 139420,
+    "rounds": 19,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 50,
+    "finals": 9
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[3]",
+    "start": 139424,
+    "end": 142060,
+    "rounds": 17,
+    "degrees": [
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 54,
+    "finals": 9
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[4]",
+    "start": 142064,
+    "end": 146024,
+    "rounds": 20,
+    "degrees": [
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 83,
+    "finals": 18
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[5]",
+    "start": 146028,
+    "end": 148948,
+    "rounds": 16,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 37,
+    "finals": 36
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[6]",
+    "start": 148952,
+    "end": 152464,
+    "rounds": 20,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 65,
+    "finals": 22
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[7]",
+    "start": 152468,
+    "end": 155004,
+    "rounds": 16,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 39,
+    "finals": 22
+  },
+  {
+    "component": "TwistTape",
+    "name": "TwistTape[8]",
+    "start": 155008,
+    "end": 156956,
+    "rounds": 13,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 26,
+    "finals": 20
+  },
+  {
+    "component": "TapeScan",
+    "name": "I2[0]",
+    "start": 157452,
+    "end": 158816,
+    "rounds": 8,
+    "degrees": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        158484,
+        0
+      ],
+      [
+        158520,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "I3",
+    "start": 158816,
+    "end": 160216,
+    "rounds": 8,
+    "degrees": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        159848,
+        0
+      ],
+      [
+        159884,
+        1
+      ],
+      [
+        159920,
+        2
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "I1[0]",
+    "start": 160220,
+    "end": 161620,
+    "rounds": 8,
+    "degrees": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        161252,
+        0
+      ],
+      [
+        161288,
+        1
+      ],
+      [
+        161324,
+        2
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "I1[1]",
+    "start": 161620,
+    "end": 163020,
+    "rounds": 8,
+    "degrees": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 23,
+    "claims": [
+      [
+        162652,
+        0
+      ],
+      [
+        162688,
+        1
+      ],
+      [
+        162724,
+        2
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "onehot[0][0]",
+    "start": 171860,
+    "end": 173316,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        173016,
+        0
+      ],
+      [
+        173052,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "onehot[1][0]",
+    "start": 173420,
+    "end": 174876,
+    "rounds": 7,
+    "degrees": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 28,
+    "claims": [
+      [
+        174576,
+        0
+      ],
+      [
+        174612,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "nonempty[0][0]",
+    "start": 174884,
+    "end": 175956,
+    "rounds": 8,
+    "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 15,
+    "claims": [
+      [
+        175660,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "nonempty[1][0]",
+    "start": 175960,
+    "end": 177032,
+    "rounds": 8,
+    "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 15,
+    "claims": [
+      [
+        176736,
+        0
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "bitbind[0]",
+    "start": 177108,
+    "end": 178248,
+    "rounds": 8,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 16,
+    "claims": [
+      [
+        177916,
+        0
+      ],
+      [
+        177952,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TapeScan",
+    "name": "bitbind[1]",
+    "start": 178320,
+    "end": 179460,
+    "rounds": 8,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 16,
+    "claims": [
+      [
+        179128,
+        0
+      ],
+      [
+        179164,
+        1
+      ]
+    ]
+  },
+  {
+    "component": "TwistState",
+    "name": "state",
+    "rounds": 7,
+    "degrees": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "sum_degrees": 7
+  },
+  {
+    "component": "RouterShift",
+    "name": "shift",
+    "start": 181012,
+    "end": 185312,
+    "rounds": 28,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sum_degrees": 70,
+    "claims": [
+      [
+        184268,
+        0
+      ],
+      [
+        184304,
+        1
+      ],
+      [
+        184340,
+        2
+      ],
+      [
+        184376,
+        3
+      ]
+    ]
+  },
+  {
+    "component": "RouterStore",
+    "name": "store",
+    "start": 186372,
+    "end": 190524,
+    "rounds": 19,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "sum_degrees": 80,
+    "claims": [
+      [
+        189624,
+        0
+      ],
+      [
+        189660,
+        1
+      ],
+      [
+        189696,
+        2
+      ],
+      [
+        189732,
+        3
+      ],
+      [
+        189768,
+        4
+      ],
+      [
+        189804,
+        5
+      ],
+      [
+        189840,
+        6
+      ],
+      [
+        189876,
+        7
+      ]
+    ]
+  },
+  {
+    "component": "Shout",
+    "name": "Shout[0]",
+    "start": 190696,
+    "end": 192548,
+    "rounds": 13,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 33,
+    "finals": 10
+  },
+  {
+    "component": "Shout",
+    "name": "Shout[1]",
+    "start": 192552,
+    "end": 194052,
+    "rounds": 13,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 26,
+    "finals": 6
+  },
+  {
+    "component": "Shout",
+    "name": "Shout[2]",
+    "start": 194056,
+    "end": 195256,
+    "rounds": 10,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 20,
+    "finals": 6
+  },
+  {
+    "component": "Shout",
+    "name": "Shout[3]",
+    "start": 195260,
+    "end": 197176,
+    "rounds": 13,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sum_degrees": 39,
+    "finals": 6
+  },
+  {
+    "component": "Shout",
+    "name": "Shout[4]",
+    "start": 197180,
+    "end": 198880,
+    "rounds": 15,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 30,
+    "finals": 6
+  },
+  {
+    "component": "Shout",
+    "name": "Shout[5]",
+    "start": 198884,
+    "end": 200484,
+    "rounds": 14,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 28,
+    "finals": 6
+  },
+  {
+    "component": "Mosaic.G",
+    "name": "batch",
+    "rounds": 20,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 40
+  },
+  {
+    "component": "Mosaic.G",
+    "name": "ringswitch",
+    "rounds": 12,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 24
+  },
+  {
+    "component": "Mosaic.G",
+    "name": "ligerito",
+    "rounds": 7,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 14
+  },
+  {
+    "component": "Mosaic.ROM",
+    "name": "batch",
+    "rounds": 14,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 28
+  },
+  {
+    "component": "Mosaic.ROM",
+    "name": "ringswitch",
+    "rounds": 6,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 12
+  },
+  {
+    "component": "Mosaic.ROM",
+    "name": "ligerito",
+    "rounds": 1,
+    "degrees": [
+      2
+    ],
+    "sum_degrees": 2
+  },
+  {
+    "component": "Mosaic.RAM0",
+    "name": "batch",
+    "rounds": 13,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 26
+  },
+  {
+    "component": "Mosaic.RAM0",
+    "name": "ringswitch",
+    "rounds": 5,
+    "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sum_degrees": 10
+  },
+  {
+    "component": "Mosaic.RAM0",
+    "name": "ligerito",
+    "rounds": 0,
+    "degrees": [],
+    "sum_degrees": 0
+  }
+]

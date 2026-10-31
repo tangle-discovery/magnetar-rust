@@ -1,0 +1,40 @@
+[
+  {
+    "lt": 7,
+    "a_rom": 6,
+    "cols": 4096,
+    "segment_components": 28,
+    "extra_components": 31,
+    "components": 59,
+    "l": 20,
+    "n": 13,
+    "ring_rounds": 12,
+    "dims": [
+      [
+        7,
+        6
+      ]
+    ]
+  },
+  {
+    "lt": 20,
+    "a_rom": 6,
+    "cols": 4096,
+    "segment_components": 28,
+    "extra_components": 31,
+    "components": 59,
+    "l": 33,
+    "n": 26,
+    "ring_rounds": 25,
+    "dims": [
+      [
+        20,
+        6
+      ],
+      [
+        15,
+        5
+      ]
+    ]
+  }
+]
