@@ -1,0 +1,112 @@
+{
+  "code_commit": "02cbbd67ac2ee3cf19391db4fec54fe1ff376b1a",
+  "baseline_code_commit": "a72a28c",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-644c615112b3",
+  "actor": "magnetar-rust-sandbox-20261031j:s1:s1",
+  "sandbox": "sandbox-644c615112b3",
+  "native_proof_requested_cycles": 4096,
+  "native_proof_actual_rows": 128,
+  "native_proof_log_t": 7,
+  "retired": 108,
+  "source_files": [
+    "crates/mprove/src/memshape256.rs",
+    "crates/mprove/src/memwire256.rs",
+    "crates/mprove/src/memwire_stages256.rs",
+    "crates/mprove/src/c3.rs",
+    "crates/mprove/src/lib.rs"
+  ],
+  "native_final_bytes_identical_to_initial_after": true,
+  "security_bits": 0,
+  "security_bits_target": 120,
+  "outcome": "conditional field-support premise repair; whole-system acceptance UNESTABLISHED",
+  "build": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+  "environment": {
+    "MAGNETAR_THREADS": "2",
+    "RUSTC_WRAPPER": "unset",
+    "PATH_PREFIX": "/opt/cache/cargo/bin"
+  },
+  "files": {
+    "input.bin": {
+      "bytes": 32,
+      "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+    },
+    "vk.bin": {
+      "bytes": 155,
+      "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+    },
+    "before.bin": {
+      "bytes": 462812,
+      "sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5"
+    },
+    "before.json": {
+      "bytes": 187,
+      "sha256": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78"
+    },
+    "after.bin": {
+      "bytes": 462836,
+      "sha256": "1334817dde6997ff226b74f29064e6b91cf0a45291f9b4be4f214d0d7d613bd9"
+    },
+    "after.json": {
+      "bytes": 187,
+      "sha256": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78"
+    },
+    "modified.bin": {
+      "bytes": 462836,
+      "sha256": "5c8258b396c820ca2233ccb88441b601e990487cc894a11c34ffb51d2d0dc049"
+    },
+    "final-path-tests.log": {
+      "bytes": 39317,
+      "sha256": "d81a2a057797528cf5715a7f1a853b9ac0a9b25c7354313167c3a322389b0ef9"
+    },
+    "mprove-lib-tests.log": {
+      "bytes": 44177,
+      "sha256": "ce5fbf92a56aaae9461e5ce4d75bf76cea2d8d10e65436fb59febfef4b3e6838"
+    },
+    "shared-tests.log": {
+      "bytes": 16342,
+      "sha256": "95ad74fa2c24dd1b9e89453e869e41ed6e7da5ea959802206d903a113df6ae75"
+    },
+    "selfcheck-final.log": {
+      "bytes": 794,
+      "sha256": "8e9c251d3c3d1d3024495520e71492239aad416e151cec82d0c97c5afc226cfa"
+    }
+  },
+  "native_binaries": {
+    "target/release/magnetar-prove": {
+      "bytes": 3830232,
+      "sha256": "e5e2d0a2a36ca64c217eb08fe8af07d337c8cff281ced4855d83d78422560c89"
+    },
+    "target/release/magnetar-verify": {
+      "bytes": 1920832,
+      "sha256": "3f18f8c47ec21ce11a8be2ffecd2ce4cd211c0c82bf54cffcbd21b43a526b876"
+    },
+    "target/release/magnetar-preprocess": {
+      "bytes": 1363104,
+      "sha256": "d72f1c2f6281dfda6f1c951749b935d0a9238de7a1e1c79da7209f32f37f91d2"
+    }
+  },
+  "guest": {
+    "path": "guests/fibonacci.elf",
+    "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+  },
+  "hardware": {
+    "cpu": "AMD EPYC-Genoa Processor",
+    "logical_cpus_visible": 12,
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184"
+  },
+  "unmeasured": {
+    "native_prove_wall_seconds": "UNKNOWN",
+    "native_prove_cpu_seconds": "UNKNOWN",
+    "peak_rss_bytes": "UNKNOWN",
+    "paper_scale_bytes": "UNKNOWN",
+    "noninteractive_theorem_bound": "UNESTABLISHED"
+  }
+}

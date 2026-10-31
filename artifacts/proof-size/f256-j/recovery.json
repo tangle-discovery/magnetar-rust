@@ -1,0 +1,16 @@
+{
+  "toolchain": {
+    "initial": "cargo command not found",
+    "diagnosis": "empty toolchain mount and stale missing sccache wrapper",
+    "recovery": "user-local Rust 1.90.0 and unset RUSTC_WRAPPER",
+    "status": "build PASS"
+  },
+  "codec_regression": {
+    "source_commit": "ac105ac",
+    "failure": "store_high_limb_weights_claims_and_canonical_decode: sumcheck coefficient count",
+    "cause": "cap8 excludes degree8 (9 coefficients) RouterStore",
+    "fix_commit": "02cbbd67ac2ee3cf19391db4fec54fe1ff376b1a",
+    "final_tests": "7 passed"
+  },
+  "knowledge": "asynchronous receipts #1-#5 pending confirmation; no failure claimed"
+}

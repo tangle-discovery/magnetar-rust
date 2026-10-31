@@ -1,0 +1,116 @@
+[
+  {
+    "path": "register",
+    "byte": 8400,
+    "mutation": "xor 1",
+    "modified_sha256": "c617c3d31a50d61d651cd915e6f7d40a5e521ab7aa986bb749b1b936b314f057",
+    "command": [
+      "target/release/magnetar-verify",
+      "--vk",
+      "artifacts/proof-size/f256-j/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "artifacts/proof-size/f256-j/modified.bin",
+      "--public",
+      "artifacts/proof-size/f256-j/after.json"
+    ],
+    "rc": 1,
+    "stderr": "[verify-warm] run 1/1 7.99 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge"
+  },
+  {
+    "path": "ram",
+    "byte": 57284,
+    "mutation": "xor 1",
+    "modified_sha256": "c79d384fe67454878294d372401d0e596200fe2c3315e811e64a04551dce2eb4",
+    "command": [
+      "target/release/magnetar-verify",
+      "--vk",
+      "artifacts/proof-size/f256-j/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "artifacts/proof-size/f256-j/modified.bin",
+      "--public",
+      "artifacts/proof-size/f256-j/after.json"
+    ],
+    "rc": 1,
+    "stderr": "[verify-warm] run 1/1 15.85 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: twist stage: echoed q \u2260 redrawn challenge"
+  },
+  {
+    "path": "scan",
+    "byte": 156988,
+    "mutation": "xor 1",
+    "modified_sha256": "377aebde4320e313136a7df44db136188cad656cb4007f2859f7568204ea9f91",
+    "command": [
+      "target/release/magnetar-verify",
+      "--vk",
+      "artifacts/proof-size/f256-j/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "artifacts/proof-size/f256-j/modified.bin",
+      "--public",
+      "artifacts/proof-size/f256-j/after.json"
+    ],
+    "rc": 1,
+    "stderr": "[verify-warm] run 1/1 24.26 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: twist stage: echoed q \u2260 redrawn challenge"
+  },
+  {
+    "path": "state",
+    "byte": 179508,
+    "mutation": "xor 1",
+    "modified_sha256": "45c75212ce9fed1ef112bbe1264b0bbd7d23d07bf99b1c9a5cde8bf61f9160aa",
+    "command": [
+      "target/release/magnetar-verify",
+      "--vk",
+      "artifacts/proof-size/f256-j/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "artifacts/proof-size/f256-j/modified.bin",
+      "--public",
+      "artifacts/proof-size/f256-j/after.json"
+    ],
+    "rc": 1,
+    "stderr": "[verify-warm] run 1/1 17.24 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 1 does not telescope"
+  },
+  {
+    "path": "shift",
+    "byte": 181764,
+    "mutation": "xor 1",
+    "modified_sha256": "4cbe91c0eadd28c7a43a9694b2c71e4e0db64eb11f7034c02444d1e36da124d7",
+    "command": [
+      "target/release/magnetar-verify",
+      "--vk",
+      "artifacts/proof-size/f256-j/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "artifacts/proof-size/f256-j/modified.bin",
+      "--public",
+      "artifacts/proof-size/f256-j/after.json"
+    ],
+    "rc": 1,
+    "stderr": "[verify-warm] run 1/1 27.42 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: round 0 does not telescope"
+  },
+  {
+    "path": "store",
+    "byte": 187168,
+    "mutation": "xor 1",
+    "modified_sha256": "5c8258b396c820ca2233ccb88441b601e990487cc894a11c34ffb51d2d0dc049",
+    "command": [
+      "target/release/magnetar-verify",
+      "--vk",
+      "artifacts/proof-size/f256-j/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "artifacts/proof-size/f256-j/modified.bin",
+      "--public",
+      "artifacts/proof-size/f256-j/after.json"
+    ],
+    "rc": 1,
+    "stderr": "[verify-warm] run 1/1 44.27 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore: round 1 does not telescope"
+  }
+]

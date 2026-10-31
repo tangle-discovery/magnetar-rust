@@ -1,0 +1,38 @@
+{
+  "source": "a72a28c8a05ca5b2c5dfd7dc07c204d81592d558",
+  "sandbox": "sandbox-644c615112b3",
+  "actor": "magnetar-rust-sandbox-20261031j:s1:s1",
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "logical_cpus": 8,
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "threads": 2,
+  "requested_cycles": 4096,
+  "artifacts": {
+    "guests/fibonacci.elf": {
+      "bytes": 4232,
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+    },
+    "target/release/magnetar-prove": {
+      "bytes": 3625272,
+      "sha256": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e"
+    },
+    "target/release/magnetar-verify": {
+      "bytes": 1882032,
+      "sha256": "c4496e87a25530e57abd7587ab8b7aa8a12d1730a5cccc48c1355ffb964782ca"
+    },
+    "target/release/magnetar-preprocess": {
+      "bytes": 1363776,
+      "sha256": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670"
+    },
+    "artifacts/proof-size/f256-j/input.bin": {
+      "bytes": 32,
+      "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+    },
+    "artifacts/proof-size/f256-j/before.bin": {
+      "bytes": 462812,
+      "sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5"
+    }
+  },
+  "wall_cpu_rss": "UNKNOWN"
+}

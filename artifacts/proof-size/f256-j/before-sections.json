@@ -1,0 +1,57 @@
+{
+  "total": 462812,
+  "log_t": 7,
+  "retired": 108,
+  "sections": [
+    {
+      "path": "vs",
+      "offset": 20,
+      "bytes": 8356
+    },
+    {
+      "path": "register",
+      "offset": 8380,
+      "bytes": 48876
+    },
+    {
+      "path": "ram",
+      "offset": 57260,
+      "bytes": 74836
+    },
+    {
+      "path": "tape",
+      "offset": 132100,
+      "bytes": 24856
+    },
+    {
+      "path": "scan",
+      "offset": 156960,
+      "bytes": 22500
+    },
+    {
+      "path": "state",
+      "offset": 179464,
+      "bytes": 2260
+    },
+    {
+      "path": "shift",
+      "offset": 181728,
+      "bytes": 5388
+    },
+    {
+      "path": "store",
+      "offset": 187120,
+      "bytes": 4312
+    },
+    {
+      "path": "shout",
+      "offset": 191436,
+      "bytes": 9796
+    },
+    {
+      "path": "mosaic",
+      "offset": 201236,
+      "bytes": 261576
+    }
+  ]
+}
