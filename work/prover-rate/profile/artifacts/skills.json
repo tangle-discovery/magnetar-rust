@@ -1,0 +1,29 @@
+[
+  {
+    "skill": "research-director",
+    "active_path": ".codex/skills/research-director/SKILL.md",
+    "sha256": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d",
+    "bytes": 17034,
+    "retained_bytes_equal": true
+  },
+  {
+    "skill": "be-ambitious",
+    "active_path": ".codex/skills/be-ambitious/SKILL.md",
+    "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "bytes": 3085,
+    "retained_bytes_equal": true
+  },
+  {
+    "skill": "profile-authoring",
+    "active_path": ".codex/skills/profile-authoring/SKILL.md",
+    "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "bytes": 17241,
+    "retained_bytes_equal": true
+  },
+  {
+    "profile_example": "repo/artifacts/prover-rate/pcs/repair-mounts/inputs/profile-examples/codex.json",
+    "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+    "bytes": 1593,
+    "descendants": "none; profiler work stayed in own allocated sandbox"
+  }
+]

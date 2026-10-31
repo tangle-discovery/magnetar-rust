@@ -41,7 +41,16 @@ fn main(){
     let extra=mprove::c3::stage_extra_lens(p.log2_t,lq,v.log_rows_rom);
     let (ml,_,l)=mprove::pcs::mosaic_layout_for(v.log_rows_rom,p.log2_t,&extra).unwrap();
     let params=mpcs::params::params_for_log_len((l-7) as u32);
-    let pcs=mprove::pcs::pcs_proof_from_bytes(&p.mosaic_section,p.log2_t,v.log_rows_rom,&extra).unwrap();
-    println!("\"pcs\":{{\"section_bytes\":{},\"mosaic_components\":{},\"G_logical_bits\":{},\"G_packed_bytes\":{},\"batch_rounds\":{},\"ringswitch_rounds\":{},\"ligerito_rounds\":{},\"opened_rows_per_level\":{:?},\"params_dims\":{:?},\"queries\":{},\"log_inv_rate\":{}}}",p.mosaic_section.len(),ml.n_components(),1u64<<l,(1u64<<l)/8,pcs.batch.round_msgs.len(),pcs.rs.rounds.len(),pcs.lig.rounds.len(),pcs.lig.rows.iter().map(|r|r.len()).collect::<Vec<_>>(),params.dims.iter().map(|&(mu,nu)|[mu,nu]).collect::<Vec<_>>(),params.queries,params.log_inv_rate);
+    let rom_log=((1usize<<v.log_rows_rom)*v.cols_rom as usize).next_power_of_two().max(1<<13).trailing_zeros() as usize;
+    let pcs_len=mprove::pcs::pcs_wire_len(&p.mosaic_section,l,rom_log+6).unwrap();
+    let pcs=mprove::pcs::pcs_proof_from_bytes(&p.mosaic_section[..pcs_len],p.log2_t,v.log_rows_rom,&extra).unwrap();
+    println!("\"pcs\":{{\"combined_openings_section_bytes\":{},\"section_bytes\":{},\"mosaic_components\":{},\"G_logical_bits\":{},\"G_packed_bytes\":{},\"batch_rounds\":{},\"ringswitch_rounds\":{},\"ligerito_rounds\":{},\"opened_rows_per_level\":{:?},\"params_dims\":{:?},\"queries\":{},\"log_inv_rate\":{}}},",p.mosaic_section.len(),pcs_len,ml.n_components(),1u64<<l,(1u64<<l)/8,pcs.batch.round_msgs.len(),pcs.rs.rounds.len(),pcs.lig.rounds.len(),pcs.lig.rows.iter().map(|r|r.len()).collect::<Vec<_>>(),params.dims.iter().map(|&(mu,nu)|[mu,nu]).collect::<Vec<_>>(),params.queries,params.log_inv_rate);
+    let mut tail=mprove::wire::SectionReader::new(&p.mosaic_section[pcs_len..]);
+    let rom_bytes=tail.byte_blob().unwrap();
+    let ram_bytes=&tail.buf[tail.pos..];
+    let rom=mprove::pcs::bit_table_opening_from_bytes(rom_bytes,(rom_log-7) as u32,rom_log).unwrap();
+    let ram=mprove::pcs::bit_table_opening_from_bytes(ram_bytes,v.log_words_ram-1,(v.log_words_ram+6) as usize).unwrap();
+    println!("\"rom_open\":{{\"opening_bytes\":{},\"batch_rounds\":{},\"ringswitch_rounds\":{},\"ligerito_rounds\":{}}},",rom_bytes.len(),rom.batch.round_msgs.len(),rom.rs.rounds.len(),rom.lig.rounds.len());
+    println!("\"ram0_open\":{{\"opening_bytes\":{},\"batch_rounds\":{},\"ringswitch_rounds\":{},\"ligerito_rounds\":{}}}",ram_bytes.len(),ram.batch.round_msgs.len(),ram.rs.rounds.len(),ram.lig.rounds.len());
     println!("}}}}");
 }
