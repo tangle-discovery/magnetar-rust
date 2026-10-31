@@ -1,0 +1,94 @@
+[
+  {
+    "tag": "rc3-verifies-rc3",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail/rc3-magnetar-verify",
+      "--vk",
+      "rc3-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "rc3-proof.bin",
+      "--public",
+      "rc3-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
+    "rc": 0,
+    "wall_ms": 62.410042,
+    "cpu_ms": 56.87,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "rc3-verifies-rc4",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail/rc3-magnetar-verify",
+      "--vk",
+      "rc3-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "rc4-proof.bin",
+      "--public",
+      "rc3-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
+    "rc": 1,
+    "wall_ms": 57.008169,
+    "cpu_ms": 55.53199999999999,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "rc4-verifies-rc3",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail/rc4-magnetar-verify",
+      "--vk",
+      "rc3-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "rc3-proof.bin",
+      "--public",
+      "rc3-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
+    "rc": 1,
+    "wall_ms": 58.85376,
+    "cpu_ms": 57.83400000000001,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "rc4-verifies-rc4",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail/rc4-magnetar-verify",
+      "--vk",
+      "rc3-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "rc4-proof.bin",
+      "--public",
+      "rc3-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
+    "rc": 0,
+    "wall_ms": 54.470685,
+    "cpu_ms": 53.64999999999998,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  }
+]

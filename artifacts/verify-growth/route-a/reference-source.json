@@ -1,0 +1,53 @@
+{
+  "repository": "https://github.com/bcc-research/ligerito-impl",
+  "commit": "ec60d7bd94824ff9c8bfc7191dedc0aae05f09c3",
+  "manifest": "docs/sources/Ligerito.jl/Manifest.toml",
+  "trees": "040000 tree 02e8493492c67e40c2a7e4264193f60f9fd1503a\tBinaryReedSolomon\n040000 tree 76a80401c1432179615ac25a0cdc6fecf511573d\tSumcheck\n",
+  "sources": {
+    "BinaryReedSolomon/src/binaryfft.jl": {
+      "sha256": "e2f8e1f79a91433eb91d39d013e9c2cdbfedbef59987e40aa7c8bb5f84a699d1",
+      "git_blob": "b9b4384bfd7e63f1049bba44bc2087383af6ab60",
+      "lines": {
+        "function evaluate_sks_at_x": 260,
+        "function expand_basis": 290
+      }
+    },
+    "BinaryReedSolomon/src/reedsolomon.jl": {
+      "sha256": "22706088d6e0f0333bf72713897962d848aab8dc0b90dd043700638fe6e077c7",
+      "git_blob": "c0e37adde552d550732f650be9793c791ebe4cf1",
+      "lines": {
+        "function encode_non_systematic!": 82
+      }
+    },
+    "Sumcheck/src/utils.jl": {
+      "sha256": "a451b3797f196e0fb9aa785e5aac0068b8a8eddc02fe4a412dd70145b705c9a0",
+      "git_blob": "e29f47588ea9d3b671c1b27462b6d2e3c8eddaf7",
+      "lines": {
+        "function tensor_rs_basis_with_eq": 3,
+        "function partial_tensor_rs_basis_with_eq": 20
+      }
+    },
+    "Sumcheck/src/verifier.jl": {
+      "sha256": "bf08a6f5bf5670eceb769a7f34a6d4e85597ae9d45a0d4c4498e7c4aff8ce0eb",
+      "git_blob": "99e15b72ae69085223658334b18fb1bc9f93f23f",
+      "lines": {
+        "function evaluate_poly": 24,
+        "function fold!": 92
+      }
+    },
+    "Sumcheck/src/ligerito.jl": {
+      "sha256": "e98f8ab7420893392090d26220a7c29e4c8c6bfda38034a7e0fe91d284e4a03f",
+      "git_blob": "1f17469d14d7108dab7e9fa69ce76750ca1283ff",
+      "lines": {
+        "function fold!": 140
+      }
+    },
+    "MultilinearPoly/src/MultilinearPoly.jl": {
+      "sha256": "1f91ca2f1375f22b544291dc41793e8a2e3478b90243209df0c74ada2d8a5456",
+      "git_blob": "40ef4471cf32d48df21065a28164833930d6220f",
+      "lines": {
+        "function parallel_partial_eval": 58
+      }
+    }
+  }
+}

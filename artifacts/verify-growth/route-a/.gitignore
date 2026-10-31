@@ -1,0 +1,11 @@
+*-source/
+ligerito-reference/
+tensor-audit
+mutate-round
+reference-*.jl
+*/jail/*magnetar-verify
+*/jail/*.bin
+*/seed.bin
+proof-fixtures.tar.gz
+proof-fixtures.tar.gz.b64
+publish-chunks/

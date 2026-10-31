@@ -66,6 +66,14 @@ fn dense_eq_fold_equals_rank_one_product_and_reversal_canary() {
                 folded = folded.chunks_exact(2).map(|p| p[0].add(p[0].add(p[1]).mul(ci))).collect();
             }
             assert_eq!(folded, vec![factored]);
+            // Julia's partial_eval folds opposite halves (MSB first).
+            // Its chronological challenges must reverse Rust's LSB point.
+            let mut msb: Vec<F256> = r.iter().map(|&x| F256::from_k(x)).collect();
+            for &ci in c.iter().rev() {
+                let h = msb.len()/2;
+                msb = (0..h).map(|j| msb[j].add(msb[j].add(msb[j+h]).mul(ci))).collect();
+            }
+            assert_eq!(msb, vec![factored], "Julia MSB to Rust LSB coordinate map");
             let reversed = c.iter().rev().enumerate().fold(F256::ONE, |a, (i, &ci)|
                 a.mul(F256::ONE.add(ci).add(ci.mul(F256::from_k(g(i as u32, x))))));
             reversal_detected += usize::from(dense != reversed);

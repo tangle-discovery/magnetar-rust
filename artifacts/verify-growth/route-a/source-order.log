@@ -45,7 +45,8 @@
         "text": "    ts.absorb_bytes(dom::PCS, &cm_g);"
       }
     ],
-    "verdict": "COMMITMENT_AFTER_CHALLENGES"
+    "verdict": "COMMITMENT_AFTER_CHALLENGES",
+    "additional_gap": "VS round polynomials and terminal values never absorbed in virtual.rs"
   },
   {
     "source_commit": "2adaf6dbf3970e26cab0708dea9020fa56364544",
@@ -93,7 +94,8 @@
         "text": "    ts.absorb_bytes(dom::PCS, &cm_g);"
       }
     ],
-    "verdict": "COMMITMENT_AFTER_CHALLENGES"
+    "verdict": "COMMITMENT_AFTER_CHALLENGES",
+    "additional_gap": "VS round polynomials and terminal values never absorbed in virtual.rs"
   },
   {
     "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
@@ -141,7 +143,8 @@
         "text": "    ts.absorb_bytes(dom::PCS, &cm_g);"
       }
     ],
-    "verdict": "COMMITMENT_AFTER_CHALLENGES"
+    "verdict": "COMMITMENT_AFTER_CHALLENGES",
+    "additional_gap": "VS round polynomials and terminal values never absorbed in virtual.rs"
   }
 ]
 COMMITMENT_AFTER_CHALLENGES: rc3 rc4 current-main

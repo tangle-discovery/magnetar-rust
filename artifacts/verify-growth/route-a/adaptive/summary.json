@@ -1,0 +1,24 @@
+{
+  "outcomes": [
+    {
+      "label": "rc3",
+      "rc": 0,
+      "original_sha256": "f602bdbf6aac333263bf9bb9962707cbb761c47499c2f01902f7f689972ff160",
+      "mutated_sha256": "d0c054f8b377af6b3ee411e9b348089152cf67b095dedb2cc1065eed7afd0c3c"
+    },
+    {
+      "label": "rc4",
+      "rc": 0,
+      "original_sha256": "670bd8be367fc7b0970f1374b523be1b9078c04293db7fffc5620d09f188b3b2",
+      "mutated_sha256": "b438dbc5d4b9be54a9a225829e891818ac03c413699f24cb714390feff124c66"
+    },
+    {
+      "label": "main",
+      "rc": 0,
+      "original_sha256": "979fb431837827e012ef8d7ce53be5862cca5b80d1e348237059b31a3dc9bdeb",
+      "mutated_sha256": "f0765c493fcdfaf704be45342d96e2a1752bcc1b93dc9d8f9072bb6cebd9e22c"
+    }
+  ],
+  "scope": "Accepted mutation of honest proof, preserving statement; no wrong-output forgery claimed",
+  "verdict": "ADAPTIVE_ROUND_MUTATION_ACCEPTED_RC3_RC4_MAIN"
+}

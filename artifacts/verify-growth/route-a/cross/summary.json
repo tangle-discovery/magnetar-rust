@@ -1,0 +1,107 @@
+{
+  "records": [
+    {
+      "tag": "rc3-verifies-rc3",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail/rc3-magnetar-verify",
+        "--vk",
+        "rc3-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "rc3-proof.bin",
+        "--public",
+        "rc3-public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
+      "rc": 0,
+      "wall_ms": 62.410042,
+      "cpu_ms": 56.87,
+      "env": {
+        "MAGNETAR_THREADS": "1",
+        "RAYON_NUM_THREADS": "1"
+      },
+      "landlock": true
+    },
+    {
+      "tag": "rc3-verifies-rc4",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail/rc3-magnetar-verify",
+        "--vk",
+        "rc3-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "rc4-proof.bin",
+        "--public",
+        "rc3-public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
+      "rc": 1,
+      "wall_ms": 57.008169,
+      "cpu_ms": 55.53199999999999,
+      "env": {
+        "MAGNETAR_THREADS": "1",
+        "RAYON_NUM_THREADS": "1"
+      },
+      "landlock": true
+    },
+    {
+      "tag": "rc4-verifies-rc3",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail/rc4-magnetar-verify",
+        "--vk",
+        "rc3-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "rc3-proof.bin",
+        "--public",
+        "rc3-public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
+      "rc": 1,
+      "wall_ms": 58.85376,
+      "cpu_ms": 57.83400000000001,
+      "env": {
+        "MAGNETAR_THREADS": "1",
+        "RAYON_NUM_THREADS": "1"
+      },
+      "landlock": true
+    },
+    {
+      "tag": "rc4-verifies-rc4",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail/rc4-magnetar-verify",
+        "--vk",
+        "rc3-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "rc4-proof.bin",
+        "--public",
+        "rc3-public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
+      "rc": 0,
+      "wall_ms": 54.470685,
+      "cpu_ms": 53.64999999999998,
+      "env": {
+        "MAGNETAR_THREADS": "1",
+        "RAYON_NUM_THREADS": "1"
+      },
+      "landlock": true
+    }
+  ],
+  "hashes": {
+    "rc3-magnetar-verify": "e9127f2dc51e4b4001f47751a13e628e027cfab8b20738eadd1a34203a528d5f",
+    "rc3-proof.bin": "f602bdbf6aac333263bf9bb9962707cbb761c47499c2f01902f7f689972ff160",
+    "rc3-vk.bin": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392",
+    "rc3-public.json": "0967421049ee0230279ab664f0added9be96247109fa945b2824073bee8fee34",
+    "rc4-magnetar-verify": "c576e9acb03bb954664f6fdb72d201b5aae0dd8189d3d4775a9504a4dbf48e26",
+    "rc4-proof.bin": "670bd8be367fc7b0970f1374b523be1b9078c04293db7fffc5620d09f188b3b2",
+    "rc4-vk.bin": "e75e9eab211e88a0fe2cae59f7a27d7c0dea50919d2638c2324d1a6a929fc392",
+    "rc4-public.json": "0967421049ee0230279ab664f0added9be96247109fa945b2824073bee8fee34"
+  },
+  "verdict": "RC3_RC4_SAME_KEY_PUBLIC_OWN_ACCEPT_CROSS_REJECT"
+}

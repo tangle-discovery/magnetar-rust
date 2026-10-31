@@ -1,0 +1,128 @@
+[
+  {
+    "tag": "rc3-mutate",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/mutate-round",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail/proof.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail/vk.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/seed.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail/rc3-adaptive.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc4-source",
+    "rc": 0,
+    "wall_ms": 24.306436,
+    "cpu_ms": 1.898,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": false
+  },
+  {
+    "tag": "rc3-verify-adaptive",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail/rc3-magnetar-verify",
+      "--vk",
+      "rc3-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "rc3-adaptive.bin",
+      "--public",
+      "rc3-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail",
+    "rc": 0,
+    "wall_ms": 66.06206,
+    "cpu_ms": 65.003,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "rc4-mutate",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/mutate-round",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc4/jail/proof.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc4/jail/vk.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc4/seed.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail/rc4-adaptive.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc4-source",
+    "rc": 0,
+    "wall_ms": 1.725909,
+    "cpu_ms": 1.472000000000001,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": false
+  },
+  {
+    "tag": "rc4-verify-adaptive",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail/rc4-magnetar-verify",
+      "--vk",
+      "rc4-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "rc4-adaptive.bin",
+      "--public",
+      "rc4-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail",
+    "rc": 0,
+    "wall_ms": 33.689056,
+    "cpu_ms": 33.05699999999999,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "main-mutate",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/mutate-round",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/proof.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/vk.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/seed.bin",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail/main-adaptive.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc4-source",
+    "rc": 0,
+    "wall_ms": 1.760993,
+    "cpu_ms": 1.4470000000000038,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": false
+  },
+  {
+    "tag": "main-verify-adaptive",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail/main-magnetar-verify",
+      "--vk",
+      "main-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "main-adaptive.bin",
+      "--public",
+      "main-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail",
+    "rc": 0,
+    "wall_ms": 29.819855,
+    "cpu_ms": 29.257000000000005,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  }
+]

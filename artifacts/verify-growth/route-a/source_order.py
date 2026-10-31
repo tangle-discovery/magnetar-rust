@@ -22,6 +22,7 @@ for rev in REVISIONS:
     vs_body = vs.split('pub fn virtual_spartan_prove',1)[1].split('let mut engines',1)[0]
     assert 'challenge_field256(dom::VS_TAU_BIN)' in vs_body
     assert 'challenge_field256(dom::VS_TAU_FLD)' in vs_body
+    assert 'absorb' not in vs
     pcs_body = pcs.split('pub fn prove_pcs(',1)[1]
     commit = pcs_body.index('let (cm_g, matrix) = mpcs::commit::commit(')
     absorb = pcs_body.index('ts.absorb_bytes(dom::PCS, &cm_g)')
@@ -39,7 +40,8 @@ for rev in REVISIONS:
                                dict(file=PATHS[0],**at(c3,'let pcs = prove_pcs(')),
                                dict(file=PATHS[3],**at(pcs,'let (cm_g, matrix) = mpcs::commit::commit(')),
                                dict(file=PATHS[3],**at(pcs,'ts.absorb_bytes(dom::PCS, &cm_g)'))],
-                    verdict='COMMITMENT_AFTER_CHALLENGES'))
+                    verdict='COMMITMENT_AFTER_CHALLENGES',
+                    additional_gap='VS round polynomials and terminal values never absorbed in virtual.rs'))
 dest=pathlib.Path('artifacts/verify-growth/route-a/source-order.json')
 dest.write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps(out,indent=2))

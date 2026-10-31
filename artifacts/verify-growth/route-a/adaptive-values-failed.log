@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth/route-a/reproduce.py", line 85, in <module>
+    record,_=run(label+'-verify-adaptive',argv,jail=True)
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/verify-growth/route-a/reproduce.py", line 72, in run
+    assert (p.returncode == 0) if expected == 0 else (p.returncode != 0), record
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'tag': 'rc3-verify-adaptive', 'argv': ['/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail/rc3-magnetar-verify', '--vk', 'rc3-vk.bin', '--cycles', '4096', '--proof', 'rc3-adaptive.bin', '--public', 'rc3-public.json'], 'cwd': '/home/agent/workspace/repo/artifacts/verify-growth/route-a/adaptive/jail', 'rc': 1, 'wall_ms': 12.277539, 'cpu_ms': 11.536999999999999, 'env': {'MAGNETAR_THREADS': '1', 'RAYON_NUM_THREADS': '1'}, 'landlock': True}

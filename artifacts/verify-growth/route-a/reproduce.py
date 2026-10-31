@@ -73,6 +73,44 @@ def run(tag, argv, *, jail=False, extra=None, expected=0):
     return record, p
 
 def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+if NAME == 'adaptive':
+    outcomes=[]
+    for label in ('rc3','rc4','main'):
+        old=OUT/label/'jail'
+        for fn in ('magnetar-verify','vk.bin','public.json'):
+            shutil.copy2(old/fn,JAIL/(label+'-'+fn))
+        run(label+'-mutate',[OUT/'mutate-round',old/'proof.bin',old/'vk.bin',OUT/label/'seed.bin',JAIL/(label+'-adaptive.bin')])
+        argv=[JAIL/(label+'-magnetar-verify'),'--vk',label+'-vk.bin','--cycles','4096',
+              '--proof',label+'-adaptive.bin','--public',label+'-public.json']
+        record,_=run(label+'-verify-adaptive',argv,jail=True)
+        outcomes.append(dict(label=label,rc=record['rc'],original_sha256=sha(old/'proof.bin'),
+                             mutated_sha256=sha(JAIL/(label+'-adaptive.bin'))))
+    (RUN/'summary.json').write_text(json.dumps(dict(outcomes=outcomes,
+       scope='Accepted mutation of honest proof, preserving statement; no wrong-output forgery claimed',
+       verdict='ADAPTIVE_ROUND_MUTATION_ACCEPTED_RC3_RC4_MAIN'),indent=2)+'\n')
+    print('ADAPTIVE_ROUND_MUTATION_ACCEPTED_RC3_RC4_MAIN')
+    sys.exit(0)
+if NAME == 'cross':
+    # Isolate the historical basis migration: exact same VK/public; source
+    # rc3 and rc4 verifiers must accept their own proof and reject the other.
+    for label in ('rc3','rc4'):
+        old = OUT / label / 'jail'
+        for fn in ('magnetar-verify','proof.bin','vk.bin','public.json'):
+            shutil.copy2(old/fn, JAIL/(label+'-'+fn))
+    assert (JAIL/'rc3-vk.bin').read_bytes() == (JAIL/'rc4-vk.bin').read_bytes()
+    assert (JAIL/'rc3-public.json').read_bytes() == (JAIL/'rc4-public.json').read_bytes()
+    assert (JAIL/'rc3-proof.bin').read_bytes() != (JAIL/'rc4-proof.bin').read_bytes()
+    for verifier in ('rc3','rc4'):
+        for proof_source in ('rc3','rc4'):
+            argv = [JAIL/(verifier+'-magnetar-verify'),'--vk','rc3-vk.bin','--cycles','4096',
+                    '--proof',proof_source+'-proof.bin','--public','rc3-public.json']
+            run(verifier+'-verifies-'+proof_source,argv,jail=True,
+                expected=0 if verifier == proof_source else 1)
+    (RUN/'summary.json').write_text(json.dumps(dict(records=records,
+        hashes={p.name:sha(p) for p in JAIL.iterdir() if p.is_file()},
+        verdict='RC3_RC4_SAME_KEY_PUBLIC_OWN_ACCEPT_CROSS_REJECT'),indent=2)+'\n')
+    print('RC3_RC4_SAME_KEY_PUBLIC_OWN_ACCEPT_CROSS_REJECT')
+    sys.exit(0)
 seed = hashlib.sha256(b'magnetar Route A independent small trace 2026-10-31').digest()
 (RUN / 'seed.bin').write_bytes(seed)
 program = SRC / 'guests/fibonacci.elf'
