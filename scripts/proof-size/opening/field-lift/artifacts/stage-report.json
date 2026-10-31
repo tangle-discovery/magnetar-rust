@@ -1,0 +1,164 @@
+{
+  "kind": "evidence",
+  "source_commit": "1f01226d7db6fd319ced80e61e235d8446ad9107",
+  "source_tree": "954b65bcf205fdfadfe028fc3fb5f3278970d02b",
+  "source_dirty": false,
+  "source_sha256": {
+    "crates/mmem/src/addr.rs": "bd65f3d5246cf34550d845e442ba318b0be0b085416ddc40443392a5716bea64",
+    "crates/mmem/src/claims.rs": "b6ed23e0bf309d8cd6fef7f0dea4746939c2ddc63e264b90849348ac278d2dc1",
+    "crates/mmem/src/dep/field.rs": "79a49dd79019be2522d100e42dfdc1ee73a06dba7f740eeaff0430bbfc93d679",
+    "crates/mmem/src/dep/mle.rs": "92a956b69c861bf7765e2fde5348fb46491cd174a9f7ebab968a01ed501c8d32",
+    "crates/mmem/src/dep/mod.rs": "ee6485e3d50d5a47b4ed18e2482e9095c4d3480f0035c138b922c1d5182afe26",
+    "crates/mmem/src/dep/sumcheck.rs": "7e0040cd3e8ed0511728428edeca583a477d6a635ac7dc562088e286ddd14b3b",
+    "crates/mmem/src/dep/transcript.rs": "ab95c245423ce927cafda6f604f06663212cc23eefe2aa882373ad955593110d",
+    "crates/mmem/src/lib.rs": "c0963c1c1962e8bb0549f4cf9d2bfd342be9cac83288a2ab9dcea7e26232d574",
+    "crates/mmem/src/onehot.rs": "0b8a63117c06171edb16a43d16e33b38fc410ff5c6a6a8cd1f355a86308877a6",
+    "crates/mmem/src/router.rs": "e34129920c6d2711e41c30809558ef0ecf1aae23bf854a8d195b7c86633d9e53",
+    "crates/mmem/src/shout.rs": "a5a8f0fcd93f65ba6ac20b65eb5675e2211c190fe0276c85ca817c3b0cb75085",
+    "crates/mmem/src/tape.rs": "84c97747e73d85827b4d4b1005515a64e3789f69c26fb0dc407c3e6368d95864",
+    "crates/mmem/src/twist.rs": "514664727ece1396c0047140131488796329eaa14b2a8f8cfa19f720aea63a6f",
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+    "crates/mfield/src/naive256.rs": "b277c64662f0d1f151ba4e4eaf2afc44e7014589c3725f9b724eecdb63ca43fe",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mhash/src/transcript.rs": "4d79924bd2a5fa2af3d4a49fa2825bcf1fc9b69a315528c76f65ed3cb9325ec2",
+    "crates/mprove/src/c3.rs": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+    "crates/mprove/src/pcs.rs": "17fe988579634e35072ecec5d5a3e509f7edd554b8d4bc1659e278d7952617b3",
+    "crates/mprove/src/memwire.rs": "c9ed79c4f68164c6e587f9a5d709a07c30ea6fcc32d33fb035668515d1ac64ff",
+    "crates/mprove/src/memwire_stages.rs": "538bad242571f7fce2cc8c8b54437f5fa0a4bf444b5b9b7d35578f60b3a2baa9",
+    "crates/mprove/src/memstages_stages.rs": "8ea6548631874758eb49f54e5f06e5e53a541758f7f6ae8d7a0b116693aff73f"
+  },
+  "part_binary_sha256": {
+    "target/release/deps/mmem-0bc49323c274ad14": "8e3050e3e3fcc3d0bc1c13d2f28191994b54bf12371f42202a022faba7791316",
+    "target/release/deps/mfield-1657313c28d9615b": "381283cbbe6cd2db4647981f1f869e773341c7af36e79fe7e2201d2fadc96ae5"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "mmem",
+        "-p",
+        "mfield",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "log": "scripts/proof-size/opening/field-lift/logs/stage-tests.log",
+      "sha256": "47922c4ac15a9d3594c085f7f089e3e26e3fd826dd0cf940cc69fd7634652865"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/scripts/proof-size/opening/field-lift/artifacts/theorem_check.py"
+      ],
+      "exit": 0,
+      "log": "scripts/proof-size/opening/field-lift/logs/theorem-recheck.log",
+      "sha256": "171e55c84097be19805299b498930e4b0e3c7ae15fc05b9ff6e03fc01d1e31a4"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 101,
+      "log": "scripts/proof-size/opening/field-lift/logs/workspace-build.log",
+      "sha256": "b8487298553429be80ba7e6bfdae890c944f56a3b8668e190e60d2036cccb285"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 1,
+      "log": "scripts/proof-size/opening/field-lift/logs/selfcheck.log",
+      "sha256": "68051c0389c83867230516f7f729696c86b5b65f21c35b84777586d00352375d"
+    }
+  ],
+  "test_counts": [
+    [
+      "31",
+      "0",
+      "1"
+    ],
+    [
+      "35",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "assembly": "BLOCKED",
+  "before": {
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+    "source_tree": "c643731484cfd562d1985c8df2eeef7fa142bb39",
+    "T": 128,
+    "retired": 108,
+    "proof_bytes": 462064,
+    "hashes": {
+      "scripts/proof-size/opening/audit.rs": "1b67151d61a22f70bb795fd2f560f5bba3dae94bf95a8d49036569dfb2b2d99c",
+      "scripts/proof-size/opening/run.py": "b9435178e749c7f74249646bf637b91c082f41598c40dec8fe081b20bfd5fd08",
+      "scripts/proof-size/opening/artifacts/audit": "66afb62ea8beabf055c72aa5356281eaa74267d271a347f04af93083432bc937",
+      "scripts/proof-size/opening/artifacts/seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "scripts/proof-size/opening/artifacts/proof.bin": "ff6b3f73610e93cbc6c9962f51d71804216f2d913e9c80a58ba0a95031d8ac26",
+      "scripts/proof-size/opening/artifacts/vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "scripts/proof-size/opening/artifacts/public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+      "guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "guests/hot-cell-increment.elf": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "target/release/magnetar-prove": "8669b20198913d45fea22d169d0791e2d80e91d9801985eb8a65cbd829295e2b",
+      "target/release/magnetar-preprocess": "be669f79a07c6079b1d2f1f569ae3a8297cf5bb9c4a8d539c1975c8458ef2927",
+      "target/release/magnetar-verify": "4c5b362637988c8e3d21f28e7c0eccdf7916e63751d9774dac1ce3e2176dfd01",
+      "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+      "crates/mpcs/src/evalarg.rs": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec",
+      "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+      "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+      "crates/mhash/src/transcript.rs": "4d79924bd2a5fa2af3d4a49fa2825bcf1fc9b69a315528c76f65ed3cb9325ec2",
+      "crates/mhash/src/merkle.rs": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870",
+      "crates/mprove/src/c3.rs": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+      "crates/mprove/src/pcs.rs": "17fe988579634e35072ecec5d5a3e509f7edd554b8d4bc1659e278d7952617b3",
+      "crates/mprove/src/memwire.rs": "c9ed79c4f68164c6e587f9a5d709a07c30ea6fcc32d33fb035668515d1ac64ff",
+      "crates/mmem/src/dep/field.rs": "9c4c289f3d8db180379975c3368b608dfab49e9bb958722c930332db2ed4444a",
+      "docs/SOUNDNESS.md": "be3ce7d8ff2eac2be392a842263951812f2380e7be4713a811c2a038d87ea8ea"
+    }
+  },
+  "after": {
+    "CLI_binary_sha256": "UNKNOWN",
+    "proof_sha256": "UNKNOWN",
+    "proof_bytes": "UNKNOWN",
+    "T": "UNKNOWN",
+    "retired": "UNKNOWN",
+    "ELF_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+  },
+  "full_error": "UNKNOWN",
+  "no_tuning_promotion": true,
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                13\nCPU(s) scaling MHz:                      73%\nCPU max MHz:                             5000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                7200.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                2 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: Split huge pages\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "cost": {
+    "wall_seconds": "UNKNOWN",
+    "peak_RSS": "UNKNOWN",
+    "subscription_dollars": "UNKNOWN"
+  },
+  "limitations": [
+    "stage tests are not full native proofs",
+    "production F256 FS adapters/codecs and C3 helpers belong to other workers",
+    "full reduction/PCS/Merkle/FS-QROM theorem composition remains root-owned"
+  ]
+}

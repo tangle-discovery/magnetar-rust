@@ -1,0 +1,67 @@
+[
+  {
+    "file": "crates/mprove/src/c3.rs",
+    "error": "E0308",
+    "count": 6
+  },
+  {
+    "file": "crates/mprove/src/memstages_stages.rs",
+    "error": "E0053",
+    "count": 1
+  },
+  {
+    "file": "crates/mprove/src/memstages_stages.rs",
+    "error": "E0271",
+    "count": 3
+  },
+  {
+    "file": "crates/mprove/src/memstages_stages.rs",
+    "error": "E0277",
+    "count": 11
+  },
+  {
+    "file": "crates/mprove/src/memstages_stages.rs",
+    "error": "E0308",
+    "count": 393
+  },
+  {
+    "file": "crates/mprove/src/memstages_stages.rs",
+    "error": "E0369",
+    "count": 1
+  },
+  {
+    "file": "crates/mprove/src/memwire.rs",
+    "error": "E0271",
+    "count": 3
+  },
+  {
+    "file": "crates/mprove/src/memwire.rs",
+    "error": "E0277",
+    "count": 8
+  },
+  {
+    "file": "crates/mprove/src/memwire.rs",
+    "error": "E0308",
+    "count": 332
+  },
+  {
+    "file": "crates/mprove/src/memwire.rs",
+    "error": "E0599",
+    "count": 3
+  },
+  {
+    "file": "crates/mprove/src/memwire_stages.rs",
+    "error": "E0277",
+    "count": 8
+  },
+  {
+    "file": "crates/mprove/src/memwire_stages.rs",
+    "error": "E0308",
+    "count": 369
+  },
+  {
+    "file": "crates/mprove/src/memwire_stages.rs",
+    "error": "E0631",
+    "count": 3
+  }
+]

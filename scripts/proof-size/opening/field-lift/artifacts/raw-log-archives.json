@@ -1,0 +1,34 @@
+[
+  {
+    "original": "logs/diagnostics.jsonl",
+    "bytes": 455714,
+    "sha256": "f14dcdd21c6d3f71303778225995eae0bb634bf3634301d298ba719359e16427",
+    "archive": "logs/diagnostics.jsonl.gz.b64",
+    "archive_sha256": "cfc64a19ae3d3837acb103e450c1898d1939f2a78f51f230ceb633b542bb45df",
+    "decode": "base64 decode then gzip decompress"
+  },
+  {
+    "original": "logs/diagnostics2.jsonl",
+    "bytes": 109478,
+    "sha256": "fef1da243c63451bb22a2dd4554d74e434a4b06a2f5a7acb215580c5310b0012",
+    "archive": "logs/diagnostics2.jsonl.gz.b64",
+    "archive_sha256": "ad40734a3a59574e387fb8f4dd42bdc529567d94ed40cd4322bd949e7c46162d",
+    "decode": "base64 decode then gzip decompress"
+  },
+  {
+    "original": "logs/workspace-build.log",
+    "bytes": 599517,
+    "sha256": "b8487298553429be80ba7e6bfdae890c944f56a3b8668e190e60d2036cccb285",
+    "archive": "logs/workspace-build.log.gz.b64",
+    "archive_sha256": "267ef93461b5d0124e47b75d4daec2ab838c33393881eee34a3a8a4c697cbb2b",
+    "decode": "base64 decode then gzip decompress"
+  },
+  {
+    "original": "logs/workspace-stage1.log",
+    "bytes": 600747,
+    "sha256": "d8410bddc2edbabd982bd31aa983eb411a1035313f43678974c981a72728c868",
+    "archive": "logs/workspace-stage1.log.gz.b64",
+    "archive_sha256": "a8c37d74002e35a6eae22616ab5554567e5f8ad9fe8ec3f7a600e693da8a6553",
+    "decode": "base64 decode then gzip decompress"
+  }
+]

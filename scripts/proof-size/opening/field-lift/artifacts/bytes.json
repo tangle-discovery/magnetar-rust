@@ -1,0 +1,200 @@
+{
+  "columns": [
+    "component",
+    "bytes_before",
+    "bytes_after",
+    "source",
+    "security_effect"
+  ],
+  "rows": [
+    [
+      "framing",
+      56,
+      "UNKNOWN",
+      "C3 header and ten u32 lengths",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "vs",
+      8356,
+      "UNKNOWN",
+      "C3 vs section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "regs",
+      48876,
+      "UNKNOWN",
+      "C3 regs section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "ram",
+      74836,
+      "UNKNOWN",
+      "C3 ram section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "tape",
+      24856,
+      "UNKNOWN",
+      "C3 tape section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "scan",
+      22500,
+      "UNKNOWN",
+      "C3 scan section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "state",
+      1512,
+      "UNKNOWN",
+      "C3 state section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "shift",
+      5388,
+      "UNKNOWN",
+      "C3 shift section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "store",
+      4312,
+      "UNKNOWN",
+      "C3 store section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "shout",
+      9796,
+      "UNKNOWN",
+      "C3 shout section",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "G roots",
+      0,
+      "UNKNOWN",
+      "LigeritoProof G n=13",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "G query rows",
+      152576,
+      "UNKNOWN",
+      "LigeritoProof G n=13",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "G Merkle paths",
+      47680,
+      "UNKNOWN",
+      "LigeritoProof G n=13",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "G sumcheck rounds",
+      672,
+      "UNKNOWN",
+      "LigeritoProof G n=13",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "G terminal",
+      32,
+      "UNKNOWN",
+      "LigeritoProof G n=13",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "ROM roots",
+      0,
+      "UNKNOWN",
+      "LigeritoProof ROM n=7",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "ROM query rows",
+      16384,
+      "UNKNOWN",
+      "LigeritoProof ROM n=7",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "ROM Merkle paths",
+      2048,
+      "UNKNOWN",
+      "LigeritoProof ROM n=7",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "ROM sumcheck rounds",
+      96,
+      "UNKNOWN",
+      "LigeritoProof ROM n=7",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "ROM terminal",
+      32,
+      "UNKNOWN",
+      "LigeritoProof ROM n=7",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "RAM0 roots",
+      0,
+      "UNKNOWN",
+      "LigeritoProof RAM0 n=6",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "RAM0 query rows",
+      8192,
+      "UNKNOWN",
+      "LigeritoProof RAM0 n=6",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "RAM0 Merkle paths",
+      768,
+      "UNKNOWN",
+      "LigeritoProof RAM0 n=6",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "RAM0 sumcheck rounds",
+      0,
+      "UNKNOWN",
+      "LigeritoProof RAM0 n=6",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "RAM0 terminal",
+      32,
+      "UNKNOWN",
+      "LigeritoProof RAM0 n=6",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "Mosaic batching/ring/wrappers",
+      33064,
+      "UNKNOWN",
+      "Mosaic section minus three Ligerito encodings",
+      "F256 integration not measured; no tuning promotion"
+    ],
+    [
+      "total",
+      462064,
+      "UNKNOWN",
+      "measured fixture; prototype arithmetic only",
+      "F256 integration not measured; no tuning promotion"
+    ]
+  ]
+}

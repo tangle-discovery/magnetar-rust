@@ -1,0 +1,306 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+   Compiling mfield v0.1.0 (/home/agent/workspace/repo/crates/mfield)
+   Compiling mmem v0.1.0 (/home/agent/workspace/repo/crates/mmem)
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/addr.rs:30:23
+   |
+30 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `mul`
+  --> crates/mmem/src/router.rs:40:30
+   |
+40 | use crate::dep::field::{add, mul, K};
+   |                              ^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary parentheses around closure body
+   --> crates/mmem/src/twist.rs:617:57
+    |
+617 |         let incs: Vec<u64> = (0..(1usize << n)).map(|_| (nxt() as u64)).collect();
+    |                                                         ^            ^
+    |
+help: remove these parentheses
+    |
+617 -         let incs: Vec<u64> = (0..(1usize << n)).map(|_| (nxt() as u64)).collect();
+617 +         let incs: Vec<u64> = (0..(1usize << n)).map(|_| nxt() as u64).collect();
+    |
+
+warning: variable does not need to be mutable
+   --> crates/mfield/src/intrinsics.rs:505:13
+    |
+505 |         let mut check = |a: u128, b: u128| {
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:129:9
+    |
+129 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:262:9
+    |
+262 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: method `add` is never used
+   --> crates/mfield/src/naive256.rs:107:12
+    |
+ 80 | impl N256 {
+    | --------- method in this implementation
+...
+107 |     pub fn add(self, o: N256) -> N256 {
+    |            ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:168:5
+    |
+168 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:237:5
+    |
+237 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:206:5
+    |
+206 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `jt` is never read
+   --> crates/mmem/src/shout.rs:251:26
+    |
+251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+257 |             jt = t;
+    |             -- `jt` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:548:5
+    |
+548 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/tape.rs:277:13
+    |
+277 |     let (a, n, d) = (trace.a, trace.n, comps.len());
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `r_j`
+   --> crates/mmem/src/twist.rs:496:5
+    |
+496 |     r_j: &[K],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/twist.rs:549:13
+    |
+549 |     let (a, n) = (trace.a, trace.n);
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `want` is never read
+   --> crates/mmem/src/twist.rs:566:31
+    |
+566 |             let mut want: K = K::ZERO;
+    |                               ^^^^^^^ this value is reassigned later and never used
+...
+575 |             want = eval_mle(&g, pt);
+    |             ----------------------- `want` is overwritten here before the previous value is read
+
+warning: unused variable: `j`
+   --> crates/mmem/src/router.rs:854:19
+    |
+854 |             .map(|j| {
+    |                   ^ help: if this is intentional, prefix it with an underscore: `_j`
+
+warning: unused variable: `avals`
+   --> crates/mmem/src/router.rs:868:21
+    |
+868 |         let (proof, avals, claim) = prove_stores(&wit, &r_o, &r_j, n, &mut RngSource::new(31));
+    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_avals`
+
+warning: unused variable: `sel`
+   --> crates/mmem/src/twist.rs:894:29
+    |
+894 |                         let sel: Vec<K> = (0..n)
+    |                             ^^^ help: if this is intentional, prefix it with an underscore: `_sel`
+
+warning: field `a` is never read
+   --> crates/mmem/src/shout.rs:593:9
+    |
+588 |     struct GatedCase {
+    |            --------- field in this struct
+...
+593 |         a: usize,
+    |         ^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 13 suggestions)
+warning: `mfield` (lib test) generated 2 warnings (run `cargo fix --lib -p mfield --tests` to apply 1 suggestion)
+warning: `mmem` (lib test) generated 18 warnings (12 duplicates) (run `cargo fix --lib -p mmem --tests` to apply 5 suggestions)
+    Finished `release` profile [optimized] target(s) in 6.31s
+     Running unittests src/lib.rs (target/release/deps/mfield-1657313c28d9615b)
+
+running 32 tests
+test intrinsics::tests::clmul64_instr_matches_portable ... ok
+test intrinsics::tests::clmul_wide_matches_portable ... ok
+test frobenius::tests::square_lut_matches_mul ... ok
+test naive::tests::naive_frob_matches_public ... ok
+test perf_probe::mul_throughput ... ignored
+test intrinsics::tests::bf_pair4_matches_elementwise ... ok
+test tests::addmul_slice_matches_elementwise ... ok
+test tests::basics ... ok
+test frobenius::tests::frob_matches_pow ... ok
+test tests::clmul64_reference ... ok
+test tests::field_axioms_random ... ok
+test tests::frobenius_is_field_hom ... ok
+test tests::clmul_dispatch_matches_portable ... ok
+test tests::mul_pow_x_matches_general_mul ... ok
+test tests::mul_x_and_mul_small_match_full_mul ... ok
+test tests::serialization_roundtrip ... ok
+test tower256::tests::basics_and_y_relation ... ok
+test intrinsics::tests::mul_native_matches_portable ... ok
+test tower256::tests::field_axioms_random ... ok
+test tests::inv_roundtrip ... ok
+test tower256::tests::embedding_homomorphism ... ok
+test tower256::tests::inv_roundtrip ... ok
+test frobenius::tests::chain_frob_matches_frob ... ok
+test tests::itoh_tsujii_matches_pow ... ok
+test tower256::tests::serialization_roundtrip ... ok
+test intrinsics::tests::pmull_shape_matches_reference ... ok
+test tower256::tests::frobenius_consistency ... ok
+test naive::tests::naive_own_axioms ... ok
+test tower256::tests::mu_irreducible_half_trace_trace_test ... ok
+test tower256::tests::mul_square_inv_vs_naive ... ok
+test tower256::tests::pow_bits_matches_naive_and_inv_identity ... ok
+test naive::tests::naive_cross_checks_public_api ... ok
+
+test result: ok. 31 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running unittests src/lib.rs (target/release/deps/mmem-0bc49323c274ad14)
+
+running 35 tests
+test claims::integration_tests::virtual_claim_mapping ... ok
+test claims::integration_tests::f256_mle_matches_mpoly ... ok
+test dep::field::tests::tower_generator_is_not_a_low_limb_embedding ... ok
+test dep::mle::tests::eq_table_matches_eq ... ok
+test dep::mle::tests::eval_mle_matches_direct_sum ... ok
+test dep::mle::tests::lt_closed_form_matches_table_mle ... ok
+test dep::mle::tests::eq_is_delta_on_booleans ... ok
+test dep::sumcheck::tests::eq_factor_spanning_a_suffix ... ok
+test dep::field::tests::shared_tower_axioms_with_high_limbs ... ok
+test dep::sumcheck::tests::late_start_tables_do_not_duplicate ... ok
+test dep::sumcheck::tests::repeated_factor_cubed ... ok
+test dep::sumcheck::tests::interpolate_matches_polynomials ... ok
+test dep::sumcheck::tests::roundtrip_and_tamper ... ok
+test dep::transcript::tests::rng_fixture_uses_distinct_full_width_limbs ... ok
+test onehot::tests::frobenius_and_eq_cube_identity ... ok
+test dep::sumcheck::two_eq_tests::two_eq_blocks_suffix ... ok
+test router::tests::rst_support_matches_store_inc ... ok
+test onehot::tests::delta_star_honest_and_tampered ... ok
+test onehot::tests::nonempty_honest_and_holes ... ok
+test addr::tests::bitbind_roundtrip_and_lie ... ok
+test tape::state_tape_tests::state_tape_roundtrip_and_tamper ... ok
+test shout::gated_tests::gated_roundtrip_and_tamper ... ok
+test tape::tests::placing_roundtrip ... ok
+test shout::tests::shout_roundtrip_alpha0_and_tamper ... ok
+test tape::tests::tape_append_semantics_consistent ... ok
+test addr::tests::virtualization_roundtrip_and_tamper ... ok
+test twist::tests::m0_regs_closed_form_matches_table ... ok
+test twist::tests::zero_tail_matches_full_table_mle ... ok
+test tape::tests::final_binding_roundtrip_and_tamper ... ok
+test router::closed_form_tests::eval_rst_composed_matches_manual_sum ... ok
+test router::tests::rsh_support_matches_apply_shift ... ok
+test twist::tests::identities_roundtrip_and_tamper ... ok
+test router::tests::stores_roundtrip_and_tamper ... ok
+test twist::m2_sweep_tests::twist_scale_sweep_2p8_to_2p12 ... ok
+test router::tests::shifts_roundtrip_and_tamper ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.91s
+
+   Doc-tests mfield
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mmem
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+warning: 1 warning emitted
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

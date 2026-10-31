@@ -1,0 +1,1175 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+   Compiling mmem v0.1.0 (/home/agent/workspace/repo/crates/mmem)
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/addr.rs:30:23
+   |
+30 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `mul`
+  --> crates/mmem/src/router.rs:40:30
+   |
+40 | use crate::dep::field::{add, mul, K};
+   |                              ^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+error[E0432]: unresolved import `mfield::naive256`
+   --> crates/mmem/src/dep/field.rs:39:17
+    |
+ 39 |     use mfield::naive256::N256;
+    |                 ^^^^^^^^ could not find `naive256` in `mfield`
+    |
+note: found an item that was configured out
+   --> crates/mfield/src/lib.rs:331:5
+    |
+330 | #[cfg(test)]
+    |       ---- the item is gated here
+331 | mod naive256;
+    |     ^^^^^^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary parentheses around closure body
+   --> crates/mmem/src/twist.rs:613:57
+    |
+613 |         let incs: Vec<u64> = (0..(1usize << n)).map(|_| (nxt() as u64)).collect();
+    |                                                         ^            ^
+    |
+help: remove these parentheses
+    |
+613 -         let incs: Vec<u64> = (0..(1usize << n)).map(|_| (nxt() as u64)).collect();
+613 +         let incs: Vec<u64> = (0..(1usize << n)).map(|_| nxt() as u64).collect();
+    |
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/addr.rs:203:29
+    |
+203 |             if full[idx] != 0 {
+    |                ---------    ^ expected `F256`, found integer
+    |                |
+    |                expected because this is `F256`
+
+error[E0308]: mismatched types
+  --> crates/mmem/src/dep/mle.rs:16:85
+   |
+16 |         let t = add(mul(x[h], y[h]), add(mul(add(K::ONE, x[h]), add(K::ONE, y[h])), 0));
+   |                                      --- arguments to this function are incorrect   ^ expected `F256`, found integer
+   |
+note: function defined here
+  --> crates/mmem/src/dep/field.rs:19:8
+   |
+19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+   |        ^^^       ----
+
+error[E0605]: non-primitive cast: `usize` as `F256`
+  --> crates/mmem/src/dep/mle.rs:30:21
+   |
+30 |             let b = ((idx >> i) & 1) as K;
+   |                     ^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+  --> crates/mmem/src/dep/sumcheck.rs:94:14
+   |
+92 | fn sample_point(j: usize) -> K {
+   |                              - expected `F256` because of return type
+93 |     match j {
+94 |         0 => 0,
+   |              ^ expected `F256`, found integer
+
+error[E0369]: no implementation for `F256 << usize`
+  --> crates/mmem/src/dep/sumcheck.rs:96:21
+   |
+96 |         _ => K::ONE << (j + 2),
+   |              ------ ^^ ------- usize
+   |              |
+   |              F256
+   |
+note: `F256` does not implement `Shl<usize>`
+  --> crates/mfield/src/tower256.rs:22:1
+   |
+22 | pub struct F256 {
+   | ^^^^^^^^^^^^^^^ `F256` is defined in another crate
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/dep/sumcheck.rs:358:36
+    |
+358 |         let p1 = eval_poly(&msg.0, 1);
+    |                  ---------         ^ expected `F256`, found integer
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/sumcheck.rs:328:8
+    |
+328 | pub fn eval_poly(coeffs: &[K], x: K) -> K {
+    |        ^^^^^^^^^               ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/addr.rs:348:35
+    |
+348 |                 c[(j << w) | u] = 1;
+    |                 ---------------   ^ expected `F256`, found integer
+    |                 |
+    |                 expected due to the type of this binding
+
+error[E0308]: mismatched types
+  --> crates/mmem/src/onehot.rs:54:35
+   |
+54 |         if c.iter().all(|&x| x != 0) {
+   |                              -    ^ expected `F256`, found integer
+   |                              |
+   |                              expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/addr.rs:397:37
+    |
+397 |             value: add(claim.value, 1),
+    |                    ---              ^ expected `F256`, found integer
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/addr.rs:403:68
+    |
+403 |         tampered[0][(j << w) | 0] = add(tampered[0][(j << w) | 0], 1);
+    |                                     ---                            ^ expected `F256`, found integer
+    |                                     |
+    |                                     arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+  --> crates/mmem/src/onehot.rs:81:25
+   |
+81 |         if comp[idx] != 0 {
+   |            ---------    ^ expected `F256`, found integer
+   |            |
+   |            expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/addr.rs:439:42
+    |
+439 |         liar.bits[0] = add(liar.bits[0], 1);
+    |                        ---               ^ expected `F256`, found integer
+    |                        |
+    |                        arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:115:22
+    |
+115 |             t[idx] = one as u128;
+    |             ------   ^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:163:34
+    |
+163 |             x[(j << SH_U) | u] = bit;
+    |             ------------------   ^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:166:48
+    |
+166 |         qlo[(j << SH_HLO) | (kind as usize)] = 1;
+    |         ------------------------------------   ^ expected `F256`, found integer
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:167:39
+    |
+167 |         qhi[(j << SH_HHI) | amount] = 1;
+    |         ---------------------------   ^ expected `F256`, found integer
+    |         |
+    |         expected due to the type of this binding
+
+error[E0277]: a value of type `Vec<F256>` cannot be built from an iterator over elements of type `u128`
+   --> crates/mmem/src/router.rs:170:48
+    |
+170 |     (x, qlo, qhi, y.iter().map(|&v| v as u128).collect())
+    |                                                ^^^^^^^ value of type `Vec<F256>` cannot be built from `std::iter::Iterator<Item=u128>`
+    |
+help: the trait `FromIterator<u128>` is not implemented for `Vec<F256>`
+      but trait `FromIterator<F256>` is implemented for it
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:3993:0
+    = help: for that trait implementation, expected `F256`, found `u128`
+note: the method call chain might not have had the expected associated types
+   --> crates/mmem/src/router.rs:170:28
+    |
+158 |     let mut y = vec![0u64; cycles];
+    |                 ------------------ this expression has type `Vec<u64>`
+...
+170 |     (x, qlo, qhi, y.iter().map(|&v| v as u128).collect())
+    |                     ------ ^^^^^^^^^^^^^^^^^^^ `Iterator::Item` changed to `u128` here
+    |                     |
+    |                     `Iterator::Item` is `&u64` here
+note: required by a bound in `collect`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0369]: no implementation for `F256 >> usize`
+   --> crates/mmem/src/router.rs:194:42
+    |
+194 |             yt[(j << SH_O) | o] = ((y[j] >> o) & 1) as u128;
+    |                                     ---- ^^ - usize
+    |                                     |
+    |                                     F256
+    |
+note: `F256` does not implement `Shr<usize>`
+   --> crates/mfield/src/tower256.rs:22:1
+    |
+ 22 | pub struct F256 {
+    | ^^^^^^^^^^^^^^^ `F256` is defined in another crate
+
+error[E0308]: mismatched types
+  --> crates/mmem/src/dep/mle.rs:95:9
+   |
+93 |     fn k_of(u: u64) -> K {
+   |                        - expected `F256` because of return type
+94 |         // pseudo-random field elements from small integers via a fixed pattern
+95 |         ((u as u128) * 0x9E37_79B9_7F4A_7C15) ^ ((u as u128) << 64)
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:361:5
+    |
+343 | pub fn rst_support() -> Vec<(usize, K)> {
+    |                         --------------- expected `Vec<(usize, F256)>` because of return type
+...
+355 |                         v.push((idx, 1));
+    |                         -      -------- this argument has type `(usize, {integer})`...
+    |                         |
+    |                         ... which causes `v` to have type `Vec<(usize, {integer})>`
+...
+361 |     v
+    |     ^ expected `Vec<(usize, F256)>`, found `Vec<(usize, {integer})>`
+    |
+    = note: expected struct `Vec<(_, F256)>`
+               found struct `Vec<(_, {integer})>`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:370:22
+    |
+370 |             t[idx] = one as u128;
+    |             ------   ^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0605]: non-primitive cast: `F256` as `u128`
+   --> crates/mmem/src/router.rs:370:22
+    |
+370 |             t[idx] = one as u128;
+    |                      ^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:390:41
+    |
+390 |             if dense[o | (rem << 6)] != 0 {
+    |                ---------------------    ^ expected `F256`, found integer
+    |                |
+    |                expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:450:34
+    |
+450 |             x[(j << ST_U) | u] = ((w.old[j] >> u) & 1) as u128;
+    |             ------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:451:41
+    |
+451 |             x[(j << ST_U) | (64 + u)] = ((w.src[j] >> u) & 1) as u128;
+    |             -------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:453:39
+    |
+453 |         q[(j << ST_H) | w.width[j]] = 1;
+    |         ---------------------------   ^ expected `F256`, found integer
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:483:70
+    |
+483 |                     if dense[o | (h << 6) | (a << 8) | (u << 11)] != 0 {
+    |                        ------------------------------------------    ^ expected `F256`, found integer
+    |                        |
+    |                        expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:496:22
+    |
+496 |             col[j] = wit.lowbits[j][t] as u128;
+    |             ------   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:556:22
+    |
+556 |             col[j] = wit.lowbits[j][t] as u128;
+    |             ------   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:632:70
+    |
+632 |                     if dense[o | (h << 6) | (a << 8) | (u << 11)] != 0 {
+    |                        ------------------------------------------    ^ expected `F256`, found integer
+    |                        |
+    |                        expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:655:41
+    |
+655 |             if dense[o | (rem << 6)] != 0 {
+    |                ---------------------    ^ expected `F256`, found integer
+    |                |
+    |                expected because this is `F256`
+
+error[E0308]: mismatched types
+  --> crates/mmem/src/shout.rs:63:17
+   |
+63 |         if x == 0 {
+   |            -    ^ expected `F256`, found integer
+   |            |
+   |            expected because this is `F256`
+
+error[E0308]: mismatched types
+  --> crates/mmem/src/shout.rs:64:13
+   |
+64 |             1
+   |             ^ expected `F256`, found integer
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:144:17
+    |
+144 |         if x == 0 {
+    |            -    ^ expected `F256`, found integer
+    |            |
+    |            expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:145:13
+    |
+145 |             1
+    |             ^ expected `F256`, found integer
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/dep/sumcheck.rs:406:25
+    |
+406 |             coeffs[0] = 1;
+    |             ---------   ^ expected `F256`, found integer
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/dep/sumcheck.rs:479:76
+    |
+479 |                 tp.rounds[round].0[coeff] = add(tp.rounds[round].0[coeff], 1);
+    |                                             ---                            ^ expected `F256`, found integer
+    |                                             |
+    |                                             arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/dep/sumcheck.rs:490:54
+    |
+490 |         tc.claims[0].value = add(tc.claims[0].value, 1);
+    |                              ---                     ^ expected `F256`, found integer
+    |                              |
+    |                              arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:474:17
+    |
+474 |         if x != 0 {
+    |            -    ^ expected `F256`, found integer
+    |            |
+    |            expected because this is `F256`
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/tape.rs:100:40
+    |
+100 |             acc = add(acc, mul(eqt[k], v as K));
+    |                                        ^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/tape.rs:142:37
+    |
+142 |         self.incs().iter().map(|&v| v as K).collect()
+    |                                     ^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/tape.rs:153:37
+    |
+153 |                 c[(j << w) | chi] = 1;
+    |                 -----------------   ^ expected `F256`, found integer
+    |                 |
+    |                 expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/tape.rs:329:34
+    |
+329 |             incb[(j << 3) | k] = ((inc[j] >> (8 * k)) & 0xFF) as u128;
+    |             ------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/tape.rs:337:22
+    |
+337 |             col[j] = ((inc[j] >> (8 * k)) & 0xFF) as u128;
+    |             ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/tape.rs:356:17
+    |
+356 |                 e.bytes[k - e.off] as u128
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/tape.rs:358:17
+    |
+358 |                 0
+    |                 ^ expected `F256`, found integer
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/tape.rs:599:51
+    |
+599 |     let incs: Vec<K> = wit.incs().iter().map(|&v| v as K).collect();
+    |                                                   ^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/tape.rs:600:20
+    |
+600 |     let claim: K = (wit.final_state() as K) ^ (wit.m0 as K); // add = xor on u128 reps
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/tape.rs:600:47
+    |
+600 |     let claim: K = (wit.final_state() as K) ^ (wit.m0 as K); // add = xor on u128 reps
+    |                                               ^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/tape.rs:620:20
+    |
+620 |     let claim: K = (final_state as K) ^ (m0 as K);
+    |                    ^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/tape.rs:620:41
+    |
+620 |     let claim: K = (final_state as K) ^ (m0 as K);
+    |                                         ^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/onehot.rs:337:74
+    |
+337 |         let mut set = |u: usize, j: usize, v: u128| comp[(j << w) | u] = v;
+    |                                                     ------------------   ^ expected `F256`, found `u128`
+    |                                                     |
+    |                                                     expected due to the type of this binding
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/twist.rs:130:5
+    |
+130 |     v as K
+    |     ^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/twist.rs:195:37
+    |
+195 |                 c[(j << w) | chi] = 1;
+    |                 -----------------   ^ expected `F256`, found integer
+    |                 |
+    |                 expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/onehot.rs:356:49
+    |
+356 |             comp[(5 << w)..((5 + 1) << w)].fill(0);
+    |                                            ---- ^ expected `F256`, found integer
+    |                                            |
+    |                                            arguments to this method are incorrect
+    |
+note: method defined here
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/mod.rs:4185:11
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/onehot.rs:358:34
+    |
+358 |             comp[(5 << w) | u] = 1; // keep it weight-1; collision only in row 3
+    |             ------------------   ^ expected `F256`, found integer
+    |             |
+    |             expected due to the type of this binding
+
+error[E0277]: a value of type `u128` cannot be made by summing an iterator over elements of type `F256`
+   --> crates/mmem/src/onehot.rs:369:84
+    |
+369 |             let weight: u32 = (0..(1usize << w)).map(|u| comp[(j << w) | u]).sum::<u128>() as u32;
+    |                                                                              ---   ^^^^ value of type `u128` cannot be made by summing a `std::iter::Iterator<Item=F256>`
+    |                                                                              |
+    |                                                                              required by a bound introduced by this call
+    |
+    = help: the trait `Sum<F256>` is not implemented for `u128`
+help: `u128` implements trait `Sum<A>`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/accum.rs:50:8
+    |
+    = note: `Sum`
+   ::: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/accum.rs:72:8
+    |
+    = note: `Sum<&u128>`
+   ::: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/accum.rs:206:0
+    |
+    = note: in this macro invocation
+note: the method call chain might not have had the expected associated types
+   --> crates/mmem/src/onehot.rs:369:50
+    |
+369 |             let weight: u32 = (0..(1usize << w)).map(|u| comp[(j << w) | u]).sum::<u128>() as u32;
+    |                               ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` is `F256` here
+    |                               |
+    |                               this expression has type `Range<usize>`
+note: required by a bound in `std::iter::Iterator::sum`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/iterator.rs:3665:4
+    = note: this error originates in the macro `integer_sum_product` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/onehot.rs:409:42
+    |
+409 |         holed[(2 << w)..((3) << w)].fill(0);
+    |                                     ---- ^ expected `F256`, found integer
+    |                                     |
+    |                                     arguments to this method are incorrect
+    |
+note: method defined here
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/mod.rs:4185:11
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:129:9
+    |
+129 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:262:9
+    |
+262 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:165:5
+    |
+165 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:234:5
+    |
+234 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:717:52
+    |
+717 | ...                   if rsh_table()[idx] != 0 {
+    |                          ----------------    ^ expected `F256`, found integer
+    |                          |
+    |                          expected because this is `F256`
+
+error[E0369]: no implementation for `F256 >> usize`
+   --> crates/mmem/src/router.rs:786:46
+    |
+786 |                 yt[(j << SH_O) | o] = ((y[j] >> o) & 1) as u128;
+    |                                         ---- ^^ - usize
+    |                                         |
+    |                                         F256
+    |
+note: `F256` does not implement `Shr<usize>`
+   --> crates/mfield/src/tower256.rs:22:1
+    |
+ 22 | pub struct F256 {
+    | ^^^^^^^^^^^^^^^ `F256` is defined in another crate
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:800:24
+    |
+800 |             add(claim, 1),
+    |             ---        ^ expected `F256`, found integer
+    |             |
+    |             arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0369]: no implementation for `F256 >> usize`
+   --> crates/mmem/src/router.rs:827:51
+    |
+827 |                 ytb[(j << SH_O) | o] = ((y_bad[j] >> o) & 1) as u128;
+    |                                          -------- ^^ - usize
+    |                                          |
+    |                                          F256
+    |
+note: `F256` does not implement `Shr<usize>`
+   --> crates/mfield/src/tower256.rs:22:1
+    |
+ 22 | pub struct F256 {
+    | ^^^^^^^^^^^^^^^ `F256` is defined in another crate
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:886:26
+    |
+886 |                 col[j] = wit.lowbits[j][t] as u128;
+    |                 ------   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |                 |
+    |                 expected due to the type of this binding
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:206:5
+    |
+206 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:898:24
+    |
+898 |             add(claim, 1),
+    |             ---        ^ expected `F256`, found integer
+    |             |
+    |             arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:921:26
+    |
+921 |                 col[j] = wit.lowbits[j][t] as u128;
+    |                 ------   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |                 |
+    |                 expected due to the type of this binding
+
+warning: value assigned to `jt` is never read
+   --> crates/mmem/src/shout.rs:251:26
+    |
+251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+257 |             jt = t;
+    |             -- `jt` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/router.rs:959:74
+    |
+959 |                         if dense[o | (h << 6) | (a << 8) | (u << 11)] != 0 {
+    |                            ------------------------------------------    ^ expected `F256`, found integer
+    |                            |
+    |                            expected because this is `F256`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:544:5
+    |
+544 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/tape.rs:274:13
+    |
+274 |     let (a, n, d) = (trace.a, trace.n, comps.len());
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+error[E0277]: a value of type `Vec<F256>` cannot be built from an iterator over elements of type `u128`
+   --> crates/mmem/src/shout.rs:278:56
+    |
+278 |             .map(|_| (0..(1usize << a)).map(|_| nxt()).collect())
+    |                                                        ^^^^^^^ value of type `Vec<F256>` cannot be built from `std::iter::Iterator<Item=u128>`
+    |
+help: the trait `FromIterator<u128>` is not implemented for `Vec<F256>`
+      but trait `FromIterator<F256>` is implemented for it
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:3993:0
+    = help: for that trait implementation, expected `F256`, found `u128`
+note: the method call chain might not have had the expected associated types
+   --> crates/mmem/src/shout.rs:278:41
+    |
+278 |             .map(|_| (0..(1usize << a)).map(|_| nxt()).collect())
+    |                      ------------------ ^^^^^^^^^^^^^^ `Iterator::Item` is `u128` here
+    |                      |
+    |                      this expression has type `Range<usize>`
+note: required by a bound in `collect`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:297:45
+    |
+297 |                 comp[(j << a) | addrs[j]] = 1;
+    |                 -------------------------   ^ expected `F256`, found integer
+    |                 |
+    |                 expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:314:46
+    |
+314 |         liar.values[0] = add(liar.values[0], 1);
+    |                          ---                 ^ expected `F256`, found integer
+    |                          |
+    |                          arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:322:44
+    |
+322 |         liar2.bits[1] = add(liar2.bits[1], 1);
+    |                         ---                ^ expected `F256`, found integer
+    |                         |
+    |                         arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:332:37
+    |
+332 |         dup[(jbad << a) | second] = 1; // weight 2 in row jbad
+    |         -------------------------   ^ expected `F256`, found integer
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:341:43
+    |
+341 |                 x[(jbad << a) | second] = 1;
+    |                 -----------------------   ^ expected `F256`, found integer
+    |                 |
+    |                 expected due to the type of this binding
+
+error[E0277]: a value of type `Vec<F256>` cannot be built from an iterator over elements of type `u128`
+   --> crates/mmem/src/shout.rs:615:14
+    |
+615 |             .collect();
+    |              ^^^^^^^ value of type `Vec<F256>` cannot be built from `std::iter::Iterator<Item=u128>`
+    |
+help: the trait `FromIterator<u128>` is not implemented for `Vec<F256>`
+      but trait `FromIterator<F256>` is implemented for it
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:3993:0
+    = help: for that trait implementation, expected `F256`, found `u128`
+note: the method call chain might not have had the expected associated types
+   --> crates/mmem/src/shout.rs:614:14
+    |
+613 |         let gate: Vec<K> = (0..(1usize << n))
+    |                            ------------------ this expression has type `Range<usize>`
+614 |             .map(|_| (nxt() % 4 == 0) as u128)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` is `u128` here
+note: required by a bound in `collect`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:620:27
+    |
+620 |             if gate[j] != 0 {
+    |                -------    ^ expected `F256`, found integer
+    |                |
+    |                expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:624:38
+    |
+624 |                 comp[(j << a) | k] = 1;
+    |                 ------------------   ^ expected `F256`, found integer
+    |                 |
+    |                 expected due to the type of this binding
+
+warning: unused variable: `r_j`
+   --> crates/mmem/src/twist.rs:494:5
+    |
+494 |     r_j: &[K],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:630:31
+    |
+608 |             pc_col.push((nxt() % (1 << a)) as u128);
+    |             ------      -------------------------- this argument has type `u128`...
+    |             |
+    |             ... which causes `pc_col` to have type `Vec<u128>`
+...
+630 |             rom: RomColumns { pc_col, idx, head },
+    |                               ^^^^^^ expected `Vec<F256>`, found `Vec<u128>`
+    |
+    = note: expected struct `Vec<F256>`
+               found struct `Vec<u128>`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:630:39
+    |
+609 |             idx.push(k as u128);
+    |             ---      --------- this argument has type `u128`...
+    |             |
+    |             ... which causes `idx` to have type `Vec<u128>`
+...
+630 |             rom: RomColumns { pc_col, idx, head },
+    |                                       ^^^ expected `Vec<F256>`, found `Vec<u128>`
+    |
+    = note: expected struct `Vec<F256>`
+               found struct `Vec<u128>`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:630:44
+    |
+610 |             head.push(((k % 4 == 0) as u128) * 1);
+    |             ----      -------------------------- this argument has type `u128`...
+    |             |
+    |             ... which causes `head` to have type `Vec<u128>`
+...
+630 |             rom: RomColumns { pc_col, idx, head },
+    |                                            ^^^^ expected `Vec<F256>`, found `Vec<u128>`
+    |
+    = note: expected struct `Vec<F256>`
+               found struct `Vec<u128>`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/twist.rs:547:13
+    |
+547 |     let (a, n) = (trace.a, trace.n);
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `want` is never read
+   --> crates/mmem/src/twist.rs:564:31
+    |
+564 |             let mut want: K = K::ZERO;
+    |                               ^^^^^^^ this value is reassigned later and never used
+...
+571 |             want = eval_mle(&g, pt);
+    |             ----------------------- `want` is overwritten here before the previous value is read
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:647:29
+    |
+647 |             if c.gate[j] != 0 {
+    |                ---------    ^ expected `F256`, found integer
+    |                |
+    |                expected because this is `F256`
+
+Some errors have detailed explanations: E0277, E0308, E0369, E0605.
+For more information about an error, try `rustc --explain E0277`.
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:685:40
+    |
+685 |             eff_pc: add(claims.eff_pc, 1),
+    |                     ---                ^ expected `F256`, found integer
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:688:42
+    |
+688 |         liar.eff_pc = add(claims.eff_pc, 1);
+    |                       ---                ^ expected `F256`, found integer
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:693:63
+    |
+693 |         let jg = (0..(1usize << n)).find(|&j| case.gate[j] != 0).unwrap();
+    |                                               ------------    ^ expected `F256`, found integer
+    |                                               |
+    |                                               expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:695:35
+    |
+695 |         dup[(jg << a) | second] = 1;
+    |         -----------------------   ^ expected `F256`, found integer
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:720:36
+    |
+720 |             if case.rom.head[k] == 0 {
+    |                ----------------    ^ expected `F256`, found integer
+    |                |
+    |                expected because this is `F256`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:725:37
+    |
+725 |         bad_sel[(jg << a) | kbad] = 1;
+    |         -------------------------   ^ expected `F256`, found integer
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/shout.rs:726:47
+    |
+726 |         bad_sel[(jg << a) | case.addrs[jg]] = 0;
+    |         -----------------------------------   ^ expected `F256`, found integer
+    |         |
+    |         expected due to the type of this binding
+
+warning: `mmem` (lib) generated 15 warnings
+error: could not compile `mmem` (lib) due to 45 previous errors; 15 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+error[E0308]: mismatched types
+   --> crates/mmem/src/tape.rs:532:21
+    |
+532 |                     e.bytes[k - e.off] as u128
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/tape.rs:534:21
+    |
+534 |                     0
+    |                     ^ expected `F256`, found integer
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/tape.rs:541:46
+    |
+541 |         assert!(verify_placing(n, add(claim, 1), &r_j, &proof, &mut RngSource::new(43)).is_err());
+    |                                   ---        ^ expected `F256`, found integer
+    |                                   |
+    |                                   arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0605]: non-primitive cast: `u64` as `F256`
+   --> crates/mmem/src/tape.rs:673:55
+    |
+673 |         let incs: Vec<K> = wit.incs().iter().map(|&v| v as K).collect();
+    |                                                       ^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/twist.rs:718:34
+    |
+718 |             let bad = add(value, 1);
+    |                       ---        ^ expected `F256`, found integer
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/twist.rs:778:28
+    |
+778 |                 add(value, 1),
+    |                 ---        ^ expected `F256`, found integer
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/twist.rs:855:60
+    |
+855 |                         lhs = add(lhs, mul(eq(&r_j, &sel), h[k][j] as u128));
+    |                                        ---                 ^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |                                        |
+    |                                        arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:23:8
+    |
+ 23 | pub fn mul(a: K, b: K) -> K { a.mul(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/twist.rs:864:38
+    |
+864 |                     let mut rhs: K = trace.m0[k] as u128;
+    |                                  -   ^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |                                  |
+    |                                  expected due to this
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/twist.rs:873:60
+    |
+873 |                         rhs = add(rhs, mul(mul(g[jj], wa), trace.incs[jj] as u128));
+    |                                        ---                 ^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |                                        |
+    |                                        arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:23:8
+    |
+ 23 | pub fn mul(a: K, b: K) -> K { a.mul(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/twist.rs:909:28
+    |
+909 |                 add(value, 1),
+    |                 ---        ^ expected `F256`, found integer
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+   --> crates/mmem/src/twist.rs:969:55
+    |
+969 |                 verify_read(d, a, n, &r_j, add(value, 1), &proof, &mut RngSource::new(1)).is_err()
+    |                                            ---        ^ expected `F256`, found integer
+    |                                            |
+    |                                            arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:19:8
+    |
+ 19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+    |        ^^^       ----
+
+error[E0308]: mismatched types
+    --> crates/mmem/src/twist.rs:1059:25
+     |
+1059 |                 add(vv, 1),
+     |                 ---     ^ expected `F256`, found integer
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+note: function defined here
+    --> crates/mmem/src/dep/field.rs:19:8
+     |
+  19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+     |        ^^^       ----
+
+error[E0308]: mismatched types
+    --> crates/mmem/src/twist.rs:1068:48
+     |
+1068 |             badcomp[0][5] = add(badcomp[0][5], 1);
+     |                             ---                ^ expected `F256`, found integer
+     |                             |
+     |                             arguments to this function are incorrect
+     |
+note: function defined here
+    --> crates/mmem/src/dep/field.rs:19:8
+     |
+  19 | pub fn add(a: K, b: K) -> K { a.add(b) }
+     |        ^^^       ----
+
+Some errors have detailed explanations: E0277, E0308, E0369, E0432, E0605.
+warning: `mmem` (lib test) generated 14 warnings (12 duplicates)
+error: could not compile `mmem` (lib test) due to 100 previous errors; 14 warnings emitted

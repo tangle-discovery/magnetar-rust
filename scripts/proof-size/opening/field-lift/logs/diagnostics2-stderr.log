@@ -1,0 +1,4 @@
+   Compiling mmem v0.1.0 (/home/agent/workspace/repo/crates/mmem)
+error: could not compile `mmem` (lib) due to 8 previous errors; 15 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `mmem` (lib test) due to 10 previous errors; 17 warnings emitted
