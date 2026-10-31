@@ -1,0 +1,55 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.009 s
+[c3-timing]     v_twist_regs     0.001 s
+[c3-timing]      v_twist_ram     0.003 s
+[c3-timing]           v_tape     0.002 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.002 s
+[c3-timing]          v_store     0.000 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[mpcs-timing]              vpcs:layout     start
+[mpcs-timing]         vpcs:claims_prep     0.000 s
+[mpcs-timing]              vpcs:params     0.000 s
+[mpcs-timing]       vpcs:claim_absorbs     0.005 s
+[mpcs-timing]        vpcs:mosaic_batch     0.001 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.001 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]          vpcs:ringswitch     0.014 s
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.004 s
+[mpcs-timing]     lig0:enforced+eqfold     0.006 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]          lig:lag_sum k=7     0.007 s
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[c3-timing]            v_pcs     0.040 s
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]        lig0:queries s=16     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]          lag1:polys s=14     0.000 s
+[mpcs-timing]        lag1:ffts clen=16     0.000 s
+[mpcs-timing]          lag1:invert+psi     0.000 s
+[mpcs-timing]                lag1:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=1     0.000 s
+[c3-timing]       v_rom_open     0.002 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[mpcs-timing]                lag0:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[c3-timing]      v_ram0_open     0.001 s
+[verify-warm] run 1/1 69.44 ms ACCEPT

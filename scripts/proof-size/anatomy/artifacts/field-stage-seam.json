@@ -1,0 +1,296 @@
+{
+  "source_commit": "d422b40ef03c81eeb2addf0856a59db7adac5840",
+  "files": {
+    "crates/mmem/src/dep/field.rs": {
+      "sha256": "79a49dd79019be2522d100e42dfdc1ee73a06dba7f740eeaff0430bbfc93d679",
+      "matches": {
+        "low_challenge": [
+          {
+            "line": 64,
+            "text": "let a = rng.challenge_field();"
+          },
+          {
+            "line": 65,
+            "text": "let b = rng.challenge_field();"
+          },
+          {
+            "line": 66,
+            "text": "let c = rng.challenge_field();"
+          }
+        ],
+        "full_challenge": [],
+        "low_absorb": [],
+        "full_absorb": [],
+        "narrowing": []
+      }
+    },
+    "crates/mmem/src/dep/transcript.rs": {
+      "sha256": "ab95c245423ce927cafda6f604f06663212cc23eefe2aa882373ad955593110d",
+      "matches": {
+        "low_challenge": [
+          {
+            "line": 51,
+            "text": "let x = a.challenge_field();"
+          },
+          {
+            "line": 52,
+            "text": "assert_eq!(x, b.challenge_field());"
+          }
+        ],
+        "full_challenge": [],
+        "low_absorb": [],
+        "full_absorb": [],
+        "narrowing": []
+      }
+    },
+    "crates/mmem/src/claims.rs": {
+      "sha256": "b66fa83e27c874f630970161c8d7e9294b0e8c8967b4490e2b5ee35de1c1d9b6",
+      "matches": {
+        "low_challenge": [
+          {
+            "line": 85,
+            "text": "let pt: Vec<K> = (0..m).map(|_| ch.challenge_field()).collect();"
+          },
+          {
+            "line": 86,
+            "text": "let table: Vec<K> = (0..(1usize << m)).map(|_| ch.challenge_field()).collect();"
+          },
+          {
+            "line": 103,
+            "text": "let point: Vec<K> = (0..6).map(|_| ch.challenge_field()).collect();"
+          },
+          {
+            "line": 104,
+            "text": "let value = ch.challenge_field();"
+          }
+        ],
+        "full_challenge": [],
+        "low_absorb": [],
+        "full_absorb": [],
+        "narrowing": []
+      }
+    },
+    "crates/mprove/src/memwire.rs": {
+      "sha256": "c9ed79c4f68164c6e587f9a5d709a07c30ea6fcc32d33fb035668515d1ac64ff",
+      "matches": {
+        "low_challenge": [
+          {
+            "line": 131,
+            "text": "tr.challenge_field(d).0"
+          }
+        ],
+        "full_challenge": [],
+        "low_absorb": [
+          {
+            "line": 123,
+            "text": "tr.absorb_fields(d, &owned);"
+          },
+          {
+            "line": 127,
+            "text": "tr.absorb_field(d, FK(v));"
+          }
+        ],
+        "full_absorb": [],
+        "narrowing": [
+          {
+            "line": 115,
+            "text": "pub(crate) type K = u128;"
+          },
+          {
+            "line": 2232,
+            "text": "f.to_k()"
+          },
+          {
+            "line": 2271,
+            "text": "out.push(x.to_k().map(|v| v.0).ok_or(\"non-canonical field element\")?);"
+          },
+          {
+            "line": 2306,
+            "text": ".to_k()"
+          },
+          {
+            "line": 2326,
+            "text": ".to_k()"
+          }
+        ]
+      }
+    },
+    "crates/mprove/src/memwire_stages.rs": {
+      "sha256": "538bad242571f7fce2cc8c8b54437f5fa0a4bf444b5b9b7d35578f60b3a2baa9",
+      "matches": {
+        "low_challenge": [],
+        "full_challenge": [],
+        "low_absorb": [],
+        "full_absorb": [],
+        "narrowing": [
+          {
+            "line": 302,
+            "text": "out.push(x.to_k().map(|v| v.0).ok_or(\"non-canonical field element\")?);"
+          },
+          {
+            "line": 1145,
+            "text": "out.push(x.to_k().map(|v| v.0).ok_or(\"non-canonical field element\")?);"
+          },
+          {
+            "line": 1748,
+            "text": "out.push(x.to_k().map(|v| v.0).ok_or(\"non-canonical field element\")?);"
+          }
+        ]
+      }
+    },
+    "crates/mprove/src/memstages.rs": {
+      "sha256": "4f499fc69c945ebbf0e4ca6a9a25737f68a4478ee818532a55e2e39f6dc63cdb",
+      "matches": {
+        "low_challenge": [
+          {
+            "line": 636,
+            "text": "self.0.challenge_field(domv)"
+          },
+          {
+            "line": 908,
+            "text": "self.ts.challenge_field(domv)"
+          },
+          {
+            "line": 1220,
+            "text": "(0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()"
+          },
+          {
+            "line": 2993,
+            "text": "let fp1 = ts.challenge_field(0x9999_0001);"
+          },
+          {
+            "line": 3002,
+            "text": "let fp2 = tv.challenge_field(0x9999_0001);"
+          },
+          {
+            "line": 3349,
+            "text": ".map(|_| ts.challenge_field(dom::SHOUT))"
+          },
+          {
+            "line": 3636,
+            "text": "(0..n).map(|_| ts.challenge_field(dom::SHOUT)).collect()"
+          },
+          {
+            "line": 3718,
+            "text": ".map(|_| ts.challenge_field(dom::SHOUT))"
+          }
+        ],
+        "full_challenge": [
+          {
+            "line": 640,
+            "text": "self.0.challenge_field256(domv)"
+          },
+          {
+            "line": 912,
+            "text": "let v = self.ts.challenge_field256(domv);"
+          }
+        ],
+        "low_absorb": [],
+        "full_absorb": [],
+        "narrowing": [
+          {
+            "line": 569,
+            "text": "CFactor::Tab { src, pos } => mfield::K(src[gather(pos, e)].lo.0 as u128),"
+          },
+          {
+            "line": 575,
+            "text": "Ok(k) => mfield::K(sup[k].1.lo.0 as u128),"
+          },
+          {
+            "line": 580,
+            "text": "let mut v = mfield::K(scalar.lo.0 as u128);"
+          },
+          {
+            "line": 596,
+            "text": "let mut v = mfield::K(offset.lo.0 as u128);"
+          },
+          {
+            "line": 604,
+            "text": "CFactor::Const { v } => mfield::K(v.lo.0 as u128),"
+          },
+          {
+            "line": 672,
+            "text": "acc ^= c.lo.0.rotate_left(7) ^ c.hi.0.rotate_right(11);"
+          },
+          {
+            "line": 677,
+            "text": "acc ^= c.lo.0 ^ c.hi.0;"
+          },
+          {
+            "line": 779,
+            "text": "f.write_all(&v.lo.0.to_le_bytes()).unwrap();"
+          }
+        ]
+      }
+    },
+    "crates/mprove/src/memstages_stages.rs": {
+      "sha256": "8ea6548631874758eb49f54e5f06e5e53a541758f7f6ae8d7a0b116693aff73f",
+      "matches": {
+        "low_challenge": [
+          {
+            "line": 66,
+            "text": "tr.challenge_field(d).0"
+          }
+        ],
+        "full_challenge": [],
+        "low_absorb": [
+          {
+            "line": 58,
+            "text": "tr.absorb_fields(d, &owned);"
+          },
+          {
+            "line": 62,
+            "text": "tr.absorb_field(d, FK(v));"
+          }
+        ],
+        "full_absorb": [
+          {
+            "line": 2918,
+            "text": "tr.absorb_field256(dom::MOSAIC, *x);"
+          },
+          {
+            "line": 2920,
+            "text": "tr.absorb_field256(dom::MOSAIC, *v);"
+          },
+          {
+            "line": 3015,
+            "text": "tr.absorb_field256(dom::MOSAIC, *x);"
+          },
+          {
+            "line": 3017,
+            "text": "tr.absorb_field256(dom::MOSAIC, *v);"
+          }
+        ],
+        "narrowing": [
+          {
+            "line": 43,
+            "text": "type K = u128; // mmem stub field == mfield::K bits (mmem claims.rs cross-check)"
+          },
+          {
+            "line": 53,
+            "text": "x.to_k().expect(\"ledger claims embed K canonically\").0"
+          },
+          {
+            "line": 3347,
+            "text": "[x.lo.0, x.hi.0]"
+          },
+          {
+            "line": 3352,
+            "text": "x.lo = FK(x.lo.0 ^ 1);"
+          }
+        ]
+      }
+    },
+    "crates/mprove/src/c3.rs": {
+      "sha256": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+      "matches": {
+        "low_challenge": [],
+        "full_challenge": [],
+        "low_absorb": [],
+        "full_absorb": [],
+        "narrowing": []
+      }
+    }
+  },
+  "scope": "lexical inventory only; production call graph, absorption order and theorem are not inferred"
+}

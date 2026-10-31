@@ -28,10 +28,11 @@ def require(ok, reason):
 
 
 class Reader:
-    def __init__(self, data, name='', base=0, spans=None):
+    def __init__(self, data, name='', base=0, spans=None, memory_field_bits=128):
         self.data, self.name, self.base = data, name, base
         self.pos = 0
         self.spans = [] if spans is None else spans
+        self.memory_field_bits = memory_field_bits
 
     def take(self, size, label, kind='field256'):
         require(type(size) is int and 0 <= size <= len(self.data) - self.pos,
@@ -50,7 +51,8 @@ class Reader:
 
     def fields(self, n, label, width=32):
         data = self.take(n * width, label, 'field256' if width == 32 else 'field128')
-        if width == 32 and self.name.split('/')[0] in EMBEDDED_K:
+        if (width == 32 and self.name.split('/')[0] in EMBEDDED_K
+                and self.memory_field_bits == 128):
             require(all(data[i+16:i+32] == bytes(16) for i in range(0, len(data), 32)),
                     self.name + ': nonzero high half in embedded GF(2^128) field')
         return data
@@ -66,7 +68,7 @@ class Reader:
         begin = self.pos
         self.pos += size
         return Reader(self.data[begin:self.pos], f'{self.name}/{label}'.strip('/'),
-                      self.base + begin, self.spans)
+                      self.base + begin, self.spans, self.memory_field_bits)
 
     def done(self):
         require(self.pos == len(self.data),
@@ -229,7 +231,7 @@ def mosaic(r, rom_log, ram_log, explicit_l=None):
     # No wire length field precedes r_G. Require exactly one complete parse.
     accepted = []
     for bit_log in ([explicit_l] if explicit_l is not None else range(13, 44)):
-        trial = Reader(r.data, r.name, r.base)
+        trial = Reader(r.data, r.name, r.base, memory_field_bits=r.memory_field_bits)
         try:
             dims = {'G': opening(trial, bit_log, True)}
             size = trial.u32('ROM.length', len(trial.data))
@@ -250,7 +252,8 @@ def mosaic(r, rom_log, ram_log, explicit_l=None):
     return bit_log, dims
 
 
-def parse(data, vk, mosaic_log_bits=None):
+def parse(data, vk, mosaic_log_bits=None, memory_field_bits=128):
+    require(memory_field_bits in (128, 256), 'memory field mode must be explicit 128 or 256')
     require(len(vk) == 155 and vk[:8] == b'MAGV\x01\0\0\0', 'bad/missing C3 vk')
     require(vk[10] == 1 and int.from_bytes(vk[8:10], 'little') == 120,
             'vk not C3/120-bit')
@@ -260,7 +263,7 @@ def parse(data, vk, mosaic_log_bits=None):
     require(cols_rom > 0, 'missing ROM column count')
     rom_log = max(13, a_rom + (cols_rom - 1).bit_length())
     ram_log = ram_words + 6
-    r = Reader(data)
+    r = Reader(data, memory_field_bits=memory_field_bits)
     require(r.take(4, 'framing.magic', 'magic') == b'MAGP', 'bad proof magic')
     require(r.u32('framing.version') == 1, 'bad proof version')
     log_t = r.u32('framing.log2_T', 24)
@@ -305,7 +308,8 @@ def parse(data, vk, mosaic_log_bits=None):
     for span in r.spans:
         stages[span['component'].split('/')[0].split('.')[0]] += span['bytes']
         codecs[span['kind']] += span['bytes']
-        if span['component'].split('/')[0] in EMBEDDED_K and span['kind'] == 'field256':
+        if (span['component'].split('/')[0] in EMBEDDED_K and span['kind'] == 'field256'
+                and memory_field_bits == 128):
             embedded[span['component'].split('/')[0]] += span['bytes'] // 2
     partial = sum(149 < 1 << (mu + 3) for ds in dims.values() for mu, _ in ds)
     # Exact arithmetic for the proximity term; remaining ledger coverage is
@@ -357,9 +361,12 @@ def main():
     ap.add_argument('--vk', type=Path, required=True)
     ap.add_argument('--mosaic-log-bits', type=int)
     ap.add_argument('--check-report', type=Path)
+    ap.add_argument('--memory-field-bits', type=int, choices=[128, 256], default=128,
+                    help='128 preserves the original subfield ruler; 256 permits actual lifted limbs')
     args = ap.parse_args()
     try:
-        report = parse(args.proof.read_bytes(), args.vk.read_bytes(), args.mosaic_log_bits)
+        report = parse(args.proof.read_bytes(), args.vk.read_bytes(), args.mosaic_log_bits,
+                       args.memory_field_bits)
         if args.check_report:
             validate_report(strict_json(args.check_report.read_text()), report)
         print(json.dumps(report, sort_keys=True, allow_nan=False))

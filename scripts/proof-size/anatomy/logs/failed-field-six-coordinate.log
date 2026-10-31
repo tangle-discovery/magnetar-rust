@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/scripts/proof-size/anatomy/validate_f256.py", line 253, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/scripts/proof-size/anatomy/validate_f256.py", line 215, in main
+    assert measured.returncode == 0, 'probe execution failed'
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: probe execution failed

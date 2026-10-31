@@ -1,0 +1,129 @@
+   Compiling mfield v0.1.0 (/home/agent/workspace/validation-mmem/crates/mfield)
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+   Compiling mpoly v0.1.0 (/home/agent/workspace/validation-mmem/crates/mpoly)
+warning: `mfield` (lib) generated 2 warnings
+   Compiling mmem v0.1.0 (/home/agent/workspace/validation-mmem/crates/mmem)
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/addr.rs:30:23
+   |
+30 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `mul`
+  --> crates/mmem/src/router.rs:40:30
+   |
+40 | use crate::dep::field::{add, mul, K};
+   |                              ^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:129:9
+    |
+129 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:262:9
+    |
+262 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:168:5
+    |
+168 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:237:5
+    |
+237 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:206:5
+    |
+206 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `jt` is never read
+   --> crates/mmem/src/shout.rs:251:26
+    |
+251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+257 |             jt = t;
+    |             -- `jt` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:548:5
+    |
+548 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/tape.rs:277:13
+    |
+277 |     let (a, n, d) = (trace.a, trace.n, comps.len());
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `r_j`
+   --> crates/mmem/src/twist.rs:496:5
+    |
+496 |     r_j: &[K],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/twist.rs:549:13
+    |
+549 |     let (a, n) = (trace.a, trace.n);
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `want` is never read
+   --> crates/mmem/src/twist.rs:566:31
+    |
+566 |             let mut want: K = K::ZERO;
+    |                               ^^^^^^^ this value is reassigned later and never used
+...
+575 |             want = eval_mle(&g, pt);
+    |             ----------------------- `want` is overwritten here before the previous value is read
+
+warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 13 suggestions)
+    Finished `release` profile [optimized] target(s) in 2.18s

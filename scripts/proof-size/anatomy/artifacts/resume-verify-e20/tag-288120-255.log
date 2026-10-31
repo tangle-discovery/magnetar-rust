@@ -1,0 +1,7 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.008 s
+[c3-timing]     v_twist_regs     0.002 s
+[c3-timing]      v_twist_ram     0.002 s
+[c3-timing]           v_tape     0.002 s
+memory allocation of 368057650608 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

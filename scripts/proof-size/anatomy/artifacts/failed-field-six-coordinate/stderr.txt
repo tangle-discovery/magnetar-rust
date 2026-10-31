@@ -1,0 +1,6 @@
+
+thread 'main' (10509) panicked at crates/mmem/src/twist.rs:52:5:
+assertion `left == right` failed
+  left: 6
+ right: 64
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

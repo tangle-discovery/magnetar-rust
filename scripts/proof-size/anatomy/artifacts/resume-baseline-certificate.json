@@ -1,0 +1,669 @@
+{
+  "verdict": "RETAINED E20 RECOVERY PASS",
+  "original_ref": "4e8e65a548644ac0edfc176e3a9c44c3e6737939",
+  "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "source_tree": "c643731484cfd562d1985c8df2eeef7fa142bb39",
+  "source_archive_sha256": "e67f2ae6bce87ef06c48626122d0b71152a59db282467b1026f3314dad73e865",
+  "T": 1048576,
+  "retired": 732652,
+  "proof_sha256": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+  "producer_hardware": {
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                13\nCPU(s) scaling MHz:                      85%\nCPU max MHz:                             5000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                7200.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                2 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: Split huge pages\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+    "uname": "Linux f28b24712a92 6.8.0-146-generic #146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026 x86_64 GNU/Linux",
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "producer_commands": [
+    {
+      "label": "reference",
+      "exit": 0,
+      "log_sha256": "42f7cec4c4682203e8265f882436e7e4762395a01f1c80afd66b25ba4fa0f792"
+    },
+    {
+      "label": "preprocess",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "prove",
+      "exit": 0,
+      "log_sha256": "6105b37b19eeb44d2fbeb77ffc6c0683d2729009fb07e8fc54503786bf4bc241"
+    },
+    {
+      "label": "verify-honest",
+      "exit": 0,
+      "log_sha256": "0c911db6c767ce854dbc4f3bdd0476c6b09da5c6c2f7d0bc228d18c5f7ddf126"
+    },
+    {
+      "label": "reject-output",
+      "exit": 1,
+      "log_sha256": "8d37c2d7992245f3a542f26781d55e1abeecf875b276918cfba0559e2dae188a"
+    },
+    {
+      "label": "preprocess-other",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "reject-cross-program",
+      "exit": 1,
+      "log_sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0"
+    },
+    {
+      "label": "reject-byte-0-0",
+      "exit": 1,
+      "log_sha256": "2a5b6d3222b0c9e8f9ffee147dda6e8ed119e8fa5bbfbdece728f6926514a9d1"
+    },
+    {
+      "label": "reject-byte-1-4",
+      "exit": 1,
+      "log_sha256": "be7b82db2f0d0ff1d19c24e863311d5a1d18dc485abbb6274fa28f0d00243220"
+    },
+    {
+      "label": "reject-byte-2-8",
+      "exit": 1,
+      "log_sha256": "bf1735ee5b26efaea9e3741ee271cb64c6a63a56496cf2530469944bcd9a01fc"
+    },
+    {
+      "label": "reject-byte-3-12",
+      "exit": 1,
+      "log_sha256": "924c8fcb0394b03e65bf570aa360a5f2938c8a81f3db99315acd0a324d1d4cca"
+    },
+    {
+      "label": "reject-byte-4-16",
+      "exit": 1,
+      "log_sha256": "8e5e63825dd2a9bef66b3c67410d9079c1d8a4720026eec0ef479ea4df9a2897"
+    },
+    {
+      "label": "reject-byte-5-11808",
+      "exit": 1,
+      "log_sha256": "66de7a90f7b9d5def49d53abca2e61c88e6e301fdcf173db01b52f55af5b06c1"
+    },
+    {
+      "label": "reject-byte-6-28541",
+      "exit": 1,
+      "log_sha256": "93ca1e289e41f3c3c2db2650aa7043765008f72edcc27758504ada232c64562c"
+    },
+    {
+      "label": "reject-byte-7-57066",
+      "exit": 1,
+      "log_sha256": "55c402cab371ad2d6bd638b593d2c3985ede1876f5c68e592135ff7bb661f400"
+    },
+    {
+      "label": "reject-byte-8-85591",
+      "exit": 1,
+      "log_sha256": "277eaf734c6cb787590b119d4337a5582c3b95996a2df780448581368f6092b9"
+    },
+    {
+      "label": "reject-byte-9-108372",
+      "exit": 1,
+      "log_sha256": "7ee33d9c961d0c460bd0f54ecc7cd6a6b847e78062c341a1fcfbd8a4114923c8"
+    },
+    {
+      "label": "reject-byte-10-114116",
+      "exit": 1,
+      "log_sha256": "2b1ccd0edf0cc6aaf720a06a2ca7bfb5836e5e034e2ccbdf42ce99b547e9711d"
+    },
+    {
+      "label": "reject-byte-11-142641",
+      "exit": 1,
+      "log_sha256": "f469c63d7322d9ddce0cf33f392afac29cb6ed52db162fd75aa360838f371f81"
+    },
+    {
+      "label": "reject-byte-12-171166",
+      "exit": 1,
+      "log_sha256": "1b7e9e805a90d35babb0ade39d75815d2ca3bc29022361d3ae8a17ab712b93fc"
+    },
+    {
+      "label": "reject-byte-13-199691",
+      "exit": 1,
+      "log_sha256": "b4246f1a1a43c17c41c682a063437937a587174a9971d82bf01896dda32e800a"
+    },
+    {
+      "label": "reject-byte-14-226580",
+      "exit": 1,
+      "log_sha256": "1b61306c53c94ede0a95553addd5e353168e5e7cdab117c6b777ca94ba8dbf6d"
+    },
+    {
+      "label": "reject-byte-15-226604",
+      "exit": 1,
+      "log_sha256": "07b421ea05f2387d5ffd37ff2bcba0df4b99cceb60591f7de76981dcc3dcf13d"
+    },
+    {
+      "label": "reject-byte-16-228216",
+      "exit": 1,
+      "log_sha256": "00b1b7ad3dc49006c30c876fd1e9202d032702db00fd6de8cda1a9aba434685b"
+    },
+    {
+      "label": "reject-byte-17-229500",
+      "exit": 1,
+      "log_sha256": "9d74f0d7b81cda3498cd242ab34069ce4e0004803962f31e145cbdf43a8bbdfc"
+    },
+    {
+      "label": "reject-byte-18-234336",
+      "exit": 1,
+      "log_sha256": "1e483e4a0e8aedee1afb1982dd9eeb593868c15e6043381bea46a928144a391c"
+    },
+    {
+      "label": "reject-byte-19-238220",
+      "exit": 1,
+      "log_sha256": "f08f196a701bacf9ba4b368fc4a0597bd9fff8606dec5e98969f726d3912734a"
+    },
+    {
+      "label": "reject-byte-20-242992",
+      "exit": 1,
+      "log_sha256": "23f07fa3ea7df3fe7d93b924843763890978bff5889fefca73380d662c2646de"
+    },
+    {
+      "label": "reject-byte-21-249920",
+      "exit": 1,
+      "log_sha256": "204338cefe6a4d7675953a5f2a15d9435ad24108cee45569b4ea29ba9ec13ad1"
+    },
+    {
+      "label": "reject-byte-22-254144",
+      "exit": 1,
+      "log_sha256": "06d40931d86754637322fc43ef1eaa0c90941a3b2a59c0ff4e403e8040fb739f"
+    },
+    {
+      "label": "reject-byte-23-256741",
+      "exit": 1,
+      "log_sha256": "0f503bafb7cde4890070d75d8ae7fce7ad5e3031084ba9ea78fba40c90dfd26e"
+    },
+    {
+      "label": "reject-byte-24-259376",
+      "exit": 1,
+      "log_sha256": "c8317106a8bf65d2c95b88b174802306212baa32149d4c76369dc7cfc7eb1c8b"
+    },
+    {
+      "label": "reject-byte-25-263632",
+      "exit": 1,
+      "log_sha256": "a24230e8df0c6c9d61e1bdad2e7126cc73a2e9aca43a4b8fbc631abebcf8637e"
+    },
+    {
+      "label": "reject-byte-26-266884",
+      "exit": 1,
+      "log_sha256": "fd587cfd097fb670183ba1213661c1cd8bfa31c68333628abb35a044779fcf74"
+    },
+    {
+      "label": "reject-byte-27-285266",
+      "exit": 1,
+      "log_sha256": "abad3da3f66eafca2386671a197725cb93fdf58fbd9181f655cfe0af2eca3bc9"
+    },
+    {
+      "label": "reject-byte-28-310708",
+      "exit": 1,
+      "log_sha256": "7386f18dedc3ee1fdf830022610b8634f344c99145919d4f91aec1dca48a67d3"
+    },
+    {
+      "label": "reject-byte-29-313056",
+      "exit": 1,
+      "log_sha256": "39dd533976432f81b1ce71135caab0e9001b42ed5eb45bfe6e2b37a94339394f"
+    },
+    {
+      "label": "reject-byte-30-313791",
+      "exit": 1,
+      "log_sha256": "796d05267a263940f4c192e96fc475f6a0375d1f314ca5d195db4a70f7b02c48"
+    },
+    {
+      "label": "reject-byte-31-320996",
+      "exit": 1,
+      "log_sha256": "0f8130c4777e2015c3ea1103a4e4dbd84046936f98851c5f55495e50bbf81cdd"
+    },
+    {
+      "label": "reject-byte-32-329524",
+      "exit": 1,
+      "log_sha256": "2b01bce5757927524e9ade004894c211fd2c55b87d49765abc925c50de7c60db"
+    },
+    {
+      "label": "reject-byte-33-329532",
+      "exit": 1,
+      "log_sha256": "0e7cfa1e9d842bbdebace525047b94a1b28b3a9cfef581ae044e3ad0cab69f24"
+    },
+    {
+      "label": "reject-byte-34-333104",
+      "exit": 1,
+      "log_sha256": "2bfb8b73899e0672fbc83f16e5220b993fa713ba4dad25d642d91be49d5339b1"
+    },
+    {
+      "label": "reject-byte-35-335908",
+      "exit": 1,
+      "log_sha256": "d5189b3733e3e8c9a3e06a5b4850f5eda15e2d75273d9a9bf676ef74635b0cba"
+    },
+    {
+      "label": "reject-byte-36-338412",
+      "exit": 1,
+      "log_sha256": "18923457a2f8b272887181e053d9b46c285a0b8fceb238a50fdb77674168c7e6"
+    },
+    {
+      "label": "reject-byte-37-342048",
+      "exit": 1,
+      "log_sha256": "712b3ae759e3a118301b4c8e81951319c284206916372797b5df49168f81884c"
+    },
+    {
+      "label": "reject-byte-38-342316",
+      "exit": 1,
+      "log_sha256": "7577817aa1860e2a8a145b361378623c28c5776d052d823c5ac3073bb5b35ac8"
+    },
+    {
+      "label": "reject-byte-39-345052",
+      "exit": 1,
+      "log_sha256": "4f1cff888f8903f4bd9aa2a7e74d069fac6d7f623d8529de608c7a138182bdcf"
+    },
+    {
+      "label": "reject-byte-40-346656",
+      "exit": 1,
+      "log_sha256": "db7091d4bedaca8e71f34dec6219c67bb30cfc4d827ec27d36c20192556271da"
+    },
+    {
+      "label": "reject-byte-41-350952",
+      "exit": 1,
+      "log_sha256": "3c0deac1bdc5589ffd580ffafb09fa7ecba8b567111fd584e8e8079f23d06e97"
+    },
+    {
+      "label": "reject-byte-42-361580",
+      "exit": 1,
+      "log_sha256": "779b680a27c1a561dd7e203a5fd9f757d43edea886d6417d7748438dc883ee75"
+    },
+    {
+      "label": "reject-byte-43-370841",
+      "exit": 1,
+      "log_sha256": "6a10047018a944b9955fd5d3045d8ef4c31f2422b4d8b46fa52fe90864182783"
+    },
+    {
+      "label": "reject-byte-44-399366",
+      "exit": 1,
+      "log_sha256": "c921bc462fb1ad5c882d6eeaeb202509f554cf0a44aaf5e189d83def574ed517"
+    },
+    {
+      "label": "reject-byte-45-427891",
+      "exit": 1,
+      "log_sha256": "0e861babdb44e5d52b046040f21e76836b2edb402fcceaaa61cd92e49edab461"
+    },
+    {
+      "label": "reject-byte-46-456416",
+      "exit": 1,
+      "log_sha256": "a91733b829662bbf743715384e5c6a1212022a0973ae00b9333706f69b81e7f0"
+    },
+    {
+      "label": "reject-byte-47-484941",
+      "exit": 1,
+      "log_sha256": "2b1d5ad98cf7e158fb592011ec4eae427c7b98d6da3b33197a4a54bcdf569dbb"
+    },
+    {
+      "label": "reject-byte-48-513466",
+      "exit": 1,
+      "log_sha256": "876c1d3f8fa9fad803a8e4e1e630d98697890660769e6705e21e71a720828814"
+    },
+    {
+      "label": "reject-byte-49-541991",
+      "exit": 1,
+      "log_sha256": "4345cdcbbb217479e51fbbfe9bada1b91b9a0692766952d78788a72f2be5d3f1"
+    },
+    {
+      "label": "reject-byte-50-570516",
+      "exit": 1,
+      "log_sha256": "c971f42c73c1b0474058958c59fe10841506befbdb4dace183d304f54123cc43"
+    },
+    {
+      "label": "reject-byte-51-599041",
+      "exit": 1,
+      "log_sha256": "d0f8203b6977c797d92f235c55d51ebeb91efd138f6233de40ee78d8793f8316"
+    },
+    {
+      "label": "reject-byte-52-627566",
+      "exit": 1,
+      "log_sha256": "3877c92a673913393413538f2803d6d7d5517333c8630185ab1ee2f9a599a8ab"
+    },
+    {
+      "label": "reject-byte-53-656091",
+      "exit": 1,
+      "log_sha256": "06bb5a1d5bc6d84f15f179aa214c697ed2ccc94ee9f571e19388fc7dbf505039"
+    },
+    {
+      "label": "reject-byte-54-684616",
+      "exit": 1,
+      "log_sha256": "5f630ec2433ad300d61b65d29e8478f5439ff087cb9d4616e98f6e9c070d010b"
+    },
+    {
+      "label": "reject-byte-55-713141",
+      "exit": 1,
+      "log_sha256": "438bb8e96f787fd5dfdc84b5f442ed9ed80ce3cd199f9c960709c8f19f578ffd"
+    },
+    {
+      "label": "reject-byte-56-741666",
+      "exit": 1,
+      "log_sha256": "8ecc26f9d31577bd20dedfaeae32848c41ba574cbf6cdf2c65497b5aed820d2f"
+    },
+    {
+      "label": "reject-byte-57-770191",
+      "exit": 1,
+      "log_sha256": "9573d992010eb506f3f440716e97b52ecfb241cf5018f6458f3da64941c40a98"
+    },
+    {
+      "label": "reject-byte-58-798716",
+      "exit": 1,
+      "log_sha256": "66ea5e03194eda041e46feef51ca7b4b77ef418dc53140199a5ac2de97b3d38e"
+    },
+    {
+      "label": "reject-byte-59-827241",
+      "exit": 1,
+      "log_sha256": "3ed46264304fd6efb95338f13e84b56b174fab629195eba667fe31bfa60c4498"
+    },
+    {
+      "label": "reject-byte-60-855766",
+      "exit": 1,
+      "log_sha256": "e0eeeb3b207e85205f94edfd30da6c857f108b0af9e43898f39203799589cecd"
+    },
+    {
+      "label": "reject-byte-61-864208",
+      "exit": 1,
+      "log_sha256": "d13a75e82beda594eb61f828961c5e3eb9a6ff17c954390609874f450452fdf6"
+    },
+    {
+      "label": "reject-byte-62-866040",
+      "exit": 1,
+      "log_sha256": "fb783a9a270aa374cf61fedd93b6e5306578f8b227da771389efe337762e1b75"
+    },
+    {
+      "label": "reject-byte-63-874844",
+      "exit": 1,
+      "log_sha256": "6a28f842cddb6df3cde4d4d7c2740c699bb17dbb910951109108abfce728aa81"
+    },
+    {
+      "label": "reject-byte-64-884291",
+      "exit": 1,
+      "log_sha256": "747726a5dd6d6695f07dfd7d2d9fdac205021df179a234b0a9172bbda204e839"
+    },
+    {
+      "label": "reject-byte-65-895108",
+      "exit": 1,
+      "log_sha256": "2336afccfb931782cd15b35b0acd0858055436a87e94d9131f03ca4439fb061b"
+    },
+    {
+      "label": "reject-byte-66-903816",
+      "exit": 1,
+      "log_sha256": "df45b0dad6b125cf1ce1b3a6d12b40e899016ca88e6c8dcf01996ca08b8dcd48"
+    },
+    {
+      "label": "reject-byte-67-912811",
+      "exit": 1,
+      "log_sha256": "886259ec3749c09381e986f15dcc7b9eb5c15bdb2ce3680008a8d805654960f0"
+    }
+  ],
+  "prove_resources": {
+    "wall_s": 707.670736071,
+    "user_s": 2165.309674,
+    "system_s": 28.058389,
+    "max_rss_kib": 6181800,
+    "exit": 0
+  },
+  "verified_files": [
+    "target/release/magnetar-preprocess",
+    "target/release/magnetar-prove",
+    "target/release/magnetar-verify",
+    "target/release/rvrun",
+    "guests/scale/bin/fibonacci-scale.e20.elf",
+    "scripts/proof-size/anatomy/run_capture.py",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/program.elf",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/seed.bin",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reference.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reference.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/preprocess.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/vk.bin",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/preprocess.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/prove.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/proof.bin",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/public.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/prove.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/verify-honest.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/verify-honest.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-output.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-output.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/preprocess-other.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/preprocess-other.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-cross-program.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-cross-program.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-0-0.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-0-0.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-1-4.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-1-4.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/security-arithmetic-final.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-2-8.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-2-8.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-3-12.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-3-12.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-4-16.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-4-16.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-5-11808.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-5-11808.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-6-28541.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-6-28541.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-7-57066.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-7-57066.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-8-85591.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-8-85591.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-9-108372.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-9-108372.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-10-114116.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-10-114116.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-11-142641.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-11-142641.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-12-171166.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-12-171166.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-13-199691.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-13-199691.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-14-226580.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-14-226580.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-15-226604.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-15-226604.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-16-228216.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-16-228216.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-17-229500.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-17-229500.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-18-234336.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-18-234336.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-19-238220.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-19-238220.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-20-242992.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-20-242992.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-21-249920.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-21-249920.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-22-254144.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-22-254144.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-23-256741.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-23-256741.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-24-259376.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-24-259376.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-25-263632.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-25-263632.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-26-266884.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-26-266884.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-27-285266.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-27-285266.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-28-310708.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-28-310708.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-29-313056.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-29-313056.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-30-313791.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-30-313791.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-31-320996.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-31-320996.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-32-329524.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-32-329524.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-33-329532.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-33-329532.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-34-333104.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-34-333104.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-35-335908.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-35-335908.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-36-338412.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-36-338412.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-37-342048.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-37-342048.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-38-342316.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-38-342316.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-39-345052.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-39-345052.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-40-346656.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-40-346656.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-41-350952.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-41-350952.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-42-361580.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-42-361580.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-43-370841.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-43-370841.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-44-399366.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-44-399366.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-45-427891.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-45-427891.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-46-456416.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-46-456416.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-47-484941.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-47-484941.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-48-513466.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-48-513466.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-49-541991.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-49-541991.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-50-570516.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-50-570516.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-51-599041.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-51-599041.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-52-627566.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-52-627566.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-53-656091.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-53-656091.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-54-684616.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-54-684616.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-55-713141.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-55-713141.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-56-741666.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-56-741666.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-57-770191.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-57-770191.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-58-798716.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-58-798716.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-59-827241.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-59-827241.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-60-855766.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-60-855766.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-61-864208.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-61-864208.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-62-866040.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-62-866040.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-63-874844.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-63-874844.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-64-884291.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-64-884291.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-65-895108.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-65-895108.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-66-903816.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-66-903816.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-67-912811.log",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/reject-byte-67-912811.time.json",
+    "scripts/proof-size/anatomy/artifacts/fresh-e20/anatomy.json"
+  ],
+  "unavailable_original_binaries": [],
+  "capture_time_parser_changed": [
+    "scripts/proof-size/anatomy/wire_anatomy.py"
+  ],
+  "binary_sha256s": {
+    "target/release/magnetar-preprocess": "be669f79a07c6079b1d2f1f569ae3a8297cf5bb9c4a8d539c1975c8458ef2927",
+    "target/release/magnetar-prove": "8669b20198913d45fea22d169d0791e2d80e91d9801985eb8a65cbd829295e2b",
+    "target/release/magnetar-verify": "4c5b362637988c8e3d21f28e7c0eccdf7916e63751d9774dac1ce3e2176dfd01",
+    "target/release/rvrun": "be66c4213ef3d6f92f286596130714d1311518ee811375059e1c6b709526a139"
+  },
+  "input_sha256": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+  "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "component_table": [
+    {
+      "component": "Mosaic",
+      "bytes_before": 566152,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "RouterShift",
+      "bytes_before": 7936,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "RouterStore",
+      "bytes_before": 8524,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "Shout",
+      "bytes_before": 17128,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "TapeScan",
+      "bytes_before": 43820,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "TwistRam",
+      "bytes_before": 118204,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "TwistRegs",
+      "bytes_before": 96560,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "TwistState",
+      "bytes_before": 2344,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "TwistTape",
+      "bytes_before": 40300,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "VS",
+      "bytes_before": 11788,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "framing",
+      "bytes_before": 56,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "repaired measurement pending"
+    },
+    {
+      "component": "total",
+      "bytes_before": 912812,
+      "bytes_after": "UNKNOWN",
+      "source": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+      "security_effect": "no tuning or security closure"
+    }
+  ],
+  "replay_stdout": "artifacts/fresh-e20: {\"CLI_failures_without_stdout\": 23, \"binary_canaries_rejected\": 121, \"exact_total\": 912812, \"good_proof_sha256\": \"c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7\", \"report_canaries_rejected\": 19, \"verdict\": \"PASS\"}\nWIRE ACCOUNTING REPLAY PASS\n",
+  "script_sha256": "602a930727183458d412064b31675cf7fe10344bf08bbb50c59a39fb504f2e7e",
+  "continuity": "fresh allocated container; original native process/session not resumed",
+  "inherited25b_producer_identity": "UNKNOWN",
+  "full_security": "NOT ESTABLISHED"
+}

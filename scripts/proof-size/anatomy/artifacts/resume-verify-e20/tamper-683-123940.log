@@ -1,0 +1,5 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.010 s
+[c3-timing]     v_twist_regs     0.002 s
+[verify-warm] run 1/1 20.53 ms REJECT
+magnetar-verify: REJECT — non-canonical field element
