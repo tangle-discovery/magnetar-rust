@@ -29,6 +29,7 @@ def main():
     ap.add_argument('--cycles', type=int, default=4096)
     ap.add_argument('--input-hex', default=bytes(range(32)).hex())
     ap.add_argument('--threads', type=int)
+    ap.add_argument('--budget-frame', choices=['legacy', 'section'], default='legacy')
     args = ap.parse_args()
     root, out = args.repo.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -65,6 +66,11 @@ def main():
     magic,version,log_t,retired = struct.unpack_from('<4sIII',data)
     assert magic == b'MAGP' and version == 1
     sections, offset = [], 16
+    if args.budget_frame == 'section':
+        length, budget = struct.unpack_from('<II', data, offset)
+        assert length == 4 and budget == args.cycles, 'strict budget frame mismatch'
+        sections.append({'name':'requested_cycles','start':offset+4,'bytes':4})
+        offset += 8
     for name in NAMES:
         size, = struct.unpack_from('<I',data,offset)
         start = offset+4
@@ -103,7 +109,9 @@ def main():
       'toolchain':subprocess.check_output(['rustc','--version'],text=True).strip(),
       'environment':{k:environment.get(k) for k in ['RAYON_NUM_THREADS','MAGNETAR_TIMING']},
       'proof_sha256':sha(proof),'proof_bytes':len(data),'vk_bytes':vk.stat().st_size,
-      'log2_t':log_t,'retired':retired,'sections':sections,'framing_bytes':56,
+      'log2_t':log_t,'retired':retired,'sections':sections,
+      'budget_frame':args.budget_frame,
+      'framing_bytes':16+4*len(sections),
       'binary_sha256':{n:sha(binaries/n) for n in ['magnetar-preprocess','magnetar-prove','magnetar-verify']},
       'manifest_security_bits':json.loads((root/'magnetar.json').read_text())['security_bits'],
       'commands':commands,'hardware':{'cpu':next(x.split(':',1)[1].strip() for x in Path('/proc/cpuinfo').read_text().splitlines() if x.startswith('model name')),
