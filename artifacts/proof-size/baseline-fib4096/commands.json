@@ -1,0 +1,49 @@
+{
+  "source": "948144a2d4f84455742c330318a9c770932569dc",
+  "requested_cycles": 4096,
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/vk.bin"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.18338246643543243
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/public.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 7.000584337860346
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/public.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.15175295621156693
+    }
+  ]
+}

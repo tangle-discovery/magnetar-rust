@@ -1,0 +1,274 @@
+{
+  "proof_bytes": 462812,
+  "proof_kib": 451.96484375,
+  "paper_bar_bytes": 613376,
+  "ratio_to_599kib": 0.7545322934056762,
+  "header_bytes": 16,
+  "section_frame_bytes": 40,
+  "accounted_bytes": 462812,
+  "log_t": 7,
+  "retired": 108,
+  "sections": {
+    "vs": {
+      "offset": 20,
+      "bytes": 8356,
+      "frame_bytes": 4
+    },
+    "registers": {
+      "offset": 8380,
+      "bytes": 48876,
+      "frame_bytes": 4
+    },
+    "ram": {
+      "offset": 57260,
+      "bytes": 74836,
+      "frame_bytes": 4
+    },
+    "tape": {
+      "offset": 132100,
+      "bytes": 24856,
+      "frame_bytes": 4
+    },
+    "scan": {
+      "offset": 156960,
+      "bytes": 22500,
+      "frame_bytes": 4
+    },
+    "state": {
+      "offset": 179464,
+      "bytes": 2260,
+      "frame_bytes": 4
+    },
+    "shift": {
+      "offset": 181728,
+      "bytes": 5388,
+      "frame_bytes": 4
+    },
+    "store": {
+      "offset": 187120,
+      "bytes": 4312,
+      "frame_bytes": 4
+    },
+    "shout": {
+      "offset": 191436,
+      "bytes": 9796,
+      "frame_bytes": 4
+    },
+    "mosaic": {
+      "offset": 201236,
+      "bytes": 261576,
+      "frame_bytes": 4
+    }
+  },
+  "pcs_openings": {
+    "g": {
+      "bytes": 212972,
+      "log_bits": 20,
+      "parts": {
+        "commitment": 32,
+        "batch_point_value": 672,
+        "length_fields": 12,
+        "batch_rounds": 1920,
+        "ring_switch": 9376,
+        "ligerito": 200960
+      },
+      "ligerito": {
+        "log_elements": 13,
+        "dims": [
+          [
+            7,
+            6
+          ]
+        ],
+        "levels": [
+          {
+            "mu": 7,
+            "nu": 6,
+            "queries": 149,
+            "row_bytes": 152576,
+            "path_bytes": 47680
+          }
+        ],
+        "parts": {
+          "roots": 0,
+          "rows": 152576,
+          "paths": 47680,
+          "rounds": 672,
+          "terminal": 32
+        },
+        "bytes": 200960
+      }
+    },
+    "rom": {
+      "bytes": 29196,
+      "log_bits": 14,
+      "parts": {
+        "commitment": 0,
+        "batch_point_value": 480,
+        "length_fields": 12,
+        "batch_rounds": 1344,
+        "ring_switch": 8800,
+        "ligerito": 18560
+      },
+      "ligerito": {
+        "log_elements": 7,
+        "dims": [
+          [
+            1,
+            6
+          ]
+        ],
+        "levels": [
+          {
+            "mu": 1,
+            "nu": 6,
+            "queries": 16,
+            "row_bytes": 16384,
+            "path_bytes": 2048
+          }
+        ],
+        "parts": {
+          "roots": 0,
+          "rows": 16384,
+          "paths": 2048,
+          "rounds": 96,
+          "terminal": 32
+        },
+        "bytes": 18560
+      }
+    },
+    "ram0": {
+      "bytes": 19404,
+      "log_bits": 13,
+      "parts": {
+        "commitment": 0,
+        "batch_point_value": 448,
+        "length_fields": 12,
+        "batch_rounds": 1248,
+        "ring_switch": 8704,
+        "ligerito": 8992
+      },
+      "ligerito": {
+        "log_elements": 6,
+        "dims": [
+          [
+            0,
+            6
+          ]
+        ],
+        "levels": [
+          {
+            "mu": 0,
+            "nu": 6,
+            "queries": 8,
+            "row_bytes": 8192,
+            "path_bytes": 768
+          }
+        ],
+        "parts": {
+          "roots": 0,
+          "rows": 8192,
+          "paths": 768,
+          "rounds": 0,
+          "terminal": 32
+        },
+        "bytes": 8992
+      }
+    },
+    "rom_length_field": 4
+  },
+  "status": "structural accounting only; native verification recorded separately",
+  "source": "948144a2d4f84455742c330318a9c770932569dc",
+  "native_commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/vk.bin"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.18338246643543243
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/public.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 7.000584337860346
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/public.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.15175295621156693
+    }
+  ],
+  "receipts": [
+    {
+      "path": "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "bytes": 4232,
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+    },
+    {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "bytes": 1363776,
+      "sha256": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670"
+    },
+    {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "bytes": 3625272,
+      "sha256": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e"
+    },
+    {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "bytes": 1888888,
+      "sha256": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/seed.bin",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/vk.bin",
+      "bytes": 155,
+      "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/proof.bin",
+      "bytes": 462812,
+      "sha256": "84f5d62252531f7da475606caab8ebfbd296939d2a4687e93a42b671d2126223"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/public.json",
+      "bytes": 187,
+      "sha256": "caedbc5d2c11d9738fd1e3a3f5cc52e7ae6d37e7754df9b89bfce8e7b492cfc8"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/commands.json",
+      "bytes": 1581,
+      "sha256": "fe1f08d5c84e10702f7d394246c1c58f4f58083b8915e350884315a052b300cb"
+    }
+  ]
+}
