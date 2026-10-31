@@ -621,7 +621,11 @@ pub fn prove_c3_with_records(
 ) -> Result<C3Proof, String> {
     let budget = crate::budget::CycleBudget::new(requested_cycles)?;
     let requested_cycles = budget.requested();
-    let retired = records.iter().find(|r| r.halted).ok_or("no halted record")?.retired;
+    let retired = records
+        .iter()
+        .find(|r| r.halted)
+        .ok_or("no halted record")?
+        .retired;
     budget.check_retired(retired)?;
     // [wide-fuzz RAM-alias] The TwistRam memory argument addresses 2^27
     // words; a runtime access at ≥ 2^30 bytes (e.g. the stack at SP_INIT)
@@ -1242,8 +1246,12 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
             .ok_or_else(|| format!("missing {name} section"))
     };
     let budget_bytes = sect("requested cycles")?;
-    let requested_cycles = u32::from_le_bytes(budget_bytes.as_slice().try_into()
-        .map_err(|_| "requested cycles section must contain exactly four bytes")?);
+    let requested_cycles = u32::from_le_bytes(
+        budget_bytes
+            .as_slice()
+            .try_into()
+            .map_err(|_| "requested cycles section must contain exactly four bytes")?,
+    );
     crate::budget::CycleBudget::new(requested_cycles as u64)?.check_retired(retired)?;
     let vs = sect("VS")?;
     let regs = sect("TwistRegs")?;
@@ -1284,14 +1292,24 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
 
 /// Verify against the caller's exact requested instruction budget. The CLI
 /// and prover self-check both enter this same cryptographic implementation.
-pub fn verify_c3_for_cycles(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8],
-    requested_cycles: u64) -> Result<(), String> {
+pub fn verify_c3_for_cycles(
+    vk: &Vk,
+    input: &[u8; 32],
+    output: &[u8],
+    bytes: &[u8],
+    requested_cycles: u64,
+) -> Result<(), String> {
     let budget = crate::budget::CycleBudget::new(requested_cycles)?;
     verify_c3_inner(vk, input, output, bytes, Some(budget))
 }
 
-fn verify_c3_inner(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8],
-    budget: Option<crate::budget::CycleBudget>) -> Result<(), String> {
+fn verify_c3_inner(
+    vk: &Vk,
+    input: &[u8; 32],
+    output: &[u8],
+    bytes: &[u8],
+    budget: Option<crate::budget::CycleBudget>,
+) -> Result<(), String> {
     if vk.flags & 1 != 1 {
         return Err("vk is not a Construction 3 key".into());
     }
@@ -1325,7 +1343,16 @@ fn verify_c3_inner(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8],
         .try_into()
         .unwrap();
     let mut ts = Transcript::new(C3_TRANSCRIPT);
-    bind_c3_statement(&mut ts, vk, input, output, log_t, p.retired, p.requested_cycles, &cm_g)?;
+    bind_c3_statement(
+        &mut ts,
+        vk,
+        input,
+        output,
+        log_t,
+        p.retired,
+        p.requested_cycles,
+        &cm_g,
+    )?;
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     tmark("v_verify_vs");
@@ -1873,9 +1900,7 @@ mod tests {
         // A middle-row counter jump changes both its pre/post state by the
         // same bit. Avoid a low-byte borrow so the increment bits stay exact.
         let row = (1..records.len() - 1)
-            .find(|&i| {
-                !records[i].halted && records[i].row.retire && records[i].retired & 255 != 0
-            })
+            .find(|&i| !records[i].halted && records[i].row.retire && records[i].retired & 255 != 0)
             .unwrap();
         let mut forged = records.clone();
         forged[row].retired ^= 1 << 8;
@@ -1928,11 +1953,18 @@ mod tests {
         assert_ne!(bi[row + 1], bo[row]);
         drop(good_sys);
         drop(bad_sys);
-        let error =
-            match prove_c3_with_records(&prog, &exp, forged, out, &input, exp.entry_micro_pc, 1 << 13) {
-                Err(error) => error,
-                Ok(_) => panic!("XOR-preserving broken C3 record chain produced a proof"),
-            };
+        let error = match prove_c3_with_records(
+            &prog,
+            &exp,
+            forged,
+            out,
+            &input,
+            exp.entry_micro_pc,
+            1 << 13,
+        ) {
+            Err(error) => error,
+            Ok(_) => panic!("XOR-preserving broken C3 record chain produced a proof"),
+        };
         assert!(
             error.contains("state continuity"),
             "rejection must come from continuity: {error}"
