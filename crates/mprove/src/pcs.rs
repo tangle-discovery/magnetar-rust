@@ -1,5 +1,5 @@
-//! STEP D: the MosaicPCS argument binding the Virtual-Spartan segment
-//! claims to ONE commitment cm_G of the packed witness.
+//! STEP D: the MosaicPCS argument binding direct witness/auxiliary claims
+//! to ONE commitment cm_G. Virtual segments are checked by their consumers.
 //!
 //! Geometry: the committed G is the mosaic of the witness segments over the
 //! full (instances x columns) bit cube. Component i = marith segment i's
@@ -35,10 +35,11 @@ use mpcs::ringswitch::{
 use mpoly::PolyId;
 
 /// Commitment selection is explicit at every geometry/codec boundary.
-/// VirtualBytecode is a partial repair: Pc and Fetch have consuming reductions;
-/// the other inherited virtual-segment gaps remain open.
+/// Full and intermediate selections retain reproducible diagnostic controls.
+/// Production VirtualAll excludes every designated virtual segment; its
+/// consumers must authenticate all output claims and satisfy their premises.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum WitnessCommitments { Full, VirtualBytecode, VirtualBytecodeAndShift, VirtualBytecodeShiftState }
+pub enum WitnessCommitments { Full, VirtualBytecode, VirtualBytecodeAndShift, VirtualBytecodeShiftState, VirtualAll }
 
 impl WitnessCommitments {
     fn includes(self, code: u32) -> bool {
@@ -48,6 +49,9 @@ impl WitnessCommitments {
             Self::VirtualBytecodeAndShift => !crate::virtual_bytecode::owns(code) && !crate::virtual_shift::owns(code),
             Self::VirtualBytecodeShiftState => !crate::virtual_bytecode::owns(code)
                 && !crate::virtual_shift::owns(code) && !crate::virtual_state::owns(code),
+            Self::VirtualAll => !crate::virtual_bytecode::owns(code) && !crate::virtual_shift::owns(code)
+                && !crate::virtual_state::owns(code) && !crate::virtual_memory::owns(code)
+                && !crate::virtual_ram_address::owns(code),
         }
     }
 }
@@ -1049,6 +1053,32 @@ fn _unpack_marker(p: &[K]) -> Vec<u8> {
 mod tests {
     use super::*;
     use crate::protocol3::{build_vs, prove_vs, verify_vs};
+
+    #[test]
+    fn virtual_all_commitment_excludes_every_designated_virtual_segment() {
+        use marith::layout::SegId::*;
+        let virtual_ids=[Pc,Fetch,Rs1v,Rs2v,Rdv,RamR,RamWa,RamWv,ShiftOut,StateIn,StateOut];
+        let(a,n)=(6,2);let layout=marith::layout::Layout::new(a,30,n);
+        let mut rows=vec![vec![0u8;layout.total_cols() as usize];1<<n];
+        let bits=|rows:&Vec<Vec<u8>>|mspartan::WitnessBits::from_bits(rows,layout.total_cols() as usize);
+        let(ml,codes,_)=mosaic_layout_for_policy(a,n,&[],WitnessCommitments::VirtualAll).unwrap();
+        let(full,_,_)=mosaic_layout_for(a,n,&[]).unwrap();
+        assert!(virtual_ids.iter().all(|id|!codes.contains(&id.code())));
+        let(before,_)=build_g_direct_policy(&bits(&rows),a,n,vec![],&ml,WitnessCommitments::VirtualAll).unwrap();
+        let(control_before,_)=build_g_direct(&bits(&rows),a,n,vec![],&full).unwrap();
+        for id in virtual_ids{
+            let base=layout.col_base(id) as usize;
+            for row in &mut rows{for c in 0..layout.alloc_width(id) as usize{row[base+c]=1;}}
+            assert!(mosaic_layout_for_policy(a,n,&[(id.code(),8)],WitnessCommitments::VirtualAll).is_err());
+        }
+        let(after,_)=build_g_direct_policy(&bits(&rows),a,n,vec![],&ml,WitnessCommitments::VirtualAll).unwrap();
+        let(control_after,_)=build_g_direct(&bits(&rows),a,n,vec![],&full).unwrap();
+        assert_eq!(before,after,"virtual bits must be absent from G");
+        assert_ne!(control_before,control_after,"the former Full policy is a degraded control for this regime");
+        rows[0][layout.col_base(IncState) as usize]^=1;
+        let(changed,_)=build_g_direct_policy(&bits(&rows),a,n,vec![],&ml,WitnessCommitments::VirtualAll).unwrap();assert_ne!(after,changed);
+        println!("VIRTUAL_ALL all11 virtual segment bitmaps are absent from G; Full-policy control detects them; direct increment changes remain committed");
+    }
 
     fn load_fib() -> mvm::elf::Program {
         let bytes = std::fs::read(
