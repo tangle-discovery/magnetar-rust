@@ -1,0 +1,23 @@
+{
+  "branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-5fea80abe3ef",
+  "evidence_commit": "70b04f1d4a07a986cd6050888a65c434b45f9d00",
+  "ancestors": {
+    "9a945f6": 0,
+    "b07ba242a873998b2c9e3c2599c28bcc703fa532": 0,
+    "29c53719b99cf22625d5af4fda90553597563531": 0,
+    "c87d78e": 0,
+    "c02cc07": 0
+  },
+  "production_diff": [
+    "crates/mprove/src/bin/magnetar-prove.rs",
+    "crates/mprove/src/bin/magnetar-verify.rs"
+  ],
+  "configured_push": "refs/heads/runs/magnetar-rust-sandbox-20261031f/sandbox-5fea80abe3ef:refs/disco/magnetar-rust-sandbox-20261031f/sandbox-5fea80abe3ef",
+  "cli_sha256": {
+    "crates/mprove/src/bin/magnetar-preprocess.rs": "0478d1f4ffe0bb394ed5a17bfad93707dd0419a733789dc02bf981e665a7e4a4",
+    "crates/mprove/src/bin/magnetar-prove.rs": "dd07ec398f1e3a1af05b71bed9eca05a62d6bbcc5c2c6a3085bfe2c8f762784a",
+    "crates/mprove/src/bin/magnetar-stage-bench.rs": "9dbbbeb9dbf72432b4f3686fa663a0cfd9f233dbd2f30623e330717e2bc7a3f4",
+    "crates/mprove/src/bin/magnetar-verify.rs": "e4fa6afce688103bcf3871a7e0a1f6066533deb2c1ad44fc62fc5860f08e9404"
+  },
+  "source_snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453"
+}

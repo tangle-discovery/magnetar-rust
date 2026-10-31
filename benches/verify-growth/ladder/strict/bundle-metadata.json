@@ -1,0 +1,1175 @@
+{
+  "archive_sha256": "43b652857a11cd236215d697c09ab73b605f50bdb4b6667dba39c125b8fb42a3",
+  "archive_bytes": 10498652,
+  "encoding": "concatenated base64 chunks of xz tar; all native inputs/logs/mutants and binaries retained",
+  "chunks": [
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-000.b64.md",
+      "sha256_base64": "1731e72096eeb50241beb6690faf10255fa22904a6a4153aabe4eb3354fd2034"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-001.b64.md",
+      "sha256_base64": "e6083575f8aedf8353164a419a50499a52adca1ccd2a55bf3f2c8038675a98fe"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-002.b64.md",
+      "sha256_base64": "aab859f28762328249bd41d9cc8d25693d34ea75f1013a67bf78b4a459adf23b"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-003.b64.md",
+      "sha256_base64": "6b5efeff70e59ff9e96a08bc94bca75dfe5d1838909750e9fc3823fc2f9fcd5e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-004.b64.md",
+      "sha256_base64": "9a4d23ff1a2405ee2a05273f0e4b63b6b0d0bd9887514923fee787a0a5ae7798"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-005.b64.md",
+      "sha256_base64": "b5fe1b0a11c9376f18535fe5e5dd392ca84a2c4988c1fc2c200b5909ecbd23f1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-006.b64.md",
+      "sha256_base64": "c544a1141b039156930f6d9789a8426f2807258e88cf8ac31de6507269185b38"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-007.b64.md",
+      "sha256_base64": "35a5724df856171c9c5cd0d8e3a7d2cabfd2797509c75fb1c0a4ed291e289018"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-008.b64.md",
+      "sha256_base64": "076f0ac40da671dc3fe729fe709a79bf34995169614b355eb285285031380bb9"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-009.b64.md",
+      "sha256_base64": "20f908d00203258b8452b89a550da214e78fdba66ff0c30979aea17f69026958"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-010.b64.md",
+      "sha256_base64": "65ee157b3fdf43f91293584752a1350b9c51d79c60cf564fe58d0afb4f597fe5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-011.b64.md",
+      "sha256_base64": "bdf49b888432eecceb8b66cd26c430747f7d4414ecc3719a159a320f6c9552ae"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-012.b64.md",
+      "sha256_base64": "976024cbd4f88f14e621f3e8a31f6717db69a07bf047407f09144972840f960e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-013.b64.md",
+      "sha256_base64": "1423c07295667a49b087b7006f9993ed96ccb8b5332541ddb2596d0cfdcbd6e6"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-014.b64.md",
+      "sha256_base64": "e25db84d90694dc41709efbbd843d0855973e6029066947631ff46ed69843100"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-015.b64.md",
+      "sha256_base64": "7e98f131743a529647b9e40a17c97f772388340c49d8e068596e0700c9b9f962"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-016.b64.md",
+      "sha256_base64": "ca70988762cf84219c786dc4b75cf166942e1b823c0c0dd92d3457e651b4fea3"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-017.b64.md",
+      "sha256_base64": "2b7b47f19bec56f73c3912bbadb357857126b9f4d8a0440555ddfc0dcc2164a7"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-018.b64.md",
+      "sha256_base64": "f6b2d291085f9609c358149a379e53c900a79b3e70a225fba59f9746418e4165"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-019.b64.md",
+      "sha256_base64": "7c9ac0e2cc5e499fb74bd5c952d101d94c9daee0824fdb993c9e550342a376d3"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-020.b64.md",
+      "sha256_base64": "2fd6b1a56102b73e5578798a8130399e87b85b5658794117a5d66d51a904df17"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-021.b64.md",
+      "sha256_base64": "cb47c4651dbfb7838d6e4d51aba35623ce44ccc98458689ac2dd0aa4b222c72a"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-022.b64.md",
+      "sha256_base64": "90b238fc71fa8e3685a85cd9aef2f71144e7b904aee3ff26e27aa57dfc4b0b49"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-023.b64.md",
+      "sha256_base64": "7ddc15e33df2b4a3c175e0e1981d8deff4f367530d52e925fb83162d48cba6f4"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-024.b64.md",
+      "sha256_base64": "86efb5ab5e7d44a34960f5cc530c21e31d52c9561b245ae6ec7f382a88c27828"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-025.b64.md",
+      "sha256_base64": "25a8c00b8ae923328ee2dd13d3494054ed3572dcb5766fbdbc9973bd586cf767"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-026.b64.md",
+      "sha256_base64": "cf498a81daaf752ee8e8a09e3d358e2c0bd866c7d50959b6abd8ffd54211f2f7"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-027.b64.md",
+      "sha256_base64": "d80879c1a2a0d352d38b4d09c59b830b2c1deb50dd8428b653fe8f7048f57c43"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-028.b64.md",
+      "sha256_base64": "02f6433318597ab8473f0f211f135b63ec5fa562d5431f621baced5b2fa1e46d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-029.b64.md",
+      "sha256_base64": "4306e9210057f6b515f8b1d05c0559ccc2d86e6a6909181bbc3b63cce5100ec5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-030.b64.md",
+      "sha256_base64": "9d7d5ba1608752a74892bb7a000dfb349eb8f274e47d64befb9907430ad3c646"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-031.b64.md",
+      "sha256_base64": "8f35606e2cacf603d1b7598f05a4e38188df9521c4e00299336b639b6ffe756d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-032.b64.md",
+      "sha256_base64": "fbe70a5e9658a6683a3c032707788ff9b7875c4f40e2a3819d532887389cc250"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-033.b64.md",
+      "sha256_base64": "3e16d0cca113f2b8b976af1ed0ba43d991d389e407820ec02e92df764023dd50"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-034.b64.md",
+      "sha256_base64": "a3520ac2e017754cf7070ff6f2a8970d510e7a0eaba4f46869b4078d24a0f21a"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-035.b64.md",
+      "sha256_base64": "d3749114b73bea763b9c748cf33260248f71391176df81483bf6606f616842d1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-036.b64.md",
+      "sha256_base64": "fac6ac330ed45c838095b6f6dac2cfe8bbea1d53becd1372750916590b606ee4"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-037.b64.md",
+      "sha256_base64": "eefdc10e49ae29d3b55bd7c5bd6da55180c1ed0dc40322381fae3817fe3ef3ef"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-038.b64.md",
+      "sha256_base64": "1c191da242f40ff5b9905426e5756f5224d14f6ce641cb71d03835b3644b7d25"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-039.b64.md",
+      "sha256_base64": "c143239f96d3c1ad1d1c3c5f6bc96ea0a88558ea1fe46a3191f7de59e8930451"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-040.b64.md",
+      "sha256_base64": "0d84d5fda85cabed71f34f6fb16c881c0adac84ca3865a7c4c07d0fd60233662"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-041.b64.md",
+      "sha256_base64": "57e6ff92b3d2594ac7b0ff845da3ea15d40adf62de8b04b0152fb85facbe7674"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-042.b64.md",
+      "sha256_base64": "363ba6047128f88130fe698456575cd2364626189a9e206712bc5b16aa9a7ff2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-043.b64.md",
+      "sha256_base64": "8c0b85289bffa01c88646e0d999a9b0977e94eb9234a717e1c4bc8073688fbf6"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-044.b64.md",
+      "sha256_base64": "b04556d6573e25dd04f649e1b0faaf0256289f1c44cc7161c5aadcee1ee94e51"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-045.b64.md",
+      "sha256_base64": "e981d038075e42ecfe85fb578515dd7d2613d58c905276ebed18de538a96aca2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-046.b64.md",
+      "sha256_base64": "38bff13d55066c17055653bc16ee0ad17734d6f3b3fcf182d0a499f974e1837d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-047.b64.md",
+      "sha256_base64": "105e2846bda9195a45428cdbc4f78f56ae18b831b4f27e8c40b0ca919c31e662"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-048.b64.md",
+      "sha256_base64": "4a0d6dbffe709a798400327b6fe439569351f932b13a9936a67f1318f0f53617"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-049.b64.md",
+      "sha256_base64": "00adb47a7e6ddc443838a99b614e235db9cc0d72cbf7709359192673e9bd6c1d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-050.b64.md",
+      "sha256_base64": "367583a72be07ef02d2eb092e40b78de0ec11168092a8e1ba90de12e9eb74b34"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-051.b64.md",
+      "sha256_base64": "e8c63cf32aa1551473437c806638535f0b467884cfb4fb4ae12de8913af25002"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-052.b64.md",
+      "sha256_base64": "40adba29787018a0cecc92191b2e82dea889db72962a4129397fbb5a98fbd4fb"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-053.b64.md",
+      "sha256_base64": "d6d56c8f749aa6dd84a4df9a0d77081f609fa6bff78e4fe0afefc2eaab8ce019"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-054.b64.md",
+      "sha256_base64": "99b0d56c786276267e211b673ee36b8bcd92bd63a69f05d82e295ccc5e9d1542"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-055.b64.md",
+      "sha256_base64": "5ec717309350ee43c09125f52c73f469604a4de53ed85d9b52862c4430c54da1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-056.b64.md",
+      "sha256_base64": "8456601df3f5ba74d33652a1e5418342b72b0879f3200fb8e2451cd22e0c989e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-057.b64.md",
+      "sha256_base64": "3403bd5b52b9af125a89e3d9679e76f3a45df99860a577cf29622cf516aad303"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-058.b64.md",
+      "sha256_base64": "fb4fd054fc46108ca814eef9fd0546c8afabe034381bd1e6c54c2fda64c60a7d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-059.b64.md",
+      "sha256_base64": "93fc230333218e120cbf84019dc890364bc0a5d875338bde2ea5a11527f58a77"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-060.b64.md",
+      "sha256_base64": "f630be6244b22374d28e89c8442431c6fdc26fb79b2ccc824567a145ecff68cd"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-061.b64.md",
+      "sha256_base64": "a3aa949bda8c711868e9578588e5cbec955c7fe1eac0d4b03ae5f9ca8fe41178"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-062.b64.md",
+      "sha256_base64": "5343b2a9efa9390aef9cd4dcb36b6545d2b925982274e2de29d9aac694d45abb"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-063.b64.md",
+      "sha256_base64": "fc0121d3c5b78d2e2796b441e3173b565eae78bb8172786552212f359e85e572"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-064.b64.md",
+      "sha256_base64": "cc965e4160b63f0047b663b6ea392e18598b545d6bc4f19639b7bc56236b31b5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-065.b64.md",
+      "sha256_base64": "2aed734abdb3e154bfe99a40db38d2174cbcd4bf9fa559a59601fff3720fbcf6"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-066.b64.md",
+      "sha256_base64": "484888100899db87f64e9d6f3abb786fed0c979122a26439758cadff272a818a"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-067.b64.md",
+      "sha256_base64": "d5234f95bc641e5bde64c36186d0eae4cf2e37df269ab1bec56091b9697dd1fb"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-068.b64.md",
+      "sha256_base64": "067f82dafe31a6f2b547ca3abffe4193023e87774d3d101452ae3f636fdc93a3"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-069.b64.md",
+      "sha256_base64": "0f943a16fc9d2771e1797a938b03aa8092d634da790f2125c878dcf81110bbcd"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-070.b64.md",
+      "sha256_base64": "5e3c00262342cbdd4ca7f9cfd072d7ce1f3cf8d70d6217c13509234111bc6d48"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-071.b64.md",
+      "sha256_base64": "7a94dfab17f399d6877ac643291cbeaf147c67c3bd108f4567d35f645f52ad7d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-072.b64.md",
+      "sha256_base64": "f3f84d3f2e5695c1e8e18951d1091f383f487c6b3371735b40cd08763c701403"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-073.b64.md",
+      "sha256_base64": "a6bf78f31b2ed2ef2a7605f96a7dcfb80c9a3e9168c87d4852dc04fe8e023b54"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-074.b64.md",
+      "sha256_base64": "c3f1f74ac0a8dadc35def3e73eeb428db7cb4d1972124f1ff23237912c7ab4a0"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-075.b64.md",
+      "sha256_base64": "113c009fa628bf1bd54562bd275f75e52240708db2522da435979194c6771346"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-076.b64.md",
+      "sha256_base64": "3abb40bca95547735d7f89c7812ade81cd7f8b961a760c9587b4c6ae20384904"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-077.b64.md",
+      "sha256_base64": "e56ed184766f235eee6f8eaf0d4133d6519043a7dfdac209954b506e7e325d22"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-078.b64.md",
+      "sha256_base64": "72f0c6ac74bd4996dedb22d06532394679d2aa00514de57307ada4560a90acce"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-079.b64.md",
+      "sha256_base64": "63e1b4e78aa56f830ad19ebbf2ffa1b26491f6cf7909b1eefc57e91b7de372f9"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-080.b64.md",
+      "sha256_base64": "c225105657326cb067ee2e11992aa464220f1aa640622d600042eef2cb9c5947"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-081.b64.md",
+      "sha256_base64": "3d55ce8b3b9038f39774b8e9d503e08931d6e4b06a2ec29a42bf2e57e22c05ad"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-082.b64.md",
+      "sha256_base64": "83086e6e698762cf9659dc09789ae0a5a0562b3ade5f61b09609d719bc127c5f"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-083.b64.md",
+      "sha256_base64": "17db914f09d58564eb9f21914ab5452a4355e8ab07adc7e2d8bf71f994bf52e6"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-084.b64.md",
+      "sha256_base64": "3979d4f2ddb33d34093ac93e73b08a337f6f3d81a38c25bfcce958158cabb349"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-085.b64.md",
+      "sha256_base64": "83f07ac1705dffe050880265cd715d875f97e1fda1e5d412c847557269707091"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-086.b64.md",
+      "sha256_base64": "e86afcc6611847b3a3d5ce1277709cfcb97175c6708240a7480f52a5a3b53068"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-087.b64.md",
+      "sha256_base64": "25651fa0ea5fea84c894a1b1492e520a8c7c6ce3338dcf0b14204355fbb37a60"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-088.b64.md",
+      "sha256_base64": "8f2d2e0c9030b59ee35f1b30ca48f3d81b29d2e0d4ff828d5e0aa87082c33ab5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-089.b64.md",
+      "sha256_base64": "731b5aba0d97f1db2592e4d3e7a7cd2684f7601403d9c43fe4621170862ad2b4"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-090.b64.md",
+      "sha256_base64": "de7bd04c0a187b7138ba5d9c8dc60dbcfb2feea4092a48b1ec008fab4414a3ba"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-091.b64.md",
+      "sha256_base64": "d7cc5c3651524d3940694b7716262b633db7b2ef85eac68b2331a04d5ba2c013"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-092.b64.md",
+      "sha256_base64": "3547e5b99ff925f17086434090f3ef4c5f2c5eed3dfd81e5f1453c5128e0aac2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-093.b64.md",
+      "sha256_base64": "7b8ffefc706b196754c5f407ab18bf50d90f98e672658c946933a71ada8eb875"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-094.b64.md",
+      "sha256_base64": "4af2ff54075a36f30ef036f9a3046302d7434f01f4895be52b3619dce5d98286"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-095.b64.md",
+      "sha256_base64": "fcfd312eafa425dfb96fe66e899cc10d8273a0a9bace4acab2161bde0721895c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-096.b64.md",
+      "sha256_base64": "4f0ce9423fd22742e3014e3ab953bd19c71b614cdd400153efb848bfafaeadda"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-097.b64.md",
+      "sha256_base64": "9c8e85748b9ebb710b787c9385ab135b700dce93467e845b64b1b7ba63d9cc53"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-098.b64.md",
+      "sha256_base64": "4a7a0e3f3443208353d95995503cdb902ec774f4327f9425757f6b1f8e0403e6"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-099.b64.md",
+      "sha256_base64": "c8ca77247c5760153355d0e2ac3aef74cf6e02c13710a6d26196d1f709dced13"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-100.b64.md",
+      "sha256_base64": "950256310a30b2b0b091b00ce9bfea95892ba637801363f4542eb1145d9615a1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-101.b64.md",
+      "sha256_base64": "7c6e2aa6a8d285df1e355dde53c5084b5053d6a226b0e5f306ac740888647aed"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-102.b64.md",
+      "sha256_base64": "302cdd5af8e513853e34b8249006193b088cd6159e4312e07eec7b0a5986caf5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-103.b64.md",
+      "sha256_base64": "5ee3f8a6836f604cc584122760137c42d3c54287e83518aad502a33b76f495e1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-104.b64.md",
+      "sha256_base64": "7e9677b01c5a2b2e4af565bb5799ceada70704ce0b20a35d716b7a061b8905b5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-105.b64.md",
+      "sha256_base64": "ff461da635fbd17563c9f6c622f9674fdf19a1597a94c513d79f8dbca890bbd3"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-106.b64.md",
+      "sha256_base64": "6081d3d62a83180f66356bc3b236f79c9fa1853305fbe53a96bbb56dfae5a1be"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-107.b64.md",
+      "sha256_base64": "cf4c484e9dc3f1833d613b6333c5c5d1ea57fca3fa39b48506d17c3442554153"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-108.b64.md",
+      "sha256_base64": "ead908909951cc5a5a1aa90962fcf729c5b25ad9009472a4db42e56e034d3140"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-109.b64.md",
+      "sha256_base64": "0d822a323805683e76737e7f932b86d28bacb3f9891bb94bbde38f35e52f34bf"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-110.b64.md",
+      "sha256_base64": "0c16530825ace83241bc03c868a4f747139af34a2272c0769d5918b787756921"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-111.b64.md",
+      "sha256_base64": "7f487473a59115d6b9dbecce5256fba008f2a6db31b972251289b6014a195eab"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-112.b64.md",
+      "sha256_base64": "a1384a6866be1c2787ba82a4ae852434418db5aeaba209b9a06a45bd4bca4cf5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-113.b64.md",
+      "sha256_base64": "62cced1eb37bc2f5ab95f236a4bde616f50ce3840b8708fafc819a70cc430ccf"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-114.b64.md",
+      "sha256_base64": "bdf888f6eb7d78524c0fa9a3fbd37d24a35b5214b12693e00d642429f7a57180"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-115.b64.md",
+      "sha256_base64": "a1b2aed1445717b02c063c7556cae968d996baca48f8f00829c7f38f998f398e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-116.b64.md",
+      "sha256_base64": "985633c1907594fef1e56155b253eb5ccf33e5a4d0f9a35a2513dc235b19b76f"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-117.b64.md",
+      "sha256_base64": "8f502a1cb391b72ab71c8d61ce70b5136e1c8487b1e6f9b354d0ba27217d6cd5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-118.b64.md",
+      "sha256_base64": "42e314a1f4b46b8bd131283527c4aeb75aa12e0541ed4f9202ece3f5851ef67c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-119.b64.md",
+      "sha256_base64": "a72b25e1ae5a8d337e96ede5dccb1eee77dda87c83b1a1fe54c8067ec893b308"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-120.b64.md",
+      "sha256_base64": "ef2929efb35160a7edf20acf2da0dd981deec88741de5576b896a17dff8c5126"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-121.b64.md",
+      "sha256_base64": "3a88c835d56a9b4ab72611e2e0fd9564f1e9e48628d831d50289a5c8fc089553"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-122.b64.md",
+      "sha256_base64": "79fccd1664288c4a029a8746d883ad8d66c54e25ca46c23f969a0188415dfbbd"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-123.b64.md",
+      "sha256_base64": "82e4cb130cb82dc8c657b53dc4377488acbf6048ad4f4b4458d5abfc7e0ea696"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-124.b64.md",
+      "sha256_base64": "361c649e12ecfec3612d73bd4855a606d2c81b6faf8bd791ef6d33719ab634ab"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-125.b64.md",
+      "sha256_base64": "bc8e8ee90401caeb638d8aba5a5ca586f4d1f0014c3f55fda917841807410ed7"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-126.b64.md",
+      "sha256_base64": "2057dbd859268f7fe8f98962db6cc58b6e879a2c2edc05861ebaea1c2f18d626"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-127.b64.md",
+      "sha256_base64": "54ea6133de21c3f2f264d5c7d1e868da8b8863d888d13cd447f0897b57670567"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-128.b64.md",
+      "sha256_base64": "8d44f47dd7e6855aa9f40f72069e504f5e26a8f48cb2bc7b38bc5cacebbcb469"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-129.b64.md",
+      "sha256_base64": "a6bb038f54587d975bc25f739bc0dcca0a5e66b957c9ffd3ec5835c7da91c0f4"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-130.b64.md",
+      "sha256_base64": "cd1893a637262a660dd27d0e7e07986b81a8c90bbabb6466689705a417a431ac"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-131.b64.md",
+      "sha256_base64": "7b7512b762bda50351649ab704338f20336d7ed12915765bc27a4d813c8cd241"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-132.b64.md",
+      "sha256_base64": "604cd5b0ed7dfe15574a17f6a396730fd5167b4fd6c9fdedacd163e29a34b98c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-133.b64.md",
+      "sha256_base64": "2856967cb01ac8924b4f7b835b0ed299dc3f1591c2d46379dbc4bd14f69ced33"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-134.b64.md",
+      "sha256_base64": "962345c48c0d2419a9cad3e19bf7358491755fd67c2fd44a5ecd6d5dc0fc7a43"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-135.b64.md",
+      "sha256_base64": "080337aac662796d76e3b5783f5ce8f04e13b391f686b95eb5e567b26e4cf468"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-136.b64.md",
+      "sha256_base64": "82af8e8bb63a825507072dc6298ad7ec1b089f6f1d93234fa7f2a3475beed7bc"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-137.b64.md",
+      "sha256_base64": "68d522153873d0d998cf87a6122416b13d078866f6d5a78880e91f1fa6c81948"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-138.b64.md",
+      "sha256_base64": "1b2fcbd16a61798948bbb903ceef1751556332dbd4af99e878a67d060eb9bcc9"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-139.b64.md",
+      "sha256_base64": "d1daad062252b7d093083a3c8c7501e164db2b23421ccf3b02080b5159aa3fdb"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-140.b64.md",
+      "sha256_base64": "633650ee9450fe851d38731d32a2c948100a5bdbba1ac1b321ea933d9fb6febf"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-141.b64.md",
+      "sha256_base64": "4350c5b0c72752dc658bae70c22c101949f890de26000f43f5357b774dd7b22c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-142.b64.md",
+      "sha256_base64": "987ec467c409671fb5a7fd4ee9db4442ce2c1f03efe359c01534f5d1dbe619d1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-143.b64.md",
+      "sha256_base64": "15c7be3b09ef9d9f9d2294f7f884bd4058e555bee7074f57aee8557806b0ff2e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-144.b64.md",
+      "sha256_base64": "42324a84ead5b290eaa2bf2a1444df80130990156f67996ab02e338ae84629ae"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-145.b64.md",
+      "sha256_base64": "89bca75421052145a1ad2692832e303cd7acb7051648fd5463b4e8dfe02e2b18"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-146.b64.md",
+      "sha256_base64": "f6742ff021709ac110f33f4aa094859fa46cc968a842c8425951422a6486e6c9"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-147.b64.md",
+      "sha256_base64": "4595d92b4b74da3b1964d2aa18d2e01327898103d06d6dba28894bcd8ea25b5d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-148.b64.md",
+      "sha256_base64": "836850b4c2ac547207dc467f21d87b0275e9239ecac1559d0eb182fbfb9a561c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-149.b64.md",
+      "sha256_base64": "dc6df7fb3c5ca0d3512e3bcda0f54fb0136e8c84a585f4a67192686c25b7f2f7"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-150.b64.md",
+      "sha256_base64": "082b5fcb3617a3e97e6b7cc75dde9a9ba0906a9cbffaac1fed8c3085dd2e9df2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-151.b64.md",
+      "sha256_base64": "77b6787625ec1df2a933f8dea021627368adae92f77dc47c9a21c6d400336c00"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-152.b64.md",
+      "sha256_base64": "135b020d84e909d9dffb8c8ea85db8d554470a6789bbb365730568f9dd4b4866"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-153.b64.md",
+      "sha256_base64": "23ef864c8d3ef003ead8e0f8b0e6a9a194e6a8785e6dc7a8738f50719264f816"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-154.b64.md",
+      "sha256_base64": "49f4c9854f72717eb12907f1399d0e0769bca50000d0992c031c570c8fc4e44b"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-155.b64.md",
+      "sha256_base64": "6a2aff9835c909b040b57a5e0a08b93a6c96174a360ab2fbfc27948e12da7e3d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-156.b64.md",
+      "sha256_base64": "b330a4b0dbd4f16963484e2f92e07bd93963e051aec9e01de09d58580ef483f4"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-157.b64.md",
+      "sha256_base64": "50ea3a087a2bfe98becf472b09e909fd1f1752a00b7fbafdd236368624e4af55"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-158.b64.md",
+      "sha256_base64": "25ebfb1e59dcccff6a7c5373816bce9529590af70bfe1b24bdf9df8e81b9c02c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-159.b64.md",
+      "sha256_base64": "9edf3fe13a8d2fa10ec84b8b9bd7c839def724746d0cc91697e79d03f273d94d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-160.b64.md",
+      "sha256_base64": "ebcace7cd2c7e3b1034a66a7e057f373a79c070ac8f29b54787ef7ada95ef4d9"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-161.b64.md",
+      "sha256_base64": "b81c855bed23bdd9fbd8aac618d71951d4fc1a453382af9de22f68fb4bc20409"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-162.b64.md",
+      "sha256_base64": "eebeecc14c2a5dbba14418551dd200f4c6fb37de68d9fc5a8e5b72553ca85440"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-163.b64.md",
+      "sha256_base64": "aee3496c98c420b0316acd488b8eb52a72b4c528c328c65d3848c8ac01eba61c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-164.b64.md",
+      "sha256_base64": "9a01c2f5866cd2f885890f7795650797eeeb1213739f5a9921123d1408fd29ca"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-165.b64.md",
+      "sha256_base64": "f3b9a4cffa39ffb2c503a2263af1c30a9e08026c18aa860bc3bcc27a1911e826"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-166.b64.md",
+      "sha256_base64": "fa534d95f1c92fcae984f152f4b9ee8179c7d93f77c02d8282ff4668a09281f3"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-167.b64.md",
+      "sha256_base64": "51b5740b5dbcaa43bcf3a3ba9f5f139b769ff39d6c03f38b532ba7cf0c85eb3e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-168.b64.md",
+      "sha256_base64": "3dad2808838660dc1cf9b919e150be1afc719adc0de652b40042c60e9cd8e3d1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-169.b64.md",
+      "sha256_base64": "6ff93b7cfe243ec25165cc1d547da3bffabbc861cd5727a9a99b70c5c25b446e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-170.b64.md",
+      "sha256_base64": "d3d84838567343546cd7245021aa99b60f3d78cf574e03a99d61815be35fb591"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-171.b64.md",
+      "sha256_base64": "efb71ce06e0b787ba00809ea6c980db7998e9f7406897e81cdf45e178b2fc0e7"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-172.b64.md",
+      "sha256_base64": "6427ae3b72d88aacbdc8fc597a84c73e92a715dc1b5ea45b5eb99111feb5bcb4"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-173.b64.md",
+      "sha256_base64": "dbed90f6e971016cb85570d84449162b8f9e0248adf7af489ded8f589a9c5a81"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-174.b64.md",
+      "sha256_base64": "cd5d544870924c16103284c7b5a507f80d763aa10ba10c2abc480d1a09742d92"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-175.b64.md",
+      "sha256_base64": "f0c777edf59aaac1a66f66c2c0f9ff6dbf51f431e83b5074528665282c100feb"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-176.b64.md",
+      "sha256_base64": "42f13ba719b02b0186033a027fc6538c990d26f5f05abe3806b988cbd5c50386"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-177.b64.md",
+      "sha256_base64": "b82a59dfc645da170ffe95bd43c101681f8dcc2265d869dec7219161eab501a2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-178.b64.md",
+      "sha256_base64": "7574c837d3c18f4d7f39a47d2ce1da8aeede5f4d6b49e48253fc76917652cbf6"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-179.b64.md",
+      "sha256_base64": "c4d882d6a53c0a34e789d35bf298eeda28673313f16b68cdbd8734f71424a098"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-180.b64.md",
+      "sha256_base64": "a137ea61e31917b771cc13d4d0a78a04e2d6eb9f73bf2f1dbb3a86d1d4cee069"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-181.b64.md",
+      "sha256_base64": "f6d8ce25e44d25ad868b544e8858f14244efbb20c459b7f00490465c9433a035"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-182.b64.md",
+      "sha256_base64": "43de6a28df018244c358cc6e6d915151a676d7b45372c74f60e5f5eb4afdee62"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-183.b64.md",
+      "sha256_base64": "9738d33bd718857f2395b4f0a1e1c7f2ada48d02e2fd2f8b1b42f94f9171be29"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-184.b64.md",
+      "sha256_base64": "073a86cde2e55b04643953d0c46a0ddd870075476f841224569d66125bf3960a"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-185.b64.md",
+      "sha256_base64": "4c8dba801ebeca2558db447116c601cf683a45091d9cdec442c363dc7cd44002"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-186.b64.md",
+      "sha256_base64": "67d3a1a43296d8937b66dc8ee240cc412aa6dac22f83940bd3d77cb1379e0bea"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-187.b64.md",
+      "sha256_base64": "52f0ff96b76d8db307d326259f4fcdc8c3b73da8abe684192c901fc399ad73d0"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-188.b64.md",
+      "sha256_base64": "62decaa373f6fecc6003e3f62296622eee234b0ff869aa819e34f6e36926b5cb"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-189.b64.md",
+      "sha256_base64": "6773839c2431c05e25273ee811410c063d6cb3dbdb38dd8c7082a43b24ce85e3"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-190.b64.md",
+      "sha256_base64": "de37ca6e70e32fe2f3f045b3ee244c11e32cf816fea576228c775c5d713993ef"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-191.b64.md",
+      "sha256_base64": "5fc80ca689e6e1de25fbc425fa857ac5863b80bf8087b7622461a6383e670dcf"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-192.b64.md",
+      "sha256_base64": "b197b7334aedc3ff265579ba7fc9bbf1ae5b86cf17eb73f81898490868f86ccd"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-193.b64.md",
+      "sha256_base64": "d047d1bec17d82916aea3fb57d18b5a50e0ba3d6241453d596cc688d2431c880"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-194.b64.md",
+      "sha256_base64": "e5788ce57c3f086cd645492a699455b4a8b4a69e292fc7681a0531f9f376e1c2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-195.b64.md",
+      "sha256_base64": "847e151da1294c9a03e444d5c8064b72e1ebbfbbafebf216ba87b018e6d1dd12"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-196.b64.md",
+      "sha256_base64": "22b40fcc662571f98bd0c83c3fce9beb31999a6323801edec46c5a714317bc74"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-197.b64.md",
+      "sha256_base64": "f4fb9d4e44fc3f89e10de4aa3a699a16cce6c81eddfb471ceffdf230d5257ebf"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-198.b64.md",
+      "sha256_base64": "e52ab440251071ceccabfd0d90969ae800932ec37892bd6a3a3a64cdbfc42cc8"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-199.b64.md",
+      "sha256_base64": "c1c4dde593dadef7ca3bb8252d86e3a0a4aa9f8f30f9ec56de2a055ff0fa5140"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-200.b64.md",
+      "sha256_base64": "a3f6097aea952366d614b6ff6a1351bb0a1ae046938d75991a212b95c82e3c82"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-201.b64.md",
+      "sha256_base64": "01d5c7c1aded7caa6fa5a88139e535d5e93a610bb9ce26b100aeb1b0d2adb915"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-202.b64.md",
+      "sha256_base64": "209b78abdbcd4c8f3d15d222c81f13ccb6490df0b5d6f4438223d59ea7010c8d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-203.b64.md",
+      "sha256_base64": "9f9892db39e6713bdd18eeb7816a822fa8a9a907967d47332abcc4926ebc6d64"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-204.b64.md",
+      "sha256_base64": "5e78c3562db3cc176021968d9b724373dd4d1a1a9086e8b51c069b79d6392bd7"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-205.b64.md",
+      "sha256_base64": "ed9b9b53071be5250b03a5b982f938389178abf3925e6e16fc493a3b3d399307"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-206.b64.md",
+      "sha256_base64": "1952ae4aad3cacb4ee43a23a16115d393e4e17c4d7c24e77803dc9ac04850414"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-207.b64.md",
+      "sha256_base64": "c60e12872d3cff434f099cf91ad2b3fa718358c656fd48ffd00747baa7bc4a39"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-208.b64.md",
+      "sha256_base64": "6ed36d837cefa0ccbfe33af95660beac87e9050cb82ccc0a1254a425cfdd029a"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-209.b64.md",
+      "sha256_base64": "75c7a72336bccc3b7424173219750d2ea044fa3c3f06b033dd582563a76162eb"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-210.b64.md",
+      "sha256_base64": "87961fb6ffd8d33708ce5a20ae95755b4bef0a4fe94dd9a6e88be05c8508970c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-211.b64.md",
+      "sha256_base64": "301dcaecc60274f80cc3af63dc6f5f1403624c93030a747ed620c08a1873d613"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-212.b64.md",
+      "sha256_base64": "137bd291b3a6f44fecfe403bb036d9e2ebae65322e93417e339b27a1923ce6f5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-213.b64.md",
+      "sha256_base64": "9f64b4b2f69883f192c12c4c0fb4a4d7e6b3fab1b61d758296e3d97b33fe0219"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-214.b64.md",
+      "sha256_base64": "1ec7e477432f08a5e5011346654d4f653bbf72061a3173881039b1534132870e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-215.b64.md",
+      "sha256_base64": "a80fff3d7cb50eca6a25c1aeeeb375204363b5219b6ec9f03fc5f64b5da76a07"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-216.b64.md",
+      "sha256_base64": "74922e3936d06dbcb3e086ef64c626d695c1af124310094d05bba0a958a95fe1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-217.b64.md",
+      "sha256_base64": "a095c19661b1a3f2fddf5ea53f70058da8dd62c0d6ed0be3589a39378bd6823f"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-218.b64.md",
+      "sha256_base64": "b0b073043a472c80e2651185d02cc1175ccaaa447cd7eb9a4ec4aeb47ec71ed4"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-219.b64.md",
+      "sha256_base64": "1171892456ee42f3e909e4bb467e1db6f0106c332d2e23b153d81258e35aedb7"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-220.b64.md",
+      "sha256_base64": "e546ca0d7bdd915ef40a0434b80c480d05eb19219c20333bddd5f58441c8784c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-221.b64.md",
+      "sha256_base64": "5ed16e6dd06854a2b26de29d7ec3af0fbbfda857bd6ae0cda7fe9e0561f47a48"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-222.b64.md",
+      "sha256_base64": "ef43bb71079506443cc0e24dfca127cadabbcb5283883b57442125dad30659eb"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-223.b64.md",
+      "sha256_base64": "91aa99e73354a34650cab521f66212b874588fd33d8fec905b4d91c375417da1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-224.b64.md",
+      "sha256_base64": "ef0152e26561da9b75aa9f54729a8c71c4284791e321d7185f2b37ad71bc9be8"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-225.b64.md",
+      "sha256_base64": "42f8424f08b3eea462ea27d89ba5e6dcb45a919d9278c9ab4ecc46a56ead3863"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-226.b64.md",
+      "sha256_base64": "fc30cfa04a2ac399cbfaa1de6b5135db13089556a7a025c37511a3ae94bb2377"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-227.b64.md",
+      "sha256_base64": "3e8306d2acc69849ead449c3e7e039d9584a982a46134a846c9b68a0a4957765"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-228.b64.md",
+      "sha256_base64": "04611f34da7bebdc35156628c3a7af7e3b6323222cc2584ac1749d1843a6bb94"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-229.b64.md",
+      "sha256_base64": "bfe8204c0b14d231a7405edbbfffd59fd1e833aaed46295ec2f79c9e8de592e2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-230.b64.md",
+      "sha256_base64": "7877c3847a60d30149b58a4183875571ec3714bdb295fd773d719434269ab55d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-231.b64.md",
+      "sha256_base64": "da0f9cb42d12d51883e0e0a11fed280976478a4b131b51e7bd136d2dfd4f79a9"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-232.b64.md",
+      "sha256_base64": "71878855c9ea889a0d0ca3208a46780a371c3f93e86e6e90dee4da59d709f1bd"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-233.b64.md",
+      "sha256_base64": "f3e499e5b2ec414ee8020ac46d9126e202727bec1181f6c81b0de5661dfc95bc"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-234.b64.md",
+      "sha256_base64": "df22bf2069d623774794ca16940cfdd96835445430f27abf80923deb7b4f35f2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-235.b64.md",
+      "sha256_base64": "72cf7576b99b11d1093d4c7aa8db47866c08145a5c2c6a7ede98216ef6cf4307"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-236.b64.md",
+      "sha256_base64": "cd43175aa9c0844c6db35f79df4bdfffd03ec7a7cfdc27fc108cdf0aadc59864"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-237.b64.md",
+      "sha256_base64": "16c33f85eb60deb19ba4003493f9505beb1d75f9587d4ff25f39a38d6eda7f5a"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-238.b64.md",
+      "sha256_base64": "b980c12a603a165574b0920564eb8873ffac8d97b3303a5ef763039d5be99343"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-239.b64.md",
+      "sha256_base64": "8aa1ced57ee5a1f8f16a243bd7a94b2eee4d652b49a83f35dc769ecd8be47947"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-240.b64.md",
+      "sha256_base64": "a053913608b1458e22f6427f1745b070e03a3974ca9f9723f9eb579cc33f471d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-241.b64.md",
+      "sha256_base64": "cffe8d998841134857f75ea9274796bd3c26a0cbe2390e4945532423e16aa5c8"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-242.b64.md",
+      "sha256_base64": "9dcb7f49c4a2d8cebbd169111fa92223c5674d01ceda72253189669d5178f8a3"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-243.b64.md",
+      "sha256_base64": "f5278b07c12065f4697d262a87a7655cca8e21c7e10c9d2ccb0a3a8e8a09b31c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-244.b64.md",
+      "sha256_base64": "12b17334947747b87114acfd8d076f28b754bf74cd00998c1706ccbf29245e45"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-245.b64.md",
+      "sha256_base64": "aba40d470425124b2b5a1a536199c4ef0d8ea194cbefd08a59164b2e059b1a71"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-246.b64.md",
+      "sha256_base64": "f328784a824ad37f8202f9b1bd6d83dc10b36f65119c2de6591c62319ad0104e"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-247.b64.md",
+      "sha256_base64": "1c5c53e39bc4a4395020e542668d711eb5f088895d3949d51893e9e1e53b22cf"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-248.b64.md",
+      "sha256_base64": "5b039581b83b59588300c398658883edccccdc2cc2c5df2de6c582f1cc24d53a"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-249.b64.md",
+      "sha256_base64": "45d12c73e4f2855d314e8746059a34b6294f54ef693e5eb5685aa0d446fa818b"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-250.b64.md",
+      "sha256_base64": "abf4ecd2ecfb6df43a82cce2eb15aee5eb56ae69ef0ae2f1c77e7ec3a0427c62"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-251.b64.md",
+      "sha256_base64": "d777699e99d7fc10fdd7247c3daea1b295fcb55f56527ec9dabb38e59c7bedd2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-252.b64.md",
+      "sha256_base64": "bb0cdbf1d53d033b5ad74876f576045c4f3696cc2b84ca171d13a8f0fcce7683"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-253.b64.md",
+      "sha256_base64": "9eeac146747131d42fef234d429aa6a6a565c82ad85d889893424858d6b4b752"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-254.b64.md",
+      "sha256_base64": "b43461b2799d61bae6b0e5b412d7d6bf74a0584d3c510440a3f07a93b9c8eda1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-255.b64.md",
+      "sha256_base64": "a200469e6a931cab0a9a48a937e17a2692a4c3e67d3fb1d3ad5e74532f3890a0"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-256.b64.md",
+      "sha256_base64": "9c146c9bd9f04bba4fbcb72f7471623abc0dcbe5485b04cdc6b1dd95326a9b84"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-257.b64.md",
+      "sha256_base64": "cf7fb4dbaf62509e7a39112af335080d365240d790024c01257227e94c49b5f1"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-258.b64.md",
+      "sha256_base64": "5a023874b58240efe5a705829b05be037a735067af215b1cecd622347509a684"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-259.b64.md",
+      "sha256_base64": "f32009294da33515dafb4984e39e41346473c2d3a9424f0fd6682ec52bea51fd"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-260.b64.md",
+      "sha256_base64": "b89cac1b039889478b5e46109d24b9cd7ea11a4edf0d1d61859db7b26f1ed562"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-261.b64.md",
+      "sha256_base64": "90cfb1fc03da1a7127ff488afd8779e8e76d45e58337faaabb194f9cf2192fcc"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-262.b64.md",
+      "sha256_base64": "15c8b4db5e55b2e7ab7cdd9f00580af6aa2d0f1cffe9c9fa19c44b9ef6d412a9"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-263.b64.md",
+      "sha256_base64": "eb85cc36ce680b4eef5d1819fd0da1b9ec54fdad1819987f7dc9c57e4b6bdd48"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-264.b64.md",
+      "sha256_base64": "c81937fec943d5bd6f66052765e8a270d4415a6003676444ca0dcd205e88987b"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-265.b64.md",
+      "sha256_base64": "97fcd49f0542069cd6006b32807520049bf0276fdd825e6c9292806352211d83"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-266.b64.md",
+      "sha256_base64": "f29d7a2e44b38c7e6ce90de3d20da19691878d866c3f28ceb9eea150bcfe5b35"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-267.b64.md",
+      "sha256_base64": "2ba24d4ac6080e93c8d40fb8cf897877e22bdfb8cac4afc5c3c4603945d5250d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-268.b64.md",
+      "sha256_base64": "e849f71f33d3cf0e9a7c49a0095274653842db1576730ab7de606198a641df72"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-269.b64.md",
+      "sha256_base64": "586cc10a1ad4149336e055c39f6a613ea9f49b2223b449317d4a30168b7cf528"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-270.b64.md",
+      "sha256_base64": "e8fa4dd15cd4aad66df3bd8944b555ef6d9e67acd7bb48a5d75d787e40eeaa3b"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-271.b64.md",
+      "sha256_base64": "5f32a05945cc75a9f280ac8daa1b31dc4f67fa6ff9f43677b855da8d6d130cc5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-272.b64.md",
+      "sha256_base64": "9ada12d592a3fc5b84ae8d20ccc695f8224818dd9d6390869090fca6eb87c97c"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-273.b64.md",
+      "sha256_base64": "8f2b7caede25010032710c09cf4c6b3ccfe405501e368c9a0af5c899379272ca"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-274.b64.md",
+      "sha256_base64": "94a6094d5628d43fae9b0530f0a206519fc59484e922f3814ab6ce8e8e7f9e85"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-275.b64.md",
+      "sha256_base64": "9023098fe634f2d4d00945ce6df52eaca4756535b4bf2c64812d134c29e1b484"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-276.b64.md",
+      "sha256_base64": "be432e2980ca95b1c560dc3474be43bc36a3b7ae09483dff4b9a4af30db8ff72"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-277.b64.md",
+      "sha256_base64": "a9aac710708bc6261955c7d40874e2b316b3a8e454c8edcfb878d009add4c89d"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-278.b64.md",
+      "sha256_base64": "201d8f81260b9b203acc84c781fb629a861f75d6cd6810b01eb9de70efb3cbd4"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-279.b64.md",
+      "sha256_base64": "d79decb45689776e2472fb8c941e81dfdc27bfdcff829890988da72c1f6d72d2"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-280.b64.md",
+      "sha256_base64": "ded2cf5ac1b864f653795eb7ac48440523628f98a401edae189d8bc60f31583b"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-281.b64.md",
+      "sha256_base64": "c53409e9146ff525c0e3c35070a69c2d4f09de9fd43e0240b15426902acda090"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-282.b64.md",
+      "sha256_base64": "d0cea5d533e34647dc44a959176608e313613a00e6829369af431a8e3a9e8220"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-283.b64.md",
+      "sha256_base64": "3b47ea3567d8fa54cc185271b0b1383cbe1b12ee0e0f711ab955fd136975b620"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-284.b64.md",
+      "sha256_base64": "6f0601ffd72675ffed2cba432986899d329a17292d896176fc65926055ca813b"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-285.b64.md",
+      "sha256_base64": "9f224dba033972f2e4548102edc5326a409b5ac12d11da3faf3ff79a8e078dec"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-286.b64.md",
+      "sha256_base64": "c59c7ea682cc0375eed37a0135a60924499e0db43d5e34ecb1d53b199a711e5b"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-287.b64.md",
+      "sha256_base64": "0aeb5d1cf20c446724ecf0a333bc5c410f104d3fc190b4f53b99ce2d486687b0"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-288.b64.md",
+      "sha256_base64": "12cbf2e43e5697abd72e467209c9b35abc041f141b09f07aaf0d7fd31065c9b7"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-289.b64.md",
+      "sha256_base64": "279493fbe1eeadf699aa3e77093cb735774f7f241b4f6a5434e8d123fce4d735"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-290.b64.md",
+      "sha256_base64": "6ec15d14feed40cf5fa7f2c383a16eb0f1840496384071c3220d6eaa275a23d5"
+    },
+    {
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/bundle-291.b64.md",
+      "sha256_base64": "bde3978f0730e037d5b41615e2ae6d0c8029d5a2b7cdb356b51f6d485a73eb65"
+    }
+  ]
+}

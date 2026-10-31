@@ -1,0 +1,11 @@
+{
+  "pages_prefix": "pages/magnetar-rust-sandbox/artifacts/verify-growth/ladder/strict/",
+  "chunks_written": 292,
+  "index_sha256": "8b9ceb3d5dfcdb13403689e7a66f14e9f9af69e67cf61ccec9e4c3e63a2b555f",
+  "archive_sha256": "43b652857a11cd236215d697c09ab73b605f50bdb4b6667dba39c125b8fb42a3",
+  "archive_bytes": 10498652,
+  "files": 1349,
+  "local_packet_replay": "171 jailed verifications; 17 early prover rejections; no large prove",
+  "outside_rerun": "UNKNOWN",
+  "hidden_verdict": "UNKNOWN"
+}
