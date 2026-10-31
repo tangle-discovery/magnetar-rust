@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-10-31T23:42:31.907671+00:00",
+  "observed_utc": "2026-10-31T23:48:29.805175+00:00",
   "purpose": "root assessment and continuation handoff; no whole-system acceptance",
   "source_refs": {
     "accounting": "2636c7f",
@@ -30,7 +30,8 @@
     "small_combined": 457212,
     "field_delta": 24,
     "Shout_delta": -5624,
-    "combined_delta": -5600
+    "combined_delta": -5600,
+    "small_current_strict_budget": 457220
   },
   "prebudget_composition_checks": "77 library+4 Twist+3 state/router pass,14selfcheck,4cases each honest+13modified controls",
   "current_managed_process": {
@@ -44,7 +45,21 @@
     "s1:s2": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
   },
   "outref_scope": "Runtime returned null terminal output after budget stops; assess retained Git commits,code pages and executed receipts instead; unassessed is not success",
-  "resumption": "accounting semantic-key continuation under documented recovery pending spawn_worker#9; other admissions serialized after that receipt",
+  "resumption": {
+    "old_key_failure": "spawn_worker#9 key-conflict; altered tasks use new unique keys",
+    "accounting": {
+      "worker": "magnetar-rust-sandbox-20261031j:s1:s3",
+      "key": "j-proof-size-accounting-current-v2",
+      "state": "acquiring"
+    },
+    "F256": {
+      "receipt": "spawn_worker#10",
+      "state": "admission pending"
+    },
+    "Shout": {
+      "state": "next serialized admission"
+    }
+  },
   "publication_blocker": "knowledge_record#6 failed after900s behind sharedwriter,knowledge_read#7 failed; last successfulrun-j page digest3f1d9b... is stale. Complete newer report staged locally and exact artifacts pushed on assignedbranch. Root canonical source pages were not overwritten by lead.",
   "current_small": {
     "source_commit": "9a12003a149c16b07badc60b36f7f4911c13152e",
@@ -53,5 +68,6 @@
     "requested_cycles": 4096,
     "log2_t": 7,
     "retired": 108
-  }
+  },
+  "current_strict_checks": "84 protocol tests;14selfcheck;honest+14 modified controls pass"
 }
