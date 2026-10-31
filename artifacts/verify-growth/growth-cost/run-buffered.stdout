@@ -1,0 +1,13 @@
+buffered-preprocess 0 30.131
+buffered-prove 0 14794.861
+buffered-cold-0 0 78.427
+buffered-cold-1 0 98.543
+buffered-cold-2 0 112.38
+buffered-warm 0 276.093
+buffered-other-key 0 41.229
+buffered-wrong-output 1 26.11
+buffered-byte-tamper 1 78.55
+buffered-cross-program 1 12.923
+source | input_sha256 | T | retired | proof_bytes | cold_ms | cpu_ms | warm_ms | rejects
+83d7326e3a711c489f331d43b22d3a59a13beb27 | c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0 | 4096 | 3141 | 543724 | 98.543194 | 64.219 | 61.03 | {'wrong-output': True, 'byte-tamper': True, 'cross-program': True}
+SMALL_HONEST_REJECTIONS_OK

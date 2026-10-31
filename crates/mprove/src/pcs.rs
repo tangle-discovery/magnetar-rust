@@ -749,6 +749,7 @@ pub fn verify_pcs(
     proof: &PcsProof,
     ts: &mut Transcript,
 ) -> Result<(), String> {
+    mpcs::prof::audit_reset("mpcs");
     let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
     mpcs::prof::mark("vpcs:layout");
     let mut comp_lens = seg_comp_lens(a_rom, log_t);
@@ -1102,6 +1103,7 @@ pub fn verify_bit_table_claims(
     params_log_len: u32,
     ts: &mut Transcript,
 ) -> Result<(), String> {
+    mpcs::prof::audit_reset("mpcs");
     let n = claims.len();
     if n == 0 {
         return Err("no claims".into());
@@ -1137,6 +1139,7 @@ pub fn verify_bit_table_claims(
         }
         ts.absorb_field256(dom::MOSAIC, *v);
     }
+    mpcs::prof::audit_mark("mpcs", "bit:layout+claims+absorbs");
     let r_g_derived = mosaic_verify_batch(
         ts,
         &layout,
@@ -1148,6 +1151,7 @@ pub fn verify_bit_table_claims(
     if r_g_derived != opening.batch.r_G {
         return Err("bit-table: echoed r_G != redrawn round challenges".into());
     }
+    mpcs::prof::audit_mark("mpcs", "bit:mosaic_batch");
     let (r_eval, v_eval) = check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
         .map_err(|e| format!("bit-table ring switch: {e}"))?;
     let ok = lig_verify(

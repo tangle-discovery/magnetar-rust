@@ -1,0 +1,31 @@
+{
+  "base": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "source_sha256": {
+    "crates/mspartan/src/lib.rs": "7eb9897e94c10e7aca792dbb7b9814149fef0e35272aaea49d769b45152bed39",
+    "crates/mspartan/src/virtual.rs": "9ff5fb0bd9dec707015b7b8e39e492de5b03d0f39a084ee4f2bcd7937bf3ab25",
+    "crates/msumcheck/src/lib.rs": "1136b859a591ee2c990cb2924e8cb59ebc9921f491a4108201ebf08a639b32f6",
+    "crates/mprove/src/c3.rs": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+    "crates/mprove/src/pcs.rs": "17fe988579634e35072ecec5d5a3e509f7edd554b8d4bc1659e278d7952617b3",
+    "crates/mprove/src/memstages_stages.rs": "8ea6548631874758eb49f54e5f06e5e53a541758f7f6ae8d7a0b116693aff73f",
+    "crates/mprove/src/memwire.rs": "c9ed79c4f68164c6e587f9a5d709a07c30ea6fcc32d33fb035668515d1ac64ff",
+    "crates/mprove/src/memwire_stages.rs": "538bad242571f7fce2cc8c8b54437f5fa0a4bf444b5b9b7d35578f60b3a2baa9",
+    "crates/mpcs/src/evalarg.rs": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec",
+    "crates/mprove/src/bin/magnetar-verify.rs": "ec32d3ae50075645fdbc35ca2956998fd03f6fc8afdfa2bb7a2ccd4ee5ef9965",
+    "crates/mprove/src/wire.rs": "5aad6cbc3692e9da3aa070a7afa319d380e1f1aab655cbddbfe5eebd4a2c6029"
+  },
+  "inputs": {
+    "/home/agent/inputs/repository.md": "3461b1b488c321999975534c173c356a06a8429108905173c8c9661e09594be6",
+    "/home/agent/inputs/commission.md": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/mount-manifest.json": "f578fa165f93a8e3922a68bd649b01a65e11dbb8deefbffe9360b93229dd8fea",
+    "/home/agent/inputs/root-plan.md": "3991aaaa4d4995935c3731f82be180be059aa5ace6113511e60f07bfd150f0a2",
+    "/home/agent/inputs/sources/handoff.md": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "/home/agent/inputs/sources/v6-battery.md": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+    "/home/agent/inputs/sources/gaps.json.md": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+    "/home/agent/inputs/sources/open-blockers.md": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+    "/home/agent/inputs/sources/provenance.json": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+    "/home/agent/inputs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "/home/agent/inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+  }
+}

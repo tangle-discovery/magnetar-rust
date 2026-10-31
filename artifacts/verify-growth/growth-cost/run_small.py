@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Serial native measurements, full hashes, explicit scope and literal argv."""
-import hashlib,json,os,pathlib,platform,re,shutil,struct,subprocess,time
+import hashlib,json,os,pathlib,platform,re,shutil,struct,subprocess,time,datetime
 from landlock import restrict
 
 ROOT=pathlib.Path(__file__).resolve().parents[3]
@@ -34,6 +34,7 @@ def main():
     program=folder/'program.elf';shutil.copy2(guest,program)
     other=ROOT/'guests/committed/hot-cell-increment.elf'
     meta=dict(source=textcmd(['git','rev-parse','HEAD']),tree=textcmd(['git','rev-parse','HEAD^{tree}']),
+              measured_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
               diff_sha256=hashlib.sha256(subprocess.check_output(['git','diff'],cwd=ROOT)).hexdigest(),
               rustc=textcmd(['/opt/cache/cargo/bin/rustc','-Vv']),cargo=textcmd(['/opt/cache/cargo/bin/cargo','-V']),
               uname=platform.uname()._asdict(),affinity=sorted(os.sched_getaffinity(0)),
@@ -43,6 +44,7 @@ def main():
               environment={k:v for k,v in env.items() if k.startswith(('MAGNETAR_','RAYON_','RUST','CARGO_','OMP_','OPENBLAS_','MKL_'))},
               profile=(ROOT/'Cargo.toml').read_text(),binary_hashes={n:sha(p) for n,p in bins.items()},
               program_sha256=sha(program),input_sha256=sha(seed),run_label=mode)
+    meta['source_files_sha256']={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'crates').rglob('*.rs'))}
     for k in ['cpu.max','cpu.stat','memory.max','memory.peak','memory.current','cpuset.cpus.effective']:
         p=pathlib.Path('/sys/fs/cgroup')/k
         if p.exists():meta[k]=p.read_text()
@@ -57,7 +59,7 @@ def main():
     argv=[bins['verify'],'--vk','vk.bin','--cycles',4096,'--proof','proof.bin','--public','public.json']
     trials=[run(mode+f'-cold-{i}',argv,env,jail) for i in range(3)]
     assert all(r['exit']==0 for r in trials)
-    warmenv=env|{'MAGNETAR_VERIFY_REPEAT':'4','MAGNETAR_TIMING':'1','MAGNETAR_AUDIT_METRICS':'1'}
+    warmenv=env|{'MAGNETAR_VERIFY_REPEAT':'4','MAGNETAR_AUDIT_METRICS':'1'}
     warm=run(mode+'-warm',argv,warmenv,jail);assert warm['exit']==0
     warmms=[float(x) for x in re.findall(r'\[verify-warm\] run \d+/\d+ ([\d.]+) ms ACCEPT',(HERE/warm['stderr']).read_text())]
     pj=json.loads(public.read_text());pj['output']=('01' if pj['output'][:2]!='01' else '00')+pj['output'][2:]
@@ -74,6 +76,7 @@ def main():
              warm_compute_ms=warmms,hashes={p.name:sha(p) for p in [program,seed,proof,public,vk]},
              binary_hashes=meta['binary_hashes'])
     (folder/'summary.json').write_text(json.dumps(row,indent=2))
+    (folder/'resource-after.json').write_text(json.dumps({k:(pathlib.Path('/sys/fs/cgroup')/k).read_text() for k in ['cpu.stat','memory.peak','memory.current']}))
     print('source | input_sha256 | T | retired | proof_bytes | cold_ms | cpu_ms | warm_ms | rejects')
     print(' | '.join(str(row[k]) for k in ['source','input_sha256','T','retired','proof_bytes','cold_ms','cpu_ms','warm_ms','rejects']))
     assert all(rejects.values())

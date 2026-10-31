@@ -126,6 +126,7 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
                 return Err(e);
             }
             mpcs::prof::audit_mark("cli", "verify_repeats");
+            mpcs::prof::audit_flush();
             return Ok(());
         }
     }

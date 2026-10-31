@@ -1,0 +1,440 @@
+LANDLOCK_ABI=4 PROGRAM_READ_DENIED
+[audit-metrics] scope=cli label=arguments wall_ns=10412 cpu_ns=9433 rss_kib=2520 hwm_kib=2520
+[audit-metrics] scope=cli label=read_decode wall_ns=481981 cpu_ns=482222 rss_kib=3312 hwm_kib=3312
+[audit-metrics] scope=c3 label=v_parse wall_ns=5871870 cpu_ns=5854890 rss_kib=4328 hwm_kib=5032
+[c3-timing]          v_parse     start 
+[audit-metrics] scope=c3 label=v_verify_vs wall_ns=7957054 cpu_ns=7916916 rss_kib=6772 hwm_kib=6772
+[c3-timing]      v_verify_vs     0.008 s
+[audit-metrics] scope=c3 label=v_twist_regs wall_ns=1173061 cpu_ns=1171950 rss_kib=6836 hwm_kib=6836
+[c3-timing]     v_twist_regs     0.001 s
+[audit-metrics] scope=c3 label=v_twist_ram wall_ns=1503281 cpu_ns=1502769 rss_kib=6836 hwm_kib=6836
+[c3-timing]      v_twist_ram     0.001 s
+[audit-metrics] scope=c3 label=v_tape wall_ns=1754461 cpu_ns=1755606 rss_kib=6836 hwm_kib=6836
+[c3-timing]           v_tape     0.002 s
+[audit-metrics] scope=c3 label=v_scan wall_ns=592417 cpu_ns=591071 rss_kib=6836 hwm_kib=6836
+[c3-timing]           v_scan     0.001 s
+[audit-metrics] scope=c3 label=v_state wall_ns=179051 cpu_ns=178474 rss_kib=6836 hwm_kib=6836
+[c3-timing]          v_state     0.000 s
+[audit-metrics] scope=c3 label=v_shift wall_ns=1738456 cpu_ns=1739751 rss_kib=6836 hwm_kib=6836
+[c3-timing]          v_shift     0.002 s
+[audit-metrics] scope=c3 label=v_store wall_ns=496400 cpu_ns=495347 rss_kib=6836 hwm_kib=6836
+[c3-timing]          v_store     0.000 s
+[audit-metrics] scope=c3 label=v_shout wall_ns=474239 cpu_ns=409186 rss_kib=6836 hwm_kib=6836
+[c3-timing]          v_shout     0.000 s
+[audit-metrics] scope=c3 label=v_assemble wall_ns=304593 cpu_ns=304408 rss_kib=6836 hwm_kib=6836
+[c3-timing]       v_assemble     0.000 s
+[audit-metrics] scope=c3 label=v_pcs_decode wall_ns=336336 cpu_ns=336019 rss_kib=7008 hwm_kib=7008
+[c3-timing]     v_pcs_decode     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:layout wall_ns=22549152 cpu_ns=22423626 rss_kib=7008 hwm_kib=7008
+[mpcs-timing]              vpcs:layout     start
+[audit-metrics] scope=mpcs label=vpcs:claims_prep wall_ns=468469 cpu_ns=468695 rss_kib=7008 hwm_kib=7008
+[mpcs-timing]         vpcs:claims_prep     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:params wall_ns=131874 cpu_ns=131607 rss_kib=7008 hwm_kib=7008
+[mpcs-timing]              vpcs:params     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:claim_absorbs wall_ns=5429105 cpu_ns=5330395 rss_kib=7008 hwm_kib=7008
+[mpcs-timing]       vpcs:claim_absorbs     0.005 s
+[audit-metrics] scope=mpcs label=vpcs:mosaic_batch wall_ns=1390616 cpu_ns=1347245 rss_kib=7008 hwm_kib=7008
+[mpcs-timing]        vpcs:mosaic_batch     0.001 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=417192 cpu_ns=416392 rss_kib=7012 hwm_kib=7012
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=1063013 cpu_ns=1055848 rss_kib=7064 hwm_kib=7064
+[mpcs-timing]                rs:rounds     0.001 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=174172 cpu_ns=173736 rss_kib=7064 hwm_kib=7064
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:ringswitch wall_ns=8607288 cpu_ns=8534842 rss_kib=7720 hwm_kib=7720
+[mpcs-timing]          vpcs:ringswitch     0.009 s
+[audit-metrics] scope=mpcs label=lig0:queries s=149 wall_ns=271895 cpu_ns=270442 rss_kib=7720 hwm_kib=7720
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=3992966 cpu_ns=3906189 rss_kib=7720 hwm_kib=7720
+[mpcs-timing]       lig0:absorb+merkle     0.004 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=5927860 cpu_ns=5927476 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.006 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=205592 cpu_ns=204642 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=12 wall_ns=7556995 cpu_ns=5963530 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]         lig:lag_sum k=12     0.008 s
+[audit-metrics] scope=mpcs label=vpcs:ligerito wall_ns=168086 cpu_ns=166751 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[audit-metrics] scope=c3 label=v_pcs wall_ns=36171151 cpu_ns=34263447 rss_kib=11604 hwm_kib=14776
+[c3-timing]            v_pcs     0.036 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=693282 cpu_ns=693677 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=458951 cpu_ns=458889 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.000 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=177371 cpu_ns=177127 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=16 wall_ns=183982 cpu_ns=183994 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]        lig0:queries s=16     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=396266 cpu_ns=396297 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=188007 cpu_ns=187964 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=132395 cpu_ns=132292 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lag1:polys s=14 wall_ns=151296 cpu_ns=151623 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          lag1:polys s=14     0.000 s
+[audit-metrics] scope=mpcs label=lag1:ffts clen=16 wall_ns=133532 cpu_ns=133100 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]        lag1:ffts clen=16     0.000 s
+[audit-metrics] scope=mpcs label=lag1:invert+psi wall_ns=125433 cpu_ns=125367 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          lag1:invert+psi     0.000 s
+[audit-metrics] scope=mpcs label=lag1:fold wall_ns=124938 cpu_ns=124922 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]                lag1:fold     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=1 wall_ns=139922 cpu_ns=139913 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          lig:lag_sum k=1     0.000 s
+[audit-metrics] scope=c3 label=v_rom_open wall_ns=2834039 cpu_ns=2833889 rss_kib=11604 hwm_kib=14776
+[c3-timing]       v_rom_open     0.003 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=507750 cpu_ns=508436 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=406785 cpu_ns=406378 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.000 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=153505 cpu_ns=153355 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=8 wall_ns=162652 cpu_ns=162645 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=266567 cpu_ns=266583 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=142994 cpu_ns=142983 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=111227 cpu_ns=111133 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lag0:polys s=7 wall_ns=136525 cpu_ns=136672 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[audit-metrics] scope=mpcs label=lag0:ffts clen=8 wall_ns=128360 cpu_ns=128211 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[audit-metrics] scope=mpcs label=lag0:invert+psi wall_ns=122632 cpu_ns=123015 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[audit-metrics] scope=mpcs label=lag0:fold wall_ns=141501 cpu_ns=141153 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]                lag0:fold     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=0 wall_ns=138769 cpu_ns=138755 rss_kib=11604 hwm_kib=14776
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[audit-metrics] scope=c3 label=v_ram0_open wall_ns=2424303 cpu_ns=2424595 rss_kib=11604 hwm_kib=14776
+[c3-timing]      v_ram0_open     0.002 s
+[verify-warm] run 1/4 64.16 ms ACCEPT
+[audit-metrics] scope=c3 label=v_parse wall_ns=5511670 cpu_ns=5496890 rss_kib=12940 hwm_kib=14776
+[c3-timing]          v_parse     0.006 s
+[audit-metrics] scope=c3 label=v_verify_vs wall_ns=6695937 cpu_ns=6652250 rss_kib=13516 hwm_kib=14776
+[c3-timing]      v_verify_vs     0.007 s
+[audit-metrics] scope=c3 label=v_twist_regs wall_ns=1200339 cpu_ns=1183409 rss_kib=13516 hwm_kib=14776
+[c3-timing]     v_twist_regs     0.001 s
+[audit-metrics] scope=c3 label=v_twist_ram wall_ns=1394920 cpu_ns=1395787 rss_kib=13516 hwm_kib=14776
+[c3-timing]      v_twist_ram     0.001 s
+[audit-metrics] scope=c3 label=v_tape wall_ns=1799130 cpu_ns=1791210 rss_kib=13516 hwm_kib=14776
+[c3-timing]           v_tape     0.002 s
+[audit-metrics] scope=c3 label=v_scan wall_ns=631359 cpu_ns=630459 rss_kib=13516 hwm_kib=14776
+[c3-timing]           v_scan     0.001 s
+[audit-metrics] scope=c3 label=v_state wall_ns=176680 cpu_ns=176388 rss_kib=13516 hwm_kib=14776
+[c3-timing]          v_state     0.000 s
+[audit-metrics] scope=c3 label=v_shift wall_ns=1771778 cpu_ns=1746879 rss_kib=13516 hwm_kib=14776
+[c3-timing]          v_shift     0.002 s
+[audit-metrics] scope=c3 label=v_store wall_ns=533128 cpu_ns=532327 rss_kib=13516 hwm_kib=14776
+[c3-timing]          v_store     0.000 s
+[audit-metrics] scope=c3 label=v_shout wall_ns=454997 cpu_ns=454655 rss_kib=13516 hwm_kib=14776
+[c3-timing]          v_shout     0.000 s
+[audit-metrics] scope=c3 label=v_assemble wall_ns=358561 cpu_ns=358833 rss_kib=13516 hwm_kib=14776
+[c3-timing]       v_assemble     0.000 s
+[audit-metrics] scope=c3 label=v_pcs_decode wall_ns=306206 cpu_ns=305940 rss_kib=13516 hwm_kib=14776
+[c3-timing]     v_pcs_decode     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:layout wall_ns=20980662 cpu_ns=20870991 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]              vpcs:layout     start
+[audit-metrics] scope=mpcs label=vpcs:claims_prep wall_ns=438342 cpu_ns=439638 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]         vpcs:claims_prep     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:params wall_ns=148090 cpu_ns=146750 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]              vpcs:params     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:claim_absorbs wall_ns=6166374 cpu_ns=5434840 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]       vpcs:claim_absorbs     0.006 s
+[audit-metrics] scope=mpcs label=vpcs:mosaic_batch wall_ns=1359798 cpu_ns=1359221 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]        vpcs:mosaic_batch     0.001 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=476506 cpu_ns=468650 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=987167 cpu_ns=987853 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.001 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=170497 cpu_ns=169717 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:ringswitch wall_ns=145646 cpu_ns=145530 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          vpcs:ringswitch     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=149 wall_ns=218215 cpu_ns=218246 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=4320449 cpu_ns=4273048 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.004 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=551918 cpu_ns=551249 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.001 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=163581 cpu_ns=162945 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=12 wall_ns=327665 cpu_ns=327743 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]         lig:lag_sum k=12     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:ligerito wall_ns=140554 cpu_ns=140497 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[audit-metrics] scope=c3 label=v_pcs wall_ns=15924037 cpu_ns=15135142 rss_kib=13516 hwm_kib=14776
+[c3-timing]            v_pcs     0.016 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=617059 cpu_ns=617487 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=431802 cpu_ns=431787 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.000 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=173403 cpu_ns=173067 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=16 wall_ns=169691 cpu_ns=169855 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]        lig0:queries s=16     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=571075 cpu_ns=449130 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.001 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=195456 cpu_ns=195061 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=126642 cpu_ns=126461 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lag1:polys s=14 wall_ns=149454 cpu_ns=149454 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          lag1:polys s=14     0.000 s
+[audit-metrics] scope=mpcs label=lag1:ffts clen=16 wall_ns=128155 cpu_ns=128134 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]        lag1:ffts clen=16     0.000 s
+[audit-metrics] scope=mpcs label=lag1:invert+psi wall_ns=143940 cpu_ns=137496 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          lag1:invert+psi     0.000 s
+[audit-metrics] scope=mpcs label=lag1:fold wall_ns=127565 cpu_ns=127235 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]                lag1:fold     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=1 wall_ns=138591 cpu_ns=139147 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          lig:lag_sum k=1     0.000 s
+[audit-metrics] scope=c3 label=v_rom_open wall_ns=2933466 cpu_ns=2804416 rss_kib=13516 hwm_kib=14776
+[c3-timing]       v_rom_open     0.003 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=529293 cpu_ns=529124 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=402110 cpu_ns=402031 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.000 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=156638 cpu_ns=156377 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=8 wall_ns=147556 cpu_ns=147584 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=265151 cpu_ns=265272 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=143054 cpu_ns=143018 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=126360 cpu_ns=126265 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lag0:polys s=7 wall_ns=133668 cpu_ns=133666 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[audit-metrics] scope=mpcs label=lag0:ffts clen=8 wall_ns=129858 cpu_ns=129816 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[audit-metrics] scope=mpcs label=lag0:invert+psi wall_ns=122572 cpu_ns=122554 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[audit-metrics] scope=mpcs label=lag0:fold wall_ns=125595 cpu_ns=125644 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]                lag0:fold     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=0 wall_ns=142605 cpu_ns=142584 rss_kib=13516 hwm_kib=14776
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[audit-metrics] scope=c3 label=v_ram0_open wall_ns=2431427 cpu_ns=2431493 rss_kib=13516 hwm_kib=14776
+[c3-timing]      v_ram0_open     0.002 s
+[verify-warm] run 2/4 42.54 ms ACCEPT
+[audit-metrics] scope=c3 label=v_parse wall_ns=4775207 cpu_ns=4757856 rss_kib=13516 hwm_kib=14776
+[c3-timing]          v_parse     0.005 s
+[audit-metrics] scope=c3 label=v_verify_vs wall_ns=7225742 cpu_ns=7058217 rss_kib=13524 hwm_kib=14776
+[c3-timing]      v_verify_vs     0.007 s
+[audit-metrics] scope=c3 label=v_twist_regs wall_ns=1265199 cpu_ns=1264182 rss_kib=13524 hwm_kib=14776
+[c3-timing]     v_twist_regs     0.001 s
+[audit-metrics] scope=c3 label=v_twist_ram wall_ns=1524752 cpu_ns=1527008 rss_kib=13524 hwm_kib=14776
+[c3-timing]      v_twist_ram     0.002 s
+[audit-metrics] scope=c3 label=v_tape wall_ns=1933944 cpu_ns=1845158 rss_kib=13524 hwm_kib=14776
+[c3-timing]           v_tape     0.002 s
+[audit-metrics] scope=c3 label=v_scan wall_ns=627966 cpu_ns=626737 rss_kib=13524 hwm_kib=14776
+[c3-timing]           v_scan     0.001 s
+[audit-metrics] scope=c3 label=v_state wall_ns=183188 cpu_ns=182663 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_state     0.000 s
+[audit-metrics] scope=c3 label=v_shift wall_ns=1856907 cpu_ns=1769374 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_shift     0.002 s
+[audit-metrics] scope=c3 label=v_store wall_ns=523531 cpu_ns=522683 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_store     0.000 s
+[audit-metrics] scope=c3 label=v_shout wall_ns=470923 cpu_ns=471098 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_shout     0.000 s
+[audit-metrics] scope=c3 label=v_assemble wall_ns=358058 cpu_ns=358190 rss_kib=13524 hwm_kib=14776
+[c3-timing]       v_assemble     0.000 s
+[audit-metrics] scope=c3 label=v_pcs_decode wall_ns=351670 cpu_ns=333591 rss_kib=13524 hwm_kib=14776
+[c3-timing]     v_pcs_decode     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:layout wall_ns=21253389 cpu_ns=20872208 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]              vpcs:layout     0.022 s
+[audit-metrics] scope=mpcs label=vpcs:claims_prep wall_ns=529038 cpu_ns=485476 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]         vpcs:claims_prep     0.008 s
+[audit-metrics] scope=mpcs label=vpcs:params wall_ns=7824757 cpu_ns=188172 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]              vpcs:params     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:claim_absorbs wall_ns=6783709 cpu_ns=4991947 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       vpcs:claim_absorbs     0.007 s
+[audit-metrics] scope=mpcs label=vpcs:mosaic_batch wall_ns=1478982 cpu_ns=1376073 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]        vpcs:mosaic_batch     0.001 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=436759 cpu_ns=435459 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=999169 cpu_ns=1000228 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.001 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=179469 cpu_ns=178100 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:ringswitch wall_ns=140898 cpu_ns=140839 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          vpcs:ringswitch     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=149 wall_ns=225439 cpu_ns=225606 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=7149386 cpu_ns=4116954 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.007 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=553600 cpu_ns=552131 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.001 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=259240 cpu_ns=189762 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=12 wall_ns=326914 cpu_ns=326834 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]         lig:lag_sum k=12     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:ligerito wall_ns=134094 cpu_ns=133928 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[audit-metrics] scope=c3 label=v_pcs wall_ns=27346313 cpu_ns=14666044 rss_kib=13524 hwm_kib=14776
+[c3-timing]            v_pcs     0.027 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=682275 cpu_ns=682585 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=447748 cpu_ns=447595 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.000 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=166831 cpu_ns=166734 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=16 wall_ns=182206 cpu_ns=182210 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]        lig0:queries s=16     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=375296 cpu_ns=375523 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=209224 cpu_ns=209113 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=129435 cpu_ns=129262 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lag1:polys s=14 wall_ns=163640 cpu_ns=163654 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lag1:polys s=14     0.001 s
+[audit-metrics] scope=mpcs label=lag1:ffts clen=16 wall_ns=879509 cpu_ns=168318 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]        lag1:ffts clen=16     0.000 s
+[audit-metrics] scope=mpcs label=lag1:invert+psi wall_ns=150642 cpu_ns=149912 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lag1:invert+psi     0.000 s
+[audit-metrics] scope=mpcs label=lag1:fold wall_ns=134125 cpu_ns=134130 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                lag1:fold     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=1 wall_ns=145567 cpu_ns=146160 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:lag_sum k=1     0.000 s
+[audit-metrics] scope=c3 label=v_rom_open wall_ns=3625851 cpu_ns=2913757 rss_kib=13524 hwm_kib=14776
+[c3-timing]       v_rom_open     0.004 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=553307 cpu_ns=553001 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=410825 cpu_ns=410810 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.000 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=163922 cpu_ns=163603 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=8 wall_ns=150802 cpu_ns=150826 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=270979 cpu_ns=271009 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=144865 cpu_ns=144884 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=124196 cpu_ns=124400 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lag0:polys s=7 wall_ns=141732 cpu_ns=141452 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[audit-metrics] scope=mpcs label=lag0:ffts clen=8 wall_ns=141131 cpu_ns=141148 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[audit-metrics] scope=mpcs label=lag0:invert+psi wall_ns=135435 cpu_ns=135395 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[audit-metrics] scope=mpcs label=lag0:fold wall_ns=130931 cpu_ns=130907 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                lag0:fold     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=0 wall_ns=150360 cpu_ns=150352 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[audit-metrics] scope=c3 label=v_ram0_open wall_ns=2513266 cpu_ns=2513235 rss_kib=13524 hwm_kib=14776
+[c3-timing]      v_ram0_open     0.003 s
+[verify-warm] run 3/4 54.99 ms ACCEPT
+[audit-metrics] scope=c3 label=v_parse wall_ns=4935757 cpu_ns=4939859 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_parse     0.005 s
+[audit-metrics] scope=c3 label=v_verify_vs wall_ns=8181875 cpu_ns=8123245 rss_kib=13524 hwm_kib=14776
+[c3-timing]      v_verify_vs     0.008 s
+[audit-metrics] scope=c3 label=v_twist_regs wall_ns=1307265 cpu_ns=1305345 rss_kib=13524 hwm_kib=14776
+[c3-timing]     v_twist_regs     0.001 s
+[audit-metrics] scope=c3 label=v_twist_ram wall_ns=1636581 cpu_ns=1617252 rss_kib=13524 hwm_kib=14776
+[c3-timing]      v_twist_ram     0.002 s
+[audit-metrics] scope=c3 label=v_tape wall_ns=1937320 cpu_ns=1938380 rss_kib=13524 hwm_kib=14776
+[c3-timing]           v_tape     0.002 s
+[audit-metrics] scope=c3 label=v_scan wall_ns=640409 cpu_ns=639749 rss_kib=13524 hwm_kib=14776
+[c3-timing]           v_scan     0.001 s
+[audit-metrics] scope=c3 label=v_state wall_ns=188221 cpu_ns=187161 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_state     0.000 s
+[audit-metrics] scope=c3 label=v_shift wall_ns=2600463 cpu_ns=1989242 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_shift     0.003 s
+[audit-metrics] scope=c3 label=v_store wall_ns=1147233 cpu_ns=572210 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_store     0.001 s
+[audit-metrics] scope=c3 label=v_shout wall_ns=532138 cpu_ns=506874 rss_kib=13524 hwm_kib=14776
+[c3-timing]          v_shout     0.001 s
+[audit-metrics] scope=c3 label=v_assemble wall_ns=468059 cpu_ns=370436 rss_kib=13524 hwm_kib=14776
+[c3-timing]       v_assemble     0.000 s
+[audit-metrics] scope=c3 label=v_pcs_decode wall_ns=368440 cpu_ns=348251 rss_kib=13524 hwm_kib=14776
+[c3-timing]     v_pcs_decode     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:layout wall_ns=24101493 cpu_ns=22695058 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]              vpcs:layout     0.025 s
+[audit-metrics] scope=mpcs label=vpcs:claims_prep wall_ns=478661 cpu_ns=478732 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]         vpcs:claims_prep     0.001 s
+[audit-metrics] scope=mpcs label=vpcs:params wall_ns=157473 cpu_ns=157403 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]              vpcs:params     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:claim_absorbs wall_ns=5560014 cpu_ns=5487619 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       vpcs:claim_absorbs     0.006 s
+[audit-metrics] scope=mpcs label=vpcs:mosaic_batch wall_ns=1397890 cpu_ns=1396833 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]        vpcs:mosaic_batch     0.001 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=470330 cpu_ns=468941 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=977758 cpu_ns=978811 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.001 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=192158 cpu_ns=191051 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:ringswitch wall_ns=140027 cpu_ns=139815 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          vpcs:ringswitch     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=149 wall_ns=226777 cpu_ns=226927 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=4178079 cpu_ns=4179878 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.004 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=531623 cpu_ns=530845 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=164204 cpu_ns=163813 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=12 wall_ns=340241 cpu_ns=339572 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]         lig:lag_sum k=12     0.000 s
+[audit-metrics] scope=mpcs label=vpcs:ligerito wall_ns=129406 cpu_ns=129268 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[audit-metrics] scope=c3 label=v_pcs wall_ns=15270242 cpu_ns=15195508 rss_kib=13524 hwm_kib=14776
+[c3-timing]            v_pcs     0.015 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=681969 cpu_ns=682071 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=441150 cpu_ns=441328 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.000 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=152416 cpu_ns=152178 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=16 wall_ns=167799 cpu_ns=167803 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]        lig0:queries s=16     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=551731 cpu_ns=440450 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.001 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=197064 cpu_ns=181860 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=118618 cpu_ns=118545 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lag1:polys s=14 wall_ns=159393 cpu_ns=159445 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lag1:polys s=14     0.000 s
+[audit-metrics] scope=mpcs label=lag1:ffts clen=16 wall_ns=135588 cpu_ns=135561 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]        lag1:ffts clen=16     0.000 s
+[audit-metrics] scope=mpcs label=lag1:invert+psi wall_ns=123406 cpu_ns=123329 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lag1:invert+psi     0.000 s
+[audit-metrics] scope=mpcs label=lag1:fold wall_ns=121657 cpu_ns=121667 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                lag1:fold     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=1 wall_ns=137444 cpu_ns=137442 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:lag_sum k=1     0.000 s
+[audit-metrics] scope=c3 label=v_rom_open wall_ns=2940891 cpu_ns=2813688 rss_kib=13524 hwm_kib=14776
+[c3-timing]       v_rom_open     0.003 s
+[audit-metrics] scope=mpcs label=rs:setup+alphas wall_ns=528304 cpu_ns=528867 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          rs:setup+alphas     0.001 s
+[audit-metrics] scope=mpcs label=rs:rounds wall_ns=385408 cpu_ns=385613 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                rs:rounds     0.000 s
+[audit-metrics] scope=mpcs label=rs:transpose wall_ns=158749 cpu_ns=158266 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]             rs:transpose     0.000 s
+[audit-metrics] scope=mpcs label=lig0:queries s=8 wall_ns=150363 cpu_ns=150118 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[audit-metrics] scope=mpcs label=lig0:absorb+merkle wall_ns=263495 cpu_ns=263563 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[audit-metrics] scope=mpcs label=lig0:enforced+eqfold wall_ns=160898 cpu_ns=160913 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[audit-metrics] scope=mpcs label=lig:finalrounds wall_ns=111705 cpu_ns=111635 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:finalrounds     0.000 s
+[audit-metrics] scope=mpcs label=lag0:polys s=7 wall_ns=130845 cpu_ns=130890 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[audit-metrics] scope=mpcs label=lag0:ffts clen=8 wall_ns=126355 cpu_ns=126262 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[audit-metrics] scope=mpcs label=lag0:invert+psi wall_ns=118766 cpu_ns=118746 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[audit-metrics] scope=mpcs label=lag0:fold wall_ns=121248 cpu_ns=121271 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]                lag0:fold     0.000 s
+[audit-metrics] scope=mpcs label=lig:lag_sum k=0 wall_ns=145309 cpu_ns=145321 rss_kib=13524 hwm_kib=14776
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[audit-metrics] scope=c3 label=v_ram0_open wall_ns=2402586 cpu_ns=2402579 rss_kib=13524 hwm_kib=14776
+[c3-timing]      v_ram0_open     0.002 s
+[verify-warm] run 4/4 44.96 ms ACCEPT
+[audit-metrics] scope=cli label=verify_repeats wall_ns=206869760 cpu_ns=188428065 rss_kib=13524 hwm_kib=14776

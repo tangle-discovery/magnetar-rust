@@ -1,0 +1,1011 @@
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mspartan/src/lib.rs:45-67
+45: pub use msumcheck::engine_threads;
+46: 
+47: /// Fiat–Shamir challenge source. Deliberately the same shape as msumcheck's so
+48: /// a later unify is trivial. `challenge_field256` is the D6-canonical draw
+49: /// used by all reductions here; `challenge_field` is the legacy K view (for
+50: /// transcript-backed sources: the low half of the SAME digest).
+51: pub trait ChallengeSource {
+52:     fn challenge_field(&mut self, dom: u32) -> K;
+53:     fn challenge_field256(&mut self, dom: u32) -> F256;
+54: }
+55: 
+56: /// mhash transcripts are challenge sources.
+57: impl ChallengeSource for mhash::Transcript {
+58:     fn challenge_field(&mut self, dom: u32) -> K {
+59:         mhash::Transcript::challenge_field(self, dom)
+60:     }
+61: 
+62:     fn challenge_field256(&mut self, dom: u32) -> F256 {
+63:         mhash::Transcript::challenge_field256(self, dom)
+64:     }
+65: }
+66: 
+67: /// Challenge domain separators (stable, wire-relevant). Single registry per
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mspartan/src/lib.rs:180-205
+180: }
+181: 
+182: /// Adapter that drives msumcheck's verifier from a mspartan challenge
+183: /// source (the two crates deliberately keep identically-shaped
+184: /// `ChallengeSource` traits; ruling 6 makes msumcheck the verifier engine).
+185: pub(crate) struct ScBridge<'a, S: ?Sized> {
+186:     pub(crate) inner: &'a mut S,
+187: }
+188: 
+189: impl<S: ChallengeSource + ?Sized> msumcheck::ChallengeSource for ScBridge<'_, S> {
+190:     fn challenge_field(&mut self, dom: u32) -> K {
+191:         self.inner.challenge_field(dom)
+192:     }
+193: 
+194:     fn challenge_field256(&mut self, dom: u32) -> F256 {
+195:         self.inner.challenge_field256(dom)
+196:     }
+197: }
+198: 
+199: /// Sumcheck rejections map onto the Spartan error surface (the two
+200: /// reachable variants preserve the old ScVerifier behavior; the others are
+201: /// unreachable from the ported verify paths).
+202: impl From<msumcheck::SumcheckError> for SpartanError {
+203:     fn from(e: msumcheck::SumcheckError) -> Self {
+204:         match e {
+205:             msumcheck::SumcheckError::DegreeTooHigh => SpartanError::DegreeTooHigh,
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mspartan/src/virtual.rs:200-250
+200:     }
+201:     let mut outer: [Vec<Vec<F256>>; 2] = [Vec::with_capacity(n), Vec::with_capacity(n)];
+202:     let mut rinst: Vec<F256> = Vec::with_capacity(s);
+203:     let mut rrow: [Vec<F256>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
+204:     for i in 0..n {
+205:         // [attack-sumcheck W2] fused lockstep round: both engines' instance
+206:         // phases share the z materialization; row rounds and mixed/dense
+207:         // shapes fall back inside round_polynomial_pair.
+208:         let (p0, p1) = {
+209:             let (e0, e1) = engines.split_at_mut(1);
+210:             e0[0].round_polynomial_pair(&mut e1[0])
+211:         };
+212:         outer[0].push(p0.clone());
+213:         outer[1].push(p1.clone());
+214:         if i < s {
+215:             // Instance-coordinate rounds share ONE challenge.
+216:             let r = ts.challenge_field256(dom::VS_RINST);
+217:             engines[0].bind(r);
+218:             engines[1].bind(r);
+219:             rinst.push(r);
+220:         } else {
+221:             // Row-coordinate rounds use separate challenges.
+222:             let rb = ts.challenge_field256(dom::VS_RROW_BIN);
+223:             let rf = ts.challenge_field256(dom::VS_RROW_FLD);
+224:             engines[0].bind(rb);
+225:             engines[1].bind(rf);
+226:             rrow[0].push(rb);
+227:             rrow[1].push(rf);
+228:         }
+229:     }
+230:     // Step 2: six terminal values.
+231:     crate::vs_tmark("vs:outer");
+232:     let f0 = engines[0].finish();
+233:     let f1 = engines[1].finish();
+234:     let v = [[f0[0], f0[1], f0[2]], [f1[0], f1[1], f1[2]]];
+235:     // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
+236:     let mut alpha = [[F256::ZERO; 3]; 2];
+237:     for t in 0..2 {
+238:         for mi in 0..3 {
+239:             alpha[t][mi] = ts.challenge_field256(dom::VS_ALPHA);
+240:         }
+241:     }
+242:     let mut vstar = F256::ZERO;
+243:     for t in 0..2 {
+244:         for mi in 0..3 {
+245:             vstar = vstar + alpha[t][mi] * v[t][mi];
+246:         }
+247:     }
+248:     // Step 4: ONE inner sum-check over the base columns against the shared
+249:     // folded z: h(y) = (sum_{t,M} alpha_{t,M} M_t(rrow_t, y)) * z_fold(rinst, y).
+250:     // z_fold comes from the engine's instance->row boundary cache (the
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mspartan/src/virtual.rs:385-474
+385: pub fn virtual_spartan_verify<S: ChallengeSource>(
+386:     dual: &DualRelations,
+387:     layout: &SegmentLayout,
+388:     ts: &mut S,
+389:     x: &[K],
+390:     proof: &VirtualProof,
+391: ) -> Result<Vec<VirtualClaim>, SpartanError> {
+392:     let s = dual.log_q();
+393:     let log_m = dual.log_m();
+394:     let n = s + log_m;
+395:     let q = 1usize << s;
+396:     // The public input is uniform across the q SIMD instances, so the
+397:     // verifier holds ONE x row — never a per-instance table (the old
+398:     // x_rows = vec![x; q] shape was O(T·m) memory: 549 GiB at T=2^20).
+399:     if x.len() != dual.bin.base.w_vars - 1 {
+400:         return Err(SpartanError::BadShape);
+401:     }
+402:     let _ = q;
+403:     if layout.log_cols() != log_m - 1 {
+404:         return Err(SpartanError::BadLayout);
+405:     }
+406:     if proof.outer[0].len() != n
+407:         || proof.outer[1].len() != n
+408:         || proof.inner.len() != log_m
+409:         || proof.v_seg.len() != layout.segments.len()
+410:     {
+411:         return Err(SpartanError::BadShape);
+412:     }
+413:     let tau_bin: Vec<F256> = (0..n)
+414:         .map(|_| ts.challenge_field256(dom::VS_TAU_BIN))
+415:         .collect();
+416:     let tau_fld: Vec<F256> = (0..n)
+417:         .map(|_| ts.challenge_field256(dom::VS_TAU_FLD))
+418:         .collect();
+419:     // Lockstep outer rounds.
+420:     let mut sv = [
+421:         SumcheckVerifier::new(F256::ZERO, n),
+422:         SumcheckVerifier::new(F256::ZERO, n),
+423:     ];
+424:     let mut rinst: Vec<F256> = Vec::with_capacity(s);
+425:     let mut rrow: [Vec<F256>; 2] = [Vec::with_capacity(log_m), Vec::with_capacity(log_m)];
+426:     for i in 0..n {
+427:         sv[0].verify_sum(&proof.outer[0][i], 3)?;
+428:         sv[1].verify_sum(&proof.outer[1][i], 3)?;
+429:         if i < s {
+430:             let r = ts.challenge_field256(dom::VS_RINST);
+431:             sv[0].fold(&proof.outer[0][i], r);
+432:             sv[1].fold(&proof.outer[1][i], r);
+433:             rinst.push(r);
+434:         } else {
+435:             let rb = ts.challenge_field256(dom::VS_RROW_BIN);
+436:             let rf = ts.challenge_field256(dom::VS_RROW_FLD);
+437:             sv[0].fold(&proof.outer[0][i], rb);
+438:             sv[1].fold(&proof.outer[1][i], rf);
+439:             rrow[0].push(rb);
+440:             rrow[1].push(rf);
+441:         }
+442:     }
+443:     // Step 2 terminal identities: e_t = eq(tau_t, rinst||rrow_t)*(vA*vB - vC).
+444:     for (t, tau) in [(0usize, &tau_bin), (1usize, &tau_fld)] {
+445:         let mut rx = rinst.clone();
+446:         rx.extend_from_slice(&rrow[t]);
+447:         let e = sv[t].running_claim();
+448:         let eq_tr = eq_points256(tau, &rx);
+449:         if e != eq_tr * (proof.v[t][0] * proof.v[t][1] - proof.v[t][2]) {
+450:             return Err(SpartanError::OuterTerminalMismatch);
+451:         }
+452:     }
+453:     // Step 3: alpha coefficients and v*.
+454:     let mut alpha = [[F256::ZERO; 3]; 2];
+455:     for t in 0..2 {
+456:         for mi in 0..3 {
+457:             alpha[t][mi] = ts.challenge_field256(dom::VS_ALPHA);
+458:         }
+459:     }
+460:     let mut vstar = F256::ZERO;
+461:     for t in 0..2 {
+462:         for mi in 0..3 {
+463:             vstar = vstar + alpha[t][mi] * proof.v[t][mi];
+464:         }
+465:     }
+466:     // Step 4: inner sum-check.
+467:     let mut sv2 = SumcheckVerifier::new(vstar, log_m);
+468:     for p in &proof.inner {
+469:         sv2.round_with(&mut ScBridge { inner: ts }, dom::VS_INNER, p, 2)?;
+470:     }
+471:     let ry = sv2.challenges.clone();
+472:     let e2 = sv2.running_claim();
+473:     let rcol = &ry[1..];
+474:     // Shared eq tables: the six matrix MLEs fold at TWO row points (bin,
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/msumcheck/src/lib.rs:427-470
+427:     pub fn round_with<S: ChallengeSource>(
+428:         &mut self,
+429:         ts: &mut S,
+430:         dom: u32,
+431:         round_poly: &[F256],
+432:         max_deg: usize,
+433:     ) -> Result<F256, SumcheckError> {
+434:         self.verify_sum(round_poly, max_deg)?;
+435:         let r = ts.challenge_field256(dom);
+436:         self.fold(round_poly, r);
+437:         Ok(r)
+438:     }
+439: 
+440:     /// Check one round polynomial WITHOUT sampling: it must have exactly
+441:     /// `max_deg + 1` monomial coefficients and satisfy the sum-check
+442:     /// identity `p(0) + p(1) == running claim` (in coefficients,
+443:     /// `SUM_{j >= 1} c_j == claimed`; c_0 cancels in characteristic 2).
+444:     /// Split out for lockstep verifiers that sample one challenge for
+445:     /// several relations (ruling 6).
+446:     pub fn verify_sum(&self, round_poly: &[F256], max_deg: usize) -> Result<(), SumcheckError> {
+447:         if round_poly.len() != max_deg + 1 {
+448:             return Err(SumcheckError::DegreeTooHigh);
+449:         }
+450:         let mut s = F256::ZERO;
+451:         for &c in round_poly.iter().skip(1) {
+452:             s = s.add(c);
+453:         }
+454:         if s != self.running {
+455:             return Err(SumcheckError::RoundSumMismatch);
+456:         }
+457:         Ok(())
+458:     }
+459: 
+460:     /// Fold the running claim with an externally supplied challenge:
+461:     /// `running <- p(r) = SUM_j c_j r^j`; `r` is recorded in
+462:     /// [`SumcheckVerifier::challenges`]. Companion of [`Self::verify_sum`].
+463:     pub fn fold(&mut self, round_poly: &[F256], r: F256) {
+464:         let mut acc = F256::ZERO;
+465:         let mut xp = F256::ONE;
+466:         for &c in round_poly {
+467:             acc = acc.add(xp.mul(c));
+468:             xp = xp.mul(r);
+469:         }
+470:         self.running = acc;
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/c3.rs:1053-1080
+1053: pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Result<(), String> {
+1054:     if vk.flags & 1 != 1 {
+1055:         return Err("vk is not a Construction 3 key".into());
+1056:     }
+1057:     // Semantic vk gate BEFORE any layout/params construction (referee
+1058:     // finding 3 @ rc7): every out-of-range vk field is a clean Err, never
+1059:     // the layout.rs/params.rs asserts — corrupt keys cannot crash the
+1060:     // jailed verifier. Also pins cols_rom/security_bits so those bytes are
+1061:     // live in the key.
+1062:     vk.check_c3()?;
+1063:     let p = c3_from_bytes(bytes)?;
+1064:     tmark("v_parse");
+1065:     if p.log2_t >= 32 || (1u64 << p.log2_t) < p.retired as u64 {
+1066:         return Err("retired out of range".into());
+1067:     }
+1068:     let log_t = p.log2_t;
+1069:     if log_t > 24 {
+1070:         return Err("trace length out of supported range".into());
+1071:     }
+1072:     let a_rom = vk.log_rows_rom;
+1073:     let mut ts = Transcript::new(C3_TRANSCRIPT);
+1074:     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
+1075:     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
+1076:     tmark("v_verify_vs");
+1077:     ts.absorb_bytes(dom::VSO, output);
+1078:     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+1079:         for c in claims.iter() {
+1080:             eprintln!(
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/c3.rs:1287-1320
+1287:             );
+1288:         }
+1289:     }
+1290:     // PCS over segments + aux.
+1291:     tmark("v_assemble");
+1292:     let extra = stage_extra_lens(log_t, log_l2, a_rom);
+1293:     let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())
+1294:         .max(1 << 13)
+1295:         .trailing_zeros() as u32;
+1296:     let rom_params_log = rom_log - 7;
+1297:     let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+1298:     // Row-15 proof-union gate (envelope extension s9 2026-10-21; docs/
+1299:     // SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): derive ALL THREE
+1300:     // openings' Ligerito params — G from the statement geometry (l - 7),
+1301:     // ROM from the vk's (log_rows_rom, cols_rom) padded table, RAM0 from
+1302:     // the vk's log_words_ram — and reject when the union of the per-level
+1303:     // section-6.1 query errors over every PARTIAL level of this proof
+1304:     // exceeds 2^-120. No typed level count is trusted; this is the gate
+1305:     // that keeps the extended envelope honest per proof.
+1306:     {
+1307:         let g_params = mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32);
+1308:         let rom_params = mpcs::params::params_for_log_len(rom_params_log);
+1309:         let ram0_params = mpcs::params::params_for_log_len(vk.log_words_ram - 1);
+1310:         check_derived_proof_union(&[&g_params, &rom_params, &ram0_params])
+1311:             .map_err(|e| format!("row-15 union: {e}"))?;
+1312:     }
+1313:     let n_rounds = l;
+1314:     let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
+1315:         .map_err(|e| format!("pcs split: {e}"))?;
+1316:     let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
+1317:     tmark("v_pcs_decode");
+1318:     verify_pcs(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
+1319:     tmark("v_pcs");
+1320:     // ROM opening against vk.cm_rom.
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/pcs.rs:743-810
+743: pub fn verify_pcs(
+744:     a_rom: u32,
+745:     log_t: u32,
+746:     extra: &[(u32, usize)],
+747:     vs_claims: &[mpoly::VirtualClaim],
+748:     stage_claims: &[(u32, Vec<F256>, F256)],
+749:     proof: &PcsProof,
+750:     ts: &mut Transcript,
+751: ) -> Result<(), String> {
+752:     let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
+753:     mpcs::prof::mark("vpcs:layout");
+754:     let mut comp_lens = seg_comp_lens(a_rom, log_t);
+755:     comp_lens.extend(extra.iter().map(|(_, len)| *len));
+756:     debug_assert_eq!(codes.len(), comp_lens.len());
+757:     let mut claims: Vec<(usize, Vec<F256>, F256)> =
+758:         vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
+759:     for &(code, ref pt, v) in stage_claims {
+760:         let i = stage_claim_to_component(&codes, &comp_lens, code, pt.len())?;
+761:         claims.push((i, pt.clone(), v));
+762:     }
+763:     canonicalize(&mut claims);
+764:     mpcs::prof::mark("vpcs:claims_prep");
+765:     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+766:         for (i, pt, v) in claims.iter() {
+767:             eprintln!("VIDX {i} {} {:02x}", pt.len(), v.canonical_bytes()[0]);
+768:         }
+769:     }
+770:     #[cfg(test)]
+771:     {
+772:         let lens: Vec<(usize, usize, [u8; 32])> = claims
+773:             .iter()
+774:             .map(|(i, p, v)| (*i, p.len(), v.canonical_bytes()))
+775:             .collect();
+776:         eprintln!("VCLAIMS {lens:?}");
+777:     }
+778:     if claims.len() < ml.n_components() {
+779:         return Err(format!(
+780:             "{} claims for {} components",
+781:             claims.len(),
+782:             ml.n_components()
+783:         ));
+784:     }
+785:     let params = params_for_log_len((l - PACK_VARS) as u32);
+786:     check_derived_security(&params)?;
+787:     mpcs::prof::mark("vpcs:params");
+788:     ts.absorb_bytes(dom::PCS, &proof.cm_g);
+789:     for (i, r_i, v_i) in &claims {
+790:         ts.absorb_u32(dom::MOSAIC, *i as u32);
+791:         for &r in r_i.iter() {
+792:             ts.absorb_field256(dom::MOSAIC, r);
+793:         }
+794:         ts.absorb_field256(dom::MOSAIC, *v_i);
+795:     }
+796:     mpcs::prof::mark("vpcs:claim_absorbs");
+797:     let r_g_derived =
+798:         mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
+799:             .map_err(|e| format!("mosaic batch: {e}"))?;
+800:     mpcs::prof::mark("vpcs:mosaic_batch");
+801:     if r_g_derived != proof.batch.r_G {
+802:         return Err("mosaic: echoed r_G != redrawn round challenges".into());
+803:     }
+804:     let (r_eval, v_eval) = check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
+805:         .map_err(|e| format!("ring switch: {e}"))?;
+806:     mpcs::prof::mark("vpcs:ringswitch");
+807:     if !lig_verify(&params, &proof.cm_g, &r_eval, v_eval, &proof.lig, ts) {
+808:         return Err("Ligerito eval argument rejected".into());
+809:     }
+810:     mpcs::prof::mark("vpcs:ligerito");
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memstages_stages.rs:38-75
+38: use mmem::shout;
+39: use mmem::tape as mtape;
+40: use mmem::twist::{self, TwistTrace, ELL};
+41: use mpoly::{PolyId, VirtualClaim};
+42: 
+43: type K = u128; // mmem stub field == mfield::K bits (mmem claims.rs cross-check)
+44: 
+45: // ─── transcript plumbing ─────────────────────────────────────────────────────
+46: 
+47: /// Canonical K -> F256 embedding for ledger VirtualClaims (D6 family).
+48: fn fk256(x: K) -> F256 {
+49:     F256::from_k(FK(x))
+50: }
+51: 
+52: fn f256_to_k(x: F256) -> K {
+53:     x.to_k().expect("ledger claims embed K canonically").0
+54: }
+55: 
+56: fn absorb_flds(tr: &mut Transcript, d: u32, vs: &[K]) {
+57:     let owned: Vec<FK> = vs.iter().map(|&x| FK(x)).collect();
+58:     tr.absorb_fields(d, &owned);
+59: }
+60: 
+61: fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {
+62:     tr.absorb_field(d, FK(v));
+63: }
+64: 
+65: fn challenge_fld(tr: &mut Transcript, d: u32) -> K {
+66:     tr.challenge_field(d).0
+67: }
+68: 
+69: fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {
+70:     (0..n).map(|_| challenge_fld(tr, d)).collect()
+71: }
+72: 
+73: /// mmem `ChallengeSource` adapter over the hash transcript — for mmem helpers
+74: /// that only draw challenges (e.g. `sample_delta_star_params`).
+75: pub struct FsChallenges<'a> {
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memstages_stages.rs:355-390
+355: pub fn sc_verify_bound(
+356:     tr: &mut Transcript,
+357:     d: u32,
+358:     inst: &SumcheckInstance,
+359:     proof: &SumcheckProof,
+360: ) -> Result<Vec<K>, String> {
+361:     if proof.rounds.len() != inst.num_vars {
+362:         return Err("round count mismatch".into());
+363:     }
+364:     let mut expected = inst.claim;
+365:     let mut rho = Vec::with_capacity(inst.num_vars);
+366:     for (v, msg) in proof.rounds.iter().enumerate() {
+367:         let deg = round_degree(inst, v);
+368:         if msg.0.is_empty() || msg.0.len() > deg + 1 {
+369:             return Err(format!("round {v} degree out of bounds"));
+370:         }
+371:         absorb_flds(tr, d, &msg.0);
+372:         let p0 = msg.0[0];
+373:         let p1 = eval_poly(&msg.0, 1);
+374:         if add(p0, p1) != expected {
+375:             return Err(format!("round {v} does not telescope"));
+376:         }
+377:         let r = challenge_fld(tr, d);
+378:         rho.push(r);
+379:         expected = eval_poly(&msg.0, r);
+380:     }
+381:     let mut claim_map = std::collections::HashMap::<usize, K>::new();
+382:     for c in &proof.claims {
+383:         claim_map.insert(c.id, c.value);
+384:     }
+385:     let mut total: K = 0;
+386:     for p in &inst.products {
+387:         let mut acc: K = 1;
+388:         for f in &p.factors {
+389:             let val = match f {
+390:                 Factor::Table(t) => *claim_map.get(&t.id).ok_or("missing table claim")?,
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memwire.rs:125-145
+125: 
+126: pub(crate) fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {
+127:     tr.absorb_field(d, FK(v));
+128: }
+129: 
+130: pub(crate) fn challenge_fld(tr: &mut Transcript, d: u32) -> K {
+131:     tr.challenge_field(d).0
+132: }
+133: 
+134: pub(crate) fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {
+135:     DRAW_COUNT.with(|c| c.set(c.get() + n));
+136:     (0..n).map(|_| challenge_fld(tr, d)).collect()
+137: }
+138: 
+139: thread_local! {
+140:     pub static DRAW_COUNT: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+141: }
+142: 
+143: fn absorb_claims_sorted(tr: &mut Transcript, d: u32, claims: &[TableClaim]) {
+144:     let mut sorted: Vec<&TableClaim> = claims.iter().collect();
+145:     sorted.sort_by_key(|c| c.id);
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memwire.rs:165-169
+165: pub const REGS_A: usize = 6;
+166: pub const REGS_D: usize = 2;
+167: pub const RAM_A: usize = 27;
+168: pub const RAM_D: usize = 3;
+169: 
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memwire.rs:1124-1200
+1124: pub(crate) fn i2_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {
+1125:     let mut fs = vec![Factor::Eq {
+1126:         tau: r_j.to_vec(),
+1127:         first_var: a,
+1128:     }];
+1129:     for i in 0..d {
+1130:         fs.push(Factor::Table(ph_expand(i, a, n)));
+1131:     }
+1132:     fs.push(Factor::Table(ph_expand(d, a, n)));
+1133:     SumcheckInstance {
+1134:         num_vars: a + n,
+1135:         claim,
+1136:         products: vec![Product { factors: fs }],
+1137:     }
+1138: }
+1139: 
+1140: pub(crate) fn i3_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {
+1141:     let mut p1 = vec![Factor::Eq {
+1142:         tau: r_j.to_vec(),
+1143:         first_var: a,
+1144:     }];
+1145:     let mut p2 = p1.clone();
+1146:     for i in 0..d {
+1147:         p1.push(Factor::Table(ph_expand(i, a, n)));
+1148:         p2.push(Factor::Table(ph_expand(i, a, n)));
+1149:     }
+1150:     p1.push(Factor::Table(ph_expand(d, a, n)));
+1151:     p2.push(Factor::Table(ph_j(d + 1, a, n)));
+1152:     SumcheckInstance {
+1153:         num_vars: a + n,
+1154:         claim,
+1155:         products: vec![Product { factors: p1 }, Product { factors: p2 }],
+1156:     }
+1157: }
+1158: 
+1159: pub(crate) fn i1_inst_v(a: usize, d: usize, n: usize, r_k: &[K], claim: K) -> SumcheckInstance {
+1160:     let mut fs = vec![Factor::Eq {
+1161:         tau: r_k.to_vec(),
+1162:         first_var: 0,
+1163:     }];
+1164:     for i in 0..d {
+1165:         fs.push(Factor::Table(ph_expand(i, a, n)));
+1166:     }
+1167:     fs.push(Factor::Table(ph_j(d, a, n)));
+1168:     fs.push(Factor::Table(ph_j(d + 1, a, n)));
+1169:     SumcheckInstance {
+1170:         num_vars: a + n,
+1171:         claim,
+1172:         products: vec![Product { factors: fs }],
+1173:     }
+1174: }
+1175: 
+1176: fn bitbind_inst_v(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {
+1177:     let mut fs = vec![Factor::Eq {
+1178:         tau: rho_cycle.to_vec(),
+1179:         first_var: a,
+1180:     }];
+1181:     fs.push(Factor::Table(TableFactor {
+1182:         id: d,
+1183:         vars: (0..a).collect(),
+1184:         vals: Vec::new(),
+1185:     }));
+1186:     for i in 0..d {
+1187:         fs.push(Factor::Table(ph_expand(i, a, n)));
+1188:     }
+1189:     SumcheckInstance {
+1190:         num_vars: a + n,
+1191:         claim,
+1192:         products: vec![Product { factors: fs }],
+1193:     }
+1194: }
+1195: 
+1196: // ─── value-column compression (eq6 at the 6-var column point q) ─────────────
+1197: //
+1198: // The wired instances compress the 64-bit value dimension at a 6-coordinate
+1199: // COLUMN point q (weights eq6(q, ·) over the 64 bit-columns) instead of the
+1200: // paper's 64-coordinate eq(r_o, ·): every identity is linear in the weights,
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memwire.rs:1914-1952
+1914: pub fn twist_stage_verify(
+1915:     tr: &mut Transcript,
+1916:     params: &TwistStageParams,
+1917:     prior_codes: &[u32],
+1918:     proof: &TwistStageProof,
+1919: ) -> Result<Vec<StageClaim>, String> {
+1920:     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
+1921:     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
+1922:     let w = a / d;
+1923:     if proof.i2.len() != p || proof.i1.len() != p + 1 {
+1924:         return Err("identity proof count".into());
+1925:     }
+1926:     if prior_codes.len() != p + 1 {
+1927:         return Err("prior code count".into());
+1928:     }
+1929:     let q = challenge_vec(tr, dom::TWIST, 6);
+1930:     let r_j = challenge_vec(tr, dom::TWIST, n);
+1931:     // The codec serializes the prover's q/r_j as echoes; the verifier
+1932:     // REDRAWS them — a mismatching echo (malleable encoding: a byte flip
+1933:     // the verifier would otherwise ignore) must reject loudly.
+1934:     if proof.q != q {
+1935:         return Err("twist stage: echoed q ≠ redrawn challenge".into());
+1936:     }
+1937:     if proof.r_j != r_j {
+1938:         return Err("twist stage: echoed r_j ≠ redrawn challenge".into());
+1939:     }
+1940:     absorb_flds(tr, dom::TWIST, &proof.prior);
+1941:     let wts = col_weights(&q);
+1942:     for (s, x) in proof.i2.iter().enumerate() {
+1943:         let inst = i2_inst_v(a, d, n, &r_j, proof.prior[s]);
+1944:         let rho =
+1945:             sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!("I2[{s}]: {e}"))?;
+1946:         if rho != x.rho {
+1947:             return Err("I2 ρ* mismatch".into());
+1948:         }
+1949:     }
+1950:     {
+1951:         let inst = i3_inst_v(a, d, n, &r_j, proof.prior[p]);
+1952:         let rho =
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memwire.rs:2220-2245
+2220: fn fld256(b: &mut Vec<u8>, v: K) {
+2221:     put_field256(b, fk256(v));
+2222: }
+2223: 
+2224: fn flds256(b: &mut Vec<u8>, vs: &[K]) {
+2225:     for &v in vs {
+2226:         fld256(b, v);
+2227:     }
+2228: }
+2229: 
+2230: pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
+2231:     let rd_k = |f: &mfield::tower256::F256| -> Result<K, String> {
+2232:         f.to_k()
+2233:             .map(|x| x.0)
+2234:             .ok_or_else(|| "non-canonical field element".to_string())
+2235:     };
+2236:     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
+2237:     let mut rounds = Vec::with_capacity(nr);
+2238:     for _ in 0..nr {
+2239:         let m = sr.u32().map_err(|e| e.to_string())? as usize;
+2240:         let fs = sr.fields256(m).map_err(|e| e.to_string())?;
+2241:         let mut msg = Vec::with_capacity(m);
+2242:         for x in &fs {
+2243:             msg.push(rd_k(x)?);
+2244:         }
+2245:         rounds.push(RoundMsg(msg));
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memwire_stages.rs:218-251
+218: pub fn state_stage_verify(
+219:     tr: &mut Transcript,
+220:     retired: u32,
+221:     nw: usize,
+222:     n: usize,
+223:     proof: &StateStageProof,
+224: ) -> Result<(Vec<K>, Vec<(u32, K)>), String> {
+225:     if proof.rounds.len() != n || proof.bits.len() != nw {
+226:         return Err("state shape mismatch".into());
+227:     }
+228:     let claim: K = 1u128 | ((retired as u128) << 1);
+229:     let mut expected = claim;
+230:     let mut rho = Vec::with_capacity(n);
+231:     for (v, r) in proof.rounds.iter().enumerate() {
+232:         // p(x) = c0 + x·c1: telescope p(0)+p(1) = c1, carry p(ch) = c0+ch·c1.
+233:         if add(r[0], add(r[0], r[1])) != expected {
+234:             return Err(format!("state round {v} does not telescope"));
+235:         }
+236:         absorb_flds(tr, dom::TWIST, &[r[0], r[1]]);
+237:         let ch = challenge_fld(tr, dom::TWIST);
+238:         rho.push(ch);
+239:         expected = add(r[0], mul(ch, r[1]));
+240:     }
+241:     absorb_flds(tr, dom::TWIST, &proof.bits);
+242:     let mut acc: K = 0;
+243:     for (k, &b) in proof.bits.iter().enumerate() {
+244:         acc = add(acc, mul(1u128 << k, b));
+245:     }
+246:     if acc != expected {
+247:         return Err("state packed identity failed".into());
+248:     }
+249:     Ok((
+250:         rho,
+251:         (0..nw as u32).zip(proof.bits.iter().copied()).collect(),
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memwire_stages.rs:1003-1048
+1003: pub fn shift_stage_verify(
+1004:     tr: &mut Transcript,
+1005:     n: usize,
+1006:     proof: &ShiftStageProof,
+1007: ) -> Result<ShiftChecks, String> {
+1008:     let r_o = challenge_vec(tr, dom::ROUTER, 6);
+1009:     let r_j = challenge_vec(tr, dom::ROUTER, n);
+1010:     absorb_fld(tr, dom::ROUTER, proof.y_claim);
+1011:     let jj = 21;
+1012:     let inst = SumcheckInstance {
+1013:         num_vars: jj + n,
+1014:         claim: proof.y_claim,
+1015:         products: vec![Product {
+1016:             factors: vec![
+1017:                 ph(0, (8..15).chain(jj..jj + n).collect()),
+1018:                 ph(1, (0..4).chain(jj..jj + n).collect()),
+1019:                 ph(2, (4..8).chain(jj..jj + n).collect()),
+1020:                 ph(3, (0..21).collect()),
+1021:                 Factor::Eq {
+1022:                     tau: r_o.clone(),
+1023:                     first_var: 15,
+1024:                 },
+1025:                 Factor::Eq {
+1026:                     tau: r_j.clone(),
+1027:                     first_var: jj,
+1028:                 },
+1029:             ],
+1030:         }],
+1031:     };
+1032:     let rho = sc_verify_bound(tr, dom::ROUTER, &inst, &proof.sc.sc)?;
+1033:     if rho != proof.sc.rho {
+1034:         return Err("shift rho* mismatch".into());
+1035:     }
+1036:     let x_claim = proof.sc.claim(0)?;
+1037:     let qlo_claim = proof.sc.claim(1)?;
+1038:     let qhi_claim = proof.sc.claim(2)?;
+1039:     let r_claim = proof.sc.claim(3)?;
+1040:     if r_claim != wired_rsh_mle(&rho[..21]) {
+1041:         return Err("shift R claim != public Rsh".into());
+1042:     }
+1043:     absorb_fld(tr, dom::ROUTER, proof.rs1v_claim);
+1044:     if x_claim != mul(add(1, rho[14]), proof.rs1v_claim) {
+1045:         return Err("shift X claim does not match Rs1v".into());
+1046:     }
+1047:     absorb_flds(tr, dom::ROUTER, &proof.hlo_lanes);
+1048:     absorb_flds(tr, dom::ROUTER, &proof.hhi_lanes);
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/memwire_stages.rs:1619-1674
+1619: pub fn store_stage_verify(
+1620:     tr: &mut Transcript,
+1621:     fq: &[K],
+1622:     fj: &[K],
+1623:     claim: K,
+1624:     n: usize,
+1625:     proof: &StoreStageProof,
+1626: ) -> Result<StoreChecks, String> {
+1627:     let jj = 12;
+1628:     let inst = SumcheckInstance {
+1629:         num_vars: jj + n,
+1630:         claim,
+1631:         products: vec![Product {
+1632:             factors: vec![
+1633:                 ph(0, (2..9).chain(jj..jj + n).collect()),
+1634:                 ph(1, (jj..jj + n).collect()),
+1635:                 ph(2, {
+1636:                     let mut v = vec![0usize];
+1637:                     v.extend(jj..jj + n);
+1638:                     v
+1639:                 }),
+1640:                 ph(3, {
+1641:                     let mut v = vec![1usize];
+1642:                     v.extend(jj..jj + n);
+1643:                     v
+1644:                 }),
+1645:                 ph(4, {
+1646:                     let mut v = vec![9usize];
+1647:                     v.extend(jj..jj + n);
+1648:                     v
+1649:                 }),
+1650:                 ph(5, {
+1651:                     let mut v = vec![10usize];
+1652:                     v.extend(jj..jj + n);
+1653:                     v
+1654:                 }),
+1655:                 ph(6, {
+1656:                     let mut v = vec![11usize];
+1657:                     v.extend(jj..jj + n);
+1658:                     v
+1659:                 }),
+1660:                 ph(7, (0..12).collect()),
+1661:                 Factor::Eq {
+1662:                     tau: fj.to_vec(),
+1663:                     first_var: jj,
+1664:                 },
+1665:             ],
+1666:         }],
+1667:     };
+1668:     let rho = sc_verify_bound(tr, dom::ROUTER, &inst, &proof.sc.sc)?;
+1669:     if rho != proof.sc.rho {
+1670:         return Err("store rho* mismatch".into());
+1671:     }
+1672:     if proof.lb.len() != 5 {
+1673:         return Err("store lowbits claim count".into());
+1674:     }
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mpcs/src/evalarg.rs:59-85
+59: fn query_count(params: &LigeritoParams, level: usize) -> usize {
+60:     let mu = params.dims[level].0 as usize;
+61:     params.queries.min((1usize << params.log_inv_rate) << mu)
+62: }
+63: 
+64: /// Codeword length (Merkle leaves) of level i: 2^{mu_i + log_inv_rate}.
+65: fn codeword_rows(params: &LigeritoParams, level: usize) -> usize {
+66:     let mu = params.dims[level].0 as usize;
+67:     (1usize << params.log_inv_rate) << mu
+68: }
+69: 
+70: fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {
+71:     assert!(s <= n, "cannot draw {s} distinct queries from {n} rows");
+72:     let mut set = std::collections::BTreeSet::new();
+73:     while set.len() < s {
+74:         set.insert(tr.challenge_u32(dom::PCS, n as u32) as usize);
+75:     }
+76:     set.into_iter().collect()
+77: }
+78: 
+79: /// Sum-check round polynomial as values at X = 0, 1, 2 (embedded in F256):
+80: /// S(X) = sum_b V(b)(X) * g(b)(X) over the remaining variables b.
+81: fn round_poly(vt: &[F256], gt: &[F256]) -> [F256; 3] {
+82:     assert_eq!(vt.len(), gt.len());
+83:     assert!(vt.len() >= 2);
+84:     let mut s = [F256::ZERO, F256::ZERO, F256::ZERO];
+85:     for (xk, slot) in [F256::ZERO, F256::ONE, F256::from_k(K(2u128))]
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mpcs/src/evalarg.rs:1064-1111
+1064: fn lag_level_sum_tensor(lvl: &LagLevel, c: &[F256]) -> F256 {
+1065:     debug_assert_eq!(c.len(), lvl.k);
+1066:     let k = lvl.k;
+1067:     let sks = crate::rs::sks_consts();
+1068:     let one = F256::ONE;
+1069:     let mut apow = lvl.weight;
+1070:     let mut acc = F256::ZERO;
+1071:     for &x in &lvl.xs {
+1072:         // u-chain: u_i = g_i(x) for i = 0..k-1 (factor i consumes u_i
+1073:         // BEFORE the step to g_{i+1}).
+1074:         let mut u = x;
+1075:         let mut term = one;
+1076:         for i in 0..k {
+1077:             let t = F256::from_k(u);
+1078:             term = term.mul(one.add(c[i]).add(t.mul(c[i])));
+1079:             u = u.square().add(sks[i].mul(u));
+1080:         }
+1081:         acc = acc.add(apow.mul(term));
+1082:         apow = apow.mul(lvl.alpha);
+1083:     }
+1084:     acc
+1085: }
+1086: 
+1087: /// The level's contribution to the terminal g: sum_t weight*alpha^t *
+1088: /// MLE(L_{x_t})(c), where L_x is the level's Lagrange row over V_k and c
+1089: /// the challenges bound after insertion (bind order = cube variable order).
+1090: ///
+1091: /// Dispatch on the level's basis: Tensor takes the factored product form
+1092: /// (`lag_level_sum_tensor`); Lagrange keeps the rational-fold machinery
+1093: /// below (the preprocess bit-table commitments).
+1094: fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {
+1095:     match lvl.basis {
+1096:         PcsBasis::Tensor => lag_level_sum_tensor(lvl, c),
+1097:         PcsBasis::Lagrange => lag_level_sum_lagrange(lvl, c),
+1098:     }
+1099: }
+1100: 
+1101: /// Non-delta rows (x outside V_k) are combined into the single rational
+1102: /// Psi(y) = sum_t a_t/(x_t + y) with a_t = weight_t * g_k(x_t) * w_k^{-1},
+1103: /// written as N(y)/G(y) of degree <= S, evaluated on V_k by the additive
+1104: /// FFT (O(2^k * k) K-ops) and summed against the eq table at c. Delta rows
+1105: /// (x = p_b0 in V_k, i.e. q < 2^k) contribute eq(bits(b0), c) directly.
+1106: fn lag_level_sum_lagrange(lvl: &LagLevel, c: &[F256]) -> F256 {
+1107:     debug_assert_eq!(c.len(), lvl.k);
+1108:     let mut acc = F256::ZERO;
+1109:     let mut poles: Vec<K> = Vec::with_capacity(lvl.xs.len());
+1110:     let mut a_lo: Vec<K> = Vec::with_capacity(lvl.xs.len());
+1111:     let mut a_hi: Vec<K> = Vec::with_capacity(lvl.xs.len());
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mpcs/src/evalarg.rs:784-818
+784: fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) -> F256 {
+785:     debug_assert_eq!(c.len(), k);
+786:     let s1 = g_poly.len();
+787:     let clen = s1.next_power_of_two().max(2);
+788:     debug_assert!(n_lo.len() == s1 - 1 && n_hi.len() == s1 - 1);
+789:     let local = 8.min(k);
+790:     let hi = k - local;
+791:     let pad = |p: &[K]| -> Vec<K> {
+792:         let mut v = vec![K::ZERO; clen];
+793:         v[..p.len().min(clen)].copy_from_slice(&p[..p.len().min(clen)]);
+794:         v
+795:     };
+796:     // Flat triple [N_lo | N_hi | G] — the interleaved kernel's layout; G
+797:     // lands in o2/vg so the post-step inverts it in place.
+798:     let mut base = vec![K::ZERO; 3 * clen];
+799:     base[..clen].copy_from_slice(&pad(n_lo));
+800:     base[clen..2 * clen].copy_from_slice(&pad(n_hi));
+801:     base[2 * clen..3 * clen].copy_from_slice(&pad(g_poly));
+802:     let eq_lo: Vec<F256> = eq_table256(&c[..local]);
+803:     let eq_hi: Vec<F256> = eq_table256(&c[local..]);
+804:     let cosets = 1usize << hi;
+805:     // [verify-time] Coset offsets precomputed once (shared read-only):
+806:     // gamma_i = XOR of tau(local + j) over set bits j of i.
+807:     let gammas: Vec<K> = (0..cosets)
+808:         .map(|i| {
+809:             let mut g = K::ZERO;
+810:             for j in 0..hi {
+811:                 if (i >> j) & 1 == 1 {
+812:                     g = g + tower::tau((local + j) as u32);
+813:                 }
+814:             }
+815:             g
+816:         })
+817:         .collect();
+818:     let threads = crate::commit::worker_count_pub(cosets).min(cosets).max(1);
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/bin/magnetar-verify.rs:59-113
+59:     let vk = mprove::wire::Vk::from_bytes(&vk_bytes).map_err(|e| e.to_string())?;
+60:     let proof_bytes = std::fs::read(proof_path).map_err(|e| format!("read {proof_path}: {e}"))?;
+61:     let public_str =
+62:         std::fs::read_to_string(public_path).map_err(|e| format!("read {public_path}: {e}"))?;
+63:     let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;
+64:     let (_reader, log2_t, _retired) =
+65:         mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;
+66:     if cycles == 0 {
+67:         return Err("cycles must be a positive integer".into());
+68:     }
+69:     match mprove::engine::Scheme::for_vk(&vk) {
+70:         mprove::engine::Scheme::Audit => {
+71:             // `--cycles` is a FLOOR for audit proofs (the trace is padded to
+72:             // exactly the budget; ARCHITECTURE.md §1).
+73:             if log2_t > 31 || (1u64 << log2_t) < cycles as u64 {
+74:                 return Err(format!(
+75:                     "proof is for 2^{log2_t} cycles, flag (floor) says {cycles}"
+76:                 ));
+77:             }
+78:             mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)
+79:         }
+80:         mprove::engine::Scheme::Construction3 => {
+81:             // C3: the proof's T is TRACE-driven (next_pow2(retired), stated
+82:             // in the header and bound by the argument itself; retired is
+83:             // bound exactly by TwistState) — the flag was the prover's run
+84:             // budget and imposes no verifier-side floor.
+85:             if public.program_hex != mprove::audit::hex(&vk.program_sha256) {
+86:                 return Err("public program identity does not match the verifying key".into());
+87:             }
+88:             let input = mprove::audit::decode_hex64(&public.input_hex)
+89:                 .ok_or("public input must be exactly 64 lowercase hex chars")?;
+90:             let output = mprove::audit::decode_hex(&public.output_hex)
+91:                 .ok_or("public output must be lowercase hex")?;
+92:             // [verify-scale] WARM repeat mode, env-gated (the flag surface
+93:             // is binding, ARCHITECTURE.md §1 — no new flag): run the SAME
+94:             // verify N times in one process, per-run wall ms on stderr.
+95:             // Run 1 pays process/page-cache warmup; runs >= 2 are the
+96:             // base-excluded COMPUTE the growth clause measures. Default
+97:             // (unset / 1): single run, byte-identical behavior.
+98:             let reps = std::env::var("MAGNETAR_VERIFY_REPEAT")
+99:                 .ok()
+100:                 .and_then(|v| v.parse::<usize>().ok())
+101:                 .filter(|&n| n >= 1)
+102:                 .unwrap_or(1);
+103:             let mut last_err = None;
+104:             for i in 1..=reps {
+105:                 let t0 = std::time::Instant::now();
+106:                 let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes);
+107:                 let ms = t0.elapsed().as_secs_f64() * 1e3;
+108:                 match res {
+109:                     Ok(()) => eprintln!("[verify-warm] run {i}/{reps} {ms:.2} ms ACCEPT"),
+110:                     Err(ref e) => {
+111:                         eprintln!("[verify-warm] run {i}/{reps} {ms:.2} ms REJECT");
+112:                         last_err = Some(e.clone());
+113:                     }
+
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5:crates/mprove/src/wire.rs:62-119
+62:     }
+63: }
+64: 
+65: impl Vk {
+66:     /// C3 semantic gate (referee finding 3 @ rc7): range/consistency checks
+67:     /// on every vk field the verifier consumes downstream, so a corrupt key
+68:     /// is a clean Err instead of the Layout::new / params_for_log_len
+69:     /// asserts. `from_bytes` stays structural only (the flags=0 audit keys
+70:     /// share it); the C3 path calls this before touching layout/params.
+71:     pub fn check_c3(&self) -> Result<(), String> {
+72:         if self.flags & !1 != 0 {
+73:             return Err(format!("vk flags {:#x} has unknown bits", self.flags));
+74:         }
+75:         if self.security_bits != 120 {
+76:             return Err(format!(
+77:                 "vk security_bits {} != 120 (the achieved ledger level)",
+78:                 self.security_bits
+79:             ));
+80:         }
+81:         if !(1..=30).contains(&self.log_rows_rom) {
+82:             return Err(format!(
+83:                 "vk log_rows_rom {} outside the micro-pc width sanity range 1..=30",
+84:                 self.log_rows_rom
+85:             ));
+86:         }
+87:         let cols = mvm::rom::RomRow::width_bits(self.log_rows_rom) as u32;
+88:         if self.cols_rom != cols {
+89:             return Err(format!(
+90:                 "vk cols_rom {} != ROM row width {} for log_rows_rom {}",
+91:                 self.cols_rom, cols, self.log_rows_rom
+92:             ));
+93:         }
+94:         if self.entry_micro_pc >= (1u32 << self.log_rows_rom) {
+95:             return Err(format!(
+96:                 "vk entry_micro_pc {:#x} does not fit the {}-bit micro-pc space",
+97:                 self.entry_micro_pc, self.log_rows_rom
+98:             ));
+99:         }
+100:         // RAM0 opening geometry: the committed bit table is 2^(log_words+6)
+101:         // bits and the Ligerito params index is log_words - 1, which must
+102:         // land in the proven envelope [6, MAX_LOG_LEN].
+103:         if !(7..=34).contains(&self.log_words_ram) {
+104:             return Err(format!(
+105:                 "vk log_words_ram {} outside the RAM0 envelope 7..=34",
+106:                 self.log_words_ram
+107:             ));
+108:         }
+109:         // The machine-config digest is a PURE function of a_rom (protocol3::
+110:         // machine_constraint_hash) — recompute and compare so bytes 123-154
+111:         // are live in the key (referee: 41 of 155 vk bytes were
+112:         // cryptographically dead; this closes the last one on the C3 path).
+113:         let want = crate::protocol3::machine_constraint_hash(self.log_rows_rom);
+114:         if self.machine_config_hash != want {
+115:             return Err(
+116:                 "vk machine_config_hash does not match the constraint set for log_rows_rom".into(),
+117:             );
+118:         }
+119:         Ok(())

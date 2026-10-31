@@ -1,0 +1,13 @@
+frozen-preprocess 0 22.005
+frozen-prove 0 10416.436
+frozen-cold-0 0 64.599
+frozen-cold-1 0 76.167
+frozen-cold-2 0 66.28
+frozen-warm 0 219.178
+frozen-other-key 0 14.274
+frozen-wrong-output 1 21.972
+frozen-byte-tamper 1 49.93
+frozen-cross-program 1 6.729
+source | input_sha256 | T | retired | proof_bytes | cold_ms | cpu_ms | warm_ms | rejects
+83d7326e3a711c489f331d43b22d3a59a13beb27 | c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0 | 4096 | 3141 | 543724 | 66.279535 | 62.346 | 44.96 | {'wrong-output': True, 'byte-tamper': True, 'cross-program': True}
+SMALL_HONEST_REJECTIONS_OK

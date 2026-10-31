@@ -1,0 +1,2003 @@
+{
+  "raw": [
+    {
+      "scope": "cli",
+      "label": "arguments",
+      "wall_ns": 11021,
+      "cpu_ns": 9933,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "cli",
+      "label": "read_decode",
+      "wall_ns": 367151,
+      "cpu_ns": 367394,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_parse",
+      "wall_ns": 10871486,
+      "cpu_ns": 5887557,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_verify_vs",
+      "wall_ns": 8753752,
+      "cpu_ns": 7598346,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_regs",
+      "wall_ns": 931061,
+      "cpu_ns": 930870,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_ram",
+      "wall_ns": 1242292,
+      "cpu_ns": 1242789,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_tape",
+      "wall_ns": 1678040,
+      "cpu_ns": 1678008,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_scan",
+      "wall_ns": 416028,
+      "cpu_ns": 414355,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_state",
+      "wall_ns": 32407,
+      "cpu_ns": 31666,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_shift",
+      "wall_ns": 1854968,
+      "cpu_ns": 1634072,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_store",
+      "wall_ns": 370002,
+      "cpu_ns": 368528,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_shout",
+      "wall_ns": 336296,
+      "cpu_ns": 336171,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_assemble",
+      "wall_ns": 229811,
+      "cpu_ns": 209829,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs_decode",
+      "wall_ns": 237534,
+      "cpu_ns": 237654,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:layout",
+      "wall_ns": 32310,
+      "cpu_ns": 32321,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claims_prep",
+      "wall_ns": 454656,
+      "cpu_ns": 455036,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:params",
+      "wall_ns": 7424,
+      "cpu_ns": 7036,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claim_absorbs",
+      "wall_ns": 5494563,
+      "cpu_ns": 5430742,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:mosaic_batch",
+      "wall_ns": 1227419,
+      "cpu_ns": 1226153,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 322155,
+      "cpu_ns": 321278,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 843655,
+      "cpu_ns": 844401,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 17121,
+      "cpu_ns": 16067,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ringswitch",
+      "wall_ns": 8511181,
+      "cpu_ns": 8425748,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=149",
+      "wall_ns": 102976,
+      "cpu_ns": 101828,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 4258928,
+      "cpu_ns": 4153469,
+      "hwm_kib": 14240
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 6150217,
+      "cpu_ns": 5928799,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 52055,
+      "cpu_ns": 50300,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=12",
+      "wall_ns": 6047147,
+      "cpu_ns": 5826126,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ligerito",
+      "wall_ns": 11848,
+      "cpu_ns": 8748,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs",
+      "wall_ns": 33583869,
+      "cpu_ns": 32877921,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "wall_ns": 19331,
+      "cpu_ns": 18736,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "wall_ns": 29650,
+      "cpu_ns": 29660,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 271925,
+      "cpu_ns": 272287,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 291759,
+      "cpu_ns": 291902,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 14484,
+      "cpu_ns": 13959,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=16",
+      "wall_ns": 39337,
+      "cpu_ns": 39406,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 298946,
+      "cpu_ns": 299023,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 45740,
+      "cpu_ns": 45680,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 10589,
+      "cpu_ns": 10481,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:polys s=14",
+      "wall_ns": 22703,
+      "cpu_ns": 22771,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:ffts clen=16",
+      "wall_ns": 6543,
+      "cpu_ns": 6428,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:invert+psi",
+      "wall_ns": 4973,
+      "cpu_ns": 4980,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:fold",
+      "wall_ns": 5364,
+      "cpu_ns": 5369,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=1",
+      "wall_ns": 3339,
+      "cpu_ns": 3378,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_rom_open",
+      "wall_ns": 1096482,
+      "cpu_ns": 1096472,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "wall_ns": 24899,
+      "cpu_ns": 24918,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "wall_ns": 31854,
+      "cpu_ns": 31801,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 213280,
+      "cpu_ns": 213352,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 269552,
+      "cpu_ns": 269665,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 2906570,
+      "cpu_ns": 35988,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=8",
+      "wall_ns": 47314,
+      "cpu_ns": 30983,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 146545,
+      "cpu_ns": 146601,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 31489,
+      "cpu_ns": 31433,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 3717,
+      "cpu_ns": 3614,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:polys s=7",
+      "wall_ns": 13358,
+      "cpu_ns": 13385,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:ffts clen=8",
+      "wall_ns": 5286,
+      "cpu_ns": 5257,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:invert+psi",
+      "wall_ns": 4344,
+      "cpu_ns": 4374,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:fold",
+      "wall_ns": 3937,
+      "cpu_ns": 3923,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=0",
+      "wall_ns": 3659,
+      "cpu_ns": 3650,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_ram0_open",
+      "wall_ns": 3728138,
+      "cpu_ns": 841300,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_parse",
+      "wall_ns": 16954808,
+      "cpu_ns": 5415607,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_verify_vs",
+      "wall_ns": 15033859,
+      "cpu_ns": 6875549,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_regs",
+      "wall_ns": 3557464,
+      "cpu_ns": 1108015,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_ram",
+      "wall_ns": 1366296,
+      "cpu_ns": 1365920,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_tape",
+      "wall_ns": 1712755,
+      "cpu_ns": 1713653,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_scan",
+      "wall_ns": 419036,
+      "cpu_ns": 418063,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_state",
+      "wall_ns": 29361,
+      "cpu_ns": 27738,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_shift",
+      "wall_ns": 1597335,
+      "cpu_ns": 1599200,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_store",
+      "wall_ns": 341626,
+      "cpu_ns": 340377,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_shout",
+      "wall_ns": 414741,
+      "cpu_ns": 337029,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_assemble",
+      "wall_ns": 222122,
+      "cpu_ns": 221671,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs_decode",
+      "wall_ns": 214215,
+      "cpu_ns": 214398,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:layout",
+      "wall_ns": 31988,
+      "cpu_ns": 32047,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claims_prep",
+      "wall_ns": 363111,
+      "cpu_ns": 345265,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:params",
+      "wall_ns": 5992,
+      "cpu_ns": 5553,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claim_absorbs",
+      "wall_ns": 5447414,
+      "cpu_ns": 5357627,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:mosaic_batch",
+      "wall_ns": 1805221,
+      "cpu_ns": 1804504,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 325659,
+      "cpu_ns": 323960,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 3833349,
+      "cpu_ns": 835041,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 23117,
+      "cpu_ns": 20421,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ringswitch",
+      "wall_ns": 10158,
+      "cpu_ns": 10050,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=149",
+      "wall_ns": 95010,
+      "cpu_ns": 95456,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 4326574,
+      "cpu_ns": 4266190,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 360471,
+      "cpu_ns": 359850,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 43978,
+      "cpu_ns": 42596,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=12",
+      "wall_ns": 184668,
+      "cpu_ns": 184887,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ligerito",
+      "wall_ns": 5850,
+      "cpu_ns": 5448,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs",
+      "wall_ns": 16912865,
+      "cpu_ns": 13738910,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "wall_ns": 20925,
+      "cpu_ns": 20836,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "wall_ns": 30958,
+      "cpu_ns": 30937,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 270047,
+      "cpu_ns": 271050,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 414440,
+      "cpu_ns": 413892,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 24827,
+      "cpu_ns": 24626,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=16",
+      "wall_ns": 39720,
+      "cpu_ns": 39508,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 295962,
+      "cpu_ns": 296017,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 86871,
+      "cpu_ns": 86828,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 9231,
+      "cpu_ns": 9183,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:polys s=14",
+      "wall_ns": 36592,
+      "cpu_ns": 36610,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:ffts clen=16",
+      "wall_ns": 7307,
+      "cpu_ns": 7274,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:invert+psi",
+      "wall_ns": 4915,
+      "cpu_ns": 4911,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:fold",
+      "wall_ns": 4446,
+      "cpu_ns": 4432,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=1",
+      "wall_ns": 3467,
+      "cpu_ns": 3597,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_rom_open",
+      "wall_ns": 1278177,
+      "cpu_ns": 1278907,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "wall_ns": 36223,
+      "cpu_ns": 36173,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "wall_ns": 36602,
+      "cpu_ns": 36569,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 182928,
+      "cpu_ns": 184008,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 242209,
+      "cpu_ns": 242030,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 15457,
+      "cpu_ns": 14585,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=8",
+      "wall_ns": 15590,
+      "cpu_ns": 15581,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 147359,
+      "cpu_ns": 147473,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 28434,
+      "cpu_ns": 28329,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 3222,
+      "cpu_ns": 3162,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:polys s=7",
+      "wall_ns": 11855,
+      "cpu_ns": 11887,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:ffts clen=8",
+      "wall_ns": 3770,
+      "cpu_ns": 3748,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:invert+psi",
+      "wall_ns": 3855,
+      "cpu_ns": 3857,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:fold",
+      "wall_ns": 3717,
+      "cpu_ns": 3710,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=0",
+      "wall_ns": 3448,
+      "cpu_ns": 3459,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_ram0_open",
+      "wall_ns": 752441,
+      "cpu_ns": 751596,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_parse",
+      "wall_ns": 4904000,
+      "cpu_ns": 4869832,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_verify_vs",
+      "wall_ns": 6404775,
+      "cpu_ns": 6212264,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_regs",
+      "wall_ns": 1067128,
+      "cpu_ns": 1067475,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_ram",
+      "wall_ns": 1386812,
+      "cpu_ns": 1386007,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_tape",
+      "wall_ns": 1757044,
+      "cpu_ns": 1757734,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_scan",
+      "wall_ns": 463400,
+      "cpu_ns": 446216,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_state",
+      "wall_ns": 36266,
+      "cpu_ns": 35973,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_shift",
+      "wall_ns": 1668692,
+      "cpu_ns": 1631673,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_store",
+      "wall_ns": 1534032,
+      "cpu_ns": 385708,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_shout",
+      "wall_ns": 351018,
+      "cpu_ns": 335714,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_assemble",
+      "wall_ns": 230112,
+      "cpu_ns": 218392,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs_decode",
+      "wall_ns": 217510,
+      "cpu_ns": 210824,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:layout",
+      "wall_ns": 40351,
+      "cpu_ns": 39792,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claims_prep",
+      "wall_ns": 364553,
+      "cpu_ns": 365324,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:params",
+      "wall_ns": 7644,
+      "cpu_ns": 6636,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claim_absorbs",
+      "wall_ns": 6712989,
+      "cpu_ns": 5244097,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:mosaic_batch",
+      "wall_ns": 1289443,
+      "cpu_ns": 1288130,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 259467,
+      "cpu_ns": 258375,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 819850,
+      "cpu_ns": 819940,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 15198,
+      "cpu_ns": 14748,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ringswitch",
+      "wall_ns": 8475,
+      "cpu_ns": 8414,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=149",
+      "wall_ns": 95573,
+      "cpu_ns": 95983,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 10562305,
+      "cpu_ns": 4025704,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 386196,
+      "cpu_ns": 382969,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 45287,
+      "cpu_ns": 44579,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=12",
+      "wall_ns": 188914,
+      "cpu_ns": 188887,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ligerito",
+      "wall_ns": 4651,
+      "cpu_ns": 4593,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs",
+      "wall_ns": 21435711,
+      "cpu_ns": 12841515,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "wall_ns": 19334,
+      "cpu_ns": 19272,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "wall_ns": 34852,
+      "cpu_ns": 34826,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 309047,
+      "cpu_ns": 309364,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 315813,
+      "cpu_ns": 315713,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 13849,
+      "cpu_ns": 13610,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=16",
+      "wall_ns": 38246,
+      "cpu_ns": 38316,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 304327,
+      "cpu_ns": 304397,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 48534,
+      "cpu_ns": 48521,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 8528,
+      "cpu_ns": 8441,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:polys s=14",
+      "wall_ns": 24270,
+      "cpu_ns": 24272,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:ffts clen=16",
+      "wall_ns": 5636,
+      "cpu_ns": 5776,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:invert+psi",
+      "wall_ns": 4724,
+      "cpu_ns": 4564,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:fold",
+      "wall_ns": 4352,
+      "cpu_ns": 4338,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=1",
+      "wall_ns": 3382,
+      "cpu_ns": 3383,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_rom_open",
+      "wall_ns": 1159342,
+      "cpu_ns": 1159140,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "wall_ns": 30520,
+      "cpu_ns": 30509,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "wall_ns": 35135,
+      "cpu_ns": 35119,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 217715,
+      "cpu_ns": 217799,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 228989,
+      "cpu_ns": 229432,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 14421,
+      "cpu_ns": 13961,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=8",
+      "wall_ns": 13182,
+      "cpu_ns": 13811,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 138255,
+      "cpu_ns": 138795,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 33247,
+      "cpu_ns": 32048,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 3243,
+      "cpu_ns": 3162,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:polys s=7",
+      "wall_ns": 11046,
+      "cpu_ns": 11063,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:ffts clen=8",
+      "wall_ns": 3628,
+      "cpu_ns": 3606,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:invert+psi",
+      "wall_ns": 3887,
+      "cpu_ns": 3886,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:fold",
+      "wall_ns": 3664,
+      "cpu_ns": 3675,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=0",
+      "wall_ns": 3436,
+      "cpu_ns": 3432,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_ram0_open",
+      "wall_ns": 757242,
+      "cpu_ns": 757240,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_parse",
+      "wall_ns": 12606996,
+      "cpu_ns": 4616591,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_verify_vs",
+      "wall_ns": 12108679,
+      "cpu_ns": 6593500,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_regs",
+      "wall_ns": 1056362,
+      "cpu_ns": 1056048,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_ram",
+      "wall_ns": 5302221,
+      "cpu_ns": 1490775,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_tape",
+      "wall_ns": 1734069,
+      "cpu_ns": 1732184,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_scan",
+      "wall_ns": 454207,
+      "cpu_ns": 452832,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_state",
+      "wall_ns": 3081547,
+      "cpu_ns": 60186,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_shift",
+      "wall_ns": 2325222,
+      "cpu_ns": 1586167,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_store",
+      "wall_ns": 355088,
+      "cpu_ns": 353805,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_shout",
+      "wall_ns": 334079,
+      "cpu_ns": 333155,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_assemble",
+      "wall_ns": 225941,
+      "cpu_ns": 226461,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs_decode",
+      "wall_ns": 211770,
+      "cpu_ns": 211289,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:layout",
+      "wall_ns": 31738,
+      "cpu_ns": 31764,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claims_prep",
+      "wall_ns": 331636,
+      "cpu_ns": 331717,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:params",
+      "wall_ns": 6379,
+      "cpu_ns": 6260,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claim_absorbs",
+      "wall_ns": 15571424,
+      "cpu_ns": 5310060,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:mosaic_batch",
+      "wall_ns": 1203151,
+      "cpu_ns": 1202839,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 318483,
+      "cpu_ns": 316489,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 6706611,
+      "cpu_ns": 880057,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 18582,
+      "cpu_ns": 16326,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ringswitch",
+      "wall_ns": 9178,
+      "cpu_ns": 9150,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=149",
+      "wall_ns": 94231,
+      "cpu_ns": 94286,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 5100877,
+      "cpu_ns": 3892431,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 396677,
+      "cpu_ns": 394454,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 47303,
+      "cpu_ns": 45881,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=12",
+      "wall_ns": 216044,
+      "cpu_ns": 216162,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ligerito",
+      "wall_ns": 5499,
+      "cpu_ns": 5198,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs",
+      "wall_ns": 30114535,
+      "cpu_ns": 12809685,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "wall_ns": 17843,
+      "cpu_ns": 17660,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "wall_ns": 32285,
+      "cpu_ns": 32314,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 336824,
+      "cpu_ns": 319295,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 309076,
+      "cpu_ns": 308994,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 13650,
+      "cpu_ns": 13566,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=16",
+      "wall_ns": 38354,
+      "cpu_ns": 38362,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 306358,
+      "cpu_ns": 306386,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 49319,
+      "cpu_ns": 49317,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 8513,
+      "cpu_ns": 8460,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:polys s=14",
+      "wall_ns": 23876,
+      "cpu_ns": 23947,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:ffts clen=16",
+      "wall_ns": 5426,
+      "cpu_ns": 5328,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:invert+psi",
+      "wall_ns": 4728,
+      "cpu_ns": 4730,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:fold",
+      "wall_ns": 4137,
+      "cpu_ns": 4132,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=1",
+      "wall_ns": 3236,
+      "cpu_ns": 3247,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_rom_open",
+      "wall_ns": 1187576,
+      "cpu_ns": 1169863,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "wall_ns": 28500,
+      "cpu_ns": 28531,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "wall_ns": 32681,
+      "cpu_ns": 32638,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "wall_ns": 220634,
+      "cpu_ns": 220785,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "wall_ns": 239987,
+      "cpu_ns": 240590,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "wall_ns": 15129,
+      "cpu_ns": 14343,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=8",
+      "wall_ns": 15325,
+      "cpu_ns": 15352,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "wall_ns": 147662,
+      "cpu_ns": 147658,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "wall_ns": 31230,
+      "cpu_ns": 31323,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "wall_ns": 3845,
+      "cpu_ns": 4445,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:polys s=7",
+      "wall_ns": 11776,
+      "cpu_ns": 11159,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:ffts clen=8",
+      "wall_ns": 4490,
+      "cpu_ns": 4376,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:invert+psi",
+      "wall_ns": 3607,
+      "cpu_ns": 4093,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:fold",
+      "wall_ns": 5130,
+      "cpu_ns": 4603,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=0",
+      "wall_ns": 3352,
+      "cpu_ns": 3432,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_ram0_open",
+      "wall_ns": 779567,
+      "cpu_ns": 779574,
+      "hwm_kib": 14880
+    },
+    {
+      "scope": "cli",
+      "label": "verify_repeats",
+      "wall_ns": 250856733,
+      "cpu_ns": 158977406,
+      "hwm_kib": 14880
+    }
+  ],
+  "summary": [
+    {
+      "scope": "c3",
+      "label": "v_parse",
+      "count": 3,
+      "wall_ms": 12.606996,
+      "cpu_ms": 4.869832,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_verify_vs",
+      "count": 3,
+      "wall_ms": 12.108679,
+      "cpu_ms": 6.5935,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_regs",
+      "count": 3,
+      "wall_ms": 1.067128,
+      "cpu_ms": 1.067475,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_twist_ram",
+      "count": 3,
+      "wall_ms": 1.386812,
+      "cpu_ms": 1.386007,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_tape",
+      "count": 3,
+      "wall_ms": 1.734069,
+      "cpu_ms": 1.732184,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_scan",
+      "count": 3,
+      "wall_ms": 0.454207,
+      "cpu_ms": 0.446216,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_state",
+      "count": 3,
+      "wall_ms": 0.036266,
+      "cpu_ms": 0.035973,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_shift",
+      "count": 3,
+      "wall_ms": 1.668692,
+      "cpu_ms": 1.5992,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_store",
+      "count": 3,
+      "wall_ms": 0.355088,
+      "cpu_ms": 0.353805,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_shout",
+      "count": 3,
+      "wall_ms": 0.351018,
+      "cpu_ms": 0.335714,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_assemble",
+      "count": 3,
+      "wall_ms": 0.225941,
+      "cpu_ms": 0.221671,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs_decode",
+      "count": 3,
+      "wall_ms": 0.214215,
+      "cpu_ms": 0.211289,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_pcs",
+      "count": 3,
+      "wall_ms": 21.435711,
+      "cpu_ms": 12.841515,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_rom_open",
+      "count": 3,
+      "wall_ms": 1.187576,
+      "cpu_ms": 1.169863,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "c3",
+      "label": "v_ram0_open",
+      "count": 3,
+      "wall_ms": 0.757242,
+      "cpu_ms": 0.75724,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:layout",
+      "count": 4,
+      "wall_ms": 0.032149,
+      "cpu_ms": 0.032184,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claims_prep",
+      "count": 4,
+      "wall_ms": 0.363832,
+      "cpu_ms": 0.3552945,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:params",
+      "count": 4,
+      "wall_ms": 0.0069015,
+      "cpu_ms": 0.006448,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:claim_absorbs",
+      "count": 4,
+      "wall_ms": 6.103776,
+      "cpu_ms": 5.3338435,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:mosaic_batch",
+      "count": 4,
+      "wall_ms": 1.258431,
+      "cpu_ms": 1.2571415,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:setup+alphas",
+      "count": 12,
+      "wall_ms": 0.270986,
+      "cpu_ms": 0.2716685,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:rounds",
+      "count": 12,
+      "wall_ms": 0.3124445,
+      "cpu_ms": 0.3123535,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "rs:transpose",
+      "count": 12,
+      "wall_ms": 0.0153275,
+      "cpu_ms": 0.0146665,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ringswitch",
+      "count": 4,
+      "wall_ms": 0.009668,
+      "cpu_ms": 0.0096,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=149",
+      "count": 4,
+      "wall_ms": 0.0952915,
+      "cpu_ms": 0.0957195,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:absorb+merkle",
+      "count": 12,
+      "wall_ms": 0.3016365,
+      "cpu_ms": 0.30171,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:enforced+eqfold",
+      "count": 12,
+      "wall_ms": 0.0489265,
+      "cpu_ms": 0.048919,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:finalrounds",
+      "count": 12,
+      "wall_ms": 0.0088795,
+      "cpu_ms": 0.0088215,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=12",
+      "count": 4,
+      "wall_ms": 0.202479,
+      "cpu_ms": 0.2025245,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "vpcs:ligerito",
+      "count": 4,
+      "wall_ms": 0.0056745,
+      "cpu_ms": 0.005323,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:layout+claims+absorbs",
+      "count": 8,
+      "wall_ms": 0.022912,
+      "cpu_ms": 0.022877,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "bit:mosaic_batch",
+      "count": 8,
+      "wall_ms": 0.032483,
+      "cpu_ms": 0.032476,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=16",
+      "count": 4,
+      "wall_ms": 0.0388455,
+      "cpu_ms": 0.038884,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:polys s=14",
+      "count": 4,
+      "wall_ms": 0.024073,
+      "cpu_ms": 0.0241095,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:ffts clen=16",
+      "count": 4,
+      "wall_ms": 0.0060895,
+      "cpu_ms": 0.006102,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:invert+psi",
+      "count": 4,
+      "wall_ms": 0.0048215,
+      "cpu_ms": 0.0048205,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag1:fold",
+      "count": 4,
+      "wall_ms": 0.004399,
+      "cpu_ms": 0.004385,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=1",
+      "count": 4,
+      "wall_ms": 0.0033605,
+      "cpu_ms": 0.0033805,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig0:queries s=8",
+      "count": 4,
+      "wall_ms": 0.0154575,
+      "cpu_ms": 0.0154665,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:polys s=7",
+      "count": 4,
+      "wall_ms": 0.0118155,
+      "cpu_ms": 0.011523,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:ffts clen=8",
+      "count": 4,
+      "wall_ms": 0.00413,
+      "cpu_ms": 0.004062,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:invert+psi",
+      "count": 4,
+      "wall_ms": 0.003871,
+      "cpu_ms": 0.0039895,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lag0:fold",
+      "count": 4,
+      "wall_ms": 0.003827,
+      "cpu_ms": 0.0038165,
+      "max_process_hwm_kib": 14880
+    },
+    {
+      "scope": "mpcs",
+      "label": "lig:lag_sum k=0",
+      "count": 4,
+      "wall_ms": 0.003442,
+      "cpu_ms": 0.0034455,
+      "max_process_hwm_kib": 14880
+    }
+  ]
+}

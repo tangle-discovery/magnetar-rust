@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "target/release/rvrun",
+    "artifacts/verify-growth/growth-cost/baseline/program.elf",
+    "c0c6b7283bd228b1070dc93a0690bfa0fb008dd71ea8664f4d8ce3be53a953e2",
+    "--cycles",
+    "4096"
+  ],
+  "returncode": 0,
+  "stdout": "34c0c0dba0a59fa6\n",
+  "stderr": "cycles: 3141\n"
+}
