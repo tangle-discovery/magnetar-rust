@@ -61,6 +61,22 @@
       }
     },
     {
+      "case": "null-sample",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "native sample must be an object"
+      }
+    },
+    {
+      "case": "nonobject-controls",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "native controls must be an object"
+      }
+    },
+    {
       "case": "honest-rejects",
       "exit": 2,
       "output": {
@@ -156,4 +172,4 @@
     }
   ]
 }
-VERIFIER_RECEIPT_CALIBRATION_PASS 12/12
+VERIFIER_RECEIPT_CALIBRATION_PASS 14/14

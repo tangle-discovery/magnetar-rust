@@ -36,6 +36,8 @@ def main():
         ("nan-timing", lambda d: d["samples"][0].update(wall_ms=float("nan"))),
         ("blank-timing", lambda d: d["samples"][0].update(wall_ms="")),
         ("zero-timing", lambda d: d["samples"][0].update(wall_ms=0)),
+        ("null-sample", lambda d: d["samples"].__setitem__(0, None)),
+        ("nonobject-controls", lambda d: d.update(controls=["not a native control"])),
         ("honest-rejects", lambda d: d["samples"][0].update(exit=1)),
         ("modified-accepts", lambda d: d["controls"]["modified_proof"].update(exit=0)),
         ("changed-binary", lambda d: d.update(binary_sha256="f" * 64)),
@@ -72,7 +74,7 @@ def main():
                 assert output["verifier_growth"] == 16 and not output["growth_at_most_8"]
             rows.append({"case": name, "exit": result.returncode, "output": output})
     print(json.dumps({"scope": "synthetic assessor calibration only", "cases": rows}, indent=2))
-    print("VERIFIER_RECEIPT_CALIBRATION_PASS 12/12")
+    print(f"VERIFIER_RECEIPT_CALIBRATION_PASS {len(cases)}/{len(cases)}")
 
 
 if __name__ == "__main__":

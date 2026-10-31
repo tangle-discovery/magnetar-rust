@@ -1,0 +1,84 @@
+{
+  "scope": "baseline defect reproduction; this is not repaired budget behavior",
+  "source_commit": "57f54285c540bb023ffc39e06ba94c9a161fc6f7",
+  "input_hex": "492e20b9c00d48b146507a70271c31837b1dad0d9052395ce9a117abb69f135d",
+  "prover_requested_cycles": 8192,
+  "proof_header": {
+    "version": 1,
+    "log2_t": 8,
+    "padded_rows": 256,
+    "retired_instructions": 153
+  },
+  "proof_sha256": "cdbd8d5c98befe0b651f7b95a94276a2e21efe094f289868c95c5e8cb829e71a",
+  "verifier_sha256": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b",
+  "rows": [
+    {
+      "requested_verifier_cycles": 1,
+      "exit": 0,
+      "wall_ms": 61.286542999368976,
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/vk.bin",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/public.json"
+      ],
+      "raw_output": "baseline-budget-1.log"
+    },
+    {
+      "requested_verifier_cycles": 8192,
+      "exit": 0,
+      "wall_ms": 54.85157200018875,
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/public.json"
+      ],
+      "raw_output": "baseline-budget-8192.log"
+    },
+    {
+      "requested_verifier_cycles": 8193,
+      "exit": 0,
+      "wall_ms": 58.86450499929197,
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/vk.bin",
+        "--cycles",
+        "8193",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/public.json"
+      ],
+      "raw_output": "baseline-budget-8193.log"
+    },
+    {
+      "requested_verifier_cycles": 1048576,
+      "exit": 0,
+      "wall_ms": 91.60655900086567,
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/lead-j/native-binding/public.json"
+      ],
+      "raw_output": "baseline-budget-1048576.log"
+    }
+  ]
+}

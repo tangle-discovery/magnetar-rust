@@ -1,0 +1,34 @@
+{
+  "environment": {
+    "PATH_prefix": "/opt/cache/cargo/bin",
+    "RUSTC_WRAPPER": "unset"
+  },
+  "checks": [
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "wall_seconds": 18.332655018999503,
+      "cpu_seconds": 3.349451,
+      "maxrss_kib": 161008,
+      "raw_output": "artifacts/verify-growth/lead-j/selfcheck.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "artifacts/verify-growth/lead-j/native-binding",
+        "--seed",
+        "492e20b9c00d48b146507a70271c31837b1dad0d9052395ce9a117abb69f135d"
+      ],
+      "exit": 0,
+      "wall_seconds": 8.729694622999887,
+      "cpu_seconds": 9.097706,
+      "maxrss_kib": 246980,
+      "raw_output": "artifacts/verify-growth/lead-j/current-binding.log"
+    }
+  ]
+}

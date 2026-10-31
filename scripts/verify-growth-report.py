@@ -41,6 +41,8 @@ def required(mapping, key):
 
 def read_case(path):
     data = json.loads(path.read_text())
+    if not isinstance(data, dict):
+        raise Incomplete("receipt must be an object")
     for key in ("source_commit", "binary_sha256", "proof_sha256", "vk_sha256",
                 "input_hex", "hardware", "host_configuration", "workload",
                 "argv", "environment", "raw_receipt"):
@@ -58,17 +60,23 @@ def read_case(path):
     if data["virtual_rows"] > data["padded_rows"]:
         raise Incomplete("virtual rows exceed padded proof rows")
     samples = required(data, "samples")
-    if len(samples) < 3:
+    if not isinstance(samples, list) or len(samples) < 3:
         raise Incomplete("need at least three completed native verifier samples")
     for sample in samples:
+        if not isinstance(sample, dict):
+            raise Incomplete("native sample must be an object")
         if sample.get("exit") != 0 or isinstance(sample.get("exit"), bool):
             raise Incomplete("honest native verifier did not exit zero")
         for key in ("wall_ms", "cpu_ms", "maxrss_kib"):
             positive(sample.get(key), key)
         required(sample, "raw_output")
     controls = required(data, "controls")
+    if not isinstance(controls, dict):
+        raise Incomplete("native controls must be an object")
     for name in ("modified_proof", "wrong_output", "cross_program"):
         control = required(controls, name)
+        if not isinstance(control, dict):
+            raise Incomplete(f"{name}: control must be an object")
         code = control.get("exit")
         if isinstance(code, bool) or not isinstance(code, int) or code <= 0:
             raise Incomplete(f"{name}: native rejection not established")
