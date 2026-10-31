@@ -505,6 +505,27 @@ mod tests {
             |r: &Vec<Vec<u8>>| mspartan::WitnessBits::from_bits(r, layout.total_cols() as usize);
         let (ml, codes, _) = mosaic_layout_for_policy(a, n, &[], P::VirtualBytecode).unwrap();
         assert!(codes.iter().all(|&c| !owns(c)));
+        for id in [marith::layout::SegId::Pc, marith::layout::SegId::Fetch] {
+            assert!(mosaic_layout_for_policy(a, n, &[(id.code(), 8)], P::VirtualBytecode).is_err());
+            let lens: Vec<usize> = (0..codes.len()).map(|i| ml.log_len(i)).collect();
+            let claim = mpoly::VirtualClaim {
+                poly: mpoly::PolyId::Segment(id.code()),
+                point: point(
+                    n as usize
+                        + if id == marith::layout::SegId::Pc {
+                            2
+                        } else {
+                            8
+                        },
+                    0,
+                ),
+                value: F::ZERO,
+            };
+            assert!(
+                crate::pcs::vs_claims_to_components(&codes, &lens, n, &[claim]).is_err(),
+                "excluded claims require the consumer; PCS must not silently drop them"
+            );
+        }
         let (before, _) =
             build_g_direct_policy(&bits(&rows), a, n, vec![], &ml, P::VirtualBytecode).unwrap();
         for seg in [marith::layout::SegId::Pc, marith::layout::SegId::Fetch] {

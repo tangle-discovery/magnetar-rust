@@ -1,7 +1,7 @@
 //! Root regression against current statement/message binding, using real libraries.
 use mfield::{tower256::F256 as F, K};
 use mhash::{dom, Transcript};
-use mprove::{c3, pcs, protocol3, wire};
+use mprove::{c3, protocol3, wire};
 
 fn outer(ts: &mut Transcript, s: usize, m: usize, bin: &[F], fld: &[F]) {
     for (d, p) in [(dom::VS_RROW_BIN, bin), (dom::VS_RROW_FLD, fld)] {
@@ -11,18 +11,16 @@ fn outer(ts: &mut Transcript, s: usize, m: usize, bin: &[F], fld: &[F]) {
 }
 
 fn first_challenge(vk: &wire::Vk, input: &[u8; 32], output: &[u8], p: &c3::C3Proof) -> F {
-    let extra = c3::stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom);
-    let (_, _, l) = pcs::mosaic_layout_for(vk.log_rows_rom, p.log2_t, &extra).unwrap();
-    let rom_log = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);
-    let len = pcs::pcs_wire_len(&p.mosaic_section, l, rom_log as usize + 6).unwrap();
-    let opening = pcs::pcs_proof_from_bytes(&p.mosaic_section[..len], p.log2_t, vk.log_rows_rom, &extra).unwrap();
+    // Match the native verifier's early commitment extraction. This control
+    // needs no independent assumption about the selected witness layout.
+    let cm_g: [u8; 32] = p.mosaic_section[..32].try_into().unwrap();
     let vs = protocol3::vs_proof_from_bytes(&p.vs_section).unwrap();
     let (dual, _, _) = protocol3::build_dual_relation(vk.log_rows_rom, p.log2_t).unwrap();
     let s = dual.log_q();
     let m = dual.log_m();
     assert!(s > 0, "fixture must have an instance round");
     let mut ts = Transcript::new(c3::C3_TRANSCRIPT);
-    c3::bind_c3_statement(&mut ts, vk, input, output, p.log2_t, p.retired, p.requested_cycles, &opening.cm_g).unwrap();
+    c3::bind_c3_statement(&mut ts, vk, input, output, p.log2_t, p.retired, p.requested_cycles, &cm_g).unwrap();
     ts.absorb_u32(dom::VSO, vk.log_rows_rom);
     ts.absorb_u32(dom::VSO, p.log2_t);
     ts.absorb_bytes(dom::VSO, input);

@@ -81,6 +81,9 @@ pub fn mosaic_layout_for_policy(
         .collect();
     let mut codes: Vec<u32> = scs.iter().map(|sc| sc.id.unwrap().code()).collect();
     for (code, len) in extra {
+        if !policy.includes(*code) {
+            return Err("virtual segment cannot be reintroduced as a PCS extra".into());
+        }
         comp_lens.push(*len);
         codes.push(*code);
     }
@@ -184,6 +187,9 @@ pub fn build_g_direct_policy(
     }
     let l = ml.l();
     assert!(l >= 7, "packed G needs at least one K word");
+    if extra.iter().any(|(code, _)| !policy.includes(*code)) {
+        return Err("virtual segment cannot be reintroduced as a PCS extra".into());
+    }
     let scs = committed_subcubes(a_rom, log_t, policy);
     if ml.n_components() != scs.len() + extra.len() {
         return Err(format!(
